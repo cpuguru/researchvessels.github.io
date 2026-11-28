@@ -1,14 +1,15 @@
 {
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
- "generated": "2026-11-27",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed.",
+ "generated": "2026-11-28",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
   "Probable": "Seen in use 2021-2025, nothing newer found",
   "Dormant": "Data trail stopped; no use found for several years",
   "Unconfirmed": "Not yet verified: a legacy record, only old evidence, or no evidence of use",
+  "Under Construction": "Being built or fitted out; not yet delivered or in service",
   "Retired": "Reported retired, lost, replaced or out of service, or its program ended"
  },
  "vessels": {
@@ -2123,10 +2124,11 @@
   },
   "MV-0262": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Under Construction",
+   "status_basis": "Under construction at Thoma-Sea Marine Constructors, Houma, Louisiana (launched March 2025, over 70% built). NOAA's March 2026 OEAB briefing gives delivery June 2028 with ocean-exploration modifications and commissioning late 2029; the May 2026 RVOC update gave November 2027. Homeport Newport, RI. Not in service.",
+   "status_date": "2026-11-28",
+   "status_source": "NOAA OEAB briefing, March 2026; UNOLS RVOC notes, May 2026",
+   "status_url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf"
   },
   "MV-0263": {
    "legacy_status": "active",
@@ -6014,10 +6016,11 @@
   },
   "MV-0740": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Under Construction",
+   "status_basis": "Under construction at Thoma-Sea Marine Constructors, Houma, Louisiana (floated fall 2024). NOAA Marine Operations told the May 2026 RVOC meeting it expects delivery in May 2027; homeport Honolulu. Not in service.",
+   "status_date": "2026-11-28",
+   "status_source": "UNOLS RVOC meeting notes, May 2026 (NOAA Marine Operations update)",
+   "status_url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
   },
   "MV-0741": {
    "legacy_status": "active",
@@ -6098,12 +6101,13 @@
    "status_date": "2026-11-27",
    "status_source": "NOAA Ocean Exploration / NCEI expedition pages",
    "r2r_id": "Okeanos Explorer",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Okeanos%20Explorer",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Okeanos",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
     "url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer"
-   }
+   },
+   "status_url": "https://omao.noaa.gov/marine-operations/ships/okeanos-explorer"
   },
   "MV-0752": {
    "legacy_status": "active",
@@ -6175,10 +6179,16 @@
   },
   "MV-0760": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "NOAA OMAO ship page",
+   "status_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+   }
   },
   "MV-0761": {
    "legacy_status": "active",
@@ -6517,13 +6527,6 @@
    "status_source": null
   },
   "MV-0801": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
-  "MV-0802": {
    "legacy_status": "active",
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",
@@ -7125,10 +7128,16 @@
   },
   "MV-0876": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "NOAA OMAO ship page",
+   "status_url": "https://omao.noaa.gov/marine-operations/ships/rainier",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+   }
   },
   "MV-0877": {
    "legacy_status": "active",
@@ -7299,7 +7308,7 @@
    "status_source": "VesselConnect url_ship (operator-supplied ship page)",
    "status_url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown",
    "r2r_id": "Ronald H. Brown",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Ronald%20H.%20Brown",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Ron%20Brown",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
@@ -9579,6 +9588,22 @@
    "status_basis": "No status recorded and not yet verified.",
    "status_date": null,
    "status_source": null
+  },
+  "MV-1180": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The legacy registry marks it out of service. NAVSEA says the first Oceanographer served in the NOAA fleet until 1996.",
+   "status_date": "2026-11-28",
+   "status_source": "ResearchVessels.org legacy database; NAVSEA PEO Ships (AGOR page)",
+   "status_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+  },
+  "MV-1181": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The legacy registry marks it out of service. NAVSEA says the first Discoverer served in the NOAA fleet until 1996.",
+   "status_date": "2026-11-28",
+   "status_source": "ResearchVessels.org legacy database; NAVSEA PEO Ships (AGOR page)",
+   "status_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
   }
  }
 }
