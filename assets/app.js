@@ -36,14 +36,20 @@
     }catch(err){return ''}
   };
   /* ---------- One status vocabulary for ships and platforms (2026-11-27) ----------
-     Active / Listed / Probable / Dormant / Unconfirmed, plus Retired for records reported out of service, lost or ended.
+     Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction for ships still being built (not yet
+     delivered, so never counted as in service) and Retired for records reported out of service, lost or ended.
      Legacy values map in: "active" (unverified legacy) -> Unconfirmed, "out of service" -> Retired, "Unknown" -> Unconfirmed. */
-  const STATUS_LEVELS=Object.freeze(['Active','Listed','Probable','Dormant','Unconfirmed','Retired']);
-  const STATUS_HELP=Object.freeze({Active:'Used or published within about 12 months of the last check',Listed:'Listed as current on the operator\u2019s own site or a fleet register; no dated use checked',Probable:'Seen in use 2021-2025, nothing newer found',Dormant:'Data trail stopped; no use found for several years',Unconfirmed:'Not yet verified: a legacy record, only old evidence, or no evidence of use',Retired:'Reported retired, lost, replaced or out of service, or its program ended'});
-  const STATUS_TEXT=Object.freeze({Active:'Active',Listed:'Listed',Probable:'Probable',Dormant:'Dormant',Unconfirmed:'Unconfirmed',Retired:'Retired'});
-  const STATUS_CLASS=Object.freeze({Active:'text-bg-success',Listed:'text-bg-info',Probable:'text-bg-primary',Dormant:'text-bg-warning',Unconfirmed:'text-bg-light border border-secondary text-dark rv-unverified',Retired:'text-bg-dark'});
-  const normStatus=s=>{const t=s==null?'':String(s).trim();if(STATUS_LEVELS.includes(t))return t;const l=t.toLowerCase();if(l==='out of service'||l==='retired'||l==='scrapped'||l==='lost')return 'Retired';return 'Unconfirmed'};
+  const STATUS_LEVELS=Object.freeze(['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired']);
+  const STATUS_HELP=Object.freeze({Active:'Used or published within about 12 months of the last check',Listed:'Listed as current on the operator\u2019s own site or a fleet register; no dated use checked',Probable:'Seen in use 2021-2025, nothing newer found',Dormant:'Data trail stopped; no use found for several years',Unconfirmed:'Not yet verified: a legacy record, only old evidence, or no evidence of use','Under Construction':'Being built or fitted out; not yet delivered or in service',Retired:'Reported retired, lost, replaced or out of service, or its program ended'});
+  const STATUS_TEXT=Object.freeze({Active:'Active',Listed:'Listed',Probable:'Probable',Dormant:'Dormant',Unconfirmed:'Unconfirmed','Under Construction':'Under Construction',Retired:'Retired'});
+  const STATUS_CLASS=Object.freeze({Active:'text-bg-success',Listed:'text-bg-info',Probable:'text-bg-primary',Dormant:'text-bg-warning',Unconfirmed:'text-bg-light border border-secondary text-dark rv-unverified','Under Construction':'text-bg-secondary',Retired:'text-bg-dark'});
+  const normStatus=s=>{const t=s==null?'':String(s).trim();if(STATUS_LEVELS.includes(t))return t;const l=t.toLowerCase();if(l==='out of service'||l==='retired'||l==='scrapped'||l==='lost')return 'Retired';if(l==='under construction'||l==='in construction'||l==='building')return 'Under Construction';return 'Unconfirmed'};
   const isRetired=r=>normStatus(r&&r.status)==='Retired';
+  /* In service = neither retired nor still under construction. Fleet counts and the default directory filter use this. */
+  /* Search keys for a ship's hull number ("R337" also matches "R 337" and "R-337") and its alternate spellings. */
+  const hullKeys=v=>{const x=v&&v.hull!=null?String(v.hull).trim():'';if(!x)return [];const m=/^([A-Za-z]+)[\s-]*(\d+)$/.exec(x);return m?[x,m[1]+' '+m[2],m[1]+'-'+m[2]]:[x]};
+  const nameVariants=v=>Array.isArray(v&&v.name_variants)?v.name_variants.filter(x=>x!=null).map(String):[];
+  const isInService=r=>{const s=normStatus(r&&r.status);return s!=='Retired'&&s!=='Under Construction'};
   /* External links open in a new tab. INTERNAL_DOMAINS is the single source of truth (assets/external-links.js reads
      RV.INTERNAL_DOMAINS): a host is internal when it equals one of these domains or ends with "." + domain (any
      subdomain), or equals the host serving the page. No substring matching: evil-oceandata.org and
@@ -100,7 +106,7 @@
     const VS=(window.RV_VSTATUS&&window.RV_VSTATUS.vessels&&typeof window.RV_VSTATUS.vessels==='object')?window.RV_VSTATUS.vessels:{};
     const list=(window.RV_VESSELS||[]).filter(v=>v&&!platformAlias(v.id)).map(v=>{
       const o={...v};
-      /* One status vocabulary (Active / Listed / Probable / Dormant / Unconfirmed / Retired). The overlay
+      /* One status vocabulary (Active / Listed / Probable / Dormant / Unconfirmed / Under Construction / Retired). The overlay
          (data/vessel_status.js) holds the checked status; without it a legacy record is Unconfirmed, never Active. */
       o.legacy_status=v.status==null?null:String(v.status);
       const st=own(VS,v.id)&&VS[v.id]&&typeof VS[v.id]==='object'?VS[v.id]:null;
@@ -328,5 +334,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,platformAlias,trackIndex,trackIds,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();

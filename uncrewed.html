@@ -15,7 +15,7 @@
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const h=RV.h,P=RVP,own=P.own,root=document.getElementById('u-root'),D=P.data(),PL=D.platforms||[],VS=RV.vessels().filter(v=>v.status!=='Retired');
+ const h=RV.h,P=RVP,own=P.own,root=document.getElementById('u-root'),D=P.data(),PL=D.platforms||[],VS=RV.vessels().filter(v=>RV.isInService(v));
  const grp=r=>RV.autonomyGroup(r),lvl=r=>RV.autonomyOf(r);
  const nPlatUn=PL.filter(p=>grp(p)==='uncrewed').length,nVesUn=VS.filter(v=>grp(v)==='uncrewed').length;
  const nCrewedVes=VS.filter(v=>grp(v)==='crewed').length,nCrewedPl=PL.filter(p=>grp(p)==='crewed').length;
