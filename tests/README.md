@@ -24,6 +24,7 @@ The runner picks two free local ports. It serves the repo on one, and on the oth
 | `review_test.mjs` / `review_xss.mjs` | 2026-11-27 review fixes: statuses, merged records, equipment, sticky menu, counts, display names, institutions, governance, noopener; plus XSS on the new fields |
 | `phase2_test.mjs` / `phase2_xss.mjs` | Uncrewed pages, the deployments map layer, the vehicle form, and their XSS cases |
 | `phase1/inst_test.mjs`, `phase1/xss_test.mjs`, `phase1/resources_smoke.mjs` | Platform registry, institution pages, nav, Resources links |
+| `noaa_test.mjs` (+ `tools/inject_noaa.py`) | 2026-11-28 NOAA fleet cleanup: Under Construction status, Pisces merge and legacy shipIDs, Ronald H. Brown tracks/profile/photos, OMAO hull numbers and links, Shimada/Hassler names and search, NOAA institutions, counts; plus XSS on hull, name_variants and status notes |
 
 Run one suite by hand against a server you started yourself, for example:
 

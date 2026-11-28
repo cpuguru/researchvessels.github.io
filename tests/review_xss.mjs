@@ -27,7 +27,7 @@ let s=await ev(`({x:document.querySelector('main').innerText,sch:[...document.qu
 ok('hostile status basis/source shown as literal text; javascript: schedule link dropped',s.x.includes('<img src=x')&&s.sch===0,{sch:s.sch,snip:s.x.slice(s.x.indexOf('Basis'),s.x.indexOf('Basis')+120)});
 await nav('vessel.html?id=MV-0423',4000);
 s=await ev(`({badge:[...document.querySelectorAll('[data-status]')].map(b=>b.getAttribute('data-status')),sch:[...document.querySelectorAll('a[data-schedule]')].map(a=>a.getAttribute('href'))})`);
-ok('unknown status value falls back to Unconfirmed; https schedule URL kept but inert',s.badge.every(b=>['Active','Listed','Probable','Dormant','Unconfirmed','Retired'].includes(b))&&s.sch.every(h=>/^https:\/\/evil\.example\//.test(h)),s);
+ok('unknown status value falls back to Unconfirmed; https schedule URL kept but inert',s.badge.every(b=>['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'].includes(b))&&s.sch.every(h=>/^https:\/\/evil\.example\//.test(h)),s);
 for(const id of ['MV-0005','MV-0006','MV-0007']){await nav('vessel.html?id='+id,3000);
  const u=await ev('location.pathname+location.search');
  ok('hostile platform alias '+id+' does not navigate off-site or to an invalid ID',/^\/(vessel\.html\?id=MV-000[567]|platform\.html\?id=[A-Za-z0-9_.-]*(&from=MV-000[567])?)$/.test(u),u);}

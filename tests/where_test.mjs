@@ -41,7 +41,7 @@ ok('map.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&
 ok('map.html: uncrewed layer still off by default, no feed request',!s.dep&&/^Off/.test(s.depSt)&&feedReq.length===0,{depSt:s.depSt,feedReq});
 ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
 const recLinks=await ev(`[...document.querySelectorAll('#trk-recent a')].map(a=>a.getAttribute('href')+' '+(a.target||'')+' '+(a.rel||''))`);
-ok('recent-cruise links: vessel pages same tab, R2R cruise pages new tab noopener',recLinks.filter(l=>/^vessel\.html\?id=MV-\d{4}  $/.test(l)).length===3&&recLinks.filter(l=>/^https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+ _blank noopener$/.test(l)).length===2,recLinks);
+ok('recent-cruise links: vessel pages same tab, R2R cruise pages new tab noopener',recLinks.filter(l=>/^vessel\.html\?id=MV-\d{4}  $/.test(l)).length===4&&recLinks.filter(l=>/^https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+ _blank noopener$/.test(l)).length===3,recLinks); // 4 tracked ships since 2026-11-28 (Ronald H. Brown added; 3 from R2R)
 await shot('map_default_1280.png',false);
 // map canvas actually has the track layer with features
 const lay=await ev(`(()=>{const m=document.querySelector('#map');return !!m.querySelector('canvas')})()`);
