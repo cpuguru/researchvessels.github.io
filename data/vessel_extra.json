@@ -2,12 +2,14 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "aliases": {
-  "MV-0192": "MV-0191"
+  "MV-0192": "MV-0191",
+  "MV-0802": "MV-0803"
  },
  "alias_notes": {
-  "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000)."
+  "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
+  "MV-0802": "Merged 2026-11-28: duplicate of MV-0803, NOAA Ship Pisces (R226). Same call sign WTDL, length 63.7 m, 15 science berths and Wikipedia page; NOAA SCSShore lists Pisces with IMO 9349071 and MMSI 369970145, the IMO from MV-0802 and the MMSI from MV-0803."
  },
  "vessels": {
   "MV-0191": {
@@ -789,10 +791,10 @@
    "relations": [
     {
      "rel": "successor",
-     "id": null,
+     "id": "MV-0262",
      "name": "NOAA Ship Discoverer (R 230)",
      "text": "To be replaced by",
-     "note": "new build, Thoma-Sea, Houma LA; homeport Newport RI; delivery planned June 2028, commissioning late 2029; not in the registry yet"
+     "note": "new build, Thoma-Sea, Houma LA; homeport Newport RI; delivery planned June 2028, commissioning late 2029 (OEAB, March 2026)"
     }
    ],
    "status_note": {
@@ -848,7 +850,7 @@
     {
      "label": "R2R vessel",
      "value": "Okeanos Explorer (31 cruises, 2012–2015)",
-     "source_url": "https://www.rvdata.us/search/vessel/Okeanos%20Explorer"
+     "source_url": "https://www.rvdata.us/search/vessel/Okeanos"
     },
     {
      "label": "Wikidata",
@@ -1427,6 +1429,1491 @@
      "The page lists R/V Bellows as a GMSO partner vessel, 21.5 m. This registry record MV-0139 (21.5 m) names Florida Institute of Oceanography as operator. The match is by name and length only; confirm it is the same hull and who operates it today."
     ]
    }
+  },
+  "MV-0138": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R227",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "SH",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Fisheries",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "label": "Length",
+     "value": "63.6 m (208.6 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "label": "Beam",
+     "value": "15.0 m (49.2 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "label": "Draft",
+     "value": "9.1 m (29.7 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,479 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "11 kn; 12,000 nmi; 40 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "5 NOAA Corps officers; 5 licensed engineers; 24 crew; 17 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Halter Marine, Inc. in Moss Point, Mississippi; commissioned 25 August 2010",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Newport, Oregon",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Bell M. Shimada",
+     "url": "https://omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    }
+   ]
+  },
+  "MV-0310": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "S220",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "FA",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Hydrographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "label": "Length",
+     "value": "70.4 m (231 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "label": "Beam",
+     "value": "12.8 m (42 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "label": "Draft",
+     "value": "4.7 m (15.5 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "label": "Displacement",
+     "value": "1,800 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "12.5 kn; 8,640 nmi; 30 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "12 NOAA Corps officers; 4 licensed engineers; 51 crew; 6 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Aerojet-General Shipyards in Jacksonville, Florida; commissioned 10 April 1968",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Ketchikan, Alaska",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Fairweather",
+     "url": "https://omao.noaa.gov/marine-operations/ships/fairweather"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    }
+   ]
+  },
+  "MV-0316": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "S250",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "FH",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Hydrographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "Length",
+     "value": "37.5 m (122.87 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "Beam",
+     "value": "18.5 m (60.7 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "label": "Draft",
+     "value": "3.8 m (12.5 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "label": "Displacement",
+     "value": "744.4 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "12 kn; 5,700 nmi; 14 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "4 NOAA Corps officers; 3 licensed engineers; 14 crew; 1 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine Inc. in Pascagoula, Mississippi; commissioned 8 June 2012",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "New Castle, New Hampshire",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "label": "Built year in the directory",
+     "value": "2012 is the commissioning year (OMAO); no separate build year is published there",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Ferdinand R. Hassler",
+     "url": "https://omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    }
+   ]
+  },
+  "MV-0369": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R336",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "GU",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Oceanographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "label": "Length",
+     "value": "68.3 m (224 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "label": "Beam",
+     "value": "13.1 m (43 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "label": "Draft",
+     "value": "4.6 m (15 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,328 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "10 kn; 8,000 nmi; 30 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "6 NOAA Corps officers; 3 licensed engineers; 20 crew; 15 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine Inc. in Moss Point, Mississippi; commissioned 28 August 1998",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Pascagoula, Mississippi",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Gordon Gunter",
+     "url": "https://omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    }
+   ]
+  },
+  "MV-0403": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R225",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "HB",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Fisheries",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "label": "Length",
+     "value": "63.6 m (208.6 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "label": "Beam",
+     "value": "15.0 m (49.2 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "label": "Draft",
+     "value": "9.1 m (29.7 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,479 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "11 kn; 1,200 nmi; 40 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "5 NOAA Corps officers; 5 licensed engineers; 24 crew; 17 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine Inc. at Moss Point, Mississippi; commissioned 16 July 2007",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Newport, Rhode Island",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Henry B. Bigelow",
+     "url": "https://omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    }
+   ]
+  },
+  "MV-0673": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R352",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "NF",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Oceanographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "label": "Length",
+     "value": "56.8 m (186.5 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "label": "Beam",
+     "value": "12.2 m (40 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "label": "Draft",
+     "value": "3.4 m (11.2 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "label": "Displacement",
+     "value": "1,190 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "10.5 kn; 3,500 nmi; 14 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "6 NOAA Corps officers; 3 licensed engineers; 22 crew; 14 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "McDermott Inc. in Amelia, Louisiana; commissioned 10 May 2004",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Charleston, South Carolina",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Nancy Foster",
+     "url": "https://omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    }
+   ]
+  },
+  "MV-0760": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R332",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "R2",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Fisheries",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "label": "Length",
+     "value": "51.8 m (170 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "label": "Beam",
+     "value": "10.4 m (34 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "label": "Draft",
+     "value": "4.3 m (14 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "label": "Displacement",
+     "value": "729 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "11 kn; 3,800 nmi; 33 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "3 NOAA Corps officers; 3 licensed engineers; 19 crew; 12 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Ingalls Shipyard in Pascagoula, Mississippi; commissioned 12 March 1975",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Pascagoula, Mississippi",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Oregon II",
+     "url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    }
+   ]
+  },
+  "MV-0763": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R224",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "DY",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Fisheries",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "label": "Length",
+     "value": "63.6 m (208.6 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "label": "Beam",
+     "value": "15.0 m (49.2 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "label": "Draft",
+     "value": "9.2 m (30.3 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,479 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "12 kn; 12,000 nmi; 40 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "5 NOAA Corps officers; 4 licensed engineers; 24 crew; 15 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine, Inc. in Moss Point, Mississippi; commissioned 28 May 2005",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Kodiak, Alaska",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Oscar Dyson",
+     "url": "https://omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    }
+   ]
+  },
+  "MV-0764": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R335",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "SE",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific Islands)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Oceanographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "label": "Length",
+     "value": "68.3 m (224 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "label": "Beam",
+     "value": "13.1 m (43 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "label": "Draft",
+     "value": "4.6 m (15 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,301 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "10 kn; 17,487 nmi; 60 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "5 NOAA Corps officers; 3 licensed engineers; 13 crew; 12 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine, Inc. in Moss Point, Mississippi; commissioned 23 January 2003",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Honolulu, Hawaii",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Oscar Elton Sette",
+     "url": "https://omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    }
+   ]
+  },
+  "MV-0803": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R226",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "PI",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Pisces"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Pisces"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Hydrographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "label": "Length",
+     "value": "63.6 m (208.6 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "14 kn; 12,000 nmi; 40 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "6 NOAA Corps officers",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Pisces"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "VT Halter Marine at Moss Point, Mississippi; commissioned 6 November 2009",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Pascagoula, Mississippi",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Pisces",
+     "url": "https://omao.noaa.gov/marine-operations/ships/pisces"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Pisces"
+    }
+   ]
+  },
+  "MV-0876": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "S221",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "RA",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Hydrographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "label": "Length",
+     "value": "70.4 m (231 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "label": "Beam",
+     "value": "12.8 m (42 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "label": "Draft",
+     "value": "4.4 m (14.3 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "label": "Displacement",
+     "value": "1,800 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "12 kn; 5,898 nmi; 22 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "13 NOAA Corps officers; 4 licensed engineers; 55 crew; 8 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Aerojet-General Shipyards in Jacksonville, Florida; commissioned 2 October 1968",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Newport, Oregon",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Rainier",
+     "url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    }
+   ]
+  },
+  "MV-0882": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R228",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "RL",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Pacific)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Fisheries",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "Length",
+     "value": "63.6 m (208.7 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "Beam",
+     "value": "15.0 m (49.2 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "label": "Draft",
+     "value": "9.1 m (29.7 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,524 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "12 kn; 12,000 nmi; 40 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "5 NOAA Corps officers; 5 licensed engineers; 24 crew; 15 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Marinette Marine Corporation; commissioned 2014",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "San Diego, California",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "label": "Built year in the directory",
+     "value": "2014 is the commissioning year (OMAO: built by Marinette Marine Corporation and commissioned in 2014)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Reuben Lasker",
+     "url": "https://omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    }
+   ]
+  },
+  "MV-0894": {
+   "identifiers": [
+    {
+     "label": "NOAA ship code",
+     "value": "RB",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Hull number",
+     "value": "R104 (NERC/ICES pennant \"R 104\")",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "33RO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33RO/"
+    },
+    {
+     "label": "R2R vessel",
+     "value": "Ron Brown (40 cruises, 2008–2015; 25 with navigation)",
+     "source_url": "https://www.rvdata.us/search/vessel/Ron%20Brown"
+    },
+    {
+     "label": "VesselConnect ID",
+     "value": "221",
+     "source_url": "https://vesselconnect.org/vessels/221"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Oceanographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "Length",
+     "value": "83.5 m (274 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "Beam",
+     "value": "16.0 m (52.5 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Draft",
+     "value": "5.8 m (19 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Displacement",
+     "value": "3,250 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "11 kn; 11,300 nmi; 60 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "6 NOAA Corps officers; 4 licensed engineers; 30 crew; 30 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Charleston, South Carolina",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Halter Marine, Inc., Moss Point, Mississippi; built (delivered) 25 April 1997; commissioned 19 July 1997",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33RO/"
+    },
+    {
+     "label": "Class",
+     "value": "Global-class oceanographic and atmospheric research ship; the largest vessel in the NOAA fleet",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "label": "Dynamic positioning",
+     "value": "Holds position within a 300 ft radius in seas up to 11 ft, 27 kn wind and a 2 kn current",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Ronald H. Brown",
+     "url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ronald+H.+Brown"
+    },
+    {
+     "title": "R2R: Ron Brown cruises",
+     "url": "https://www.rvdata.us/search/vessel/Ron%20Brown"
+    },
+    {
+     "title": "NERC/ICES platform code 33RO",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33RO/"
+    },
+    {
+     "title": "NOAA Fleet Sensor Database",
+     "url": "https://scsshore.noaa.gov/FSDB"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Scientific sensors",
+     "items": [
+      "Multibeam echo sounder",
+      "Sub-bottom profiler",
+      "Acoustic Doppler current profiler",
+      "Acoustic positioning system",
+      "Doppler (weather) radar"
+     ],
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "group": "Labs and deck",
+     "items": [
+      "Five primary laboratories, nearly 4,000 sq ft of mission space",
+      "Deck space for up to nine laboratory vans",
+      "Dynamic positioning for moorings, ROVs and sensor deployments"
+     ],
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1997-04-25",
+     "event": "Built (NERC/ICES platform record)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33RO/"
+    },
+    {
+     "date": "1997-07-19",
+     "event": "Commissioned as NOAA Ship Ronald H. Brown (R 104), homeported in Charleston, South Carolina",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+    },
+    {
+     "date": "2008–2015",
+     "event": "40 cruises archived at R2R (RB0801–RB1504); cruise tracks for the 25 with navigation are on this page",
+     "source_url": "https://www.rvdata.us/search/vessel/Ron%20Brown"
+    },
+    {
+     "date": "2025-10",
+     "event": "Dry dock / industrial period of performance (NOAA Fleet Sensor Database, last update 11 Oct 2025)",
+     "source_url": "https://scsshore.noaa.gov/FSDB"
+    }
+   ],
+   "photos": [
+    {
+     "src": "assets/photos/mv0894-ronald-h-brown-2009-640.jpg",
+     "src_small": "",
+     "width": 640,
+     "height": 409,
+     "alt": "NOAA Ship Ronald H. Brown, a large white research ship with a blue NOAA stripe, under way",
+     "caption": "Under way (image published by NOAA News, 2009)",
+     "author": "NOAA",
+     "license": "Public domain (U.S. Government work, NOAA)",
+     "license_url": "https://www.noaa.gov/disclaimer",
+     "source_url": "https://commons.wikimedia.org/wiki/File:NOAA_Ship_Ronald_H._Brown.jpg",
+     "source_label": "Wikimedia Commons; originally NOAA News, 2009",
+     "changes": "resized for web"
+    },
+    {
+     "src": "assets/photos/mv0894-ronald-h-brown-jason-ii-launch-1200.jpg",
+     "src_small": "assets/photos/mv0894-ronald-h-brown-jason-ii-launch-640.jpg",
+     "width": 1200,
+     "height": 900,
+     "alt": "The remotely operated vehicle Jason II being deployed from the port quarter of NOAA Ship Ronald H. Brown",
+     "caption": "Deploying ROV Jason II from the port quarter (NOAA Photo Library, ship1336)",
+     "author": "Captain Albert E. Theberge, NOAA Corps (ret.)",
+     "license": "Public domain (U.S. Government work, NOAA)",
+     "license_url": "https://www.noaa.gov/disclaimer",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Ship1336_-_Flickr_-_NOAA_Photo_Library.jpg",
+     "source_label": "Wikimedia Commons; originally NOAA Photo Library",
+     "changes": "resized for web"
+    }
+   ],
+   "photo_note": "Both photos are NOAA work in the public domain. Flickr photos of the ship under CC BY 2.0 were left out."
+  },
+  "MV-1064": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "S222",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "label": "NOAA ship code",
+     "value": "TJ",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "label": "Line office",
+     "value": "NOAA OMAO (Marine Operations Center–Atlantic)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Type of ship (OMAO)",
+     "value": "Hydrographic",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "label": "Length",
+     "value": "63.4 m (208 ft)",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "label": "Beam",
+     "value": "13.7 m (45 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "label": "Draft",
+     "value": "4.6 m (15 ft)",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "label": "Displacement",
+     "value": "2,000 tons",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "label": "Speed / range / endurance (OMAO)",
+     "value": "11 kn; 19,200 nmi; 45 days",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "label": "Complement (SCSShore)",
+     "value": "8 NOAA Corps officers; 4 licensed engineers; 34 crew; 4 scientists",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Halter Marine Inc. in Moss Point, Mississippi; commissioned 8 July 2003",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "label": "Homeport (OMAO)",
+     "value": "Norfolk, Virginia",
+     "source_url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA OMAO: Thomas Jefferson",
+     "url": "https://omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    },
+    {
+     "title": "NOAA SCSShore ship statistics",
+     "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    }
+   ]
+  },
+  "MV-0740": {
+   "status_note": {
+    "text": "Under construction at Thoma-Sea Marine Constructors, Houma, Louisiana (floated fall 2024). NOAA Marine Operations told the May 2026 RVOC meeting it expects delivery in May 2027; homeport Honolulu. Not in service. Legacy researchvessels.org shipID 155 belonged to an earlier, out-of-service ship named Oceanographer (now MV-1180), not to this new build, so it was moved there.",
+    "sources": [
+     {
+      "title": "NOAA OMAO: Go for Launch (April 2025)",
+      "url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+     },
+     {
+      "title": "UNOLS RVOC meeting notes (May 2026)",
+      "url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R229",
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oceanographer",
+     "note": "NOAA SCSShore lists hull R229 (call letters still a placeholder, WTXX)"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "74.5 m (244.5 ft)",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Science berths",
+     "value": "up to 28 scientists",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Design",
+     "value": "Built under the Navy AGOR (oceanographic research ship) program",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Builder",
+     "value": "Thoma-Sea Marine Constructors, Houma, Louisiana",
+     "source_url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2022-06-15",
+     "event": "Keel-laying ceremony, Houma, Louisiana",
+     "source_url": "https://www.noaa.gov/news-release/keel-laying-ceremony-held-in-louisiana-for-new-noaa-oceanographic-ship"
+    },
+    {
+     "date": "2024 (fall)",
+     "event": "Floated at Thoma-Sea; 76% complete by April 2025",
+     "source_url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    },
+    {
+     "date": "2027-05",
+     "event": "Expected delivery (NOAA Marine Operations update, May 2026)",
+     "source_url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NAVSEA PEO Ships: AGOR",
+     "url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "title": "NOAA OMAO: Go for Launch (April 2025)",
+     "url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    },
+    {
+     "title": "UNOLS RVOC meeting notes (May 2026)",
+     "url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
+    },
+    {
+     "title": "NOAA: keel laying for Oceanographer (June 2022)",
+     "url": "https://www.noaa.gov/news-release/keel-laying-ceremony-held-in-louisiana-for-new-noaa-oceanographic-ship"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1180",
+     "text": "Earlier NOAA ship of the same name",
+     "note": "NOAA Ship Oceanographer (R 101), in service 1966–1996 (NAVSEA)"
+    }
+   ]
+  },
+  "MV-0262": {
+   "status_note": {
+    "text": "Under construction at Thoma-Sea Marine Constructors, Houma, Louisiana (launched March 2025, over 70% built). NOAA's March 2026 OEAB briefing gives delivery June 2028 with ocean-exploration modifications and commissioning late 2029; the May 2026 RVOC update gave November 2027. Homeport Newport, RI. Not in service. Legacy researchvessels.org shipID 226 belonged to an earlier, out-of-service ship named Discoverer (now MV-1181), not to this new build, so it was moved there.",
+    "sources": [
+     {
+      "title": "NOAA OMAO: Go for Launch (April 2025)",
+      "url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+     },
+     {
+      "title": "UNOLS RVOC meeting notes (May 2026)",
+      "url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
+     },
+     {
+      "title": "OEAB: NOAA Ship Discoverer update (Mar 2026)",
+      "url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R230",
+     "source_url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf",
+     "note": "OEAB briefing, March 2026: \"NOAA Ship Discoverer (R-230)\""
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "74.5 m (244.5 ft)",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Science berths",
+     "value": "up to 28 scientists",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Design",
+     "value": "Built under the Navy AGOR (oceanographic research ship) program",
+     "source_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "label": "Builder",
+     "value": "Thoma-Sea Marine Constructors, Houma, Louisiana",
+     "source_url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2022-10",
+     "event": "Keel laid",
+     "source_url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    },
+    {
+     "date": "2025-03",
+     "event": "Launched at Thoma-Sea, Houma, Louisiana (68% complete)",
+     "source_url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    },
+    {
+     "date": "2026-03",
+     "event": "Over 70% built; delivery planned June 2028 with ocean-exploration modifications, commissioning late 2029",
+     "source_url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NAVSEA PEO Ships: AGOR",
+     "url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    },
+    {
+     "title": "NOAA OMAO: Go for Launch (April 2025)",
+     "url": "https://omao.noaa.gov/omao/news-media/article/go-launch-new-ships-being-built-noaa-reach-milestone"
+    },
+    {
+     "title": "UNOLS RVOC meeting notes (May 2026)",
+     "url": "https://www.unols.org/sites/default/files/2026-05/2026_rvoc_agenda.pdf"
+    },
+    {
+     "title": "OEAB: NOAA Ship Discoverer update (Mar 2026)",
+     "url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0751",
+     "text": "Will replace",
+     "note": "NOAA Ship Okeanos Explorer (R337)"
+    },
+    {
+     "rel": "predecessor",
+     "id": "MV-1181",
+     "text": "Earlier NOAA ship of the same name",
+     "note": "NOAA Ship Discoverer (R 102), in service 1967–1996 (NAVSEA)"
+    }
+   ]
+  },
+  "MV-1180": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R101",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Call letters (1989)",
+     "value": "WTEP",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Legacy NODC / ICES platform code",
+     "value": "31OC (deprecated)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31OC/"
+    },
+    {
+     "label": "Legacy researchvessels.org shipID",
+     "value": "155",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=155"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Launched / commissioned",
+     "value": "launched April 1964; commissioned July 1966",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Builder",
+     "value": "Aerojet-General Shipyards, Jacksonville, Florida (MARAD design)",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Length / gross tonnage",
+     "value": "92.4 m (303 ft); 3,701 GT; 4,033 tons displacement",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Homeport (1989)",
+     "value": "Seattle, Washington",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0740",
+     "text": "Name carried on by",
+     "note": "new build, under construction"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA: Ships of the NOAA Fleet (June 1989)",
+     "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "title": "NAVSEA PEO Ships: AGOR",
+     "url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    }
+   ]
+  },
+  "MV-1181": {
+   "identifiers": [
+    {
+     "label": "Hull number",
+     "value": "R102",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Call letters (1989)",
+     "value": "WTEA",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Legacy NODC / ICES platform code",
+     "value": "31DS (deprecated)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31DS/"
+    },
+    {
+     "label": "Legacy researchvessels.org shipID",
+     "value": "226",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=226"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Launched / commissioned",
+     "value": "launched October 1964; commissioned April 1967",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Builder",
+     "value": "Aerojet-General Shipyards, Jacksonville, Florida (MARAD design)",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Length / gross tonnage",
+     "value": "92.4 m (303 ft); 3,701 GT; 4,033 tons displacement",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "label": "Homeport (1989)",
+     "value": "Seattle, Washington",
+     "source_url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0262",
+     "text": "Name carried on by",
+     "note": "new build, under construction"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA: Ships of the NOAA Fleet (June 1989)",
+     "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf"
+    },
+    {
+     "title": "NAVSEA PEO Ships: AGOR",
+     "url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+    }
+   ]
   }
  },
  "platform_aliases": {

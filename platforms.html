@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('td',{class:'d-none d-lg-table-cell text-nowrap'},ld||h('span',{class:'text-body-secondary'},'\u2014'),ld?h('div',{class:'small text-body-secondary'},'last deployment'):null),opCell(p))};
  const autVal=()=>{const el=document.querySelector('input[name="autonomy"]:checked');return el?el.value:'all'};
  const VES=RV.vessels();
- const vhay=v=>[v.name,...(Array.isArray(v.former_names)?v.former_names:[]),v.cs,v.imo,v.mmsi,v.owner,v.operator,v.homeport].filter(x=>x!=null).map(x=>String(x).toLowerCase());
+ const vhay=v=>[v.name,...(Array.isArray(v.former_names)?v.former_names:[]),v.cs,v.imo,v.mmsi,v.owner,v.operator,v.homeport,...RV.hullKeys(v),...RV.nameVariants(v)].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  function draw(){
   const q=$('q').value.trim().toLowerCase(),c=$('cls').value,s=$('status').value,inst=$('inst').value,co=$('country').value,grp=$('group').checked,tog=autVal();
   const so=$('sort').value||'name';

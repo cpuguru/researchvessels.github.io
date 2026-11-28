@@ -10,7 +10,7 @@ const t=await start({port:9481,base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const MERGED={'MV-0054':'whoi-alvin','MV-0462':'whoi-jason','MV-1092':'whoi-sentry','MV-0280':'whoi-dsl120a','MV-0974':'jamstec-shinkai6500','MV-1099':'jamstec-urashima8000'};
-const SIX=['Active','Listed','Probable','Dormant','Unconfirmed','Retired'];
+const SIX=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired']; // seven since 2026-11-28 (Under Construction)
 await viewport(1280,900,false);
 
 /* ---------- item 1: status vocabulary ---------- */
@@ -21,10 +21,10 @@ let s=await ev(`(()=>{const V=RV.vessels();const c={};V.forEach(v=>c[v.status]=(
  unv:[...document.querySelectorAll('#rows [data-status="Unconfirmed"]')].slice(0,3).map(b=>({cls:b.className,txt:b.textContent})),
  legacyActive:RV.normStatus('active'),legacyUnknown:RV.normStatus('Unknown'),oos:RV.normStatus('out of service'),
  sharp:V.find(v=>v.id==='MV-0423').status,odd:V.filter(v=>!${JSON.stringify(SIX)}.includes(v.status)).map(v=>v.id+':'+v.status).slice(0,5)}})()`);
-ok('1 every vessel has one of the six statuses (counts '+JSON.stringify(s.c)+')',s.odd.length===0&&s.c.Unconfirmed>0&&s.c.Listed>0&&s.c.Active>=1,s);
+ok('1 every vessel has one of the seven statuses (counts '+JSON.stringify(s.c)+')',s.odd.length===0&&s.c.Unconfirmed>0&&s.c.Listed>0&&s.c.Active>=1,s);
 ok('1 legacy "active"/"Unknown" become Unconfirmed, out of service becomes Retired',s.legacyActive==='Unconfirmed'&&s.legacyUnknown==='Unconfirmed'&&s.oos==='Retired',s);
-ok('1 vessels.html status filter offers current + six statuses + all, default "current"',s.sel==='current'&&SIX.every(x=>s.opts.some(o=>o.startsWith(x+'|')))&&s.opts.some(o=>/^(all)?\|All/.test(o)),s.opts);
-ok('1 vessels.html legend explains all six statuses',SIX.every(x=>s.legend.includes(x)),s.legend);
+ok('1 vessels.html status filter offers current + seven statuses + all, default "current"',s.sel==='current'&&SIX.every(x=>s.opts.some(o=>o.startsWith(x+'|')))&&s.opts.some(o=>/^(all)?\|All/.test(o)),s.opts);
+ok('1 vessels.html legend explains all seven statuses',SIX.every(x=>s.legend.includes(x)),s.legend);
 ok('1 every vessel row has a status badge; Unconfirmed badges are styled and read as unverified',s.badges===s.rows&&s.rows>0&&s.unv.length>0&&s.unv.every(b=>/rv-unverified/.test(b.cls)&&/unverified/i.test(b.txt)),s);
 ok('1 Hugh R. Sharp (recent R2R cruise) is Active',s.sharp==='Active',s.sharp);
 await nav('vessels.html?status=active',2500);
@@ -45,7 +45,7 @@ ok('2 legacy URL ship_details.html?shipID=739 (old Alvin page) ends on platform 
 s=await ev(`(()=>{const V=RV.vessels();return {left:V.filter(v=>${JSON.stringify(Object.keys(MERGED))}.includes(v.id)).map(v=>v.id),n:V.length,al:${JSON.stringify(Object.keys(MERGED))}.map(k=>RV.platformAlias(k)),
  leg:RV_PLATFORMS.platforms.filter(p=>p.vessel_id).map(p=>p.platform_id+':'+p.vessel_id+':'+(p.legacy_ids||[]).join('/')),
  inst:(RV_INSTITUTIONS.institutions||[]).filter(i=>(i.vessel_ids||[]).some(x=>${JSON.stringify(Object.keys(MERGED))}.includes(x))).map(i=>i.institution_id)}})()`);
-ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===1172&&s.al.join()===Object.values(MERGED).join(),s);
+ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===1173&&s.al.join()===Object.values(MERGED).join(),s);
 ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length===6&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x)),s.leg);
 ok('2 no institution still lists a merged vessel ID',s.inst.length===0,s.inst);
 await nav('platform.html?id=whoi-alvin',2500);
@@ -108,7 +108,7 @@ s=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const na
 ok('6 ud_476 displays as "Slocum G2 #476 (UD)" with the raw ID smaller underneath',s.ud&&s.ud.name==='Slocum G2 #476 (UD)'&&/ud_476/.test(s.ud.raw)&&parseFloat(s.ud.rawSize)<parseFloat(s.ud.nameSize),s.ud);
 ok('6 platforms default sort is alphabetical by display name, not UD-first, and no raw IDs as names',s.sort==='name'&&s.isSorted&&!s.firstUD&&s.rawNames===0,s);
 await nav('platforms.html?sort=status',3000);
-s=await ev(`(()=>{const L=['Active','Listed','Probable','Dormant','Unconfirmed','Retired'];const st=[...document.querySelectorAll('#rows tr [data-status]')].map(b=>L.indexOf(b.getAttribute('data-status')));return {sel:document.getElementById('sort').value,mono:st.every((x,i)=>i===0||st[i-1]<=x),n:st.length}})()`);
+s=await ev(`(()=>{const L=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];const st=[...document.querySelectorAll('#rows tr [data-status]')].map(b=>L.indexOf(b.getAttribute('data-status')));return {sel:document.getElementById('sort').value,mono:st.every((x,i)=>i===0||st[i-1]<=x),n:st.length}})()`);
 ok('6 sort=status orders by status level',s.sel==='status'&&s.mono&&s.n>0,s);
 await shot('platforms_1280.png',false);
 
@@ -147,7 +147,7 @@ s=await ev(`(()=>{const g=document.getElementById('governance');const x=g.innerT
  mail:[...g.querySelectorAll('a[href^="mailto:"]')].map(a=>a.getAttribute('href')),link:!!document.querySelector('a[href="#governance"]')}})()`);
 ok('8 governance: maintained by Doug White / CPU Guru LLC, independent',/Doug White/.test(s.x)&&/CPU Guru LLC/.test(s.x)&&/independent/i.test(s.x),s.x.slice(0,400));
 ok('8 governance: corrections via forms and ships@oceandata.org',s.mail.some(m=>/^mailto:ships@oceandata\.org/.test(m))&&/form/i.test(s.x),s.mail);
-ok('8 governance: verification process and all six status meanings',SIX.every(x=>s.st.some(y=>y.startsWith(x))),s.st);
+ok('8 governance: verification process and all seven status meanings',SIX.every(x=>s.st.some(y=>y.startsWith(x))),s.st);
 ok('8 governance: advisory partners are pending, no names',/advis/i.test(s.x)&&/pending/i.test(s.x)&&!/GMSO|NOAA advisory|UNOLS advisory/.test(s.x.match(/Advisory[\\s\\S]{0,600}/i)?.[0]||''),s.x.match(/Advisory[\\s\\S]{0,400}/i)?.[0]);
 ok('8 About links to the governance section',s.link);
 await shot('about_governance_1280.png',false);
