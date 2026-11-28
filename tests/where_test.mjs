@@ -15,10 +15,24 @@ const ST=`({on:document.getElementById('trk-on').checked,n:+document.getElementB
  pos:[...document.querySelectorAll('script[src]')].some(s=>/positions\\.js/.test(s.src))||performance.getEntriesByType('resource').some(r=>/positions\\.js/.test(r.name)),
  layers:window.__rvMapLayers||null})`;
 await viewport(1280,900,false);
+// Wait until every ship in the track index is in the recent-cruise list. A fixed sleep is not
+// enough: the first map.html load races MapLibre and can drop one of the large track files.
+const allRec=s=>/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec);
+async function waitTracks(sess,path,ms=30000){
+  const t0=Date.now();let s=null,reloaded=false;
+  while(Date.now()-t0<ms){
+    s=await sess.ev(ST);
+    if(allRec(s))return s;
+    if(!reloaded&&/imported cruise tracks drawn|could not be loaded/.test(s.st)){
+      reloaded=true;await sess.nav(path,1500);continue}
+    await sleep(400);
+  }
+  return s;
+}
 // default state
 let feedReq=[];T.handlers.push(m=>{if(m.method==='Network.requestWillBeSent'&&/gliders\.ioos\.us|erddap/.test(m.params.request.url))feedReq.push(m.params.request.url)});
-await nav('map.html',8000);
-let s=await ev(ST);
+await nav('map.html',2000);
+let s=await waitTracks(t,'map.html');
 ok('map.html: cruise tracks are on by default and drawn ('+s.n+')',s.on&&s.n>0&&/imported cruise tracks drawn/.test(s.st),s.st);
 ok('map.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
 ok('map.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
@@ -69,7 +83,8 @@ await viewport(1280,900,false);await nav('map.html?tracks=off',5000);await shot(
 // hostile track data on the XSS clone
 const x=await start({port:9583,base:XBASE});
 for(const p of ['map.html','map.html?bbox=-76,36,-72,40','map.html?bbox=-76,36,-72,40&y0=2099&y1=2099']){
- await x.nav(p,8000);
+ await x.nav(p,2000);
+ if(p==='map.html')await waitTracks(x,p);
  const r=await x.ev(`({pwn:window.__pwn||null,inj:document.querySelectorAll('main img[src="x"], main script, main [onerror], main b').length,
   bad:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>/^\\s*(javascript|data|vbscript):/i.test(h||'')),
   rec:document.getElementById('trk-recent').innerText,res:document.getElementById('results').innerText.slice(0,300)})`);
