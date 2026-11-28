@@ -34,6 +34,10 @@ BASE=http://127.0.0.1:8899/ node tests/where_test.mjs
 
 Its hostile-data checks also need `XBASE` (a server for the injected copy). `SITE`, `SHOTS`, `OUT` and `RV_OUT` override the default paths.
 
+## Waiting for cruise tracks
+
+`where_test.mjs` polls until all three tracked ships appear in the recent-cruise list (and reloads once if a load finished short). `map.html` retries a dropped track-file fetch twice. Those files are large, and a single fixed sleep after the first page load was not reliable.
+
 ## Known noise on a sandboxed machine
 
 Map tiles come from tiles.openfreemap.org, and the gliders layer calls the IOOS Glider DAC. Without a reliable network these produce "Failed to fetch" or WebGL errors in the map checks. The click-grid popup check in `phase2_xss.mjs` is timing-dependent. Re-run before treating these as real failures.
