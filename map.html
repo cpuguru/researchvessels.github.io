@@ -150,17 +150,19 @@ document.addEventListener('DOMContentLoaded',()=>{
     every other ship has no track data yet, and none is drawn or estimated. Track files are loaded only when the
     layer is turned on; geometry and properties are cleaned by RV.tracksFor (untrusted). DOM/text only. ---------- */
  const TRACKS_OFF=/^(off|0|no|false|hide)$/i.test(String(RV.qs('tracks')||''));
- const TRK={on:!TRACKS_OFF,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[]};
+ const TRK={on:!TRACKS_OFF,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[]};
  const TIDS=RV.trackIds(),shipName=id=>(VB[id]&&VB[id].name)||id;
  const trkStatus=t=>{$('trk-status').textContent=t};
  const nTracked=TIDS.length,nAll=RV.vessels().length;
  $('trk-none').textContent='No track data yet for the other '+(nAll-nTracked).toLocaleString()+' vessels. Tracks appear here only after a ship’s R2R cruise navigation (or NCEI navigation for NOAA ships) is imported.';
  const trkOff=()=>{trkStatus('Off. Imported cruise tracks are available for '+nTracked+' ship'+(nTracked===1?'':'s')+': '+TIDS.map(shipName).join(', ')+'. Turn this on to draw them.')};trkOff();
- const loadScript=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.addEventListener('load',()=>res(true));s.addEventListener('error',()=>res(false));document.head.append(s)});
+ const loadScript=(src,n)=>new Promise(res=>{const s=document.createElement('script');s.src=src+(n?'?retry='+n+'&t='+Date.now():'');s.addEventListener('load',()=>res(true));s.addEventListener('error',()=>res(false));document.head.append(s)});
+ /* Track files are large; a dropped first fetch must not silently omit a ship. Retry a couple of times, cache-busted. */
+ const loadScriptTries=async src=>{for(let i=0;i<3;i++){if(await loadScript(src,i))return true;await new Promise(r=>setTimeout(r,250*(i+1)))}return false};
  async function loadTracks(){
   if(TRK.loaded||TRK.busy)return;TRK.busy=true;trkStatus('Loading cruise tracks…');
   const feats=[];let fid=0;
-  for(const id of TIDS){const t=RV.trackIndex(id);if(!t)continue;const ok=await loadScript(t.file);if(!ok)continue;const fc=RV.tracksFor(id);if(!fc)continue;
+  for(const id of TIDS){const t=RV.trackIndex(id);if(!t)continue;const ok=await loadScriptTries(t.file);if(!ok){TRK.failed.push(id);continue}const fc=RV.tracksFor(id);if(!fc){TRK.failed.push(id);continue};
    TRK.ships.push({id,n:fc.features.length,label:t.label});
    fc.features.forEach(f=>feats.push({type:'Feature',id:fid++,geometry:f.geometry,properties:{vid:id,cid:f.properties.cruise_id,year:f.properties.year==null?'':String(f.properties.year),dates:f.properties.dates}}))}
   TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();trkDraw();
@@ -199,7 +201,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!TRK.on){trkOff();trkResults();return}
   if(!TRK.loaded){loadTracks();return}
   if(!TRK.ships.length){trkStatus('The cruise-track files could not be loaded, so no tracks are drawn.');trkResults();return}
-  trkStatus(S.length.toLocaleString()+' of '+TRK.fc.features.length.toLocaleString()+' imported cruise tracks drawn ('+yearLabel()+') for '+TRK.ships.map(s=>shipName(s.id)+' ('+s.n+')').join(', ')+'. Sources: R2R cruise navigation (CC0) and NCEI / NOAA Ocean Exploration (public domain). Click a track for its cruise.'+(map?'':' The map library could not load, so only counts are shown.'));
+  trkStatus(S.length.toLocaleString()+' of '+TRK.fc.features.length.toLocaleString()+' imported cruise tracks drawn ('+yearLabel()+') for '+TRK.ships.map(s=>shipName(s.id)+' ('+s.n+')').join(', ')+'. Sources: R2R cruise navigation (CC0) and NCEI / NOAA Ocean Exploration (public domain). Click a track for its cruise.'+(TRK.failed.length?' Could not load tracks for '+TRK.failed.map(shipName).join(', ')+'.':'')+(map?'':' The map library could not load, so only counts are shown.'));
   trkResults();
  }
  function trkResults(){
