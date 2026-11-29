@@ -13,34 +13,128 @@
 <div class="col-12 col-md-5 col-lg-5"><label class="form-label fw-semibold small mb-1" for="org">Organization</label><select class="form-select" id="org"></select></div>
 <div class="col-12 col-md-4 col-lg-5"><label class="form-label fw-semibold small mb-1" for="agency">…or ships with cruises funded by</label><select class="form-select" id="agency"><option value="">(choose an agency)</option></select></div></div>
 <div class="row g-3" id="kpis"></div>
-<h2 class="h4 mt-5 mb-3">Cruises per year <span class="small text-body-secondary fw-normal" id="cap"></span></h2><div class="card"><div class="card-body"><div class="bars" id="bars" role="img" aria-label="Bar chart of cruises per year"></div><div class="small text-body-secondary d-flex justify-content-between" id="barlab"></div><div id="agencies" class="small mt-2 d-flex flex-wrap gap-1 align-items-center"></div></div></div>
-<h2 class="h4 mt-5 mb-3">Ships</h2><div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><thead class="table-light"><tr><th>Vessel</th><th>Status</th><th>Operator</th><th>Owner</th><th>Built</th><th>Length</th><th>Legacy cruises</th><th>Record completeness</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2 class="h4 mt-5 mb-3">Cruises per year <span class="small text-body-secondary fw-normal" id="cap"></span></h2>
+<div class="card"><div class="card-body">
+<div class="bars" id="bars" role="group" aria-label="Cruises per year; select a year to filter the ship list"></div>
+<div class="small text-body-secondary d-flex justify-content-between" id="barlab"></div>
+<div class="row g-2 align-items-end mt-3" id="yearFilter">
+<div class="col-6 col-sm-auto"><label class="form-label fw-semibold small mb-1" for="fromYear">From year</label><select class="form-select" id="fromYear"></select></div>
+<div class="col-6 col-sm-auto"><label class="form-label fw-semibold small mb-1" for="toYear">To year</label><select class="form-select" id="toYear"></select></div>
+<div class="col-12 col-sm-auto"><button type="button" class="btn btn-outline-secondary" id="clearYears">Clear date filter</button></div>
+</div>
+<div id="agencies" class="small mt-2 d-flex flex-wrap gap-1 align-items-center"></div>
+</div></div>
+<h2 class="h4 mt-5 mb-3">Ships <span class="small text-body-secondary fw-normal" id="shipLive" aria-live="polite"></span></h2>
+<div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><thead class="table-light"><tr><th>Vessel</th><th>Status</th><th>Operator</th><th>Owner</th><th>Built</th><th>Length</th><th id="cruiseCol">Legacy cruises</th><th>Record completeness</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="alert alert-info small mt-3" role="note">Cruise counts come from the legacy schedule database (1990-2015); new cruises will come from operator updates and UNOLS, R2R, and NOAA feeds. Agency names are shown as recorded and still need normalizing (e.g., NSF, NSF/OCE/BIO). The legacy site's FAQ says NOAA asked for its upcoming schedules to be suppressed, which likely explains why NOAA counts stop in the early 2000s.</div>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const $=id=>document.getElementById(id),e=RV.esc,V=RV.vessels(),C=RV_CRUISES.cruises,F=RV_CRUISES.fields,ai=F.indexOf('agency');
+ const $=id=>document.getElementById(id),h=RV.h,V=RV.vessels(),C=RV_CRUISES.cruises,F=RV_CRUISES.fields,ai=F.indexOf('agency');
+ const Y0=1991,Y1=2015,YS=Array.from({length:Y1-Y0+1},(_,i)=>String(Y0+i));
+ const yearOf=r=>+String(r[0]||'').slice(0,4);
+ const parseY=k=>{const v=RV.qs(k),n=+v;return v&&Number.isInteger(n)&&n>=Y0&&n<=Y1?String(n):''};
+ const fillYears=sel=>{sel.replaceChildren(h('option',{value:''},'Any'));YS.forEach(y=>sel.append(h('option',{value:y},y)))};
+ fillYears($('fromYear'));fillYears($('toYear'));
  const ag={};Object.values(C).flat().forEach(r=>{if(r[ai])ag[r[ai]]=(ag[r[ai]]||0)+1});
- Object.entries(ag).sort((a,b)=>b[1]-a[1]).slice(0,40).forEach(([a,n])=>$('agency').insertAdjacentHTML('beforeend',`<option value="${e(a)}">${e(a)} (${n.toLocaleString()} cruises)</option>`));
- function orgs(){const k=$('role').value,cnt={};V.forEach(v=>{if(v[k])cnt[v[k]]=(cnt[v[k]]||0)+1});
-  $('org').innerHTML=Object.entries(cnt).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base',numeric:true})).map(([o,n])=>`<option value="${e(o)}">${e(o)} (${n})</option>`).join('');
-  const want=RV.qs('org');if(want)$('org').value=want;}
+ Object.entries(ag).sort((a,b)=>b[1]-a[1]).slice(0,40).forEach(([a,n])=>$('agency').append(h('option',{value:a},a+' ('+n.toLocaleString()+' cruises)')));
+ function orgs(){
+  const k=$('role').value,cnt={};V.forEach(v=>{if(v[k])cnt[v[k]]=(cnt[v[k]]||0)+1});
+  const want=$('org').value||RV.qs('org');
+  $('org').replaceChildren(...Object.entries(cnt).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base',numeric:true})).map(([o,n])=>h('option',{value:o},o+' ('+n+')')));
+  if(want&&[...$('org').options].some(o=>o.value===want))$('org').value=want;
+ }
+ function range(){
+  const a=$('fromYear').value,b=$('toYear').value,active=!!(a||b);
+  return {active,from:active?+(a||Y0):null,to:active?+(b||Y1):null,a,b};
+ }
+ function writeURL(){
+  try{
+   const u=new URL(location.href),agv=$('agency').value,org=$('org').value,role=$('role').value,{a,b}=range();
+   if(role&&role!=='owner')u.searchParams.set('role',role);else u.searchParams.delete('role');
+   if(agv){u.searchParams.set('agency',agv);u.searchParams.delete('org')}
+   else{u.searchParams.delete('agency');if(org)u.searchParams.set('org',org);else u.searchParams.delete('org')}
+   if(a)u.searchParams.set('from',a);else u.searchParams.delete('from');
+   if(b)u.searchParams.set('to',b);else u.searchParams.delete('to');
+   const next=u.pathname+u.search+u.hash;if(next!==location.pathname+location.search+location.hash)history.replaceState(null,'',next);
+  }catch(err){}
+ }
+ function clampSelects(which){
+  const a=$('fromYear'),b=$('toYear');
+  if(a.value&&b.value&&+a.value>+b.value){if(which==='from')b.value=a.value;else a.value=b.value}
+ }
+ function setRange(from,to){$('fromYear').value=from?String(from):'';$('toYear').value=to?String(to):''}
+ function matching(v,agency,from,to,active){return (C[v.id]||[]).filter(r=>(!agency||r[ai]===agency)&&(!active||(yearOf(r)>=from&&yearOf(r)<=to)))}
+ let barsBuiltFor=null;
  function draw(){
-  const a=$('agency').value,k=$('role').value,o=$('org').value;
-  const ships=a?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===a)):V.filter(v=>v[k]===o);
-  $('cap').textContent=a?`· cruises funded by ${a}`:`· all legacy cruises for these ships`;
+  const agency=$('agency').value,k=$('role').value,o=$('org').value,{active,from,to}=range();
+  const base=agency?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===agency)):V.filter(v=>v[k]===o);
+  const ships=base.filter(v=>!active||matching(v,agency,from,to,true).length>0);
+  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(active?(from===to?' · '+from:' · '+from+'–'+to):'');
   const now=2026,ages=ships.map(v=>+v.built).filter(x=>x>1850).map(x=>now-x),act=ships.filter(v=>RV.isInService(v)).length,ver=ships.filter(v=>v.status==='Active'||v.status==='Listed').length;
   const avgc=ships.length?Math.round(ships.reduce((s,v)=>s+RV.completeness(v),0)/ships.length):0;
-  const rs=ships.flatMap(v=>(C[v.id]||[]).filter(r=>!a||r[ai]===a));
-  $('kpis').innerHTML=[[ships.length,'ships'],[act,'in service (not retired or under construction)'],[ver,'active or listed (verified)'],[ages.length?Math.round(ages.reduce((s,x)=>s+x,0)/ages.length)+' yrs':'n/a','average age'],[avgc+'%','average record completeness'],[rs.length.toLocaleString(),'legacy cruises'],[ships.filter(v=>v.ais).length,'AIS-queryable']].map(([n,l])=>`<div class="col-6 col-md-4 col-xl-2"><div class="card h-100"><div class="card-body"><div class="rv-stat">${e(n)}</div><div class="small text-body-secondary">${l}</div></div></div></div>`).join('');
-  const by={};rs.forEach(r=>{const y=r[0].slice(0,4);by[y]=(by[y]||0)+1});const ys=[];for(let y=1991;y<=2015;y++)ys.push(String(y));const mx=Math.max(1,...ys.map(y=>by[y]||0));
-  $('bars').innerHTML=ys.map(y=>`<div style="height:${100*(by[y]||0)/mx}%" title="${e(y)}: ${by[y]||0} cruises"></div>`).join('');$('barlab').innerHTML='<span>1991</span><span>2003</span><span>2015</span>';
-  const ag2={};rs.forEach(r=>{const x=r[ai]||'not recorded';ag2[x]=(ag2[x]||0)+1});
-  $('agencies').innerHTML='<span class="me-1">Funding agencies recorded:</span>'+Object.entries(ag2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x,n])=>`<span class="badge bg-primary-subtle text-primary-emphasis">${e(x)}: ${n}</span>`).join('');
-  $('rows').innerHTML=ships.sort((a,b)=>a.name.localeCompare(b.name)).map(v=>{const c=RV.completeness(v);return`<tr><td><a href="${e(RV.vesselHref(v.id))}">${e(v.name)}</a></td><td>${RV.statusPill(v)}</td><td>${e(v.operator)}</td><td>${e(v.owner)}</td><td>${e(v.built)}</td><td class="text-nowrap">${v.len!=null&&v.len!==''?e(v.len)+' m':''}</td><td>${(C[v.id]||[]).length||''}</td><td class="text-nowrap"><meter min="0" max="100" value="${c}" aria-label="${c}% complete"></meter> ${c}%</td></tr>`}).join('');
+  const rs=ships.flatMap(v=>matching(v,agency,from,to,active));
+  const chartRows=base.flatMap(v=>(C[v.id]||[]).filter(r=>!agency||r[ai]===agency));
+  const kpis=[[ships.length,'ships'],[act,'in service (not retired or under construction)'],[ver,'active or listed (verified)'],[ages.length?Math.round(ages.reduce((s,x)=>s+x,0)/ages.length)+' yrs':'n/a','average age'],[avgc+'%','average record completeness'],[rs.length.toLocaleString(),active?'legacy cruises in range':'legacy cruises'],[ships.filter(v=>v.ais).length,'AIS-queryable']];
+  $('kpis').replaceChildren(...kpis.map(([n,l])=>h('div',{class:'col-6 col-md-4 col-xl-2'},h('div',{class:'card h-100'},h('div',{class:'card-body'},h('div',{class:'rv-stat'},String(n)),h('div',{class:'small text-body-secondary'},l))))));
+  const by={};chartRows.forEach(r=>{const y=yearOf(r);if(y>=Y0&&y<=Y1)by[String(y)]=(by[String(y)]||0)+1});
+  const mx=Math.max(1,...YS.map(y=>by[y]||0)),key=(agency||'')+'|'+k+'|'+o;
+  if(barsBuiltFor!==key){
+   $('bars').replaceChildren(...YS.map(y=>{
+    const n=by[y]||0,ht=n?Math.max(2,Math.round(140*n/mx)):2;
+    const b=h('button',{type:'button',class:'rv-fbar','data-year':y,disabled:!n,'aria-label':y+': '+n+' cruise'+(n===1?'':'s'),'aria-pressed':'false'});
+    b.style.setProperty('--h',ht+'px');
+    return b;
+   }));
+   barsBuiltFor=key;
+  }
+  $('bars').querySelectorAll('.rv-fbar').forEach(b=>{
+   const y=+b.getAttribute('data-year'),on=active&&y>=from&&y<=to;
+   b.classList.toggle('in-range',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $('barlab').replaceChildren(h('span',{},'1991'),h('span',{},'2003'),h('span',{},'2015'));
+  const ag2={};chartRows.forEach(r=>{const x=r[ai]||'not recorded';ag2[x]=(ag2[x]||0)+1});
+  $('agencies').replaceChildren(h('span',{class:'me-1'},'Funding agencies recorded:'),...Object.entries(ag2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x,n])=>h('span',{class:'badge bg-primary-subtle text-primary-emphasis'},x+': '+n)));
+  $('cruiseCol').textContent=active?'Cruises in range':'Legacy cruises';
+  const sorted=[...ships].sort((a,b)=>a.name.localeCompare(b.name));
+  $('rows').replaceChildren(...sorted.map(v=>{
+   const total=(C[v.id]||[]).length,n=matching(v,agency,from,to,active).length,cell=active?(total?n+' of '+total:String(n)):(total||'');
+   const c=RV.completeness(v);
+   return h('tr',{'data-id':v.id},
+    h('td',{},h('a',{href:RV.vesselHref(v.id)},v.name)),
+    h('td',{},RV.statusBadge(v.status)),
+    h('td',{},v.operator||''),
+    h('td',{},v.owner||''),
+    h('td',{},v.built==null?'':String(v.built)),
+    h('td',{class:'text-nowrap'},v.len!=null&&v.len!==''?v.len+' m':''),
+    h('td',{'data-cruises':String(n),'data-total':String(total)},cell===''?'':String(cell)),
+    h('td',{class:'text-nowrap'},h('meter',{min:'0',max:'100',value:String(c),'aria-label':c+'% complete'}),' '+c+'%')
+   );
+  }));
+  let live=ships.length.toLocaleString()+' ship'+(ships.length===1?'':'s');
+  if(active)live+=from===to?' with cruises in '+from:' with cruises from '+from+' to '+to;
+  $('shipLive').textContent=live;
+  $('clearYears').disabled=!active;
+  writeURL();
  }
- orgs();$('role').addEventListener('input',()=>{orgs();$('agency').value='';draw()});$('org').addEventListener('input',()=>{$('agency').value='';draw()});$('agency').addEventListener('input',draw);
- if(!RV.qs('org')){const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}
+ $('bars').addEventListener('click',ev=>{
+  const b=ev.target.closest('.rv-fbar');if(!b||b.disabled)return;
+  const y=b.getAttribute('data-year'),{active,from,to}=range();
+  if(active&&from===to&&String(from)===y)setRange('','');else setRange(y,y);
+  draw();
+ });
+ $('role').addEventListener('input',()=>{orgs();$('agency').value='';draw()});
+ $('org').addEventListener('input',()=>{$('agency').value='';draw()});
+ $('agency').addEventListener('input',draw);
+ $('fromYear').addEventListener('input',()=>{clampSelects('from');draw()});
+ $('toYear').addEventListener('input',()=>{clampSelects('to');draw()});
+ $('clearYears').addEventListener('click',()=>{setRange('','');draw()});
+ orgs();
+ const qRole=RV.qs('role');if(qRole==='operator'||qRole==='owner'){$('role').value=qRole;orgs()}
+ const qAg=RV.qs('agency');if(qAg&&![...$('agency').options].some(o=>o.value===qAg))$('agency').append(h('option',{value:qAg},qAg));if(qAg&&[...$('agency').options].some(o=>o.value===qAg))$('agency').value=qAg;
+ const qOrg=RV.qs('org');if(!qOrg&&!qAg){const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}
+ let fy=parseY('from'),ty=parseY('to');if(fy&&ty&&+fy>+ty){const t=fy;fy=ty;ty=t}
+ setRange(fy,ty);
  draw();
 });
 </script></body></html>

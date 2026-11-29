@@ -25,8 +25,13 @@
 
 /* Fleet bar chart */
 .bars{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--bs-border-color);padding-top:.5rem}
-.bars div{flex:1;background:var(--rv-brand);min-width:3px;border-radius:2px 2px 0 0}
-.bars div:hover{background:var(--rv-accent)}
+/* Fleet dashboards: year bars are buttons (click or Enter/Space to filter the ship list). */
+.bars button.rv-fbar{flex:1;min-width:3px;padding:0;border:0;border-radius:2px 2px 0 0;background:var(--rv-brand);height:var(--h,2px);align-self:flex-end}
+.bars button.rv-fbar:hover:not(:disabled){background:var(--rv-accent)}
+.bars button.rv-fbar.in-range,.bars button.rv-fbar[aria-pressed="true"]{background:var(--rv-accent)}
+.bars button.rv-fbar:disabled{background:var(--bs-border-color);cursor:default}
+.bars button.rv-fbar.in-range:disabled{background:#7ec9bf}
+.bars button.rv-fbar:focus-visible{outline:2px solid var(--rv-ink);outline-offset:1px}
 
 /* Code blocks and the embed preview */
 pre.rv-code{background:var(--rv-ink);color:#d6e6f5;padding:1rem;border-radius:.5rem;overflow:auto;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
