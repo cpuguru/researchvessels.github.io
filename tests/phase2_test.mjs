@@ -52,11 +52,11 @@ const pages=fs.readdirSync(SITE).filter(f=>f.endsWith('.html')&&fs.readFileSync(
 const stubs=fs.readdirSync(SITE).filter(f=>f.endsWith('.html')&&!pages.includes(f));
 const missingNav=[];
 for(const pg of pages){await nav(pg, pg==='map.html'?3500:1500);
-  let r=null; for(let i=0;i<8 && r!=='Uncrewed';i++){ r=await ev(`(()=>{const a=[...document.querySelectorAll('nav.navbar a.nav-link')].find(x=>x.getAttribute('href')==='uncrewed.html');return a?a.textContent.trim():null})()`); if(r!=='Uncrewed') await sleep(400);}
+  let r=null; for(let i=0;i<8 && r!=='Uncrewed';i++){ r=await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');return a?a.textContent.trim():null})()`); if(r!=='Uncrewed') await sleep(400);}
   if(r!=='Uncrewed')missingNav.push(pg)}
 ok('"Uncrewed" nav item on every page that loads the shared nav ('+pages.length+' pages)',missingNav.length===0,{missingNav,stubs});
 await nav('uncrewed.html',1200);
-ok('nav item is marked current on uncrewed.html',await ev(`document.querySelector('nav.navbar a.nav-link[href="uncrewed.html"]').classList.contains('active')&&document.querySelector('nav.navbar a.nav-link[href="uncrewed.html"]').getAttribute('aria-current')==='page'`));
+ok('nav item is marked current on uncrewed.html',await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');const btn=document.getElementById('navExplore');return a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&btn.classList.contains('active')})()`));
 
 // ================= uncrewed.html =================
 await nav('uncrewed.html',2500);

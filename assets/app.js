@@ -1,17 +1,26 @@
 /* Shared helpers for the researchvessels.org prototype. No build step; data comes from data/*.js globals. */
 (function(){
-  const NAV=[['index.html','Home'],['vessels.html','Vessels'],['platforms.html','Platforms'],['institutions.html','Institutions'],['uncrewed.html','Uncrewed'],['map.html','Where were ships?'],['fleet.html','Fleet dashboards'],['operators.html','For operators'],['equipment-search.html','Equipment'],['resources.html','Resources'],['about.html','About']];
-  const here=(location.pathname.split('/').pop()||'index.html').replace(/^platform\.html$/,'platforms.html').replace(/^institution\.html$/,'institutions.html').replace(/^vehicle_condition_form\.html$/,'operators.html');
+  /* Top-level items and the Explore dropdown. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
+     The collapse toggler and the Explore dropdown both use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine. */
+  const TOP=[['index.html','Home'],['map.html','Map/Tracks'],['fleet.html','Fleet'],['operators.html','Operators'],['resources.html','Resources'],['about.html','About']];
+  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment']];
+  const EXPLORE_ID='navExplore';
+  const EXPLORE_MENU='navExploreMenu';
+  const here=(location.pathname.split('/').pop()||'index.html').replace(/^platform\.html$/,'platforms.html').replace(/^institution\.html$/,'institutions.html').replace(/^vessel\.html$/,'vessels.html').replace(/^vehicle_condition_form\.html$/,'operators.html');
   const logo='<img src="assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org">';
-  /* Bootstrap 5.3 dark navbar. Built only from the constant NAV list above (no data or URL values), so it is XSS-safe.
-     The collapse toggler works through Bootstrap's delegated data-bs-* API, so inserting it at DOMContentLoaded is fine. */
+  const pageLink=(h,t)=>{const cur=h===here;return `<li class="nav-item"><a class="nav-link${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`};
+  const exploreOpen=EXPLORE.some(([h])=>h===here);
+  const exploreItems=EXPLORE.map(([h,t])=>{const cur=h===here;return `<li><a class="dropdown-item${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`}).join('');
+  const exploreHtml=`<li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle${exploreOpen?' active':''}" id="${EXPLORE_ID}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="${EXPLORE_MENU}">Explore</button><ul class="dropdown-menu dropdown-menu-dark" id="${EXPLORE_MENU}" aria-labelledby="${EXPLORE_ID}">${exploreItems}</ul></li>`;
+  const navItems=pageLink(TOP[0][0],TOP[0][1])+exploreHtml+TOP.slice(1).map(([h,t])=>pageLink(h,t)).join('');
   const header=`<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white rounded z-3" href="#content">Skip to content</a>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation"><div class="container">
   <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html">${logo}<span>ResearchVessels.org</span></a>
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-  <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">${NAV.map(([h,t])=>`<li class="nav-item"><a class="nav-link${h===here?' active" aria-current="page':''}" href="${h}">${t}</a></li>`).join('')}</ul></div>
+  <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">${navItems}</ul></div>
   </div></nav>
   <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Prototype. The vessel registry, legacy cruise schedules, imported cruise tracks, and the Sailwx positions on vessel pages are real historical data; forms, accounts, and API endpoints are mockups.</div>`;
+
   const footer=`<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
   <div class="row gy-2 align-items-center">
    <div class="col-12"><p class="small mb-2" id="rv-beta-note">Beta — feedback welcome: <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>. (Static footer line; remove this paragraph from assets/app.js when you no longer want the notice.)</p></div>

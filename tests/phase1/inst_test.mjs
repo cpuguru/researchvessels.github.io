@@ -46,10 +46,10 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 
 // ---- list page ----
 await nav('platforms.html',3500);
-let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,nav:[...document.querySelectorAll('#mainNav .nav-link')].map(a=>a.textContent+'|'+a.getAttribute('href')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
+let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,nav:[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||'')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
 ok('platforms.html loads, no console/network errors',errors.length===0&&net.length===0,{errors,net});
 ok('list shows all '+IDS.length+' records',L.rows===IDS.length&&L.count===`${IDS.length} of ${IDS.length} platforms`,L);
-ok('nav has Platforms (active on list)',L.nav.some(x=>x.startsWith('Platforms|platforms.html|A')),L.nav);
+ok('nav has Explore active and Platforms current on the list',L.nav.some(x=>x==='Explore||A')&&L.nav.some(x=>x.startsWith('Platforms|platforms.html|A')),L.nav);
 ok('draft notice present',L.draft);
 R.pages['platforms.html']={audit:await ev(AUDIT)};
 ok('list external-link audit clean',R.pages['platforms.html'].audit.bad.length===0,R.pages['platforms.html'].audit);
@@ -76,10 +76,10 @@ ok('hostile URL params ignored/inert',errors.length===0&&(await ev(`document.que
 // ---- detail pages ----
 for(const pid of IDS){
   await nav('platform.html?id='+pid,1800);
-  const d=await ev(`({dn:(()=>{const q=RV_PLATFORMS.platforms.find(x=>x.platform_id===${JSON.stringify(pid)});return q?RVP.displayName(q):null})(),h1:document.querySelector('h1')?.textContent,title:document.title,draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),nav:[...document.querySelectorAll('nav .nav-link.active')].map(a=>a.textContent),src:document.querySelectorAll('#src-h ~ ol li, section[aria-labelledby=src-h] li').length,imgs:document.querySelectorAll('main img').length,scripts:document.querySelectorAll('main script').length,instLinks:document.querySelectorAll('main a[href^="institution.html?id="]').length})`);
+  const d=await ev(`({dn:(()=>{const q=RV_PLATFORMS.platforms.find(x=>x.platform_id===${JSON.stringify(pid)});return q?RVP.displayName(q):null})(),h1:document.querySelector('h1')?.textContent,title:document.title,draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),src:document.querySelectorAll('#src-h ~ ol li, section[aria-labelledby=src-h] li').length,imgs:document.querySelectorAll('main img').length,scripts:document.querySelectorAll('main script').length,instLinks:document.querySelectorAll('main a[href^="institution.html?id="]').length})`);
   const a=await ev(AUDIT);
   const p=data.platforms.find(x=>x.platform_id===pid);
-  const pass=errors.length===0&&net.length===0&&d.draft&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&d.src>0&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav[0]==='Platforms'&&d.secs.includes('Identity')&&(p.affiliations||[]).length>0&&d.instLinks>0;
+  const pass=errors.length===0&&net.length===0&&d.draft&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&d.src>0&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav.includes('Explore')&&d.nav.includes('Platforms')&&d.secs.includes('Identity')&&(p.affiliations||[]).length>0&&d.instLinks>0;
   ok('detail '+pid,pass,{errors,net,h1:d.h1,secs:d.secs.length,src:d.src,bad:a.bad,ext:a.ext});
   if(['ud_134','whoi-alvin','rutgers-ru29','navy-orca-xluuv','marum-quest5000','argo-array'].includes(pid)){await shot('platform_'+pid+'_desktop.png');}
 }
@@ -141,12 +141,13 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 // ---- nav on other pages ----
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
-  const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link')].map(a=>a.textContent+'|'+a.getAttribute('href'))`);
-  ok('nav on '+pg,n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.length===11,{n:n.length,errors:errors.slice(0,2)});
+  const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
+  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.length===12,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);
-await ev(`[...document.querySelectorAll('#mainNav .nav-link')].find(a=>a.textContent==='Platforms').click()`);await sleep(2500);
+await ev(`document.getElementById('navExplore').click()`);await sleep(300);
+await ev(`document.querySelector('#navExploreMenu a.dropdown-item[href="platforms.html"]').click()`);await sleep(2500);
 ok('nav click goes to platforms.html',(await ev('location.pathname')).endsWith('/platforms.html')&&(await ev(`document.querySelectorAll('#rows tr').length`))===IDS.length);
 // list -> detail click
 await ev(`document.querySelector('#rows a').click()`);await sleep(1800);
@@ -170,7 +171,8 @@ for(const pg of ['platforms.html','platform.html?id=ud_134','platform.html?id=ud
 }
 await nav('platforms.html',2000);
 await ev(`document.querySelector('.navbar-toggler').click()`);await sleep(700);
-ok('mobile nav toggler opens menu with Platforms link visible',await ev(`(()=>{const a=[...document.querySelectorAll('#mainNav .nav-link')].find(a=>a.textContent==='Platforms');const r=a.getBoundingClientRect();return r.height>0&&r.width>0})()`));
+await ev(`document.getElementById('navExplore').click()`);await sleep(400);
+ok('mobile nav toggler opens menu with Platforms link visible under Explore',await ev(`(()=>{const a=document.querySelector('#navExploreMenu a.dropdown-item[href="platforms.html"]');if(!a)return false;const r=a.getBoundingClientRect();return r.height>0&&r.width>0})()`));
 await shot('platforms_mobile_menu_open.png',false);
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 await nav('index.html',5000); await shot('index_browse_platforms.png',false);
@@ -233,8 +235,8 @@ r=await setf('NDSF','','');ok('search "NDSF" finds NDSF vehicles',r.names.includ
 await ev(`document.getElementById('reset').click()`);await sleep(150);
 // institution pages
 await nav('institution.html',2500);/* 2026-11-27 review fixes: */
-let ix=await ev(`({path:location.pathname,h1:document.querySelector('h1')?.textContent,li:[...document.querySelectorAll('tr[data-inst]')].map(l=>l.dataset.inst),nav:[...document.querySelectorAll('nav .nav-link.active')].map(a=>a.textContent),draft:document.body.innerText.includes('Draft \\u2013 unverified')})`);
-ok('institution.html without an ID goes to the institutions index, which lists every institution, nav active on Institutions',ix.path==='/institutions.html'&&ix.li.length===INST.length&&ix.nav[0]==='Institutions'&&ix.draft&&errors.length===0&&net.length===0,{n:ix.li.length,path:ix.path,nav:ix.nav,errors,net});
+let ix=await ev(`({path:location.pathname,h1:document.querySelector('h1')?.textContent,li:[...document.querySelectorAll('tr[data-inst]')].map(l=>l.dataset.inst),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),draft:document.body.innerText.includes('Draft \\u2013 unverified')})`);
+ok('institution.html without an ID goes to the institutions index, which lists every institution, nav active on Institutions',ix.path==='/institutions.html'&&ix.li.length===INST.length&&ix.nav.includes('Explore')&&ix.nav.includes('Institutions')&&ix.draft&&errors.length===0&&net.length===0,{n:ix.li.length,path:ix.path,nav:ix.nav,errors,net});
 ok('institution index link audit clean',(await ev(AUDIT)).bad.length===0);
 await shot('institution_index.png');
 for(const i of INST){
@@ -408,4 +410,4 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 
 console.log(JSON.stringify(R,null,1));
 const fails=R.checks.filter(c=>!c.pass);console.log('\nSUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
-ws.close();chrome.kill();process.exit(0);
+ws.close();chrome.kill();process.exit(fails.length?1:0);
