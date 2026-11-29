@@ -25,6 +25,7 @@ The runner picks two free local ports. It serves the repo on one, and on the oth
 | `phase2_test.mjs` / `phase2_xss.mjs` | Uncrewed pages, the deployments map layer, the vehicle form, and their XSS cases |
 | `phase1/inst_test.mjs`, `phase1/xss_test.mjs`, `phase1/resources_smoke.mjs` | Platform registry, institution pages, nav, Resources links |
 | `noaa_test.mjs` (+ `tools/inject_noaa.py`) | 2026-11-28 NOAA fleet cleanup: Under Construction status, Pisces merge and legacy shipIDs, Ronald H. Brown tracks/profile/photos, OMAO hull numbers and links, Shimada/Hassler names and search, NOAA institutions, counts; plus XSS on hull, name_variants and status notes |
+| `au_nz_test.mjs` (+ `tools/inject_au_nz.py`) | 2026-11-28 Australia / New Zealand fleet (P1): Nuyina (MV-1182), Investigator with CSIRO Marine National Facility and the old CSIRO operator alias, AIMS vessels and Townsville, Earth Sciences New Zealand with the NIWA alias, retired ships and their cited notes, Franklin "Tiger" fix, the four new Resources links, a source URL on every new profile value, no imported tracks or NIWA DataHub data, the six Offshore Unlimited boats unchanged; plus XSS on the new vessel, status, extra, institution, source and resource fields |
 
 Run one suite by hand against a server you started yourself, for example:
 

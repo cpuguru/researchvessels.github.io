@@ -6,7 +6,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"; TAG=${1:-run}
 OUT="$HERE/out"; mkdir -p "$OUT/shots/phase1"
 free_port(){ python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'; }
 P1=$(free_port); P2=$(free_port); XSS=$(mktemp -d /tmp/rv_xss_XXXX)
-python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
+python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
 python3 "$HERE/tools/ghp_server.py" "$ROOT" $P1 & S1=$!
 python3 "$HERE/tools/ghp_server.py" "$XSS/site" $P2 & S2=$!
 trap 'kill $S1 $S2 2>/dev/null; rm -rf "$XSS"' EXIT
@@ -23,4 +23,5 @@ run phase1_inst BASE=$B timeout 1800 node tests/phase1/inst_test.mjs
 run phase1_xss BASE=$X timeout 900 node tests/phase1/xss_test.mjs
 run resources_smoke BASE=$B timeout 600 node tests/phase1/resources_smoke.mjs
 run noaa_test BASE=$B XBASE=$X timeout 900 node tests/noaa_test.mjs
+run au_nz_test BASE=$B XBASE=$X timeout 900 node tests/au_nz_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
