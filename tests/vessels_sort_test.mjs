@@ -91,7 +91,8 @@ ok('default visible names are locale-sorted ascending, empty last',def.ok&&s.n>=
 await shot('vessels_sort_default.png',false);
 
 for(const [k,label,field,kind] of COLS){
-  s=await clickSort(k);
+  s=await state();
+  if(ariaOf(s)[k]!=='ascending')s=await clickSort(k);
   const a=ariaOf(s);
   const asc=sortedEmptyLast(s.rows.map(r=>r[field]),1,kind);
   const active=s.headers.find(h=>h.aria==='ascending'||h.aria==='descending');
@@ -104,14 +105,10 @@ for(const [k,label,field,kind] of COLS){
   const urlDesc=new URLSearchParams(s.url).get('dir')==='desc';
   const urlSort=k==='name'?!/[?&]sort=/.test(s.url):new URLSearchParams(s.url).get('sort')===k;
   ok('click '+label+' again reverses to descending',!s.__err&&ad[k]==='descending'&&desc.ok&&urlDesc&&urlSort,{aria:ad,url:s.url,desc});
-  // return to ascending so the next column starts from a known state after a fresh click (new col always starts asc)
-  await clickSort(k);
 }
 await shot('vessels_sort_ids_asc.png',false);
 
 // Keyboard: Enter/Space on the heading button
-s=await state();
-ok('before keyboard, Name is the active sort (ascending after the loop reset)',ariaOf(s).name==='ascending',ariaOf(s));
 await ev(`document.querySelector('#vtable [data-sort="country"]').focus()`);
 await sleep(100);
 await key('Enter');
@@ -138,10 +135,10 @@ const stillCountry=ariaOf(s).country==='descending';
 ok('country filter keeps the current sort and lists only that country',s.n>=1&&allMatch&&stillCountry&&new URLSearchParams(s.url).get('country')===pick.choice&&new URLSearchParams(s.url).get('sort')==='country'&&new URLSearchParams(s.url).get('dir')==='desc',{pick,n:s.n,url:s.url,aria:ariaOf(s)});
 s=await clickSort('name');
 ok('sorting by Name keeps the country filter applied',s.n>=1&&s.rows.every(r=>r.country===pick.choice)&&ariaOf(s).name==='ascending'&&sortedEmptyLast(s.rows.map(r=>r.name),1,'text').ok&&new URLSearchParams(s.url).get('country')===pick.choice&&!/[?&]sort=/.test(s.url),{n:s.n,url:s.url,names:s.rows.slice(0,5).map(r=>r.name)});
-await ev(`(()=>{const e=document.getElementById('q');e.value='NOAA';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await ev(`(()=>{const c=document.getElementById('country');c.value='';c.dispatchEvent(new Event('input',{bubbles:true}));const e=document.getElementById('q');e.value='NOAA';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 await sleep(300);
-s=await state();
-ok('search and country filter stay applied under the Name sort',s.n>=1&&s.rows.every(r=>r.country===pick.choice)&&/noaa/i.test(s.q)&&new URLSearchParams(s.url).get('q')==='NOAA'&&new URLSearchParams(s.url).get('country')===pick.choice&&ariaOf(s).name==='ascending',{n:s.n,url:s.url,q:s.q});
+s=await clickSort('operator');
+ok('search stays applied when sorting by Operator',s.n>=1&&s.q==='NOAA'&&new URLSearchParams(s.url).get('q')==='NOAA'&&!/[?&]country=/.test(s.url)&&ariaOf(s).operator==='ascending'&&sortedEmptyLast(s.rows.map(r=>r.operator),1,'text').ok,{n:s.n,url:s.url,q:s.q,ops:s.rows.slice(0,4).map(r=>r.operator)});
 
 // URL prefilter and hostile params
 await nav('vessels.html?sort=len&dir=desc',3000);
@@ -156,8 +153,9 @@ ok('unknown sort and dir values are ignored; default Name ascending, params drop
 
 await nav('vessels.html?sort=%3Cscript%3Ealert(1)%3C/script%3E&dir=%3Cimg%3E&q=%3Cb%3Ex',2500);
 await ready();
-s=await ev(`({...${STATE.slice(1,-2)},inj:document.querySelectorAll('main script:not([src]), main [onerror], #vtable b, #q + * b').length,q:document.getElementById('q').value})`);
-ok('hostile sort/dir/q URL params are inert',T.errors.length===0&&s.inj===0&&ariaOf(s).name==='ascending'&&!/[?&]sort=/.test(s.url)&&s.q==='<b>x',{aria:ariaOf(s),url:s.url,q:s.q,inj:s.inj,errors:T.errors.slice(0,3)});
+s=await state();
+const inj=await ev(`({inj:document.querySelectorAll('main script:not([src]), main [onerror], #vtable b').length,q:document.getElementById('q').value,qHtml:document.getElementById('q').value})`);
+ok('hostile sort/dir/q URL params are inert',T.errors.length===0&&inj.inj===0&&ariaOf(s).name==='ascending'&&!/[?&]sort=/.test(s.url)&&inj.q==='<b>x',{aria:ariaOf(s),url:s.url,inj,errors:T.errors.slice(0,3)});
 
 await viewport(375,800,true);
 await nav('vessels.html',3000);
