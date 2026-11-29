@@ -1,12 +1,18 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 // Fleet dashboards: cruise-per-year chart filters the ship list, 2026-11-29.
 import fs from 'node:fs';
-import { start, sleep } from './lib.mjs';
+import { start, sleep, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8833/';
 const XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-const t=await start({port:9641,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport,send}=t;
+const READY=`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');if(typeof RV_CRUISES==='undefined'||!RV_CRUISES.cruises)throw new Error('cruises not loaded');const n=document.querySelectorAll('#bars .rv-fbar').length;if(n!==25)throw new Error('bars not ready: '+n);return n})()`;
+async function navFleet(path,wait=3000,ctx=t){
+  await ctx.nav(path,wait);
+  return waitEv(ctx,READY);
+}
+
 
 async function key(k){
   const map={Enter:{code:'Enter',key:'Enter',windowsVirtualKeyCode:13,text:'\r'},Escape:{code:'Escape',key:'Escape',windowsVirtualKeyCode:27},' ':{code:'Space',key:' ',text:' ',windowsVirtualKeyCode:32}};
@@ -57,7 +63,8 @@ const EXPECT=`(()=>{
 })()`;
 
 await viewport(1280,900,false);
-await nav('fleet.html',3000);
+let ready0=await navFleet('fleet.html',3000);
+ok('fleet.html year bars and cruise data are ready',ready0===25,ready0);
 let s=await ev(STATE);
 ok('fleet.html loads a 1991-2015 bar group of 25 year buttons with aria-labels',s&&s.nBars===25&&s.nBtn===25&&s.group==='group'&&s.bars[0].y==='1991'&&s.bars[24].y==='2015'&&s.bars.every(b=>b.label&&b.label.startsWith(b.y+': ')&&b.pressed==='false'&&(b.tab===0||b.tab===-1||b.tab==null)),s&&{nBars:s.nBars,nBtn:s.nBtn,first:s.bars[0],last:s.bars[24]});
 ok('From year and To year selects are labelled, start empty (Any), and Clear date filter is present and disabled',s&&/From year/i.test(s.fromLabel||'')&&/To year/i.test(s.toLabel||'')&&s.from===''&&s.to===''&&/Clear date filter/i.test(s.clearText||'')&&s.clearDisabled===true,s);
@@ -164,16 +171,16 @@ ok('year 2005 ANDs with the NSF funder: only ships with NSF cruises in 2005, mat
 await shot('fleet_nsf_2005.png',true);
 
 // Shareable URL on load
-await nav('fleet.html?org=NOAA&from=2000&to=2001',3000);
+await navFleet('fleet.html?org=NOAA&from=2000&to=2001',3000);
 s=await ev(STATE);
 const exp0001=await ev(`(${EXPECT})('NOAA','owner','',2000,2001)`);
 ok('opening ?org=NOAA&from=2000&to=2001 restores the range, highlights 2000-2001, and filters the list',s&&exp0001&&s.org==='NOAA'&&s.from==='2000'&&s.to==='2001'&&s.pressedYears.join()==='2000,2001'&&s.ids.join()===exp0001.ids.join()&&s.live===exp0001.n.toLocaleString()+' ships with cruises from 2000 to 2001', {from:s&&s.from,to:s&&s.to,n:s&&s.ids.length,live:s&&s.live});
 ok('invalid year params are ignored: from=abc and to=3000 do not apply a date filter', (await (async()=>{
-  await nav('fleet.html?org=NOAA&from=abc&to=3000',2500);
+  await navFleet('fleet.html?org=NOAA&from=abc&to=3000',2500);
   const x=await ev(STATE);
   return x&&x.from===''&&x.to===''&&x.ids.join()===all0.ids.join()&&!x.url.from&&!x.url.to;
 })()));
-await nav('fleet.html?org=NOAA&from=2002&to=1998',2500);
+await navFleet('fleet.html?org=NOAA&from=2002&to=1998',2500);
 s=await ev(STATE);
 ok('opening from=2002&to=1998 swaps the years so From <= To',s&&s.from==='1998'&&s.to==='2002',s&&{from:s.from,to:s.to,url:s.url});
 
@@ -183,7 +190,7 @@ ok('tests README lists fleet_filter_test.mjs',/fleet_filter_test\.mjs/.test(fs.r
 /* ---- XSS clone ---- */
 if(XBASE){
  t.close();
- const x=await start({port:9642,base:XBASE});
+ const x=await start({base:XBASE});
  const owner='Evil Owner <img src=x onerror="window.__pwn=61"></script><script>window.__pwn=62</script>';
  const agency='NSF<img src=x onerror="window.__pwn=64">';
  const pages=[
@@ -193,13 +200,16 @@ if(XBASE){
  ];
  for(const p of pages){
   await x.nav(p,4000);
+  await waitEv(x,READY);
   const r=await x.ev(`({pwn:window.__pwn||null,img:document.querySelectorAll('body img[src="x"]').length,js:[...document.querySelectorAll('a[href]')].filter(a=>/^\\s*(javascript|vbscript|data):/i.test(a.getAttribute('href')||'')).length,inl:[...document.querySelectorAll('[onerror],[onload],[onclick]')].length,txt:(document.getElementById('content')||document.body).innerText,ids:[...document.querySelectorAll('#rows tr')].map(tr=>tr.getAttribute('data-id')),org:document.getElementById('org')?.value,agency:document.getElementById('agency')?.value,nOpts:[...document.querySelectorAll('#org option')].length})`);
   x.ok('xss '+p+': hostile fleet values stay inert (no script, no injected image or handler, no javascript: link, no dialog)',r&&!r.pwn&&r.img===0&&r.js===0&&r.inl===0&&x.T.dialogs.length===0,r);
  }
  await x.nav('fleet.html?org='+encodeURIComponent(owner)+'&from=2003&to=2003',4000);
+ await waitEv(x,READY);
  let r=await x.ev(`(()=>{const tr=document.querySelector('#rows tr[data-id="MV-FLEET-EVIL"]');return {has:!!tr,name:tr&&tr.querySelector('a')?tr.querySelector('a').textContent:'',owner:tr&&tr.cells[3]?tr.cells[3].textContent:'',ops:tr&&tr.cells[2]?tr.cells[2].textContent:'',html:tr?tr.innerHTML:'',bad:tr?!!tr.querySelector('img,script'):false}})()`);
  x.ok('xss: hostile vessel name, owner and operator show as plain text in the filtered list, not as HTML',r&&r.has&&/<img/.test(r.name+r.owner+r.ops)&&!r.bad&&!/<img/i.test(r.html),r);
  await x.nav('fleet.html?agency='+encodeURIComponent(agency)+'&from=2003&to=2003',4000);
+ await waitEv(x,READY);
  r=await x.ev(`(()=>{const cap=document.getElementById('cap')?.textContent||'';const badges=[...document.querySelectorAll('#agencies .badge')].map(b=>b.textContent);const opts=[...document.querySelectorAll('#agency option')].map(o=>o.value);return {cap,badges,hasAg:opts.includes(${JSON.stringify(agency)}),img:document.querySelectorAll('#cap img, #agencies img, #agency img').length,pwn:window.__pwn||null}})()`);
  x.ok('xss: hostile agency name is listed and shown as text in the caption and badges, with no injected image',r&&r.hasAg&&!r.pwn&&r.img===0&&/<img/.test(r.cap+r.badges.join(' ')),r);
  for(const c of x.R.checks)ok(c.name,c.pass,c.info);

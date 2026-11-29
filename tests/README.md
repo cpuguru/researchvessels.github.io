@@ -46,7 +46,7 @@ Its hostile-data checks also need `XBASE` (a server for the injected copy). `SIT
 
 `where_test.mjs` polls until all three tracked ships appear in the recent-cruise list (and reloads once if a load finished short). `map.html` retries a dropped track-file fetch twice. Those files are large, and a single fixed sleep after the first page load was not reliable.
 
-`waitEv` in `lib.mjs` polls a page expression until it evaluates without error to a defined, non-null value (15s default, 250ms interval). The home-page vessel and platform count checks in `noaa_test`, `au_nz_test`, `japan_test`, `review_test` and `moorings_test` use it, so a slow first paint cannot crash the suite (the old failure was `TypeError` on `toLocaleString` when `RV` was not loaded yet). A timeout is recorded as a failed check, not an uncaught exception.
+`waitEv` in `lib.mjs` polls a page expression until it evaluates without error to a defined, non-null value (15s default, 250ms interval). The home-page vessel and platform count checks in `noaa_test`, `au_nz_test`, `japan_test`, `review_test` and `moorings_test` use it, as do the Fleet dashboards checks in `fleet_filter_test` (they wait for the year bars to render), so a slow first paint cannot crash the suite (the old failure was `TypeError` on `toLocaleString` when `RV` was not loaded yet). A timeout is recorded as a failed check, not an uncaught exception.
 
 ## Known noise on a sandboxed machine
 
