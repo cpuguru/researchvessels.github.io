@@ -1683,6 +1683,326 @@
    "checked": "2026-11-28",
    "http_status": 200,
    "note": "vessel name found on page"
+  },
+  "MV-0201": {
+   "vessel_id": "MV-0201",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0496": {
+   "vessel_id": "MV-0496",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1168": {
+   "vessel_id": "MV-1168",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0391": {
+   "vessel_id": "MV-0391",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0976": {
+   "vessel_id": "MV-0976",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0632": {
+   "vessel_id": "MV-0632",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0498": {
+   "vessel_id": "MV-0498",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0678": {
+   "vessel_id": "MV-0678",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0502": {
+   "vessel_id": "MV-0502",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1050": {
+   "vessel_id": "MV-1050",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0973": {
+   "vessel_id": "MV-0973",
+   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "source": "JAMSTEC (research vessel list)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1183": {
+   "vessel_id": "MV-1183",
+   "institution_url": "https://www.jamstec.go.jp/parv/e/overview/",
+   "source": "JAMSTEC (Mirai II page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0414": {
+   "vessel_id": "MV-0414",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/hokko.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1128": {
+   "vessel_id": "MV-1128",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/wakataka.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1007": {
+   "vessel_id": "MV-1007",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/soyo.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0986": {
+   "vessel_id": "MV-0986",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/shunyo.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1167": {
+   "vessel_id": "MV-1167",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/yoko.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1045": {
+   "vessel_id": "MV-1045",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/taka.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0536": {
+   "vessel_id": "MV-0536",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/koyo.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1057": {
+   "vessel_id": "MV-1057",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/tenyo.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1187": {
+   "vessel_id": "MV-1187",
+   "institution_url": "https://www.fra.go.jp/home/about/ship/kotaka.html",
+   "source": "FRA (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1184": {
+   "vessel_id": "MV-1184",
+   "institution_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html",
+   "source": "Fisheries Agency (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0503": {
+   "vessel_id": "MV-0503",
+   "institution_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html",
+   "source": "Fisheries Agency (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "second Kaiyo Maru (1991-2022) described on page"
+  },
+  "MV-0902": {
+   "vessel_id": "MV-0902",
+   "institution_url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html",
+   "source": "JMA (vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0517": {
+   "vessel_id": "MV-0517",
+   "institution_url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html",
+   "source": "JMA (vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0982": {
+   "vessel_id": "MV-0982",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1046": {
+   "vessel_id": "MV-1046",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0618": {
+   "vessel_id": "MV-0618",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0501": {
+   "vessel_id": "MV-0501",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1056": {
+   "vessel_id": "MV-1056",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1185": {
+   "vessel_id": "MV-1185",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1186": {
+   "vessel_id": "MV-1186",
+   "institution_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "source": "JCG (survey vessel page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0978": {
+   "vessel_id": "MV-0978",
+   "institution_url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/",
+   "source": "JMSDF (JARE-68 support page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0670": {
+   "vessel_id": "MV-0670",
+   "institution_url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship",
+   "source": "Nagasaki University (training ships page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0490": {
+   "vessel_id": "MV-0490",
+   "institution_url": "https://www.fish.kagoshima-u.ac.jp/tvs/",
+   "source": "Kagoshima University (training ships page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1095": {
+   "vessel_id": "MV-1095",
+   "institution_url": "https://www.kaiyodai.ac.jp/faculty/",
+   "source": "TUMSAT (training ships)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0977": {
+   "vessel_id": "MV-0977",
+   "institution_url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html",
+   "source": "TUMSAT (Shinyo Maru page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0949": {
+   "vessel_id": "MV-0949",
+   "institution_url": "https://seisuimaru.bio.mie-u.ac.jp/general.html",
+   "source": "Mie University (Seisui Maru page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0156": {
+   "vessel_id": "MV-0156",
+   "institution_url": "https://www.tokai.ac.jp/educational_facilities/bouseimaru/",
+   "source": "Tokai University (Bosei Maru page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1188": {
+   "vessel_id": "MV-1188",
+   "institution_url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru",
+   "source": "Hiroshima University (ship page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
   }
  }
 }

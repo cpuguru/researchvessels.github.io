@@ -754,17 +754,21 @@
    "url": "https://www.jamstec.go.jp/e/",
    "ror_id": "https://ror.org/059qg2m13",
    "contact_url": null,
-   "aliases": [],
+   "aliases": [
+    "Japan Agency for Marine-Earth Science and Technology"
+   ],
    "vessel_operator_match": [
     "JAMSTEC"
    ],
    "status": null,
-   "note": null,
-   "source_ids": [],
+   "note": "Owns the research ships Chikyu (operated by Nippon Mantle Quest), Kaimei, Yokosuka and Shinsei Maru (operated by Nippon Marine Enterprises) and Hakuho Maru. Mirai (retired December 2025) is being replaced by Mirai II, under construction. Retired ships are listed on JAMSTEC’s own page.",
+   "source_ids": [
+    "jamstec-ships",
+    "cao-ship-register"
+   ],
    "vessel_ids": [
     "MV-0201",
     "MV-0391",
-    "MV-0392",
     "MV-0430",
     "MV-0459",
     "MV-0496",
@@ -776,7 +780,8 @@
     "MV-0976",
     "MV-1050",
     "MV-1100",
-    "MV-1168"
+    "MV-1168",
+    "MV-1183"
    ],
    "platform_count_direct": 5
   },
@@ -1387,6 +1392,660 @@
     "MV-0491",
     "MV-0492",
     "MV-1048"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "utokyo",
+   "name": "The University of Tokyo",
+   "short_name": "UTokyo",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.u-tokyo.ac.jp/en/",
+   "ror_id": "https://ror.org/057zh3y96",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Ocean Research Institute, University of Tokyo",
+    "University of Tokyo"
+   ],
+   "status": null,
+   "note": "Its Ocean Research Institute operated Tansei Maru until 2004. Hakuho Maru and Shinsei Maru are JAMSTEC ships used jointly with its Atmosphere and Ocean Research Institute.",
+   "source_ids": [
+    "jamstec-ships",
+    "ror-utokyo"
+   ],
+   "vessel_ids": [
+    "MV-1050"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "aori",
+   "name": "Atmosphere and Ocean Research Institute, The University of Tokyo",
+   "short_name": "AORI",
+   "parent_id": "utokyo",
+   "type": "research_institute",
+   "country": "JP",
+   "url": "https://www.aori.u-tokyo.ac.jp/english/",
+   "ror_id": "https://ror.org/05npta519",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Coordinates joint use of the JAMSTEC research vessels Hakuho Maru and Shinsei Maru for university researchers. It owns no ships.",
+   "source_ids": [
+    "jamstec-ships",
+    "ror-aori"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "fra",
+   "name": "Japan Fisheries Research and Education Agency",
+   "short_name": "FRA",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "JP",
+   "url": "https://www.fra.go.jp/eng/",
+   "ror_id": "https://ror.org/02gmwvg31",
+   "contact_url": null,
+   "aliases": [
+    "Fisheries Research and Education Agency",
+    "Japan Fisheries Research and Edu Agency (FRA)",
+    "Japan Fisheries Research and Education Agency/FRA"
+   ],
+   "vessel_operator_match": [
+    "Japan Fisheries Research and Education Agency (FRA)",
+    "Japan Fisheries Research and Education Agency/FRA",
+    "Japan Fisheries Research and Edu Agency (FRA)",
+    "FRA Fisheries Resources Institute",
+    "FRA Fisheries Technology Institute",
+    "FRA National Fisheries University"
+   ],
+   "status": null,
+   "note": "National research and education agency under the Fisheries Agency (MAFF). Its Fisheries Resources Institute, Fisheries Technology Institute and National Fisheries University operate the fisheries research and training ships on the Cabinet Office register.",
+   "source_ids": [
+    "fra-ships",
+    "cao-ship-register",
+    "ror-fra"
+   ],
+   "vessel_ids": [
+    "MV-0414",
+    "MV-0536",
+    "MV-0986",
+    "MV-1007",
+    "MV-1045",
+    "MV-1057",
+    "MV-1128",
+    "MV-1167",
+    "MV-1187"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "fra-fri",
+   "name": "Fisheries Resources Institute, FRA",
+   "short_name": "FRA FRI",
+   "parent_id": "fra",
+   "type": "research_institute",
+   "country": "JP",
+   "url": "https://www.fra.go.jp/eng/",
+   "ror_id": "https://ror.org/01qf1g354",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "FRA Fisheries Resources Institute"
+   ],
+   "status": null,
+   "note": "Operates the Hokko Maru, Wakataka Maru, Soyo Maru, Shunyo Maru, Yoko Maru and Kotaka Maru.",
+   "source_ids": [
+    "fra-ships",
+    "ror-fra-fri"
+   ],
+   "vessel_ids": [
+    "MV-0414",
+    "MV-0986",
+    "MV-1007",
+    "MV-1128",
+    "MV-1167",
+    "MV-1187"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "fra-fti",
+   "name": "Fisheries Technology Institute, FRA",
+   "short_name": "FRA FTI",
+   "parent_id": "fra",
+   "type": "research_institute",
+   "country": "JP",
+   "url": "https://www.fra.go.jp/eng/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "FRA Fisheries Technology Institute"
+   ],
+   "status": null,
+   "note": "Operates the Taka Maru from Tateyama. No ROR record was found for this institute.",
+   "source_ids": [
+    "fra-ships"
+   ],
+   "vessel_ids": [
+    "MV-1045"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "nfu",
+   "name": "National Fisheries University, FRA",
+   "short_name": "NFU",
+   "parent_id": "fra",
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.fish-u.ac.jp/",
+   "ror_id": "https://ror.org/04kkb3773",
+   "contact_url": null,
+   "aliases": [
+    "Shimonoseki University of Fisheries (SUF)"
+   ],
+   "vessel_operator_match": [
+    "FRA National Fisheries University"
+   ],
+   "status": null,
+   "note": "Operates the training ships Koyo Maru and Tenyo Maru from Shimonoseki.",
+   "source_ids": [
+    "fra-ships",
+    "ror-nfu"
+   ],
+   "vessel_ids": [
+    "MV-0536",
+    "MV-1057"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "jfa",
+   "name": "Fisheries Agency, Ministry of Agriculture, Forestry and Fisheries",
+   "short_name": "JFA",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "JP",
+   "url": "https://www.jfa.maff.go.jp/e/",
+   "ror_id": "https://ror.org/04vv3cn72",
+   "contact_url": null,
+   "aliases": [
+    "Fisheries Agency, MAFF"
+   ],
+   "vessel_operator_match": [
+    "Fisheries Agency",
+    "Fisheries Agency, Ministry of Agriculture, Forestry and Fisheries"
+   ],
+   "status": null,
+   "note": "Owns the fisheries survey ship Kaiyo Maru (the 2023 ship, which replaced the second Kaiyo Maru of 1991–2022).",
+   "source_ids": [
+    "jfa-kaiyo",
+    "ror-jfa"
+   ],
+   "vessel_ids": [
+    "MV-0503",
+    "MV-0983",
+    "MV-1040",
+    "MV-1049",
+    "MV-1184"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "jma",
+   "name": "Japan Meteorological Agency",
+   "short_name": "JMA",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "JP",
+   "url": "https://www.jma.go.jp/jma/indexe.html",
+   "ror_id": "https://ror.org/02772kk97",
+   "contact_url": null,
+   "aliases": [
+    "Japanese Meteorological Agency",
+    "Hakodate Marine Observatory",
+    "Kobe Marine Observatory",
+    "Maizuru Marine Observatory",
+    "Nagasaki Marine Observatory"
+   ],
+   "vessel_operator_match": [
+    "Japan Meteorological Agency",
+    "Japanese Meteorological Agency",
+    "Hakodate Marine Observatory",
+    "Kobe Marine Observatory",
+    "Maizuru Marine Observatory",
+    "Nagasaki Marine Observatory"
+   ],
+   "status": null,
+   "note": "Operates the ocean observation ships Ryofu Maru (fourth ship, 2024) and Keifu Maru from Tokyo. Until March 2010 it also ran smaller ships from its Marine Observatories at Hakodate, Kobe, Maizuru and Nagasaki.",
+   "source_ids": [
+    "jma-vessels",
+    "cao-ship-register",
+    "ror-jma"
+   ],
+   "vessel_ids": [
+    "MV-0204",
+    "MV-0517",
+    "MV-0528",
+    "MV-0901",
+    "MV-0902",
+    "MV-0947",
+    "MV-0985"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "jcg",
+   "name": "Japan Coast Guard",
+   "short_name": "JCG",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "JP",
+   "url": "https://www.kaiho.mlit.go.jp/e/",
+   "ror_id": "https://ror.org/03nv92q59",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Japan Coast Guard",
+    "10th Regional Coast Guard Headquarters",
+    "11th Regional Coast Guard Headquarters",
+    "3rd Regional Coast Guard Headquarters",
+    "4th Regional Coast Guard Headquarters",
+    "5th Regional Coast Guard Headquarters",
+    "6th Regional Coast Guard Headquarters",
+    "7th Regional Coast Guard Headquarters"
+   ],
+   "status": null,
+   "note": "An external agency of the Ministry of Land, Infrastructure and Transport. Its Hydrographic and Oceanographic Department runs the large survey vessels Heiyo, Koyo, Shoyo, Takuyo, Meiyo, Kaiyo and Ten’yo; regional headquarters run small survey boats.",
+   "source_ids": [
+    "jcg-vessels",
+    "cao-ship-register",
+    "ror-jcg"
+   ],
+   "vessel_ids": [
+    "MV-0393",
+    "MV-0396",
+    "MV-0439",
+    "MV-0443",
+    "MV-0467",
+    "MV-0501",
+    "MV-0542",
+    "MV-0618",
+    "MV-0752",
+    "MV-0982",
+    "MV-1046",
+    "MV-1056",
+    "MV-1104",
+    "MV-1185",
+    "MV-1186"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "jcg-hod",
+   "name": "Hydrographic and Oceanographic Department, Japan Coast Guard",
+   "short_name": "JCG HOD",
+   "parent_id": "jcg",
+   "type": "department",
+   "country": "JP",
+   "url": "https://www1.kaiho.mlit.go.jp/KIKAKU/English/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "Hydrographic and Oceanographic Department, JCG"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Runs the large survey ships of the Japan Coast Guard. Its vessels are matched through the parent record because the vessel data names the Japan Coast Guard. No ROR record was found.",
+   "source_ids": [
+    "jcg-vessels"
+   ],
+   "vessel_ids": [
+    "MV-0501",
+    "MV-0618",
+    "MV-0982",
+    "MV-1046",
+    "MV-1056",
+    "MV-1185",
+    "MV-1186"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "nipr",
+   "name": "National Institute of Polar Research",
+   "short_name": "NIPR",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "JP",
+   "url": "https://www.nipr.ac.jp/english/",
+   "ror_id": "https://ror.org/05k6m5t95",
+   "contact_url": null,
+   "aliases": [
+    "Nat. Inst. Of Polar Res."
+   ],
+   "vessel_operator_match": [
+    "National Institute of Polar Research",
+    "Nat. Inst. Of Polar Res."
+   ],
+   "status": null,
+   "note": "Leads the Japanese Antarctic Research Expedition (JARE). It is the science user of the JMSDF icebreaker Shirase; it does not own or operate the ship.",
+   "source_ids": [
+    "nipr-jare68",
+    "ror-nipr"
+   ],
+   "vessel_ids": [
+    "MV-0978"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "jmsdf",
+   "name": "Japan Maritime Self-Defense Force",
+   "short_name": "JMSDF",
+   "parent_id": null,
+   "type": "military",
+   "country": "JP",
+   "url": "https://www.mod.go.jp/msdf/en/",
+   "ror_id": "https://ror.org/01dzxn262",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Japan Maritime Self-Defense Force"
+   ],
+   "status": null,
+   "note": "Operates the icebreaker Shirase, which supports the Japanese Antarctic Research Expedition each year. Its parent, the Ministry of Defense, has ROR record https://ror.org/05pj88q26. The JMSDF’s other ocean survey ships are not listed here.",
+   "source_ids": [
+    "jmsdf-jare68",
+    "ror-jmsdf"
+   ],
+   "vessel_ids": [
+    "MV-0978"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "hokudai",
+   "name": "Hokkaido University",
+   "short_name": "Hokkaido U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.global.hokudai.ac.jp/",
+   "ror_id": "https://ror.org/02e16g702",
+   "contact_url": null,
+   "aliases": [
+    "School of Fisheries Sciences",
+    "Faculty of Fisheries Sciences"
+   ],
+   "vessel_operator_match": [
+    "Hokkaido University",
+    "School of Fisheries Sciences",
+    "Faculty of Fisheries Sciences",
+    "Faculty of Fisheries, Hokkaido University"
+   ],
+   "status": null,
+   "note": "Its fisheries sciences school operates the training and research ships Oshoro Maru (fifth ship, 2014) and Ushio Maru (third ship, 2022).",
+   "source_ids": [
+    "ices-hokudai",
+    "ror-hokudai"
+   ],
+   "vessel_ids": [
+    "MV-0415",
+    "MV-0766",
+    "MV-1102"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "nagasaki-u",
+   "name": "Nagasaki University",
+   "short_name": "Nagasaki U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.nagasaki-u.ac.jp/en/",
+   "ror_id": "https://ror.org/058h74p94",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Nagasaki University"
+   ],
+   "status": null,
+   "note": "Operates the training ship Nagasaki Maru (2018) of its fisheries faculty.",
+   "source_ids": [
+    "nagasaki-ships",
+    "ror-nagasaki-u"
+   ],
+   "vessel_ids": [
+    "MV-0505",
+    "MV-0670"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "kagoshima-u",
+   "name": "Kagoshima University",
+   "short_name": "Kagoshima U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.kagoshima-u.ac.jp/en/",
+   "ror_id": "https://ror.org/03ss88z23",
+   "contact_url": null,
+   "aliases": [
+    "University of Kagoshimo"
+   ],
+   "vessel_operator_match": [
+    "Kagoshima University",
+    "Faculty of Fisheries, Kagoshima University",
+    "University of Kagoshimo"
+   ],
+   "status": null,
+   "note": "Operates the training ships Kagoshima Maru and Nanseimaru from its fisheries faculty.",
+   "source_ids": [
+    "kagoshima-ships",
+    "ror-kagoshima-u"
+   ],
+   "vessel_ids": [
+    "MV-0490",
+    "MV-0518"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "tumsat",
+   "name": "Tokyo University of Marine Science and Technology",
+   "short_name": "TUMSAT",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.kaiyodai.ac.jp/English/",
+   "ror_id": "https://ror.org/048nxq511",
+   "contact_url": null,
+   "aliases": [
+    "Tokyo University of Fisheries"
+   ],
+   "vessel_operator_match": [
+    "Tokyo University of Marine Science and Technology",
+    "Tokyo University of Fisheries"
+   ],
+   "status": null,
+   "note": "Operates the training and research ships Umitaka Maru, Shinyo Maru and Shiojimaru. TUMSAT formed from the Tokyo University of Fisheries in 2003.",
+   "source_ids": [
+    "kaiyodai-ships",
+    "ror-tumsat"
+   ],
+   "vessel_ids": [
+    "MV-0412",
+    "MV-0950",
+    "MV-0977",
+    "MV-1095"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "mie-u",
+   "name": "Mie University",
+   "short_name": "Mie U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.mie-u.ac.jp/en/",
+   "ror_id": "https://ror.org/01529vy56",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Mie University",
+    "Faculty of Bioresources, Mie University"
+   ],
+   "status": null,
+   "note": "Operates the training and research ship Seisui Maru from its Faculty of Bioresources.",
+   "source_ids": [
+    "mie-seisui",
+    "ror-mie-u"
+   ],
+   "vessel_ids": [
+    "MV-0949"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "hiroshima-u",
+   "name": "Hiroshima University",
+   "short_name": "Hiroshima U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.hiroshima-u.ac.jp/en",
+   "ror_id": "https://ror.org/03t78wx29",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Hiroshima University"
+   ],
+   "status": null,
+   "note": "Operates the training and research vessel Toyoshio Maru in the Seto Inland Sea.",
+   "source_ids": [
+    "hiroshima-toyoshio",
+    "ror-hiroshima-u"
+   ],
+   "vessel_ids": [
+    "MV-1188"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "tokai-u",
+   "name": "Tokai University",
+   "short_name": "Tokai U",
+   "parent_id": null,
+   "type": "university",
+   "country": "JP",
+   "url": "https://www.u-tokai.ac.jp/english/",
+   "ror_id": "https://ror.org/01p7qe739",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Tokai University"
+   ],
+   "status": null,
+   "note": "Operates the research and training ship Bosei Maru.",
+   "source_ids": [
+    "tokai-bosei",
+    "ror-tokai-u"
+   ],
+   "vessel_ids": [
+    "MV-0156"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "nme",
+   "name": "Nippon Marine Enterprises",
+   "short_name": "NME",
+   "parent_id": null,
+   "type": "facility",
+   "country": "JP",
+   "url": "https://www.nme.co.jp/english/",
+   "ror_id": "https://ror.org/03njqhb72",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Nippon Marine Enterprises, Ltd."
+   ],
+   "status": null,
+   "note": "Marine operations company that operates JAMSTEC’s Yokosuka, Kaimei and Shinsei Maru (and operated Kairei, Natsushima, Kaiyo and the deep-sea vehicles). The ships are owned by JAMSTEC. A company, not a research institute; listed because its name is the operator in the vessel data.",
+   "source_ids": [
+    "cao-ship-register",
+    "ror-nme"
+   ],
+   "vessel_ids": [
+    "MV-0430",
+    "MV-0496",
+    "MV-0498",
+    "MV-0502",
+    "MV-0678",
+    "MV-0973",
+    "MV-0976",
+    "MV-1100",
+    "MV-1168"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "mwj",
+   "name": "Marine Works Japan",
+   "short_name": "MWJ",
+   "parent_id": null,
+   "type": "facility",
+   "country": "JP",
+   "url": "https://www.mwj.co.jp/english/",
+   "ror_id": "https://ror.org/00a5vpt26",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Marine science support company for JAMSTEC research cruises. A company; no vessels are attributed to it in the vessel data.",
+   "source_ids": [
+    "jamstec-ships",
+    "ror-mwj"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "mol",
+   "name": "Mitsui O.S.K. Lines",
+   "short_name": "MOL",
+   "parent_id": null,
+   "type": "facility",
+   "country": "JP",
+   "url": "https://www.mol.co.jp/en/",
+   "ror_id": "https://ror.org/00w5pbw10",
+   "contact_url": null,
+   "aliases": [
+    "MOL"
+   ],
+   "vessel_operator_match": [
+    "Mitsui O.S.K. Lines"
+   ],
+   "status": null,
+   "note": "Shipping company that will operate JAMSTEC’s Arctic research vessel Mirai II. A company; listed because its name is the operator in the vessel data.",
+   "source_ids": [
+    "mol-mirai2",
+    "ror-mol"
+   ],
+   "vessel_ids": [
+    "MV-1183"
    ],
    "platform_count_direct": 0
   }

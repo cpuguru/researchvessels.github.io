@@ -1529,6 +1529,330 @@
    "source_type": "official",
    "published": null,
    "accessed": "2026-11-28"
+  },
+  "cao-ship-register": {
+   "source_id": "cao-ship-register",
+   "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+   "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf",
+   "publisher": "Cabinet Office, Headquarters for Ocean Policy",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "jamstec-ships": {
+   "source_id": "jamstec-ships",
+   "title": "JAMSTEC: research vessels",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "publisher": "JAMSTEC",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "fra-ships": {
+   "source_id": "fra-ships",
+   "title": "FRA: research and training ships",
+   "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "publisher": "Japan Fisheries Research and Education Agency",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "jfa-kaiyo": {
+   "source_id": "jfa-kaiyo",
+   "title": "Fisheries Agency: Kaiyo Maru",
+   "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html",
+   "publisher": "Fisheries Agency",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "jma-vessels": {
+   "source_id": "jma-vessels",
+   "title": "JMA: ocean observation vessels",
+   "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html",
+   "publisher": "Japan Meteorological Agency",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "jcg-vessels": {
+   "source_id": "jcg-vessels",
+   "title": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "publisher": "Japan Coast Guard",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "jmsdf-jare68": {
+   "source_id": "jmsdf-jare68",
+   "title": "JMSDF: JARE-68 support (icebreaker Shirase)",
+   "url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/",
+   "publisher": "Japan Maritime Self-Defense Force",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "nipr-jare68": {
+   "source_id": "nipr-jare68",
+   "title": "NIPR JARE blog: Shirase departs, 11 November 2026",
+   "url": "https://nipr-blog.nipr.ac.jp/jare/20261111post-771.html",
+   "publisher": "National Institute of Polar Research",
+   "source_type": "news",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "kaiyodai-ships": {
+   "source_id": "kaiyodai-ships",
+   "title": "TUMSAT: faculty and training ships",
+   "url": "https://www.kaiyodai.ac.jp/faculty/",
+   "publisher": "Tokyo University of Marine Science and Technology",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "kagoshima-ships": {
+   "source_id": "kagoshima-ships",
+   "title": "Kagoshima University: training ships",
+   "url": "https://www.fish.kagoshima-u.ac.jp/tvs/",
+   "publisher": "Kagoshima University",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "nagasaki-ships": {
+   "source_id": "nagasaki-ships",
+   "title": "Nagasaki University: training ships",
+   "url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship",
+   "publisher": "Nagasaki University",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "mie-seisui": {
+   "source_id": "mie-seisui",
+   "title": "Mie University: Seisui Maru",
+   "url": "https://seisuimaru.bio.mie-u.ac.jp/general.html",
+   "publisher": "Mie University",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "hiroshima-toyoshio": {
+   "source_id": "hiroshima-toyoshio",
+   "title": "Hiroshima University: Toyoshio Maru",
+   "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru",
+   "publisher": "Hiroshima University",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "tokai-bosei": {
+   "source_id": "tokai-bosei",
+   "title": "Tokai University: Bosei Maru",
+   "url": "https://www.tokai.ac.jp/educational_facilities/bouseimaru/",
+   "publisher": "Tokai University",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "mol-mirai2": {
+   "source_id": "mol-mirai2",
+   "title": "MOL press release on Mirai II, 29 September 2026",
+   "url": "https://www.mol.co.jp/en/info/article/2026/0929.html",
+   "publisher": "Mitsui O.S.K. Lines",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ices-hokudai": {
+   "source_id": "ices-hokudai",
+   "title": "NERC/ICES 49OX (Oshoro Maru) and 495F (Ushio Maru)",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/",
+   "publisher": "NERC Vocabulary Server (ICES)",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-utokyo": {
+   "source_id": "ror-utokyo",
+   "title": "Research Organization Registry: The University of Tokyo",
+   "url": "https://ror.org/057zh3y96",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-aori": {
+   "source_id": "ror-aori",
+   "title": "Research Organization Registry: Atmosphere and Ocean Research Institute, The University of Tokyo",
+   "url": "https://ror.org/05npta519",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-fra": {
+   "source_id": "ror-fra",
+   "title": "Research Organization Registry: Japan Fisheries Research and Education Agency",
+   "url": "https://ror.org/02gmwvg31",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-fra-fri": {
+   "source_id": "ror-fra-fri",
+   "title": "Research Organization Registry: Fisheries Resources Institute, FRA",
+   "url": "https://ror.org/01qf1g354",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-nfu": {
+   "source_id": "ror-nfu",
+   "title": "Research Organization Registry: National Fisheries University, FRA",
+   "url": "https://ror.org/04kkb3773",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-jfa": {
+   "source_id": "ror-jfa",
+   "title": "Research Organization Registry: Fisheries Agency, Ministry of Agriculture, Forestry and Fisheries",
+   "url": "https://ror.org/04vv3cn72",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-jma": {
+   "source_id": "ror-jma",
+   "title": "Research Organization Registry: Japan Meteorological Agency",
+   "url": "https://ror.org/02772kk97",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-jcg": {
+   "source_id": "ror-jcg",
+   "title": "Research Organization Registry: Japan Coast Guard",
+   "url": "https://ror.org/03nv92q59",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-nipr": {
+   "source_id": "ror-nipr",
+   "title": "Research Organization Registry: National Institute of Polar Research",
+   "url": "https://ror.org/05k6m5t95",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-jmsdf": {
+   "source_id": "ror-jmsdf",
+   "title": "Research Organization Registry: Japan Maritime Self-Defense Force",
+   "url": "https://ror.org/01dzxn262",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-hokudai": {
+   "source_id": "ror-hokudai",
+   "title": "Research Organization Registry: Hokkaido University",
+   "url": "https://ror.org/02e16g702",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-nagasaki-u": {
+   "source_id": "ror-nagasaki-u",
+   "title": "Research Organization Registry: Nagasaki University",
+   "url": "https://ror.org/058h74p94",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-kagoshima-u": {
+   "source_id": "ror-kagoshima-u",
+   "title": "Research Organization Registry: Kagoshima University",
+   "url": "https://ror.org/03ss88z23",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-tumsat": {
+   "source_id": "ror-tumsat",
+   "title": "Research Organization Registry: Tokyo University of Marine Science and Technology",
+   "url": "https://ror.org/048nxq511",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-mie-u": {
+   "source_id": "ror-mie-u",
+   "title": "Research Organization Registry: Mie University",
+   "url": "https://ror.org/01529vy56",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-hiroshima-u": {
+   "source_id": "ror-hiroshima-u",
+   "title": "Research Organization Registry: Hiroshima University",
+   "url": "https://ror.org/03t78wx29",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-tokai-u": {
+   "source_id": "ror-tokai-u",
+   "title": "Research Organization Registry: Tokai University",
+   "url": "https://ror.org/01p7qe739",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-nme": {
+   "source_id": "ror-nme",
+   "title": "Research Organization Registry: Nippon Marine Enterprises",
+   "url": "https://ror.org/03njqhb72",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-mwj": {
+   "source_id": "ror-mwj",
+   "title": "Research Organization Registry: Marine Works Japan",
+   "url": "https://ror.org/00a5vpt26",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "ror-mol": {
+   "source_id": "ror-mol",
+   "title": "Research Organization Registry: Mitsui O.S.K. Lines",
+   "url": "https://ror.org/00w5pbw10",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-11-28"
   }
  },
  "platforms": [
