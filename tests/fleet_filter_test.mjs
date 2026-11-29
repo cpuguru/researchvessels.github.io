@@ -5,7 +5,7 @@ import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8833/';
 const XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-const t=await start({port:9533,base:BASE,shots:SHOTS});
+const t=await start({port:9641,base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport,send}=t;
 
 async function key(k){
@@ -173,7 +173,7 @@ ok('tests README lists fleet_filter_test.mjs',/fleet_filter_test\.mjs/.test(fs.r
 /* ---- XSS clone ---- */
 if(XBASE){
  t.close();
- const x=await start({port:9534,base:XBASE});
+ const x=await start({port:9642,base:XBASE});
  const owner='Evil Owner <img src=x onerror="window.__pwn=61"></script><script>window.__pwn=62</script>';
  const agency='NSF<img src=x onerror="window.__pwn=64">';
  const pages=[
