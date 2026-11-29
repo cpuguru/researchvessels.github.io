@@ -46,9 +46,9 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 
 // ---- list page ----
 await nav('platforms.html',3500);
-let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,nav:[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||'')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
+let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),grouped:document.getElementById('group')?.checked,url:location.search,nav:[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||'')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
 ok('platforms.html loads, no console/network errors',errors.length===0&&net.length===0,{errors,net});
-ok('list shows all '+IDS.length+' records',L.rows===IDS.length&&L.count===`${IDS.length} of ${IDS.length} platforms`,L);
+ok('list shows all '+IDS.length+' records, grouped by institution by default',new Set(L.ids).size===IDS.length&&L.groups.length>0&&L.grouped&&L.count===`${IDS.length} of ${IDS.length} platforms (grouped by institution; a platform tied to two institutions appears under both)`&&!/group=/.test(L.url),L);
 ok('nav has Explore active and Platforms current on the list',L.nav.some(x=>x==='Explore||A')&&L.nav.some(x=>x.startsWith('Platforms|platforms.html|A')),L.nav);
 ok('draft notice present',L.draft);
 R.pages['platforms.html']={audit:await ev(AUDIT)};
@@ -57,19 +57,20 @@ await shot('platforms_desktop.png');
 // filters
 const setf=async(q,c,s)=>{await ev(`(()=>{const f=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};f('q',${JSON.stringify(q)});f('cls',${JSON.stringify(c)});f('status',${JSON.stringify(s)})})()`);await sleep(150);return ev(`({count:document.getElementById('count').textContent,names:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),empty:!document.getElementById('empty').hidden,url:location.search})`)};
 const exp=(f)=>data.platforms.filter(f).map(p=>p.platform_id).sort();
-for(const c of [...new Set(data.platforms.map(p=>p.platform_class))]){const r=await setf('',c,'');const e=exp(p=>p.platform_class===c);ok('filter class='+c,JSON.stringify(r.names.slice().sort())===JSON.stringify(e)&&e.length>0,{got:r.names.length,exp:e.length,url:r.url})}
-for(const s of [...new Set(data.platforms.map(p=>p.status))]){const r=await setf('','',s);const e=exp(p=>p.status===s);ok('filter status='+s,JSON.stringify(r.names.slice().sort())===JSON.stringify(e)&&e.length>0,{got:r.names.length,exp:e.length})}
-let r=await setf('','glider','Active');ok('combined glider+Active',JSON.stringify(r.names.slice().sort())===JSON.stringify(exp(p=>p.platform_class==='glider'&&p.status==='Active')),r.names);
-r=await setf('blue hen','','');ok('search alias "blue hen" -> ud_134',r.names.length===1&&r.names[0]==='ud_134',r.names);
-r=await setf('otis','','');ok('search "otis" -> glider + ROV',JSON.stringify(r.names.sort())===JSON.stringify(['ud-otis-rov','ud_275']),r.names);
-r=await setf('4801927','','');ok('search WMO 4801927 -> ud_476',r.names.length===1&&r.names[0]==='ud_476',r.names);
+const uniq=a=>[...new Set(a)].sort();
+for(const c of [...new Set(data.platforms.map(p=>p.platform_class))]){const r=await setf('',c,'');const e=exp(p=>p.platform_class===c);ok('filter class='+c,JSON.stringify(uniq(r.names))===JSON.stringify(e)&&e.length>0,{got:new Set(r.names).size,exp:e.length,url:r.url})}
+for(const s of [...new Set(data.platforms.map(p=>p.status))]){const r=await setf('','',s);const e=exp(p=>p.status===s);ok('filter status='+s,JSON.stringify(uniq(r.names))===JSON.stringify(e)&&e.length>0,{got:new Set(r.names).size,exp:e.length})}
+let r=await setf('','glider','Active');ok('combined glider+Active',JSON.stringify(uniq(r.names))===JSON.stringify(exp(p=>p.platform_class==='glider'&&p.status==='Active')),r.names);
+r=await setf('blue hen','','');ok('search alias "blue hen" -> ud_134',uniq(r.names).join()==='ud_134',r.names);
+r=await setf('otis','','');ok('search "otis" -> glider + ROV',JSON.stringify(uniq(r.names))===JSON.stringify(['ud-otis-rov','ud_275']),r.names);
+r=await setf('4801927','','');ok('search WMO 4801927 -> ud_476',uniq(r.names).join()==='ud_476',r.names);
 r=await setf('zzzz-none','','');ok('no-match shows empty message',r.names.length===0&&r.empty,r);
 r=await setf('<img src=x onerror=alert(1)>','','');ok('script-ish search is inert',r.names.length===0&&(await ev(`document.querySelectorAll('img[src="x"]').length`))===0);
 await ev(`document.getElementById('reset').click()`);await sleep(150);
-ok('reset restores all',(await ev(`document.querySelectorAll('#rows tr').length`))===IDS.length);
+ok('reset restores all platforms, grouped by default',await ev(`({n:[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].length,g:document.getElementById('group').checked,url:location.search})`).then(x=>x.n===IDS.length&&x.g&&!/group=/.test(x.url)));
 // URL-param prefilter + hostile params
 await nav('platforms.html?class=glider&status=Active',2500);
-ok('URL prefilter class/status',(await ev(`document.querySelectorAll('#rows tr').length`))===exp(p=>p.platform_class==='glider'&&p.status==='Active').length);
+ok('URL prefilter class/status',(await ev(`[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].length`))===exp(p=>p.platform_class==='glider'&&p.status==='Active').length);
 await nav('platforms.html?class=%3Cscript%3E&status=x&q=%3Cb%3Ex',2500);
 ok('hostile URL params ignored/inert',errors.length===0&&(await ev(`document.querySelectorAll('#rows b, #rows script').length`))===0&&(await ev(`document.getElementById('cls').value`))==='');
 
@@ -116,7 +117,7 @@ ok('ud_orris deployment links to Tips Up (MV-1178)',lv.some(a=>a.href==='vessel.
 await nav('platform.html?id=ud_275',1800);
 ok('ud_275 status is Dormant, basis cites 2013-09-30',await ev(`({st:[...document.querySelectorAll('.badge')].map(b=>b.textContent),t:document.body.innerText})`).then(d=>d.st.includes('Dormant')&&/2013-09-30/.test(d.t)));
 await nav('platforms.html?status=Dormant',2000);
-ok('Dormant filter lists ud_134 and ud_275',(await ev(`[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id).sort()`)).join()==='ud_134,ud_275');
+ok('Dormant filter lists ud_134 and ud_275',(await ev(`[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].sort()`)).join()==='ud_134,ud_275');
 
 // new vessel directory records
 for(const [vid,name,draftRe] of [
@@ -148,9 +149,9 @@ for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html
 await nav('about.html',2500);
 await ev(`document.getElementById('navExplore').click()`);await sleep(300);
 await ev(`document.querySelector('#navExploreMenu a.dropdown-item[href="platforms.html"]').click()`);await sleep(2500);
-ok('nav click goes to platforms.html',(await ev('location.pathname')).endsWith('/platforms.html')&&(await ev(`document.querySelectorAll('#rows tr').length`))===IDS.length);
+ok('nav click goes to platforms.html',(await ev('location.pathname')).endsWith('/platforms.html')&&(await ev(`[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].length`))===IDS.length);
 // list -> detail click
-await ev(`document.querySelector('#rows a').click()`);await sleep(1800);
+await ev(`document.querySelector('#rows tr[data-id] a').click()`);await sleep(1800);
 ok('list row click opens a detail page',(await ev('location.pathname')).endsWith('/platform.html')&&/id=/.test(await ev('location.search')));
 
 // ---- navbar widths ----
@@ -191,46 +192,52 @@ await nav('platforms.html',3000);
 const opts=await ev(`[...document.getElementById('inst').options].map(o=>o.value).filter(Boolean)`);
 ok('institution dropdown lists every institution that has platforms (incl. nested groups)',JSON.stringify(opts.slice().sort())===JSON.stringify(INST.filter(i=>expInst(i.institution_id).length).map(i=>i.institution_id).sort()),{n:opts.length});
 const setsel=async(id,v)=>{await ev(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);await sleep(150)};
-const cur=()=>ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),count:document.getElementById('count').textContent,url:location.search})`);
-let badI=[];for(const o of opts){await setsel('inst',o);const c=await cur();const e=expInst(o);if(JSON.stringify(c.ids.slice().sort())!==JSON.stringify(e)||c.url!=='?inst='+o)badI.push(o+': got '+c.ids.length+' exp '+e.length)}
+const cur=()=>ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),count:document.getElementById('count').textContent,url:location.search,grouped:document.getElementById('group').checked})`);
+let badI=[];for(const o of opts){await setsel('inst',o);const c=await cur();const e=expInst(o);if(JSON.stringify(uniq(c.ids))!==JSON.stringify(e)||c.url!=='?inst='+o)badI.push(o+': got '+uniq(c.ids).length+' exp '+e.length+' url '+c.url)}
 ok('inst filter matches expected set for all '+opts.length+' institutions, and writes ?inst= to the URL',badI.length===0,badI);
-await setsel('inst','ud');let c1=await cur();ok('UD (top level) includes RDL and lab platforms = 21',c1.ids.length===21,c1.count);
+await setsel('inst','ud');let c1=await cur();ok('UD (top level) includes RDL and lab platforms = 21',new Set(c1.ids).size===21,c1);
 await setsel('inst','whoi-ndsf');c1=await cur();ok('WHOI NDSF group shows Alvin, Jason, Sentry',['whoi-alvin','whoi-jason','whoi-sentry'].every(x=>c1.ids.includes(x)),c1.ids);
-await setsel('inst','usn');c1=await cur();ok('U.S. Navy shows Navy-owned Alvin (no duplicate) + Navy entries',c1.ids.includes('whoi-alvin')&&c1.ids.filter(x=>x==='whoi-alvin').length===1&&c1.ids.includes('navy-orca-xluuv')&&!IDS.some(x=>/alvin/.test(x)&&x!=='whoi-alvin'),c1.ids);
+await setsel('inst','usn');c1=await cur();ok('U.S. Navy shows Navy-owned Alvin + Navy entries',c1.ids.includes('whoi-alvin')&&c1.ids.includes('navy-orca-xluuv')&&!IDS.some(x=>/alvin/.test(x)&&x!=='whoi-alvin'),c1.ids);
 await setsel('inst','');
 // country filter
 const countries=await ev(`[...document.getElementById('country').options].map(o=>o.value).filter(Boolean)`);
-let badC=[];for(const co of countries){await setsel('country',co);const c=await cur();const e=data.platforms.filter(p=>(p.countries||[]).includes(co)).map(p=>p.platform_id).sort();if(JSON.stringify(c.ids.slice().sort())!==JSON.stringify(e))badC.push(co)}
+let badC=[];for(const co of countries){await setsel('country',co);const c=await cur();const e=data.platforms.filter(p=>(p.countries||[]).includes(co)).map(p=>p.platform_id).sort();if(JSON.stringify(uniq(c.ids))!==JSON.stringify(e))badC.push(co)}
 ok('country filter correct for '+countries.join(','),badC.length===0&&countries.length>=7,badC);
 await setsel('country','GB');await setsel('cls','glider');c1=await cur();
-ok('combined country=GB + class=glider',JSON.stringify(c1.ids.slice().sort())===JSON.stringify(data.platforms.filter(p=>(p.countries||[]).includes('GB')&&p.platform_class==='glider').map(p=>p.platform_id).sort())&&/country=GB/.test(c1.url)&&/class=glider/.test(c1.url),c1);
+ok('combined country=GB + class=glider',JSON.stringify(uniq(c1.ids))===JSON.stringify(data.platforms.filter(p=>(p.countries||[]).includes('GB')&&p.platform_class==='glider').map(p=>p.platform_id).sort())&&/country=GB/.test(c1.url)&&/class=glider/.test(c1.url),c1);
 await ev(`document.getElementById('reset').click()`);await sleep(150);
-// grouping
-await ev(`(()=>{const g=document.getElementById('group');g.checked=true;g.dispatchEvent(new Event('change',{bubbles:true}))})()`);await sleep(200);
+// grouping: on by default; off is written as group=none
 c1=await cur();
 const expRoots=new Set(data.platforms.flatMap(p=>(p.affiliations||[]).map(a=>root(a.institution_id))));
 const expRows=data.platforms.reduce((n,p)=>n+new Set((p.affiliations||[]).map(a=>root(a.institution_id))).size,0);
-ok('group toggle: one header per top-level institution, platforms listed under each root they belong to',JSON.stringify(c1.groups.slice().sort())===JSON.stringify([...expRoots].sort())&&c1.ids.length===expRows&&/group=1/.test(c1.url),{groups:c1.groups.length,rows:c1.ids.length,expRows});
+ok('Group by institution is on by default: one header per top-level institution, platforms listed under each root, no group param in the URL',JSON.stringify(c1.groups.slice().sort())===JSON.stringify([...expRoots].sort())&&c1.ids.length===expRows&&c1.grouped&&!/group=/.test(c1.url),{groups:c1.groups.length,rows:c1.ids.length,expRows,url:c1.url});
 const alvinUnder=await ev(`(()=>{let g=null,o=[];for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group'))g=t.dataset.inst;else if(t.dataset.id==='whoi-alvin')o.push(g)}return o})()`);
 ok('Alvin appears under both WHOI and U.S. Navy groups',alvinUnder.sort().join()==='usn,whoi',alvinUnder);
 await shot('platforms_grouped_desktop.png');
+await ev(`(()=>{const g=document.getElementById('group');g.checked=false;g.dispatchEvent(new Event('change',{bubbles:true}))})()`);await sleep(200);
+c1=await cur();
+ok('turning Group by institution off lists each platform once and writes ?group=none',c1.groups.length===0&&c1.ids.length===IDS.length&&JSON.stringify(c1.ids.slice().sort())===JSON.stringify(IDS.slice().sort())&&/group=none/.test(c1.url)&&c1.grouped===false,c1);
+await nav('platforms.html?group=none',2500);c1=await cur();
+ok('URL ?group=none opens the ungrouped list',c1.groups.length===0&&c1.ids.length===IDS.length&&c1.grouped===false&&/group=none/.test(c1.url),c1);
+await nav('platforms.html?group=institution',2500);c1=await cur();
+ok('URL ?group=institution groups the list (same as the default)',c1.grouped&&c1.ids.length===expRows&&JSON.stringify(c1.groups.slice().sort())===JSON.stringify([...expRoots].sort())&&!/group=none/.test(c1.url),c1);
 await setsel('inst','rucool');c1=await cur();ok('grouped + inst=rucool keeps one Rutgers group',c1.groups.join()==='rutgers'&&c1.ids.length===8,c1);
 await shot('platforms_grouped_rucool.png');
 // URL params
 await nav('platforms.html?inst=whoi&group=1',2500);c1=await cur();
-ok('URL ?inst=whoi&group=1 prefilters and groups',c1.ids.length>=expInst('whoi').length&&c1.groups.includes('whoi')&&errors.length===0,c1);
+ok('URL ?inst=whoi&group=1 prefilters and groups',c1.ids.length>=expInst('whoi').length&&c1.groups.includes('whoi')&&c1.grouped&&errors.length===0,c1);
 await shot('platforms_inst_whoi_grouped.png');
-await nav('platforms.html?inst=ud-rdl',2500);c1=await cur();ok('URL ?inst=ud-rdl -> 21 UD RDL records',c1.ids.length===21);
+await nav('platforms.html?inst=ud-rdl',2500);c1=await cur();ok('URL ?inst=ud-rdl -> 21 UD RDL records',new Set(c1.ids).size===21&&c1.grouped);
 await shot('platforms_inst_ud_rdl.png');
-await nav('platforms.html?country=JP',2500);c1=await cur();ok('URL ?country=JP -> JAMSTEC records',c1.ids.length===5&&c1.ids.every(x=>x.startsWith('jamstec')),c1.ids);
+await nav('platforms.html?country=JP',2500);c1=await cur();ok('URL ?country=JP -> JAMSTEC records',new Set(c1.ids).size===5&&uniq(c1.ids).every(x=>x.startsWith('jamstec')),c1.ids);
 for(const hv of ['%3Cscript%3Ealert(1)%3C/script%3E','__proto__','constructor','whoi%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E','WHOI','../x','toString','nope']){
   await nav('platforms.html?inst='+hv+'&country='+hv+'&group=%3Cb%3E',2200);
-  const r=await ev(`({inst:document.getElementById('inst').value,co:document.getElementById('country').value,g:document.getElementById('group').checked,rows:document.querySelectorAll('#rows tr[data-id]').length,inj:document.querySelectorAll('main img, main script:not(:last-child), main [onerror]').length})`);
-  ok('hostile ?inst/?country ignored: '+decodeURIComponent(hv).slice(0,30),r.inst===''&&r.co===''&&!r.g&&r.rows===IDS.length&&r.inj===0&&errors.length===0,{r,errors});
+  const r=await ev(`({inst:document.getElementById('inst').value,co:document.getElementById('country').value,g:document.getElementById('group').checked,ids:[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))],inj:document.querySelectorAll('main img, main script:not(:last-child), main [onerror]').length,url:location.search})`);
+  ok('hostile ?inst/?country/?group ignored: '+decodeURIComponent(hv).slice(0,30),r.inst===''&&r.co===''&&r.g&&r.ids.length===IDS.length&&r.inj===0&&!/group=/.test(r.url)&&errors.length===0,{r,errors});
 }
 // search on institution names
 await nav('platforms.html',2500);
-r=await setf('robotic discovery','','');ok('search "robotic discovery" finds the 21 RDL records',r.names.length===21,r.names.length);
+r=await setf('robotic discovery','','');ok('search "robotic discovery" finds the 21 RDL records',new Set(r.names).size===21,r.names.length);
 r=await setf('NDSF','','');ok('search "NDSF" finds NDSF vehicles',r.names.includes('whoi-alvin'),r.names);
 await ev(`document.getElementById('reset').click()`);await sleep(150);
 // institution pages
@@ -277,7 +284,7 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 await nav('platforms.html?class='+encodeURIComponent('profiling float'),2500);
 let ag=await ev(`({count:document.getElementById('count')?.textContent,ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),opt:[...document.getElementById('cls').options].map(o=>o.value)})`);
-ok('profiling float class is in the filter and lists argo-array only',ag.ids.join()==='argo-array'&&ag.opt.includes('profiling float')&&ag.count==='1 of '+data.platforms.length+' platforms',ag);
+ok('profiling float class is in the filter and lists argo-array only',uniq(ag.ids).join()==='argo-array'&&ag.opt.includes('profiling float')&&ag.count.startsWith('1 of '+data.platforms.length+' platforms'),ag);
 await nav('platforms.html?q=Argo',2500);
 ag=await ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),count:document.getElementById('count')?.textContent})`);
 ok('search "Argo" finds argo-array',ag.ids.includes('argo-array'),ag);
@@ -374,15 +381,15 @@ await nav('platforms.html',2500);
 await setToggle('crewed');
 let pd=await ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),ves:[...document.querySelectorAll('#ves-rows tr[data-id]')].map(t=>t.dataset.id),url:location.search,aut:document.getElementById('autonomy-crewed')?.checked})`);
 const expPC=data.platforms.filter(p=>p.autonomy==='crewed'||p.autonomy==='minimally crewed').map(p=>p.platform_id).sort();
-ok('platforms.html Crewed lists only crewed platforms and matching vessels',JSON.stringify(pd.ids.slice().sort())===JSON.stringify(expPC)&&!pd.ves.includes('MV-0054')&&pd.ves.length>0&&/autonomy=crewed/.test(pd.url),pd);
+ok('platforms.html Crewed lists only crewed platforms and matching vessels',JSON.stringify(uniq(pd.ids))===JSON.stringify(expPC)&&!pd.ves.includes('MV-0054')&&pd.ves.length>0&&/autonomy=crewed/.test(pd.url),pd);
 await shot('platforms_crewed_desktop.png');
 
 await setToggle('uncrewed');
 pd=await ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),n:document.querySelectorAll('#rows tr[data-id]').length,url:location.search})`);
-ok('platforms.html Uncrewed excludes HOVs and writes the URL param',!pd.ids.includes('whoi-alvin')&&pd.ids.includes('whoi-sentry')&&pd.ids.includes('argo-array')&&pd.n===expPU&&/autonomy=uncrewed/.test(pd.url),pd);
+ok('platforms.html Uncrewed excludes HOVs and writes the URL param',!pd.ids.includes('whoi-alvin')&&pd.ids.includes('whoi-sentry')&&pd.ids.includes('argo-array')&&new Set(pd.ids).size===expPU&&/autonomy=uncrewed/.test(pd.url),pd);
 await ev(`document.getElementById('reset').click()`);await sleep(200);
-pd=await ev(`({ids:document.querySelectorAll('#rows tr[data-id]').length,aut:document.getElementById('autonomy-all')?.checked,url:location.search,vesHidden:document.getElementById('ves-block')?.hidden})`);
-ok('platforms.html reset restores all platforms and All toggle',pd.ids===IDS.length&&pd.aut&&!/autonomy=/.test(pd.url)&&pd.vesHidden,pd);
+pd=await ev(`({ids:[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].length,aut:document.getElementById('autonomy-all')?.checked,grouped:document.getElementById('group')?.checked,url:location.search,vesHidden:document.getElementById('ves-block')?.hidden})`);
+ok('platforms.html reset restores all platforms, All toggle, and grouped default',pd.ids===IDS.length&&pd.aut&&pd.grouped&&!/autonomy=/.test(pd.url)&&!/group=/.test(pd.url)&&pd.vesHidden,pd);
 
 await nav('platforms.html?class=ship&autonomy=crewed',2500);
 pd=await ev(`({cls:document.getElementById('cls').value,aut:document.getElementById('autonomy-crewed')?.checked,plat:document.querySelectorAll('#rows tr[data-id]').length,ves:document.querySelectorAll('#ves-rows tr[data-id]').length,empty:!document.getElementById('empty').hidden})`);
@@ -395,7 +402,7 @@ ok('platforms.html hostile autonomy/class URL params ignored',errors.length===0&
 
 // existing filters still work with the new toggle present
 await nav('platforms.html?class=glider&status=Active',2500);
-pd=await ev(`({n:document.querySelectorAll('#rows tr[data-id]').length,aut:document.getElementById('autonomy-all')?.checked})`);
+pd=await ev(`({n:[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].length,aut:document.getElementById('autonomy-all')?.checked})`);
 ok('existing class=glider&status=Active still works with All selected',pd.n===data.platforms.filter(p=>p.platform_class==='glider'&&p.status==='Active').length&&pd.aut,pd);
 
 // mobile 375px for new UI
