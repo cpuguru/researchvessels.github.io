@@ -640,7 +640,7 @@
    "vessel_id": "MV-0437",
    "institution_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator",
    "source": "VesselConnect url_ship (operator-supplied ship page)",
-   "checked": "2026-11-18",
+   "checked": "2026-11-28",
    "http_status": 200,
    "note": "vessel name found on page"
   },
@@ -1649,6 +1649,38 @@
    "institution_url": "https://www.qikiqtaalukfisheries.ca/fleet/moses-appaqaq/",
    "source": "manual: Qikiqtaaluk Fisheries Corporation fleet page for RV Moses Appaqaq (ex-Celtic Voyager), operator's own ship page",
    "checked": "2026-11-19",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1182": {
+   "vessel_id": "MV-1182",
+   "institution_url": "https://www.antarctica.gov.au/nuyina/",
+   "source": "Australian Antarctic Division (operator page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0999": {
+   "vessel_id": "MV-0999",
+   "institution_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander",
+   "source": "Australian Institute of Marine Science (operator page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0176": {
+   "vessel_id": "MV-0176",
+   "institution_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson",
+   "source": "Australian Institute of Marine Science (operator page)",
+   "checked": "2026-11-28",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0118": {
+   "vessel_id": "MV-0118",
+   "institution_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/",
+   "source": "Australian Antarctic Division (operator page)",
+   "checked": "2026-11-28",
    "http_status": 200,
    "note": "vessel name found on page"
   }

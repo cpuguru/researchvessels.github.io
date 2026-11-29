@@ -2914,6 +2914,1130 @@
      "url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
     }
    ]
+  },
+  "MV-1182": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9797060",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "503000183",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VMIC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "09NX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/",
+     "note": "NERC/ICES: \"Icebreaking research and supply vessel owned by the Australian Gov-t. Built as NUYINA\""
+    },
+    {
+     "label": "WOD platform code",
+     "value": "12143",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "160.3 m",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Maximum beam",
+     "value": "25.6 m",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Maximum draught",
+     "value": "9.3 m",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Displacement",
+     "value": "25,500 tonnes",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Icebreaking",
+     "value": "1.65 m of ice at 3 knots",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Speed",
+     "value": "12 knots economical; 16+ knots maximum",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Range / endurance",
+     "value": "greater than 16,000 nautical miles; 90 days (up to 80 in the Antarctic zone)",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Complement",
+     "value": "117 passengers; 32 crew",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Cargo",
+     "value": "1,200 tonnes; 96 TEU; 1,900,000 litres (1,671 tonnes) of fuel",
+     "source_url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "label": "Propulsion",
+     "value": "Diesel-electric: two V16 diesel engines (19,200 kW each) and four electric motors (7,400 kW each); two propellers",
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "label": "Builder",
+     "value": "Damen Shipyards, Romania",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Australian Government (Australian Antarctic Division); operated and crewed by Serco",
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "label": "Homeport",
+     "value": "Hobart, Tasmania",
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "label": "Cost",
+     "value": "A$528 million to design and build; A$1.9 billion for design, build and 30 years of operation and maintenance",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Laboratories",
+     "items": [
+      "Four fixed laboratories: wet, dry, air chemistry and meteorological",
+      "Room for up to 15 laboratory containers and nine storage and mechanical containers",
+      "Three science-module containers: general purpose, temperature-controlled and a hydrogen analytical laboratory",
+      "Two containerised krill aquaria (-1.5 to 15 °C)"
+     ],
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "group": "Sampling and deck",
+     "items": [
+      "Trawl deck (deck 4) with a 30 tonne A-frame and below-deck winches (fibre-optic cables)",
+      "Nets, sediment corers, rock drills, cameras, mooring systems and robotic vehicles deployed from the trawl deck",
+      "Wet well for collecting live krill",
+      "Science tender (small boat)"
+     ],
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "group": "Acoustics and sensors",
+     "items": [
+      "Acoustic instruments for seafloor mapping and fish and krill detection (Silent R mode, 8 knots)",
+      "Drop keels",
+      "Dynamic positioning system",
+      "Meteorological sensors, solar radiation and cloud instruments on the monkey deck",
+      "Two 80 TB portable data stores; data uploaded to AAD at the end of each voyage"
+     ],
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2016-04-27",
+     "event": "Australian Antarctic Strategy and 20 Year Action Plan launched; the A$1.9 billion package covers the design, build and 30 years of operation of the icebreaker",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "date": "2017-05",
+     "event": "Construction began at Damen Shipyards in Romania",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "date": "2018-09",
+     "event": "Floated from the dry dock to the wet dock",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "date": "2020",
+     "event": "Aurora Australis concluded its Australian Antarctic service; AAD chartered MPV Everest while Nuyina was under construction",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
+    },
+    {
+     "date": "2021-10-16",
+     "event": "Arrived in Hobart after the delivery voyage from Europe",
+     "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "date": "2022-01",
+     "event": "First five-week Antarctic voyage",
+     "source_url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0118",
+     "text": "Replaced",
+     "note": "Australian Antarctic service 1989–2020 (AAD)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "AAD: RSV Nuyina",
+     "url": "https://www.antarctica.gov.au/nuyina/"
+    },
+    {
+     "title": "AAD: Nuyina, the ship",
+     "url": "https://www.antarctica.gov.au/nuyina/the-ship/"
+    },
+    {
+     "title": "AAD: RSV Nuyina history and construction",
+     "url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+    },
+    {
+     "title": "AAD: Ship of the Future (deck-by-deck feature)",
+     "url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/"
+    },
+    {
+     "title": "NERC/ICES platform code 09NX",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09NX/"
+    },
+    {
+     "title": "AAD: RSV Nuyina takes expeditioners, excavators to Davis (20 Oct 2026)",
+     "url": "https://www.antarctica.gov.au/news/2026/rsv-nuyina-takes-expeditioners-excavators-to-davis-research-station-as-major-construction-project-begins/"
+    },
+    {
+     "title": "Australian Antarctic Data Centre: data collected on voyages of AAP vessels, 2021-22 onwards (CC BY 4.0)",
+     "url": "https://data.aad.gov.au/metadata/voyage_data"
+    }
+   ]
+  },
+  "MV-0437": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9616888",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "MMSI",
+     "value": "503791000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/096U/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VLMJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/096U/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "096U",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/096U/"
+    },
+    {
+     "label": "Australian official number",
+     "value": "860820 (Australian Register of Shipping)",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Port of registry",
+     "value": "Hobart",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "93.9 m",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Beam",
+     "value": "18.5 m",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Draft",
+     "value": "6.2 m",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "6,082",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Owner / ship manager",
+     "value": "Owned by CSIRO; ship managers Cyan Vessel Operations Pty Ltd",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Class",
+     "value": "Lloyd's +100A1, +LMC RESEARCH VESSEL, DP (AM) UMS, ICE 1C, IWS, SPS; DNV Silent-R",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Speed / range / endurance",
+     "value": "11 knots cruising; approximately 10,000 nautical miles; 60 days",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications",
+     "note": "The 2026 MNF Capability Prospectus quotes the 10,000 nmi range at a cruising speed of 8 knots and says the MNF may reduce range and endurance for operational reasons."
+    },
+    {
+     "label": "Accommodation",
+     "value": "60 berths: 20 ship crew and 40 science party (about 10 MNF technical staff and 30 researchers)",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Propulsion",
+     "value": "Diesel-electric: three 3000 kW MaK diesel generators; two 2600 kW propulsion motors; 1200 kW bow azimuth thruster",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Dynamic positioning",
+     "value": "Kongsberg K-Pos DP1 (AM)",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "label": "Laboratories",
+     "value": "12 on-board laboratories and 12 containerised laboratory spaces",
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    },
+    {
+     "label": "Built / delivered",
+     "value": "Design, build and commissioning contract awarded to Teekay Holdings Australia Pty Ltd (January 2011); fabrication began in Singapore in 2012; completed 2014 and delivered to Hobart on 9 September 2014",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "label": "Commissioned",
+     "value": "12 December 2014",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History",
+     "note": "NERC/ICES gives \"commissioned 2014-09-09\" and \"built 2014-08\"; the MNF history page and 2026 prospectus say delivered 9 September and commissioned 12 December 2014."
+    },
+    {
+     "label": "Homeport",
+     "value": "Hobart, Tasmania",
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Seafloor mapping and acoustics",
+     "items": [
+      "Kongsberg EM124 deep-water multibeam (100 m to full ocean depth, 11,000 m)",
+      "Kongsberg EM712 mid-water multibeam (to 2,000 m)",
+      "Kongsberg EM2040 MKII shallow-water multibeam",
+      "Kongsberg SBP29 sub-bottom profiler (to 200 m penetration)",
+      "Simrad EK80 scientific echosounder (18, 38, 70, 120, 200 and 333 kHz; port drop keel)",
+      "Kongsberg ME70 multibeam fisheries echosounder (gondola)",
+      "ADCPs: 150 kHz and 38/75 kHz (drop keels)"
+     ],
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    },
+    {
+     "group": "Oceanography",
+     "items": [
+      "CTD rosette, 24- and 36-bottle (12 L bottles), Seabird 911 CTD, to 6,000 m",
+      "Separate trace-metal-clean CTD system",
+      "TRIAXUS towed undulating profiler",
+      "XBT launcher (Deep Blue)",
+      "Teledyne RapidCAST",
+      "Deck incubation units (3)"
+     ],
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    },
+    {
+     "group": "Geoscience",
+     "items": [
+      "Giant piston corer (up to 24 m), Kasten corer, box corers, multicorer, rock dredges",
+      "GeoEel seismic streamer (600 m, 48 channels)",
+      "Micro-g LaCoste Air-Sea System II gravity meter",
+      "Marine Magnetics SeaSPY2 magnetometer",
+      "Deep-towed and drop camera systems"
+     ],
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    },
+    {
+     "group": "Atmosphere",
+     "items": [
+      "C-band Doppler weather research radar (150 km radius, 20 km height)",
+      "Aerosol Laboratory and Air Chemistry Laboratory with an air sampling mast",
+      "Nephelometer, aethalometer, CCN counter, condensation particle counters, MPSS",
+      "Greenhouse gas spectrometers, ozone analysers, radon detector",
+      "Accepted in 2018 as the first WMO Global Atmosphere Watch Regional Mobile Station"
+     ],
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Underway-data-collection/Atmospheric-sampling"
+    },
+    {
+     "group": "Underway seawater",
+     "items": [
+      "Thermosalinograph, fluorometer (chlorophyll-a, CDOM) and pCO2 system in the Underway Seawater Laboratory",
+      "Sea surface skin temperature radiometer",
+      "Near real-time underway data (NRUD)"
+     ],
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Underway-data-collection/Underway-water-sampling"
+    },
+    {
+     "group": "Deck handling",
+     "items": [
+      "A-frame (20 tonne), main crane (25 tonne at 12 m)",
+      "Winches: 2 trawl, net drum, heavy-duty towing, towed body, sediment grab, long sediment coring, 2 CTD",
+      "Two drop keels (to 4 m below the keel) and a 13 m x 9 m gondola with fixed acoustic instruments"
+     ],
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2009-05",
+     "event": "Australian Government launched an A$120 million Future Research Vessel project to replace Southern Surveyor",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2011-01",
+     "event": "Contract with Teekay Holdings Australia Pty Ltd to design, build and commission the vessel",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2014-09-09",
+     "event": "Delivered to its home port of Hobart",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2014-12-12",
+     "event": "Officially commissioned",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2015",
+     "event": "Research voyages began in early 2015 with deep-sea mooring deployments in the Southern Ocean",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2026-01-02",
+     "event": "Voyage IN2026_V01 (COOKIES) left Hobart; underway data published on the AODN Portal (CC BY 4.0)",
+     "source_url": "https://portal-beta.aodn.org.au/details/4fe6481f-9049-4237-a116-2fd4b8b3af00"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1005",
+     "text": "Replaced",
+     "note": "the MNF vessel 2003–2013 (CSIRO MNF history)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CSIRO MNF: RV Investigator",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator"
+    },
+    {
+     "title": "CSIRO MNF: RV Investigator ship specifications",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications"
+    },
+    {
+     "title": "CSIRO MNF: ship equipment and systems",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Ship-equipment-systems"
+    },
+    {
+     "title": "CSIRO MNF: Capability Prospectus (2026 edition)",
+     "url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf"
+    },
+    {
+     "title": "CSIRO MNF: history",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "title": "NERC/ICES platform code 096U",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/096U/"
+    },
+    {
+     "title": "CSIRO MNF: voyage catalogue",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Voyages-schedules/Voyages"
+    },
+    {
+     "title": "CSIRO: Near Real-time Underway Data (NRUD)",
+     "url": "https://www.marine.csiro.au/data/underway"
+    },
+    {
+     "title": "CSIRO MNF: atmospheric sampling",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Underway-data-collection/Atmospheric-sampling"
+    },
+    {
+     "title": "CSIRO MNF: underway seawater analysis",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Underway-data-collection/Underway-water-sampling"
+    },
+    {
+     "title": "AODN Portal: MNF voyage tracks overview, 1986 to present",
+     "url": "https://portal-beta.aodn.org.au/details/c836a6dc-eba7-28c3-e043-0200007fdbdb"
+    }
+   ]
+  },
+  "MV-1005": {
+   "status_note": {
+    "text": "CSIRO MNF history: Southern Surveyor completed its final voyage on 17 October 2013 and was sold to Excel International in February 2014; RV Investigator replaced it. NERC/ICES lists it as decommissioned 2014-07 and renamed Jupiter (St Kitts and Nevis).",
+    "sources": [
+     {
+      "title": "CSIRO MNF: history",
+      "url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+     },
+     {
+      "title": "NERC/ICES platform code 09SS",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09SS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1972 (NERC/ICES); the MNF history page says built in 1971 as a North Sea stern trawler",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+    },
+    {
+     "label": "MNF service",
+     "value": "MNF research vessel 2003–2013; 205 voyages, about 481,000 nautical miles",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0334",
+     "text": "Replaced",
+     "note": "replaced as the MNF vessel in 2003 (CSIRO MNF history)"
+    },
+    {
+     "rel": "successor",
+     "id": "MV-0437",
+     "text": "Replaced by",
+     "note": "Investigator was delivered to Hobart on 9 September 2014 (CSIRO MNF history)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CSIRO MNF: history",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "title": "NERC/ICES platform code 09SS",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+    }
+   ]
+  },
+  "MV-0334": {
+   "specs": [
+    {
+     "label": "Name in the directory",
+     "value": "Corrected from \"Thiger\" to \"Tiger\": the CSIRO MNF history says ORV Franklin was sold in 2003 to Sweden’s Tiger Marine Systems",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Built in Cairns 1983–85 (A$12.2 million); commissioned April 1985; first voyage June 1985",
+     "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1005",
+     "text": "Replaced by",
+     "note": "Southern Surveyor became the MNF vessel in 2003 (CSIRO MNF history)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CSIRO MNF: history",
+     "url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    }
+   ]
+  },
+  "MV-0999": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9423463",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "503540000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VMQ9273",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "09CX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/",
+     "note": "NERC/ICES: \"Operated by Australian Institute of Marine Science.\""
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10521",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "34.9 m",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "label": "Built",
+     "value": "2007",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    },
+    {
+     "label": "Role",
+     "value": "Flagship of AIMS' field research program; one of AIMS' two coastal research vessels",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "label": "Range / sea days",
+     "value": "2,700 nautical miles; up to 270 sea days a year, up to 25,000 nautical miles a year",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "label": "Voyages",
+     "value": "About 26 research cruises a year, each 7 to 21 days",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "label": "Science berths",
+     "value": "12 scientists",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "label": "Homeport",
+     "value": "Townsville (AIMS Vessel Facility, South Townsville)",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels",
+     "note": "The AIMS Vessel Facility (AVF), based in Townsville, is the home berth and central management location for AIMS’ large research vessels. The earlier \"Crawley, Western Australia\" in the directory carried no source."
+    },
+    {
+     "label": "Owner",
+     "value": "Australian Institute of Marine Science",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels",
+     "note": "AIMS calls it part of \"the AIMS research fleet\"; no AIMS page uses the word \"owner\"."
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Sensors and facilities",
+     "items": [
+      "Multibeam echosounder for 3D seabed mapping",
+      "On-board laboratories and flow-through aquaria",
+      "Deck equipment for deploying instruments",
+      "Inflatable tenders and compressors for diving operations"
+     ],
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    }
+   ],
+   "sources": [
+    {
+     "title": "AIMS: RV Solander",
+     "url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+    },
+    {
+     "title": "AIMS: Research vessels",
+     "url": "https://www.aims.gov.au/about/facilities/research-vessels"
+    },
+    {
+     "title": "NERC/ICES platform code 09CX",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+    }
+   ]
+  },
+  "MV-0176": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9240861",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    },
+    {
+     "label": "MMSI",
+     "value": "503384000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VNCF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "097H",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/",
+     "note": "NERC/ICES: \"Operated by Australian Institute of Marine Science.\""
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10519",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24 m (NERC/ICES); 23.9 m in the directory",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Built 2000; commissioned November 2000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    },
+    {
+     "label": "Role",
+     "value": "The workhorse of the AIMS fleet; Great Barrier Reef and Torres Strait field research, including the Long-Term Monitoring Program",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+    },
+    {
+     "label": "Sea days / voyages",
+     "value": "About 270 sea days a year, up to 15,000 nautical miles; an average of 26 expeditions a year, 7 to 14 days each, up to 3,000 nautical miles",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+    },
+    {
+     "label": "Science berths",
+     "value": "Up to 8 scientists per voyage",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+    },
+    {
+     "label": "Homeport",
+     "value": "Townsville (AIMS Vessel Facility)",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels",
+     "note": "The AIMS Vessel Facility (AVF), based in Townsville, is the home berth and central management location for AIMS’ large research vessels."
+    },
+    {
+     "label": "Owner",
+     "value": "Australian Institute of Marine Science",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels",
+     "note": "AIMS calls it part of \"the AIMS research fleet\"; no AIMS page uses the word \"owner\"."
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Facilities",
+     "items": [
+      "On-board laboratories and flow-through aquaria",
+      "Computing facilities",
+      "Deck equipment for deploying instruments",
+      "Inflatable tenders and compressors for diving operations"
+     ],
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-28",
+     "event": "AIMS says the vessel is over 20 years old and will be replaced this decade by a vessel with hybrid propulsion (page checked this date)",
+     "source_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+    }
+   ],
+   "sources": [
+    {
+     "title": "AIMS: RV Cape Ferguson",
+     "url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+    },
+    {
+     "title": "AIMS: Research vessels",
+     "url": "https://www.aims.gov.au/about/facilities/research-vessels"
+    },
+    {
+     "title": "NERC/ICES platform code 097H",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/097H/"
+    }
+   ]
+  },
+  "MV-1048": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9011571",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TG/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "61TG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TG/"
+    },
+    {
+     "label": "Call sign",
+     "value": "ZMFR",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Port of registry",
+     "value": "Wellington",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length / beam / draft",
+     "value": "70.0 m / 13.8 m / 7.0 m",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2,291 (NIWA); the directory had 2,282 from VesselConnect",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Built",
+     "value": "1991, Mjellem & Karlsen Verft, Norway",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Class",
+     "value": "DNV 1A1 (stern trawler / research vessel) + Ice 1C",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Owner",
+     "value": "NIWA Vessel Management Limited",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Speed / endurance",
+     "value": "10.5 knots cruising; 60 days",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Accommodation",
+     "value": "22 single and 9 double ensuite berths",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "label": "Dynamic positioning",
+     "value": "Kongsberg KPOS DP21 (DP2)",
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Acoustics",
+     "items": [
+      "Kongsberg Simrad EM 302 multibeam (30 kHz)",
+      "Simrad EK60 scientific sounder (18, 38, 70, 120, 200 kHz)",
+      "Kongsberg TOPAS PS 18 sub-bottom profiler",
+      "Geo Acoustics boomer profiler",
+      "C-MAX CM2 side scan sonar",
+      "Kongsberg HiPAP 500 USBL"
+     ],
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "group": "Data",
+     "items": [
+      "Ifremer Techsas underway data acquisition system",
+      "Automatic weather station",
+      "Scanmar net monitors",
+      "Starlink"
+     ],
+     "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0457",
+     "text": "Replaced",
+     "note": "fisheries research vessel 1969–1991 (Wikipedia: \"RV Tangaroa\")"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIWA / Earth Sciences New Zealand: RV Tangaroa",
+     "url": "https://niwa.co.nz/vessels/rv-tangaroa"
+    },
+    {
+     "title": "NERC/ICES platform code 61TG",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61TG/"
+    },
+    {
+     "title": "Wikipedia: RV Tangaroa",
+     "url": "https://en.wikipedia.org/wiki/RV_Tangaroa"
+    }
+   ]
+  },
+  "MV-0492": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9968372",
+     "source_url": "https://vesselconnect.org/vessels/1113"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length / beam / draft",
+     "value": "36.1 m / 9.5 m / 3.65 m (design)",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "492",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "label": "Class",
+     "value": "DNV 1A \"Fishing vessel\", DYNPOS-AUT, Silent A, Silent F",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "label": "Speed / range / endurance",
+     "value": "10 knots cruising, 12 maximum; 6,500 nautical miles; 30 days",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "label": "Accommodation",
+     "value": "6 crew and 9 working staff",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "label": "Design and build",
+     "value": "Designed by Skipsteknisk; built in Vigo, Spain; eight metres longer than Kaharoa",
+     "source_url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/"
+    },
+    {
+     "label": "Laboratories",
+     "value": "Dry laboratory 12.9 m²; wet laboratory 12.6 m²; operations room",
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Acoustics and positioning",
+     "items": [
+      "Kongsberg EM712 multibeam",
+      "EK80 five-channel echosounder with 150 kHz ADCP",
+      "Kongsberg HiPAP 352 acoustic positioning",
+      "KPOS DP1 dynamic positioning",
+      "Provision for Topas PS40 sub-bottom profiler and Kongsberg EM2040 multibeam"
+     ],
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "group": "Deck gear",
+     "items": [
+      "Two trawl winches (2,000 m of 16 mm wire)",
+      "CTD/camera/acoustic winch (6,500 m)",
+      "Oceanographic winch (4,000 m)",
+      "Net drum (4.3 m³)",
+      "A-frame (10 t) and starboard T-frame (5 t)",
+      "Main crane 6 t at 8 m",
+      "Aft deck 85 m²"
+     ],
+     "source_url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0491",
+     "text": "Replaced",
+     "note": "retired by NIWA on 14 April 2025 after a final voyage alongside Kaharoa II (Boating NZ)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIWA / Earth Sciences New Zealand: Kaharoa II",
+     "url": "https://niwa.co.nz/vessels/kaharoa-ii"
+    },
+    {
+     "title": "Boating New Zealand: RV Kaharoa, the end of an era (23 Apr 2025)",
+     "url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/"
+    },
+    {
+     "title": "NIWA Annual Report 2024/25",
+     "url": "https://niwa.co.nz/sites/default/files/2025-10/NIWA_Annual_Report_2025.pdf"
+    }
+   ]
+  },
+  "MV-0431": {
+   "specs": [
+    {
+     "label": "Length / beam / draft",
+     "value": "13.9 m / 4.9 m / 0.7 m",
+     "source_url": "https://niwa.co.nz/vessels/rv-ikatere"
+    },
+    {
+     "label": "Built",
+     "value": "2009; marine-grade aluminium",
+     "source_url": "https://niwa.co.nz/vessels/rv-ikatere"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "15",
+     "source_url": "https://niwa.co.nz/vessels/rv-ikatere"
+    },
+    {
+     "label": "Cruising speed",
+     "value": "28 knots",
+     "source_url": "https://niwa.co.nz/vessels/rv-ikatere"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Survey",
+     "items": [
+      "High-precision multibeam transducers",
+      "Sub-bottom profiler transducers",
+      "Radar (48 nm), Koden KGC-1 GPS plotter, Horizon GX 1500S VHF"
+     ],
+     "source_url": "https://niwa.co.nz/vessels/rv-ikatere"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIWA / Earth Sciences New Zealand: RV Ikatere",
+     "url": "https://niwa.co.nz/vessels/rv-ikatere"
+    }
+   ]
+  },
+  "MV-0491": {
+   "status_note": {
+    "text": "NIWA's fleet page now lists only Tangaroa, Kaharoa II and Ikatere. Boating New Zealand (23 April 2025) reports that Kaharoa was officially retired by NIWA on 14 April 2025 after her final voyage alongside Kaharoa II, and the NIWA Annual Report 2024/25 describes the two vessels' intercalibration to continue the Kaharoa trawl-survey time series. No standalone NIWA retirement notice was found (niwa.co.nz/vessels/rv-kaharoa returned an error).",
+    "sources": [
+     {
+      "title": "Boating New Zealand: RV Kaharoa, the end of an era (23 Apr 2025)",
+      "url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/"
+     },
+     {
+      "title": "NIWA / Earth Sciences New Zealand: vessels",
+      "url": "https://niwa.co.nz/vessels/niwa-vessels"
+     },
+     {
+      "title": "NIWA Annual Report 2024/25",
+      "url": "https://niwa.co.nz/sites/default/files/2025-10/NIWA_Annual_Report_2025.pdf"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61LY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/",
+     "note": "NERC/ICES: \"Built as Kaharoa as a fishing vessel\""
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1981 (launched 1981)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/"
+    },
+    {
+     "label": "Length",
+     "value": "28 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0492",
+     "text": "Replaced by",
+     "note": "Kaharoa II was built in Vigo, Spain (Boating NZ)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC/ICES platform code 61LY",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/"
+    },
+    {
+     "title": "Boating New Zealand: RV Kaharoa, the end of an era",
+     "url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/"
+    }
+   ]
+  },
+  "MV-0457": {
+   "status_note": {
+    "text": "Te Papa Collections dates GRV James Cook as 1969–1991 (Ministry of Agriculture and Fisheries fisheries research vessel; its organisation record is disestablished 3 December 2007). Wikipedia says it was replaced by RV Tangaroa in 1991 and scuttled on 2 December 2007. The directory operator field already read \"NO LONGER IN SERVICE\".",
+    "sources": [
+     {
+      "title": "Te Papa: GRV James Cook (1969-1991)",
+      "url": "https://collections.tepapa.govt.nz/topic/2773"
+     },
+     {
+      "title": "Te Papa: RV James Cook (organisation record)",
+      "url": "https://collections.tepapa.govt.nz/agent/4482"
+     },
+     {
+      "title": "Wikipedia: GRV James Cook",
+      "url": "https://en.wikipedia.org/wiki/GRV_James_Cook"
+     }
+    ]
+   },
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1048",
+     "text": "Replaced by",
+     "note": "1991 (Wikipedia)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Te Papa: GRV James Cook (1969-1991)",
+     "url": "https://collections.tepapa.govt.nz/topic/2773"
+    },
+    {
+     "title": "Wikipedia: GRV James Cook",
+     "url": "https://en.wikipedia.org/wiki/GRV_James_Cook"
+    }
+   ]
+  },
+  "MV-0118": {
+   "status_note": {
+    "text": "AAD: Aurora Australis concluded its Australian Antarctic service in 2020 after 31 years. RSV Nuyina arrived in Hobart on 16 October 2021 as its replacement. AAD chartered MPV Everest while Nuyina was under construction.",
+    "sources": [
+     {
+      "title": "AAD: RSV Aurora Australis 1989–2020",
+      "url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
+     },
+     {
+      "title": "AAD: RSV Nuyina history and construction",
+      "url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
+     }
+    ]
+   },
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1182",
+     "text": "Replaced by",
+     "note": "Nuyina arrived in Hobart on 16 October 2021 (AAD)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "AAD: RSV Aurora Australis 1989–2020",
+     "url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
+    }
+   ]
   }
  },
  "platform_aliases": {

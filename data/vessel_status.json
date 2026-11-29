@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -947,10 +947,11 @@
   },
   "MV-0118": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "AAD: Aurora Australis concluded its Australian Antarctic service in 2020 after 31 years. RSV Nuyina arrived in Hobart on 16 October 2021 as its replacement.",
+   "status_date": "2026-11-28",
+   "status_source": "Australian Antarctic Division: RSV Aurora Australis 1989–2020",
+   "status_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
   },
   "MV-0119": {
    "legacy_status": "active",
@@ -1427,10 +1428,16 @@
   },
   "MV-0176": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "AIMS: RV Cape Ferguson page",
+   "status_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-cape-ferguson"
+   }
   },
   "MV-0177": {
    "legacy_status": "active",
@@ -3560,9 +3567,9 @@
   "MV-0437": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
+   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked. The AODN Portal lists voyage IN2026_V01 (2 Jan to 25 Feb 2026) with underway data.",
+   "status_date": "2026-11-28",
+   "status_source": "CSIRO Marine National Facility: RV Investigator page",
    "status_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator",
    "schedule": {
     "kind": "operator",
@@ -3723,10 +3730,11 @@
   },
   "MV-0457": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "Te Papa Collections dates GRV James Cook as 1969–1991 (Ministry of Agriculture and Fisheries fisheries research vessel; its organisation record is disestablished 3 December 2007). Wikipedia says it was replaced by RV Tangaroa in 1991 and scuttled on 2 December 2007. The directory operator field already read \"NO LONGER IN SERVICE\".",
+   "status_date": "2026-11-28",
+   "status_source": "Te Papa Collections Online; Wikipedia",
+   "status_url": "https://collections.tepapa.govt.nz/topic/2773"
   },
   "MV-0458": {
    "legacy_status": "active",
@@ -3978,10 +3986,11 @@
   },
   "MV-0491": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NIWA's fleet page now lists only Tangaroa, Kaharoa II and Ikatere. Boating New Zealand (23 April 2025) reports that Kaharoa was officially retired by NIWA on 14 April 2025 after her final voyage alongside Kaharoa II, and the NIWA Annual Report 2024/25 describes the two vessels' intercalibration to continue the Kaharoa trawl-survey time series. No standalone NIWA retirement notice was found (niwa.co.nz/vessels/rv-kaharoa returned an error).",
+   "status_date": "2026-11-28",
+   "status_source": "Boating New Zealand; NIWA fleet page; NIWA Annual Report 2024/25",
+   "status_url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/"
   },
   "MV-0492": {
    "legacy_status": "active",
@@ -8140,10 +8149,16 @@
   },
   "MV-0999": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "AIMS: RV Solander page",
+   "status_url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+   }
   },
   "MV-1000": {
    "legacy_status": "active",
@@ -8200,10 +8215,11 @@
   },
   "MV-1005": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "CSIRO MNF history: Southern Surveyor completed its final voyage on 17 October 2013 and was sold to Excel International in February 2014; RV Investigator replaced it. NERC/ICES lists it as decommissioned 2014-07 and renamed Jupiter (St Kitts and Nevis).",
+   "status_date": "2026-11-28",
+   "status_source": "CSIRO Marine National Facility: History; NERC/ICES 09SS",
+   "status_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
   },
   "MV-1006": {
    "legacy_status": "active",
@@ -9604,6 +9620,19 @@
    "status_date": "2026-11-28",
    "status_source": "ResearchVessels.org legacy database; NAVSEA PEO Ships (AGOR page)",
    "status_url": "https://www.navsea.navy.mil/Home/Team-Ships/PEO-Ships/AGOR/"
+  },
+  "MV-1182": {
+   "legacy_status": "active",
+   "status": "Active",
+   "status_basis": "AAD's Nuyina page lists news dated 20 October 2026 (Nuyina takes expeditioners and excavators to Davis research station) and 16 November 2026, and the Australian Antarctic Data Centre lists voyage data records for 2025-26 (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "Australian Antarctic Division: RSV Nuyina page and news",
+   "status_url": "https://www.antarctica.gov.au/nuyina/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.antarctica.gov.au/nuyina/"
+   }
   }
  }
 }
