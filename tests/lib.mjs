@@ -1,7 +1,35 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import net from 'node:net';
 export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-export async function start({port,base,shots,ud}){
+export function free_port(){
+ return new Promise((resolve,reject)=>{
+  const s=net.createServer();
+  s.unref();
+  s.on('error',reject);
+  s.listen(0,'127.0.0.1',()=>{
+   const p=s.address().port;
+   s.close(err=>err?reject(err):resolve(p));
+  });
+ });
+}
+/* Poll until expr evaluates without error to a defined, non-null value.
+   ctx is a start() handle or an ev() function. On timeout returns {__err:'timeout'}. */
+export async function waitEv(ctx,expr,opts={}){
+ const ev=typeof ctx==='function'?ctx:ctx.ev;
+ const timeout=opts.timeout??15000, interval=opts.interval??250;
+ const t0=Date.now();
+ let last=null;
+ while(Date.now()-t0<timeout){
+  const r=await ev(expr);
+  if(r!==undefined&&r!==null&&!(r&&typeof r==='object'&&r.__err))return r;
+  last=r;
+  await sleep(interval);
+ }
+ return {__err:'timeout',last};
+}
+export async function start({port,base,shots,ud}={}){
+ if(port==null||port==='')port=await free_port();
  const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-p2-'+port+'-'+Date.now(),'about:blank'],{stdio:'ignore'});
  for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
  const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
@@ -24,7 +52,7 @@ export async function start({port,base,shots,ud}){
  const R={checks:[]};const ok=(name,pass,info)=>{R.checks.push({name,pass:!!pass,info:info??null})};
  const done=(label)=>{const fails=R.checks.filter(c=>!c.pass);console.log(JSON.stringify(R.checks.filter(c=>!c.pass),null,1));console.log(label+' SUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));return fails.length};
  const close=()=>{try{ws.close()}catch{}chrome.kill()};
- return {send,ev,nav,shot,viewport,ok,R,T,done,close,sleep};
+ return {send,ev,nav,shot,viewport,ok,R,T,done,close,sleep,waitEv:(e,o)=>waitEv({ev},e,o),port};
 }
 export const AUDIT=`(()=>{const DOM=['researchvessels.org','oceandata.org','macrofirm.org','oceanbytes.org'];const isInt=h=>h===location.hostname||DOM.some(d=>h===d||h.endsWith('.'+d));const o={ext:0,extOk:0,int:0,intBad:0,bad:[]};
 for(const a of document.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}if(u.protocol!=='http:'&&u.protocol!=='https:')continue;const rel=(a.getAttribute('rel')||'').split(/\\s+/);

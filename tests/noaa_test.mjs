@@ -1,10 +1,10 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 // NOAA fleet cleanup 2026-11-28: Under Construction status, Pisces merge, Brown tracks/profile, OMAO fields, institutions, XSS.
 import fs from 'node:fs';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/noaa/';
-const t=await start({port:9491,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const SEVEN=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
@@ -95,13 +95,17 @@ ok('Okeanos links Discoverer MV-0262 and no longer says "not in the registry yet
 await nav('fleet.html',3500);
 ok('fleet KPIs say "in service"',/in service/.test(await ev(`document.getElementById('kpis')?.innerText||''`)));
 await nav('index.html',3000);
-s=await ev(`({n:document.querySelector('#stat-vessels .rv-stat')?.textContent,ships:RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length,txt:document.querySelector('main').innerText})`);
-ok('home vessel count matches the ship records and the note says it includes retired and under-construction ships',s.n===RV_fmt(s.ships)&&/under construction/.test(s.txt),s.n+' vs '+s.ships);
-function RV_fmt(n){return n.toLocaleString('en-US')}
+s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
+ const n=document.querySelector('#stat-vessels .rv-stat')?.textContent;if(!n)throw new Error('stat-vessels not rendered');
+ const ships=RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;
+ return {n,ships,txt:document.querySelector('main').innerText}})()`);
+if(s&&s.__err)ok('home vessel count matches the ship records and the note says it includes retired and under-construction ships',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('home vessel count matches the ship records and the note says it includes retired and under-construction ships',s.n===RV_fmt(s.ships)&&/under construction/.test(s.txt),s.n+' vs '+s.ships);
+function RV_fmt(n){return (n==null||typeof n.toLocaleString!=='function')?String(n):n.toLocaleString('en-US')}
 
 /* XSS clone */
 if(XBASE){
- t.close();const x=await start({port:9492,base:XBASE});
+ t.close();const x=await start({base:XBASE});
  for(const p of ['vessel.html?id=MV-0894','vessel.html?id=MV-0262','vessels.html?q=Ron&status=all','vessels.html?status=Under%20Construction','platforms.html?q=R104']){
   await x.nav(p,4000);
   const r=await x.ev(`({pwn:window.__pwn||null,img:document.querySelectorAll('main img[src="x"]').length,js:[...document.querySelectorAll('a[href^="javascript:"]')].length})`);

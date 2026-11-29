@@ -2,11 +2,11 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // Review fixes 2026-11-27: one block of checks per item (1-9), plus screenshots at 1280 and 375 px.
 import fs from 'node:fs';
 import path from 'node:path';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const SITE=__ROOT;
-const t=await start({port:9481,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const MERGED={'MV-0054':'whoi-alvin','MV-0462':'whoi-jason','MV-1092':'whoi-sentry','MV-0280':'whoi-dsl120a','MV-0974':'jamstec-shinkai6500','MV-1099':'jamstec-urashima8000'};
@@ -92,10 +92,14 @@ await shot('map_tracks_1280.png',false);
 
 /* ---------- item 5: home counts ---------- */
 await nav('index.html',3000);
-s=await ev(`(()=>{const V=RV.vessels();const ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;const P=(RV_PLATFORMS.platforms||[]).length;
+s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
+ const V=RV.vessels();const ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;const P=(RV_PLATFORMS.platforms||[]).length;
  const num=id=>+(document.getElementById(id)?.innerText.match(/[\\d,]+/)?.[0]||'').replace(/,/g,'');
- return {ships,plat:P+(V.length-ships),sv:num('stat-vessels'),sp:num('stat-platforms'),tv:document.getElementById('stat-vessels')?.innerText,tp:document.getElementById('stat-platforms')?.innerText}})()`);
-ok('5 home shows research vessels ('+s.sv+') and platforms ('+s.sp+') separately, computed from data',s.sv===s.ships&&s.sp===s.plat&&s.sv>1000&&s.sp>90&&/vessel/i.test(s.tv)&&/platform/i.test(s.tp),s);
+ const sv=num('stat-vessels'),sp=num('stat-platforms');
+ if(!sv)throw new Error('stat-vessels not rendered');
+ return {ships,plat:P+(V.length-ships),sv,sp,tv:document.getElementById('stat-vessels')?.innerText,tp:document.getElementById('stat-platforms')?.innerText}})()`);
+if(s&&s.__err)ok('5 home shows research vessels and platforms separately, computed from data',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('5 home shows research vessels ('+s.sv+') and platforms ('+s.sp+') separately, computed from data',s.sv===s.ships&&s.sp===s.plat&&s.sv>1000&&s.sp>90&&/vessel/i.test(s.tv)&&/platform/i.test(s.tp),s);
 
 /* ---------- item 6: platform display names ---------- */
 await nav('platforms.html',3000);

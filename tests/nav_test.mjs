@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-const t=await start({port:9531,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport,send}=t;
 
 const TOP_LABELS=['Home','Explore','Map/Tracks','Fleet','Operators','Resources','About'];

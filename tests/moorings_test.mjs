@@ -3,10 +3,10 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // four Retired IMOS Deep Water Arrays, the Bureau of Meteorology institution, operator links, licences, no imported data, no NRS or NZ records,
 // no condition form for moorings, the Investigator page, sitemap; plus hostile-input checks on every new field in the XSS clone.
 import fs from 'node:fs';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/moorings/';
-const t=await start({port:9521,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const J=f=>JSON.parse(fs.readFileSync(__ROOT+f,'utf8'));
@@ -139,8 +139,12 @@ await nav('uncrewed.html',3500);
 s=await ev(`(()=>{const r=document.querySelector('tr[data-class="mooring"]');return {row:r?r.innerText.replace(/\\s+/g,' '):null,lead:document.querySelector('.lead').innerText}})()`);
 ok('uncrewed.html has a Mooring class row counting seven platform records, and the lead mentions moorings',s.row&&/Mooring/.test(s.row)&&/\b7\b/.test(s.row)&&/moorings/.test(s.lead),s);
 await nav('index.html',3500);
-s=await ev(`({n:document.querySelector('#stat-platforms .rv-stat')?.textContent,calc:(()=>{const V=RV.vessels(),ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel'));return (RV_PLATFORMS.platforms.length+V.length-ships.length).toLocaleString('en-US')})()})`);
-ok('home platform count includes the seven moorings and matches the live formula ('+s.n+')',s.n===s.calc,s);
+s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
+ const n=document.querySelector('#stat-platforms .rv-stat')?.textContent;if(!n)throw new Error('stat-platforms not rendered');
+ const V=RV.vessels(),ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel'));
+ return {n,calc:(RV_PLATFORMS.platforms.length+V.length-ships.length).toLocaleString('en-US')}})()`);
+if(s&&s.__err)ok('home platform count includes the seven moorings and matches the live formula',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('home platform count includes the seven moorings and matches the live formula ('+s.n+')',s.n===s.calc,s);
 await nav('vehicle_condition_form.html?platform=imos-sots-sofs',3000);
 s=await ev(`({opts:[...document.querySelectorAll('#f-vclass option')].map(o=>o.value),cls:document.getElementById('f-vclass')?.value,note:document.getElementById('vcf-note')?.innerText||''})`);
 ok('the Vehicle Condition Form has no "mooring" option and pre-fills the rest of a mooring record without error',!s.opts.includes('mooring')&&s.opts.includes('glider')&&clean().length===0,s);
@@ -153,7 +157,7 @@ ok('no script errors on the last pages visited',clean().length===0,clean());
 
 /* ---- XSS clone ---- */
 if(XBASE){
- t.close();const x=await start({port:9522,base:XBASE});
+ t.close();const x=await start({base:XBASE});
  const pages=[...IDS.map(i=>'platform.html?id='+i),'platforms.html?class=mooring&autonomy=all','platforms.html?autonomy=all&q=SOFS','platforms.html?autonomy=all&inst=bom','vessels.html?class=mooring&autonomy=all',
    'institution.html?id=bom','institution.html?id=csiro','institution.html?id=imos','institutions.html?q=Bureau','vessel.html?id=MV-0437','uncrewed.html','vehicle_condition_form.html?platform=imos-sots-sofs','index.html'];
  for(const p of pages){
