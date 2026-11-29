@@ -6,7 +6,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"; TAG=${1:-run}
 OUT="$HERE/out"; mkdir -p "$OUT/shots/phase1"
 free_port(){ python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'; }
 P1=$(free_port); P2=$(free_port); XSS=$(mktemp -d /tmp/rv_xss_XXXX)
-python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_japan.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_moorings.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
+python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_japan.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_moorings.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_fleet.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
 python3 "$HERE/tools/ghp_server.py" "$ROOT" $P1 & S1=$!
 python3 "$HERE/tools/ghp_server.py" "$XSS/site" $P2 & S2=$!
 trap 'kill $S1 $S2 2>/dev/null; rm -rf "$XSS"' EXIT
@@ -27,4 +27,5 @@ run au_nz_test BASE=$B XBASE=$X timeout 900 node tests/au_nz_test.mjs
 run japan_test BASE=$B XBASE=$X timeout 900 node tests/japan_test.mjs
 run moorings_test BASE=$B XBASE=$X timeout 900 node tests/moorings_test.mjs
 run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
+run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
