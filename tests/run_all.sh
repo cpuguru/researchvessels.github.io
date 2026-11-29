@@ -26,4 +26,5 @@ run noaa_test BASE=$B XBASE=$X timeout 900 node tests/noaa_test.mjs
 run au_nz_test BASE=$B XBASE=$X timeout 900 node tests/au_nz_test.mjs
 run japan_test BASE=$B XBASE=$X timeout 900 node tests/japan_test.mjs
 run moorings_test BASE=$B XBASE=$X timeout 900 node tests/moorings_test.mjs
+run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
