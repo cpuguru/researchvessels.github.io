@@ -7,7 +7,7 @@ const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const J=f=>JSON.parse(fs.readFileSync(SITE+f,'utf8'));
 const PD=J('data/platforms.json'),PL=PD.platforms,VES=JSON.parse(fs.readFileSync(SITE+'data/vessels.json','utf8').replace(/:NaN/g,':null')),EX=J('data/vessel_extra.json'),RES=J('data/resources.json'),DEP=J('data/uncrewed_deployments.json');
 const VID=new Set(VES.map(v=>v.id));
-const t=await start({port:9421,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,viewport,ok,T,send}=t;
 
 // ================= data =================

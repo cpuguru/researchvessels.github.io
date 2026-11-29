@@ -3,7 +3,7 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8853/';
-const t=await start({port:9483,base:BASE,shots:process.env.SHOTS||__OUT+'shots/'});
+const t=await start({base:BASE,shots:process.env.SHOTS||__OUT+'shots/'});
 const {ev,nav,ok,T,shot,viewport}=t;
 await viewport(1280,900,false);
 const pages=['vessel.html?id=MV-0112','vessel.html?id=MV-0423','vessel.html?id=MV-EVIL','vessel.html?id=MV-0001','vessel.html?id=MV-0002','vessel.html?id=MV-0003',

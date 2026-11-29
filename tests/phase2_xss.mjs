@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8823/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-const t=await start({port:9441,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,send}=t;
 const pages=[
  'platform.html?id=evil-plat','platform.html?id=whoi-alvin','vessel.html?id=MV-EVIL','vessel.html?id=MV-0112','uncrewed.html','uncrewed.html?x=%3Cimg%20src=x%20onerror=window.__pwn=5%3E',

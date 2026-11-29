@@ -2,10 +2,10 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // Australia / New Zealand fleet (P1) 2026-11-28: Nuyina, Investigator/CSIRO MNF alias, AIMS vessels, Earth Sciences New Zealand (NIWA),
 // retirements, Franklin name, Resources links, sourcing of every new value, no tracks or NIWA DataHub imports, XSS on the new fields.
 import fs from 'node:fs';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/au_nz/';
-const t=await start({port:9511,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const J=f=>JSON.parse(fs.readFileSync(__ROOT+f,'utf8'));
@@ -129,12 +129,16 @@ s=await ev(`(()=>{const hs=[...document.querySelectorAll('main a[href]')];return
 ok('Resources page shows the four new links; every outbound link opens in a new tab with noopener and no noreferrer',NEWRES.every(([u])=>s.hrefs.includes(u))&&s.a.ext>0&&s.a.ext===s.a.extOk&&s.a.intBad===0,s.a.bad.slice(0,5));
 ok('Resources page has no script errors',clean().length===0,clean());
 await nav('index.html',3000);
-s=await ev(`({n:document.querySelector('#stat-vessels .rv-stat')?.textContent,ships:RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length})`);
-ok('home vessel count matches the ship records ('+s.n+' vs '+s.ships+')',s.n===s.ships.toLocaleString('en-US'),s);
+s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
+ const n=document.querySelector('#stat-vessels .rv-stat')?.textContent;if(!n)throw new Error('stat-vessels not rendered');
+ const ships=RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;
+ return {n,ships}})()`);
+if(s&&s.__err)ok('home vessel count matches the ship records',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('home vessel count matches the ship records ('+s.n+' vs '+s.ships+')',s.n===s.ships.toLocaleString('en-US'),s);
 
 /* ---- XSS clone ---- */
 if(XBASE){
- t.close();const x=await start({port:9512,base:XBASE});
+ t.close();const x=await start({base:XBASE});
  for(const p of ['vessel.html?id=MV-1182','vessel.html?id=MV-0437','vessel.html?id=MV-0999','vessel.html?id=MV-0491','vessel.html?id=MV-0457','vessel.html?id=MV-0118','vessel.html?id=MV-1005','vessel.html?id=MV-0334',
    'institution.html?id=esnz','institution.html?id=aad','institution.html?id=aims','institution.html?id=csiro-mnf','institution.html?id=csiro','institutions.html?q=NIWA','vessels.html?q=Nuyina&status=all','vessels.html?status=Retired','resources.html','map.html']){
   await x.nav(p,4500);

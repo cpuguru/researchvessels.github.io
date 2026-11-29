@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8871/',XBASE=process.env.XBASE||'http://127.0.0.1:8873/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-const t=await start({port:9581,base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport,send}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|Failed to fetch[\s\S]*maplibre-gl/.test(e));
 const ST=`({on:document.getElementById('trk-on').checked,n:+document.getElementById('trk-panel').dataset.tracks,st:document.getElementById('trk-status').innerText,
@@ -81,7 +81,7 @@ for(const [p,n] of [['map.html?bbox=-98,18,-80,31','map_gulf_of_mexico'],['map.h
  const o=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})`);ok('375px '+p+': no horizontal overflow',o.sw<=o.cw+1,o);await shot(n+'_375.png',true);}
 await viewport(1280,900,false);await nav('map.html?tracks=off',5000);await shot('map_tracks_off_1280.png',false);
 // hostile track data on the XSS clone
-const x=await start({port:9583,base:XBASE});
+const x=await start({base:XBASE});
 for(const p of ['map.html','map.html?bbox=-76,36,-72,40','map.html?bbox=-76,36,-72,40&y0=2099&y1=2099']){
  await x.nav(p,2000);
  if(p==='map.html')await waitTracks(x,p);

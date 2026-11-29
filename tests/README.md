@@ -16,6 +16,8 @@ bash tests/run_all.sh [tag]
 
 The runner picks two free local ports. It serves the repo on one, and on the other it serves a temporary copy with hostile data injected (`tests/tools/inject_*.py`, under `/tmp`, removed afterwards). It then runs each suite and writes `tests/out/<tag>_status.txt`, one log per suite, and screenshots under `tests/out/shots/`. `tests/out/` is git-ignored. A full run takes about 45 minutes.
 
+Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, used by `start()` and the phase1 suites) so two suites or two `run_all.sh` processes cannot collide on a hardcoded port.
+
 ## Suites
 
 | File | What it checks |
@@ -39,9 +41,11 @@ BASE=http://127.0.0.1:8899/ node tests/where_test.mjs
 
 Its hostile-data checks also need `XBASE` (a server for the injected copy). `SITE`, `SHOTS`, `OUT` and `RV_OUT` override the default paths.
 
-## Waiting for cruise tracks
+## Waiting for cruise tracks and home-page data
 
 `where_test.mjs` polls until all three tracked ships appear in the recent-cruise list (and reloads once if a load finished short). `map.html` retries a dropped track-file fetch twice. Those files are large, and a single fixed sleep after the first page load was not reliable.
+
+`waitEv` in `lib.mjs` polls a page expression until it evaluates without error to a defined, non-null value (15s default, 250ms interval). The home-page vessel and platform count checks in `noaa_test`, `au_nz_test`, `japan_test`, `review_test` and `moorings_test` use it, so a slow first paint cannot crash the suite (the old failure was `TypeError` on `toLocaleString` when `RV` was not loaded yet). A timeout is recorded as a failed check, not an uncaught exception.
 
 ## Known noise on a sandboxed machine
 

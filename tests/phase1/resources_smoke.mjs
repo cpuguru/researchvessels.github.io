@@ -1,9 +1,10 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('../out/',import.meta.url));
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { free_port } from '../lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8805/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/phase1/';
-const port=9382;const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-phase1res-'+Date.now(),'about:blank'],{stdio:'ignore'});
+const port=await free_port();const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-phase1res-'+Date.now(),'about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
 const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
