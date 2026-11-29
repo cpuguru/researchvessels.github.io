@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* identity */
  const mf=(window.RV_MANUFACTURERS&&RV_MANUFACTURERS.manufacturers)||[];
  const mfMatch=p.manufacturer?mf.find(m=>String(m.name).toLowerCase().startsWith(String(p.manufacturer).toLowerCase().split(' (')[0])):null;
- const ids=p.external_ids||{},idLabels={wmo_id:'WMO ID',ices_c17:'ICES platform code (C17)'};
+ const ids=p.external_ids||{},idLabels={wmo_id:'WMO ID',ices_c17:'ICES platform code (C17)',imos_platform_code:'IMOS platform code'};
  kids.push(sec('id-h','Identity',dl([
    ['Class',(P.CLASS_NAME[p.platform_class]||p.platform_class)],
    ['Autonomy',[RV.autonomyBadge(p.autonomy),p.autonomy_basis?h('div',{class:'small text-body-secondary mt-1'},p.autonomy_basis):null]],
@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded',()=>{
        ch.length>1?h('span',{class:'small text-body-secondary'},' (part of '+ch.slice(0,-1).reverse().map(P.instLabel).join(', ')+')'):null,a.note?h('div',{class:'small text-body-secondary'},a.note):null,cite(a.source_id))})):null],
    ['Countries',(p.countries||[]).map(P.countryName).join(', ')],
    ['Collection',p.collection],
+   ['Part of',P.partOf(p)?[h('a',{href:P.detailHref(P.partOf(p).platform_id),'data-part-of':P.partOf(p).platform_id},P.displayName(P.partOf(p))),' ',P.classBadge(P.partOf(p).platform_class)]:null],
+   ['Components',P.componentsOf(p).length?h('ul',{class:'list-unstyled mb-0',id:'components'},P.componentsOf(p).map(c=>h('li',{class:'mb-1','data-component':c.platform_id},h('a',{href:P.detailHref(c.platform_id)},P.displayName(c)),' ',P.classBadge(c.platform_class),' ',P.statusBadge(c.status),c.status_date?h('span',{class:'small text-body-secondary ms-1'},'as of '+c.status_date):null))):null],
    ['Commissioned',p.commissioned],
    ['Also in vessel directory',p.vessel_id&&own(RV.byId(),String(p.vessel_id))?[h('a',{href:RV.vesselHref(String(p.vessel_id))},RV.byId()[String(p.vessel_id)].name||String(p.vessel_id)),h('span',{class:'small text-body-secondary'},' ('+String(p.vessel_id)+')')]:null],
    ['Merged vessel entry',p.vessel_id&&RV.platformAlias(String(p.vessel_id))===p.platform_id?[h('span',null,'The vessel directory used to list this as '),h('code',null,String(p.vessel_id)),p.legacy_vessel_record&&p.legacy_vessel_record.name?h('span',null,' (\u201c'+String(p.legacy_vessel_record.name)+'\u201d)'):null,h('span',null,'. That entry was merged into this record on 2026-11-27; old links open this page.')]:null],
@@ -132,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const ph=p.photos||[];
  if(ph.length)kids.push(sec('ph-h','Photos',h('p',{class:'small text-body-secondary mb-1'},'Links only. We do not copy photos without permission.'),h('ul',{class:'mb-0'},ph.map(x=>h('li',null,h('a',{href:x.url},x.label||'Photo'),x.credit?h('div',{class:'small text-body-secondary'},'Credit: '+x.credit+(x.licence?'. '+x.licence+'.':'')):null,cite(x.source_id))))));
  if((p.notes||[]).length)kids.push(sec('no-h','Notes',h('ul',{class:'mb-0'},p.notes.map(n=>h('li',null,n)))));
- kids.push(sec('vc-h','Condition form',h('p',{class:'mb-0'},h('a',{href:RVP.VCF_HREF(p.platform_id),'data-vcf':'1'},'Vehicle Condition Form'),' (draft). A printable checklist for inspecting this kind of vehicle. It opens pre-filled with this record and nothing is sent anywhere.')));
+ if(p.platform_class!=='mooring')kids.push(sec('vc-h','Condition form',h('p',{class:'mb-0'},h('a',{href:RVP.VCF_HREF(p.platform_id),'data-vcf':'1'},'Vehicle Condition Form'),' (draft). A printable checklist for inspecting this kind of vehicle. It opens pre-filled with this record and nothing is sent anywhere.')));
  /* provenance */
  const pv=p.provenance||{};
  kids.push(sec('pv-h','Provenance',dl([['Record status',pv.record_status?h('span',{class:'badge text-bg-warning'},pv.record_status):null],['Last verified',pv.last_verified],['Method',pv.verified_by],['Confidence',pv.confidence],['Known gaps',(pv.gaps||[]).join('; ')]]),

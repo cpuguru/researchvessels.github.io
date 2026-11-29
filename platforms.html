@@ -9,7 +9,7 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Platforms beyond ships</h1>
-<p class="lead text-body-secondary">Gliders, AUVs, ROVs, crewed submersibles, uncrewed surface and aerial vehicles, and other non-ship research platforms, listed by the institution or group that owns or operates them. The first set covers the University of Delaware Robotic Discovery Laboratories; WHOI, Rutgers RU COOL, NOAA, public U.S. Navy entries and a sample of international operators were added as examples. Everything here is built only from public sources.</p>
+<p class="lead text-body-secondary">Gliders, AUVs, ROVs, crewed submersibles, uncrewed surface and aerial vehicles, deep-water moorings, and other non-ship research platforms, listed by the institution or group that owns or operates them. The first set covers the University of Delaware Robotic Discovery Laboratories; WHOI, Rutgers RU COOL, NOAA, public U.S. Navy entries and a sample of international operators were added as examples. Everything here is built only from public sources.</p>
 <div class="alert alert-warning" role="note"><strong>Draft &ndash; unverified; corrections welcome at <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</strong> No operator has confirmed these records. Unknown values are left blank, and every spec shows where it came from. The status labels are our reading of the evidence, not an official statement. Military entries carry only openly published information and are flagged as limited.</div>
 <form class="row g-2 align-items-end mb-3" role="search" onsubmit="return false">
  <div class="col-12 col-lg-3"><label class="form-label fw-semibold small mb-1" for="q">Search</label><input class="form-control" id="q" type="search" maxlength="80" placeholder="e.g. Alvin, Slocum, RU29, OTIS, 4801927"></div>
@@ -95,7 +95,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  const rowOf=p=>{
    const nameCell=h('td',null,h('a',{href:P.detailHref(p.platform_id),class:'fw-semibold'},P.displayName(p)),
      p.platform_id?h('div',{class:'small text-body-secondary font-monospace rv-raw-id'},p.platform_id):null,
-     p.aliases&&p.aliases.length?h('div',{class:'small text-body-secondary'},'also: '+p.aliases.slice(0,3).join(', ')):null);
+     p.aliases&&p.aliases.length?h('div',{class:'small text-body-secondary'},'also: '+p.aliases.slice(0,3).join(', ')):null,
+     P.partOf(p)?h('div',{class:'small text-body-secondary','data-part-of':P.partOf(p).platform_id},'part of ',h('a',{href:P.detailHref(P.partOf(p).platform_id)},P.displayName(P.partOf(p)))):null);
    const mm=h('td',{class:'d-none d-md-table-cell'},p.model||'',p.manufacturer?h('div',{class:'small text-body-secondary'},p.manufacturer):null);
    const st=h('td',null,P.statusBadge(p.status),p.status_date?h('div',{class:'small text-body-secondary'},'as of '+p.status_date):null);
    const dp=P.depthOf(p),ld=P.lastDate(p);

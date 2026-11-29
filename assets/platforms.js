@@ -8,8 +8,8 @@
   const validId=s=>typeof s==='string'&&ID_RE.test(s);
   const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
   const D=()=>window.RV_PLATFORMS||{platforms:[],sources:{},spec_basis_labels:{},excluded:[]};
-  const CLASSES=[['glider','Glider'],['AUV','AUV'],['ROV','ROV'],['HROV','Hybrid ROV/AUV'],['HOV','HOV (crewed)'],['towed','Towed'],['USV','USV'],['UAV','UAV'],['UGV','UGV'],['HFR','HF radar'],['profiling float','Profiling float']];
-  const CLASS_NAME={glider:'Underwater glider',AUV:'Autonomous underwater vehicle',ROV:'Remotely operated vehicle',HROV:'Hybrid remotely operated / autonomous vehicle',HOV:'Human-occupied vehicle (crewed submersible)',towed:'Towed vehicle or sled',USV:'Uncrewed surface vehicle',UAV:'Uncrewed aerial vehicle',UGV:'Uncrewed ground vehicle',HFR:'HF radar (shore-based network)', 'profiling float':'Profiling float (Argo-style)'};
+  const CLASSES=[['glider','Glider'],['AUV','AUV'],['ROV','ROV'],['HROV','Hybrid ROV/AUV'],['HOV','HOV (crewed)'],['towed','Towed'],['USV','USV'],['UAV','UAV'],['UGV','UGV'],['HFR','HF radar'],['profiling float','Profiling float'],['mooring','Mooring']];
+  const CLASS_NAME={glider:'Underwater glider',AUV:'Autonomous underwater vehicle',ROV:'Remotely operated vehicle',HROV:'Hybrid remotely operated / autonomous vehicle',HOV:'Human-occupied vehicle (crewed submersible)',towed:'Towed vehicle or sled',USV:'Uncrewed surface vehicle',UAV:'Uncrewed aerial vehicle',UGV:'Uncrewed ground vehicle',HFR:'HF radar (shore-based network)', 'profiling float':'Profiling float (Argo-style)',mooring:'Mooring (fixed, moored observatory or array)'};
   /* Status vocabulary is shared with ships (assets/app.js: RV.STATUS_LEVELS). */
   const STATUSES=RV.STATUS_LEVELS.slice();
   const STATUS_HELP=RV.STATUS_HELP;
@@ -35,6 +35,9 @@
     const h=(...a)=>RV.h(...a);
   const byId=()=>{const m=Object.create(null);D().platforms.forEach(p=>{m[p.platform_id]=p});return m};
   const find=id=>{if(!validId(id))return null;const m=byId();return m[id]||null};
+  /* part_of (child -> parent collection record) and its reverse. Only ids that pass validId and resolve are used; a record can not be its own parent. */
+  const partOf=p=>{const x=p&&p.part_of;if(!validId(x)||x===p.platform_id)return null;return find(x)};
+  const componentsOf=p=>p&&validId(p.platform_id)?D().platforms.filter(c=>c&&c.platform_id!==p.platform_id&&c.part_of===p.platform_id):[];
   const detailHref=id=>'platform.html?id='+encodeURIComponent(String(id));
   const classBadge=c=>h('span',{class:'badge text-bg-light border text-dark',title:own(CLASS_NAME,c)?CLASS_NAME[c]:''},c==null?'':String(c));
   const statusBadge=s=>RV.statusBadge(s);
@@ -104,6 +107,6 @@
   const accessOf=p=>{const a=p&&p.access;return a&&typeof a==='object'?a:null};
   const triState=v=>v===true?'Yes':v===false?'No':'Not stated';
   const VCF_HREF=id=>'vehicle_condition_form.html'+(id?'?platform='+encodeURIComponent(String(id)):'');
-  window.RVP={displayName,ownerShort,sortPlatforms,SORTS,roleLabel,supportList,vehiclesFor,accessOf,triState,VCF_HREF,own,data:D,CLASSES,CLASS_NAME,STATUSES,STATUS_HELP,OWNERSHIP,ROLES,COMPLETENESS,COUNTRY,countryName,validId,find,detailHref,classBadge,statusBadge,fmtValue,basisLabel,depthKindLabel,enduranceKindLabel,depthOf,enduranceOf,surveySpeedOf,autonomyBadge,lastDate,mailLink,draftNotice,DRAFT_TEXT,
+  window.RVP={partOf,componentsOf,displayName,ownerShort,sortPlatforms,SORTS,roleLabel,supportList,vehiclesFor,accessOf,triState,VCF_HREF,own,data:D,CLASSES,CLASS_NAME,STATUSES,STATUS_HELP,OWNERSHIP,ROLES,COMPLETENESS,COUNTRY,countryName,validId,find,detailHref,classBadge,statusBadge,fmtValue,basisLabel,depthKindLabel,enduranceKindLabel,depthOf,enduranceOf,surveySpeedOf,autonomyBadge,lastDate,mailLink,draftNotice,DRAFT_TEXT,
     instData:ID,instMap,findInst,instChildren,instDesc,instRoot,instChain,instHref,instLabel,affs,platInsts,operatorsOf};
 })();
