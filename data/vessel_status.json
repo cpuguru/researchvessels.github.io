@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -1270,10 +1270,16 @@
   },
   "MV-0156": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Tokai University's page names the research and training ship Bosei Maru (2,174 international gross tons) (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Tokai University: Bosei Maru",
+   "status_url": "https://www.tokai.ac.jp/educational_facilities/bouseimaru/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.tokai.ac.jp/educational_facilities/bouseimaru/"
+   }
   },
   "MV-0157": {
    "legacy_status": "active",
@@ -1628,10 +1634,16 @@
   },
   "MV-0201": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "JAMSTEC's research vessel list names Chikyu, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it with Yokosuka as base port; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+   }
   },
   "MV-0202": {
    "legacy_status": "active",
@@ -1649,10 +1661,11 @@
   },
   "MV-0204": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JMA’s Okinawa page: Chofu Maru made its last PN-line observation in February 2010, and Ryofu Maru and Keifu Maru took the line over from April 2010.",
+   "status_date": "2026-11-28",
+   "status_source": "JMA Okinawa Local Meteorological Observatory: PN line",
+   "status_url": "https://www.jma-net.go.jp/okinawa/know/kaiyo/pn.html"
   },
   "MV-0205": {
    "legacy_status": "active",
@@ -2761,10 +2774,11 @@
   },
   "MV-0338": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC/ICES 49FQ records Fuji Maru (trawler, 51.2 m, built 1988) as decommissioned in 2011; it became Tron.",
+   "status_date": "2026-11-28",
+   "status_source": "NERC/ICES platform vocabulary (C17)",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FQ/"
   },
   "MV-0339": {
    "legacy_status": "active",
@@ -3180,10 +3194,16 @@
   },
   "MV-0391": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "JAMSTEC's research vessel list names Hakuho Maru, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+   }
   },
   "MV-0392": {
    "legacy_status": "active",
@@ -3194,10 +3214,16 @@
   },
   "MV-0393": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists Hamashio of the 3rd Regional Coast Guard Headquarters; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "Cabinet Office: survey ship register FY2026",
+   "status_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+   }
   },
   "MV-0394": {
    "legacy_status": "active",
@@ -3373,17 +3399,24 @@
   },
   "MV-0414": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-0415": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC/ICES 49YQ records Hokusei Maru (built 1976, 62.3 m) as decommissioned in 2002; it became Spy, Zodiac, Voyager and Arctic.",
+   "status_date": "2026-11-28",
+   "status_source": "NERC/ICES platform vocabulary (C17)",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YQ/"
   },
   "MV-0416": {
    "legacy_status": "active",
@@ -3979,10 +4012,16 @@
   },
   "MV-0490": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Kagoshima University's training-ship page names Kagoshima Maru and links its FY2026 voyage plan (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Kagoshima University: training ships",
+   "status_url": "https://www.fish.kagoshima-u.ac.jp/tvs/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fish.kagoshima-u.ac.jp/tvs/"
+   }
   },
   "MV-0491": {
    "legacy_status": "active",
@@ -4034,10 +4073,16 @@
   },
   "MV-0496": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "JAMSTEC's research vessel list names Kaimei, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it with Yokosuka as base port; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+   }
   },
   "MV-0497": {
    "legacy_status": "active",
@@ -4048,10 +4093,11 @@
   },
   "MV-0498": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists this ship among its retired research vessels (retired February 2022).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-0499": {
    "legacy_status": "active",
@@ -4069,24 +4115,32 @@
   },
   "MV-0501": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
   },
   "MV-0502": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists this ship among its retired research vessels (retired February 2016).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-0503": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "The Fisheries Agency’s Kaiyo Maru page: the second Kaiyo Maru (1991–2022, 2,630 gross tons) was replaced by the present Kaiyo Maru in 2023.",
+   "status_date": "2026-11-28",
+   "status_source": "Fisheries Agency: Kaiyo Maru",
+   "status_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
   },
   "MV-0504": {
    "legacy_status": "active",
@@ -4193,17 +4247,24 @@
   },
   "MV-0517": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JMA page on its ocean-observation vessels names this ship; the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) also lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JMA: ocean observation vessels",
+   "status_url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+   }
   },
   "MV-0518": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC/ICES 49EK records Keiten Maru (built April 1974) as decommissioned in 2003.",
+   "status_date": "2026-11-28",
+   "status_source": "NERC/ICES platform vocabulary (C17)",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49EK/"
   },
   "MV-0519": {
    "legacy_status": "active",
@@ -4298,10 +4359,11 @@
   },
   "MV-0528": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JMA’s Hakodate page: the second Kofu Maru (487 gross tons, completed 1988) observed until March 2010.",
+   "status_date": "2026-11-28",
+   "status_source": "JMA Hakodate Local Meteorological Observatory: observation ship history",
+   "status_url": "https://www.jma-net.go.jp/hakodate-c/gyoumu/history3.html"
   },
   "MV-0529": {
    "legacy_status": "active",
@@ -4360,10 +4422,16 @@
   },
   "MV-0536": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-0537": {
    "legacy_status": "active",
@@ -5030,10 +5098,16 @@
   },
   "MV-0618": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
   },
   "MV-0619": {
    "legacy_status": "active",
@@ -5148,10 +5222,11 @@
   },
   "MV-0632": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists Mirai among its retired research vessels (retired December 2025); Mirai II is its replacement, due for delivery on 18 December 2026.",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-0633": {
    "legacy_status": "active",
@@ -5438,10 +5513,16 @@
   },
   "MV-0670": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Nagasaki University's training-ship page names Nagasaki Maru and gives its specifications (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Nagasaki University: training ships",
+   "status_url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+   }
   },
   "MV-0671": {
    "legacy_status": "active",
@@ -5502,10 +5583,11 @@
   },
   "MV-0678": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists this ship among its retired research vessels (retired February 2016).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-0679": {
    "legacy_status": "active",
@@ -7374,17 +7456,24 @@
   },
   "MV-0901": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC/ICES 49UP: the third-generation Ryofu Maru (built 1995) became Kaiyo Maru No. 1 in 2024 and was replaced by the fourth Ryofu Maru.",
+   "status_date": "2026-11-28",
+   "status_source": "NERC/ICES platform vocabulary (C17)",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
   },
   "MV-0902": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JMA page on its ocean-observation vessels names this ship; the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) also lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JMA: ocean observation vessels",
+   "status_url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+   }
   },
   "MV-0903": {
    "legacy_status": null,
@@ -7754,10 +7843,11 @@
   },
   "MV-0947": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "Sea Shepherd’s December 2012 press release (and The Guardian): the ship was retired from service by the Japanese Government in 2010 and later sold.",
+   "status_date": "2026-11-28",
+   "status_source": "Sea Shepherd press release (archived); The Guardian",
+   "status_url": "https://web.archive.org/web/20121214065957/www.seashepherd.org/news-and-media/2012/12/10/the-sss-sam-simon-is-unveiled-in-hobart-tasmania-1471"
   },
   "MV-0948": {
    "legacy_status": "active",
@@ -7768,10 +7858,16 @@
   },
   "MV-0949": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Mie University's Seisui Maru page gives its specifications (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Mie University: Seisui Maru",
+   "status_url": "https://seisuimaru.bio.mie-u.ac.jp/general.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://seisuimaru.bio.mie-u.ac.jp/general.html"
+   }
   },
   "MV-0950": {
    "legacy_status": "active",
@@ -7966,10 +8062,11 @@
   },
   "MV-0973": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists the Shinkai 2000 submersible among its retired deep-sea vehicles (retired March 2004).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-0975": {
    "legacy_status": "active",
@@ -7980,24 +8077,42 @@
   },
   "MV-0976": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "JAMSTEC's research vessel list names Shinsei Maru, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it with Otsuchi as base port; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+   }
   },
   "MV-0977": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Active",
+   "status_basis": "TUMSAT's Shinyo Maru page (dated 10 November 2026) reports its FY2026 joint-use cruises, the latest on 23–25 October 2026 in Sagami Bay and Tokyo Bay (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "TUMSAT: Shinyo Maru",
+   "status_url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+   }
   },
   "MV-0978": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Active",
+   "status_basis": "The JMSDF's JARE-68 support page and the NIPR expedition blog report Shirase leaving Yokosuka on 11 November 2026 with about 180 crew, due at Fremantle on 26 November (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JMSDF: JARE-68 support; NIPR JARE blog",
+   "status_url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/"
+   }
   },
   "MV-0979": {
    "legacy_status": "active",
@@ -8022,10 +8137,16 @@
   },
   "MV-0982": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
   },
   "MV-0983": {
    "legacy_status": "active",
@@ -8050,10 +8171,16 @@
   },
   "MV-0986": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-0987": {
    "legacy_status": "active",
@@ -8230,10 +8357,16 @@
   },
   "MV-1007": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-1008": {
    "legacy_status": "active",
@@ -8526,17 +8659,29 @@
   },
   "MV-1045": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-1046": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
   },
   "MV-1047": {
    "legacy_status": "active",
@@ -8567,10 +8712,11 @@
   },
   "MV-1050": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "JAMSTEC lists this ship among its retired research vessels (retired January 2013).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list (retired ships)",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
   },
   "MV-1051": {
    "legacy_status": "active",
@@ -8615,17 +8761,29 @@
   },
   "MV-1056": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
   },
   "MV-1057": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-1058": {
    "legacy_status": "active",
@@ -8939,10 +9097,16 @@
   },
   "MV-1095": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "TUMSAT's page names Umitaka Maru (93 m, 1,886 gross tons); its fund page reports the 78th ocean voyage leaving Tokyo on 26 November 2025, just over 12 months before this check (2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "TUMSAT: training ships",
+   "status_url": "https://www.kaiyodai.ac.jp/faculty/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.kaiyodai.ac.jp/faculty/"
+   }
   },
   "MV-1096": {
    "legacy_status": "active",
@@ -8967,10 +9131,11 @@
   },
   "MV-1100": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC/ICES 498G (Kaiko 7000, the previous ROV UROV 7K) records it as decommissioned in 2006; the vehicle was replaced and the replacement has its own platform code.",
+   "status_date": "2026-11-28",
+   "status_source": "NERC/ICES platform vocabulary (C17)",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
   },
   "MV-1101": {
    "legacy_status": "active",
@@ -9175,10 +9340,16 @@
   },
   "MV-1128": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-1129": {
    "legacy_status": "active",
@@ -9498,17 +9669,29 @@
   },
   "MV-1167": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Fisheries Research and Education Agency's research ship list names this vessel and its own ship page gives the specifications; the Cabinet Office FY2026 survey-ship register lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA research ship list",
+   "status_url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+   }
   },
   "MV-1168": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "JAMSTEC's research vessel list names Yokosuka, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC research vessel list",
+   "status_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+   }
   },
   "MV-1169": {
    "legacy_status": "active",
@@ -9632,6 +9815,84 @@
     "kind": "operator",
     "label": "operator page",
     "url": "https://www.antarctica.gov.au/nuyina/"
+   }
+  },
+  "MV-1183": {
+   "legacy_status": "active",
+   "status": "Under Construction",
+   "status_basis": "JAMSTEC's Mirai II page and its 29 September 2026 press release give delivery as 18 December 2026 at JMU Isogo, with trial cruises from 28 December 2026 (checked 2026-11-28). Not yet delivered.",
+   "status_date": "2026-11-28",
+   "status_source": "JAMSTEC: Arctic Research Vessel Mirai II",
+   "status_url": "https://www.jamstec.go.jp/parv/e/overview/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jamstec.go.jp/parv/e/overview/"
+   }
+  },
+  "MV-1187": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "FRA's Kotaka Maru page gives its specifications, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "FRA: Kotaka Maru",
+   "status_url": "https://www.fra.go.jp/home/about/ship/kotaka.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+   }
+  },
+  "MV-1184": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The Fisheries Agency's Kaiyo Maru page gives its specifications and summarises its FY2025 survey voyages (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Fisheries Agency: Kaiyo Maru",
+   "status_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+   }
+  },
+  "MV-1185": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
+  },
+  "MV-1186": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The JCG Hydrographic and Oceanographic Department's survey-vessel page names this ship, and the Cabinet Office FY2026 survey-ship register (as of 1 April 2026) lists it; no dated use checked (checked 2026-11-28).",
+   "status_date": "2026-11-28",
+   "status_source": "JCG Hydrographic and Oceanographic Department: survey vessels",
+   "status_url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+   }
+  },
+  "MV-1188": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "Hiroshima University's page describes the training and research vessel Toyoshio Maru (built 2006) (checked 2026-11-28); no dated use checked.",
+   "status_date": "2026-11-28",
+   "status_source": "Hiroshima University: Toyoshio Maru",
+   "status_url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
    }
   }
  }

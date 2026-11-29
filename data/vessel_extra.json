@@ -4038,6 +4038,3413 @@
      "url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
     }
    ]
+  },
+  "MV-0201": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49Y9",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Y9/",
+     "note": "NERC/ICES: \"Japan Agency for Marine-Earth Science and Technology research drill ship.  Built in 2005, active as at Mar 07, callsign JRAJ.  Operated by Global Ocean Development Inc. Length 210m.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JRAJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Y9/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9234044",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Y9/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "210.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "56,752 (international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2005 (Mitsubishi Heavy Industries)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokosuka",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Nippon Mantle Quest",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "Identifiers corrected 2026-11-28: the legacy record carried IMO 9250062 and call sign IYVQ, which NERC/ICES assigns to G. Dallaporta (48DP). NERC/ICES 49Y9 gives Chikyu IMO 9234044 and call sign JRAJ.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49Y9 (Chikyu)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Y9/"
+     },
+     {
+      "title": "NERC/ICES 48DP (G. Dallaporta)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48DP/"
+     },
+     {
+      "title": "JAMSTEC: research vessels",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49Y9 (Chikyu)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Y9/"
+    },
+    {
+     "title": "NERC/ICES 48DP (G. Dallaporta)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48DP/"
+    },
+    {
+     "title": "JAMSTEC: research vessels",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ]
+  },
+  "MV-0496": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "490T",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/",
+     "note": "NERC/ICES: \"Operated by Japan Agency for Marine-Earth Science and Technology (JAMSTEC).\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JVB",
+     "source_url": "https://www.jamstec.go.jp/mare3/e/boarding/guide_ship/doc/kaimei.pdf",
+     "note": "The legacy registry value 7JCE is replaced"
+    },
+    {
+     "label": "IMO number",
+     "value": "9712448",
+     "source_url": "https://www.jamstec.go.jp/mare3/e/boarding/guide_ship/doc/kaimei.pdf",
+     "note": "JAMSTEC ship handbook for Kaimei; the legacy registry value 9798472 is not this ship"
+    },
+    {
+     "label": "MMSI",
+     "value": "431273000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "100.5 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "5,747 (international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2016 (Mitsubishi Heavy Industries)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokosuka",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "Identifiers corrected 2026-11-28: the legacy record carried IMO 9798472 and call sign 7JCE. The JAMSTEC ship handbook and NERC/ICES 490T give IMO 9712448 and call sign 7JVB.",
+    "sources": [
+     {
+      "title": "JAMSTEC: Kaimei ship handbook (PDF)",
+      "url": "https://www.jamstec.go.jp/mare3/e/boarding/guide_ship/doc/kaimei.pdf"
+     },
+     {
+      "title": "NERC/ICES 490T (Kaimei)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/"
+     },
+     {
+      "title": "JAMSTEC: research vessels",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: Kaimei ship handbook (PDF)",
+     "url": "https://www.jamstec.go.jp/mare3/e/boarding/guide_ship/doc/kaimei.pdf"
+    },
+    {
+     "title": "NERC/ICES 490T (Kaimei)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/"
+    },
+    {
+     "title": "JAMSTEC: research vessels",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ]
+  },
+  "MV-1168": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49YP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YP/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "JCOY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YP/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8711019",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YP/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431460000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "105.2 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "4,439 (international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1990 (Kawasaki Heavy Industries)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokosuka",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JAMSTEC: research vessels",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    }
+   ]
+  },
+  "MV-0391": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49HH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "JDSS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8714700",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431010000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "100.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "4,073 (international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1989 (Mitsubishi Heavy Industries)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "JAMSTEC (academic research vessel)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "The legacy owner text (\"Independent Administrative Institution, Japan Agency for Marine-Earth (formerly known as JAMSTEC)\") was a garbled copy of the agency name and is now JAMSTEC. The Cabinet Office register lists Hakuho Maru as an academic research vessel owned and operated by JAMSTEC.",
+    "sources": [
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     },
+     {
+      "title": "JAMSTEC: research vessels",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JAMSTEC: research vessels",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    }
+   ]
+  },
+  "MV-0976": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49PI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49PI/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "7JOO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49PI/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9660425",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49PI/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432928000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49PI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "66.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,635 (international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2013 (Mitsubishi Heavy Industries)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Otsuchi",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ]
+  },
+  "MV-0632": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49NZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/",
+     "note": "NERC/ICES: \"Japan Agency for Marine-Earth Science and Technology (JAMSTEC) research vessel built 1972 as Mutsu, renamed Mirai on 2 Dec 1996.  Operated by Global Ocean Development Inc.  Active as at Mar 07, callsign JNSR, length 128.58m.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JNSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/"
+    },
+    {
+     "label": "IMO number",
+     "value": "6919423",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "Research vessel since 1997 (JAMSTEC); the hull began as the nuclear ship Mutsu (NERC/ICES: built 1972, renamed Mirai 2 December 1996)",
+     "source_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    }
+   ],
+   "status_note": {
+    "text": "JAMSTEC lists Mirai among its retired research vessels (retired December 2025). The legacy record gave a 1969 build year; JAMSTEC dates the ship as built in 1997 on the hull of the former nuclear ship Mutsu, and NERC/ICES says 1972. Mirai II replaces it.",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "NERC/ICES 49NZ (Mirai)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/"
+     },
+     {
+      "title": "JAMSTEC: Mirai II",
+      "url": "https://www.jamstec.go.jp/parv/e/overview/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "NERC/ICES 49NZ (Mirai)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/"
+    },
+    {
+     "title": "JAMSTEC: Mirai II",
+     "url": "https://www.jamstec.go.jp/parv/e/overview/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1183",
+     "text": "Replaced by",
+     "note": "Mirai II is due for delivery on 18 December 2026 (JAMSTEC)"
+    }
+   ]
+  },
+  "MV-0498": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49ZR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/",
+     "note": "NERC/ICES: \"Japan Agency for Marine-Earth Science and Technology (JAMSTEC) research vessel built 1997, active as at Apr 2007, callsign JRZH, length 105m.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JRZH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9165920",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+    }
+   ],
+   "status_note": {
+    "text": "JAMSTEC lists this ship among its retired research vessels (retired February 2022). The legacy MMSI 431899000 is kept as \"former\": NERC/ICES 4978 assigns it to the 2023 Kaiyo Maru.",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "NERC/ICES 49ZR",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "NERC/ICES 49ZR",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+    },
+    {
+     "title": "NERC/ICES 4978 (Kaiyo Maru, 2023)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+    }
+   ]
+  },
+  "MV-0678": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49NB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/",
+     "note": "NERC/ICES: \"Japan Agency for marine Earth (JAMSTEC) research vessel built 1981. Active as at Mar 07, callsign 7JDU, length 67m.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JDU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/"
+    }
+   ],
+   "status_note": {
+    "text": "JAMSTEC lists this ship among its retired research vessels (retired February 2016).",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "NERC/ICES 49NB",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "NERC/ICES 49NB",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/"
+    }
+   ]
+  },
+  "MV-0502": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49Q2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/",
+     "note": "NERC/ICES: \"JAMSTEC research vessel length 62m active as of 2007-06\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JRPG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8223684",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+    }
+   ],
+   "status_note": {
+    "text": "JAMSTEC lists Kaiyo (JAMSTEC) among its retired research vessels (retired February 2016). IMO 8223684 and call sign JRPG are from NERC/ICES 49Q2. Not the Fisheries Agency or Coast Guard ships of the same name.",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "NERC/ICES 49Q2 (Kaiyo)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "NERC/ICES 49Q2",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "61.5 m (NERC/ICES: 62 m; the legacy registry said 61.6 m)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+    }
+   ]
+  },
+  "MV-1050": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49TD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/",
+     "note": "NERC/ICES: \"Length 51m.  Research vessel operated by Tokyo University from 1982 and then JAMSTEC from 2004\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JIQY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8130265",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
+    }
+   ],
+   "status_note": {
+    "text": "JAMSTEC lists Tansei Maru among its retired research vessels (retired January 2013). NERC/ICES 49TD: research vessel operated by Tokyo University from 1982 and by JAMSTEC from 2004.",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "NERC/ICES 49TD (Tansei Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "NERC/ICES 49TD",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
+    }
+   ]
+  },
+  "MV-0973": {
+   "status_note": {
+    "text": "JAMSTEC lists Shinkai 2000 among its retired deep-sea vehicles (retired March 2004).",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (retired list)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (retired list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    }
+   ]
+  },
+  "MV-1100": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "498G",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/",
+     "note": "NERC/ICES: \"Owned by JAMSTEC. KAIKO consists of a launcher and a vehicle. The vehicle has been replaced a number of times and the new vehicle generates a new platform code. Here with vehicle KAIKO 7000 which is the previous ROV UROV 7K\""
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 498G: Kaiko 7000, the previous ROV UROV 7K, built May 2004 and decommissioned in 2006; the Kaiko vehicle has been replaced several times.",
+    "sources": [
+     {
+      "title": "NERC/ICES 498G (Kaiko 7000 / UROV 7K)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 498G (Kaiko 7000 / UROV 7K)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
+    }
+   ]
+  },
+  "MV-0392": {
+   "status_note": {
+    "text": "Unconfirmed. The legacy record named JAMSTEC as operator (100 m, 1978), but JAMSTEC’s research vessel list, current and retired, does not include a Hakusan Maru and no other source was found. The operator field was cleared on 2026-11-28 so the ship is not counted as a JAMSTEC vessel.",
+    "sources": [
+     {
+      "title": "JAMSTEC: research vessels (current and retired lists)",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JAMSTEC: research vessels (current and retired lists)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    }
+   ]
+  },
+  "MV-1183": {
+   "identifiers": [
+    {
+     "label": "IMO / MMSI / call sign",
+     "value": "Not yet assigned in any source found",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "128 m",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "13,000",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "label": "Ice class",
+     "value": "Polar Class 4",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "label": "Port of registry",
+     "value": "Mutsu, Aomori",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "label": "Builder",
+     "value": "Japan Marine United (JMU), Isogo",
+     "source_url": "https://www.jamstec.go.jp/j/about/press_release/20260929/"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Mitsui O.S.K. Lines",
+     "source_url": "https://www.mol.co.jp/en/info/article/2026/0929.html"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-18",
+     "event": "Planned delivery at JMU Isogo",
+     "source_url": "https://www.jamstec.go.jp/j/about/press_release/20260929/"
+    },
+    {
+     "date": "2026-12-28",
+     "event": "Planned start of trial cruises",
+     "source_url": "https://www.jamstec.go.jp/j/about/press_release/20260929/"
+    },
+    {
+     "date": "2027",
+     "event": "First Arctic cruise planned for around summer 2027",
+     "source_url": "https://www.mol.co.jp/en/info/article/2026/0929.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "JAMSTEC: Arctic Research Vessel Mirai II",
+     "url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "title": "JAMSTEC press release, 29 September 2026",
+     "url": "https://www.jamstec.go.jp/j/about/press_release/20260929/"
+    },
+    {
+     "title": "MOL press release, 29 September 2026",
+     "url": "https://www.mol.co.jp/en/info/article/2026/0929.html"
+    }
+   ],
+   "status_note": {
+    "text": "Under Construction. Delivery is planned for 18 December 2026; no IMO number, MMSI or call sign has been published in any source found. Replaces Mirai.",
+    "sources": [
+     {
+      "title": "JAMSTEC press release, 29 September 2026",
+      "url": "https://www.jamstec.go.jp/j/about/press_release/20260929/"
+     },
+     {
+      "title": "JAMSTEC: Arctic Research Vessel Mirai II",
+      "url": "https://www.jamstec.go.jp/parv/e/overview/"
+     }
+    ]
+   },
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0632",
+     "text": "Replaces",
+     "note": "JAMSTEC retired Mirai in December 2025; Mirai II is its replacement"
+    }
+   ]
+  },
+  "MV-0414": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "64.73 m",
+     "source_url": "https://www.fra.go.jp/home/about/ship/hokko.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "902 (domestic; 1,246 international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2004 (Niigata Shipbuilding)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Kushiro",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Hokko Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/hokko.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    },
+    {
+     "title": "NERC/ICES 49I1 (Hokko Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49I1/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49I1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49I1/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "JEEB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49I1/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9291511",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49I1/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28. The legacy record (49.7 m, 1976, call sign 8LRY) described an earlier ship; FRA and NERC/ICES 49I1 give a 64.73 m ship built in 2004 (IMO 9291511, call sign JEEB). The old call sign and MMSI are kept as \"former\".",
+    "sources": [
+     {
+      "title": "FRA: Hokko Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/hokko.html"
+     },
+     {
+      "title": "NERC/ICES 49I1 (Hokko Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49I1/"
+     }
+    ]
+   }
+  },
+  "MV-1128": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "57.7 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "692",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1995 (Mitsui Engineering and Shipbuilding, Tamano)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Shiogama",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Wakataka Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/wakataka.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    },
+    {
+     "title": "NERC/ICES 49WA (Wakataka Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49WA/"
+    }
+   ],
+   "status_note": {
+    "text": "Open conflict: the registry call sign is JQIX; the NERC/ICES entry for the name (49WA) lists JGWV and nothing else, so the code is not attached to this record. No source found settles it.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49WA (Wakataka Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49WA/"
+     },
+     {
+      "title": "FRA: Wakataka Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/wakataka.html"
+     }
+    ]
+   }
+  },
+  "MV-1007": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "67.5 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "892",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1994 (Mitsubishi Heavy Industries, Shimonoseki)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokohama",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Soyo Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/soyo.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 1970). IMO 9073452, call sign JGKL and MMSI 431673000 are registry values that no source found confirms; NERC/ICES holds only a deprecated code for this name.",
+    "sources": [
+     {
+      "title": "FRA: Soyo Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/soyo.html"
+     },
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     }
+    ]
+   }
+  },
+  "MV-0986": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "66.3 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "887",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2001 (Niigata Engineering)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokohama",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Shunyo Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/shunyo.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 47.8 m, 1973). IMO 9223239, call sign 8JIF and MMSI 431494000 are registry values that no source found confirms; NERC/ICES holds only a deprecated code for this name.",
+    "sources": [
+     {
+      "title": "FRA: Shunyo Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/shunyo.html"
+     },
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     }
+    ]
+   }
+  },
+  "MV-1167": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "58.6 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "692 (domestic; 991 international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2010 (Niigata Shipbuilding)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Nagasaki",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Yoko Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/yoko.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 49 m, 1979).",
+    "sources": [
+     {
+      "title": "FRA: Yoko Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/yoko.html"
+     },
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     }
+    ]
+   }
+  },
+  "MV-1045": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its Fisheries Technology Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "29.5 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "61",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1995 (Mitsubishi Heavy Industries, Shimonoseki)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tateyama",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Taka Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/taka.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    }
+   ]
+  },
+  "MV-0536": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its National Fisheries University",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "87.6 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2,352 (domestic; 2,703 international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2007 (Mitsubishi Heavy Industries, Shimonoseki)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Shimonoseki",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Koyo Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/koyo.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    },
+    {
+     "title": "NERC/ICES 49LO (Koyo Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49LO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/",
+     "note": "NERC/ICES: \"Training ship.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JBZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9392688",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 81.4 m, 1978). The training ship of the FRA National Fisheries University. MMSI 432596000 is the registry value; NERC/ICES lists none.",
+    "sources": [
+     {
+      "title": "FRA: Koyo Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/koyo.html"
+     },
+     {
+      "title": "NERC/ICES 49LO (Koyo Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
+     }
+    ]
+   }
+  },
+  "MV-1057": {
+   "specs": [
+    {
+     "label": "Owner / operator",
+     "value": "Owned by the Japan Fisheries Research and Education Agency; operated by its National Fisheries University",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Length overall",
+     "value": "64.7 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "995 (domestic; 1,354 international)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2017 (Mitsubishi Heavy Industries, Shimonoseki)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Shimonoseki",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Tenyo Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/tenyo.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    },
+    {
+     "title": "NERC/ICES 4963 (Tenyo Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "4963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/",
+     "note": "NERC/ICES: \"Fisheries training ship built as TENYO MARU\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JZG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9801392",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431562000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28. The legacy record (57.1 m, 1983, Shimonoseki University of Fisheries) described an earlier ship; FRA and NERC/ICES 4963 give the 2017 ship (IMO 9801392, call sign 7JZG, MMSI 431562000).",
+    "sources": [
+     {
+      "title": "FRA: Tenyo Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/tenyo.html"
+     },
+     {
+      "title": "NERC/ICES 4963 (Tenyo Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/4963/"
+     }
+    ]
+   }
+  },
+  "MV-1187": {
+   "identifiers": [
+    {
+     "label": "Ship number (Japan)",
+     "value": "133965",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "IMO / MMSI / call sign",
+     "value": "None found. FRA gives no international gross tonnage, and NERC/ICES 49QX (MMSI 431700000, call sign JL6313) is a Kotaka Maru entry of the former Nansei fisheries institute that is not matched to this ship here",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49QX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "30.02 m",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Beam",
+     "value": "5.37 m",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Gross tonnage (domestic)",
+     "value": "59",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Main engine",
+     "value": "Niigata 6MG19HX, 735 kW",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Speed",
+     "value": "about 12.0 knots; trial maximum 13.5 knots",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Range",
+     "value": "about 1,000 nautical miles",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Complement",
+     "value": "4 crew; up to 10 on board",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Builder",
+     "value": "Yamaha Motor, Gamagori works",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Homeport",
+     "value": "Shioya, Hatsukaichi",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "FRA Fisheries Resources Institute",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Survey equipment",
+     "items": [
+      "Trawl equipment",
+      "Observation winch",
+      "Net-line hauler and net monitoring",
+      "Seafloor-mapping echo sounder and quantitative fish finder",
+      "Sonar",
+      "Sediment trap"
+     ],
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1995-03-16",
+     "event": "Completed (keel laid 17 March 1994, launched 30 January 1995)",
+     "source_url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FRA: Kotaka Maru",
+     "url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    }
+   ],
+   "status_note": {
+    "text": "Operates in the Seto Inland Sea: juvenile red sea bream, sand lance and Manila clam larvae surveys, chemical-substance and environmental DNA monitoring, plankton and water-quality surveys (FRA).",
+    "sources": [
+     {
+      "title": "FRA: Kotaka Maru",
+      "url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+     }
+    ]
+   }
+  },
+  "MV-1184": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9928671",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431899000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/",
+     "note": "The legacy registry gave this MMSI to Kairei (MV-0498); NERC/ICES assigns it to this ship"
+    },
+    {
+     "label": "Call sign",
+     "value": "7KMX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "4978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/",
+     "note": "NERC/ICES: \"Fishery Patrol Vessel. Built as KAIYO MARU. GTSPP collected in May 2023.\""
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "87.55 m",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Beam (moulded)",
+     "value": "14.00 m",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2,510 (domestic); 2,840 (international)",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Complement",
+     "value": "up to 53 on board",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Range / endurance",
+     "value": "12,000+ nautical miles; 30+ days continuous",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Propulsion",
+     "value": "Two diesel engines on one shaft plus one propulsion motor; fin stabilisers and anti-rolling tank; variable-pitch bow thruster",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Builder",
+     "value": "Mitsubishi Heavy Industries Maritime Systems",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Fisheries Agency",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    }
+   ],
+   "equipment": [
+    {
+     "group": "Laboratories and instruments",
+     "items": [
+      "Five laboratories including a rearing room (0–21 °C)",
+      "CTD system and XCTD",
+      "Quantitative echo sounder, low-frequency broadband fish finder and multibeam seafloor mapping echo sounder",
+      "Acoustic Doppler current profiler and deep-sea sounder",
+      "Multi-opening/closing plankton net with environmental sensor; all-round sonar",
+      "Whale-sighting platform"
+     ],
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "group": "Fishing and sampling gear",
+     "items": [
+      "Large surface and mid-water trawl net",
+      "Juvenile-fish sampling net",
+      "Automatic squid jigging machine"
+     ],
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2022-07-07",
+     "event": "Named",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "date": "2023-03-13",
+     "event": "Completed; replaced the second Kaiyo Maru (1991–2022)",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0503",
+     "text": "Replaces",
+     "note": "The second Kaiyo Maru (1991–2022) was replaced by this ship in 2023 (Fisheries Agency)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fisheries Agency: Kaiyo Maru",
+     "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "title": "NERC/ICES 4978 (Kaiyo Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "Fisheries Agency survey voyages in FY2025 included precious-coral habitat surveys off Kochi, bluefin tuna larvae around the Nansei Islands, Emperor Seamount cold-water coral surveys, tropical Pacific tuna larvae and a winter Pacific saury spawning survey (Fisheries Agency).",
+    "sources": [
+     {
+      "title": "Fisheries Agency: Kaiyo Maru",
+      "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+     }
+    ]
+   }
+  },
+  "MV-0503": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "490S",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/",
+     "note": "NERC/ICES: \"Operated by Japan Fisheries Agency.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JNZL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8920012",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431025000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "93.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    },
+    {
+     "label": "Built",
+     "value": "1991-07-31",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    }
+   ],
+   "status_note": {
+    "text": "The second Kaiyo Maru (1991–2022) was replaced by the present Kaiyo Maru (MV-1184) in 2023. Identifiers match NERC/ICES 490S (IMO 8920012, call sign JNZL, MMSI 431025000).",
+    "sources": [
+     {
+      "title": "Fisheries Agency: Kaiyo Maru",
+      "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+     },
+     {
+      "title": "NERC/ICES 490S (Kaiyo Maru, 1991)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Fisheries Agency: Kaiyo Maru",
+     "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "title": "NERC/ICES 490S (Kaiyo Maru, 1991)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/490S/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1184",
+     "text": "Replaced by",
+     "note": "Replaced in 2023 by the third Kaiyo Maru (Fisheries Agency)"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1991",
+     "event": "Completed, replacing the first Kaiyo Maru (1967–1991)",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    },
+    {
+     "date": "2023",
+     "event": "Replaced by the present Kaiyo Maru",
+     "source_url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    }
+   ]
+  },
+  "MV-0902": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "494W",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/",
+     "note": "NERC/ICES: \"Research/Survey Vessel. Built as the (4th generation) RYOFU MARU\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7KPB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9978793",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431208000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "85.6 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,986",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2024 (Japan Marine United)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JMA: ocean observation vessels",
+     "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+    },
+    {
+     "title": "NERC/ICES 494W (Ryofu Maru, 4th)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/"
+    },
+    {
+     "title": "NERC/ICES 49UP (Ryofu Maru, 3rd)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+    }
+   ],
+   "status_note": {
+    "text": "The fourth Ryofu Maru, delivered in 2024. It replaced the third Ryofu Maru (1995), which NERC/ICES says became Kaiyo Maru No. 1 in 2024.",
+    "sources": [
+     {
+      "title": "NERC/ICES 494W (Ryofu Maru, 4th)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/494W/"
+     },
+     {
+      "title": "NERC/ICES 49UP (Ryofu Maru, 3rd)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+     }
+    ]
+   },
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0901",
+     "text": "Replaces",
+     "note": "Third Ryofu Maru (1995–2024)"
+    }
+   ]
+  },
+  "MV-0901": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0902",
+     "text": "Replaced by",
+     "note": "Fourth Ryofu Maru, 2024"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49UP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/",
+     "note": "NERC/ICES: \"Built as (3rd generation) Ryofu Maru, became KAIYO MARU NO. 1 in 2024\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JGQH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9100322",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49UP: built as the third-generation Ryofu Maru in 1995 (82 m), decommissioned 2024 and renamed Kaiyo Maru No. 1. The fourth Ryofu Maru (MV-0902) is its replacement; JMA’s vessel page lists only that ship and Keifu Maru.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49UP (Ryofu Maru, 3rd)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+     },
+     {
+      "title": "JMA: ocean observation vessels",
+      "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49UP (Ryofu Maru, 3rd)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UP/"
+    },
+    {
+     "title": "JMA: ocean observation vessels",
+     "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+    }
+   ]
+  },
+  "MV-0517": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49UF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UF/",
+     "note": "NERC/ICES: \"WOD code 8887. MMSI 431560000.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JPBN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UF/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9237838",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UF/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431560000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UF/",
+     "note": "NERC/ICES note on 49UF: \"MMSI 431560000\""
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "81.4 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,491",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2000 (Mitsui Engineering and Shipbuilding)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JMA: ocean observation vessels",
+     "url": "https://www.data.jma.go.jp/kaiyou/db/vessel_obs/description/vessels.html"
+    },
+    {
+     "title": "JMA 150-year history: five ships to two in FY2010",
+     "url": "https://www.jma.go.jp/jma/kishou/info/150th/chronicle/07_section1.pdf"
+    },
+    {
+     "title": "MLIT administrative review sheet: three mid-size ships abolished from FY2010",
+     "url": "https://www.mlit.go.jp/common/000123017.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "Homeport and operator updated 2026-11-28 (the legacy record said Kobe Marine Observatory). JMA moved from five observation ships to two, based at its Tokyo headquarters, in FY2010; the Cabinet Office register gives Tokyo as the base port.",
+    "sources": [
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     },
+     {
+      "title": "JMA 150-year history: five ships to two in FY2010",
+      "url": "https://www.jma.go.jp/jma/kishou/info/150th/chronicle/07_section1.pdf"
+     },
+     {
+      "title": "MLIT administrative review sheet: three mid-size ships abolished from FY2010",
+      "url": "https://www.mlit.go.jp/common/000123017.pdf"
+     }
+    ]
+   }
+  },
+  "MV-0528": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "56.0 m",
+     "source_url": "https://www.jma-net.go.jp/hakodate-c/gyoumu/history3.html"
+    },
+    {
+     "label": "Built",
+     "value": "July 1988 (second Kofu Maru); gross tonnage 487",
+     "source_url": "https://www.jma-net.go.jp/hakodate-c/gyoumu/history3.html"
+    }
+   ],
+   "status_note": {
+    "text": "JMA’s Hakodate page says the second Kofu Maru (completed 1988) observed around Hokkaido and the western North Pacific until March 2010; the legacy record’s 1995 build year is corrected to 1988. JMA moved to a two-ship system in April 2010.",
+    "sources": [
+     {
+      "title": "JMA Hakodate: observation ship history",
+      "url": "https://www.jma-net.go.jp/hakodate-c/gyoumu/history3.html"
+     },
+     {
+      "title": "MLIT administrative review sheet (FY2010)",
+      "url": "https://www.mlit.go.jp/common/000123017.pdf"
+     },
+     {
+      "title": "JMA 150-year history: five ships to two in FY2010",
+      "url": "https://www.jma.go.jp/jma/kishou/info/150th/chronicle/07_section1.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JMA Hakodate: observation ship history",
+     "url": "https://www.jma-net.go.jp/hakodate-c/gyoumu/history3.html"
+    },
+    {
+     "title": "MLIT administrative review sheet (FY2010)",
+     "url": "https://www.mlit.go.jp/common/000123017.pdf"
+    },
+    {
+     "title": "JMA 150-year history: five ships to two in FY2010",
+     "url": "https://www.jma.go.jp/jma/kishou/info/150th/chronicle/07_section1.pdf"
+    }
+   ]
+  },
+  "MV-0204": {
+   "status_note": {
+    "text": "JMA’s Okinawa page: Chofu Maru, of the Nagasaki Marine Observatory, observed the PN line four times a year from 1972 to February 2010; Ryofu Maru and Keifu Maru took over from April 2010. No exact retirement date was found in a JMA source.",
+    "sources": [
+     {
+      "title": "JMA Okinawa: PN line",
+      "url": "https://www.jma-net.go.jp/okinawa/know/kaiyo/pn.html"
+     },
+     {
+      "title": "MLIT administrative review sheet (FY2010)",
+      "url": "https://www.mlit.go.jp/common/000123017.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JMA Okinawa: PN line",
+     "url": "https://www.jma-net.go.jp/okinawa/know/kaiyo/pn.html"
+    },
+    {
+     "title": "MLIT administrative review sheet (FY2010)",
+     "url": "https://www.mlit.go.jp/common/000123017.pdf"
+    }
+   ]
+  },
+  "MV-0947": {
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "JIVB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49SH/",
+     "note": "NERC/ICES 49SH (Seifu Maru)"
+    },
+    {
+     "label": "IMO number",
+     "value": "9053452",
+     "source_url": "https://scheepvaartwest.be/CMS/index.php/other/6389-sam-simon-imo-9053452",
+     "note": "IMO of the hull, which the later owners’ ships also carry"
+    }
+   ],
+   "status_note": {
+    "text": "Split 2026-11-28. This record is JMA’s Seifu Maru (Maizuru Marine Observatory, built 1993, 56 m, 484 gross tons), retired from service in 2010. The hull was then sold and renamed Kaiko Maru No. 8 (2010), New Atlantis and Sam Simon (2012) and, since 2022, Age of Union for Sea Shepherd. The Dutch MMSI 244810415 and the Wikipedia link on the earlier record belonged to that later life, so they were removed; the later vessel is not a research ship and has no record here.",
+    "sources": [
+     {
+      "title": "Sea Shepherd press release, 10 December 2012 (archived)",
+      "url": "https://web.archive.org/web/20121214065957/www.seashepherd.org/news-and-media/2012/12/10/the-sss-sam-simon-is-unveiled-in-hobart-tasmania-1471"
+     },
+     {
+      "title": "The Guardian: Sea Shepherd buys anti-whaling ship from Japan",
+      "url": "https://www.theguardian.com/world/2012/dec/11/sea-shepherd-buys-whaling-vessel"
+     },
+     {
+      "title": "scheepvaartwest: Sam Simon, IMO 9053452",
+      "url": "https://scheepvaartwest.be/CMS/index.php/other/6389-sam-simon-imo-9053452"
+     },
+     {
+      "title": "NERC/ICES 49SH (Seifu Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49SH/"
+     },
+     {
+      "title": "MLIT administrative review sheet (FY2010)",
+      "url": "https://www.mlit.go.jp/common/000123017.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Sea Shepherd press release, 10 December 2012 (archived)",
+     "url": "https://web.archive.org/web/20121214065957/www.seashepherd.org/news-and-media/2012/12/10/the-sss-sam-simon-is-unveiled-in-hobart-tasmania-1471"
+    },
+    {
+     "title": "The Guardian: Sea Shepherd buys anti-whaling ship from Japan",
+     "url": "https://www.theguardian.com/world/2012/dec/11/sea-shepherd-buys-whaling-vessel"
+    },
+    {
+     "title": "scheepvaartwest: Sam Simon, IMO 9053452",
+     "url": "https://scheepvaartwest.be/CMS/index.php/other/6389-sam-simon-imo-9053452"
+    },
+    {
+     "title": "NERC/ICES 49SH (Seifu Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49SH/"
+    },
+    {
+     "title": "MLIT administrative review sheet (FY2010)",
+     "url": "https://www.mlit.go.jp/common/000123017.pdf"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1993-01-22",
+     "event": "Completed by IHI, Tokyo, for the Maizuru Marine Observatory of JMA",
+     "source_url": "https://web.archive.org/web/20121214065957/www.seashepherd.org/news-and-media/2012/12/10/the-sss-sam-simon-is-unveiled-in-hobart-tasmania-1471"
+    },
+    {
+     "date": "2010",
+     "event": "Retired by the Japanese Government and laid up at Shimonoseki",
+     "source_url": "https://web.archive.org/web/20121214065957/www.seashepherd.org/news-and-media/2012/12/10/the-sss-sam-simon-is-unveiled-in-hobart-tasmania-1471"
+    },
+    {
+     "date": "2012-12",
+     "event": "Bought through a US company by Sea Shepherd (later Sam Simon, now Age of Union)",
+     "source_url": "https://www.theguardian.com/world/2012/dec/11/sea-shepherd-buys-whaling-vessel"
+    }
+   ]
+  },
+  "MV-0985": {
+   "status_note": {
+    "text": "Unconfirmed. Shumpu Maru was a Kobe Marine Observatory ship of JMA: a JMA 150th-anniversary brochure pictures it, and WOCE records show it observing on the PR17 line in 1991–95 (call sign JFDG). It is not on JMA’s present ship list, but no source found dates its retirement, so it is not marked Retired.",
+    "sources": [
+     {
+      "title": "JMA: 150th Anniversary of Meteorological Services in Japan",
+      "url": "https://www.jma.go.jp/jma/en/Publications/150th_Anniversary_Meteorological_Services_Japan.pdf"
+     },
+     {
+      "title": "COAPS RVSMDC: Shumpu Maru (JFDG)",
+      "url": "https://www.coaps.fsu.edu/RVSMDC/cgi-bin/ship.cgi?id=JFDG"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JMA: 150th Anniversary of Meteorological Services in Japan",
+     "url": "https://www.jma.go.jp/jma/en/Publications/150th_Anniversary_Meteorological_Services_Japan.pdf"
+    },
+    {
+     "title": "COAPS RVSMDC: Shumpu Maru (JFDG)",
+     "url": "https://www.coaps.fsu.edu/RVSMDC/cgi-bin/ship.cgi?id=JFDG"
+    }
+   ]
+  },
+  "MV-0982": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49U7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49U7/",
+     "note": "NERC/ICES: \"Built 1998. Length 98m. Patrol ship.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JLPT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49U7/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9203019",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49U7/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "98.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "3,000",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1998",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    },
+    {
+     "title": "NERC/ICES 49U7 (Shoyo)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49U7/"
+    }
+   ],
+   "status_note": {
+    "text": "IMO 9203019 and call sign JLPT are from NERC/ICES 49U7 (\"Built 1998. Length 98m. Patrol ship.\"). MMSI 431130000 is a registry value that NERC/ICES does not list.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49U7 (Shoyo)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49U7/"
+     },
+     {
+      "title": "JCG: survey vessels",
+      "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+     }
+    ]
+   }
+  },
+  "MV-1046": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "96.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2,400",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1983",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications from the Cabinet Office register. The registry call sign 7JWN and MMSI 431561000 are not confirmed by any source found; NERC/ICES holds only deprecated codes for this name.",
+    "sources": [
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     },
+     {
+      "title": "JCG: survey vessels",
+      "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+     }
+    ]
+   }
+  },
+  "MV-0618": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49GQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49GQ/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "JNQN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49GQ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "60.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "550",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1990",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    }
+   ]
+  },
+  "MV-0501": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49F5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49F5/",
+     "note": "NERC/ICES: \"Japanese Coast Guard Hydrographic and Oceanographic Department ship. Active as of 2007-06. Length 60m.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JGBF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49F5/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9058737",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49F5/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "60.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "550",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1993",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    },
+    {
+     "title": "NERC/ICES 49F5 (Kaiyo)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49F5/"
+    }
+   ],
+   "status_note": {
+    "text": "The operator was misspelled \"Hydropraphic and Oceanographic Department, JCG\"; it is now the Japan Coast Guard (Hydrographic and Oceanographic Department). IMO number from NERC/ICES 49F5; the registry MMSI is not listed there.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49F5 (Kaiyo)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49F5/"
+     },
+     {
+      "title": "JCG: survey vessels",
+      "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+     }
+    ]
+   }
+  },
+  "MV-1056": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "56.0 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "430",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "1986",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Tokyo",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    }
+   ]
+  },
+  "MV-0393": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "27.8 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "62",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Built",
+     "value": "2018 (Kiso Shipbuilding)",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokohama",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 21 m, no build year, 27 gross tons). The Cabinet Office register lists Hamashio at 27.8 m, 62 gross tons, built 2018, based at Yokohama (3rd Regional Coast Guard Headquarters).",
+    "sources": [
+     {
+      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ]
+  },
+  "MV-1185": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49WY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/",
+     "note": "NERC/ICES: \"Japan Coast Guard Hydrographic Survey Vessel Large (HL).\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7KET",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9832781",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431512000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "103 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Beam / depth",
+     "value": "16 m / 7.8 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "4,000",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Builder",
+     "value": "Mitsubishi Shipbuilding",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Pennant",
+     "value": "HL11",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    },
+    {
+     "label": "Homeport",
+     "value": "Chiba",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2020-01-29",
+     "event": "Commissioned",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "NERC/ICES 49WY",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+    }
+   ],
+   "status_note": {
+    "text": "Large hydrographic survey vessel (HL11) of the Japan Coast Guard Hydrographic and Oceanographic Department. NERC/ICES: \"Japan Coast Guard Hydrographic Survey Vessel Large (HL).\"",
+    "sources": [
+     {
+      "title": "NERC/ICES 49WY",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49WY/"
+     },
+     {
+      "title": "JCG: survey vessels",
+      "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+     }
+    ]
+   }
+  },
+  "MV-1186": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "494G",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/",
+     "note": "NERC/ICES: \"Japan Coast Guard Research/Survey Vessel. Built as KOYO. GTSPP collected in November 2024.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7KHD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9883584",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431916000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "103 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Beam / depth",
+     "value": "16 m / 7.8 m",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "4,000",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Builder",
+     "value": "Mitsubishi Shipbuilding",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Pennant",
+     "value": "HL12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    },
+    {
+     "label": "Homeport",
+     "value": "Chiba",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Coast Guard, Hydrographic and Oceanographic Department",
+     "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2021",
+     "event": "Commissioned",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "JCG: survey vessels",
+     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+    },
+    {
+     "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
+     "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "NERC/ICES 494G",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+    }
+   ],
+   "status_note": {
+    "text": "Large hydrographic survey vessel (HL12) of the Japan Coast Guard Hydrographic and Oceanographic Department. NERC/ICES: \"Japan Coast Guard Research/Survey Vessel. Built as KOYO. GTSPP collected in November 2024.\"",
+    "sources": [
+     {
+      "title": "NERC/ICES 494G",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/494G/"
+     },
+     {
+      "title": "JCG: survey vessels",
+      "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+     }
+    ]
+   }
+  },
+  "MV-0978": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49ZQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/",
+     "note": "NERC/ICES: \"Icebreaker\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JSNJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431999533",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "138 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+    },
+    {
+     "label": "Built / commissioned",
+     "value": "Built 2009-05-20; commissioned 2009-11-10",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+    },
+    {
+     "label": "Homeport",
+     "value": "Yokosuka (JARE-68 sailed from the JMSDF Yokosuka base)",
+     "source_url": "https://nipr-blog.nipr.ac.jp/jare/20261111post-771.html"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Japan Maritime Self-Defense Force (Ministry of Defense); carries the Japanese Antarctic Research Expedition (National Institute of Polar Research)",
+     "source_url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/"
+    }
+   ],
+   "status_note": {
+    "text": "Owner and operator corrected 2026-11-28 from the National Institute of Polar Research to the JMSDF, as for the USCG icebreaker Polar Star: the JMSDF operates the icebreaker Shirase and NIPR’s Japanese Antarctic Research Expedition (JARE) is the science user. No IMO number is recorded (a naval ship). JARE-68 sailed from the JMSDF Yokosuka base on 11 November 2026 (round trip to 10 April 2027).",
+    "sources": [
+     {
+      "title": "JMSDF: JARE-68 support",
+      "url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/"
+     },
+     {
+      "title": "NIPR JARE blog: Shirase departs, 11 November 2026",
+      "url": "https://nipr-blog.nipr.ac.jp/jare/20261111post-771.html"
+     },
+     {
+      "title": "NERC/ICES 49ZQ (Shirase)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JMSDF: JARE-68 support",
+     "url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/"
+    },
+    {
+     "title": "NIPR JARE blog: Shirase departs, 11 November 2026",
+     "url": "https://nipr-blog.nipr.ac.jp/jare/20261111post-771.html"
+    },
+    {
+     "title": "NERC/ICES 49ZQ (Shirase)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+    }
+   ]
+  },
+  "MV-0983": {
+   "status_note": {
+    "text": "The legacy IMO number 9800483 was removed on 2026-11-28: it fails the IMO check-digit test (the check digit for 980048 is 9, not 3) and no source found gives it. Shoyo Maru is not on the Fisheries Agency or FRA ship lists, so the ship itself is unconfirmed; MMSI 431013452 and call sign 7JWX are registry values with no source.",
+    "sources": [
+     {
+      "title": "FRA: research ship list",
+      "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+     },
+     {
+      "title": "Fisheries Agency: Kaiyo Maru (the Agency’s survey-ship page)",
+      "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "FRA: research ship list",
+     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
+    },
+    {
+     "title": "Fisheries Agency: Kaiyo Maru (the Agency’s survey-ship page)",
+     "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+    }
+   ]
+  },
+  "MV-0766": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49OX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/",
+     "note": "NERC/ICES: \"Training vessel\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JRM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9699983",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431001010",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC/ICES 49OX (Oshoro Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/"
+    }
+   ]
+  },
+  "MV-1102": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "495F",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/",
+     "note": "NERC/ICES: \"3rd generation Ushio Maru. Training ship owned by the School of Fisheries Sciences, Hokkaido University. Built as Ushio Maru\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JD5096",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9924871",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431019982",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "45.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    },
+    {
+     "label": "Built",
+     "value": "2022 (third Ushio Maru)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    }
+   ]
+  },
+  "MV-0670": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "68.93 m",
+     "source_url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,131",
+     "source_url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+    },
+    {
+     "label": "Completed",
+     "value": "2018-03-26 (launched 2017-10-19), Mitsui Engineering and Shipbuilding; fourth Nagasaki Maru, replacing the 1986 ship",
+     "source_url": "https://www.mes.co.jp/news/2018/0326/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (no length or build year before). Completed on 26 March 2018 by Mitsui Engineering and Shipbuilding for Nagasaki University as the fourth Nagasaki Maru, replacing the 1986 ship. IMO 9816141, call sign 7KBR and MMSI 431891000 are registry values with no independent source found.",
+    "sources": [
+     {
+      "title": "Nagasaki University: training ships",
+      "url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+     },
+     {
+      "title": "Mitsui E&S: Nagasaki Maru delivered (2018-03-26)",
+      "url": "https://www.mes.co.jp/news/2018/0326/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Nagasaki University: training ships",
+     "url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+    },
+    {
+     "title": "Mitsui E&S: Nagasaki Maru delivered (2018-03-26)",
+     "url": "https://www.mes.co.jp/news/2018/0326/"
+    }
+   ]
+  },
+  "MV-0490": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "492Y",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/",
+     "note": "NERC/ICES: \"Training vessel of the Faculty of Fisheries, Kagoshima University.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JJW",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9580479",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432850000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "66.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    },
+    {
+     "label": "Built",
+     "value": "2012",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,284 (international)",
+     "source_url": "https://www.fish.kagoshima-u.ac.jp/tvs/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 68.9 m, 1981). NERC/ICES 492Y gives 66.9 m, built 2012; the IMO, MMSI and call sign already on the record match it. Kagoshima University lists the FY2026 voyage plan on its training-ship page.",
+    "sources": [
+     {
+      "title": "Kagoshima University: training ships",
+      "url": "https://www.fish.kagoshima-u.ac.jp/tvs/"
+     },
+     {
+      "title": "NERC/ICES 492Y (Kagoshima Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Kagoshima University: training ships",
+     "url": "https://www.fish.kagoshima-u.ac.jp/tvs/"
+    },
+    {
+     "title": "NERC/ICES 492Y (Kagoshima Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/492Y/"
+    }
+   ]
+  },
+  "MV-1095": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49Z5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/",
+     "note": "NERC/ICES: \"Operated by Tokyo University of Marine Science and Technology. Built as Umitaka Maru\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JPAT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9231078",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432187000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "93.0 m",
+     "source_url": "https://www.kaiyodai.ac.jp/faculty/"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,886",
+     "source_url": "https://www.kaiyodai.ac.jp/faculty/"
+    },
+    {
+     "label": "Built",
+     "value": "2000 (fourth Umitaka Maru)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 79 m, 1973, and the operator was the pre-2003 name Tokyo University of Fisheries). NERC/ICES 49Z5 and TUMSAT give 93 m, built 2000. TUMSAT’s fund page reports the 78th ocean voyage leaving Tokyo on 26 November 2025.",
+    "sources": [
+     {
+      "title": "TUMSAT: faculty and training ships",
+      "url": "https://www.kaiyodai.ac.jp/faculty/"
+     },
+     {
+      "title": "TUMSAT: training-ship fund page",
+      "url": "https://www.kaiyodai.ac.jp/kikin/project/others/338.html"
+     },
+     {
+      "title": "NERC/ICES 49Z5 (Umitaka Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "TUMSAT: faculty and training ships",
+     "url": "https://www.kaiyodai.ac.jp/faculty/"
+    },
+    {
+     "title": "TUMSAT: training-ship fund page",
+     "url": "https://www.kaiyodai.ac.jp/kikin/project/others/338.html"
+    },
+    {
+     "title": "NERC/ICES 49Z5 (Umitaka Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+    }
+   ]
+  },
+  "MV-0977": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49JX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/",
+     "note": "NERC/ICES: \"Research/training ship owned and operated by the Tokyo University of Marine Science and Technology. Shinyo Maru 4th generation.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JVV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9767675",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431328000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "64.55 m",
+     "source_url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "986",
+     "source_url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+    },
+    {
+     "label": "Built",
+     "value": "2016 (fourth Shinyo Maru; commissioned 2016-04-05)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+    }
+   ],
+   "status_note": {
+    "text": "Specifications updated 2026-11-28 (the legacy record said 60 m, 1984). TUMSAT and NERC/ICES 49JX give the fourth Shinyo Maru: 64.55 m, 986 gross tons, commissioned April 2016; the IMO, MMSI and call sign already on the record match it.",
+    "sources": [
+     {
+      "title": "TUMSAT: Shinyo Maru",
+      "url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+     },
+     {
+      "title": "NERC/ICES 49JX (Shinyo Maru)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "TUMSAT: Shinyo Maru",
+     "url": "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+    },
+    {
+     "title": "NERC/ICES 49JX (Shinyo Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+    }
+   ]
+  },
+  "MV-0949": {
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "50.9 m",
+     "source_url": "https://seisuimaru.bio.mie-u.ac.jp/general.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "318 (domestic); 491 (international)",
+     "source_url": "https://seisuimaru.bio.mie-u.ac.jp/general.html"
+    }
+   ],
+   "status_note": {
+    "text": "Length updated to 50.9 m from Mie University’s ship page (the legacy record said 51.4 m). The legacy 1980 build year, IMO 9494072 and call sign 7JEJ are not confirmed by the page, and a 1980 build does not fit that IMO number, so they are left as registry values pending a source.",
+    "sources": [
+     {
+      "title": "Mie University: Seisui Maru",
+      "url": "https://seisuimaru.bio.mie-u.ac.jp/general.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Mie University: Seisui Maru",
+     "url": "https://seisuimaru.bio.mie-u.ac.jp/general.html"
+    }
+   ]
+  },
+  "MV-0156": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "4935",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4935/",
+     "note": "NERC/ICES: \"Training ship\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JGAW",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4935/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9057989",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4935/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431587000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4935/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Gross tonnage",
+     "value": "2,174 (international)",
+     "source_url": "https://www.tokai.ac.jp/educational_facilities/bouseimaru/"
+    }
+   ]
+  },
+  "MV-0415": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49YQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49YQ/",
+     "note": "NERC/ICES: \"Became SPY in 2002 then ZODIAC in 2003 then Voyager in 2007 then Arctic in 2012.\""
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49YQ records Hokusei Maru (built 1976, 62.3 m) as decommissioned in 2002; it became Spy, Zodiac, Voyager and Arctic.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49YQ",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49YQ/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49YQ",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49YQ/"
+    }
+   ]
+  },
+  "MV-0518": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49EK",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49EK/",
+     "note": "NERC/ICES: \"WOD code 4667.\""
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49EK records Keiten Maru (built April 1974) as decommissioned in 2003.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49EK",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49EK/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49EK",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49EK/"
+    }
+   ]
+  },
+  "MV-0338": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49FQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FQ/",
+     "note": "NERC/ICES: \"Trawler. Became the TRON in 2011\""
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49FQ records Fuji Maru (trawler, 51.2 m, built 1988) as decommissioned in 2011; it became Tron.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49FQ",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49FQ/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49FQ",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49FQ/"
+    }
+   ]
+  },
+  "MV-0339": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "4936",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/",
+     "note": "NERC/ICES: \"Built as FUKUSHIMA MARU\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7KBD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9816139",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431709000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "64 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    },
+    {
+     "label": "Built",
+     "value": "2017",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 4936 matches the IMO number already on the record; its length and build year replace the stale legacy values (55.5 m, 1985). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 4936",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 4936",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/4936/"
+    }
+   ]
+  },
+  "MV-0920": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "495R",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/",
+     "note": "NERC/ICES: \"Fishing Research Vessel. Built as SATSUMASEIUN MARU.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7KKX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9931276",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431704000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "65 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    },
+    {
+     "label": "Built",
+     "value": "2022",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 495R matches the IMO number already on the record; its length and build year replace the stale legacy values (65.0 m, 1988). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 495R",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 495R",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/495R/"
+    }
+   ]
+  },
+  "MV-0203": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "493I",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/",
+     "note": "NERC/ICES: \"Fisheries training vessel.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JBM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9379882",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432558000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "50 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    },
+    {
+     "label": "Built",
+     "value": "2006",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 493I matches the IMO number already on the record; its length and build year replace the stale legacy values (49.3 m, 1975). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 493I",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 493I",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/493I/"
+    }
+   ]
+  },
+  "MV-0205": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49J7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/",
+     "note": "NERC/ICES: \"GTSPP collected in December 2018.\""
+    },
+    {
+     "label": "Call sign",
+     "value": "JD3143",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9579999",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431002191",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "45 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    },
+    {
+     "label": "Built",
+     "value": "2011",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49J7 matches the IMO number already on the record; its length and build year replace the stale legacy values (None m, None). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49J7",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49J7",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+    }
+   ]
+  },
+  "MV-1082": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "497M",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/",
+     "note": "NERC/ICES: \"Trawler operated by Kouchi Prefectural Murotomisaki Fisheries High School. Built as Tosakaien Maru\""
+    },
+    {
+     "label": "Call sign",
+     "value": "7JJQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9615547",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431000650",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "55 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    },
+    {
+     "label": "Built",
+     "value": "2011",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 497M matches the IMO number already on the record; its length and build year replace the stale legacy values (50.1 m, 1977). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 497M",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 497M",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/497M/"
+    }
+   ]
+  },
+  "MV-0979": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49UW",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/",
+     "note": "NERC/ICES platform code (vocabulary C17)"
+    },
+    {
+     "label": "Call sign",
+     "value": "JHQA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/"
+    },
+    {
+     "label": "IMO number",
+     "value": "9218258",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "2000-03",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/"
+    }
+   ],
+   "status_note": {
+    "text": "NERC/ICES 49UW matches the IMO number already on the record; its length and build year replace the stale legacy values (59.2 m, 1987). Not otherwise verified; the status is unchanged.",
+    "sources": [
+     {
+      "title": "NERC/ICES 49UW",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC/ICES 49UW",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UW/"
+    }
+   ]
+  },
+  "MV-1188": {
+   "identifiers": [
+    {
+     "label": "IMO / MMSI / call sign",
+     "value": "None recorded: the university page does not give them and no other source was opened",
+     "source_url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "2006",
+     "source_url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+    },
+    {
+     "label": "Operating area",
+     "value": "Seto Inland Sea and other waters of western Japan, as far as Korea",
+     "source_url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hiroshima University: Training and Research Vessel Toyoshio Maru",
+     "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+    }
+   ],
+   "status_note": {
+    "text": "Training and research vessel of Hiroshima University with electronic and scientific instrumentation, working in the Seto Inland Sea, other waters of western Japan and as far as Korea (Hiroshima University). The page gives the build year only: no length, IMO number, MMSI or call sign is recorded because none was found in an opened source.",
+    "sources": [
+     {
+      "title": "Hiroshima University: Toyoshio Maru",
+      "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+     }
+    ]
+   }
   }
  },
  "platform_aliases": {
