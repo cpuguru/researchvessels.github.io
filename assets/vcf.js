@@ -189,7 +189,7 @@ function build(){
  form.addEventListener('submit',e=>e.preventDefault());
  const head=h('section',{class:'card mb-3 vcf-section','data-section':'header','aria-labelledby':'vs-header'},h('div',{class:'card-body'},h('h2',{class:'h5 card-title',id:'vs-header'},'1. Vehicle and inspection'),h('div',{class:'row g-2',id:'vcf-header-row'})));
  const hr=head.querySelector('#vcf-header-row');
- HEADER.forEach(([id,label,a,b])=>{const type=b||(a==='date'?'date':(a==='select'?'select':'text'));let opts;if(id==='vclass')opts=window.RVP.CLASSES.concat([['other','Other']]);if(id==='autonomy')opts=window.RV.AUTONOMY_LEVELS.map(x=>[x,x]);hr.append(field(id,label,type,opts))});
+ HEADER.forEach(([id,label,a,b])=>{const type=b||(a==='date'?'date':(a==='select'?'select':'text'));let opts;if(id==='vclass')opts=window.RVP.CLASSES.filter(c=>c[0]!=='mooring').concat([['other','Other']]);if(id==='autonomy')opts=window.RV.AUTONOMY_LEVELS.map(x=>[x,x]);hr.append(field(id,label,type,opts))});
  form.append(head);
  SECTIONS.forEach((s,i)=>form.append(sectionEl(s,i)));
  form.append(sensorsEl());

@@ -620,7 +620,7 @@
    "note": null,
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 7
   },
   {
    "institution_id": "imos-auv",
@@ -742,7 +742,7 @@
     "MV-0437",
     "MV-1005"
    ],
-   "platform_count_direct": 1
+   "platform_count_direct": 8
   },
   {
    "institution_id": "jamstec",
@@ -1361,7 +1361,7 @@
    "vessel_ids": [
     "MV-0437"
    ],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "esnz",
@@ -2048,6 +2048,30 @@
     "MV-1183"
    ],
    "platform_count_direct": 0
+  },
+  {
+   "institution_id": "bom",
+   "name": "Bureau of Meteorology",
+   "short_name": "BoM",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "AU",
+   "url": "https://www.bom.gov.au/",
+   "ror_id": "https://ror.org/04dkp1p98",
+   "contact_url": null,
+   "aliases": [
+    "Australian Bureau of Meteorology"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Australia’s national weather agency. Named with CSIRO as an operating institution of the IMOS Southern Ocean Time Series observatory; Bureau researchers published a 13-year study of Southern Ocean Flux Station air–sea heat flux, and the Bureau quality-controls the SOFS flux data (IMOS SOTS news, 2026; AODN SOFS record).",
+   "source_ids": [
+    "imos-sots-page",
+    "imos-sots-news-2026",
+    "ror-bom"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 3
   }
  ]
 }
