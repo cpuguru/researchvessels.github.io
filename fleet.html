@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const agency=$('agency').value,k=$('role').value,o=$('org').value,{active,from,to}=range();
   const base=agency?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===agency)):V.filter(v=>v[k]===o);
   const ships=base.filter(v=>!active||matching(v,agency,from,to,true).length>0);
-  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(active?(from===to?' · '+from:' · '+from+'–'+to):'');
+  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(active?(from===to?' · '+from:' · '+from+' to '+to):'');
   const now=2026,ages=ships.map(v=>+v.built).filter(x=>x>1850).map(x=>now-x),act=ships.filter(v=>RV.isInService(v)).length,ver=ships.filter(v=>v.status==='Active'||v.status==='Listed').length;
   const avgc=ships.length?Math.round(ships.reduce((s,v)=>s+RV.completeness(v),0)/ships.length):0;
   const rs=ships.flatMap(v=>matching(v,agency,from,to,active));
@@ -122,6 +122,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   const y=b.getAttribute('data-year'),{active,from,to}=range();
   if(active&&from===to&&String(from)===y)setRange('','');else setRange(y,y);
   draw();
+ });
+ document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape'||ev.defaultPrevented)return;
+  if(document.querySelector('#navExploreMenu.show,#mainNav.show,.dropdown-menu.show'))return;
+  if(ev.target&&(ev.target.tagName==='SELECT'||ev.target.tagName==='INPUT'||ev.target.tagName==='TEXTAREA'))return;
+  if(!range().active)return;
+  ev.preventDefault();setRange('','');draw();
  });
  $('role').addEventListener('input',()=>{orgs();$('agency').value='';draw()});
  $('org').addEventListener('input',()=>{$('agency').value='';draw()});

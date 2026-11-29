@@ -101,6 +101,16 @@ await sleep(200);
 s=await ev(STATE);
 ok('Space on the selected 2001 bar clears the date filter',s&&s.from===''&&s.to===''&&s.nPressed===0&&s.ids.join()===all0.ids.join(), {from:s&&s.from,n:s&&s.ids.length});
 
+// Escape clears a selected year
+await ev(`document.querySelector('.rv-fbar[data-year="2001"]').click()`);
+await sleep(200);
+const focusEsc=await ev(`(()=>{const b=document.querySelector('.rv-fbar[data-year="2001"]');if(!b)return false;b.focus();return document.activeElement===b})()`);
+ok('2001 bar is focused before Escape',focusEsc,focusEsc);
+await key('Escape');
+await sleep(200);
+s=await ev(STATE);
+ok('Escape clears the date filter and restores the full NOAA list',s&&s.from===''&&s.to===''&&s.nPressed===0&&s.ids.join()===all0.ids.join()&&!s.url.from&&!s.url.to&&s.clearDisabled===true&&s.col==='Legacy cruises', {from:s&&s.from,n:s&&s.ids.length,url:s&&s.url});
+
 // Range via From / To selects
 await ev(`(()=>{const a=document.getElementById('fromYear');a.value='1998';a.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 await sleep(150);
