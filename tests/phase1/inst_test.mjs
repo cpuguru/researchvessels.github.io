@@ -55,7 +55,7 @@ R.pages['platforms.html']={audit:await ev(AUDIT)};
 ok('list external-link audit clean',R.pages['platforms.html'].audit.bad.length===0,R.pages['platforms.html'].audit);
 await shot('platforms_desktop.png');
 // filters
-const setf=async(q,c,s)=>{await ev(`(()=>{const f=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};f('q',${JSON.stringify(q)});f('cls',${JSON.stringify(c)});f('status',${JSON.stringify(s)})})()`);await sleep(150);return ev(`({count:document.getElementById('count').textContent,names:[...document.querySelectorAll('#rows tr td:first-child a')].map(a=>new URL(a.href).searchParams.get('id')),empty:!document.getElementById('empty').hidden,url:location.search})`)};
+const setf=async(q,c,s)=>{await ev(`(()=>{const f=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};f('q',${JSON.stringify(q)});f('cls',${JSON.stringify(c)});f('status',${JSON.stringify(s)})})()`);await sleep(150);return ev(`({count:document.getElementById('count').textContent,names:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),empty:!document.getElementById('empty').hidden,url:location.search})`)};
 const exp=(f)=>data.platforms.filter(f).map(p=>p.platform_id).sort();
 for(const c of [...new Set(data.platforms.map(p=>p.platform_class))]){const r=await setf('',c,'');const e=exp(p=>p.platform_class===c);ok('filter class='+c,JSON.stringify(r.names.slice().sort())===JSON.stringify(e)&&e.length>0,{got:r.names.length,exp:e.length,url:r.url})}
 for(const s of [...new Set(data.platforms.map(p=>p.status))]){const r=await setf('','',s);const e=exp(p=>p.status===s);ok('filter status='+s,JSON.stringify(r.names.slice().sort())===JSON.stringify(e)&&e.length>0,{got:r.names.length,exp:e.length})}
@@ -238,7 +238,7 @@ ok('institution.html without an ID goes to the institutions index, which lists e
 ok('institution index link audit clean',(await ev(AUDIT)).bad.length===0);
 await shot('institution_index.png');
 for(const i of INST){
-  await nav('institution.html?id='+i.institution_id,1500);
+  await nav('institution.html?id='+i.institution_id,2000);
   const d=await ev(`({h1:document.querySelector('h1')?.textContent,rows:[...document.querySelectorAll('#itable tbody tr')].map(t=>t.dataset.id),vs:document.querySelectorAll('section[aria-labelledby=vs-h] li a').length,draft:document.body.innerText.includes('Draft \\u2013 unverified'),ror:[...document.querySelectorAll('main a[href^="https://ror.org/"]')].map(a=>a.getAttribute('href')),imgs:document.querySelectorAll('main img').length})`);
   const a=await ev(AUDIT);const e=data.platforms.filter(p=>(p.affiliations||[]).some(x=>desc(i.institution_id).has(x.institution_id))).map(p=>p.platform_id).sort();
   const ev2=[...new Set([...desc(i.institution_id)].flatMap(x=>byI[x].vessel_ids||[]))].length;
@@ -275,7 +275,7 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 await nav('platforms.html?class='+encodeURIComponent('profiling float'),2500);
 let ag=await ev(`({count:document.getElementById('count')?.textContent,ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),opt:[...document.getElementById('cls').options].map(o=>o.value)})`);
-ok('profiling float class is in the filter and lists argo-array only',ag.ids.join()==='argo-array'&&ag.opt.includes('profiling float')&&ag.count.includes('1 of 92'),ag);
+ok('profiling float class is in the filter and lists argo-array only',ag.ids.join()==='argo-array'&&ag.opt.includes('profiling float')&&ag.count==='1 of '+data.platforms.length+' platforms',ag);
 await nav('platforms.html?q=Argo',2500);
 ag=await ev(`({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id),count:document.getElementById('count')?.textContent})`);
 ok('search "Argo" finds argo-array',ag.ids.includes('argo-array'),ag);
