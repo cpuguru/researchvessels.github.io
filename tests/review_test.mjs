@@ -99,17 +99,28 @@ ok('5 home shows research vessels ('+s.sv+') and platforms ('+s.sp+') separately
 
 /* ---------- item 6: platform display names ---------- */
 await nav('platforms.html',3000);
-s=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const names=rows.map(r=>r.querySelector('td')?.querySelector('a')?.textContent||'');
- const sorted=[...names].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true}));
- const ud=rows.find(r=>/ud_476/.test(r.innerText));
- return {sort:document.getElementById('sort').value,first:names.slice(0,5),isSorted:JSON.stringify(names)===JSON.stringify(sorted),firstUD:/^ud_/i.test(names[0]),
+s=await ev(`(()=>{const platRows=[...document.querySelectorAll('#rows tr[data-id]')];const names=platRows.map(r=>r.querySelector('td a')?.textContent||'');
+ const groupNames=[...document.querySelectorAll('#rows tr.inst-group a')].map(a=>a.textContent);
+ const groupSorted=[...groupNames].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true}));
+ const locale=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
+ let bucket=[], within=true;
+ const flush=()=>{const s=[...bucket].sort(locale);if(JSON.stringify(bucket)!==JSON.stringify(s))within=false;bucket=[]};
+ for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group')){if(bucket.length)flush()}else if(t.dataset.id)bucket.push(t.querySelector('td a')?.textContent||'')}
+ if(bucket.length)flush();
+ const ud=platRows.find(r=>/ud_476/.test(r.innerText));
+ return {sort:document.getElementById('sort').value,first:names.slice(0,5),withinSorted:within,groupNames,groupsSorted:JSON.stringify(groupNames)===JSON.stringify(groupSorted),grouped:document.getElementById('group')?.checked,url:location.search,firstUD:/^ud_/i.test(names[0]),
   ud:ud?{name:ud.querySelector('td a')?.textContent,raw:ud.querySelector('.rv-raw-id')?.textContent,rawSize:getComputedStyle(ud.querySelector('.rv-raw-id')).fontSize,nameSize:getComputedStyle(ud.querySelector('td a')).fontSize}:null,
   rawNames:names.filter(n=>/^[a-z]+_\\d+$/i.test(n)).length,dn:[RV_PLATFORMS.platforms.find(p=>p.platform_id==='ud_476')].map(p=>RVP.displayName(p))[0]}})()`);
 ok('6 ud_476 displays as "Slocum G2 #476 (UD)" with the raw ID smaller underneath',s.ud&&s.ud.name==='Slocum G2 #476 (UD)'&&/ud_476/.test(s.ud.raw)&&parseFloat(s.ud.rawSize)<parseFloat(s.ud.nameSize),s.ud);
-ok('6 platforms default sort is alphabetical by display name, not UD-first, and no raw IDs as names',s.sort==='name'&&s.isSorted&&!s.firstUD&&s.rawNames===0,s);
+ok('6 Group by institution is on by default; groups and names are alphabetical, not UD-first, and no raw IDs as names',s.grouped&&s.groupNames.length>0&&s.groupsSorted&&s.withinSorted&&s.sort==='name'&&!s.firstUD&&s.rawNames===0&&!/group=/.test(s.url),s);
 await nav('platforms.html?sort=status',3000);
-s=await ev(`(()=>{const L=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];const st=[...document.querySelectorAll('#rows tr [data-status]')].map(b=>L.indexOf(b.getAttribute('data-status')));return {sel:document.getElementById('sort').value,mono:st.every((x,i)=>i===0||st[i-1]<=x),n:st.length}})()`);
-ok('6 sort=status orders by status level',s.sel==='status'&&s.mono&&s.n>0,s);
+s=await ev(`(()=>{const L=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
+ let st=[], mono=true, n=0;
+ const flush=()=>{if(!st.every((x,i)=>i===0||st[i-1]<=x))mono=false;n+=st.length;st=[]};
+ for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group')){if(st.length)flush()}else{const b=t.querySelector('[data-status]');if(b)st.push(L.indexOf(b.getAttribute('data-status')))}}
+ if(st.length)flush();
+ return {sel:document.getElementById('sort').value,mono,n,grouped:document.getElementById('group')?.checked}})()`);
+ok('6 sort=status orders by status level within each institution group',s.sel==='status'&&s.mono&&s.n>0&&s.grouped,s);
 await shot('platforms_1280.png',false);
 
 /* ---------- item 7: institutions ---------- */

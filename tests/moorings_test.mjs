@@ -77,12 +77,12 @@ let s=await ev(`(()=>{const P=RVP;return {classes:P.CLASSES.map(c=>c[0]),name:P.
 ok('the class list, class names, vehicle classes and the class filter all know "mooring"',s.classes.includes('mooring')&&/Mooring/.test(s.name)&&s.vc.includes('mooring')&&s.lab==='Mooring'&&s.opts.includes('mooring')&&s.n===99,s);
 ok('platforms.html lead mentions deep-water moorings',/deep-water moorings/.test(s.lead),s.lead);
 await nav('platforms.html?class=mooring&autonomy=all',3000);
-s=await ev(`(()=>({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id),count:document.getElementById('count').textContent,badge:[...document.querySelectorAll('#rows tr[data-id] .badge')].filter(b=>b.textContent==='mooring').length,part:[...document.querySelectorAll('#rows [data-part-of]')].map(e=>e.dataset.partOf),a:${AUDIT}}))()`);
-ok('platforms.html?class=mooring lists exactly the seven moorings, each with a class badge; the two children say "part of" the SOTS record ('+s.count+')',s.ids.length===7&&IDS.every(i=>s.ids.includes(i))&&s.badge===7&&s.part.join()==='imos-sots,imos-sots'&&s.a.ext===s.a.extOk&&s.a.intBad===0,s);
+s=await ev(`(()=>({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),grouped:document.getElementById('group')?.checked,count:document.getElementById('count').textContent,badge:[...document.querySelectorAll('#rows tr[data-id] .badge')].filter(b=>b.textContent==='mooring').length,part:[...document.querySelectorAll('#rows [data-part-of]')].map(e=>e.dataset.partOf),a:${AUDIT}}))()`);
+ok('platforms.html?class=mooring lists exactly the seven moorings, grouped by institution, each with a class badge; the two children say "part of" the SOTS record ('+s.count+')',[...new Set(s.ids)].length===7&&IDS.every(i=>s.ids.includes(i))&&s.grouped&&s.groups.length>0&&s.badge===s.ids.length&&s.part.length>0&&s.part.every(x=>x==='imos-sots')&&s.a.ext===s.a.extOk&&s.a.intBad===0,s);
 await shot('platforms_mooring.png');
 await nav('platforms.html?class=mooring&status=Retired&autonomy=all',3000);
 s=await ev(`[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id)`);
-ok('class=mooring&status=Retired shows the four arrays',s.length===4&&RET.every(i=>s.includes(i)),s);
+ok('class=mooring&status=Retired shows the four arrays',[...new Set(s)].length===4&&RET.every(i=>s.includes(i)),s);
 for(const [q,want] of [['SOFS','imos-sots-sofs'],['SAZOTS','imos-sots-saz47'],['Southern Ocean Time Series','imos-sots'],['Totten','imos-totten-polynya-array'],['Indonesian Throughflow','imos-itf-array'],['Bureau of Meteorology','imos-sots']]){
  await nav('platforms.html?autonomy=all&q='+encodeURIComponent(q),2500);
  const ids=await ev(`[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id)`);
@@ -90,7 +90,7 @@ for(const [q,want] of [['SOFS','imos-sots-sofs'],['SAZOTS','imos-sots-saz47'],['
 }
 await nav('platforms.html?autonomy=all&inst=bom',3000);
 s=await ev(`[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id)`);
-ok('platforms filtered by institution Bureau of Meteorology lists SOTS, SOFS and SAZ47',s.length===3&&['imos-sots','imos-sots-sofs','imos-sots-saz47'].every(i=>s.includes(i)),s);
+ok('platforms filtered by institution Bureau of Meteorology lists SOTS, SOFS and SAZ47',[...new Set(s)].length===3&&['imos-sots','imos-sots-sofs','imos-sots-saz47'].every(i=>s.includes(i)),s);
 await nav('vessels.html?class=mooring&autonomy=all',3500);
 s=await ev(`[...document.querySelectorAll('#plat-rows tr[data-id]')].map(r=>r.dataset.id)`);
 ok('vessels.html (combined directory) with class=mooring lists the seven mooring platforms',IDS.every(i=>s.includes(i)),s);
