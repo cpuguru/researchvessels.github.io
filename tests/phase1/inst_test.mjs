@@ -46,7 +46,7 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 
 // ---- list page ----
 await nav('platforms.html',3500);
-let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,nav:[...document.querySelectorAll('#mainNav .nav-link, #exploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||'')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
+let L=await ev(`({h1:document.querySelector('h1')?.textContent,count:document.getElementById('count')?.textContent,rows:document.querySelectorAll('#rows tr').length,nav:[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||'')+'|'+(a.classList.contains('active')?'A':'')),draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),title:document.title})`);
 ok('platforms.html loads, no console/network errors',errors.length===0&&net.length===0,{errors,net});
 ok('list shows all '+IDS.length+' records',L.rows===IDS.length&&L.count===`${IDS.length} of ${IDS.length} platforms`,L);
 ok('nav has Explore active and Platforms current on the list',L.nav.some(x=>x==='Explore||A')&&L.nav.some(x=>x.startsWith('Platforms|platforms.html|A')),L.nav);
@@ -141,13 +141,13 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 // ---- nav on other pages ----
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
-  const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #exploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
+  const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
   ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.length===12,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);
 await ev(`document.getElementById('navExplore').click()`);await sleep(300);
-await ev(`document.querySelector('#exploreMenu a.dropdown-item[href="platforms.html"]').click()`);await sleep(2500);
+await ev(`document.querySelector('#navExploreMenu a.dropdown-item[href="platforms.html"]').click()`);await sleep(2500);
 ok('nav click goes to platforms.html',(await ev('location.pathname')).endsWith('/platforms.html')&&(await ev(`document.querySelectorAll('#rows tr').length`))===IDS.length);
 // list -> detail click
 await ev(`document.querySelector('#rows a').click()`);await sleep(1800);
@@ -172,7 +172,7 @@ for(const pg of ['platforms.html','platform.html?id=ud_134','platform.html?id=ud
 await nav('platforms.html',2000);
 await ev(`document.querySelector('.navbar-toggler').click()`);await sleep(700);
 await ev(`document.getElementById('navExplore').click()`);await sleep(400);
-ok('mobile nav toggler opens menu with Platforms link visible under Explore',await ev(`(()=>{const a=document.querySelector('#exploreMenu a.dropdown-item[href="platforms.html"]');const r=a.getBoundingClientRect();return r.height>0&&r.width>0})()`));
+ok('mobile nav toggler opens menu with Platforms link visible under Explore',await ev(`(()=>{const a=document.querySelector('#navExploreMenu a.dropdown-item[href="platforms.html"]');if(!a)return false;const r=a.getBoundingClientRect();return r.height>0&&r.width>0})()`));
 await shot('platforms_mobile_menu_open.png',false);
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 await nav('index.html',5000); await shot('index_browse_platforms.png',false);
@@ -410,4 +410,4 @@ await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceSca
 
 console.log(JSON.stringify(R,null,1));
 const fails=R.checks.filter(c=>!c.pass);console.log('\nSUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
-ws.close();chrome.kill();process.exit(0);
+ws.close();chrome.kill();process.exit(fails.length?1:0);
