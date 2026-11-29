@@ -1,16 +1,9 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 // Vessel directory column heading sort, 2026-11-29.
-import net from 'node:net';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8899/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
-function freePort(){
- return new Promise((resolve,reject)=>{
-  const s=net.createServer();s.unref();s.on('error',reject);
-  s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(err=>err?reject(err):resolve(p))});
- });
-}
-const t=await start({port:await freePort(),base:BASE,shots:SHOTS});
+const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport,send}=t;
 
 const STATE=`(()=>{
@@ -49,10 +42,7 @@ function ariaOf(s){
 }
 async function state(){return ev(STATE)}
 async function ready(){
-  const expr=`document.querySelectorAll('#rows tr[data-id]').length>0?document.querySelectorAll('#rows tr[data-id]').length:null`;
-  if(typeof t.waitEv==='function'){const r=await t.waitEv(expr,{timeout:15000});return r}
-  await sleep(400);
-  return ev(`document.querySelectorAll('#rows tr[data-id]').length`);
+  return waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');const n=document.querySelectorAll('#rows tr[data-id]').length;if(!n)throw new Error('no rows');return n})()`);
 }
 async function clickSort(k){
   await ev(`document.querySelector('#vtable [data-sort=${JSON.stringify(k)}]').click()`);
