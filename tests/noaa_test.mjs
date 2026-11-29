@@ -24,7 +24,7 @@ s=await ev(`(()=>{const ids=[...document.querySelectorAll('#rows a[href*="vessel
 ok('default in-service list leaves out the ships under construction',s.n>0&&s.uc.length===0,s);
 await nav('vessels.html?status=Under%20Construction',3000);
 s=await ev(`({sel:document.getElementById('status').value,b:[...document.querySelectorAll('#rows [data-status]')].map(b=>b.getAttribute('data-status')+'|'+b.className),ids:[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'))})`);
-ok('?status=Under Construction lists exactly MV-0262 and MV-0740 with the secondary badge',s.sel==='Under Construction'&&[...new Set(s.ids)].sort().join()==='MV-0262,MV-0740'&&s.b.every(x=>/^Under Construction\|.*text-bg-secondary/.test(x)),s);
+ok('?status=Under Construction lists exactly MV-0262, MV-0740 and Mirai II (MV-1183) with the secondary badge',s.sel==='Under Construction'&&[...new Set(s.ids)].sort().join()==='MV-0262,MV-0740,MV-1183'&&s.b.every(x=>/^Under Construction\|.*text-bg-secondary/.test(x)),s);
 await nav('platforms.html',3000);
 ok('platforms status filter offers Under Construction',await ev(`[...document.getElementById('status').options].some(o=>o.value==='Under Construction')`));
 await nav('about.html',2000);
