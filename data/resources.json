@@ -86,6 +86,26 @@
             "status": 200,
             "date": "2026-11-19"
           }
+        },
+        {
+          "title": "Australian Antarctic Data Centre (AADC): voyage data",
+          "url": "https://data.aad.gov.au/metadata/voyage_data",
+          "desc": "Data collected on voyages of Australian Antarctic Program vessels, 2021-22 onwards, with a record for each voyage (CC BY 4.0)",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-11-28"
+          }
+        },
+        {
+          "title": "Australian Ocean Data Network (AODN) Portal",
+          "url": "https://portal.aodn.org.au/",
+          "desc": "Open access portal for Australian marine and climate data, including RV Investigator voyage underway data and the Marine National Facility voyage tracks (CC BY 4.0 with acknowledgement)",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-11-28"
+          }
         }
       ]
     },
@@ -1330,6 +1350,28 @@
             "result": "live",
             "status": 200,
             "date": "2026-11-19"
+          }
+        },
+        {
+          "title": "AIMS — research vessels",
+          "url": "https://www.aims.gov.au/about/facilities/research-vessels",
+          "region": "Australia",
+          "desc": "Official page for the Australian Institute of Marine Science research fleet: RV Solander, RV Cape Ferguson and smaller vessels, with the AIMS Vessel Facility in Townsville",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-11-28"
+          }
+        },
+        {
+          "title": "Australian Antarctic Division — RSV Nuyina",
+          "url": "https://www.antarctica.gov.au/nuyina/",
+          "region": "Australia",
+          "desc": "Official page for the Antarctic icebreaker and research ship RSV Nuyina: specifications, history, the deck-by-deck Ship of the Future feature and the Nuyina webcam",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-11-28"
           }
         }
       ]

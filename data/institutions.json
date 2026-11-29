@@ -728,8 +728,11 @@
    "url": "https://www.csiro.au/",
    "ror_id": "https://ror.org/03qn8fb07",
    "contact_url": null,
-   "aliases": [],
+   "aliases": [
+    "CSIRO Marine and Atmospheric Research"
+   ],
    "vessel_operator_match": [
+    "CSIRO",
     "CSIRO Marine and Atmospheric Research"
    ],
    "status": null,
@@ -1276,6 +1279,116 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 1
+  },
+  {
+   "institution_id": "aad",
+   "name": "Australian Antarctic Division",
+   "short_name": "AAD",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "AU",
+   "url": "https://www.antarctica.gov.au/",
+   "ror_id": "https://ror.org/05e89k615",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Australian Antarctic Division"
+   ],
+   "status": null,
+   "note": "Coordinates the Australian Antarctic Program from Hobart, Tasmania, and is part of the Australian Government Department of Climate Change, Energy, the Environment and Water. Owns the icebreaker RSV Nuyina, which is operated and crewed by Serco. Voyage data are held by the Australian Antarctic Data Centre (AADC).",
+   "source_ids": [
+    "aad-about",
+    "aad-nuyina"
+   ],
+   "vessel_ids": [
+    "MV-1182"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "aims",
+   "name": "Australian Institute of Marine Science",
+   "short_name": "AIMS",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "AU",
+   "url": "https://www.aims.gov.au/",
+   "ror_id": "https://ror.org/03x57gn41",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Australian Institute of Marine Science"
+   ],
+   "status": null,
+   "note": "Operates the research vessels Solander and Cape Ferguson from the AIMS Vessel Facility in Townsville, Queensland, plus a number of smaller vessels.",
+   "source_ids": [
+    "aims-vessels"
+   ],
+   "vessel_ids": [
+    "MV-0176",
+    "MV-0999"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "csiro-mnf",
+   "name": "Marine National Facility",
+   "short_name": "CSIRO MNF",
+   "parent_id": "csiro",
+   "type": "national_facility",
+   "country": "AU",
+   "url": "https://www.csiro.au/en/about/facilities-collections/MNF",
+   "ror_id": "https://ror.org/01mae9353",
+   "contact_url": null,
+   "aliases": [
+    "CSIRO Marine and Atmospheric Research",
+    "CSIRO Marine National Facility",
+    "MNF"
+   ],
+   "vessel_operator_match": [
+    "CSIRO Marine National Facility"
+   ],
+   "status": null,
+   "note": "Australia’s national blue-water research facility since 1984, owned and operated by CSIRO on behalf of Australia and based at the CSIRO Marine Laboratories in Hobart. Operates RV Investigator. Earlier vessels: ORV Franklin and RV Southern Surveyor.",
+   "source_ids": [
+    "csiro-mnf-history"
+   ],
+   "vessel_ids": [
+    "MV-0437"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "esnz",
+   "name": "Earth Sciences New Zealand",
+   "short_name": "ESNZ",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "NZ",
+   "url": "https://earthsciences.nz/",
+   "ror_id": "https://ror.org/02zww1c82",
+   "contact_url": null,
+   "aliases": [
+    "NIWA",
+    "National Institute of Water and Atmospheric Research",
+    "NIWA Vessel Management Limited"
+   ],
+   "vessel_operator_match": [
+    "NIWA Vessel Management Ltd",
+    "NIWA Vessel Management Limited"
+   ],
+   "status": null,
+   "note": "On 1 July 2025 NIWA (the National Institute of Water and Atmospheric Research) merged with GNS Science to become Earth Sciences New Zealand; NIWA’s vessel pages carry that notice. They still name NIWA Vessel Management Limited as the owner of RV Tangaroa, so the vessel records keep that operator name. Fleet: Tangaroa, Kaharoa II and Ikatere; Kaharoa retired in April 2025.",
+   "source_ids": [
+    "esnz-niwa-merger"
+   ],
+   "vessel_ids": [
+    "MV-0431",
+    "MV-0491",
+    "MV-0492",
+    "MV-1048"
+   ],
+   "platform_count_direct": 0
   }
  ]
 }

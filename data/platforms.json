@@ -1484,6 +1484,51 @@
    "source_type": "official",
    "published": null,
    "accessed": "2026-11-27"
+  },
+  "aad-about": {
+   "source_id": "aad-about",
+   "title": "Australian Antarctic Division: About us",
+   "url": "https://www.antarctica.gov.au/about-us/",
+   "publisher": "Australian Antarctic Division",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "aad-nuyina": {
+   "source_id": "aad-nuyina",
+   "title": "Australian Antarctic Division: Ship of the Future (RSV Nuyina)",
+   "url": "https://www.antarctica.gov.au/news/explore-antarctica/nuyina/",
+   "publisher": "Australian Antarctic Division",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "aims-vessels": {
+   "source_id": "aims-vessels",
+   "title": "AIMS: Research vessels",
+   "url": "https://www.aims.gov.au/about/facilities/research-vessels",
+   "publisher": "Australian Institute of Marine Science",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "esnz-niwa-merger": {
+   "source_id": "esnz-niwa-merger",
+   "title": "NIWA / Earth Sciences New Zealand: RV Tangaroa (merger notice: \"On 1 July 2025, NIWA merged with GNS Science to become Earth Sciences New Zealand\")",
+   "url": "https://niwa.co.nz/vessels/rv-tangaroa",
+   "publisher": "Earth Sciences New Zealand (NIWA)",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
+  },
+  "csiro-mnf-history": {
+   "source_id": "csiro-mnf-history",
+   "title": "CSIRO Marine National Facility: History",
+   "url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History",
+   "publisher": "CSIRO",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-11-28"
   }
  },
  "platforms": [
