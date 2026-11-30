@@ -37,6 +37,7 @@ Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, u
 | `nav_test.mjs` | 2026-11-29 top nav: Explore dropdown (Vessels, Platforms, Uncrewed, Institutions, Equipment), Map/Tracks, Fleet, Operators; structure and active/aria-current on every shared-nav page; Enter/Space open and Escape closes (desktop and mobile), 1280/375 px screenshots |
 | `fleet_filter_test.mjs` (+ `tools/inject_fleet.py`) | 2026-11-29 Fleet dashboards: clicking or pressing Enter/Space on a year bar filters the ship list; Escape or Clear date filter resets it; From year / To year / Clear date filter; matching cruise counts; organization or funder ANDed with the year range; URL `from=` / `to=` params; zero-cruise ships hidden; plus XSS on hostile owner, operator, agency and vessel names |
 | `equipment_filter_test.mjs` | 2026-11-30 Equipment search: one fieldset and legend per category group, labelled checkboxes with counts, AND across categories, free text (EM124 still finds Atlantis), clear filters, vessel links, and the vessel page category list with external source links |
+| `r2r_batch_test.mjs` | 2026-11-30 R2R batch 1: `tools/r2r_import.py --self-test` (IMO check digit, MMSI, no overwrite, ambiguous joins), Healy and Rachel Carson fills, blanked IMOs, Mtafiti aliases still resolve, axe-core WCAG 2.2 AA on those two vessel pages |
 
 Run one suite by hand against a server you started yourself, for example:
 

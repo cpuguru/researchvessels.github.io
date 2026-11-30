@@ -2,14 +2,18 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "aliases": {
   "MV-0192": "MV-0191",
-  "MV-0802": "MV-0803"
+  "MV-0802": "MV-0803",
+  "MV-0653": "MV-0655",
+  "MV-0654": "MV-0655"
  },
  "alias_notes": {
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
-  "MV-0802": "Merged 2026-11-28: duplicate of MV-0803, NOAA Ship Pisces (R226). Same call sign WTDL, length 63.7 m, 15 science berths and Wikipedia page; NOAA SCSShore lists Pisces with IMO 9349071 and MMSI 369970145, the IMO from MV-0802 and the MMSI from MV-0803."
+  "MV-0802": "Merged 2026-11-28: duplicate of MV-0803, NOAA Ship Pisces (R226). Same call sign WTDL, length 63.7 m, 15 science berths and Wikipedia page; NOAA SCSShore lists Pisces with IMO 9349071 and MMSI 369970145, the IMO from MV-0802 and the MMSI from MV-0803.",
+  "MV-0653": "Merged 2026-11-30: same KMFRI ship as MV-0655 (RV Mtafiti, ex-Zeeleeuw). This row had the name and operator and no separate identifier.",
+  "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB."
  },
  "vessels": {
   "MV-0191": {
@@ -618,7 +622,27 @@
      "changes": "resized for web"
     }
    ],
-   "photo_note": "Photos show the original white livery; the ship was repainted in UD blue and gold during her 2025 midlife refit. No freely licensed photo of the new livery yet."
+   "photo_note": "Photos show the original white livery; the ship was repainted in UD blue and gold during her 2025 midlife refit. No freely licensed photo of the new livery yet.",
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "12.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Hugh%20R.%20Sharp",
+     "note": "R2R max speed 6.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.7 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Hugh%20R.%20Sharp",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
   },
   "MV-0112": {
    "photos": [
@@ -767,7 +791,27 @@
      "Public sources disagree on the gear count: the WHOI ship page says three winches and three cranes; the 2023 WHOI brochure says four winches and two cranes. Both are quoted as published; crane capacity is not stated in either.",
      "Jason and Sentry have also been run from Atlantis (UNOLS NDSF operator’s reports, 2018 and 2019). See Vehicles supported."
     ]
-   }
+   },
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "15.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Atlantis",
+     "note": "R2R max speed 7.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Atlantis",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
   },
   "MV-0751": {
    "formerly": [
@@ -7445,6 +7489,762 @@
      }
     ]
    }
+  },
+  "MV-0655": {
+   "formerly": [
+    "Zeeleeuw"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: RV Zeeleeuw",
+     "url": "https://en.wikipedia.org/wiki/RV_Zeeleeuw"
+    }
+   ]
+  },
+  "MV-0052": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "10.5 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Alpha%20Helix",
+     "note": "R2R max speed 5.4 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.2 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Alpha%20Helix",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0110": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "11.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Atlantic%20Explorer",
+     "note": "R2R max speed 5.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "3.4 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Atlantic%20Explorer",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0152": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.9 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Blue%20Heron",
+     "note": "R2R max speed 5.1 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "3.1 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Blue%20Heron",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0178": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "12.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras",
+     "note": "R2R max speed 6.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "3.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0215": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.9 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Clifford%20A.%20Barnes",
+     "note": "R2R max speed 5.1 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.5 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Clifford%20A.%20Barnes",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0233": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.9 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Corwith%20Cramer",
+     "note": "R2R max speed 5.1 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Corwith%20Cramer",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0295": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "14.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Endeavor",
+     "note": "R2R max speed 7.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.7 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Endeavor",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0311": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "19.8 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Falkor",
+     "note": "R2R max speed 10.185 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.8 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Falkor",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0312": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Falkor%20%28too%29",
+     "note": "R2R max speed 6.68778 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "8.5 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Falkor%20%28too%29",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0309": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "12.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/F.G.%20Walton%20Smith",
+     "note": "R2R max speed 6.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/F.G.%20Walton%20Smith",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0398": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "17.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Healy",
+     "note": "R2R max speed 8.8 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "11.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Healy",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0524": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "15.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Kilo%20Moana",
+     "note": "R2R max speed 7.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "7.6 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Kilo%20Moana",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0527": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "14.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Knorr",
+     "note": "R2R max speed 7.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "6.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Knorr",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0560": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "11.3 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould",
+     "note": "R2R max speed 5.8 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.7 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0600": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Marcus%20G.%20Langseth",
+     "note": "R2R max speed 6.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "6.7 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Marcus%20G.%20Langseth",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0611": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Maurice%20Ewing",
+     "note": "R2R max speed 6.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.3 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Maurice%20Ewing",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0620": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "14.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Melville",
+     "note": "R2R max speed 7.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Melville",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0051": {
+   "formerly": [
+    "Moana Wave"
+   ],
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+     "note": "R2R max speed 6.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "3.5 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0677": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "16.5 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Nathaniel%20B.%20Palmer",
+     "note": "R2R max speed 8.5 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "7.2 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Nathaniel%20B.%20Palmer",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0690": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.6 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Neil%20Armstrong",
+     "note": "R2R max speed 7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.6 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Neil%20Armstrong",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0695": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "12.2 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/New%20Horizon",
+     "note": "R2R max speed 6.3 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "3.5 m",
+     "source_url": "https://www.rvdata.us/search/vessel/New%20Horizon",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0741": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "12.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Oceanus",
+     "note": "R2R max speed 6.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "6.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Oceanus",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0789": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Pelican",
+     "note": "R2R max speed 4.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.9 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Pelican",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0812": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "11.1 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Point%20Sur",
+     "note": "R2R max speed 5.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.7 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Point%20Sur",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0817": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "17.5 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Polar%20Sea",
+     "note": "R2R max speed 9 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "10.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Polar%20Sea",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0874": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "19.8 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Rachel%20Carson",
+     "note": "R2R max speed 10.2 m/s"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0889": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.9 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+     "note": "R2R max speed 5.1 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0890": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "10.5 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Robert%20Gordon%20Sproul",
+     "note": "R2R max speed 5.4 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.5 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Robert%20Gordon%20Sproul",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0893": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "15.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Roger%20Revelle",
+     "note": "R2R max speed 7.7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Roger%20Revelle",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0913": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "13.6 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Sally%20Ride",
+     "note": "R2R max speed 7 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.6 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Sally%20Ride",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0923": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "9.9 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Savannah",
+     "note": "R2R max speed 5.1 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "2.4 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Savannah",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-1063": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "14.6 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Thomas%20G.%20Thompson",
+     "note": "R2R max speed 7.5 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "5.9 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Thomas%20G.%20Thompson",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-1065": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "26.8 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Thomas%20Washington",
+     "note": "R2R max speed 13.8 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "4.9 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Thomas%20Washington",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-1134": {
+   "specs": [
+    {
+     "label": "Max speed",
+     "value": "14.0 kn",
+     "source_url": "https://www.rvdata.us/search/vessel/Wecoma",
+     "note": "R2R max speed 7.2 m/s"
+    },
+    {
+     "label": "Max draft",
+     "value": "6.0 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Wecoma",
+     "note": "R2R max draft, metres"
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
   }
  },
  "platform_aliases": {

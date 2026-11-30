@@ -32,5 +32,6 @@ run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
 run vessels_sort_test BASE=$B timeout 600 node tests/vessels_sort_test.mjs
 run a11y_test BASE=$B timeout 600 node tests/a11y_test.mjs
+run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
