@@ -104,8 +104,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(R2)renderR2R(R2,cr);
  expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
  buildMenu();
- /* ---------- Sticky in-page menu: Specs · Equipment · Vehicles · Cruises · Map · Update. Only sections that exist and
-    have content get an entry. Built from constant labels and fixed ids only. ---------- */
+ /* ---------- Sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, AIS, Update. Only sections that exist and
+    have content get an entry. Built from constant labels and fixed ids only. AIS calls buildMenu again once its
+    section has rows, so the entry appears after the index loads. ---------- */
  function buildMenu(){
   const nav=document.getElementById('rv-pagemenu');if(!nav)return;
   const has=id=>{const x=document.getElementById(id);return !!(x&&(x.children.length||x.textContent.trim()))};
@@ -541,6 +542,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     h('div',{class:'ais-field'},h('label',{class:'form-label fw-semibold small mb-1',for:'ais-vessel-year'},'Year'),yearSel),
     legend,fleet),
    mapEl,mapText,status,credit);
+  buildMenu();
   const rowFor=y=>rows.find(r=>String(r.year)===String(y))||null;
   const setMeta=row=>{
    const a=(row.first_utc||'').slice(0,10),b=(row.last_utc||'').slice(0,10);

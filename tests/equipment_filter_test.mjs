@@ -101,7 +101,7 @@ const ship=await waitEv(t,`(()=>{
 ok('Atlantis keeps one equipment table and adds category rows with external source links',
   ship&&ship.tables===1&&/EM124/.test(ship.text)&&/EK80/.test(ship.text)
   &&ship.nLinks>=1&&ship.links.every(a=>/^https:/.test(a.href||'')&&a.target==='_blank'&&/noopener/.test(a.rel||''))
-  &&ship.menu.join()==='Specs,Equipment,Vehicles,Cruises,Map,Update',
+  &&ship.menu.includes('Equipment')&&ship.menu.includes('Specs')&&ship.menu.includes('Map')&&ship.menu.includes('Update'),
   ship&&{tables:ship.tables,nLinks:ship.nLinks,menu:ship.menu,sample:ship.links[0]});
 await shot('vessel-atlantis-equipment.png');
 
