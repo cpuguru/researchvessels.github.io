@@ -31,7 +31,7 @@ const ready=await ev(`(()=>{
     holdDisabled:document.getElementById('hold-inspection_date')&&document.getElementById('hold-inspection_date').disabled,
     progress:(document.getElementById('core-progress-text')||{}).textContent,
     mmsi:!!document.getElementById('f-mmsi'),
-    cruise:!!document.getElementById('c-start'),
+    cruise:!!document.getElementById('c-start')||!!document.getElementById('core-cruise')||/Upcoming cruise|Departure port|Funding agency/.test(document.getElementById('core-root').innerText||''),
     contacts:!!document.getElementById('eq-add-contact'),
     eq:!!document.getElementById('eq-editor'),
     specs:!!document.getElementById('core-specs')
@@ -40,10 +40,18 @@ const ready=await ev(`(()=>{
 ok('portal prefills Hugh R. Sharp from the registry, including compiled max speed and draft',
   ready&&ready.name==='Hugh R. Sharp'&&ready.imo==='9388443'&&ready.speed==='12.1'&&ready.draft==='2.7'&&ready.status==='active'&&/udel\.edu/.test(ready.url||'')&&/vesselconnect/i.test(ready.urlAlso||''),ready);
 ok('one Update a vessel form holds specs and equipment; the old equipment heading is gone',
-  ready&&ready.sections.includes('eq-editor')&&ready.sections.includes('core-specs')&&ready.sections.includes('core-contacts')&&ready.sections.includes('core-cruise')
-  &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise&&ready.contacts&&ready.eq&&ready.specs,ready);
+  ready&&ready.sections.includes('eq-editor')&&ready.sections.includes('core-specs')&&ready.sections.includes('core-contacts')&&!ready.sections.includes('core-cruise')
+  &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise===false&&ready.contacts&&ready.eq&&ready.specs,ready);
 ok('SCF survey is linked, private dates say kept private, and the form copy has no em dash',
-  ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&/Kept private/.test(ready.privLabel)&&ready.holdPriv&&ready.holdDisabled&&/sections included/.test(ready.progress||'')&&ready.dash===false,ready);
+  ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&/Kept private/.test(ready.privLabel)&&ready.holdPriv&&ready.holdDisabled&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
+
+await nav('operators.html?id=MV-0423#core-cruise',2000);
+const oldHash=await ev(`(()=>{
+  const top=document.getElementById('update-h');
+  const r=top?top.getBoundingClientRect():{top:9999};
+  return {gone:!document.getElementById('core-cruise')&&!document.getElementById('c-start'),top:r.top};
+})()`);
+ok('an old upcoming-cruise anchor lands on the form heading',oldHash&&oldHash.gone&&oldHash.top>-20&&oldHash.top<160,oldHash);
 
 const changed=await ev(`(()=>{
   const name=document.getElementById('f-name');
@@ -69,14 +77,15 @@ const changed=await ev(`(()=>{
     priv:cs.private||null,
     withheld:(cs.withheld||[]).map(w=>w.field||w.reason),
     leaked:pub.includes('2024-05-08')||pub.includes('inspection_date'),
-    status:cs.status
+    status:cs.status,
+    noCruise:!Object.prototype.hasOwnProperty.call(cs,'new_cruise')&&!JSON.stringify(cs).includes('funding_agency')
   };
 })()`);
 ok('a changed name is marked, withheld from the public profile, and the inspection date stays private',
   changed&&changed.changed&&changed.nameChange&&changed.nameChange.publish===false&&changed.nameChange.new==='Hugh R. Sharp II'
   &&changed.priv&&changed.priv.inspection_date==='2024-05-08'&&!changed.leaked
   &&!(changed.coreKeys||[]).includes('inspection_date')&&changed.status==='pending_review'
-  &&(changed.withheld||[]).includes('name'),changed);
+  &&(changed.withheld||[]).includes('name')&&changed.noCruise,changed);
 
 const crean=await ev(`(()=>{
   const pick=document.getElementById('pick');

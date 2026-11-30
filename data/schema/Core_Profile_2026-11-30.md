@@ -69,7 +69,7 @@ Each value is an array of objects. A card with `publish: false` is not shown. Un
 
 The operator page does not write `vessels.json`. Preview produces one JSON suggestion:
 
-- `changes`, `new_cruise`, `status: "pending_review"` (the existing registry suggestion)
+- `changes`, `status: "pending_review"` (the existing registry suggestion). The suggestion does not include `new_cruise`; the form no longer collects an upcoming cruise.
 - `core_profile` (public keys above, only for sections the operator included, excluding anything marked do not publish)
 - `withheld` (do-not-publish fields and cards)
 - `private` (inspection, overhaul and drydock dates only)

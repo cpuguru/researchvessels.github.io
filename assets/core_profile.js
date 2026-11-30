@@ -32,10 +32,9 @@
   {id:'core-service',title:'Ship service, data and vans',blurb:'Ship-service voltage, the underway data system, internet, and van positions, power and seawater.'},
   {id:'eq-editor',title:'Equipment cards',blurb:'Short cards for the gear this ship actually carries. Not a full inventory of every sensor. Do not enter serial numbers, deficiencies or condition ratings. Dimensions and other specs are in the sections above. Old equipment and specs links open this section.'},
   {id:'core-contacts',title:'Role mailboxes',blurb:'Carried over from the equipment editor. A role mailbox only (for example marineops@institution.edu), plus an optional web page. Do not enter a person\'s name. Tick Do not publish to keep an address in the suggestion but off the public page.'},
-  {id:'core-cruise',title:'Upcoming cruise',blurb:'Optional. One cruise to attach to the suggestion. Principal investigator names are not collected.'},
   {id:'core-review',title:'Send for review',blurb:'Include only the sections you want to send. Preview builds a suggestion for Doug. Nothing is published from this page. Questions: ships@oceandata.org.'}
  ];
- const PARTS=['core-identity','core-specs','core-speed','core-capacity','core-propulsion','core-refit','core-service'].concat(CARD_TYPES,['core-contacts','core-cruise']);
+ const PARTS=['core-identity','core-specs','core-speed','core-capacity','core-propulsion','core-refit','core-service'].concat(CARD_TYPES,['core-contacts']);
 
  /* id, section, label, kind, max, help, vessel key, profile key + SI factor, core key, extra label test, numeric extra */
  const FIELDS=[
@@ -151,7 +150,7 @@
   FIELDS.forEach(f=>{fields[f.id]={value:'',base:'',hold:!!f.priv,priv:!!f.priv}});
   const cards={};const removed={};const loaded={};
   CARD_TYPES.forEach(t=>{cards[t]=[];removed[t]=[];loaded[t]=[]});
-  st={id,v,fields,cards,removed,loaded,include:{},contacts:[],contactBase:[],cruise:{start:'',end:'',from:'',to:'',proj:'',fund:''},
+  st={id,v,fields,cards,removed,loaded,include:{},contacts:[],contactBase:[],
    review:{effective:'',source:'',role:'marine_superintendent',email:'',lang:'en',confirm:false,specSource:''},skipped:0,urlAlso:''};
   PARTS.forEach(p=>{st.include[p]=false});
  }
@@ -366,7 +365,6 @@
   if(d['core-contacts']&&Array.isArray(d['core-contacts'].rows)){
    st.contacts=d['core-contacts'].rows.slice(0,12).map(r=>({role:str(r.role||'marine_operations'),email:clean(r.email).trim(),url:clean(r.url).trim(),hold:!!r.hold}));
   }
-  if(d['core-cruise']&&d['core-cruise'].cruise)Object.assign(st.cruise,d['core-cruise'].cruise);
   if(d['core-review']&&d['core-review'].review){
    const r=d['core-review'].review;
    ['effective','source','role','email','lang','specSource'].forEach(k=>{if(r[k]!=null)st.review[k]=clean(r[k]).trim()});
@@ -388,7 +386,6 @@
    o[s.id]={include:!!st.include[s.id],fields};
   });
   o['core-contacts'].rows=st.contacts.map(c=>Object.assign({},c));
-  o['core-cruise'].cruise=Object.assign({},st.cruise);
   o['core-review'].review=Object.assign({},st.review);
   return o;
  }
@@ -413,7 +410,6 @@
   paintUrlAlso();
   CARD_TYPES.forEach(renderCards);
   renderContacts();
-  ['start','end','from','to','proj','fund'].forEach(k=>{const n=document.getElementById('c-'+k);if(n)n.value=st.cruise[k]||''});
   const R=st.review;
   const re=document.getElementById('effective');if(re)re.value=R.effective||'';
   const rs=document.getElementById('source');if(rs)rs.value=R.source||'';
@@ -543,17 +539,6 @@
    return;
   }
   if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:'',hold:false});renderContacts()});body.append(add,saveBtn());return}
-  if(s.id==='core-cruise'){
-   const row=h('div',{class:'row g-3'});
-   [['c-start','Start','date'],['c-end','End','date'],['c-from','Departure port','text'],['c-to','Arrival port','text'],['c-proj','Project / objective','text'],['c-fund','Funding agency','text']].forEach(([id,label,kind])=>{
-    const input=h('input',Object.assign({class:'form-control',id,maxlength:'160'},kind==='date'?{type:'date'}:{type:'text'}));
-    const key=id.slice(2);
-    input.addEventListener('input',()=>{st.cruise[key]=input.value;if(key==='start'){st.include['core-cruise']=!!input.value;const n=document.getElementById('inc-core-cruise');if(n)n.checked=!!input.value;progress()}});
-    row.append(h('div',{class:'col-12 col-md-6 col-lg-4'},h('label',{class:'form-label fw-semibold small mb-1',for:id},label),input));
-   });
-   body.append(row,h('div',{class:'mt-3'},saveBtn()));
-   return;
-  }
   if(s.id==='core-review'){
    const row=h('div',{class:'row g-3'});
    const eff=h('input',{class:'form-control',id:'effective',type:'date'});
@@ -755,7 +740,6 @@
    if(role)c.role=role.value;if(email)c.email=email.value.trim();if(url)c.url=url.value.trim();if(hold)c.hold=hold.checked;
   });
   const g=(id,fn)=>{const n=document.getElementById(id);if(n)fn(n)};
-  g('c-start',n=>{st.cruise.start=n.value});g('c-end',n=>{st.cruise.end=n.value});g('c-from',n=>{st.cruise.from=n.value});g('c-to',n=>{st.cruise.to=n.value});g('c-proj',n=>{st.cruise.proj=n.value});g('c-fund',n=>{st.cruise.fund=n.value});
   g('effective',n=>{st.review.effective=n.value});g('source',n=>{st.review.source=n.value});g('rev-role',n=>{st.review.role=n.value});g('eq-email',n=>{st.review.email=n.value.trim()});g('rev-lang',n=>{st.review.lang=n.value});g('spec-source',n=>{st.review.specSource=n.value.trim()});g('rev-confirm',n=>{st.review.confirm=n.checked});
  }
 
@@ -878,8 +862,7 @@
    st.contacts.filter(c=>c.hold&&(c.email||c.url)).forEach(c=>withheld.push({contact:c.role,reason:'do_not_publish'}));
    if(JSON.stringify(pub)!==JSON.stringify(old))contacts={old,new:pub};
   }
-  const cruise=st.cruise.start?{start:st.cruise.start,end:st.cruise.end||null,from:st.cruise.from||null,to:st.cruise.to||null,project:st.cruise.proj||null,funding_agency:st.cruise.fund||null}:null;
-  return {changes,withheld,core,confirmed,private:privateBlock,profile,added,changed,removed,contacts,cruise};
+  return {changes,withheld,core,confirmed,private:privateBlock,profile,added,changed,removed,contacts};
  }
  function findItem(id){const rec=equipRec(st.id);return rec&&Array.isArray(rec.items)?rec.items.find(x=>x&&x.id===id)||null:null}
  function stripItem(it){const o={};['id','category','category_other','name','make','model','l22','l05','quantity','specs','measure','status','notes','notes_original_lang','updated_at','updated_by_role','prov'].forEach(k=>{if(it[k]!==undefined)o[k]=it[k]});return o}
@@ -916,7 +899,7 @@
    core_changes:plan.changes,profile_changes:plan.profile,contacts:plan.contacts,items:{added:plan.added,changed:plan.changed,removed:plan.removed}};
  }
  function changeSet(plan,equip){
-  return {vessel_id:st.id,effective_from:st.review.effective||today(),source:st.review.source.trim()||null,changes:plan.changes,new_cruise:plan.cruise,status:'pending_review',
+  return {vessel_id:st.id,effective_from:st.review.effective||today(),source:st.review.source.trim()||null,changes:plan.changes,status:'pending_review',
    core_profile:plan.core,withheld:plan.withheld,private:plan.private,confirmed_sections:plan.confirmed,equipment_submission:equip};
  }
 
@@ -932,7 +915,7 @@
   personalWarn();
   const equip=wantMail?equipmentSubmission(plan):null;
   const cs=changeSet(plan,equip);
-  const n=plan.changes.length+(plan.cruise?1:0)+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0)+Object.keys(plan.private).length;
+  const n=plan.changes.length+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0)+Object.keys(plan.private).length;
   const diff=document.getElementById('diff');if(!diff)return;
   if(!n&&!st.review.confirm){diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));return}
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
@@ -994,10 +977,19 @@
   if(prev&&!prev.dataset.coreBound){prev.dataset.coreBound='1';prev.addEventListener('click',preview)}
   if(!pickEl.dataset.coreBound){pickEl.dataset.coreBound='1';pickEl.addEventListener('change',()=>load(pickEl.value))}
   load(pickEl.value);
+  if(!window.__rvCoreHash){
+   window.__rvCoreHash=1;
+   window.addEventListener('hashchange',()=>openSection(location.hash.replace(/^#/,'')));
+  }
   const hash=location.hash.replace(/^#/,'');
   if(hash)openSection(hash);
  }
  function openSection(id){
+  if(/^(core-cruise|new-cruise|cruise|c-start|c-end|c-from|c-to|c-proj|c-fund)$/.test(id)){
+   const top=document.getElementById('update-h')||document.getElementById('f');
+   if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'});
+   return;
+  }
   const alias=id==='eq-specs'||id==='core-specs'?'core-specs':id==='eq-editor'||id==='core-equipment'?'eq-editor':id;
   const panel=document.getElementById(alias+'-panel');
   const item=document.getElementById(alias);
