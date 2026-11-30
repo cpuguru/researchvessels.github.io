@@ -79,7 +79,7 @@ const slug=s=>clean(s,60).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|
 function field(id,label,type,opts){
  const fid='f-'+id;let ctl;
  if(type==='select'){ctl=h('select',{class:'form-select form-select-sm',id:fid,name:id});ctl.append(h('option',{value:''},'\u2014 choose \u2014'));(opts||[]).forEach(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;ctl.append(h('option',{value:v},t))})}
- else ctl=h('input',{class:'form-control form-control-sm',id:fid,name:id,type:type==='date'?'date':'text',maxlength:type==='date'?'10':'300',autocomplete:'off'});
+ else ctl=h('input',{class:'form-control form-control-sm',id:fid,name:id,type:type==='date'?'date':'text',maxlength:type==='date'?'10':'300',autocomplete:id==='inspector'||id==='so_name'?'name':'off'});
  return h('div',{class:'col-12 col-md-6 col-lg-4'},h('label',{class:'form-label small mb-1',for:fid},label),ctl);
 }
 function itemRow(sec,it){

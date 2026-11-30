@@ -15,7 +15,7 @@
 <div class="row g-3" id="kpis"></div>
 <h2 class="h4 mt-5 mb-3">Cruises per year <span class="small text-body-secondary fw-normal" id="cap"></span></h2>
 <div class="card"><div class="card-body">
-<div class="bars" id="bars" role="group" aria-label="Cruises per year; select a year to filter the ship list"></div>
+<div class="bars" id="bars" role="group" aria-label="Cruises per year. Each bar is a button. Press Enter or Space to filter the ship list to that year."></div>
 <div class="small text-body-secondary d-flex justify-content-between" id="barlab"></div>
 <div class="row g-2 align-items-end mt-3" id="yearFilter">
 <div class="col-6 col-sm-auto"><label class="form-label fw-semibold small mb-1" for="fromYear">From year</label><select class="form-select" id="fromYear"></select></div>
@@ -25,7 +25,7 @@
 <div id="agencies" class="small mt-2 d-flex flex-wrap gap-1 align-items-center"></div>
 </div></div>
 <h2 class="h4 mt-5 mb-3">Ships <span class="small text-body-secondary fw-normal" id="shipLive" aria-live="polite"></span></h2>
-<div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><thead class="table-light"><tr><th>Vessel</th><th>Status</th><th>Operator</th><th>Owner</th><th>Built</th><th>Length</th><th id="cruiseCol">Legacy cruises</th><th>Record completeness</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><caption class="visually-hidden">Ships for the organization or funding agency selected above</caption><thead class="table-light"><tr><th scope="col">Vessel</th><th scope="col">Status</th><th scope="col">Operator</th><th scope="col">Owner</th><th scope="col">Built</th><th scope="col">Length</th><th scope="col" id="cruiseCol">Legacy cruises</th><th scope="col">Record completeness</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="alert alert-info small mt-3" role="note">Cruise counts come from the legacy schedule database (1990-2015); new cruises will come from operator updates and UNOLS, R2R, and NOAA feeds. Agency names are shown as recorded and still need normalizing (e.g., NSF, NSF/OCE/BIO). The legacy site's FAQ says NOAA asked for its upcoming schedules to be suppressed, which likely explains why NOAA counts stop in the early 2000s.</div>
 </main>
 <script>
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(barsBuiltFor!==key){
    $('bars').replaceChildren(...YS.map(y=>{
     const n=by[y]||0,ht=n?Math.max(2,Math.round(140*n/mx)):2;
-    const b=h('button',{type:'button',class:'rv-fbar','data-year':y,disabled:!n,'aria-label':y+': '+n+' cruise'+(n===1?'':'s'),'aria-pressed':'false'});
+    const b=h('button',{type:'button',class:'rv-fbar','data-year':y,disabled:!n,'aria-label':y+': '+n+' cruise'+(n===1?'':'s'),'aria-pressed':'false'},h('span',{class:'rv-fbar-fill','aria-hidden':'true'}));
     b.style.setProperty('--h',ht+'px');
     return b;
    }));
