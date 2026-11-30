@@ -38,7 +38,7 @@ Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, u
 | `fleet_filter_test.mjs` (+ `tools/inject_fleet.py`) | 2026-11-29 Fleet dashboards: clicking or pressing Enter/Space on a year bar filters the ship list; Escape or Clear date filter resets it; From year / To year / Clear date filter; matching cruise counts; organization or funder ANDed with the year range; URL `from=` / `to=` params; zero-cruise ships hidden; plus XSS on hostile owner, operator, agency and vessel names |
 | `equipment_filter_test.mjs` | 2026-11-30 Equipment search: one fieldset and legend per category group, labelled checkboxes with counts, AND across categories, free text (EM124 still finds Atlantis), clear filters, vessel links, and the vessel page category list with external source links |
 | `r2r_batch_test.mjs` | 2026-11-30 R2R batch 1: `tools/r2r_import.py --self-test` (IMO check digit, MMSI, no overwrite, ambiguous joins), Healy and Rachel Carson fills, blanked IMOs, Mtafiti aliases still resolve, axe-core WCAG 2.2 AA on those two vessel pages |
-| `core_profile_test.mjs` (+ `tools/inject_core.py`) | 2026-11-30 Operator Core profile: one Update a vessel form, prefill, changed fields, do-not-publish, private dates kept out of the public suggestion and the vessel page, equipment submission download, SCF note, CPU Guru LLC links, XSS on `core` |
+| `core_profile_test.mjs` (+ `tools/inject_core.py`) | Operator Core profile: one Update a vessel form, prefill, changed fields, do-not-publish, private dates kept out of the public suggestion and the vessel page, equipment submission download, no upcoming-cruise section, SCF note, CPU Guru LLC links, XSS on `core` |
 
 Run one suite by hand against a server you started yourself, for example:
 
