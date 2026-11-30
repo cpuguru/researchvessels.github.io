@@ -57,5 +57,5 @@ export async function start({port,base,shots,ud}={}){
 export const AUDIT=`(()=>{const DOM=['researchvessels.org','oceandata.org','macrofirm.org','oceanbytes.org'];const isInt=h=>h===location.hostname||DOM.some(d=>h===d||h.endsWith('.'+d));const o={ext:0,extOk:0,int:0,intBad:0,bad:[]};
 for(const a of document.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}if(u.protocol!=='http:'&&u.protocol!=='https:')continue;const rel=(a.getAttribute('rel')||'').split(/\\s+/);
  if(!isInt(u.hostname)){o.ext++;if(a.target==='_blank'&&rel.includes('noopener')&&!rel.includes('noreferrer'))o.extOk++;else o.bad.push('EXT '+a.href)}
- else{o.int++;if(a.target){o.intBad++;o.bad.push('INT '+a.href)}}}
+ else{o.int++;if(a.target){const opted=a.hasAttribute('data-rv-new-tab')&&a.target==='_blank'&&rel.includes('noopener')&&!rel.includes('noreferrer');if(!opted){o.intBad++;o.bad.push('INT '+a.href)}}}}
 return o})()`;

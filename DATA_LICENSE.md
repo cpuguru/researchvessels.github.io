@@ -41,9 +41,15 @@ Those terms are not replaced by CC BY 4.0:
 | GEBCO_2026 Grid, GEBCO Compilation Group (2026) | See [GEBCO](https://www.gebco.net/) terms | Bathymetry imagery on the home-page globe; not for navigation. |
 | OpenFreeMap / OpenStreetMap | © OpenStreetMap contributors | Map tiles. |
 
-The historical cruise schedules and vessel list also draw on the original
-researchvessels.org database and on public sources including GMSO,
-VesselConnect, Wikipedia/Wikidata, and Sailwx.info (Hal Mueller).
+The dataset descends from the University of Delaware OCEANIC research
+vessel database, which was exported around 2007 for the
+[POGO](https://pogo-ocean.org/)/[EurOcean](https://www.eurocean.org/)
+vessel directory. The historical cruise schedules and vessel list also
+draw on the original researchvessels.org database and on public sources
+including GMSO, Wikipedia/Wikidata, and Sailwx.info (Hal Mueller).
+[VesselConnect](https://vessels.greenwaterfoundation.org/) (Greenwater
+Foundation) and the POGO/EurOcean directory are related resources that
+are cited where their information is used.
 
 ## File-level fields
 
