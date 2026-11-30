@@ -14,7 +14,6 @@
  const L22=/^TOOL\d{4}$/;
  const PERSONAL=/^[a-z]+[._-][a-z]+$|^[a-z]\.?[a-z]{2,}$/i;
  const ROLEW=/ops|operation|marine|ship|vessel|science|tech|info|office|schedul|enquir|contact|admin|support|research|fleet|desk|team|group/i;
- const PRIV=new Set(['inspection_date','last_overhaul','last_drydock']);
  const KN=0.514444, DAY=86400, NM=1852;
  const CARD_TYPES=['labs','work_decks','winches','handling','cargo_cranes','instruments','science_power','comms'];
  const CARD_TITLE={labs:'Laboratories',work_decks:'Working decks',winches:'Winches',handling:'A-frames and handling',cargo_cranes:'Cargo cranes',instruments:'Science instruments and sensors',science_power:'Science power',comms:'Primary communications'};
@@ -28,10 +27,10 @@
   {id:'core-speed',title:'Speed and endurance',blurb:'Cruise and maximum speed, range, endurance and what usually limits endurance (fuel, water or stores). Speeds are in knots.'},
   {id:'core-capacity',title:'Berths and crew counts',blurb:'Counts only. Do not enter names of crew, technicians or shore staff.'},
   {id:'core-propulsion',title:'Hull, propulsion and dynamic positioning',blurb:'Hull type, propulsion, shaft horsepower, bow and stern thrusters, and DP class when the ship has dynamic positioning.'},
-  {id:'core-refit',title:'Last conversion and private dates',blurb:'The last conversion can be published. Inspection date, last overhaul and last drydock are kept private. They are never shown on a public vessel page.'},
+  {id:'core-refit',title:'Last conversion and dates',blurb:'Last conversion, inspection date, last overhaul and last drydock. These dates are part of the public profile.'},
   {id:'core-service',title:'Ship service, data and vans',blurb:'Ship-service voltage, the underway data system, internet, and van positions, power and seawater.'},
   {id:'eq-editor',title:'Equipment cards',blurb:'Short cards for the gear this ship actually carries. Not a full inventory of every sensor. Do not enter serial numbers, deficiencies or condition ratings. Dimensions and other specs are in the sections above. Old equipment and specs links open this section.'},
-  {id:'core-contacts',title:'Role mailboxes',blurb:'Carried over from the equipment editor. A role mailbox only (for example marineops@institution.edu), plus an optional web page. Do not enter a person\'s name. Tick Do not publish to keep an address in the suggestion but off the public page.'},
+  {id:'core-contacts',title:'Role mailboxes',blurb:'Carried over from the equipment editor. A role mailbox only (for example marineops@institution.edu), plus an optional web page. Do not enter a person\'s name. The address is for the editor and is not a field on the public vessel page.'},
   {id:'core-review',title:'Send for review',blurb:'Include only the sections you want to send. Preview builds a suggestion for Doug. Nothing is published from this page. Questions: ships@oceandata.org.'}
  ];
  const PARTS=['core-identity','core-specs','core-speed','core-capacity','core-propulsion','core-refit','core-service'].concat(CARD_TYPES,['core-contacts']);
@@ -75,9 +74,9 @@
   {id:'rebuilt_year',sec:'core-refit',label:'Last conversion (year)',max:4,vessel:'rebuilt_year',kind:'year',inputmode:'numeric',help:'Last hull stretch, midlife refit, or major conversion. Leave blank if none.'},
   {id:'rebuilt_note',sec:'core-refit',label:'Rebuild note',max:120,vessel:'rebuilt_note',carry:true,help:'For example: lengthened 12 m; new propulsion.'},
   {id:'rebuilt_source',sec:'core-refit',label:'Rebuild source',max:300,vessel:'rebuilt_source',carry:true,help:'URL or document citation for the conversion.'},
-  {id:'inspection_date',sec:'core-refit',label:'Inspection date',kind:'date',priv:true,core:'inspection_date'},
-  {id:'last_overhaul',sec:'core-refit',label:'Last overhaul',kind:'date',priv:true,core:'last_overhaul'},
-  {id:'last_drydock',sec:'core-refit',label:'Last drydock',kind:'date',priv:true,core:'last_drydock'},
+  {id:'inspection_date',sec:'core-refit',label:'Inspection date',kind:'date',core:'inspection_date'},
+  {id:'last_overhaul',sec:'core-refit',label:'Last overhaul',kind:'date',core:'last_overhaul'},
+  {id:'last_drydock',sec:'core-refit',label:'Last drydock',kind:'date',core:'last_drydock'},
   {id:'primary_voltage',sec:'core-service',label:'Ship-service voltage',max:80,core:'primary_voltage',help:'For example: 480 V, 60 Hz.'},
   {id:'underway_data_system',sec:'core-service',label:'Underway data system',max:120,core:'underway_data_system'},
   {id:'internet',sec:'core-service',label:'Internet',max:160,core:'internet',help:'For example: Starlink and FleetBroadband.'},
@@ -114,7 +113,9 @@
   ['science_berths','Science berths'],['crew_berths','Crew berths'],['crew','Normal crew'],['technicians','Technicians'],
   ['hull_type','Hull type'],['propulsion_type','Propulsion'],['shaft_hp','Shaft horsepower','hp'],
   ['bow_thruster_type','Bow thruster'],['bow_thruster_hp','Bow thruster horsepower','hp'],['stern_thruster_type','Stern thruster'],['stern_thruster_hp','Stern thruster horsepower','hp'],
-  ['dp_class','Dynamic positioning'],['last_conversion','Last conversion'],['primary_voltage','Ship-service voltage'],['underway_data_system','Underway data system'],
+  ['dp_class','Dynamic positioning'],['last_conversion','Last conversion'],
+  ['inspection_date','Inspection date'],['last_overhaul','Last overhaul'],['last_drydock','Last drydock'],
+  ['primary_voltage','Ship-service voltage'],['underway_data_system','Underway data system'],
   ['internet','Internet'],['van_positions','Van positions'],['van_power','Van power'],['van_sea_water','Van seawater']
  ];
  const PUBLIC_CARDS=[
@@ -141,13 +142,12 @@
  function rid(){const a=new Uint8Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
  function blankValues(type){const o={};(CARD_FIELDS[type]||[]).forEach(f=>{o[f[0]]=''});return o}
  function blankMore(type){return {status:'installed',quantity:'',notes:'',source:'',l22:'',category:DEFAULT_CAT[type]||'other',category_other:DEFAULT_OTHER[type]||''}}
- function blankCard(type){return {uid:'new-'+rid(),eqId:null,hold:false,values:blankValues(type),base:blankValues(type),more:blankMore(type),baseMore:blankMore(type),measure:null,l05:null,orig:null}}
- function fieldById(id){return FIELDS.find(f=>f.id===id)}
+ function blankCard(type){return {uid:'new-'+rid(),eqId:null,values:blankValues(type),base:blankValues(type),more:blankMore(type),baseMore:blankMore(type),measure:null,l05:null,orig:null}}
  function included(part){return !!(st&&st.include[part])}
 
  function emptyState(id,v){
   const fields={};
-  FIELDS.forEach(f=>{fields[f.id]={value:'',base:'',hold:!!f.priv,priv:!!f.priv}});
+  FIELDS.forEach(f=>{fields[f.id]={value:'',base:''}});
   const cards={};const removed={};const loaded={};
   CARD_TYPES.forEach(t=>{cards[t]=[];removed[t]=[];loaded[t]=[]});
   st={id,v,fields,cards,removed,loaded,include:{},contacts:[],contactBase:[],
@@ -155,20 +155,19 @@
   PARTS.forEach(p=>{st.include[p]=false});
  }
 
- function setBase(id,val,hold){
+ function setBase(id,val){
   const f=st.fields[id];if(!f)return;
   const s=clean(val).trim();
   f.value=s;f.base=s;
-  if(hold)f.hold=true;
  }
- function unwrap(raw){
-  if(raw==null||raw==='')return {value:'',hold:false};
-  if(typeof raw==='object'&&!Array.isArray(raw)){
-   const hold=raw.publish===false||raw.do_not_publish===true;
-   if(own(raw,'value'))return {value:raw.value==null?'':raw.value,hold};
-   return {value:'',hold};
+ function scalar(raw){
+  if(raw==null||raw==='')return '';
+  if(typeof raw==='object'){
+   if(Array.isArray(raw))return '';
+   if(own(raw,'value'))return scalar(raw.value);
+   return '';
   }
-  return {value:raw,hold:false};
+  return raw;
  }
  function firstNum(s){const m=str(s).replace(/,/g,'').match(/(\d+(?:\.\d+)?)/);return m?m[1]:''}
  function specHit(list,re,numeric){
@@ -227,17 +226,15 @@
   if(core){
    Object.entries(CORE_FROM).forEach(([ck,fid])=>{
     if(!own(core,ck))return;
-    const u=unwrap(core[ck]);
-    if(str(u.value).trim()!=='')setBase(fid,u.value,u.hold);
-    else if(u.hold)st.fields[fid].hold=true;
+    const u=scalar(core[ck]);
+    if(str(u).trim()!=='')setBase(fid,u);
    });
    if(own(core,'last_conversion')){
-    const u=unwrap(core.last_conversion);
-    const t=str(u.value).trim();
+    const t=str(scalar(core.last_conversion)).trim();
     const y=/^(\d{4})\b/.exec(t);
-    if(y&&!st.fields.rebuilt_year.base)setBase('rebuilt_year',y[1],u.hold);
+    if(y&&!st.fields.rebuilt_year.base)setBase('rebuilt_year',y[1]);
     const note=t.replace(/^\d{4}\s*/,'').replace(/^\(|\)$/g,'').trim();
-    if(note&&!st.fields.rebuilt_note.base)setBase('rebuilt_note',note,u.hold);
+    if(note&&!st.fields.rebuilt_note.base)setBase('rebuilt_note',note);
    }
    CARD_TYPES.forEach(t=>{if(Array.isArray(core[t])&&core[t].length)st.cards[t]=core[t].filter(x=>x&&typeof x==='object').map(x=>cardFromCore(t,x))});
   }
@@ -251,17 +248,16 @@
   }
   st.urlAlso=v.url&&v.institution_url&&str(v.url)!==str(v.institution_url)?str(v.url):'';
   const contacts=rec&&Array.isArray(rec.contacts)?rec.contacts:[];
-  st.contactBase=contacts.filter(c=>c&&typeof c==='object').slice(0,12).map(c=>({role:str(c.role||'marine_operations'),email:str(c.email||''),url:str(c.url||''),hold:false}));
+  st.contactBase=contacts.filter(c=>c&&typeof c==='object').slice(0,12).map(c=>({role:str(c.role||'marine_operations'),email:str(c.email||''),url:str(c.url||'')}));
   st.contacts=st.contactBase.map(c=>Object.assign({},c));
  }
 
  function cardFromCore(type,raw){
-  const hold=raw.publish===false||raw.do_not_publish===true;
   const values=blankValues(type);
-  Object.keys(values).forEach(k=>{const u=unwrap(raw[k]);if(str(u.value).trim())values[k]=clean(u.value).trim().slice(0,(CARD_FIELDS[type].find(f=>f[0]===k)||[,,160])[2]||160);if(u.hold){}});
+  Object.keys(values).forEach(k=>{const u=scalar(raw[k]);if(str(u).trim())values[k]=clean(u).trim().slice(0,(CARD_FIELDS[type].find(f=>f[0]===k)||[,,160])[2]||160)});
   const more=blankMore(type);
   if(raw.status)more.status=str(raw.status);
-  const c={uid:str(raw.id||('core-'+rid())),eqId:/^[A-Za-z0-9._-]{1,64}$/.test(str(raw.id||''))?str(raw.id):null,hold,values,base:Object.assign({},values),more,baseMore:Object.assign({},more),measure:null,l05:null,orig:null};
+  const c={uid:str(raw.id||('core-'+rid())),eqId:/^[A-Za-z0-9._-]{1,64}$/.test(str(raw.id||''))?str(raw.id):null,values,base:Object.assign({},values),more,baseMore:Object.assign({},more),measure:null,l05:null,orig:null};
   return c;
  }
  function cardFromItem(type,it){
@@ -282,7 +278,7 @@
   more.l22=L22.test(str(it.l22||''))?it.l22:'';
   more.category=str(it.category||DEFAULT_CAT[type]);
   more.category_other=str(it.category_other||DEFAULT_OTHER[type]||'');
-  return {uid:str(it.id),eqId:str(it.id),hold:false,values,base:Object.assign({},values),more,baseMore:Object.assign({},more),measure:it.measure||null,l05:it.l05||null,orig:it};
+  return {uid:str(it.id),eqId:str(it.id),values,base:Object.assign({},values),more,baseMore:Object.assign({},more),measure:it.measure||null,l05:it.l05||null,orig:it};
  }
  function prefillEquipment(rec,X){
   const items=(rec&&Array.isArray(rec.items)?rec.items:[]).filter(it=>it&&typeof it==='object'&&str(it.name));
@@ -344,7 +340,6 @@
   FIELDS.forEach(f=>{
    const bag=d[f.sec];if(!bag||!bag.fields||!own(bag.fields,f.id))return;
    const row=bag.fields[f.id];
-   if(!f.priv)st.fields[f.id].hold=!!row.hold;
    if(row.value!=null)st.fields[f.id].value=clean(row.value).trim().slice(0,f.max||200);
   });
   CARD_TYPES.forEach(t=>{
@@ -356,14 +351,13 @@
     const c=prev||blankCard(t);
     if(row.values)Object.keys(c.values).forEach(k=>{if(own(row.values,k))c.values[k]=clean(row.values[k]).trim()});
     if(row.more)Object.keys(c.more).forEach(k=>{if(own(row.more,k))c.more[k]=clean(row.more[k]).trim()});
-    c.hold=!!row.hold;
     return c;
    });
    st.removed[t]=Array.isArray(bag.removed)?bag.removed.map(str).filter(id=>st.loaded[t].includes(id)):[];
    st.include[t]=!!bag.include;
   });
   if(d['core-contacts']&&Array.isArray(d['core-contacts'].rows)){
-   st.contacts=d['core-contacts'].rows.slice(0,12).map(r=>({role:str(r.role||'marine_operations'),email:clean(r.email).trim(),url:clean(r.url).trim(),hold:!!r.hold}));
+   st.contacts=d['core-contacts'].rows.slice(0,12).map(r=>({role:str(r.role||'marine_operations'),email:clean(r.email).trim(),url:clean(r.url).trim()}));
   }
   if(d['core-review']&&d['core-review'].review){
    const r=d['core-review'].review;
@@ -377,12 +371,12 @@
   SECTIONS.forEach(s=>{
    if(s.id==='eq-editor'){
     const cards={};
-    CARD_TYPES.forEach(t=>{cards[t]={include:!!st.include[t],removed:st.removed[t].slice(),items:st.cards[t].map(c=>({eqId:c.eqId,hold:c.hold,values:Object.assign({},c.values),more:Object.assign({},c.more)}))}});
+    CARD_TYPES.forEach(t=>{cards[t]={include:!!st.include[t],removed:st.removed[t].slice(),items:st.cards[t].map(c=>({eqId:c.eqId,values:Object.assign({},c.values),more:Object.assign({},c.more)}))}});
     o[s.id]={cards};
     return;
    }
    const fields={};
-   FIELDS.filter(f=>f.sec===s.id).forEach(f=>{fields[f.id]={value:st.fields[f.id].value,hold:st.fields[f.id].hold}});
+   FIELDS.filter(f=>f.sec===s.id).forEach(f=>{fields[f.id]={value:st.fields[f.id].value}});
    o[s.id]={include:!!st.include[s.id],fields};
   });
   o['core-contacts'].rows=st.contacts.map(c=>Object.assign({},c));
@@ -401,7 +395,6 @@
    const el=els.fields[f.id];if(!el)return;
    const row=st.fields[f.id];
    if(el.input.value!==row.value)el.input.value=row.value;
-   el.hold.checked=!!row.hold;
    mark(f.id);
    if(el.hint)el.hint.hidden=!row.base;
   });
@@ -462,14 +455,6 @@
   b.addEventListener('click',()=>saveDraft('Saved in this browser only. Nothing was sent and nothing is published.'));
   return b;
  }
- function holdBox(id,priv,on){
-  const hid='hold-'+id;
-  const box=h('input',{type:'checkbox',class:'form-check-input',id:hid});
-  if(priv){box.checked=true;box.disabled=true}
-  const lab=h('label',{class:'form-check-label small',for:hid},priv?'Kept private':'Do not publish');
-  box.addEventListener('change',on||(()=>{}));
-  return {box,wrap:h('div',{class:'form-check m-0'},box,lab)};
- }
  function makeControl(f){
   const id='f-'+f.id;
   let input;
@@ -486,20 +471,16 @@
    input=h('input',attrs);
   }
   const err=h('div',{class:'small text-danger',id:f.id==='imo'?'imo-err':f.id==='mmsi'?'mmsi-err':f.id==='rebuilt_year'?'rebuilt-err':f.id==='built'?'built-err':f.id==='url'?'url-err':id+'-err'});
-  input.setAttribute('aria-describedby',[(f.help||f.priv)?id+'-help':'',err.id].filter(Boolean).join(' '));
+  input.setAttribute('aria-describedby',[f.help?id+'-help':'',err.id].filter(Boolean).join(' '));
   const flag=h('div',{class:'small rv-changed-flag',id:'chg-'+f.id},'Changed');flag.hidden=true;
   const hint=h('div',{class:'form-text'},'Prefilled from ResearchVessels.org, compiled.');hint.hidden=true;
-  const held=holdBox(f.id,!!f.priv,()=>{if(!f.priv){st.fields[f.id].hold=held.box.checked}});
-  input.addEventListener('input',()=>{st.fields[f.id].value=input.value;mark(f.id);progress();if(f.id==='url'){/* live value only */} });
-  const labelKids=[f.label];
-  if(f.priv)labelKids.push(' ',h('span',{class:'badge text-bg-secondary fw-normal ms-1'},'Kept private'));
-  const head=h('div',{class:'d-flex flex-wrap justify-content-between gap-2'},h('label',{class:'form-label fw-semibold small mb-1',for:id},...labelKids),held.wrap);
-  const kids=[head,input];
-  if(f.priv||f.help)kids.push(h('div',{class:'form-text',id:id+'-help'},f.priv?'Kept private. This date stays in the review suggestion and is never shown on the public vessel page.':f.help));
+  input.addEventListener('input',()=>{st.fields[f.id].value=input.value;mark(f.id);progress()});
+  const kids=[h('label',{class:'form-label fw-semibold small mb-1',for:id},f.label),input];
+  if(f.help)kids.push(h('div',{class:'form-text',id:id+'-help'},f.help));
   kids.push(hint,flag,err);
   if(f.id==='url')kids.push(h('div',{class:'form-text',id:'url-also'}));
   const wrap=h('div',{class:'col-12 col-md-6 col-lg-4 rv-core-field','data-core-field':f.id},...kids);
-  els.fields[f.id]={input,hold:held.box,flag,hint,err};
+  els.fields[f.id]={input,flag,hint,err};
   return wrap;
  }
 
@@ -538,7 +519,7 @@
    body.append(saveBtn('Save equipment cards on this computer'));
    return;
   }
-  if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:'',hold:false});renderContacts()});body.append(add,saveBtn());return}
+  if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:''});renderContacts()});body.append(add,saveBtn());return}
   if(s.id==='core-review'){
    const row=h('div',{class:'row g-3'});
    const eff=h('input',{class:'form-control',id:'effective',type:'date'});
@@ -609,13 +590,9 @@
   host.replaceChildren();
   st.cards[type].forEach((c,i)=>{
    const box=h('div',{class:'border rounded p-2 mb-2 bg-white'});
-   const hid='hold-'+type+'-'+i;
-   const hold=h('input',{type:'checkbox',class:'form-check-input',id:hid});
-   hold.checked=!!c.hold;
-   hold.addEventListener('change',()=>{c.hold=hold.checked});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove '+CARD_TITLE[type]+' card '+(i+1)},'Remove');
    rm.addEventListener('click',()=>{sync();const gone=st.cards[type].splice(i,1)[0];if(gone&&gone.eqId)st.removed[type].push(gone.eqId);renderCards(type);progress()});
-   box.append(h('div',{class:'d-flex flex-wrap justify-content-between gap-2 mb-2'},h('div',{class:'form-check m-0'},hold,h('label',{class:'form-check-label small',for:hid},'Do not publish this card')),rm));
+   box.append(h('div',{class:'d-flex justify-content-end mb-2'},rm));
    const row=h('div',{class:'row g-2'});
    CARD_FIELDS[type].forEach(def=>{
     const [key,label,max,kind]=def;
@@ -698,7 +675,7 @@
   const roles=vocab().contact_roles||[{key:'marine_operations',label:'Marine operations'}];
   if(!st.contacts.length)host.append(h('p',{class:'small text-body-secondary'},'No role mailboxes yet.'));
   st.contacts.forEach((c,i)=>{
-   const rid='ct-role-'+i,eid='ct-email-'+i,uid='ct-url-'+i,hid='ct-hold-'+i;
+   const rid='ct-role-'+i,eid='ct-email-'+i,uid='ct-url-'+i;
    const role=h('select',{class:'form-select form-select-sm',id:rid});
    roles.forEach(r=>role.append(h('option',{value:r.key},r.label)));
    if(![...role.options].some(o=>o.value===c.role))role.append(h('option',{value:c.role},c.role));
@@ -707,37 +684,33 @@
    email.value=c.email;email.addEventListener('input',()=>{c.email=email.value});
    const url=h('input',{class:'form-control form-control-sm',id:uid,type:'url',maxlength:'300'});
    url.value=c.url;url.addEventListener('input',()=>{c.url=url.value});
-   const hold=h('input',{type:'checkbox',class:'form-check-input',id:hid});
-   hold.checked=!!c.hold;hold.addEventListener('change',()=>{c.hold=hold.checked});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove role mailbox '+(i+1)},'Remove');
    rm.addEventListener('click',()=>{sync();st.contacts.splice(i,1);renderContacts()});
    host.append(h('div',{class:'row g-2 align-items-end mb-2'},
     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:rid},'Role'),role),
     h('div',{class:'col-12 col-md-4'},h('label',{class:'form-label small mb-1',for:eid},'Role mailbox'),email),
     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:uid},'Web page'),url),
-    h('div',{class:'col-6 col-md-1'},h('div',{class:'form-check'},hold,h('label',{class:'form-check-label small',for:hid},'Do not publish'))),
-    h('div',{class:'col-6 col-md-1'},rm)));
+    h('div',{class:'col-12 col-md-2'},rm)));
   });
   const add=document.getElementById('eq-add-contact');if(add)add.disabled=st.contacts.length>=12;
  }
 
  function sync(){
   if(!st)return;
-  FIELDS.forEach(f=>{const el=els.fields[f.id];if(!el)return;st.fields[f.id].value=el.input.value;if(!f.priv)st.fields[f.id].hold=el.hold.checked});
+  FIELDS.forEach(f=>{const el=els.fields[f.id];if(!el)return;st.fields[f.id].value=el.input.value});
   PARTS.forEach(p=>{const n=document.getElementById('inc-'+p);if(n)st.include[p]=n.checked});
   /* Card and contact values are written on input. Re-read visible card inputs in case a browser filled them. */
   CARD_TYPES.forEach(t=>{
    st.cards[t].forEach((c,i)=>{
     CARD_FIELDS[t].forEach(def=>{const n=document.getElementById(t+'-'+i+'-'+def[0]);if(n)c.values[def[0]]=n.value});
-    const hold=document.getElementById('hold-'+t+'-'+i);if(hold)c.hold=hold.checked;
     [['status','status'],['qty','quantity'],['notes','notes'],['source','source'],['l22','l22'],['cat','category']].forEach(([suf,key])=>{
      const n=document.getElementById(t+'-'+i+'-'+suf);if(n)c.more[key]=n.value;
     });
    });
   });
   st.contacts.forEach((c,i)=>{
-   const role=document.getElementById('ct-role-'+i),email=document.getElementById('ct-email-'+i),url=document.getElementById('ct-url-'+i),hold=document.getElementById('ct-hold-'+i);
-   if(role)c.role=role.value;if(email)c.email=email.value.trim();if(url)c.url=url.value.trim();if(hold)c.hold=hold.checked;
+   const role=document.getElementById('ct-role-'+i),email=document.getElementById('ct-email-'+i),url=document.getElementById('ct-url-'+i);
+   if(role)c.role=role.value;if(email)c.email=email.value.trim();if(url)c.url=url.value.trim();
   });
   const g=(id,fn)=>{const n=document.getElementById(id);if(n)fn(n)};
   g('effective',n=>{st.review.effective=n.value});g('source',n=>{st.review.source=n.value});g('rev-role',n=>{st.review.role=n.value});g('eq-email',n=>{st.review.email=n.value.trim()});g('rev-lang',n=>{st.review.lang=n.value});g('spec-source',n=>{st.review.specSource=n.value.trim()});g('rev-confirm',n=>{st.review.confirm=n.checked});
@@ -788,21 +761,13 @@
  function numOrNull(s){if(!str(s).trim())return null;const n=Number(s);return isFinite(n)?n:null}
 
  function buildPlan(){
-  const changes=[];const withheld=[];const core={};const confirmed=[];
-  const secOf=id=>fieldById(id).sec;
+  const changes=[];const core={};const confirmed=[];
   FIELDS.forEach(f=>{
    const row=st.fields[f.id];
-   const on=included(f.sec);
-   if(!on)return;
-   if(f.priv)return;
+   if(!included(f.sec))return;
    const nv=row.value.trim();
    const ov=row.base;
    const key=REGISTRY_CHANGE[f.id];
-   if(row.hold){
-    withheld.push({field:f.core||key||f.id,reason:'do_not_publish'});
-    if(key&&nv!==ov)changes.push({field:key,old:ov||null,new:nv||null,publish:false});
-    return;
-   }
    if(key&&nv!==ov)changes.push({field:key,old:ov||null,new:nv||null});
    if(f.core&&nv){
     const out=f.kind==='decimal'||f.kind==='int'||f.kind==='year'?numOrNull(nv):nv;
@@ -811,22 +776,17 @@
   });
   if(included('core-refit')){
    const y=st.fields.rebuilt_year,n=st.fields.rebuilt_note;
-   if(!y.hold||!n.hold){
-    const parts=[];
-    if(!y.hold&&y.value.trim())parts.push(y.value.trim());
-    if(!n.hold&&n.value.trim())parts.push(n.value.trim());
-    if(parts.length)core.last_conversion=parts.join(' ');
-   }
+   const parts=[];
+   if(y.value.trim())parts.push(y.value.trim());
+   if(n.value.trim())parts.push(n.value.trim());
+   if(parts.length)core.last_conversion=parts.join(' ');
   }
   PARTS.forEach(p=>{if(included(p))confirmed.push(p)});
-  const privateBlock={};
-  if(included('core-refit'))PRIV.forEach(k=>{const id=CORE_FROM[k];const v=st.fields[id].value.trim();if(v)privateBlock[k]=v});
   CARD_TYPES.forEach(t=>{
    if(!included(t))return;
    const list=[];
    st.cards[t].forEach(c=>{
     if(!cardFilled(c))return;
-    if(c.hold){withheld.push({card:t,description:c.values.description||'',reason:'do_not_publish'});return}
     const item={};
     Object.keys(c.values).forEach(k=>{if(str(c.values[k]).trim()!=='')item[k]=c.values[k].trim()});
     list.push(item);
@@ -835,7 +795,7 @@
   });
   const profile=[];
   FIELDS.forEach(f=>{
-   if(!f.profile||!included(f.sec)||st.fields[f.id].hold)return;
+   if(!f.profile||!included(f.sec))return;
    const nv=st.fields[f.id].value.trim(),ov=st.fields[f.id].base;
    if(nv===ov)return;
    const [pkey,fac,text]=f.profile;
@@ -849,7 +809,7 @@
    if(!included(t))return;
    st.removed[t].forEach(id=>{const orig=findItem(id);removed.push({id,name:orig?str(orig.name):id})});
    st.cards[t].forEach(c=>{
-    if(c.hold||!cardFilled(c))return;
+    if(!cardFilled(c))return;
     const item=toEquipItem(t,c);
     if(!c.eqId)added.push(item);
     else if(!sameCard(c))changed.push({id:c.eqId,before:c.orig?stripItem(c.orig):{id:c.eqId},after:item});
@@ -857,12 +817,11 @@
   });
   let contacts=null;
   if(included('core-contacts')){
-   const pub=st.contacts.filter(c=>!c.hold&&(c.email||c.url)).map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
-   const old=st.contactBase.filter(c=>!c.hold).map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
-   st.contacts.filter(c=>c.hold&&(c.email||c.url)).forEach(c=>withheld.push({contact:c.role,reason:'do_not_publish'}));
+   const pub=st.contacts.filter(c=>c.email||c.url).map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
+   const old=st.contactBase.map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
    if(JSON.stringify(pub)!==JSON.stringify(old))contacts={old,new:pub};
   }
-  return {changes,withheld,core,confirmed,private:privateBlock,profile,added,changed,removed,contacts};
+  return {changes,core,confirmed,profile,added,changed,removed,contacts};
  }
  function findItem(id){const rec=equipRec(st.id);return rec&&Array.isArray(rec.items)?rec.items.find(x=>x&&x.id===id)||null:null}
  function stripItem(it){const o={};['id','category','category_other','name','make','model','l22','l05','quantity','specs','measure','status','notes','notes_original_lang','updated_at','updated_by_role','prov'].forEach(k=>{if(it[k]!==undefined)o[k]=it[k]});return o}
@@ -900,7 +859,7 @@
  }
  function changeSet(plan,equip){
   return {vessel_id:st.id,effective_from:st.review.effective||today(),source:st.review.source.trim()||null,changes:plan.changes,status:'pending_review',
-   core_profile:plan.core,withheld:plan.withheld,private:plan.private,confirmed_sections:plan.confirmed,equipment_submission:equip};
+   core_profile:plan.core,confirmed_sections:plan.confirmed,equipment_submission:equip};
  }
 
  function preview(){
@@ -915,12 +874,12 @@
   personalWarn();
   const equip=wantMail?equipmentSubmission(plan):null;
   const cs=changeSet(plan,equip);
-  const n=plan.changes.length+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0)+Object.keys(plan.private).length;
+  const n=plan.changes.length+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0);
   const diff=document.getElementById('diff');if(!diff)return;
   if(!n&&!st.review.confirm){diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));return}
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
   const pre=h('pre',{class:'rv-code',id:'change-json'});pre.textContent=JSON.stringify(cs,null,2);
-  const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Private dates stay in the private block and are not part of core_profile. ');
+  const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
   const fname=('rv-suggestion-'+st.id+'-'+today()).replace(/[^A-Za-z0-9-]/g,'')+'.json';
   const dl=h('a',{class:'btn btn-outline-primary btn-sm',id:'rv-suggestion-download',download:fname,role:'button'},'Download suggestion (JSON)');
   try{dl.setAttribute('href',URL.createObjectURL(new Blob([JSON.stringify(cs,null,2)],{type:'application/json'})))}catch(err){}
@@ -931,7 +890,7 @@
    const ed=h('a',{class:'btn btn-outline-primary btn-sm',id:'eq-download',download:ename,role:'button'},'Download equipment submission (JSON)');
    try{ed.setAttribute('href',URL.createObjectURL(new Blob([ej],{type:'application/json'})))}catch(err){}
    const lines=[];
-   plan.changes.forEach(c=>lines.push('Registry: '+c.field+': '+str(c.old||'(blank)')+' -> '+str(c.new||'(blank)')+(c.publish===false?' (do not publish)':'')));
+   plan.changes.forEach(c=>lines.push('Registry: '+c.field+': '+str(c.old||'(blank)')+' -> '+str(c.new||'(blank)')));
    plan.profile.forEach(c=>lines.push('Spec: '+c.field));
    plan.added.forEach(i=>lines.push('Added: '+i.name));
    plan.changed.forEach(c=>lines.push('Changed: '+(c.after&&c.after.name||c.id)));
@@ -1004,7 +963,6 @@
   if(raw==null||raw==='')return '';
   if(typeof raw==='object'){
    if(Array.isArray(raw))return '';
-   if(raw.publish===false||raw.do_not_publish===true)return '';
    if(own(raw,'value'))return publicText(raw.value);
    return '';
   }
@@ -1019,7 +977,6 @@
   const dl=h('dl',{class:'row small mb-0'});
   let n=0;
   PUBLIC_SCALARS.forEach(([key,label,unit])=>{
-   if(PRIV.has(key))return;
    const text=publicText(core[key]);
    if(!text)return;
    n++;
@@ -1028,13 +985,13 @@
   const blocks=[];
   PUBLIC_CARDS.forEach(([key,title,fields])=>{
    const arr=Array.isArray(core[key])?core[key]:[];
-   const vis=arr.filter(it=>it&&typeof it==='object'&&it.publish!==false&&it.do_not_publish!==true);
+   const vis=arr.filter(it=>it&&typeof it==='object');
    if(!vis.length)return;
    const wrap=h('div',{class:'mt-3'},h('h3',{class:'h6'},title));
    vis.forEach(it=>{
     const d=h('dl',{class:'row small mb-0'});
     fields.forEach(([k,lab])=>{
-     if(PRIV.has(k)||/serial|rating_code|deficien|condition|contact|problem|comment/i.test(k))return;
+     if(/serial|rating_code|deficien|condition|contact|problem|comment/i.test(k))return;
      const text=publicText(it[k]);
      if(!text)return;
      d.append(h('dt',{class:'col-5 fw-normal text-body-secondary'},lab),h('dd',{class:'col-7 mb-1'},text));
@@ -1045,7 +1002,7 @@
   });
   if(!n)return;
   const col=h('div',{class:'col-12',id:'core-public'});
-  const bodyKids=[h('h2',{class:'h5 card-title',id:'core-public-h'},'Core profile'),h('p',{class:'small text-body-secondary'},'Voluntary profile supplied for review. Inspection, overhaul and drydock dates are not shown.')];
+  const bodyKids=[h('h2',{class:'h5 card-title',id:'core-public-h'},'Core profile'),h('p',{class:'small text-body-secondary'},'Voluntary profile supplied for review.')];
   if(dl.childNodes.length)bodyKids.push(dl);
   blocks.forEach(b=>bodyKids.push(b));
   col.append(h('section',{class:'card','aria-labelledby':'core-public-h'},h('div',{class:'card-body'},...bodyKids)));

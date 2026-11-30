@@ -26,9 +26,10 @@ const ready=await ev(`(()=>{
     scf:(document.getElementById('scf-link')||{}).getAttribute('href'),
     scfTarget:(document.getElementById('scf-link')||{}).getAttribute('target'),
     dash:(document.getElementById('core-root').innerText||'').includes('\\u2014')||(document.getElementById('core-root').innerText||'').includes('\\u2013'),
-    privLabel:(document.querySelector('[data-core-field="inspection_date"]')||{}).innerText||'',
-    holdPriv:!!document.getElementById('hold-inspection_date'),
-    holdDisabled:document.getElementById('hold-inspection_date')&&document.getElementById('hold-inspection_date').disabled,
+    optOut:/Do not publish|Kept private/i.test(document.getElementById('core-root').innerText||''),
+    holdName:!!document.getElementById('hold-name'),
+    holdDate:!!document.getElementById('hold-inspection_date'),
+    dateField:!!document.getElementById('f-inspection_date')&&!!document.getElementById('f-last_overhaul')&&!!document.getElementById('f-last_drydock'),
     progress:(document.getElementById('core-progress-text')||{}).textContent,
     mmsi:!!document.getElementById('f-mmsi'),
     cruise:!!document.getElementById('c-start')||!!document.getElementById('core-cruise')||/Upcoming cruise|Departure port|Funding agency/.test(document.getElementById('core-root').innerText||''),
@@ -42,8 +43,8 @@ ok('portal prefills Hugh R. Sharp from the registry, including compiled max spee
 ok('one Update a vessel form holds specs and equipment; the old equipment heading is gone',
   ready&&ready.sections.includes('eq-editor')&&ready.sections.includes('core-specs')&&ready.sections.includes('core-contacts')&&!ready.sections.includes('core-cruise')
   &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise===false&&ready.contacts&&ready.eq&&ready.specs,ready);
-ok('SCF survey is linked, private dates say kept private, and the form copy has no em dash',
-  ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&/Kept private/.test(ready.privLabel)&&ready.holdPriv&&ready.holdDisabled&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
+ok('SCF survey is linked, there is no do-not-publish opt-out, and the form copy has no em dash',
+  ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&ready.optOut===false&&ready.holdName===false&&ready.holdDate===false&&ready.dateField&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
 
 await nav('operators.html?id=MV-0423#core-cruise',2000);
 const oldHash=await ev(`(()=>{
@@ -57,8 +58,6 @@ const changed=await ev(`(()=>{
   const name=document.getElementById('f-name');
   name.value='Hugh R. Sharp II';
   name.dispatchEvent(new Event('input',{bubbles:true}));
-  document.getElementById('hold-name').checked=true;
-  document.getElementById('hold-name').dispatchEvent(new Event('change',{bubbles:true}));
   document.getElementById('inc-core-identity').checked=true;
   document.getElementById('inc-core-identity').dispatchEvent(new Event('change',{bubbles:true}));
   const date=document.getElementById('f-inspection_date');
@@ -74,18 +73,17 @@ const changed=await ev(`(()=>{
     changed:document.getElementById('chg-name')&&document.getElementById('chg-name').hidden===false,
     nameChange:(cs.changes||[]).find(c=>c.field==='name')||null,
     coreKeys:Object.keys(cs.core_profile||{}),
-    priv:cs.private||null,
-    withheld:(cs.withheld||[]).map(w=>w.field||w.reason),
-    leaked:pub.includes('2024-05-08')||pub.includes('inspection_date'),
+    date:(cs.core_profile||{}).inspection_date||null,
+    hasPrivate:Object.prototype.hasOwnProperty.call(cs,'private'),
+    hasWithheld:Object.prototype.hasOwnProperty.call(cs,'withheld'),
     status:cs.status,
     noCruise:!Object.prototype.hasOwnProperty.call(cs,'new_cruise')&&!JSON.stringify(cs).includes('funding_agency')
   };
 })()`);
-ok('a changed name is marked, withheld from the public profile, and the inspection date stays private',
-  changed&&changed.changed&&changed.nameChange&&changed.nameChange.publish===false&&changed.nameChange.new==='Hugh R. Sharp II'
-  &&changed.priv&&changed.priv.inspection_date==='2024-05-08'&&!changed.leaked
-  &&!(changed.coreKeys||[]).includes('inspection_date')&&changed.status==='pending_review'
-  &&(changed.withheld||[]).includes('name')&&changed.noCruise,changed);
+ok('a changed name is in the suggestion, and the inspection date is a public core field',
+  changed&&changed.changed&&changed.nameChange&&changed.nameChange.publish!==false&&changed.nameChange.new==='Hugh R. Sharp II'
+  &&changed.date==='2024-05-08'&&(changed.coreKeys||[]).includes('inspection_date')
+  &&changed.hasPrivate===false&&changed.hasWithheld===false&&changed.status==='pending_review'&&changed.noCruise,changed);
 
 const crean=await ev(`(()=>{
   const pick=document.getElementById('pick');
@@ -165,13 +163,15 @@ if(XBASE){
       pwn:window.__pwn||null,
       inj:document.querySelectorAll('main img[src="x"], main script, #core-public img, #core-public [onerror]').length,
       dp:/DP-1/.test(text),
-      secret:text.includes('SECRETBEAM-1')||text.includes('PRIVDATE-998877')||text.includes('PRIVDOCK-1')||text.includes('PRIVDRY-1')||text.includes('SN-SHOULD-NOT-SHOW')||text.includes('hidden-person@example.com')||text.includes('condition'),
+      dates:/PRIVDATE-998877/.test(text)&&/PRIVDOCK-1/.test(text)&&/PRIVDRY-1/.test(text),
+      beam:/SECRETBEAM-1/.test(text),
+      hidden:text.includes('SN-SHOULD-NOT-SHOW')||text.includes('hidden-person@example.com')||text.includes('condition'),
       escaped:html.includes('&lt;img')&&!html.includes('<img'),
       literal:text.includes('<img')
     };
   })()`);
-  x.ok('hostile core values render as text, and private or opted-out fields stay off the page',
-    xss&&xss.host&&!xss.pwn&&xss.inj===0&&xss.dp&&xss.secret===false&&xss.escaped&&xss.literal,xss);
+  x.ok('hostile core values render as text, dates and opted-out values are shown, and serials stay off the page',
+    xss&&xss.host&&!xss.pwn&&xss.inj===0&&xss.dp&&xss.dates&&xss.beam&&xss.hidden===false&&xss.escaped&&xss.literal,xss);
   await x.shot('core_vessel_xss_1280.png',false);
   const fails=t.R.checks.concat(x.R.checks);
   const bad=fails.filter(c=>!c.pass);

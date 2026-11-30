@@ -1,14 +1,8 @@
 # Core profile keys (`vessels.json`)
 
-Optional object `core` on a vessel record. The vessel page renders it when it is present and skips the section when it is absent or empty. Pages read only the keys listed here. A scalar may be a string or number, or `{ "value": "...", "publish": false }`. `publish: false` (or `do_not_publish: true`) is not shown.
+Optional object `core` on a vessel record. The vessel page renders it when it is present and skips the section when it is absent or empty. Pages read only the keys listed here. A scalar is a string or number. A `{ "value": "..." }` wrapper is read as that value. There is no per-field opt-out.
 
-Do **not** put these in `vessels.json`. They are collected only in the operator suggestion under `private`, and the public page never renders them even if they appear:
-
-- `inspection_date`
-- `last_overhaul`
-- `last_drydock`
-
-Also never store personnel names, phone numbers, email addresses, serial numbers, deficiencies, problem text or condition ratings in `core`.
+Never store personnel names, phone numbers, email addresses, serial numbers, deficiencies, problem text or condition ratings in `core`.
 
 ## Scalar fields
 
@@ -39,6 +33,9 @@ Also never store personnel names, phone numbers, email addresses, serial numbers
 | `stern_thruster_hp` | Stern thruster horsepower | horsepower |
 | `dp_class` | Dynamic positioning class | optional text, for example DP-1 or none |
 | `last_conversion` | Last major conversion or refit | text. Directory fields `rebuilt_year` and `rebuilt_note` remain |
+| `inspection_date` | Inspection date | date, public |
+| `last_overhaul` | Last overhaul | date, public |
+| `last_drydock` | Last drydock | date, public |
 | `primary_voltage` | Ship-service voltage | text |
 | `underway_data_system` | Underway data system | text |
 | `internet` | Internet service | text |
@@ -50,7 +47,7 @@ Identity values that already have directory fields (`name`, `operator`, `owner`,
 
 ## Equipment cards
 
-Each value is an array of objects. A card with `publish: false` is not shown. Unknown keys on a card (including `serial`, `serial_number`, contacts, deficiencies and condition ratings) are not shown.
+Each value is an array of objects. Unknown keys on a card (including `serial`, `serial_number`, contacts, deficiencies and condition ratings) are not shown.
 
 | Key | Fields |
 | --- | --- |
@@ -70,7 +67,5 @@ Each value is an array of objects. A card with `publish: false` is not shown. Un
 The operator page does not write `vessels.json`. Preview produces one JSON suggestion:
 
 - `changes`, `status: "pending_review"` (the existing registry suggestion). The suggestion does not include `new_cruise`; the form no longer collects an upcoming cruise.
-- `core_profile` (public keys above, only for sections the operator included, excluding anything marked do not publish)
-- `withheld` (do-not-publish fields and cards)
-- `private` (inspection, overhaul and drydock dates only)
+- `core_profile` (public keys above, only for sections the operator included, including inspection, overhaul and drydock dates)
 - `equipment_submission` when there is a spec or equipment change and a work email: schema `rv-equipment-change/1`, same download and mailto path as the old equipment editor (`ships@oceandata.org`)
