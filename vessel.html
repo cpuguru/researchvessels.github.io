@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="assets/equipment.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1"><div id="v"><p>Loading…</p></div></main>
@@ -100,12 +100,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  renderUncrewed();
  /* Operator-maintained equipment + spec provenance (assets/equipment.js; DOM builder only). */
  const R2TYPE={adcp:'ADCP (current profiler)',ctd:'CTD',gnss:'GNSS receiver',ins:'Inertial navigation (INS)',tsg:'Thermosalinograph (TSG)',multibeam:'Multibeam sonar',singlebeam:'Single-beam echosounder',splitbeam:'Split-beam echosounder',usbl:'USBL positioning',metstation:'Met station',timeserver:'Time server',expendableprobe:'Expendable probe (XBT)',tempprobe_water:'Water temperature probe',speedlog:'Speed log',acqsys:'Data acquisition system',oxygen:'Oxygen sensor',fluorometer:'Fluorometer',radiometer:'Radiometer',anemometer:'Anemometer',barometer:'Barometer',hygrometer:'Hygrometer',gravimeter:'Gravimeter',magnetometer:'Magnetometer',transmissometer:'Transmissometer',flowmeter:'Flow meter',winch:'Winch'};
- if(window.RV_EQ){try{RV_EQ.renderPublic(id,v,document.getElementById('r2r-eq'),{r2r:R2?R2.eq:[],r2rLabel:t=>R2TYPE[String(t).toLowerCase()]||String(t||'Other'),r2rUrl:v.r2r_url||'',r2rFetched:window.RV_R2R&&RV_R2R.fetched})}catch(err){console.error(err)}}
+ if(window.RV_EQ){try{RV_EQ.renderPublic(id,v,document.getElementById('r2r-eq'),{r2r:R2?R2.eq:[],r2rLabel:t=>R2TYPE[String(t).toLowerCase()]||String(t||'Other'),r2rUrl:v.r2r_url||'',r2rFetched:window.RV_R2R&&RV_R2R.fetched})}catch(err){console.error(err)}try{if(RV_EQ.renderCategories)RV_EQ.renderCategories(id)}catch(err){console.error(err)}}
  if(R2)renderR2R(R2,cr);
  expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
  buildMenu();
- /* ---------- Sticky in-page menu: Specs · Equipment · Vehicles · Cruises · Map · Update. Only sections that exist and
-    have content get an entry. Built from constant labels and fixed ids only. ---------- */
+ /* ---------- Sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, AIS, Update. Only sections that exist and
+    have content get an entry. Built from constant labels and fixed ids only. AIS calls buildMenu again once its
+    section has rows, so the entry appears after the index loads. ---------- */
  function buildMenu(){
   const nav=document.getElementById('rv-pagemenu');if(!nav)return;
   const has=id=>{const x=document.getElementById(id);return !!(x&&(x.children.length||x.textContent.trim()))};
@@ -541,6 +542,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     h('div',{class:'ais-field'},h('label',{class:'form-label fw-semibold small mb-1',for:'ais-vessel-year'},'Year'),yearSel),
     legend,fleet),
    mapEl,mapText,status,credit);
+  buildMenu();
   const rowFor=y=>rows.find(r=>String(r.year)===String(y))||null;
   const setMeta=row=>{
    const a=(row.first_utc||'').slice(0,10),b=(row.last_utc||'').slice(0,10);

@@ -117,6 +117,45 @@
   body.append(sp);
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(sec,anchor);else{const host=document.getElementById('v');if(host)host.append(sec)}
  }
+ /* Category rows from data/equipment_capabilities.js, inside the existing equipment section
+    so the in-page menu stays one Equipment entry. Text nodes only. */
+ function renderCategories(id){
+  if(!window.RV)return;
+  const D=window.RV_EQ_CAPS,C=window.RV_EQ_CATS;
+  const rec=D&&D.vessels&&own(D.vessels,id)?D.vessels[id]:null;
+  const items=arr(rec&&rec.items).filter(it=>it&&typeof it==='object'&&str(it.category));
+  if(!items.length)return;
+  const sec=document.getElementById('eq-public');if(!sec)return;
+  const body=sec.querySelector('.card-body')||sec;
+  [...body.querySelectorAll('p')].forEach(p=>{if(str(p.textContent).indexOf('No equipment list yet')===0)p.remove()});
+  const label={},group={};
+  arr(C&&C.groups).forEach(g=>arr(g&&g.categories).forEach(c=>{if(c&&c.key){label[c.key]=str(c.label||c.key);group[c.key]=str(g.label||'Other')}}));
+  const link=(u,t)=>{const s=window.RV.safeUrl(u);return s&&/^https?:/i.test(s)?h('a',{href:s,rel:'noopener'},t):null};
+  const by={};
+  items.forEach(it=>{const g=group[it.category]||'Other';(by[g]=by[g]||[]).push(it)});
+  const order=['Acoustics','Overboard handling','Sampling and science','Vehicles','Ship capabilities'];
+  const wrap=h('div',{id:'eq-categories',class:'mt-3'});
+  wrap.append(h('h3',{class:'h6',id:'eq-categories-h'},'Equipment categories'),
+   h('p',{class:'small text-body-secondary mb-2'},'These are the categories used by the equipment search. Each line cites the page it came from. Unverified means the source did not name the model or the mount, or a pooled-inventory flag made the row uncertain.'));
+  Object.keys(by).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)}).forEach(g=>{
+   wrap.append(h('h4',{class:'h6 mt-3 mb-1'},g));
+   const ul=h('ul',{class:'small mb-0'});
+   by[g].forEach(it=>{
+    const src=link(it.source_url,'source');
+    const badge=it.verification==='unverified'
+     ?h('span',{class:'badge text-bg-warning fw-normal ms-1'},'unverified')
+     :h('span',{class:'badge text-bg-light border fw-normal ms-1'},'compiled');
+    ul.append(h('li',{class:'mb-1'},
+     h('span',{class:'fw-semibold'},label[it.category]||str(it.category)),badge,
+     it.detail?h('div',{},str(it.detail).slice(0,500)):null,
+     src?h('div',{},src,it.accessed?h('span',{class:'text-body-secondary'},' (accessed ',str(it.accessed).slice(0,10),')'):null):null));
+   });
+   wrap.append(ul);
+  });
+  if(rec.note)wrap.append(h('p',{class:'small text-body-secondary mt-2 mb-0'},str(rec.note).slice(0,500)));
+  body.append(wrap);
+  if((sec.getAttribute('data-items')||'0')==='0')sec.setAttribute('data-items',String(items.length));
+ }
 
  /* ---------------- Operator editor ---------------- */
  const clone=o=>JSON.parse(JSON.stringify(o==null?null:o));
@@ -314,5 +353,5 @@
    window.__rvLastSubmission=sub});
   pick.addEventListener('input',load);pick.addEventListener('change',load);load();
  }
- window.RV_EQ={renderPublic,initEditor,recordFor,mergedProfile,fmtQ,S};
+ window.RV_EQ={renderPublic,renderCategories,initEditor,recordFor,mergedProfile,fmtQ,S};
 })();

@@ -2,7 +2,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Equipment search · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/equipment-search.html">
-<meta name="description" content="Search on-board equipment across the research vessel fleet by category, make, model, or free text.">
+<meta name="description" content="Search research vessels by equipment category: acoustics, overboard handling, sampling, vehicles, and ship capabilities.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
@@ -11,32 +11,25 @@
 <script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script>
 <script src="assets/equipment_vocab.js"></script>
 <script src="data/equipment.js"></script>
+<script src="data/equipment_categories.js"></script>
+<script src="data/equipment_capabilities.js"></script>
 <script src="assets/equipment-search.js" defer></script>
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Search equipment across the fleet</h1>
-<p class="lead text-body-secondary">Find ships that carry a given instrument or system. This prototype searches the operator-maintained equipment list, which so far covers only a handful of vessels.</p>
-<div class="alert alert-warning" role="note">Prototype. Results come from the compiled equipment records only (currently four ships). A query such as “EM124” should find Atlantis. Wire examples such as “0.680 fiber-optic” will match when that text is in a record; it is not in the current seed set. Personal contact details are never shown.</div>
+<p class="lead text-body-secondary">Find ships by the equipment and ship capabilities they carry. Choose one or more categories. A ship is listed only when it has every category you select.</p>
+<p class="small text-body-secondary">Compiled from public sources: the four detailed equipment records already on this site, vessel profiles, R2R instrument lists, the public U.S. Academic Research Fleet inventory, platform support-ship lists, and NOAA and operator pages. Rows marked unverified are kept when a source is incomplete. This page does not use the private NSF Ship Condition Form database. Personal contact details are never shown.</p>
 <form id="eq-search" class="card mb-4" role="search" onsubmit="return false"><div class="card-body">
 <div class="row g-3 align-items-end">
- <div class="col-12 col-md-6 col-lg-4"><label class="form-label fw-semibold small mb-1" for="eq-q">Free text</label>
-  <input id="eq-q" class="form-control" type="search" placeholder="e.g. EM124 or 0.680 fiber-optic" autocomplete="off"></div>
- <div class="col-12 col-md-6 col-lg-3"><label class="form-label fw-semibold small mb-1" for="eq-cat">Category</label>
-  <select id="eq-cat" class="form-select"><option value="">Any category</option></select></div>
- <div class="col-12 col-md-6 col-lg-3"><label class="form-label fw-semibold small mb-1" for="eq-make">Make</label>
-  <select id="eq-make" class="form-select"><option value="">Any make</option></select></div>
- <div class="col-12 col-md-6 col-lg-2"><label class="form-label fw-semibold small mb-1" for="eq-model">Model</label>
-  <input id="eq-model" class="form-control" type="search" placeholder="e.g. EM124" list="eq-model-list" autocomplete="off">
-  <datalist id="eq-model-list"></datalist></div>
+ <div class="col-12 col-md-8"><label class="form-label fw-semibold small mb-1" for="eq-q">Free text</label>
+  <input id="eq-q" class="form-control" type="search" placeholder="e.g. EM124" autocomplete="off"></div>
+ <div class="col-12 col-md-4"><button type="button" class="btn btn-outline-secondary" id="eq-clear">Clear filters</button></div>
 </div>
-<div class="form-check mt-3">
- <input class="form-check-input" type="checkbox" id="eq-removed">
- <label class="form-check-label small" for="eq-removed">Include removed equipment</label>
-</div>
+<div id="eq-filters" class="rv-eq-filters row g-3 mt-1"></div>
 </div></form>
 <p id="eq-count" class="small text-body-secondary" aria-live="polite"></p>
 <div id="eq-results"></div>
-<p class="small text-body-secondary mt-4 mb-0">Operators can add or correct equipment on the <a href="operators.html">For operators</a> page. Every change is reviewed before it is published.</p>
+<p class="small text-body-secondary mt-4 mb-0">Category definitions are in the data file behind this page. Operators can still submit corrections on the <a href="operators.html">For operators</a> page. Every change is reviewed before it is published.</p>
 </main>
 </body></html>

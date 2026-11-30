@@ -55,7 +55,7 @@ ok('2 sitemap no longer lists merged vessel URLs',Object.keys(MERGED).every(k=>!
 
 /* ---------- item 3: equipment + sticky menu ---------- */
 await nav('vessel.html?id=MV-0112',4500);
-s=await ev(`(()=>{const sec=document.getElementById('eq-public');const tabs=sec?sec.querySelectorAll('table'):[];
+s=await waitEv(t,`(()=>{const sec=document.getElementById('eq-public');if(!sec)throw new Error('equipment section missing');const menu=[...document.querySelectorAll('#rv-pagemenu a')].map(a=>a.textContent);if(!menu.includes('AIS'))throw new Error('AIS menu not ready');const tabs=sec?sec.querySelectorAll('table'):[];
  return {tables:tabs.length,heads:[...sec.querySelectorAll('thead th')].map(t=>t.textContent.trim()),r2rRows:sec.querySelectorAll('[data-src="r2r"]').length,
  credit:(()=>{const c=sec.querySelector('[data-r2r-credit]');return c?{t:c.innerText,links:[...c.querySelectorAll('a')].map(a=>a.href)}:null})(),
  oldR2R:document.querySelectorAll('#r2r-eq table, [data-r2r-equipment] table').length,
@@ -65,7 +65,7 @@ s=await ev(`(()=>{const sec=document.getElementById('eq-public');const tabs=sec?
  targetsOk:[...document.querySelectorAll('#rv-pagemenu a')].every(a=>!!document.querySelector(a.getAttribute('href')))}})()`);
 ok('3 Atlantis: one equipment table with a Source column',s.tables===1&&s.heads.some(h=>/Source/.test(h))&&s.oldR2R===0,s);
 ok('3 R2R-sourced rows are credited, linked to rvdata.us',s.r2rRows>0&&s.credit&&/R2R/.test(s.credit.t)&&s.credit.links.some(h=>/rvdata\.us/.test(h))&&s.r2rLinks.every(h=>/^https:\/\/www\.rvdata\.us\//.test(h)),s);
-ok('3 sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, Update, all targets exist',!s.menuHidden&&s.sticky==='sticky'&&s.menu.map(m=>m[0]).join()==='Specs,Equipment,Vehicles,Cruises,Map,Update'&&s.targetsOk,s.menu);
+ok('3 sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, AIS, Update, all targets exist',!s.menuHidden&&s.sticky==='sticky'&&s.menu.map(m=>m[0]).join()==='Specs,Equipment,Vehicles,Cruises,Map,AIS,Update'&&s.targetsOk,s.menu);
 await ev(`document.querySelector('#rv-pagemenu a[href="#update"]').click()`);await sleep(1600);
 ok('3 menu link scrolls Update into view below the sticky bars',await ev(`(()=>{const r=document.getElementById('update').getBoundingClientRect();return r.top>=50&&r.top<400})()`));
 await nav('vessel.html?id=MV-0001',3500);

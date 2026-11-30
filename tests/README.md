@@ -36,6 +36,7 @@ Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, u
 | `ais_test.mjs` | AIS display tracks, 2015-2025 (`data/ais/`): index paths, lazy one-year fetch, year picker, vessel page section, a vessel with no AIS, file:// hides the controls, axe on the map (AIS on) and on a vessel page |
 | `nav_test.mjs` | 2026-11-29 top nav: Explore dropdown (Vessels, Platforms, Uncrewed, Institutions, Equipment), Map/Tracks, Fleet, Operators; structure and active/aria-current on every shared-nav page; Enter/Space open and Escape closes (desktop and mobile), 1280/375 px screenshots |
 | `fleet_filter_test.mjs` (+ `tools/inject_fleet.py`) | 2026-11-29 Fleet dashboards: clicking or pressing Enter/Space on a year bar filters the ship list; Escape or Clear date filter resets it; From year / To year / Clear date filter; matching cruise counts; organization or funder ANDed with the year range; URL `from=` / `to=` params; zero-cruise ships hidden; plus XSS on hostile owner, operator, agency and vessel names |
+| `equipment_filter_test.mjs` | 2026-11-30 Equipment search: one fieldset and legend per category group, labelled checkboxes with counts, AND across categories, free text (EM124 still finds Atlantis), clear filters, vessel links, and the vessel page category list with external source links |
 
 Run one suite by hand against a server you started yourself, for example:
 
