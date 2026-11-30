@@ -110,6 +110,11 @@ th[aria-sort="descending"] button[data-sort]::after,th[aria-sort="descending"] b
 /* WCAG 2.5.8: stacked text links in lists and table cells need a 24px tall target. Nav pills and buttons are already large enough. */
 main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;padding-block:.2rem}
 
+/* Equipment search: one fieldset per category group. */
+.rv-eq-filters fieldset{border:1px solid var(--bs-border-color);border-radius:.5rem;padding:.35rem .9rem .6rem;margin:0}
+.rv-eq-filters legend{font-size:1rem}
+.rv-eq-count{color:#3d4754}
+
 @media (prefers-reduced-motion: reduce){
  .card-lift,.card-lift:hover{transition:none;transform:none}
 }
