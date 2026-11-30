@@ -1,0 +1,104 @@
+section,id,name,detail,source
+quality,MV-0726,,imo corrected: 9267388 from the Gardline Ocean Geograph vessel sheet. Call sign 3FXF3 and MMSI 372145000 already matched that sheet and were not changed.,https://gardline.com/media/uxpdptdj/oceangeograph_vesselsheet.pdf
+quality,MV-0207,,"imo cleared: Chulabhorn IMO 9460621 fails the check digit. No operator or flag-state source for a replacement was found, so the field was cleared rather than guessed.",
+quality,MV-0264,,imo cleared: DISCOVERY II value 1262392 is not a 7-digit IMO with a valid check digit (it looks like a hull id). Cleared. No replacement was found.,
+quality,MV-0341,,"imo cleared: Fulmar IMO 9007985 fails the check digit. No replacement was confirmed, so the field was cleared.",
+quality,MV-0466,,imo cleared: Jim Franks value 1266500 is not a valid IMO. Cleared. No replacement was found.,
+quality,MV-0698,,imo cleared: Nicolay Matusevitch IMO 8138823 fails the check digit. Cleared. No replacement was confirmed.,
+quality,MV-0754,,"imo cleared: Onnuri IMO 8717352 fails the check digit. A commercial fleet page lists 9011583 beside MMSI 440452000, which is this record's MMSI, but that page is not an operator or flag-state source. The bad IMO was cleared and 9011583 was not written.",
+quality,MV-1133,,imo cleared: Weatherbird II value 652213 is 6 digits. The Florida Institute of Oceanography page describes the ship and does not publish an IMO. Cleared. Nothing was guessed.,
+quality,MV-1156,,"imo cleared: Xiang Yang Hong No. 7 IMO 8521767 fails the check digit. A commercial map lists 8833142, which was not confirmed from an operator or administration source. Cleared and not replaced.",
+quality,MV-0414,,mmsi filled: 431800050 from data/ais/index.json years 2017-2020. Each row is named Hokko Maru and lists only MV-0414.,data/ais/index.json
+quality,MV-0498,,mmsi not filled: AIS index MMSI 431899000 is named Kairei but vessel_ids are MV-0498 and MV-1184. MV-1184 already has 431899000. The number was not copied onto Kairei.,
+quality,MV-0642,,"length converted: 210 ft on the UH HOT Moana Wave page, stored as 64.0 m. A SOEST poster gives 64.6 m after the 1984 stretch; that figure was not substituted.",https://www.soest.hawaii.edu/HOT_WOCE/moanawave.html
+quality,MV-1180,,ices copied from vessel_extra: 31OC (the extra record marks it deprecated).,
+quality,MV-1180,,"homeport copied from vessel_extra: Seattle, Washington",https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf
+quality,MV-1180,,gt left in place: vessels.json already has gross tonnage 3701. The extra text was not copied over it.,
+quality,MV-1181,,ices copied from vessel_extra: 31DS (the extra record marks it deprecated).,
+quality,MV-1181,,"homeport copied from vessel_extra: Seattle, Washington",https://library.oarcloud.noaa.gov/noaa_documents.lib/OMAO/NOAA_Corps/NOAA_ships/NOAA_ships_fleet_1989.pdf
+quality,MV-1181,,gt left in place: vessels.json already has gross tonnage 3701. The extra text was not copied over it.,
+quality,MV-0795,,class set to ROV: Length 1.0 m was left as published. The UNCW user's guide describes a vehicle about 96.5 cm long.,https://www.uncw.edu/research/major-programs/undersea-vehicles/equipment
+quality,MV-1067,,"status Under Construction, year cleared: Freire Shipyard launched RV Thuwal II for KAUST in April 2026 and lists delivery in 2027. The directory year 2027 was a delivery year, so it was removed. Not yet in service.",https://freireshipyard.com/en/buque/oceanographic-offshore-eng/rv-thuwal-ii-en/
+quality,MV-0655,,canonical Mtafiti: MV-0653 and MV-0654 removed from the directory and kept as aliases. IMO 8424903 copied onto the empty IMO field. Call sign ORBB kept; 5ZZI not applied.,https://en.wikipedia.org/wiki/RV_Zeeleeuw
+quality,MV-0264,,"ais flag left unset: No valid IMO or MMSI remains, so the 'No IMO/MMSI yet' badge is accurate.",
+quality,MV-0501,,"ais flag set: A valid IMO or MMSI is present, so the page no longer says there is no IMO or MMSI.",
+quality,MV-0502,,"ais flag set: A valid IMO or MMSI is present, so the page no longer says there is no IMO or MMSI.",
+quality,MV-0947,,"ais flag set: A valid IMO or MMSI is present, so the page no longer says there is no IMO or MMSI.",
+schedule_url_copied,MV-0393,,https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf,https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf
+schedule_url_copied,MV-0398,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0524,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0600,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0690,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0760,,https://omao.noaa.gov/marine-operations/ships/oregon-ii,https://omao.noaa.gov/marine-operations/ships/oregon-ii
+schedule_url_copied,MV-0876,,https://omao.noaa.gov/marine-operations/ships/rainier,https://omao.noaa.gov/marine-operations/ships/rainier
+schedule_url_copied,MV-0890,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0893,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0913,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-0988,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+schedule_url_copied,MV-1063,,https://www.unols.org/vessel-schedules,https://www.unols.org/vessel-schedules
+same_name_not_merged,MV-0039 MV-0040,Aldebaran,"MV-0039 (Mexico, Direccion General De Oceanografica Naval, 56.2 m); MV-0040 (Germany, German Outdoor Foundation, 13.5 m)",
+same_name_not_merged,MV-0047 MV-0048 MV-0049,Alliance,"MV-0047 (NATO, NATO SACLANT Undersea Research Centre, 93.0 m); MV-0048 (United States, Inland Seas Education Association, 32.0 m); MV-0049 (Italy, NATO - Centre for Marine Research & Exper., 93.0 m)",
+same_name_not_merged,MV-0099 MV-0100,Arne Tiselius,"MV-0099 (Sweden, Kristineberg Marine Research Station  (KMRS), 31.0 m); MV-0100 (Denmark, , 31.0 m)",
+same_name_not_merged,MV-0177 MV-0178,Cape Hatteras,"MV-0177 (United States, Duke/UNC Oceanographic Consortium, 41.0 m); MV-0178 (United States, Cape Fear Community College, 41.0 m)",
+same_name_not_merged,MV-0196 MV-0197,Challenger,"MV-0196 (United Kingdom, Out of Service:  was NERC - Research Vessel Services, 54.3 m); MV-0197 (United States, Marine Science Program, University of Connecticut, 7.6 m)",
+same_name_not_merged,MV-0216 MV-0217,Clupea,"MV-0216 (United Kingdom, FRS Marine Laboratory, 32.1 m); MV-0217 (Germany, Thuenen, 28.8 m)",
+same_name_not_merged,MV-0235 MV-0869,Cosmo,"MV-0235 (Panama, GMSO (Greenwater Marine Sciences Offshore), 17.0 m); MV-0869 (United States, GMSO (Greenwater Marine Sciences Offshore), 17.3 m)",
+same_name_not_merged,MV-0262 MV-1181,Discoverer,"MV-0262 (United States, NOAA, 74.5 m); MV-1181 (United States, NOAA, 92.4 m)",
+same_name_not_merged,MV-0377 MV-0378,Gulf Challenger,"MV-0377 (United States, Jackson Estuarine Laboratory, University of New Hampshire, 15.2 m); MV-0378 (United States, UNH, School of Marine Science and Ocean Eng, 15.2 m)",
+same_name_not_merged,MV-0384 MV-0385,Gyre,"MV-0384 (United States, , 55.5 m); MV-0385 (Vanuatu, TDI-Brooks International, 54.7 m)",
+same_name_not_merged,MV-0424 MV-0425,Humboldt,"MV-0424 (Germany, Instituto del Mar del Peru (IMARPE), 76.0 m); MV-0425 (Peru, Instituto del Mar del Peru (IMARPE), 76.0 m)",
+same_name_not_merged,MV-0427 MV-0428,Hydrograf,"MV-0427 (Germany, , 40.0 m); MV-0428 (Norway, Institute of Marine Research (IMR), 43.8 m)",
+same_name_not_merged,MV-0457 MV-0458,James Cook,"MV-0457 (New Zealand, NO LONGER IN SERVICE, was:  Ministry of Agriculture & Fisheries, 42.0 m); MV-0458 (United Kingdom, National Oceanography Centre (NOC), 89.0 m)",
+same_name_not_merged,MV-0553 MV-0554,Lake Guardian,"MV-0553 (United States, Great Lakes Nat. Program, 54.9 m); MV-0554 (United States, EPA, 54.9 m)",
+same_name_not_merged,MV-0566 MV-0567,Leonardo,"MV-0566 (NATO, NATO SACLANT Undersea Research Centre, 28.6 m); MV-0567 (Italy, NATO, 28.6 m)",
+same_name_not_merged,MV-0642 MV-0643,Moana Wave,"MV-0642 (United States, University of Hawaii, 64.0 m); MV-0643 (United States, University of Hawaii, 65.5 m)",
+same_name_not_merged,MV-0657 MV-0658,Muikku,"MV-0657 (Finland, Meritaito, 27.7 m); MV-0658 (Finland, Univ of Eastern Finland, Large Lakes Research Unit, 27.7 m)",
+same_name_not_merged,MV-0679 MV-0680,Nautilus,"MV-0679 (Vanuatu, TBI Brooks International,  m); MV-0680 (Canada, Leeway Marine, 68.0 m)",
+same_name_not_merged,MV-0684 MV-0685,Navicula,"MV-0684 (Netherlands, Nederlands Instituut voor Onderzoek der Zee (NlOZ), 24.0 m); MV-0685 (Croatia, Institute of Oceanography and Fisheries, 10.8 m)",
+same_name_not_merged,MV-0732 MV-0733,Ocean Surveyor,"MV-0732 (Bermuda, Worldwide Ocean Surveying Ltd., 86.5 m); MV-0733 (Sweden, SGU, 38.0 m)",
+same_name_not_merged,MV-0740 MV-1180,Oceanographer,"MV-0740 (United States, NOAA, 74.5 m); MV-1180 (United States, NOAA, 92.4 m)",
+same_name_not_merged,MV-0801 MV-0803,Pisces,"MV-0801 (United States, Great Lakes Center Buffalo State College, 7.9 m); MV-0803 (United States, NOAA Office of Marine and Aviation Operations (OMAO), 63.7 m)",
+same_name_not_merged,MV-0818 MV-0819,Polar Star,"MV-0818 (United States, USCGC POLAR STAR (WAGB 10), 122.0 m); MV-0819 (United States, USCG, 122.0 m)",
+same_name_not_merged,MV-0824 MV-0825,Poseidon,"MV-0824 (Germany, GEOMAR Helmholtz Centre for Ocean Research Kiel, 60.8 m); MV-0825 (United States, Support Vessels of Alaska (SVA), 41.0 m)",
+same_name_not_merged,MV-0850 MV-0851,Professor Multanovskiy,"MV-0850 (Russia, SCS Shipping Consulting & Service GmbH, 71.6 m); MV-0851 (Russia, Far Eastern Regional Hydrometeorological Institute (FERHRI), 71.6 m)",
+same_name_not_merged,MV-0873 MV-0874,Rachel Carson,"MV-0873 (United States, Monterey Bay Aquarium Research Institute (MBARI), 41.1 m); MV-0874 (United States, University of Washington School of Oceanography, 22.0 m)",
+same_name_not_merged,MV-0901 MV-0902,Ryofu Maru,"MV-0901 (Japan, Japan Meteorological Agency, 82.0 m); MV-0902 (Japan, Japan Meteorological Agency, 85.6 m)",
+same_name_not_merged,MV-0933 MV-0934,Sea Explorer,"MV-0933 (Bahamas, Gardline, 58.9 m); MV-0934 (San Marino, Galactiva Ltd, 24.0 m)",
+same_name_not_merged,MV-0951 MV-0952,Seminole,"MV-0951 (United States, Florida State University Marine Laboratory,  m); MV-0952 (United States, Florida State University Marine Laboratory, 14.6 m)",
+same_name_not_merged,MV-0871 MV-0994,R/V Skagerak,"MV-0871 (Sweden, University of Gothenburg, 49.1 m); MV-0994 (Sweden, Göteborg University Centre of Marine Research, 38.7 m)",
+same_name_not_merged,MV-1003 MV-1004,Sonne,"MV-1003 (Germany, RF Reedereigemeinschaft Forschungsschiffahrt GmbH, 97.9 m); MV-1004 (Germany, Institute for Chemistry and Biology of the Sea (ICBM) of the University of Oldenburg, 116.0 m)",
+same_name_not_merged,MV-1018 MV-1019,Stern,"MV-1018 (Netherlands, Ministry of Agriculture, Nature and Food Quality, 21.0 m); MV-1019 (Netherlands, Nederlands Instituut voor Onderzoek der Zee (NlOZ), 15.0 m)",
+same_name_not_merged,MV-1087 MV-1088,Triton,"MV-1087 (United Kingdom, Gardline, 98.7 m); MV-1088 (Croatia, Center for Marine Research Rovinj, 10.8 m)",
+same_name_not_merged,MV-1137 MV-1138 MV-1139,Western Flyer,"MV-1137 (United States, Monterey Bay Aquarium Research Institute (MBARI), 35.7 m); MV-1138 (United States, Western Flyer Foundation, 77.0 m); MV-1139 (United States, Florida Institute of Oceanography, 35.7 m)",
+berths_not_changed,MV-0013,Agulhas,berths_maybe_complement len 112.0 berths 98,
+berths_not_changed,MV-0020,Akademik Fedorov,berths_maybe_complement len 141.2 berths 160,
+berths_not_changed,MV-0034,Alabama Discovery,berths_unlikely len 19.8 berths 44,
+berths_not_changed,MV-0098,Arktika,berths_maybe_complement len 148.0 berths 100,
+berths_not_changed,MV-0201,Chikyu,berths_maybe_complement len 210.0 berths 200,
+berths_not_changed,MV-0241,D. J. Angus,berths_zero len 13.7 berths 0,
+berths_not_changed,MV-0264,DISCOVERY II,berths_zero len 12.4 berths 0,
+berths_not_changed,MV-0466,Jim Franks,berths_unlikely len 18.0 berths 40,
+berths_not_changed,MV-0473,John M. Kingsbury,berths_unlikely len 14.3 berths 48,
+berths_not_changed,MV-0509,Kapitan Dranitsyn,berths_maybe_complement len 132.4 berths 102,
+berths_not_changed,MV-0536,Koyo Maru,berths_zero len 87.6 berths 0,
+berths_not_changed,MV-0583,Lovely martha,berths_zero len 50.0 berths 0,
+berths_not_changed,MV-0605,Marion Dufresne,berths_maybe_complement len 120.5 berths 110,
+berths_not_changed,MV-0618,Meiyo,berths_zero len 60.0 berths 0,
+berths_not_changed,MV-0627,Mike Reigle,berths_zero len 9.8 berths 0,
+berths_not_changed,MV-0646,Mokarran,berths_zero len 8.5 berths 0,
+berths_not_changed,MV-0686,Navicula (CCGS),berths_zero len 19.8 berths 0,
+berths_not_changed,MV-0897,Rossija,berths_maybe_complement len 148.0 berths 100,
+berths_not_changed,MV-1006,Sovetskij Soyuz,berths_maybe_complement len 148.0 berths 100,
+berths_not_changed,MV-1016,Steiguer,berths_zero len 64.1 berths 0,
+berths_not_changed,MV-1038,Sweetwater,berths_zero len 7.0 berths 0,
+berths_not_changed,MV-1163,Yamal,berths_maybe_complement len 148.0 berths 100,
+r2r_join_note,MV-0178,Cape Hatteras,Name also matches MV-0177; those rows were not used because the identifier match is unique.,imo+mmsi+call_sign
+r2r_unmatched_or_ambiguous,,Eltanin,"No IMO, MMSI, call sign, or name-plus-operator match.",
+r2r_unmatched_or_ambiguous,,FLIP,"No IMO, MMSI, call sign, or name-plus-operator match.",
+r2r_unmatched_or_ambiguous,,Ka`imikai-O-Kanaloa,"No IMO, MMSI, call sign, or name-plus-operator match.",
+r2r_join_note,MV-0051,Moana Wave,"Name also matches MV-0642, MV-0643; those rows were not used because the identifier match is unique.",imo
+r2r_join_note,MV-0680,Nautilus,Name also matches MV-0679; those rows were not used because the identifier match is unique.,imo+mmsi+call_sign
+r2r_join_note,MV-0874,Rachel Carson,"Name matches MV-0873, MV-0874; operator selected MV-0874.",name+operator
+r2r_unmatched_or_ambiguous,,Robert D. Conrad,"No IMO, MMSI, call sign, or name-plus-operator match.",
+r2r_unmatched_or_ambiguous,,Sikuliaq,"Name matches MV-0988 but the operator does not, so it was not joined by name alone; IMO R2R 9578945 / directory 9651125; MMSI R2R 338417000 / directory 303364000; call sign R2R WDN7246 / directory WDA7827.",
+r2r_unmatched_or_ambiguous,,Vema,"No IMO, MMSI, call sign, or name-plus-operator match.",

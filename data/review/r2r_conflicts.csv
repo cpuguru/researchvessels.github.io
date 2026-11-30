@@ -1,0 +1,59 @@
+vessel_id,name,r2r_id,field,existing,r2r,why
+MV-0052,Alpha Helix,Alpha Helix,len,41.0,40.5,Existing length kept. R2R length is metres.
+MV-0052,Alpha Helix,Alpha Helix,owner,National Science Foundation (NSF),University of Alaska Fairbanks,Existing owner kept.
+MV-0110,Atlantic Explorer,Atlantic Explorer,len,51.2,52.1,Existing length kept. R2R length is metres.
+MV-0112,Atlantis,Atlantis,owner,US Navy,Woods Hole Oceanographic Institution,Existing owner kept.
+MV-0152,Blue Heron,Blue Heron,operator,The Large Lakes Observatory,University of Minnesota Duluth,Existing operator kept. R2R operator URL was not copied.
+MV-0178,Cape Hatteras,Cape Hatteras,operator,Cape Fear Community College,Duke University,Existing operator kept. R2R operator URL was not copied.
+MV-0178,Cape Hatteras,Cape Hatteras,owner,National Science Foundation (NSF),Duke University,Existing owner kept.
+MV-0215,Clifford A. Barnes,Clifford A. Barnes,owner,National Science Foundation (NSF),University of Washington,Existing owner kept.
+MV-0233,Corwith Cramer,Corwith Cramer,len,41.1,40.8,Existing length kept. R2R length is metres.
+MV-0295,Endeavor,Endeavor,len,56.0,56.4,Existing length kept. R2R length is metres.
+MV-0295,Endeavor,Endeavor,owner,National Science Foundation (NSF),University of Rhode Island,Existing owner kept.
+MV-0423,Hugh R. Sharp,Hugh R. Sharp,cs,WDL9840,WDC6908,Existing value kept.
+MV-0524,Kilo Moana,Kilo Moana,owner,US Navy,University of Hawaii,Existing owner kept.
+MV-0527,Knorr,Knorr,owner,US Navy,Woods Hole Oceanographic Institution,Existing owner kept.
+MV-0560,Laurence M. Gould,Laurence M. Gould,operator,Raytheon Polar Services Company,USAP Marine Operator,Existing operator kept. R2R operator URL was not copied.
+MV-0560,Laurence M. Gould,Laurence M. Gould,owner,Edison Chouest Offshore,USAP Marine Operator,Existing owner kept.
+MV-0600,Marcus G Langseth,Marcus G. Langseth,len,71.0,71.6,Existing length kept. R2R length is metres.
+MV-0611,Maurice Ewing,Maurice Ewing,owner,National Science Foundation (NSF),Lamont-Doherty Earth Observatory,Existing owner kept.
+MV-0620,Melville,Melville,mmsi,548115500,366784000,Existing value kept.
+MV-0620,Melville,Melville,owner,US Navy,Scripps Institution of Oceanography,Existing owner kept.
+MV-0051,Alpha Crucis,Moana Wave,mmsi,710000435,367627000,Existing value kept.
+MV-0051,Alpha Crucis,Moana Wave,cs,PQ3082,WUS9293,Existing value kept.
+MV-0051,Alpha Crucis,Moana Wave,len,64.0,50.3,Existing length kept. R2R length is metres.
+MV-0051,Alpha Crucis,Moana Wave,operator,University of São Paulo,University of Hawaii,Existing operator kept. R2R operator URL was not copied.
+MV-0051,Alpha Crucis,Moana Wave,owner,,University of Hawaii,Owner left empty: R2R owner does not match the operator already on the record.
+MV-0677,Nathaniel B. Palmer,Nathaniel B. Palmer,operator,Antarctic Support Contract (ASC),USAP Marine Operator,Existing operator kept. R2R operator URL was not copied.
+MV-0677,Nathaniel B. Palmer,Nathaniel B. Palmer,owner,Edison Chouest Offshore,USAP Marine Operator,Existing owner kept.
+MV-0680,Nautilus,Nautilus,ices,,NAUTILUS,Not a 4-character ICES platform code. Not copied.
+MV-0680,Nautilus,Nautilus,operator,Leeway Marine,Ocean Exploration Trust,Existing operator kept. R2R operator URL was not copied.
+MV-0680,Nautilus,Nautilus,owner,,Ocean Exploration Trust,Owner left empty: R2R owner does not match the operator already on the record.
+MV-0690,Neil Armstrong,Neil Armstrong,len,83.5,72.5,Existing length kept. R2R length is metres.
+MV-0690,Neil Armstrong,Neil Armstrong,owner,U.S. Navy / Office of Naval Research,Woods Hole Oceanographic Institution,Existing owner kept.
+MV-0695,New Horizon,New Horizon,owner,"University of California, San Diego",Scripps Institution of Oceanography,Existing owner kept.
+MV-0741,Oceanus,Oceanus,operator,Woods Hole Oceanographic Institution (WHOI),Oregon State University,Existing operator kept. R2R operator URL was not copied.
+MV-0741,Oceanus,Oceanus,owner,National Science Foundation (NSF),Oregon State University,Existing owner kept.
+MV-0751,Okeanos Explorer,Okeanos Explorer,speed,vessel_extra,6.2 m/s,A speed row is already in More specifications. Not duplicated.
+MV-0751,Okeanos Explorer,Okeanos Explorer,draft,vessel_extra,5.2 m,A draft row is already in More specifications. Not duplicated.
+MV-0789,Pelican,Pelican,cs,WSK3051,WDD6114,Existing value kept.
+MV-0789,Pelican,Pelican,len,35.0,35.4,Existing length kept. R2R length is metres.
+MV-0812,Point Sur,Point Sur,owner,University of Southern Mississippi,Louisiana Universities Marine Consortium,Existing owner kept.
+MV-0817,Polar Sea,Polar Sea,cs,WAGB11,NRUO,Existing value kept.
+MV-0817,Polar Sea,Polar Sea,len,122.0,121.6,Existing length kept. R2R length is metres.
+MV-0874,Rachel Carson,Rachel Carson,cs,WDJ7333,VQNK9,Existing value kept.
+MV-0890,Robert Gordon Sproul,Robert Gordon Sproul,imo,,8128747,R2R IMO failed the check digit or is not 7 digits. Not copied.
+MV-0890,Robert Gordon Sproul,Robert Gordon Sproul,owner,"University of California, San Diego",Scripps Institution of Oceanography,Existing owner kept.
+MV-0893,Roger Revelle,Roger Revelle,len,83.0,84.4,Existing length kept. R2R length is metres.
+MV-0893,Roger Revelle,Roger Revelle,owner,US Navy,Scripps Institution of Oceanography,Existing owner kept.
+MV-0894,Ronald H. Brown,Ronald H. Brown,speed,vessel_extra,7.7 m/s,A speed row is already in More specifications. Not duplicated.
+MV-0894,Ronald H. Brown,Ronald H. Brown,draft,vessel_extra,5.2 m,A draft row is already in More specifications. Not duplicated.
+MV-0913,Sally Ride,Sally Ride,owner,U.S. Navy / Office of Naval Research,Scripps Institution of Oceanography,Existing owner kept.
+MV-0923,Savannah,Savannah,mmsi,303117000,366819770,Existing value kept.
+MV-0923,Savannah,Savannah,cs,DILS,WDA5407,Existing value kept.
+MV-0923,Savannah,Savannah,owner,The University of Georgia,Skidaway Institute of Oceanography,Existing owner kept.
+MV-1063,Thomas G. Thompson,Thomas G. Thompson,len,84.0,83.5,Existing length kept. R2R length is metres.
+MV-1063,Thomas G. Thompson,Thomas G. Thompson,owner,US Navy,University of Washington,Existing owner kept.
+MV-1065,Thomas Washington,Thomas Washington,operator,United States Navy,Scripps Institution of Oceanography,Existing operator kept. R2R operator URL was not copied.
+MV-1065,Thomas Washington,Thomas Washington,owner,US Navy,Scripps Institution of Oceanography,Existing owner kept.
+MV-1134,Wecoma,Wecoma,owner,National Science Foundation (NSF),Oregon State University,Existing owner kept.

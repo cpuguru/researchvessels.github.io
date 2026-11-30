@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -406,14 +406,17 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Moana Wave",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+   "unols_class": "I"
   },
   "MV-0052": {
    "legacy_status": "active",
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",
    "status_date": null,
-   "status_source": null
+   "status_source": null,
+   "unols_class": "R",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Alpha%20Helix"
   },
   "MV-0053": {
    "legacy_status": "active",
@@ -1465,7 +1468,8 @@
     "kind": "operator",
     "label": "operator page",
     "url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/"
-   }
+   },
+   "unols_class": "R"
   },
   "MV-0179": {
    "legacy_status": "out of service",
@@ -1744,7 +1748,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Clifford A. Barnes",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Clifford%20A.%20Barnes"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Clifford%20A.%20Barnes",
+   "unols_class": "L"
   },
   "MV-0216": {
    "legacy_status": "active",
@@ -2422,7 +2427,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Endeavor",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Endeavor"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Endeavor",
+   "unols_class": "I"
   },
   "MV-0296": {
    "legacy_status": "active",
@@ -2556,7 +2562,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Falkor",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Falkor"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Falkor",
+   "unols_class": "G"
   },
   "MV-0312": {
    "legacy_status": "active",
@@ -4355,7 +4362,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Knorr",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Knorr"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Knorr",
+   "unols_class": "G"
   },
   "MV-0528": {
    "legacy_status": "active",
@@ -4613,7 +4621,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Laurence M. Gould",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould",
+   "unols_class": "G"
   },
   "MV-0561": {
    "legacy_status": "active",
@@ -5040,7 +5049,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Maurice Ewing",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Maurice%20Ewing"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Maurice%20Ewing",
+   "unols_class": "G"
   },
   "MV-0612": {
    "legacy_status": "active",
@@ -5123,7 +5133,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Melville",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Melville"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Melville",
+   "unols_class": "G"
   },
   "MV-0621": {
    "legacy_status": "out of service",
@@ -5374,20 +5385,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0653": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
-  "MV-0654": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0655": {
    "legacy_status": "active",
    "status": "Listed",
@@ -5579,7 +5576,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Nathaniel B. Palmer",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Nathaniel%20B.%20Palmer"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Nathaniel%20B.%20Palmer",
+   "unols_class": "G"
   },
   "MV-0678": {
    "legacy_status": "active",
@@ -5735,7 +5733,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "New Horizon",
-   "r2r_url": "https://www.rvdata.us/search/vessel/New%20Horizon"
+   "r2r_url": "https://www.rvdata.us/search/vessel/New%20Horizon",
+   "unols_class": "I"
   },
   "MV-0696": {
    "legacy_status": "active",
@@ -6120,7 +6119,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Oceanus",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Oceanus"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Oceanus",
+   "unols_class": "I"
   },
   "MV-0742": {
    "legacy_status": "active",
@@ -7208,7 +7208,8 @@
     "kind": "operator",
     "label": "operator page",
     "url": "https://www.ocean.washington.edu/story/RV_Rachel_Carson"
-   }
+   },
+   "r2r_url": "https://www.rvdata.us/search/vessel/Rachel%20Carson"
   },
   "MV-0875": {
    "legacy_status": "active",
@@ -8866,10 +8867,11 @@
   },
   "MV-1067": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Under Construction",
+   "status_basis": "Freire Shipyard launched RV Thuwal II for KAUST in April 2026 and lists delivery in 2027. The directory year 2027 was a delivery year, so it was removed. Not yet in service.",
+   "status_date": "2026-11-30",
+   "status_source": "Freire Shipyard: RV Thuwal II",
+   "status_url": "https://freireshipyard.com/en/buque/oceanographic-offshore-eng/rv-thuwal-ii-en/"
   },
   "MV-1068": {
    "legacy_status": "active",
@@ -9399,7 +9401,8 @@
    "status_date": null,
    "status_source": null,
    "r2r_id": "Wecoma",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Wecoma"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Wecoma",
+   "unols_class": "I"
   },
   "MV-1135": {
    "legacy_status": "active",

@@ -2003,6 +2003,102 @@
    "checked": "2026-11-28",
    "http_status": 200,
    "note": "vessel name found on page"
+  },
+  "MV-0393": {
+   "vessel_id": "MV-0393",
+   "institution_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+  },
+  "MV-0398": {
+   "vessel_id": "MV-0398",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0524": {
+   "vessel_id": "MV-0524",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0600": {
+   "vessel_id": "MV-0600",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0690": {
+   "vessel_id": "MV-0690",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0760": {
+   "vessel_id": "MV-0760",
+   "institution_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+  },
+  "MV-0876": {
+   "vessel_id": "MV-0876",
+   "institution_url": "https://omao.noaa.gov/marine-operations/ships/rainier",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://omao.noaa.gov/marine-operations/ships/rainier"
+  },
+  "MV-0890": {
+   "vessel_id": "MV-0890",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0893": {
+   "vessel_id": "MV-0893",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0913": {
+   "vessel_id": "MV-0913",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-0988": {
+   "vessel_id": "MV-0988",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-1063": {
+   "vessel_id": "MV-1063",
+   "institution_url": "https://www.unols.org/vessel-schedules",
+   "source": "vessel_status schedule URL",
+   "checked": "2026-11-30",
+   "http_status": 200,
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
   }
  }
 }
