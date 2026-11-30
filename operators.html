@@ -65,7 +65,7 @@
 <h2 class="h4 mt-5 mb-3">Your data, back to you</h2>
 <div class="row g-4">
 <div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Proposed API (read is public; write needs an operator key)</h3>
-<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><tbody>
+<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><caption class="visually-hidden">Proposed API endpoints</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
 <tr><td><code>GET /api/v1/vessels?operator=…</code></td><td>Your fleet (JSON, CSV, or GeoJSON)</td></tr>
 <tr><td><code>GET /api/v1/vessels/{id}</code></td><td>One vessel with dated owner, operator, homeport, and flag history</td></tr>
 <tr><td><code>GET /api/v1/vessels/{id}/cruises?from=&amp;to=</code></td><td>Schedule (also as iCal)</td></tr>

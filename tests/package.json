@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Dev-only test dependencies for tests/a11y_test.mjs. Not used by the static site and not a build step.",
+  "devDependencies": {
+    "axe-core": "^4.10.3"
+  }
+}

@@ -1,15 +1,17 @@
 /* Small overrides on top of Bootstrap 5.3.9 (loaded from jsDelivr). Brand colors, hero, map heights, and a few custom widgets only. */
-:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110}
+:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--rv-kicker:#0c7a68;--bs-link-color:#0b5fa5;--bs-link-hover-color:#083f6e;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110;--bs-code-color:#b01f68}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .btn-primary{--bs-btn-bg:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#083f6e;--bs-btn-hover-border-color:#083f6e;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e;--bs-btn-disabled-bg:#0b5fa5;--bs-btn-disabled-border-color:#0b5fa5}
 .btn-outline-primary{--bs-btn-color:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#0b5fa5;--bs-btn-hover-border-color:#0b5fa5;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e}
+/* Bootstrap's outline-secondary gray (#6c757d) is 4.44:1 on the page background (#f8f9fa). */
+.btn-outline-secondary{--bs-btn-color:#5c636a;--bs-btn-border-color:#5c636a;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#5c636a;--bs-btn-hover-border-color:#5c636a;--bs-btn-active-color:#fff;--bs-btn-active-bg:#5c636a;--bs-btn-active-border-color:#5c636a;--bs-btn-disabled-color:#5c636a;--bs-btn-disabled-border-color:#5c636a}
 
 /* Home hero: R/V Hugh R. Sharp underway (HRS004.jpg from the original researchvessels.org archive) with a dark overlay */
 .hero{background:linear-gradient(rgba(8,25,45,.55),rgba(8,25,45,.65)),url("hero-sharp.jpg") center/cover no-repeat;min-height:60vh}
 .hero h1{text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .card-lift{transition:transform .15s ease,box-shadow .15s ease}
 .card-lift:hover{transform:translateY(-3px);box-shadow:0 .5rem 1.25rem rgba(0,0,0,.12)}
-.rv-kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rv-accent);font-weight:700}
+.rv-kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rv-kicker);font-weight:700}
 .rv-stat{font-size:1.9rem;font-weight:700;color:var(--rv-brand-dk);line-height:1.2}
 
 /* Scrollable tables with a sticky header */
@@ -23,14 +25,15 @@
 .legend span{display:inline-flex;align-items:center;gap:.35rem;margin-right:1rem;font-size:.85rem}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 
-/* Fleet bar chart */
-.bars{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--bs-border-color);padding-top:.5rem}
-/* Fleet dashboards: year bars are buttons (click or Enter/Space to filter the ship list). */
-.bars button.rv-fbar{flex:1;min-width:3px;padding:0;border:0;border-radius:2px 2px 0 0;background:var(--rv-brand);height:var(--h,2px);align-self:flex-end}
-.bars button.rv-fbar:hover:not(:disabled){background:var(--rv-accent)}
-.bars button.rv-fbar.in-range,.bars button.rv-fbar[aria-pressed="true"]{background:var(--rv-accent)}
-.bars button.rv-fbar:disabled{background:var(--bs-border-color);cursor:default}
-.bars button.rv-fbar.in-range:disabled{background:#7ec9bf}
+/* Fleet bar chart. The button is the full column (keyboard and 24px target); the span is the visible bar. */
+.bars{display:flex;align-items:stretch;gap:2px;height:140px;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--bs-border-color);padding-top:.5rem}
+.bars button.rv-fbar{position:relative;flex:1 0 24px;min-width:24px;height:auto;align-self:stretch;padding:0;border:0;background:transparent}
+.bars button.rv-fbar .rv-fbar-fill{position:absolute;left:0;right:0;bottom:0;height:var(--h,2px);border-radius:2px 2px 0 0;background:var(--rv-brand)}
+.bars button.rv-fbar:hover:not(:disabled) .rv-fbar-fill{background:var(--rv-accent)}
+.bars button.rv-fbar.in-range .rv-fbar-fill,.bars button.rv-fbar[aria-pressed="true"] .rv-fbar-fill{background:var(--rv-accent);box-shadow:inset 3px 0 0 var(--rv-brand-dk)}
+.bars button.rv-fbar:disabled{cursor:default}
+.bars button.rv-fbar:disabled .rv-fbar-fill{background:var(--bs-border-color)}
+.bars button.rv-fbar.in-range:disabled .rv-fbar-fill{background:#7ec9bf;box-shadow:inset 3px 0 0 var(--rv-brand-dk)}
 .bars button.rv-fbar:focus-visible{outline:2px solid var(--rv-ink);outline-offset:1px}
 
 /* Code blocks and the embed preview */
@@ -97,3 +100,10 @@ th[scope="col"] button[data-sort]::after{content:"";display:inline-block;width:0
 th[scope="col"] button[data-sort]:hover::after,th[scope="col"] button[data-sort]:focus-visible::after{opacity:.35}
 th[aria-sort="ascending"] button[data-sort]::after,th[aria-sort="ascending"] button[data-sort]:hover::after,th[aria-sort="ascending"] button[data-sort]:focus-visible::after{opacity:1}
 th[aria-sort="descending"] button[data-sort]::after,th[aria-sort="descending"] button[data-sort]:hover::after,th[aria-sort="descending"] button[data-sort]:focus-visible::after{opacity:1;border-bottom:0;border-top:5px solid currentColor}
+
+/* WCAG 2.5.8: stacked text links in lists and table cells need a 24px tall target. Nav pills and buttons are already large enough. */
+main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;padding-block:.2rem}
+
+@media (prefers-reduced-motion: reduce){
+ .card-lift,.card-lift:hover{transition:none;transform:none}
+}
