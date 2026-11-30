@@ -5,7 +5,7 @@ window.RV_STRINGS=Object.assign(window.RV_STRINGS||{},{
  'eq.public.title':'On-board equipment',
  'eq.public.intro':'Scientific equipment, handling gear, labs and systems, maintained by the operator. Each category shows when it was last updated; each item shows its source.',
  'eq.public.none':'No equipment list yet for this vessel.',
- 'eq.public.invite':'Operator? Add or update this vessel’s equipment and specs',
+ 'eq.public.invite':'Operator? Submit a Core profile (specs and equipment)',
  'eq.public.lastUpdated':'last updated {date}',
  'eq.public.removedNote':'Removed items are kept for the record.',
  'eq.public.specsTitle':'Specifications and contacts: provenance',

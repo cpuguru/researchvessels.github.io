@@ -115,6 +115,13 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 .rv-eq-filters legend{font-size:1rem}
 .rv-eq-count{color:#3d4754}
 
+/* Core profile: changed fields are labelled in text as well as outlined. */
+#core-acc .accordion-button{white-space:normal}
+#core-acc .accordion-item{scroll-margin-top:72px}
+.rv-changed{border-color:#997404 !important;box-shadow:0 0 0 .15rem rgba(153,116,4,.25)}
+.rv-changed-flag{color:#7a5b04;font-weight:600}
+#core-public dt{overflow-wrap:anywhere}
+
 @media (prefers-reduced-motion: reduce){
  .card-lift,.card-lift:hover{transition:none;transform:none}
 }

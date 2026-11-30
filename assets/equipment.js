@@ -176,6 +176,8 @@
  function unitOpts(q){const Q=QTY[q];return Q&&Q.units?Object.keys(Q.units).map(u=>[u,unitLabel(u)||'—']):[]}
 
  function initEditor(hostId,pickId){
+  /* Specs and equipment now live in the Core profile (assets/core_profile.js). Old #eq-editor calls only open that section. */
+  if(window.RV_CORE&&document.getElementById('core-acc')){RV_CORE.openSection('eq-editor');return}
   const host=document.getElementById(hostId),pick=document.getElementById(pickId);if(!host||!pick||!window.RV)return;
   const B=window.RV.byId();
   const roleOpts=arr(VOC.roles).map(r=>[r.key,r.label]),langOpts=arr(VOC.languages).filter(l=>Array.isArray(l)&&LANGRE.test(l[0])).map(l=>[l[0],l[1]+' ('+l[0]+')']);
