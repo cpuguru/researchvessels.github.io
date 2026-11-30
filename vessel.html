@@ -79,8 +79,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  <h2 class="h4 mt-5 mb-3 rv-anchor" id="map-section" data-rv-menu="map">Where it's been</h2>
  ${trackFile?'':`<div class="alert alert-light border small mb-2" role="status" id="no-track" data-state="no-track-data"><strong>No track data yet.</strong> ${R2?`R2R lists ${R2.cr.length.toLocaleString()} cruises for this ship, but their tracks have not been imported here yet.`:'No R2R or NCEI cruise tracks have been imported for this vessel.'} Tracks are drawn only from imported R2R cruise navigation (or NCEI for NOAA ships); ${RV.trackIds().length} ship${RV.trackIds().length===1?' has':'s have'} them so far. Nothing is estimated or drawn by hand.</div>`}
  ${hasMap?`<div id="map" class="rv-map-sm" role="region" aria-label="Map of historical positions and port calls" aria-describedby="map-text"></div><p id="map-text" class="small text-body-secondary mt-2 mb-0">The cruise and port lists on this page are the text version of this map. Use the buttons under the map to show tracks, or the Show track buttons in the cruise tables.</p><div id="maptools" class="d-flex flex-wrap align-items-center gap-3 mt-2 small"></div>`:''}
- ${P.length?`<div class="alert alert-warning small mt-2 mb-0" role="note">${P.length.toLocaleString()} daily positions, ${e(P[0][3])} to ${e(P[P.length-1][3])}, from Sailwx.info (historical coarse positions; weather-report fixes are only 0.1° precise, about 6 nm). Off the map until you turn on <strong>Sailwx daily positions</strong>.</div>`:`<div class="alert alert-secondary${hasMap?' small mt-2 mb-0':''}" role="note">No daily position tracks loaded for this vessel yet. ${v.ais?'It has an IMO/MMSI, so historical AIS tracks can be pulled from NOAA Marine Cadastre.':'It needs an IMO or MMSI before AIS tracks can be matched.'}</div>`}
+ ${P.length?`<div class="alert alert-warning small mt-2 mb-0" role="note">${P.length.toLocaleString()} daily positions, ${e(P[0][3])} to ${e(P[P.length-1][3])}, from Sailwx.info (historical coarse positions; weather-report fixes are only 0.1° precise, about 6 nm). Off the map until you turn on <strong>Sailwx daily positions</strong>.</div>`:`<div class="alert alert-secondary${hasMap?' small mt-2 mb-0':''}" role="note" id="pos-note">No daily position tracks loaded for this vessel yet. ${v.ais?'It has an IMO/MMSI, so historical AIS tracks can be pulled from NOAA Marine Cadastre.':'It needs an IMO or MMSI before AIS tracks can be matched.'}</div>`}
  ${(HOME||PC.length)?`<p class="small text-body-secondary mt-2 mb-0">Port locations from the World Port Index (Pub. 150), National Geospatial-Intelligence Agency. U.S. government work, public domain. Ports not in the WPI, including Lewes, Delaware, keep a project or R2R coordinate and are labelled as a project supplement; no WPI number is invented.</p>`:''}
+ <div id="ais-tracks" class="rv-anchor mt-4" data-rv-menu="ais" hidden></div>
  <div id="cruises" class="rv-anchor"><div id="r2r-cr"></div></div>
  <h2 class="h4 mt-5 mb-3 rv-anchor" id="legacy-cruises">Cruises: legacy schedule database <span class="text-body-secondary small fw-normal">(${cr.length.toLocaleString()})</span></h2>
  ${cr.length?`<div class="row g-2 mb-3"><div class="col-auto"><label class="form-label fw-semibold small mb-1" for="yr">Year</label><select class="form-select" id="yr"><option value="">All years</option>${[...new Set(cr.map(c=>String(c.start).slice(0,4)))].reverse().map(y=>`<option value="${e(y)}">${e(y)}</option>`).join('')}</select></div></div>
@@ -109,13 +110,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   const nav=document.getElementById('rv-pagemenu');if(!nav)return;
   const has=id=>{const x=document.getElementById(id);return !!(x&&(x.children.length||x.textContent.trim()))};
   const items=[['specs','Specs',has('specs')],['eq-public','Equipment',has('eq-public')&&(document.getElementById('eq-public').getAttribute('data-items')||'0')!=='0'],['vx-uncrewed','Vehicles',has('vx-uncrewed')],
-   ['cruises','Cruises',has('r2r-cr')||cr.length>0],['map-section','Map',!!document.getElementById('map-section')],['update','Update',has('update')]];
+   ['cruises','Cruises',has('r2r-cr')||cr.length>0],['map-section','Map',!!document.getElementById('map-section')],['ais-tracks','AIS',has('ais-tracks')],['update','Update',has('update')]];
   const target=id=>id==='cruises'&&!has('r2r-cr')?'legacy-cruises':id;
   const ul=h('ul',{class:'nav nav-pills small flex-nowrap'});
   items.filter(x=>x[2]).forEach(([id,label])=>ul.append(h('li',{class:'nav-item'},h('a',{class:'nav-link py-1 px-2',href:'#'+target(id),'data-menu':label.toLowerCase()},label))));
   nav.replaceChildren(ul);nav.hidden=!ul.children.length;
  }
  if(hasMap&&window.maplibregl)drawMap();
+ setupAis();
  /* ---------- Expedition list for NOAA ships (NCEI / NOAA Ocean Exploration; untrusted: DOM builder + textContent + safeUrl only) ---------- */
  function renderExpeditions(EX){
   const host=document.getElementById('r2r-cr'),C=EX.rows.slice().reverse();if(!host||!C.length)return;
@@ -504,6 +506,96 @@ document.addEventListener('DOMContentLoaded',()=>{
     TK.filterPorts=()=>{if(map.getSource('r2rports'))map.getSource('r2rports').setData(portGJ())};
    }
   });
+ }
+ /* AIS tracks for this ship (data/ais/index.json). One year is fetched when that year is selected.
+    file:// pages have no fetch and skip this section; the rest of the page is unchanged. */
+ function setupAis(){
+  if(!RV.aisFetchOk())return;
+  const host=document.getElementById('ais-tracks');if(!host)return;
+  RV.loadAisIndex().then(index=>{
+   const rows=RV.aisRowsFor(index,id);
+   if(!rows.length)return;
+   renderAis(host,index,rows);
+  }).catch(()=>{/* index unavailable: leave the section hidden */});
+ }
+ function renderAis(host,index,rows){
+  const note=document.getElementById('pos-note');
+  if(note)note.textContent='No daily Sailwx positions are loaded for this vessel. Thinned AIS positions for U.S. waters are in the AIS tracks section on this page.';
+  host.hidden=false;
+  const years=rows.map(r=>r.year);
+  const latest=rows[rows.length-1];
+  let current=latest,ctrl=null,map=null;
+  const yearSel=h('select',{class:'form-select form-select-sm',id:'ais-vessel-year'});
+  rows.forEach(r=>{const o=h('option',{value:String(r.year)},String(r.year));if(r.year===latest.year)o.selected=true;yearSel.append(o)});
+  const status=h('p',{class:'small mb-0 mt-2',id:'ais-vessel-status','aria-live':'polite'});
+  const credit=h('p',{class:'small text-body-secondary mb-0 mt-2',id:'ais-vessel-attr'});
+  RV.aisWriteCredit(credit,index);
+  const mapEl=h('div',{id:'ais-map',role:'region','aria-label':'Map of thinned AIS positions in U.S. waters for the selected year','aria-describedby':'ais-map-text'});
+  const mapText=h('p',{id:'ais-map-text',class:'small text-body-secondary mt-2 mb-0'},'This map shows thinned AIS positions in U.S. waters for the selected year. The year list and the dates under the map name the same track.');
+  const legend=h('div',{class:'legend small'},h('span',{},h('span',{class:'swatch-line','aria-hidden':'true'}), 'AIS track'),h('span',{},h('span',{class:'dot','aria-hidden':'true',style:'background:#881337'}), 'Isolated AIS fix'));
+  const fleet=h('a',{href:'map.html?ais='+encodeURIComponent(String(latest.year))+'&ais_vessel='+encodeURIComponent(id)},'Show this year on the fleet map');
+  host.replaceChildren(
+   h('h2',{class:'h4 mb-3'},'AIS tracks'),
+   h('p',{class:'small text-body-secondary'},'Available years: '+years[0]+(years.length>1?' to '+years[years.length-1]:'')+' ('+years.length+' year'+(years.length===1?'':'s')+'). Coverage is U.S. waters only. Positions are thinned for display.'),
+   h('div',{class:'d-flex flex-wrap align-items-end gap-3'},
+    h('div',{class:'ais-field'},h('label',{class:'form-label fw-semibold small mb-1',for:'ais-vessel-year'},'Year'),yearSel),
+    legend,fleet),
+   mapEl,mapText,status,credit);
+  const rowFor=y=>rows.find(r=>String(r.year)===String(y))||null;
+  const setMeta=row=>{
+   const a=(row.first_utc||'').slice(0,10),b=(row.last_utc||'').slice(0,10);
+   const dates=a&&b?a+' to '+b:'';
+   status.textContent=row.year+(dates?' ('+dates+')':'')+': '+row.points.toLocaleString()+' display points'+(row.isolated_points?', '+row.isolated_points+' isolated fixes':'')+'.';
+   fleet.setAttribute('href','map.html?ais='+encodeURIComponent(String(row.year))+'&ais_vessel='+encodeURIComponent(id));
+   fleet.textContent='Show '+row.year+' on the fleet map';
+  };
+  const drawPack=(g,row)=>{
+   if(!map||!map.getSource('ais'))return;
+   const line=g&&g.line?g.line:null,pts=g&&g.points?g.points:null;
+   map.getSource('ais').setData({type:'FeatureCollection',features:line?[line]:[]});
+   map.getSource('ais-pt').setData({type:'FeatureCollection',features:pts?[pts]:[]});
+   const box=row.bbox;
+   if(box&&box[0]<box[2]&&box[1]<box[3])map.fitBounds([[box[0],box[1]],[box[2],box[3]]],{padding:36,maxZoom:8,duration:0});
+  };
+  async function loadYear(y){
+   const row=rowFor(y);if(!row)return;
+   current=row;setMeta(row);
+   if(ctrl)ctrl.abort();
+   ctrl=new AbortController();
+   const my=ctrl;
+   status.textContent='Loading AIS positions for '+row.year+'…';
+   try{
+    const g=await RV.aisLoadRow(row,{signal:ctrl.signal});
+    if(ctrl!==my)return;
+    setMeta(row);
+    if(g.line&&g.line.properties.dates)status.textContent=row.year+' ('+g.line.properties.dates+'): '+row.points.toLocaleString()+' display points'+(row.isolated_points?', '+row.isolated_points+' isolated fixes':'')+'.';
+    drawPack(g,row);
+   }catch(err){
+    if(err&&err.name==='AbortError')return;
+    status.textContent='AIS positions for '+row.year+' could not be loaded.';
+   }
+  }
+  yearSel.value=String(latest.year);
+  setMeta(latest);
+  yearSel.addEventListener('change',()=>loadYear(yearSel.value));
+  if(window.maplibregl){
+   map=new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[-98,38],zoom:2.2,attributionControl:true});
+   map.on('load',()=>{
+    map.addSource('ais',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0.5});
+    map.addSource('ais-pt',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    map.addLayer({id:'ais',type:'line',source:'ais',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#be123c','line-width':2,'line-opacity':0.9}});
+    map.addLayer({id:'ais-pt',type:'circle',source:'ais-pt',paint:{'circle-radius':3,'circle-color':'#881337','circle-stroke-color':'#fff','circle-stroke-width':0.6}});
+    const pop=ev=>{const f=ev.features&&ev.features[0];if(!f)return;const pr=f.properties||{};
+     const box=h('div',{class:'small'},h('strong',{},String(pr.name||v.name)),h('div',{},'Year '+String(pr.year||'')+(pr.dates?' ('+String(pr.dates)+')':'')+'. AIS positions, U.S. waters.'));
+     new maplibregl.Popup().setLngLat(ev.lngLat).setDOMContent(box).addTo(map)};
+    ['ais','ais-pt'].forEach(l=>{map.on('click',l,pop);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
+    loadYear(yearSel.value);
+   });
+  }else{
+   mapEl.replaceChildren(h('p',{class:'p-3 mb-0'},'The map library could not load. The years and dates above are still listed.'));
+   setMeta(latest);
+  }
+  buildMenu();
  }
 
 });

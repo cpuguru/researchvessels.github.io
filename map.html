@@ -10,7 +10,7 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Where were ships?</h1>
-<p class="lead text-body-secondary">Draw an area and choose years to see which research ships crossed it on an imported cruise track, which cruises they ran, and where to look for the data.</p>
+<p class="lead text-body-secondary">Draw an area and choose years to see which research ships crossed it on an imported cruise track, which cruises they ran, and where to look for the data. A separate layer draws thinned AIS positions in U.S. waters, one year at a time.</p>
 <div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
 <div class="row g-2 align-items-end mb-3">
  <div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y0">From year</label><select class="form-select" id="y0" disabled><option value="">Any</option></select></div><div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y1">To year</label><select class="form-select" id="y1" disabled><option value="">Any</option></select></div>
@@ -35,7 +35,21 @@
  <div class="small mb-0" id="trk-recent" hidden></div>
  <p class="small text-body-secondary mb-0" id="trk-none" data-state="no-track-data"></p>
 </div></div>
-<div class="row g-3"><div class="col-12 col-lg-8"><div id="map" role="region" aria-label="Map of imported research cruise tracks and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div></div>
+<div class="card mb-3" id="ais-panel" aria-labelledby="ais-h"><div class="card-body py-2">
+ <div id="ais-controls">
+  <div class="d-flex flex-wrap align-items-end gap-3">
+   <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="ais-on" aria-describedby="ais-attr"><label class="form-check-label fw-semibold" for="ais-on" id="ais-h">AIS positions, US waters</label></div>
+   <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-year">Year</label><select class="form-select form-select-sm" id="ais-year"></select></div>
+   <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-ship">Vessel</label><select class="form-select form-select-sm" id="ais-ship"><option value="">All vessels</option></select></div>
+   <div class="legend small mb-1" id="ais-legend"><span><i class="swatch-line" aria-hidden="true"></i>AIS track</span><span><i class="dot" style="background:#881337" aria-hidden="true"></i>Isolated AIS fix</span></div>
+  </div>
+  <p class="small text-body-secondary mb-0 mt-1" id="ais-status" aria-live="polite"></p>
+  <p class="small mb-0 mt-1" id="ais-open" hidden></p>
+ </div>
+ <p class="small mb-0" id="ais-file" hidden></p>
+ <p class="small text-body-secondary mb-0 mt-1" id="ais-attr"></p>
+</div></div>
+<div class="row g-3"><div class="col-12 col-lg-8"><div id="map" role="region" aria-label="Map of imported research cruise tracks, optional AIS positions in U.S. waters, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div></div>
 <div class="col-12 col-lg-4"><aside class="card rv-side" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
 <p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside></div></div>
 <p class="small text-body-secondary mt-3">A full version runs this as a PostGIS spatial query (<code>ST_Intersects(track_lines.geom, :polygon)</code>) and links cruises to dataset DOIs at NCEI, R2R, BCO-DMO, and ERDDAP.</p>
@@ -47,8 +61,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  let bbox=null;
  if(!window.maplibregl){$('map').textContent='';const p=document.createElement('p');p.className='p-3';p.textContent='The map library could not load (no internet?). Area search still works from the presets.';$('map').append(p)}
  const map=window.maplibregl?new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-30,30],zoom:1.6}):null;
+ if(map)window.__rvMap=map;
  const boxgj=b=>({type:'FeatureCollection',features:b?[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]]]}}]:[]});
- function refresh(){if(map&&map.getSource('box'))map.getSource('box').setData(boxgj(bbox));if(bbox){areaHead();trkResults();depResults()}}
+ function refresh(){if(map&&map.getSource('box'))map.getSource('box').setData(boxgj(bbox));if(bbox){areaHead();trkResults();aisResults();depResults()}}
  /* Area header (DOM/text only). The ship list comes from the imported cruise tracks (trkResults) and the
     optional uncrewed layer (depResults); there are no position dots on this page any more. */
  function areaHead(){
@@ -225,7 +240,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.addLayer({id:'trk',type:'line',source:'trk',paint:{'line-color':'#7b2cbf','line-width':1.4,'line-opacity':.7}},map.getLayer('da')?'da':undefined);
   map.on('click','trk',ev=>{const f=ev.features&&ev.features[0];if(!f)return;
    /* a glider or Argo point drawn on top of a track gets the click (one popup, not two) */
-   const dl=['dg','da'].filter(l=>map.getLayer(l));if(dl.length&&map.queryRenderedFeatures(ev.point,{layers:dl}).length)return;const pr=f.properties||{},box=document.createElement('div');box.className='small';
+   const dl=['dg','da','ais','ais-pt'].filter(l=>map.getLayer(l));if(dl.length&&map.queryRenderedFeatures(ev.point,{layers:dl}).length)return;const pr=f.properties||{},box=document.createElement('div');box.className='small';
    const s=document.createElement('strong'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(String(pr.vid)));a.textContent=shipName(String(pr.vid));s.append(a);
    const c=document.createElement('div');c.textContent='Cruise '+String(pr.cid||'')+(pr.year?' ('+String(pr.year)+')':'');box.append(s,c);
    const u=String(pr.vid)==='MV-0751'||!/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cid||''))?'':'https://www.rvdata.us/search/cruise/'+encodeURIComponent(String(pr.cid));if(u){const d=document.createElement('div'),l=document.createElement('a');l.setAttribute('href',u);l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';d.append(l);box.append(d)}
@@ -236,6 +251,195 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* Tracks are on by default (?layer=tracks still works); ?tracks=off starts with them off. */
  $('trk-on').checked=TRK.on;trkDraw();
 
- const qb=RV.qs('bbox');if(qb){bbox=qb.split(',').map(Number);areaHead();trkResults();depResults();if(map)map.on('load',()=>{map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:40,duration:0});refresh()})}
+ /* ---------- AIS positions (US waters), one year at a time. Nothing is fetched until the layer is
+    turned on or a year is chosen. Paths come only from RV.aisYearFeatures (index year + MMSI). ---------- */
+ const AIS={on:false,year:'',pack:null,index:null,ctrl:null,gen:0,fitted:false,want:''};
+ const aisYearOk=y=>/^20[0-9]{2}$/.test(String(y))&&+y>=2015&&+y<=2025;
+ const aisVidOk=id=>/^MV-[0-9]{4}$/.test(String(id||''));
+ (function fillAisYears(){
+  const s=$('ais-year');
+  for(let y=2015;y<=2025;y++){const o=document.createElement('option');o.value=String(y);o.textContent=String(y);s.append(o)}
+  s.value='2025';
+ })();
+ RV.aisWriteCredit($('ais-attr'),null);
+ const aisStatus=t=>{$('ais-status').textContent=t};
+ const aisOffText=()=>'Off. Turn this on, or pick a year, to load AIS positions for that year. Only one year is loaded at a time. Coverage is U.S. waters only, and positions are thinned for display.';
+ function aisKept(features){
+  const id=$('ais-ship').value;
+  if(!aisVidOk(id))return features;
+  return features.filter(f=>String(f.properties&&f.properties.ids||'').split(' ').indexOf(id)>=0);
+ }
+ function applyAisShip(){
+  const id=$('ais-ship').value;
+  const box=$('ais-open');box.replaceChildren();
+  if(!aisVidOk(id)){box.hidden=true}
+  else{
+   const a=document.createElement('a');a.setAttribute('href',RV.vesselHref(id));
+   const label=($('ais-ship').selectedOptions[0]&&$('ais-ship').selectedOptions[0].textContent)||id;
+   a.textContent='Open '+label+' page';box.append(a);box.hidden=false;
+  }
+  if(!map||!map.getLayer('ais')||!AIS.pack||!AIS.on)return;
+  map.getSource('ais').setData({type:'FeatureCollection',features:aisKept(AIS.pack.lines)});
+  map.getSource('ais-pt').setData({type:'FeatureCollection',features:aisKept(AIS.pack.points)});
+  map.setPaintProperty('ais','line-width',aisVidOk(id)?2.6:1.25);
+  const row=aisVidOk(id)&&AIS.pack.rows.find(r=>r.vessel_id===id||r.vessel_ids.indexOf(id)>=0);
+  if(row&&row.bbox){const [a,b,c,d]=row.bbox;if(a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:40,maxZoom:8,duration:500})}
+ }
+ function fillAisShips(rows){
+  const sel=$('ais-ship'),prev=AIS.want||sel.value;AIS.want='';
+  sel.replaceChildren();
+  const all=document.createElement('option');all.value='';all.textContent='All vessels ('+rows.length+')';sel.append(all);
+  const seen=new Map();
+  rows.forEach(r=>{(r.vessel_ids.length?r.vessel_ids:[r.vessel_id]).forEach(id=>{
+   if(seen.has(id))return;const reg=VB[id];seen.set(id,(reg&&reg.name)||r.name||id);
+  })});
+  const names=[...seen.values()];
+  [...seen.entries()].sort((a,b)=>a[1].localeCompare(b[1],'en')).forEach(([id,name])=>{
+   const o=document.createElement('option');o.value=id;
+   o.textContent=names.filter(n=>n===name).length>1?name+' ('+id+')':name;sel.append(o);
+  });
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+ }
+ function aisHits(f,x0,y0,x1,y1){
+  const g=f.geometry;if(!g)return false;
+  const pin=p=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1;
+  if(g.type==='MultiPoint')return g.coordinates.some(pin);
+  if(g.type==='LineString')return g.coordinates.some(pin);
+  if(g.type==='MultiLineString')return g.coordinates.some(l=>l.some(pin));
+  return false;
+ }
+ function aisResults(){
+  const old=document.getElementById('ais-results');if(old)old.remove();if(!bbox)return;
+  const d=document.createElement('div');d.id='ais-results';d.className='border-top pt-2 mt-3';
+  const h3=document.createElement('h3');h3.className='h6';h3.textContent='AIS positions in this area';d.append(h3);
+  const p=document.createElement('p');p.className='small mb-1';
+  if(!AIS.on){p.textContent='AIS positions are off. Turn them on to see which ships reported in this area (U.S. waters only).';d.append(p);$('results').append(d);return}
+  if(!AIS.pack||AIS.year!==$('ais-year').value){p.textContent='AIS positions for '+$('ais-year').value+' are still loading.';d.append(p);$('results').append(d);return}
+  const [x0,y0,x1,y1]=bbox,ship=$('ais-ship').value,hit={};
+  const feats=AIS.pack.lines.concat(AIS.pack.points);
+  feats.forEach(f=>{
+   const ids=String(f.properties.ids||'').split(' ').filter(aisVidOk);
+   if(aisVidOk(ship)&&ids.indexOf(ship)<0)return;
+   if(!aisHits(f,x0,y0,x1,y1))return;
+   (aisVidOk(ship)?[ship]:ids).forEach(id=>{hit[id]=(hit[id]||0)+1});
+  });
+  const ks=Object.keys(hit).sort((a,b)=>((VB[a]&&VB[a].name)||a).localeCompare((VB[b]&&VB[b].name)||b,'en'));
+  p.textContent=ks.length?ks.length+' vessel'+(ks.length===1?'':'s')+' with AIS positions here in '+AIS.year+'.':'No loaded AIS positions fall in this box for '+AIS.year+'. Coverage is U.S. waters only.';
+  d.append(p);
+  if(ks.length){const ul=document.createElement('ul');ul.className='small mb-0';ks.slice(0,12).forEach(k=>{
+   const li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=(VB[k]&&VB[k].name)||k;
+   li.append(a,' · '+AIS.year);ul.append(li)});
+   if(ks.length>12){const li=document.createElement('li');li.textContent=(ks.length-12)+' more vessels. Use the vessel list to choose one.';ul.append(li)}
+   d.append(ul)}
+  $('results').append(d);
+ }
+ function aisDraw(){
+  const y=$('ais-year').value;
+  $('ais-panel').dataset.on=AIS.on?'1':'0';
+  $('ais-panel').dataset.year=y;
+  const show=AIS.on&&AIS.pack&&AIS.year===y;
+  $('ais-panel').dataset.vessels=show?String(AIS.pack.rows.length):'0';
+  if(map&&map.getLayer('ais')){
+   const vis=show?'visible':'none';
+   map.setLayoutProperty('ais','visibility',vis);map.setLayoutProperty('ais-pt','visibility',vis);
+  }
+  if(!AIS.on){aisStatus(aisOffText());aisResults();return}
+  if(show)applyAisShip();
+  if(!show)return;
+  const pts=AIS.pack.rows.reduce((s,r)=>s+(r.points||0),0);
+  aisStatus(y+': '+AIS.pack.rows.length+' vessels, '+pts.toLocaleString()+' display points'+(AIS.pack.failed?' ('+AIS.pack.failed+' could not be loaded)':'')+'. Click a line for the vessel, the year and the dates.'+(map?'':' The map library could not load, so only the counts are shown.'));
+  if(AIS.index)RV.aisWriteCredit($('ais-attr'),AIS.index);
+  aisResults();
+ }
+ async function loadAisYear(y){
+  if(!aisYearOk(y)||!RV.aisFetchOk())return;
+  const my=++AIS.gen;
+  if(AIS.ctrl)AIS.ctrl.abort();
+  AIS.ctrl=new AbortController();
+  const signal=AIS.ctrl.signal;
+  aisStatus('Loading AIS positions for '+y+'…');
+  $('ais-panel').setAttribute('aria-busy','true');
+  try{
+   const index=await RV.loadAisIndex();
+   if(my!==AIS.gen)return;
+   AIS.index=index;
+   let last=0;
+   const pack=await RV.aisYearFeatures(index,y,{signal,onProgress:(done,n)=>{
+    if(my!==AIS.gen)return;const now=Date.now();
+    if(done===n||now-last>2000){last=now;aisStatus('Loading AIS positions for '+y+' ('+done+' of '+n+' vessels)…')}
+   }});
+   if(my!==AIS.gen)return;
+   AIS.pack=pack;AIS.year=y;
+   fillAisShips(pack.rows);
+   aisDraw();
+   if(!AIS.fitted&&map&&!bbox&&!aisVidOk($('ais-ship').value)&&pack.rows.length){
+    let a=180,b=90,c=-180,d=-90,n=0;
+    pack.rows.forEach(r=>{if(!r.bbox)return;a=Math.min(a,r.bbox[0]);b=Math.min(b,r.bbox[1]);c=Math.max(c,r.bbox[2]);d=Math.max(d,r.bbox[3]);n++});
+    if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:36,maxZoom:5,duration:0});
+    AIS.fitted=true;
+   }
+  }catch(err){
+   if(my!==AIS.gen||signal.aborted||(err&&err.name==='AbortError'))return;
+   aisStatus('AIS positions for '+y+' could not be loaded.');
+  }finally{if(my===AIS.gen)$('ais-panel').removeAttribute('aria-busy')}
+ }
+ function aisSync(){
+  const y=$('ais-year').value;
+  $('ais-on').checked=AIS.on;
+  if(!AIS.on){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisDraw();return}
+  if(AIS.pack&&AIS.year===y){aisDraw();return}
+  loadAisYear(y);
+ }
+ $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync()});
+ $('ais-year').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=true;$('ais-on').checked=true;aisSync()});
+ $('ais-ship').addEventListener('change',()=>{applyAisShip();if(bbox)aisResults()});
+ if(map)map.on('load',()=>{
+  map.addSource('ais',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0.5});
+  map.addSource('ais-pt',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  /* Above the cruise tracks so the red AIS lines stay visible. Deployments, when on, stay on top. */
+  const before=map.getLayer('da')?'da':undefined;
+  map.addLayer({id:'ais',type:'line',source:'ais',layout:{visibility:'none','line-join':'round','line-cap':'round'},paint:{'line-color':'#be123c','line-width':1.25,'line-opacity':0.85}},before);
+  map.addLayer({id:'ais-pt',type:'circle',source:'ais-pt',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,1.6,6,3.5],'circle-color':'#881337','circle-opacity':0.9,'circle-stroke-color':'#ffffff','circle-stroke-width':0.6}},before);
+  const popup=ev=>{
+   const layers=['ais','ais-pt'].filter(l=>map.getLayer(l));
+   const top=['dg','da'].filter(l=>map.getLayer(l));
+   if(top.length&&map.queryRenderedFeatures(ev.point,{layers:top}).length)return;
+   const feats=map.queryRenderedFeatures(ev.point,{layers});const f=feats&&feats[0];if(!f)return;
+   const pr=f.properties||{},box=document.createElement('div');box.className='small';
+   const ids=String(pr.ids||'').split(' ').filter(aisVidOk);
+   const strong=document.createElement('strong');
+   const primary=aisVidOk(pr.vid)?String(pr.vid):(ids[0]||'');
+   if(primary){const a=document.createElement('a');a.setAttribute('href',RV.vesselHref(primary));a.textContent=String(pr.name||(VB[primary]&&VB[primary].name)||primary);strong.append(a)}
+   else strong.textContent=String(pr.name||'Vessel');
+   box.append(strong);
+   ids.filter(id=>id!==primary).forEach(id=>{
+    const d=document.createElement('div'),l=document.createElement('a');l.setAttribute('href',RV.vesselHref(id));
+    l.textContent=(VB[id]&&VB[id].name)||id;d.append('Also listed: ',l);box.append(d);
+   });
+   const meta=document.createElement('div');
+   meta.textContent='Year '+String(pr.year||'')+(pr.dates?' ('+String(pr.dates)+')':'')+'. AIS positions, U.S. waters.';
+   box.append(meta);
+   const uniq=[...new Set(feats.map(ft=>ft.properties&&ft.properties.vid).filter(Boolean))];
+   if(uniq.length>1){const m=document.createElement('div');m.className='text-body-secondary';m.textContent=(uniq.length-1)+' other vessel'+(uniq.length===2?'':'s')+' at this spot.';box.append(m)}
+   new maplibregl.Popup().setLngLat(ev.lngLat).setDOMContent(box).addTo(map);
+  };
+  ['ais','ais-pt'].forEach(l=>{map.on('click',l,popup);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
+  if(AIS.pack&&AIS.on)aisDraw();
+ });
+ if(!RV.aisFetchOk()){
+  $('ais-controls').hidden=true;
+  $('ais-panel').removeAttribute('aria-labelledby');
+  $('ais-panel').setAttribute('aria-label','AIS positions, US waters');
+  $('ais-file').hidden=false;
+  $('ais-file').textContent='AIS tracks need this page to be opened through a web server. This copy was opened as a local file, so the year picker is hidden. Cruise tracks above still work.';
+ }else{
+  aisStatus(aisOffText());
+  $('ais-panel').dataset.on='0';$('ais-panel').dataset.year=$('ais-year').value;$('ais-panel').dataset.vessels='0';
+  const qy=RV.qs('ais'),qv=RV.qs('ais_vessel');
+  if(aisYearOk(qy))$('ais-year').value=qy;
+  if(aisVidOk(qv))AIS.want=qv;
+  if(aisYearOk(qy)){AIS.on=true;$('ais-on').checked=true;aisSync()}
+ }
+ const qb=RV.qs('bbox');if(qb){bbox=qb.split(',').map(Number);areaHead();trkResults();aisResults();depResults();if(map)map.on('load',()=>{map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:40,duration:0});refresh()})}
 });
 </script></body></html>

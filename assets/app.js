@@ -303,6 +303,162 @@
     }
     return {type:'FeatureCollection',features:feats};
   };
+  /* AIS display tracks (data/ais/<year>/<mmsi>.json). Separate from the R2R/NCEI cruise tracks above.
+     fetch() only, so a page opened as a local file skips them. The only paths ever requested are
+     data/ais/index.json and paths built from an index row's year plus 9-digit MMSI. A caller cannot
+     pass a URL. Geometry is rebuilt (finite lon/lat only). Names and dates stay plain strings. */
+  const AIS_FILE=/^data\/ais\/(20[0-9]{2})\/([0-9]{9})\.json$/;
+  const AIS_VID=/^MV-[0-9]{4}$/;
+  const AIS_YEAR=/^20[0-9]{2}$/;
+  const AIS_ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+  const AIS_DATES=/^\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}$/;
+  const aisPlain=s=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,' ').slice(0,300);
+  const aisFetchOk=()=>typeof fetch==='function'&&typeof location!=='undefined'&&location.protocol!=='file:';
+  const aisCreditText='AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management, MarineCadastre.gov';
+  function aisWriteCredit(el,index){
+    if(!el)return;
+    el.replaceChildren();
+    el.append('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management, ');
+    const a=document.createElement('a');
+    a.setAttribute('href','https://marinecadastre.gov/');
+    a.setAttribute('target','_blank');
+    a.setAttribute('rel','noopener');
+    a.textContent='MarineCadastre.gov';
+    el.append(a);
+    el.append('. Coverage is U.S. waters only. Positions are thinned for display.');
+    const bit=(v,prefix)=>{const t=aisPlain(v).trim();if(!t)return;el.append(prefix||' ');const s=document.createElement('span');s.textContent=t.endsWith('.')?t:t+'.';el.append(s)};
+    if(index){bit(index.attribution);bit(index.source);if(index.license)bit(index.license,' License: ')}
+  }
+  function aisParseIndex(raw){
+    if(!raw||typeof raw!=='object'||!raw.years||typeof raw.years!=='object')return null;
+    const years={};
+    for(const y of Object.keys(raw.years)){
+      if(!AIS_YEAR.test(y)||!own(raw.years,y)||!Array.isArray(raw.years[y]))continue;
+      const out=[];
+      for(const r of raw.years[y]){
+        if(!r||typeof r!=='object')continue;
+        const mmsi=String(r.mmsi);
+        if(!/^[0-9]{9}$/.test(mmsi))continue;
+        const file='data/ais/'+y+'/'+mmsi+'.json';
+        if(!AIS_FILE.test(file))continue;
+        const vid=typeof r.vessel_id==='string'&&AIS_VID.test(r.vessel_id)?r.vessel_id:'';
+        if(!vid)continue;
+        const ids=[];
+        const add=id=>{if(typeof id==='string'&&AIS_VID.test(id)&&!ids.includes(id))ids.push(id)};
+        add(vid);
+        if(Array.isArray(r.vessel_ids))r.vessel_ids.forEach(add);
+        const num=n=>typeof n==='number'&&isFinite(n);
+        let bbox=null;
+        if(Array.isArray(r.bbox)&&r.bbox.length===4&&r.bbox.every(num)&&Math.abs(r.bbox[0])<=180&&Math.abs(r.bbox[2])<=180&&Math.abs(r.bbox[1])<=90&&Math.abs(r.bbox[3])<=90)bbox=[r.bbox[0],r.bbox[1],r.bbox[2],r.bbox[3]];
+        const nint=n=>Number.isInteger(n)&&n>=0&&n<1e9?n:0;
+        const iso=s=>AIS_ISO.test(String(s))?String(s):'';
+        out.push({mmsi,year:+y,vessel_id:vid,vessel_ids:ids,name:aisPlain(r.name).slice(0,120),points:nint(r.points),segments:nint(r.segments),isolated_points:nint(r.isolated_points),bbox,first_utc:iso(r.first_utc),last_utc:iso(r.last_utc),file});
+      }
+      if(out.length)years[y]=out;
+    }
+    const yearList=Object.keys(years).sort();
+    if(!yearList.length)return null;
+    return {license:aisPlain(raw.license).slice(0,80),attribution:aisPlain(raw.attribution).slice(0,300),source:aisPlain(raw.source).slice(0,400),generated:aisPlain(raw.generated).slice(0,40),years,yearList,latest:yearList[yearList.length-1]};
+  }
+  let aisIndexP=null;
+  async function loadAisIndex(){
+    if(!aisFetchOk())return null;
+    if(!aisIndexP)aisIndexP=(async()=>{
+      const r=await fetch('data/ais/index.json',{credentials:'same-origin'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const parsed=aisParseIndex(await r.json());
+      if(!parsed)throw new Error('bad ais index');
+      return parsed;
+    })().catch(err=>{aisIndexP=null;throw err});
+    return aisIndexP;
+  }
+  function aisRowsFor(index,id){
+    const k=id==null?'':String(id);
+    if(!AIS_VID.test(k)||!index||!index.years)return [];
+    const out=[];
+    for(const y of index.yearList||[]){
+      const rows=index.years[y];if(!Array.isArray(rows))continue;
+      for(const r of rows){if(r.vessel_id===k||r.vessel_ids.indexOf(k)>=0)out.push(r)}
+    }
+    return out;
+  }
+  function aisDates(row,pr){
+    const d=aisPlain(pr&&pr.dates);
+    if(AIS_DATES.test(d))return d;
+    const a=String(row&&row.first_utc||'').slice(0,10),b=String(row&&row.last_utc||'').slice(0,10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(a)&&/^\d{4}-\d{2}-\d{2}$/.test(b)?a+' to '+b:'';
+  }
+  function aisProps(row,cid,dates){
+    return {vid:row.vessel_id,ids:row.vessel_ids.join(' '),name:row.name,year:String(row.year),dates:dates||'',cid,mmsi:row.mmsi};
+  }
+  /* Untrusted GeoJSON from a track file, plus an index row this page already validated. */
+  function aisClean(data,row){
+    const empty={line:null,points:null};
+    if(!row||typeof row!=='object'||!AIS_VID.test(String(row.vessel_id||''))||!Array.isArray(row.vessel_ids))return empty;
+    if(!AIS_FILE.test(String(row.file||'')))return empty;
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features))return empty;
+    const num=x=>typeof x==='number'&&isFinite(x);
+    const okPt=p=>Array.isArray(p)&&num(p[0])&&num(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+    let line=null,points=null,dates='';
+    for(const f of data.features){
+      const g=f&&f.geometry,pr=(f&&f.properties)||{};if(!g)continue;
+      const cid=aisPlain(pr.cruise_id).slice(0,40);
+      if(!/^AIS-20[0-9]{2}(-isolated)?$/.test(cid))continue;
+      if(g.type==='LineString'||g.type==='MultiLineString'){
+        const raw=g.type==='LineString'?[g.coordinates]:g.coordinates;
+        if(!Array.isArray(raw))continue;
+        const parts=raw.map(l=>Array.isArray(l)?l.filter(okPt).map(p=>[p[0],p[1]]):[]).filter(l=>l.length>=2);
+        if(!parts.length)continue;
+        dates=aisDates(row,pr)||dates;
+        line={type:'Feature',geometry:{type:'MultiLineString',coordinates:parts},properties:aisProps(row,cid,dates)};
+      }else if(g.type==='Point'||g.type==='MultiPoint'){
+        const raw=g.type==='Point'?[g.coordinates]:g.coordinates;
+        const pts=Array.isArray(raw)?raw.filter(okPt).map(p=>[p[0],p[1]]):[];
+        if(!pts.length)continue;
+        points={type:'Feature',geometry:{type:'MultiPoint',coordinates:pts},properties:aisProps(row,cid,aisDates(row,pr)||dates)};
+      }
+    }
+    if(line&&dates)line.properties.dates=dates;
+    if(points&&!points.properties.dates&&dates)points.properties.dates=dates;
+    return {line,points};
+  }
+  async function aisLoadRow(row,opt){
+    const signal=opt&&opt.signal;
+    const file=row&&typeof row.file==='string'&&AIS_FILE.test(row.file)?row.file:'';
+    const m=AIS_FILE.exec(file);
+    if(!m||String(row.year)!==m[1]||String(row.mmsi)!==m[2]||!AIS_VID.test(String(row.vessel_id||'')))throw new Error('bad ais path');
+    const res=await fetch(file,{credentials:'same-origin',signal});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return aisClean(await res.json(),row);
+  }
+  async function aisYearFeatures(index,year,opt){
+    const y=String(year);
+    const signal=opt&&opt.signal,onProgress=opt&&opt.onProgress;
+    if(!index||!AIS_YEAR.test(y)||!own(index.years,y))return {lines:[],points:[],failed:0,total:0,rows:[]};
+    const rows=index.years[y];
+    const lines=[],points=[];
+    let failed=0,done=0,cursor=0;
+    const n=rows.length;
+    const worker=async()=>{
+      while(cursor<n){
+        if(signal&&signal.aborted)return;
+        const row=rows[cursor++];
+        try{
+          const g=await aisLoadRow(row,{signal});
+          if(g.line)lines.push(g.line);
+          if(g.points)points.push(g.points);
+        }catch(err){
+          if(signal&&signal.aborted)return;
+          failed++;
+        }
+        done++;
+        if(typeof onProgress==='function')onProgress(done,n,failed);
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(6,n)},worker));
+    if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}
+    return {lines,points,failed,total:n,rows};
+  }
   /* Expedition list for ships whose tracks come from a non-R2R source (data/expeditions_<id>.js sets
      window.RV_EXPEDITIONS[id] = {fields, rows}). Untrusted: every cell coerced to a short plain string;
      links only through safeUrl; year must be 4 digits. Returns null when absent. */
@@ -343,5 +499,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();
