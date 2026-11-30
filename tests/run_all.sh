@@ -7,7 +7,7 @@ OUT="$HERE/out"; mkdir -p "$OUT/shots/phase1"
 free_port(){ python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'; }
 if [ ! -d "$HERE/node_modules/axe-core" ]; then npm install --prefix "$HERE" --no-fund --no-audit || { echo "axe-core install failed"; exit 1; }; fi
 P1=$(free_port); P2=$(free_port); XSS=$(mktemp -d /tmp/rv_xss_XXXX)
-python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_japan.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_moorings.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_fleet.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
+python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_japan.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_moorings.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_fleet.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_core.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
 python3 "$HERE/tools/ghp_server.py" "$ROOT" $P1 & S1=$!
 python3 "$HERE/tools/ghp_server.py" "$XSS/site" $P2 & S2=$!
 trap 'kill $S1 $S2 2>/dev/null; rm -rf "$XSS"' EXIT
@@ -30,6 +30,7 @@ run moorings_test BASE=$B XBASE=$X timeout 900 node tests/moorings_test.mjs
 run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
+run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.mjs
 run vessels_sort_test BASE=$B timeout 600 node tests/vessels_sort_test.mjs
 run a11y_test BASE=$B timeout 600 node tests/a11y_test.mjs
 run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
