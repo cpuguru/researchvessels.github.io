@@ -266,10 +266,110 @@ ok('a capability filter still ANDs with the selected R2R device types',
   &&mixed.n>=1&&mixed.n<devices.both&&mixed.ids.includes('MV-0112'),
   mixed);
 
+const moreOpen=await ev(`(()=>{
+  const ids=['eq-vessel','eq-q','eq-more','eq-count','eq-results'];
+  const order=ids.every((id,i)=>{
+    const a=document.getElementById(id), b=document.getElementById(ids[i+1]);
+    if(!b)return !!a;
+    return !!(a&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  const panel=document.getElementById('eq-more-panel');
+  const btn=document.getElementById('eq-more');
+  const filtersFollow=btn.compareDocumentPosition(document.getElementById('eq-filters'))&Node.DOCUMENT_POSITION_FOLLOWING;
+  const filtersBeforeCount=document.getElementById('eq-filters').compareDocumentPosition(document.getElementById('eq-count'))&Node.DOCUMENT_POSITION_FOLLOWING;
+  return {
+    order, filtersFollow:!!filtersFollow, filtersBeforeCount:!!filtersBeforeCount,
+    open:panel.classList.contains('show'),
+    expanded:btn.getAttribute('aria-expanded'),
+    controls:btn.getAttribute('aria-controls'),
+    label:btn.textContent,
+    clear:document.getElementById('eq-clear')&&document.getElementById('eq-clear').textContent
+  };
+})()`);
+ok('More filters sits between free text and the results, expanded on a wide screen with no vessel',
+  moreOpen&&moreOpen.order&&moreOpen.filtersFollow&&moreOpen.filtersBeforeCount
+  &&moreOpen.open&&moreOpen.expanded==='true'&&moreOpen.controls==='eq-more-panel'
+  &&moreOpen.label==='More filters (3 active)'&&moreOpen.clear==='Clear filters',
+  moreOpen);
+
+await viewport(1280,800,false);
+await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  const sel=document.getElementById('eq-vessel');
+  sel.value='MV-0423';
+  sel.dispatchEvent(new Event('change'));
+  return true;
+})()`);
+const sharpFold=await waitEv(t,`(()=>{
+  const panel=document.getElementById('eq-more-panel');
+  const btn=document.getElementById('eq-more');
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0423"]');
+  if(!li)throw new Error('Sharp result missing');
+  if(panel.classList.contains('show')||panel.classList.contains('collapsing'))throw new Error('panel still open');
+  const ship=li.getBoundingClientRect();
+  const res=document.getElementById('eq-results').getBoundingClientRect();
+  const q=document.getElementById('eq-q').getBoundingClientRect();
+  if(ship.top>=window.innerHeight)throw new Error('result below the fold');
+  return {
+    name:(li.querySelector('a')||{}).textContent,
+    n:document.querySelectorAll('#eq-results [data-vessel-id]').length,
+    expanded:btn.getAttribute('aria-expanded'),
+    controls:btn.getAttribute('aria-controls'),
+    panelH:Math.round(panel.getBoundingClientRect().height),
+    qBottom:Math.round(q.bottom),
+    resultTop:Math.round(res.top),
+    shipTop:Math.round(ship.top),
+    vh:window.innerHeight,
+    url:location.search
+  };
+})()`);
+ok('Hugh R. Sharp results sit under the search without scrolling past the checkboxes',
+  sharpFold&&sharpFold.name==='Hugh R. Sharp'&&sharpFold.n===1&&sharpFold.expanded==='false'
+  &&sharpFold.controls==='eq-more-panel'&&sharpFold.panelH<=2
+  &&sharpFold.resultTop>sharpFold.qBottom&&sharpFold.shipTop<sharpFold.vh&&sharpFold.vh===800
+  &&sharpFold.url==='?vessel=MV-0423',
+  sharpFold);
+await shot('equipment-search-sharp-1280x800.png');
+
+const still=await ev(`(()=>{
+  document.getElementById('eq-c-multibeam').click();
+  const r=RV_EQ_SEARCH.search();
+  const panel=document.getElementById('eq-more-panel');
+  const btn=document.getElementById('eq-more');
+  return {
+    ids:r.rows.map(x=>x.id),
+    cats:r.f.cats,
+    vessel:r.f.vessel,
+    open:panel.classList.contains('show'),
+    label:btn.textContent,
+    url:location.search
+  };
+})()`);
+ok('a collapsed capability checkbox still filters, and the toggle counts it',
+  still&&still.ids.join()==='MV-0423'&&still.cats.join()==='multibeam'&&still.vessel==='MV-0423'
+  &&still.open===false&&still.label==='More filters (1 active)'
+  &&still.url.includes('vessel=MV-0423')&&still.url.includes('cat=multibeam'),
+  still);
+
 await ev(`(()=>{document.getElementById('eq-clear').click();document.getElementById('eq-q').value='OS-150';document.getElementById('eq-q').dispatchEvent(new Event('input'));return true})()`);
 await viewport(375,800,true);
+const mobileClosed=await waitEv(t,`(()=>{
+  const panel=document.getElementById('eq-more-panel');
+  const btn=document.getElementById('eq-more');
+  if(panel.classList.contains('show')||panel.classList.contains('collapsing'))throw new Error('open on mobile');
+  if(panel.getBoundingClientRect().height>2)throw new Error('panel has height');
+  return {expanded:btn.getAttribute('aria-expanded'),w:window.innerWidth};
+})()`);
+ok('the filter panel is collapsed on a phone-width screen',
+  mobileClosed&&mobileClosed.expanded==='false'&&mobileClosed.w===375,
+  mobileClosed);
 await shot('equipment-search-mobile.png');
 await viewport(1280,900,false);
+await waitEv(t,`(()=>{
+  const panel=document.getElementById('eq-more-panel');
+  if(!panel.classList.contains('show'))throw new Error('desktop panel closed');
+  return true;
+})()`);
 await shot('equipment-search-desktop.png');
 
 const hostile=await ev(`(()=>{
@@ -322,10 +422,13 @@ const linked=await waitEv(t,`(()=>{
   if(!s||!s.index()||!s.index().vessels['MV-0988'])throw new Error('r2r not ready');
   const r=s.search();
   const li=document.querySelector('#eq-results [data-vessel-id="MV-0988"]');
-  return {ids:r.rows.map(x=>x.id),text:li?li.textContent:'',url:location.search};
+  const panel=document.getElementById('eq-more-panel');
+  const btn=document.getElementById('eq-more');
+  return {ids:r.rows.map(x=>x.id),text:li?li.textContent:'',url:location.search,open:panel.classList.contains('show'),expanded:btn.getAttribute('aria-expanded')};
 })()`);
-ok('?vessel=MV-0988&q=EM304 opens Sikuliaq already filtered, with the R2R row',
-  linked&&linked.ids.join()==='MV-0988'&&/EM304/.test(linked.text||'')&&linked.url.includes('vessel=MV-0988')&&linked.url.includes('q=EM304'),
+ok('?vessel=MV-0988&q=EM304 opens Sikuliaq already filtered, with the R2R row and the checkboxes closed',
+  linked&&linked.ids.join()==='MV-0988'&&/EM304/.test(linked.text||'')&&linked.url.includes('vessel=MV-0988')&&linked.url.includes('q=EM304')
+  &&linked.open===false&&linked.expanded==='false',
   linked);
 
 await nav('equipment-search.html?vessel=not-a-ship&q=EM124',1600);
