@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://researchvessels.org/data/schema/equipment.schema.json",
  "title": "ResearchVessels.org equipment record and change submission",
- "description": "data/equipment.json (rv-equipment/1) and operator change submissions (rv-equipment-change/1). SI units; notes keyed by language code; provenance on every value. Authoritative validation: tools/equipment_lib.py.",
+ "description": "data/equipment.json (rv-equipment/1), the per-vessel R2R files in data/equipment/r2r/ (same item object), and operator change submissions (rv-equipment-change/1). SI units; notes keyed by language code; provenance on every value. R2R items add device_type, location, last_seen and recency. Serial numbers are not a field. See data/schema/R2R_Equipment_2026-12-01.md.",
  "$defs": {
   "prov": {
    "type": "object",
@@ -96,6 +96,37 @@
       "null"
      ],
      "maxLength": 80
+    },
+    "device_type": {
+     "type": "string",
+     "description": "R2R device type id, for example adcp or USBL. Present on imported R2R items.",
+     "maxLength": 40,
+     "pattern": "^[A-Za-z0-9:_-]{1,40}$"
+    },
+    "location": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Where the instrument is installed, when R2R gives a location. Serial numbers are not stored.",
+     "maxLength": 200
+    },
+    "last_seen": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Latest depart year of an R2R cruise fileset of this device type. Type-level, not model-level. Null when no fileset names the type.",
+     "minimum": 1900,
+     "maximum": 2100
+    },
+    "recency": {
+     "description": "recent: last_seen is 2023 or later. legacy: last_seen is before 2023. unverified: the underway inventory lists the device and no cruise fileset names the type.",
+     "enum": [
+      "recent",
+      "legacy",
+      "unverified"
+     ]
     },
     "l22": {
      "type": [

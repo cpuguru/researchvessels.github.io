@@ -34,5 +34,6 @@ run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.
 run vessels_sort_test BASE=$B timeout 600 node tests/vessels_sort_test.mjs
 run a11y_test BASE=$B timeout 600 node tests/a11y_test.mjs
 run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
+run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

@@ -1,0 +1,69 @@
+{
+ "schema": "rv-equipment/1",
+ "source": "R2R",
+ "fetched": "2026-12-01",
+ "vessel_id": "MV-0889",
+ "vessel_name": "Robert C Seamans",
+ "r2r_id": "Robert C. Seamans",
+ "r2r_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+ "match": "imo+ices",
+ "ices_code": "33GY",
+ "items": [
+  {
+   "l22": null,
+   "quantity": 1,
+   "specs": "",
+   "measure": null,
+   "status": "installed",
+   "notes": {},
+   "notes_original_lang": null,
+   "updated_by_role": "ResearchVessels.org compiler",
+   "id": "MV-0889-r2r-ec86d042",
+   "category": "underway",
+   "name": "GNSS",
+   "make": "Furuno",
+   "model": "GP-31",
+   "l05": "POS02",
+   "device_type": "gnss",
+   "location": "aft",
+   "last_seen": 2012,
+   "recency": "legacy",
+   "updated_at": "2026-12-01",
+   "prov": {
+    "verification": "compiled",
+    "source": "R2R",
+    "source_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+    "by_role": "ResearchVessels.org compiler",
+    "at": "2026-12-01"
+   }
+  },
+  {
+   "l22": null,
+   "quantity": 1,
+   "specs": "",
+   "measure": null,
+   "status": "installed",
+   "notes": {},
+   "notes_original_lang": null,
+   "updated_by_role": "ResearchVessels.org compiler",
+   "id": "MV-0889-r2r-cd0b44bb",
+   "category": "underway",
+   "name": "GNSS",
+   "make": "Furuno",
+   "model": "GP-80",
+   "l05": "POS02",
+   "device_type": "gnss",
+   "location": "lab",
+   "last_seen": 2012,
+   "recency": "legacy",
+   "updated_at": "2026-12-01",
+   "prov": {
+    "verification": "compiled",
+    "source": "R2R",
+    "source_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+    "by_role": "ResearchVessels.org compiler",
+    "at": "2026-12-01"
+   }
+  }
+ ]
+}

@@ -53,20 +53,74 @@
     opts.r2r: [{type,make,model,serial,location}] from data/r2r.js; opts.r2rLabel(type) -> readable device type;
     opts.r2rUrl: the ship's R2R page. Each row's Source cell says where it came from; R2R is credited (with its link)
     on every row compiled from R2R, and NERC L22 TOOL codes link to the vocabulary. */
- const isR2R=it=>/R2R|Rolling Deck/i.test(str(it&&it.prov&&it.prov.source))||/-r2r-\d+$/.test(str(it&&it.id));
+ const isR2R=it=>/R2R|Rolling Deck/i.test(str(it&&it.prov&&it.prov.source))||/-r2r-/.test(str(it&&it.id));
  const mkey=x=>str(x).toLowerCase().replace(/[^a-z0-9]/g,'');
- function renderPublic(id,v,anchor,opts){
-  if(!window.RV||!v)return;
-  opts=opts&&typeof opts==='object'?opts:{};
-  const rec=recordFor(id),items=arr(rec&&rec.items).filter(it=>it&&typeof it==='object'&&str(it.name)).slice();
+ const DEV_RE=/^[A-Za-z0-9:_-]{1,40}$/;
+ /* Copy a published R2R item. serial is never copied, even if a file still has it. */
+ function takeR2RItem(it){
+  if(!it||typeof it!=='object'||!str(it.name))return null;
+  const id=str(it.id);
+  if(!/^[A-Za-z0-9._-]{1,64}$/.test(id))return null;
+  const out={id,category:str(it.category||'other'),name:str(it.name).slice(0,LIM.name),make:it.make==null?null:str(it.make).slice(0,LIM.make),model:it.model==null?null:str(it.model).slice(0,LIM.model),l22:it.l22||null,l05:it.l05||null,quantity:it.quantity,specs:str(it.specs).slice(0,LIM.specs),measure:it.measure||null,status:it.status||'installed',notes:it.notes&&typeof it.notes==='object'?it.notes:{},notes_original_lang:it.notes_original_lang||null,updated_at:okDate(str(it.updated_at)),updated_by_role:str(it.updated_by_role).slice(0,80),prov:it.prov&&typeof it.prov==='object'?it.prov:{source:'R2R'}};
+  if(DEV_RE.test(str(it.device_type)))out.device_type=str(it.device_type);
+  if(it.location)out.location=str(it.location).slice(0,200);
+  if(Number.isInteger(it.last_seen)&&it.last_seen>=1900&&it.last_seen<=2100)out.last_seen=it.last_seen;
+  if(it.recency==='recent'||it.recency==='legacy'||it.recency==='unverified')out.recency=it.recency;
+  if(it.category_other)out.category_other=str(it.category_other).slice(0,LIM.category_other);
+  return out;
+ }
+ function sourceNote(doc,items){
+  const sample=items.find(isR2R)||{};
+  const date=okDate(str(doc&&doc.fetched).slice(0,10))||okDate(str(sample.updated_at))||okDate(str(sample.prov&&sample.prov.at));
+  const url=window.RV.safeUrl((doc&&doc.r2r_url)||(sample.prov&&sample.prov.source_url)||'');
+  const p=h('p',{class:'small mb-2','data-r2r-source':''},'Source: R2R, fetched ',date||'unknown','. ');
+  const a=link(url,'R2R vessel page');
+  if(a)p.append(a);
+  return p;
+ }
+ function recencyBits(it){
+  const r=str(it&&it.recency);
+  const badge=r==='legacy'?h('span',{class:'badge text-bg-warning fw-normal','data-recency':'legacy'},'Legacy')
+   :r==='unverified'?h('span',{class:'badge text-bg-secondary fw-normal','data-recency':'unverified'},'Unverified')
+   :r==='recent'?h('span',{class:'badge bg-success-subtle text-success-emphasis fw-normal','data-recency':'recent'},'Recent'):null;
+  const year=Number.isInteger(it&&it.last_seen)?it.last_seen:null;
+  const seen=year?h('span',{class:'text-body-secondary'},(badge?' ':'')+'Last seen '+year):null;
+  if(!badge&&!seen)return null;
+  return h('div',{class:'small mt-1'},badge,seen);
+ }
+ function groupMeta(it){
+  if(DEV_RE.test(str(it.device_type))){const label=str(it.name).slice(0,LIM.name)||str(it.device_type);return {key:'t:'+str(it.device_type),label,sort:'0'+label.toLowerCase()}}
+  const k=CAT_KEYS.includes(it.category)?(it.category==='other'?'other:'+str(it.category_other).slice(0,LIM.category_other):it.category):'other:';
+  const i=CAT_KEYS.indexOf(k.split(':')[0]);
+  return {key:'c:'+k,label:catLabel(it),sort:'1'+String(i<0?99:i).padStart(2,'0')+k};
+ }
+ function assembleItems(id,opts,imported){
+  const rec=recordFor(id);
+  let items=arr(rec&&rec.items).filter(it=>it&&typeof it==='object'&&str(it.name)).slice();
+  const docItems=arr(imported&&imported.items).map(takeR2RItem).filter(Boolean);
+  if(docItems.length){
+   items=items.filter(it=>!isR2R(it)).concat(docItems);
+   return items;
+  }
+  /* A refreshed R2R import already on the record is the list. Do not add older data/r2r.js rows beside it. */
+  if(items.some(it=>it.recency||it.device_type))return items;
   const r2rUrl=window.RV.safeUrl(opts.r2rUrl);
-  /* R2R rows whose model is not already an item are added as R2R-sourced rows (category "R2R instruments"). */
   const have=new Set(items.filter(isR2R).map(it=>mkey(it.model)).filter(Boolean));
   let r2rOnly=0;
   arr(opts.r2r).forEach(x=>{if(!x||typeof x!=='object')return;const k=mkey(x.model);if(k&&have.has(k))return;if(k)have.add(k);
    const lab=typeof opts.r2rLabel==='function'?str(opts.r2rLabel(x.type)):str(x.type);r2rOnly++;
-   items.push({id:'r2r-row-'+r2rOnly,category:'other',category_other:'R2R instruments',name:lab||'Instrument',make:str(x.make),model:str(x.model),l22:null,quantity:null,specs:[x.serial?'Serial '+str(x.serial):'',x.location?'Location: '+str(x.location):''].filter(Boolean).join('; '),measure:null,status:'installed',notes:{},
+   const loc=str(x.location).slice(0,200);
+   items.push({id:'r2r-row-'+r2rOnly,category:'other',category_other:'R2R instruments',name:lab||'Instrument',make:str(x.make).slice(0,LIM.make),model:str(x.model).slice(0,LIM.model),l22:null,quantity:null,specs:'',location:loc||null,measure:null,status:'installed',notes:{},
     updated_at:okDate(str(opts.r2rFetched).slice(0,10)),updated_by_role:'R2R',prov:{verification:'compiled',source:'Rolling Deck to Repository (R2R) vessel instrument list, CC0',source_url:r2rUrl||'https://www.rvdata.us/',by_role:'R2R'}})});
+  return items;
+ }
+ function renderPublic(id,v,anchor,opts){
+  if(!window.RV||!v)return;
+  opts=opts&&typeof opts==='object'?opts:{};
+  const paint=imported=>{
+  const prev=document.getElementById('eq-public');if(prev)prev.remove();
+  const prevVerified=document.getElementById('eq-verified');if(prevVerified)prevVerified.remove();
+  const rec=recordFor(id),items=assembleItems(id,opts,imported);
   const srcCell=pv=>{const r=/R2R|Rolling Deck/i.test(str(pv.source));
    return [badge(pv.verification),' ',r?h('span',{class:'badge bg-info-subtle text-info-emphasis fw-normal','data-src':'r2r'},'R2R'):h('span',{class:'badge text-bg-light border fw-normal','data-src':pv.verification==='operator-verified'?'operator':'compiled'},pv.verification==='operator-verified'?'Operator':'Compiled'),' ',
     link(pv.source_url,r?'R2R record':'source')||(pv.source?h('span',{class:'text-body-secondary'},str(pv.source).slice(0,120)):null)]};
@@ -83,17 +137,19 @@
   if(!items.length){body.append(h('p',{class:'small mb-2'},S('eq.public.none'),' ',h('a',{href:window.RV.operatorsHref(id)+'#eq-editor'},S('eq.public.invite'))))}
   else{
    body.append(h('p',{class:'small text-body-secondary'},S('eq.public.intro'),' ',S('eq.public.merged')));
-   const groups={};items.forEach(it=>{const k=CAT_KEYS.includes(it.category)?(it.category==='other'?'other:'+str(it.category_other).slice(0,LIM.category_other):it.category):'other:';(groups[k]=groups[k]||[]).push(it)});
-   const order=k=>{const i=CAT_KEYS.indexOf(k.split(':')[0]);return i<0?99:i};
+   if(items.some(isR2R))body.append(sourceNote(imported,items));
+   const groups={};
+   items.forEach(it=>{const g=groupMeta(it);(groups[g.key]=groups[g.key]||{meta:g,items:[]}).items.push(it)});
    const tb=h('tbody');
-   Object.keys(groups).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).forEach(k=>{
-    const G=groups[k],upd=G.map(i=>okDate(i.updated_at)).filter(Boolean).sort().pop()||'',allV=G.every(i=>i.prov&&i.prov.verification==='operator-verified');
-    tb.append(h('tr',{class:'table-light'},h('th',{colspan:'6',scope:'rowgroup',class:'small'},catLabel(G[0]),' ',h('span',{class:'fw-normal text-body-secondary'},'(',String(G.length),')'),upd?[' · ',h('span',{class:'fw-normal'},S('eq.public.lastUpdated',{date:upd}))]:null,' ',badge(allV?'operator-verified':'compiled'))));
+   Object.keys(groups).sort((a,b)=>groups[a].meta.sort.localeCompare(groups[b].meta.sort)).forEach(k=>{
+    const G=groups[k].items,upd=G.map(i=>okDate(i.updated_at)).filter(Boolean).sort().pop()||'',allV=G.every(i=>i.prov&&i.prov.verification==='operator-verified');
+    tb.append(h('tr',{class:'table-light'},h('th',{colspan:'6',scope:'rowgroup',class:'small'},groups[k].meta.label,' ',h('span',{class:'fw-normal text-body-secondary'},'(',String(G.length),')'),upd?[' · ',h('span',{class:'fw-normal'},S('eq.public.lastUpdated',{date:upd}))]:null,' ',badge(allV?'operator-verified':'compiled'))));
     G.forEach(it=>{const mm=[str(it.make),str(it.model)].filter(Boolean).join(' ');const pv=it.prov&&typeof it.prov==='object'?it.prov:{};
      const qty=Number.isInteger(it.quantity)&&it.quantity>1?String(it.quantity)+' × ':'';const ms=fmtMeasure(it.measure);
-     tb.append(h('tr',{class:it.status==='removed'?'text-body-secondary':null},
-      h('td',{},h('span',{class:'fw-semibold'},str(it.name).slice(0,LIM.name)),mm?h('div',{class:'small'},mm.slice(0,170)):null,it.l22?h('div',{class:'small'},l22Link(it.l22)):null),
-      h('td',{class:'small'},qty,str(it.specs).slice(0,LIM.specs),ms?h('div',{},ms):null),
+     const loc=str(it.location).trim();
+     tb.append(h('tr',{'data-recency':it.recency||null,class:it.status==='removed'?'text-body-secondary':null},
+      h('td',{},h('span',{class:'fw-semibold'},str(it.name).slice(0,LIM.name)),mm?h('div',{class:'small'},mm.slice(0,170)):null,it.l22?h('div',{class:'small'},l22Link(it.l22)):null,recencyBits(it)),
+      h('td',{class:'small'},qty,str(it.specs).slice(0,LIM.specs),loc?h('div',{},'Location: ',loc.slice(0,200)):null,ms?h('div',{},ms):null),
       h('td',{},statusBadge(it.status)),
       h('td',{class:'small'},notesNodes(it)),
       h('td',{class:'small text-nowrap'},okDate(it.updated_at),it.updated_by_role?h('div',{class:'text-body-secondary'},str(it.updated_by_role).slice(0,80)):null),
@@ -101,7 +157,8 @@
    body.append(h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-sm align-top mb-0'},
     h('thead',{class:'table-light'},h('tr',{},['eq.col.item','eq.col.qty','eq.col.status','eq.col.notes','eq.col.updated','eq.col.source'].map(k=>h('th',{scope:'col'},S(k))))),tb)));
    body.append(h('p',{class:'small text-body-secondary mt-2 mb-0'},S('eq.public.vocab'),items.some(i=>i.status==='removed')?' '+S('eq.public.removedNote'):''));
-   if(items.some(isR2R)||r2rOnly){const R=window.RV_R2R||{};body.append(h('p',{class:'small text-body-secondary mt-1 mb-0','data-r2r-credit':''},'Rows marked R2R come from the ',link(R.home||'https://www.rvdata.us/','Rolling Deck to Repository (R2R)'),' instrument list for this ship (CC0)',r2rUrl?[': ',link(r2rUrl,'R2R vessel record')]:null,'. R2R covers underway science instruments; labs, winches and safety gear are mostly not in it.'))}
+   if(items.some(isR2R)){const R=window.RV_R2R||{};const sample=items.find(isR2R)||{};const rowUrl=window.RV.safeUrl((imported&&imported.r2r_url)||(sample.prov&&sample.prov.source_url)||'');
+    body.append(h('p',{class:'small text-body-secondary mt-1 mb-0','data-r2r-credit':''},'Rows marked R2R come from the ',link(R.home||'https://www.rvdata.us/','Rolling Deck to Repository (R2R)'),' instrument list for this ship (CC0)',rowUrl?[': ',link(rowUrl,'R2R record')]:null,'. R2R covers underway science instruments; labs, winches and safety gear are mostly not in it. Recent means this device type was in a cruise fileset in 2023 or later. Legacy means the last fileset of that type was before 2023. Unverified means no cruise fileset names that type.'))}
   }
   /* Specs + contacts with per-field provenance. */
   const MPF=mergedProfile(v,rec),dl=h('dl',{class:'row small mb-0'});
@@ -116,11 +173,44 @@
   arr(rec&&rec.transfers).forEach(t=>{if(!t||typeof t!=='object')return;sp.append(h('div',{class:'alert alert-secondary small mt-3 mb-0',role:'note'},h('strong',{},S('eq.public.transfer'),' (',str(t.date).slice(0,10),'): '),str(t.from_operator).slice(0,300),' → ',str(t.to_operator).slice(0,300),'. ',str(t.note).slice(0,300),' ',link(t.source_url,'source')))});
   body.append(sp);
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(sec,anchor);else{const host=document.getElementById('v');if(host)host.append(sec)}
+  try{renderCategories(id)}catch(err){}
+  if(imported)document.dispatchEvent(new CustomEvent('rv-equipment-ready'));
+  };
+  paint(null);
+  const meta=window.RV_EQ_R2R&&window.RV_EQ_R2R.vessels&&own(window.RV_EQ_R2R.vessels,id)?window.RV_EQ_R2R.vessels[id]:null;
+  if(meta&&/^MV-[0-9]{4}$/.test(id)&&window.fetch){
+   fetch('data/equipment/r2r/'+id+'.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(doc=>{
+    if(!doc||doc.vessel_id!==id||!arr(doc.items).length)return;
+    paint(doc);
+   }).catch(()=>{})
+  }
+ }
+ /* Read-only R2R inventory for the operator equipment cards. Text nodes only. */
+ function fillR2RInventory(host,doc){
+  if(!host)return;
+  host.replaceChildren();
+  const items=arr(doc&&doc.items).map(takeR2RItem).filter(Boolean);
+  if(!items.length)return;
+  const groups={};
+  items.forEach(it=>{const g=groupMeta(it);(groups[g.key]=groups[g.key]||{meta:g,items:[]}).items.push(it)});
+  host.append(h('h3',{class:'h6 mt-4'},'R2R inventory'),sourceNote(doc,items),
+   h('p',{class:'small text-body-secondary'},'Grouped by device type. Recent means a cruise fileset of that type in 2023 or later. Legacy means the last fileset of that type was before 2023. Unverified means no cruise fileset names that type. Serial numbers are not shown. These rows stay beside the operator cards and are not part of the suggestion unless you add a card yourself.'));
+  Object.keys(groups).sort((a,b)=>groups[a].meta.sort.localeCompare(groups[b].meta.sort)).forEach(k=>{
+   host.append(h('h4',{class:'h6 mt-3 mb-1'},groups[k].meta.label,' ',h('span',{class:'fw-normal text-body-secondary'},'(',String(groups[k].items.length),')')));
+   const ul=h('ul',{class:'small mb-0'});
+   groups[k].items.forEach(it=>{
+    const mm=[str(it.make),str(it.model)].filter(Boolean).join(' ');
+    const loc=str(it.location).trim();
+    ul.append(h('li',{class:'mb-1','data-recency':it.recency||null},mm||str(it.name),loc?h('div',{},'Location: ',loc.slice(0,200)):null,recencyBits(it)));
+   });
+   host.append(ul);
+  });
  }
  /* Category rows from data/equipment_capabilities.js, inside the existing equipment section
     so the in-page menu stays one Equipment entry. Text nodes only. */
  function renderCategories(id){
   if(!window.RV)return;
+  const stale=document.getElementById('eq-categories');if(stale)stale.remove();
   const D=window.RV_EQ_CAPS,C=window.RV_EQ_CATS;
   const rec=D&&D.vessels&&own(D.vessels,id)?D.vessels[id]:null;
   const items=arr(rec&&rec.items).filter(it=>it&&typeof it==='object'&&str(it.category));
@@ -355,5 +445,5 @@
    window.__rvLastSubmission=sub});
   pick.addEventListener('input',load);pick.addEventListener('change',load);load();
  }
- window.RV_EQ={renderPublic,renderCategories,initEditor,recordFor,mergedProfile,fmtQ,S};
+ window.RV_EQ={renderPublic,renderCategories,fillR2RInventory,initEditor,recordFor,mergedProfile,fmtQ,S};
 })();
