@@ -64,6 +64,17 @@ The widget() function will fill #snip with:
 and render a preview into #wprev.
 -->
 </div>
+
+<section class="card mt-5" aria-labelledby="embed-h" id="embed-instructions"><div class="card-body">
+<h2 class="h4 card-title" id="embed-h">Embed a Core profile on your website</h2>
+<p>You can show a vessel's Core profile (specifications and equipment) on your own website. Copy the iframe code below into your page and change the vessel id. The embedded view updates automatically when the profile on ResearchVessels.org changes. See a <a href="embed-demo.html">live example</a> using Big Kahuna. Big Kahuna is a fictitious demonstration vessel, and all of its values are demo data.</p>
+<p class="form-label fw-semibold small mb-1" id="embed-snippet-label">Iframe code (Big Kahuna example)</p>
+<p class="mb-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="embed-copy">Copy</button></p>
+<pre class="rv-code mb-3" aria-labelledby="embed-snippet-label"><code id="embed-snippet"></code></pre>
+<p class="mb-2"><strong>Finding the id:</strong> Each vessel's id is shown in the vessel picker on this page and in its ResearchVessels.org link, for example MV-0423.</p>
+<p class="mb-2"><strong>Access:</strong> Embeds are open to anyone. No API key or sign-up is needed, and the embed shows only information that is already public on ResearchVessels.org.</p>
+<p class="mb-0"><strong>Gating:</strong> If restricted embeds are ever needed, they could be added with a small Cloudflare Worker that checks the requesting site. That is not in place today.</p>
+</div></section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -88,5 +99,28 @@ document.addEventListener('DOMContentLoaded',()=>{
  const want=pickId(q)||(q?'':demoId)||pickId('MV-0423')||pickId('9388443');
  if(want)pick.value=want;
  if(window.RV_CORE)RV_CORE.init({pick});
+ const embedCode=document.getElementById('embed-snippet');
+ const embedText='<!-- ResearchVessels.org Core profile embed. Replace DEMO-KAHUNA with a vessel id. -->\n<iframe src="https://researchvessels.org/embed.html?id=DEMO-KAHUNA"\n  title="Core profile: Big Kahuna (fictitious)"\n  width="100%" height="900" style="border:0" loading="lazy"></iframe>';
+ if(embedCode)embedCode.textContent=embedText;
+ const copyBtn=document.getElementById('embed-copy');
+ if(copyBtn)copyBtn.addEventListener('click',()=>{
+  const done=ok=>{copyBtn.textContent=ok?'Copied':'Copy failed';setTimeout(()=>{copyBtn.textContent='Copy'},2000)};
+  const fallback=()=>{
+   const ta=document.createElement('textarea');
+   ta.value=embedText;
+   ta.setAttribute('readonly','');
+   ta.style.position='fixed';
+   ta.style.left='-9999px';
+   document.body.append(ta);
+   ta.select();
+   let ok=false;
+   try{ok=document.execCommand('copy')}catch(err){ok=false}
+   ta.remove();
+   done(ok);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(embedText).then(()=>done(true)).catch(()=>fallback());
+  }else fallback();
+ });
 });
 </script></body></html>

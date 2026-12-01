@@ -29,6 +29,8 @@
    <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
   </div></div></footer>`;
   document.addEventListener('DOMContentLoaded',()=>{
+    /* Chrome-free pages (the Core profile embed) set data-rv-bare on <html>. */
+    if(document.documentElement.hasAttribute('data-rv-bare'))return;
     document.body.insertAdjacentHTML('afterbegin',header);
     document.body.insertAdjacentHTML('beforeend',footer);
   });
