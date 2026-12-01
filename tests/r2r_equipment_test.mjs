@@ -18,12 +18,20 @@ const equip=JSON.parse(fs.readFileSync(__ROOT+'data/equipment.json','utf8'));
 const sharp=index.vessels['MV-0423'];
 const atlantis=index.vessels['MV-0112'];
 const skipped=(index.skipped||[]).map(s=>s.r2r_id);
-ok('index matches 34 vessels and leaves Taani, Seward Johnson, Sikuliaq, FLIP and Ka`imikai unmatched',
-  index.schema==='rv-equipment-r2r/1'&&Object.keys(index.vessels).length===34
-  &&sharp&&sharp.items===38&&sharp.previous_r2r_items===20&&sharp.recent+sharp.legacy+sharp.unverified===38
-  &&atlantis&&atlantis.items===52&&atlantis.previous_r2r_items===28
-  &&['Taani','Seward Johnson','Sikuliaq','FLIP','Ka`imikai-O-Kanaloa'].every(n=>skipped.includes(n)),
-  {n:Object.keys(index.vessels).length,sharp,atlantis,skipped});
+const sikuliaq=index.vessels['MV-0988'];
+const flip=index.vessels['MV-0324'];
+const kaimikai=index.vessels['MV-0497'];
+ok('index matches 37 vessels, including Sikuliaq, FLIP and Ka`imikai, and still skips Taani and Seward Johnson',
+  index.schema==='rv-equipment-r2r/1'&&Object.keys(index.vessels).length===37
+  &&sharp&&sharp.items===38&&sharp.previous_r2r_items===38&&sharp.recent+sharp.legacy+sharp.unverified===38
+  &&atlantis&&atlantis.items===52&&atlantis.previous_r2r_items===52
+  &&sikuliaq&&sikuliaq.items===54&&sikuliaq.recent===40&&sikuliaq.legacy===8&&sikuliaq.unverified===6&&sikuliaq.match==='imo+ices'
+  &&flip&&flip.items===1&&flip.legacy===1&&flip.match==='ices'
+  &&kaimikai&&kaimikai.items===3&&kaimikai.unverified===3&&kaimikai.match==='imo+ices'
+  &&['MV-1189','MV-1190','MV-1191','MV-1192','MV-1193'].every(id=>!index.vessels[id])
+  &&skipped.includes('Taani')&&skipped.includes('Seward Johnson')
+  &&!skipped.includes('Sikuliaq')&&!skipped.includes('FLIP'),
+  {n:Object.keys(index.vessels).length,sharp,atlantis,sikuliaq,flip,kaimikai,skipped});
 
 let serials=0, badRecency=0, badSource=0, files=0;
 for(const id of Object.keys(index.vessels)){
@@ -51,15 +59,17 @@ const blue=(search.vessels['MV-0152']&&search.vessels['MV-0152'].rows)||[];
 ok('slim search index covers every matched vessel and stores no serials',
   search.schema==='rv-equipment-r2r-search/1'&&search.fetched==='2026-12-01'
   &&search.columns.join()==='device_type,make,model,recency'
-  &&Object.keys(search.vessels).length===34&&searchRows===1046&&searchMismatch===0
+  &&Object.keys(search.vessels).length===37&&searchRows===1104&&searchMismatch===0
   &&blue.some(row=>row[0]==='adcp'&&row[1]==='RDI'&&row[2]==='OS-150'&&row[3]==='recent')
-  &&!/"serial"\s*:/.test(searchBlob)&&!search.vessels['MV-1043']&&!search.vessels['MV-0960'],
+  &&search.vessels['MV-0988']&&search.vessels['MV-0988'].rows.length===54
+  &&!/"serial"\s*:/.test(searchBlob)&&!search.vessels['MV-1043']&&!search.vessels['MV-0960']
+  &&['MV-1189','MV-1190','MV-1191','MV-1192','MV-1193'].every(id=>!search.vessels[id]),
   {vessels:Object.keys(search.vessels).length,searchRows,searchMismatch,types:(search.types||[]).length});
 
 const crean=equip.vessels['MV-1077'];
 const moses=equip.vessels['MV-0191'];
 ok('per-vessel files have no serials, R2R provenance, and a recency flag that matches last_seen',
-  files===34&&serials===0&&badRecency===0&&badSource===0
+  files===37&&serials===0&&badRecency===0&&badSource===0
   &&equip.vessels['MV-0423'].items.length===38&&equip.vessels['MV-0112'].items.length===52
   &&crean.items.length===19&&/Fish lab/.test(crean.items[0].name)&&crean.items.every(it=>!it.recency)
   &&moses.items.length===22&&moses.items.every(it=>!it.recency),

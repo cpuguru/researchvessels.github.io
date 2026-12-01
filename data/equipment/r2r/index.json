@@ -35,7 +35,7 @@
    "recent": 45,
    "legacy": 1,
    "unverified": 6,
-   "previous_r2r_items": 28
+   "previous_r2r_items": 52
   },
   "MV-0152": {
    "file": "MV-0152.json",
@@ -133,6 +133,18 @@
    "unverified": 17,
    "previous_r2r_items": 0
   },
+  "MV-0324": {
+   "file": "MV-0324.json",
+   "r2r_id": "FLIP",
+   "url": "https://www.rvdata.us/search/vessel/FLIP",
+   "match": "ices",
+   "vessel_name": "Flip (FLoating Platform)",
+   "items": 1,
+   "recent": 0,
+   "legacy": 1,
+   "unverified": 0,
+   "previous_r2r_items": 0
+  },
   "MV-0398": {
    "file": "MV-0398.json",
    "r2r_id": "Healy",
@@ -155,7 +167,19 @@
    "recent": 17,
    "legacy": 0,
    "unverified": 21,
-   "previous_r2r_items": 20
+   "previous_r2r_items": 38
+  },
+  "MV-0497": {
+   "file": "MV-0497.json",
+   "r2r_id": "Ka`imikai-O-Kanaloa",
+   "url": "https://www.rvdata.us/search/vessel/Ka%60imikai-O-Kanaloa",
+   "match": "imo+ices",
+   "vessel_name": "Ka`imikai-O-Kanaloa",
+   "items": 3,
+   "recent": 0,
+   "legacy": 0,
+   "unverified": 3,
+   "previous_r2r_items": 0
   },
   "MV-0524": {
    "file": "MV-0524.json",
@@ -341,7 +365,7 @@
    "file": "MV-0890.json",
    "r2r_id": "Robert Gordon Sproul",
    "url": "https://www.rvdata.us/search/vessel/Robert%20Gordon%20Sproul",
-   "match": "ices",
+   "match": "imo+ices",
    "vessel_name": "Robert Gordon Sproul",
    "items": 31,
    "recent": 19,
@@ -397,6 +421,18 @@
    "unverified": 9,
    "previous_r2r_items": 0
   },
+  "MV-0988": {
+   "file": "MV-0988.json",
+   "r2r_id": "Sikuliaq",
+   "url": "https://www.rvdata.us/search/vessel/Sikuliaq",
+   "match": "imo+ices",
+   "vessel_name": "Sikuliaq",
+   "items": 54,
+   "recent": 40,
+   "legacy": 8,
+   "unverified": 6,
+   "previous_r2r_items": 0
+  },
   "MV-1063": {
    "file": "MV-1063.json",
    "r2r_id": "Thomas G. Thompson",
@@ -424,32 +460,11 @@
  },
  "skipped": [
   {
-   "r2r_id": "FLIP",
-   "reason": "IMO - and ICES 31FP are not on a directory vessel",
-   "imo": null,
-   "ices": "31FP",
-   "rows": 1
-  },
-  {
-   "r2r_id": "Ka`imikai-O-Kanaloa",
-   "reason": "IMO 7806233 and ICES 33KI are not on a directory vessel",
-   "imo": "7806233",
-   "ices": "33KI",
-   "rows": 4
-  },
-  {
    "r2r_id": "Seward Johnson",
    "reason": "not in the R2R vessel catalog, so there is no IMO or ICES to join",
    "imo": null,
    "ices": null,
    "rows": 8
-  },
-  {
-   "r2r_id": "Sikuliaq",
-   "reason": "IMO 9578945 and ICES 33BI are not on a directory vessel",
-   "imo": "9578945",
-   "ices": "33BI",
-   "rows": 62
   },
   {
    "r2r_id": "Taani",

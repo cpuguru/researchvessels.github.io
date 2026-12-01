@@ -23,6 +23,10 @@
    "label": "Barometer"
   },
   {
+   "id": "camera",
+   "label": "Camera"
+  },
+  {
    "id": "ctd",
    "label": "CTD"
   },
@@ -77,6 +81,10 @@
   {
    "id": "multibeam",
    "label": "Multibeam Sonar"
+  },
+  {
+   "id": "nitrate",
+   "label": "Nitrate Sensor"
   },
   {
    "id": "oxygen",
@@ -1860,6 +1868,17 @@
     ]
    ]
   },
+  "MV-0324": {
+   "url": "https://www.rvdata.us/search/vessel/FLIP",
+   "rows": [
+    [
+     "ins",
+     "CodaOctopus",
+     "F-185",
+     "legacy"
+    ]
+   ]
+  },
   "MV-0398": {
    "url": "https://www.rvdata.us/search/vessel/Healy",
    "rows": [
@@ -2400,6 +2419,29 @@
      "winch",
      "Markey",
      "DUSH-5",
+     "unverified"
+    ]
+   ]
+  },
+  "MV-0497": {
+   "url": "https://www.rvdata.us/search/vessel/Ka%60imikai-O-Kanaloa",
+   "rows": [
+    [
+     "gnss",
+     "Trimble",
+     "SPS461",
+     "unverified"
+    ],
+    [
+     "multibeam",
+     "SeaBeam",
+     "3012-P1",
+     "unverified"
+    ],
+    [
+     "timeserver",
+     "Symmetricom",
+     "NTS-100i",
      "unverified"
     ]
    ]
@@ -6112,6 +6154,335 @@
      "winch",
      "HI",
      "SPR-2048/RS",
+     "unverified"
+    ]
+   ]
+  },
+  "MV-0988": {
+   "url": "https://www.rvdata.us/search/vessel/Sikuliaq",
+   "rows": [
+    [
+     "acqsys",
+     "Hawaii",
+     "UHDAS",
+     "unverified"
+    ],
+    [
+     "adcp",
+     "RDI",
+     "OS-150",
+     "recent"
+    ],
+    [
+     "adcp",
+     "RDI",
+     "OS-38",
+     "recent"
+    ],
+    [
+     "adcp",
+     "RDI",
+     "OS-75",
+     "recent"
+    ],
+    [
+     "adcp",
+     "RDI",
+     "WM-300",
+     "recent"
+    ],
+    [
+     "anemometer",
+     "Gill",
+     "WindObserver 75",
+     "recent"
+    ],
+    [
+     "anemometer",
+     "Metek",
+     "Metek uSonic-3 Omni",
+     "recent"
+    ],
+    [
+     "anemometer",
+     "RMYoung",
+     "85004",
+     "recent"
+    ],
+    [
+     "camera",
+     "Amcrest",
+     "ProHD Outdoor Security IP Turret PoE Camera",
+     "unverified"
+    ],
+    [
+     "camera",
+     "Axis",
+     "M1054",
+     "unverified"
+    ],
+    [
+     "ctd",
+     "SeaBird",
+     "SBE-911+",
+     "recent"
+    ],
+    [
+     "expendableprobe",
+     "Sippican",
+     "MK21",
+     "recent"
+    ],
+    [
+     "flowmeter",
+     "Krohne",
+     "Optiflux 5000",
+     "recent"
+    ],
+    [
+     "flowmeter",
+     "Omega",
+     "FP-2541",
+     "recent"
+    ],
+    [
+     "fluorometer",
+     "Turner",
+     "Cyclops-7",
+     "legacy"
+    ],
+    [
+     "fluorometer",
+     "WETLabs",
+     "ECO-Triplet",
+     "legacy"
+    ],
+    [
+     "fluorometer",
+     "WETLabs",
+     "WETStar",
+     "legacy"
+    ],
+    [
+     "gnss",
+     "CCTech",
+     "C-Nav 3050",
+     "recent"
+    ],
+    [
+     "gnss",
+     "CCTech",
+     "C-NavX1 GNSS",
+     "recent"
+    ],
+    [
+     "gravimeter",
+     "Bell",
+     "BGM-3",
+     "recent"
+    ],
+    [
+     "gravimeter",
+     "DgS",
+     "AT1M",
+     "recent"
+    ],
+    [
+     "gyrocompass",
+     "Kongsberg",
+     "MGC R3",
+     "recent"
+    ],
+    [
+     "gyrocompass",
+     "Sperry",
+     "NAVIGAT 2100",
+     "recent"
+    ],
+    [
+     "ins",
+     "Kongsberg",
+     "Seapath 320+",
+     "recent"
+    ],
+    [
+     "ins",
+     "Kongsberg",
+     "Seapath 380+",
+     "recent"
+    ],
+    [
+     "metstation",
+     "Paroscientific",
+     "MET4A",
+     "recent"
+    ],
+    [
+     "metstation",
+     "Vaisala",
+     "PTU307",
+     "recent"
+    ],
+    [
+     "multibeam",
+     "Kongsberg",
+     "EM2042",
+     "recent"
+    ],
+    [
+     "multibeam",
+     "Kongsberg",
+     "EM302",
+     "recent"
+    ],
+    [
+     "multibeam",
+     "Kongsberg",
+     "EM304",
+     "recent"
+    ],
+    [
+     "multibeam",
+     "Kongsberg",
+     "EM710",
+     "recent"
+    ],
+    [
+     "nitrate",
+     "SeaBird",
+     "SUNA V2",
+     "legacy"
+    ],
+    [
+     "radiometer",
+     "Biospherical",
+     "QSR-2150",
+     "recent"
+    ],
+    [
+     "radiometer",
+     "Eppley",
+     "PIR",
+     "recent"
+    ],
+    [
+     "radiometer",
+     "Eppley",
+     "PSP",
+     "recent"
+    ],
+    [
+     "radiometer",
+     "KippZonen",
+     "SGR4",
+     "recent"
+    ],
+    [
+     "radiometer",
+     "KippZonen",
+     "SMP21",
+     "recent"
+    ],
+    [
+     "radiometer",
+     "RMRCo",
+     "PRP",
+     "recent"
+    ],
+    [
+     "raingauge",
+     "OSI",
+     "ORG-815",
+     "legacy"
+    ],
+    [
+     "raingauge",
+     "RMYoung",
+     "50202",
+     "legacy"
+    ],
+    [
+     "singlebeam",
+     "Knudsen",
+     "3260",
+     "recent"
+    ],
+    [
+     "singlebeam",
+     "Kongsberg",
+     "TOPAS PS-18",
+     "recent"
+    ],
+    [
+     "singlebeam",
+     "L3ELAC",
+     "LAZ 5100",
+     "recent"
+    ],
+    [
+     "splitbeam",
+     "Kongsberg",
+     "EK60",
+     "recent"
+    ],
+    [
+     "splitbeam",
+     "Kongsberg",
+     "EK80",
+     "recent"
+    ],
+    [
+     "ssv",
+     "AML",
+     "SV Xchange",
+     "legacy"
+    ],
+    [
+     "ssv",
+     "RESON",
+     "SVP-70",
+     "legacy"
+    ],
+    [
+     "tempprobe_air",
+     "HEITRONICS",
+     "CT09.85",
+     "recent"
+    ],
+    [
+     "tempprobe_water",
+     "HEITRONICS",
+     "CT15.10",
+     "recent"
+    ],
+    [
+     "tempprobe_water",
+     "SeaBird",
+     "SBE-38",
+     "recent"
+    ],
+    [
+     "timeserver",
+     "Tekron",
+     "Tekron NTS-03-G+",
+     "unverified"
+    ],
+    [
+     "transmissometer",
+     "WETLabs",
+     "C-Star",
+     "unverified"
+    ],
+    [
+     "tsg",
+     "SeaBird",
+     "SBE-45",
+     "recent"
+    ],
+    [
+     "waveradar",
+     "OceanWaveS",
+     "WaMoS",
      "unverified"
     ]
    ]

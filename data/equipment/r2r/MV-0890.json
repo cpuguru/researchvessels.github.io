@@ -6,7 +6,7 @@
  "vessel_name": "Robert Gordon Sproul",
  "r2r_id": "Robert Gordon Sproul",
  "r2r_url": "https://www.rvdata.us/search/vessel/Robert%20Gordon%20Sproul",
- "match": "ices",
+ "match": "imo+ices",
  "ices_code": "32QU",
  "items": [
   {

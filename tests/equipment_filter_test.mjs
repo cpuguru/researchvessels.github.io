@@ -82,17 +82,21 @@ ok('Clear filters removes the text, the checkboxes, and the URL query',
 const r2rReady=await waitEv(t,`(()=>{
   const s=window.RV_EQ_SEARCH;
   if(!s||!s.ready||typeof s.ready.then!=='function')throw new Error('search ready missing');
-  return s.ready.then(idx=>{
+  return s.ready.then(idx=>fetch('data/equipment/r2r/index.json',{credentials:'same-origin'}).then(r=>r.json()).then(index=>{
     const host=document.getElementById('eq-devices');
     const boxes=host?host.querySelectorAll('input[type=checkbox]').length:0;
     if(!idx||!idx.types||idx.types.length<10||boxes<10)throw new Error('device types not ready');
     const legend=(host.querySelector('legend')||{}).textContent||'';
-    return {types:idx.types.length,vessels:idx.vesselCount,boxes,legend,fetched:idx.fetched};
-  });
+    const ids=Object.keys(index.vessels||{});
+    return {types:idx.types.length,vessels:idx.vesselCount,indexVessels:ids.length,boxes,legend,fetched:idx.fetched,
+      hasSikuliaq:ids.includes('MV-0988'),skipped:(index.skipped||[]).map(row=>row.r2r_id)};
+  }));
 })()`);
 ok('R2R device types load from the slim index, with a legend and a label per checkbox',
-  r2rReady&&r2rReady.types>=30&&r2rReady.vessels===34&&r2rReady.boxes===r2rReady.types
-  &&r2rReady.legend==='R2R device types'&&r2rReady.fetched==='2026-12-01',
+  r2rReady&&r2rReady.types>=30&&r2rReady.vessels===37&&r2rReady.vessels===r2rReady.indexVessels
+  &&r2rReady.boxes===r2rReady.types&&r2rReady.hasSikuliaq
+  &&r2rReady.legend==='R2R device types'&&r2rReady.fetched==='2026-12-01'
+  &&r2rReady.skipped.includes('Taani')&&r2rReady.skipped.includes('Seward Johnson'),
   r2rReady);
 
 const model=await ev(`(()=>{

@@ -9,6 +9,8 @@ python3 tools/import_r2r_equipment.py --self-test
 
 The script does not edit `data/vessels.json`. Re-run it after that file gains R2R ids or historical ships. A ship is included only when its R2R id (a `r2r_id` or `r2r` string on the directory record), IMO, or ICES code matches exactly one directory vessel, and the other identifier does not contradict that record.
 
+A re-run on 2026-12-01, after the directory gained corrected identifiers, joined Sikuliaq (IMO and ICES), FLIP (ICES), and Ka`imikai-O-Kanaloa (IMO and ICES). Eltanin, Vema, Robert D. Conrad, Kaimalino, and Na'Ina (MV-1189 through MV-1193) are not in the R2R underway inventory, so they still have no imported items. Taani and Seward Johnson remain unmatched: they are on the underway feed but not in the R2R vessel catalog, so there is no IMO or ICES to join.
+
 ## Files
 
 | File | Role |
