@@ -39,6 +39,23 @@ for(const id of Object.keys(index.vessels)){
     if(it.recency==='unverified'&&it.last_seen!=null)badRecency++;
   }
 }
+const search=JSON.parse(fs.readFileSync(__ROOT+'data/equipment/r2r/search.json','utf8'));
+const searchBlob=JSON.stringify(search);
+let searchRows=0, searchMismatch=0;
+for(const id of Object.keys(search.vessels||{})){
+  const rows=(search.vessels[id]&&search.vessels[id].rows)||[];
+  searchRows+=rows.length;
+  if(!index.vessels[id]||rows.length!==index.vessels[id].items)searchMismatch++;
+}
+const blue=(search.vessels['MV-0152']&&search.vessels['MV-0152'].rows)||[];
+ok('slim search index covers every matched vessel and stores no serials',
+  search.schema==='rv-equipment-r2r-search/1'&&search.fetched==='2026-12-01'
+  &&search.columns.join()==='device_type,make,model,recency'
+  &&Object.keys(search.vessels).length===34&&searchRows===1046&&searchMismatch===0
+  &&blue.some(row=>row[0]==='adcp'&&row[1]==='RDI'&&row[2]==='OS-150'&&row[3]==='recent')
+  &&!/"serial"\s*:/.test(searchBlob)&&!search.vessels['MV-1043']&&!search.vessels['MV-0960'],
+  {vessels:Object.keys(search.vessels).length,searchRows,searchMismatch,types:(search.types||[]).length});
+
 const crean=equip.vessels['MV-1077'];
 const moses=equip.vessels['MV-0191'];
 ok('per-vessel files have no serials, R2R provenance, and a recency flag that matches last_seen',

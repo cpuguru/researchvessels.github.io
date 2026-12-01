@@ -15,10 +15,13 @@ Operator-entered and other non-R2R items already in data/equipment.json are kept
 Writes one file per matched vessel under data/equipment/r2r/ plus an index.
 Refreshes R2R items inside data/equipment.json only for vessels that file already
 lists, so the two compiled operator records are not rewritten. Also refreshes
-data/equipment.js and data/equipment/r2r/index.js. The site has no build step.
+data/equipment.js, data/equipment/r2r/index.js, and a slim search index
+(data/equipment/r2r/search.json) used by the equipment search page. The site
+has no build step.
 
     python3 tools/import_r2r_equipment.py
     python3 tools/import_r2r_equipment.py --self-test
+    python3 tools/import_r2r_equipment.py --write-search
     python3 tools/import_r2r_equipment.py --offline /path/to/api-dumps
 
 Offline dumps are the raw API JSON objects (with a "data" array), named
@@ -588,7 +591,65 @@ def build(vessels, r2r_vessels, underway, cruises, devices, equipment, fetched: 
             "previous_r2r_items": doc["previous_r2r_items"],
         }
     updated = merge_equipment(equipment, docs, fetched)
-    return {"docs": docs, "index": catalog_index, "equipment": updated}
+    return {"docs": docs, "index": catalog_index, "equipment": updated, "search": search_document(docs, fetched)}
+
+
+def public_r2r_url(url: str) -> str:
+    text = str(url or "").strip()
+    if text.startswith("https://www.rvdata.us/") or text.startswith("https://rvdata.us/"):
+        return text
+    return ""
+
+
+def search_document(docs: dict, fetched: str) -> dict:
+    """Slim rows for equipment search. No serials, locations, or provenance blobs."""
+    labels = {}
+    vessels = {}
+    for vessel_id in sorted(docs):
+        doc = docs[vessel_id]
+        if not isinstance(doc, dict) or not ID_RE.fullmatch(str(vessel_id)):
+            continue
+        rows = []
+        for item in doc.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            type_id = str(item.get("device_type") or "")
+            recency = item.get("recency")
+            if not DEVICE_RE.fullmatch(type_id) or recency not in {"recent", "legacy", "unverified"}:
+                continue
+            make = clean(item.get("make"), 80)
+            model = clean(item.get("model"), 80)
+            label = clean(item.get("name"), 120) or type_id
+            labels.setdefault(type_id, label)
+            rows.append([type_id, make, model, recency])
+        rows.sort(key=lambda row: (row[0].lower(), row[1].lower(), row[2].lower(), row[3]))
+        vessels[vessel_id] = {"url": public_r2r_url(doc.get("r2r_url")), "rows": rows}
+    types = [{"id": key, "label": labels[key]} for key in sorted(labels, key=lambda key: (labels[key].lower(), key))]
+    return {
+        "schema": "rv-equipment-r2r-search/1",
+        "source": "R2R",
+        "fetched": fetched if DATE_RE.fullmatch(str(fetched or "")) else "",
+        "columns": ["device_type", "make", "model", "recency"],
+        "note": (
+            "Slim index for the equipment search page. Each row is device_type, make, model, recency. "
+            "Device type names are in types. Serial numbers, locations, and full provenance stay out of "
+            "this file. The vessel page still loads one MV-####.json when that ship is opened."
+        ),
+        "types": types,
+        "vessels": vessels,
+    }
+
+
+def search_from_disk() -> dict:
+    docs = {}
+    fetched = ""
+    for path in sorted(OUT_DIR.glob("MV-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        vessel_id = str(doc.get("vessel_id") or path.stem)
+        docs[vessel_id] = doc
+        if not fetched:
+            fetched = str(doc.get("fetched") or "")
+    return search_document(docs, fetched)
 
 
 def write_text(path: Path, text: str) -> None:
@@ -624,11 +685,22 @@ def write_outputs(result) -> None:
         "/* Generated from data/equipment/r2r/index.json by tools/import_r2r_equipment.py. Do not edit. */\n"
         "window.RV_EQ_R2R=" + json.dumps(result["index"], ensure_ascii=False, separators=(",", ":")) + ";\n",
     )
+    write_search(result["search"])
     write_text(EQ_JSON, json.dumps(result["equipment"], ensure_ascii=False, indent=1) + "\n")
     write_text(
         EQ_JS,
         "/* Generated from data/equipment.json by tools/import_r2r_equipment.py. Do not edit. */\n"
         "window.RV_EQUIP=" + json.dumps(result["equipment"], ensure_ascii=False, separators=(",", ":")) + ";\n",
+    )
+
+
+def write_search(doc: dict) -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    write_text(OUT_DIR / "search.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    write_text(
+        OUT_DIR / "search.js",
+        "/* Generated from data/equipment/r2r/search.json by tools/import_r2r_equipment.py. Do not edit. */\n"
+        "window.RV_EQ_R2R_SEARCH=" + json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + ";\n",
     )
 
 
@@ -752,6 +824,19 @@ def self_test() -> None:
     skipped = {row["r2r_id"]: row["reason"] for row in first["index"]["skipped"]}
     assert "Taani" in skipped and "Seward Johnson" in skipped and "Sikuliaq" in skipped and "Twin" in skipped
     assert "NOPE" not in json.dumps(first["index"])
+    search = first["search"]
+    assert set(search["vessels"]) == set(docs)
+    assert search["columns"] == ["device_type", "make", "model", "recency"]
+    sharp_rows = search["vessels"]["MV-0004"]["rows"]
+    assert ["adcp", "RDI", "WM-300", "recent"] in sharp_rows
+    assert ["winch", "Markey", "DUSH-5", "unverified"] in sharp_rows
+    assert search["vessels"]["MV-0004"]["url"].startswith("https://www.rvdata.us/search/vessel/")
+    labels = {row["id"]: row["label"] for row in search["types"]}
+    assert labels["adcp"] == "ADCP" and labels["winch"] == "Winch"
+    search_blob = json.dumps(search)
+    assert "SECRET" not in search_blob and "WINCH-9" not in search_blob and "NOPE" not in search_blob
+    assert '"serial"' not in search_blob
+    assert "Taani" not in search_blob and "MV-0001" not in search["vessels"]
     ices = docs["MV-0007"]["items"][0]
     assert ices["recency"] == "recent" and ices["last_seen"] == 2023
     print("self-test ok", len(docs), "vessels,", len(skipped), "skipped")
@@ -761,9 +846,19 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Import R2R underway inventories into data/equipment/r2r/.")
     parser.add_argument("--self-test", action="store_true", help="run the fixture checks and exit")
     parser.add_argument("--offline", metavar="DIR", help="read API dumps from DIR instead of the network")
+    parser.add_argument(
+        "--write-search",
+        action="store_true",
+        help="rebuild data/equipment/r2r/search.json from the MV-*.json files already on disk",
+    )
     args = parser.parse_args(argv)
     if args.self_test:
         self_test()
+        return 0
+    if args.write_search:
+        doc = search_from_disk()
+        write_search(doc)
+        print("search", len(doc["vessels"]), "vessels,", len(doc["types"]), "device types")
         return 0
     equipment = json.loads(EQ_JSON.read_text(encoding="utf-8"))
     vessels = json.loads(VESSELS_JSON.read_text(encoding="utf-8"))

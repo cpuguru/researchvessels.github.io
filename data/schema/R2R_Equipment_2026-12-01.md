@@ -16,6 +16,8 @@ The script does not edit `data/vessels.json`. Re-run it after that file gains R2
 | `data/equipment/r2r/MV-####.json` | One vessel. The `items` array uses `rv-equipment/1` |
 | `data/equipment/r2r/index.json` | Counts, source URL, and vessels that were not joined |
 | `data/equipment/r2r/index.js` | `window.RV_EQ_R2R`, loaded by the vessel page and the operator portal |
+| `data/equipment/r2r/search.json` | Slim search index: device type, make, model, recency. No serials |
+| `data/equipment/r2r/search.js` | `window.RV_EQ_R2R_SEARCH`. The search page fetches `search.json` if this script is not on the page |
 | `data/equipment.json` | R2R items replaced only on vessels this file already contained. Other items stay |
 
 Serial numbers from `/api/underway` are dropped and are not a schema field.
@@ -33,3 +35,15 @@ Serial numbers from `/api/underway` are dropped and are not a schema field.
 | `prov.at` and `updated_at` | Date the import ran |
 
 `last_seen` is the year of the device type, not of the make and model. The same flag is copied onto every item of that type. Duplicate type, make and model rows collapse into one item. `quantity` is how many underway rows were collapsed. Locations that differ are joined with a semicolon.
+
+## Equipment search
+
+`equipment-search.html` keeps the capability checkboxes (`data/equipment_capabilities.js`) and still matches free text against `data/equipment.json`. It also fetches `data/equipment/r2r/search.json` once. That file is the only R2R payload the search page loads. A full `MV-####.json` is still fetched only when that ship's page opens.
+
+Free text matches make, model, and device type on the slim rows. Device type checkboxes use AND, the same rule as capabilities: a ship must have every selected type. Capability flags are not inferred from device types. A CTD row does not become a CTD rosette, and a generic winch does not become a CTD, trawl, or traction winch.
+
+```
+python3 tools/import_r2r_equipment.py --write-search
+```
+
+That rebuilds the slim index from the `MV-####.json` files already on disk and does not call the network or edit `data/vessels.json`. A full import writes the same file.
