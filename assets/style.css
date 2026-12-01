@@ -110,10 +110,15 @@ th[aria-sort="descending"] button[data-sort]::after,th[aria-sort="descending"] b
 /* WCAG 2.5.8: stacked text links in lists and table cells need a 24px tall target. Nav pills and buttons are already large enough. */
 main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;padding-block:.2rem}
 
-/* Equipment search: one fieldset per category group. */
+/* Equipment search: one fieldset per category group, inside the More filters panel. */
 .rv-eq-filters fieldset{border:1px solid var(--bs-border-color);border-radius:.5rem;padding:.35rem .9rem .6rem;margin:0}
 .rv-eq-filters legend{font-size:1rem}
 .rv-eq-count{color:#3d4754}
+#eq-more-bar .btn-link{padding-left:0;padding-right:0}
+/* Wide screens show the checkbox panel before script runs. Script adds rv-eq-set once it has chosen. */
+@media (min-width:768px){
+  #eq-more-panel.collapse:not(.rv-eq-set){display:block;height:auto}
+}
 
 /* Core profile: changed fields are labelled in text as well as outlined. */
 #core-acc .accordion-button{white-space:normal}

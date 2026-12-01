@@ -5,6 +5,8 @@
    inventories stay in data/equipment/r2r/MV-####.json and are not fetched here.
    The vessel menu uses the same candidate ids as the result list (capability
    records, plus the R2R index and compiled equipment once those are loaded).
+   Capability and device checkboxes sit in a collapse panel under Free text,
+   open on a wide screen when no vessel is chosen and closed otherwise.
    Results and menu options are built with RV.h (text nodes only). */
 (function(){
   'use strict';
@@ -277,6 +279,7 @@
         ?(noun+(active?' match.':' with equipment (of '+ships+' with a category record).'))
         :(ships?('No matches among '+ships+' ships with equipment records.'):'No equipment records are loaded.');
     }
+    syncMoreLabel();
     if(!out)return;
     out.replaceChildren();
     if(!rows.length){
@@ -374,6 +377,34 @@
     host.append(box);
   };
 
+  const wide=()=>window.matchMedia('(min-width:768px)').matches;
+  const defaultFiltersOpen=()=>wide()&&!vesselId();
+  const syncMoreLabel=()=>{
+    const btn=document.getElementById('eq-more');
+    if(!btn)return;
+    const n=document.querySelectorAll('#eq-filters input[type=checkbox]:checked, #eq-devices input[type=checkbox]:checked').length;
+    btn.textContent=n?('More filters ('+n+' active)'):'More filters';
+  };
+  /* Class changes, not Collapse.show/hide, so choosing a vessel closes the panel
+     immediately. A click on the toggle still uses Bootstrap's data API. */
+  const setFiltersOpen=open=>{
+    const panel=document.getElementById('eq-more-panel');
+    const btn=document.getElementById('eq-more');
+    if(!panel||!btn)return;
+    const want=!!open;
+    if(panel.classList.contains('collapsing'))panel.dispatchEvent(new Event('transitionend'));
+    if(window.bootstrap&&bootstrap.Collapse){
+      const prev=bootstrap.Collapse.getInstance(panel);
+      if(prev)prev.dispose();
+    }
+    panel.classList.remove('collapsing');
+    panel.classList.add('rv-eq-set');
+    panel.style.height='';
+    panel.classList.toggle('show',want);
+    btn.setAttribute('aria-expanded',want?'true':'false');
+    btn.classList.toggle('collapsed',!want);
+  };
+
   const syncUrl=()=>{
     const f=filters();
     const p=new URLSearchParams();
@@ -394,7 +425,7 @@
     const q=document.getElementById('eq-q');
     q.addEventListener('input',()=>{syncUrl();render()});
     const vessel=document.getElementById('eq-vessel');
-    if(vessel)vessel.addEventListener('change',()=>{vesselTouched=true;syncUrl();render()});
+    if(vessel)vessel.addEventListener('change',()=>{vesselTouched=true;syncUrl();render();setFiltersOpen(defaultFiltersOpen())});
     document.getElementById('eq-filters').addEventListener('change',ev=>{
       if(ev.target&&ev.target.type==='checkbox'){syncUrl();render()}
     });
@@ -408,8 +439,12 @@
       if(vessel)vessel.value='';
       document.querySelectorAll('#eq-filters input[type=checkbox], #eq-devices input[type=checkbox]').forEach(el=>{el.checked=false});
       syncUrl();render();
+      setFiltersOpen(defaultFiltersOpen());
     });
     render();
+    setFiltersOpen(defaultFiltersOpen());
+    const mq=window.matchMedia('(min-width:768px)');
+    if(mq.addEventListener)mq.addEventListener('change',()=>setFiltersOpen(defaultFiltersOpen()));
     loadIndex().then(()=>{fillDevices();fillVessels();render()});
   });
   window.RV_EQ_SEARCH={
