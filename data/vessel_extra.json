@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -7872,6 +7872,50 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Wikipedia: BRP Gregorio Velasquez",
+     "url": "https://en.wikipedia.org/wiki/BRP_Gregorio_Velasquez"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Melville",
+     "years": "1969-2016",
+     "flag": "United States",
+     "operator": "Scripps Institution of Oceanography"
+    },
+    {
+     "name": "BRP Gregorio Velasquez",
+     "years": "2016-",
+     "flag": "Philippines",
+     "operator": "Philippine Navy"
+    }
+   ],
+   "name_history_source": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/2257009/us-navy-transfers-research-vessel-to-philippine-navy/",
+   "status_note": {
+    "text": "The U.S. Navy transferred R/V Melville to the Philippine Navy on 28 April 2016 and the ship was renamed BRP Gregorio Velasquez. MMSI 548115500 is the Philippine number and is the current MMSI on this record. The U.S.-era MMSI 366784000 is the former MMSI. R2R and NERC C17 318M still list call sign WECB and MMSI 366784000. Wikipedia lists the Philippine call sign as 4DIIG. The directory name stays Melville so the US research record remains the one R2R joins.",
+    "sources": [
+     {
+      "title": "U.S. Navy press release, 28 April 2016",
+      "url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/2257009/us-navy-transfers-research-vessel-to-philippine-navy/"
+     },
+     {
+      "title": "Wikipedia: BRP Gregorio Velasquez",
+      "url": "https://en.wikipedia.org/wiki/BRP_Gregorio_Velasquez"
+     },
+     {
+      "title": "NERC C17 318M Melville",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/318M/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Philippine call sign",
+     "value": "4DIIG",
+     "source_url": "https://en.wikipedia.org/wiki/BRP_Gregorio_Velasquez",
+     "note": "Not written over WECB. WECB is the U.S.-era call sign in R2R and NERC C17 318M."
     }
    ]
   },
@@ -8007,6 +8051,18 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Wikipedia: RV Pelican",
+     "url": "https://en.wikipedia.org/wiki/RV_Pelican"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former call sign",
+     "value": "WSK3051",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PE/",
+     "note": "NERC C17 32PE and UNOLS STRS. Current AIS and Wikipedia use WDD6114, which R2R also lists."
     }
    ]
   },
@@ -8051,6 +8107,18 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "NERC C17 32L9 Polar Sea",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/32L9/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Radio call sign",
+     "value": "NRUO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32L9/",
+     "note": "Hull number WAGB-11 stays in the hull field. The old call-sign field held the hull number."
     }
    ]
   },
@@ -8111,6 +8179,18 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Scripps: R/V Robert Gordon Sproul specifications",
+     "url": "https://scripps.ucsd.edu/ships/sproul/specifications"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO check digit",
+     "value": "8128747 does not match (expected final digit 3)",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
+     "note": "Scripps, Wikipedia, NERC C17 32QU and R2R all publish 8128747. VesselTracker marks the number invalid. It is stored because the operator publishes it."
     }
    ]
   },
@@ -8177,6 +8257,18 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Skidaway Coriolix vessel info",
+     "url": "https://coriolix.skio.uga.edu/vessel/info/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Earlier R2R call sign",
+     "value": "WDA5407",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33H6/",
+     "note": "R2R and NERC C17 33H6. Not the current public call sign. DILS, the previous directory value, is still the UNOLS STRS call sign and is kept as cs_former."
     }
    ]
   },
@@ -8243,6 +8335,379 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0988": {
+   "identifiers": [
+    {
+     "label": "Former call sign",
+     "value": "WDG7520 (until 2023)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33BI/",
+     "note": "NERC C17 33BI. The previous directory call sign WDA7827 is Kilo Moana and was not kept."
+    }
+   ],
+   "sources": [
+    {
+     "title": "UAF Sikuliaq vessel specifications",
+     "url": "https://ops.sikuliaq.alaska.edu/cruise-planning/vessel-specifications-and-equipment"
+    },
+    {
+     "title": "NERC C17 33BI Sikuliaq",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33BI/"
+    }
+   ]
+  },
+  "MV-0497": {
+   "name_history": [
+    {
+     "name": "Ka`imikai-O-Kanaloa",
+     "years": "1994-2018",
+     "flag": "United States",
+     "operator": "University of Hawaii"
+    }
+   ],
+   "name_history_source": "https://www.soest.hawaii.edu/soestwp/announce/news/uh-research-vessel-kaimikai-o-kanaloa-retires-from-service/",
+   "status_note": {
+    "text": "The directory name was Kaimikai-o-Kanalao. SOEST, R2R and NERC C17 33KI spell the name with Kanaloa. The plain spelling Kaimikai-O-Kanaloa is kept as a searchable alias. Identifiers: IMO 7806233, call sign WBN4310, MMSI 303165000, ICES 33KI.",
+    "sources": [
+     {
+      "title": "SOEST: R/V Ka`imikai-O-Kanaloa",
+      "url": "https://www.soest.hawaii.edu/UHMC/KOK.php"
+     },
+     {
+      "title": "NERC C17 33KI",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33KI/"
+     },
+     {
+      "title": "R2R vessel catalog (CC0)",
+      "url": "https://service.rvdata.us/api/vessel/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0324": {
+   "identifiers": [
+    {
+     "label": "ICES code note",
+     "value": "31FP (NERC marks this code deprecated)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31FP/",
+     "note": "R2R still uses 31FP for FLIP. Wikipedia lists call sign WI7115 and MMSI 338040561."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: RP FLIP",
+     "url": "https://en.wikipedia.org/wiki/RP_FLIP"
+    },
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ]
+  },
+  "MV-0523": {
+   "identifiers": [
+    {
+     "label": "ICES code note",
+     "value": "33KL (NERC marks this code deprecated)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33KL/",
+     "note": "R2R cruise holdings use 33KL. HOT cruise summaries list R/V Kila on HOT-42 and HOT-43 (November and December 1992)."
+    }
+   ],
+   "sources": [
+    {
+     "title": "HOT cruise summaries",
+     "url": "https://hahana.soest.hawaii.edu/hot/hot-dogs/crsinfo/summary.html"
+    }
+   ]
+  },
+  "MV-0113": {
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "KADC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31AN/",
+     "note": "NERC C17 31AN also records service 1963-02-01 to 1996-07-23 and IMO 5029752, which was already on this record."
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 31AN Atlantis II",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31AN/"
+    }
+   ]
+  },
+  "MV-1083": {
+   "identifiers": [
+    {
+     "label": "ICES code note",
+     "value": "31TC (NERC marks this code deprecated)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31TC/",
+     "note": "R2R has one Townsend Cromwell cruise, HOT-44 (18-22 January 1993), with ICES 31TC."
+    }
+   ],
+   "sources": [
+    {
+     "title": "R2R cruise catalog (CC0)",
+     "url": "https://service.rvdata.us/api/cruise/"
+    }
+   ]
+  },
+  "MV-0642": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0051",
+     "text": "Same hull, now",
+     "note": "renamed Alpha Crucis; IMO 7319008 stays on MV-0051"
+    }
+   ],
+   "status_note": {
+    "text": "Duplicate University of Hawaii row for Moana Wave. The current record is Alpha Crucis (MV-0051). Legacy shipID 708, length 64.0 m.",
+    "sources": [
+     {
+      "title": "R2R vessel page: Moana Wave",
+      "url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
+     },
+     {
+      "title": "Wikipedia: Alpha Crucis (research vessel)",
+      "url": "https://en.wikipedia.org/wiki/Alpha_Crucis_(research_vessel)"
+     }
+    ]
+   }
+  },
+  "MV-0643": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0051",
+     "text": "Same hull, now",
+     "note": "renamed Alpha Crucis; IMO 7319008 stays on MV-0051"
+    }
+   ],
+   "status_note": {
+    "text": "Duplicate University of Hawaii row for Moana Wave. The current record is Alpha Crucis (MV-0051). Legacy shipID 77, length 65.5 m. The length was not changed.",
+    "sources": [
+     {
+      "title": "R2R vessel page: Moana Wave",
+      "url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
+     },
+     {
+      "title": "Wikipedia: Alpha Crucis (research vessel)",
+      "url": "https://en.wikipedia.org/wiki/Alpha_Crucis_(research_vessel)"
+     }
+    ]
+   }
+  },
+  "MV-0177": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0178",
+     "text": "Same hull, current record",
+     "note": "Cape Fear Community College"
+    }
+   ],
+   "status_note": {
+    "text": "Call sign corrected from WRZ934 to WRZ8934. IMO 8023541, MMSI 366929330 and ICES 32KZ stay on MV-0178 so the current Cape Fear record keeps the identifiers.",
+    "sources": [
+     {
+      "title": "NERC C17 32KZ Cape Hatteras",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/32KZ/"
+     },
+     {
+      "title": "R2R vessel page: Cape Hatteras",
+      "url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras"
+     }
+    ]
+   }
+  },
+  "MV-1189": {
+   "name_history": [
+    {
+     "name": "USNS Eltanin",
+     "years": "1957-1962",
+     "flag": "United States",
+     "operator": "U.S. Navy"
+    },
+    {
+     "name": "Eltanin",
+     "years": "1962-1975",
+     "flag": "United States",
+     "operator": "Lamont-Doherty Earth Observatory"
+    },
+    {
+     "name": "Islas Orcadas",
+     "years": "1975-",
+     "flag": "Argentina",
+     "operator": "Argentine Navy"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/31ET/",
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "NERC C17 31ET Eltanin",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31ET/"
+    },
+    {
+     "title": "Wikipedia: USNS Eltanin",
+     "url": "https://en.wikipedia.org/wiki/USNS_Eltanin"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Length",
+     "value": "81.1 m",
+     "source_url": "https://www.rvdata.us/search/vessel/Eltanin",
+     "note": "R2R length. NERC says 266 feet, which is the same figure."
+    }
+   ]
+  },
+  "MV-1190": {
+   "name_history": [
+    {
+     "name": "Hussar",
+     "years": "1923-1934",
+     "flag": "United States",
+     "operator": "E. F. Hutton"
+    },
+    {
+     "name": "Vema",
+     "years": "1953-1981",
+     "flag": "United States",
+     "operator": "Lamont-Doherty Earth Observatory"
+    },
+    {
+     "name": "Mandalay",
+     "years": "1982-",
+     "operator": "Windjammer Barefoot Cruises"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/31VE/",
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "NERC C17 31VE Vema",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31VE/"
+    },
+    {
+     "title": "Wikipedia: RV Vema",
+     "url": "https://en.wikipedia.org/wiki/RV_Vema"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Length",
+     "value": "202 feet (NERC; not converted)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31VE/",
+     "note": "R2R has no length for Vema. No metre figure was invented."
+    }
+   ]
+  },
+  "MV-1191": {
+   "name_history": [
+    {
+     "name": "Robert D. Conrad",
+     "years": "1962-1989",
+     "flag": "United States",
+     "operator": "Lamont-Doherty Earth Observatory"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/31RD/",
+   "sources": [
+    {
+     "title": "R2R vessel catalog (CC0)",
+     "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "NERC C17 31RD Robert D. Conrad",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31RD/"
+    },
+    {
+     "title": "Wikipedia: USNS Robert D. Conrad (T-AGOR-3)",
+     "url": "https://en.wikipedia.org/wiki/USNS_Robert_D._Conrad_(T-AGOR-3)"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "R2R vessel page",
+     "value": "The public search URL currently returns HTTP 500",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "note": "Same failure as other R2R vessel pages whose ids contain a period. The catalog record is in the vessel API."
+    }
+   ]
+  },
+  "MV-1192": {
+   "specs": [
+    {
+     "label": "Hull type",
+     "value": "SWATH (SSP, semi-submerged platform)",
+     "source_url": "https://hahana.soest.hawaii.edu/hot/csreports/cs4.html",
+     "note": "HOT-4 (24-28 February 1989), the first HOT cruise on SSP Kaimalino. A 1977 Journal of the M.E.S.J. article (Vol. 12, No. 8) describes this hull as SWATH and gives 88.4 feet length overall. That length was not copied into the directory."
+    }
+   ],
+   "sources": [
+    {
+     "title": "HOT cruise summaries",
+     "url": "https://hahana.soest.hawaii.edu/hot/hot-dogs/crsinfo/summary.html"
+    },
+    {
+     "title": "HOT-4 chief scientist report",
+     "url": "https://hahana.soest.hawaii.edu/hot/csreports/cs4.html"
+    },
+    {
+     "title": "NERC C17 33KA Kaimalino",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33KA/"
+    },
+    {
+     "title": "R2R vessel page: Kaimalino",
+     "url": "https://www.rvdata.us/search/vessel/Kaimalino"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES code note",
+     "value": "33KA (NERC marks this code deprecated; definition SSP)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33KA/",
+     "note": "R2R cruises carry 33KA. No IMO, call sign or MMSI was found, so those fields are empty."
+    }
+   ]
+  },
+  "MV-1193": {
+   "sources": [
+    {
+     "title": "HOT cruise summaries",
+     "url": "https://hahana.soest.hawaii.edu/hot/hot-dogs/crsinfo/summary.html"
+    },
+    {
+     "title": "NERC C17 33NA Na'Ina",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33NA/"
+    },
+    {
+     "title": "R2R vessel page: Na'Ina",
+     "url": "https://www.rvdata.us/search/vessel/Na'Ina"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES code note",
+     "value": "33NA (NERC marks this code deprecated; definition CHARTER VESEL)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33NA/",
+     "note": "No IMO, call sign, MMSI, year built or length was found, so those fields are empty."
     }
    ]
   }

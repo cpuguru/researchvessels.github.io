@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -912,7 +912,9 @@
    "status": "Retired",
    "status_basis": "The legacy registry marks it out of service. Not re-checked.",
    "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
+   "status_source": "ResearchVessels.org legacy database",
+   "r2r_id": "Atlantis II",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Atlantis%20II"
   },
   "MV-0114": {
    "legacy_status": "active",
@@ -1449,11 +1451,14 @@
    }
   },
   "MV-0177": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Duke/UNC history row for the same hull as MV-0178 (Cape Fear Community College). The call sign was WRZ934, which dropped a digit. NERC C17 32KZ and R2R list WRZ8934, already on MV-0178. This id is kept so older links still resolve.",
+   "status_date": "2026-12-01",
+   "status_source": "NERC C17 32KZ Cape Hatteras",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/32KZ/",
+   "r2r_id": "Cape Hatteras",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras"
   },
   "MV-0178": {
    "legacy_status": "active",
@@ -2668,7 +2673,9 @@
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",
    "status_date": null,
-   "status_source": null
+   "status_source": null,
+   "r2r_id": "FLIP",
+   "r2r_url": "https://www.rvdata.us/search/vessel/FLIP"
   },
   "MV-0325": {
    "legacy_status": "active",
@@ -4092,11 +4099,13 @@
    }
   },
   "MV-0497": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "University of Hawaii SOEST says the ship was decommissioned in spring 2018 after its final HOT cruise in July 2018, then sold and towed to Mexico for recycling in 2019. R2R lists it inactive.",
+   "status_date": "2026-12-01",
+   "status_source": "SOEST: Ka`imikai-O-Kanaloa retires from service",
+   "status_url": "https://www.soest.hawaii.edu/soestwp/announce/news/uh-research-vessel-kaimikai-o-kanaloa-retires-from-service/",
+   "r2r_id": "Ka`imikai-O-Kanaloa"
   },
   "MV-0498": {
    "legacy_status": "active",
@@ -4312,7 +4321,9 @@
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",
    "status_date": null,
-   "status_source": null
+   "status_source": null,
+   "r2r_id": "Kila",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Kila"
   },
   "MV-0524": {
    "legacy_status": "active",
@@ -5309,18 +5320,24 @@
    "status_source": null
   },
   "MV-0642": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "University of Hawaii history row for the hull now named Alpha Crucis (MV-0051). R2R catalogs one inactive ship, Moana Wave, IMO 7319008, operator University of Hawaii, cruises 1987-1999. This id is kept so older links still resolve. It is not a second hull.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R vessel catalog (CC0); directory record MV-0051",
+   "status_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+   "r2r_id": "Moana Wave",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
   },
   "MV-0643": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "University of Hawaii history row for the hull now named Alpha Crucis (MV-0051). R2R catalogs one inactive ship, Moana Wave, IMO 7319008, operator University of Hawaii, cruises 1987-1999. This id is kept so older links still resolve. It is not a second hull.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R vessel catalog (CC0); directory record MV-0051",
+   "status_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+   "r2r_id": "Moana Wave",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
   },
   "MV-0644": {
    "legacy_status": "active",
@@ -9013,7 +9030,9 @@
    "status": "Retired",
    "status_basis": "The legacy registry marks it out of service. Not re-checked.",
    "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
+   "status_source": "ResearchVessels.org legacy database",
+   "r2r_id": "Townsend Cromwell",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Townsend%20Cromwell"
   },
   "MV-1084": {
    "legacy_status": "active",
@@ -9897,6 +9916,55 @@
     "label": "operator page",
     "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
    }
+  },
+  "MV-1189": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "R2R lists Eltanin inactive (Lamont-Doherty Earth Observatory, ICES 31ET, 61 cruises from 1962 to 1972). NERC C17 31ET: built 1957, reclassified AGOR-8 in 1962, sold to the Argentine Navy in 1975 and renamed Islas Orcadas.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R vessel catalog (CC0) and NERC C17 31ET",
+   "status_url": "https://www.rvdata.us/search/vessel/Eltanin",
+   "r2r_id": "Eltanin",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Eltanin"
+  },
+  "MV-1190": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "R2R lists Vema inactive (Lamont-Doherty Earth Observatory, ICES 31VE, call sign J8RU, IMO 7738383, 324 cruises from 1954 to 1981). NERC C17 31VE: built 1923 as the yacht Hussar, research service from 1953, retired 1981, sold 1982 and renamed Mandalay.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R vessel catalog (CC0) and NERC C17 31VE",
+   "status_url": "https://www.rvdata.us/search/vessel/Vema",
+   "r2r_id": "Vema",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Vema"
+  },
+  "MV-1191": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "R2R lists Robert D. Conrad inactive (Lamont-Doherty Earth Observatory, ICES 31RD, call sign WHBA, IMO 7742140, hull AGOR-3, 302 cruises from 1962 to 1989). NERC C17 31RD records the same call sign and IMO and a 1989 decommissioning.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R vessel catalog (CC0) and NERC C17 31RD",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/31RD/",
+   "r2r_id": "Robert D. Conrad"
+  },
+  "MV-1192": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Not in the R2R vessel catalog. R2R cruise holdings list 10 University of Hawaii cruises on Kaimalino (ICES 33KA), all Hawaii Ocean Time-series cruises, from HOT-4 (24 February 1989) through HOT-19 (23 July 1990). HOT cruise reports call the ship SSP Kaimalino.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R cruise catalog (CC0) and HOT cruise summaries",
+   "status_url": "https://hahana.soest.hawaii.edu/hot/hot-dogs/crsinfo/summary.html",
+   "r2r_id": "Kaimalino",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Kaimalino"
+  },
+  "MV-1193": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Not in the R2R vessel catalog. R2R cruise holdings list two University of Hawaii cruises on Na'Ina (ICES 33NA): HOT-21 (17 November 1990) and HOT-48 (24 July 1993). The HOT summary lists M/V Na'Ina in 1990 and R/V Na'Ina in 1993.",
+   "status_date": "2026-12-01",
+   "status_source": "R2R cruise catalog (CC0) and HOT cruise summaries",
+   "status_url": "https://hahana.soest.hawaii.edu/hot/hot-dogs/crsinfo/summary.html",
+   "r2r_id": "Na'Ina",
+   "r2r_url": "https://www.rvdata.us/search/vessel/Na%27Ina"
   }
  }
 }
