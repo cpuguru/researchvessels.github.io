@@ -46,6 +46,77 @@ ok('one Update a vessel form holds specs and equipment; the old equipment headin
 ok('SCF survey is linked, there is no do-not-publish opt-out, and the form copy has no em dash',
   ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&ready.optOut===false&&ready.holdName===false&&ready.holdDate===false&&ready.dateField&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
 
+const accState=await ev(`(()=>{
+  const btn=document.getElementById('core-expand-all');
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  return {
+    label:btn&&btn.textContent,
+    type:btn&&btn.getAttribute('type'),
+    controls:btn&&btn.getAttribute('aria-controls'),
+    cls:btn&&btn.className,
+    parents:panels.filter(p=>p.hasAttribute('data-bs-parent')).length,
+    n:panels.length,
+    open:panels.filter(p=>p.classList.contains('show')).map(p=>p.id),
+    name:(document.getElementById('f-name')||{}).value,
+    progress:(document.getElementById('core-progress-text')||{}).textContent
+  };
+})()`);
+ok('accordion starts with Identity open and an Expand all button',
+  accState&&accState.label==='Expand all'&&accState.type==='button'&&accState.n===10&&accState.parents===0
+  &&accState.open.length===1&&accState.open[0]==='core-identity-panel'
+  &&accState.controls==='core-identity-panel core-specs-panel core-speed-panel core-capacity-panel core-propulsion-panel core-refit-panel core-service-panel eq-editor-panel core-contacts-panel core-review-panel'
+  &&/\bbtn\b/.test(accState.cls||'')&&/\bbtn-sm\b/.test(accState.cls||'')&&/\bbtn-outline-secondary\b/.test(accState.cls||'')
+  &&accState.name==='Hugh R. Sharp'&&/of 16 sections included/.test(accState.progress||''),accState);
+
+const toggled=await ev(`(async()=>{
+  const btn=document.getElementById('core-expand-all');
+  const panels=()=>[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const headers=()=>[...document.querySelectorAll('#core-acc .accordion-button')];
+  const waitFor=(pred)=>{
+    const t0=Date.now();
+    return new Promise(resolve=>{
+      const tick=()=>{if(pred()||Date.now()-t0>4000)resolve();else setTimeout(tick,40)};
+      tick();
+    });
+  };
+  btn.click();
+  await waitFor(()=>panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all');
+  const afterExpand={
+    label:btn.textContent,
+    open:panels().filter(p=>p.classList.contains('show')).length,
+    headers:headers().filter(b=>b.getAttribute('aria-expanded')==='true'&&!b.classList.contains('collapsed')).length
+  };
+  const specsBtn=document.querySelector('#core-specs .accordion-button');
+  specsBtn.click();
+  await waitFor(()=>!document.getElementById('core-specs-panel').classList.contains('show')&&btn.textContent==='Expand all');
+  const afterManual={
+    label:btn.textContent,
+    open:panels().filter(p=>p.classList.contains('show')).length,
+    specs:document.getElementById('core-specs-panel').classList.contains('show'),
+    aria:specsBtn.getAttribute('aria-expanded'),
+    collapsed:specsBtn.classList.contains('collapsed')
+  };
+  btn.click();
+  await waitFor(()=>panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all');
+  btn.click();
+  await waitFor(()=>panels().every(p=>!p.classList.contains('show'))&&btn.textContent==='Expand all');
+  return {
+    afterExpand,afterManual,
+    label:btn.textContent,
+    open:panels().filter(p=>p.classList.contains('show')).length,
+    closed:headers().filter(b=>b.getAttribute('aria-expanded')==='false'&&b.classList.contains('collapsed')).length,
+    name:document.getElementById('f-name').value,
+    progress:document.getElementById('core-progress-text').textContent
+  };
+})()`);
+ok('Expand all opens every section, a manual close updates the label, and Collapse all closes them',
+  toggled&&toggled.afterExpand.label==='Collapse all'&&toggled.afterExpand.open===10&&toggled.afterExpand.headers===10
+  &&toggled.afterManual.label==='Expand all'&&toggled.afterManual.open===9&&toggled.afterManual.specs===false&&toggled.afterManual.aria==='false'&&toggled.afterManual.collapsed===true
+  &&toggled.label==='Expand all'&&toggled.open===0&&toggled.closed===10
+  &&toggled.name==='Hugh R. Sharp'&&/of 16 sections included/.test(toggled.progress||''),toggled);
+ok('accordion toggles do not log console errors',(t.T.errors||[]).length===0,t.T.errors);
+
+await nav('about.html',600);
 await nav('operators.html?id=MV-0423#core-cruise',2000);
 const oldHash=await ev(`(()=>{
   const top=document.getElementById('update-h');
@@ -128,6 +199,50 @@ ok('adding a lab still produces the equipment submission download and the ships@
   equip&&equip.grew&&equip.schema==='rv-equipment-change/1'&&(equip.added||[]).includes('New wet lab')&&equip.dl&&equip.mail.startsWith('mailto:ships@oceandata.org'),equip);
 
 await shot('core_operators_1280.png',false);
+const hashChange=await ev(`(async()=>{
+  location.hash='#all';
+  const panels=()=>[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  const t0=Date.now();
+  while(Date.now()-t0<4000){
+    if(panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all')break;
+    await new Promise(r=>setTimeout(r,40));
+  }
+  return {label:btn.textContent,open:panels().filter(p=>p.classList.contains('show')).length,n:panels().length};
+})()`);
+ok('changing the hash to #all opens every section',hashChange&&hashChange.label==='Collapse all'&&hashChange.open===10&&hashChange.n===10,hashChange);
+
+const deepErrs=[];
+await nav('about.html',800);
+await nav('operators.html?id=MV-0423#all',2500);
+deepErrs.push(...(t.T.errors||[]));
+const allHash=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  return {label:btn&&btn.textContent,open:panels.filter(p=>p.classList.contains('show')).length,n:panels.length,name:(document.getElementById('f-name')||{}).value};
+})()`);
+ok('#all starts with every section open',allHash&&allHash.label==='Collapse all'&&allHash.open===10&&allHash.n===10&&allHash.name==='Hugh R. Sharp',allHash);
+
+await nav('operators.html?id=MV-0423&expand=all',2500);
+deepErrs.push(...(t.T.errors||[]));
+const allQuery=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  return {label:btn&&btn.textContent,open:panels.filter(p=>p.classList.contains('show')).length,n:panels.length};
+})()`);
+ok('?expand=all starts with every section open',allQuery&&allQuery.label==='Collapse all'&&allQuery.open===10&&allQuery.n===10,allQuery);
+
+await nav('operators.html?id=MV-0423#core-specs',2000);
+deepErrs.push(...(t.T.errors||[]));
+const specsLink=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  const open=panels.filter(p=>p.classList.contains('show')).map(p=>p.id);
+  return {label:btn&&btn.textContent,open,specs:!!document.getElementById('f-beam')};
+})()`);
+ok('a section deep link still opens only that section',specsLink&&specsLink.label==='Expand all'&&specsLink.open.length===1&&specsLink.open[0]==='core-specs-panel'&&specsLink.specs,specsLink);
+ok('expand-all deep links do not log console errors',deepErrs.length===0,deepErrs);
+
 await viewport(375,800,true);
 await nav('operators.html?id=MV-0423',2000);
 const narrow=await ev(`document.documentElement.scrollWidth-document.documentElement.clientWidth`);

@@ -488,6 +488,39 @@
   return wrap;
  }
 
+ function accPanels(){
+  return [...document.querySelectorAll('#core-acc .accordion-collapse')];
+ }
+ function panelsAllOpen(){
+  const list=accPanels();
+  return list.length>0&&list.every(p=>p.classList.contains('show'));
+ }
+ function syncExpandBtn(){
+  const btn=document.getElementById('core-expand-all');
+  if(!btn)return;
+  btn.textContent=panelsAllOpen()?'Collapse all':'Expand all';
+ }
+ function collapseApi(){
+  return window.bootstrap&&window.bootstrap.Collapse?window.bootstrap.Collapse:null;
+ }
+ function setPanelOpen(panel,open){
+  const C=collapseApi();
+  if(C){C.getOrCreateInstance(panel,{toggle:false})[open?'show':'hide']();return}
+  panel.classList.toggle('show',!!open);
+  const headerBtn=panel.parentElement?panel.parentElement.querySelector('.accordion-button'):null;
+  if(headerBtn){
+   headerBtn.classList.toggle('collapsed',!open);
+   headerBtn.setAttribute('aria-expanded',open?'true':'false');
+  }
+ }
+ function setAllOpen(open){
+  accPanels().forEach(p=>setPanelOpen(p,open));
+  syncExpandBtn();
+ }
+ function expandAllRequested(){
+  if(location.hash.replace(/^#/,'')==='all')return true;
+  try{return new URLSearchParams(location.search).get('expand')==='all'}catch(err){return false}
+ }
  function ensureShell(root){
   if(builtShell)return;
   builtShell=true;
@@ -495,19 +528,26 @@
   const prog=h('div',{class:'progress mb-1',id:'core-progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0','aria-labelledby':'core-progress-text'},bar);
   const acc=h('div',{class:'accordion',id:'core-acc'});
   const hash=location.hash.replace(/^#/,'');
+  const openAll=expandAllRequested();
   const openId=SECTIONS.some(s=>s.id===hash)?hash:'core-identity';
+  const panelIds=[];
   SECTIONS.forEach(s=>{
    const panelId=s.id+'-panel';
-   const open=s.id===openId;
+   const open=openAll||s.id===openId;
    const btn=h('button',{class:'accordion-button'+(open?'':' collapsed'),type:'button','data-bs-toggle':'collapse','data-bs-target':'#'+panelId,'aria-expanded':open?'true':'false','aria-controls':panelId},s.title);
    const body=h('div',{class:'accordion-body',id:'body-'+s.id});
-   const panel=h('div',{id:panelId,class:'accordion-collapse collapse'+(open?' show':''),'data-bs-parent':'#core-acc'},body);
+   const panel=h('div',{id:panelId,class:'accordion-collapse collapse'+(open?' show':'')},body);
    const item=h('div',{class:'accordion-item',id:s.id},h('h3',{class:'accordion-header',id:s.id==='eq-editor'?'eq-editor-h':s.id+'-h'},btn),panel);
    acc.append(item);
+   panelIds.push(panelId);
    s._body=body;
   });
+  const expandBtn=h('button',{type:'button',class:'btn btn-sm btn-outline-secondary mt-2',id:'core-expand-all','aria-controls':panelIds.join(' ')},openAll?'Collapse all':'Expand all');
+  expandBtn.addEventListener('click',()=>setAllOpen(!panelsAllOpen()));
+  acc.addEventListener('shown.bs.collapse',syncExpandBtn);
+  acc.addEventListener('hidden.bs.collapse',syncExpandBtn);
   root.replaceChildren(
-   h('div',{class:'mb-3'},prog,h('p',{class:'small mb-0',id:'core-progress-text','aria-live':'polite'},'0 of '+PARTS.length+' sections included.')),
+   h('div',{class:'mb-3'},prog,h('p',{class:'small mb-0',id:'core-progress-text','aria-live':'polite'},'0 of '+PARTS.length+' sections included.'),expandBtn),
    acc,
    h('p',{class:'small text-body-secondary mt-3 mb-0',id:'core-status','aria-live':'polite'},'')
   );
@@ -968,6 +1008,12 @@
   if(hash)openSection(hash);
  }
  function openSection(id){
+  if(id==='all'){
+   setAllOpen(true);
+   const top=document.getElementById('update-h')||document.getElementById('core-acc');
+   if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'});
+   return;
+  }
   if(/^(core-cruise|new-cruise|cruise|c-start|c-end|c-from|c-to|c-proj|c-fund)$/.test(id)){
    const top=document.getElementById('update-h')||document.getElementById('f');
    if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'});
@@ -976,10 +1022,8 @@
   const alias=id==='eq-specs'||id==='core-specs'?'core-specs':id==='eq-editor'||id==='core-equipment'?'eq-editor':id;
   const panel=document.getElementById(alias+'-panel');
   const item=document.getElementById(alias);
-  if(panel){
-   if(window.bootstrap&&bootstrap.Collapse)bootstrap.Collapse.getOrCreateInstance(panel,{toggle:false}).show();
-   else panel.classList.add('show');
-  }
+  if(panel)setPanelOpen(panel,true);
+  syncExpandBtn();
   if(item&&item.scrollIntoView)item.scrollIntoView({block:'start'});
  }
 
