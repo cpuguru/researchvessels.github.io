@@ -64,6 +64,7 @@
   {id:'crew',sec:'core-capacity',label:'Normal crew',max:6,core:'crew',kind:'int',profile:['crew',1],inputmode:'numeric',help:'Typical number of crew. Not a list of names.'},
   {id:'technicians',sec:'core-capacity',label:'Technicians',max:6,core:'technicians',kind:'int',inputmode:'numeric',help:'Typical number of marine technicians. Not a list of names.'},
   {id:'hull_type',sec:'core-propulsion',label:'Hull type',max:80,core:'hull_type',extra:/hull type|type of ship/i},
+  {id:'ice_class',sec:'core-propulsion',label:'Ice class',max:40,core:'ice_class',help:'For example: none, or a class notation such as ICE-1C.'},
   {id:'propulsion_type',sec:'core-propulsion',label:'Propulsion type',max:80,core:'propulsion_type',extra:/^propulsion\b/i},
   {id:'shaft_hp',sec:'core-propulsion',label:'Shaft horsepower',max:12,core:'shaft_hp',kind:'decimal',inputmode:'decimal'},
   {id:'bow_thruster_type',sec:'core-propulsion',label:'Bow thruster type',max:80,core:'bow_thruster_type',help:'For example: tunnel, or none.'},
@@ -97,7 +98,7 @@
  const CORE_FROM={
   builder:'builder',year_built:'built',loa_m:'len',beam_m:'beam',draft_m:'draft',displacement_t:'displacement',gross_tonnage_itc:'gt',
   speed_cruise_kn:'speed_cruise_kn',speed_max_kn:'speed_max_kn',range_nm:'range_nm',endurance_days:'endurance_days',endurance_limited_by:'endurance_limited_by',
-  science_berths:'berths',crew_berths:'crew_berths',crew:'crew',technicians:'technicians',hull_type:'hull_type',propulsion_type:'propulsion_type',shaft_hp:'shaft_hp',
+  science_berths:'berths',crew_berths:'crew_berths',crew:'crew',technicians:'technicians',hull_type:'hull_type',ice_class:'ice_class',propulsion_type:'propulsion_type',shaft_hp:'shaft_hp',
   bow_thruster_type:'bow_thruster_type',bow_thruster_hp:'bow_thruster_hp',stern_thruster_type:'stern_thruster_type',stern_thruster_hp:'stern_thruster_hp',dp_class:'dp_class',
   primary_voltage:'primary_voltage',underway_data_system:'underway_data_system',internet:'internet',van_positions:'van_positions',van_power:'van_power',van_sea_water:'van_sea_water',
   inspection_date:'inspection_date',last_overhaul:'last_overhaul',last_drydock:'last_drydock'
@@ -111,7 +112,7 @@
   ['displacement_t','Full-load displacement','t'],['gross_tonnage_itc','Gross tonnage (ITC)'],['speed_cruise_kn','Cruise speed','kn'],['speed_max_kn','Maximum speed','kn'],
   ['range_nm','Range at cruise','nm'],['endurance_days','Endurance','days'],['endurance_limited_by','Endurance limited by'],
   ['science_berths','Science berths'],['crew_berths','Crew berths'],['crew','Normal crew'],['technicians','Technicians'],
-  ['hull_type','Hull type'],['propulsion_type','Propulsion'],['shaft_hp','Shaft horsepower','hp'],
+  ['hull_type','Hull type'],['ice_class','Ice class'],['propulsion_type','Propulsion'],['shaft_hp','Shaft horsepower','hp'],
   ['bow_thruster_type','Bow thruster'],['bow_thruster_hp','Bow thruster horsepower','hp'],['stern_thruster_type','Stern thruster'],['stern_thruster_hp','Stern thruster horsepower','hp'],
   ['dp_class','Dynamic positioning'],['last_conversion','Last conversion'],
   ['inspection_date','Inspection date'],['last_overhaul','Last overhaul'],['last_drydock','Last drydock'],
@@ -148,6 +149,19 @@
  function blankMore(type){return {status:'installed',quantity:'',notes:'',source:'',l22:'',category:DEFAULT_CAT[type]||'other',category_other:DEFAULT_OTHER[type]||''}}
  function blankCard(type){return {uid:'new-'+rid(),eqId:null,values:blankValues(type),base:blankValues(type),more:blankMore(type),baseMore:blankMore(type),measure:null,l05:null,orig:null}}
  function included(part){return !!(st&&st.include[part])}
+ const COMPILED_HINT='Prefilled from ResearchVessels.org, compiled.';
+ function demoPack(){return window.RV_CORE_DEMO&&window.RV_CORE_DEMO.vessel?window.RV_CORE_DEMO:null}
+ function isDemoId(id){const d=demoPack();return !!(d&&id&&d.vessel.id===id)}
+ function isDemoVessel(){return !!(st&&(isDemoId(st.id)||(st.v&&st.v.is_demo)))}
+ function exampleHint(){const d=demoPack();return d&&d.hint?d.hint:'Example value from the fictitious ship Big Kahuna.'}
+ function demoBanner(){const d=demoPack();return d&&d.banner?d.banner:'Example only. Big Kahuna is a fictitious ship. These values are a sample you can overwrite. Nothing is published from this page.'}
+ function vesselRecord(id){
+  const m=window.RV.byId?window.RV.byId():null;
+  if(m&&own(m,id))return m[id];
+  const d=demoPack();
+  if(d&&d.vessel.id===id)return d.vessel;
+  return null;
+ }
 
  function emptyState(id,v){
   const fields={};
@@ -255,6 +269,36 @@
   st.contactBase=contacts.filter(c=>c&&typeof c==='object').slice(0,12).map(c=>({role:str(c.role||'marine_operations'),email:str(c.email||''),url:str(c.url||'')}));
   st.contacts=st.contactBase.map(c=>Object.assign({},c));
  }
+ /* Example values for the portal-only fictitious ship. Real vessels never take this path. */
+ function prefillDemo(){
+  const demo=demoPack();if(!demo)return;
+  const vals=demo.fields||{};
+  FIELDS.forEach(f=>{
+   if(!own(vals,f.id))return;
+   const raw=vals[f.id];
+   if(raw==null||str(raw).trim()==='')return;
+   setBase(f.id,raw);
+  });
+  const src=demo.cards||{};
+  CARD_TYPES.forEach(t=>{
+   const list=src[t];
+   if(!Array.isArray(list)||!list.length)return;
+   st.cards[t]=list.filter(x=>x&&typeof x==='object').map(x=>cardFromCore(t,x));
+   st.loaded[t]=st.cards[t].map(c=>c.eqId).filter(Boolean);
+  });
+  const rows=Array.isArray(demo.contacts)?demo.contacts:[];
+  st.contactBase=rows.slice(0,12).map(contactRow);
+  st.contacts=st.contactBase.map(c=>Object.assign({},c));
+ }
+ function contactRow(raw){
+  return {
+   role:str(raw&&raw.role||'marine_operations'),
+   email:clean(raw&&raw.email).trim(),
+   url:clean(raw&&raw.url).trim(),
+   name:clean(raw&&raw.name).trim(),
+   phone:clean(raw&&raw.phone).trim()
+  };
+ }
 
  function cardFromCore(type,raw){
   const values=blankValues(type);
@@ -361,7 +405,7 @@
    st.include[t]=!!bag.include;
   });
   if(d['core-contacts']&&Array.isArray(d['core-contacts'].rows)){
-   st.contacts=d['core-contacts'].rows.slice(0,12).map(r=>({role:str(r.role||'marine_operations'),email:clean(r.email).trim(),url:clean(r.url).trim()}));
+   st.contacts=d['core-contacts'].rows.slice(0,12).map(contactRow);
   }
   if(d['core-review']&&d['core-review'].review){
    const r=d['core-review'].review;
@@ -400,7 +444,7 @@
    const row=st.fields[f.id];
    if(el.input.value!==row.value)el.input.value=row.value;
    mark(f.id);
-   if(el.hint)el.hint.hidden=!row.base;
+   if(el.hint){el.hint.textContent=isDemoVessel()?exampleHint():COMPILED_HINT;el.hint.hidden=!row.base}
   });
   const inc=id=>{const n=document.getElementById('inc-'+id);if(n)n.checked=!!st.include[id]};
   PARTS.forEach(inc);
@@ -417,6 +461,8 @@
   const rp=document.getElementById('spec-source');if(rp)rp.value=R.specSource||'';
   const note=document.getElementById('inst-note');
   if(note)note.textContent=st.skipped?String(st.skipped)+' other sensors are on file and were left off this short list. Add a card if one of them should be in the profile.':'';
+  const demoNote=document.getElementById('core-demo-note');
+  if(demoNote)demoNote.hidden=!isDemoVessel();
   progress();
  }
  function paintUrlAlso(){
@@ -477,7 +523,7 @@
   const err=h('div',{class:'small text-danger',id:f.id==='imo'?'imo-err':f.id==='mmsi'?'mmsi-err':f.id==='rebuilt_year'?'rebuilt-err':f.id==='built'?'built-err':f.id==='url'?'url-err':id+'-err'});
   input.setAttribute('aria-describedby',[f.help?id+'-help':'',err.id].filter(Boolean).join(' '));
   const flag=h('div',{class:'small rv-changed-flag',id:'chg-'+f.id},'Changed');flag.hidden=true;
-  const hint=h('div',{class:'form-text'},'Prefilled from ResearchVessels.org, compiled.');hint.hidden=true;
+  const hint=h('div',{class:'form-text rv-prefill-hint'},COMPILED_HINT);hint.hidden=true;
   input.addEventListener('input',()=>{st.fields[f.id].value=input.value;mark(f.id);progress()});
   const kids=[h('label',{class:'form-label fw-semibold small mb-1',for:id},f.label),input];
   if(f.help)kids.push(h('div',{class:'form-text',id:id+'-help'},f.help));
@@ -546,7 +592,9 @@
   expandBtn.addEventListener('click',()=>setAllOpen(!panelsAllOpen()));
   acc.addEventListener('shown.bs.collapse',syncExpandBtn);
   acc.addEventListener('hidden.bs.collapse',syncExpandBtn);
+  const demoNote=h('div',{id:'core-demo-note',class:'alert alert-info',role:'note',hidden:true},demoBanner());
   root.replaceChildren(
+   demoNote,
    h('div',{class:'mb-3'},prog,h('p',{class:'small mb-0',id:'core-progress-text','aria-live':'polite'},'0 of '+PARTS.length+' sections included.'),expandBtn),
    acc,
    h('p',{class:'small text-body-secondary mt-3 mb-0',id:'core-status','aria-live':'polite'},'')
@@ -731,11 +779,23 @@
    url.value=c.url;url.addEventListener('input',()=>{c.url=url.value});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove role mailbox '+(i+1)},'Remove');
    rm.addEventListener('click',()=>{sync();st.contacts.splice(i,1);renderContacts()});
-   host.append(h('div',{class:'row g-2 align-items-end mb-2'},
+   const row=h('div',{class:'row g-2 align-items-end mb-2'},
     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:rid},'Role'),role),
     h('div',{class:'col-12 col-md-4'},h('label',{class:'form-label small mb-1',for:eid},'Role mailbox'),email),
     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:uid},'Web page'),url),
-    h('div',{class:'col-12 col-md-2'},rm)));
+    h('div',{class:'col-12 col-md-2'},rm));
+   if(isDemoVessel()){
+    const nid='ct-name-'+i,pid='ct-phone-'+i;
+    const name=h('input',{class:'form-control form-control-sm',id:nid,maxlength:'80'});
+    name.value=c.name||'';name.addEventListener('input',()=>{c.name=name.value});
+    const phone=h('input',{class:'form-control form-control-sm',id:pid,type:'tel',maxlength:'20'});
+    phone.value=c.phone||'';phone.addEventListener('input',()=>{c.phone=phone.value});
+    row.append(
+     h('div',{class:'col-12 col-md-4'},h('label',{class:'form-label small mb-1',for:nid},'Name (fictitious example)'),name),
+     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:pid},'Phone (fictitious example)'),phone)
+    );
+   }
+   host.append(row);
   });
   const add=document.getElementById('eq-add-contact');if(add)add.disabled=st.contacts.length>=12;
  }
@@ -755,7 +815,9 @@
   });
   st.contacts.forEach((c,i)=>{
    const role=document.getElementById('ct-role-'+i),email=document.getElementById('ct-email-'+i),url=document.getElementById('ct-url-'+i);
+   const name=document.getElementById('ct-name-'+i),phone=document.getElementById('ct-phone-'+i);
    if(role)c.role=role.value;if(email)c.email=email.value.trim();if(url)c.url=url.value.trim();
+   if(name)c.name=name.value.trim();if(phone)c.phone=phone.value.trim();
   });
   const g=(id,fn)=>{const n=document.getElementById(id);if(n)fn(n)};
   g('effective',n=>{st.review.effective=n.value});g('source',n=>{st.review.source=n.value});g('rev-role',n=>{st.review.role=n.value});g('eq-email',n=>{st.review.email=n.value.trim()});g('rev-lang',n=>{st.review.lang=n.value});g('spec-source',n=>{st.review.specSource=n.value.trim()});g('rev-confirm',n=>{st.review.confirm=n.checked});
@@ -980,12 +1042,13 @@
   }).catch(()=>{});
  }
  function load(id,skipDraft){
-  const v=window.RV.byId()[id];if(!v)return;
+  const v=vesselRecord(id);if(!v)return;
   emptyState(id,v);
-  prefill(v);
+  if(isDemoId(id)||v.is_demo)prefillDemo();
+  else prefill(v);
   const had=!skipDraft&&applyDraft(readDraft());
   paint();
-  refreshR2R(id);
+  if(!(isDemoId(id)||v.is_demo))refreshR2R(id);
   const diff=document.getElementById('diff');if(diff)diff.replaceChildren();
   if(had)setStatus('Restored a copy saved in this browser. It has not been submitted.');
   else setStatus('');
@@ -998,6 +1061,10 @@
   ensureShell(root);
   const prev=document.getElementById('preview');
   if(prev&&!prev.dataset.coreBound){prev.dataset.coreBound='1';prev.addEventListener('click',preview)}
+  const pdfBtn=document.getElementById('core-download-pdf');
+  if(pdfBtn&&!pdfBtn.dataset.coreBound){pdfBtn.dataset.coreBound='1';pdfBtn.addEventListener('click',downloadVesselPdf)}
+  const printBtn=document.getElementById('core-print');
+  if(printBtn&&!printBtn.dataset.coreBound){printBtn.dataset.coreBound='1';printBtn.addEventListener('click',()=>{if(!st)return;sync();const report=makeVesselReport();if(report)printVesselReport(report)})}
   if(!pickEl.dataset.coreBound){pickEl.dataset.coreBound='1';pickEl.addEventListener('change',()=>load(pickEl.value))}
   load(pickEl.value);
   if(!window.__rvCoreHash){
@@ -1077,5 +1144,169 @@
   host.append(col);
  }
 
- window.RV_CORE={init,renderPublic,openSection};
+ function reportState(){
+  const fields={};
+  FIELDS.forEach(f=>{fields[f.id]=st.fields[f.id].value});
+  const cards={};
+  CARD_TYPES.forEach(t=>{cards[t]=st.cards[t].map(c=>Object.assign({},c.values))});
+  return {
+   id:st.id,
+   name:st.fields.name.value||(st.v&&st.v.name)||'',
+   isDemo:isDemoVessel(),
+   fields:fields,
+   cards:cards,
+   contacts:st.contacts.map(c=>({role:c.role,email:c.email,url:c.url,name:c.name||'',phone:c.phone||''}))
+  };
+ }
+ function makeVesselReport(){
+  const api=window.RV_CORE_REPORT;
+  if(!api||typeof api.buildVesselReport!=='function')return null;
+  return api.buildVesselReport(reportState());
+ }
+ function downloadVesselPdf(){
+  if(!st)return;
+  sync();
+  const report=makeVesselReport();
+  window.__rvLastReport=report;
+  if(!report)return;
+  const JsPDF=window.jspdf&&window.jspdf.jsPDF;
+  if(typeof JsPDF!=='function'){printVesselReport(report);return}
+  try{
+   const doc=new JsPDF({unit:'pt',format:'letter'});
+   if(typeof doc.autoTable!=='function'){printVesselReport(report);return}
+   renderVesselPdf(doc,report);
+   doc.save(report.filename);
+  }catch(err){
+   printVesselReport(report);
+  }
+ }
+ function pageBox(doc){
+  const ps=doc.internal&&doc.internal.pageSize;
+  const w=ps&&(typeof ps.getWidth==='function'?ps.getWidth():ps.width);
+  const hgt=ps&&(typeof ps.getHeight==='function'?ps.getHeight():ps.height);
+  return {w:w||612,h:hgt||792};
+ }
+ function textLines(doc,text,width){
+  const s=str(text);
+  if(typeof doc.splitTextToSize==='function')return doc.splitTextToSize(s,width);
+  return [s];
+ }
+ function renderVesselPdf(doc,report){
+  const margin=54;
+  const box=pageBox(doc);
+  const maxW=box.w-margin*2;
+  let y=margin;
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(20);
+  doc.setTextColor(0,0,0);
+  textLines(doc,report.title,maxW).forEach(line=>{doc.text(line,margin,y);y+=24});
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(12);
+  const intro=[];
+  if(report.notice)intro.push(report.notice);
+  (report.header||[]).forEach(line=>{if(line)intro.push(line)});
+  intro.forEach(line=>{
+   const lines=textLines(doc,line,maxW);
+   if(y>box.h-80){doc.addPage();y=margin}
+   lines.forEach(part=>{doc.text(part,margin,y);y+=16});
+   y+=4;
+  });
+  y+=6;
+  function drawTable(heading,rows){
+   if(!rows||!rows.length)return;
+   if(y>pageBox(doc).h-120){doc.addPage();y=margin}
+   doc.setFont('helvetica','bold');
+   doc.setFontSize(16);
+   doc.setTextColor(0,0,0);
+   textLines(doc,heading,maxW).forEach(line=>{doc.text(line,margin,y);y+=20});
+   doc.autoTable({
+    startY:y,
+    head:[['Field','Value']],
+    body:rows.map(r=>[str(r.label),str(r.value)]),
+    margin:{left:margin,right:margin,bottom:56},
+    theme:'grid',
+    styles:{font:'helvetica',fontSize:12,textColor:[0,0,0],cellPadding:4,overflow:'linebreak'},
+    headStyles:{fillColor:[255,255,255],textColor:[0,0,0],fontStyle:'bold',fontSize:12,lineWidth:0.4,lineColor:[0,0,0]},
+    bodyStyles:{lineWidth:0.3,lineColor:[0,0,0]}
+   });
+   y=(doc.lastAutoTable&&doc.lastAutoTable.finalY?doc.lastAutoTable.finalY:y)+22;
+  }
+  (report.sections||[]).forEach(sec=>drawTable(sec.heading,sec.rows));
+  let lastGroup='';
+  (report.cards||[]).forEach(card=>{
+   if(card.group&&card.group!==lastGroup){
+    lastGroup=card.group;
+    if(y>pageBox(doc).h-100){doc.addPage();y=margin}
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(16);
+    doc.text(card.group,margin,y);
+    y+=18;
+   }
+   drawTable(card.title||card.group||'Equipment',card.rows);
+  });
+  if(report.contacts&&report.contacts.length){
+   if(y>pageBox(doc).h-100){doc.addPage();y=margin}
+   doc.setFont('helvetica','bold');
+   doc.setFontSize(16);
+   doc.text('Role mailboxes (fictitious example)',margin,y);
+   y+=18;
+   report.contacts.forEach(c=>drawTable(c.title||'Role mailbox',c.rows));
+  }
+  const n=typeof doc.getNumberOfPages==='function'?doc.getNumberOfPages():1;
+  const footer=report.footer||'A feature of ResearchVessels.org';
+  for(let i=1;i<=n;i++){
+   if(typeof doc.setPage==='function')doc.setPage(i);
+   const size=pageBox(doc);
+   doc.setFont('helvetica','normal');
+   doc.setFontSize(12);
+   doc.setTextColor(0,0,0);
+   const width=typeof doc.getTextWidth==='function'?doc.getTextWidth(footer):footer.length*6;
+   doc.text(footer,Math.max(margin,(size.w-width)/2),size.h-36);
+  }
+ }
+ function rowsTable(rows){
+  const body=h('tbody');
+  (rows||[]).forEach(r=>{
+   if(!r)return;
+   body.append(h('tr',{},h('th',{scope:'row'},r.label||''),h('td',{},r.value||'')));
+  });
+  return h('table',{},body);
+ }
+ function printVesselReport(report){
+  if(!report)return;
+  let host=document.getElementById('core-print-root');
+  if(!host){
+   host=h('div',{id:'core-print-root'});
+   document.body.append(host);
+  }
+  const bits=[h('h1',{},report.title||'Core profile')];
+  if(report.notice)bits.push(h('p',{},report.notice));
+  (report.header||[]).forEach(line=>{if(line)bits.push(h('p',{},line))});
+  (report.sections||[]).forEach(sec=>{
+   bits.push(h('h2',{},sec.heading||''));
+   bits.push(rowsTable(sec.rows));
+  });
+  let lastGroup='';
+  (report.cards||[]).forEach(card=>{
+   if(card.group&&card.group!==lastGroup){lastGroup=card.group;bits.push(h('h2',{},card.group))}
+   bits.push(h('h3',{},card.title||''));
+   bits.push(rowsTable(card.rows));
+  });
+  if(report.contacts&&report.contacts.length){
+   bits.push(h('h2',{},'Role mailboxes (fictitious example)'));
+   report.contacts.forEach(c=>{
+    bits.push(h('h3',{},c.title||''));
+    bits.push(rowsTable(c.rows));
+   });
+  }
+  bits.push(h('p',{class:'rv-print-footer'},report.footer||'A feature of ResearchVessels.org'));
+  host.replaceChildren(...bits);
+  if(typeof window.print==='function')window.print();
+ }
+
+ window.RV_CORE={init,renderPublic,openSection,downloadVesselPdf,printVesselReport,reportState};
+ if(window.RV_CORE_REPORT){
+  window.RV_CORE.buildVesselReport=window.RV_CORE_REPORT.buildVesselReport;
+  window.RV_CORE.pdfFilename=window.RV_CORE_REPORT.pdfFilename;
+ }
 })();
