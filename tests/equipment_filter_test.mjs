@@ -99,6 +99,82 @@ ok('R2R device types load from the slim index, with a legend and a label per che
   &&r2rReady.skipped.includes('Taani')&&r2rReady.skipped.includes('Seward Johnson'),
   r2rReady);
 
+const menu=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  const sel=document.getElementById('eq-vessel');
+  const label=document.querySelector('label[for="eq-vessel"]');
+  const opts=[...sel.options].map(o=>({value:o.value,text:o.textContent}));
+  const values=opts.map(o=>o.value).filter(Boolean);
+  const listed=[...document.querySelectorAll('#eq-results [data-vessel-id]')].map(li=>li.getAttribute('data-vessel-id'));
+  const r2rIds=Object.keys((RV_EQ_SEARCH.index()||{}).vessels||{});
+  const expect=new Set([...listed,...r2rIds]);
+  const names=opts.slice(1).map(o=>o.text);
+  const sorted=names.slice().sort((a,b)=>a.localeCompare(b)||0);
+  return {
+    label:label&&label.textContent,
+    cls:sel.className,
+    first:opts[0],
+    n:values.length,
+    listed:listed.length,
+    r2r:r2rIds.length,
+    same:values.length===expect.size&&[...expect].every(id=>values.includes(id))&&listed.every(id=>values.includes(id)),
+    alpha:names.join('\\n')===sorted.join('\\n'),
+    dup:new Set(values).size===values.length,
+    tags:sel.querySelectorAll('img,script').length,
+    html:sel.innerHTML.slice(0,180)
+  };
+})()`);
+ok('vessel menu lists every ship on the page plus the R2R index, sorted, with All vessels first',
+  menu&&menu.label==='Vessel'&&menu.cls.split(/\s+/).includes('form-select')
+  &&menu.first&&menu.first.value===''&&menu.first.text==='All vessels'
+  &&menu.same&&menu.alpha&&menu.dup&&menu.n===menu.listed+21&&menu.r2r===37
+  &&menu.tags===0&&!/<script/i.test(menu.html),
+  menu);
+
+const vesselOnly=await ev(`(()=>{
+  const sel=document.getElementById('eq-vessel');
+  sel.value='MV-0988';
+  sel.dispatchEvent(new Event('change'));
+  const r=RV_EQ_SEARCH.search();
+  const li=document.querySelector('#eq-results [data-vessel-id]');
+  const dev=[...((li&&li.querySelectorAll('[data-device]'))||[])].map(el=>el.textContent);
+  return {ids:r.rows.map(x=>x.id),vessel:r.f.vessel,url:location.search,dev:dev.slice(0,4),nDev:dev.length,shown:document.querySelectorAll('#eq-results [data-vessel-id]').length};
+})()`);
+ok('choosing Sikuliaq filters the list to that ship and includes its R2R equipment',
+  vesselOnly&&vesselOnly.ids.join()==='MV-0988'&&vesselOnly.vessel==='MV-0988'&&vesselOnly.shown===1
+  &&vesselOnly.url.includes('vessel=MV-0988')&&!vesselOnly.url.includes('q=')
+  &&vesselOnly.nDev>=1&&vesselOnly.dev.some(t=>/ADCP|Multibeam|EM30/.test(t)),
+  vesselOnly);
+
+const vesselText=await ev(`(()=>{
+  document.getElementById('eq-q').value='EM304';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0988"]');
+  return {ids:r.rows.map(x=>x.id),q:r.f.q,vessel:r.f.vessel,url:location.search,text:li?li.textContent:''};
+})()`);
+ok('vessel and free text use AND, so EM304 on Sikuliaq still matches',
+  vesselText&&vesselText.ids.join()==='MV-0988'&&vesselText.q==='em304'&&vesselText.vessel==='MV-0988'
+  &&vesselText.url.includes('vessel=MV-0988')&&vesselText.url.includes('q=EM304')
+  &&/EM304/.test(vesselText.text||''),
+  vesselText);
+
+const vesselMiss=await ev(`(()=>{
+  document.getElementById('eq-q').value='ECO-FLNTU';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  const urlNone=location.search;
+  document.getElementById('eq-vessel').value='';
+  document.getElementById('eq-vessel').dispatchEvent(new Event('change'));
+  const all=RV_EQ_SEARCH.search();
+  return {none:r.rows.length,urlNone,all:all.rows.map(x=>x.id),urlAll:location.search,vessel:all.f.vessel};
+})()`);
+ok('All vessels clears the vessel filter and leaves the free-text filter in place',
+  vesselMiss&&vesselMiss.none===0&&vesselMiss.urlNone.includes('vessel=MV-0988')&&vesselMiss.urlNone.includes('q=ECO-FLNTU')
+  &&vesselMiss.vessel===''&&!vesselMiss.urlAll.includes('vessel=')&&vesselMiss.urlAll.includes('q=ECO-FLNTU')
+  &&vesselMiss.all.includes('MV-0423')&&vesselMiss.all.length>1,
+  vesselMiss);
+
 const model=await ev(`(()=>{
   document.getElementById('eq-clear').click();
   document.getElementById('eq-q').value='OS-150';
@@ -220,6 +296,51 @@ ok('hostile R2R make, model, and device label stay text',
   &&hostile.tags===0&&!/<script>/i.test(hostile.html)&&/&lt;script&gt;/.test(hostile.html)
   &&/</.test(hostile.label)&&!/<img/i.test(hostile.labelHtml)&&hostile.href===false,
   hostile);
+
+const nameXss=await ev(`(()=>{
+  const v=RV.byId()['MV-0152'];
+  const old=v.name;
+  v.name='<img src=x onerror=alert(1)>';
+  RV_EQ_SEARCH.fillVessels();
+  const sel=document.getElementById('eq-vessel');
+  const opt=[...sel.options].find(o=>o.value==='MV-0152');
+  const out={text:opt?opt.textContent:'',html:opt?opt.innerHTML:'',tags:sel.querySelectorAll('img,script').length};
+  v.name=old;
+  RV_EQ_SEARCH.fillVessels();
+  return out;
+})()`);
+ok('a hostile vessel name stays text in the dropdown',
+  nameXss&&nameXss.text==='<img src=x onerror=alert(1)>'&&nameXss.tags===0&&!/<img/i.test(nameXss.html)&&/&lt;img/.test(nameXss.html),
+  nameXss);
+
+await nav('equipment-search.html?vessel=MV-0988&q=EM304',1600);
+const linked=await waitEv(t,`(()=>{
+  const sel=document.getElementById('eq-vessel');
+  const q=document.getElementById('eq-q');
+  if(!sel||sel.value!=='MV-0988'||!q||q.value!=='EM304')throw new Error('query not applied');
+  const s=window.RV_EQ_SEARCH;
+  if(!s||!s.index()||!s.index().vessels['MV-0988'])throw new Error('r2r not ready');
+  const r=s.search();
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0988"]');
+  return {ids:r.rows.map(x=>x.id),text:li?li.textContent:'',url:location.search};
+})()`);
+ok('?vessel=MV-0988&q=EM304 opens Sikuliaq already filtered, with the R2R row',
+  linked&&linked.ids.join()==='MV-0988'&&/EM304/.test(linked.text||'')&&linked.url.includes('vessel=MV-0988')&&linked.url.includes('q=EM304'),
+  linked);
+
+await nav('equipment-search.html?vessel=not-a-ship&q=EM124',1600);
+const badVessel=await waitEv(t,`(()=>{
+  const sel=document.getElementById('eq-vessel');
+  const q=document.getElementById('eq-q');
+  if(!sel||!q||q.value!=='EM124')throw new Error('text not applied');
+  const r=RV_EQ_SEARCH.search();
+  return {value:sel.value,ids:r.rows.map(x=>x.id),vessel:r.f.vessel};
+})()`);
+ok('a vessel query that is not an MV id is ignored and free text still runs',
+  badVessel&&badVessel.value===''&&badVessel.vessel===''&&badVessel.ids.includes('MV-0112'),
+  badVessel);
+
+ok('equipment search reported no console errors',t.T.errors.length===0,t.T.errors.slice(0,6));
 
 await nav('vessel.html?id=MV-0112',2500);
 const ship=await waitEv(t,`(()=>{

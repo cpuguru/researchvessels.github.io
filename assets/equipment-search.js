@@ -3,7 +3,9 @@
    data/equipment.js (RV_EQUIP) and, once loaded, the slim R2R index
    data/equipment/r2r/search.json (make, model, device type). Full per-vessel
    inventories stay in data/equipment/r2r/MV-####.json and are not fetched here.
-   Results are built with RV.h (text nodes only). */
+   The vessel menu uses the same candidate ids as the result list (capability
+   records, plus the R2R index and compiled equipment once those are loaded).
+   Results and menu options are built with RV.h (text nodes only). */
 (function(){
   'use strict';
   const h=(...a)=>RV.h(...a);
@@ -21,6 +23,7 @@
 
   let r2r=null;
   let loadP=null;
+  let vesselTouched=false;
 
   const clip=(v,n)=>str(v).replace(/[\u0000-\u001f\u007f]/g,'').slice(0,n);
   const capsRoot=()=>{
@@ -136,10 +139,16 @@
 
   const selected=()=>[...document.querySelectorAll('#eq-filters input[type=checkbox]:checked')].map(el=>el.value).filter(k=>CAT[k]);
   const selectedDevices=()=>[...document.querySelectorAll('#eq-devices input[type=checkbox]:checked')].map(el=>el.value).filter(k=>r2r&&own(r2r.typeLabel,k));
+  const vesselId=()=>{
+    const el=document.getElementById('eq-vessel');
+    const v=el?str(el.value).trim():'';
+    return ID_RE.test(v)?v:'';
+  };
   const filters=()=>({
     q:str(document.getElementById('eq-q').value).trim().toLowerCase(),
     cats:selected(),
-    devices:selectedDevices()
+    devices:selectedDevices(),
+    vessel:vesselId()
   });
 
   const candidateIds=(active)=>{
@@ -160,11 +169,12 @@
   const search=()=>{
     const f=filters();
     let by={};try{by=RV.byId()}catch(e){by={}}
-    const active=!!(f.q||f.cats.length||f.devices.length);
+    const active=!!(f.q||f.cats.length||f.devices.length||f.vessel);
     const rows=[];
     let ships=0;
     eachCap((_,rec)=>{if(itemsOf(rec).length)ships++});
     candidateIds(active).forEach(id=>{
+      if(f.vessel&&id!==f.vessel)return;
       const items=capItems(id);
       if(!active&&!items.length)return;
       if(f.cats.some(k=>!items.some(it=>it.category===k)))return;
@@ -193,6 +203,8 @@
           }
           return true;
         });
+      }else if(f.vessel){
+        devHits=r2rRows(id);
       }
       const equipHits=!f.q?[]:equipRec(id).filter(it=>{
         if(!it||it.status==='removed'||isR2RItem(it))return false;
@@ -213,8 +225,33 @@
         r2rUrl:pack&&pack.url?pack.url:''
       });
     });
-    rows.sort((a,b)=>a.name.localeCompare(b.name));
+    rows.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
     return {rows,ships,f,r2rReady:!!r2r};
+  };
+
+  /* Same ids the result list can draw: category records, and once the slim
+     index is loaded, every R2R vessel plus compiled equipment records. */
+  const shipName=id=>{
+    let by={};try{by=RV.byId()}catch(e){by={}}
+    const v=own(by,id)?by[id]:null;
+    return clip(v&&v.name?v.name:id,200);
+  };
+  const roster=()=>{
+    const rows=[];
+    candidateIds(true).forEach(id=>rows.push({id:id,name:shipName(id)}));
+    rows.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+    return rows;
+  };
+
+  const fillVessels=()=>{
+    const sel=document.getElementById('eq-vessel');
+    if(!sel)return;
+    const prev=str(sel.value).trim();
+    const fromUrl=str(RV.qs('vessel')).trim();
+    sel.replaceChildren(h('option',{value:''},'All vessels'));
+    roster().forEach(s=>sel.append(h('option',{value:s.id},s.name)));
+    const want=vesselTouched?prev:(ID_RE.test(prev)?prev:(ID_RE.test(fromUrl)?fromUrl:''));
+    sel.value=[...sel.options].some(o=>o.value===want)?want:'';
   };
 
   const deviceLine=(row)=>{
@@ -233,7 +270,7 @@
     const {rows,ships,f}=search();
     const count=document.getElementById('eq-count');
     const out=document.getElementById('eq-results');
-    const active=!!(f.q||f.cats.length||f.devices.length);
+    const active=!!(f.q||f.cats.length||f.devices.length||f.vessel);
     if(count){
       const noun=rows.length+' ship'+(rows.length===1?'':'s');
       count.textContent=rows.length
@@ -340,6 +377,7 @@
   const syncUrl=()=>{
     const f=filters();
     const p=new URLSearchParams();
+    if(f.vessel)p.set('vessel',f.vessel);
     if(f.q)p.set('q',document.getElementById('eq-q').value.trim());
     f.cats.forEach(k=>p.append('cat',k));
     f.devices.forEach(k=>p.append('device',k));
@@ -352,8 +390,11 @@
     if(!window.RV||!document.getElementById('eq-search'))return;
     fillControls();
     fillDevices();
+    fillVessels();
     const q=document.getElementById('eq-q');
     q.addEventListener('input',()=>{syncUrl();render()});
+    const vessel=document.getElementById('eq-vessel');
+    if(vessel)vessel.addEventListener('change',()=>{vesselTouched=true;syncUrl();render()});
     document.getElementById('eq-filters').addEventListener('change',ev=>{
       if(ev.target&&ev.target.type==='checkbox'){syncUrl();render()}
     });
@@ -363,16 +404,19 @@
     });
     document.getElementById('eq-clear').addEventListener('click',()=>{
       q.value='';
+      vesselTouched=true;
+      if(vessel)vessel.value='';
       document.querySelectorAll('#eq-filters input[type=checkbox], #eq-devices input[type=checkbox]').forEach(el=>{el.checked=false});
       syncUrl();render();
     });
     render();
-    loadIndex().then(()=>{fillDevices();render()});
+    loadIndex().then(()=>{fillDevices();fillVessels();render()});
   });
   window.RV_EQ_SEARCH={
     search:search,
     ready:loadIndex(),
     index:()=>r2r,
-    applyIndex:data=>{r2r=takeIndex(data);fillDevices();render();return r2r}
+    fillVessels:fillVessels,
+    applyIndex:data=>{r2r=takeIndex(data);fillDevices();fillVessels();render();return r2r}
   };
 })();
