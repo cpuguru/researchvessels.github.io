@@ -79,10 +79,147 @@ ok('Clear filters removes the text, the checkboxes, and the URL query',
   cleared&&cleared.q===''&&cleared.cats.length===0&&cleared.checked===0&&cleared.n>4&&cleared.url==='',
   cleared);
 
+const r2rReady=await waitEv(t,`(()=>{
+  const s=window.RV_EQ_SEARCH;
+  if(!s||!s.ready||typeof s.ready.then!=='function')throw new Error('search ready missing');
+  return s.ready.then(idx=>fetch('data/equipment/r2r/index.json',{credentials:'same-origin'}).then(r=>r.json()).then(index=>{
+    const host=document.getElementById('eq-devices');
+    const boxes=host?host.querySelectorAll('input[type=checkbox]').length:0;
+    if(!idx||!idx.types||idx.types.length<10||boxes<10)throw new Error('device types not ready');
+    const legend=(host.querySelector('legend')||{}).textContent||'';
+    const ids=Object.keys(index.vessels||{});
+    return {types:idx.types.length,vessels:idx.vesselCount,indexVessels:ids.length,boxes,legend,fetched:idx.fetched,
+      hasSikuliaq:ids.includes('MV-0988'),skipped:(index.skipped||[]).map(row=>row.r2r_id)};
+  }));
+})()`);
+ok('R2R device types load from the slim index, with a legend and a label per checkbox',
+  r2rReady&&r2rReady.types>=30&&r2rReady.vessels===37&&r2rReady.vessels===r2rReady.indexVessels
+  &&r2rReady.boxes===r2rReady.types&&r2rReady.hasSikuliaq
+  &&r2rReady.legend==='R2R device types'&&r2rReady.fetched==='2026-12-01'
+  &&r2rReady.skipped.includes('Taani')&&r2rReady.skipped.includes('Seward Johnson'),
+  r2rReady);
+
+const model=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='OS-150';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0152"]');
+  const note=li&&li.querySelector('[data-r2r-source]');
+  const link=note&&note.querySelector('a');
+  const dev=[...((li&&li.querySelectorAll('[data-device]'))||[])].map(el=>el.textContent);
+  return {
+    ids:r.rows.map(x=>x.id),
+    q:r.f.q,
+    text:li?li.textContent:'',
+    dev,
+    href:link&&link.getAttribute('href'),
+    target:link&&link.getAttribute('target'),
+    rel:link&&link.getAttribute('rel'),
+    note:note&&note.textContent,
+    img:!!(li&&li.querySelector('img,script'))
+  };
+})()`);
+ok('free text OS-150 finds Blue Heron from the R2R index, with a new-tab source link',
+  model&&model.q==='os-150'&&model.ids.includes('MV-0152')&&model.ids.length>=1
+  &&model.dev.some(t=>/ADCP/.test(t)&&/RDI/.test(t)&&/OS-150/.test(t))
+  &&/Source: R2R, fetched 2026-12-01/.test(model.note||'')
+  &&/^https:\/\/www\.rvdata\.us\/search\/vessel\/Blue%20Heron/.test(model.href||'')
+  &&model.target==='_blank'&&/noopener/.test(model.rel||'')&&model.img===false,
+  model);
+
+const legacy=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='05103';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0178"]');
+  const row=li&&li.querySelector('[data-recency="legacy"]');
+  return {id:li&&li.getAttribute('data-vessel-id'),badge:row&&row.textContent,n:document.querySelectorAll('#eq-results [data-vessel-id]').length};
+})()`);
+ok('Cape Hatteras legacy anemometer is marked Legacy in search results',
+  legacy&&legacy.id==='MV-0178'&&/Legacy/.test(legacy.badge||'')&&/05103/.test(legacy.badge||''),
+  legacy);
+
+const compiled=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='WETStar';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0191"]');
+  return {ids:r.rows.map(x=>x.id),text:li?li.textContent:'',equip:li?li.querySelectorAll('[data-equip]').length:0};
+})()`);
+ok('free text still matches compiled equipment.json rows that are not in the R2R index',
+  compiled&&compiled.ids.includes('MV-0191')&&/WETStar/.test(compiled.text)&&compiled.equip>=1,
+  compiled);
+
+const devices=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  const adcp=[...document.querySelectorAll('#eq-devices input')].find(el=>el.value==='adcp');
+  const grav=[...document.querySelectorAll('#eq-devices input')].find(el=>el.value==='gravimeter');
+  adcp.click();
+  const only=RV_EQ_SEARCH.search();
+  const blue=only.rows.find(x=>x.id==='MV-0152');
+  grav.click();
+  const both=RV_EQ_SEARCH.search();
+  return {
+    url:location.search,
+    adcp:only.rows.length,
+    blue:!!blue,
+    blueTypes:blue?blue.devices.map(row=>row[0]):[],
+    both:both.rows.length,
+    bothIds:both.rows.map(x=>x.id),
+    cats:both.f.cats,
+    devices:both.f.devices,
+    fieldsets:document.querySelectorAll('#eq-filters fieldset').length
+  };
+})()`);
+ok('device type filters use AND and do not drop the capability checkboxes',
+  devices&&devices.devices.join()==='adcp,gravimeter'&&devices.adcp>devices.both&&devices.both>=1
+  &&devices.blue&&devices.blueTypes.every(t=>t==='adcp')&&!devices.bothIds.includes('MV-0152')
+  &&devices.url.includes('device=adcp')&&devices.url.includes('device=gravimeter')
+  &&devices.fieldsets===5,
+  devices);
+
+const mixed=await ev(`(()=>{
+  document.getElementById('eq-c-multibeam').click();
+  const r=RV_EQ_SEARCH.search();
+  return {n:r.rows.length,cats:r.f.cats,devices:r.f.devices,ids:r.rows.map(x=>x.id)};
+})()`);
+ok('a capability filter still ANDs with the selected R2R device types',
+  mixed&&mixed.cats.join()==='multibeam'&&mixed.devices.join()==='adcp,gravimeter'
+  &&mixed.n>=1&&mixed.n<devices.both&&mixed.ids.includes('MV-0112'),
+  mixed);
+
+await ev(`(()=>{document.getElementById('eq-clear').click();document.getElementById('eq-q').value='OS-150';document.getElementById('eq-q').dispatchEvent(new Event('input'));return true})()`);
 await viewport(375,800,true);
 await shot('equipment-search-mobile.png');
 await viewport(1280,900,false);
 await shot('equipment-search-desktop.png');
+
+const hostile=await ev(`(()=>{
+  RV_EQ_SEARCH.applyIndex({
+    fetched:'2026-12-01',
+    types:[{id:'adcp',label:'<img src=x onerror=alert(1)>'}],
+    vessels:{'MV-0152':{url:'javascript:alert(1)',rows:[['adcp','<script>alert(1)</script>','OS-XSS','legacy']]}}
+  });
+  document.getElementById('eq-q').value='OS-XSS';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const li=document.querySelector('#eq-results [data-vessel-id="MV-0152"]');
+  const label=document.querySelector('#eq-devices label');
+  return {
+    text:li?li.textContent:'',
+    html:li?li.innerHTML:'',
+    label:label?label.textContent:'',
+    labelHtml:label?label.innerHTML:'',
+    tags:li?li.querySelectorAll('img,script').length:0,
+    href:(li&&li.querySelector('a[href^="javascript:"]'))?true:false
+  };
+})()`);
+ok('hostile R2R make, model, and device label stay text',
+  hostile&&/OS-XSS/.test(hostile.text)&&/<script>alert\(1\)<\/script>/.test(hostile.text)
+  &&hostile.tags===0&&!/<script>/i.test(hostile.html)&&/&lt;script&gt;/.test(hostile.html)
+  &&/</.test(hostile.label)&&!/<img/i.test(hostile.labelHtml)&&hostile.href===false,
+  hostile);
 
 await nav('vessel.html?id=MV-0112',2500);
 const ship=await waitEv(t,`(()=>{

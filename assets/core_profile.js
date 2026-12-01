@@ -139,6 +139,10 @@
   const r=D.vessels[id];
   return r&&typeof r==='object'?r:null;
  }
+ function isR2RItem(it){
+  const src=str(it&&it.prov&&it.prov.source);
+  return /R2R|Rolling Deck/i.test(src)||/-r2r-/.test(str(it&&it.id));
+ }
  function rid(){const a=new Uint8Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
  function blankValues(type){const o={};(CARD_FIELDS[type]||[]).forEach(f=>{o[f[0]]=''});return o}
  function blankMore(type){return {status:'installed',quantity:'',notes:'',source:'',l22:'',category:DEFAULT_CAT[type]||'other',category_other:DEFAULT_OTHER[type]||''}}
@@ -281,7 +285,7 @@
   return {uid:str(it.id),eqId:str(it.id),values,base:Object.assign({},values),more,baseMore:Object.assign({},more),measure:it.measure||null,l05:it.l05||null,orig:it};
  }
  function prefillEquipment(rec,X){
-  const items=(rec&&Array.isArray(rec.items)?rec.items:[]).filter(it=>it&&typeof it==='object'&&str(it.name));
+  const items=(rec&&Array.isArray(rec.items)?rec.items:[]).filter(it=>it&&typeof it==='object'&&str(it.name)&&!isR2RItem(it));
   const buckets={};CARD_TYPES.forEach(t=>buckets[t]=[]);
   items.forEach(it=>{
    const type=routeItem(it);if(!type)return;
@@ -517,6 +521,7 @@
    body.append(h('p',{class:'small mb-3'},'Each group has its own Include box, so you can send labs without sending winches. '),h('a',{href:'#core-specs'},'Dimensions and other specs'));
    CARD_TYPES.forEach(t=>body.append(cardFieldset(t)));
    body.append(saveBtn('Save equipment cards on this computer'));
+   body.append(h('div',{id:'r2r-inventory'}));
    return;
   }
   if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:''});renderContacts()});body.append(add,saveBtn());return}
@@ -916,12 +921,31 @@
  function showDiffError(msg){const diff=document.getElementById('diff');if(!diff)return;diff.replaceChildren(h('div',{class:'alert alert-danger small mb-0'},msg))}
  function focusInvalid(){const b=document.querySelector('#f .is-invalid');if(b&&b.focus)b.focus()}
 
+ function refreshR2R(id){
+  const host=document.getElementById('r2r-inventory');
+  if(!host||!window.RV_EQ||typeof RV_EQ.fillR2RInventory!=='function')return;
+  host.replaceChildren();
+  const rec=equipRec(id);
+  const local=(rec&&Array.isArray(rec.items)?rec.items:[]).filter(isR2RItem);
+  if(local.length){
+   const sample=local[0];
+   RV_EQ.fillR2RInventory(host,{fetched:str(sample.updated_at),r2r_url:sample.prov&&sample.prov.source_url,items:local});
+  }
+  const meta=window.RV_EQ_R2R&&RV_EQ_R2R.vessels&&own(RV_EQ_R2R.vessels,id)?RV_EQ_R2R.vessels[id]:null;
+  if(!meta||!/^MV-[0-9]{4}$/.test(id)||!window.fetch)return;
+  const token=id;
+  fetch('data/equipment/r2r/'+id+'.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(doc=>{
+   if(!st||st.id!==token||!doc||doc.vessel_id!==id)return;
+   RV_EQ.fillR2RInventory(host,doc);
+  }).catch(()=>{});
+ }
  function load(id,skipDraft){
   const v=window.RV.byId()[id];if(!v)return;
   emptyState(id,v);
   prefill(v);
   const had=!skipDraft&&applyDraft(readDraft());
   paint();
+  refreshR2R(id);
   const diff=document.getElementById('diff');if(diff)diff.replaceChildren();
   if(had)setStatus('Restored a copy saved in this browser. It has not been submitted.');
   else setStatus('');

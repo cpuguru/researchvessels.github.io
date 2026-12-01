@@ -1,0 +1,41 @@
+{
+ "schema": "rv-equipment/1",
+ "source": "R2R",
+ "fetched": "2026-12-01",
+ "vessel_id": "MV-0324",
+ "vessel_name": "Flip (FLoating Platform)",
+ "r2r_id": "FLIP",
+ "r2r_url": "https://www.rvdata.us/search/vessel/FLIP",
+ "match": "ices",
+ "ices_code": "31FP",
+ "items": [
+  {
+   "l22": null,
+   "quantity": 1,
+   "specs": "",
+   "measure": null,
+   "status": "installed",
+   "notes": {},
+   "notes_original_lang": null,
+   "updated_by_role": "ResearchVessels.org compiler",
+   "id": "MV-0324-r2r-39e913db",
+   "category": "underway",
+   "name": "INS",
+   "make": "CodaOctopus",
+   "model": "F-185",
+   "l05": "POS19",
+   "device_type": "ins",
+   "location": null,
+   "last_seen": 2017,
+   "recency": "legacy",
+   "updated_at": "2026-12-01",
+   "prov": {
+    "verification": "compiled",
+    "source": "R2R",
+    "source_url": "https://www.rvdata.us/search/vessel/FLIP",
+    "by_role": "ResearchVessels.org compiler",
+    "at": "2026-12-01"
+   }
+  }
+ ]
+}
