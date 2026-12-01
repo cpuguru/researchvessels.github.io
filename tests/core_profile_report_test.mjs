@@ -68,17 +68,18 @@ const demo=api.buildVesselReport({
   shaft_hp:'1700',
   inspection_date:'2026-03-18',
   url:'https://example.org/big-kahuna',
-  ice_class:'none',
-  dp_class:'DP-1',
-  stern_thruster_hp:'200'
+  ice_class:'None',
+  dp_class:'IMO DP Equipment Class 1',
+  stern_thruster_type:'none'
  },
  cards:{
   instruments:[
-   {description:'Gravimeter (demo)',manufacturer:'Kahuna Demo Instruments',model:'DG-100',kind:'Gravimeter',rating:'shipboard relative gravity (demo)'},
-   {description:'Magnetometer (demo)',kind:'Magnetometer'},
-   {description:'USBL positioning (demo)',kind:'USBL positioning'},
-   {description:'Mini seismic system (demo)',kind:'Seismic reflection'},
-   {description:'Dynamic positioning system (demo)',kind:'Dynamic positioning',rating:'DP-1 (demo)'}
+   {description:'Gravimeter (demo)',manufacturer:'Micro-g LaCoste',model:'Air-Sea II',kind:'Gravimeter'},
+   {description:'Magnetometer (demo)',manufacturer:'Marine Magnetics',model:'SeaSPY2',kind:'Magnetometer'},
+   {description:'USBL positioning (demo)',manufacturer:'Sonardyne',model:'Mini-Ranger 2',kind:'USBL positioning'},
+   {description:'Seismic source (demo)',manufacturer:'Applied Acoustics',model:'Dura-Spark 400',kind:'Seismic source'},
+   {description:'Seismic streamer (demo)',manufacturer:'Geometrics',model:'GeoEel',kind:'Seismic streamer',rating:'24-channel'},
+   {description:'Dynamic positioning system (demo)',manufacturer:'Kongsberg',model:'K-Pos DP-11',kind:'Dynamic positioning',rating:'IMO DP Equipment Class 1'}
   ]
  },
  contacts:[
@@ -97,12 +98,16 @@ ok('demo report names the fictitious ship and keeps the example values',
  &&!demo.header.some(line=>/Registry id/.test(line))
  &&demo.header.includes('Date: 2026-12-01')
  &&demo.sections.some(s=>s.rows.some(r=>r.label==='Length overall (m)'&&r.value==='45.11'))
- &&demo.sections.some(s=>s.rows.some(r=>r.value==='DP-1'))
- &&demo.sections.some(s=>s.rows.some(r=>r.label==='Ice class'&&r.value==='none'))
- &&demo.cards.some(c=>/Gravimeter/.test(c.title)&&c.rows.some(r=>r.value==='DG-100'))
- &&demo.cards.some(c=>/Magnetometer/.test(c.title))
- &&demo.cards.some(c=>/USBL/.test(c.title))
- &&demo.cards.some(c=>/seismic/i.test(c.title))
+ &&demo.sections.some(s=>s.rows.some(r=>r.value==='IMO DP Equipment Class 1'))
+ &&demo.sections.some(s=>s.rows.some(r=>r.label==='Ice class'&&r.value==='None'))
+ &&demo.sections.some(s=>s.rows.some(r=>r.label==='Stern thruster type'&&r.value==='none'))
+ &&!demo.sections.some(s=>s.rows.some(r=>r.label==='Stern thruster horsepower'))
+ &&demo.cards.some(c=>/Gravimeter/.test(c.title)&&c.rows.some(r=>r.value==='Air-Sea II')&&c.rows.some(r=>r.value==='Micro-g LaCoste'))
+ &&demo.cards.some(c=>c.rows.some(r=>r.value==='SeaSPY2'))
+ &&demo.cards.some(c=>c.rows.some(r=>r.value==='Mini-Ranger 2'))
+ &&demo.cards.some(c=>c.rows.some(r=>r.value==='Dura-Spark 400'))
+ &&demo.cards.some(c=>c.rows.some(r=>r.value==='GeoEel'))
+ &&demo.cards.some(c=>c.rows.some(r=>r.value==='K-Pos DP-11'))
  &&demo.contacts.length===1
  &&demo.contacts[0].rows.some(r=>r.value==='Casey Example')
  &&demo.contacts[0].rows.some(r=>r.value==='555-0101')

@@ -54,10 +54,10 @@ ok('operators.html with no id opens the fictitious Big Kahuna example',
   &&demo.values&&demo.values.name==='Big Kahuna (fictitious)'&&demo.values.len==='45.11'&&demo.values.gt==='498'
   &&demo.values.speed_cruise_kn==='10.5'&&demo.values.berths==='14'&&demo.values.shaft_hp==='1700'
   &&demo.values.inspection_date==='2026-03-18'&&demo.values.imo==='0000000'&&demo.values.mmsi==='000000000'
-  &&demo.values.url==='https://example.org/big-kahuna'&&demo.values.ice_class==='none'&&demo.values.dp_class==='DP-1'
-  &&demo.values.stern_thruster_hp==='200'&&demo.values.stern_thruster_type!=='none'
+  &&demo.values.url==='https://example.org/big-kahuna'&&demo.values.ice_class==='None'&&demo.values.dp_class==='IMO DP Equipment Class 1'
+  &&demo.values.stern_thruster_type==='none'&&demo.values.stern_thruster_hp===''
+  &&demo.blank.length===1&&demo.blank[0]==='stern_thruster_hp'
   &&/example\.org\/big-kahuna\/refit/.test(demo.values.rebuilt_source||'')
-  &&demo.blank&&demo.blank.length===0
   &&demo.noteHidden===false&&/fictitious ship/.test(demo.note||'')
   &&demo.hint==='Example value from the fictitious ship Big Kahuna.'&&demo.hintHidden===false&&demo.compiled===false
   &&demo.sections&&demo.sections.length===10
@@ -65,9 +65,14 @@ ok('operators.html with no id opens the fictitious Big Kahuna example',
   &&demo.dash===false&&demo.harper===false&&demo.scf==='https://scf.researchvessels.org',demo);
 ok('demo equipment cards include the added science systems and every card group',
   demo&&/Main lab/.test(demo.gear.labs)&&/39/.test(demo.gear.labs)
-  &&/Gravimeter/.test(demo.gear.instruments)&&/Magnetometer/.test(demo.gear.instruments)
-  &&/USBL/.test(demo.gear.instruments)&&/seismic/i.test(demo.gear.instruments)
-  &&/Dynamic positioning/.test(demo.gear.instruments)&&/DP-1/.test(demo.gear.instruments)
+  &&/Micro-g LaCoste/.test(demo.gear.instruments)&&/Air-Sea II/.test(demo.gear.instruments)
+  &&/Marine Magnetics/.test(demo.gear.instruments)&&/SeaSPY2/.test(demo.gear.instruments)
+  &&/Sonardyne/.test(demo.gear.instruments)&&/Mini-Ranger 2/.test(demo.gear.instruments)
+  &&/Applied Acoustics/.test(demo.gear.instruments)&&/Dura-Spark 400/.test(demo.gear.instruments)
+  &&/Geometrics/.test(demo.gear.instruments)&&/GeoEel/.test(demo.gear.instruments)
+  &&/Kongsberg/.test(demo.gear.instruments)&&/K-Pos DP-11/.test(demo.gear.instruments)
+  &&/IMO DP Equipment Class 1/.test(demo.gear.instruments)
+  &&!/Kahuna Demo Instruments/.test(demo.gear.instruments)
   &&demo.gear.work_decks&&demo.gear.winches&&demo.gear.handling&&demo.gear.cargo_cranes
   &&demo.gear.science_power&&demo.gear.comms
   &&demo.mail==='marine-ops@example.org'&&demo.person==='Casey Example'&&demo.phone==='555-0101'
@@ -134,7 +139,7 @@ const cleared=await ev(`(()=>{
   };
 })()`);
 ok('clearing the browser copy brings the example values back',
-  cleared&&cleared.name==='Big Kahuna (fictitious)'&&cleared.len==='45.11'&&cleared.dp==='DP-1',cleared);
+  cleared&&cleared.name==='Big Kahuna (fictitious)'&&cleared.len==='45.11'&&cleared.dp==='IMO DP Equipment Class 1',cleared);
 
 await nav('operators.html?expand=all',2000);
 const expanded=await ev(`(()=>{
