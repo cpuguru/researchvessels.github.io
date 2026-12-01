@@ -46,6 +46,54 @@ ok('one Update a vessel form holds specs and equipment; the old equipment headin
 ok('SCF survey is linked, there is no do-not-publish opt-out, and the form copy has no em dash',
   ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&ready.optOut===false&&ready.holdName===false&&ready.holdDate===false&&ready.dateField&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
 
+const pdfSharp=await ev(`(()=>{
+  const btn=document.getElementById('core-download-pdf');
+  const printBtn=document.getElementById('core-print');
+  const printSrc=String((window.RV_CORE&&RV_CORE.printVesselReport)||'');
+  function Fake(){}
+  Fake.prototype.autoTable=function(opts){this.calls=this.calls||[];this.calls.push(opts);this.lastAutoTable={finalY:220}};
+  Fake.prototype.setFont=function(){};
+  Fake.prototype.setFontSize=function(){};
+  Fake.prototype.setTextColor=function(){};
+  Fake.prototype.splitTextToSize=function(t){return [String(t)]};
+  Fake.prototype.text=function(){};
+  Fake.prototype.getTextWidth=function(t){return String(t).length*6};
+  Fake.prototype.addPage=function(){};
+  Fake.prototype.getNumberOfPages=function(){return 1};
+  Fake.prototype.setPage=function(){};
+  Fake.prototype.save=function(name){window.__savedPdf=name};
+  Fake.prototype.internal={pageSize:{getWidth:function(){return 612},getHeight:function(){return 792}}};
+  window.jspdf={jsPDF:Fake};
+  window.__savedPdf=null;
+  btn.click();
+  const rep=window.__rvLastReport||{};
+  const blob=JSON.stringify(rep);
+  return {
+    type:btn&&btn.getAttribute('type'),
+    cls:btn&&btn.className,
+    printType:printBtn&&printBtn.getAttribute('type'),
+    saved:window.__savedPdf,
+    filename:rep.filename,
+    isDemo:rep.isDemo,
+    title:rep.title,
+    footer:rep.footer,
+    name:(document.getElementById('f-name')||{}).value,
+    ice:(document.getElementById('f-ice_class')||{}).value,
+    bannerHidden:!!(document.getElementById('core-demo-note')||{}).hidden,
+    kahuna:/Big Kahuna|45\\.11|DEMO-KAHUNA/.test(blob),
+    guru:/CPU Guru|cpu-guru\\.com/i.test(blob),
+    dash:/\\u2014|\\u2013/.test(blob),
+    printHtml:printSrc.includes('innerHTML'),
+    printGuru:/CPU Guru|cpu-guru\\.com/i.test(printSrc)
+  };
+})()`);
+ok('Download PDF on Hugh R. Sharp uses Sharp data and the ResearchVessels.org footer',
+  pdfSharp&&pdfSharp.type==='button'&&/\bbtn-sm\b/.test(pdfSharp.cls||'')&&/\bbtn-outline-secondary\b/.test(pdfSharp.cls||'')
+  &&pdfSharp.printType==='button'&&pdfSharp.saved==='hugh-r-sharp-core-profile.pdf'&&pdfSharp.filename===pdfSharp.saved
+  &&pdfSharp.isDemo===false&&pdfSharp.title==='Core profile: Hugh R. Sharp'&&pdfSharp.footer==='A feature of ResearchVessels.org'
+  &&pdfSharp.name==='Hugh R. Sharp'&&pdfSharp.ice===''&&pdfSharp.bannerHidden===true&&pdfSharp.kahuna===false
+  &&pdfSharp.guru===false&&pdfSharp.dash===false&&pdfSharp.printHtml===false&&pdfSharp.printGuru===false,pdfSharp);
+
 const accState=await ev(`(()=>{
   const btn=document.getElementById('core-expand-all');
   const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
