@@ -1163,6 +1163,15 @@
   if(!api||typeof api.buildVesselReport!=='function')return null;
   return api.buildVesselReport(reportState());
  }
+ /* Read-only report for one vessel. Same prefill as the operator portal, with no editor and no browser draft. */
+ function prepareReport(id){
+  const v=vesselRecord(id);
+  if(!v)return null;
+  emptyState(id,v);
+  if(isDemoId(id)||v.is_demo)prefillDemo();
+  else prefill(v);
+  return makeVesselReport();
+ }
  function downloadVesselPdf(){
   if(!st)return;
   sync();
@@ -1304,7 +1313,7 @@
   if(typeof window.print==='function')window.print();
  }
 
- window.RV_CORE={init,renderPublic,openSection,downloadVesselPdf,printVesselReport,reportState};
+ window.RV_CORE={init,renderPublic,openSection,downloadVesselPdf,printVesselReport,reportState,prepareReport};
  if(window.RV_CORE_REPORT){
   window.RV_CORE.buildVesselReport=window.RV_CORE_REPORT.buildVesselReport;
   window.RV_CORE.pdfFilename=window.RV_CORE_REPORT.pdfFilename;

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en" data-rv-bare><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Core profile · ResearchVessels.org</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+<script src="assets/app.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js"></script><script src="assets/core_profile_report.js"></script></head>
+<body class="bg-white">
+<main id="content" class="container-fluid px-3 py-3 rv-embed">
+<div id="embed-root"><noscript><p>The Core profile embed needs JavaScript.</p></noscript></div>
+</main>
+<script>
+(function(){
+ 'use strict';
+ const h=window.RV.h;
+ const host=document.getElementById('embed-root');
+ function credit(){
+  const p=h('p',{id:'embed-credit',class:'small text-body-secondary mt-4 mb-0'});
+  const a=h('a',{href:'https://researchvessels.org',target:'_blank',rel:'noopener','data-rv-new-tab':'true','aria-label':'ResearchVessels.org (opens in a new tab)'},'ResearchVessels.org');
+  p.append('A feature of ',a);
+  return p;
+ }
+ function rowsTable(rows){
+  const body=h('tbody');
+  (rows||[]).forEach(r=>{
+   if(!r)return;
+   body.append(h('tr',{},h('th',{scope:'row',class:'fw-normal text-body-secondary'},r.label||''),h('td',{class:'text-break'},r.value||'')));
+  });
+  return h('div',{class:'table-responsive border rounded'},h('table',{class:'table table-sm mb-0'},body));
+ }
+ function showMissing(raw){
+  document.title='Vessel not found · ResearchVessels.org';
+  const id=h('p',{class:'small text-body-secondary font-monospace mb-0',id:'embed-missing-id'});
+  id.textContent=raw==null?'':String(raw);
+  host.replaceChildren(
+   h('h1',{class:'h4 mb-2'},'Vessel not found'),
+   h('p',{class:'mb-2',id:'embed-missing'},'No public Core profile was found for that vessel id.'),
+   id,
+   credit()
+  );
+ }
+ function render(report){
+  document.title=(report.title||'Core profile')+' · ResearchVessels.org';
+  const bits=[h('h1',{class:'h3 mb-2'},report.title||'Core profile')];
+  if(report.notice)bits.push(h('div',{class:'alert alert-warning',role:'note',id:'embed-notice'},report.notice));
+  (report.header||[]).forEach(line=>{if(line)bits.push(h('p',{class:'mb-1'},line))});
+  (report.sections||[]).forEach(sec=>{
+   bits.push(h('h2',{class:'h5 mt-4'},sec.heading||''));
+   bits.push(rowsTable(sec.rows));
+  });
+  let last='';
+  (report.cards||[]).forEach(card=>{
+   if(card.group&&card.group!==last){last=card.group;bits.push(h('h2',{class:'h5 mt-4'},card.group))}
+   bits.push(h('h3',{class:'h6 mt-3'},card.title||''));
+   bits.push(rowsTable(card.rows));
+  });
+  if(report.contacts&&report.contacts.length){
+   bits.push(h('h2',{class:'h5 mt-4'},'Role mailboxes (fictitious example)'));
+   report.contacts.forEach(c=>{
+    bits.push(h('h3',{class:'h6 mt-3'},c.title||''));
+    bits.push(rowsTable(c.rows));
+   });
+  }
+  bits.push(credit());
+  host.replaceChildren(...bits);
+ }
+ function resolveId(raw){
+  const s=raw==null?'':String(raw).trim();
+  if(!s||!window.RV)return '';
+  const demo=window.RV_CORE_DEMO;
+  if(demo&&demo.id===s)return s;
+  const B=RV.byId?RV.byId():{};
+  if(Object.prototype.hasOwnProperty.call(B,s))return s;
+  const imo=s.replace(/^IMO/i,'').trim();
+  if(/^[0-9]{7}$/.test(imo)&&RV.vessels){
+   const v=RV.vessels().find(x=>String(x.imo||'')===imo);
+   if(v&&v.id)return String(v.id);
+  }
+  return '';
+ }
+ const raw=window.RV&&RV.qs?RV.qs('id'):'';
+ const id=resolveId(raw);
+ let report=null;
+ if(id&&window.RV_CORE&&typeof RV_CORE.prepareReport==='function'){
+  try{report=RV_CORE.prepareReport(id)}catch(err){report=null}
+ }
+ if(!report)showMissing(raw);
+ else render(report);
+})();
+</script></body></html>

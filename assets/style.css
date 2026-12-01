@@ -145,3 +145,8 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  #core-print-root th,#core-print-root td{border:1px solid #000;padding:3pt 6pt;text-align:left;vertical-align:top}
  #core-print-root a{color:#000}
 }
+
+/* Core profile embed: stay inside an iframe and wrap long values. */
+.rv-embed{max-width:100%;overflow-wrap:anywhere}
+.rv-embed table{width:100%}
+.rv-embed-frame{display:block;width:100%;max-width:100%;border:0}

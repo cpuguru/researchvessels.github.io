@@ -15,3 +15,11 @@
 # GEBCO shaded-relief tiles are static; cache them at the edge and in browsers.
 /assets/gebco/*
   Cache-Control: public, max-age=2592000
+
+# embed.html is framed by other websites. GitHub Pages ignores this file.
+# ALLOWALL is not a standard X-Frame-Options token, so browsers ignore it and
+# allow the frame. frame-ancestors * is the matching allow rule. The page meta
+# CSP still limits scripts and styles; this header only allows framing.
+/embed.html
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *

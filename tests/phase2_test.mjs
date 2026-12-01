@@ -48,7 +48,12 @@ const sm=fs.readFileSync(SITE+'sitemap.xml','utf8');
 ok('sitemap lists uncrewed.html and vehicle_condition_form.html',sm.includes('/uncrewed.html<')&&sm.includes('/vehicle_condition_form.html<'));
 
 // ================= nav on every page =================
-const pages=fs.readdirSync(SITE).filter(f=>f.endsWith('.html')&&fs.readFileSync(SITE+f,'utf8').includes('assets/app.js')).sort();
+const pages=fs.readdirSync(SITE).filter(f=>{
+  if(!f.endsWith('.html'))return false;
+  const html=fs.readFileSync(SITE+f,'utf8');
+  /* data-rv-bare pages (the Core profile embed) load helpers but not the shared nav. */
+  return html.includes('assets/app.js')&&!html.includes('data-rv-bare');
+}).sort();
 const stubs=fs.readdirSync(SITE).filter(f=>f.endsWith('.html')&&!pages.includes(f));
 const missingNav=[];
 for(const pg of pages){await nav(pg, pg==='map.html'?3500:1500);
