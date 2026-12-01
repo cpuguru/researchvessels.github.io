@@ -56,7 +56,7 @@ s=await ev(`(()=>{const V=RV.vessels(),B=RV.byId();return {left:!!V.find(v=>v.id
 if(s&&s.__err)ok('vessel data readable',false,s.__err);
 const INS=JSON.parse(fs.readFileSync(__ROOT+'data/institutions.json','utf8')).institutions;
 s.inst=INS.filter(i=>(i.vessel_ids||[]).includes('MV-0802')).map(i=>i.institution_id);s.omao=INS.find(i=>i.institution_id==='noaa-omao').vessel_ids;s.oer=INS.find(i=>i.institution_id==='noaa-oer').vessel_ids;
-ok('MV-0802 is gone from the vessel list and from every institution ('+s.n+' vessels)',!s.left&&s.inst.length===0&&s.n===1178,s);
+ok('MV-0802 is gone from the vessel list and from every institution ('+s.n+' vessels)',!s.left&&s.inst.length===0&&s.n===1183,s);
 ok('all 15 current NOAA ships have their OMAO hull number, OMAO operator and a status source link',s.fleet.length===0,s.fleet);
 ok('noaa-omao lists the whole current fleet; noaa-oer lists Okeanos',Object.keys(FLEET).every(i=>s.omao.includes(i))&&s.oer.includes('MV-0751'),s);
 ok('Sette owner typo fixed; Oregon II and Rainier Listed; Rainier berths 8',s.sette==='National Oceanic and Atmospheric Administration'&&s.orr.join()==='Listed,Listed,8',s);
