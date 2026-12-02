@@ -56,7 +56,7 @@ const and=await ev(`(()=>{
 ok('multibeam AND HOV support lists only ships that have both, each linked to its vessel page',
   and&&and.cats.join()==='multibeam,hov'&&and.n>=1&&and.n===and.rows.length
   &&and.ids.includes('MV-0112')
-  &&and.rows.every(r=>r.href==='vessel.html?id='+encodeURIComponent(r.id)&&/Multibeam/.test(r.text)&&/HOV/.test(r.text))
+  &&and.rows.every(r=>r.href==='vessel.html?id='+encodeURIComponent(r.id)&&/Multibeam/.test(r.text)&&/R2R: Multibeam Sonar/.test(r.text)&&/HOV/.test(r.text)&&!/R2R: CTD/.test(r.text)&&!/R2R: winch/.test(r.text))
   &&and.url.includes('cat=multibeam')&&and.url.includes('cat=hov'),
   and);
 
@@ -451,19 +451,29 @@ const ship=await waitEv(t,`(()=>{
   const cat=document.getElementById('eq-categories');
   if(!sec||!cat)throw new Error('equipment section not ready');
   const links=[...cat.querySelectorAll('a')].map(a=>({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}));
+  const text=cat.textContent||'';
   return {
     tables:sec.querySelectorAll('table').length,
-    text:cat.textContent.slice(0,4000),
+    hasEM124:/EM124/.test(text),
+    hasEK80:/EK80/.test(text),
+    hasR2rMb:/R2R: Multibeam Sonar/.test(text),
+    hasR2rCtd:/R2R: CTD/.test(text),
+    hasR2rWinch:/R2R: winch/.test(text),
+    r2rLinks:links.filter(a=>(a.href||'').indexOf('/vocabularies/device-type')>=0).length,
     links:links.slice(0,8),
     nLinks:links.length,
+    allExt:links.every(a=>/^https:/.test(a.href||'')&&a.target==='_blank'&&/noopener/.test(a.rel||'')),
     menu:[...document.querySelectorAll('#rv-pagemenu a')].map(a=>a.textContent.trim())
   };
 })()`);
 ok('Atlantis keeps one equipment table and adds category rows with external source links',
-  ship&&ship.tables===1&&/EM124/.test(ship.text)&&/EK80/.test(ship.text)
-  &&ship.nLinks>=1&&ship.links.every(a=>/^https:/.test(a.href||'')&&a.target==='_blank'&&/noopener/.test(a.rel||''))
+  ship&&ship.tables===1&&ship.hasEM124&&ship.hasEK80
+  &&ship.nLinks>=1&&ship.allExt
   &&ship.menu.includes('Equipment')&&ship.menu.includes('Specs')&&ship.menu.includes('Map')&&ship.menu.includes('Update'),
   ship&&{tables:ship.tables,nLinks:ship.nLinks,menu:ship.menu,sample:ship.links[0]});
+ok('Atlantis shows R2R types for mapped categories and none for rosette or winch',
+  ship&&ship.hasR2rMb&&ship.r2rLinks>=1&&ship.hasR2rCtd===false&&ship.hasR2rWinch===false,
+  ship&&{hasR2rMb:ship.hasR2rMb,r2rLinks:ship.r2rLinks,hasR2rCtd:ship.hasR2rCtd,hasR2rWinch:ship.hasR2rWinch});
 await shot('vessel-atlantis-equipment.png');
 
 await nav('vessel.html?id=MV-0423',2000);

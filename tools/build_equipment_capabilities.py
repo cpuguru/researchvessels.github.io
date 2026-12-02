@@ -65,7 +65,7 @@ def clip(s: str, n: int = 280) -> str:
 
 CATEGORIES = {
     "schema": "rv-equipment-categories/1",
-    "updated": ACCESSED,
+    "updated": "2026-12-02",
     "note": (
         "Grouped categories for the equipment search. A vessel carries a category "
         "only when a cited public source names that capability. Model and depth "
@@ -75,19 +75,24 @@ CATEGORIES = {
         "when the model is named, and is marked unverified when a source describes "
         "a fish-survey echosounder without naming the model. A CTD without a stated "
         "rosette or carousel is not listed as a CTD rosette. Generic winches are "
-        "not assigned to CTD, trawl, or traction."
+        "not assigned to CTD, trawl, or traction. Optional r2r_device_type is the "
+        "Rolling Deck to Repository device type name when the match is exact or close. "
+        "It is omitted when the match is partial or none, and it is omitted for the "
+        "CTD rosette and for the CTD, trawl, and traction winch classes. Optional "
+        "r2r_device_type_uri is set only when a vocabulary URI is known. A bare R2R "
+        "inventory row does not fill either field."
     ),
     "groups": [
         {
             "key": "acoustics",
             "label": "Acoustics",
             "categories": [
-                {"key": "multibeam", "label": "Multibeam echosounder", "description": "Deep or shallow systems are named in the detail when the source gives a model. A multibeam with no depth class is still listed."},
-                {"key": "singlebeam", "label": "Single-beam echosounder", "description": "A single-beam or vertical-beam echosounder used for depth or water-column profiling."},
-                {"key": "subbottom", "label": "Sub-bottom profiler", "description": "Chirp, parametric, or boomer sub-bottom profiler."},
-                {"key": "adcp", "label": "ADCP", "description": "Acoustic Doppler current profiler carried on the ship. The detail says hull-mounted or vessel-mounted only when the source says so."},
-                {"key": "fisheries_ek", "label": "Fisheries echosounder (EK60/EK80)", "description": "Simrad EK60 or EK80, or a fish-survey echosounder whose model the source does not name (those rows are unverified)."},
-                {"key": "usbl", "label": "USBL positioning", "description": "Ultra-short baseline acoustic positioning, including named systems such as Sonardyne Ranger and Kongsberg HiPAP."},
+                {"key": "multibeam", "label": "Multibeam echosounder", "description": "Deep or shallow systems are named in the detail when the source gives a model. A multibeam with no depth class is still listed.", "r2r_device_type": "Multibeam Sonar"},
+                {"key": "singlebeam", "label": "Single-beam echosounder", "description": "A single-beam or vertical-beam echosounder used for depth or water-column profiling.", "r2r_device_type": "Singlebeam Sonar"},
+                {"key": "subbottom", "label": "Sub-bottom profiler", "description": "Chirp, parametric, or boomer sub-bottom profiler.", "r2r_device_type": "Sub-bottom profiler"},
+                {"key": "adcp", "label": "ADCP", "description": "Acoustic Doppler current profiler carried on the ship. The detail says hull-mounted or vessel-mounted only when the source says so.", "r2r_device_type": "ADCP"},
+                {"key": "fisheries_ek", "label": "Fisheries echosounder (EK60/EK80)", "description": "Simrad EK60 or EK80, or a fish-survey echosounder whose model the source does not name (those rows are unverified).", "r2r_device_type": "Splitbeam Sonar"},
+                {"key": "usbl", "label": "USBL positioning", "description": "Ultra-short baseline acoustic positioning, including named systems such as Sonardyne Ranger and Kongsberg HiPAP.", "r2r_device_type": "Ultra Short Baseline Positioning System"},
             ],
         },
         {
@@ -108,10 +113,10 @@ CATEGORIES = {
             "label": "Sampling and science",
             "categories": [
                 {"key": "ctd_rosette", "label": "CTD rosette", "description": "A CTD with a rosette, carousel, or bottle frame. A CTD alone is not listed."},
-                {"key": "underway_seawater", "label": "Underway flow-through seawater system", "description": "Thermosalinograph or a flow-through seawater system."},
-                {"key": "met_package", "label": "Meteorological package", "description": "A met station, meteorological package, or meteorological sensors. A weather radar alone is not listed."},
-                {"key": "gravimeter", "label": "Gravimeter", "description": "A marine gravimeter."},
-                {"key": "magnetometer", "label": "Magnetometer", "description": "A marine magnetometer."},
+                {"key": "underway_seawater", "label": "Underway flow-through seawater system", "description": "Thermosalinograph or a flow-through seawater system.", "r2r_device_type": "TSG"},
+                {"key": "met_package", "label": "Meteorological package", "description": "A met station, meteorological package, or meteorological sensors. A weather radar alone is not listed.", "r2r_device_type": "Met Station"},
+                {"key": "gravimeter", "label": "Gravimeter", "description": "A marine gravimeter.", "r2r_device_type": "Gravimeter"},
+                {"key": "magnetometer", "label": "Magnetometer", "description": "A marine magnetometer.", "r2r_device_type": "Magnetometer"},
                 {"key": "seismic", "label": "Seismic support", "description": "Airguns, seismic streamers, or a seismic survey system the source assigns to the ship."},
             ],
         },

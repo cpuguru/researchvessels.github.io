@@ -207,7 +207,20 @@
   });
  }
  /* Category rows from data/equipment_capabilities.js, inside the existing equipment section
-    so the in-page menu stays one Equipment entry. Text nodes only. */
+    so the in-page menu stays one Equipment entry. Text nodes only.
+    r2r_device_type, when present, is a small secondary link. The crosswalk has no
+    per-term URI, so the name links to the device-type vocabulary page unless
+    r2r_device_type_uri is set. */
+ const R2R_DEVICE_VOCAB='https://www.rvdata.us/about/technical-details/vocabularies/device-type';
+ function r2rTypeMark(cat){
+  if(!window.RV)return null;
+  const name=str(cat&&cat.r2r_device_type).replace(CTRL,'').trim().slice(0,120);
+  if(!name)return null;
+  const uri=window.RV.safeUrl(cat&&cat.r2r_device_type_uri);
+  const href=uri&&/^https:\/\//i.test(uri)?uri:R2R_DEVICE_VOCAB;
+  return h('span',{class:'fw-normal text-body-secondary'},' ',
+   h('a',{href:href,target:'_blank',rel:'noopener',class:'link-secondary'},'R2R: '+name));
+ }
  function renderCategories(id){
   if(!window.RV)return;
   const stale=document.getElementById('eq-categories');if(stale)stale.remove();
@@ -218,8 +231,8 @@
   const sec=document.getElementById('eq-public');if(!sec)return;
   const body=sec.querySelector('.card-body')||sec;
   [...body.querySelectorAll('p')].forEach(p=>{if(str(p.textContent).indexOf('No equipment list yet')===0)p.remove()});
-  const label={},group={};
-  arr(C&&C.groups).forEach(g=>arr(g&&g.categories).forEach(c=>{if(c&&c.key){label[c.key]=str(c.label||c.key);group[c.key]=str(g.label||'Other')}}));
+  const label={},group={},meta={};
+  arr(C&&C.groups).forEach(g=>arr(g&&g.categories).forEach(c=>{if(c&&c.key){label[c.key]=str(c.label||c.key);group[c.key]=str(g.label||'Other');meta[c.key]=c}}));
   const link=(u,t)=>{const s=window.RV.safeUrl(u);return s&&/^https?:/i.test(s)?h('a',{href:s,rel:'noopener'},t):null};
   const by={};
   items.forEach(it=>{const g=group[it.category]||'Other';(by[g]=by[g]||[]).push(it)});
@@ -236,7 +249,7 @@
      ?h('span',{class:'badge text-bg-warning fw-normal ms-1'},'unverified')
      :h('span',{class:'badge text-bg-light border fw-normal ms-1'},'compiled');
     ul.append(h('li',{class:'mb-1'},
-     h('span',{class:'fw-semibold'},label[it.category]||str(it.category)),badge,
+     h('span',{class:'fw-semibold'},label[it.category]||str(it.category)),r2rTypeMark(meta[it.category]),badge,
      it.detail?h('div',{},str(it.detail).slice(0,500)):null,
      src?h('div',{},src,it.accessed?h('span',{class:'text-body-secondary'},' (accessed ',str(it.accessed).slice(0,10),')'):null):null));
    });
