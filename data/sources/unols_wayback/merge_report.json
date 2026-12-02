@@ -1,0 +1,421 @@
+{
+  "recovered_rows": 11605,
+  "matched_rows": 9776,
+  "tiebreak_rows": 108,
+  "chief_scientists_added": 1806,
+  "agencies_added": 1418,
+  "institutions_added": 0,
+  "institution_note": "cruises.json has no institution field. Recovered institutions were not copied. 3780 matched recovered rows had an institution value.",
+  "review_rows": 1837,
+  "review_by_reason": {
+    "no_ship_match": 55,
+    "ambiguous_ship": 0,
+    "bad_date": 0,
+    "no_cruise_on_start_date": 1183,
+    "multiple_candidates": 591,
+    "conflicting_values": 8
+  },
+  "recovered_chief_nonempty": 4334,
+  "recovered_chief_clean": 1951,
+  "matched_chief_unclean": 1972,
+  "chief_already_present": 0,
+  "agency_already_present": 7216,
+  "chief_conflict_cruises": 0,
+  "agency_conflict_cruises": 4,
+  "csv_year_differs_from_start_year": 0,
+  "row_count": 25214,
+  "ship_count": 188,
+  "by_year": {
+    "1991": {
+      "recovered": 595,
+      "matched": 568,
+      "review": 27,
+      "chief_added": 93,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 26,
+        "multiple_candidates": 1
+      }
+    },
+    "1992": {
+      "recovered": 525,
+      "matched": 465,
+      "review": 60,
+      "chief_added": 97,
+      "agency_added": 1,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 58,
+        "multiple_candidates": 2
+      }
+    },
+    "1993": {
+      "recovered": 552,
+      "matched": 451,
+      "review": 105,
+      "chief_added": 71,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 88,
+        "multiple_candidates": 13,
+        "conflicting_values": 4
+      }
+    },
+    "1994": {
+      "recovered": 614,
+      "matched": 538,
+      "review": 76,
+      "chief_added": 65,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 45,
+        "multiple_candidates": 31
+      }
+    },
+    "1995": {
+      "recovered": 778,
+      "matched": 642,
+      "review": 138,
+      "chief_added": 78,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 133,
+        "multiple_candidates": 3,
+        "conflicting_values": 2
+      }
+    },
+    "1996": {
+      "recovered": 652,
+      "matched": 588,
+      "review": 64,
+      "chief_added": 86,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 61,
+        "multiple_candidates": 3
+      }
+    },
+    "1997": {
+      "recovered": 751,
+      "matched": 492,
+      "review": 259,
+      "chief_added": 104,
+      "agency_added": 5,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 102,
+        "multiple_candidates": 157
+      }
+    },
+    "1998": {
+      "recovered": 777,
+      "matched": 348,
+      "review": 431,
+      "chief_added": 67,
+      "agency_added": 194,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 113,
+        "multiple_candidates": 316,
+        "conflicting_values": 2
+      }
+    },
+    "1999": {
+      "recovered": 766,
+      "matched": 535,
+      "review": 231,
+      "chief_added": 114,
+      "agency_added": 495,
+      "review_by_reason": {
+        "no_cruise_on_start_date": 230,
+        "multiple_candidates": 1
+      }
+    },
+    "2000": {
+      "recovered": 754,
+      "matched": 621,
+      "review": 133,
+      "chief_added": 34,
+      "agency_added": 532,
+      "review_by_reason": {
+        "no_ship_match": 7,
+        "no_cruise_on_start_date": 126
+      }
+    },
+    "2001": {
+      "recovered": 745,
+      "matched": 660,
+      "review": 85,
+      "chief_added": 197,
+      "agency_added": 191,
+      "review_by_reason": {
+        "no_ship_match": 5,
+        "no_cruise_on_start_date": 20,
+        "multiple_candidates": 60
+      }
+    },
+    "2002": {
+      "recovered": 743,
+      "matched": 723,
+      "review": 20,
+      "chief_added": 203,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 5,
+        "no_cruise_on_start_date": 15
+      }
+    },
+    "2003": {
+      "recovered": 778,
+      "matched": 722,
+      "review": 56,
+      "chief_added": 186,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 6,
+        "no_cruise_on_start_date": 50
+      }
+    },
+    "2004": {
+      "recovered": 785,
+      "matched": 748,
+      "review": 37,
+      "chief_added": 129,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 6,
+        "no_cruise_on_start_date": 31
+      }
+    },
+    "2005": {
+      "recovered": 739,
+      "matched": 715,
+      "review": 24,
+      "chief_added": 92,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 9,
+        "no_cruise_on_start_date": 15
+      }
+    },
+    "2006": {
+      "recovered": 703,
+      "matched": 654,
+      "review": 49,
+      "chief_added": 107,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 8,
+        "no_cruise_on_start_date": 41
+      }
+    },
+    "2007": {
+      "recovered": 348,
+      "matched": 306,
+      "review": 42,
+      "chief_added": 83,
+      "agency_added": 0,
+      "review_by_reason": {
+        "no_ship_match": 9,
+        "no_cruise_on_start_date": 29,
+        "multiple_candidates": 4
+      }
+    }
+  },
+  "samples": {
+    "chief_added": [
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-01-07",
+        "end": "1991-02-04",
+        "from": "San Diego",
+        "to": "San Diego",
+        "agency": "NSF",
+        "chief_scientist": "PURDY M",
+        "added": {
+          "chief_scientist": "PURDY M"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-02-18",
+        "end": "1991-02-24",
+        "from": "San Diego",
+        "to": "San Diego",
+        "agency": "NSF",
+        "chief_scientist": "SMITH C",
+        "added": {
+          "chief_scientist": "SMITH C"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-03-06",
+        "end": "1991-03-23",
+        "from": "Guaymas",
+        "to": "Acapulco",
+        "agency": "NSF",
+        "chief_scientist": "JANNASCH H",
+        "added": {
+          "chief_scientist": "JANNASCH H"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-03-28",
+        "end": "1991-04-27",
+        "from": "Acapulco",
+        "to": "Acapulco",
+        "agency": "NSF",
+        "chief_scientist": "HAYMON R",
+        "added": {
+          "chief_scientist": "HAYMON R"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-06-20",
+        "end": "1991-06-30",
+        "from": "San Diego",
+        "to": "San Diego",
+        "agency": "Navy",
+        "chief_scientist": "LEVIN L",
+        "added": {
+          "chief_scientist": "LEVIN L"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-07-09",
+        "end": "1991-07-31",
+        "from": "Astoria",
+        "to": "Seattle",
+        "agency": "NSF",
+        "chief_scientist": "DELANEY J",
+        "added": {
+          "chief_scientist": "DELANEY J"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-08-18",
+        "end": "1991-09-06",
+        "from": "Astoria",
+        "to": "Astoria",
+        "agency": "NOAA",
+        "chief_scientist": "EMBLEY R",
+        "added": {
+          "chief_scientist": "EMBLEY R"
+        }
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-09-10",
+        "end": "1991-09-27",
+        "from": "Astoria",
+        "to": "Seattle",
+        "agency": "NSF/Navy",
+        "chief_scientist": "DELANEY J",
+        "added": {
+          "chief_scientist": "DELANEY J"
+        }
+      }
+    ],
+    "agency_added": [
+      {
+        "vessel_id": "MV-0741",
+        "name": "Oceanus",
+        "start": "1992-01-01",
+        "end": "1992-01-20",
+        "from": "Woods Hole",
+        "to": "Woods Hole",
+        "agency": "NC",
+        "chief_scientist": null,
+        "added": {
+          "agency": "NC"
+        }
+      },
+      {
+        "vessel_id": "MV-0295",
+        "name": "Endeavor",
+        "start": "1997-03-21",
+        "end": "1997-04-03",
+        "from": "Narra",
+        "to": "Narra",
+        "agency": "ONR",
+        "chief_scientist": null,
+        "added": {
+          "agency": "ONR"
+        }
+      },
+      {
+        "vessel_id": "MV-0580",
+        "name": "Longhorn",
+        "start": "1997-06-17",
+        "end": "1997-06-19",
+        "from": "PORT ARANSAS",
+        "to": null,
+        "agency": "STATE",
+        "chief_scientist": "MONTAGNA P",
+        "added": {
+          "chief_scientist": "MONTAGNA P",
+          "agency": "STATE"
+        }
+      },
+      {
+        "vessel_id": "MV-0789",
+        "name": "Pelican",
+        "start": "1997-05-13",
+        "end": "1997-05-13",
+        "from": "Cocodrie",
+        "to": "Cocodrie",
+        "agency": "NSF",
+        "chief_scientist": null,
+        "added": {
+          "agency": "NSF"
+        }
+      },
+      {
+        "vessel_id": "MV-0789",
+        "name": "Pelican",
+        "start": "1997-09-10",
+        "end": "1997-09-10",
+        "from": "Cocodrie",
+        "to": "Cocodrie",
+        "agency": "NSF",
+        "chief_scientist": null,
+        "added": {
+          "agency": "NSF"
+        }
+      }
+    ],
+    "agency_preserved": [
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-06-15",
+        "existing_agency": "Navy",
+        "recovered_agency": "NAVY"
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-06-20",
+        "existing_agency": "Navy",
+        "recovered_agency": "NAVY"
+      },
+      {
+        "vessel_id": "MV-0113",
+        "name": "Atlantis II",
+        "start": "1991-06-30",
+        "existing_agency": "NAVY",
+        "recovered_agency": "NSF"
+      }
+    ]
+  }
+}
