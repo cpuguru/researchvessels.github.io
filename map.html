@@ -10,7 +10,7 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Where were ships?</h1>
-<p class="lead text-body-secondary">Draw an area and choose years to see which research ships crossed it on an imported cruise track, which cruises they ran, and where to look for the data. One layer draws thinned AIS positions in U.S. waters, one year at a time. Another draws worldwide AIS position data for 2021 to 2025.</p>
+<p class="lead text-body-secondary">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens. All years is the default. Imported cruise tracks stay off until you turn them on.</p>
 <div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
 <div class="row g-2 align-items-end mb-3">
  <div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y0">From year</label><select class="form-select" id="y0" disabled><option value="">Any</option></select></div><div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y1">To year</label><select class="form-select" id="y1" disabled><option value="">Any</option></select></div>
@@ -28,7 +28,7 @@
 </div></div>
 <div class="card mb-3" id="trk-panel" aria-labelledby="trk-h"><div class="card-body py-2">
  <div class="d-flex flex-wrap align-items-center gap-3">
-  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="trk-on" checked><label class="form-check-label fw-semibold" for="trk-on" id="trk-h">Cruise tracks (R2R / NCEI)</label></div>
+  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="trk-on"><label class="form-check-label fw-semibold" for="trk-on" id="trk-h">Cruise tracks (R2R / NCEI)</label></div>
   <div class="legend small"><span><i class="dot" style="background:#7b2cbf"></i>Imported cruise track</span></div>
  </div>
  <p class="small text-body-secondary mb-0 mt-1" id="trk-status" aria-live="polite"></p>
@@ -38,21 +38,21 @@
 <div class="card mb-3" id="ais-panel" aria-labelledby="ais-h"><div class="card-body py-2">
  <div id="ais-controls">
   <div class="d-flex flex-wrap align-items-end gap-3">
-   <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="ais-on" aria-describedby="ais-attr"><label class="form-check-label fw-semibold" for="ais-on" id="ais-h">AIS positions, US waters</label></div>
-   <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="aisg-on" aria-describedby="aisg-attr"><label class="form-check-label fw-semibold" for="aisg-on" id="aisg-h">Worldwide AIS, 2021 to 2025</label></div>
+   <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="ais-on" aria-describedby="ais-attr" checked><label class="form-check-label fw-semibold" for="ais-on" id="ais-h">AIS positions, US waters</label></div>
+   <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="aisg-on" aria-describedby="aisg-attr" checked><label class="form-check-label fw-semibold" for="aisg-on" id="aisg-h">Worldwide AIS, 2021 to 2025</label></div>
    <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-year">Year</label><select class="form-select form-select-sm" id="ais-year"></select></div>
    <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-ship">Vessel</label><select class="form-select form-select-sm" id="ais-ship"><option value="">All vessels</option></select></div>
    <div class="legend small mb-1" id="ais-legend"><span><i class="swatch-line" aria-hidden="true"></i>US waters</span><span><i class="dot" style="background:#881337" aria-hidden="true"></i>Isolated fix</span><span><i class="swatch-line" style="background:#1d4ed8" aria-hidden="true"></i>Worldwide AIS</span></div>
   </div>
   <p class="small text-body-secondary mb-0 mt-1" id="ais-status" aria-live="polite"></p>
-  <p class="small text-body-secondary mb-0" id="aisg-status" aria-live="polite">Off. Turn this on to load AIS position data for 2021 to 2025. Nothing is loaded until then.</p>
+  <p class="small text-body-secondary mb-0" id="aisg-status" aria-live="polite">Loading AIS position data for 2021 to 2025.</p>
   <p class="small mb-0 mt-1" id="ais-open" hidden></p>
  </div>
  <p class="small mb-0" id="ais-file" hidden></p>
  <p class="small text-body-secondary mb-0 mt-1" id="ais-attr"></p>
  <p class="small text-body-secondary mb-0" id="aisg-attr">Source: AIS position data.</p>
 </div></div>
-<div class="row g-3"><div class="col-12 col-lg-8"><div id="map" role="region" aria-label="Map of imported research cruise tracks, optional AIS positions in U.S. waters, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div></div>
+<div class="row g-3"><div class="col-12 col-lg-8"><div id="map" role="region" aria-label="Map of AIS positions in U.S. waters, worldwide AIS position data, optional imported cruise tracks, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div></div>
 <div class="col-12 col-lg-4"><aside class="card rv-side" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
 <p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside></div></div>
 <p class="small text-body-secondary mt-3">A full version runs this as a PostGIS spatial query (<code>ST_Intersects(track_lines.geom, :polygon)</code>) and links cruises to dataset DOIs at NCEI, R2R, BCO-DMO, and ERDDAP.</p>
@@ -167,8 +167,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* ---------- Cruise tracks: hybrid. Ships listed in data/track_index.js get their imported R2R (or NCEI) tracks;
     every other ship has no track data yet, and none is drawn or estimated. Track files are loaded only when the
     layer is turned on; geometry and properties are cleaned by RV.tracksFor (untrusted). DOM/text only. ---------- */
- const TRACKS_OFF=/^(off|0|no|false|hide)$/i.test(String(RV.qs('tracks')||''));
- const TRK={on:!TRACKS_OFF,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[]};
+ /* Cruise tracks are off unless the URL asks for them. ?tracks=on and ?layer=tracks turn them on.
+    ?tracks=off keeps them off, including when both are present. */
+ const tq=String(RV.qs('tracks')||'');
+ const TRACKS_OFF=/^(off|0|no|false|hide)$/i.test(tq);
+ const TRACKS_ON=!TRACKS_OFF&&(/^(on|1|yes|true|show)$/i.test(tq)||RV.qs('layer')==='tracks');
+ const TRK={on:TRACKS_ON,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[]};
  const TIDS=RV.trackIds(),shipName=id=>(VB[id]&&VB[id].name)||id;
  const trkStatus=t=>{$('trk-status').textContent=t};
  const nTracked=TIDS.length,nAll=RV.vessels().length;
@@ -237,7 +241,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('results').append(d);
  }
  $('trk-on').addEventListener('change',()=>{TRK.on=$('trk-on').checked;trkDraw();if(bbox)refresh();
-  try{const u=new URL(location.href);if(TRK.on)u.searchParams.delete('tracks');else u.searchParams.set('tracks','off');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(err){}});
+  try{const u=new URL(location.href);u.searchParams.set('tracks',TRK.on?'on':'off');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(err){}});
  if(map)map.on('load',()=>{
   map.addSource('trk',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'trk',type:'line',source:'trk',paint:{'line-color':'#7b2cbf','line-width':1.4,'line-opacity':.7}},map.getLayer('da')?'da':undefined);
@@ -251,24 +255,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.on('mouseenter','trk',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','trk',()=>map.getCanvas().style.cursor='');
   trkDraw();
  });
- /* Tracks are on by default (?layer=tracks still works); ?tracks=off starts with them off. */
+ /* Tracks stay off until the switch or a tracks/layer URL asks for them. */
  $('trk-on').checked=TRK.on;trkDraw();
 
- /* ---------- AIS positions (US waters), one year at a time. Nothing is fetched until the layer is
-    turned on or a year is chosen. Paths come only from RV.aisYearFeatures (index year + MMSI). ---------- */
- const AIS={on:false,year:'',pack:null,index:null,ctrl:null,gen:0,fitted:false,want:''};
- const WW={on:false,features:[],ids:[],ctrl:null,gen:0,ready:false};
+ /* ---------- AIS positions (US waters) and worldwide AIS position data. Both are on when the page
+    opens. Year defaults to All years. A specific year still loads that U.S. waters year in full
+    (RV.aisYearFeatures) and filters the worldwide tracks. All years uses RV.aisAllYearsFeatures,
+    one simplified file, so the first view does not fetch every vessel file. ---------- */
+ const AIS={on:true,year:'',pack:null,cache:{},index:null,ctrl:null,gen:0,fitted:false,want:''};
+ const WW={on:true,features:[],ids:[],ctrl:null,gen:0,ready:false};
  const aisYearOk=y=>/^20[0-9]{2}$/.test(String(y))&&+y>=2015&&+y<=2025;
+ /* ?ais=2025 still picks that year. ?ais=all, ?ais=*, ?ais=any, or no ais parameter means All years. */
  const aisVidOk=id=>/^MV-[0-9]{4}$/.test(String(id||''));
  (function fillAisYears(){
   const s=$('ais-year');
+  const all=document.createElement('option');all.value='';all.textContent='All years';s.append(all);
   for(let y=2015;y<=2025;y++){const o=document.createElement('option');o.value=String(y);o.textContent=String(y);s.append(o)}
   ['2021','2022','2023','2024','2025'].forEach(y=>{if(![...s.options].some(o=>o.value===y)){const o=document.createElement('option');o.value=y;o.textContent=y;s.append(o)}});
-  s.value='2025';
+  s.value='';
  })();
  RV.aisWriteCredit($('ais-attr'),null);
  const aisStatus=t=>{$('ais-status').textContent=t};
- const aisOffText=()=>'Off. Turn this on, or pick a year, to load AIS positions for that year. Only one year is loaded at a time. Coverage is U.S. waters only, and positions are thinned for display.';
+ const aisOffText=()=>'Off. Turn this on to load AIS positions. All years draws every year from a simplified file. A single year loads that year in full. Coverage is U.S. waters only, and positions are thinned for display.';
  function aisKept(features){
   const id=$('ais-ship').value;
   if(!aisVidOk(id))return features;
@@ -287,8 +295,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.getSource('ais').setData({type:'FeatureCollection',features:aisKept(AIS.pack.lines)});
   map.getSource('ais-pt').setData({type:'FeatureCollection',features:aisKept(AIS.pack.points)});
   map.setPaintProperty('ais','line-width',aisVidOk(id)?2.6:1.25);
-  const row=aisVidOk(id)&&AIS.pack.rows.find(r=>r.vessel_id===id||r.vessel_ids.indexOf(id)>=0);
-  if(row&&row.bbox){const [a,b,c,d]=row.bbox;if(a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:40,maxZoom:8,duration:500})}
+  const rows=aisVidOk(id)?AIS.pack.rows.filter(r=>r.vessel_id===id||(r.vessel_ids||[]).indexOf(id)>=0):[];
+  if(rows.length){
+   let a=180,b=90,c=-180,d=-90,n=0;
+   rows.forEach(r=>{if(!r.bbox)return;a=Math.min(a,r.bbox[0]);b=Math.min(b,r.bbox[1]);c=Math.max(c,r.bbox[2]);d=Math.max(d,r.bbox[3]);n++});
+   if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:40,maxZoom:8,duration:500});
+  }
  }
  function fillAisShips(rows){
   const sel=$('ais-ship'),prev=AIS.want||sel.value;AIS.want='';
@@ -320,8 +332,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   const d=document.createElement('div');d.id='ais-results';d.className='border-top pt-2 mt-3';
   const h3=document.createElement('h3');h3.className='h6';h3.textContent='AIS positions in this area';d.append(h3);
   const p=document.createElement('p');p.className='small mb-1';
+  const yLabel=$('ais-year').value||'all years';
   if(!AIS.on){p.textContent='AIS positions are off. Turn them on to see which ships reported in this area (U.S. waters only).';d.append(p);$('results').append(d);return}
-  if(!AIS.pack||AIS.year!==$('ais-year').value){p.textContent='AIS positions for '+$('ais-year').value+' are still loading.';d.append(p);$('results').append(d);return}
+  if(!AIS.pack||AIS.year!==$('ais-year').value){p.textContent='AIS positions for '+yLabel+' are still loading.';d.append(p);$('results').append(d);return}
   const [x0,y0,x1,y1]=bbox,ship=$('ais-ship').value,hit={};
   const feats=AIS.pack.lines.concat(AIS.pack.points);
   feats.forEach(f=>{
@@ -331,11 +344,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    (aisVidOk(ship)?[ship]:ids).forEach(id=>{hit[id]=(hit[id]||0)+1});
   });
   const ks=Object.keys(hit).sort((a,b)=>((VB[a]&&VB[a].name)||a).localeCompare((VB[b]&&VB[b].name)||b,'en'));
-  p.textContent=ks.length?ks.length+' vessel'+(ks.length===1?'':'s')+' with AIS positions here in '+AIS.year+'.':'No loaded AIS positions fall in this box for '+AIS.year+'. Coverage is U.S. waters only.';
+  p.textContent=ks.length?ks.length+' vessel'+(ks.length===1?'':'s')+' with AIS positions here in '+yLabel+'.':'No loaded AIS positions fall in this box for '+yLabel+'. Coverage is U.S. waters only.';
   d.append(p);
   if(ks.length){const ul=document.createElement('ul');ul.className='small mb-0';ks.slice(0,12).forEach(k=>{
    const li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=(VB[k]&&VB[k].name)||k;
-   li.append(a,' · '+AIS.year);ul.append(li)});
+   li.append(a,AIS.year?' · '+AIS.year:'');ul.append(li)});
    if(ks.length>12){const li=document.createElement('li');li.textContent=(ks.length-12)+' more vessels. Use the vessel list to choose one.';ul.append(li)}
    d.append(ul)}
   $('results').append(d);
@@ -343,9 +356,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  function aisDraw(){
   const y=$('ais-year').value;
   $('ais-panel').dataset.on=AIS.on?'1':'0';
-  $('ais-panel').dataset.year=y;
+  $('ais-panel').dataset.year=y||'all';
   const show=AIS.on&&AIS.pack&&AIS.year===y;
-  $('ais-panel').dataset.vessels=show?String(AIS.pack.rows.length):'0';
+  const vids=show?new Set(AIS.pack.rows.map(r=>r.vessel_id)):null;
+  $('ais-panel').dataset.vessels=show?String(vids.size):'0';
   if(map&&map.getLayer('ais')){
    const vis=show?'visible':'none';
    map.setLayoutProperty('ais','visibility',vis);map.setLayoutProperty('ais-pt','visibility',vis);
@@ -354,9 +368,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(show)applyAisShip();
   if(!show)return;
   const pts=AIS.pack.rows.reduce((s,r)=>s+(r.points||0),0);
-  aisStatus(y+': '+AIS.pack.rows.length+' vessels, '+pts.toLocaleString()+' display points'+(AIS.pack.failed?' ('+AIS.pack.failed+' could not be loaded)':'')+'. Click a line for the vessel, the year and the dates.'+(map?'':' The map library could not load, so only the counts are shown.'));
+  const label=y||'All years';
+  const thin=y?'':' Positions are simplified so every year can be drawn together.';
+  aisStatus(label+': '+vids.size+' vessels, '+pts.toLocaleString()+' display points'+(AIS.pack.failed?' ('+AIS.pack.failed+' could not be loaded)':'')+'.'+thin+' Click a line for the vessel, the year and the dates.'+(map?'':' The map library could not load, so only the counts are shown.'));
   if(AIS.index)RV.aisWriteCredit($('ais-attr'),AIS.index);
   aisResults();
+ }
+ function aisRemember(key,pack){AIS.cache[key]=pack;AIS.pack=pack;AIS.year=key==='all'?'':key}
+ function aisFit(pack){
+  if(AIS.fitted||!map||bbox||WW.on||aisVidOk($('ais-ship').value)||!pack.rows.length)return;
+  let a=180,b=90,c=-180,d=-90,n=0;
+  pack.rows.forEach(r=>{if(!r.bbox)return;a=Math.min(a,r.bbox[0]);b=Math.min(b,r.bbox[1]);c=Math.max(c,r.bbox[2]);d=Math.max(d,r.bbox[3]);n++});
+  if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:36,maxZoom:5,duration:0});
+  AIS.fitted=true;
  }
  async function loadAisYear(y){
   if(!aisYearOk(y)||!RV.aisFetchOk())return;
@@ -376,32 +400,58 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(done===n||now-last>2000){last=now;aisStatus('Loading AIS positions for '+y+' ('+done+' of '+n+' vessels)…')}
    }});
    if(my!==AIS.gen)return;
-   AIS.pack=pack;AIS.year=y;
+   aisRemember(y,pack);
    fillAisShips(pack.rows);
    aisDraw();
-   if(!AIS.fitted&&map&&!bbox&&!WW.on&&!aisVidOk($('ais-ship').value)&&pack.rows.length){
-    let a=180,b=90,c=-180,d=-90,n=0;
-    pack.rows.forEach(r=>{if(!r.bbox)return;a=Math.min(a,r.bbox[0]);b=Math.min(b,r.bbox[1]);c=Math.max(c,r.bbox[2]);d=Math.max(d,r.bbox[3]);n++});
-    if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:36,maxZoom:5,duration:0});
-    AIS.fitted=true;
-   }
+   aisFit(pack);
   }catch(err){
    if(my!==AIS.gen||signal.aborted||(err&&err.name==='AbortError'))return;
    aisStatus('AIS positions for '+y+' could not be loaded.');
   }finally{if(my===AIS.gen)$('ais-panel').removeAttribute('aria-busy')}
  }
+ async function loadAisAll(){
+  if(!RV.aisFetchOk())return;
+  const my=++AIS.gen;
+  if(AIS.ctrl)AIS.ctrl.abort();
+  AIS.ctrl=new AbortController();
+  const signal=AIS.ctrl.signal;
+  aisStatus('Loading AIS positions for all years…');
+  $('ais-panel').setAttribute('aria-busy','true');
+  try{
+   const pack=await RV.aisAllYearsFeatures({signal});
+   if(my!==AIS.gen)return;
+   aisRemember('all',pack);
+   fillAisShips(pack.rows);
+   aisDraw();
+   aisFit(pack);
+  }catch(err){
+   if(my!==AIS.gen||signal.aborted||(err&&err.name==='AbortError'))return;
+   aisStatus('AIS positions for all years could not be loaded.');
+  }finally{if(my===AIS.gen)$('ais-panel').removeAttribute('aria-busy')}
+ }
  function aisSync(){
   const y=$('ais-year').value;
+  const key=y||'all';
   $('ais-on').checked=AIS.on;
   if(!AIS.on){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisDraw();return}
-  if(AIS.pack&&AIS.year===y){aisDraw();return}
-  loadAisYear(y);
+  if(AIS.cache[key]){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisRemember(key,AIS.cache[key]);fillAisShips(AIS.pack.rows);aisDraw();return}
+  if(!y)loadAisAll();
+  else loadAisYear(y);
+ }
+ function writeAisYear(){
+  try{
+   const u=new URL(location.href);
+   const y=$('ais-year').value;
+   if(aisYearOk(y))u.searchParams.set('ais',y);
+   else u.searchParams.delete('ais');
+   history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch(err){}
  }
  function wwShown(){
   const y=$('ais-year').value,id=$('ais-ship').value;
   return WW.features.filter(f=>{
    const pr=f.properties||{};
-   if(pr.year!==y)return false;
+   if(y&&pr.year!==y)return false;
    if(aisVidOk(id)&&pr.vid!==id)return false;
    return true;
   });
@@ -434,7 +484,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    ['aisg','aisg-hit','aisg-pt'].forEach(l=>{if(map.getLayer(l))map.setLayoutProperty(l,'visibility',list.length?'visible':'none')});
   }
   const ships=new Set(list.map(f=>f.properties&&f.properties.vid).filter(aisVidOk));
-  wwStatus(list.length?(y+': '+ships.size+' vessels, '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(y+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
+  const label=y||'All years';
+  wwStatus(list.length?(label+': '+ships.size+' vessels, '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
   window.__wwFeatures=list;
   if(!map||!list.length||bbox)return;
   const bb=wwBounds(list);
@@ -475,7 +526,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
  }
  $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync();fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null)});
- $('ais-year').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=true;$('ais-on').checked=true;aisSync();wwApply()});
+ $('ais-year').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=true;$('ais-on').checked=true;writeAisYear();aisSync();wwApply()});
  $('ais-ship').addEventListener('change',()=>{applyAisShip();wwApply();if(bbox)aisResults()});
  $('aisg-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;WW.on=$('aisg-on').checked;wwSync()});
  if(map)map.on('load',()=>{
@@ -544,12 +595,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('ais-file').hidden=false;
   $('ais-file').textContent='AIS tracks need this page to be opened through a web server. This copy was opened as a local file, so the year picker is hidden. Cruise tracks above still work.';
  }else{
-  aisStatus(aisOffText());
-  $('ais-panel').dataset.on='0';$('ais-panel').dataset.year=$('ais-year').value;$('ais-panel').dataset.vessels='0';
   const qy=RV.qs('ais'),qv=RV.qs('ais_vessel');
   if(aisYearOk(qy))$('ais-year').value=qy;
+  else $('ais-year').value=''; /* All years, including ?ais=all */
   if(aisVidOk(qv))AIS.want=qv;
-  if(aisYearOk(qy)){AIS.on=true;$('ais-on').checked=true;aisSync()}
+  AIS.on=true;WW.on=true;
+  $('ais-on').checked=true;$('aisg-on').checked=true;
+  $('ais-panel').dataset.on='1';$('ais-panel').dataset.year=$('ais-year').value||'all';$('ais-panel').dataset.vessels='0';
+  aisSync();wwSync();
  }
  const qb=RV.qs('bbox');if(qb){bbox=qb.split(',').map(Number);areaHead();trkResults();aisResults();depResults();if(map)map.on('load',()=>{map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:40,duration:0});refresh()})}
 });

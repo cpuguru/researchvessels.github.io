@@ -461,6 +461,69 @@
     if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}
     return {lines,points,failed,total:n,rows};
   }
+  /* All-years display copy (data/ais/all_years.json only). Built from the same U.S. waters
+     files, thinned again so the map can draw every year without fetching each vessel file.
+     A caller cannot pass a URL. Geometry is rebuilt. Names and dates stay plain strings. */
+  const AIS_ALL_FILE='data/ais/all_years.json';
+  function aisAllYearsClean(data){
+    const empty={lines:[],points:[],failed:0,total:0,rows:[]};
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features))return empty;
+    const lines=[],points=[],rowMap=new Map();
+    let failed=0;
+    const num=x=>typeof x==='number'&&isFinite(x);
+    const okPt=p=>Array.isArray(p)&&num(p[0])&&num(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+    const feats=data.features.slice(0,6000);
+    for(const f of feats){
+      const g=f&&f.geometry,pr=(f&&f.properties)||{};
+      if(!g){failed++;continue}
+      const year=String(pr.year||'');
+      if(!AIS_YEAR.test(year)||+year<2015||+year>2025){failed++;continue}
+      const vid=String(pr.vid||'');
+      if(!AIS_VID.test(vid)){failed++;continue}
+      const ids=[];
+      String(pr.ids||'').split(' ').forEach(id=>{if(AIS_VID.test(id)&&!ids.includes(id))ids.push(id)});
+      if(!ids.includes(vid))ids.unshift(vid);
+      const name=aisPlain(pr.name).slice(0,120);
+      const datesRaw=aisPlain(pr.dates);
+      const dates=AIS_DATES.test(datesRaw)?datesRaw:'';
+      const mmsi=/^[0-9]{9}$/.test(String(pr.mmsi||''))?String(pr.mmsi):'';
+      const cid=aisPlain(pr.cid).slice(0,40);
+      if(!/^AIS-20[0-9]{2}(-isolated)?$/.test(cid)){failed++;continue}
+      const props={vid,ids:ids.join(' '),name,year,dates,cid,mmsi};
+      const key=vid+'|'+year;
+      let row=rowMap.get(key);
+      if(!row){row={vessel_id:vid,vessel_ids:ids.slice(),name,points:0,bbox:null,year:+year,mmsi};rowMap.set(key,row)}
+      const grow=(p)=>{
+        row.points++;
+        if(!row.bbox)row.bbox=[p[0],p[1],p[0],p[1]];
+        else{row.bbox[0]=Math.min(row.bbox[0],p[0]);row.bbox[1]=Math.min(row.bbox[1],p[1]);row.bbox[2]=Math.max(row.bbox[2],p[0]);row.bbox[3]=Math.max(row.bbox[3],p[1])}
+      };
+      if(g.type==='LineString'||g.type==='MultiLineString'){
+        const raw=g.type==='LineString'?[g.coordinates]:g.coordinates;
+        if(!Array.isArray(raw)){failed++;continue}
+        const parts=raw.slice(0,200).map(l=>Array.isArray(l)?l.filter(okPt).slice(0,800).map(p=>[p[0],p[1]]):[]).filter(l=>l.length>=2);
+        if(!parts.length){failed++;continue}
+        parts.forEach(l=>l.forEach(grow));
+        lines.push({type:'Feature',geometry:{type:'MultiLineString',coordinates:parts},properties:props});
+      }else if(g.type==='Point'||g.type==='MultiPoint'){
+        const raw=g.type==='Point'?[g.coordinates]:g.coordinates;
+        const pts=Array.isArray(raw)?raw.filter(okPt).slice(0,2000).map(p=>[p[0],p[1]]):[];
+        if(!pts.length){failed++;continue}
+        pts.forEach(grow);
+        points.push({type:'Feature',geometry:{type:'MultiPoint',coordinates:pts},properties:props});
+      }else failed++;
+    }
+    return {lines,points,failed,total:feats.length,rows:[...rowMap.values()]};
+  }
+  async function aisAllYearsFeatures(opt){
+    const signal=opt&&opt.signal;
+    if(!aisFetchOk())throw new Error('no fetch');
+    const res=await fetch(AIS_ALL_FILE,{credentials:'same-origin',signal});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const pack=aisAllYearsClean(await res.json());
+    if(!pack.lines.length&&!pack.points.length)throw new Error('bad ais overview');
+    return pack;
+  }
   /* AIS position tracks, 2021 to 2025 (data/ais_tracks/). Separate from the U.S. waters year files
      above and from R2R/NCEI cruise tracks. fetch() only, so a page opened as a local file skips them.
      The only track path ever requested is built from a manifest vessel id and a 7-digit IMO:
@@ -678,5 +741,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();
