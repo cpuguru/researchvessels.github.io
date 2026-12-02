@@ -15,6 +15,7 @@ sleep 1; B=http://127.0.0.1:$P1/; X=http://127.0.0.1:$P2/
 echo "site $B  xss clone $X" > "$OUT/${TAG}_status.txt"
 run(){ name=$1; shift; env "$@" > "$OUT/${TAG}_$name.txt" 2>&1; echo "$name exit $? : $(grep -ahE 'SUMMARY|RESOURCES SMOKE' "$OUT/${TAG}_$name.txt" | tail -1 | cut -c1-400)" >> "$OUT/${TAG}_status.txt"; }
 cd "$ROOT"
+python3 tools/merge_unols_wayback.py --self-test && python3 tools/merge_unols_wayback.py --check || { echo "unols merge check failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
 run review_xss BASE=$X timeout 900 node tests/review_xss.mjs

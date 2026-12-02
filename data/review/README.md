@@ -1,0 +1,40 @@
+# Review files
+
+`unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`. The other CSV and JSON files in this directory are from earlier reviews (R2R and the operator batch) and are unchanged.
+
+## Provenance
+
+These rows come from UNOLS ship-schedule PDFs for 1991 through 2007. The year index pages on unols.org are behind an Access Denied wall (confirmed 1 December 2026). The PDFs were recovered from Wayback Machine captures of those year pages, using the `id_` capture URL, and from the public PDF URL when unols.org still returned the file. Nothing here was taken from a logged-in session.
+
+Every row keeps the recovery columns:
+
+- `source_capture_url`: the capture or file URL the PDF was read from
+- `source_timestamp`: the Wayback capture timestamp when one was recorded (for example `20260315053905`)
+- `source_file`: the path on unols.org, such as `/sites/default/files/atlantis_2_91.pdf`
+- `fetch_source`: `cached` when a local copy of that public PDF was used, or the Wayback fetch note recorded by the recovery
+
+The parser and the coverage notes live with the CSV in `data/sources/unols_wayback/README.md`. `tools/merge_unols_wayback.py` is the program that produced this file.
+
+## How to review
+
+1. Read `reason` and `reason_detail`.
+2. Compare `ship` and `start_date` with the cruises for that vessel in `data/cruises.json`. Ship name variants that are safe to use are already in the alias table. Do not assume a near name is the same hull (Atlantis and Atlantis II are different ships; Seward Johnson and Seward Johnson II are different ships).
+3. Treat ports, chief scientist, institution, and funding agency as untrusted parse output. A value such as `SAN DIEGO 32 NSF/F` is column bleed from a fixed-width PDF, not a port.
+4. Do not bulk-import this file. A row belongs in the live data only after the ship and the dates are confirmed against the legacy cruise, and only into empty cells.
+
+## Counts from the merge
+
+Recovered rows: 11605. Matched to one legacy cruise: 9776. Chief scientists added: 1806. Funding agencies added: 1418. Institutions added: 0 (the cruise schema has no institution field). Rows in this file: 1837.
+
+- `no_ship_match`: 55 rows. The ship name did not resolve through the alias table to one cruise-bearing vessel.
+- `ambiguous_ship`: 0 rows. More than one cruise-bearing vessel shared the name.
+- `bad_date`: 0 rows. The start date was missing or not a real calendar date.
+- `no_cruise_on_start_date`: 1183 rows. The ship matched, and no legacy cruise starts on that date.
+- `multiple_candidates`: 591 rows. Several legacy cruises share the ship and start date, and the end date did not select exactly one.
+- `conflicting_values`: 8 rows. Those rows did match one cruise, but the recovered chief scientist or funding agency disagreed, so the conflicting field was not written. They are listed here so the disagreement is not dropped.
+
+## Known gaps in the recovery
+
+- 2007 has nine ships that linked to STRS with no captures: Atlantic Explorer, Blue Heron, Cape Hatteras, Endeavor, Hugh R. Sharp, Marcus G. Langseth, Pelican, Savannah, and Walton Smith. That is why 2007 has fewer rows.
+- `pelican_93.pdf` was linked from the August 2019 capture of the 1993 page, was plain text with no link on the 15 March 2026 capture, returned 404 on the live site, and has no Wayback CDX record.
+- 2008 and later schedules (STRS, then Marine Facilities Planning) were not part of this recovery.
