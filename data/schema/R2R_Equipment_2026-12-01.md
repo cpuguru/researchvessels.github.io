@@ -49,3 +49,11 @@ python3 tools/import_r2r_equipment.py --write-search
 ```
 
 That rebuilds the slim index from the `MV-####.json` files already on disk and does not call the network or edit `data/vessels.json`. A full import writes the same file.
+
+## Category field `r2r_device_type`
+
+`data/equipment_categories.json` (schema `rv-equipment-categories/1`) and the generated `data/equipment_categories.js` may carry an optional `r2r_device_type` string on a category. The value is the official R2R device type name from `https://service.rvdata.us/api/vocabulary/?type=device-type` (for example `Multibeam Sonar`, `ADCP`, `TSG`, `Ultra Short Baseline Positioning System`). It is set only when the RV.org category is an exact or close match to that type. Partial and none matches omit the property. The CTD rosette row omits it even though R2R `CTD` is the closest type, and the CTD, trawl, and traction winch rows omit it even though R2R `winch` is related: that R2R type is winch telemetry, not a handling-gear class. A bare R2R inventory row does not fill the field and does not create a category.
+
+`r2r_device_type_uri` is the same kind of optional string, used only when a stable vocabulary URI for that term is known. The 2026-12-01 crosswalk has no per-term URI, so the property is absent. The equipment search results and the vessel equipment category list show the name as a small secondary link to `https://www.rvdata.us/about/technical-details/vocabularies/device-type`, or to `r2r_device_type_uri` when that property is present. Category filter labels stay the RV.org names. Pages that do not read the property are unchanged.
+
+Expendable Probe (XBT and similar) and Wave Radar are official R2R types with no RV.org category. They are candidates for a later addition, not categories in this file.

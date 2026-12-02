@@ -22,6 +22,17 @@
   const GROUPS=Array.isArray(CATS_ROOT.groups)?CATS_ROOT.groups.filter(g=>g&&g.key):[];
   const CAT={};
   GROUPS.forEach(g=>((g.categories)||[]).forEach(c=>{if(c&&c.key)CAT[c.key]=Object.assign({group:g.key,groupLabel:g.label||g.key},c)}));
+  /* Official device-type list. The crosswalk has no per-term URI, so a mapped
+     name links here unless the category carries r2r_device_type_uri. */
+  const R2R_DEVICE_VOCAB='https://www.rvdata.us/about/technical-details/vocabularies/device-type';
+  const r2rTypeMark=(cat)=>{
+    const name=str(cat&&cat.r2r_device_type).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,120);
+    if(!name)return null;
+    const uri=RV.safeUrl(cat&&cat.r2r_device_type_uri);
+    const href=uri&&/^https:\/\//i.test(uri)?uri:R2R_DEVICE_VOCAB;
+    return h('span',{class:'fw-normal text-body-secondary'},' ',
+      h('a',{href:href,target:'_blank',rel:'noopener',class:'link-secondary'},'R2R: '+name));
+  };
 
   let r2r=null;
   let loadP=null;
@@ -297,6 +308,7 @@
         const showDetail=!!(f.q||f.cats.length);
         bits.append(h('li',{},
           h('span',{},lab),
+          r2rTypeMark(CAT[it.category]),
           it.verification==='unverified'?h('span',{class:'badge text-bg-warning fw-normal ms-1'},'unverified'):null,
           showDetail&&it.detail?h('div',{class:'text-body-secondary'},str(it.detail).slice(0,240)):null));
       });

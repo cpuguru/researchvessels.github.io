@@ -9,6 +9,10 @@ Source for **https://researchvessels.org/**, an open registry of research vessel
 - Old pages (`ship_details.html?shipID=…`, `ship_info.html`, `faq.html`, `techlinks.htm`, and others) are small redirect stubs that send visitors to the matching new page; `404.html` catches old `.asp` addresses. The shipID map is `data/legacy_shipids.js`.
 - `_redirects` and `_headers` are only used by Cloudflare Pages or Netlify; GitHub Pages ignores them.
 
+## Equipment categories and R2R device types
+
+`data/equipment_categories.json` and the generated `data/equipment_categories.js` may include an optional `r2r_device_type` string: the Rolling Deck to Repository device type name when that type is an exact or close match for the RV.org category. The property is omitted for partial and none matches, and it is omitted for CTD rosette and for the CTD, trawl, and traction winch classes. Optional `r2r_device_type_uri` is set only when a vocabulary URI is known; the current crosswalk has none, so search results and vessel equipment lists link the name to the R2R device-type vocabulary page. Filter labels stay the RV.org names. The field does not add categories. See `data/schema/R2R_Equipment_2026-12-01.md`.
+
 ## Uncrewed vehicles: data, map layer and form (phase 2)
 
 - `uncrewed.html` is the landing page. `vehicle_condition_form.html` is a draft checklist that runs in the browser only: it prints, downloads a JSON file or opens an e-mail draft that the user sends; it stores and submits nothing.
