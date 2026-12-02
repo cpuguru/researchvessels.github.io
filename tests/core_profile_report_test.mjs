@@ -50,6 +50,7 @@ ok('hostile values stay plain text and blanks, serials, and contacts are skipped
  &&!hostileText.includes('hidden-person@example.com')
  &&!hostileText.includes('Hidden Person')
  &&!hostileText.includes('reviewer@example.com')
+ &&!hostileText.includes('poor')
  &&hostileText.includes('SECRET-RATING')
  &&hostile.sections.some(s=>s.rows.some(r=>r.label==='Length overall (m)'&&r.value==='10'))
  &&!hostile.sections.some(s=>s.rows.some(r=>r.label==='IMO number'||r.value==='')),
@@ -149,6 +150,167 @@ const reportFile=readFileSync(root+'assets/core_profile_report.js','utf8');
 const demoFile=readFileSync(root+'assets/core_profile_demo.js','utf8');
 ok('new report and demo sources have no em dash, en dash, or CPU Guru link',
  !DASH.test(reportFile)&&!DASH.test(demoFile)&&!/CPU Guru|cpu-guru\.com/i.test(reportFile)&&badSrc.length===0,badSrc);
+
+const coreSrc=readFileSync(root+'assets/core_profile.js','utf8');
+ok('operator portal draws the PDF through the report renderer',
+ coreSrc.includes('RV_CORE_REPORT')&&coreSrc.includes('renderVesselPdf')&&typeof api.renderVesselPdf==='function'
+ &&api.DEMO_BANNER==='Fictitious demonstration vessel, all values are demo data'
+ &&api.MISSING==='Not listed'&&api.REPORT_TITLE==='Vessel Equipment Report');
+
+ok('demo cover lists the key specifications that exist and a clear banner',
+ demo.banner===api.DEMO_BANNER
+ &&demo.displayDate==='1 Dec 2026'
+ &&demo.vesselId==='DEMO-KAHUNA'
+ &&demo.summary.some(item=>item.label==='Length'&&item.value==='45.11 m')
+ &&demo.summary.some(item=>item.label==='Gross tonnage'&&item.value==='498')
+ &&demo.summary.some(item=>item.label==='Science berths'&&item.value==='14')
+ &&demo.summary.some(item=>item.label==='Cruise speed'&&item.value==='10.5 kn')
+ &&!demo.summary.some(item=>item.id==='beam')
+ &&demo.outline.some(item=>item.title==='Hull, propulsion and dynamic positioning')
+ &&demo.personnel&&demo.personnel.heading==='Personnel'
+ &&demo.personnel.rows.length===1
+ &&demo.personnel.rows[0].includes('Casey Example')
+ &&demo.personnel.rows[0].includes('marine-ops@example.org'));
+
+ok('a registry vessel has no demo banner and does not publish contacts',
+ sharp.banner===''&&sharp.notice===''&&sharp.personnel==null
+ &&sharp.summary.some(item=>item.label==='Draft'&&item.value==='2.7 m')
+ &&!sharp.summary.some(item=>item.id==='len')
+ &&sharp.outline.some(item=>item.title==='Identity and registry')
+ &&sharp.outline.every(item=>item.title!=='Personnel'));
+
+const folded=api.buildVesselReport({
+ id:'MV-0304',
+ name:'Laura Bassi',
+ isDemo:false,
+ fields:{
+  name:'Laura Bassi',
+  operator:'Istituto Nazionale di Oceanografia e di Geofisica Sperimentale \u2013 OGS',
+  homeport:'Portoro\u017e, Slovenia',
+  draft:'5.9'
+ }
+},{date:'2026-12-01'});
+const foldedText=JSON.stringify(folded);
+ok('printed text folds en dashes and letters outside Helvetica',
+ folded.operator.includes('OGS')&&folded.operator.includes('-')&&!DASH.test(folded.operator)
+ &&folded.summary.some(item=>item.label==='Home port'&&item.value==='Portoroz, Slovenia')
+ &&!DASH.test(foldedText)&&folded.banner===''&&folded.vesselId==='MV-0304');
+
+const demoBox={window:{}};
+vm.runInNewContext(demoFile,demoBox,{filename:'core_profile_demo.js'});
+const pack=demoBox.window.RV_CORE_DEMO;
+const full=api.buildVesselReport({
+ id:pack.vessel.id,
+ name:pack.vessel.name,
+ isDemo:true,
+ fields:pack.fields,
+ cards:pack.cards,
+ contacts:pack.contacts
+},{date:'2026-12-01'});
+const fullText=JSON.stringify(full);
+const grav=full.equipment.find(g=>g.heading==='Science instruments and sensors');
+const gravRow=grav&&grav.rows.find(r=>r[0]==='Gravimeter (demo)');
+ok('full Big Kahuna model keeps every gear group and marks blank cells Not listed',
+ full.banner===api.DEMO_BANNER
+ &&full.summary.some(item=>item.value==='45.11 m')
+ &&full.summary.some(item=>item.label==='Beam'&&item.value==='10.06 m')
+ &&full.summary.some(item=>item.label==='Home port'&&item.value==='Cape May, New Jersey')
+ &&full.summary.some(item=>item.label==='Built'&&item.value==='2001')
+ &&full.summary.some(item=>item.label==='Last refit'&&item.value==='2019')
+ &&full.equipment.length===8
+ &&full.personnel&&full.personnel.rows.length===4
+ &&full.personnel.rows.some(r=>r.includes('Casey Example'))
+ &&full.equipment.find(g=>g.heading==='Laboratories').columns.includes('Air conditioned')
+ &&full.equipment.find(g=>g.heading==='Laboratories').rows[0].includes('yes')
+ &&grav&&gravRow&&grav.columns.includes('Frequency, range, or depth rating')
+ &&gravRow.includes('Air-Sea II')&&gravRow.includes('Not listed')
+ &&!/CPU Guru|cpu-guru\.com/i.test(fullText)&&!DASH.test(fullText));
+
+function recordingDoc(){
+ const texts=[];
+ let pages=1;
+ let current=1;
+ const doc={
+  texts,
+  calls:[],
+  internal:{pageSize:{getWidth:()=>612,getHeight:()=>792}},
+  setFont(){},
+  setFontSize(){},
+  setTextColor(){},
+  setFillColor(){},
+  setDrawColor(){},
+  setLineWidth(){},
+  setLineDashPattern(){},
+  setProperties(){},
+  rect(){},
+  line(){},
+  splitTextToSize(t){return [String(t)];},
+  getTextWidth(t){return String(t).length*5;},
+  text(t){texts.push(String(t));},
+  addPage(){pages+=1;current=pages;},
+  getNumberOfPages(){return pages;},
+  setPage(n){current=n;},
+  autoTable(opts){this.calls.push(opts);this.lastAutoTable={finalY:240};}
+ };
+ return doc;
+}
+const recorded=recordingDoc();
+let recordErr=null;
+try{api.renderVesselPdf(recorded,full);}catch(err){recordErr=String(err&&err.message||err);}
+const painted=recorded.texts.join('\n');
+ok('renderer paints the banner, contents, running title, footer, and page numbers',
+ !recordErr
+ &&painted.includes('Big Kahuna (fictitious)')
+ &&painted.includes(api.DEMO_BANNER)
+ &&painted.includes('Key specifications')
+ &&painted.includes('Contents')
+ &&painted.includes('Vessel Equipment Report')
+ &&painted.includes('A feature of ResearchVessels.org')
+ &&painted.includes('Page 1 of')
+ &&painted.includes('1 Dec 2026')
+ &&recorded.calls.length>=full.sections.length
+ &&recorded.calls.every(opts=>opts.headStyles&&opts.headStyles.fillColor&&opts.alternateRowStyles&&opts.styles&&opts.styles.overflow==='linebreak')
+ &&full.outline[0]&&full.outline[0].page>=2
+ &&!DASH.test(painted)&&!/CPU Guru|cpu-guru\.com/i.test(painted),
+ {recordErr,pages:full.outline.map(item=>item.title+' p'+item.page)});
+
+let jsPDF=null;
+let pdfErr=null;
+try{
+ const mod=await import('jspdf');
+ jsPDF=mod.jsPDF;
+ await import('jspdf-autotable');
+}catch(err){pdfErr=String(err&&err.message||err);}
+if(!jsPDF){
+ ok('jspdf 2.5.2 renders a letter-size report',false,pdfErr);
+}else{
+ const doc=new jsPDF({unit:'pt',format:'letter',compress:false});
+ api.renderVesselPdf(doc,full);
+ const buf=Buffer.from(doc.output('arraybuffer'));
+ const raw=buf.toString('latin1');
+ const pageCount=(raw.match(/\/Type \/Page(?!s)/g)||[]).length;
+ const sharpDoc=new jsPDF({unit:'pt',format:'letter',compress:false});
+ api.renderVesselPdf(sharpDoc,sharp);
+ const sharpRaw=Buffer.from(sharpDoc.output('arraybuffer')).toString('latin1');
+ ok('jspdf 2.5.2 renders a letter-size report',
+  pageCount>=3
+  &&raw.includes('Big Kahuna')
+  &&raw.includes('Fictitious demonstration vessel')
+  &&raw.includes('Vessel Equipment Report')
+  &&raw.includes('A feature of ResearchVessels.org')
+  &&raw.includes('Not listed')
+  &&raw.includes('Page 1 of')
+  &&/MediaBox \[0 0 612\.? 792\.?\]/.test(raw)
+  &&buf.length<500000
+  &&!raw.includes('CPU Guru')
+  &&!raw.includes('cpu-guru.com')
+  &&!DASH.test(raw)
+  &&sharpRaw.includes('Hugh R. Sharp')
+  &&!sharpRaw.includes('Fictitious demonstration vessel')
+  &&!sharpRaw.includes('Big Kahuna')
+  &&!DASH.test(sharpRaw),
+  {bytes:buf.length,pages:pageCount});
+}
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));

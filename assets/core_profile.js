@@ -1181,7 +1181,7 @@
   const JsPDF=window.jspdf&&window.jspdf.jsPDF;
   if(typeof JsPDF!=='function'){printVesselReport(report);return}
   try{
-   const doc=new JsPDF({unit:'pt',format:'letter'});
+   const doc=new JsPDF({unit:'pt',format:'letter',compress:true});
    if(typeof doc.autoTable!=='function'){printVesselReport(report);return}
    renderVesselPdf(doc,report);
    doc.save(report.filename);
@@ -1189,89 +1189,10 @@
    printVesselReport(report);
   }
  }
- function pageBox(doc){
-  const ps=doc.internal&&doc.internal.pageSize;
-  const w=ps&&(typeof ps.getWidth==='function'?ps.getWidth():ps.width);
-  const hgt=ps&&(typeof ps.getHeight==='function'?ps.getHeight():ps.height);
-  return {w:w||612,h:hgt||792};
- }
- function textLines(doc,text,width){
-  const s=str(text);
-  if(typeof doc.splitTextToSize==='function')return doc.splitTextToSize(s,width);
-  return [s];
- }
  function renderVesselPdf(doc,report){
-  const margin=54;
-  const box=pageBox(doc);
-  const maxW=box.w-margin*2;
-  let y=margin;
-  doc.setFont('helvetica','bold');
-  doc.setFontSize(20);
-  doc.setTextColor(0,0,0);
-  textLines(doc,report.title,maxW).forEach(line=>{doc.text(line,margin,y);y+=24});
-  doc.setFont('helvetica','normal');
-  doc.setFontSize(12);
-  const intro=[];
-  if(report.notice)intro.push(report.notice);
-  (report.header||[]).forEach(line=>{if(line)intro.push(line)});
-  intro.forEach(line=>{
-   const lines=textLines(doc,line,maxW);
-   if(y>box.h-80){doc.addPage();y=margin}
-   lines.forEach(part=>{doc.text(part,margin,y);y+=16});
-   y+=4;
-  });
-  y+=6;
-  function drawTable(heading,rows){
-   if(!rows||!rows.length)return;
-   if(y>pageBox(doc).h-120){doc.addPage();y=margin}
-   doc.setFont('helvetica','bold');
-   doc.setFontSize(16);
-   doc.setTextColor(0,0,0);
-   textLines(doc,heading,maxW).forEach(line=>{doc.text(line,margin,y);y+=20});
-   doc.autoTable({
-    startY:y,
-    head:[['Field','Value']],
-    body:rows.map(r=>[str(r.label),str(r.value)]),
-    margin:{left:margin,right:margin,bottom:56},
-    theme:'grid',
-    styles:{font:'helvetica',fontSize:12,textColor:[0,0,0],cellPadding:4,overflow:'linebreak'},
-    headStyles:{fillColor:[255,255,255],textColor:[0,0,0],fontStyle:'bold',fontSize:12,lineWidth:0.4,lineColor:[0,0,0]},
-    bodyStyles:{lineWidth:0.3,lineColor:[0,0,0]}
-   });
-   y=(doc.lastAutoTable&&doc.lastAutoTable.finalY?doc.lastAutoTable.finalY:y)+22;
-  }
-  (report.sections||[]).forEach(sec=>drawTable(sec.heading,sec.rows));
-  let lastGroup='';
-  (report.cards||[]).forEach(card=>{
-   if(card.group&&card.group!==lastGroup){
-    lastGroup=card.group;
-    if(y>pageBox(doc).h-100){doc.addPage();y=margin}
-    doc.setFont('helvetica','bold');
-    doc.setFontSize(16);
-    doc.text(card.group,margin,y);
-    y+=18;
-   }
-   drawTable(card.title||card.group||'Equipment',card.rows);
-  });
-  if(report.contacts&&report.contacts.length){
-   if(y>pageBox(doc).h-100){doc.addPage();y=margin}
-   doc.setFont('helvetica','bold');
-   doc.setFontSize(16);
-   doc.text('Role mailboxes (fictitious example)',margin,y);
-   y+=18;
-   report.contacts.forEach(c=>drawTable(c.title||'Role mailbox',c.rows));
-  }
-  const n=typeof doc.getNumberOfPages==='function'?doc.getNumberOfPages():1;
-  const footer=report.footer||'A feature of ResearchVessels.org';
-  for(let i=1;i<=n;i++){
-   if(typeof doc.setPage==='function')doc.setPage(i);
-   const size=pageBox(doc);
-   doc.setFont('helvetica','normal');
-   doc.setFontSize(12);
-   doc.setTextColor(0,0,0);
-   const width=typeof doc.getTextWidth==='function'?doc.getTextWidth(footer):footer.length*6;
-   doc.text(footer,Math.max(margin,(size.w-width)/2),size.h-36);
-  }
+  const api=window.RV_CORE_REPORT;
+  if(!api||typeof api.renderVesselPdf!=='function')throw new Error('PDF report renderer is not loaded');
+  api.renderVesselPdf(doc,report);
  }
  function rowsTable(rows){
   const body=h('tbody');

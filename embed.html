@@ -15,55 +15,113 @@
  'use strict';
  const h=window.RV.h;
  const host=document.getElementById('embed-root');
+ const MISSING=(window.RV_CORE_REPORT&&RV_CORE_REPORT.MISSING)||'Not listed';
+ const REPORT_TITLE=(window.RV_CORE_REPORT&&RV_CORE_REPORT.REPORT_TITLE)||'Vessel Equipment Report';
  function credit(){
-  const p=h('p',{id:'embed-credit',class:'small text-body-secondary mt-4 mb-0'});
+  const p=h('p',{id:'embed-credit',class:'mb-0'});
   const a=h('a',{href:'https://researchvessels.org',target:'_blank',rel:'noopener','data-rv-new-tab':'true','aria-label':'ResearchVessels.org (opens in a new tab)'},'ResearchVessels.org');
   p.append('A feature of ',a);
   return p;
  }
- function rowsTable(rows){
+ function mast(name){
+  const bits=[];
+  if(name)bits.push(h('strong',{},name));
+  bits.push(h('span',{},REPORT_TITLE));
+  return h('header',{class:'rv-embed-mast'},...bits);
+ }
+ function foot(){return h('footer',{class:'rv-embed-foot'},credit())}
+ function band(text){return h('h2',{class:'rv-embed-band'},text||'')}
+ function dataTable(columns,rows){
+  const head=h('thead',{},h('tr',{},...(columns||[]).map(label=>h('th',{scope:'col'},label))));
   const body=h('tbody');
-  (rows||[]).forEach(r=>{
-   if(!r)return;
-   body.append(h('tr',{},h('th',{scope:'row',class:'fw-normal text-body-secondary'},r.label||''),h('td',{class:'text-break'},r.value||'')));
+  (rows||[]).forEach(row=>{
+   if(!row)return;
+   body.append(h('tr',{},...row.map(cell=>{
+    const text=cell==null?'':String(cell);
+    return h('td',{class:text===MISSING?'rv-embed-missing text-break':'text-break'},text);
+   })));
   });
-  return h('div',{class:'table-responsive border rounded'},h('table',{class:'table table-sm mb-0'},body));
+  const wide=(columns||[]).length>=4?' rv-embed-wide':'';
+  return h('div',{class:'table-responsive'},h('table',{class:'table table-sm mb-0'+wide},head,body));
+ }
+ function idLine(report){
+  const id=report.vesselId||'';
+  if(!id)return '';
+  if(report.isDemo)return 'Vessel id '+id;
+  if(/^MV-[0-9]{4}$/.test(id))return 'Registry id '+id;
+  return 'Vessel id '+id;
+ }
+ function metaLine(report){
+  const bits=[];
+  const ident=idLine(report);
+  if(ident)bits.push(ident);
+  if(report.imo)bits.push('IMO '+report.imo);
+  if(report.callSign)bits.push('Call sign '+report.callSign);
+  return bits.join('   |   ');
  }
  function showMissing(raw){
   document.title='Vessel not found · ResearchVessels.org';
-  const id=h('p',{class:'small text-body-secondary font-monospace mb-0',id:'embed-missing-id'});
+  const id=h('p',{class:'small font-monospace mb-0',id:'embed-missing-id'});
   id.textContent=raw==null?'':String(raw);
-  host.replaceChildren(
-   h('h1',{class:'h4 mb-2'},'Vessel not found'),
-   h('p',{class:'mb-2',id:'embed-missing'},'No public Core profile was found for that vessel id.'),
-   id,
-   credit()
-  );
+  host.replaceChildren(h('article',{class:'rv-embed-sheet'},
+   mast(''),
+   h('div',{class:'rv-embed-rule'}),
+   h('div',{class:'rv-embed-body'},
+    h('h1',{class:'h4'},'Vessel not found'),
+    h('p',{class:'mb-2',id:'embed-missing'},'No public Core profile was found for that vessel id.'),
+    id
+   ),
+   foot()
+  ));
  }
  function render(report){
   document.title=(report.title||'Core profile')+' · ResearchVessels.org';
-  const bits=[h('h1',{class:'h3 mb-2'},report.title||'Core profile')];
-  if(report.notice)bits.push(h('div',{class:'alert alert-warning',role:'note',id:'embed-notice'},report.notice));
-  (report.header||[]).forEach(line=>{if(line)bits.push(h('p',{class:'mb-1'},line))});
-  (report.sections||[]).forEach(sec=>{
-   bits.push(h('h2',{class:'h5 mt-4'},sec.heading||''));
-   bits.push(rowsTable(sec.rows));
-  });
-  let last='';
-  (report.cards||[]).forEach(card=>{
-   if(card.group&&card.group!==last){last=card.group;bits.push(h('h2',{class:'h5 mt-4'},card.group))}
-   bits.push(h('h3',{class:'h6 mt-3'},card.title||''));
-   bits.push(rowsTable(card.rows));
-  });
-  if(report.contacts&&report.contacts.length){
-   bits.push(h('h2',{class:'h5 mt-4'},'Role mailboxes (fictitious example)'));
-   report.contacts.forEach(c=>{
-    bits.push(h('h3',{class:'h6 mt-3'},c.title||''));
-    bits.push(rowsTable(c.rows));
-   });
+  const body=[];
+  body.push(h('h1',{},report.vesselName||'Vessel'));
+  body.push(h('div',{class:'rv-embed-accent'}));
+  if(report.operator)body.push(h('p',{class:'rv-embed-operator'},report.operator));
+  if(report.owner&&report.owner!==report.operator)body.push(h('p',{class:'rv-embed-owner'},'Owner: '+report.owner));
+  const meta=metaLine(report);
+  if(meta)body.push(h('p',{class:'rv-embed-meta'},meta));
+  if(report.banner||report.notice){
+   const note=h('div',{class:'rv-embed-banner',role:'note',id:'embed-notice'});
+   if(report.banner)note.append(h('strong',{},report.banner));
+   if(report.notice)note.append(h('p',{class:'mb-0'},report.notice));
+   body.push(note);
   }
-  bits.push(credit());
-  host.replaceChildren(...bits);
+  const summary=Array.isArray(report.summary)?report.summary.filter(item=>item&&item.value):[];
+  if(summary.length){
+   body.push(h('h2',{class:'rv-embed-kicker'},'Key specifications'));
+   const grid=h('div',{class:'rv-embed-specs'+(summary.length>=4&&summary.length%4===1?' rv-embed-specs-3':''),id:'embed-specs'});
+   summary.forEach(item=>{
+    grid.append(h('div',{},
+     h('p',{class:'rv-embed-spec-label'},item.label||''),
+     h('p',{class:'rv-embed-spec-value'},item.value||'')
+    ));
+   });
+   body.push(grid);
+  }
+  (report.sections||[]).forEach(sec=>{
+   if(!sec||!sec.rows||!sec.rows.length)return;
+   body.push(band(sec.heading||''));
+   body.push(dataTable(['Field','Value'],sec.rows.map(r=>[r.label||'',r.value||''])));
+  });
+  (report.equipment||[]).forEach(group=>{
+   if(!group||!group.rows||!group.rows.length)return;
+   body.push(band(group.heading||'Equipment'));
+   body.push(dataTable(group.columns||[],group.rows));
+  });
+  if(report.personnel&&report.personnel.rows&&report.personnel.rows.length){
+   body.push(band(report.personnel.heading||'Personnel'));
+   if(report.personnel.note)body.push(h('p',{class:'rv-embed-note'},report.personnel.note));
+   body.push(dataTable(report.personnel.columns||[],report.personnel.rows));
+  }
+  host.replaceChildren(h('article',{class:'rv-embed-sheet'},
+   mast(report.vesselName||'Vessel'),
+   h('div',{class:'rv-embed-rule'}),
+   h('div',{class:'rv-embed-body'},...body),
+   foot()
+  ));
  }
  function resolveId(raw){
   const s=raw==null?'':String(raw).trim();
