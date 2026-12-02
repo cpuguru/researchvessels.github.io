@@ -36,6 +36,7 @@ const STATE=`(()=>{
     to:document.getElementById('toYear')?.value,
     org:document.getElementById('org')?.value,
     role:document.getElementById('role')?.value,
+    fleet:document.getElementById('fleet')?.value,
     agency:document.getElementById('agency')?.value,
     live:document.getElementById('shipLive')?.textContent,
     livePolite:document.getElementById('shipLive')?.getAttribute('aria-live'),
@@ -45,7 +46,7 @@ const STATE=`(()=>{
     toLabel:(document.querySelector('label[for="toYear"]')||{}).textContent,
     clearText:document.getElementById('clearYears')?.textContent,
     group:document.getElementById('bars')?.getAttribute('role'),
-    url:{from:q.get('from'),to:q.get('to'),org:q.get('org'),agency:q.get('agency'),role:q.get('role')},
+    url:{from:q.get('from'),to:q.get('to'),org:q.get('org'),agency:q.get('agency'),role:q.get('role'),fleet:q.get('fleet')},
     ids:rows.map(r=>r.id)
   };
 })()`;
@@ -68,7 +69,7 @@ ok('fleet.html year bars and cruise data are ready',ready0===25,ready0);
 let s=await ev(STATE);
 ok('fleet.html loads a 1991-2015 bar group of 25 year buttons with aria-labels',s&&s.nBars===25&&s.nBtn===25&&s.group==='group'&&s.bars[0].y==='1991'&&s.bars[24].y==='2015'&&s.bars.every(b=>b.label&&b.label.startsWith(b.y+': ')&&b.pressed==='false'&&(b.tab===0||b.tab===-1||b.tab==null)),s&&{nBars:s.nBars,nBtn:s.nBtn,first:s.bars[0],last:s.bars[24]});
 ok('From year and To year selects are labelled, start empty (Any), and Clear date filter is present and disabled',s&&/From year/i.test(s.fromLabel||'')&&/To year/i.test(s.toLabel||'')&&s.from===''&&s.to===''&&/Clear date filter/i.test(s.clearText||'')&&s.clearDisabled===true,s);
-ok('default organization is NOAA (owner) with no date filter in the URL',s&&s.org==='NOAA'&&s.role==='owner'&&s.agency===''&&s.livePolite==='polite'&&s.col==='Legacy cruises'&&!s.url.from&&!s.url.to,s);
+ok('default organization is NOAA (owner) with no date filter in the URL',s&&s.org==='NOAA'&&s.role==='owner'&&s.fleet===''&&s.agency===''&&s.livePolite==='polite'&&s.col==='Legacy cruises'&&!s.url.from&&!s.url.to&&!s.url.fleet,s);
 const orgOpts=await ev(`(()=>{const os=[...document.getElementById('org').options];const pager=document.getElementById('shipPager');return {first:os[0]?{value:os[0].value,text:os[0].textContent}:null,all:os.filter(o=>o.value==='all').length,named:os.slice(1).map(o=>o.value),orgCells:document.querySelectorAll('#rows [data-org]').length,tools:document.getElementById('shipTools')?.hidden,pager:pager?.hidden,pagerDisplay:pager?getComputedStyle(pager).display:'',th:!!document.getElementById('orgHead')}})()`);
 ok('All organizations is the first organization choice, and the default NOAA view has no organization column',orgOpts&&orgOpts.first&&orgOpts.first.value==='all'&&/^All organizations \(\d+\)$/.test(orgOpts.first.text||'')&&orgOpts.all===1&&orgOpts.named.includes('NOAA')&&orgOpts.named.includes('US Navy')&&orgOpts.orgCells===0&&orgOpts.tools===true&&orgOpts.pager===true&&orgOpts.pagerDisplay==='none'&&orgOpts.th===false,orgOpts);
 const all0=await ev(`(${EXPECT})('NOAA','owner','',null,null)`);
@@ -261,6 +262,64 @@ s=await ev(STATE);
 const picked=await ev(`({th:document.getElementById('orgHead')?.textContent||'',cells:document.querySelectorAll('#rows [data-org]').length,kpi:document.querySelector('#kpis .rv-stat')?.textContent})`);
 ok('choosing All organizations from the selector shows every owner organization and is linkable as ?org=all',s&&allOwn&&picked&&s.org==='all'&&s.url.org==='all'&&s.role==='owner'&&picked.th==='Organization'&&picked.cells===Math.min(allOwn.pageSize,allOwn.n)&&picked.kpi===String(allOwn.n)&&s.ids.join()===allOwn.ids.slice(0,allOwn.pageSize).join(), {url:s&&s.url,kpi:picked&&picked.kpi,cells:picked&&picked.cells});
 
+// Fleet membership (?fleet=unols). Memberships come from data/fleet_memberships.json.
+const fileJson=JSON.parse(fs.readFileSync(__ROOT+'data/fleet_memberships.json','utf8'));
+const fileJs=fs.readFileSync(__ROOT+'data/fleet_memberships.js','utf8');
+const jsPayload=fileJs.slice(fileJs.indexOf('window.RV_FLEETS=')+'window.RV_FLEETS='.length).replace(/;\s*$/,'');
+ok('fleet_memberships.js is the same object as fleet_memberships.json',JSON.stringify(JSON.parse(jsPayload))===JSON.stringify(fileJson));
+ok('UNOLS is a fleet membership, not an organization name',fileJson.memberships.length>=1&&fileJson.memberships[0].id==='unols'&&fileJson.memberships[0].label==='UNOLS fleet'&&!/UNOLS/.test(Object.keys(fileJson).join())&&!Object.values(fileJson.vessels).some(tags=>!Array.isArray(tags)));
+const MEM=`(()=>{
+  const file=window.RV_FLEETS;
+  const ids=Object.keys(file.vessels||{}).filter(id=>Array.isArray(file.vessels[id])&&file.vessels[id].indexOf('unols')>=0).sort();
+  const rule=RV.vessels().filter(v=>v.schedule&&v.schedule.kind==='unols'&&typeof v.unols_class==='string'&&/^[A-Z]$/.test(v.unols_class)).map(v=>v.id).sort();
+  const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));
+  const C=RV_CRUISES.cruises,yearOf=r=>+String(r[0]||'').slice(0,4),ai=RV_CRUISES.fields.indexOf('agency');
+  const opts=[...document.getElementById('fleet').options].map(o=>({v:o.value,t:o.textContent}));
+  return {
+    ids,rule,same:ids.join()===rule.join(),n:ids.length,
+    opts,
+    hasAtlantis:ids.includes('MV-0112'),hasSharp:ids.includes('MV-0423'),hasSikuliaq:ids.includes('MV-0988'),hasHealy:ids.includes('MV-0398'),
+    omitsEndeavor:!ids.includes('MV-0295'),omitsHatteras:!ids.includes('MV-0178'),omitsCarson:!ids.includes('MV-0874'),omitsKnorr:!ids.includes('MV-0527'),
+    label:(file.memberships.find(m=>m.id==='unols')||{}).label,
+    desc:(file.memberships.find(m=>m.id==='unols')||{}).description,
+    rows:ids.map(id=>{const v=byId[id]||{};return {id,name:v.name||'',operator:v.operator||'',owner:v.owner||''}}),
+    y2000:ids.reduce((s,id)=>s+(C[id]||[]).filter(r=>yearOf(r)===2000).length,0),
+    nsf:ids.filter(id=>(C[id]||[]).some(r=>r[ai]==='NSF'))
+  };
+})()`;
+let mem=await ev(MEM);
+ok('the UNOLS membership is exactly the ships with a UNOLS schedule link and a UNOLS class, and leaves out unverified class letters',mem&&mem.same&&mem.n===17&&mem.hasAtlantis&&mem.hasSharp&&mem.hasSikuliaq&&mem.hasHealy&&mem.omitsEndeavor&&mem.omitsHatteras&&mem.omitsCarson&&mem.omitsKnorr&&mem.label==='UNOLS fleet'&&mem.opts[0]&&mem.opts[0].v===''&&mem.opts[0].t==='All fleets'&&mem.opts.some(o=>o.v==='unols'&&o.t==='UNOLS fleet (17)'),{n:mem&&mem.n,same:mem&&mem.same,opts:mem&&mem.opts,missing:mem&&mem.rule.filter(id=>!mem.ids.includes(id)),extra:mem&&mem.ids.filter(id=>!mem.rule.includes(id))});
+await navFleet('fleet.html?role=operator&org=all&fleet=unols',3000);
+s=await ev(STATE);
+const opView=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const kpis=[...document.querySelectorAll('#kpis .rv-stat')].map(n=>n.textContent);const bars=[...document.querySelectorAll('#bars .rv-fbar')].map(b=>b.getAttribute('aria-label'));const y2000=(bars.find(l=>l&&l.indexOf('2000:')===0)||'').match(/: (\\d+)/);const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));const ids=${JSON.stringify(mem?mem.ids:[])};const cmp=(a,b)=>String(a.operator||'').localeCompare(String(b.operator||''),undefined,{sensitivity:'base',numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id).localeCompare(String(b.id));const exp=ids.map(id=>byId[id]).filter(Boolean).sort(cmp);return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),expIds:exp.map(v=>v.id),expOrgs:exp.map(v=>v.operator||''),heads:[...document.querySelectorAll('#shipHead th')].map(th=>th.textContent),cap:document.getElementById('shipCap')?.textContent,note:document.getElementById('fleetNote')?.textContent,noteHidden:document.getElementById('fleetNote')?.hidden,kpis,y2000:y2000?+y2000[1]:-1,bars:bars.length,tools:document.getElementById('shipTools')?.hidden===false,pager:document.getElementById('shipPager')?.hidden}})()`);
+ok('All organizations plus the UNOLS fleet lists every member, grouped by operator, and the summary count matches',s&&mem&&opView&&s.role==='operator'&&s.org==='all'&&s.fleet==='unols'&&s.agency===''&&s.url.role==='operator'&&s.url.org==='all'&&s.url.fleet==='unols'&&!s.url.from&&opView.ids.join()===opView.expIds.join()&&opView.orgs.join('\n')===opView.expOrgs.join('\n')&&opView.heads[1]==='Organization'&&opView.cap==='Ships in the selected fleet for all organizations'&&opView.kpis[0]===String(mem.n)&&s.live===mem.n.toLocaleString()+' ships (UNOLS fleet)'&&opView.note===mem.desc&&opView.noteHidden===false&&opView.y2000===mem.y2000&&opView.bars===25&&opView.tools&&opView.pager===true&&opView.ids.includes('MV-0988'),{n:opView&&opView.ids.length,live:s&&s.live,y2000:opView&&opView.y2000,exp:mem&&mem.y2000,url:s&&s.url,cap:opView&&opView.cap});
+await shot('fleet_unols_operators.png',true);
+await navFleet('fleet.html?org=all&fleet=unols',3000);
+s=await ev(STATE);
+const ownFleet=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));const ids=${JSON.stringify(mem?mem.ids:[])};const cmp=(a,b)=>String(a.owner||'').localeCompare(String(b.owner||''),undefined,{sensitivity:'base',numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id).localeCompare(String(b.id));const exp=ids.map(id=>byId[id]).filter(Boolean).sort(cmp);return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),expIds:exp.map(v=>v.id),kpi:document.querySelector('#kpis .rv-stat')?.textContent}})()`);
+const siku=ownFleet&&ownFleet.ids.indexOf('MV-0988');
+ok('All organizations plus UNOLS grouped by owner still includes a member with no owner recorded',s&&mem&&ownFleet&&s.role==='owner'&&s.fleet==='unols'&&s.url.fleet==='unols'&&s.url.org==='all'&&!s.url.role&&ownFleet.ids.join()===ownFleet.expIds.join()&&ownFleet.kpi===String(mem.n)&&siku>=0&&ownFleet.orgs[siku]==='',{kpi:ownFleet&&ownFleet.kpi,siku,org:ownFleet&&siku>=0&&ownFleet.orgs[siku]});
+await navFleet('fleet.html?role=operator&org=all&fleet=unols&from=2000&to=2000',3000);
+s=await ev(STATE);
+const yFleet=await ev(`(()=>{const C=RV_CRUISES.cruises,year=r=>+String(r[0]||'').slice(0,4);const ids=${JSON.stringify(mem?mem.ids:[])};const rows=[...document.querySelectorAll('#rows tr')];const listed=ids.filter(id=>(C[id]||[]).some(r=>year(r)===2000)).sort();const got=rows.map(tr=>tr.getAttribute('data-id')).slice().sort();const counts=rows.every(tr=>{const id=tr.getAttribute('data-id'),n=(C[id]||[]).filter(r=>year(r)===2000).length,cell=tr.querySelector('[data-cruises]');return cell&&cell.getAttribute('data-cruises')===String(n)&&/ of /.test(cell.textContent)});const y2000=(document.querySelector('.rv-fbar[data-year="2000"]')?.getAttribute('aria-label')||'').match(/: (\\d+)/);return {listed:listed.length,same:listed.join()===got.join(),counts,pressed:document.querySelector('.rv-fbar[data-year="2000"]')?.getAttribute('aria-pressed'),y2000:y2000?+y2000[1]:-1,kpi:document.querySelector('#kpis .rv-stat')?.textContent}})()`);
+ok('a year range ANDs with the UNOLS fleet and the chart still counts that fleet',s&&mem&&yFleet&&s.fleet==='unols'&&s.org==='all'&&s.from==='2000'&&s.to==='2000'&&s.url.fleet==='unols'&&s.url.from==='2000'&&s.col==='Cruises in range'&&yFleet.same&&yFleet.counts&&yFleet.listed>0&&yFleet.listed<mem.n&&yFleet.pressed==='true'&&yFleet.y2000===mem.y2000&&yFleet.kpi===String(yFleet.listed)&&s.live===yFleet.listed.toLocaleString()+' ships (UNOLS fleet) with cruises in 2000',{listed:yFleet&&yFleet.listed,kpi:yFleet&&yFleet.kpi,y2000:yFleet&&yFleet.y2000,live:s&&s.live});
+await navFleet('fleet.html?role=operator&org='+encodeURIComponent('University of Delaware')+'&fleet=unols',3000);
+s=await ev(STATE);
+const ud=await ev(`(()=>{const ids=[...document.querySelectorAll('#rows tr')].map(tr=>tr.getAttribute('data-id'));const all=RV.vessels().filter(v=>v.operator==='University of Delaware').map(v=>v.id);return {ids,all:all.length,kpi:document.querySelector('#kpis .rv-stat')?.textContent,th:!!document.getElementById('orgHead')}})()`);
+ok('a single operator ANDs with the UNOLS fleet and drops the all-organizations column',s&&ud&&s.org==='University of Delaware'&&s.fleet==='unols'&&s.url.fleet==='unols'&&s.url.org==='University of Delaware'&&s.url.role==='operator'&&ud.th===false&&ud.ids.join()==='MV-0423'&&ud.all>ud.ids.length&&ud.kpi==='1',{ids:ud&&ud.ids,all:ud&&ud.all,url:s&&s.url});
+await navFleet('fleet.html?org=NOAA&fleet=unols',3000);
+s=await ev(STATE);
+const noneFleet=await ev(`({rows:document.querySelectorAll('#rows tr').length,kpi:document.querySelector('#kpis .rv-stat')?.textContent,bars:[...document.querySelectorAll('#bars .rv-fbar')].every(b=>b.disabled&&/0 cruise/.test(b.getAttribute('aria-label')||''))})`);
+ok('NOAA plus the UNOLS fleet is an empty intersection and the cards and chart follow it',s&&noneFleet&&s.org==='NOAA'&&s.fleet==='unols'&&s.url.org==='NOAA'&&s.url.fleet==='unols'&&!s.url.role&&noneFleet.rows===0&&noneFleet.kpi==='0'&&noneFleet.bars&&s.live==='0 ships (UNOLS fleet)',noneFleet);
+await navFleet('fleet.html?fleet=no-such-fleet&org=NOAA',2500);
+s=await ev(STATE);
+ok('an unknown fleet parameter is ignored',s&&s.fleet===''&&s.org==='NOAA'&&!s.url.fleet&&s.ids.join()===all0.ids.join(),{fleet:s&&s.fleet,n:s&&s.ids.length,url:s&&s.url});
+await ev(`(()=>{const a=document.getElementById('agency');a.value='NSF';a.dispatchEvent(new Event('input',{bubbles:true}));const f=document.getElementById('fleet');f.value='unols';f.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await sleep(200);
+s=await ev(STATE);
+const nsfFleet=await ev(`(()=>{const ids=${JSON.stringify(mem?mem.nsf:[])};const got=[...document.querySelectorAll('#rows tr')].map(tr=>tr.getAttribute('data-id')).sort();return {same:ids.slice().sort().join()===got.join(),n:got.length,kpi:document.querySelector('#kpis .rv-stat')?.textContent}})()`);
+ok('the NSF funder ANDs with the UNOLS fleet and keeps fleet= in the URL',s&&mem&&nsfFleet&&s.agency==='NSF'&&s.fleet==='unols'&&s.url.agency==='NSF'&&s.url.fleet==='unols'&&!s.url.org&&nsfFleet.same&&nsfFleet.n>0&&nsfFleet.n<=mem.n&&nsfFleet.kpi===String(nsfFleet.n),{n:nsfFleet&&nsfFleet.n,kpi:nsfFleet&&nsfFleet.kpi,url:s&&s.url});
+
 ok('no script errors or javascript dialogs on the fleet filter pages',T.errors.filter(e=>!/Failed to fetch|WebGL|favicon/.test(e)).length===0&&T.dialogs.length===0, {errors:T.errors,dialogs:T.dialogs});
 ok('tests README lists fleet_filter_test.mjs',/fleet_filter_test\.mjs/.test(fs.readFileSync(__ROOT+'tests/README.md','utf8')));
 
@@ -274,7 +333,8 @@ if(XBASE){
   'fleet.html?org='+encodeURIComponent(owner),
   'fleet.html?org='+encodeURIComponent(owner)+'&from=2003&to=2003',
   'fleet.html?agency='+encodeURIComponent(agency)+'&from=2003&to=2003',
-  'fleet.html?org=all'
+  'fleet.html?org=all',
+  'fleet.html?fleet=evil&org=all'
  ];
  for(const p of pages){
   await x.nav(p,4000);
@@ -296,6 +356,10 @@ if(XBASE){
  await sleep(200);
  r=await x.ev(`(()=>{const tr=document.querySelector('#rows tr[data-id="MV-FLEET-EVIL"]');const org=tr&&tr.querySelector('[data-org]');const opt=[...document.querySelectorAll('#org option')].find(o=>String(o.value).indexOf('Evil Owner')===0);return {has:!!tr,org:org?org.textContent:'',op:tr&&tr.cells[3]?tr.cells[3].textContent:'',own:tr&&tr.cells[4]?tr.cells[4].textContent:'',opt:opt?opt.textContent:'',html:(tr?tr.innerHTML:'')+(opt?opt.innerHTML:''),bad:!!((tr&&tr.querySelector('img,script'))||(opt&&opt.querySelector('img,script'))),pwn:window.__pwn||null}})()`);
  x.ok('xss: all-organizations view shows hostile owner and operator as plain text in the Organization column and the selector',r&&r.has&&r.pwn==null&&/<img/.test(r.org)&&/<img/.test(r.op)&&/<img/.test(r.own)&&/<img/.test(r.opt)&&!r.bad&&!/<img/i.test(r.html)&&x.T.dialogs.length===0,r);
+ await x.nav('fleet.html?fleet=evil&org=all',4000);
+ await waitEv(x,READY);
+ r=await x.ev(`(()=>{const tr=document.querySelector('#rows tr[data-id="MV-FLEET-EVIL"]');const opt=[...document.querySelectorAll('#fleet option')].find(o=>o.value==='evil');const note=document.getElementById('fleetNote');return {has:!!tr,n:document.querySelectorAll('#rows tr').length,opt:opt?opt.textContent:'',note:note?note.textContent:'',html:(tr?tr.innerHTML:'')+(opt?opt.innerHTML:'')+(note?note.innerHTML:''),bad:!!((tr&&tr.querySelector('img,script'))||(opt&&opt.querySelector('img,script'))||(note&&note.querySelector('img,script'))),pwn:window.__pwn||null,fleet:document.getElementById('fleet')?.value,blank:document.querySelectorAll('a[target="_blank"]:not([rel~="noopener"])').length}})()`);
+ x.ok('xss: a hostile fleet label and note stay plain text, and only that membership is listed',r&&r.has&&r.n===1&&r.pwn==null&&r.fleet==='evil'&&/<img/.test(r.opt)&&/<img/.test(r.note)&&!r.bad&&!/<img/i.test(r.html)&&r.blank===0&&x.T.dialogs.length===0,r);
  for(const c of x.R.checks)ok(c.name,c.pass,c.info);
  x.close();
 }else t.close();

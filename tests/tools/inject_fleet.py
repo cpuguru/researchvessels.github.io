@@ -46,4 +46,14 @@ cruises["cruises"]["MV-FLEET-EVIL"] = [
     ["2003-06-01", "2003-06-10", "Port " + P, "Port B", P, P, P, AG, P],
 ]
 write_js(cruises, "cruises.js", "RV_CRUISES")
+
+fleets = read_js("fleet_memberships.js", "RV_FLEETS")
+fleets.setdefault("memberships", []).append({
+    "id": "evil",
+    "label": "Evil Fleet " + P,
+    "description": "Evil note " + P,
+})
+vmap = fleets.setdefault("vessels", {})
+vmap["MV-FLEET-EVIL"] = ["evil"]
+write_js(fleets, "fleet_memberships.js", "RV_FLEETS")
 print("fleet injections written")
