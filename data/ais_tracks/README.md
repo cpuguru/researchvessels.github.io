@@ -6,8 +6,7 @@ Source: AIS position data.  Times are UTC.  Coordinates are lon,lat (WGS84), 4 d
 
 - `manifest.json` - per-vessel date range, point counts, filter counts, known feed gaps, and the mapping tables
   `by_vessel_id` (RV.org id -> file) and `by_imo` (IMO -> RV.org id).
-- `tracks/<vessel_id>_IMO<imo>.json` - one GeoJSON FeatureCollection per vessel, for example `tracks/MV-0988_IMO9578945.json`.
-- `preview_3ships.png` - preview map of three vessels.
+- `tracks/<vessel_id>_IMO<imo>.json` - one GeoJSON FeatureCollection per vessel, for example `tracks/MV-0988_IMO9578945.json`. A vessel is listed only when that file is present.
 
 ## Feature kinds (`properties.kind`)
 

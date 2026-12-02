@@ -461,6 +461,183 @@
     if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}
     return {lines,points,failed,total:n,rows};
   }
+  /* AIS position tracks, 2021 to 2025 (data/ais_tracks/). Separate from the U.S. waters year files
+     above and from R2R/NCEI cruise tracks. fetch() only, so a page opened as a local file skips them.
+     The only track path ever requested is built from a manifest vessel id and a 7-digit IMO:
+     data/ais_tracks/tracks/MV-####_IMO#######.json. A caller cannot pass a URL. Geometry is rebuilt
+     (finite lon/lat only). Latitudes above 85 are dropped and the line is split there, so polar
+     segments are not drawn as streaks. Dates and kinds stay plain allowlisted strings.
+     Source label is only "AIS position data". */
+  const AISG_FILE=/^data\/ais_tracks\/tracks\/(MV-[0-9]{4})_IMO([0-9]{7})\.json$/;
+  const AISG_REL=/^tracks\/(MV-[0-9]{4})_IMO([0-9]{7})\.json$/;
+  const AISG_ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
+  const AISG_DAY=/^\d{4}-\d{2}-\d{2}$/;
+  const AISG_LAT=85;
+  function aisgPath(id,imo){
+    const vid=String(id||''),im=String(imo||'');
+    if(!AIS_VID.test(vid)||!/^[0-9]{7}$/.test(im))return '';
+    const file='data/ais_tracks/tracks/'+vid+'_IMO'+im+'.json';
+    const m=AISG_FILE.exec(file);
+    return m&&m[1]===vid&&m[2]===im?file:'';
+  }
+  function aisgSplitLine(line){
+    const parts=[],cur=[];
+    const flush=()=>{if(cur.length>=2)parts.push(cur.slice());cur.length=0};
+    if(!Array.isArray(line))return parts;
+    for(const p of line){
+      const ok=Array.isArray(p)&&p.length>=2&&typeof p[0]==='number'&&typeof p[1]==='number'&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+      if(!ok||Math.abs(p[1])>AISG_LAT){flush();continue}
+      if(cur.length){const d=p[0]-cur[cur.length-1][0];if(d>180||d<-180)flush()}
+      cur.push([p[0],p[1]]);
+      if(cur.length>20000)flush();
+    }
+    flush();
+    return parts;
+  }
+  /* Untrusted manifest. Entries whose filename vessel id, IMO, or by_imo row disagree are dropped.
+     A listed vessel with no matching filename is omitted, so a missing track file is not requested. */
+  function aisgParseManifest(raw){
+    const empty={vessels:{}};
+    if(!raw||typeof raw!=='object')return empty;
+    const by=raw.by_vessel_id;
+    if(!by||typeof by!=='object')return empty;
+    const byImo=raw.by_imo&&typeof raw.by_imo==='object'?raw.by_imo:null;
+    const vessels={};
+    for(const id of Object.keys(by)){
+      if(!own(by,id)||!AIS_VID.test(id))continue;
+      const rel=String(by[id]||'');
+      const rm=AISG_REL.exec(rel);
+      if(!rm||rm[1]!==id)continue;
+      const file=aisgPath(id,rm[2]);
+      if(!file)continue;
+      if(byImo&&own(byImo,rm[2])&&String(byImo[rm[2]])!==id)continue;
+      vessels[id]={vessel_id:id,imo:rm[2],file,date_first:'',date_last:''};
+    }
+    if(Array.isArray(raw.vessels)){
+      for(const row of raw.vessels){
+        if(!row||typeof row!=='object')continue;
+        const id=String(row.vessel_id||'');
+        const ent=own(vessels,id)?vessels[id]:null;
+        if(!ent)continue;
+        const rel=String(row.file||'');
+        const rm=AISG_REL.exec(rel);
+        if(!rm||aisgPath(id,rm[2])!==ent.file)continue;
+        if(AISG_DAY.test(String(row.date_first||'')))ent.date_first=String(row.date_first);
+        if(AISG_DAY.test(String(row.date_last||'')))ent.date_last=String(row.date_last);
+      }
+    }
+    return {vessels};
+  }
+  /* Untrusted GeoJSON plus a manifest entry this page already validated. */
+  function aisgClean(data,ent){
+    const empty={type:'FeatureCollection',features:[]};
+    if(!ent||typeof ent!=='object'||!AIS_VID.test(String(ent.vessel_id||''))||!AISG_FILE.test(String(ent.file||'')))return empty;
+    const m=AISG_FILE.exec(String(ent.file));
+    if(!m||m[1]!==String(ent.vessel_id)||m[2]!==String(ent.imo||''))return empty;
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features))return empty;
+    const features=[];
+    for(const f of data.features){
+      if(features.length>=8000)break;
+      const g=f&&f.geometry,pr=(f&&f.properties)||{};if(!g||!pr)continue;
+      const kind=String(pr.kind||'');
+      if(kind!=='track'&&kind!=='stay'&&kind!=='fix')continue;
+      const start=String(pr.start||''),end=String(pr.end||'');
+      if(!AISG_ISO.test(start)||!AISG_ISO.test(end)||end<start)continue;
+      const year=start.slice(0,4);
+      if(!/^20[0-9]{2}$/.test(year))continue;
+      const n=Number.isInteger(pr.n)&&pr.n>=0&&pr.n<1e8?pr.n:0;
+      const props={kind,start,end,n,year,vid:String(ent.vessel_id)};
+      if(kind==='track'){
+        if(g.type!=='MultiLineString'||!Array.isArray(g.coordinates))continue;
+        const parts=[];
+        for(const line of g.coordinates){if(parts.length>=400)break;for(const part of aisgSplitLine(line)){parts.push(part);if(parts.length>=400)break}}
+        if(!parts.length)continue;
+        features.push({type:'Feature',geometry:{type:'MultiLineString',coordinates:parts},properties:props});
+      }else{
+        const p=g.coordinates;
+        if(g.type!=='Point'||!Array.isArray(p)||typeof p[0]!=='number'||typeof p[1]!=='number'||!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>AISG_LAT)continue;
+        features.push({type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]},properties:props});
+      }
+    }
+    return {type:'FeatureCollection',features,vessel_id:String(ent.vessel_id),imo:m[2]};
+  }
+  function aisgPause(ms,signal){
+    return new Promise((resolve,reject)=>{
+      if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';reject(e);return}
+      const t=setTimeout(done,ms);
+      const stop=()=>{clearTimeout(t);const e=new Error('aborted');e.name='AbortError';reject(e)};
+      function done(){if(signal)signal.removeEventListener('abort',stop);resolve()}
+      if(signal)signal.addEventListener('abort',stop,{once:true});
+    });
+  }
+  /* Same-origin only. Retries a network error or a 5xx response twice. A 404 is final. */
+  async function aisgFetch(url,signal){
+    let last;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const res=await fetch(url,{credentials:'same-origin',signal});
+        if(res.ok||res.status===404)return res;
+        last=new Error('HTTP '+res.status);
+      }catch(err){
+        if(err&&err.name==='AbortError')throw err;
+        last=err;
+      }
+      if(attempt<2)await aisgPause(250*(attempt+1),signal);
+    }
+    throw last||new Error('fetch failed');
+  }
+  let aisgManP=null;
+  async function loadAisgManifest(){
+    if(!aisFetchOk())return null;
+    if(!aisgManP)aisgManP=(async()=>{
+      const r=await aisgFetch('data/ais_tracks/manifest.json');
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const parsed=aisgParseManifest(await r.json());
+      if(!parsed||!parsed.vessels)throw new Error('bad ais tracks manifest');
+      return parsed;
+    })().catch(err=>{aisgManP=null;throw err});
+    return aisgManP;
+  }
+  async function aisgLoad(id,opt){
+    const signal=opt&&opt.signal;
+    const vid=String(id||'');
+    if(!AIS_VID.test(vid))throw new Error('bad ais vessel');
+    const man=await loadAisgManifest();
+    const ent=man&&man.vessels&&own(man.vessels,vid)?man.vessels[vid]:null;
+    if(!ent||!AISG_FILE.test(ent.file))return null;
+    const res=await aisgFetch(ent.file,signal);
+    if(res.status===404)return null;
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return aisgClean(await res.json(),ent);
+  }
+  /* Every manifest vessel, a few files at a time. Nothing here chooses a URL: aisgLoad does. */
+  async function aisgLoadAll(opt){
+    const signal=opt&&opt.signal,onProgress=opt&&opt.onProgress;
+    const man=await loadAisgManifest();
+    if(!man||!man.vessels)return {features:[],failed:0,total:0,ids:[]};
+    const ids=Object.keys(man.vessels).filter(id=>AIS_VID.test(id)&&own(man.vessels,id));
+    const features=[];
+    let failed=0,done=0,cursor=0;
+    const n=ids.length;
+    const worker=async()=>{
+      while(cursor<n){
+        if(signal&&signal.aborted)return;
+        const id=ids[cursor++];
+        try{
+          const fc=await aisgLoad(id,{signal});
+          if(fc&&Array.isArray(fc.features))features.push.apply(features,fc.features);
+        }catch(err){
+          if(signal&&signal.aborted||(err&&err.name==='AbortError'))return;
+          failed++;
+        }
+        done++;
+        if(typeof onProgress==='function')onProgress(done,n,failed);
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(4,n)||0},worker));
+    if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}
+    return {features,failed,total:n,ids};
+  }
   /* Expedition list for ships whose tracks come from a non-R2R source (data/expeditions_<id>.js sets
      window.RV_EXPEDITIONS[id] = {fields, rows}). Untrusted: every cell coerced to a short plain string;
      links only through safeUrl; year must be 4 digits. Returns null when absent. */
@@ -501,5 +678,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();
