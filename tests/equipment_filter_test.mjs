@@ -39,8 +39,35 @@ const structure=await ev(`(()=>{
 })()`);
 ok('each group has a legend and every checkbox has a label, with a live result count',
   structure&&structure.legends.join('|')==='Acoustics|Overboard handling|Sampling and science|Vehicles|Ship capabilities'
-  &&structure.nBox===27&&structure.allLabelled&&structure.unique&&structure.live==='polite'&&/ships with equipment/.test(structure.countText||'')&&structure.dash===false,
+  &&structure.nBox===29&&structure.allLabelled&&structure.unique&&structure.live==='polite'&&/ships with equipment/.test(structure.countText||'')&&structure.dash===false,
   structure);
+
+const added=await ev(`(()=>{
+  const labelOf=id=>{const el=document.querySelector('label[for="'+id+'"]');return el?el.textContent:'';};
+  const xbtLabel=labelOf('eq-c-xbt');
+  const waveLabel=labelOf('eq-c-wave_radar');
+  document.getElementById('eq-c-xbt').click();
+  const r=RV_EQ_SEARCH.search();
+  const rows=[...document.querySelectorAll('#eq-results [data-vessel-id]')].map(li=>({
+    id:li.getAttribute('data-vessel-id'),
+    href:(li.querySelector('a')||{}).getAttribute('href'),
+    text:li.textContent,
+    r2r:(()=>{const a=[...li.querySelectorAll('a')].find(x=>/Expendable Probe/.test(x.textContent||''));return a?{href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}:null})()
+  }));
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-c-wave_radar').click();
+  const wave=RV_EQ_SEARCH.search();
+  document.getElementById('eq-clear').click();
+  return {xbtLabel,waveLabel,ids:r.rows.map(x=>x.id),rows,waveN:wave.rows.length,checked:document.querySelectorAll('#eq-filters input:checked').length};
+})()`);
+ok('XBT and Wave Radar are labelled filters; XBT lists only the three cited records and Wave Radar lists none',
+  added&&/XBT \(3\)/.test(added.xbtLabel)&&/Wave Radar \(0\)/.test(added.waveLabel)
+  &&added.ids.slice().sort().join()==='MV-0112,MV-0437,MV-0751'&&added.waveN===0&&added.checked===0
+  &&added.rows.every(r=>r.href==='vessel.html?id='+encodeURIComponent(r.id)&&/XBT/.test(r.text)&&/R2R: Expendable Probe/.test(r.text)&&r.r2r&&r.r2r.target==='_blank'&&/noopener/.test(r.r2r.rel||'')&&/vocabularies\/device-type/.test(r.r2r.href||''))
+  &&added.rows.some(r=>r.id==='MV-0112'&&/expendableprobe Sippican MK12/.test(r.text))
+  &&added.rows.some(r=>r.id==='MV-0437'&&/XBT launcher \(Deep Blue\)/.test(r.text))
+  &&added.rows.some(r=>r.id==='MV-0751'&&/Sippican Deep Blue XBTs/.test(r.text)),
+  added);
 
 const and=await ev(`(()=>{
   document.getElementById('eq-c-multibeam').click();
@@ -485,6 +512,32 @@ const sharp=await waitEv(t,`(()=>{
 ok('Hugh R. Sharp still has an equipment table and the migrated categories',
   sharp&&sharp.tables===1&&/Multibeam/.test(sharp.text)&&/EM2040/.test(sharp.text)&&!/ECO-FLNTU/.test(sharp.text),
   sharp&&{tables:sharp.tables,hasEM2040:/EM2040/.test(sharp&&sharp.text||'')});
+
+await nav('vessel.html?id=MV-0751',2200);
+const okeanos=await waitEv(t,`(()=>{
+  const cat=document.getElementById('eq-categories');
+  if(!cat)throw new Error('no categories');
+  const item=[...cat.querySelectorAll('li')].find(li=>/XBT/.test(li.textContent||''));
+  const a=item?item.querySelector('a[href*="device-type"]'):null;
+  return {text:item?item.textContent:'',href:a&&a.getAttribute('href'),target:a&&a.getAttribute('target'),rel:a&&a.getAttribute('rel'),wave:/Wave Radar/.test(cat.textContent||'')};
+})()`);
+ok('Okeanos Explorer shows the cited XBT row and the Expendable Probe link',
+  okeanos&&/Sippican Deep Blue XBTs/.test(okeanos.text)&&/R2R: Expendable Probe/.test(okeanos.text)&&okeanos.wave===false
+  &&/vocabularies\/device-type/.test(okeanos.href||'')&&okeanos.target==='_blank'&&/noopener/.test(okeanos.rel||''),
+  okeanos);
+
+await nav('vessel.html?id=MV-0437',2200);
+const investigator=await waitEv(t,`(()=>{
+  const cat=document.getElementById('eq-categories');
+  if(!cat)throw new Error('no categories');
+  const item=[...cat.querySelectorAll('li')].find(li=>/\\bXBT\\b/.test(li.textContent||''));
+  const a=item?item.querySelector('a[href*="device-type"]'):null;
+  return {text:item?item.textContent:'',href:a&&a.getAttribute('href'),target:a&&a.getAttribute('target'),rel:a&&a.getAttribute('rel'),wave:/Wave Radar/.test(cat.textContent||'')};
+})()`);
+ok('Investigator shows the cited XBT launcher and no Wave Radar category',
+  investigator&&/XBT launcher \(Deep Blue\)/.test(investigator.text)&&/R2R: Expendable Probe/.test(investigator.text)&&investigator.wave===false
+  &&/vocabularies\/device-type/.test(investigator.href||'')&&investigator.target==='_blank'&&/noopener/.test(investigator.rel||''),
+  investigator);
 
 t.close();
 process.exit(t.done('equipment_filter_test')?1:0);

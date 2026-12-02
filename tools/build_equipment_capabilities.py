@@ -80,7 +80,10 @@ CATEGORIES = {
         "It is omitted when the match is partial or none, and it is omitted for the "
         "CTD rosette and for the CTD, trawl, and traction winch classes. Optional "
         "r2r_device_type_uri is set only when a vocabulary URI is known. A bare R2R "
-        "inventory row does not fill either field."
+        "inventory row does not fill either field. The underway inventory does not assign "
+        "XBT or Wave Radar. A named row in the stored R2R instrument list is mapped the "
+        "same way as the other device types. XBT, an expendable bathythermograph launcher "
+        "or system, maps to Expendable Probe. Wave Radar maps to Wave Radar."
     ),
     "groups": [
         {
@@ -113,8 +116,10 @@ CATEGORIES = {
             "label": "Sampling and science",
             "categories": [
                 {"key": "ctd_rosette", "label": "CTD rosette", "description": "A CTD with a rosette, carousel, or bottle frame. A CTD alone is not listed."},
+                {"key": "xbt", "label": "XBT", "description": "An expendable bathythermograph launcher or system the source places on the ship.", "r2r_device_type": "Expendable Probe"},
                 {"key": "underway_seawater", "label": "Underway flow-through seawater system", "description": "Thermosalinograph or a flow-through seawater system.", "r2r_device_type": "TSG"},
                 {"key": "met_package", "label": "Meteorological package", "description": "A met station, meteorological package, or meteorological sensors. A weather radar alone is not listed.", "r2r_device_type": "Met Station"},
+                {"key": "wave_radar", "label": "Wave Radar", "description": "An X-band wave monitoring radar, such as WaMoS, the source places on the ship. A weather radar alone is not listed.", "r2r_device_type": "Wave Radar"},
                 {"key": "gravimeter", "label": "Gravimeter", "description": "A marine gravimeter.", "r2r_device_type": "Gravimeter"},
                 {"key": "magnetometer", "label": "Magnetometer", "description": "A marine magnetometer.", "r2r_device_type": "Magnetometer"},
                 {"key": "seismic", "label": "Seismic support", "description": "Airguns, seismic streamers, or a seismic survey system the source assigns to the ship."},
@@ -220,6 +225,10 @@ def classify_phrase(text: str):
         add("gravimeter")
     if re.search(r"magnetometer|\bseasp y\b|\bseaspy\b", low):
         add("magnetometer")
+    if re.search(r"\bxbts?\b|expendable bathythermograph", low):
+        add("xbt")
+    if re.search(r"\bwamos\b|\bwave radar\b", low):
+        add("wave_radar")
     if re.search(r"\bseismic\b|\bairgun\b|seismic streamer", low):
         add("seismic")
     if re.search(r"\brov\b|remotely operated vehicle", low):
@@ -300,6 +309,10 @@ def mfp_hits(row):
         add("gravimeter")
     if re.search(r"magnetometer", low):
         add("magnetometer")
+    if re.search(r"\bxbts?\b|expendable bathythermograph", low):
+        add("xbt")
+    if re.search(r"\bwamos\b|\bwave radar\b", low):
+        add("wave_radar")
     if typ.lower() == "source" and re.search(r"airgun|gunlink|seismic", low):
         add("seismic")
     if re.search(r"\bdas, seismic\b|streamer system", low):
@@ -455,6 +468,10 @@ def main():
                 mapped.append("gravimeter")
             if tl == "magnetometer":
                 mapped.append("magnetometer")
+            if tl == "expendableprobe":
+                mapped.append("xbt")
+            if tl == "waveradar":
+                mapped.append("wave_radar")
             for cat in mapped:
                 store.add(vid, cat, detail_for(cat, blob), url, r2r_fetched, "compiled", "Rolling Deck to Repository vessel instrument list")
 

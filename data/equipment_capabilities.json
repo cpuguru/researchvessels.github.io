@@ -255,6 +255,13 @@
      "verification": "compiled",
      "source_url": "https://mfp.us/framework/public/equipmentinventory",
      "accessed": "2026-11-30"
+    },
+    {
+     "category": "xbt",
+     "detail": "expendableprobe Sippican MK12",
+     "verification": "compiled",
+     "source_url": "https://www.rvdata.us/search/vessel/Atlantis",
+     "accessed": "2026-11-18"
     }
    ]
   },
@@ -848,6 +855,13 @@
      "detail": "Thermosalinograph, fluorometer (chlorophyll-a, CDOM) and pCO2 system in the Underway Seawater Laboratory",
      "verification": "compiled",
      "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Underway-data-collection/Underway-water-sampling",
+     "accessed": "2026-11-28"
+    },
+    {
+     "category": "xbt",
+     "detail": "XBT launcher (Deep Blue)",
+     "verification": "compiled",
+     "source_url": "https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf",
      "accessed": "2026-11-28"
     }
    ]
@@ -1595,6 +1609,13 @@
     {
      "category": "underway_seawater",
      "detail": "SBE 38 / SBE 45 seawater system (thermosalinograph)",
+     "verification": "compiled",
+     "source_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2024/04/EX_Capabilities_Overview.pdf",
+     "accessed": "2026-11-28"
+    },
+    {
+     "category": "xbt",
+     "detail": "Sippican Deep Blue XBTs with automated launcher; Reson SVP-70 at the transducer",
      "verification": "compiled",
      "source_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2024/04/EX_Capabilities_Overview.pdf",
      "accessed": "2026-11-28"

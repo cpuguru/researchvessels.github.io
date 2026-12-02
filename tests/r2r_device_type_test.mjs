@@ -36,7 +36,9 @@ const EXPECT={
   underway_seawater:'TSG',
   met_package:'Met Station',
   gravimeter:'Gravimeter',
-  magnetometer:'Magnetometer'
+  magnetometer:'Magnetometer',
+  xbt:'Expendable Probe',
+  wave_radar:'Wave Radar'
 };
 
 /* Partial, none, and the rosette row. Winch classes are partial and must stay blank. */
@@ -54,7 +56,7 @@ const rows=[];
 const byKey=Object.fromEntries(rows.map(c=>[c.key,c]));
 
 ok('vocabulary has the 36 official device type names',VOCAB.size===36);
-ok('category file still has the 27 search categories',rows.length===27&&rows.every(c=>c&&c.key));
+ok('category file still has the 29 search categories',rows.length===29&&rows.every(c=>c&&c.key));
 ok('generated js matches equipment_categories.json',JSON.stringify(fromJs)===JSON.stringify(cats));
 ok('category json has no em or en dash',!DASH.test(raw)&&!DASH.test(jsRaw));
 
@@ -73,8 +75,54 @@ Object.entries(EXPECT).forEach(([key,name])=>{
   ok(key+' omits r2r_device_type',!!c&&!Object.prototype.hasOwnProperty.call(c,'r2r_device_type'),c&&c.r2r_device_type);
 });
 
+const decided=new Set([...Object.keys(EXPECT),...OMIT]);
+rows.forEach(c=>{
+  ok(c.key+' is an expected mapping or an intentional omission',decided.has(c.key));
+});
+
 const uris=rows.filter(c=>Object.prototype.hasOwnProperty.call(c,'r2r_device_type_uri'));
 ok('no r2r_device_type_uri until the crosswalk has one',uris.length===0,uris.map(c=>c.key));
+
+const xbt=byKey.xbt,wave=byKey.wave_radar;
+ok('XBT label and description name the launcher or system',!!xbt&&xbt.label==='XBT'&&/expendable bathythermograph launcher or system/i.test(xbt.description)&&!DASH.test(xbt.description));
+ok('Wave Radar label and description name X-band monitoring',!!wave&&wave.label==='Wave Radar'&&/X-band wave monitoring radar/i.test(wave.description)&&/WaMoS/.test(wave.description)&&/weather radar alone is not listed/i.test(wave.description)&&!DASH.test(wave.description));
+
+const capsPath=root+'data/equipment_capabilities.json';
+const capsJsPath=root+'data/equipment_capabilities.js';
+const caps=JSON.parse(readFileSync(capsPath,'utf8'));
+const capsJsRaw=readFileSync(capsJsPath,'utf8');
+const capsBox={window:{}};
+vm.runInNewContext(capsJsRaw,capsBox,{filename:'equipment_capabilities.js'});
+ok('generated capabilities js matches equipment_capabilities.json',JSON.stringify(capsBox.window.RV_EQ_CAPS)===JSON.stringify(caps));
+
+const cited={
+  'MV-0112':{
+    detail:'expendableprobe Sippican MK12',
+    source_url:'https://www.rvdata.us/search/vessel/Atlantis',
+    accessed:'2026-11-18'
+  },
+  'MV-0437':{
+    detail:'XBT launcher (Deep Blue)',
+    source_url:'https://www.csiro.au/-/media/MNF/Files/251218_MNF-Capability-Prospectus_2026-Edition-pdf.pdf',
+    accessed:'2026-11-28'
+  },
+  'MV-0751':{
+    detail:'Sippican Deep Blue XBTs with automated launcher; Reson SVP-70 at the transducer',
+    source_url:'https://oceanexplorer.noaa.gov/wp-content/uploads/2024/04/EX_Capabilities_Overview.pdf',
+    accessed:'2026-11-28'
+  }
+};
+const xbtRows=[];
+const waveRows=[];
+Object.entries(caps.vessels||{}).forEach(([vid,rec])=>{
+  (rec.items||[]).forEach(it=>{
+    if(!it)return;
+    if(it.category==='xbt')xbtRows.push({vid,it});
+    if(it.category==='wave_radar')waveRows.push({vid,it});
+  });
+});
+ok('wave radar is not assigned to any vessel',waveRows.length===0,waveRows.map(r=>r.vid));
+ok('XBT is only on the three records that already name it',xbtRows.length===3&&xbtRows.every(r=>cited[r.vid]&&r.it.detail===cited[r.vid].detail&&r.it.source_url===cited[r.vid].source_url&&r.it.verification==='compiled'&&r.it.accessed===cited[r.vid].accessed&&!DASH.test(r.it.detail)),xbtRows);
 
 const py=execFileSync('python3',['-c',`
 import importlib.util, json

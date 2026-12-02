@@ -1,7 +1,7 @@
 {
  "schema": "rv-equipment-categories/1",
  "updated": "2026-12-02",
- "note": "Grouped categories for the equipment search. A vessel carries a category only when a cited public source names that capability. Model and depth class are stored on the vessel item, not guessed. ADCP rows from R2R or the public inventory are vessel ADCPs; the detail says hull-mounted only when the source says so. Fisheries echosounder is limited to EK60 or EK80 when the model is named, and is marked unverified when a source describes a fish-survey echosounder without naming the model. A CTD without a stated rosette or carousel is not listed as a CTD rosette. Generic winches are not assigned to CTD, trawl, or traction. Optional r2r_device_type is the Rolling Deck to Repository device type name when the match is exact or close. It is omitted when the match is partial or none, and it is omitted for the CTD rosette and for the CTD, trawl, and traction winch classes. Optional r2r_device_type_uri is set only when a vocabulary URI is known. A bare R2R inventory row does not fill either field.",
+ "note": "Grouped categories for the equipment search. A vessel carries a category only when a cited public source names that capability. Model and depth class are stored on the vessel item, not guessed. ADCP rows from R2R or the public inventory are vessel ADCPs; the detail says hull-mounted only when the source says so. Fisheries echosounder is limited to EK60 or EK80 when the model is named, and is marked unverified when a source describes a fish-survey echosounder without naming the model. A CTD without a stated rosette or carousel is not listed as a CTD rosette. Generic winches are not assigned to CTD, trawl, or traction. Optional r2r_device_type is the Rolling Deck to Repository device type name when the match is exact or close. It is omitted when the match is partial or none, and it is omitted for the CTD rosette and for the CTD, trawl, and traction winch classes. Optional r2r_device_type_uri is set only when a vocabulary URI is known. A bare R2R inventory row does not fill either field. The underway inventory does not assign XBT or Wave Radar. A named row in the stored R2R instrument list is mapped the same way as the other device types. XBT, an expendable bathythermograph launcher or system, maps to Expendable Probe. Wave Radar maps to Wave Radar.",
  "groups": [
   {
    "key": "acoustics",
@@ -96,6 +96,12 @@
      "description": "A CTD with a rosette, carousel, or bottle frame. A CTD alone is not listed."
     },
     {
+     "key": "xbt",
+     "label": "XBT",
+     "description": "An expendable bathythermograph launcher or system the source places on the ship.",
+     "r2r_device_type": "Expendable Probe"
+    },
+    {
      "key": "underway_seawater",
      "label": "Underway flow-through seawater system",
      "description": "Thermosalinograph or a flow-through seawater system.",
@@ -106,6 +112,12 @@
      "label": "Meteorological package",
      "description": "A met station, meteorological package, or meteorological sensors. A weather radar alone is not listed.",
      "r2r_device_type": "Met Station"
+    },
+    {
+     "key": "wave_radar",
+     "label": "Wave Radar",
+     "description": "An X-band wave monitoring radar, such as WaMoS, the source places on the ship. A weather radar alone is not listed.",
+     "r2r_device_type": "Wave Radar"
     },
     {
      "key": "gravimeter",
