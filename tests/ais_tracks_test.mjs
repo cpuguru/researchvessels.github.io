@@ -1,4 +1,5 @@
 import {fileURLToPath as __f2p} from 'node:url';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -11,7 +12,22 @@ const SHOTS=process.env.SHOTS||__OUT+'shots/';
 
 const FILE=/^data\/ais_tracks\/tracks\/(MV-[0-9]{4})_IMO([0-9]{7})\.json$/;
 const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
-const BANNED=/spire|exactearth|orbcomm|marinetraffic|kpler|vesselfinder|aishub|fleetmon|gatehouse/i;
+/* SHA-256 of lowercase words that must not appear. The words themselves are not stored. */
+const NAME_HASHES=new Set([
+ '8aa27f40201f446bbbc28266c61fc3ada12522422ef34f51ce733bd65960cf54',
+ 'bccba6a7c818a6d0c31a71542312dc7816cbf799d5e185b4ce9a96ec833ce6f7',
+ '4e541aceede37c32519ea5177dd6f3c562a2408073f6038ffda9be09e121aac4',
+ '9e08b457f4d95a6ac558cf1a3fae6d4ad46fcd8a2f10ce13c32fda042cd5845a',
+ '45a4148ff1628ee7d2ca96d451ea70a86f8e3706d561266e7c14748685f942e9',
+ '9bc0dd34691d17fa9ee26006712eb3acffa645cca675b0a67754fa3cd5fc722e',
+ '0bb52a44f3f30f7ef78363829103e2e9d7f93f9e4e3ecb1a9814937dba1d013b',
+ '93c6715134f201b699f443cf8c3a485143b1ee7aec20d6945c538a7ccb05eda7',
+ '8420d30b644564f4d7bff4a9d5ce2fa7c10cd07b1e0149b75c5b55fce1181b25']);
+function namesProvider(text){
+ const words=String(text).toLowerCase().match(/[a-z]+/g)||[];
+ for(const w of words){if(NAME_HASHES.has(createHash('sha256').update(w).digest('hex')))return true}
+ return false;
+}
 
 const man=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/ais_tracks/manifest.json'),'utf8'));
 const vessels=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/vessels.json'),'utf8'));
@@ -74,7 +90,7 @@ ok0('Healy file reaches the North Pole area, so the page has to clip it',maxLatH
 ok0('loader regex is the strict data/ais_tracks path and the new block does not build HTML from data',
   app.includes('const AISG_FILE=/^data\\/ais_tracks\\/tracks\\/(MV-[0-9]{4})_IMO([0-9]{7})\\.json$/')&&/function aisgLoad/.test(slice)&&/function aisgLoadAll/.test(slice)&&/attempt<3/.test(slice)&&!/innerHTML/.test(slice)&&/credentials:'same-origin'/.test(slice));
 ok0('published notes name only AIS position data',
-  /AIS position data/.test(readme)&&!BANNED.test(readme)&&!BANNED.test(slice)&&!BANNED.test(lic)&&lic.includes('AIS position tracks, 2021 to 2025')&&lic.includes('Owned by ResearchVessels.org'));
+  /AIS position data/.test(readme)&&!namesProvider(readme)&&!namesProvider(slice)&&!namesProvider(lic)&&lic.includes('AIS position tracks, 2021 to 2025')&&lic.includes('Owned by ResearchVessels.org'));
 ok0('Sikuliaq MMSI is 338417000 and the old coastal files stay loadable by vessel id',
   siku&&siku.mmsi==='338417000'&&siku.mmsi_former==='303364000'&&siku.imo==='9578945'
   &&coastal.length>=2&&coastal.every(r=>String(r.mmsi)==='303364000'&&r.file==='data/ais/'+r.year+'/303364000.json'&&fs.existsSync(path.join(__ROOT,r.file)))
