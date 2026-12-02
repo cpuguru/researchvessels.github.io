@@ -25,6 +25,10 @@ const demo=await t.waitEv(`(()=>{
     text,
     notice:notice.textContent||'',
     len:/45\\.11/.test(text),
+    specs:!!document.getElementById('embed-specs')&&/Key specifications/.test(text)&&/45\\.11 m/.test(text),
+    band:!!document.querySelector('.rv-embed-band'),
+    listed:/Not listed/.test(text),
+    person:/Casey Example/.test(text)&&/marine-ops@example.org/.test(text),
     spy:/SeaSPY2/.test(text),
     credit:credit?credit.textContent:'',
     href:a?a.getAttribute('href'):'',
@@ -38,7 +42,8 @@ const demo=await t.waitEv(`(()=>{
   };
 })()`,{timeout:20000});
 ok('DEMO-KAHUNA embed shows the fictitious notice, length 45.11, and SeaSPY2',
-  demo&&/fictitious/i.test(demo.notice||'')&&demo.len&&demo.spy&&demo.nav===false,demo&&{notice:demo.notice,len:demo.len,spy:demo.spy,nav:demo.nav});
+  demo&&/fictitious/i.test(demo.notice||'')&&/Fictitious demonstration vessel/.test(demo.notice||'')
+  &&demo.len&&demo.specs&&demo.band&&demo.listed&&demo.person&&demo.spy&&demo.nav===false,demo&&{notice:demo.notice,len:demo.len,spy:demo.spy,nav:demo.nav,specs:demo.specs,listed:demo.listed,person:demo.person});
 ok('embed credit line is the ResearchVessels.org link and names no company',
   demo&&demo.credit==='A feature of ResearchVessels.org'
   &&demo.href==='https://researchvessels.org'&&demo.target==='_blank'&&/(^|\\s)noopener(\\s|$)/.test(demo.rel||'')&&!/noreferrer/.test(demo.rel||'')
@@ -62,10 +67,10 @@ const real=await t.waitEv(`(()=>{
   if(!root||document.getElementById('embed-missing'))return null;
   const text=root.innerText||'';
   if(!/Hugh R\\. Sharp/.test(text))return null;
-  return {sharp:/Hugh R\\. Sharp/.test(text),imo:/9388443/.test(text),speed:/12\\.1/.test(text),draft:/2\\.7/.test(text),kahuna:/Big Kahuna|45\\.11/.test(text)};
+  return {sharp:/Hugh R\\. Sharp/.test(text),imo:/9388443/.test(text),speed:/12\\.1/.test(text),draft:/2\\.7/.test(text),kahuna:/Big Kahuna|45\\.11/.test(text),banner:!!document.getElementById('embed-notice'),credit:(document.getElementById('embed-credit')||{}).textContent||''};
 })()`,{timeout:20000});
 ok('a real registry id renders the public prefill (Hugh R. Sharp)',
-  real&&real.sharp&&real.imo&&real.speed&&real.draft&&real.kahuna===false,real);
+  real&&real.sharp&&real.imo&&real.speed&&real.draft&&real.kahuna===false&&real.banner===false&&real.credit==='A feature of ResearchVessels.org',real);
 
 await nav('embed.html?id=NOT-A-VESSEL',500);
 const missing=await t.waitEv(`(()=>{
@@ -116,6 +121,18 @@ ok('the demo page shows the Big Kahuna embed in an iframe',
   &&host.src==='embed.html?id=DEMO-KAHUNA'
   &&host.title==='Core profile: Big Kahuna (fictitious)'
   &&host.guru===false&&host.dash===false,host);
+const framed=await t.waitEv(`(()=>{
+  const frame=document.querySelector('iframe.rv-embed-frame');
+  const doc=frame&&frame.contentDocument;
+  const notice=doc&&doc.getElementById('embed-notice');
+  if(!frame||!notice||!doc.getElementById('embed-specs'))return null;
+  const docH=doc.documentElement.scrollHeight;
+  const frameH=Math.round(frame.getBoundingClientRect().height);
+  const hostW=document.documentElement.scrollWidth-document.documentElement.clientWidth;
+  return {frameH,docH,hostW,sw:doc.documentElement.scrollWidth,cw:doc.documentElement.clientWidth};
+})()`,{timeout:20000});
+ok('embed-demo sizes the iframe to the report and does not clip it',
+  framed&&framed.frameH+8>=framed.docH&&framed.frameH>=1200&&framed.hostW<=1&&framed.sw<=framed.cw+1,framed);
 
 await nav('operators.html',500);
 const ops=await t.waitEv(`(()=>{
