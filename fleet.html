@@ -5,13 +5,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/cruises.js"></script></head>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/cruises.js"></script><script src="data/fleet_memberships.js"></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
-<h1 class="mb-2">Fleet dashboards</h1><p class="lead text-body-secondary">For program managers: see every ship an organization owns or operates, or all organizations at once, how old the fleet is, how complete its records are, and its cruise activity by funding agency.</p>
-<div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-3 col-lg-2"><label class="form-label fw-semibold small mb-1" for="role">Show ships by</label><select class="form-select" id="role"><option value="owner">Owner</option><option value="operator">Operator</option></select></div>
-<div class="col-12 col-md-5 col-lg-5"><label class="form-label fw-semibold small mb-1" for="org">Organization</label><select class="form-select" id="org"></select></div>
-<div class="col-12 col-md-4 col-lg-5"><label class="form-label fw-semibold small mb-1" for="agency">…or ships with cruises funded by</label><select class="form-select" id="agency"><option value="">(choose an agency)</option></select></div></div>
+<h1 class="mb-2">Fleet dashboards</h1><p class="lead text-body-secondary">For program managers: see every ship an organization owns or operates, or all organizations at once, optionally limited to a fleet membership such as the UNOLS fleet, how old that selection is, how complete its records are, and its cruise activity by funding agency.</p>
+<div class="row g-2 align-items-end mb-2"><div class="col-12 col-md-6 col-lg-2"><label class="form-label fw-semibold small mb-1" for="role">Show ships by</label><select class="form-select" id="role"><option value="owner">Owner</option><option value="operator">Operator</option></select></div>
+<div class="col-12 col-md-6 col-lg-4"><label class="form-label fw-semibold small mb-1" for="org">Organization</label><select class="form-select" id="org"></select></div>
+<div class="col-12 col-md-6 col-lg-3"><label class="form-label fw-semibold small mb-1" for="fleet">Fleet</label><select class="form-select" id="fleet"><option value="">All fleets</option></select></div>
+<div class="col-12 col-md-6 col-lg-3"><label class="form-label fw-semibold small mb-1" for="agency">…or ships with cruises funded by</label><select class="form-select" id="agency"><option value="">(choose an agency)</option></select></div></div>
+<p class="small text-body-secondary mb-3" id="fleetNote" hidden></p>
 <div class="row g-3" id="kpis"></div>
 <h2 class="h4 mt-5 mb-3">Cruises per year <span class="small text-body-secondary fw-normal" id="cap"></span></h2>
 <div class="card"><div class="card-body">
@@ -48,6 +50,31 @@ document.addEventListener('DOMContentLoaded',()=>{
  Object.entries(ag).sort((a,b)=>b[1]-a[1]).slice(0,40).forEach(([a,n])=>$('agency').append(h('option',{value:a},a+' ('+n.toLocaleString()+' cruises)')));
  const ALL='all', PAGE=100;
  let page=0, pageKey='';
+ const fleetIndex=(()=>{
+  const F=window.RV_FLEETS,list=F&&Array.isArray(F.memberships)?F.memberships:[],vessels=F&&F.vessels&&typeof F.vessels==='object'?F.vessels:{};
+  const known=new Set(V.map(v=>v.id)),out=[],sets={};
+  list.forEach(m=>{
+   if(!m||typeof m.id!=='string'||!/^[a-z][a-z0-9_-]{0,40}$/.test(m.id)||out.some(x=>x.id===m.id))return;
+   const label=typeof m.label==='string'&&m.label.trim()?m.label.trim().slice(0,80):m.id;
+   const description=typeof m.description==='string'?m.description.trim().slice(0,400):'';
+   const ids=new Set();
+   Object.keys(vessels).forEach(vid=>{
+    if(!Object.prototype.hasOwnProperty.call(vessels,vid)||!known.has(vid))return;
+    const tags=vessels[vid];
+    if(Array.isArray(tags)&&tags.some(t=>t===m.id))ids.add(vid);
+   });
+   sets[m.id]=ids;
+   out.push({id:m.id,label,description,n:ids.size});
+  });
+  return {out,sets};
+ })();
+ function fillFleet(){
+  const want=$('fleet').value||RV.qs('fleet');
+  $('fleet').replaceChildren(h('option',{value:''},'All fleets'),...fleetIndex.out.map(m=>h('option',{value:m.id},m.label+' ('+m.n+')')));
+  if(want&&[...$('fleet').options].some(o=>o.value===want))$('fleet').value=want;else $('fleet').value='';
+ }
+ function fleetOn(){return fleetIndex.out.find(m=>m.id===$('fleet').value)||null}
+ function inFleet(v){const m=fleetOn();return !m||fleetIndex.sets[m.id].has(v.id)}
  function orgs(){
   const k=$('role').value,cnt={};V.forEach(v=>{if(v[k])cnt[v[k]]=(cnt[v[k]]||0)+1});
   const entries=Object.entries(cnt).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base',numeric:true}));
@@ -70,6 +97,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    else{u.searchParams.delete('agency');if(org)u.searchParams.set('org',org);else u.searchParams.delete('org')}
    const q=(!agv&&org===ALL)?$('shipQ').value.trim().slice(0,80):'';
    if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');
+   const fl=$('fleet').value;if(fl)u.searchParams.set('fleet',fl);else u.searchParams.delete('fleet');
    if(a)u.searchParams.set('from',a);else u.searchParams.delete('from');
    if(b)u.searchParams.set('to',b);else u.searchParams.delete('to');
    const next=u.pathname+u.search+u.hash;if(next!==location.pathname+location.search+location.hash)history.replaceState(null,'',next);
@@ -83,11 +111,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  function matching(v,agency,from,to,active){return (C[v.id]||[]).filter(r=>(!agency||r[ai]===agency)&&(!active||(yearOf(r)>=from&&yearOf(r)<=to)))}
  let barsBuiltFor=null;
  function draw(){
-  const agency=$('agency').value,k=$('role').value,o=$('org').value,{active,from,to}=range();
+  const agency=$('agency').value,k=$('role').value,o=$('org').value,{active,from,to}=range(),mem=fleetOn();
   const showOrg=!agency&&o===ALL;
-  const base=agency?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===agency)):showOrg?V.filter(v=>v[k]):V.filter(v=>v[k]===o);
+  const base=agency?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===agency)&&inFleet(v)):showOrg?V.filter(v=>(mem?true:v[k])&&inFleet(v)):V.filter(v=>v[k]===o&&inFleet(v));
   const ships=base.filter(v=>!active||matching(v,agency,from,to,true).length>0);
-  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(active?(from===to?' · '+from:' · '+from+' to '+to):'');
+  const note=$('fleetNote');if(mem&&mem.description){note.hidden=false;note.textContent=mem.description}else{note.hidden=true;note.textContent=''}
+  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(mem?' · '+mem.label:'')+(active?(from===to?' · '+from:' · '+from+' to '+to):'');
   const now=2026,ages=ships.map(v=>+v.built).filter(x=>x>1850).map(x=>now-x),act=ships.filter(v=>RV.isInService(v)).length,ver=ships.filter(v=>v.status==='Active'||v.status==='Listed').length;
   const avgc=ships.length?Math.round(ships.reduce((s,v)=>s+RV.completeness(v),0)/ships.length):0;
   const rs=ships.flatMap(v=>matching(v,agency,from,to,active));
@@ -95,7 +124,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const kpis=[[ships.length,'ships'],[act,'in service (not retired or under construction)'],[ver,'active or listed (verified)'],[ages.length?Math.round(ages.reduce((s,x)=>s+x,0)/ages.length)+' yrs':'n/a','average age'],[avgc+'%','average record completeness'],[rs.length.toLocaleString(),active?'legacy cruises in range':'legacy cruises'],[ships.filter(v=>v.ais).length,'AIS-queryable']];
   $('kpis').replaceChildren(...kpis.map(([n,l])=>h('div',{class:'col-6 col-md-4 col-xl-2'},h('div',{class:'card h-100'},h('div',{class:'card-body'},h('div',{class:'rv-stat'},String(n)),h('div',{class:'small text-body-secondary'},l))))));
   const by={};chartRows.forEach(r=>{const y=yearOf(r);if(y>=Y0&&y<=Y1)by[String(y)]=(by[String(y)]||0)+1});
-  const mx=Math.max(1,...YS.map(y=>by[y]||0)),key=(agency||'')+'|'+k+'|'+(showOrg?ALL:o);
+  const mx=Math.max(1,...YS.map(y=>by[y]||0)),key=(agency||'')+'|'+k+'|'+(showOrg?ALL:o)+'|'+(mem?mem.id:'');
   if(barsBuiltFor!==key){
    $('bars').replaceChildren(...YS.map(y=>{
     const n=by[y]||0,ht=n?Math.max(2,Math.round(140*n/mx)):2;
@@ -113,7 +142,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const ag2={};chartRows.forEach(r=>{const x=r[ai]||'not recorded';ag2[x]=(ag2[x]||0)+1});
   $('agencies').replaceChildren(h('span',{class:'me-1'},'Funding agencies recorded:'),...Object.entries(ag2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x,n])=>h('span',{class:'badge bg-primary-subtle text-primary-emphasis'},x+': '+n)));
   $('cruiseCol').textContent=active?'Cruises in range':'Legacy cruises';
-  $('shipCap').textContent=agency?'Ships with cruises funded by the agency selected above':showOrg?'Ships for all organizations':'Ships for the organization selected above';
+  $('shipCap').textContent=agency?'Ships with cruises funded by the agency selected above':showOrg?(mem?'Ships in the selected fleet for all organizations':'Ships for all organizations'):(mem?'Ships in the selected fleet for the organization selected above':'Ships for the organization selected above');
   const head=$('shipHead');
   let orgTh=$('orgHead');
   if(showOrg){if(!orgTh){orgTh=h('th',{scope:'col',id:'orgHead','aria-sort':'ascending'},'Organization');head.insertBefore(orgTh,head.children[1]||null)}}
@@ -122,7 +151,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const sorted=showOrg?[...ships].sort(byOrg):[...ships].sort((a,b)=>a.name.localeCompare(b.name));
   const qRaw=showOrg?$('shipQ').value.trim().slice(0,80):'';
   const q=qRaw.toLowerCase();
-  const viewKey=[agency,k,showOrg?ALL:o,from,to,q].join('|');
+  const viewKey=[agency,k,showOrg?ALL:o,mem?mem.id:'',from,to,q].join('|');
   if(viewKey!==pageKey){page=0;pageKey=viewKey}
   const listed=q?sorted.filter(v=>[v.name,v[k],v.owner,v.operator].some(x=>x!=null&&String(x).toLowerCase().includes(q))):sorted;
   $('shipTools').hidden=!showOrg;
@@ -159,6 +188,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    );
   }));
   let live=ships.length.toLocaleString()+' ship'+(ships.length===1?'':'s');
+  if(mem)live+=' ('+mem.label+')';
   if(active)live+=from===to?' with cruises in '+from:' with cruises from '+from+' to '+to;
   $('shipLive').textContent=live;
   $('clearYears').disabled=!active;
@@ -179,6 +209,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  $('role').addEventListener('input',()=>{orgs();$('agency').value='';draw()});
  $('org').addEventListener('input',()=>{$('agency').value='';draw()});
+ $('fleet').addEventListener('input',draw);
  $('agency').addEventListener('input',draw);
  $('fromYear').addEventListener('input',()=>{clampSelects('from');draw()});
  $('toYear').addEventListener('input',()=>{clampSelects('to');draw()});
@@ -186,7 +217,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('shipQ').addEventListener('input',draw);
  $('shipPrev').addEventListener('click',()=>{if(page>0)page--;draw()});
  $('shipNext').addEventListener('click',()=>{page++;draw()});
- orgs();
+ orgs();fillFleet();
  const qRole=RV.qs('role');if(qRole==='operator'||qRole==='owner'){$('role').value=qRole;orgs()}
  const qAg=RV.qs('agency');if(qAg&&![...$('agency').options].some(o=>o.value===qAg))$('agency').append(h('option',{value:qAg},qAg));if(qAg&&[...$('agency').options].some(o=>o.value===qAg))$('agency').value=qAg;
  const qOrg=RV.qs('org');if(!qOrg&&!qAg){const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}
