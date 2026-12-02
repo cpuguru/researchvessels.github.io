@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -16,6 +16,92 @@
   "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB."
  },
  "vessels": {
+  "MV-0013": {
+   "status_note": {
+    "text": "Out of service (broken up / scrapped). Built by Mitsubishi Heavy Industries, Shimonoseki, Japan, and launched in 1977 (111.95 m, GT 6122). South African National Antarctic Programme polar research and supply vessel, 1978 to 2012. SAMSA training ship, 2012 to 2024. Operated by J*S Maritime Partners, 2024 to 2025, including Indian Ocean research charters (NCPOR). Arrested in Durban, sold at auction in January 2026, and beached for breaking at Alang, India on 16 April 2026.",
+    "sources": [
+     {
+      "title": "Wikipedia: S.A. Agulhas",
+      "url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Mitsubishi Heavy Industries, Shimonoseki, Japan",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Launched",
+     "value": "1977",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Length",
+     "value": "111.95 m",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "6122",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Role, 1978 to 2012",
+     "value": "South African National Antarctic Programme polar research and supply vessel",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Role, 2012 to 2024",
+     "value": "SAMSA training ship",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "label": "Operator, 2024 to 2025",
+     "value": "J*S Maritime Partners (Indian Ocean research charters, NCPOR)",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1977",
+     "event": "Launched by Mitsubishi Heavy Industries, Shimonoseki, Japan. 111.95 m, GT 6122.",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "date": "1978",
+     "event": "Entered service as the South African National Antarctic Programme polar research and supply vessel.",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "date": "2012",
+     "event": "SANAP service ended. Became a SAMSA training ship (through 2024).",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "date": "2024",
+     "event": "Operated by J*S Maritime Partners through 2025, including Indian Ocean research charters (NCPOR).",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "date": "2026-01",
+     "event": "Arrested in Durban and sold at auction.",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    },
+    {
+     "date": "2026-04-16",
+     "event": "Beached for breaking at Alang, India.",
+     "source_url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: S.A. Agulhas",
+     "url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    }
+   ]
+  },
   "MV-0191": {
    "formerly": [
     "Celtic Voyager"

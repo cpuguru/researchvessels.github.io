@@ -15,11 +15,11 @@
   "cadence_note": "roughly hourly last-known positions; not a continuous 1-minute record"
  },
  "totals": {
-  "vessels": 25,
-  "bytes": 3921842,
-  "bytes_gzip": 736289,
-  "fixes_used": 460693,
-  "points_in_files": 84679
+  "vessels": 26,
+  "bytes": 3928272,
+  "bytes_gzip": 737934,
+  "fixes_used": 461380,
+  "points_in_files": 84809
  },
  "feed_coverage": {
   "first_hour": "2021-08-09T18:00Z",
@@ -3524,6 +3524,47 @@
    },
    "gaps_over_12h_count": 0,
    "gaps_over_12h_longest": []
+  },
+  {
+   "vessel_id": "MV-0013",
+   "imo": 7628136,
+   "imo_source": "RV.org",
+   "name": "S.A. Agulhas",
+   "rvorg_mmsi": "601048000",
+   "feed_mmsi": 601048000,
+   "match": "mmsi",
+   "file": "tracks/MV-0013_IMO7628136.json",
+   "bytes": 6430,
+   "bytes_gzip": 1645,
+   "date_first": "2025-03-19",
+   "date_last": "2025-04-17",
+   "first_fix": "2025-03-19T15:29Z",
+   "last_fix": "2025-04-17T09:27Z",
+   "fixes_used": 687,
+   "points_in_file": 130,
+   "features": 20,
+   "track_features": 19,
+   "stay_features": 1,
+   "bbox": [
+    57.1473,
+    -42.8218,
+    62.8534,
+    -20.1307
+   ],
+   "filter_counts": {
+    "raw_rows": 687,
+    "dropped_null_coords": 0,
+    "dropped_zero_zero": 0,
+    "dropped_out_of_range": 0,
+    "dropped_stale_gt_3h": 0,
+    "dropped_future_timestamp": 0,
+    "dropped_same_timestamp": 0,
+    "dropped_speed_jump_gt_40kn": 0,
+    "fixes_from_footprint_used": 0,
+    "kept_fixes": 687
+   },
+   "gaps_over_12h_count": 0,
+   "gaps_over_12h_longest": []
   }
  ],
  "by_vessel_id": {
@@ -3551,7 +3592,8 @@
   "MV-0894": "tracks/MV-0894_IMO9105786.json",
   "MV-0913": "tracks/MV-0913_IMO9695171.json",
   "MV-0524": "tracks/MV-0524_IMO9229037.json",
-  "MV-0751": "tracks/MV-0751_IMO8835114.json"
+  "MV-0751": "tracks/MV-0751_IMO8835114.json",
+  "MV-0013": "tracks/MV-0013_IMO7628136.json"
  },
  "by_imo": {
   "8992651": "MV-0923",
@@ -3578,7 +3620,8 @@
   "9105786": "MV-0894",
   "9695171": "MV-0913",
   "9229037": "MV-0524",
-  "8835114": "MV-0751"
+  "8835114": "MV-0751",
+  "7628136": "MV-0013"
  },
  "unmatched_ships": [],
  "excluded_identifiers": [

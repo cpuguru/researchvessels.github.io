@@ -67,6 +67,8 @@ for(const id of ids){
   if(bad.length>12)break;
 }
 const agulhas=path.join(trackDir,'MV-0013_IMO7628136.json');
+const agShip=byId['MV-0013'];
+const otherAg=byId['MV-0903'];
 const readme=fs.readFileSync(path.join(__ROOT,'data/ais_tracks/README.md'),'utf8');
 const app=fs.readFileSync(path.join(__ROOT,'assets/app.js'),'utf8');
 const page=fs.readFileSync(path.join(__ROOT,'vessel.html'),'utf8');
@@ -83,8 +85,10 @@ const siku=byId['MV-0988'];
 
 const t0={checks:[]};
 const ok0=(name,pass,info)=>t0.checks.push({name,pass:!!pass,info:info??null});
-ok0('manifest lists 25 vessels, each file exists, and Agulhas MV-0013 is omitted',
-  ids.length===25&&files.length===25&&listed.join()===ids.join()&&man.totals.vessels===25&&!ids.includes('MV-0013')&&!man.by_imo['7628136']&&!fs.existsSync(agulhas)&&bad.length===0,
+ok0('manifest lists 26 vessels and each track file exists, including S.A. Agulhas MV-0013',
+  ids.length===26&&files.length===26&&listed.join()===ids.join()&&man.totals.vessels===26&&ids.includes('MV-0013')&&man.by_imo['7628136']==='MV-0013'&&fs.existsSync(agulhas)&&bad.length===0
+  &&agShip&&agShip.name==='S.A. Agulhas'&&agShip.imo==='7628136'&&agShip.mmsi==='601048000'&&agShip.cs==='ZSAF'&&agShip.status==='out of service'&&agShip.len===111.95&&agShip.gt==='6122'&&agShip.built==='1977'&&agShip.wiki==='https://en.wikipedia.org/wiki/S._A._Agulhas'
+  &&otherAg&&otherAg.name==='SA Agulhus'&&!otherAg.imo,
   {ids:ids.length,files:files.length,bad:bad.slice(0,6),checked});
 ok0('Healy file reaches the North Pole area, so the page has to clip it',maxLatHealy>89&&healyHi>10,{maxLatHealy,healyHi});
 ok0('loader regex is the strict data/ais_tracks path and the new block does not build HTML from data',
@@ -123,7 +127,7 @@ const hostile=await ev(`(()=>{
   return {ids,path:RV.aisgPath('MV-0988','9578945'),badPath:RV.aisgPath('../etc','9578945'),feats:c.features.map(f=>({k:f.properties.kind,y:f.properties.year,parts:f.geometry.type==='Point'?1:f.geometry.coordinates.length,n:f.geometry.type==='Point'?1:f.geometry.coordinates.map(l=>l.length)})),maxLat:Math.max(...lats,-1),html:d.innerHTML.includes('<img'),pwn:window.__pwn||null,name:c.features.some(f=>f.properties.name)};
 })()`);
 const rejected=await ev(`RV.aisgLoad('../MV-0988').then(()=>'loaded',e=>e&&e.message?e.message:'rejected')`);
-const missing=await ev(`RV.aisgLoad('MV-0013').then(v=>v===null?'null':typeof v)`);
+const missing=await ev(`RV.aisgLoad('MV-0001').then(v=>v===null?'null':typeof v)`);
 ok('hostile geometry is clipped and rebuilt, and a caller cannot pass a path',
   hostile&&hostile.ids.join()==='MV-0988'&&hostile.path==='data/ais_tracks/tracks/MV-0988_IMO9578945.json'&&hostile.badPath===''
   &&hostile.feats.length===2&&hostile.feats[0].k==='track'&&hostile.feats[0].parts===2&&hostile.feats[0].n.join()==='2,2'&&hostile.feats[1].k==='fix'
@@ -216,12 +220,12 @@ for(let i=0;i<80;i++){
 }
 let world=null;
 for(let i=0;i<80;i++){
-  world=await ev(`(()=>{const map=window.__rvMap;const list=window.__wwFeatures||[];let max=-90,lines=0,pts=0;list.forEach(f=>{const g=f.geometry;if(g.type==='Point'){pts++;if(g.coordinates[1]>max)max=g.coordinates[1]}else{lines++;g.coordinates.forEach(line=>line.forEach(p=>{if(p[1]>max)max=p[1]}))}});const drawn=map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0;const coastDrawn=map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0;const opts=[...document.getElementById('ais-ship').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,lines,pts,max,drawn,coastDrawn,st:document.getElementById('aisg-status').textContent,ships:opts.length,healy:opts.includes('MV-0398'),siku:opts.includes('MV-0988'),sharp:opts.includes('MV-0423'),vis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),coastVis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);
+  world=await ev(`(()=>{const map=window.__rvMap;const list=window.__wwFeatures||[];let max=-90,lines=0,pts=0;list.forEach(f=>{const g=f.geometry;if(g.type==='Point'){pts++;if(g.coordinates[1]>max)max=g.coordinates[1]}else{lines++;g.coordinates.forEach(line=>line.forEach(p=>{if(p[1]>max)max=p[1]}))}});const drawn=map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0;const coastDrawn=map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0;const opts=[...document.getElementById('ais-ship').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,lines,pts,max,drawn,coastDrawn,st:document.getElementById('aisg-status').textContent,ships:opts.length,healy:opts.includes('MV-0398'),siku:opts.includes('MV-0988'),sharp:opts.includes('MV-0423'),agulhas:opts.includes('MV-0013'),vis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),coastVis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);
   if(world&&world.on&&world.lines>100&&world.drawn>0&&world.coastDrawn>0&&world.healy&&world.siku)break;
   await sleep(500);
 }
 ok('2022 shows U.S. waters and worldwide AIS together, with the manifest ships in the vessel list',
-  coast&&coast.y==='2022'&&coast.v>20&&world&&world.lines>100&&world.pts>0&&world.max<=85&&world.drawn>0&&world.coastDrawn>0&&world.vis==='visible'&&world.coastVis==='visible'&&world.ships>25&&world.healy&&world.siku&&world.sharp&&/2022:/.test(world.st||'')&&/about hourly/.test(world.st||''),
+  coast&&coast.y==='2022'&&coast.v>20&&world&&world.lines>100&&world.pts>0&&world.max<=85&&world.drawn>0&&world.coastDrawn>0&&world.vis==='visible'&&world.coastVis==='visible'&&world.ships>26&&world.healy&&world.siku&&world.sharp&&world.agulhas&&/2022:/.test(world.st||'')&&/about hourly/.test(world.st||''),
   {coast,world,err:clean().slice(0,4)});
 await ev(`document.getElementById('ais-on').click()`);
 await sleep(300);
@@ -234,6 +238,24 @@ await viewport(1440,1700,false);
 await ev(`document.getElementById('ais-panel').scrollIntoView({block:'start'})`);
 await sleep(900);
 await shot('ais_map_both_2022.png',false);
+
+await nav('vessel.html?id=MV-0013',1800);
+const agSpan=await waitSpan();
+let agPage=null;
+for(let i=0;i<30;i++){
+  agPage=await ev(`(()=>{const dts=[...document.querySelectorAll('#specs-dl dt')];const val=l=>{const i=dts.findIndex(d=>d.textContent===l);return i>=0?dts[i].nextElementSibling.textContent:null};const wiki=document.querySelector('a[href="https://en.wikipedia.org/wiki/S._A._Agulhas"]');const pill=document.querySelector('[data-status]');const more=document.getElementById('vx-more');return {h1:document.querySelector('h1')&&document.querySelector('h1').textContent,imo:val('IMO'),mmsi:val('MMSI'),cs:val('Call sign'),len:val('Length'),gt:val('Gross tonnage'),built:val('Year built'),status:pill&&pill.getAttribute('data-status'),basis:document.querySelector('#specs')&&document.querySelector('#specs').innerText,wiki:wiki?{target:wiki.getAttribute('target'),rel:wiki.getAttribute('rel')}:null,hist:more?more.innerText:''}})()`);
+  if(agPage&&agPage.imo==='7628136'&&agPage.hist&&agPage.hist.includes('Alang'))break;
+  await sleep(300);
+}
+ok('S.A. Agulhas page shows the 2025 track, Retired status, and history',
+  agSpan&&agSpan.h==='AIS tracks, 2021 to 2025'&&agSpan.lines>0&&agSpan.drawn>0&&agSpan.years.includes('2025')&&agSpan.max<=85
+  &&agPage&&agPage.h1==='S.A. Agulhas'&&agPage.imo==='7628136'&&agPage.mmsi==='601048000'&&agPage.cs==='ZSAF'&&agPage.len==='111.95 m'&&agPage.gt==='6122'&&agPage.built==='1977'&&agPage.status==='Retired'
+  &&/broken up/.test(agPage.basis||'')&&/J\*S Maritime Partners/.test(agPage.hist||'')&&/Mitsubishi Heavy Industries/.test(agPage.hist||'')&&/2026-04-16/.test(agPage.hist||'')
+  &&agPage.wiki&&agPage.wiki.target==='_blank'&&/noopener/.test(agPage.wiki.rel||''),
+  {agSpan,agPage});
+await ev(`document.getElementById('ais-span').scrollIntoView({block:'start'})`);
+await sleep(600);
+await shot('ais_span_agulhas.png',false);
 
 await nav('vessel.html?id=MV-0001',1500);
 const none=await ev(`(()=>{const el=document.getElementById('ais-span');const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais_tracks/tracks/')>=0);return {hid:!!(el&&el.hidden),txt:el?el.textContent.trim():null,reqs}})()`);
