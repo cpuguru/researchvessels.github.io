@@ -69,6 +69,8 @@ let s=await ev(STATE);
 ok('fleet.html loads a 1991-2015 bar group of 25 year buttons with aria-labels',s&&s.nBars===25&&s.nBtn===25&&s.group==='group'&&s.bars[0].y==='1991'&&s.bars[24].y==='2015'&&s.bars.every(b=>b.label&&b.label.startsWith(b.y+': ')&&b.pressed==='false'&&(b.tab===0||b.tab===-1||b.tab==null)),s&&{nBars:s.nBars,nBtn:s.nBtn,first:s.bars[0],last:s.bars[24]});
 ok('From year and To year selects are labelled, start empty (Any), and Clear date filter is present and disabled',s&&/From year/i.test(s.fromLabel||'')&&/To year/i.test(s.toLabel||'')&&s.from===''&&s.to===''&&/Clear date filter/i.test(s.clearText||'')&&s.clearDisabled===true,s);
 ok('default organization is NOAA (owner) with no date filter in the URL',s&&s.org==='NOAA'&&s.role==='owner'&&s.agency===''&&s.livePolite==='polite'&&s.col==='Legacy cruises'&&!s.url.from&&!s.url.to,s);
+const orgOpts=await ev(`(()=>{const os=[...document.getElementById('org').options];const pager=document.getElementById('shipPager');return {first:os[0]?{value:os[0].value,text:os[0].textContent}:null,all:os.filter(o=>o.value==='all').length,named:os.slice(1).map(o=>o.value),orgCells:document.querySelectorAll('#rows [data-org]').length,tools:document.getElementById('shipTools')?.hidden,pager:pager?.hidden,pagerDisplay:pager?getComputedStyle(pager).display:'',th:!!document.getElementById('orgHead')}})()`);
+ok('All organizations is the first organization choice, and the default NOAA view has no organization column',orgOpts&&orgOpts.first&&orgOpts.first.value==='all'&&/^All organizations \(\d+\)$/.test(orgOpts.first.text||'')&&orgOpts.all===1&&orgOpts.named.includes('NOAA')&&orgOpts.named.includes('US Navy')&&orgOpts.orgCells===0&&orgOpts.tools===true&&orgOpts.pager===true&&orgOpts.pagerDisplay==='none'&&orgOpts.th===false,orgOpts);
 const all0=await ev(`(${EXPECT})('NOAA','owner','',null,null)`);
 ok('unfiltered ship list is every NOAA-owned vessel',s&&all0&&s.ids.length===all0.n&&s.ids.join()===all0.ids.join(), {got:s&&s.ids.length,exp:all0&&all0.n});
 
@@ -184,6 +186,81 @@ await navFleet('fleet.html?org=NOAA&from=2002&to=1998',2500);
 s=await ev(STATE);
 ok('opening from=2002&to=1998 swaps the years so From <= To',s&&s.from==='1998'&&s.to==='2002',s&&{from:s.from,to:s.to,url:s.url});
 
+// All organizations (?org=all)
+const ALLSHIP=`(()=>{
+  const V=RV.vessels(),C=RV_CRUISES.cruises;
+  const yearOf=r=>+String(r[0]||'').slice(0,4);
+  const byOrg=(role,a,b)=>String(a[role]||'').localeCompare(String(b[role]||''),undefined,{sensitivity:'base',numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id||'').localeCompare(String(b.id||''));
+  return (role,from,to,q)=>{
+    const active=from!=null&&to!=null;
+    const ships=V.filter(v=>v[role]).filter(v=>!active||(C[v.id]||[]).some(r=>yearOf(r)>=from&&yearOf(r)<=to)).sort((a,b)=>byOrg(role,a,b));
+    const query=q?String(q).toLowerCase():'';
+    const listed=query?ships.filter(v=>[v.name,v[role],v.owner,v.operator].some(x=>x!=null&&String(x).toLowerCase().includes(query))):ships;
+    const pageSize=+(document.getElementById('rows')?.dataset.pageSize||100);
+    const hit=name=>listed.filter(x=>[x.name,x[role],x.owner,x.operator].some(p=>p!=null&&String(p).toLowerCase().includes(name))).length;
+    let sample=null;
+    for(let i=pageSize;i<listed.length&&!query;i++){
+     const name=listed[i]&&listed[i].name?String(listed[i].name).trim():'';
+     if(!name||name.length>80)continue;
+     if(hit(name.toLowerCase())<=pageSize){sample={id:listed[i].id,name};break}
+    }
+    return {n:ships.length,listed:listed.length,ids:listed.map(v=>v.id),orgs:listed.map(v=>v[role]||''),pageSize,sample};
+  };
+})()`;
+await navFleet('fleet.html?org=all',3000);
+s=await ev(STATE);
+let allOwn=await ev(`(${ALLSHIP})('owner',null,null,'')`);
+const ownPage=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),heads:[...document.querySelectorAll('#shipHead th')].map(th=>th.textContent),cap:document.getElementById('shipCap')?.textContent,kpi:document.querySelector('#kpis .rv-stat')?.textContent,tools:document.getElementById('shipTools')?.hidden===false,pager:document.getElementById('shipPager')?.hidden===false,pagerDisplay:getComputedStyle(document.getElementById('shipPager')).display,page:document.getElementById('shipPage')?.textContent,prev:document.getElementById('shipPrev')?.disabled,next:document.getElementById('shipNext')?.disabled,sort:document.getElementById('orgHead')?.getAttribute('aria-sort')}})()`);
+const ownSlice=allOwn&&allOwn.ids.slice(0,allOwn.pageSize);
+ok('?org=all lists every owner organization together, with an Organization column, and summary counts cover the whole fleet',s&&allOwn&&ownPage&&s.org==='all'&&s.role==='owner'&&s.agency===''&&s.url.org==='all'&&!s.url.agency&&!s.url.from&&!s.url.to&&ownPage.ids.join()===ownSlice.join()&&ownPage.ids.length===Math.min(allOwn.pageSize,allOwn.n)&&ownPage.ids.length>0&&ownPage.ids.length<allOwn.n&&ownPage.orgs.join('\n')===allOwn.orgs.slice(0,ownPage.ids.length).join('\n')&&ownPage.heads[1]==='Organization'&&ownPage.cap==='Ships for all organizations'&&ownPage.kpi===String(allOwn.n)&&s.live===allOwn.n.toLocaleString()+' ships'&&ownPage.tools&&ownPage.pager&&ownPage.pagerDisplay==='flex'&&ownPage.prev===true&&ownPage.next===false&&ownPage.sort==='ascending'&&ownPage.page==='Showing 1 to '+ownPage.ids.length.toLocaleString()+' of '+allOwn.n.toLocaleString()+' ships',{n:allOwn&&allOwn.n,shown:ownPage&&ownPage.ids.length,live:s&&s.live,page:ownPage&&ownPage.page,kpi:ownPage&&ownPage.kpi,url:s&&s.url,heads:ownPage&&ownPage.heads});
+await ev(`document.getElementById('shipNext').click()`);
+await sleep(200);
+s=await ev(STATE);
+ok('Next shows the following ships without leaving the all-organizations view',s&&allOwn&&s.org==='all'&&s.url.org==='all'&&s.ids.join()===allOwn.ids.slice(allOwn.pageSize,allOwn.pageSize*2).join()&&s.ids.length>0, {n:s&&s.ids.length,url:s&&s.url});
+await ev(`document.getElementById('shipPrev').click()`);
+await sleep(150);
+s=await ev(STATE);
+ok('Previous returns to the first page of all organizations',s&&ownSlice&&s.ids.join()===ownSlice.join()&&s.url.org==='all', {n:s&&s.ids.length});
+const sample=allOwn&&allOwn.sample;
+ok('all-organizations list has a ship past the first page to filter for',!!(sample&&sample.id&&sample.name),sample);
+await ev(`(()=>{const i=document.getElementById('shipQ');i.value=${JSON.stringify(sample?sample.name:'')};i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await sleep(200);
+s=await ev(STATE);
+const filtered=sample?await ev(`(${ALLSHIP})('owner',null,null,${JSON.stringify(sample.name)})`):null;
+const filterView=await ev(`({q:new URL(location.href).searchParams.get('q'),kpi:document.querySelector('#kpis .rv-stat')?.textContent,note:document.getElementById('shipPage')?.textContent,orgs:[...document.querySelectorAll('#rows [data-org]')].map(td=>td.textContent)})`);
+const filterShown=filtered?Math.min(filtered.pageSize,filtered.listed):0;
+const filterNoun=filtered&&filtered.listed===1?'ship':'ships';
+ok('filtering the all-organizations list finds a ship past the first page, keeps fleet totals, and stores q= in the URL',s&&filtered&&sample&&filterView&&s.org==='all'&&s.url.org==='all'&&filterView.q===sample.name&&s.ids.join()===filtered.ids.slice(0,filtered.pageSize).join()&&s.ids.includes(sample.id)&&filterView.kpi===String(allOwn.n)&&s.live===allOwn.n.toLocaleString()+' ships'&&filterView.note==='Showing 1 to '+filterShown.toLocaleString()+' of '+filtered.listed.toLocaleString()+' '+filterNoun+' matching the filter'&&filterView.orgs.length===s.ids.length, {ids:s&&s.ids,exp:filtered&&filtered.ids.slice(0,filtered.pageSize),q:filterView&&filterView.q,note:filterView&&filterView.note,kpi:filterView&&filterView.kpi});
+await ev(`(()=>{const i=document.getElementById('shipQ');i.value='zzzz-no-such-ship';i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await sleep(150);
+const none=await ev(`({rows:document.querySelectorAll('#rows tr').length,note:document.getElementById('shipPage')?.textContent,kpi:document.querySelector('#kpis .rv-stat')?.textContent,live:document.getElementById('shipLive')?.textContent,q:new URL(location.href).searchParams.get('q')})`);
+ok('a filter that matches nothing leaves the all-organizations totals in place',none&&none.rows===0&&none.note==='No ships match this filter.'&&none.kpi===String(allOwn.n)&&none.live===allOwn.n.toLocaleString()+' ships'&&none.q==='zzzz-no-such-ship',none);
+await navFleet('fleet.html?org=all&q='+encodeURIComponent(sample?sample.name:''),3000);
+s=await ev(STATE);
+const linked=sample?await ev(`(${ALLSHIP})('owner',null,null,${JSON.stringify(sample.name)})`):null;
+const linkedQ=await ev(`new URL(location.href).searchParams.get('q')`);
+ok('?org=all&q= restores the filtered all-organizations list',s&&linked&&sample&&s.org==='all'&&s.url.org==='all'&&linkedQ===sample.name&&s.ids.join()===linked.ids.slice(0,linked.pageSize).join()&&s.ids.includes(sample.id), {n:s&&s.ids.length,exp:linked&&linked.listed,q:linkedQ});
+await navFleet('fleet.html?org=all&from=2000&to=2000',3000);
+s=await ev(STATE);
+const yAll=await ev(`(${ALLSHIP})('owner',2000,2000,'')`);
+const yCounts=await ev(`(()=>{const C=RV_CRUISES.cruises,year=r=>+String(r[0]||'').slice(0,4);return [...document.querySelectorAll('#rows tr')].every(tr=>{const id=tr.getAttribute('data-id'),n=(C[id]||[]).filter(r=>year(r)===2000).length,cell=tr.querySelector('[data-cruises]');return cell&&cell.getAttribute('data-cruises')===String(n)&&/ of /.test(cell.textContent)&&!!tr.querySelector('[data-org]')})})()`);
+ok('a year range ANDs with all organizations and still shows the Organization column',s&&yAll&&s.org==='all'&&s.from==='2000'&&s.to==='2000'&&s.url.org==='all'&&s.url.from==='2000'&&s.url.to==='2000'&&!s.url.agency&&s.col==='Cruises in range'&&s.ids.join()===yAll.ids.slice(0,yAll.pageSize).join()&&s.ids.length>0&&s.live===yAll.n.toLocaleString()+' ships with cruises in 2000'&&yCounts===true, {n:s&&s.ids.length,exp:yAll&&yAll.n,live:s&&s.live});
+await navFleet('fleet.html?role=operator&org=all',3000);
+s=await ev(STATE);
+const allOp=await ev(`(${ALLSHIP})('operator',null,null,'')`);
+const opPage=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const os=document.getElementById('org').options;return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),first:os[0]&&os[0].value,text:os[0]&&os[0].textContent}})()`);
+ok('?role=operator&org=all lists every operator, and the Organization column shows the operator',s&&allOp&&opPage&&s.role==='operator'&&s.org==='all'&&s.url.role==='operator'&&s.url.org==='all'&&opPage.first==='all'&&/^All organizations \(\d+\)$/.test(opPage.text||'')&&opPage.ids.join()===allOp.ids.slice(0,allOp.pageSize).join()&&opPage.orgs.join('\n')===allOp.orgs.slice(0,opPage.ids.length).join('\n')&&allOp.n>allOwn.n&&s.live===allOp.n.toLocaleString()+' ships', {n:allOp&&allOp.n,shown:opPage&&opPage.ids.length,live:s&&s.live,url:s&&s.url});
+await ev(`(()=>{const r=document.getElementById('role');r.value='owner';r.dispatchEvent(new Event('input',{bubbles:true}));const o=document.getElementById('org');o.value='NOAA';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await sleep(200);
+s=await ev(STATE);
+const back=await ev(`({th:!!document.getElementById('orgHead'),cells:document.querySelectorAll('#rows [data-org]').length,tools:document.getElementById('shipTools')?.hidden,q:new URL(location.href).searchParams.get('q')})`);
+ok('choosing NOAA again shows only that organization and removes the all-organizations column',s&&all0&&back&&s.org==='NOAA'&&s.role==='owner'&&s.agency===''&&s.url.org==='NOAA'&&!s.url.role&&s.from===''&&s.to===''&&s.ids.join()===all0.ids.join()&&back.th===false&&back.cells===0&&back.tools===true&&!back.q, {n:s&&s.ids.length,exp:all0&&all0.n,back,url:s&&s.url});
+await ev(`(()=>{const o=document.getElementById('org');o.value='all';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+await sleep(200);
+s=await ev(STATE);
+const picked=await ev(`({th:document.getElementById('orgHead')?.textContent||'',cells:document.querySelectorAll('#rows [data-org]').length,kpi:document.querySelector('#kpis .rv-stat')?.textContent})`);
+ok('choosing All organizations from the selector shows every owner organization and is linkable as ?org=all',s&&allOwn&&picked&&s.org==='all'&&s.url.org==='all'&&s.role==='owner'&&picked.th==='Organization'&&picked.cells===Math.min(allOwn.pageSize,allOwn.n)&&picked.kpi===String(allOwn.n)&&s.ids.join()===allOwn.ids.slice(0,allOwn.pageSize).join(), {url:s&&s.url,kpi:picked&&picked.kpi,cells:picked&&picked.cells});
+
 ok('no script errors or javascript dialogs on the fleet filter pages',T.errors.filter(e=>!/Failed to fetch|WebGL|favicon/.test(e)).length===0&&T.dialogs.length===0, {errors:T.errors,dialogs:T.dialogs});
 ok('tests README lists fleet_filter_test.mjs',/fleet_filter_test\.mjs/.test(fs.readFileSync(__ROOT+'tests/README.md','utf8')));
 
@@ -196,7 +273,8 @@ if(XBASE){
  const pages=[
   'fleet.html?org='+encodeURIComponent(owner),
   'fleet.html?org='+encodeURIComponent(owner)+'&from=2003&to=2003',
-  'fleet.html?agency='+encodeURIComponent(agency)+'&from=2003&to=2003'
+  'fleet.html?agency='+encodeURIComponent(agency)+'&from=2003&to=2003',
+  'fleet.html?org=all'
  ];
  for(const p of pages){
   await x.nav(p,4000);
@@ -212,6 +290,12 @@ if(XBASE){
  await waitEv(x,READY);
  r=await x.ev(`(()=>{const cap=document.getElementById('cap')?.textContent||'';const badges=[...document.querySelectorAll('#agencies .badge')].map(b=>b.textContent);const opts=[...document.querySelectorAll('#agency option')].map(o=>o.value);return {cap,badges,hasAg:opts.includes(${JSON.stringify(agency)}),img:document.querySelectorAll('#cap img, #agencies img, #agency img').length,pwn:window.__pwn||null}})()`);
  x.ok('xss: hostile agency name is listed and shown as text in the caption and badges, with no injected image',r&&r.hasAg&&!r.pwn&&r.img===0&&/<img/.test(r.cap+r.badges.join(' ')),r);
+ await x.nav('fleet.html?org=all',4000);
+ await waitEv(x,READY);
+ await x.ev(`(()=>{const i=document.getElementById('shipQ');i.value='Fleet Evil';i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+ await sleep(200);
+ r=await x.ev(`(()=>{const tr=document.querySelector('#rows tr[data-id="MV-FLEET-EVIL"]');const org=tr&&tr.querySelector('[data-org]');const opt=[...document.querySelectorAll('#org option')].find(o=>String(o.value).indexOf('Evil Owner')===0);return {has:!!tr,org:org?org.textContent:'',op:tr&&tr.cells[3]?tr.cells[3].textContent:'',own:tr&&tr.cells[4]?tr.cells[4].textContent:'',opt:opt?opt.textContent:'',html:(tr?tr.innerHTML:'')+(opt?opt.innerHTML:''),bad:!!((tr&&tr.querySelector('img,script'))||(opt&&opt.querySelector('img,script'))),pwn:window.__pwn||null}})()`);
+ x.ok('xss: all-organizations view shows hostile owner and operator as plain text in the Organization column and the selector',r&&r.has&&r.pwn==null&&/<img/.test(r.org)&&/<img/.test(r.op)&&/<img/.test(r.own)&&/<img/.test(r.opt)&&!r.bad&&!/<img/i.test(r.html)&&x.T.dialogs.length===0,r);
  for(const c of x.R.checks)ok(c.name,c.pass,c.info);
  x.close();
 }else t.close();
