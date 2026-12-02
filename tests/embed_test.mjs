@@ -130,10 +130,16 @@ const ops=await t.waitEv(`(()=>{
     btn:(document.getElementById('embed-copy')||{}).textContent||'',
     type:(document.getElementById('embed-copy')||{}).getAttribute('type'),
     sec:sec?sec.innerText:'',
-    example:!!(sec&&sec.querySelector('a[href="embed-demo.html"]')),
+    embedLinks:sec?[...sec.querySelectorAll('a[href]')].filter(a=>/embed(?:-demo)?\\.html/.test(a.getAttribute('href')||'')).map(a=>({
+      href:a.getAttribute('href'),
+      target:a.getAttribute('target'),
+      rel:a.getAttribute('rel')||'',
+      opt:a.hasAttribute('data-rv-new-tab')
+    })):[],
     guru:/CPU Guru/i.test(sec?sec.innerText:'')
   };
 })()`,{timeout:20000});
+const newTab=a=>a&&a.target==='_blank'&&/(^|\\s)noopener(\\s|$)/.test(a.rel)&&!/noreferrer/.test(a.rel)&&a.opt===true;
 ok('operators.html has the embed heading, label, and iframe snippet',
   ops&&ops.h==='Embed a Core profile on your website'
   &&ops.label==='Iframe code (Big Kahuna example)'
@@ -142,8 +148,9 @@ ok('operators.html has the embed heading, label, and iframe snippet',
   &&/Finding the id:/.test(ops.sec)&&/MV-0423/.test(ops.sec)
   &&/Embeds are open to anyone/.test(ops.sec)
   &&/Cloudflare Worker/.test(ops.sec)
-  &&ops.example===true
-  &&ops.guru===false&&!DASH.test(ops.sec),ops&&{h:ops.h,label:ops.label,btn:ops.btn,code:ops.code,example:ops.example});
+  &&ops.embedLinks&&ops.embedLinks.some(a=>a.href==='embed-demo.html')
+  &&ops.embedLinks.every(newTab)
+  &&ops.guru===false&&!DASH.test(ops.sec),ops&&{h:ops.h,label:ops.label,btn:ops.btn,code:ops.code,embedLinks:ops.embedLinks});
 
 const copied=await ev(`(async()=>{
   const btn=document.getElementById('embed-copy');
@@ -179,6 +186,14 @@ const opsHtml=readFileSync(__ROOT+'operators.html','utf8');
 const block=opsHtml.split('id="embed-instructions"')[1]||'';
 if(DASH.test(block))bad.push('operators embed dash');
 if(/CPU Guru|cpu-guru\\.com/i.test(block))bad.push('operators embed company');
+const embedAnchors=[...block.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).filter(t=>/href="[^"]*embed(?:-demo)?\.html/.test(t));
+if(!embedAnchors.some(t=>/href="embed-demo\.html"/.test(t)))bad.push('operators embed example missing');
+embedAnchors.forEach(t=>{
+  if(!/\btarget="_blank"/.test(t))bad.push('operators embed target '+t);
+  if(!/\brel="noopener"/.test(t))bad.push('operators embed rel '+t);
+  if(/noreferrer/.test(t))bad.push('operators embed noreferrer '+t);
+  if(!/\bdata-rv-new-tab(?:="true")?/.test(t))bad.push('operators embed opt-in '+t);
+});
 const embedHtml=readFileSync(__ROOT+'embed.html','utf8');
 if(/frame-ancestors\\s+'none'|X-Frame-Options/i.test(embedHtml))bad.push('embed framing blocked');
 if(/\\.innerHTML\\s*=/.test(embedHtml))bad.push('embed assigns innerHTML');
