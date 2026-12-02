@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  ${P.length?`<div class="alert alert-warning small mt-2 mb-0" role="note">${P.length.toLocaleString()} daily positions, ${e(P[0][3])} to ${e(P[P.length-1][3])}, from Sailwx.info (historical coarse positions; weather-report fixes are only 0.1° precise, about 6 nm). Off the map until you turn on <strong>Sailwx daily positions</strong>.</div>`:`<div class="alert alert-secondary${hasMap?' small mt-2 mb-0':''}" role="note" id="pos-note">No daily position tracks loaded for this vessel yet. ${(v.ais||v.imo||v.mmsi)?'It has an IMO/MMSI, so historical AIS tracks can be pulled from NOAA Marine Cadastre.':'It needs an IMO or MMSI before AIS tracks can be matched.'}</div>`}
  ${(HOME||PC.length)?`<p class="small text-body-secondary mt-2 mb-0">Port locations from the World Port Index (Pub. 150), National Geospatial-Intelligence Agency. U.S. government work, public domain. Ports not in the WPI, including Lewes, Delaware, keep a project or R2R coordinate and are labelled as a project supplement; no WPI number is invented.</p>`:''}
  <div id="ais-tracks" class="rv-anchor mt-4" data-rv-menu="ais" hidden></div>
+ <div id="ais-span" class="rv-anchor mt-4" data-rv-menu="ais-span" hidden></div>
  <div id="cruises" class="rv-anchor"><div id="r2r-cr"></div></div>
  <h2 class="h4 mt-5 mb-3 rv-anchor" id="legacy-cruises">Cruises: legacy schedule database <span class="text-body-secondary small fw-normal">(${cr.length.toLocaleString()})</span></h2>
  ${cr.length?`<div class="row g-2 mb-3"><div class="col-auto"><label class="form-label fw-semibold small mb-1" for="yr">Year</label><select class="form-select" id="yr"><option value="">All years</option>${[...new Set(cr.map(c=>String(c.start).slice(0,4)))].reverse().map(y=>`<option value="${e(y)}">${e(y)}</option>`).join('')}</select></div></div>
@@ -121,14 +122,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   const nav=document.getElementById('rv-pagemenu');if(!nav)return;
   const has=id=>{const x=document.getElementById(id);return !!(x&&(x.children.length||x.textContent.trim()))};
   const items=[['specs','Specs',has('specs')],['eq-public','Equipment',has('eq-public')&&(document.getElementById('eq-public').getAttribute('data-items')||'0')!=='0'],['vx-uncrewed','Vehicles',has('vx-uncrewed')],
-   ['cruises','Cruises',has('r2r-cr')||cr.length>0],['map-section','Map',!!document.getElementById('map-section')],['ais-tracks','AIS',has('ais-tracks')],['update','Update',has('update')]];
-  const target=id=>id==='cruises'&&!has('r2r-cr')?'legacy-cruises':id;
+   ['cruises','Cruises',has('r2r-cr')||cr.length>0],['map-section','Map',!!document.getElementById('map-section')],['ais-tracks','AIS',has('ais-tracks')||has('ais-span')],['update','Update',has('update')]];
+  const target=id=>id==='cruises'&&!has('r2r-cr')?'legacy-cruises':(id==='ais-tracks'&&!has('ais-tracks')&&has('ais-span')?'ais-span':id);
   const ul=h('ul',{class:'nav nav-pills small flex-nowrap'});
   items.filter(x=>x[2]).forEach(([id,label])=>ul.append(h('li',{class:'nav-item'},h('a',{class:'nav-link py-1 px-2',href:'#'+target(id),'data-menu':label.toLowerCase()},label))));
   nav.replaceChildren(ul);nav.hidden=!ul.children.length;
  }
  if(hasMap&&window.maplibregl)drawMap();
  setupAis();
+ setupAisSpan();
  /* ---------- Expedition list for NOAA ships (NCEI / NOAA Ocean Exploration; untrusted: DOM builder + textContent + safeUrl only) ---------- */
  function renderExpeditions(EX){
   const host=document.getElementById('r2r-cr'),C=EX.rows.slice().reverse();if(!host||!C.length)return;
@@ -431,6 +433,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    mapOpts.center=[-30,30];mapOpts.zoom=1.6;
   }
   const map=new maplibregl.Map(mapOpts);
+  window.__vesselMap=map;
   const tools=document.getElementById('maptools');
   const yearOf=p=>{const y=String(p[3]||'').slice(0,4);return /^\d{4}$/.test(y)?+y:null};
   const hasSailDates=P.some(p=>yearOf(p)!=null);
@@ -607,6 +610,129 @@ document.addEventListener('DOMContentLoaded',()=>{
    mapEl.replaceChildren(h('p',{class:'p-3 mb-0'},'The map library could not load. The years and dates above are still listed.'));
    setMeta(latest);
   }
+  buildMenu();
+ }
+ /* AIS position tracks, 2021 to 2025 (data/ais_tracks/). Added beside the U.S. waters year map.
+    file:// pages have no fetch and skip this section. Cruise tracks on the map above are left in place.
+    Popup text is built with the DOM helper from allowlisted strings only. */
+ function setupAisSpan(){
+  if(!RV.aisFetchOk())return;
+  const host=document.getElementById('ais-span');if(!host)return;
+  RV.aisgLoad(id).then(fc=>{
+   if(!fc||!Array.isArray(fc.features)||!fc.features.length)return;
+   renderAisSpan(host,fc);
+  }).catch(()=>{/* manifest or file unavailable: leave the section hidden */});
+ }
+ function renderAisSpan(host,fc){
+  const note=document.getElementById('pos-note');
+  const coastal=document.getElementById('ais-tracks');
+  if(note&&coastal&&coastal.hidden)note.textContent='No daily Sailwx positions are loaded for this vessel. AIS tracks for 2021 to 2025 are in the section below.';
+  const features=fc.features;
+  window.__aisgFC=fc;
+  const years=[...new Set(features.map(f=>f.properties.year))].filter(y=>/^20[0-9]{2}$/.test(y)).sort();
+  const COLORS={2021:'#1d4ed8',2022:'#0f766e',2023:'#b45309',2024:'#be123c',2025:'#6d28d9'};
+  const colorOf=y=>Object.prototype.hasOwnProperty.call(COLORS,y)?COLORS[y]:'#334155';
+  let a='',b='';
+  features.forEach(f=>{const s=f.properties.start,e=f.properties.end;if(s&&(!a||s<a))a=s;if(e&&(!b||e>b))b=e});
+  const range=(a&&b)?a.slice(0,10)+' to '+b.slice(0,10):'';
+  const countPts=list=>{let n=0;list.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Point')n++;else if(g.type==='MultiLineString')g.coordinates.forEach(line=>{n+=line.length})});return n};
+  const yearSel=h('select',{class:'form-select form-select-sm',id:'ais-span-year'});
+  yearSel.append(h('option',{value:''},'All years'));
+  years.forEach(y=>yearSel.append(h('option',{value:y},y)));
+  const legend=h('div',{class:'legend small',id:'ais-span-legend'});
+  years.forEach(y=>{
+   const sw=h('span',{class:'swatch-line','aria-hidden':'true'});sw.style.background=colorOf(y);
+   legend.append(h('span',{},sw,' '+y));
+  });
+  const dot=h('span',{class:'dot','aria-hidden':'true',style:'background:#334155'});
+  legend.append(h('span',{},dot,' Stay or fix'));
+  const status=h('p',{class:'small mb-0 mt-2',id:'ais-span-status','aria-live':'polite'});
+  const credit=h('p',{class:'small text-body-secondary mb-0 mt-2',id:'ais-span-attr'},'Source: AIS position data. Owned by ResearchVessels.org. ',h('a',{href:'about.html#license'},'CC BY 4.0'),'.');
+  const mapEl=h('div',{id:'ais-span-map',role:'region','aria-label':'Map of AIS tracks from 2021 to 2025','aria-describedby':'ais-span-text'});
+  const mapText=h('p',{id:'ais-span-text',class:'small text-body-secondary mt-2 mb-0'},'Lines are one UTC day of movement, colored by year. Points are stays or single fixes. Click a line or point for its dates. Positions are about hourly, not a continuous record. Lines already break at the antimeridian and where fixes are more than 12 hours apart.');
+  host.replaceChildren(
+   h('h2',{class:'h4 mb-3'},'AIS tracks, 2021 to 2025'),
+   h('p',{class:'small text-body-secondary mb-2'},'AIS position data'+(range?' from '+range+' UTC':'')+'. '+countPts(features).toLocaleString()+' display points. This map is separate from cruise tracks and from the U.S. waters AIS year map, when those are shown.'),
+   h('div',{class:'d-flex flex-wrap align-items-end gap-3'},
+    h('div',{class:'ais-field'},h('label',{class:'form-label fw-semibold small mb-1',for:'ais-span-year'},'Year'),yearSel),
+    legend),
+   mapEl,mapText,status,credit);
+  host.hidden=false;
+  buildMenu();
+  const boundsOf=list=>{
+   const lons=[],lats=[];
+   const add=(lon,lat)=>{if(typeof lon==='number'&&typeof lat==='number'&&isFinite(lon)&&isFinite(lat)){lons.push(lon);lats.push(lat)}};
+   list.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Point')add(g.coordinates[0],g.coordinates[1]);else if(g.type==='MultiLineString')g.coordinates.forEach(line=>line.forEach(p=>add(p[0],p[1])))});
+   if(!lons.length)return null;
+   const s=[...new Set(lons.map(x=>Math.round(x*1e4)/1e4))].sort((x,y)=>x-y);
+   let maxGap=(s[0]+360)-s[s.length-1],start=0;
+   for(let i=1;i<s.length;i++){const gap=s[i]-s[i-1];if(gap>maxGap){maxGap=gap;start=i}}
+   let west=s[start],east=start>0?s[start-1]:s[s.length-1];
+   if(east<west)east+=360;
+   if(east-west<0.4){west-=0.25;east+=0.25}
+   let south=90,north=-90;
+   for(const lat of lats){if(lat<south)south=lat;if(lat>north)north=lat}
+   south=Math.max(-85,south);north=Math.min(85,north);
+   if(north-south<0.4){south-=0.25;north+=0.25}
+   return [[west,south],[east,north]];
+  };
+  const shown=()=>{const y=yearSel.value;return y?features.filter(f=>f.properties.year===y):features};
+  const setStatus=()=>{
+   const list=shown();
+   const y=yearSel.value;
+   status.textContent=(y||'All years')+': '+list.length.toLocaleString()+' track, stay, and fix features ('+countPts(list).toLocaleString()+' display points). Dates are UTC.';
+  };
+  const paint=['match',['get','year'],'2021',COLORS['2021'],'2022',COLORS['2022'],'2023',COLORS['2023'],'2024',COLORS['2024'],'2025',COLORS['2025'],'#334155'];
+  let map=null;
+  const applyYear=()=>{
+   if(!map||!map.getSource('aisg'))return;
+   const y=yearSel.value;
+   const yearFlt=y?['==',['get','year'],y]:null;
+   const withYear=base=>yearFlt?(base?['all',base,yearFlt]:yearFlt):base;
+   if(map.getLayer('aisg'))map.setFilter('aisg',yearFlt);
+   if(map.getLayer('aisg-hit'))map.setFilter('aisg-hit',yearFlt);
+   if(map.getLayer('aisg-pt'))map.setFilter('aisg-pt',withYear(['==',['get','kind'],'stay']));
+   if(map.getLayer('aisg-fix'))map.setFilter('aisg-fix',withYear(['==',['get','kind'],'fix']));
+   const bb=boundsOf(shown());
+   if(bb){try{
+    const span=bb[1][0]-bb[0][0];
+    /* A span near 360 degrees (Healy) would repeat the world. Show one world instead. */
+    const box=span>300?[[-179,bb[0][1]],[179,bb[1][1]]]:bb;
+    map.fitBounds(box,{padding:36,maxZoom:span>300?3:8,duration:0});
+   }catch(err){/* bounds can span most of the world */}}
+   setStatus();
+  };
+  yearSel.addEventListener('change',applyYear);
+  setStatus();
+  if(!window.maplibregl){
+   mapEl.replaceChildren(h('p',{class:'p-3 mb-0'},'The map library could not load. The dates above are still listed.'));
+   buildMenu();
+   return;
+  }
+  map=new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[0,20],zoom:1.4,attributionControl:true,renderWorldCopies:false});
+  window.__aisgMap=map;
+  map.on('load',()=>{
+   map.addSource('aisg',{type:'geojson',data:{type:'FeatureCollection',features},tolerance:0});
+   map.addLayer({id:'aisg',type:'line',source:'aisg',layout:{'line-join':'round','line-cap':'round','line-sort-key':['to-number',['get','year']]},paint:{'line-color':paint,'line-width':2.2,'line-opacity':0.9}});
+   map.addLayer({id:'aisg-hit',type:'line',source:'aisg',paint:{'line-color':'#000','line-width':12,'line-opacity':0}});
+   map.addLayer({id:'aisg-pt',type:'circle',source:'aisg',filter:['==',['get','kind'],'stay'],paint:{'circle-radius':5,'circle-color':paint,'circle-stroke-color':'#fff','circle-stroke-width':0.8,'circle-opacity':0.95}});
+   map.addLayer({id:'aisg-fix',type:'circle',source:'aisg',filter:['==',['get','kind'],'fix'],paint:{'circle-radius':3.5,'circle-color':paint,'circle-stroke-color':'#fff','circle-stroke-width':0.8,'circle-opacity':0.95}});
+   const pop=ev=>{
+    const f=ev.features&&ev.features[0];if(!f)return;
+    const pr=f.properties||{};
+    const kind=pr.kind==='track'?'Track':pr.kind==='stay'?'Stay':pr.kind==='fix'?'Fix':'';
+    const start=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(String(pr.start||''))?String(pr.start):'';
+    const end=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(String(pr.end||''))?String(pr.end):'';
+    if(!kind||!start||!end)return;
+    const nRaw=typeof pr.n==='number'?pr.n:parseInt(String(pr.n||''),10);
+    const n=Number.isInteger(nRaw)&&nRaw>=0&&nRaw<1e8?nRaw:0;
+    const when=start===end?start+' UTC':start+' to '+end+' UTC';
+    const box=h('div',{class:'small'},h('strong',{},kind),h('div',{},when),n?h('div',{},n.toLocaleString()+(n===1?' position report':' position reports')):null);
+    new maplibregl.Popup({maxWidth:'280px'}).setLngLat(ev.lngLat).setDOMContent(box).addTo(map);
+   };
+   ['aisg-hit','aisg-pt','aisg-fix'].forEach(l=>{map.on('click',l,pop);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
+   applyYear();
+  });
   buildMenu();
  }
 
