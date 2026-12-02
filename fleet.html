@@ -148,7 +148,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(showOrg){if(!orgTh){orgTh=h('th',{scope:'col',id:'orgHead','aria-sort':'ascending'},'Organization');head.insertBefore(orgTh,head.children[1]||null)}}
   else if(orgTh)orgTh.remove();
   const byOrg=(a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),undefined,{sensitivity:'base',numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id||'').localeCompare(String(b.id||''));
-  const sorted=showOrg?[...ships].sort(byOrg):[...ships].sort((a,b)=>a.name.localeCompare(b.name));
+  const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'})||String(a.id||'').localeCompare(String(b.id||''));
+  const sorted=mem?[...ships].sort(byName):showOrg?[...ships].sort(byOrg):[...ships].sort((a,b)=>a.name.localeCompare(b.name));
   const qRaw=showOrg?$('shipQ').value.trim().slice(0,80):'';
   const q=qRaw.toLowerCase();
   const viewKey=[agency,k,showOrg?ALL:o,mem?mem.id:'',from,to,q].join('|');
@@ -209,7 +210,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  $('role').addEventListener('input',()=>{orgs();$('agency').value='';draw()});
  $('org').addEventListener('input',()=>{$('agency').value='';draw()});
- $('fleet').addEventListener('input',draw);
+ $('fleet').addEventListener('input',()=>{if($('fleet').value)$('org').value=ALL;draw()});
  $('agency').addEventListener('input',draw);
  $('fromYear').addEventListener('input',()=>{clampSelects('from');draw()});
  $('toYear').addEventListener('input',()=>{clampSelects('to');draw()});
@@ -220,7 +221,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  orgs();fillFleet();
  const qRole=RV.qs('role');if(qRole==='operator'||qRole==='owner'){$('role').value=qRole;orgs()}
  const qAg=RV.qs('agency');if(qAg&&![...$('agency').options].some(o=>o.value===qAg))$('agency').append(h('option',{value:qAg},qAg));if(qAg&&[...$('agency').options].some(o=>o.value===qAg))$('agency').value=qAg;
- const qOrg=RV.qs('org');if(!qOrg&&!qAg){const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}
+ const qOrg=RV.qs('org');if(!qOrg&&!qAg){if($('fleet').value)$('org').value=ALL;else{const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}}
  if(qOrg===ALL){const qq=RV.qs('q');if(qq)$('shipQ').value=qq.slice(0,80)}
  let fy=parseY('from'),ty=parseY('to');if(fy&&ty&&+fy>+ty){const t=fy;fy=ty;ty=t}
  setRange(fy,ty);
