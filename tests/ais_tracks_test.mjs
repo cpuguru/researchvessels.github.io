@@ -199,8 +199,13 @@ const retry=await ev(`(async()=>{let n=0;const orig=window.fetch;window.fetch=fu
 ok('a failed track fetch is retried, then clipped and tagged with the vessel id',retry&&retry.n>=2&&retry.feats>10&&retry.max<=85&&retry.vid==='MV-0988',retry);
 
 await nav('map.html',1500);
-const mapIdle=await ev(`(()=>{const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais_tracks/')>=0);const years=[...document.getElementById('ais-year').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,label:document.getElementById('aisg-h').textContent,years,reqs:reqs.length,attr:document.getElementById('aisg-attr').textContent,coast:document.getElementById('ais-on').checked}})()`);
-ok('the fleet map does not load worldwide tracks until that layer is turned on',mapIdle&&mapIdle.on===false&&mapIdle.coast===false&&mapIdle.reqs===0&&mapIdle.label==='Worldwide AIS, 2021 to 2025'&&['2021','2022','2023','2024','2025'].every(y=>mapIdle.years.includes(y))&&mapIdle.attr==='Source: AIS position data.',mapIdle);
+let mapIdle=null;
+for(let i=0;i<50;i++){
+  mapIdle=await ev(`(()=>{const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais_tracks/')>=0);const years=[...document.getElementById('ais-year').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,label:document.getElementById('aisg-h').textContent,years,first:years[0],firstLabel:document.getElementById('ais-year').options[0]&&document.getElementById('ais-year').options[0].textContent,reqs:reqs.length,attr:document.getElementById('aisg-attr').textContent,coast:document.getElementById('ais-on').checked,trk:document.getElementById('trk-on').checked,st:document.getElementById('aisg-status').textContent}})()`);
+  if(mapIdle&&mapIdle.on&&mapIdle.coast&&mapIdle.reqs>0&&/All years:/.test(mapIdle.st||''))break;
+  await sleep(400);
+}
+ok('the fleet map loads Worldwide AIS and US waters on open, with All years first',mapIdle&&mapIdle.on===true&&mapIdle.coast===true&&mapIdle.trk===false&&mapIdle.reqs>0&&mapIdle.label==='Worldwide AIS, 2021 to 2025'&&mapIdle.first===''&&mapIdle.firstLabel==='All years'&&['2021','2022','2023','2024','2025'].every(y=>mapIdle.years.includes(y))&&mapIdle.attr==='Source: AIS position data.'&&/All years:/.test(mapIdle.st||''),mapIdle);
 
 await ev(`(()=>{const s=document.getElementById('ais-year');s.value='2022';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
 let coast=null;
@@ -209,7 +214,6 @@ for(let i=0;i<80;i++){
   if(coast&&coast.on&&coast.y==='2022'&&coast.v>20&&/2022:/.test(coast.st||''))break;
   await sleep(500);
 }
-await ev(`document.getElementById('aisg-on').click()`);
 let world=null;
 for(let i=0;i<80;i++){
   world=await ev(`(()=>{const map=window.__rvMap;const list=window.__wwFeatures||[];let max=-90,lines=0,pts=0;list.forEach(f=>{const g=f.geometry;if(g.type==='Point'){pts++;if(g.coordinates[1]>max)max=g.coordinates[1]}else{lines++;g.coordinates.forEach(line=>line.forEach(p=>{if(p[1]>max)max=p[1]}))}});const drawn=map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0;const coastDrawn=map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0;const opts=[...document.getElementById('ais-ship').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,lines,pts,max,drawn,coastDrawn,st:document.getElementById('aisg-status').textContent,ships:opts.length,healy:opts.includes('MV-0398'),siku:opts.includes('MV-0988'),sharp:opts.includes('MV-0423'),vis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),coastVis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);

@@ -40,7 +40,16 @@ const about=fs.readFileSync(path.join(__ROOT,'about.html'),'utf8');
 const lic=fs.readFileSync(path.join(__ROOT,'DATA_LICENSE.md'),'utf8');
 const credit='AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management, MarineCadastre.gov';
 ok('about page and DATA_LICENSE credit Marine Cadastre',lic.includes(credit)&&about.includes('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management,')&&about.includes('>MarineCadastre.gov</a>'));
-ok('no .js wrapper was added for AIS tracks',fs.readdirSync(path.join(__ROOT,'data/ais')).every(n=>n==='index.json'||/^\d{4}$/.test(n)));
+ok('no .js wrapper was added for AIS tracks',fs.readdirSync(path.join(__ROOT,'data/ais')).every(n=>n==='index.json'||n==='all_years.json'||/^\d{4}$/.test(n)));
+const overview=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/ais/all_years.json'),'utf8'));
+const overviewYears=new Set((overview.features||[]).map(f=>String(f.properties&&f.properties.year)));
+const overviewBytes=fs.statSync(path.join(__ROOT,'data/ais/all_years.json')).size;
+ok('all-years overview is one simplified file covering 2015-2025',
+  overview.type==='FeatureCollection'&&overview.features.length>1000&&overview.features.length<6000
+  &&['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'].every(y=>overviewYears.has(y))
+  &&overviewBytes>1e6&&overviewBytes<12e6&&/Douglas-Peucker/.test(overview.about||'')&&/0\.05 degrees/.test(overview.about||'')
+  &&app.includes("const AIS_ALL_FILE='data/ais/all_years.json'")&&/function aisAllYearsFeatures/.test(app),
+  {features:overview.features.length,bytes:overviewBytes,years:[...overviewYears]});
 
 const AXE=`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']}).then(res=>({n:res.violations.reduce((a,v)=>a+v.nodes.length,0),rules:res.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,sample:(v.nodes[0]&&v.nodes[0].html||'')+(v.nodes[0]&&v.nodes[0].target||[]).join(' ')}))}))`;
 async function runAxe(page,wait){
@@ -54,26 +63,18 @@ async function runAxe(page,wait){
 
 await viewport(1280,900,false);
 await nav('map.html',2500);
-let before=await ev(`performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/data/ais/'))`);
-let st=await ev(`({on:document.getElementById('ais-on').checked,year:document.getElementById('ais-year').value,n:document.getElementById('ais-year').options.length,label:document.querySelector('label[for="ais-year"]').textContent,ship:!!document.querySelector('label[for="ais-ship"]'),attr:document.getElementById('ais-attr').innerText,file:document.getElementById('ais-file').hidden,trk:document.getElementById('trk-on').checked})`);
-ok('map does not download AIS until the layer is turned on',Array.isArray(before)&&before.length===0&&st&&!st.on&&st.year==='2025'&&st.n===11&&st.trk,{before,st});
-ok('year control is labelled and the Marine Cadastre credit is next to the layer',st&&st.label==='Year'&&st.ship&&/MarineCadastre\.gov/.test(st.attr)&&/U\.S\. waters only/.test(st.attr)&&/thinned for display/.test(st.attr),st&&st.attr);
-
-await ev(`document.getElementById('ais-on').click()`);
-let loaded=null;
-for(let i=0;i<40;i++){
-  loaded=await ev(`({on:document.getElementById('ais-on').checked,y:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,st:document.getElementById('ais-status').innerText,busy:document.getElementById('ais-panel').getAttribute('aria-busy')})`);
-  if(loaded&&loaded.v>100&&/2025:/.test(loaded.st||''))break;
+let st=null;
+for(let i=0;i<50;i++){
+  st=await ev(`(()=>{const y=document.getElementById('ais-year');const reqs=performance.getEntriesByType('resource').map(r=>r.name);const map=window.__rvMap;return {on:document.getElementById('ais-on').checked,ww:document.getElementById('aisg-on').checked,year:y.value,first:y.options[0]&&y.options[0].textContent,n:y.options.length,label:document.querySelector('label[for="ais-year"]').textContent,ship:!!document.querySelector('label[for="ais-ship"]'),attr:document.getElementById('ais-attr').innerText,file:document.getElementById('ais-file').hidden,trk:document.getElementById('trk-on').checked,dy:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,status:document.getElementById('ais-status').innerText,wwst:document.getElementById('aisg-status').innerText,overview:reqs.some(n=>n.includes('/data/ais/all_years.json')),yearFiles:reqs.filter(n=>/\\/data\\/ais\\/20\\d\\d\\//.test(n)).length,wwReqs:reqs.filter(n=>n.includes('/data/ais_tracks/tracks/')).length,drawn:map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0,wwDrawn:map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0,vis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility'),wwVis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility')}})()`);
+  if(st&&st.on&&st.ww&&st.v>=200&&st.drawn>0&&st.wwDrawn>0&&/All years:/.test(st.status||'')&&/All years:/.test(st.wwst||''))break;
   await sleep(500);
 }
-const aisReqs=await ev(`performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/data/ais/'))`);
-const only2025=aisReqs.filter(n=>/\/data\/ais\/(?!index\.json|2025\/)/.test(n));
-let drawn=0;
-for(let i=0;i<10;i++){drawn=await ev(`window.__rvMap&&window.__rvMap.getSource('ais')?window.__rvMap.querySourceFeatures('ais').length:0`);if(drawn>0)break;await sleep(300)}
-ok('turning AIS on loads 2025 only (index plus that year) and draws the lines',loaded&&loaded.on&&loaded.y==='2025'&&loaded.v>=140&&/display points/.test(loaded.st)&&drawn>0&&aisReqs.some(n=>n.includes('/data/ais/index.json'))&&aisReqs.some(n=>n.includes('/data/ais/2025/'))&&only2025.length===0,{loaded,drawn,reqs:aisReqs.length,other:only2025.slice(0,3),err:clean().slice(0,3)});
+ok('map opens with AIS positions, US waters, and Worldwide AIS checked, All years drawn, and cruise tracks off',
+  st&&st.on&&st.ww&&st.trk===false&&st.year===''&&st.first==='All years'&&st.n===12&&st.dy==='all'&&st.v>=200&&st.drawn>0&&st.wwDrawn>0&&st.vis==='visible'&&st.wwVis==='visible'&&st.overview&&st.yearFiles===0&&st.wwReqs>0&&/simplified/.test(st.status||'')&&/about hourly/.test(st.wwst||''),st);
+ok('year control is labelled and the Marine Cadastre credit is next to the layer',st&&st.label==='Year'&&st.ship&&/MarineCadastre\.gov/.test(st.attr)&&/U\.S\. waters only/.test(st.attr)&&/thinned for display/.test(st.attr),st&&st.attr);
 await ev(`document.getElementById('map').scrollIntoView({block:'center'})`);
 await sleep(600);
-await shot('ais_map_2025.png',false);
+await shot('ais_map_all_years.png',false);
 
 await ev(`(()=>{const s=document.getElementById('ais-year');s.value='2015';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
 let y2015=null;
@@ -83,7 +84,18 @@ for(let i=0;i<40;i++){
   await sleep(500);
 }
 const req2015=await ev(`performance.getEntriesByType('resource').some(r=>r.name.includes('/data/ais/2015/'))`);
-ok('year picker loads 2015',y2015&&y2015.y==='2015'&&y2015.v>=120&&req2015===true,{y2015,req2015});
+const search2015=await ev(`location.search`);
+ok('year picker loads 2015 and writes ais=2015',y2015&&y2015.y==='2015'&&y2015.v>=120&&req2015===true&&/ais=2015/.test(search2015||''),{y2015,req2015,search2015});
+await ev(`(()=>{const s=document.getElementById('ais-year');s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+let back=null;
+for(let i=0;i<20;i++){
+  back=await ev(`({y:document.getElementById('ais-year').value,dy:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,st:document.getElementById('ais-status').innerText,q:location.search,other:performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/\\/data\\/ais\\/20(?!15\\/)\\d\\d\\//.test(n)).length})`);
+  if(back&&back.y===''&&back.dy==='all'&&back.v>=200&&/All years:/.test(back.st||''))break;
+  await sleep(300);
+}
+ok('All years is restored without fetching the other year files, and ais leaves the URL',back&&back.y===''&&back.dy==='all'&&back.v>=200&&/All years:/.test(back.st||'')&&!/ais=/.test(back.q||'')&&back.other===0,{back});
+await ev(`(()=>{const s=document.getElementById('ais-year');s.value='2015';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+await sleep(400);
 await ev(`document.getElementById('map').scrollIntoView({block:'center'})`);
 await sleep(400);
 await shot('ais_map_2015.png',false);
@@ -94,14 +106,18 @@ ok('vessel filter offers Hugh R. Sharp and links to the vessel page',filtered&&/
 const hostile=await ev(`(()=>{const row={file:'data/ais/2025/367063060.json',year:2025,mmsi:'367063060',vessel_id:'MV-0423',vessel_ids:['MV-0423'],name:'<img src=x onerror="window.__pwn=1">',first_utc:'2025-01-01T00:00:00Z',last_utc:'2025-12-31T00:00:00Z'};const fc={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'LineString',coordinates:[[-70,40],[-200,10],[NaN,1],[-70.1,40.2],['-70',41]]},properties:{cruise_id:'<img>',year:2025,dates:'<b>nope</b>',type:'ais'}},{type:'Feature',geometry:{type:'LineString',coordinates:[[-75,38],[-74,39]]},properties:{cruise_id:'AIS-2025',year:2025,dates:'2025-01-01 to 2025-12-31',type:'ais'}},{type:'Feature',geometry:{type:'MultiPoint',coordinates:[[-76,36],[999,0]]},properties:{cruise_id:'AIS-2025-isolated',type:'ais_isolated_fixes'}}]};const c=RV.aisClean(fc,row);const d=document.createElement('div');d.textContent=c.line.properties.name;return {pts:c.line.geometry.coordinates[0].length,isol:c.points.geometry.coordinates.length,dates:c.line.properties.dates,html:d.innerHTML,img:!!d.querySelector('img')}})()`);
 const rejected=await ev(`RV.aisLoadRow({file:'data/ais/../../../etc/passwd',year:2025,mmsi:'367063060',vessel_id:'MV-0423',vessel_ids:['MV-0423'],name:'x'}).then(()=>'loaded',e=>'rejected')`);
 ok('hostile geometry and names are cleaned, and a caller cannot fetch an arbitrary path',hostile&&hostile.pts===2&&hostile.isol===1&&hostile.dates==='2025-01-01 to 2025-12-31'&&hostile.html.includes('&lt;img')&&!hostile.img&&rejected==='rejected',{hostile,rejected});
+const overviewHostile=await ev(`(()=>{const c=RV.aisAllYearsClean({type:'FeatureCollection',features:[{type:'Feature',properties:{vid:'MV-0423',ids:'MV-0423 <img>',name:'<img src=x onerror="window.__pwn=1">',year:'2025',dates:'<b>nope</b>',cid:'AIS-2025',mmsi:'367063060'},geometry:{type:'LineString',coordinates:[[-70,40],[-200,10],[NaN,1],[-70.1,40.2]]}},{type:'Feature',properties:{vid:'../x',year:'2025',cid:'AIS-2025'},geometry:{type:'LineString',coordinates:[[0,0],[1,1]]}}]});const d=document.createElement('div');d.textContent=c.lines[0]?c.lines[0].properties.name:'';return {lines:c.lines.length,pts:c.lines[0]?c.lines[0].geometry.coordinates[0].length:0,name:d.innerHTML,img:!!d.querySelector('img'),pwn:window.__pwn||null,bad:c.lines.some(f=>String(f.properties.vid).indexOf('/')>=0)}})()`);
+ok('all-years cleaner drops a bad vessel id and keeps names as text',overviewHostile&&overviewHostile.lines===1&&overviewHostile.pts===2&&overviewHostile.name.includes('&lt;img')&&!overviewHostile.img&&!overviewHostile.pwn&&overviewHostile.bad===false,overviewHostile);
 
 const axeMap=await runAxe('map.html?ais=2025',1500);
-/* wait until the year is actually drawn, then axe again on the live layer */
+/* wait until that year is actually drawn, then axe again on the live layer */
+let q2025=null;
 for(let i=0;i<40;i++){
-  const v=await ev(`+document.getElementById('ais-panel').dataset.vessels`);
-  if(v>100)break;
+  q2025=await ev(`({y:document.getElementById('ais-panel').dataset.year,sel:document.getElementById('ais-year').value,v:+document.getElementById('ais-panel').dataset.vessels,on:document.getElementById('ais-on').checked,ww:document.getElementById('aisg-on').checked})`);
+  if(q2025&&q2025.y==='2025'&&q2025.sel==='2025'&&q2025.v>100)break;
   await sleep(500);
 }
+ok('?ais=2025 still selects 2025 with both AIS layers on',q2025&&q2025.y==='2025'&&q2025.sel==='2025'&&q2025.v>100&&q2025.on&&q2025.ww,q2025);
 const axeMapOn=await (async()=>{
   if(!fs.existsSync(axePath))return {n:-1};
   const ready=await ev('typeof axe==="function"');
