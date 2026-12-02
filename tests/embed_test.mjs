@@ -107,12 +107,17 @@ const host=await ev(`(()=>{
   const frame=document.querySelector('iframe');
   const h1=(document.querySelector('h1')||{}).textContent||'';
   const intro=(document.querySelector('main p')||{}).textContent||'';
+  const top=document.body&&document.body.firstElementChild;
+  const back=top&&top.matches('p')?top.querySelector('a'):null;
   return {
     h1,intro,
     src:frame?frame.getAttribute('src'):'',
     title:frame?frame.getAttribute('title'):'',
     guru:/CPU Guru/i.test(document.documentElement.innerText||''),
-    dash:/\\u2014|\\u2013/.test(document.documentElement.innerText||'')
+    dash:/\\u2014|\\u2013/.test(document.documentElement.innerText||''),
+    backText:back?back.textContent:'',
+    backHref:back?back.getAttribute('href'):'',
+    backTarget:back?(back.getAttribute('target')||''):'missing'
   };
 })()`);
 ok('the demo page shows the Big Kahuna embed in an iframe',
@@ -121,6 +126,8 @@ ok('the demo page shows the Big Kahuna embed in an iframe',
   &&host.src==='embed.html?id=DEMO-KAHUNA'
   &&host.title==='Core profile: Big Kahuna (fictitious)'
   &&host.guru===false&&host.dash===false,host);
+ok('embed-demo links back to the ResearchVessels.org home page in the same tab',
+  host&&host.backText==='Back to ResearchVessels.org home'&&host.backHref==='/'&&host.backTarget==='',host&&{backText:host.backText,backHref:host.backHref,backTarget:host.backTarget});
 const framed=await t.waitEv(`(()=>{
   const frame=document.querySelector('iframe.rv-embed-frame');
   const doc=frame&&frame.contentDocument;
