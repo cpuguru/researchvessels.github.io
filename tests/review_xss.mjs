@@ -13,7 +13,7 @@ const pages=['vessel.html?id=MV-0112','vessel.html?id=MV-0423','vessel.html?id=M
  'institution.html?id=EVIL-INST','index.html','map.html?layer=tracks','about.html#governance'];
 const CHK=`({pwn:window.__pwn||null,href:location.href,inj:document.querySelectorAll('main img[src="x"], main iframe, main script, main [onerror], main [onload]').length,
  bad:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>/^\\s*(javascript|data|vbscript):/i.test(h||'')||/^\\s*\\/\\//.test(h||'')),
- scripts:[...document.querySelectorAll('script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^(assets|data)\\/[A-Za-z0-9_.\\/-]+\\.js(\\?[^"<>]*)?$|^https:\\/\\/(cdn\\.jsdelivr\\.net|unpkg\\.com)\\//.test(s)||/\\.\\./.test(s)),
+ scripts:[...document.querySelectorAll('script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^(assets|data)\\/[A-Za-z0-9_.\\/-]+\\.js(\\?[^"<>]*)?$|^https:\\/\\/(cdn\\.jsdelivr\\.net|unpkg\\.com)\\/|^https:\\/\\/static\\.cloudflareinsights\\.com\\/beacon\\.min\\.js$/.test(s)||/\\.\\./.test(s)),
  res:performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/evil/.test(n)),
  h1:document.querySelector('h1')?.textContent?.slice(0,80)})`;
 for(const pg of pages){

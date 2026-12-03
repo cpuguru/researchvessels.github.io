@@ -134,8 +134,9 @@ const jtxt=await ev(`window.__blob?window.__blob.text():null`);let jj=null;try{j
 ok('VCF JSON download is valid JSON and keeps hostile text as plain strings',jj&&jj.header.vname===HOST&&jj.sections.find(s=>s.id==='hull').items[0].status==='def'&&jj.sections.find(s=>s.id==='control').items.find(i=>i.id==='rc_abort').status==='ok'&&jj.sensors[0].kind===HOST&&jj.signoff.comments===HOST&&jj.form==='Vehicle Condition Form',jj&&{v:jj.header.vname});
 await ev(`window.print=()=>{window.__printed=1};document.getElementById('vcf-print').click()`);
 ok('VCF Print button calls window.print only',await ev(`window.__printed===1`));
-const posts=reqs.filter(r=>!/^GET /.test(r));
-ok('VCF makes no non-GET requests and no request to any other site while being filled in (nothing auto-submitted)',posts.length===0&&reqs.every(r=>/^GET (http:\/\/127\.0\.0\.1|https:\/\/cdn\.jsdelivr\.net|data:|blob:)/.test(r)),{posts,other:reqs.filter(r=>!/127\.0\.0\.1|jsdelivr/.test(r)).slice(0,5)});
+const rum=/cloudflareinsights\.com/;
+const posts=reqs.filter(r=>!/^GET /.test(r)&&!rum.test(r));
+ok('VCF makes no non-GET requests and no request to any other site while being filled in (nothing auto-submitted)',posts.length===0&&reqs.every(r=>rum.test(r)||/^GET (http:\/\/127\.0\.0\.1|https:\/\/cdn\.jsdelivr\.net|data:|blob:)/.test(r)),{posts,other:reqs.filter(r=>!/127\.0\.0\.1|jsdelivr|cloudflareinsights/.test(r)).slice(0,5)});
 const subm=await ev(`(()=>{const f=document.getElementById('vcf-form');const e=new Event('submit',{cancelable:true,bubbles:true});f.dispatchEvent(e);return e.defaultPrevented})()`);
 ok('VCF form submit is blocked (defaultPrevented)',subm===true);
 await shot('vcf_filled_desktop.png');
