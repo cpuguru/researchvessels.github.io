@@ -46,7 +46,8 @@ ok('intro names both pools and the Academic Research Fleet',/East Coast Van Pool
 ok('scheduling note points at both pools and does not show availability',/id="scheduling"/.test(html)&&/does not show availability/.test(html)&&/href="https:\/\/marops\.ceoe\.udel\.edu\/UECVP" target="_blank" rel="noopener"/.test(html)&&/href="https:\/\/marineops\.oregonstate\.edu\/west-coast-van-pool" target="_blank" rel="noopener"/.test(html));
 ok('page does not link a schedule calendar, a fee page, or a request form',!/Schedule CY|qualtrics|services-fees|calendar/i.test(html));
 
-const rows=[...html.matchAll(/<tr>\s*<th scope="row"><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/th>\s*<td>([^<]+)<\/td>\s*<td data-spec="length">([^<]*)<\/td>\s*<td data-spec="power">([^<]*)<\/td>\s*<td data-spec="weight">([^<]*)<\/td>/g)].map(m=>[m[2],m[3],m[1],m[4],m[5],m[6]]);
+const unolsHtml=html.split('id="other"')[0];
+const rows=[...unolsHtml.matchAll(/<tr>\s*<th scope="row"><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/th>\s*<td>([^<]+)<\/td>\s*<td data-spec="length">([^<]*)<\/td>\s*<td data-spec="power">([^<]*)<\/td>\s*<td data-spec="weight">([^<]*)<\/td>/g)].map(m=>[m[2],m[3],m[1],m[4],m[5],m[6]]);
 ok('exactly twenty van rows',rows.length===VANS.length,rows.length);
 const got=rows.map(r=>r.join('|')).sort();
 const want=VANS.map(r=>r.join('|')).sort();
@@ -55,10 +56,23 @@ ok('power is blank on every van',rows.every(r=>r[4]==='')&&VANS.every(r=>r[4]===
 ok('length is stated only for General Lab #3 and Isotope Lab #4',rows.filter(r=>r[3]).map(r=>r[0]+':'+r[3]).sort().join(',')==='General Lab #3:14 ft,Isotope Lab #4:10 ft');
 ok('weight is stated only for the seven West Coast vans',rows.filter(r=>r[5]).length===7&&rows.filter(r=>r[5]).every(r=>r[1]==='West Coast Van Pool'));
 
+const other=html.split('id="other"')[1]||'';
+ok('international section names CSIRO 12 container spaces and the named containers',/space on RV Investigator for 12 containers/.test(other)&&/Hazardous materials container/.test(other)&&/Radiation laboratory \(RADVAN\)/.test(other)&&/Trace Metal Clean TM1/.test(other)&&/Trace Metal Clean TM2/.test(other)&&/Trace metal CTD container/.test(other)&&/Coring container/.test(other)&&/20 ft by 8 ft by 9 ft 6 in/.test(other)&&/415 V and 240 V outlets/.test(other));
+const noc=other.split('id="other-noc"')[1].split('id="other-ifremer"')[0];
+ok('NOC section gives roadmap counts only',/3 clean chemistry laboratory containers/.test(noc)&&/2 radionuclide laboratory containers/.test(noc)&&/2 refrigerated containers/.test(noc)&&/COMMS1415-TECHNOLOGY-ROADMAP-2023\.pdf/.test(noc)&&!/James Cook|freshwater|air conditioning|sink/.test(noc));
+ok('Ifremer section links the Conteneurs page and the isotope detail page',/Equipements-mobiles\/Conteneurs"/.test(other)&&/Conteneur-Isotope"/.test(other)&&/core logging/.test(other)&&/Genavir/.test(other));
+ok('ESO section lists three MARUM containers and does not state an outside-user rule',/Laboratory Container 1/.test(other)&&/Laboratory Container 2/.test(other)&&/Laboratory Container 3/.test(other)&&/220 V, 50-60 Hz, Eurosocket/.test(other)&&/does not state who outside an expedition/.test(other)&&!/bgs\.ac\.uk|ECORD member/.test(other));
+ok('USAP sheets are dated 2024-04-22 and Rad Van #4 is Hammelman, 2003, refurbished 2018',/2024-04-22/.test(other)&&/Rad Van #2/.test(other)&&/Rad Van #4 was built by Hammelman Communications, purchased in 2003, and refurbished in 2018/.test(other)&&/Trace Metal Clean van #7/.test(other)&&/18\.33 ft; width 6\.81 ft/.test(other)&&/20 ft; width 8 ft/.test(other)&&!/Sonic|1997/.test(other));
+const usapWeights=[...other.matchAll(/<th scope="row"><a href="https:\/\/www\.usap\.gov\/[^"]+"[^>]*>[^<]+<\/a><\/th>\s*<td>[^<]*<\/td><td data-spec="length">[^<]*<\/td><td data-spec="power">[^<]*<\/td><td data-spec="weight">([^<]*)<\/td>/g)].map(m=>m[1]);
+ok('USAP weight cells are blank',usapWeights.length===3&&usapWeights.every(w=>w===''),usapWeights);
+ok('Germany and Ireland are links without container counts',/grossgeraeteplanung\.pdf/.test(other)&&/not a laboratory container catalogue, so no container counts or specs/.test(other)&&/national-equipment-pool/.test(other)&&/does not mention laboratory containers/.test(other)&&/infrastructures@marine\.ie/.test(other));
+ok('NOAA note says there is no shared pool and Brown can carry nine 20 ft vans',/NOAA has no shared van pool/.test(other)&&/up to nine 20 ft vans/.test(other)&&/web\.archive\.org\/web\/20040808194803/.test(other)&&/shoreside clean lab/.test(other)&&!/CalNex|PEIRCE/.test(html));
+ok('excluded inventories are not listed',!/Pelagia|NIOZ|thermo-stable|office\/seismic|naqbase/.test(html));
+
 await viewport(1280,900,false);
 await nav('vans.html',2000);
 const live=await ev(`(()=>{
-  const rows=[...document.querySelectorAll('main tbody tr')].map(tr=>({
+  const rows=[...document.querySelectorAll('#general tbody tr, #wet tbody tr, #isotope tbody tr, #cold tbody tr, #clean tbody tr, #auv tbody tr')].map(tr=>({
     name:tr.querySelector('th a')?.textContent||'',
     href:tr.querySelector('th a')?.href||'',
     pool:tr.querySelector('td')?.textContent||'',
