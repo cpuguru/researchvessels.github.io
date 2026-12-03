@@ -942,11 +942,11 @@
   },
   "MV-0680": {
    "vessel_id": "MV-0680",
-   "institution_url": "https://leewaymarine.ca/vessels/ev-nautilus",
-   "source": "VesselConnect url_ship (operator-supplied ship page)",
-   "checked": "2026-11-18",
+   "institution_url": "https://nautiluslive.org/tech/ev-nautilus",
+   "source": "Ocean Exploration Trust ship page (Nautilus Live)",
+   "checked": "2026-12-03",
    "http_status": 200,
-   "note": "vessel name found on page"
+   "note": "E/V Nautilus named on the page. Leeway Marine is the vessel manager, not the owner."
   },
   "MV-0689": {
    "vessel_id": "MV-0689",
@@ -2115,6 +2115,30 @@
    "checked": "2026-12-03",
    "http_status": 200,
    "note": "vessel name found on page"
+  },
+  "MV-0311": {
+   "vessel_id": "MV-0311",
+   "institution_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "source": "Schmidt Ocean Institute Falkor specifications (SOI-era page, still online)",
+   "checked": "2026-12-03",
+   "http_status": 200,
+   "note": "Falkor named on the page. Historical SOI page. Current operator is CNR as Gaia Blu."
+  },
+  "MV-0312": {
+   "vessel_id": "MV-0312",
+   "institution_url": "https://schmidtocean.org/falkortoo_specifications/",
+   "source": "Schmidt Ocean Institute Falkor (too) specifications",
+   "checked": "2026-12-03",
+   "http_status": 200,
+   "note": "Falkor (too) named on the page"
+  },
+  "MV-0345": {
+   "vessel_id": "MV-0345",
+   "institution_url": "https://www.cnr.it/en/gaia-blu-research-vessel",
+   "source": "CNR Gaia Blu research vessel page",
+   "checked": "2026-12-03",
+   "http_status": 200,
+   "note": "Gaia Blu named on the page"
   }
  }
 }

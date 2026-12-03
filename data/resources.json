@@ -1003,6 +1003,21 @@
           }
         }
       ]
+    },
+    {
+      "group": "Access to sea",
+      "items": [
+        {
+          "title": "Yachts for Science",
+          "url": "https://www.yachtsforscience.com/",
+          "desc": "Not-for-profit platform that matches privately owned yachts with marine science and conservation projects. It does not own or operate a research fleet. Founded in 2019 by Nekton, BOAT, EYOS, and the Ocean Family Foundation.",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-12-03"
+          }
+        }
+      ]
     }
   ],
   "other_sites": [

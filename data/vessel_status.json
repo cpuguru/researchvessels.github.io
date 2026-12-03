@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203).",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198).",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -2562,23 +2562,30 @@
    }
   },
   "MV-0311": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null,
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Schmidt Ocean Institute donated this hull to Italy's Consiglio Nazionale delle Ricerche (CNR) on 14 March 2022. It was not sold. CNR renamed it Gaia Blu and operates it (MV-0345). It is no longer an SOI ship. This record stays so older Falkor links still resolve.",
+   "status_date": "2026-12-03",
+   "status_source": "Schmidt Ocean Institute donation announcement; CNR Gaia Blu page",
    "r2r_id": "Falkor",
    "r2r_url": "https://www.rvdata.us/search/vessel/Falkor",
-   "unols_class": "G"
+   "unols_class": "G",
+   "status_url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
   },
   "MV-0312": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "R2R lists it as an active vessel; no dated use checked.",
-   "status_date": "2026-11-27",
-   "status_source": "R2R vessel catalog (service.rvdata.us/api/vessel, CC0)",
+   "status_basis": "Schmidt Ocean Institute specifications list R/V Falkor (too) as its research vessel and say SOI operates only this one research vessel. The official styling uses a lowercase too. R2R also lists it (checked 2026-11-27). No single cruise date was re-checked for this update, so the status stays Listed.",
+   "status_date": "2026-12-03",
+   "status_source": "Schmidt Ocean Institute specifications",
    "r2r_id": "Falkor (too)",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Falkor%20(too)"
+   "r2r_url": "https://www.rvdata.us/search/vessel/Falkor%20(too)",
+   "status_url": "https://schmidtocean.org/falkortoo_specifications/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://schmidtocean.org/falkortoo_specifications/"
+   }
   },
   "MV-0313": {
    "legacy_status": "active",
@@ -2839,10 +2846,16 @@
   },
   "MV-0345": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "CNR's Gaia Blu page is live and presents the ship as its research vessel. This is the same hull as R/V Falkor (MV-0311), donated by Schmidt Ocean Institute on 14 March 2022. No dated cruise was checked for this update, so the status is Listed.",
+   "status_date": "2026-12-03",
+   "status_source": "CNR Gaia Blu research vessel page",
+   "status_url": "https://www.cnr.it/en/gaia-blu-research-vessel",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+   }
   },
   "MV-0346": {
    "legacy_status": "active",
@@ -5615,16 +5628,17 @@
   "MV-0680": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "R2R lists it as an active vessel; no dated use checked.",
-   "status_date": "2026-11-27",
-   "status_source": "R2R vessel catalog (service.rvdata.us/api/vessel, CC0)",
+   "status_basis": "Ocean Exploration Trust says it owns and operates E/V Nautilus, homeported at AltaSea, Port of Los Angeles, San Pedro, California, under the flag of Saint Vincent and the Grenadines. Leeway Marine has been the vessel manager since December 2024 and is not the owner or operator. R2R also lists the ship (checked 2026-11-27).",
+   "status_date": "2026-12-03",
+   "status_source": "Ocean Exploration Trust ship page; OET 2025 field season report",
    "r2r_id": "Nautilus",
    "r2r_url": "https://www.rvdata.us/search/vessel/Nautilus",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
-    "url": "https://leewaymarine.ca/vessels/ev-nautilus"
-   }
+    "url": "https://nautiluslive.org/tech/ev-nautilus"
+   },
+   "status_url": "https://nautiluslive.org/tech/ev-nautilus"
   },
   "MV-0681": {
    "legacy_status": "active",
@@ -10033,6 +10047,35 @@
    "status_date": "2026-12-03",
    "status_source": "Smithsonian Institution Archives, Torch, January 1983",
    "status_url": "https://siarchives.si.edu/collections/siris_sic_11306"
+  },
+  "MV-1196": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "OceanX presents OceanXplorer as its current flagship. The 7 July 2025 spec sheet is titled R/V OceanXplorer and describes a research vessel under the Marshall Islands flag. OceanX lists expeditions from 2022 through 2025. No 2026 cruise date was checked, so the status is Listed.",
+   "status_date": "2026-12-03",
+   "status_source": "OceanX OceanXplorer page and spec sheet",
+   "status_url": "https://oceanx.org/oceanxplorer/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://oceanx.org/oceanxplorer/"
+   }
+  },
+  "MV-1197": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Out of research service since a 1996 sinking in Singapore; raised 17 days later. The Cousteau Society says restoration is underway so Calypso can return to sea as a seaworthy Ambassador for the Ocean, not only as a museum piece. A renovation FAQ dated 10 July 2019 estimated about two years of work. No official completion was found. This is not a finished, static retirement.",
+   "status_date": "2026-12-03",
+   "status_source": "The Cousteau Society Calypso page and renovation FAQ",
+   "status_url": "https://www.cousteau.org/know/vessels/calypso/"
+  },
+  "MV-1198": {
+   "legacy_status": "out of service",
+   "status": "Dormant",
+   "status_basis": "The Cousteau Society still presents Alcyone as a Cousteau vessel. The expedition list on that page ends in 2006. The French maritime heritage register gives the usual home port as Caen and records a Boat of Heritage Interest label from 2012, renewed in 2016 and not renewed in 2024. Current research or voyage activity was not verified, so this is not recorded as an active science platform.",
+   "status_date": "2026-12-03",
+   "status_source": "The Cousteau Society Alcyone page; Fondation du Patrimoine Maritime et Fluvial",
+   "status_url": "https://www.cousteau.org/know/vessels/alcyone/"
   }
  }
 }

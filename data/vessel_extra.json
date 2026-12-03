@@ -7758,8 +7758,116 @@
    ],
    "sources": [
     {
+     "title": "SOI Falkor specifications",
+     "url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "title": "SOI donation announcement",
+     "url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    },
+    {
+     "title": "CNR Gaia Blu page",
+     "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    },
+    {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Falkor",
+     "years": "2012-2022",
+     "flag": "Cayman Islands",
+     "operator": "Schmidt Ocean Institute"
+    },
+    {
+     "name": "Gaia Blu",
+     "years": "2022-",
+     "operator": "National Research Council of Italy (CNR)"
+    }
+   ],
+   "name_history_source": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0345",
+     "text": "Same hull, now",
+     "note": "renamed Gaia Blu after donation to CNR on 14 March 2022"
+    },
+    {
+     "rel": "successor",
+     "id": "MV-0312",
+     "text": "Replaced in the Schmidt Ocean Institute fleet by a different hull,",
+     "note": "not the same ship"
+    }
+   ],
+   "status_note": {
+    "text": "SOI science service ran from 2012 until the donation. Built 1981 in Lubeck, Germany, as a fishery protection vessel (the earlier name is not on the SOI specifications page). Eric and Wendy Schmidt acquired the hull in 2009. It was refitted from 2009 to early 2012. SOI donated it to CNR on 14 March 2022. It was not a sale. Cayman Islands flag and Georgetown home port are the SOI-era figures. The current operator is CNR, under the name Gaia Blu.",
+    "sources": [
+     {
+      "title": "SOI Falkor specifications",
+      "url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+     },
+     {
+      "title": "SOI donation announcement",
+      "url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+     },
+     {
+      "title": "CNR press release",
+      "url": "https://www.cnr.it/en/press-release/10995/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-of-italy"
+     },
+     {
+      "title": "CNR Gaia Blu page",
+      "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+     }
+    ]
+   },
+   "timeline": [
+    {
+     "date": "1981",
+     "event": "Built in Lubeck, Germany, as a fishery protection vessel.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "date": "2009",
+     "event": "Acquired by Eric and Wendy Schmidt. Refit began.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "date": "2012",
+     "event": "Entered Schmidt Ocean Institute science service as R/V Falkor.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "date": "2022-03-14",
+     "event": "Donated to Italy's Consiglio Nazionale delle Ricerche (CNR) and renamed Gaia Blu. Not a sale.",
+     "source_url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "7928677",
+     "note": "Already on this record. The same number is on Gaia Blu (MV-0345) because it is the same hull. The SOI pages checked do not print the IMO.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "label": "SOI-era MMSI",
+     "value": "319005600",
+     "note": "Cayman Islands number on this record. Gaia Blu uses MMSI 247442600.",
+     "source_url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    },
+    {
+     "label": "Length overall",
+     "value": "82.90 m",
+     "note": "SOI specifications. An SOI FAQ comparison rounded this to 83 m.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "label": "Gross register tonnage",
+     "value": "2,024 GRT",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
     }
    ]
   },
@@ -7776,12 +7884,136 @@
      "value": "8.5 m",
      "source_url": "https://www.rvdata.us/search/vessel/Falkor%20%28too%29",
      "note": "R2R max draft, metres"
+    },
+    {
+     "label": "Beam",
+     "value": "20.0 m",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/"
+    },
+    {
+     "label": "Endurance",
+     "value": "60 to 120 days",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/"
+    },
+    {
+     "label": "Ice class",
+     "value": "Ice Class-C",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/"
+    },
+    {
+     "label": "International gross tonnage",
+     "value": "7,257",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/"
+    },
+    {
+     "label": "Berths",
+     "value": "70",
+     "source_url": "https://schmidtocean.org/education/falkor-too-qa/",
+     "note": "SOI Q&A. The specifications page states length and beam."
     }
    ],
    "sources": [
     {
+     "title": "SOI Falkor (too) specifications",
+     "url": "https://schmidtocean.org/falkortoo_specifications/"
+    },
+    {
+     "title": "SOI Falkor (too) Q&A",
+     "url": "https://schmidtocean.org/education/falkor-too-qa/"
+    },
+    {
+     "title": "SOI acquisition announcement",
+     "url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
+    },
+    {
+     "title": "ICES SHIPC FALKOR (TOO), code CIRF",
+     "url": "https://vocab.ices.dk/?CodeID=264837&CodeTypeRelID=102"
+    },
+    {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    }
+   ],
+   "formerly": [
+    "Polar Queen"
+   ],
+   "name_history": [
+    {
+     "name": "Polar Queen",
+     "years": "to 2021",
+     "operator": "GC Rieber Shipping ASA"
+    },
+    {
+     "name": "Falkor (too)",
+     "years": "2022-",
+     "flag": "Cayman Islands",
+     "operator": "Schmidt Ocean Institute"
+    }
+   ],
+   "name_history_source": "https://schmidtocean.org/soi-acquires-new-research-vessel/",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0311",
+     "text": "Schmidt Ocean Institute's previous research ship, a different hull,",
+     "note": "donated to CNR in 2022 and renamed Gaia Blu"
+    }
+   ],
+   "status_note": {
+    "text": "Official name is R/V Falkor (too), with too in lowercase. Purchased from GC Rieber Shipping ASA and announced on 23 March 2021. Built in 2011 as an offshore and wind-farm industry vessel, then refitted for science in Spain. Science conversion completed in 2022. SOI owns and operates it and says this is its only research vessel. Flag is Cayman Islands. An operational home port beyond the Cayman registry was not stated on the specifications page.",
+    "sources": [
+     {
+      "title": "SOI Falkor (too) specifications",
+      "url": "https://schmidtocean.org/falkortoo_specifications/"
+     },
+     {
+      "title": "SOI acquisition announcement",
+      "url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
+     },
+     {
+      "title": "SOI Falkor (too) Q&A",
+      "url": "https://schmidtocean.org/education/falkor-too-qa/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9523378",
+     "note": "ICES platform register, code CIRF. Matches this record. Not printed on the SOI specifications page fetched for this update.",
+     "source_url": "https://vocab.ices.dk/?CodeID=264837&CodeTypeRelID=102"
+    },
+    {
+     "label": "MMSI",
+     "value": "319210400",
+     "source_url": "https://vocab.ices.dk/?CodeID=264837&CodeTypeRelID=102"
+    },
+    {
+     "label": "Call sign",
+     "value": "ZGOJ7",
+     "source_url": "https://vocab.ices.dk/?CodeID=264837&CodeTypeRelID=102"
+    },
+    {
+     "label": "ICES code",
+     "value": "CIRF",
+     "source_url": "https://vocab.ices.dk/?CodeID=264837&CodeTypeRelID=102"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2011",
+     "event": "Built as an offshore and wind-farm industry vessel. Former name Polar Queen.",
+     "source_url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
+    },
+    {
+     "date": "2021-03-23",
+     "event": "Schmidt Ocean Institute announced the purchase from GC Rieber Shipping ASA.",
+     "source_url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
+    },
+    {
+     "date": "2022",
+     "event": "Science conversion completed. Entered service as R/V Falkor (too).",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/"
     }
    ]
   },
@@ -9682,6 +9914,566 @@
     {
      "title": "Robertson et al. 2009 (PDF)",
      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    }
+   ]
+  },
+  "MV-0345": {
+   "formerly": [
+    "Falkor"
+   ],
+   "name_history": [
+    {
+     "name": "Falkor",
+     "years": "2012-2022",
+     "flag": "Cayman Islands",
+     "operator": "Schmidt Ocean Institute"
+    },
+    {
+     "name": "Gaia Blu",
+     "years": "2022-",
+     "operator": "National Research Council of Italy (CNR)"
+    }
+   ],
+   "name_history_source": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0311",
+     "text": "Same hull, previously",
+     "note": "R/V Falkor, Schmidt Ocean Institute, donated 14 March 2022"
+    }
+   ],
+   "status_note": {
+    "text": "Same hull as R/V Falkor. Schmidt Ocean Institute donated it to CNR on 14 March 2022. It was not a sale. CNR renamed it Gaia Blu and describes it as its main research vessel, with a 2023 instrumental upgrade. Built in 1981 in Lubeck, Germany. Length overall 82.90 m and 2,024 GRT are the SOI specification figures for this hull. The CNR page does not state a current home port.",
+    "sources": [
+     {
+      "title": "CNR Gaia Blu page",
+      "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+     },
+     {
+      "title": "SOI donation announcement",
+      "url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+     },
+     {
+      "title": "SOI Falkor specifications",
+      "url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "7928677",
+     "note": "Same hull as Falkor (MV-0311), which already carried this IMO. SOI and CNR pages checked for this update do not print it. Register-style listings assign 7928677 to Gaia Blu together with this record's MMSI 247442600 and call sign ICDA.",
+     "source_url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    },
+    {
+     "label": "MMSI",
+     "value": "247442600",
+     "note": "Already on this record. Consistent with the renamed hull.",
+     "source_url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    },
+    {
+     "label": "Call sign",
+     "value": "ICDA",
+     "note": "Already on this record.",
+     "source_url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    },
+    {
+     "label": "Length overall",
+     "value": "82.90 m",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "note": "SOI Falkor specifications for this hull."
+    },
+    {
+     "label": "Gross register tonnage",
+     "value": "2,024 GRT",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1981",
+     "event": "Built in Lubeck, Germany, as a fishery protection vessel.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "date": "2012",
+     "event": "Entered SOI science service as R/V Falkor after a 2009 to early 2012 refit.",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "date": "2022-03-14",
+     "event": "Donated by Schmidt Ocean Institute to CNR and renamed Gaia Blu.",
+     "source_url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    },
+    {
+     "date": "2023",
+     "event": "CNR instrumental upgrade.",
+     "source_url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CNR Gaia Blu page",
+     "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    },
+    {
+     "title": "CNR press release",
+     "url": "https://www.cnr.it/en/press-release/10995/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-of-italy"
+    },
+    {
+     "title": "SOI Falkor specifications",
+     "url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+    },
+    {
+     "title": "SOI donation announcement",
+     "url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    }
+   ]
+  },
+  "MV-0680": {
+   "formerly": [
+    "Georgius Agricola",
+    "Alexander von Humboldt"
+   ],
+   "name_history": [
+    {
+     "name": "Georgius Agricola",
+     "years": "1967",
+     "operator": "Fisheries research vessel, built in Rostock"
+    },
+    {
+     "name": "Alexander von Humboldt",
+     "operator": "Later name before Ocean Exploration Trust"
+    },
+    {
+     "name": "E/V Nautilus",
+     "years": "2008-",
+     "flag": "Saint Vincent and the Grenadines",
+     "operator": "Ocean Exploration Trust"
+    }
+   ],
+   "name_history_source": "https://nautiluslive.org/tech/ev-nautilus",
+   "status_note": {
+    "text": "Exploration Vessel (E/V) Nautilus. Owned and operated by the Ocean Exploration Trust, a U.S. 501(c)(3) founded in 2007 by Robert Ballard. Leeway Marine (Halifax) assumed vessel management in December 2024. Leeway is the manager, not the owner or operator. Leeway says charter is offered when the work aligns with OET's mission. Operational home port is AltaSea, Port of Los Angeles, San Pedro, California. Operations since 2008, with a move into the Pacific in 2015. This is not MV-0679, the TBI Brooks ship that is also named Nautilus.",
+    "sources": [
+     {
+      "title": "OET E/V Nautilus page",
+      "url": "https://nautiluslive.org/tech/ev-nautilus"
+     },
+     {
+      "title": "OET 2025 field season report",
+      "url": "https://doi.org/10.62878/qlb947"
+     },
+     {
+      "title": "Leeway Marine E/V Nautilus page",
+      "url": "https://leewaymarine.ca/vessels/ev-nautilus"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Prefix",
+     "value": "E/V (Exploration Vessel)",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "Vessel manager",
+     "value": "Leeway Marine, since December 2024",
+     "note": "Not the owner or operator.",
+     "source_url": "https://doi.org/10.62878/qlb947"
+    },
+    {
+     "label": "Flag",
+     "value": "Saint Vincent and the Grenadines",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "Home port",
+     "value": "AltaSea, San Pedro, California (Port of Los Angeles)",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "IMO",
+     "value": "6711883",
+     "source_url": "https://doi.org/10.62878/qlb947",
+     "note": "Already on this record."
+    },
+    {
+     "label": "MMSI",
+     "value": "376404000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16",
+     "note": "ICES/NERC platform code SV16. Matches this record."
+    },
+    {
+     "label": "Call sign",
+     "value": "J8B3605",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16"
+    },
+    {
+     "label": "Length",
+     "value": "68.23 m (224 ft)",
+     "note": "OET ship page. The 2025 field season report says 68.28 m. ICES lists 64 m, which is not used.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "Year built",
+     "value": "1967, Rostock",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "68.23 m",
+     "note": "OET ship page. The 2025 field season report says 68.28 m.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "Beam",
+     "value": "about 10.5 to 10.6 m",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,249 GT on the ship page; 1,337 GT in the 2025 field season report",
+     "note": "The two OET sources differ, so no single gross tonnage was written on the main record. Net tonnage is 374 NT on the ship page and 402 NT in the report.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1967",
+     "event": "Built in Rostock (then East Germany) as the fisheries research vessel Georgius Agricola.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "date": "2008",
+     "event": "Procured and retrofitted by Ocean Exploration Trust. Operations as E/V Nautilus began. Earlier name Alexander von Humboldt.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "date": "2015",
+     "event": "Operations moved into the Pacific.",
+     "source_url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "date": "2024-12",
+     "event": "Leeway Marine assumed vessel management. OET remains owner and operator.",
+     "source_url": "https://doi.org/10.62878/qlb947"
+    }
+   ],
+   "sources": [
+    {
+     "title": "OET E/V Nautilus page",
+     "url": "https://nautiluslive.org/tech/ev-nautilus"
+    },
+    {
+     "title": "OET 2025 field season report",
+     "url": "https://doi.org/10.62878/qlb947"
+    },
+    {
+     "title": "Leeway Marine E/V Nautilus page",
+     "url": "https://leewaymarine.ca/vessels/ev-nautilus"
+    },
+    {
+     "title": "NERC C17 SV16",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16"
+    }
+   ]
+  },
+  "MV-1196": {
+   "status_note": {
+    "text": "OceanX's current flagship. The OceanX site generally says the OceanXplorer. The 7 July 2025 spec sheet is titled R/V OceanXplorer. Launched 2010, refitted 2023, special service / research vessel, DNV class, Marshall Islands flag. This is not MV Alucia, OceanX's first vessel. Commercial listings give earlier names for IMO 9533373, including Alucia 2 and OceanXplorer 1. Those names are not copied here because they were not on an OceanX or ICES page used for this record. MMSI and call sign were not on the OceanX pages, so they are omitted. Home port was not stated.",
+    "sources": [
+     {
+      "title": "OceanX OceanXplorer page",
+      "url": "https://oceanx.org/oceanxplorer/"
+     },
+     {
+      "title": "R/V OceanXplorer spec sheet, 7 July 2025",
+      "url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+     },
+     {
+      "title": "OceanX about page",
+      "url": "https://oceanx.org/about/"
+     }
+    ]
+   },
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": null,
+     "name": "Alucia",
+     "text": "OceanX's first vessel, a different hull,",
+     "note": "used for science and film work before OceanXplorer; later names and owner were not verified from OceanX pages, so no separate record was added"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9533373",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "label": "Flag",
+     "value": "Marshall Islands",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "label": "Class",
+     "value": "DNV",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "label": "Launched",
+     "value": "2010",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "label": "Refit",
+     "value": "2023",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "87.10 m (285.76 ft)",
+     "note": "Spec sheet. The OceanX vessel page says 87 m. The directory length is 87.1 m, the spec-sheet figure.",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "label": "Beam",
+     "value": "21.40 m",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2010",
+     "event": "Launched.",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "date": "2016",
+     "event": "OceanX founded by Ray Dalio and Mark Dalio as a nonprofit initiative of Dalio Philanthropies. First vessel was MV Alucia, a different hull.",
+     "source_url": "https://oceanx.org/about/"
+    },
+    {
+     "date": "2022",
+     "event": "Expeditions listed by OceanX from 2022 (Red Sea) onward.",
+     "source_url": "https://oceanx.org/oceanxplorer/"
+    },
+    {
+     "date": "2023",
+     "event": "Refit.",
+     "source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    },
+    {
+     "date": "2025",
+     "event": "Expeditions listed through 2025, including Timor-Leste. Spec sheet dated 7 July 2025.",
+     "source_url": "https://oceanx.org/oceanxplorer/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "OceanX about page",
+     "url": "https://oceanx.org/about/"
+    },
+    {
+     "title": "OceanX OceanXplorer page",
+     "url": "https://oceanx.org/oceanxplorer/"
+    },
+    {
+     "title": "R/V OceanXplorer spec sheet, 7 July 2025",
+     "url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
+    }
+   ]
+  },
+  "MV-1197": {
+   "formerly": [
+    "J-826"
+   ],
+   "name_history": [
+    {
+     "name": "J-826",
+     "years": "1942",
+     "operator": "World War II British minesweeper"
+    },
+    {
+     "name": "Calypso",
+     "years": "1951-1996",
+     "operator": "The Cousteau Society"
+    }
+   ],
+   "name_history_source": "https://www.cousteau.org/calypso-renovation-faq/",
+   "status_note": {
+    "text": "Out of research service since a barge collision and sinking in Singapore in 1996. Raised 17 days later. The Cousteau Society says the ship was transferred to the Cousteau Society and that the Society began restoration in 2007. The vessel page still says Calypso is undergoing repairs so it can return as a seaworthy Ambassador for the Ocean, not only a museum piece. The renovation FAQ is dated 10 July 2019 and estimated about two years of work at an Istanbul-area wooden-ship yard. No later official completion or current shipyard was found on cousteau.org. An R/V prefix, IMO, MMSI, length, flag, build yard and current location are omitted because they were not on the Cousteau pages. Equipe Cousteau is the related French organization; this record does not treat the two legal names as one owner beyond the Society's statement that the ship was transferred to the Cousteau Society.",
+    "sources": [
+     {
+      "title": "Cousteau Society Calypso page",
+      "url": "https://www.cousteau.org/know/vessels/calypso/"
+     },
+     {
+      "title": "Calypso renovation FAQ",
+      "url": "https://www.cousteau.org/calypso-renovation-faq/"
+     }
+    ]
+   },
+   "timeline": [
+    {
+     "date": "1942",
+     "event": "Built as a wooden World War II British minesweeper named J-826.",
+     "source_url": "https://www.cousteau.org/calypso-renovation-faq/"
+    },
+    {
+     "date": "1950",
+     "event": "Found by Cousteau in Malta and converted at Antibes.",
+     "source_url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "date": "1951",
+     "event": "First scientific trials.",
+     "source_url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "date": "1996",
+     "event": "Sank in Singapore after a barge collision. Raised 17 days later. Left research service.",
+     "source_url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "date": "2007",
+     "event": "The Cousteau Society began restoration.",
+     "source_url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "date": "2019-07-10",
+     "event": "Renovation FAQ estimated about two years of work at an Istanbul-area wooden-ship yard.",
+     "source_url": "https://www.cousteau.org/calypso-renovation-faq/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cousteau Society Calypso page",
+     "url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "title": "Calypso renovation FAQ",
+     "url": "https://www.cousteau.org/calypso-renovation-faq/"
+    }
+   ]
+  },
+  "MV-1198": {
+   "status_note": {
+    "text": "Introduced in 1985 as the turbosail (Turbovoile) demonstrator and later used as an expedition ship. The U.S. Cousteau Society presents Alcyone as a Society vessel. The French heritage register says the ship has always been the property of l'Equipe Cousteau. Equipe Cousteau (France) and The Cousteau Society (U.S., EIN 23-7337664) are related organizations. No single owner is stored. The Society's Calypso page calls Alcyone her sister ship and speaks of future expeditions alongside her. The Alcyone expedition list ends with 2006 (Mediterranean). Usual home port Caen. Current research operations were not verified. IMO and MMSI are omitted. The Cousteau pages do not use a consistent R/V prefix, so none is stored.",
+    "sources": [
+     {
+      "title": "Cousteau Society Alcyone page",
+      "url": "https://www.cousteau.org/know/vessels/alcyone/"
+     },
+     {
+      "title": "Cousteau Society Calypso page",
+      "url": "https://www.cousteau.org/know/vessels/calypso/"
+     },
+     {
+      "title": "FPMF Alcyone entry",
+      "url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Length overall",
+     "value": "32 m",
+     "note": "Hull length 31.52 m.",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Beam",
+     "value": "8.93 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Draft",
+     "value": "2.70 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Built",
+     "value": "1985, SN ACRP, La Rochelle-Pallice",
+     "note": "Architect Cabinet Mauric. Aluminium hull and two aluminium turbosails.",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Usual home port",
+     "value": "Caen",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "French registration",
+     "value": "BM 851021301 and NI 621730",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Heritage label",
+     "value": "Boat of Heritage Interest (BIP), 2012, renewed 2016, not renewed 2024",
+     "note": "Deck and superstructure listed in excellent condition.",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "32 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Hull length",
+     "value": "31.52 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Beam",
+     "value": "8.93 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "label": "Draft",
+     "value": "2.70 m",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1985",
+     "event": "Built by SN ACRP at La Rochelle-Pallice as the turbosail demonstrator.",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    },
+    {
+     "date": "2006",
+     "event": "Last expedition on the Cousteau Society Alcyone page (Mediterranean).",
+     "source_url": "https://www.cousteau.org/know/vessels/alcyone/"
+    },
+    {
+     "date": "2012",
+     "event": "Boat of Heritage Interest label. Renewed 2016. Not renewed 2024.",
+     "source_url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cousteau Society Alcyone page",
+     "url": "https://www.cousteau.org/know/vessels/alcyone/"
+    },
+    {
+     "title": "Cousteau Society Calypso page (sister-ship language)",
+     "url": "https://www.cousteau.org/know/vessels/calypso/"
+    },
+    {
+     "title": "FPMF Alcyone entry",
+     "url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
     }
    ]
   }
