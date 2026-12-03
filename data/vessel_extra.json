@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -8794,6 +8794,317 @@
      "value": "33NA (NERC marks this code deprecated; definition CHARTER VESEL)",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33NA/",
      "note": "No IMO, call sign, MMSI, year built or length was found, so those fields are empty."
+    }
+   ]
+  },
+  "MV-1194": {
+   "formerly": [
+    "Liberty Star",
+    "UTC Liberty"
+   ],
+   "name_history": [
+    {
+     "name": "UTC Liberty",
+     "years": "delivered October 1980",
+     "flag": "United States",
+     "operator": "USBI (United Space Boosters Inc., a United Technologies subsidiary)"
+    },
+    {
+     "name": "Liberty Star",
+     "years": "until 5 February 2013",
+     "flag": "United States",
+     "operator": "USBI, then NASA (bought around 1993)"
+    },
+    {
+     "name": "Kings Pointer",
+     "years": "from 5 February 2013",
+     "flag": "United States",
+     "operator": "U.S. Merchant Marine Academy (USMMA)"
+    }
+   ],
+   "status_note": {
+    "text": "Training vessel and flagship of the U.S. Merchant Marine Academy at Kings Point, NY. Delivered October 1980 as UTC Liberty by Atlantic Marine, Fort George Island, FL, and later named Liberty Star. Original owner USBI (United Space Boosters Inc., a United Technologies subsidiary). NASA bought her around 1993. A memorandum of understanding was signed 21 August 2012, and she was transferred to MARAD on 28 September 2012. She first arrived at the Academy on 14 September 2012. MARAD recorded the name change to Kings Pointer on 5 February 2013. After a Florida refit she took up her lasting berth at Kings Point on 12 April 2014. The March 2026 NDRF inventory lists her as a School Ship at Kings Point. As Liberty Star she recovered Space Shuttle solid rocket boosters, towed the external tank barge, and occasionally supported science, including a 2003 Oculina Banks cruise.",
+    "sources": [
+     {
+      "title": "U.S. Merchant Marine Academy: T/V Kings Pointer",
+      "url": "https://www.usmma.edu/waterfront/tv-kings-pointer"
+     },
+     {
+      "title": "Seafarers Log (April 2016): Freedom Star becomes a Paul Hall Center training vessel",
+      "url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+     },
+     {
+      "title": "MARAD: National Defense Reserve Fleet and services",
+      "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/ndrf-fleet-and-services"
+     },
+     {
+      "title": "MARAD: NDRF inventory archive",
+      "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Official number",
+     "value": "627296"
+    },
+    {
+     "label": "IMO number",
+     "value": "7925302"
+    },
+    {
+     "label": "Call sign",
+     "value": "WRPH"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Atlantic Marine, Fort George Island, FL",
+     "source_url": "https://www.usmma.edu/waterfront/tv-kings-pointer"
+    },
+    {
+     "label": "Delivered",
+     "value": "October 1980, as UTC Liberty"
+    },
+    {
+     "label": "Length",
+     "value": "176 ft",
+     "source_url": "https://www.usmma.edu/waterfront/tv-kings-pointer",
+     "note": "Not converted to metres"
+    },
+    {
+     "label": "Beam",
+     "value": "37 ft",
+     "note": "Not converted to metres"
+    },
+    {
+     "label": "Displacement",
+     "value": "1,052 tons",
+     "source_url": "https://www.usmma.edu/waterfront/tv-kings-pointer"
+    },
+    {
+     "label": "USCG tonnage",
+     "value": "484 GRT / 329 NRT"
+    },
+    {
+     "label": "International gross tonnage",
+     "value": "743"
+    },
+    {
+     "label": "Original owner",
+     "value": "USBI (United Space Boosters Inc., a United Technologies subsidiary)",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1980-10",
+     "event": "Delivered as UTC Liberty by Atlantic Marine, Fort George Island, FL. Original owner USBI (United Space Boosters Inc., a United Technologies subsidiary)."
+    },
+    {
+     "date": "as Liberty Star",
+     "event": "Recovered Space Shuttle solid rocket boosters after launch.",
+     "source_url": "https://www.usmma.edu/waterfront/tv-kings-pointer"
+    },
+    {
+     "date": "as Liberty Star",
+     "event": "Towed the external tank barge and occasionally supported science, including a 2003 Oculina Banks cruise."
+    },
+    {
+     "date": "about 1993",
+     "event": "NASA bought her."
+    },
+    {
+     "date": "2012-08-21",
+     "event": "Memorandum of understanding signed for the transfer to MARAD."
+    },
+    {
+     "date": "2012-09-14",
+     "event": "First arrived at the U.S. Merchant Marine Academy."
+    },
+    {
+     "date": "2012-09-28",
+     "event": "Transferred to MARAD."
+    },
+    {
+     "date": "2013-02-05",
+     "event": "MARAD recorded the name change to Kings Pointer."
+    },
+    {
+     "date": "2014-04-12",
+     "event": "Took up her lasting berth at Kings Point, NY, after a Florida refit."
+    },
+    {
+     "date": "2026-03",
+     "event": "NDRF inventory lists her as a School Ship at Kings Point.",
+     "source_url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
+    }
+   ],
+   "sources": [
+    {
+     "title": "U.S. Merchant Marine Academy: T/V Kings Pointer",
+     "url": "https://www.usmma.edu/waterfront/tv-kings-pointer"
+    },
+    {
+     "title": "Seafarers Log (April 2016): Freedom Star becomes a Paul Hall Center training vessel",
+     "url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "title": "MARAD: National Defense Reserve Fleet and services",
+     "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/ndrf-fleet-and-services"
+    },
+    {
+     "title": "MARAD: NDRF inventory archive",
+     "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
+    }
+   ]
+  },
+  "MV-1195": {
+   "formerly": [
+    "UTC Freedom"
+   ],
+   "name_history": [
+    {
+     "name": "UTC Freedom",
+     "years": "delivered January 1981",
+     "flag": "United States",
+     "operator": "USBI (United Space Boosters Inc., a United Technologies subsidiary)"
+    },
+    {
+     "name": "Freedom Star",
+     "years": "current name",
+     "flag": "United States",
+     "operator": "Seafarers International Union Paul Hall Center (on loan from MARAD); NASA bought her around 1993"
+    }
+   ],
+   "status_note": {
+    "text": "Training ship at the Seafarers International Union Paul Hall Center, Piney Point, MD, on loan from MARAD. Delivered January 1981 as UTC Freedom by Atlantic Marine, Fort George Island, FL. Original owner USBI (United Space Boosters Inc., a United Technologies subsidiary). NASA bought her around 1993. Transferred to MARAD on 28 September 2012. Arrived at the Paul Hall Center on 6 November 2015, on loan from MARAD's James River Reserve Fleet, and is still there. The March 2026 NDRF inventory lists her as a School Ship at Piney Point. Roles included Space Shuttle solid rocket booster recovery, external tank barge towing, and occasional science support, including the 2004 recovery of a loose NOAA buoy.",
+    "sources": [
+     {
+      "title": "Paul Hall Center: school history",
+      "url": "https://www.seafarers.org/training-and-careers/paul-hall-center/school-history/"
+     },
+     {
+      "title": "Seafarers Log (April 2016): Freedom Star becomes a Paul Hall Center training vessel",
+      "url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+     },
+     {
+      "title": "MARAD: National Defense Reserve Fleet and services",
+      "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/ndrf-fleet-and-services"
+     },
+     {
+      "title": "MARAD: NDRF inventory archive",
+      "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Official number",
+     "value": "629627"
+    },
+    {
+     "label": "IMO number",
+     "value": "7925314"
+    },
+    {
+     "label": "Call sign",
+     "value": "KRFB"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Atlantic Marine, Fort George Island, FL",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "label": "Delivered",
+     "value": "January 1981, as UTC Freedom"
+    },
+    {
+     "label": "Length",
+     "value": "176 ft",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/",
+     "note": "Not converted to metres"
+    },
+    {
+     "label": "Beam",
+     "value": "37 ft",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/",
+     "note": "Not converted to metres"
+    },
+    {
+     "label": "Displacement",
+     "value": "1,052 tons",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "label": "USCG tonnage",
+     "value": "484 GRT / 329 NRT",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/",
+     "note": "The cited page gives gross and net tonnage of 484 and 329 tons."
+    },
+    {
+     "label": "International gross tonnage",
+     "value": "743"
+    },
+    {
+     "label": "Original owner",
+     "value": "USBI (United Space Boosters Inc., a United Technologies subsidiary)",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1981-01",
+     "event": "Delivered as UTC Freedom by Atlantic Marine, Fort George Island, FL. Original owner USBI (United Space Boosters Inc., a United Technologies subsidiary)."
+    },
+    {
+     "date": "as Freedom Star",
+     "event": "Recovered Space Shuttle solid rocket boosters.",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "date": "as Freedom Star",
+     "event": "Towed the external tank barge and occasionally supported science, including the 2004 recovery of a loose NOAA buoy."
+    },
+    {
+     "date": "about 1993",
+     "event": "NASA bought her."
+    },
+    {
+     "date": "2012-09-28",
+     "event": "Transferred to MARAD."
+    },
+    {
+     "date": "2015-11-06",
+     "event": "Arrived at the Seafarers International Union Paul Hall Center, Piney Point, MD, on loan from MARAD's James River Reserve Fleet.",
+     "source_url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "date": "2026-03",
+     "event": "NDRF inventory lists her as a School Ship at Piney Point. Still at the Paul Hall Center.",
+     "source_url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Paul Hall Center: school history",
+     "url": "https://www.seafarers.org/training-and-careers/paul-hall-center/school-history/"
+    },
+    {
+     "title": "Seafarers Log (April 2016): Freedom Star becomes a Paul Hall Center training vessel",
+     "url": "https://www.seafarers.org/seafarerslogs/2016/04/freedom-star-becomes-paul-hall-center-training-vessel/"
+    },
+    {
+     "title": "MARAD: National Defense Reserve Fleet and services",
+     "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/ndrf-fleet-and-services"
+    },
+    {
+     "title": "MARAD: NDRF inventory archive",
+     "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
     }
    ]
   }

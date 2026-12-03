@@ -2099,6 +2099,22 @@
    "checked": "2026-11-30",
    "http_status": 200,
    "note": "Copied from the schedule field after HTTP 200. Final URL https://www.unols.org/vessel-schedules"
+  },
+  "MV-1194": {
+   "vessel_id": "MV-1194",
+   "institution_url": "https://www.usmma.edu/waterfront/tv-kings-pointer",
+   "source": "U.S. Merchant Marine Academy (T/V Kings Pointer page)",
+   "checked": "2026-12-03",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1195": {
+   "vessel_id": "MV-1195",
+   "institution_url": "https://www.seafarers.org/training-and-careers/paul-hall-center/school-history/",
+   "source": "Paul Hall Center (school history)",
+   "checked": "2026-12-03",
+   "http_status": 200,
+   "note": "vessel name found on page"
   }
  }
 }

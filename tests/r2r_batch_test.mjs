@@ -26,8 +26,8 @@ const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,ok,send}=t;
 ok('import self-test: IMO check digit, MMSI format, no overwrite, ambiguous joins',selfOk,self.trim().split('\n').slice(-3));
 const badImo=VES.filter(v=>v.imo&&!imoOk(v.imo));
-ok('directory has 1,189 records and every IMO has 7 digits and a valid check digit, except Sproul 8128747 which Scripps publishes and whose check digit does not match',
- VES.length===1189&&badImo.length===1&&badImo[0].id==='MV-0890'&&badImo[0].imo==='8128747',badImo.map(v=>v.id+':'+v.imo));
+ok('directory has 1,191 records and every IMO has 7 digits and a valid check digit, except Sproul 8128747 which Scripps publishes and whose check digit does not match',
+ VES.length===1191&&badImo.length===1&&badImo[0].id==='MV-0890'&&badImo[0].imo==='8128747',badImo.map(v=>v.id+':'+v.imo));
 ok('every MMSI is 9 digits',VES.every(v=>!v.mmsi||/^[0-9]{9}$/.test(v.mmsi)));
 ok('Healy keeps MMSI 303902000 and call sign NEPP; empty IMO, ICES and hull were filled from R2R',
  B['MV-0398'].mmsi==='303902000'&&B['MV-0398'].cs==='NEPP'&&B['MV-0398'].len===128&&B['MV-0398'].imo==='9083380'&&B['MV-0398'].ices==='33HQ'&&B['MV-0398'].hull==='WAGB-20'&&/R2R/.test(B['MV-0398'].src));
