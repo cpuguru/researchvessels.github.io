@@ -32,6 +32,7 @@ run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
 run r2r_device_type_test timeout 60 node tests/r2r_device_type_test.mjs
+run manuals_test timeout 60 node tests/manuals_test.mjs
 run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.mjs
 run core_profile_demo_test BASE=$B timeout 600 node tests/core_profile_demo_test.mjs
 run core_profile_report_test timeout 120 node tests/core_profile_report_test.mjs

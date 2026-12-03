@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Manuals and calibration · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/manuals.html">
+<meta name="description" content="Official instrument manuals, calibration pages, and Rolling Deck to Repository references for research vessel equipment.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+<script src="data/equipment_categories.js"></script><script src="data/manuals.js"></script><script src="assets/manuals.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<main id="content" class="container py-4 flex-grow-1">
+<h1 class="mb-2">Manuals and calibration</h1>
+<p class="lead text-body-secondary">Official documentation, calibration pages, and Rolling Deck to Repository (R2R) references for the equipment categories used on this site.</p>
+<noscript><p>Links open the manufacturers' own sites. A manual or software download there may require a login. ResearchVessels.org does not host manuals. This list needs JavaScript.</p></noscript>
+<p id="man-note" class="text-body-secondary"></p>
+<p class="small text-body-secondary">Know of a manual or calibration page that should be listed? Email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
+<nav aria-label="On this page" class="mb-4"><ul class="nav nav-pills gap-2 flex-wrap" id="man-nav"></ul></nav>
+<section class="card mb-4" aria-labelledby="man-shared-h"><div class="card-body">
+ <h2 id="man-shared-h" class="h5 card-title">R2R references</h2>
+ <div id="man-shared"></div>
+</div></section>
+<div class="row g-2 align-items-end mb-4">
+ <div class="col-12 col-md-6"><label class="form-label small mb-1" for="man-filter">Filter categories</label>
+  <input id="man-filter" class="form-control" type="search" placeholder="Category, manufacturer, or manual" autocomplete="off"></div>
+ <div class="col-12 col-md-6 small text-body-secondary" id="man-count" aria-live="polite"></div>
+</div>
+<div id="man-cats"></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const D=window.RV_MANUALS||{};
+ document.getElementById('man-note').textContent=String(D.note||'');
+ const shared=RV_MANUALS_UI.renderShared(document.getElementById('man-shared'),D.shared);
+ const n=RV_MANUALS_UI.render(document.getElementById('man-cats'),{nav:document.getElementById('man-nav')});
+ document.getElementById('man-count').textContent=(n+shared)+' links, checked '+String(D.checked||'')+'.';
+ RV_MANUALS_UI.wireFilter(document.getElementById('man-filter'),document.getElementById('man-cats'));
+});
+</script>
+</body></html>
