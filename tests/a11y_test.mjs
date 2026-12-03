@@ -69,6 +69,7 @@ const PAGES=[
  ['uncrewed.html',1800],
  ['equipment-search.html',1400],
  ['manuals.html',1400],
+ ['data-standards.html',1400],
  ['vehicle_condition_form.html',1800],
  ['404.html',600],
 ];

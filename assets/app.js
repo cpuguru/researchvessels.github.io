@@ -3,7 +3,7 @@
   /* Top-level items and the Explore dropdown. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and the Explore dropdown both use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine. */
   const TOP=[['index.html','Home'],['map.html','Map/Tracks'],['fleet.html','Fleet'],['operators.html','Operators'],['resources.html','Resources'],['about.html','About']];
-  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment'],['manuals.html','Manuals']];
+  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment'],['manuals.html','Manuals'],['data-standards.html','Data standards']];
   const EXPLORE_ID='navExplore';
   const EXPLORE_MENU='navExploreMenu';
   const here=(location.pathname.split('/').pop()||'index.html').replace(/^platform\.html$/,'platforms.html').replace(/^institution\.html$/,'institutions.html').replace(/^vessel\.html$/,'vessels.html').replace(/^vehicle_condition_form\.html$/,'operators.html');
@@ -26,6 +26,7 @@
    <div class="col-12"><p class="small mb-2" id="rv-beta-note">Beta — feedback welcome: <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>. (Static footer line; remove this paragraph from assets/app.js when you no longer want the notice.)</p></div>
    <div class="col-12 col-md-6 rv-ft-anchor-k4"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></div>
    <div class="col-12 small"><a class="link-light" href="manuals.html">Manuals and calibration</a></div>
+   <div class="col-12 small"><a class="link-light" href="data-standards.html">Data standards and tools</a></div>
    <div class="col-12 col-md-6 text-md-end small">&copy; 2026 Doug White / ResearchVessels.org &middot; Photo: R/V Hugh R. Sharp</div>
    <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
   </div></div></footer>`;
