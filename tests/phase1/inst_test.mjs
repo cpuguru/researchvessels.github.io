@@ -13,13 +13,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
 const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
 const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
-let id=0;const pend=new Map();let errors=[],net=[];
+let id=0;const pend=new Map();let errors=[],net=[];const reqUrls=new Map();
+/* Same localhost Cloudflare Web Analytics noise filter as tests/lib.mjs. The beacon allows http://127.0.0.1 without a port. */
+const analyticsNoise=text=>/cloudflareinsights\.com/.test(text)&&/CORS policy|ERR_FAILED|Failed to load resource/.test(text);
 ws.onmessage=ev=>{const m=JSON.parse(ev.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);return}
  if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text);
- else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning'))errors.push('console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' '));
- else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text))errors.push('log: '+m.params.entry.text+' '+(m.params.entry.url||''));
- else if(m.method==='Network.responseReceived'){const r=m.params.response;if(r.status>=400)net.push(r.status+' '+r.url)}
- else if(m.method==='Network.loadingFailed'&&!m.params.canceled)net.push('FAILED '+m.params.errorText+' '+(m.params.type||''));};
+ else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning')){const text='console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' ');if(!analyticsNoise(text))errors.push(text)}
+ else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text)){const text='log: '+m.params.entry.text+' '+(m.params.entry.url||'');if(!analyticsNoise(text))errors.push(text)}
+ else if(m.method==='Network.requestWillBeSent')reqUrls.set(m.params.requestId,m.params.request.url);
+ else if(m.method==='Network.responseReceived'){const r=m.params.response;if(r.status>=400&&!/cloudflareinsights\.com/.test(r.url))net.push(r.status+' '+r.url)}
+ else if(m.method==='Network.loadingFailed'&&!m.params.canceled){const url=reqUrls.get(m.params.requestId)||'';if(!/cloudflareinsights\.com/.test(url))net.push('FAILED '+m.params.errorText+' '+(m.params.type||''))}};
 const send=(method,params={})=>new Promise(r=>{const i=++id;pend.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});
 await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Log.enable');
 const ev=async e=>{const r=(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result;if(r.exceptionDetails)return {__err:r.exceptionDetails.exception?.description||r.exceptionDetails.text};return r.result.value};
@@ -144,7 +147,7 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
   const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
-  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.length===14,{n:n.length,items:n,errors:errors.slice(0,2)});
+  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.includes('Lab vans|vans.html')&&n.length===15,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);

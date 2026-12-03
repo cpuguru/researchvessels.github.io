@@ -70,6 +70,7 @@ const PAGES=[
  ['equipment-search.html',1400],
  ['manuals.html',1400],
  ['data-standards.html',1400],
+ ['vans.html',1400],
  ['vehicle_condition_form.html',1800],
  ['404.html',600],
 ];
@@ -116,7 +117,7 @@ const motion=await ev(`getComputedStyle(document.querySelector('.card-lift')).tr
 ok('prefers-reduced-motion turns off card hover motion',motion==='none',motion);
 await send('Emulation.setEmulatedMedia',{features:[]});
 
-const NARROW=['index.html','vessels.html','fleet.html','map.html','about.html','operators.html','resources.html','platforms.html'];
+const NARROW=['index.html','vessels.html','fleet.html','map.html','about.html','operators.html','resources.html','platforms.html','vans.html'];
 const wide=[];
 await viewport(320,800,true);
 for(const p of NARROW){

@@ -3,7 +3,7 @@
   /* Top-level items and the Explore dropdown. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and the Explore dropdown both use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine. */
   const TOP=[['index.html','Home'],['map.html','Map/Tracks'],['fleet.html','Fleet'],['operators.html','Operators'],['resources.html','Resources'],['about.html','About']];
-  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment'],['manuals.html','Manuals'],['data-standards.html','Data standards']];
+  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment'],['manuals.html','Manuals'],['data-standards.html','Data standards'],['vans.html','Lab vans']];
   const EXPLORE_ID='navExplore';
   const EXPLORE_MENU='navExploreMenu';
   const here=(location.pathname.split('/').pop()||'index.html').replace(/^platform\.html$/,'platforms.html').replace(/^institution\.html$/,'institutions.html').replace(/^vessel\.html$/,'vessels.html').replace(/^vehicle_condition_form\.html$/,'operators.html');
