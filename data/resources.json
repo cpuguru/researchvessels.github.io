@@ -978,6 +978,31 @@
           }
         }
       ]
+    },
+    {
+      "group": "UNOLS van pools",
+      "items": [
+        {
+          "title": "East Coast Van Pool",
+          "url": "https://marops.ceoe.udel.edu/UECVP",
+          "desc": "Operated by the University of Delaware. Its site has the UNOLS Pool Letter of Agreement and Pool Policies, plus projects such as cold van testing, the van specification rewrite and van locations aboard USCGC Healy.",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-12-03"
+          }
+        },
+        {
+          "title": "West Coast Van Pool",
+          "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+          "desc": "Operated by Oregon State University. It has scheduling and evaluation forms.",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-12-03"
+          }
+        }
+      ]
     }
   ],
   "other_sites": [
