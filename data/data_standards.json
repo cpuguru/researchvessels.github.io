@@ -1,0 +1,442 @@
+{
+  "schema": "rv-data-standards/1",
+  "checked": "2026-12-03",
+  "note": "Links open the publisher's own page. ResearchVessels.org does not host these standards or tools.",
+  "contact": "ships@oceandata.org",
+  "categories": [
+    {
+      "key": "r2r",
+      "title": "Rolling Deck to Repository (R2R)",
+      "description": "File layout, format notes, submission steps, and quality assessment for underway data sent to R2R.",
+      "links": [
+        {
+          "title": "R2R data submission",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/about/data-policies-and-repositories/data-submission",
+          "note": "What vessel operators send, how often, and how cruise packages are transferred.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "R2R directory structure recommendations",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/community/ship-operators/directory-structure",
+          "note": "Recommended cruise directory tree, file names, and the checksum manifest for a data distribution.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "R2R example format document",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/recommended_practices/example_format_document.txt",
+          "note": "Sample device format note showing fields, units, and the standard a file follows.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "R2R quality assessment",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/about/quality-assessment",
+          "note": "How R2R documents quality checks for underway data, including meteorology and thermosalinograph products.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "R2R quality assessment dashboard",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/qa_info",
+          "note": "Public dashboard of quality assessment results by cruise and device.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "samos",
+      "title": "Underway meteorology and SAMOS",
+      "description": "Quality-controlled underway meteorology and near-surface ocean data, and the sampling rules for ships that contribute.",
+      "links": [
+        {
+          "title": "SAMOS home",
+          "publisher": "Florida State University COAPS",
+          "url": "https://samos.coaps.fsu.edu/html/",
+          "note": "Data assembly center for one-minute shipboard meteorology and near-surface ocean observations.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SAMOS parameters",
+          "publisher": "Florida State University COAPS",
+          "url": "https://samos.coaps.fsu.edu/html/parameters.php",
+          "note": "Primary and secondary parameters SAMOS asks ships to report, at a one-minute interval.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Steps to SAMOS participation",
+          "publisher": "Florida State University COAPS",
+          "url": "https://samos.coaps.fsu.edu/html/participate.php",
+          "note": "How a vessel joins, including metadata forms and daily file delivery to the data assembly center.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SAMOS data exchange format",
+          "publisher": "Florida State University COAPS",
+          "url": "https://samos.coaps.fsu.edu/html/recruit/SAMOS_data_exchange_op03.pdf",
+          "note": "Format specification for the daily observation file sent to the SAMOS data assembly center.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SAMOS data access",
+          "publisher": "Florida State University COAPS",
+          "url": "https://samos.coaps.fsu.edu/html/nav.php?s=2",
+          "note": "Search and download quality-evaluated SAMOS observations by date, cruise, or THREDDS.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SAMOS archive at NCEI",
+          "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+          "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:COAPS-SAMOS",
+          "note": "Long-term NCEI archive of the quality-controlled SAMOS dataset.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "acquisition",
+      "title": "NMEA and shipboard data acquisition",
+      "description": "Serial and network standards for shipboard instruments, and the systems that log them.",
+      "links": [
+        {
+          "title": "NMEA 0183",
+          "publisher": "National Marine Electronics Association (NMEA)",
+          "url": "https://www.nmea.org/nmea-0183.html",
+          "note": "Official description of the NMEA 0183 serial sentence standard. The standard text is sold by NMEA.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "NMEA 2000",
+          "publisher": "National Marine Electronics Association (NMEA)",
+          "url": "https://www.nmea.org/nmea-2000.html",
+          "note": "Official description of the NMEA 2000 instrument network. Products that use it are certified by NMEA.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "OpenRVDAS guide",
+          "publisher": "OpenRVDAS",
+          "url": "https://www.oceandatatools.org/openrvdas-docs/guide/introduction/",
+          "note": "Introduction to the open source research vessel data acquisition system.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "OpenRVDAS NMEA device types",
+          "publisher": "OpenRVDAS",
+          "url": "https://www.oceandatatools.org/openrvdas-docs/nmea_device_types/",
+          "note": "Built-in NMEA 0183 device types used to parse common shipboard sentences.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "NOAA Scientific Computer System (SCS)",
+          "publisher": "NOAA Office of Marine and Aviation Operations",
+          "url": "https://scsshore.noaa.gov/",
+          "note": "NOAA system that acquires, displays, quality checks, and logs shipboard sensor data.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "NOAA fleet SCS underway data",
+          "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+          "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:OMAO-SCS",
+          "note": "NCEI collection of underway data logged by SCS on NOAA ships.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Documentation for OMAO SCS data",
+          "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+          "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0112745",
+          "note": "NCEI record for the documentation that accompanies data logged by SCS.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "metadata",
+      "title": "Metadata and vocabularies",
+      "description": "Controlled names and file metadata used to label shipboard data so archives can read them.",
+      "links": [
+        {
+          "title": "NERC Vocabulary Server",
+          "publisher": "British Oceanographic Data Centre (BODC)",
+          "url": "https://vocab.nerc.ac.uk/",
+          "note": "Controlled vocabularies for marine data, managed by the British Oceanographic Data Centre.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "BODC parameter codes",
+          "publisher": "British Oceanographic Data Centre (BODC)",
+          "url": "https://www.bodc.ac.uk/resources/vocabularies/parameter_codes/",
+          "note": "BODC parameter dictionary for the codes used to label marine measurements.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "CF conventions",
+          "publisher": "CF Conventions",
+          "url": "https://cfconventions.org/cf-conventions/cf-conventions.html",
+          "note": "NetCDF Climate and Forecast metadata conventions for coordinates and data variables.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "CF standard names",
+          "publisher": "CF Conventions",
+          "url": "https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html",
+          "note": "Current list of standard names used in CF metadata.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Attribute Convention for Data Discovery 1.3",
+          "publisher": "Earth Science Information Partners (ESIP)",
+          "url": "https://wiki.esipfed.org/Attribute_Convention_for_Data_Discovery_1-3",
+          "note": "Discovery attributes for netCDF files, with a crosswalk that includes ISO 19115.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "R2R device-type vocabulary",
+          "publisher": "Rolling Deck to Repository (R2R)",
+          "url": "https://www.rvdata.us/about/technical-details/vocabularies/device-type",
+          "note": "Controlled list of device types R2R uses to label shipboard instruments.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "archives",
+      "title": "Data archives and submission",
+      "description": "Where to send cruise data, and the public archives that keep it.",
+      "links": [
+        {
+          "title": "Submitting data to NCEI",
+          "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+          "url": "https://www.ncei.noaa.gov/data-submission",
+          "note": "Who can archive data at NCEI and how to start a submission.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Send2NCEI",
+          "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+          "url": "https://www.ncei.noaa.gov/archive/send2ncei/",
+          "note": "NCEI tool for submitting a standalone data package under 20 GB.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Contribute data to BCO-DMO",
+          "publisher": "BCO-DMO",
+          "url": "https://guide.bco-dmo.org/contribute",
+          "note": "How to register a project and submit data and metadata to BCO-DMO.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "BCO-DMO submission tool FAQs",
+          "publisher": "BCO-DMO",
+          "url": "https://guide.bco-dmo.org/contribute/submission-tool-faqs",
+          "note": "File size limits and what happens after a dataset is sent through the submission tool.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SeaDataNet",
+          "publisher": "SeaDataNet",
+          "url": "https://www.seadatanet.org/",
+          "note": "European infrastructure for marine data, metadata, and shared data formats.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SeaDataNet data transport formats",
+          "publisher": "SeaDataNet",
+          "url": "https://www.seadatanet.org/Standards/Data-Transport-Formats",
+          "note": "ODV and CF NetCDF formats used to deliver profiles, time series, and trajectories.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Submit data to PANGAEA",
+          "publisher": "PANGAEA",
+          "url": "https://www.pangaea.de/submit/",
+          "note": "Start a data submission to the PANGAEA earth and environmental science publisher.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "PANGAEA data submission guide",
+          "publisher": "PANGAEA",
+          "url": "https://wiki.pangaea.de/wiki/Data_submission",
+          "note": "Author requirements for metadata, file structure, and sampling details.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "GMRT overview",
+          "publisher": "Marine Geoscience Data System",
+          "url": "https://www.gmrt.org/about/",
+          "note": "Global Multi-Resolution Topography synthesis of publicly available multibeam bathymetry.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Contribute to GMRT",
+          "publisher": "Marine Geoscience Data System",
+          "url": "https://www.gmrt.org/about/contribute.php",
+          "note": "How multibeam is contributed so it can be included in the GMRT synthesis.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "ctd",
+      "title": "CTD and hydrography",
+      "description": "Manuals and equations for CTD casts and seawater properties.",
+      "links": [
+        {
+          "title": "GO-SHIP Repeat Hydrography Manual",
+          "publisher": "GO-SHIP",
+          "url": "https://go-ship.org/HydroMan.html",
+          "note": "Collection of expert reports for GO-SHIP CTD, water sample, and underway measurements.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "GO-SHIP manual introduction",
+          "publisher": "GO-SHIP",
+          "url": "https://go-ship.org/Manual/IntroCollection.pdf",
+          "note": "Opening chapter of the GO-SHIP manual, including the stated standards for CTD sensors.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "TEOS-10",
+          "publisher": "TEOS-10",
+          "url": "https://www.teos-10.org/",
+          "note": "Thermodynamic Equation of Seawater 2010, the standard for seawater properties.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "TEOS-10 software",
+          "publisher": "TEOS-10",
+          "url": "https://www.teos-10.org/software.htm",
+          "note": "Official page for the Gibbs SeaWater (GSW) toolbox and related code.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "GSW toolbox getting started guide",
+          "publisher": "TEOS-10",
+          "url": "https://www.teos-10.org/pubs/gsw/pdf/Getting_Started_Guide_to_Toolbox.pdf",
+          "note": "Guide to the GSW functions for Absolute Salinity, Conservative Temperature, and related properties.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "sonar",
+      "title": "Multibeam, sonar, and ADCP processing",
+      "description": "Software and manuals for multibeam bathymetry and shipboard ADCP data.",
+      "links": [
+        {
+          "title": "MB-System",
+          "publisher": "Monterey Bay Aquarium Research Institute (MBARI)",
+          "url": "https://www.mbari.org/technology/mb-system/",
+          "note": "Open source package for processing multibeam and sidescan seafloor mapping data.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "MB-System documentation",
+          "publisher": "Monterey Bay Aquarium Research Institute (MBARI)",
+          "url": "https://www.mbari.org/technology/mb-system/documentation/",
+          "note": "Manual pages and sonar format notes for MB-System.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "GMRT MapTool",
+          "publisher": "Marine Geoscience Data System",
+          "url": "https://www.gmrt.org/GMRTMapTool/",
+          "note": "Map tool for viewing the GMRT bathymetry synthesis and drawing a depth profile.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "IHO-IOC GEBCO Cook Book",
+          "publisher": "GEBCO",
+          "url": "https://www.gebco.net/data-products/gebco-cook-book",
+          "note": "IHO-IOC technical manual on how to build bathymetric grids.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "UHDAS and CODAS documentation",
+          "publisher": "University of Hawaii",
+          "url": "https://currents.soest.hawaii.edu/docs/adcp_doc/index.html",
+          "note": "Documentation for the University of Hawaii shipboard ADCP acquisition and processing software.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "UHDAS operations guide",
+          "publisher": "University of Hawaii",
+          "url": "https://currents.soest.hawaii.edu/docs/adcp_doc/UHDAS_OPERATIONS/index.html",
+          "note": "How to operate UHDAS while the ship is acquiring ADCP data.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "CODAS processing overview",
+          "publisher": "University of Hawaii",
+          "url": "https://currents.soest.hawaii.edu/docs/adcp_doc/codas_doc/introduction.html",
+          "note": "Processing steps CODAS uses to turn shipboard ADCP data into calibrated velocities.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Multibeam Advisory Committee",
+          "publisher": "UNOLS",
+          "url": "https://mac.unols.org/",
+          "note": "UNOLS group that supports multibeam data quality on the US Academic Research Fleet.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "practices",
+      "title": "Ocean best practices",
+      "description": "Public collections of ocean methods, and the UNOLS committee for research vessel technicians.",
+      "links": [
+        {
+          "title": "Ocean Best Practices System",
+          "publisher": "Ocean Best Practices System",
+          "url": "https://oceanbestpractices.org/",
+          "note": "Searchable collection of ocean methods and best practice documents.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Ocean Best Practices repository",
+          "publisher": "Ocean Best Practices System",
+          "url": "https://repository.oceanbestpractices.org/",
+          "note": "Repository where best practice documents are deposited and downloaded.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "UNOLS RVTEC",
+          "publisher": "UNOLS",
+          "url": "https://www.unols.org/committee/research-vessel-technical-enhancement-committee-rvtec",
+          "note": "UNOLS committee for research vessel technicians, including its public working groups.",
+          "checked": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "key": "time",
+      "title": "Time synchronization",
+      "description": "Official specifications for synchronizing shipboard computer clocks.",
+      "links": [
+        {
+          "title": "NTP version 4 (RFC 5905)",
+          "publisher": "IETF (RFC Editor)",
+          "url": "https://www.rfc-editor.org/info/rfc5905/",
+          "note": "IETF specification for the Network Time Protocol used to synchronize computer clocks.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "NIST authenticated NTP",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/nist-authenticated-ntp-service",
+          "note": "NIST time service that signs NTP replies so a client can check they came from NIST.",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "IEEE 1588-2019",
+          "publisher": "IEEE",
+          "url": "https://standards.ieee.org/ieee/1588/6825/",
+          "note": "IEEE standard for the Precision Time Protocol (PTP) on a packet network.",
+          "checked": "2026-12-03"
+        }
+      ]
+    }
+  ]
+}
