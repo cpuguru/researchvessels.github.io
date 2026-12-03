@@ -144,7 +144,7 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
   const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #navExploreMenu a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
-  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.length===12,{n:n.length,items:n,errors:errors.slice(0,2)});
+  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Explore|')&&n.includes('Map/Tracks|map.html')&&n.includes('Fleet|fleet.html')&&n.includes('Operators|operators.html')&&n.includes('Resources|resources.html')&&n.includes('About|about.html')&&n.includes('Vessels|vessels.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&n.includes('Equipment|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.length===13,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);
