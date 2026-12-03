@@ -2,7 +2,7 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // Australia / New Zealand fleet (P1) 2026-11-28: Nuyina, Investigator/CSIRO MNF alias, AIMS vessels, Earth Sciences New Zealand (NIWA),
 // retirements, Franklin name, Resources links, sourcing of every new value, no tracks or NIWA DataHub imports, XSS on the new fields.
 import fs from 'node:fs';
-import { start, sleep, AUDIT, waitEv } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv, vesselRecords } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/au_nz/';
 const t=await start({base:BASE,shots:SHOTS});
@@ -66,7 +66,7 @@ ok('institution vessel_ids equal the exact operator/owner match for the five ins
 /* ---- pages ---- */
 await nav('vessels.html',3000);
 let s=await ev(`(()=>{const B=RV.byId(),V=RV.vessels();return {n:V.length,nuy:!!B['MV-1182'],inserv:[RV.isInService(B['MV-1182']),RV.isInService(B['MV-0491']),RV.isInService(B['MV-0118']),RV.isInService(B['MV-1005']),RV.isInService(B['MV-0457']),RV.isInService(B['MV-0999'])],st:['MV-1182','MV-0999','MV-0176','MV-0491','MV-0457'].map(i=>B[i].status)}})()`);
-ok('vessel list has 1,183 records and the in-service filter drops the four retired ships ('+s.n+')',s.n===1183&&s.nuy&&s.inserv.join()==='true,false,false,false,false,true'&&s.st.join()==='Active,Listed,Listed,Retired,Retired',s);
+ok('vessel list matches data/vessels.json minus platform aliases and the in-service filter drops the four retired ships ('+s.n+')',s.n===vesselRecords(__ROOT).listed&&s.nuy&&s.inserv.join()==='true,false,false,false,false,true'&&s.st.join()==='Active,Listed,Listed,Retired,Retired',s);
 for(const q of [['Nuyina','MV-1182'],['RSV Nuyina','MV-1182'],['9797060','MV-1182'],['09NX','MV-1182'],['VMIC','MV-1182'],['096U','MV-0437'],['RV Investigator','MV-0437'],['9011571','MV-1048'],['Tiger','MV-0334']]){
  await nav('vessels.html?q='+encodeURIComponent(q[0])+'&status=all',2500);
  const ids=await ev(`[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'))`);

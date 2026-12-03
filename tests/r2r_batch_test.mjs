@@ -2,7 +2,7 @@ import {fileURLToPath as __f2p} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import {start} from './lib.mjs';
+import {start, vesselRecords} from './lib.mjs';
 const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));
 const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8861/';
@@ -26,8 +26,8 @@ const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,ok,send}=t;
 ok('import self-test: IMO check digit, MMSI format, no overwrite, ambiguous joins',selfOk,self.trim().split('\n').slice(-3));
 const badImo=VES.filter(v=>v.imo&&!imoOk(v.imo));
-ok('directory has 1,199 records and every IMO has 7 digits and a valid check digit, except Sproul 8128747 which Scripps publishes and whose check digit does not match',
- VES.length===1199&&badImo.length===1&&badImo[0].id==='MV-0890'&&badImo[0].imo==='8128747',badImo.map(v=>v.id+':'+v.imo));
+ok('directory size matches data/vessels.json ('+vesselRecords(__ROOT).raw+' records) and every IMO has 7 digits and a valid check digit, except Sproul 8128747 which Scripps publishes and whose check digit does not match',
+ VES.length===vesselRecords(__ROOT).raw&&badImo.length===1&&badImo[0].id==='MV-0890'&&badImo[0].imo==='8128747',badImo.map(v=>v.id+':'+v.imo));
 ok('every MMSI is 9 digits',VES.every(v=>!v.mmsi||/^[0-9]{9}$/.test(v.mmsi)));
 ok('Healy keeps MMSI 303902000 and call sign NEPP; empty IMO, ICES and hull were filled from R2R',
  B['MV-0398'].mmsi==='303902000'&&B['MV-0398'].cs==='NEPP'&&B['MV-0398'].len===128&&B['MV-0398'].imo==='9083380'&&B['MV-0398'].ices==='33HQ'&&B['MV-0398'].hull==='WAGB-20'&&/R2R/.test(B['MV-0398'].src));
