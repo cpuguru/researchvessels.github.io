@@ -159,12 +159,12 @@ await nav('institutions.html',2500);await shot('institutions_1280.png',false);
 /* ---------- item 8: governance ---------- */
 await nav('about.html#governance',2500);
 s=await ev(`(()=>{const g=document.getElementById('governance');const x=g.innerText;return {x,st:[...document.querySelectorAll('#gov-statuses li, #gov-statuses dt')].map(e=>e.innerText.split(/[\\n:—]/)[0].trim()),
- mail:[...g.querySelectorAll('a[href^="mailto:"]')].map(a=>a.getAttribute('href')),link:!!document.querySelector('a[href="#governance"]')}})()`);
+ mail:[...g.querySelectorAll('a[href^="mailto:"]')].map(a=>a.getAttribute('href')),whoRuns:[...document.querySelectorAll('h2')].some(h=>h.textContent.trim()==='Who runs it')}})()`);
 ok('8 governance: maintained by Doug White / CPU Guru LLC, independent',/Doug White/.test(s.x)&&/CPU Guru LLC/.test(s.x)&&/independent/i.test(s.x),s.x.slice(0,400));
 ok('8 governance: corrections via forms and ships@oceandata.org',s.mail.some(m=>/^mailto:ships@oceandata\.org/.test(m))&&/form/i.test(s.x),s.mail);
 ok('8 governance: verification process and all seven status meanings',SIX.every(x=>s.st.some(y=>y.startsWith(x))),s.st);
 ok('8 governance: advisory partners are pending, no names',/advis/i.test(s.x)&&/pending/i.test(s.x)&&!/GMSO|NOAA advisory|UNOLS advisory/.test(s.x.match(/Advisory[\\s\\S]{0,600}/i)?.[0]||''),s.x.match(/Advisory[\\s\\S]{0,400}/i)?.[0]);
-ok('8 About links to the governance section',s.link);
+ok('8 About no longer has a Who runs it section',s.whoRuns===false);
 await shot('about_governance_1280.png',false);
 
 /* ---------- item 9: noreferrer gone ---------- */

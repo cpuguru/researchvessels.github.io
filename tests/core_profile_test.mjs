@@ -304,8 +304,8 @@ const guru=await ev(`(()=>{
   const title=(document.querySelector('title')||{}).textContent||'';
   return {n:links.length,hrefs:links.map(a=>a.getAttribute('href')),target:links.map(a=>a.getAttribute('target')),rel:links.map(a=>a.getAttribute('rel')),title:title.includes('CPU Guru')};
 })()`);
-ok('both visible CPU Guru LLC mentions link to cpu-guru.com in a new tab',
-  guru&&guru.n===2&&guru.hrefs.every(h=>h==='https://cpu-guru.com')&&guru.target.every(t=>t==='_blank')&&guru.rel.every(r=>/noopener/.test(r||'')&&!/noreferrer/.test(r||''))&&guru.title===false,guru);
+ok('the visible CPU Guru LLC mention links to cpu-guru.com in a new tab',
+  guru&&guru.n===1&&guru.hrefs.every(h=>h==='https://cpu-guru.com')&&guru.target.every(t=>t==='_blank')&&guru.rel.every(r=>/noopener/.test(r||'')&&!/noreferrer/.test(r||''))&&guru.title===false,guru);
 
 await nav('vessel.html?id=MV-0423',2500);
 const absent=await ev(`({core:!!document.getElementById('core-public'),h1:document.querySelector('h1')&&document.querySelector('h1').textContent})`);
