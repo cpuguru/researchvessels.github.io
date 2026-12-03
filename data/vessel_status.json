@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203).",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -9160,11 +9160,12 @@
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
   },
   "MV-1101": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Robertson et al. 2009 describe the retirement of the RV Urraca in 2008, after STRI service from 1994 to 2008. The UNOLS historical list records Urraca, owner STRI and operator STRI, as out of UNOLS service in fall 2008. The UNOLS Fleet Improvement Plan 2009, Table 2, lists Urraca as removed from UNOLS service in 2008. The same plan says fall 2008 in the body and mid-year in a footnote. The legacy directory status is out of service. This is the existing hull, legacy shipID 70, not a second record, and it is not on the current UNOLS fleet tag.",
+   "status_date": "2026-12-03",
+   "status_source": "Robertson et al. 2009; UNOLS historical list; UNOLS Fleet Improvement Plan 2009",
+   "status_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
   },
   "MV-1102": {
    "legacy_status": "active",
@@ -9992,6 +9993,46 @@
     "label": "operator page",
     "url": "https://www.seafarers.org/training-and-careers/paul-hall-center/school-history/"
    }
+  },
+  "MV-1199": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Smithsonian Year 1973, p. 84, says the 65-foot Tethys was finally retired after 18,000 miles and 72 cruises for 66 different scientists in STRI service, and that it had twice before been declared surplus by other agencies. Those agencies are not named. Robertson et al. 2009 date the 65-foot Tethys to 1970 to 1972. The annual report places the retirement during 1973. Both end years are kept. This is not the French ship Tethys II (MV-1059).",
+   "status_date": "2026-12-03",
+   "status_source": "Smithsonian Year 1973; Robertson et al. 2009",
+   "status_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+  },
+  "MV-1200": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Smithsonian Year 1973, p. 84, says STRI received a boat the United States Coast Guard had confiscated for drug running, renamed it Stenella, and called it a 42-foot replacement for Tethys, with its duties still to be redefined. Robertson et al. 2009 call it the 45-foot RV Stenella, 1972 to 1978. The 42 ft versus 45 ft lengths, and the 1973 versus 1972 start, are not reconciled here. The 1978 end year was not re-checked against the 1978 annual report.",
+   "status_date": "2026-12-03",
+   "status_source": "Smithsonian Year 1973; Robertson et al. 2009",
+   "status_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+  },
+  "MV-1201": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Smithsonian Year 1973, p. 84, says that during 1973 STRI received from the Navy a 65-foot surplus T-boat named Dos Mares, and that conversion work was being done at STRI with help from the University of Panama. The SIA Accession 10-060 finding aid lists a folder Research Vessel T-489 (Dos Mares), 1972. The folders were not read. Operational service after conversion was not verified, and Robertson et al. 2009 do not list Dos Mares among the vessels operated from 1970 to 2008. This is a history record for the 1973 acquisition and conversion, not a confirmed multi-year operating ship.",
+   "status_date": "2026-12-03",
+   "status_source": "Smithsonian Year 1973; SIA Accession 10-060",
+   "status_url": "https://siarchives.si.edu/collections/siris_sic_11724"
+  },
+  "MV-1202": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Smithsonian Institution Archives, citing the 1978 Smithsonian annual report, p. 121, say that in August 1978 STRI received a gift of a 63-foot steel-hulled, twin-engined vessel from a donor in New Orleans. The donor is not named. Tom Borges, STRI Facilities Manager, and STRI volunteers transported it to Panama, where it was overhauled for research use. Robertson et al. 2009 date the 63-foot RV Benjamin to 1978 to 1994, then replaced by Urraca. The 1978 annual report volume itself was not opened for this record.",
+   "status_date": "2026-12-03",
+   "status_source": "Smithsonian Institution Archives; Robertson et al. 2009",
+   "status_url": "https://siarchives.si.edu/collections/siris_sic_11726"
+  },
+  "MV-1203": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Smithsonian Institution Archives, in a record featured in Torch, January 1983, describe the U.S. Las Cruces as a 64-foot launch that had carried as many as 200 passengers on the Panama Canal and was donated to STRI as a floating laboratory for scientists at headquarters and for visiting scientists. The catalog does not date the donation, so it was on or before January 1983. Robertson et al. 2009 do not list it among the four seagoing cruise vessels, which fits use as a floating laboratory rather than a cruise ship.",
+   "status_date": "2026-12-03",
+   "status_source": "Smithsonian Institution Archives, Torch, January 1983",
+   "status_url": "https://siarchives.si.edu/collections/siris_sic_11306"
   }
  }
 }

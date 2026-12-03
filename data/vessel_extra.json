@@ -9107,6 +9107,583 @@
      "url": "https://www.maritime.dot.gov/national-defense-reserve-fleet/inventory-archive"
     }
    ]
+  },
+  "MV-1101": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1202",
+     "text": "Previous ship in the STRI sequence described in 2009",
+     "note": "Robertson et al. 2009: Benjamin 1978 to 1994, then the 96-foot RV Urraca 1994 to 2008."
+    }
+   ],
+   "status_note": {
+    "text": "Year built is disputed, so it is not collapsed to one figure. The year-built field stays 1987, the figure already stored here. Smithsonian Institution Archives (Torch, June 1994) say built in England in 1987, and the STRI page captured on 4 August 2004 says launched in 1987. UNOLS fleet tables and ICES code 33H7 say built 1986. Length on this record stays 29.4 m. STRI and UNOLS sources say 96 ft. ICES says 29.36 m, and the 2005 researchvessels.org record says 29.38 m. Science berths stay 9. The 2004 STRI page says up to nine. The 1994 Smithsonian announcement and UNOLS tables say up to 10. Owner stays Smithsonian Institution and operator stays STRI. UNOLS tables list owner and operator as STRI, and the 2004 STRI page says owned and operated by STRI. STRI is a unit of the Smithsonian Institution. No IMO is stored. UNOLS STRS leaves IMO blank. IMO 7127390 is a different vessel and is not used. No earlier name, later name, or confirmed builder is stored. Crew of five. Named for a Panamanian Indian warrior. Arrived in Panama in April 1994. STRI service began in October 1994 at Naos Marine Laboratory and the ship was refitted in February 2002. Historical UNOLS class was Local / Small Research Vessel. Home port in UNOLS STRS is Balboa, Panama. Left UNOLS in 2008 (historical list and Fleet Improvement Plan body: fall 2008; the plan footnote: mid-year). Not on the current UNOLS fleet tag. The current Naos research-boat page lists only small boats, and no sale or rename after 2008 was verified. The previous homeport crosswalk to WPI 8750 (Panama City, Florida, US PFN) came from the legacy string \"Panama city, Panama, United States\" and was removed. No Balboa WPI number was added.",
+    "sources": [
+     {
+      "title": "Smithsonian Institution Archives: New STRI Research Vessel Urraca (Torch, June 1994)",
+      "url": "https://siarchives.si.edu/collections/siris_sic_7108"
+     },
+     {
+      "title": "STRI Urraca page, captured 4 August 2004",
+      "url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF)",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     },
+     {
+      "title": "Robertson et al. 2009 (DOI)",
+      "url": "https://doi.org/10.5479/si.01960768.38.73"
+     },
+     {
+      "title": "UNOLS historical list of all UNOLS vessels",
+      "url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+     },
+     {
+      "title": "UNOLS Fleet Improvement Plan 2009",
+      "url": "https://www.marine.usf.edu/documents/Fleet_Improvement_Plan_2009_Final.pdf"
+     },
+     {
+      "title": "ICES / NERC C17 33H7",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33H7/"
+     }
+    ]
+   },
+   "identifiers": [
+    {
+     "label": "Year built",
+     "value": "1987 kept on this record; UNOLS and ICES say 1986",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_7108",
+     "note": "Torch, June 1994: built in England in 1987. STRI 2004 page: launched in 1987. Not collapsed."
+    },
+    {
+     "label": "WOD platform code",
+     "value": "9237",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33H7/",
+     "note": "From the ICES 33H7 definition. No separate WOD field is used in this directory."
+    },
+    {
+     "label": "UNOLS ship ID",
+     "value": "UR",
+     "source_url": "https://strs-dev.azurewebsites.net/public/diu_ship_view.aspx?ship_id=10024",
+     "note": "UNOLS STRS ship_id 10024. Official number and IMO are blank there."
+    },
+    {
+     "label": "IMO",
+     "value": "Not recorded",
+     "source_url": "https://strs-dev.azurewebsites.net/public/diu_ship_view.aspx?ship_id=10024",
+     "note": "Do not use IMO 7127390. That listing is a different vessel."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "96 ft (directory length 29.4 m)",
+     "source_url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php",
+     "note": "ICES 29.36 m. Legacy researchvessels.org record 29.38 m. Not 95 ft."
+    },
+    {
+     "label": "Crew",
+     "value": "5",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_7108",
+     "note": "The 1994 Smithsonian account and the 2004 STRI page agree. The 2005 record of 1 crew plus 4 officers matches that total."
+    },
+    {
+     "label": "Science party",
+     "value": "9 on this record; sources also say up to 10",
+     "source_url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php",
+     "note": "2004 STRI page: up to nine. 1994 Smithsonian announcement and UNOLS tables: up to 10."
+    },
+    {
+     "label": "UNOLS class",
+     "value": "Local / Small Research Vessel (historical)",
+     "source_url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php",
+     "note": "Left UNOLS service in 2008. Not a current fleet membership."
+    },
+    {
+     "label": "Place of build",
+     "value": "England, per the 1994 Smithsonian account",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_7108",
+     "note": "The 2004 STRI page says launched in 1987 and does not repeat England. The legacy builder name was not confirmed."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "April 1994",
+     "event": "Arrived in Panama.",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_7108"
+    },
+    {
+     "date": "June 1994",
+     "event": "Torch feature: named for a Panamanian Indian warrior, crew of five, scientific parties of up to 10, built in England in 1987.",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_7108"
+    },
+    {
+     "date": "October 1994",
+     "event": "STRI service began, based at Naos Marine Laboratory near the Pacific entrance to the Panama Canal.",
+     "source_url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php"
+    },
+    {
+     "date": "February 2002",
+     "event": "Refitted, according to the 2004 STRI page.",
+     "source_url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php"
+    },
+    {
+     "date": "2003",
+     "event": "UNOLS final schedule, last updated 6 January 2004. Cruise ports mainly Balboa, also Cristobal, Porvenir, and BCI.",
+     "source_url": "https://www.unols.org/sites/default/files/Urraca_03.pdf"
+    },
+    {
+     "date": "2007",
+     "event": "UNOLS schedule, last updated 21 February 2007. Point of contact Pierre Fuentes, STRI.",
+     "source_url": "https://www.unols.org/sites/default/files/Urraca_2007.pdf"
+    },
+    {
+     "date": "2008",
+     "event": "Left UNOLS service and retired from STRI. Historical list and Fleet Improvement Plan body: fall 2008. The plan footnote says mid-year. UNOLS STRS has a 2008 final schedule of 7 cruises.",
+     "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Institution Archives: New STRI Research Vessel Urraca (Torch, June 1994)",
+     "url": "https://siarchives.si.edu/collections/siris_sic_7108"
+    },
+    {
+     "title": "STRI Urraca page, captured 4 August 2004",
+     "url": "https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php"
+    },
+    {
+     "title": "Robertson et al. 2009, Smithsonian Contributions to the Marine Sciences 38 (PDF)",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (DOI 10.5479/si.01960768.38.73)",
+     "url": "https://doi.org/10.5479/si.01960768.38.73"
+    },
+    {
+     "title": "UNOLS historical list of all UNOLS vessels",
+     "url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "title": "UNOLS Fleet Improvement Plan 2009",
+     "url": "https://www.marine.usf.edu/documents/Fleet_Improvement_Plan_2009_Final.pdf"
+    },
+    {
+     "title": "UNOLS FIC past trends fleet table",
+     "url": "https://www.unols.org/sites/default/files/fltplan.pdf"
+    },
+    {
+     "title": "UNOLS projected retirement report, October 2004",
+     "url": "https://www.unols.org/sites/default/files/retire_date_report_Oct04%281%29.PDF"
+    },
+    {
+     "title": "NSF Academic Fleet Review, September 1998",
+     "url": "https://www.unols.org/sites/default/files/199809nsf_searchable_lo_res.pdf"
+    },
+    {
+     "title": "ICES / NERC C17 33H7",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33H7/"
+    },
+    {
+     "title": "UNOLS STRS ship record (includes the 2008 final schedule)",
+     "url": "https://strs-dev.azurewebsites.net/public/diu_ship_view.aspx?ship_id=10024"
+    },
+    {
+     "title": "Urraca 2003 final schedule (PDF)",
+     "url": "https://www.unols.org/sites/default/files/Urraca_03.pdf"
+    },
+    {
+     "title": "Urraca 2007 schedule (PDF)",
+     "url": "https://www.unols.org/sites/default/files/Urraca_2007.pdf"
+    },
+    {
+     "title": "1999 UNOLS ship schedules index",
+     "url": "https://www.unols.org/1999-unols-ship-schedules"
+    },
+    {
+     "title": "STRI Naos research boats (current small boats only)",
+     "url": "https://stri.si.edu/facility/naos/research-boats"
+    }
+   ]
+  },
+  "MV-1199": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1200",
+     "text": "Described in 1973 as its replacement",
+     "note": "Smithsonian Year 1973 uses the future tense for Stenella. Robertson et al. 2009 date Stenella 1972 to 1978 and Tethys 1970 to 1972."
+    }
+   ],
+   "status_note": {
+    "text": "STRI 65-foot research vessel. Smithsonian Year 1972, p. 70, says University of Panama students and staff were using the STRI research vessel Tethys on a regular basis along the Pacific coast and adjacent islands in fiscal year 1972. Smithsonian Year 1973, p. 84, says it was finally retired after 18,000 miles and 72 cruises for 66 different scientists, and that it had twice before been declared surplus by other agencies. Those agencies are not named. Robertson et al. 2009 give 1970 to 1972. The annual report describes the retirement during 1973. Not the French research vessel Tethys II (MV-1059). No IMO and no call sign were verified. Operator is STRI. Owner is recorded as the Smithsonian Institution, the parent of STRI, the same way as on Urraca. The cited sources name STRI as the operator and recipient.",
+    "sources": [
+     {
+      "title": "Smithsonian Year 1972, p. 70, and 1973, p. 84",
+      "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+     },
+     {
+      "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+      "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF)",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Length",
+     "value": "65 ft",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt",
+     "note": "Smithsonian Year 1973 and Robertson et al. 2009. No published metre figure was copied, so the directory length is blank."
+    },
+    {
+     "label": "Service window",
+     "value": "1970 to 1972 (2009 paper); retirement described during 1973 (annual report)",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf",
+     "note": "Both are kept. The year-built field is blank because no build year was verified."
+    },
+    {
+     "label": "STRI use before retirement",
+     "value": "18,000 miles and 72 cruises for 66 different scientists",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt",
+     "note": "Twice before declared surplus by other agencies, which the report does not name."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1970 to 1972",
+     "event": "Robertson et al. 2009 date the 65-foot Tethys to these years.",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "date": "Fiscal year 1972",
+     "event": "University of Panama students and staff used Tethys along the Pacific coast and adjacent islands.",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    },
+    {
+     "date": "1973",
+     "event": "Smithsonian Year 1973 says Tethys was finally retired after 18,000 miles and 72 cruises.",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Year 1972, p. 70, and 1973, p. 84",
+     "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    },
+    {
+     "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+    },
+    {
+     "title": "SIA Accession 10-060 finding aid (Tethys folders listed)",
+     "url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (PDF)",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (DOI)",
+     "url": "https://doi.org/10.5479/si.01960768.38.73"
+    }
+   ]
+  },
+  "MV-1200": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1199",
+     "text": "Replacement described in the 1973 annual report",
+     "note": "Start year 1973 in that report versus 1972 in Robertson et al. 2009."
+    },
+    {
+     "rel": "successor",
+     "id": "MV-1202",
+     "text": "Next ship in the 2009 STRI sequence",
+     "note": "The 1978 end year lines up with Benjamin arriving in August 1978. It was not re-checked against the 1978 annual report."
+    }
+   ],
+   "status_note": {
+    "text": "Boat confiscated for drug running by the United States Coast Guard and renamed Stenella. Smithsonian Year 1973 calls it a 42-foot boat obtained as a replacement for Tethys and says its duties will be redefined. Robertson et al. 2009 call it the 45-foot RV Stenella and date it 1972 to 1978. Those length and start-year conflicts are not reconciled, and no conversion from 42 ft to 45 ft is assumed. No IMO and no call sign were verified. Operator is STRI. Owner is recorded as the Smithsonian Institution, the parent of STRI, the same way as on Urraca. The cited sources name STRI as the operator and recipient.",
+    "sources": [
+     {
+      "title": "Smithsonian Year 1973, p. 84",
+      "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+     },
+     {
+      "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+      "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF)",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Length",
+     "value": "42 ft (1973 annual report) or 45 ft (2009 paper)",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt",
+     "note": "Not reconciled. No single length was chosen, and no metre figure was invented."
+    },
+    {
+     "label": "Service window",
+     "value": "1973 acquisition in the annual report; 1972 to 1978 in the 2009 paper",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf",
+     "note": "The 1978 end year was not re-checked against the 1978 annual report."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1972",
+     "event": "Robertson et al. 2009 start year for the 45-foot RV Stenella.",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "date": "1973",
+     "event": "Smithsonian Year says STRI received the Coast Guard seizure boat, renamed it Stenella, and called it a 42-foot replacement for Tethys.",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    },
+    {
+     "date": "1978",
+     "event": "End year in Robertson et al. 2009. Not independently re-checked in the 1978 annual report.",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Year 1973, p. 84",
+     "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    },
+    {
+     "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+    },
+    {
+     "title": "Robertson et al. 2009 (PDF)",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (DOI)",
+     "url": "https://doi.org/10.5479/si.01960768.38.73"
+    }
+   ]
+  },
+  "MV-1201": {
+   "status_note": {
+    "text": "Navy surplus 65-foot T-boat received by STRI during 1973 and named Dos Mares. Conversion was underway that year at STRI with help from the University of Panama. The finding aid for SIA Accession 10-060 lists the folder Research Vessel T-489 (Dos Mares), 1972, so the hull designation T-489 is taken from that folder title. The folders themselves were not read. Operational service after conversion was not verified. Robertson et al. 2009 omit Dos Mares from the vessels operated between 1970 and 2008. No IMO, call sign, or later fate was verified. Operator is STRI. Owner is recorded as the Smithsonian Institution, the parent of STRI, the same way as on Urraca. The cited sources name STRI as the operator and recipient.",
+    "sources": [
+     {
+      "title": "Smithsonian Year 1973, p. 84",
+      "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+     },
+     {
+      "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+      "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+     },
+     {
+      "title": "SIA Accession 10-060 finding aid (PDF)",
+      "url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF)",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Length",
+     "value": "65 ft",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt",
+     "note": "Smithsonian Year 1973. No published metre figure was copied."
+    },
+    {
+     "label": "Hull designation",
+     "value": "T-489",
+     "source_url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf",
+     "note": "From the Accession 10-060 folder title Research Vessel T-489 (Dos Mares), 1972. The folder was not read."
+    },
+    {
+     "label": "Service",
+     "value": "Received and under conversion in 1973; later operation not verified",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt",
+     "note": "The 1973 report uses the present tense for the conversion. The 2009 STRI vessel list omits Dos Mares."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1969 to 1973",
+     "event": "Finding aid lists Dos Mares general correspondence for these years. The correspondence was not read.",
+     "source_url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf"
+    },
+    {
+     "date": "1972",
+     "event": "Finding aid folder title: Research Vessel T-489 (Dos Mares).",
+     "source_url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf"
+    },
+    {
+     "date": "1973",
+     "event": "Received from the Navy as a 65-foot surplus T-boat. Conversion work was being done at STRI with help from the University of Panama.",
+     "source_url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Year 1973, p. 84",
+     "url": "https://archive.org/stream/smithsonianyear7273smit/smithsonianyear7273smit_djvu.txt"
+    },
+    {
+     "title": "Smithsonian Institution Archives: STRI research vessels acquired and retired, 1973",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11724"
+    },
+    {
+     "title": "SIA Accession 10-060 catalog record",
+     "url": "https://siarchives.si.edu/collections/siris_arc_293044"
+    },
+    {
+     "title": "SIA Accession 10-060 finding aid (PDF)",
+     "url": "https://sirismm.si.edu/EADpdfs/SIA.FA10-060.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (PDF), which does not list Dos Mares",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    }
+   ]
+  },
+  "MV-1202": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1200",
+     "text": "Previous ship in the 2009 STRI sequence",
+     "note": "Stenella end year 1978 in that paper. Length and start year of Stenella are disputed."
+    },
+    {
+     "rel": "successor",
+     "id": "MV-1101",
+     "text": "Replaced in the 2009 STRI sequence by",
+     "note": "Robertson et al. 2009: Benjamin 1978 to 1994, then Urraca 1994 to 2008."
+    }
+   ],
+   "status_note": {
+    "text": "63-foot steel-hulled, twin-engined vessel given to STRI in August 1978 by a donor in New Orleans. The donor is not named in the Smithsonian Institution Archives summary. Tom Borges, STRI Facilities Manager, and STRI volunteers transported it to Panama, where it was overhauled for research use. Robertson et al. 2009 date RV Benjamin to 1978 to 1994. The 1978 Smithsonian annual report volume was not opened for this record; the gift facts rest on the archives chronology that cites page 121 of that report. No IMO and no call sign were verified. Operator is STRI. Owner is recorded as the Smithsonian Institution, the parent of STRI, the same way as on Urraca. The cited sources name STRI as the operator and recipient.",
+    "sources": [
+     {
+      "title": "Smithsonian Institution Archives: A Gift to STRI, the ship R.V. Benjamin, 1978",
+      "url": "https://siarchives.si.edu/collections/siris_sic_11726"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF)",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Length",
+     "value": "63 ft",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11726",
+     "note": "Steel hull, twin engines. No published metre figure was copied."
+    },
+    {
+     "label": "Acquisition",
+     "value": "Gift in August 1978 from an unnamed donor in New Orleans",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11726",
+     "note": "Transported to Panama by Tom Borges and STRI volunteers and overhauled for research use."
+    },
+    {
+     "label": "Service window",
+     "value": "1978 to 1994",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf",
+     "note": "Robertson et al. 2009, then replaced by Urraca."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "August 1978",
+     "event": "STRI received the 63-foot steel twin-engined gift. It was taken to Panama and overhauled for research.",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11726"
+    },
+    {
+     "date": "1978 to 1994",
+     "event": "Service years in Robertson et al. 2009, followed by Urraca.",
+     "source_url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Institution Archives: A Gift to STRI, the ship R.V. Benjamin, 1978",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11726"
+    },
+    {
+     "title": "Robertson et al. 2009 (PDF)",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    },
+    {
+     "title": "Robertson et al. 2009 (DOI)",
+     "url": "https://doi.org/10.5479/si.01960768.38.73"
+    }
+   ]
+  },
+  "MV-1203": {
+   "status_note": {
+    "text": "U.S. Las Cruces, a 64-foot former Panama Canal passenger launch, donated to STRI for use as a floating laboratory for scientists at headquarters and for visiting scientists. The Smithsonian Institution Archives record was featured in Torch in January 1983. In its former life it carried as many as 200 passengers. The donation year is not verified; the catalog date is unknown, so the donation was on or before January 1983. It is not described as one of the seagoing cruise vessels in Robertson et al. 2009. No IMO, call sign, or later name was verified. Operator is STRI. Owner is recorded as the Smithsonian Institution, the parent of STRI, the same way as on Urraca. The cited sources name STRI as the operator and recipient.",
+    "sources": [
+     {
+      "title": "Smithsonian Institution Archives: STRI research vessel, the U.S. Las Cruces (Torch, January 1983)",
+      "url": "https://siarchives.si.edu/collections/siris_sic_11306"
+     },
+     {
+      "title": "Robertson et al. 2009 (PDF), which does not list Las Cruces among the four cruise vessels",
+      "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+     }
+    ]
+   },
+   "specs": [
+    {
+     "label": "Length",
+     "value": "64 ft",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11306",
+     "note": "Former Panama Canal passenger launch. No published metre figure was copied."
+    },
+    {
+     "label": "Role",
+     "value": "Floating laboratory",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11306",
+     "note": "For scientists stationed at STRI headquarters and for visiting scientists. Not listed by Robertson et al. 2009 among the four seagoing cruise vessels."
+    },
+    {
+     "label": "Donation",
+     "value": "On or before January 1983; year not verified",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11306",
+     "note": "The photo ran in Torch, January 1983. The catalog date of the donation is unknown."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "January 1983",
+     "event": "Torch featured the U.S. Las Cruces as a donated 64-foot former Canal launch used as a floating laboratory.",
+     "source_url": "https://siarchives.si.edu/collections/siris_sic_11306"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Smithsonian Institution Archives: STRI research vessel, the U.S. Las Cruces (Torch, January 1983)",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11306"
+    },
+    {
+     "title": "Robertson et al. 2009 (PDF)",
+     "url": "https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf"
+    }
+   ]
   }
  },
  "platform_aliases": {
