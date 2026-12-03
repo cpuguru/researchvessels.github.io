@@ -18,7 +18,7 @@ const NEWI=['utokyo','aori','fra','fra-fri','fra-fti','nfu','jfa','jma','jcg','j
 await viewport(1280,900,false);
 
 /* ---- data: vessel counts, identifiers, specs ---- */
-ok('1,191 vessel records after the Mtafiti merge, five R2R additions (MV-1189 to MV-1193), six Japan additions (MV-1183 to MV-1188), and Kings Pointer and Freedom Star (MV-1194 and MV-1195), ids unique',VES.length===1191&&NEWV.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===1191,VES.length);
+ok('1,196 vessel records after the Mtafiti merge, five R2R additions (MV-1189 to MV-1193), six Japan additions (MV-1183 to MV-1188), Kings Pointer and Freedom Star (MV-1194 and MV-1195), and five STRI history records (MV-1199 to MV-1203), ids unique',VES.length===1196&&NEWV.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===1196,VES.length);
 ok('Chikyu: IMO 9234044, MMSI 432522000, call sign JRAJ, ICES 49Y9, 210 m, built 2005, operated by Nippon Mantle Quest for JAMSTEC',
  B['MV-0201'].imo==='9234044'&&B['MV-0201'].mmsi==='432522000'&&B['MV-0201'].cs==='JRAJ'&&B['MV-0201'].ices==='49Y9'&&B['MV-0201'].len===210&&B['MV-0201'].built==='2005'&&B['MV-0201'].operator==='Nippon Mantle Quest'&&B['MV-0201'].owner==='JAMSTEC',B['MV-0201']);
 ok('Kaimei: IMO 9712448, MMSI 431273000, call sign 7JVB, ICES 490T, 100.5 m, built 2016',B['MV-0496'].imo==='9712448'&&B['MV-0496'].mmsi==='431273000'&&B['MV-0496'].cs==='7JVB'&&B['MV-0496'].ices==='490T'&&B['MV-0496'].len===100.5&&B['MV-0496'].built==='2016',B['MV-0496']);
