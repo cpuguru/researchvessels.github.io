@@ -9,7 +9,7 @@ const {ev,nav,shot,ok,T,viewport,send}=t;
 
 const TOP_LABELS=['Home','Explore','Map/Tracks','Fleet','Operators','Resources','About'];
 const TOP_HREFS=['index.html',null,'map.html','fleet.html','operators.html','resources.html','about.html'];
-const EXPLORE_ITEMS=[['Vessels','vessels.html'],['Platforms','platforms.html'],['Uncrewed','uncrewed.html'],['Institutions','institutions.html'],['Equipment','equipment-search.html'],['Manuals','manuals.html'],['Data standards','data-standards.html']];
+const EXPLORE_ITEMS=[['Vessels','vessels.html'],['Platforms','platforms.html'],['Uncrewed','uncrewed.html'],['Institutions','institutions.html'],['Equipment','equipment-search.html'],['Manuals','manuals.html'],['Data standards','data-standards.html'],['Lab vans','vans.html']];
 const NAVINFO=`(()=>{
   const top=[...document.querySelectorAll('#mainNav .navbar-nav > .nav-item')].map(li=>{
     const btn=li.querySelector(':scope > a.nav-link, :scope > button.nav-link');
@@ -23,7 +23,7 @@ const NAVINFO=`(()=>{
 function structureOk(n){
   if(!n||n.__err)return {ok:false,why:'eval',n};
   if(!n.bs||!n.bundle)return {ok:false,why:'bootstrap',n};
-  if(n.top.length!==7||n.items.length!==7)return {ok:false,why:'counts',n};
+  if(n.top.length!==7||n.items.length!==8)return {ok:false,why:'counts',n};
   if(n.top.map(x=>x.t).join('|')!==TOP_LABELS.join('|'))return {ok:false,why:'top labels',n};
   if(n.top.some((x,i)=>x.href!==TOP_HREFS[i]))return {ok:false,why:'top hrefs',n};
   const ex=n.top[1];
@@ -54,6 +54,7 @@ const PAGES=[
   ['equipment-search.html','Explore','Equipment',2500],
   ['manuals.html','Explore','Manuals',2500],
   ['data-standards.html','Explore','Data standards',2500],
+  ['vans.html','Explore','Lab vans',2500],
   ['map.html','Map/Tracks',null,6000],
   ['fleet.html','Fleet',null,2500],
   ['operators.html','Operators',null,2500],
