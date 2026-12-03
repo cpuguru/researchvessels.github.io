@@ -2,7 +2,7 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // Japan fleet (P1) 2026-11-28: Chikyu/Kaimei identifiers, Shoyo Maru IMO removed, stale specs, Seifu Maru split, retirements, six new ships,
 // 22 new institutions with ROR IDs, Shirase under the JMSDF, Resources links, sourcing of every new value, no tracks imported, XSS on the new fields.
 import fs from 'node:fs';
-import { start, sleep, AUDIT, waitEv } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv, vesselRecords } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/japan/';
 const t=await start({base:BASE,shots:SHOTS});
@@ -18,7 +18,7 @@ const NEWI=['utokyo','aori','fra','fra-fri','fra-fti','nfu','jfa','jma','jcg','j
 await viewport(1280,900,false);
 
 /* ---- data: vessel counts, identifiers, specs ---- */
-ok('1,199 vessel records after the Mtafiti merge, five R2R additions (MV-1189 to MV-1193), six Japan additions (MV-1183 to MV-1188), Kings Pointer and Freedom Star (MV-1194 and MV-1195), five STRI history records (MV-1199 to MV-1203), and OceanXplorer, Calypso and Alcyone (MV-1196 to MV-1198), ids unique',VES.length===1199&&NEWV.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===1199,VES.length);
+ok('vessel file matches data/vessels.json ('+vesselRecords(__ROOT).raw+' records) after the Mtafiti merge, five R2R additions (MV-1189 to MV-1193), six Japan additions (MV-1183 to MV-1188), Kings Pointer and Freedom Star (MV-1194 and MV-1195), five STRI history records (MV-1199 to MV-1203), and OceanXplorer, Calypso and Alcyone (MV-1196 to MV-1198), ids unique',VES.length===vesselRecords(__ROOT).raw&&NEWV.every(i=>B[i])&&['MV-1189','MV-1190','MV-1191','MV-1192','MV-1193','MV-1194','MV-1195','MV-1196','MV-1197','MV-1198','MV-1199','MV-1200','MV-1201','MV-1202','MV-1203'].every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===VES.length,VES.length);
 ok('Chikyu: IMO 9234044, MMSI 432522000, call sign JRAJ, ICES 49Y9, 210 m, built 2005, operated by Nippon Mantle Quest for JAMSTEC',
  B['MV-0201'].imo==='9234044'&&B['MV-0201'].mmsi==='432522000'&&B['MV-0201'].cs==='JRAJ'&&B['MV-0201'].ices==='49Y9'&&B['MV-0201'].len===210&&B['MV-0201'].built==='2005'&&B['MV-0201'].operator==='Nippon Mantle Quest'&&B['MV-0201'].owner==='JAMSTEC',B['MV-0201']);
 ok('Kaimei: IMO 9712448, MMSI 431273000, call sign 7JVB, ICES 490T, 100.5 m, built 2016',B['MV-0496'].imo==='9712448'&&B['MV-0496'].mmsi==='431273000'&&B['MV-0496'].cs==='7JVB'&&B['MV-0496'].ices==='490T'&&B['MV-0496'].len===100.5&&B['MV-0496'].built==='2016',B['MV-0496']);

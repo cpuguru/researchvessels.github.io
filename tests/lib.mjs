@@ -1,6 +1,15 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
+/* Directory size follows data/vessels.json. platform_aliases are merged platform records
+   that RV.vessels() leaves out of the ship list, so the list is shorter than the file. */
+export function vesselRecords(root){
+ const raw=JSON.parse(fs.readFileSync(root+'data/vessels.json','utf8'));
+ const ex=JSON.parse(fs.readFileSync(root+'data/vessel_extra.json','utf8'));
+ const alias=ex.platform_aliases&&typeof ex.platform_aliases==='object'?ex.platform_aliases:{};
+ const listed=raw.filter(v=>v&&!Object.prototype.hasOwnProperty.call(alias,v.id));
+ return {raw:raw.length,listed:listed.length};
+}
 export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 export function free_port(){
  return new Promise((resolve,reject)=>{

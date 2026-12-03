@@ -1,6 +1,7 @@
 // Portable laboratory vans: both UNOLS pools, each van's own page, and specs only where that page states them.
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 import {start, AUDIT} from './lib.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -34,8 +35,170 @@ const VANS=[
  ['AUV Lab #1','East Coast Van Pool','https://marops.ceoe.udel.edu/UECVP/AUV01/AUV01.html','','','']
 ];
 
+function vansParity(root, html){
+ const checks=[];
+ const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
+ const DASH=/\u2014|\u2013/;
+ const TYPES=new Set(['general_lab','wet_lab','isotope_lab','cold_lab','clean_lab','workshop','hazmat_storage','storage','core_logging','curation','geochemistry','microbiology_cold']);
+ const ACCESS=new Set(['shared_pool','ship_facility','expedition_facility','schedule_only','contact_for_list','shoreside_lab']);
+ const SLUG={
+  'general|General Lab #1':'general-lab-1','general|General Lab #2':'general-lab-2','general|General Lab #3':'general-lab-3','general|GP-1':'gp-1','general|GP-2':'gp-2',
+  'wet|Wet Lab #1':'wet-lab-1',
+  'isotope|Isotope Lab #1':'isotope-lab-1','isotope|Isotope Lab #2':'isotope-lab-2','isotope|Isotope Lab #3':'isotope-lab-3','isotope|Isotope Lab #4':'isotope-lab-4','isotope|R-3':'r-3','isotope|R-4':'r-4','isotope|R-5':'r-5',
+  'cold|Cold Lab #1':'cold-lab-1','cold|Cold Lab #2':'cold-lab-2','cold|C-1':'c-1','cold|C-2':'c-2',
+  'clean|Clean Lab #1':'clean-lab-1','clean|Clean Lab #2':'clean-lab-2',
+  'auv|AUV Lab #1':'auv-lab-1',
+  'other-csiro|Hazardous materials container':'csiro-hazardous-materials','other-csiro|Radiation laboratory (RADVAN)':'csiro-radvan','other-csiro|Trace Metal Clean TM1':'csiro-tm1','other-csiro|Trace Metal Clean TM2':'csiro-tm2','other-csiro|Trace metal CTD container':'csiro-trace-metal-ctd','other-csiro|Coring container':'csiro-coring',
+  'other-noc|Clean chemistry laboratory containers':'noc-clean-chemistry','other-noc|Radionuclide laboratory containers':'noc-radionuclide','other-noc|Refrigerated containers':'noc-refrigerated',
+  'other-ifremer|Banc MSCL':'ifremer-banc-mscl','other-ifremer|Conteneur Isotope':'ifremer-conteneur-isotope',
+  'other-eso|Laboratory Container 1':'eso-laboratory-container-1','other-eso|Laboratory Container 2':'eso-laboratory-container-2','other-eso|Laboratory Container 3':'eso-laboratory-container-3',
+  'other-usap|Rad Van #2':'usap-rad-van-2','other-usap|Rad Van #4':'usap-rad-van-4','other-usap|Trace Metal Clean van #7':'usap-tmc-van-7'
+ };
+ const jsonPath=root+'data/vans.json';
+ const jsPath=root+'data/vans.js';
+ const schemaPath=root+'data/schema/Vans_2026-12.md';
+ const raw=readFileSync(jsonPath,'utf8');
+ const jsRaw=readFileSync(jsPath,'utf8');
+ const schema=readFileSync(schemaPath,'utf8');
+ const data=JSON.parse(raw);
+ const sandbox={window:{}};
+ vm.runInNewContext(jsRaw,sandbox,{filename:'vans.js'});
+ const fromJs=sandbox.window.RV_VANS;
+ const textOnly=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ const plain=textOnly(html);
+ function dims(cell){
+  if(!cell) return {length_ft:null,width_ft:null,height_ft:null,height_text:null,dimensions_text:null};
+  let m;
+  if((m=cell.match(/^(\d+(?:\.\d+)?) ft$/))) return {length_ft:Number(m[1]),width_ft:null,height_ft:null,height_text:null,dimensions_text:cell};
+  if((m=cell.match(/^(\d+(?:\.\d+)?) ft; width (\d+(?:\.\d+)?) ft$/))) return {length_ft:Number(m[1]),width_ft:Number(m[2]),height_ft:null,height_text:null,dimensions_text:cell};
+  if((m=cell.match(/^(\d+) ft by (\d+) ft by (\d+) ft (\d+) in$/))) return {length_ft:Number(m[1]),width_ft:Number(m[2]),height_ft:null,height_text:m[3]+' ft '+m[4]+' in',dimensions_text:cell};
+  return null;
+ }
+ function wgt(cell){
+  if(!cell) return {tare_weight_lb:null,weight_basis:null,weight_text:null};
+  const m=cell.match(/^(Estimated|Measured) tare weight: ([0-9,]+) lbs$/);
+  if(!m) return null;
+  return {tare_weight_lb:Number(m[2].replace(/,/g,'')),weight_basis:m[1]==='Estimated'?'estimated':'measured',weight_text:cell};
+ }
+ function anchors(chunk){
+  return [...chunk.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(m=>({text:textOnly(m[2]), href:(m[1].match(/href="([^"]+)"/)||[])[1]||''}));
+ }
+ function chunk(from,to){
+  let i=html.indexOf(from);
+  const h=html.lastIndexOf('<h', i);
+  if(h>=0 && h<i && html.indexOf('>', h)>i) i=h;
+  const j=html.indexOf(to, i+from.length);
+  return html.slice(i,j);
+ }
+ const MARKS=[
+  ['intro','<h1','<nav'],['general','id="general"','id="wet"'],['wet','id="wet"','id="isotope"'],['isotope','id="isotope"','id="cold"'],
+  ['cold','id="cold"','id="clean"'],['clean','id="clean"','id="auv"'],['auv','id="auv"','id="other"'],['other','id="other"','id="other-csiro"'],
+  ['other-csiro','id="other-csiro"','id="other-noc"'],['other-noc','id="other-noc"','id="other-ifremer"'],['other-ifremer','id="other-ifremer"','id="other-eso"'],
+  ['other-eso','id="other-eso"','id="other-usap"'],['other-usap','id="other-usap"','id="other-link"'],['other-link','id="other-link"','id="other-noaa"'],
+  ['other-noaa','id="other-noaa"','id="scheduling"'],['scheduling','id="scheduling"','</main>']
+ ];
+ const sections=MARKS.map(([id,from,to])=>{
+  const c=chunk(from,to);
+  const title=textOnly((c.match(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/)||[])[1]||'');
+  const paragraphs=[...c.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>textOnly(m[1]));
+  return {id, title, paragraphs, links:anchors(c)};
+ });
+ function tableRows(caption){
+  const i=html.indexOf('<caption>'+caption+'</caption>');
+  const body=html.slice(i).split('<tbody>')[1].split('</tbody>')[0];
+  return [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r=>{
+   const th=r[1].match(/<th scope="row">(?:<a href="([^"]+)"[^>]*>)?([\s\S]*?)<\/th>/);
+   const tds=[...r[1].matchAll(/<td(?: data-spec="([^"]+)")?>([\s\S]*?)<\/td>/g)].map(m=>({spec:m[1]||null,text:textOnly(m[2])}));
+   return {href:th[1]||null, name:textOnly(th[2].replace(/<\/a>/,'')), tds};
+  });
+ }
+ const CAPTIONS=[
+  ['General purpose vans','general','pool'],['Wet lab vans','wet','pool'],['Isotope vans','isotope','pool'],['Cold and refrigerated vans','cold','pool'],
+  ['Clean lab vans','clean','pool'],['AUV lab vans','auv','pool'],
+  ['CSIRO Marine National Facility containers named on the Investigator page','other-csiro','type'],
+  ['Container laboratories named in the 2023/24 roadmap','other-noc','class'],
+  ['Ifremer / Genavir containers','other-ifremer','type'],
+  ['ESO laboratory containers at MARUM','other-eso','type'],
+  ['USAP portable laboratory van sheets updated 2024-04-22','other-usap','type']
+ ];
+ ok('vans.json and vans.js hold identical data', JSON.stringify(fromJs)===JSON.stringify(data));
+ ok('vans json, js, and schema have no em or en dash', !DASH.test(raw)&&!DASH.test(jsRaw)&&!DASH.test(schema));
+ ok('vans.js assigns window.RV_VANS and is not loaded by vans.html', jsRaw.startsWith('/* Extracted from vans.html. Twin of data/vans.json. Do not edit. */\nwindow.RV_VANS=')&&!html.includes('data/vans'));
+ ok('schema id and extract date', data.schema==='rv-vans/2026-12'&&data.extracted==='2026-12-03'&&data.license==='CC BY 4.0'&&data.page==='vans.html'&&schema.includes('rv-vans/2026-12'));
+ ok('section prose and links match the page', JSON.stringify(data.sections)===JSON.stringify(sections), data.sections&&sections.filter((s,i)=>JSON.stringify(s)!==JSON.stringify(data.sections[i])).map(s=>s.id));
+ const sched=sections.find(s=>s.id==='scheduling').links;
+ ok('scheduling links match the page', data.scheduling.length===2&&data.scheduling[0].label===sched[0].text&&data.scheduling[0].url===sched[0].href&&data.scheduling[1].label===sched[1].text&&data.scheduling[1].url===sched[1].href);
+ const seen=[];
+ const mismatches=[];
+ for(const [caption,section,mode] of CAPTIONS){
+  const rows=tableRows(caption);
+  for(const row of rows){
+   const key=section+'|'+row.name;
+   const id=SLUG[key];
+   const rec=(mode==='class'?data.classes:data.vans).find(v=>v.id===id);
+   seen.push(id);
+   if(!rec){mismatches.push('missing '+key); continue}
+   if(rec.section!==section||rec.name!==row.name) mismatches.push('identity '+key);
+   if(mode!=='class' && rec.source_url!==row.href) mismatches.push('url '+key);
+   if(mode==='pool'){
+    if(rec.pool!==row.tds[0].text||rec.displayed_type!==null) mismatches.push('pool '+key);
+    if(rec.scheduling_url!==(rec.pool==='East Coast Van Pool'?sched[0].href:sched[1].href)) mismatches.push('sched '+key);
+   }else if(rec.displayed_type!==row.tds[0].text) mismatches.push('label '+key+' ['+rec.displayed_type+'] vs ['+row.tds[0].text+']');
+   if(mode!=='class'){
+    const d=dims(row.tds[1].text), w=wgt(row.tds[3].text);
+    if(!d||!w) mismatches.push('unparsed spec '+key+' '+row.tds[1].text+' / '+row.tds[3].text);
+    else if(rec.length_ft!==d.length_ft||rec.width_ft!==d.width_ft||rec.height_ft!==d.height_ft||rec.height_text!==d.height_text||rec.dimensions_text!==d.dimensions_text) mismatches.push('length '+key);
+    else if(rec.tare_weight_lb!==w.tare_weight_lb||rec.weight_basis!==w.weight_basis||rec.weight_text!==w.weight_text) mismatches.push('weight '+key);
+    else if((rec.power_text||'')!==row.tds[2].text) mismatches.push('power '+key);
+   }else if(rec.count!==Number(row.tds[1].text)||rec.type_local!==row.name) mismatches.push('class '+key);
+  }
+ }
+ ok('every table row matches a record and every displayed length, power, weight, pool, and type cell', mismatches.length===0&&seen.length===Object.keys(SLUG).length&&data.vans.length===34&&data.classes.length===3, mismatches);
+ ok('slugs are the stable ids', data.vans.concat(data.classes).every(v=>v.id===SLUG[v.section+'|'+v.name])&&new Set(seen).size===seen.length);
+ const linkSec=sections.find(s=>s.id==='other-link');
+ const noaaSec=sections.find(s=>s.id==='other-noaa');
+ ok('Germany and Ireland stay link-only records', data.references.length===2&&data.references[0].kind==='reference'&&data.references[0].source_url===linkSec.links[0].href&&data.references[0].notes_public===linkSec.paragraphs[0]&&data.references[0].source_date==='2026-09-08'&&data.references[1].source_url===linkSec.links[1].href&&data.references[1].contact_email==='infrastructures@marine.ie'&&data.references[1].notes_public===linkSec.paragraphs[1]);
+ ok('NOAA note keeps the paragraph and its four links', data.notes.length===1&&data.notes[0].kind==='note'&&data.notes[0].notes_public===noaaSec.paragraphs[0]&&JSON.stringify(data.notes[0].links)===JSON.stringify(noaaSec.links)&&/no shared van pool/.test(data.notes[0].notes_public)&&/shoreside clean lab/.test(data.notes[0].notes_public));
+ ok('NOC refrigerated row stays unlabeled and untyped', data.classes.find(c=>c.id==='noc-refrigerated').displayed_type===''&&data.classes.find(c=>c.id==='noc-refrigerated').type===null&&data.classes.every(c=>c.length_ft===null&&c.power_text===null&&c.tare_weight_lb===null));
+ const records=data.vans.concat(data.classes,data.references,data.notes);
+ const typeBad=records.filter(r=>r.type!=null&&!TYPES.has(r.type)).map(r=>r.id+':'+r.type);
+ const accessBad=records.filter(r=>r.access_model!=null&&!ACCESS.has(r.access_model)).map(r=>r.id);
+ const basisBad=records.filter(r=>r.weight_basis!=null&&r.weight_basis!=='measured'&&r.weight_basis!=='estimated').map(r=>r.id);
+ ok('type, access model, and weight basis stay on the controlled lists', typeBad.length===0&&accessBad.length===0&&basisBad.length===0, typeBad.concat(accessBad,basisBad));
+ const copyBad=[];
+ for(const r of records){
+  for(const k of ['name','operator','pool','type_local','dimensions_text','weight_text','power_text','height_text','owner','manufacturer','condition','ventilation','hvac_text','compatible_ships','notes_public','source_date_text']){
+   if(typeof r[k]==='string'&&r[k]&&!plain.includes(r[k])) copyBad.push(r.id+' '+k);
+  }
+  if(typeof r.displayed_type==='string'&&r.displayed_type&&!plain.includes(r.displayed_type)) copyBad.push(r.id+' displayed_type');
+  for(const c of r.certifications||[]) if(!plain.includes(c)) copyBad.push(r.id+' cert '+c);
+  if(r.source_url&&!html.includes(r.source_url)) copyBad.push(r.id+' source');
+  if(r.scheduling_url&&!html.includes(r.scheduling_url)) copyBad.push(r.id+' scheduling');
+ }
+ ok('copied text and URLs are on the page', copyBad.length===0, copyBad);
+ const hrefs=[...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]).filter(h=>/^https?:|^mailto:/.test(h));
+ const packed=JSON.stringify(data);
+ const missing=hrefs.filter(h=>!packed.includes(h));
+ const urls=[];
+ (function walk(o){ if(typeof o==='string'){ if(/^https?:|^mailto:/.test(o)) urls.push(o);} else if(o&&typeof o==='object') for(const v of Object.values(o)) walk(v); })(data);
+ const extra=urls.filter(u=>!html.includes(u));
+ ok('every page link is in the data and every data URL is on the page', missing.length===0&&extra.length===0, {missing, extra});
+ ok('USAP sheets keep the 2024-04-22 date and a blank weight', data.vans.filter(v=>v.program==='usap').every(v=>v.source_date==='2024-04-22'&&v.weight_text===null&&v.tare_weight_lb===null&&v.owner==='National Science Foundation'));
+ ok('measured weight is only R-3', data.vans.filter(v=>v.weight_basis==='measured').map(v=>v.id).join()==='r-3');
+ return checks;
+}
+
+const parity=vansParity(root, html);
+const parityFail=parity.filter(c=>!c.pass);
+if(parityFail.length){
+  console.log(JSON.stringify(parityFail,null,1));
+  console.log('vans parity FAILED: '+parityFail.map(c=>c.name).join(' | '));
+  process.exit(1);
+}
+
 const t=await start({base:BASE,shots});
 const {ev,nav,shot,ok,viewport}=t;
+for(const c of parity) ok(c.name, c.pass, c.info);
 
 ok('page has no em or en dash',!DASH.test(html));
 ok('sitemap lists vans.html',sm.includes('https://researchvessels.org/vans.html'));

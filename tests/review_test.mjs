@@ -2,7 +2,7 @@ import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||_
 // Review fixes 2026-11-27: one block of checks per item (1-9), plus screenshots at 1280 and 375 px.
 import fs from 'node:fs';
 import path from 'node:path';
-import { start, sleep, AUDIT, waitEv } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv, vesselRecords } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const SITE=__ROOT;
@@ -45,7 +45,7 @@ ok('2 legacy URL ship_details.html?shipID=739 (old Alvin page) ends on platform 
 s=await ev(`(()=>{const V=RV.vessels();return {left:V.filter(v=>${JSON.stringify(Object.keys(MERGED))}.includes(v.id)).map(v=>v.id),n:V.length,al:${JSON.stringify(Object.keys(MERGED))}.map(k=>RV.platformAlias(k)),
  leg:RV_PLATFORMS.platforms.filter(p=>p.vessel_id).map(p=>p.platform_id+':'+p.vessel_id+':'+(p.legacy_ids||[]).join('/')),
  inst:(RV_INSTITUTIONS.institutions||[]).filter(i=>(i.vessel_ids||[]).some(x=>${JSON.stringify(Object.keys(MERGED))}.includes(x))).map(i=>i.institution_id)}})()`);
-ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===1183&&s.al.join()===Object.values(MERGED).join(),s);
+ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===vesselRecords(SITE).listed&&s.al.join()===Object.values(MERGED).join(),s);
 ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length===6&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x)),s.leg);
 ok('2 no institution still lists a merged vessel ID',s.inst.length===0,s.inst);
 await nav('platform.html?id=whoi-alvin',2500);
