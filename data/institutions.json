@@ -2072,6 +2072,131 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 3
+  },
+  {
+   "institution_id": "soi",
+   "name": "Schmidt Ocean Institute",
+   "short_name": "SOI",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": null,
+   "url": "https://schmidtocean.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "Schmidt Ocean Institute"
+   ],
+   "vessel_operator_match": [
+    "Schmidt Ocean Institute"
+   ],
+   "status": "active",
+   "note": "Owns and operates R/V Falkor (too) and offers ship time at no cost to scientists. SOI says it operates only this one research vessel. The original R/V Falkor (MV-0311) was donated on 14 March 2022 to Italy's Consiglio Nazionale delle Ricerche (CNR), which renamed it Gaia Blu (MV-0345). That hull is not an SOI ship after the donation. No ROR id was recorded.",
+   "source_ids": [],
+   "vessel_ids": [
+    "MV-0312",
+    "MV-0311"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "oceanx",
+   "name": "OceanX",
+   "short_name": "OceanX",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": null,
+   "url": "https://oceanx.org/about/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "OceanX"
+   ],
+   "vessel_operator_match": [
+    "OceanX"
+   ],
+   "status": "active",
+   "note": "Founded in 2016 by Ray Dalio and Mark Dalio as a nonprofit initiative of Dalio Philanthropies. Current flagship is OceanXplorer (MV-1196). The first vessel, MV Alucia, is a different hull. Later names and owners of Alucia were not verified from OceanX pages, so Alucia has no vessel record. No ROR id was recorded.",
+   "source_ids": [],
+   "vessel_ids": [
+    "MV-1196"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "oet",
+   "name": "Ocean Exploration Trust",
+   "short_name": "OET",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "US",
+   "url": "https://nautiluslive.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "Ocean Exploration Trust",
+    "OET"
+   ],
+   "vessel_operator_match": [
+    "Ocean Exploration Trust"
+   ],
+   "status": "active",
+   "note": "U.S. 501(c)(3) founded in 2007 by Robert Ballard. Owns and operates E/V Nautilus (MV-0680). Leeway Marine has been the vessel manager since December 2024 and is not the owner or operator. No ROR id was recorded.",
+   "source_ids": [],
+   "vessel_ids": [
+    "MV-0680"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "cousteau",
+   "name": "The Cousteau Society",
+   "short_name": "Cousteau Society",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": null,
+   "url": "https://www.cousteau.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "Equipe Cousteau",
+    "l'Equipe Cousteau",
+    "The Cousteau Society"
+   ],
+   "vessel_operator_match": [
+    "The Cousteau Society"
+   ],
+   "status": null,
+   "note": "The Cousteau Society (U.S., EIN 23-7337664; contact PO Box 506, Etna, NH 03750-0506) and Equipe Cousteau (France) are related organizations. Both legal names are kept. They are not collapsed into one owner. Calypso (MV-1197) was transferred to the Cousteau Society, which began restoration in 2007. The French heritage register says Alcyone (MV-1198) has always been the property of l'Equipe Cousteau, so Alcyone has no single owner on its vessel record and is not listed in the matched-vessel set. No ROR id was recorded.",
+   "source_ids": [],
+   "vessel_ids": [
+    "MV-1197"
+   ],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "tara-ocean",
+   "name": "Fondation Tara Ocean",
+   "short_name": "Tara Ocean",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": null,
+   "url": "https://fondationtaraocean.org/en/schooner/tara-schooner/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "Fondation Tara Ocean",
+    "Tara Ocean Foundation"
+   ],
+   "vessel_operator_match": [
+    "Fondation Tara Ocean"
+   ],
+   "status": "active",
+   "note": "Operator of the schooner Tara (MV-1052). The vessel page on the foundation site is the source for the owner and operator fields. No ROR id was recorded.",
+   "source_ids": [],
+   "vessel_ids": [
+    "MV-1052"
+   ],
+   "platform_count_direct": 0
   }
  ]
 }

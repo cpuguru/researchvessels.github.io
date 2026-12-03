@@ -239,15 +239,15 @@
   },
   "MV-0312": {
    "rebuilt_year": 2022,
-   "rebuilt_note": "refit; scope not stated",
-   "rebuilt_source": "VesselConnect year_refit (operator-supplied)",
-   "rebuilt_source_url": "https://vesselconnect.org/vessels/1212"
+   "rebuilt_note": "science conversion in Spain, completed 2022",
+   "rebuilt_source": "Schmidt Ocean Institute Falkor (too) specifications",
+   "rebuilt_source_url": "https://schmidtocean.org/falkortoo_specifications/"
   },
   "MV-0345": {
    "rebuilt_year": 2012,
-   "rebuilt_note": "refit; scope not stated",
-   "rebuilt_source": "VesselConnect year_refit (operator-supplied)",
-   "rebuilt_source_url": "https://vesselconnect.org/vessels/1213"
+   "rebuilt_note": "SOI refit of this hull, 2009 to early 2012. CNR instrumental upgrade in 2023 is on the vessel history and is not this year.",
+   "rebuilt_source": "Schmidt Ocean Institute Falkor specifications; CNR Gaia Blu page",
+   "rebuilt_source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
   },
   "MV-0646": {
    "rebuilt_year": 2007,
@@ -284,6 +284,24 @@
    "rebuilt_note": "refit; scope not stated",
    "rebuilt_source": "VesselConnect year_refit (operator-supplied)",
    "rebuilt_source_url": "https://vesselconnect.org/vessels/1255"
+  },
+  "MV-0311": {
+   "rebuilt_year": 2012,
+   "rebuilt_note": "SOI refit, 2009 to early 2012, before science service as Falkor",
+   "rebuilt_source": "Schmidt Ocean Institute Falkor specifications",
+   "rebuilt_source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
+  },
+  "MV-0680": {
+   "rebuilt_year": 2008,
+   "rebuilt_note": "procured and retrofitted by Ocean Exploration Trust",
+   "rebuilt_source": "Ocean Exploration Trust E/V Nautilus page",
+   "rebuilt_source_url": "https://nautiluslive.org/tech/ev-nautilus"
+  },
+  "MV-1196": {
+   "rebuilt_year": 2023,
+   "rebuilt_note": "refit",
+   "rebuilt_source": "OceanX R/V OceanXplorer spec sheet, 7 July 2025",
+   "rebuilt_source_url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf"
   }
  }
 }
