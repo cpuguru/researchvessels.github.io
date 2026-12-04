@@ -473,6 +473,9 @@
     const legendEl=root.querySelector('#anim-legend');
     const btn=root.querySelector('#anim-play');
     const speedEl=root.querySelector('#anim-speed');
+    const rates=[1,2,4,8,16,32];
+    const want=Number(opts.speed);
+    if(speedEl&&rates.indexOf(want)>=0)speedEl.value=String(want);
     const slider=root.querySelector('#anim-day');
     const fallback=root.querySelector('#anim-fallback');
     const setStatus=t=>{if(statusEl)statusEl.textContent=t};
@@ -502,7 +505,8 @@
     }
     function rate(){
       const n=Number(speedEl&&speedEl.value);
-      return n===1||n===2||n===4||n===8||n===16||n===32?n:4;
+      if(rates.indexOf(n)>=0)return n;
+      return rates.indexOf(want)>=0?want:4;
     }
     function updateDate(day,fromSlider){
       shownDay=day;
@@ -755,6 +759,6 @@
     const full=document.getElementById('anim-root');
     if(full)window.__rvAnim=mount(full);
     const home=document.getElementById('home-anim');
-    if(home)window.__rvAnim=mount(home,{lazy:true});
+    if(home)window.__rvAnim=mount(home,{lazy:true,speed:1});
   });
 })();
