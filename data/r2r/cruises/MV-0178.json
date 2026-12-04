@@ -1,0 +1,465 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0178",
+ "name": "Cape Hatteras",
+ "r2r_id": "Cape Hatteras",
+ "r2r_shortname": "Hatteras",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Hatteras",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "CH0698",
+   "High-Resolution Nested Imaging of Nearshore Sequences, New Jersey Inner Continental Shelf",
+   "op_science",
+   "1998-05-07",
+   "1998-05-20",
+   "10.7284/901791",
+   "https://www.rvdata.us/search/cruise/CH0698",
+   "2026-12-04"
+  ],
+  [
+   "CH0109",
+   "Satellite Assessment of CO2 Distribution, Variability and Flux and Understanding of Control Mechanisms in a River Dominated Ocean Margin",
+   "op_science",
+   "2009-01-08",
+   "2009-01-20",
+   "10.7284/902623",
+   "https://www.rvdata.us/search/cruise/CH0109",
+   "2026-12-04"
+  ],
+  [
+   "CH0209",
+   "Coop Fish tagging",
+   "op_science",
+   "2009-01-29",
+   "2009-02-07",
+   "10.7284/901154",
+   "https://www.rvdata.us/search/cruise/CH0209",
+   "2026-12-04"
+  ],
+  [
+   "CH0309",
+   "Satellite Assessment of CO2 Distribution, Variability and Flux and Understanding of Control Mechanisms in a River Dominated Ocean Margin",
+   "op_science",
+   "2009-04-19",
+   "2009-05-01",
+   "10.7284/902663",
+   "https://www.rvdata.us/search/cruise/CH0309",
+   "2026-12-04"
+  ],
+  [
+   "CH0409",
+   "Top-Down Regulation of Picophytoplankton in the Sargasso Sea: Development and Application of a Reciprocal Transplant/Dilution Approach",
+   "op_science",
+   "2009-05-20",
+   "2009-06-02",
+   "10.7284/902620",
+   "https://www.rvdata.us/search/cruise/CH0409",
+   "2026-12-04"
+  ],
+  [
+   "CH0509",
+   "In situ Classification of Bloom-Forming Phytoplankton by Imaging Multivariate Optical Computing (IMOC)",
+   "op_science",
+   "2009-06-05",
+   "2009-06-14",
+   "10.7284/902621",
+   "https://www.rvdata.us/search/cruise/CH0509",
+   "2026-12-04"
+  ],
+  [
+   "CH0609",
+   "JHU/APL Survey",
+   "op_science",
+   "2009-06-24",
+   "2009-06-25",
+   "10.7284/901960",
+   "https://www.rvdata.us/search/cruise/CH0609",
+   "2026-12-04"
+  ],
+  [
+   "CH0709",
+   "Satellite Assessment of CO2 Distribution, Variability and Flux and Understanding of Control Mechanisms in a River Dominated Ocean Margin",
+   "op_science",
+   "2009-07-18",
+   "2009-07-30",
+   "10.7284/901964",
+   "https://www.rvdata.us/search/cruise/CH0709",
+   "2026-12-04"
+  ],
+  [
+   "CH0809",
+   "Virginia Seeps",
+   "op_science",
+   "2009-08-15",
+   "2009-08-22",
+   "10.7284/901965",
+   "https://www.rvdata.us/search/cruise/CH0809",
+   "2026-12-04"
+  ],
+  [
+   "CH0909",
+   "Oases for Life and Prebiotic Chemistry: Hydrothermal Exploration Using Advanced Underwater Robotics",
+   "op_science",
+   "2009-10-03",
+   "2009-11-08",
+   "10.7284/902624",
+   "https://www.rvdata.us/search/cruise/CH0909",
+   "2026-12-04"
+  ],
+  [
+   "CH1009",
+   "Deep Corals",
+   "op_science",
+   "2009-12-01",
+   "2009-12-05",
+   "10.7284/902622",
+   "https://www.rvdata.us/search/cruise/CH1009",
+   "2026-12-04"
+  ],
+  [
+   "CH0110",
+   "Striped Bass Winter Tagging Project",
+   "op_science",
+   "2010-02-18",
+   "2010-02-25",
+   "10.7284/902632",
+   "https://www.rvdata.us/search/cruise/CH0110",
+   "2026-12-04"
+  ],
+  [
+   "CH0210",
+   "Satellite Assessment of CO2 Distribution, Variability and Flux and Understanding of Control Mechanisms in a River Dominated Ocean Margin",
+   "op_science",
+   "2010-03-10",
+   "2010-03-22",
+   "10.7284/902626",
+   "https://www.rvdata.us/search/cruise/CH0210",
+   "2026-12-04"
+  ],
+  [
+   "CH0310",
+   "Deep Towed Acoustics Geophysics System (DTAGS)",
+   "op_science",
+   "2010-03-25",
+   "2010-04-08",
+   "10.7284/902670",
+   "https://www.rvdata.us/search/cruise/CH0310",
+   "2026-12-04"
+  ],
+  [
+   "CH0410",
+   "Multi-decadal to Centennial Scale Variability in the Surface Ocean of the Northern Gulf of Mexico over the Late Holocene",
+   "op_science",
+   "2010-04-14",
+   "2010-04-21",
+   "10.7284/902627",
+   "https://www.rvdata.us/search/cruise/CH0410",
+   "2026-12-04"
+  ],
+  [
+   "CH0510",
+   "Top-Down Regulation of Picophytoplankton in the Sargasso Sea: Development and Application of a Reciprocal Transplant/Dilution Approach",
+   "op_science",
+   "2010-05-20",
+   "2010-06-02",
+   "10.7284/901958",
+   "https://www.rvdata.us/search/cruise/CH0510",
+   "2026-12-04"
+  ],
+  [
+   "CH0610",
+   "RAPID: The effect of methane laden oil on climate and dissolved oxygen",
+   "op_science",
+   "2010-06-11",
+   "2010-06-20",
+   "10.7284/902628",
+   "https://www.rvdata.us/search/cruise/CH0610",
+   "2026-12-04"
+  ],
+  [
+   "CH0710",
+   "Rapid Response in the Gulf of Mexico: Sediment Trap Investigations",
+   "op_science",
+   "2010-06-21",
+   "2010-06-25",
+   "10.7284/904337",
+   "https://www.rvdata.us/search/cruise/CH0710",
+   "2026-12-04"
+  ],
+  [
+   "CH0810",
+   "Chemical ecology of sponges on Caribbean coral reefs",
+   "op_science",
+   "2010-06-30",
+   "2010-07-15",
+   "10.7284/901159",
+   "https://www.rvdata.us/search/cruise/CH0810",
+   "2026-12-04"
+  ],
+  [
+   "CH0910",
+   "Scalable Lateral Mixing and Coherent Turbulence (LatMix)",
+   "op_science",
+   "2010-08-02",
+   "2010-08-09",
+   "10.7284/902634",
+   "https://www.rvdata.us/search/cruise/CH0910",
+   "2026-12-04"
+  ],
+  [
+   "CH1010",
+   "Nitrogen Fixation, Nutrient Supply, and Biological Production in the Gulf of Mexico",
+   "op_science",
+   "2010-08-21",
+   "2010-09-16",
+   "10.7284/903480",
+   "https://www.rvdata.us/search/cruise/CH1010",
+   "2026-12-04"
+  ],
+  [
+   "CH1110",
+   "Deep-Sea Coral Explorations in the Gulf of Mexico",
+   "op_science",
+   "2010-09-20",
+   "2010-09-30",
+   "10.7284/901162",
+   "https://www.rvdata.us/search/cruise/CH1110",
+   "2026-12-04"
+  ],
+  [
+   "CH1210",
+   "Understanding the Marine and Coastal Ecosystem Response to the Deepwater Horizon Spill",
+   "op_science",
+   "2010-10-11",
+   "2010-10-20",
+   "10.7284/902631",
+   "https://www.rvdata.us/search/cruise/CH1210",
+   "2026-12-04"
+  ],
+  [
+   "CH0111",
+   "Vertical Beam Array (VBA) Sea Trials",
+   "op_science",
+   "2011-04-04",
+   "2011-04-07",
+   "10.7284/903474",
+   "https://www.rvdata.us/search/cruise/CH0111",
+   "2026-12-04"
+  ],
+  [
+   "CH0211",
+   "USCG Training Exercises",
+   "op_training",
+   "2011-04-08",
+   "2011-04-08",
+   "10.7284/902448",
+   "https://www.rvdata.us/search/cruise/CH0211",
+   "2026-12-04"
+  ],
+  [
+   "CH0311",
+   "Culturing Deep-sea Benthic Foraminifera",
+   "op_science",
+   "2011-05-09",
+   "2011-05-15",
+   "10.7284/902449",
+   "https://www.rvdata.us/search/cruise/CH0311",
+   "2026-12-04"
+  ],
+  [
+   "CH0411",
+   "WormNet II: Assembling the Annelid Tree of Life",
+   "op_science",
+   "2011-05-19",
+   "2011-05-25",
+   "10.7284/903475",
+   "https://www.rvdata.us/search/cruise/CH0411",
+   "2026-12-04"
+  ],
+  [
+   "CH0511",
+   "Scalable Lateral Mixing and Coherent Turbulence (LatMix)",
+   "op_science",
+   "2011-06-01",
+   "2011-06-21",
+   "10.7284/903476",
+   "https://www.rvdata.us/search/cruise/CH0511",
+   "2026-12-04"
+  ],
+  [
+   "CH0611",
+   "Frontal Boundaries between Water Masses and in Underlying Sediments",
+   "op_science",
+   "2011-06-25",
+   "2011-06-26",
+   "10.7284/903477",
+   "https://www.rvdata.us/search/cruise/CH0611",
+   "2026-12-04"
+  ],
+  [
+   "CH0711",
+   "Nitrogen Fixation, Nutrient Supply, and Biological Production in the Gulf of Mexico",
+   "op_science",
+   "2011-07-04",
+   "2011-07-29",
+   "10.7284/903478",
+   "https://www.rvdata.us/search/cruise/CH0711",
+   "2026-12-04"
+  ],
+  [
+   "CH0811",
+   "Signature of the 2011 Flooding on the Mississippi Subaqueous Delta",
+   "op_science",
+   "2011-08-03",
+   "2011-08-08",
+   "10.7284/901173",
+   "https://www.rvdata.us/search/cruise/CH0811",
+   "2026-12-04"
+  ],
+  [
+   "CH0911",
+   "Deep Ocean Sensor Implantation System (DOSIS) Testing",
+   "op_science",
+   "2011-08-11",
+   "2011-08-15",
+   "10.7284/903479",
+   "https://www.rvdata.us/search/cruise/CH0911",
+   "2026-12-04"
+  ],
+  [
+   "CH1011",
+   "Recovery and Deployment of Buoy Systems at ILM2 and ILM3 Stations in Onslow Bay",
+   "op_service",
+   "2011-08-22",
+   "2011-08-23",
+   "10.7284/903481",
+   "https://www.rvdata.us/search/cruise/CH1011",
+   "2026-12-04"
+  ],
+  [
+   "CH1111",
+   "Petroleum Hydrocarbons Degradation",
+   "op_science",
+   "2011-10-19",
+   "2011-10-30",
+   "10.7284/903482",
+   "https://www.rvdata.us/search/cruise/CH1111",
+   "2026-12-04"
+  ],
+  [
+   "CH1211",
+   "Mixing Over Rough Topography (MORT) SWIMS3",
+   "op_science",
+   "2011-11-03",
+   "2011-11-16",
+   "10.7284/902452",
+   "https://www.rvdata.us/search/cruise/CH1211",
+   "2026-12-04"
+  ],
+  [
+   "CH0112",
+   "Diversity and dynamics of planktonic ciliates",
+   "op_science",
+   "2012-07-07",
+   "2012-07-09",
+   "10.7284/902870",
+   "https://www.rvdata.us/search/cruise/CH0112",
+   "2026-12-04"
+  ],
+  [
+   "CH0212",
+   "OMZ sulfur cycling",
+   "op_science",
+   "2012-07-22",
+   "2012-08-05",
+   "10.7284/902614",
+   "https://www.rvdata.us/search/cruise/CH0212",
+   "2026-12-04"
+  ],
+  [
+   "CH0312",
+   "Methane oxidation",
+   "op_science",
+   "2012-08-07",
+   "2012-08-14",
+   "10.7284/902877",
+   "https://www.rvdata.us/search/cruise/CH0312",
+   "2026-12-04"
+  ],
+  [
+   "CH0412",
+   "NOAA Weather Buoy",
+   "op_service",
+   "2012-08-21",
+   "2012-08-22",
+   "10.7284/902867",
+   "https://www.rvdata.us/search/cruise/CH0412",
+   "2026-12-04"
+  ],
+  [
+   "CH0512",
+   "NOAA Weather Buoy",
+   "op_science",
+   "2012-08-27",
+   "2012-08-28",
+   "10.7284/902878",
+   "https://www.rvdata.us/search/cruise/CH0512",
+   "2026-12-04"
+  ],
+  [
+   "CH0612",
+   "VLA and HLA receiver tests",
+   "op_science",
+   "2012-09-18",
+   "2012-09-22",
+   "10.7284/902613",
+   "https://www.rvdata.us/search/cruise/CH0612",
+   "2026-12-04"
+  ],
+  [
+   "CH0712",
+   "Ocean Acidification",
+   "op_science",
+   "2012-09-25",
+   "2012-10-02",
+   "10.7284/902866",
+   "https://www.rvdata.us/search/cruise/CH0712",
+   "2026-12-04"
+  ],
+  [
+   "CH0812",
+   "Outreach Cruise",
+   "op_outreach",
+   "2012-10-10",
+   "2012-10-12",
+   "10.7284/902868",
+   "https://www.rvdata.us/search/cruise/CH0812",
+   "2026-12-04"
+  ],
+  [
+   "CH0912",
+   "Connectivity in Western Atlantic Seep Populations (SeepC)",
+   "op_science",
+   "2012-11-01",
+   "2012-11-03",
+   "10.7284/902869",
+   "https://www.rvdata.us/search/cruise/CH0912",
+   "2026-12-04"
+  ]
+ ]
+}

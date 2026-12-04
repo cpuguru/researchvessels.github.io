@@ -1,0 +1,105 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0233",
+ "name": "Corwith Cramer",
+ "r2r_id": "Corwith Cramer",
+ "r2r_shortname": "Cramer",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Cramer",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Corwith%20Cramer",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "C206B",
+   "Student Semester Cruise",
+   "op_class",
+   "2006-08-19",
+   "2006-08-22",
+   "10.7284/906540",
+   "https://www.rvdata.us/search/cruise/C206B",
+   "2026-12-04"
+  ],
+  [
+   "C206C",
+   "Student Semester Cruise",
+   "op_class",
+   "2006-08-30",
+   "2006-09-09",
+   "10.7284/906541",
+   "https://www.rvdata.us/search/cruise/C206C",
+   "2026-12-04"
+  ],
+  [
+   "C208",
+   "Student Semester Cruise",
+   "op_class",
+   "2006-11-25",
+   "2007-01-01",
+   "10.7284/906542",
+   "https://www.rvdata.us/search/cruise/C208",
+   "2026-12-04"
+  ],
+  [
+   "C209",
+   "Student Semester Cruise",
+   "op_class",
+   "2007-02-13",
+   "2007-03-22",
+   "10.7284/906543",
+   "https://www.rvdata.us/search/cruise/C209",
+   "2026-12-04"
+  ],
+  [
+   "C225",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-10-15",
+   "2009-11-21",
+   "10.7284/901080",
+   "https://www.rvdata.us/search/cruise/C225",
+   "2026-12-04"
+  ],
+  [
+   "C241",
+   "Student Semester Cruise",
+   "op_class",
+   "2012-05-14",
+   "2012-06-17",
+   "10.7284/904907",
+   "https://www.rvdata.us/search/cruise/C241",
+   "2026-12-04"
+  ],
+  [
+   "C247",
+   "Student Semester Cruise",
+   "op_class",
+   "2013-05-14",
+   "2013-06-17",
+   "10.7284/906544",
+   "https://www.rvdata.us/search/cruise/C247",
+   "2026-12-04"
+  ],
+  [
+   "C252",
+   "Student Semester Cruise",
+   "op_class",
+   "2014-04-14",
+   "2014-05-17",
+   "10.7284/906545",
+   "https://www.rvdata.us/search/cruise/C252",
+   "2026-12-04"
+  ]
+ ]
+}

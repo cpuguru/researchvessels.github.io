@@ -1,0 +1,1205 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-1134",
+ "name": "Wecoma",
+ "r2r_id": "Wecoma",
+ "r2r_shortname": "Wecoma",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Wecoma",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Wecoma",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "HOT-016",
+   "Hawaii Ocean Timeseries (HOT), Cruise 16",
+   "op_science",
+   "1990-04-11",
+   "1990-04-15",
+   "10.7284/906985",
+   "https://www.rvdata.us/search/cruise/HOT-016",
+   "2026-12-04"
+  ],
+  [
+   "HOT-018",
+   "Hawaii Ocean Timeseries (HOT), Cruise 18",
+   "op_science",
+   "1990-06-11",
+   "1990-06-15",
+   "10.7284/906987",
+   "https://www.rvdata.us/search/cruise/HOT-018",
+   "2026-12-04"
+  ],
+  [
+   "HOT-031",
+   "Hawaii Ocean Timeseries (HOT), Cruise 31",
+   "op_science",
+   "1991-10-19",
+   "1991-10-24",
+   "10.7284/907000",
+   "https://www.rvdata.us/search/cruise/HOT-031",
+   "2026-12-04"
+  ],
+  [
+   "HOT-032",
+   "Hawaii Ocean Timeseries (HOT), Cruise 32",
+   "op_science",
+   "1991-12-04",
+   "1991-12-09",
+   "10.7284/907001",
+   "https://www.rvdata.us/search/cruise/HOT-032",
+   "2026-12-04"
+  ],
+  [
+   "HOT-033",
+   "Hawaii Ocean Timeseries (HOT), Cruise 33",
+   "op_science",
+   "1992-01-03",
+   "1992-01-08",
+   "10.7284/907002",
+   "https://www.rvdata.us/search/cruise/HOT-033",
+   "2026-12-04"
+  ],
+  [
+   "HOT-034",
+   "Hawaii Ocean Timeseries (HOT), Cruise 34",
+   "op_science",
+   "1992-02-12",
+   "1992-02-17",
+   "10.7284/907003",
+   "https://www.rvdata.us/search/cruise/HOT-034",
+   "2026-12-04"
+  ],
+  [
+   "HOT-035",
+   "Hawaii Ocean Timeseries (HOT), Cruise 35",
+   "op_science",
+   "1992-03-03",
+   "1992-03-08",
+   "10.7284/907004",
+   "https://www.rvdata.us/search/cruise/HOT-035",
+   "2026-12-04"
+  ],
+  [
+   "HOT-036",
+   "Hawaii Ocean Timeseries (HOT), Cruise 36",
+   "op_science",
+   "1992-04-15",
+   "1992-04-20",
+   "10.7284/907005",
+   "https://www.rvdata.us/search/cruise/HOT-036",
+   "2026-12-04"
+  ],
+  [
+   "HOT-046",
+   "Hawaii Ocean Timeseries (HOT), Cruise 46",
+   "op_science",
+   "1993-04-12",
+   "1993-04-17",
+   "10.7284/907015",
+   "https://www.rvdata.us/search/cruise/HOT-046",
+   "2026-12-04"
+  ],
+  [
+   "W9605B",
+   "STRATAFORM: Northern California Continental Shelf and Upper Slope",
+   "op_science",
+   "1996-07-17",
+   "1996-08-01",
+   "10.7284/906262",
+   "https://www.rvdata.us/search/cruise/W9605B",
+   "2026-12-04"
+  ],
+  [
+   "HOT-139",
+   "Hawaii Ocean Timeseries (HOT), Cruise 139",
+   "op_science",
+   "2002-08-26",
+   "2002-08-30",
+   "10.7284/907076",
+   "https://www.rvdata.us/search/cruise/HOT-139",
+   "2026-12-04"
+  ],
+  [
+   "HOT-141",
+   "Hawaii Ocean Timeseries (HOT), Cruise 141",
+   "op_science",
+   "2002-11-02",
+   "2002-11-06",
+   "10.7284/907077",
+   "https://www.rvdata.us/search/cruise/HOT-141",
+   "2026-12-04"
+  ],
+  [
+   "W0404A",
+   "US-Japan Collaborative Research: Multi-Scale Seismic Imaging of the Mariana Subduction Factory",
+   "op_science",
+   "2004-04-13",
+   "2004-04-26",
+   "10.7284/907194",
+   "https://www.rvdata.us/search/cruise/W0404A",
+   "2026-12-04"
+  ],
+  [
+   "W0405A",
+   "US-Japan Collaborative Research: Multi-Scale Seismic Imaging of the Mariana Subduction Factory",
+   "op_science",
+   "2004-04-29",
+   "2004-05-14",
+   "10.7284/907195",
+   "https://www.rvdata.us/search/cruise/W0405A",
+   "2026-12-04"
+  ],
+  [
+   "W0501B",
+   "Influences of Cyclonic Eddy Activity",
+   "op_science",
+   "2005-01-10",
+   "2005-01-28",
+   "10.7284/900622",
+   "https://www.rvdata.us/search/cruise/W0501B",
+   "2026-12-04"
+  ],
+  [
+   "W0501C",
+   "Hawaii Ocean Timeseries (HOT), Cruise 167",
+   "op_science",
+   "2005-01-31",
+   "2005-02-04",
+   "10.7284/903129",
+   "https://www.rvdata.us/search/cruise/W0501C",
+   "2026-12-04"
+  ],
+  [
+   "W0502A",
+   "Multidisciplinary Ocean Sensors for Environmental Analyses and Networks (MOSEAN)",
+   "op_science",
+   "2005-02-15",
+   "2005-02-17",
+   "10.7284/900623",
+   "https://www.rvdata.us/search/cruise/W0502A",
+   "2026-12-04"
+  ],
+  [
+   "W0502B",
+   "Internal Waves and Mixing on the Near-Critical Oregon Continental Slope",
+   "op_science",
+   "2005-02-20",
+   "2005-02-23",
+   "10.7284/900624",
+   "https://www.rvdata.us/search/cruise/W0502B",
+   "2026-12-04"
+  ],
+  [
+   "W0502C",
+   "Multidisciplinary Ocean Sensors for Environmental Analyses and Networks (MOSEAN)",
+   "op_science",
+   "2005-02-26",
+   "2005-02-28",
+   "10.7284/900618",
+   "https://www.rvdata.us/search/cruise/W0502C",
+   "2026-12-04"
+  ],
+  [
+   "W0503A",
+   "Hawaii Ocean Timeseries (HOT), Cruise 168",
+   "op_science",
+   "2005-03-03",
+   "2005-03-07",
+   "10.7284/900697",
+   "https://www.rvdata.us/search/cruise/W0503A",
+   "2026-12-04"
+  ],
+  [
+   "W0503B",
+   "Influences of Cyclonic Eddy Activity",
+   "op_science",
+   "2005-03-10",
+   "2005-03-28",
+   "10.7284/900619",
+   "https://www.rvdata.us/search/cruise/W0503B",
+   "2026-12-04"
+  ],
+  [
+   "W0503C",
+   "Soluble and Colloidal Iron-Binding Ligands",
+   "op_science",
+   "2005-03-31",
+   "2005-04-22",
+   "10.7284/900620",
+   "https://www.rvdata.us/search/cruise/W0503C",
+   "2026-12-04"
+  ],
+  [
+   "W0505A",
+   "NOAA VENTS: Northeast Pacific Process and Time Series Studies",
+   "op_science",
+   "2005-05-10",
+   "2005-05-12",
+   "10.7284/900621",
+   "https://www.rvdata.us/search/cruise/W0505A",
+   "2026-12-04"
+  ],
+  [
+   "W0505B",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2005-05-16",
+   "2005-05-21",
+   "10.7284/900625",
+   "https://www.rvdata.us/search/cruise/W0505B",
+   "2026-12-04"
+  ],
+  [
+   "W0505C",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2005-05-29",
+   "2005-06-20",
+   "10.7284/900626",
+   "https://www.rvdata.us/search/cruise/W0505C",
+   "2026-12-04"
+  ],
+  [
+   "W0506A",
+   "The Seafloor Biofuel Cell",
+   "op_science",
+   "2005-06-29",
+   "2005-07-07",
+   "10.7284/900611",
+   "https://www.rvdata.us/search/cruise/W0506A",
+   "2026-12-04"
+  ],
+  [
+   "W0507A",
+   "Physics-Based Optimization",
+   "op_science",
+   "2005-07-10",
+   "2005-07-10",
+   "10.7284/900627",
+   "https://www.rvdata.us/search/cruise/W0507A",
+   "2026-12-04"
+  ],
+  [
+   "W0508A",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2005-07-28",
+   "2005-08-04",
+   "10.7284/900628",
+   "https://www.rvdata.us/search/cruise/W0508A",
+   "2026-12-04"
+  ],
+  [
+   "W0508B",
+   "Comparative Study of Alkenone Production and Productivity",
+   "op_science",
+   "2005-08-30",
+   "2005-09-08",
+   "10.7284/900629",
+   "https://www.rvdata.us/search/cruise/W0508B",
+   "2026-12-04"
+  ],
+  [
+   "W0509A",
+   "Internal Waves and Mixing on the Near-Critical Oregon Continental Slope",
+   "op_science",
+   "2005-09-12",
+   "2005-09-26",
+   "10.7284/900630",
+   "https://www.rvdata.us/search/cruise/W0509A",
+   "2026-12-04"
+  ],
+  [
+   "W0510A",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2005-10-04",
+   "2005-10-10",
+   "10.7284/900631",
+   "https://www.rvdata.us/search/cruise/W0510A",
+   "2026-12-04"
+  ],
+  [
+   "W0510B",
+   "Internal Waves and Mixing on the Near-Critical Oregon Continental Slope",
+   "op_science",
+   "2005-10-23",
+   "2005-10-27",
+   "10.7284/900632",
+   "https://www.rvdata.us/search/cruise/W0510B",
+   "2026-12-04"
+  ],
+  [
+   "W0605A",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2006-05-10",
+   "2006-05-16",
+   "10.7284/900633",
+   "https://www.rvdata.us/search/cruise/W0605A",
+   "2026-12-04"
+  ],
+  [
+   "W0605B",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2006-05-21",
+   "2006-06-13",
+   "10.7284/900634",
+   "https://www.rvdata.us/search/cruise/W0605B",
+   "2026-12-04"
+  ],
+  [
+   "W0607C",
+   "Assessing the Effects of Submesoscale Ocean Parameterizations (AESOP)",
+   "op_science",
+   "2006-07-29",
+   "2006-08-28",
+   "10.7284/900635",
+   "https://www.rvdata.us/search/cruise/W0607C",
+   "2026-12-04"
+  ],
+  [
+   "W0608A",
+   "Measurement of Time Varying Volume Scatter",
+   "op_science",
+   "2006-08-31",
+   "2006-09-07",
+   "10.7284/900637",
+   "https://www.rvdata.us/search/cruise/W0608A",
+   "2026-12-04"
+  ],
+  [
+   "W0609A",
+   "Ontogenetically Migrating Deep-Sea Crustaceans",
+   "op_science",
+   "2006-09-10",
+   "2006-09-22",
+   "10.7284/900638",
+   "https://www.rvdata.us/search/cruise/W0609A",
+   "2026-12-04"
+  ],
+  [
+   "W0609B",
+   "Mesoscale Acoustic Variability in the California Current System",
+   "op_science",
+   "2006-09-25",
+   "2006-10-04",
+   "10.7284/900639",
+   "https://www.rvdata.us/search/cruise/W0609B",
+   "2026-12-04"
+  ],
+  [
+   "W0610A",
+   "Ontogenetically Migrating Deep-Sea Crustaceans",
+   "op_science",
+   "2006-10-05",
+   "2006-10-07",
+   "10.7284/900640",
+   "https://www.rvdata.us/search/cruise/W0610A",
+   "2026-12-04"
+  ],
+  [
+   "W0610B",
+   "Productivity, Biogeochemical Transformations and Cross-Margin Transport",
+   "op_science",
+   "2006-10-12",
+   "2006-10-18",
+   "10.7284/900641",
+   "https://www.rvdata.us/search/cruise/W0610B",
+   "2026-12-04"
+  ],
+  [
+   "W0610C",
+   "Oregon Coastal Ocean Observing System (OrCOOS)",
+   "op_science",
+   "2006-10-19",
+   "2006-10-21",
+   "10.7284/900642",
+   "https://www.rvdata.us/search/cruise/W0610C",
+   "2026-12-04"
+  ],
+  [
+   "W0610D",
+   "NSF Inspection",
+   "op_inspection",
+   "2006-10-25",
+   "2006-10-26",
+   "10.7284/900643",
+   "https://www.rvdata.us/search/cruise/W0610D",
+   "2026-12-04"
+  ],
+  [
+   "W0701A",
+   "Oregon Coastal Ocean Observing System (OrCOOS)",
+   "op_science",
+   "2007-01-29",
+   "2007-01-30",
+   "10.7284/900644",
+   "https://www.rvdata.us/search/cruise/W0701A",
+   "2026-12-04"
+  ],
+  [
+   "W0703A",
+   "Horizontal electric field, Pressure and Inverted Echo Sounder (HPIES)",
+   "op_science",
+   "2007-03-20",
+   "2007-03-24",
+   "10.7284/900645",
+   "https://www.rvdata.us/search/cruise/W0703A",
+   "2026-12-04"
+  ],
+  [
+   "W0704A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2007-04-04",
+   "2007-04-07",
+   "10.7284/900646",
+   "https://www.rvdata.us/search/cruise/W0704A",
+   "2026-12-04"
+  ],
+  [
+   "W0704B",
+   "Oregon Coastal Ocean Observing System (OrCOOS)",
+   "op_science",
+   "2007-04-12",
+   "2007-04-15",
+   "10.7284/900647",
+   "https://www.rvdata.us/search/cruise/W0704B",
+   "2026-12-04"
+  ],
+  [
+   "W0704D",
+   "Horizontal electric field, Pressure and Inverted Echo Sounder (HPIES)",
+   "op_science",
+   "2007-04-18",
+   "2007-04-21",
+   "10.7284/900648",
+   "https://www.rvdata.us/search/cruise/W0704D",
+   "2026-12-04"
+  ],
+  [
+   "W0704E",
+   "Continental Shelf Diagenesis",
+   "op_science",
+   "2007-04-24",
+   "2007-05-07",
+   "10.7284/900636",
+   "https://www.rvdata.us/search/cruise/W0704E",
+   "2026-12-04"
+  ],
+  [
+   "W0705A",
+   "NOAA Ocean Acidification Program-West Coast/Air-Sea Gas Exchange Experiment (GasEx)",
+   "op_science",
+   "2007-05-11",
+   "2007-06-14",
+   "10.7284/904944",
+   "https://www.rvdata.us/search/cruise/W0705A",
+   "2026-12-04"
+  ],
+  [
+   "W0706B",
+   "Lagrangian Mapping and Modeling of Thermohaline Intrusions",
+   "op_science",
+   "2007-06-30",
+   "2007-07-31",
+   "10.7284/900649",
+   "https://www.rvdata.us/search/cruise/W0706B",
+   "2026-12-04"
+  ],
+  [
+   "W0708B",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2007-08-14",
+   "2007-08-31",
+   "10.7284/900650",
+   "https://www.rvdata.us/search/cruise/W0708B",
+   "2026-12-04"
+  ],
+  [
+   "W0709A",
+   "Central Oregon Locked Zone Array (COLZA)",
+   "op_science",
+   "2007-09-05",
+   "2007-09-11",
+   "10.7284/901068",
+   "https://www.rvdata.us/search/cruise/W0709A",
+   "2026-12-04"
+  ],
+  [
+   "W0709B",
+   "Continental Shelf Diagenesis",
+   "op_science",
+   "2007-09-14",
+   "2007-09-24",
+   "10.7284/901752",
+   "https://www.rvdata.us/search/cruise/W0709B",
+   "2026-12-04"
+  ],
+  [
+   "W0709D",
+   "Autonomous Wide Aperture Cluster for Surveillance (AWACS)",
+   "op_science",
+   "2007-10-02",
+   "2007-10-11",
+   "10.7284/901782",
+   "https://www.rvdata.us/search/cruise/W0709D",
+   "2026-12-04"
+  ],
+  [
+   "W0710B",
+   "Horizontal electric field, Pressure and Inverted Echo Sounder (HPIES)",
+   "op_science",
+   "2007-10-23",
+   "2007-10-26",
+   "10.7284/901785",
+   "https://www.rvdata.us/search/cruise/W0710B",
+   "2026-12-04"
+  ],
+  [
+   "W0711A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2007-11-01",
+   "2007-11-19",
+   "10.7284/901142",
+   "https://www.rvdata.us/search/cruise/W0711A",
+   "2026-12-04"
+  ],
+  [
+   "W0804B",
+   "Rapid Response-Gorda Ridge Earthquake Swarm",
+   "op_science",
+   "2008-04-20",
+   "2008-04-24",
+   "10.7284/900651",
+   "https://www.rvdata.us/search/cruise/W0804B",
+   "2026-12-04"
+  ],
+  [
+   "W0805A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2008-05-25",
+   "2008-06-07",
+   "10.7284/900652",
+   "https://www.rvdata.us/search/cruise/W0805A",
+   "2026-12-04"
+  ],
+  [
+   "W0806A",
+   "Equatorial Internal Gravity Wave Shear, Strain, Instabilities and Mixing",
+   "op_science",
+   "2008-06-10",
+   "2008-06-14",
+   "10.7284/900653",
+   "https://www.rvdata.us/search/cruise/W0806A",
+   "2026-12-04"
+  ],
+  [
+   "W0806B",
+   "Reconfiguration of Webb-style Gliders",
+   "op_science",
+   "2008-06-17",
+   "2008-06-27",
+   "10.7284/902157",
+   "https://www.rvdata.us/search/cruise/W0806B",
+   "2026-12-04"
+  ],
+  [
+   "W0807A",
+   "Central Oregon Locked Zone Array (COLZA)",
+   "op_science",
+   "2008-07-01",
+   "2008-07-07",
+   "10.7284/900654",
+   "https://www.rvdata.us/search/cruise/W0807A",
+   "2026-12-04"
+  ],
+  [
+   "W0807B",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2008-07-10",
+   "2008-07-28",
+   "10.7284/900655",
+   "https://www.rvdata.us/search/cruise/W0807B",
+   "2026-12-04"
+  ],
+  [
+   "W0807C",
+   "Skate II Deployment",
+   "op_science",
+   "2008-07-31",
+   "2008-08-07",
+   "10.7284/900656",
+   "https://www.rvdata.us/search/cruise/W0807C",
+   "2026-12-04"
+  ],
+  [
+   "W0808A",
+   "Understanding Lateral Mixing in the Ocean",
+   "op_science",
+   "2008-08-10",
+   "2008-08-12",
+   "10.7284/900657",
+   "https://www.rvdata.us/search/cruise/W0808A",
+   "2026-12-04"
+  ],
+  [
+   "W0808B",
+   "Monitoring Microseismicity - Cascadia Megathrust",
+   "op_science",
+   "2008-08-15",
+   "2008-08-21",
+   "10.7284/900658",
+   "https://www.rvdata.us/search/cruise/W0808B",
+   "2026-12-04"
+  ],
+  [
+   "W0808C",
+   "ROV-based System for Sampling Planktonic Thin Layers",
+   "op_science",
+   "2008-08-24",
+   "2008-09-02",
+   "10.7284/900659",
+   "https://www.rvdata.us/search/cruise/W0808C",
+   "2026-12-04"
+  ],
+  [
+   "W0809A",
+   "Net Carbon Transport and Reaction in the Bottom Boundary Layer of an Upwelling Margin",
+   "op_science",
+   "2008-09-05",
+   "2008-09-10",
+   "10.7284/900660",
+   "https://www.rvdata.us/search/cruise/W0809A",
+   "2026-12-04"
+  ],
+  [
+   "W0809B",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2008-09-13",
+   "2008-10-01",
+   "10.7284/900661",
+   "https://www.rvdata.us/search/cruise/W0809B",
+   "2026-12-04"
+  ],
+  [
+   "W0810A",
+   "Moored Mixing Measurements at the Equator",
+   "op_science",
+   "2008-10-16",
+   "2008-11-17",
+   "10.7284/900662",
+   "https://www.rvdata.us/search/cruise/W0810A",
+   "2026-12-04"
+  ],
+  [
+   "W0902A",
+   "Internal Tide and Mixing in Monterey and Ascension Canyons",
+   "op_science",
+   "2009-02-14",
+   "2009-02-23",
+   "10.7284/900702",
+   "https://www.rvdata.us/search/cruise/W0902A",
+   "2026-12-04"
+  ],
+  [
+   "W0903A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2009-03-19",
+   "2009-03-20",
+   "10.7284/900616",
+   "https://www.rvdata.us/search/cruise/W0903A",
+   "2026-12-04"
+  ],
+  [
+   "W0903B",
+   "Benthic OXygen Exchange Rate (BOXER) Deployments",
+   "op_science",
+   "2009-03-22",
+   "2009-03-26",
+   "10.7284/902429",
+   "https://www.rvdata.us/search/cruise/W0903B",
+   "2026-12-04"
+  ],
+  [
+   "W0904A",
+   "Internal Tide and Mixing in Monterey and Ascension Canyons",
+   "op_science",
+   "2009-04-01",
+   "2009-04-29",
+   "10.7284/900673",
+   "https://www.rvdata.us/search/cruise/W0904A",
+   "2026-12-04"
+  ],
+  [
+   "W0905A",
+   "Reconfiguration of Webb-style Gliders",
+   "op_science",
+   "2009-05-07",
+   "2009-05-17",
+   "10.7284/904063",
+   "https://www.rvdata.us/search/cruise/W0905A",
+   "2026-12-04"
+  ],
+  [
+   "W0905B",
+   "Net Carbon Transport and Reaction in the Bottom Boundary Layer of an Upwelling Margin",
+   "op_science",
+   "2009-05-20",
+   "2009-06-03",
+   "10.7284/900674",
+   "https://www.rvdata.us/search/cruise/W0905B",
+   "2026-12-04"
+  ],
+  [
+   "W0906A",
+   "Benthic OXygen Exchange Rate (BOXER) Deployments",
+   "op_science",
+   "2009-06-06",
+   "2009-06-14",
+   "10.7284/900666",
+   "https://www.rvdata.us/search/cruise/W0906A",
+   "2026-12-04"
+  ],
+  [
+   "W0906B",
+   "ROV-based System for Sampling Planktonic Thin Layers",
+   "op_science",
+   "2009-06-17",
+   "2009-06-26",
+   "10.7284/900667",
+   "https://www.rvdata.us/search/cruise/W0906B",
+   "2026-12-04"
+  ],
+  [
+   "W0906C",
+   "Delivery and Burial of Particulate Organic Carbon (POC) on Ocean Margins",
+   "op_science",
+   "2009-06-29",
+   "2009-07-11",
+   "10.7284/901883",
+   "https://www.rvdata.us/search/cruise/W0906C",
+   "2026-12-04"
+  ],
+  [
+   "W0907A",
+   "Central Oregon Locked Zone Array (COLZA)",
+   "op_science",
+   "2009-07-14",
+   "2009-07-20",
+   "10.7284/900663",
+   "https://www.rvdata.us/search/cruise/W0907A",
+   "2026-12-04"
+  ],
+  [
+   "W0907B",
+   "Net Carbon Transport and Reaction in the Bottom Boundary Layer of an Upwelling Margin",
+   "op_science",
+   "2009-07-29",
+   "2009-08-11",
+   "10.7284/900665",
+   "https://www.rvdata.us/search/cruise/W0907B",
+   "2026-12-04"
+  ],
+  [
+   "W0908A",
+   "Benthic OXygen Exchange Rate (BOXER) Deployments",
+   "op_science",
+   "2009-08-15",
+   "2009-08-23",
+   "10.7284/901783",
+   "https://www.rvdata.us/search/cruise/W0908A",
+   "2026-12-04"
+  ],
+  [
+   "W0908B",
+   "Using Dye to Study Lateral Mixing",
+   "op_science",
+   "2009-08-26",
+   "2009-09-02",
+   "10.7284/900664",
+   "https://www.rvdata.us/search/cruise/W0908B",
+   "2026-12-04"
+  ],
+  [
+   "W0909A",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2009-09-06",
+   "2009-10-16",
+   "10.7284/904945",
+   "https://www.rvdata.us/search/cruise/W0909A",
+   "2026-12-04"
+  ],
+  [
+   "W0910A",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2009-10-24",
+   "2009-10-25",
+   "10.7284/902937",
+   "https://www.rvdata.us/search/cruise/W0910A",
+   "2026-12-04"
+  ],
+  [
+   "W0910B",
+   "Benthic OXygen Exchange Rate (BOXER) Deployments",
+   "op_science",
+   "2009-10-27",
+   "2009-10-31",
+   "10.7284/900668",
+   "https://www.rvdata.us/search/cruise/W0910B",
+   "2026-12-04"
+  ],
+  [
+   "W1003A",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2010-03-01",
+   "2010-04-11",
+   "10.7284/904946",
+   "https://www.rvdata.us/search/cruise/W1003A",
+   "2026-12-04"
+  ],
+  [
+   "W1004A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2010-04-15",
+   "2010-04-19",
+   "10.7284/900669",
+   "https://www.rvdata.us/search/cruise/W1004A",
+   "2026-12-04"
+  ],
+  [
+   "W1004B",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2010-04-22",
+   "2010-04-22",
+   "10.7284/900612",
+   "https://www.rvdata.us/search/cruise/W1004B",
+   "2026-12-04"
+  ],
+  [
+   "W1004C",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2010-04-26",
+   "2010-04-29",
+   "10.7284/900695",
+   "https://www.rvdata.us/search/cruise/W1004C",
+   "2026-12-04"
+  ],
+  [
+   "W1005A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2010-05-21",
+   "2010-06-10",
+   "10.7284/904064",
+   "https://www.rvdata.us/search/cruise/W1005A",
+   "2026-12-04"
+  ],
+  [
+   "W1006A",
+   "Reconfiguration of Webb-style Gliders",
+   "op_science",
+   "2010-06-08",
+   "2010-06-18",
+   "10.7284/900703",
+   "https://www.rvdata.us/search/cruise/W1006A",
+   "2026-12-04"
+  ],
+  [
+   "W1007A",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2010-07-07",
+   "2010-07-08",
+   "10.7284/900696",
+   "https://www.rvdata.us/search/cruise/W1007A",
+   "2026-12-04"
+  ],
+  [
+   "W1007B",
+   "Investigations of the Updip Limit of the Cascadia Seismogenic Zone",
+   "op_science",
+   "2010-07-12",
+   "2010-07-17",
+   "10.7284/900670",
+   "https://www.rvdata.us/search/cruise/W1007B",
+   "2026-12-04"
+  ],
+  [
+   "W1007C",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2010-07-29",
+   "2010-08-09",
+   "10.7284/900613",
+   "https://www.rvdata.us/search/cruise/W1007C",
+   "2026-12-04"
+  ],
+  [
+   "W1008B",
+   "Ecosystems and Fisheries-Oceanography Coordinated Investigations (Eco-FOCI)",
+   "op_science",
+   "2010-08-13",
+   "2010-09-17",
+   "10.7284/900704",
+   "https://www.rvdata.us/search/cruise/W1008B",
+   "2026-12-04"
+  ],
+  [
+   "W1009B",
+   "Linking Protein Degradation to Peptide and Amino Acid Compositions",
+   "op_science",
+   "2010-09-21",
+   "2010-10-09",
+   "10.7284/900705",
+   "https://www.rvdata.us/search/cruise/W1009B",
+   "2026-12-04"
+  ],
+  [
+   "W1010A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2010-10-14",
+   "2010-10-17",
+   "10.7284/901586",
+   "https://www.rvdata.us/search/cruise/W1010A",
+   "2026-12-04"
+  ],
+  [
+   "W1010B",
+   "Coastal Autonomous Profiling and Boundary Layer System (CAPABLE)",
+   "op_science",
+   "2010-10-18",
+   "2010-10-20",
+   "10.7284/902400",
+   "https://www.rvdata.us/search/cruise/W1010B",
+   "2026-12-04"
+  ],
+  [
+   "W1010C",
+   "Direct Estimation of Topographic Form Drag from Seafloor Pressure Measurement",
+   "op_science",
+   "2010-10-22",
+   "2010-11-01",
+   "10.7284/900706",
+   "https://www.rvdata.us/search/cruise/W1010C",
+   "2026-12-04"
+  ],
+  [
+   "W1102A",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2011-03-19",
+   "2011-03-19",
+   "10.7284/900671",
+   "https://www.rvdata.us/search/cruise/W1102A",
+   "2026-12-04"
+  ],
+  [
+   "W1103A",
+   "Microbial Initiative in Low Oxygen Areas off Concepcion and Oregon (MI_LOCO)",
+   "op_science",
+   "2011-03-21",
+   "2011-03-22",
+   "10.7284/902583",
+   "https://www.rvdata.us/search/cruise/W1103A",
+   "2026-12-04"
+  ],
+  [
+   "W1104A",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2011-04-11",
+   "2011-04-15",
+   "10.7284/900672",
+   "https://www.rvdata.us/search/cruise/W1104A",
+   "2026-12-04"
+  ],
+  [
+   "W1105A",
+   "Cascadia Ocean Acidification",
+   "op_science",
+   "2011-05-01",
+   "2011-05-09",
+   "10.7284/900688",
+   "https://www.rvdata.us/search/cruise/W1105A",
+   "2026-12-04"
+  ],
+  [
+   "W1105B",
+   "Coastal Autonomous Profiling and Boundary Layer System (CAPABLE)",
+   "op_science",
+   "2011-05-12",
+   "2011-05-13",
+   "10.7284/900685",
+   "https://www.rvdata.us/search/cruise/W1105B",
+   "2026-12-04"
+  ],
+  [
+   "W1105C",
+   "Towed Marine Controlled-Source Electromagnetic (CSEM) Survey",
+   "op_science",
+   "2011-05-19",
+   "2011-05-20",
+   "10.7284/900707",
+   "https://www.rvdata.us/search/cruise/W1105C",
+   "2026-12-04"
+  ],
+  [
+   "W1104B",
+   "Coastal Autonomous Profiling and Boundary Layer System (CAPABLE)",
+   "op_science",
+   "2011-06-09",
+   "2011-06-10",
+   "10.7284/902428",
+   "https://www.rvdata.us/search/cruise/W1104B",
+   "2026-12-04"
+  ],
+  [
+   "W1106B",
+   "Investigations of the Updip Limit of the Cascadia Seismogenic Zone",
+   "op_science",
+   "2011-06-23",
+   "2011-06-27",
+   "10.7284/900687",
+   "https://www.rvdata.us/search/cruise/W1106B",
+   "2026-12-04"
+  ],
+  [
+   "W1106A",
+   "UNOLS Chief Scientist Training Cruise",
+   "op_training",
+   "2011-07-08",
+   "2011-07-14",
+   "10.7284/900686",
+   "https://www.rvdata.us/search/cruise/W1106A",
+   "2026-12-04"
+  ],
+  [
+   "W1107A",
+   "NSF Cascadia Initiative, 2011 Leg 1",
+   "op_science",
+   "2011-07-24",
+   "2011-08-01",
+   "10.7284/901083",
+   "https://www.rvdata.us/search/cruise/W1107A",
+   "2026-12-04"
+  ],
+  [
+   "W1108A",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2011-08-06",
+   "2011-08-06",
+   "10.7284/900691",
+   "https://www.rvdata.us/search/cruise/W1108A",
+   "2026-12-04"
+  ],
+  [
+   "W1108C",
+   "NOAA Ocean Acidification Program-West Coast",
+   "op_science",
+   "2011-08-11",
+   "2011-09-03",
+   "10.7284/904947",
+   "https://www.rvdata.us/search/cruise/W1108C",
+   "2026-12-04"
+  ],
+  [
+   "W1109A",
+   "NOAA Ocean Acidification Program-West Coast",
+   "op_science",
+   "2011-09-07",
+   "2011-09-12",
+   "10.7284/902368",
+   "https://www.rvdata.us/search/cruise/W1109A",
+   "2026-12-04"
+  ],
+  [
+   "W1109B",
+   "Ocean Observatories Initiative (OOI): Endurance Array",
+   "op_science",
+   "2011-09-14",
+   "2011-09-14",
+   "10.7284/900692",
+   "https://www.rvdata.us/search/cruise/W1109B",
+   "2026-12-04"
+  ],
+  [
+   "W1109C",
+   "UNOLS Chief Scientist Training Cruise",
+   "op_training",
+   "2011-09-18",
+   "2011-09-25",
+   "10.7284/902759",
+   "https://www.rvdata.us/search/cruise/W1109C",
+   "2026-12-04"
+  ],
+  [
+   "W1109D",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2011-09-27",
+   "2011-09-30",
+   "10.7284/900689",
+   "https://www.rvdata.us/search/cruise/W1109D",
+   "2026-12-04"
+  ],
+  [
+   "W1110A",
+   "Continental Shelf Benthic Oxygen Fluxes Determined by Eddy Correlation",
+   "op_science",
+   "2011-10-03",
+   "2011-10-11",
+   "10.7284/900690",
+   "https://www.rvdata.us/search/cruise/W1110A",
+   "2026-12-04"
+  ],
+  [
+   "W1110B",
+   "NSF Cascadia Initiative, 2011 Leg 2",
+   "op_science",
+   "2011-10-15",
+   "2011-10-22",
+   "10.7284/902430",
+   "https://www.rvdata.us/search/cruise/W1110B",
+   "2026-12-04"
+  ],
+  [
+   "W1111A",
+   "NSF Cascadia Initiative, 2011 Leg 3",
+   "op_science",
+   "2011-11-15",
+   "2011-11-30",
+   "10.7284/900675",
+   "https://www.rvdata.us/search/cruise/W1111A",
+   "2026-12-04"
+  ]
+ ]
+}

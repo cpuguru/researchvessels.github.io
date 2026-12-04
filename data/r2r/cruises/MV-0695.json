@@ -1,0 +1,1255 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0695",
+ "name": "New Horizon",
+ "r2r_id": "New Horizon",
+ "r2r_shortname": "Horizon",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Horizon",
+ "vessel_url": "https://www.rvdata.us/search/vessel/New%20Horizon",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "CHEP01NH",
+   "Geochemical and Petrologic Effects of Transform Faults: East Pacific Rise",
+   "op_science",
+   "1985-03-30",
+   "1985-05-05",
+   "10.7284/901183",
+   "https://www.rvdata.us/search/cruise/CHEP01NH",
+   "2026-12-04"
+  ],
+  [
+   "HOT-047",
+   "Hawaii Ocean Timeseries (HOT), Cruise 47",
+   "op_science",
+   "1993-05-18",
+   "1993-05-23",
+   "10.7284/907016",
+   "https://www.rvdata.us/search/cruise/HOT-047",
+   "2026-12-04"
+  ],
+  [
+   "BAJA02NH",
+   "Premier Experiment, Sea of Cortez, Addressing the Development of Oblique Rifting (PESCADOR)",
+   "op_science",
+   "2002-09-17",
+   "2002-11-03",
+   "10.7284/907196",
+   "https://www.rvdata.us/search/cruise/BAJA02NH",
+   "2026-12-04"
+  ],
+  [
+   "SCOOBA1NH",
+   "Sea of Cortez Ocean Bottom Array (SCOOBA), Deployment",
+   "op_science",
+   "2005-10-11",
+   "2005-10-21",
+   "10.7284/907192",
+   "https://www.rvdata.us/search/cruise/SCOOBA1NH",
+   "2026-12-04"
+  ],
+  [
+   "TCS06NH",
+   "Time Critical Studies (TCS) Response to an Eruptive Event at 9-51N East Pacific Rise (EPR)",
+   "op_science",
+   "2006-05-04",
+   "2006-05-23",
+   "10.7284/906699",
+   "https://www.rvdata.us/search/cruise/TCS06NH",
+   "2026-12-04"
+  ],
+  [
+   "SCOOBA2NH",
+   "Sea of Cortez Ocean Bottom Array (SCOOBA), Recovery",
+   "op_science",
+   "2006-10-01",
+   "2006-10-15",
+   "10.7284/907191",
+   "https://www.rvdata.us/search/cruise/SCOOBA2NH",
+   "2026-12-04"
+  ],
+  [
+   "TC2NH",
+   "Transects to Investigate the Composition and Origin of the Central American Volcanic Arc (TICO-CAVA), Leg 2",
+   "op_science",
+   "2008-03-18",
+   "2008-04-16",
+   "10.7284/906735",
+   "https://www.rvdata.us/search/cruise/TC2NH",
+   "2026-12-04"
+  ],
+  [
+   "NH0901",
+   "Long-Term Ecological Research (LTER): Nonlinear Transitions in the California Current Coastal Pelagic Ecosystem",
+   "op_science",
+   "2009-01-07",
+   "2009-01-24",
+   "10.7284/902041",
+   "https://www.rvdata.us/search/cruise/NH0901",
+   "2026-12-04"
+  ],
+  [
+   "NH0902",
+   "Surface-generated ocean ambient noise in the mid/low frequency region",
+   "op_science",
+   "2009-01-30",
+   "2009-02-07",
+   "10.7284/902042",
+   "https://www.rvdata.us/search/cruise/NH0902",
+   "2026-12-04"
+  ],
+  [
+   "NH0903",
+   "Production Processes and Pelagic Habitats in the California Current Ecosystem",
+   "op_science",
+   "2009-04-22",
+   "2009-05-03",
+   "10.7284/902043",
+   "https://www.rvdata.us/search/cruise/NH0903",
+   "2026-12-04"
+  ],
+  [
+   "NH0904",
+   "Transit",
+   "transit",
+   "2009-05-06",
+   "2009-05-11",
+   "10.7284/902237",
+   "https://www.rvdata.us/search/cruise/NH0904",
+   "2026-12-04"
+  ],
+  [
+   "NH0905",
+   "NSF Science and Technology Center for Coastal Margin Observation and Prediction",
+   "op_science",
+   "2009-05-12",
+   "2009-05-29",
+   "10.7284/902044",
+   "https://www.rvdata.us/search/cruise/NH0905",
+   "2026-12-04"
+  ],
+  [
+   "NH0906",
+   "Transit",
+   "transit",
+   "2009-05-30",
+   "2009-06-03",
+   "10.7284/902045",
+   "https://www.rvdata.us/search/cruise/NH0906",
+   "2026-12-04"
+  ],
+  [
+   "NH0907",
+   "Hydrography of San Nicolas, Santa Catalina Basin",
+   "op_science",
+   "2009-07-24",
+   "2009-07-28",
+   "10.7284/902046",
+   "https://www.rvdata.us/search/cruise/NH0907",
+   "2026-12-04"
+  ],
+  [
+   "NH0908",
+   "Scripps Environmental Accumulation of Plastic Expedition (SEAPLEX)",
+   "op_science",
+   "2009-08-02",
+   "2009-08-21",
+   "10.7284/902047",
+   "https://www.rvdata.us/search/cruise/NH0908",
+   "2026-12-04"
+  ],
+  [
+   "NH0909",
+   "Transient Electromagnetic (TEM) System Test",
+   "op_science",
+   "2009-08-22",
+   "2009-08-26",
+   "10.7284/903016",
+   "https://www.rvdata.us/search/cruise/NH0909",
+   "2026-12-04"
+  ],
+  [
+   "NH0910",
+   "NSF Science and Technology Center for Coastal Margin Observation and Prediction",
+   "op_science",
+   "2009-08-29",
+   "2009-09-11",
+   "10.7284/902048",
+   "https://www.rvdata.us/search/cruise/NH0910",
+   "2026-12-04"
+  ],
+  [
+   "NH0911",
+   "Transit",
+   "transit",
+   "2009-09-12",
+   "2009-09-15",
+   "10.7284/902049",
+   "https://www.rvdata.us/search/cruise/NH0911",
+   "2026-12-04"
+  ],
+  [
+   "NH0912",
+   "Dissolved Gases in Seawater",
+   "op_science",
+   "2009-09-25",
+   "2009-09-28",
+   "10.7284/902050",
+   "https://www.rvdata.us/search/cruise/NH0912",
+   "2026-12-04"
+  ],
+  [
+   "NH0913",
+   "Geological Sampling and Isotopic Tracers in the Southern Gulf of California",
+   "op_science",
+   "2009-10-02",
+   "2009-10-12",
+   "10.7284/902052",
+   "https://www.rvdata.us/search/cruise/NH0913",
+   "2026-12-04"
+  ],
+  [
+   "NH0914",
+   "Non-local bacterial transport of nitrate within sediments underlying Oxygen Deficient Zones",
+   "op_science",
+   "2009-10-14",
+   "2009-10-27",
+   "10.7284/902053",
+   "https://www.rvdata.us/search/cruise/NH0914",
+   "2026-12-04"
+  ],
+  [
+   "NH0915",
+   "Deep-Sea Biology Class Cruise (SIO 277)",
+   "op_class",
+   "2009-10-31",
+   "2009-10-31",
+   "10.7284/902054",
+   "https://www.rvdata.us/search/cruise/NH0915",
+   "2026-12-04"
+  ],
+  [
+   "NH0916",
+   "Biological Oceanography (SIO280) Class Cruise",
+   "op_class",
+   "2009-11-01",
+   "2009-11-01",
+   "10.7284/902055",
+   "https://www.rvdata.us/search/cruise/NH0916",
+   "2026-12-04"
+  ],
+  [
+   "NH0917",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)",
+   "op_science",
+   "2009-11-06",
+   "2009-11-23",
+   "10.7284/902056",
+   "https://www.rvdata.us/search/cruise/NH0917",
+   "2026-12-04"
+  ],
+  [
+   "NH0918",
+   "Deep-ocean Assessment and Reporting of Tsunamis (DART) Network Maintenance",
+   "op_science",
+   "2009-12-05",
+   "2009-12-08",
+   "10.7284/902057",
+   "https://www.rvdata.us/search/cruise/NH0918",
+   "2026-12-04"
+  ],
+  [
+   "NH0919",
+   "Long-Term Ecological Research (LTER): Nonlinear Transitions in the California Current Coastal Pelagic Ecosystem/ Consortium for Ocean Research in Climate (CORC)",
+   "op_science",
+   "2009-12-12",
+   "2009-12-20",
+   "10.7284/902058",
+   "https://www.rvdata.us/search/cruise/NH0919",
+   "2026-12-04"
+  ],
+  [
+   "NH1001",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)",
+   "op_science",
+   "2010-01-12",
+   "2010-02-06",
+   "10.7284/902555",
+   "https://www.rvdata.us/search/cruise/NH1001",
+   "2026-12-04"
+  ],
+  [
+   "NH1002",
+   "Ocean Surface Sources of Correlated Noise",
+   "op_science",
+   "2010-02-16",
+   "2010-02-19",
+   "10.7284/900833",
+   "https://www.rvdata.us/search/cruise/NH1002",
+   "2026-12-04"
+  ],
+  [
+   "NH1003",
+   "Ocean Surface Sources of Correlated Noise",
+   "op_science",
+   "2010-02-24",
+   "2010-02-24",
+   "10.7284/902836",
+   "https://www.rvdata.us/search/cruise/NH1003",
+   "2026-12-04"
+  ],
+  [
+   "NH1004",
+   "A Pacific OBSIP Facility: equipment testing for SIO Pacific OBSIP Facility",
+   "op_science",
+   "2010-05-17",
+   "2010-05-20",
+   "10.7284/902837",
+   "https://www.rvdata.us/search/cruise/NH1004",
+   "2026-12-04"
+  ],
+  [
+   "NH1005",
+   "Transit",
+   "transit",
+   "2010-05-29",
+   "2010-06-02",
+   "10.7284/901140",
+   "https://www.rvdata.us/search/cruise/NH1005",
+   "2026-12-04"
+  ],
+  [
+   "NH1006",
+   "Hypoxia and the ecology, behavior and physiology of jumbo squid, Dosidicus gigas",
+   "op_science",
+   "2010-06-03",
+   "2010-06-16",
+   "10.7284/902838",
+   "https://www.rvdata.us/search/cruise/NH1006",
+   "2026-12-04"
+  ],
+  [
+   "NH1007",
+   "Dynamic Camouflage in Benthic and Pelagic Cephalopods",
+   "op_science",
+   "2010-06-17",
+   "2010-07-01",
+   "10.7284/902839",
+   "https://www.rvdata.us/search/cruise/NH1007",
+   "2026-12-04"
+  ],
+  [
+   "NH1008",
+   "Zooplankton at the Base of the Particle Maximum",
+   "op_science",
+   "2010-07-08",
+   "2010-07-25",
+   "10.7284/902840",
+   "https://www.rvdata.us/search/cruise/NH1008",
+   "2026-12-04"
+  ],
+  [
+   "NH1009",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)",
+   "op_science",
+   "2010-07-30",
+   "2010-08-17",
+   "10.7284/901917",
+   "https://www.rvdata.us/search/cruise/NH1009",
+   "2026-12-04"
+  ],
+  [
+   "NH1010",
+   "Long-Term Ecological Research (LTER): Nonlinear Transitions in the California Current Coastal Pelagic Ecosystem/ GEOphysical and OCEanographic Observatory (GEOCE)",
+   "op_science",
+   "2010-08-30",
+   "2010-09-03",
+   "10.7284/902841",
+   "https://www.rvdata.us/search/cruise/NH1010",
+   "2026-12-04"
+  ],
+  [
+   "NH1011",
+   "Long Range Coherent Synthetic Aperture Communications",
+   "op_science",
+   "2010-09-08",
+   "2010-09-20",
+   "10.7284/902842",
+   "https://www.rvdata.us/search/cruise/NH1011",
+   "2026-12-04"
+  ],
+  [
+   "NH1012",
+   "Midwater animal models: Optical measurement of metabolic transitions in pelagic biota",
+   "op_science",
+   "2010-09-25",
+   "2010-10-11",
+   "10.7284/902843",
+   "https://www.rvdata.us/search/cruise/NH1012",
+   "2026-12-04"
+  ],
+  [
+   "NH1013",
+   "SIO280 Biological Oceanography class cruise",
+   "op_class",
+   "2010-10-23",
+   "2010-10-24",
+   "10.7284/902844",
+   "https://www.rvdata.us/search/cruise/NH1013",
+   "2026-12-04"
+  ],
+  [
+   "NH1014",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)",
+   "op_science",
+   "2010-10-28",
+   "2010-11-14",
+   "10.7284/902845",
+   "https://www.rvdata.us/search/cruise/NH1014",
+   "2026-12-04"
+  ],
+  [
+   "NH1015",
+   "NSF Inspection and Towed Array Testing",
+   "op_inspection",
+   "2010-11-18",
+   "2010-11-19",
+   "10.7284/902846",
+   "https://www.rvdata.us/search/cruise/NH1015",
+   "2026-12-04"
+  ],
+  [
+   "NH1016",
+   "Equipment Testing for SIO Pacific OBSIP Facility",
+   "op_science",
+   "2010-11-30",
+   "2010-12-03",
+   "10.7284/902847",
+   "https://www.rvdata.us/search/cruise/NH1016",
+   "2026-12-04"
+  ],
+  [
+   "NH1101",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2011-01-12",
+   "2011-02-06",
+   "10.7284/902848",
+   "https://www.rvdata.us/search/cruise/NH1101",
+   "2026-12-04"
+  ],
+  [
+   "NH1102",
+   "California Current Ecosystem",
+   "op_science",
+   "2011-03-04",
+   "2011-03-07",
+   "10.7284/902849",
+   "https://www.rvdata.us/search/cruise/NH1102",
+   "2026-12-04"
+  ],
+  [
+   "NH1103",
+   "Transit to Shipyard",
+   "transit",
+   "2011-04-04",
+   "2011-04-06",
+   "10.7284/902862",
+   "https://www.rvdata.us/search/cruise/NH1103",
+   "2026-12-04"
+  ],
+  [
+   "NH1104",
+   "Transit from Shipyard",
+   "op_science",
+   "2011-05-10",
+   "2011-05-12",
+   "10.7284/901171",
+   "https://www.rvdata.us/search/cruise/NH1104",
+   "2026-12-04"
+  ],
+  [
+   "NH1105",
+   "Carbon Flux Explorer Development",
+   "op_science",
+   "2011-05-21",
+   "2011-05-31",
+   "10.7284/902850",
+   "https://www.rvdata.us/search/cruise/NH1105",
+   "2026-12-04"
+  ],
+  [
+   "NH1106",
+   "Hypoxia and the ecology, behavior and physiology of jumbo squid, Dosidicus gigas",
+   "op_science",
+   "2011-06-04",
+   "2011-06-22",
+   "10.7284/901348",
+   "https://www.rvdata.us/search/cruise/NH1106",
+   "2026-12-04"
+  ],
+  [
+   "NH1107",
+   "Dynamic Camouflage in Benthic and Pelagic Cephalopods",
+   "op_science",
+   "2011-06-24",
+   "2011-07-12",
+   "10.7284/902851",
+   "https://www.rvdata.us/search/cruise/NH1107",
+   "2026-12-04"
+  ],
+  [
+   "NH1108",
+   "A New Approach to Reconstruct Ancient Bottom Water Oxygen Levels",
+   "op_science",
+   "2011-07-15",
+   "2011-07-21",
+   "10.7284/901841",
+   "https://www.rvdata.us/search/cruise/NH1108",
+   "2026-12-04"
+  ],
+  [
+   "NH1109",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2011-07-27",
+   "2011-08-13",
+   "10.7284/902853",
+   "https://www.rvdata.us/search/cruise/NH1109",
+   "2026-12-04"
+  ],
+  [
+   "NH1110",
+   "Advanced Technology for In-situ Acoustic Sensing of Zooplankton",
+   "op_science",
+   "2011-08-17",
+   "2011-08-23",
+   "10.7284/902854",
+   "https://www.rvdata.us/search/cruise/NH1110",
+   "2026-12-04"
+  ],
+  [
+   "NH1111",
+   "3D Seismic Study of the Pacific-North American Plate Boundary in Southern California",
+   "op_science",
+   "2011-09-07",
+   "2011-09-16",
+   "10.7284/902855",
+   "https://www.rvdata.us/search/cruise/NH1111",
+   "2026-12-04"
+  ],
+  [
+   "NH1112",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2011-10-16",
+   "2011-11-02",
+   "10.7284/902856",
+   "https://www.rvdata.us/search/cruise/NH1112",
+   "2026-12-04"
+  ],
+  [
+   "NH1113",
+   "Biological Oceanography SIO280 Student Cruise",
+   "op_class",
+   "2011-11-05",
+   "2011-11-05",
+   "10.7284/902857",
+   "https://www.rvdata.us/search/cruise/NH1113",
+   "2026-12-04"
+  ],
+  [
+   "NH1114",
+   "Deep-Sea Biology SIO277 Student Cruise",
+   "op_class",
+   "2011-11-06",
+   "2011-11-06",
+   "10.7284/902858",
+   "https://www.rvdata.us/search/cruise/NH1114",
+   "2026-12-04"
+  ],
+  [
+   "NH1115",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2011-11-20",
+   "2011-11-24",
+   "10.7284/902859",
+   "https://www.rvdata.us/search/cruise/NH1115",
+   "2026-12-04"
+  ],
+  [
+   "NH1116",
+   "Deep-ocean Assessment and Reporting of Tsunamis (DART) Network Maintenance",
+   "op_science",
+   "2011-11-30",
+   "2011-12-13",
+   "10.7284/902860",
+   "https://www.rvdata.us/search/cruise/NH1116",
+   "2026-12-04"
+  ],
+  [
+   "NH1117",
+   "Towed CSEM 2",
+   "op_science",
+   "2011-12-15",
+   "2011-12-21",
+   "10.7284/902069",
+   "https://www.rvdata.us/search/cruise/NH1117",
+   "2026-12-04"
+  ],
+  [
+   "NH1201",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2012-01-27",
+   "2012-02-12",
+   "10.7284/900824",
+   "https://www.rvdata.us/search/cruise/NH1201",
+   "2026-12-04"
+  ],
+  [
+   "NH1202",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2012-03-22",
+   "2012-03-24",
+   "10.7284/902192",
+   "https://www.rvdata.us/search/cruise/NH1202",
+   "2026-12-04"
+  ],
+  [
+   "NH1203",
+   "Deployment of a Seafloor Drift-Corrected Pressure Gauge for Deformation Observation",
+   "op_science",
+   "2012-03-28",
+   "2012-03-29",
+   "10.7284/903851",
+   "https://www.rvdata.us/search/cruise/NH1203",
+   "2026-12-04"
+  ],
+  [
+   "NH1204",
+   "Carbon Flux Explorer Development",
+   "op_science",
+   "2012-05-26",
+   "2012-06-04",
+   "10.7284/902244",
+   "https://www.rvdata.us/search/cruise/NH1204",
+   "2026-12-04"
+  ],
+  [
+   "NH1205",
+   "Fish Acoustics Basic Research Challenge",
+   "op_science",
+   "2012-07-08",
+   "2012-07-12",
+   "10.7284/903852",
+   "https://www.rvdata.us/search/cruise/NH1205",
+   "2026-12-04"
+  ],
+  [
+   "NH1206",
+   "NSF Cascadia Initiative, 2012 Leg 3",
+   "op_science",
+   "2012-07-13",
+   "2012-07-18",
+   "10.7284/903853",
+   "https://www.rvdata.us/search/cruise/NH1206",
+   "2026-12-04"
+  ],
+  [
+   "NH1207",
+   "Fish Acoustics Basic Research Challenge",
+   "op_science",
+   "2012-07-26",
+   "2012-08-06",
+   "10.7284/903854",
+   "https://www.rvdata.us/search/cruise/NH1207",
+   "2026-12-04"
+  ],
+  [
+   "NH1208",
+   "Ocean Acidification Pteropod Study (OAPS)",
+   "op_science",
+   "2012-08-09",
+   "2012-09-18",
+   "10.7284/903855",
+   "https://www.rvdata.us/search/cruise/NH1208",
+   "2026-12-04"
+  ],
+  [
+   "NH1209",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2012-09-19",
+   "2012-09-22",
+   "10.7284/903856",
+   "https://www.rvdata.us/search/cruise/NH1209",
+   "2026-12-04"
+  ],
+  [
+   "NH1210",
+   "Spectral Energy Dissipation in Broad-banded Wave Fields",
+   "op_science",
+   "2012-09-26",
+   "2012-10-15",
+   "10.7284/903857",
+   "https://www.rvdata.us/search/cruise/NH1210",
+   "2026-12-04"
+  ],
+  [
+   "NH1211",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2012-10-19",
+   "2012-11-05",
+   "10.7284/902861",
+   "https://www.rvdata.us/search/cruise/NH1211",
+   "2026-12-04"
+  ],
+  [
+   "NH1301",
+   "Autonomous Particulate Inorganic Carbon (PIC) Sensor and Carbon Explorer Deployment",
+   "op_science",
+   "2013-01-16",
+   "2013-01-21",
+   "10.7284/903858",
+   "https://www.rvdata.us/search/cruise/NH1301",
+   "2026-12-04"
+  ],
+  [
+   "NH1302",
+   "Continuously Towed Marine CSEM Systems 2: Carry out marine controlled source electromagnetic experiments in the San Nicolas Basin",
+   "op_science",
+   "2013-03-05",
+   "2013-03-05",
+   "10.7284/903859",
+   "https://www.rvdata.us/search/cruise/NH1302",
+   "2026-12-04"
+  ],
+  [
+   "NH1303",
+   "NSF Inspection",
+   "op_inspection",
+   "2013-03-13",
+   "2013-03-14",
+   "10.7284/902966",
+   "https://www.rvdata.us/search/cruise/NH1303",
+   "2026-12-04"
+  ],
+  [
+   "NH1304",
+   "Autonomous Particulate Inorganic Carbon (PIC) Sensor and Carbon Explorer Deployment",
+   "op_science",
+   "2013-03-26",
+   "2013-03-31",
+   "10.7284/903860",
+   "https://www.rvdata.us/search/cruise/NH1304",
+   "2026-12-04"
+  ],
+  [
+   "NH1305",
+   "Laser Line Scan System Fabrication, Characterization, Deployment",
+   "op_science",
+   "2013-04-02",
+   "2013-04-03",
+   "10.7284/903861",
+   "https://www.rvdata.us/search/cruise/NH1305",
+   "2026-12-04"
+  ],
+  [
+   "NH1306",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2013-04-09",
+   "2013-04-12",
+   "10.7284/903862",
+   "https://www.rvdata.us/search/cruise/NH1306",
+   "2026-12-04"
+  ],
+  [
+   "NH1307",
+   "Zooplankton at the Base of the Particle Maximum: Gatekeepers of the Vertical Flux?",
+   "op_science",
+   "2013-04-18",
+   "2013-04-18",
+   "10.7284/903863",
+   "https://www.rvdata.us/search/cruise/NH1307",
+   "2026-12-04"
+  ],
+  [
+   "NH1308",
+   "Continuously Towed Marine CSEM Systems 2",
+   "op_science",
+   "2013-05-01",
+   "2013-05-04",
+   "10.7284/903864",
+   "https://www.rvdata.us/search/cruise/NH1308",
+   "2026-12-04"
+  ],
+  [
+   "NH1309",
+   "Coastal Rivers",
+   "op_science",
+   "2013-05-13",
+   "2013-05-13",
+   "10.7284/902985",
+   "https://www.rvdata.us/search/cruise/NH1309",
+   "2026-12-04"
+  ],
+  [
+   "NH1310",
+   "ADDOSS: Autonomously Deployable Deep Ocean Seismic System",
+   "op_science",
+   "2013-05-15",
+   "2013-05-16",
+   "10.7284/903865",
+   "https://www.rvdata.us/search/cruise/NH1310",
+   "2026-12-04"
+  ],
+  [
+   "NH1311",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_class",
+   "2013-05-20",
+   "2013-05-22",
+   "10.7284/903011",
+   "https://www.rvdata.us/search/cruise/NH1311",
+   "2026-12-04"
+  ],
+  [
+   "NH1312",
+   "Liberdade Underwater Glider",
+   "op_science",
+   "2013-05-26",
+   "2013-05-30",
+   "10.7284/903866",
+   "https://www.rvdata.us/search/cruise/NH1312",
+   "2026-12-04"
+  ],
+  [
+   "NH1313",
+   "ADDOSS: Autonomously Deployable Deep Ocean Seismic System",
+   "op_science",
+   "2013-06-04",
+   "2013-06-04",
+   "10.7284/903867",
+   "https://www.rvdata.us/search/cruise/NH1313",
+   "2026-12-04"
+  ],
+  [
+   "NH1314",
+   "Underwater AUV Imaging Project",
+   "op_science",
+   "2013-06-06",
+   "2013-06-07",
+   "10.7284/903868",
+   "https://www.rvdata.us/search/cruise/NH1314",
+   "2026-12-04"
+  ],
+  [
+   "NH1315",
+   "Sulfur Cycling in Oxygen Minimum Zones",
+   "op_science",
+   "2013-06-13",
+   "2013-06-28",
+   "10.7284/903869",
+   "https://www.rvdata.us/search/cruise/NH1315",
+   "2026-12-04"
+  ],
+  [
+   "NH1316",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2013-07-06",
+   "2013-07-22",
+   "10.7284/903870",
+   "https://www.rvdata.us/search/cruise/NH1316",
+   "2026-12-04"
+  ],
+  [
+   "NH1317",
+   "Swarms and Underwater AUV Imaging Project",
+   "op_science",
+   "2013-07-25",
+   "2013-07-26",
+   "10.7284/903871",
+   "https://www.rvdata.us/search/cruise/NH1317",
+   "2026-12-04"
+  ],
+  [
+   "NH1318",
+   "Class Cruise (SIO295L)",
+   "op_class",
+   "2013-07-27",
+   "2013-07-27",
+   "10.7284/903872",
+   "https://www.rvdata.us/search/cruise/NH1318",
+   "2026-12-04"
+  ],
+  [
+   "NH1319",
+   "Dissolved Organic Carbon in Sediments",
+   "op_science",
+   "2013-08-01",
+   "2013-08-09",
+   "10.7284/903873",
+   "https://www.rvdata.us/search/cruise/NH1319",
+   "2026-12-04"
+  ],
+  [
+   "NH1320",
+   "San Onofre Nuclear Generating Station (SONGS) 2D Shallow Seismic Survey",
+   "op_science",
+   "2013-08-16",
+   "2013-09-01",
+   "10.7284/902996",
+   "https://www.rvdata.us/search/cruise/NH1320",
+   "2026-12-04"
+  ],
+  [
+   "NH1321",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2013-09-12",
+   "2013-09-12",
+   "10.7284/903874",
+   "https://www.rvdata.us/search/cruise/NH1321",
+   "2026-12-04"
+  ],
+  [
+   "NH1322",
+   "DOR-E: Deep Ocean Remus",
+   "op_science",
+   "2013-09-17",
+   "2013-10-02",
+   "10.7284/903875",
+   "https://www.rvdata.us/search/cruise/NH1322",
+   "2026-12-04"
+  ],
+  [
+   "NH1323",
+   "San Onofre Nuclear Generating Station (SONGS) 3D Shallow Seismic Survey",
+   "op_science",
+   "2013-10-10",
+   "2013-11-04",
+   "10.7284/903024",
+   "https://www.rvdata.us/search/cruise/NH1323",
+   "2026-12-04"
+  ],
+  [
+   "NH1324",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2013-11-09",
+   "2013-11-25",
+   "10.7284/903794",
+   "https://www.rvdata.us/search/cruise/NH1324",
+   "2026-12-04"
+  ],
+  [
+   "NH1325",
+   "ADDOSS: Autonomously Deployable Deep Ocean Seismic System",
+   "op_science",
+   "2013-12-03",
+   "2013-12-05",
+   "10.7284/903876",
+   "https://www.rvdata.us/search/cruise/NH1325",
+   "2026-12-04"
+  ],
+  [
+   "NH1401",
+   "Transit",
+   "transit",
+   "2014-01-14",
+   "2014-01-16",
+   "10.7284/903384",
+   "https://www.rvdata.us/search/cruise/NH1401",
+   "2026-12-04"
+  ],
+  [
+   "NH1402",
+   "Transit",
+   "transit",
+   "2014-02-23",
+   "2014-02-25",
+   "10.7284/901378",
+   "https://www.rvdata.us/search/cruise/NH1402",
+   "2026-12-04"
+  ],
+  [
+   "NH1403",
+   "Development of an autonomously deployed deep ocean seismic system",
+   "op_science",
+   "2014-03-03",
+   "2014-03-04",
+   "10.7284/904739",
+   "https://www.rvdata.us/search/cruise/NH1403",
+   "2026-12-04"
+  ],
+  [
+   "NH1404",
+   "Optical Oceanography and Air-Sea Interaction",
+   "op_science",
+   "2014-03-10",
+   "2014-03-11",
+   "10.7284/904733",
+   "https://www.rvdata.us/search/cruise/NH1404",
+   "2026-12-04"
+  ],
+  [
+   "NH1405",
+   "Measurement of ambient light at mesopelagic depths",
+   "op_science",
+   "2014-04-01",
+   "2014-04-02",
+   "10.7284/904736",
+   "https://www.rvdata.us/search/cruise/NH1405",
+   "2026-12-04"
+  ],
+  [
+   "NH1406",
+   "Student training cruise",
+   "op_class",
+   "2014-04-12",
+   "2014-04-12",
+   "10.7284/903392",
+   "https://www.rvdata.us/search/cruise/NH1406",
+   "2026-12-04"
+  ],
+  [
+   "NH1407",
+   "Comparative Biomechanics student cruise",
+   "op_class",
+   "2014-04-20",
+   "2014-04-20",
+   "10.7284/904760",
+   "https://www.rvdata.us/search/cruise/NH1407",
+   "2026-12-04"
+  ],
+  [
+   "NH1408",
+   "Del Mar mooring recovery/deployment. At sea course",
+   "op_class",
+   "2014-04-24",
+   "2014-04-24",
+   "10.7284/904761",
+   "https://www.rvdata.us/search/cruise/NH1408",
+   "2026-12-04"
+  ],
+  [
+   "NH1409",
+   "Ecological Transitions in the California Current Ecosystem: Phase II",
+   "op_science",
+   "2014-04-27",
+   "2014-05-02",
+   "10.7284/904754",
+   "https://www.rvdata.us/search/cruise/NH1409",
+   "2026-12-04"
+  ],
+  [
+   "NH1410",
+   "Genomic understanding of microbial sulfur cycling in oxygen minimum zones",
+   "op_science",
+   "2014-05-10",
+   "2014-06-08",
+   "10.7284/904782",
+   "https://www.rvdata.us/search/cruise/NH1410",
+   "2026-12-04"
+  ],
+  [
+   "NH1411",
+   "Alongshore variation in internal wave exposure for San Diego kelp forests",
+   "op_science",
+   "2014-06-17",
+   "2014-06-18",
+   "10.7284/904727",
+   "https://www.rvdata.us/search/cruise/NH1411",
+   "2026-12-04"
+  ],
+  [
+   "NH1412",
+   "Marine EM Survey of Santa Cruz Basin",
+   "op_science",
+   "2014-06-23",
+   "2014-06-29",
+   "10.7284/903391",
+   "https://www.rvdata.us/search/cruise/NH1412",
+   "2026-12-04"
+  ],
+  [
+   "NH1413",
+   "Ecological Transitions in the California Current Ecosystem",
+   "op_science",
+   "2014-07-06",
+   "2014-07-22",
+   "10.7284/903385",
+   "https://www.rvdata.us/search/cruise/NH1413",
+   "2026-12-04"
+  ],
+  [
+   "NH1414",
+   "Ecological Transitions in the California Current Ecosystem",
+   "op_science",
+   "2014-07-26",
+   "2014-07-31",
+   "10.7284/903390",
+   "https://www.rvdata.us/search/cruise/NH1414",
+   "2026-12-04"
+  ],
+  [
+   "NH1415",
+   "Education Cruise for SIO Summer Interdisciplinary class",
+   "op_class",
+   "2014-08-09",
+   "2014-08-09",
+   "10.7284/904778",
+   "https://www.rvdata.us/search/cruise/NH1415",
+   "2026-12-04"
+  ],
+  [
+   "NH1416",
+   "GEOSPAR: A portable platform for GPS-Acoustic measuremets of seafloor motion",
+   "op_science",
+   "2014-08-13",
+   "2014-08-13",
+   "10.7284/904766",
+   "https://www.rvdata.us/search/cruise/NH1416",
+   "2026-12-04"
+  ],
+  [
+   "NH1417",
+   "Biodiversity in the North Pacific Subtropical Gyre",
+   "op_science",
+   "2014-08-18",
+   "2014-09-16",
+   "10.7284/903417",
+   "https://www.rvdata.us/search/cruise/NH1417",
+   "2026-12-04"
+  ],
+  [
+   "NH1418",
+   "Biological Controls on the Ocean C:N:P Ratio",
+   "op_science",
+   "2014-09-19",
+   "2014-10-07",
+   "10.7284/904779",
+   "https://www.rvdata.us/search/cruise/NH1418",
+   "2026-12-04"
+  ],
+  [
+   "NH1419",
+   "Transit",
+   "transit",
+   "2014-10-10",
+   "2014-10-20",
+   "10.7284/904784",
+   "https://www.rvdata.us/search/cruise/NH1419",
+   "2026-12-04"
+  ],
+  [
+   "NH1420",
+   "Deployment multi-disciplinary deep water mooring in the California Current",
+   "op_science",
+   "2014-10-24",
+   "2014-10-28",
+   "10.7284/904783",
+   "https://www.rvdata.us/search/cruise/NH1420",
+   "2026-12-04"
+  ],
+  [
+   "NH1421",
+   "Tasmanian Tidal Dissipation Experiment",
+   "op_science",
+   "2014-10-31",
+   "2014-11-03",
+   "10.7284/904737",
+   "https://www.rvdata.us/search/cruise/NH1421",
+   "2026-12-04"
+  ],
+  [
+   "NH1422",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2014-11-08",
+   "2014-11-23",
+   "10.7284/904705",
+   "https://www.rvdata.us/search/cruise/NH1422",
+   "2026-12-04"
+  ],
+  [
+   "NH1423",
+   "Laser Line Scan System Fabrication, Characterization, Deployment",
+   "op_science",
+   "2014-12-02",
+   "2014-12-03",
+   "10.7284/904728",
+   "https://www.rvdata.us/search/cruise/NH1423",
+   "2026-12-04"
+  ],
+  [
+   "NH1501",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2015-01-15",
+   "2015-02-07",
+   "10.7284/906585",
+   "https://www.rvdata.us/search/cruise/NH1501",
+   "2026-12-04"
+  ],
+  [
+   "NH1502",
+   "MRI: Development of an autonomously deployed deep ocean seismic system",
+   "op_science",
+   "2015-02-18",
+   "2015-02-18",
+   "10.7284/906586",
+   "https://www.rvdata.us/search/cruise/NH1502",
+   "2026-12-04"
+  ],
+  [
+   "NH1503",
+   "Vulcan Electric Field Receiver Test",
+   "op_science",
+   "2015-03-23",
+   "2015-03-24",
+   "10.7284/906587",
+   "https://www.rvdata.us/search/cruise/NH1503",
+   "2026-12-04"
+  ],
+  [
+   "NH1504",
+   "California Cooperative Oceanic Fisheries Investigations (CalCOFI)/CCE-LTER Phase II",
+   "op_science",
+   "2015-04-04",
+   "2015-04-20",
+   "10.7284/906588",
+   "https://www.rvdata.us/search/cruise/NH1504",
+   "2026-12-04"
+  ],
+  [
+   "NH1505",
+   "Ecological Transitions in the California Current Ecosystem: CCE-LTER Phase II",
+   "op_science",
+   "2015-04-26",
+   "2015-04-29",
+   "10.7284/906589",
+   "https://www.rvdata.us/search/cruise/NH1505",
+   "2026-12-04"
+  ]
+ ]
+}

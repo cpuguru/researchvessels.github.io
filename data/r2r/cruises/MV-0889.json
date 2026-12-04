@@ -1,0 +1,105 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0889",
+ "name": "Robert C Seamans",
+ "r2r_id": "Robert C. Seamans",
+ "r2r_shortname": "Seamans",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Seamans",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "S221",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-02-11",
+   "2009-03-21",
+   "10.7284/906546",
+   "https://www.rvdata.us/search/cruise/S221",
+   "2026-12-04"
+  ],
+  [
+   "S222",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-03-26",
+   "2009-05-01",
+   "10.7284/906547",
+   "https://www.rvdata.us/search/cruise/S222",
+   "2026-12-04"
+  ],
+  [
+   "S223",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-05-08",
+   "2009-06-12",
+   "10.7284/906539",
+   "https://www.rvdata.us/search/cruise/S223",
+   "2026-12-04"
+  ],
+  [
+   "S224",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-06-22",
+   "2009-07-19",
+   "10.7284/906548",
+   "https://www.rvdata.us/search/cruise/S224",
+   "2026-12-04"
+  ],
+  [
+   "S225",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-10-14",
+   "2009-11-20",
+   "10.7284/902205",
+   "https://www.rvdata.us/search/cruise/S225",
+   "2026-12-04"
+  ],
+  [
+   "S226",
+   "Student Semester Cruise",
+   "op_class",
+   "2009-11-24",
+   "2010-01-04",
+   "10.7284/906549",
+   "https://www.rvdata.us/search/cruise/S226",
+   "2026-12-04"
+  ],
+  [
+   "S229",
+   "Student Semester Cruise",
+   "op_class",
+   "2010-05-31",
+   "2010-06-24",
+   "10.7284/906550",
+   "https://www.rvdata.us/search/cruise/S229",
+   "2026-12-04"
+  ],
+  [
+   "S243",
+   "Student Semester Cruise",
+   "op_class",
+   "2012-10-02",
+   "2012-11-09",
+   "10.7284/906551",
+   "https://www.rvdata.us/search/cruise/S243",
+   "2026-12-04"
+  ]
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0751",
+ "name": "Okeanos Explorer",
+ "r2r_id": "Okeanos Explorer",
+ "r2r_shortname": "Okeanos",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Okeanos",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Okeanos%20Explorer",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "EX1201",
+   "Shakedown/Patch Tests",
+   "op_shakedown",
+   "2012-02-14",
+   "2012-02-23",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1201",
+   "2026-12-04"
+  ],
+  [
+   "EX1202L1",
+   "Gulf of Mexico Exploration, Leg 1",
+   "op_science",
+   "2012-02-27",
+   "2012-03-14",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1202L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1202L2",
+   "Gulf of Mexico Exploration, Leg 2",
+   "op_science",
+   "2012-03-19",
+   "2012-04-07",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1202L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1202L3",
+   "Gulf of Mexico Exploration, Leg 3",
+   "op_science",
+   "2012-04-11",
+   "2012-04-29",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1202L3",
+   "2026-12-04"
+  ],
+  [
+   "EX1203",
+   "Florida Escarpment and Straits Exploration",
+   "op_science",
+   "2012-05-05",
+   "2012-05-23",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1203",
+   "2026-12-04"
+  ],
+  [
+   "EX1204",
+   "Northeastern Canyons and Continental Margins Exploration",
+   "op_science",
+   "2012-05-29",
+   "2012-06-13",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1204",
+   "2026-12-04"
+  ],
+  [
+   "EX1205L1",
+   "Blake Plateau Exploration",
+   "op_science",
+   "2012-07-05",
+   "2012-07-24",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1205L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1205L2",
+   "Northeastern Canyons and Continental Margins Exploration",
+   "op_science",
+   "2012-07-28",
+   "2012-08-02",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1205L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1206",
+   "Northeastern and Mid-Atlantic Canyons Exploration",
+   "op_science",
+   "2012-11-02",
+   "2012-11-20",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1206",
+   "2026-12-04"
+  ],
+  [
+   "EX1301",
+   "Shakedown/Patch Tests and Exploration, New England Seamounts and Canyons, Leg 1",
+   "op_shakedown",
+   "2013-03-18",
+   "2013-04-03",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1301",
+   "2026-12-04"
+  ],
+  [
+   "EX1302",
+   "Shakedown/Patch Tests and Exploration, New England Seamounts and Canyons, Leg 2",
+   "op_shakedown",
+   "2013-05-13",
+   "2013-06-06",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1302",
+   "2026-12-04"
+  ],
+  [
+   "EX1303",
+   "New England Seamount Chain Exploration",
+   "op_science",
+   "2013-06-11",
+   "2013-06-29",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1303",
+   "2026-12-04"
+  ],
+  [
+   "EX1304L1",
+   "Northeastern Canyons Exploration, Leg 1",
+   "op_science",
+   "2013-07-08",
+   "2013-07-25",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1304L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1304L2",
+   "Northeastern Canyons Exploration, Leg 2",
+   "op_science",
+   "2013-07-31",
+   "2013-08-17",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1304L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1305",
+   "Summer Ecosystem Monitoring Survey",
+   "op_science",
+   "2013-08-24",
+   "2013-09-04",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1305",
+   "2026-12-04"
+  ],
+  [
+   "EX1306",
+   "Gulf of Maine Harmful Algal Bloom (HAB) Forecast",
+   "op_science",
+   "2013-11-06",
+   "2013-11-11",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1306",
+   "2026-12-04"
+  ],
+  [
+   "EX1401",
+   "Shakedown/Patch Tests",
+   "op_shakedown",
+   "2014-02-06",
+   "2014-02-09",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1401",
+   "2026-12-04"
+  ],
+  [
+   "EX1402L1",
+   "Gulf of Mexico Exploration and Mapping, Leg 1",
+   "op_science",
+   "2014-02-24",
+   "2014-03-15",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1402L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1402L2",
+   "Gulf of Mexico Exploration and Mapping, Leg 2",
+   "op_science",
+   "2014-03-19",
+   "2014-04-03",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1402L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1402L3",
+   "Gulf of Mexico Exploration and Mapping, Leg 3",
+   "op_science",
+   "2014-04-10",
+   "2014-05-01",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1402L3",
+   "2026-12-04"
+  ],
+  [
+   "EX1403",
+   "East Coast Mapping and Exploration",
+   "op_science",
+   "2014-05-07",
+   "2014-05-22",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1403",
+   "2026-12-04"
+  ],
+  [
+   "EX1404L1",
+   "Our Deepwater Backyard: Exploring Atlantic Seamounts and Canyons, Leg 1/Shakedown",
+   "op_science",
+   "2014-08-09",
+   "2014-08-28",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1404L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1404L2",
+   "Our Deepwater Backyard: Exploring Atlantic Seamounts and Canyons, Leg 2",
+   "op_science",
+   "2014-09-04",
+   "2014-09-10",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1404L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1404L3",
+   "Our Deepwater Backyard: Exploring Atlantic Seamounts and Canyons, Leg 3",
+   "op_science",
+   "2014-09-16",
+   "2014-10-07",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1404L3",
+   "2026-12-04"
+  ],
+  [
+   "EX1405",
+   "Gulf of Maine Harmful Algal Bloom (HAB) Forecast",
+   "op_science",
+   "2014-10-14",
+   "2014-10-22",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1405",
+   "2026-12-04"
+  ],
+  [
+   "EX1501",
+   "Shakedown/Patch Tests",
+   "op_shakedown",
+   "2015-02-09",
+   "2015-02-10",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1501",
+   "2026-12-04"
+  ],
+  [
+   "EX1502L1",
+   "Océano Profundo 2015: Exploring Puerto Rico's Seamounts, Trenches, and Troughs, Leg 1",
+   "op_science",
+   "2015-02-24",
+   "2015-03-11",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1502L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1502L2",
+   "Océano Profundo 2015: Exploring Puerto Rico's Seamounts, Trenches, and Troughs, Leg 2",
+   "op_science",
+   "2015-03-16",
+   "2015-04-03",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1502L2",
+   "2026-12-04"
+  ],
+  [
+   "EX1502L3",
+   "Océano Profundo 2015: Exploring Puerto Rico's Seamounts, Trenches, and Troughs, Leg 3",
+   "op_science",
+   "2015-04-09",
+   "2015-04-30",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1502L3",
+   "2026-12-04"
+  ],
+  [
+   "EX1503L1",
+   "Tropical Exploration, Leg 1",
+   "op_science",
+   "2015-05-08",
+   "2015-05-13",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1503L1",
+   "2026-12-04"
+  ],
+  [
+   "EX1503L2",
+   "Tropical Exploration, Leg 2",
+   "op_science",
+   "2015-05-16",
+   "2015-06-24",
+   null,
+   "https://www.rvdata.us/search/cruise/EX1503L2",
+   "2026-12-04"
+  ]
+ ]
+}
