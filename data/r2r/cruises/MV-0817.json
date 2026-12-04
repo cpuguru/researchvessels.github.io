@@ -1,0 +1,65 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0817",
+ "name": "Polar Sea",
+ "r2r_id": "Polar Sea",
+ "r2r_shortname": "Polar Sea",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Polar%20Sea",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Polar%20Sea",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "PSEA0901",
+   "Methane in the Arctic Shelf/Slope (MITAS) Beaufort Sea Expedition",
+   "op_science",
+   "2009-09-14",
+   "2009-09-26",
+   "10.7284/902187",
+   "https://www.rvdata.us/search/cruise/PSEA0901",
+   "2026-12-04"
+  ],
+  [
+   "PSEA0902",
+   "Adaptive Long-term Fasting in Land- and Ice-bound Polar Bears",
+   "op_science",
+   "2009-09-27",
+   "2009-11-01",
+   "10.7284/902188",
+   "https://www.rvdata.us/search/cruise/PSEA0902",
+   "2026-12-04"
+  ],
+  [
+   "PSEA0903",
+   "Mooring Recovery",
+   "op_service",
+   "2009-11-08",
+   "2009-11-15",
+   "10.7284/902189",
+   "https://www.rvdata.us/search/cruise/PSEA0903",
+   "2026-12-04"
+  ],
+  [
+   "PSEA1001",
+   "Bering Ecosystem Study (BEST)/Bering Sea Integrated Ecosystem Research Program (BSIERP)",
+   "op_science",
+   "2010-03-07",
+   "2010-04-07",
+   "10.7284/902190",
+   "https://www.rvdata.us/search/cruise/PSEA1001",
+   "2026-12-04"
+  ]
+ ]
+}

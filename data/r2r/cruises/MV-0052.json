@@ -1,0 +1,905 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0052",
+ "name": "Alpha Helix",
+ "r2r_id": "Alpha Helix",
+ "r2r_shortname": "Helix",
+ "match": "imo+mmsi+cs+ices",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Helix",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Alpha%20Helix",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "HOT-024",
+   "Hawaii Ocean Timeseries (HOT), Cruise 24",
+   "op_science",
+   "1991-03-05",
+   "1991-03-09",
+   "10.7284/906993",
+   "https://www.rvdata.us/search/cruise/HOT-024",
+   "2026-12-04"
+  ],
+  [
+   "HOT-025",
+   "Hawaii Ocean Timeseries (HOT), Cruise 25",
+   "op_science",
+   "1991-04-08",
+   "1991-04-12",
+   "10.7284/906994",
+   "https://www.rvdata.us/search/cruise/HOT-025",
+   "2026-12-04"
+  ],
+  [
+   "HOT-026",
+   "Hawaii Ocean Timeseries (HOT), Cruise 26",
+   "op_science",
+   "1991-05-06",
+   "1991-05-10",
+   "10.7284/906995",
+   "https://www.rvdata.us/search/cruise/HOT-026",
+   "2026-12-04"
+  ],
+  [
+   "HOT-027",
+   "Hawaii Ocean Timeseries (HOT), Cruise 27",
+   "op_science",
+   "1991-06-03",
+   "1991-06-06",
+   "10.7284/906996",
+   "https://www.rvdata.us/search/cruise/HOT-027",
+   "2026-12-04"
+  ],
+  [
+   "HOT-028",
+   "Hawaii Ocean Timeseries (HOT), Cruise 28",
+   "op_science",
+   "1991-07-08",
+   "1991-07-12",
+   "10.7284/906997",
+   "https://www.rvdata.us/search/cruise/HOT-028",
+   "2026-12-04"
+  ],
+  [
+   "HOT-029",
+   "Hawaii Ocean Timeseries (HOT), Cruise 29",
+   "op_science",
+   "1991-08-08",
+   "1991-08-12",
+   "10.7284/906998",
+   "https://www.rvdata.us/search/cruise/HOT-029",
+   "2026-12-04"
+  ],
+  [
+   "HX203",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-03-08",
+   "1998-03-13",
+   "10.7284/901886",
+   "https://www.rvdata.us/search/cruise/HX203",
+   "2026-12-04"
+  ],
+  [
+   "HX204",
+   "Student Cruise",
+   "op_class",
+   "1998-03-20",
+   "1998-03-20",
+   "10.7284/901589",
+   "https://www.rvdata.us/search/cruise/HX204",
+   "2026-12-04"
+  ],
+  [
+   "HX205",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-03-31",
+   "1998-04-06",
+   "10.7284/901887",
+   "https://www.rvdata.us/search/cruise/HX205",
+   "2026-12-04"
+  ],
+  [
+   "HX206",
+   "Sediment Sampling in Resurrection and Aialik Bays",
+   "op_science",
+   "1998-04-17",
+   "1998-04-30",
+   "10.7284/901590",
+   "https://www.rvdata.us/search/cruise/HX206",
+   "2026-12-04"
+  ],
+  [
+   "HX207",
+   "Characteristics of Bacteria Native to Extremely Dilute Environments",
+   "op_science",
+   "1998-05-02",
+   "1998-05-02",
+   "10.7284/901591",
+   "https://www.rvdata.us/search/cruise/HX207",
+   "2026-12-04"
+  ],
+  [
+   "HX208",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-05-07",
+   "1998-05-13",
+   "10.7284/901888",
+   "https://www.rvdata.us/search/cruise/HX208",
+   "2026-12-04"
+  ],
+  [
+   "HX209",
+   "Prolonged Production and Trophic Transfer to Predators",
+   "op_science",
+   "1998-05-23",
+   "1998-06-23",
+   "10.7284/901592",
+   "https://www.rvdata.us/search/cruise/HX209",
+   "2026-12-04"
+  ],
+  [
+   "HX210",
+   "Sediment Quality in Depositional Areas of Shelikof Strait and Outermost Cook Inlet",
+   "op_science",
+   "1998-06-27",
+   "1998-07-05",
+   "10.7284/901593",
+   "https://www.rvdata.us/search/cruise/HX210",
+   "2026-12-04"
+  ],
+  [
+   "HX211",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-07-10",
+   "1998-07-16",
+   "10.7284/901889",
+   "https://www.rvdata.us/search/cruise/HX211",
+   "2026-12-04"
+  ],
+  [
+   "HX212",
+   "Influence of Harmful Algal Blooms on the Distribution and Ecology of High Level Marine Predators",
+   "op_science",
+   "1998-07-19",
+   "1998-08-11",
+   "10.7284/901594",
+   "https://www.rvdata.us/search/cruise/HX212",
+   "2026-12-04"
+  ],
+  [
+   "HX213",
+   "Prolonged Production and Trophic Transfer to Predators",
+   "op_science",
+   "1998-08-15",
+   "1998-09-06",
+   "10.7284/901595",
+   "https://www.rvdata.us/search/cruise/HX213",
+   "2026-12-04"
+  ],
+  [
+   "HX214",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-09-07",
+   "1998-09-28",
+   "10.7284/901834",
+   "https://www.rvdata.us/search/cruise/HX214",
+   "2026-12-04"
+  ],
+  [
+   "HX215",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-10-02",
+   "1998-10-08",
+   "10.7284/901596",
+   "https://www.rvdata.us/search/cruise/HX215",
+   "2026-12-04"
+  ],
+  [
+   "HX216",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1998-12-01",
+   "1998-12-07",
+   "10.7284/901890",
+   "https://www.rvdata.us/search/cruise/HX216",
+   "2026-12-04"
+  ],
+  [
+   "HX217",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "1999-03-14",
+   "1999-03-21",
+   "10.7284/901891",
+   "https://www.rvdata.us/search/cruise/HX217",
+   "2026-12-04"
+  ],
+  [
+   "HX220",
+   "Fisheries-Oceanography Coordinated Investigations (FOCI)",
+   "op_science",
+   "1999-05-17",
+   "1999-06-18",
+   "10.7284/902065",
+   "https://www.rvdata.us/search/cruise/HX220",
+   "2026-12-04"
+  ],
+  [
+   "HX222",
+   "Dynamics and Ecosystem Implications of Post-Bloom Production",
+   "op_science",
+   "1999-07-18",
+   "1999-08-22",
+   "10.7284/900813",
+   "https://www.rvdata.us/search/cruise/HX222",
+   "2026-12-04"
+  ],
+  [
+   "HX228",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-03-06",
+   "2000-03-14",
+   "10.7284/901827",
+   "https://www.rvdata.us/search/cruise/HX228",
+   "2026-12-04"
+  ],
+  [
+   "HX229",
+   "Student Cruise",
+   "op_class",
+   "2000-03-17",
+   "2000-03-17",
+   "10.7284/901597",
+   "https://www.rvdata.us/search/cruise/HX229",
+   "2026-12-04"
+  ],
+  [
+   "HX230",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-04-18",
+   "2000-04-25",
+   "10.7284/901869",
+   "https://www.rvdata.us/search/cruise/HX230",
+   "2026-12-04"
+  ],
+  [
+   "HX231",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-05-17",
+   "2000-05-25",
+   "10.7284/901892",
+   "https://www.rvdata.us/search/cruise/HX231",
+   "2026-12-04"
+  ],
+  [
+   "HX232",
+   "Plankton Study",
+   "op_science",
+   "2000-06-25",
+   "2000-07-19",
+   "10.7284/901058",
+   "https://www.rvdata.us/search/cruise/HX232",
+   "2026-12-04"
+  ],
+  [
+   "HX233",
+   "Western Aleutians Archaeological Paleobiological Project",
+   "op_science",
+   "2000-07-20",
+   "2000-08-09",
+   "10.7284/901201",
+   "https://www.rvdata.us/search/cruise/HX233",
+   "2026-12-04"
+  ],
+  [
+   "HX234",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-08-13",
+   "2000-08-22",
+   "10.7284/901893",
+   "https://www.rvdata.us/search/cruise/HX234",
+   "2026-12-04"
+  ],
+  [
+   "HX235",
+   "Tracer Based Examination of Halocline and Fresh Water Exchange in the Western Arctic",
+   "op_science",
+   "2000-08-25",
+   "2000-09-07",
+   "10.7284/901600",
+   "https://www.rvdata.us/search/cruise/HX235",
+   "2026-12-04"
+  ],
+  [
+   "HX236",
+   "Foraging Habitats and Migration Routes of the North Pacific Right Whale",
+   "op_science",
+   "2000-09-07",
+   "2000-09-18",
+   "10.7284/901601",
+   "https://www.rvdata.us/search/cruise/HX236",
+   "2026-12-04"
+  ],
+  [
+   "HX237",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-10-03",
+   "2000-10-10",
+   "10.7284/901894",
+   "https://www.rvdata.us/search/cruise/HX237",
+   "2026-12-04"
+  ],
+  [
+   "HX238",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2000-12-01",
+   "2000-12-08",
+   "10.7284/901896",
+   "https://www.rvdata.us/search/cruise/HX238",
+   "2026-12-04"
+  ],
+  [
+   "HX239",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-03-02",
+   "2001-03-13",
+   "10.7284/901602",
+   "https://www.rvdata.us/search/cruise/HX239",
+   "2026-12-04"
+  ],
+  [
+   "HX241",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-04-03",
+   "2001-04-14",
+   "10.7284/901603",
+   "https://www.rvdata.us/search/cruise/HX241",
+   "2026-12-04"
+  ],
+  [
+   "HX242",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-04-17",
+   "2001-05-01",
+   "10.7284/901868",
+   "https://www.rvdata.us/search/cruise/HX242",
+   "2026-12-04"
+  ],
+  [
+   "HX243",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-05-04",
+   "2001-05-14",
+   "10.7284/901901",
+   "https://www.rvdata.us/search/cruise/HX243",
+   "2026-12-04"
+  ],
+  [
+   "HX244",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-05-17",
+   "2001-05-31",
+   "10.7284/901902",
+   "https://www.rvdata.us/search/cruise/HX244",
+   "2026-12-04"
+  ],
+  [
+   "HX245",
+   "Foraging Habitats of Steller Sea Lions",
+   "op_science",
+   "2001-06-04",
+   "2001-06-25",
+   "10.7284/901492",
+   "https://www.rvdata.us/search/cruise/HX245",
+   "2026-12-04"
+  ],
+  [
+   "HX246",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-06-28",
+   "2001-07-09",
+   "10.7284/901903",
+   "https://www.rvdata.us/search/cruise/HX246",
+   "2026-12-04"
+  ],
+  [
+   "HX247",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-07-12",
+   "2001-07-27",
+   "10.7284/901904",
+   "https://www.rvdata.us/search/cruise/HX247",
+   "2026-12-04"
+  ],
+  [
+   "HX248",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-07-30",
+   "2001-08-08",
+   "10.7284/901905",
+   "https://www.rvdata.us/search/cruise/HX248",
+   "2026-12-04"
+  ],
+  [
+   "HX249",
+   "Nutrient Study",
+   "op_science",
+   "2001-08-11",
+   "2001-09-03",
+   "10.7284/901312",
+   "https://www.rvdata.us/search/cruise/HX249",
+   "2026-12-04"
+  ],
+  [
+   "HX250",
+   "Tracer Based Examination of Halocline and Fresh Water Exchange in the Western Arctic",
+   "op_science",
+   "2001-09-04",
+   "2001-09-16",
+   "10.7284/902118",
+   "https://www.rvdata.us/search/cruise/HX250",
+   "2026-12-04"
+  ],
+  [
+   "HX251",
+   "LExEn: Integrated Biogeochemical and Microbiological Studies of Cold, Anoxic Environments",
+   "op_science",
+   "2001-09-16",
+   "2001-10-02",
+   "10.7284/901748",
+   "https://www.rvdata.us/search/cruise/HX251",
+   "2026-12-04"
+  ],
+  [
+   "HX252",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-10-09",
+   "2001-10-18",
+   "10.7284/901906",
+   "https://www.rvdata.us/search/cruise/HX252",
+   "2026-12-04"
+  ],
+  [
+   "HX253",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2001-12-04",
+   "2001-12-11",
+   "10.7284/901872",
+   "https://www.rvdata.us/search/cruise/HX253",
+   "2026-12-04"
+  ],
+  [
+   "HX254",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-03-04",
+   "2002-03-12",
+   "10.7284/902352",
+   "https://www.rvdata.us/search/cruise/HX254",
+   "2026-12-04"
+  ],
+  [
+   "HX255",
+   "Gulf of Alaska Mooring",
+   "op_science",
+   "2002-03-14",
+   "2002-03-15",
+   "10.7284/902353",
+   "https://www.rvdata.us/search/cruise/HX255",
+   "2026-12-04"
+  ],
+  [
+   "HX256",
+   "Student Cruise",
+   "op_class",
+   "2002-03-22",
+   "2002-03-22",
+   "10.7284/902354",
+   "https://www.rvdata.us/search/cruise/HX256",
+   "2026-12-04"
+  ],
+  [
+   "HX257",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-04-05",
+   "2002-04-13",
+   "10.7284/902355",
+   "https://www.rvdata.us/search/cruise/HX257",
+   "2026-12-04"
+  ],
+  [
+   "HX258",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-04-30",
+   "2002-05-08",
+   "10.7284/902356",
+   "https://www.rvdata.us/search/cruise/HX258",
+   "2026-12-04"
+  ],
+  [
+   "HX259",
+   "Foraging Habitats of Steller Sea Lions",
+   "op_science",
+   "2002-05-16",
+   "2002-06-19",
+   "10.7284/902357",
+   "https://www.rvdata.us/search/cruise/HX259",
+   "2026-12-04"
+  ],
+  [
+   "HX260",
+   "Shelf-Basin Interactions (SBI) - Moorings",
+   "op_science",
+   "2002-06-20",
+   "2002-06-28",
+   "10.7284/901605",
+   "https://www.rvdata.us/search/cruise/HX260",
+   "2026-12-04"
+  ],
+  [
+   "HX261",
+   "Bering Sea Benthic Amphipod Community",
+   "op_science",
+   "2002-06-29",
+   "2002-07-15",
+   "10.7284/901606",
+   "https://www.rvdata.us/search/cruise/HX261",
+   "2026-12-04"
+  ],
+  [
+   "HX262",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-07-19",
+   "2002-07-27",
+   "10.7284/901607",
+   "https://www.rvdata.us/search/cruise/HX262",
+   "2026-12-04"
+  ],
+  [
+   "HX263",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-08-13",
+   "2002-08-21",
+   "10.7284/901608",
+   "https://www.rvdata.us/search/cruise/HX263",
+   "2026-12-04"
+  ],
+  [
+   "HX264",
+   "Gulf of Alaska Mooring",
+   "op_science",
+   "2002-08-23",
+   "2002-08-24",
+   "10.7284/902358",
+   "https://www.rvdata.us/search/cruise/HX264",
+   "2026-12-04"
+  ],
+  [
+   "HX265",
+   "Bering Sea Benthic Amphipod Community",
+   "op_science",
+   "2002-08-30",
+   "2002-09-24",
+   "10.7284/901609",
+   "https://www.rvdata.us/search/cruise/HX265",
+   "2026-12-04"
+  ],
+  [
+   "HX266",
+   "Gravel Resource Potential in the Southeast Chukchi Sea",
+   "op_science",
+   "2002-09-16",
+   "2002-09-19",
+   "10.7284/901610",
+   "https://www.rvdata.us/search/cruise/HX266",
+   "2026-12-04"
+  ],
+  [
+   "HX267",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-10-01",
+   "2002-10-09",
+   "10.7284/901611",
+   "https://www.rvdata.us/search/cruise/HX267",
+   "2026-12-04"
+  ],
+  [
+   "HX268",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2002-12-03",
+   "2002-12-11",
+   "10.7284/901612",
+   "https://www.rvdata.us/search/cruise/HX268",
+   "2026-12-04"
+  ],
+  [
+   "HX269",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-03-04",
+   "2003-03-12",
+   "10.7284/901613",
+   "https://www.rvdata.us/search/cruise/HX269",
+   "2026-12-04"
+  ],
+  [
+   "HX270",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-04-01",
+   "2003-04-09",
+   "10.7284/901614",
+   "https://www.rvdata.us/search/cruise/HX270",
+   "2026-12-04"
+  ],
+  [
+   "HX271",
+   "GLOBEC: Responses of the Neocalanus spp. - Microplankton Community to Physical Forcing",
+   "op_science",
+   "2003-04-24",
+   "2003-05-15",
+   "10.7284/901620",
+   "https://www.rvdata.us/search/cruise/HX271",
+   "2026-12-04"
+  ],
+  [
+   "HX272",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-05-23",
+   "2003-05-31",
+   "10.7284/901624",
+   "https://www.rvdata.us/search/cruise/HX272",
+   "2026-12-04"
+  ],
+  [
+   "HX273",
+   "Bering Sea Benthic Amphipod Community",
+   "op_science",
+   "2003-06-13",
+   "2003-06-29",
+   "10.7284/901588",
+   "https://www.rvdata.us/search/cruise/HX273",
+   "2026-12-04"
+  ],
+  [
+   "HX274",
+   "Extended Measurements in the Bering Strait",
+   "op_science",
+   "2003-06-30",
+   "2003-07-09",
+   "10.7284/901626",
+   "https://www.rvdata.us/search/cruise/HX274",
+   "2026-12-04"
+  ],
+  [
+   "HX275",
+   "GLOBEC: Responses of the Neocalanus spp. - Microplankton Community to Physical Forcing",
+   "op_science",
+   "2003-07-20",
+   "2003-08-11",
+   "10.7284/901627",
+   "https://www.rvdata.us/search/cruise/HX275",
+   "2026-12-04"
+  ],
+  [
+   "HX276",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-08-13",
+   "2003-08-21",
+   "10.7284/901628",
+   "https://www.rvdata.us/search/cruise/HX276",
+   "2026-12-04"
+  ],
+  [
+   "HX277",
+   "LExEn: Integrated Biogeochemical and Microbiological Studies of Cold, Anoxic Environments",
+   "op_science",
+   "2003-08-25",
+   "2003-09-13",
+   "10.7284/901776",
+   "https://www.rvdata.us/search/cruise/HX277",
+   "2026-12-04"
+  ],
+  [
+   "HX278",
+   "Bering Sea Benthic Amphipod Community",
+   "op_science",
+   "2003-09-14",
+   "2003-09-30",
+   "10.7284/901629",
+   "https://www.rvdata.us/search/cruise/HX278",
+   "2026-12-04"
+  ],
+  [
+   "HX279",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-10-08",
+   "2003-10-16",
+   "10.7284/901630",
+   "https://www.rvdata.us/search/cruise/HX279",
+   "2026-12-04"
+  ],
+  [
+   "HX280",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2003-12-02",
+   "2003-12-10",
+   "10.7284/900814",
+   "https://www.rvdata.us/search/cruise/HX280",
+   "2026-12-04"
+  ],
+  [
+   "HX281",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-03-19",
+   "2004-03-27",
+   "10.7284/901707",
+   "https://www.rvdata.us/search/cruise/HX281",
+   "2026-12-04"
+  ],
+  [
+   "HX282",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-04-07",
+   "2004-04-07",
+   "10.7284/901907",
+   "https://www.rvdata.us/search/cruise/HX282",
+   "2026-12-04"
+  ],
+  [
+   "HX283",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-05-03",
+   "2004-05-11",
+   "10.7284/901634",
+   "https://www.rvdata.us/search/cruise/HX283",
+   "2026-12-04"
+  ],
+  [
+   "HX284",
+   "Fisheries-Oceanography Coordinated Investigations (FOCI)",
+   "op_science",
+   "2004-05-15",
+   "2004-05-26",
+   "10.7284/901635",
+   "https://www.rvdata.us/search/cruise/HX284",
+   "2026-12-04"
+  ],
+  [
+   "HX285",
+   "Establishing Marine Varve Thickness as a Proxy for Annual Climate Variability",
+   "op_science",
+   "2004-06-14",
+   "2004-06-22",
+   "10.7284/901636",
+   "https://www.rvdata.us/search/cruise/HX285",
+   "2026-12-04"
+  ],
+  [
+   "HX286",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-06-27",
+   "2004-07-05",
+   "10.7284/901637",
+   "https://www.rvdata.us/search/cruise/HX286",
+   "2026-12-04"
+  ],
+  [
+   "HX287",
+   "Fisheries-Oceanography Coordinated Investigations (FOCI)",
+   "op_science",
+   "2004-07-08",
+   "2004-07-19",
+   "10.7284/901638",
+   "https://www.rvdata.us/search/cruise/HX287",
+   "2026-12-04"
+  ],
+  [
+   "HX288",
+   "Cross-shelf Transport and Post-Bloom New Production",
+   "op_science",
+   "2004-07-23",
+   "2004-08-20",
+   "10.7284/901639",
+   "https://www.rvdata.us/search/cruise/HX288",
+   "2026-12-04"
+  ],
+  [
+   "HX289",
+   "Gravel Resource Potential in the Southeast Chukchi Sea",
+   "op_science",
+   "2004-08-24",
+   "2004-08-28",
+   "10.7284/901640",
+   "https://www.rvdata.us/search/cruise/HX289",
+   "2026-12-04"
+  ],
+  [
+   "HX290",
+   "Shelf-Basin Interactions (SBI) - Moorings",
+   "op_science",
+   "2004-08-29",
+   "2004-09-06",
+   "10.7284/901641",
+   "https://www.rvdata.us/search/cruise/HX290",
+   "2026-12-04"
+  ],
+  [
+   "HX291",
+   "Mooring Recovery",
+   "op_service",
+   "2004-09-06",
+   "2004-09-10",
+   "10.7284/901642",
+   "https://www.rvdata.us/search/cruise/HX291",
+   "2026-12-04"
+  ],
+  [
+   "HX292",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-09-30",
+   "2004-10-08",
+   "10.7284/901643",
+   "https://www.rvdata.us/search/cruise/HX292",
+   "2026-12-04"
+  ],
+  [
+   "HX293",
+   "GLOBEC Long Term Observation Program (LTOP)",
+   "op_science",
+   "2004-12-01",
+   "2004-12-09",
+   "10.7284/901644",
+   "https://www.rvdata.us/search/cruise/HX293",
+   "2026-12-04"
+  ]
+ ]
+}

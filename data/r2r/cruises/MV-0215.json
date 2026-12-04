@@ -1,0 +1,1575 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0215",
+ "name": "Clifford A. Barnes",
+ "r2r_id": "Clifford A. Barnes",
+ "r2r_shortname": "Barnes",
+ "match": "mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Barnes",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Clifford%20A.%20Barnes",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "CB913",
+   "Student Cruise",
+   "op_class",
+   "2008-04-05",
+   "2008-04-08",
+   "10.7284/901122",
+   "https://www.rvdata.us/search/cruise/CB913",
+   "2026-12-04"
+  ],
+  [
+   "CB914",
+   "Forays and Foraging by Marine Zooplankton",
+   "op_science",
+   "2008-04-14",
+   "2008-04-17",
+   "10.7284/901353",
+   "https://www.rvdata.us/search/cruise/CB914",
+   "2026-12-04"
+  ],
+  [
+   "CB915",
+   "Habitat Modification Due to Sediment Gravity Flows",
+   "op_science",
+   "2008-04-23",
+   "2008-04-26",
+   "10.7284/901354",
+   "https://www.rvdata.us/search/cruise/CB915",
+   "2026-12-04"
+  ],
+  [
+   "CB916",
+   "Quantifying the Role of Group I Crenarchaeota in the Marine Nitrogen Cycle",
+   "op_science",
+   "2008-04-29",
+   "2008-05-01",
+   "10.7284/901124",
+   "https://www.rvdata.us/search/cruise/CB916",
+   "2026-12-04"
+  ],
+  [
+   "CB917",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2008-06-09",
+   "2008-06-09",
+   "10.7284/901480",
+   "https://www.rvdata.us/search/cruise/CB917",
+   "2026-12-04"
+  ],
+  [
+   "CB918",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2008-06-17",
+   "2008-07-01",
+   "10.7284/901125",
+   "https://www.rvdata.us/search/cruise/CB918",
+   "2026-12-04"
+  ],
+  [
+   "CB919",
+   "Coastal Margin Observation and Prediction (CMOP)",
+   "op_science",
+   "2008-07-09",
+   "2008-07-24",
+   "10.7284/901126",
+   "https://www.rvdata.us/search/cruise/CB919",
+   "2026-12-04"
+  ],
+  [
+   "CB920",
+   "In Situ Zooplankton Movement and Trophic Impacts in Thin Layers",
+   "op_science",
+   "2008-08-04",
+   "2008-08-07",
+   "10.7284/901127",
+   "https://www.rvdata.us/search/cruise/CB920",
+   "2026-12-04"
+  ],
+  [
+   "CB921",
+   "Quantifying the Role of Group I Crenarchaeota in the Marine Nitrogen Cycle",
+   "op_science",
+   "2008-08-18",
+   "2008-08-21",
+   "10.7284/901128",
+   "https://www.rvdata.us/search/cruise/CB921",
+   "2026-12-04"
+  ],
+  [
+   "CB922",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2008-09-03",
+   "2008-09-14",
+   "10.7284/901481",
+   "https://www.rvdata.us/search/cruise/CB922",
+   "2026-12-04"
+  ],
+  [
+   "CB923",
+   "Documenting Fine-Sediment Import and Export for Contrasting Mesotidal Flats",
+   "op_science",
+   "2008-09-21",
+   "2008-09-24",
+   "10.7284/901132",
+   "https://www.rvdata.us/search/cruise/CB923",
+   "2026-12-04"
+  ],
+  [
+   "CB924",
+   "Quantifying the Role of Group I Crenarchaeota in the Marine Nitrogen Cycle",
+   "op_science",
+   "2008-10-06",
+   "2008-10-08",
+   "10.7284/901133",
+   "https://www.rvdata.us/search/cruise/CB924",
+   "2026-12-04"
+  ],
+  [
+   "CB925",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2008-10-13",
+   "2008-10-13",
+   "10.7284/901486",
+   "https://www.rvdata.us/search/cruise/CB925",
+   "2026-12-04"
+  ],
+  [
+   "CB926",
+   "Student Cruise",
+   "op_class",
+   "2008-10-21",
+   "2008-10-22",
+   "10.7284/901110",
+   "https://www.rvdata.us/search/cruise/CB926",
+   "2026-12-04"
+  ],
+  [
+   "CB927",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2008-12-01",
+   "2008-12-02",
+   "10.7284/901111",
+   "https://www.rvdata.us/search/cruise/CB927",
+   "2026-12-04"
+  ],
+  [
+   "CB928",
+   "Quantifying the Role of Group I Crenarchaeota in the Marine Nitrogen Cycle",
+   "op_science",
+   "2008-12-08",
+   "2008-12-11",
+   "10.7284/901495",
+   "https://www.rvdata.us/search/cruise/CB928",
+   "2026-12-04"
+  ],
+  [
+   "CB929",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2009-03-03",
+   "2009-03-03",
+   "10.7284/901112",
+   "https://www.rvdata.us/search/cruise/CB929",
+   "2026-12-04"
+  ],
+  [
+   "CB930",
+   "Direct Estimation of Topographic Form Drag from Seafloor Pressure Measurement",
+   "op_science",
+   "2009-03-09",
+   "2009-03-12",
+   "10.7284/903465",
+   "https://www.rvdata.us/search/cruise/CB930",
+   "2026-12-04"
+  ],
+  [
+   "CB931",
+   "Student Cruise",
+   "op_class",
+   "2009-04-03",
+   "2009-04-07",
+   "10.7284/903466",
+   "https://www.rvdata.us/search/cruise/CB931",
+   "2026-12-04"
+  ],
+  [
+   "CB932",
+   "Student Cruise",
+   "op_class",
+   "2009-05-05",
+   "2009-05-07",
+   "10.7284/903467",
+   "https://www.rvdata.us/search/cruise/CB932",
+   "2026-12-04"
+  ],
+  [
+   "CB933",
+   "Quantifying the Role of Group I Crenarchaeota in the Marine Nitrogen Cycle",
+   "op_science",
+   "2009-05-11",
+   "2009-05-15",
+   "10.7284/903468",
+   "https://www.rvdata.us/search/cruise/CB933",
+   "2026-12-04"
+  ],
+  [
+   "CB934",
+   "Quorum-Sensing and the Carbon Cycle",
+   "op_science",
+   "2009-06-13",
+   "2009-06-27",
+   "10.7284/901113",
+   "https://www.rvdata.us/search/cruise/CB934",
+   "2026-12-04"
+  ],
+  [
+   "CB935",
+   "Student Cruise",
+   "op_class",
+   "2009-07-09",
+   "2009-07-09",
+   "10.7284/901389",
+   "https://www.rvdata.us/search/cruise/CB935",
+   "2026-12-04"
+  ],
+  [
+   "CB936",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2009-07-27",
+   "2009-07-27",
+   "10.7284/901456",
+   "https://www.rvdata.us/search/cruise/CB936",
+   "2026-12-04"
+  ],
+  [
+   "CB937",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2009-09-12",
+   "2009-09-29",
+   "10.7284/903469",
+   "https://www.rvdata.us/search/cruise/CB937",
+   "2026-12-04"
+  ],
+  [
+   "CB939",
+   "Student Cruise",
+   "op_class",
+   "2010-04-24",
+   "2010-04-28",
+   "10.7284/903470",
+   "https://www.rvdata.us/search/cruise/CB939",
+   "2026-12-04"
+  ],
+  [
+   "CB940",
+   "Student Cruise",
+   "op_class",
+   "2010-05-03",
+   "2010-05-07",
+   "10.7284/903471",
+   "https://www.rvdata.us/search/cruise/CB940",
+   "2026-12-04"
+  ],
+  [
+   "CB941",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2010-05-24",
+   "2010-05-24",
+   "10.7284/901966",
+   "https://www.rvdata.us/search/cruise/CB941",
+   "2026-12-04"
+  ],
+  [
+   "CB942",
+   "Nitrogen Isotope and N2/Ar Biogeochemistry of the Peru Suboxic Zone",
+   "op_science",
+   "2010-06-20",
+   "2010-06-21",
+   "10.7284/901962",
+   "https://www.rvdata.us/search/cruise/CB942",
+   "2026-12-04"
+  ],
+  [
+   "CB943",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2010-06-22",
+   "2010-06-24",
+   "10.7284/901147",
+   "https://www.rvdata.us/search/cruise/CB943",
+   "2026-12-04"
+  ],
+  [
+   "CB944",
+   "Physiology and Genetics of Globally Significant Ammonia-Oxidizing Archaea",
+   "op_science",
+   "2010-07-06",
+   "2010-07-08",
+   "10.7284/901146",
+   "https://www.rvdata.us/search/cruise/CB944",
+   "2026-12-04"
+  ],
+  [
+   "CB945",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2010-07-19",
+   "2010-07-19",
+   "10.7284/901148",
+   "https://www.rvdata.us/search/cruise/CB945",
+   "2026-12-04"
+  ],
+  [
+   "CB946",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2010-07-21",
+   "2010-07-23",
+   "10.7284/901145",
+   "https://www.rvdata.us/search/cruise/CB946",
+   "2026-12-04"
+  ],
+  [
+   "CB947",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2010-07-28",
+   "2010-08-31",
+   "10.7284/903472",
+   "https://www.rvdata.us/search/cruise/CB947",
+   "2026-12-04"
+  ],
+  [
+   "CB948",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2010-08-25",
+   "2010-08-27",
+   "10.7284/901156",
+   "https://www.rvdata.us/search/cruise/CB948",
+   "2026-12-04"
+  ],
+  [
+   "CB949",
+   "Linking Protein Degradation to Peptide and Amino Acid Compositions",
+   "op_science",
+   "2010-09-08",
+   "2010-09-17",
+   "10.7284/903473",
+   "https://www.rvdata.us/search/cruise/CB949",
+   "2026-12-04"
+  ],
+  [
+   "CB950",
+   "Direct Estimation of Topographic Form Drag from Seafloor Pressure Measurement",
+   "op_science",
+   "2010-10-26",
+   "2010-10-31",
+   "10.7284/901185",
+   "https://www.rvdata.us/search/cruise/CB950",
+   "2026-12-04"
+  ],
+  [
+   "CB952",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2011-01-10",
+   "2011-01-10",
+   "10.7284/901188",
+   "https://www.rvdata.us/search/cruise/CB952",
+   "2026-12-04"
+  ],
+  [
+   "CB953",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2011-01-13",
+   "2011-01-21",
+   "10.7284/901178",
+   "https://www.rvdata.us/search/cruise/CB953",
+   "2026-12-04"
+  ],
+  [
+   "CB954",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2011-01-31",
+   "2011-02-06",
+   "10.7284/901184",
+   "https://www.rvdata.us/search/cruise/CB954",
+   "2026-12-04"
+  ],
+  [
+   "CB955",
+   "Nitrogen Isotope and N2/Ar Biogeochemistry of the Peru Suboxic Zone",
+   "op_science",
+   "2011-04-07",
+   "2011-04-09",
+   "10.7284/901202",
+   "https://www.rvdata.us/search/cruise/CB955",
+   "2026-12-04"
+  ],
+  [
+   "CB956",
+   "Student Cruise",
+   "op_class",
+   "2011-04-16",
+   "2011-04-20",
+   "10.7284/902010",
+   "https://www.rvdata.us/search/cruise/CB956",
+   "2026-12-04"
+  ],
+  [
+   "CB957",
+   "Student Cruise",
+   "op_class",
+   "2011-05-03",
+   "2011-05-05",
+   "10.7284/902019",
+   "https://www.rvdata.us/search/cruise/CB957",
+   "2026-12-04"
+  ],
+  [
+   "CB958",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2011-06-21",
+   "2011-06-23",
+   "10.7284/902085",
+   "https://www.rvdata.us/search/cruise/CB958",
+   "2026-12-04"
+  ],
+  [
+   "CB959",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2011-06-27",
+   "2011-06-27",
+   "10.7284/902084",
+   "https://www.rvdata.us/search/cruise/CB959",
+   "2026-12-04"
+  ],
+  [
+   "CB960",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2011-07-18",
+   "2011-07-22",
+   "10.7284/902686",
+   "https://www.rvdata.us/search/cruise/CB960",
+   "2026-12-04"
+  ],
+  [
+   "CB961",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2011-07-25",
+   "2011-07-27",
+   "10.7284/902088",
+   "https://www.rvdata.us/search/cruise/CB961",
+   "2026-12-04"
+  ],
+  [
+   "CB962",
+   "Nitrogen Isotope and N2/Ar Biogeochemistry of the Peru Suboxic Zone",
+   "op_science",
+   "2011-07-28",
+   "2011-07-29",
+   "10.7284/902094",
+   "https://www.rvdata.us/search/cruise/CB962",
+   "2026-12-04"
+  ],
+  [
+   "CB963",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2011-08-16",
+   "2011-08-18",
+   "10.7284/902797",
+   "https://www.rvdata.us/search/cruise/CB963",
+   "2026-12-04"
+  ],
+  [
+   "CB964",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2011-08-19",
+   "2011-08-19",
+   "10.7284/902098",
+   "https://www.rvdata.us/search/cruise/CB964",
+   "2026-12-04"
+  ],
+  [
+   "CB965",
+   "Linking Protein Degradation to Peptide and Amino Acid Compositions",
+   "op_science",
+   "2011-09-08",
+   "2011-09-19",
+   "10.7284/902691",
+   "https://www.rvdata.us/search/cruise/CB965",
+   "2026-12-04"
+  ],
+  [
+   "CB966",
+   "Physiology and Genetics of Globally Significant Ammonia-Oxidizing Archaea",
+   "op_science",
+   "2011-09-23",
+   "2011-09-27",
+   "10.7284/902105",
+   "https://www.rvdata.us/search/cruise/CB966",
+   "2026-12-04"
+  ],
+  [
+   "CB951",
+   "Direct Estimation of Topographic Form Drag from Seafloor Pressure Measurement",
+   "op_science",
+   "2011-11-03",
+   "2011-11-03",
+   "10.7284/901186",
+   "https://www.rvdata.us/search/cruise/CB951",
+   "2026-12-04"
+  ],
+  [
+   "CB967",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2011-11-28",
+   "2011-12-02",
+   "10.7284/902136",
+   "https://www.rvdata.us/search/cruise/CB967",
+   "2026-12-04"
+  ],
+  [
+   "CB968",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-01-13",
+   "2012-01-23",
+   "10.7284/901362",
+   "https://www.rvdata.us/search/cruise/CB968",
+   "2026-12-04"
+  ],
+  [
+   "CB969",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-01-29",
+   "2012-02-06",
+   "10.7284/901533",
+   "https://www.rvdata.us/search/cruise/CB969",
+   "2026-12-04"
+  ],
+  [
+   "CB970",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2012-04-02",
+   "2012-04-06",
+   "10.7284/901070",
+   "https://www.rvdata.us/search/cruise/CB970",
+   "2026-12-04"
+  ],
+  [
+   "CB971",
+   "Effects of Ocean Acidification on Crustacean Zooplankton",
+   "op_science",
+   "2012-04-09",
+   "2012-04-11",
+   "10.7284/902015",
+   "https://www.rvdata.us/search/cruise/CB971",
+   "2026-12-04"
+  ],
+  [
+   "CB972",
+   "Student Cruise",
+   "op_class",
+   "2012-04-14",
+   "2012-04-18",
+   "10.7284/902150",
+   "https://www.rvdata.us/search/cruise/CB972",
+   "2026-12-04"
+  ],
+  [
+   "CB973",
+   "Student Cruise",
+   "op_class",
+   "2012-04-30",
+   "2012-05-04",
+   "10.7284/901961",
+   "https://www.rvdata.us/search/cruise/CB973",
+   "2026-12-04"
+  ],
+  [
+   "CB974",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2012-05-07",
+   "2012-05-13",
+   "10.7284/902502",
+   "https://www.rvdata.us/search/cruise/CB974",
+   "2026-12-04"
+  ],
+  [
+   "CB975",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2012-06-10",
+   "2012-06-15",
+   "10.7284/902503",
+   "https://www.rvdata.us/search/cruise/CB975",
+   "2026-12-04"
+  ],
+  [
+   "CB976",
+   "Effects of Ocean Acidification on Crustacean Zooplankton",
+   "op_science",
+   "2012-06-17",
+   "2012-06-19",
+   "10.7284/902505",
+   "https://www.rvdata.us/search/cruise/CB976",
+   "2026-12-04"
+  ],
+  [
+   "CB977",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2012-06-25",
+   "2012-06-28",
+   "10.7284/902495",
+   "https://www.rvdata.us/search/cruise/CB977",
+   "2026-12-04"
+  ],
+  [
+   "CB978",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2012-06-29",
+   "2012-06-30",
+   "10.7284/902099",
+   "https://www.rvdata.us/search/cruise/CB978",
+   "2026-12-04"
+  ],
+  [
+   "CB979",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2012-07-08",
+   "2012-07-13",
+   "10.7284/902518",
+   "https://www.rvdata.us/search/cruise/CB979",
+   "2026-12-04"
+  ],
+  [
+   "CB980",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2012-07-16",
+   "2012-07-22",
+   "10.7284/902520",
+   "https://www.rvdata.us/search/cruise/CB980",
+   "2026-12-04"
+  ],
+  [
+   "CB981",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2012-07-26",
+   "2012-07-27",
+   "10.7284/902494",
+   "https://www.rvdata.us/search/cruise/CB981",
+   "2026-12-04"
+  ],
+  [
+   "CB982",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2012-08-05",
+   "2012-08-10",
+   "10.7284/902540",
+   "https://www.rvdata.us/search/cruise/CB982",
+   "2026-12-04"
+  ],
+  [
+   "CB983",
+   "Role of Regenerated Nitrogen for Rocky Shore Productivity",
+   "op_science",
+   "2012-08-14",
+   "2012-08-16",
+   "10.7284/902207",
+   "https://www.rvdata.us/search/cruise/CB983",
+   "2026-12-04"
+  ],
+  [
+   "CB984",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-08-22",
+   "2012-08-22",
+   "10.7284/902462",
+   "https://www.rvdata.us/search/cruise/CB984",
+   "2026-12-04"
+  ],
+  [
+   "CB985",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2012-08-25",
+   "2012-08-30",
+   "10.7284/902527",
+   "https://www.rvdata.us/search/cruise/CB985",
+   "2026-12-04"
+  ],
+  [
+   "CB986",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2012-09-01",
+   "2012-09-06",
+   "10.7284/902539",
+   "https://www.rvdata.us/search/cruise/CB986",
+   "2026-12-04"
+  ],
+  [
+   "CB987",
+   "Linking Protein Degradation to Peptide and Amino Acid Compositions",
+   "op_science",
+   "2012-09-11",
+   "2012-09-19",
+   "10.7284/902477",
+   "https://www.rvdata.us/search/cruise/CB987",
+   "2026-12-04"
+  ],
+  [
+   "CB988",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2012-09-30",
+   "2012-10-05",
+   "10.7284/902568",
+   "https://www.rvdata.us/search/cruise/CB988",
+   "2026-12-04"
+  ],
+  [
+   "CB989",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2012-10-09",
+   "2012-10-13",
+   "10.7284/902639",
+   "https://www.rvdata.us/search/cruise/CB989",
+   "2026-12-04"
+  ],
+  [
+   "CB990",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-10-19",
+   "2012-10-19",
+   "10.7284/902672",
+   "https://www.rvdata.us/search/cruise/CB990",
+   "2026-12-04"
+  ],
+  [
+   "CB991",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-11-09",
+   "2012-11-09",
+   "10.7284/902186",
+   "https://www.rvdata.us/search/cruise/CB991",
+   "2026-12-04"
+  ],
+  [
+   "CB992",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2012-12-12",
+   "2012-12-12",
+   "10.7284/902266",
+   "https://www.rvdata.us/search/cruise/CB992",
+   "2026-12-04"
+  ],
+  [
+   "CB993",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2013-01-11",
+   "2013-01-20",
+   "10.7284/902445",
+   "https://www.rvdata.us/search/cruise/CB993",
+   "2026-12-04"
+  ],
+  [
+   "CB994",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2013-01-27",
+   "2013-02-02",
+   "10.7284/902703",
+   "https://www.rvdata.us/search/cruise/CB994",
+   "2026-12-04"
+  ],
+  [
+   "CB995",
+   "PHOtosynthesis, Respiration, and Carbon-balance Yielding System (PHORCYS)",
+   "op_science",
+   "2013-02-21",
+   "2013-02-21",
+   "10.7284/902134",
+   "https://www.rvdata.us/search/cruise/CB995",
+   "2026-12-04"
+  ],
+  [
+   "CB996",
+   "PHOtosynthesis, Respiration, and Carbon-balance Yielding System (PHORCYS)",
+   "op_science",
+   "2013-03-28",
+   "2013-03-28",
+   "10.7284/902364",
+   "https://www.rvdata.us/search/cruise/CB996",
+   "2026-12-04"
+  ],
+  [
+   "CB998",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2013-04-12",
+   "2013-04-16",
+   "10.7284/903412",
+   "https://www.rvdata.us/search/cruise/CB998",
+   "2026-12-04"
+  ],
+  [
+   "CB999",
+   "Student Cruise",
+   "op_class",
+   "2013-04-20",
+   "2013-04-24",
+   "10.7284/901989",
+   "https://www.rvdata.us/search/cruise/CB999",
+   "2026-12-04"
+  ],
+  [
+   "CB1000",
+   "Student Cruise",
+   "op_class",
+   "2013-05-07",
+   "2013-05-09",
+   "10.7284/902794",
+   "https://www.rvdata.us/search/cruise/CB1000",
+   "2026-12-04"
+  ],
+  [
+   "CB1001",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2013-05-28",
+   "2013-06-03",
+   "10.7284/902011",
+   "https://www.rvdata.us/search/cruise/CB1001",
+   "2026-12-04"
+  ],
+  [
+   "CB1002",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2013-06-09",
+   "2013-06-14",
+   "10.7284/902746",
+   "https://www.rvdata.us/search/cruise/CB1002",
+   "2026-12-04"
+  ],
+  [
+   "CB1003",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2013-07-07",
+   "2013-07-12",
+   "10.7284/900826",
+   "https://www.rvdata.us/search/cruise/CB1003",
+   "2026-12-04"
+  ],
+  [
+   "CB1004",
+   "Microbial Observatory: Evolution and Diversity of Biochemical Pathways",
+   "op_science",
+   "2013-07-15",
+   "2013-07-15",
+   "10.7284/902149",
+   "https://www.rvdata.us/search/cruise/CB1004",
+   "2026-12-04"
+  ],
+  [
+   "CB1005",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2013-08-04",
+   "2013-08-09",
+   "10.7284/902740",
+   "https://www.rvdata.us/search/cruise/CB1005",
+   "2026-12-04"
+  ],
+  [
+   "CB1006",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2013-08-19",
+   "2013-08-23",
+   "10.7284/902017",
+   "https://www.rvdata.us/search/cruise/CB1006",
+   "2026-12-04"
+  ],
+  [
+   "CB1007",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2013-08-30",
+   "2013-09-07",
+   "10.7284/902917",
+   "https://www.rvdata.us/search/cruise/CB1007",
+   "2026-12-04"
+  ],
+  [
+   "CB1008",
+   "Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2013-09-10",
+   "2013-09-17",
+   "10.7284/902918",
+   "https://www.rvdata.us/search/cruise/CB1008",
+   "2026-12-04"
+  ],
+  [
+   "CB1009",
+   "Consequences of Hypoxia on Food Web Linkages in a Pelagic Marine Ecosystem",
+   "op_science",
+   "2013-09-29",
+   "2013-10-04",
+   "10.7284/903071",
+   "https://www.rvdata.us/search/cruise/CB1009",
+   "2026-12-04"
+  ],
+  [
+   "CB1010",
+   "Multibeam Training",
+   "op_training",
+   "2013-10-17",
+   "2013-10-19",
+   "10.7284/903026",
+   "https://www.rvdata.us/search/cruise/CB1010",
+   "2026-12-04"
+  ],
+  [
+   "CB1011",
+   "Multibeam Training",
+   "op_training",
+   "2013-11-11",
+   "2013-11-11",
+   "10.7284/903041",
+   "https://www.rvdata.us/search/cruise/CB1011",
+   "2026-12-04"
+  ],
+  [
+   "CB1012",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2013-11-18",
+   "2013-11-22",
+   "10.7284/900786",
+   "https://www.rvdata.us/search/cruise/CB1012",
+   "2026-12-04"
+  ],
+  [
+   "CB1013",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2014-04-10",
+   "2014-04-14",
+   "10.7284/903042",
+   "https://www.rvdata.us/search/cruise/CB1013",
+   "2026-12-04"
+  ],
+  [
+   "CB1014",
+   "Student Cruise",
+   "op_class",
+   "2014-04-19",
+   "2014-04-23",
+   "10.7284/903043",
+   "https://www.rvdata.us/search/cruise/CB1014",
+   "2026-12-04"
+  ],
+  [
+   "CB1015",
+   "Student Cruise",
+   "op_class",
+   "2014-05-06",
+   "2014-05-07",
+   "10.7284/903309",
+   "https://www.rvdata.us/search/cruise/CB1015",
+   "2026-12-04"
+  ],
+  [
+   "CB1016",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2014-05-09",
+   "2014-05-10",
+   "10.7284/903313",
+   "https://www.rvdata.us/search/cruise/CB1016",
+   "2026-12-04"
+  ],
+  [
+   "CB1017",
+   "Student Cruise",
+   "op_class",
+   "2014-06-30",
+   "2014-06-30",
+   "10.7284/903214",
+   "https://www.rvdata.us/search/cruise/CB1017",
+   "2026-12-04"
+  ],
+  [
+   "CB1018",
+   "Student Cruise",
+   "op_class",
+   "2014-07-01",
+   "2014-07-03",
+   "10.7284/903420",
+   "https://www.rvdata.us/search/cruise/CB1018",
+   "2026-12-04"
+  ],
+  [
+   "CB1019",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2014-07-14",
+   "2014-07-18",
+   "10.7284/903409",
+   "https://www.rvdata.us/search/cruise/CB1019",
+   "2026-12-04"
+  ],
+  [
+   "CB1020",
+   "Significance of Nitrification in Shaping Planktonic Biodiversity in the Ocean",
+   "op_science",
+   "2014-08-12",
+   "2014-08-14",
+   "10.7284/904081",
+   "https://www.rvdata.us/search/cruise/CB1020",
+   "2026-12-04"
+  ],
+  [
+   "CB1021",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2014-08-17",
+   "2014-08-21",
+   "10.7284/904073",
+   "https://www.rvdata.us/search/cruise/CB1021",
+   "2026-12-04"
+  ],
+  [
+   "CB1022",
+   "PHOtosynthesis, Respiration, and Carbon-balance Yielding System (PHORCYS)/ Impact of Suboxia on Sinking Particles",
+   "op_science",
+   "2014-09-06",
+   "2014-09-19",
+   "10.7284/902713",
+   "https://www.rvdata.us/search/cruise/CB1022",
+   "2026-12-04"
+  ],
+  [
+   "CB1023",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2014-09-29",
+   "2014-10-03",
+   "10.7284/900831",
+   "https://www.rvdata.us/search/cruise/CB1023",
+   "2026-12-04"
+  ],
+  [
+   "CB1024",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2014-10-15",
+   "2014-10-16",
+   "10.7284/902700",
+   "https://www.rvdata.us/search/cruise/CB1024",
+   "2026-12-04"
+  ],
+  [
+   "CB1025",
+   "Equipment Testing-Portable Multibeam",
+   "op_shakedown",
+   "2014-11-03",
+   "2014-11-04",
+   "10.7284/904741",
+   "https://www.rvdata.us/search/cruise/CB1025",
+   "2026-12-04"
+  ],
+  [
+   "CB1026",
+   "Student Cruise-Elwha River",
+   "op_class",
+   "2014-12-03",
+   "2014-12-07",
+   "10.7284/904742",
+   "https://www.rvdata.us/search/cruise/CB1026",
+   "2026-12-04"
+  ],
+  [
+   "CB1027",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2015-01-17",
+   "2015-01-20",
+   "10.7284/904743",
+   "https://www.rvdata.us/search/cruise/CB1027",
+   "2026-12-04"
+  ],
+  [
+   "CB1028",
+   "A Systems Biology Approach to Characterize Diatom Response to Ocean Acidification",
+   "op_science",
+   "2015-04-05",
+   "2015-04-10",
+   "10.7284/904744",
+   "https://www.rvdata.us/search/cruise/CB1028",
+   "2026-12-04"
+  ],
+  [
+   "CB1029",
+   "Hyperpycnal River Plumes",
+   "op_science",
+   "2015-04-14",
+   "2015-04-17",
+   "10.7284/904745",
+   "https://www.rvdata.us/search/cruise/CB1029",
+   "2026-12-04"
+  ],
+  [
+   "CB1030",
+   "Student Cruise",
+   "op_class",
+   "2015-04-20",
+   "2015-04-25",
+   "10.7284/906528",
+   "https://www.rvdata.us/search/cruise/CB1030",
+   "2026-12-04"
+  ],
+  [
+   "CB1031",
+   "Student Cruise",
+   "op_class",
+   "2015-05-05",
+   "2015-05-07",
+   "10.7284/906529",
+   "https://www.rvdata.us/search/cruise/CB1031",
+   "2026-12-04"
+  ],
+  [
+   "CB1032",
+   "Student Cruise",
+   "op_class",
+   "2015-05-14",
+   "2015-05-14",
+   "10.7284/906530",
+   "https://www.rvdata.us/search/cruise/CB1032",
+   "2026-12-04"
+  ],
+  [
+   "CB1033",
+   "Student Cruise",
+   "op_class",
+   "2015-05-16",
+   "2015-05-16",
+   "10.7284/906531",
+   "https://www.rvdata.us/search/cruise/CB1033",
+   "2026-12-04"
+  ],
+  [
+   "CB1034",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2015-07-07",
+   "2015-07-11",
+   "10.7284/906275",
+   "https://www.rvdata.us/search/cruise/CB1034",
+   "2026-12-04"
+  ],
+  [
+   "CB1035",
+   "Student Cruise",
+   "op_class",
+   "2015-07-14",
+   "2015-07-16",
+   "10.7284/906276",
+   "https://www.rvdata.us/search/cruise/CB1035",
+   "2026-12-04"
+  ],
+  [
+   "CB1036",
+   "PHOtosynthesis, Respiration, and Carbon-balance Yielding System (PHORCYS)",
+   "op_science",
+   "2015-09-08",
+   "2015-09-17",
+   "10.7284/906273",
+   "https://www.rvdata.us/search/cruise/CB1036",
+   "2026-12-04"
+  ],
+  [
+   "CB1037",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2015-09-23",
+   "2015-09-27",
+   "10.7284/906274",
+   "https://www.rvdata.us/search/cruise/CB1037",
+   "2026-12-04"
+  ],
+  [
+   "CB1038",
+   "Microbial Ecology of Sea Star Wasting Disease",
+   "op_science",
+   "2016-01-05",
+   "2016-01-10",
+   "10.7284/907303",
+   "https://www.rvdata.us/search/cruise/CB1038",
+   "2026-12-04"
+  ],
+  [
+   "CB1039",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2016-01-15",
+   "2016-01-18",
+   "10.7284/907304",
+   "https://www.rvdata.us/search/cruise/CB1039",
+   "2026-12-04"
+  ],
+  [
+   "CB1040",
+   "Student Cruise",
+   "op_class",
+   "2016-02-12",
+   "2016-02-13",
+   "10.7284/907327",
+   "https://www.rvdata.us/search/cruise/CB1040",
+   "2026-12-04"
+  ],
+  [
+   "CB1041",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2016-04-05",
+   "2016-04-06",
+   "10.7284/907305",
+   "https://www.rvdata.us/search/cruise/CB1041",
+   "2026-12-04"
+  ],
+  [
+   "CB1042",
+   "Student Cruise",
+   "op_class",
+   "2016-04-12",
+   "2016-04-17",
+   "10.7284/907306",
+   "https://www.rvdata.us/search/cruise/CB1042",
+   "2026-12-04"
+  ],
+  [
+   "CB1043",
+   "Student Cruise",
+   "op_class",
+   "2016-05-03",
+   "2016-05-05",
+   "10.7284/907330",
+   "https://www.rvdata.us/search/cruise/CB1043",
+   "2026-12-04"
+  ],
+  [
+   "CB1044",
+   "Student Cruise-Elwha River",
+   "op_class",
+   "2016-05-11",
+   "2016-05-15",
+   "10.7284/907331",
+   "https://www.rvdata.us/search/cruise/CB1044",
+   "2026-12-04"
+  ],
+  [
+   "CB1045",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2016-07-07",
+   "2016-07-25",
+   "10.7284/907332",
+   "https://www.rvdata.us/search/cruise/CB1045",
+   "2026-12-04"
+  ],
+  [
+   "CB1047",
+   "Student Cruise",
+   "op_class",
+   "2016-07-15",
+   "2016-07-18",
+   "10.7284/907334",
+   "https://www.rvdata.us/search/cruise/CB1047",
+   "2026-12-04"
+  ],
+  [
+   "CB1046",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2016-07-21",
+   "2016-07-25",
+   "10.7284/907333",
+   "https://www.rvdata.us/search/cruise/CB1046",
+   "2026-12-04"
+  ],
+  [
+   "CB1048",
+   "Student Cruise",
+   "op_class",
+   "2016-07-27",
+   "2016-07-27",
+   "10.7284/907335",
+   "https://www.rvdata.us/search/cruise/CB1048",
+   "2026-12-04"
+  ],
+  [
+   "CB1049",
+   "Equipment Demonstration-Seafloor Mapping",
+   "op_science",
+   "2016-09-16",
+   "2016-09-16",
+   "10.7284/907336",
+   "https://www.rvdata.us/search/cruise/CB1049",
+   "2026-12-04"
+  ],
+  [
+   "CB1050",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2016-09-21",
+   "2016-09-25",
+   "10.7284/907312",
+   "https://www.rvdata.us/search/cruise/CB1050",
+   "2026-12-04"
+  ],
+  [
+   "CB1051",
+   "Student Cruise",
+   "op_class",
+   "2016-10-08",
+   "2016-10-09",
+   "10.7284/907313",
+   "https://www.rvdata.us/search/cruise/CB1051",
+   "2026-12-04"
+  ],
+  [
+   "CB1052",
+   "Student Cruise-Elwha River",
+   "op_class",
+   "2016-10-12",
+   "2016-10-15",
+   "10.7284/907314",
+   "https://www.rvdata.us/search/cruise/CB1052",
+   "2026-12-04"
+  ],
+  [
+   "CB1053",
+   "Student Cruise",
+   "op_class",
+   "2016-10-20",
+   "2016-10-21",
+   "10.7284/907315",
+   "https://www.rvdata.us/search/cruise/CB1053",
+   "2026-12-04"
+  ],
+  [
+   "CB1054",
+   "Student Cruise",
+   "op_class",
+   "2016-10-27",
+   "2016-10-30",
+   "10.7284/907316",
+   "https://www.rvdata.us/search/cruise/CB1054",
+   "2026-12-04"
+  ],
+  [
+   "CB1055",
+   "Student Cruise",
+   "op_class",
+   "2016-12-07",
+   "2016-12-07",
+   "10.7284/907317",
+   "https://www.rvdata.us/search/cruise/CB1055",
+   "2026-12-04"
+  ],
+  [
+   "CB1056",
+   "Student Cruise",
+   "op_class",
+   "2016-12-15",
+   "2016-12-17",
+   "10.7284/907318",
+   "https://www.rvdata.us/search/cruise/CB1056",
+   "2026-12-04"
+  ],
+  [
+   "CB1057",
+   "Ecology and Oceanography of Harmful Algal Blooms (ECOHAB) Puget Sound: Alexandrium-catenella",
+   "op_science",
+   "2017-01-13",
+   "2017-01-17",
+   "10.7284/907324",
+   "https://www.rvdata.us/search/cruise/CB1057",
+   "2026-12-04"
+  ],
+  [
+   "CB1058",
+   "UW NROTC Training, Leg 1",
+   "op_training",
+   "2017-01-28",
+   "2017-01-28",
+   "10.7284/907345",
+   "https://www.rvdata.us/search/cruise/CB1058",
+   "2026-12-04"
+  ],
+  [
+   "CB1059",
+   "UW NROTC Training, Leg 2",
+   "op_training",
+   "2017-02-11",
+   "2017-02-11",
+   "10.7284/907346",
+   "https://www.rvdata.us/search/cruise/CB1059",
+   "2026-12-04"
+  ],
+  [
+   "CB1060",
+   "Student Cruise",
+   "op_science",
+   "2017-02-18",
+   "2017-02-18",
+   "10.7284/907319",
+   "https://www.rvdata.us/search/cruise/CB1060",
+   "2026-12-04"
+  ],
+  [
+   "CB1061",
+   "Student Cruise-Subbottom Profiling",
+   "op_science",
+   "2017-02-20",
+   "2017-02-28",
+   "10.7284/907320",
+   "https://www.rvdata.us/search/cruise/CB1061",
+   "2026-12-04"
+  ],
+  [
+   "CB1062",
+   "UW NROTC Training, Leg 3",
+   "op_training",
+   "2017-02-25",
+   "2017-02-25",
+   "10.7284/907349",
+   "https://www.rvdata.us/search/cruise/CB1062",
+   "2026-12-04"
+  ],
+  [
+   "CB1063",
+   "UW NROTC Training, Leg 4",
+   "op_training",
+   "2017-03-04",
+   "2017-03-04",
+   "10.7284/907350",
+   "https://www.rvdata.us/search/cruise/CB1063",
+   "2026-12-04"
+  ],
+  [
+   "CB1064",
+   "Under-Sea Remote Sensing",
+   "op_science",
+   "2017-03-29",
+   "2017-03-31",
+   "10.7284/907321",
+   "https://www.rvdata.us/search/cruise/CB1064",
+   "2026-12-04"
+  ],
+  [
+   "CB1065",
+   "Washington Ocean Acidification Center",
+   "op_science",
+   "2017-04-06",
+   "2017-04-10",
+   "10.7284/907322",
+   "https://www.rvdata.us/search/cruise/CB1065",
+   "2026-12-04"
+  ],
+  [
+   "CB1066",
+   "Student Cruise",
+   "op_science",
+   "2017-04-13",
+   "2017-04-17",
+   "10.7284/907323",
+   "https://www.rvdata.us/search/cruise/CB1066",
+   "2026-12-04"
+  ],
+  [
+   "CB1072",
+   null,
+   "op_science",
+   "2017-06-13",
+   "2017-06-20",
+   "10.7284/907900",
+   "https://www.rvdata.us/search/cruise/CB1072",
+   "2026-12-04"
+  ],
+  [
+   "CB1082",
+   null,
+   "op_science",
+   "2017-11-13",
+   "2017-11-16",
+   "10.7284/907901",
+   "https://www.rvdata.us/search/cruise/CB1082",
+   "2026-12-04"
+  ],
+  [
+   "CB1083",
+   null,
+   "op_science",
+   "2018-01-27",
+   "2018-01-28",
+   "10.7284/907902",
+   "https://www.rvdata.us/search/cruise/CB1083",
+   "2026-12-04"
+  ]
+ ]
+}

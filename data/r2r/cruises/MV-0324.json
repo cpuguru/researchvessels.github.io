@@ -1,0 +1,85 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0324",
+ "name": "Flip (FLoating Platform)",
+ "r2r_id": "FLIP",
+ "r2r_shortname": "FLIP",
+ "match": "mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/FLIP",
+ "vessel_url": "https://www.rvdata.us/search/vessel/FLIP",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "FL1601",
+   "Dead-Head Transit",
+   "transit",
+   "2016-01-12",
+   "2016-01-12",
+   "10.7284/907164",
+   "https://www.rvdata.us/search/cruise/FL1601",
+   "2026-12-04"
+  ],
+  [
+   "FL1602",
+   "Test",
+   "op_science",
+   "2016-05-10",
+   "2016-05-10",
+   "10.7284/907165",
+   "https://www.rvdata.us/search/cruise/FL1602",
+   "2026-12-04"
+  ],
+  [
+   "FL1603",
+   "Waves, Langmuir Cells and the Upper Ocean Boundary Layer Departmental Research Initiative",
+   "op_science",
+   "2016-07-18",
+   "2016-07-28",
+   "10.7284/907166",
+   "https://www.rvdata.us/search/cruise/FL1603",
+   "2026-12-04"
+  ],
+  [
+   "FL1701",
+   "ONR Laser Test",
+   "op_science",
+   "2017-01-17",
+   "2017-02-01",
+   "10.7284/907167",
+   "https://www.rvdata.us/search/cruise/FL1701",
+   "2026-12-04"
+  ],
+  [
+   "FL1702",
+   "LC DRI",
+   "op_science",
+   "2017-03-15",
+   "2017-04-11",
+   "10.7284/909478",
+   "https://www.rvdata.us/search/cruise/FL1702",
+   "2026-12-04"
+  ],
+  [
+   "FL1703",
+   "CASPER",
+   "op_science",
+   "2017-09-22",
+   "2017-10-28",
+   "10.7284/909479",
+   "https://www.rvdata.us/search/cruise/FL1703",
+   "2026-12-04"
+  ]
+ ]
+}

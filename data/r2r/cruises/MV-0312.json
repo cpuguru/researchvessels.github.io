@@ -1,0 +1,395 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0312",
+ "name": "Falkor (too)",
+ "r2r_id": "Falkor (too)",
+ "r2r_shortname": "Falkor (too)",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Falkor%20%28too%29",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Falkor%20%28too%29",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "FKt230303",
+   "In Search of Hydrothermal Lost Cities",
+   "op_science",
+   "2023-03-03",
+   "2023-04-11",
+   "10.7284/910056",
+   "https://www.rvdata.us/search/cruise/FKt230303",
+   "2026-12-04"
+  ],
+  [
+   "FKt230417",
+   "Health Diagnostics of Deep-Sea Coral",
+   "op_science",
+   "2023-04-17",
+   "2023-05-06",
+   "10.7284/910099",
+   "https://www.rvdata.us/search/cruise/FKt230417",
+   "2026-12-04"
+  ],
+  [
+   "FKt230508",
+   "Transit",
+   "transit",
+   "2023-05-08",
+   "2023-05-16",
+   "10.7284/910100",
+   "https://www.rvdata.us/search/cruise/FKt230508",
+   "2026-12-04"
+  ],
+  [
+   "FKt230527",
+   "Transit",
+   "transit",
+   "2023-05-27",
+   "2023-05-31",
+   "10.7284/910101",
+   "https://www.rvdata.us/search/cruise/FKt230527",
+   "2026-12-04"
+  ],
+  [
+   "FKt230602",
+   "Octopus Odyssey",
+   "op_science",
+   "2023-06-01",
+   "2023-06-22",
+   "10.7284/910102",
+   "https://www.rvdata.us/search/cruise/FKt230602",
+   "2026-12-04"
+  ],
+  [
+   "FKt230629",
+   "The Underworld of Hydrothermal Vents",
+   "op_science",
+   "2023-06-27",
+   "2023-07-29",
+   "10.7284/910103",
+   "https://www.rvdata.us/search/cruise/FKt230629",
+   "2026-12-04"
+  ],
+  [
+   "FKt230802",
+   "Dynamics of Sinking Microplastics",
+   "op_science",
+   "2023-08-02",
+   "2023-08-07",
+   "10.7284/910228",
+   "https://www.rvdata.us/search/cruise/FKt230802",
+   "2026-12-04"
+  ],
+  [
+   "FKt230812",
+   "Hydrothermal Vents of the Western Galapagos",
+   "op_science",
+   "2023-08-13",
+   "2023-09-10",
+   "10.7284/910229",
+   "https://www.rvdata.us/search/cruise/FKt230812",
+   "2026-12-04"
+  ],
+  [
+   "FKt230918",
+   "Vertical Reef of the Galapagos",
+   "op_science",
+   "2023-09-18",
+   "2023-10-19",
+   "10.7284/910230",
+   "https://www.rvdata.us/search/cruise/FKt230918",
+   "2026-12-04"
+  ],
+  [
+   "FKt231024",
+   "Ultra Fine-Scale Seafloor Mapping",
+   "op_science",
+   "2023-10-25",
+   "2023-11-23",
+   "10.7284/910231",
+   "https://www.rvdata.us/search/cruise/FKt231024",
+   "2026-12-04"
+  ],
+  [
+   "FKt231202",
+   "Octopus Odyssey (Too)",
+   "op_science",
+   "2023-12-02",
+   "2023-12-15",
+   "10.7284/910232",
+   "https://www.rvdata.us/search/cruise/FKt231202",
+   "2026-12-04"
+  ],
+  [
+   "FKt231218",
+   "Transit",
+   "transit",
+   "2023-12-17",
+   "2024-01-03",
+   "10.7284/910534",
+   "https://www.rvdata.us/search/cruise/FKt231218",
+   "2026-12-04"
+  ],
+  [
+   "FKt240108",
+   "Seamounts of the Southeast Pacific",
+   "op_science",
+   "2024-01-08",
+   "2024-02-11",
+   "10.7284/910537",
+   "https://www.rvdata.us/search/cruise/FKt240108",
+   "2026-12-04"
+  ],
+  [
+   "FKt240224",
+   "Unexplored Seamounts of the Salas Y Gomez Ridge",
+   "op_science",
+   "2024-02-24",
+   "2024-04-04",
+   "10.7284/910539",
+   "https://www.rvdata.us/search/cruise/FKt240224",
+   "2026-12-04"
+  ],
+  [
+   "FKt240412",
+   "Microbes in Oxygen Minimum Zones",
+   "op_science",
+   "2024-04-12",
+   "2024-05-15",
+   "10.7284/910540",
+   "https://www.rvdata.us/search/cruise/FKt240412",
+   "2026-12-04"
+  ],
+  [
+   "FKt240524",
+   "Living Fossils of the Atacama Trench",
+   "op_science",
+   "2024-05-30",
+   "2024-06-06",
+   "10.7284/910618",
+   "https://www.rvdata.us/search/cruise/FKt240524",
+   "2026-12-04"
+  ],
+  [
+   "FKt240708",
+   "High Seas and Seamounts of the Nazca Ridge",
+   "op_science",
+   "2024-07-08",
+   "2024-08-09",
+   "10.7284/910636",
+   "https://www.rvdata.us/search/cruise/FKt240708",
+   "2026-12-04"
+  ],
+  [
+   "FKt240817",
+   "Transit",
+   "transit",
+   "2024-08-17",
+   "2024-08-26",
+   "10.7284/910637",
+   "https://www.rvdata.us/search/cruise/FKt240817",
+   "2026-12-04"
+  ],
+  [
+   "FKt240902",
+   "Fire and Ice: Volcanic and Glacial Interactions",
+   "op_science",
+   "2024-09-02",
+   "2024-09-23",
+   "10.7284/910795",
+   "https://www.rvdata.us/search/cruise/FKt240902",
+   "2026-12-04"
+  ],
+  [
+   "FKt241011",
+   "Canyons, Vents, and Seeps of the Chile Margin",
+   "op_science",
+   "2024-10-11",
+   "2024-12-04",
+   "10.7284/910796",
+   "https://www.rvdata.us/search/cruise/FKt241011",
+   "2026-12-04"
+  ],
+  [
+   "FKt241214",
+   "Into the Southern Ocean",
+   "op_science",
+   "2024-12-14",
+   "2025-01-04",
+   "10.7284/910878",
+   "https://www.rvdata.us/search/cruise/FKt241214",
+   "2026-12-04"
+  ],
+  [
+   "FKt250110",
+   "Climate Connections at the Ice-Sea Interface",
+   "op_science",
+   "2025-01-10",
+   "2025-02-13",
+   "10.7284/910879",
+   "https://www.rvdata.us/search/cruise/FKt250110",
+   "2026-12-04"
+  ],
+  [
+   "FKt250220",
+   "Searching For New Species in the South Sandwich Islands",
+   "op_science",
+   "2025-02-19",
+   "2025-03-27",
+   "10.7284/910880",
+   "https://www.rvdata.us/search/cruise/FKt250220",
+   "2026-12-04"
+  ],
+  [
+   "FKt250331",
+   "TRANSIT",
+   "transit",
+   "2025-03-30",
+   "2025-04-06",
+   "10.7284/910902",
+   "https://www.rvdata.us/search/cruise/FKt250331",
+   "2026-12-04"
+  ],
+  [
+   "FKt250619",
+   "Transit",
+   "transit",
+   "2025-07-07",
+   "2025-07-18",
+   "10.7284/911261",
+   "https://www.rvdata.us/search/cruise/FKt250619",
+   "2026-12-04"
+  ],
+  [
+   "FKt250712",
+   "Underwater Oasis of the Mar Del Plata Canyon",
+   "op_science",
+   "2025-07-23",
+   "2025-08-11",
+   "10.7284/911257",
+   "https://www.rvdata.us/search/cruise/FKt250712",
+   "2026-12-04"
+  ],
+  [
+   "FKt250812",
+   "Visualizing the Deep Off Uruguay",
+   "op_science",
+   "2025-08-22",
+   "2025-09-19",
+   "10.7284/911258",
+   "https://www.rvdata.us/search/cruise/FKt250812",
+   "2026-12-04"
+  ],
+  [
+   "FKt250922",
+   "A Tale of Two Submarine Canyons",
+   "op_science",
+   "2025-09-30",
+   "2025-10-29",
+   "10.7284/911259",
+   "https://www.rvdata.us/search/cruise/FKt250922",
+   "2026-12-04"
+  ],
+  [
+   "FKt251103",
+   "Searching For The Asgards",
+   "op_science",
+   "2025-11-12",
+   "2025-12-03",
+   "10.7284/911260",
+   "https://www.rvdata.us/search/cruise/FKt251103",
+   "2026-12-04"
+  ],
+  [
+   "FKt251206",
+   "Life In Extremes - Cold Seeps of Argentina",
+   "op_science",
+   "2025-12-14",
+   "2026-01-06",
+   "10.7284/911516",
+   "https://www.rvdata.us/search/cruise/FKt251206",
+   "2026-12-04"
+  ],
+  [
+   "FKt260112",
+   "Animals as Living Bioreactors Part 1",
+   "op_science",
+   "2026-01-21",
+   "2026-02-22",
+   "10.7284/911361",
+   "https://www.rvdata.us/search/cruise/FKt260112",
+   "2026-12-04"
+  ],
+  [
+   "FKt260303",
+   "SUBSEA Part 1",
+   "op_science",
+   "2026-03-03",
+   "2026-04-07",
+   "10.7284/911362",
+   "https://www.rvdata.us/search/cruise/FKt260303",
+   "2026-12-04"
+  ],
+  [
+   "FKt260415",
+   "Designing the future 3",
+   "op_science",
+   "2026-04-15",
+   "2026-04-30",
+   "10.7284/911363",
+   "https://www.rvdata.us/search/cruise/FKt260415",
+   "2026-12-04"
+  ],
+  [
+   "FKt260517",
+   "The Doldrums Fracture Zone",
+   "op_science",
+   "2026-05-16",
+   "2026-06-21",
+   "10.7284/911517",
+   "https://www.rvdata.us/search/cruise/FKt260517",
+   "2026-12-04"
+  ],
+  [
+   "FKt260629",
+   "Deep Wonders of Trinidad and Tobago",
+   "op_science",
+   "2026-06-29",
+   "2026-07-29",
+   "10.7284/911598",
+   "https://www.rvdata.us/search/cruise/FKt260629",
+   "2026-12-04"
+  ],
+  [
+   "FKt260806",
+   "Surveying Salt Fingers in the Caribbean",
+   "op_science",
+   "2026-08-06",
+   "2026-09-02",
+   "10.7284/911599",
+   "https://www.rvdata.us/search/cruise/FKt260806",
+   "2026-12-04"
+  ],
+  [
+   "FKt260917",
+   "Life at the Mid-Atlantic Ridge Fracture Zone",
+   "op_science",
+   "2026-09-17",
+   "2026-10-26",
+   null,
+   "https://www.rvdata.us/search/cruise/FKt260917",
+   "2026-12-04"
+  ]
+ ]
+}

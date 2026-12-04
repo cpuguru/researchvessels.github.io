@@ -1,0 +1,518 @@
+{
+ "as_of": "2026-12-04",
+ "script": "tools/import_r2r_cruises.py",
+ "source": "https://service.rvdata.us/api/vessel/",
+ "cruise_api": "https://service.rvdata.us/api/cruise/vessel/{shortname}",
+ "note": "R2R catalog vessels that were not given a cruise file, stored r2r_ids that are not in the current catalog, and notes on ships that were imported. This is not a join to data/cruises.json. A name was not used as a match key.",
+ "unmatched": [
+  {
+   "r2r_id": "Atlantis II",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [
+    "MV-0113"
+   ],
+   "vessel_names": [
+    "Atlantis II"
+   ],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null
+  },
+  {
+   "r2r_id": "Kaimalino",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [
+    "MV-1192"
+   ],
+   "vessel_names": [
+    "Kaimalino"
+   ],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null
+  },
+  {
+   "r2r_id": "Kila",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [
+    "MV-0523"
+   ],
+   "vessel_names": [
+    "Kila"
+   ],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null
+  },
+  {
+   "r2r_id": "Na'Ina",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [
+    "MV-1193"
+   ],
+   "vessel_names": [
+    "Na'Ina"
+   ],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null
+  },
+  {
+   "r2r_id": "Seward Johnson",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [],
+   "vessel_names": [],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null,
+   "where": [
+    "equipment_skipped"
+   ]
+  },
+  {
+   "r2r_id": "Taani",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [],
+   "vessel_names": [],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null,
+   "where": [
+    "equipment_skipped"
+   ]
+  },
+  {
+   "r2r_id": "Townsend Cromwell",
+   "reason": "stored r2r_id is not in the current R2R vessel catalog, so no cruise list was fetched",
+   "vessel_ids": [
+    "MV-1083"
+   ],
+   "vessel_names": [
+    "Townsend Cromwell"
+   ],
+   "shortname": "",
+   "imo": "",
+   "mmsi": "",
+   "cs": "",
+   "ices": "",
+   "catalog_cruises": null
+  }
+ ],
+ "ambiguous": [],
+ "notes": [
+  {
+   "kind": "no_stored_r2r_id",
+   "r2r_id": "Alpha Helix",
+   "vessel_id": "MV-0052",
+   "detail": "No directory ship had this r2r_id stored. The match uses the crosswalk identifiers only."
+  },
+  {
+   "kind": "r2r_id_also_stored",
+   "r2r_id": "Cape Hatteras",
+   "vessel_id": "MV-0178",
+   "also": [
+    "MV-0177"
+   ],
+   "detail": "The same r2r_id is stored on other directory ships that are not in the identifier intersection. The cruise list was not copied onto those ships."
+  },
+  {
+   "kind": "shared_identifier",
+   "r2r_id": "Cape Hatteras",
+   "vessel_id": "MV-0178",
+   "field": "cs",
+   "also": [
+    "MV-0177"
+   ],
+   "detail": "This identifier also matches other directory ships. The cruise list was imported only for the ship in every hit set."
+  },
+  {
+   "kind": "shared_identifier",
+   "r2r_id": "Cape Hatteras",
+   "vessel_id": "MV-0178",
+   "field": "ices",
+   "also": [
+    "MV-0177"
+   ],
+   "detail": "This identifier also matches other directory ships. The cruise list was imported only for the ship in every hit set."
+  },
+  {
+   "kind": "shared_identifier",
+   "r2r_id": "Cape Hatteras",
+   "vessel_id": "MV-0178",
+   "field": "imo",
+   "also": [
+    "MV-0177"
+   ],
+   "detail": "This identifier also matches other directory ships. The cruise list was imported only for the ship in every hit set."
+  },
+  {
+   "kind": "shared_identifier",
+   "r2r_id": "Falkor",
+   "vessel_id": "MV-0311",
+   "field": "imo",
+   "also": [
+    "MV-0345"
+   ],
+   "detail": "This identifier also matches other directory ships. The cruise list was imported only for the ship in every hit set."
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Hugh R. Sharp",
+   "vessel_id": "MV-0423",
+   "field": "cs",
+   "r2r_value": "WDC6908",
+   "directory_value": "WDL9840",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Melville",
+   "vessel_id": "MV-0620",
+   "field": "mmsi",
+   "r2r_value": "366784000",
+   "directory_value": "548115500",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Moana Wave",
+   "vessel_id": "MV-0051",
+   "field": "cs",
+   "r2r_value": "WUS9293",
+   "directory_value": "PQ3082",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Moana Wave",
+   "vessel_id": "MV-0051",
+   "field": "mmsi",
+   "r2r_value": "367627000",
+   "directory_value": "710000435",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "r2r_id_also_stored",
+   "r2r_id": "Moana Wave",
+   "vessel_id": "MV-0051",
+   "also": [
+    "MV-0642",
+    "MV-0643"
+   ],
+   "detail": "The same r2r_id is stored on other directory ships that are not in the identifier intersection. The cruise list was not copied onto those ships."
+  },
+  {
+   "kind": "invalid_identifier",
+   "r2r_id": "Nautilus",
+   "field": "ices",
+   "r2r_value": "NAUTILUS",
+   "detail": "The value failed the check used for that field, so it was not a match key.",
+   "vessel_id": "MV-0680"
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Rachel Carson",
+   "vessel_id": "MV-0874",
+   "field": "cs",
+   "r2r_value": "VQNK9",
+   "directory_value": "WDJ7333",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "invalid_identifier",
+   "r2r_id": "Robert Gordon Sproul",
+   "field": "imo",
+   "r2r_value": "8128747",
+   "detail": "The value failed the check used for that field, so it was not a match key.",
+   "vessel_id": "MV-0890"
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Savannah",
+   "vessel_id": "MV-0923",
+   "field": "cs",
+   "r2r_value": "WDA5407",
+   "directory_value": "WDF9415",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  },
+  {
+   "kind": "identifier_disagreement",
+   "r2r_id": "Savannah",
+   "vessel_id": "MV-0923",
+   "field": "mmsi",
+   "r2r_value": "366819770",
+   "directory_value": "303117000",
+   "detail": "The cruise list was imported because the identifier intersection selects this one ship. This field does not agree."
+  }
+ ],
+ "count_differences": [
+  {
+   "r2r_id": "Atlantic Explorer",
+   "vessel_id": "MV-0110",
+   "catalog_cruises": 534,
+   "imported": 553,
+   "detail": "The vessel field r2r_cruises is 534. After checks, 553 rows were imported."
+  },
+  {
+   "r2r_id": "Atlantis",
+   "vessel_id": "MV-0112",
+   "catalog_cruises": 296,
+   "imported": 352,
+   "detail": "The vessel field r2r_cruises is 296. After checks, 352 rows were imported."
+  },
+  {
+   "r2r_id": "Blue Heron",
+   "vessel_id": "MV-0152",
+   "catalog_cruises": 381,
+   "imported": 384,
+   "detail": "The vessel field r2r_cruises is 381. After checks, 384 rows were imported."
+  },
+  {
+   "r2r_id": "Cape Hatteras",
+   "vessel_id": "MV-0178",
+   "catalog_cruises": 37,
+   "imported": 44,
+   "detail": "The vessel field r2r_cruises is 37. After checks, 44 rows were imported."
+  },
+  {
+   "r2r_id": "Endeavor",
+   "vessel_id": "MV-0295",
+   "catalog_cruises": 252,
+   "imported": 272,
+   "detail": "The vessel field r2r_cruises is 252. After checks, 272 rows were imported."
+  },
+  {
+   "r2r_id": "F.G. Walton Smith",
+   "vessel_id": "MV-0309",
+   "catalog_cruises": 385,
+   "imported": 381,
+   "detail": "The vessel field r2r_cruises is 385. After checks, 381 rows were imported."
+  },
+  {
+   "r2r_id": "Falkor",
+   "vessel_id": "MV-0311",
+   "catalog_cruises": 86,
+   "imported": 103,
+   "detail": "The vessel field r2r_cruises is 86. After checks, 103 rows were imported."
+  },
+  {
+   "r2r_id": "Healy",
+   "vessel_id": "MV-0398",
+   "catalog_cruises": 79,
+   "imported": 208,
+   "detail": "The vessel field r2r_cruises is 79. After checks, 208 rows were imported."
+  },
+  {
+   "r2r_id": "Hugh R. Sharp",
+   "vessel_id": "MV-0423",
+   "catalog_cruises": 347,
+   "imported": 351,
+   "detail": "The vessel field r2r_cruises is 347. After checks, 351 rows were imported."
+  },
+  {
+   "r2r_id": "Ka`imikai-O-Kanaloa",
+   "vessel_id": "MV-0497",
+   "catalog_cruises": 196,
+   "imported": 198,
+   "detail": "The vessel field r2r_cruises is 196. After checks, 198 rows were imported."
+  },
+  {
+   "r2r_id": "Kilo Moana",
+   "vessel_id": "MV-0524",
+   "catalog_cruises": 469,
+   "imported": 520,
+   "detail": "The vessel field r2r_cruises is 469. After checks, 520 rows were imported."
+  },
+  {
+   "r2r_id": "Knorr",
+   "vessel_id": "MV-0527",
+   "catalog_cruises": 149,
+   "imported": 224,
+   "detail": "The vessel field r2r_cruises is 149. After checks, 224 rows were imported."
+  },
+  {
+   "r2r_id": "Laurence M. Gould",
+   "vessel_id": "MV-0560",
+   "catalog_cruises": 191,
+   "imported": 278,
+   "detail": "The vessel field r2r_cruises is 191. After checks, 278 rows were imported."
+  },
+  {
+   "r2r_id": "Marcus G. Langseth",
+   "vessel_id": "MV-0600",
+   "catalog_cruises": 138,
+   "imported": 218,
+   "detail": "The vessel field r2r_cruises is 138. After checks, 218 rows were imported."
+  },
+  {
+   "r2r_id": "Maurice Ewing",
+   "vessel_id": "MV-0611",
+   "catalog_cruises": 133,
+   "imported": 166,
+   "detail": "The vessel field r2r_cruises is 133. After checks, 166 rows were imported."
+  },
+  {
+   "r2r_id": "Melville",
+   "vessel_id": "MV-0620",
+   "catalog_cruises": 359,
+   "imported": 425,
+   "detail": "The vessel field r2r_cruises is 359. After checks, 425 rows were imported."
+  },
+  {
+   "r2r_id": "Moana Wave",
+   "vessel_id": "MV-0051",
+   "catalog_cruises": 77,
+   "imported": 80,
+   "detail": "The vessel field r2r_cruises is 77. After checks, 80 rows were imported."
+  },
+  {
+   "r2r_id": "Nathaniel B. Palmer",
+   "vessel_id": "MV-0677",
+   "catalog_cruises": 216,
+   "imported": 271,
+   "detail": "The vessel field r2r_cruises is 216. After checks, 271 rows were imported."
+  },
+  {
+   "r2r_id": "Neil Armstrong",
+   "vessel_id": "MV-0690",
+   "catalog_cruises": 158,
+   "imported": 175,
+   "detail": "The vessel field r2r_cruises is 158. After checks, 175 rows were imported."
+  },
+  {
+   "r2r_id": "New Horizon",
+   "vessel_id": "MV-0695",
+   "catalog_cruises": 116,
+   "imported": 123,
+   "detail": "The vessel field r2r_cruises is 116. After checks, 123 rows were imported."
+  },
+  {
+   "r2r_id": "Oceanus",
+   "vessel_id": "MV-0741",
+   "catalog_cruises": 315,
+   "imported": 354,
+   "detail": "The vessel field r2r_cruises is 315. After checks, 354 rows were imported."
+  },
+  {
+   "r2r_id": "Pelican",
+   "vessel_id": "MV-0789",
+   "catalog_cruises": 563,
+   "imported": 561,
+   "detail": "The vessel field r2r_cruises is 563. After checks, 561 rows were imported."
+  },
+  {
+   "r2r_id": "Point Sur",
+   "vessel_id": "MV-0812",
+   "catalog_cruises": 354,
+   "imported": 368,
+   "detail": "The vessel field r2r_cruises is 354. After checks, 368 rows were imported."
+  },
+  {
+   "r2r_id": "Polar Sea",
+   "vessel_id": "MV-0817",
+   "catalog_cruises": 3,
+   "imported": 4,
+   "detail": "The vessel field r2r_cruises is 3. After checks, 4 rows were imported."
+  },
+  {
+   "r2r_id": "Rachel Carson",
+   "vessel_id": "MV-0874",
+   "catalog_cruises": 150,
+   "imported": 154,
+   "detail": "The vessel field r2r_cruises is 150. After checks, 154 rows were imported."
+  },
+  {
+   "r2r_id": "Robert Gordon Sproul",
+   "vessel_id": "MV-0890",
+   "catalog_cruises": 503,
+   "imported": 523,
+   "detail": "The vessel field r2r_cruises is 503. After checks, 523 rows were imported."
+  },
+  {
+   "r2r_id": "Roger Revelle",
+   "vessel_id": "MV-0893",
+   "catalog_cruises": 320,
+   "imported": 396,
+   "detail": "The vessel field r2r_cruises is 320. After checks, 396 rows were imported."
+  },
+  {
+   "r2r_id": "Ronald H. Brown",
+   "vessel_id": "MV-0894",
+   "catalog_cruises": 43,
+   "imported": 40,
+   "detail": "The vessel field r2r_cruises is 43. After checks, 40 rows were imported."
+  },
+  {
+   "r2r_id": "Sally Ride",
+   "vessel_id": "MV-0913",
+   "catalog_cruises": 169,
+   "imported": 193,
+   "detail": "The vessel field r2r_cruises is 169. After checks, 193 rows were imported."
+  },
+  {
+   "r2r_id": "Savannah",
+   "vessel_id": "MV-0923",
+   "catalog_cruises": 438,
+   "imported": 436,
+   "detail": "The vessel field r2r_cruises is 438. After checks, 436 rows were imported."
+  },
+  {
+   "r2r_id": "Sikuliaq",
+   "vessel_id": "MV-0988",
+   "catalog_cruises": 150,
+   "imported": 182,
+   "detail": "The vessel field r2r_cruises is 150. After checks, 182 rows were imported."
+  },
+  {
+   "r2r_id": "Thomas Washington",
+   "vessel_id": "MV-1065",
+   "catalog_cruises": 210,
+   "imported": 215,
+   "detail": "The vessel field r2r_cruises is 210. After checks, 215 rows were imported."
+  },
+  {
+   "r2r_id": "Wecoma",
+   "vessel_id": "MV-1134",
+   "catalog_cruises": 116,
+   "imported": 118,
+   "detail": "The vessel field r2r_cruises is 116. After checks, 118 rows were imported."
+  }
+ ],
+ "cruise_problems": [
+  {
+   "r2r_id": "Falkor",
+   "vessel_id": "MV-0311",
+   "kind": "other_vessel",
+   "vessels": {
+    "Falkor (too)": 37
+   },
+   "detail": "Rows whose vessel_id was not this catalog vessel were left out of this file."
+  }
+ ],
+ "shared_cruise_ids": [],
+ "counts": {
+  "unmatched": 7,
+  "ambiguous": 0,
+  "notes": 16,
+  "count_differences": 33,
+  "shared_cruise_ids": 0
+ }
+}

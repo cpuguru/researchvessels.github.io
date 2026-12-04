@@ -1,0 +1,825 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0051",
+ "name": "Alpha Crucis",
+ "r2r_id": "Moana Wave",
+ "r2r_shortname": "Moana Wave",
+ "match": "imo+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Moana%20Wave",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "MW8705",
+   "Transit",
+   "transit",
+   "1987-04-27",
+   "1987-05-08",
+   "10.7284/902033",
+   "https://www.rvdata.us/search/cruise/MW8705",
+   "2026-12-04"
+  ],
+  [
+   "MW8712",
+   "3-D Analysis of the Melting Regime at the East Pacific Rise",
+   "op_science",
+   "1987-11-20",
+   "1987-12-22",
+   "10.7284/906692",
+   "https://www.rvdata.us/search/cruise/MW8712",
+   "2026-12-04"
+  ],
+  [
+   "HOT-001",
+   "Hawaii Ocean Timeseries (HOT), Cruise 1",
+   "op_science",
+   "1988-10-29",
+   "1988-11-03",
+   "10.7284/906970",
+   "https://www.rvdata.us/search/cruise/HOT-001",
+   "2026-12-04"
+  ],
+  [
+   "HOT-002",
+   "Hawaii Ocean Timeseries (HOT), Cruise 2",
+   "op_science",
+   "1988-11-30",
+   "1988-12-04",
+   "10.7284/906971",
+   "https://www.rvdata.us/search/cruise/HOT-002",
+   "2026-12-04"
+  ],
+  [
+   "HOT-003",
+   "Hawaii Ocean Timeseries (HOT), Cruise 3",
+   "op_science",
+   "1989-01-06",
+   "1989-01-10",
+   "10.7284/906972",
+   "https://www.rvdata.us/search/cruise/HOT-003",
+   "2026-12-04"
+  ],
+  [
+   "HOT-005",
+   "Hawaii Ocean Timeseries (HOT), Cruise 5",
+   "op_science",
+   "1989-03-25",
+   "1989-03-29",
+   "10.7284/906974",
+   "https://www.rvdata.us/search/cruise/HOT-005",
+   "2026-12-04"
+  ],
+  [
+   "MW8910",
+   "Transit",
+   "transit",
+   "1989-08-29",
+   "1989-10-09",
+   "10.7284/902034",
+   "https://www.rvdata.us/search/cruise/MW8910",
+   "2026-12-04"
+  ],
+  [
+   "MW8911",
+   "Transit",
+   "transit",
+   "1989-10-09",
+   "1989-10-14",
+   "10.7284/902035",
+   "https://www.rvdata.us/search/cruise/MW8911",
+   "2026-12-04"
+  ],
+  [
+   "MW8912",
+   "Hawaii Ocean Timeseries (HOT), Cruise 11",
+   "op_science",
+   "1989-10-17",
+   "1989-10-20",
+   "10.7284/903107",
+   "https://www.rvdata.us/search/cruise/MW8912",
+   "2026-12-04"
+  ],
+  [
+   "HOT-012",
+   "Hawaii Ocean Timeseries (HOT), Cruise 12",
+   "op_science",
+   "1989-11-26",
+   "1989-11-29",
+   "10.7284/906981",
+   "https://www.rvdata.us/search/cruise/HOT-012",
+   "2026-12-04"
+  ],
+  [
+   "HOT-013",
+   "Hawaii Ocean Timeseries (HOT), Cruise 13",
+   "op_science",
+   "1990-01-03",
+   "1990-01-07",
+   "10.7284/906982",
+   "https://www.rvdata.us/search/cruise/HOT-013",
+   "2026-12-04"
+  ],
+  [
+   "HOT-020",
+   "Hawaii Ocean Timeseries (HOT), Cruise 20",
+   "op_science",
+   "1990-09-13",
+   "1990-09-17",
+   "10.7284/906989",
+   "https://www.rvdata.us/search/cruise/HOT-020",
+   "2026-12-04"
+  ],
+  [
+   "HOT-022",
+   "Hawaii Ocean Timeseries (HOT), Cruise 22",
+   "op_science",
+   "1990-12-16",
+   "1990-12-20",
+   "10.7284/906991",
+   "https://www.rvdata.us/search/cruise/HOT-022",
+   "2026-12-04"
+  ],
+  [
+   "MW9102",
+   "Deep Underwater Muon and Neutrino Detector (DUMAND) Site Survey",
+   "op_science",
+   "1991-01-22",
+   "1991-01-27",
+   "10.7284/902036",
+   "https://www.rvdata.us/search/cruise/MW9102",
+   "2026-12-04"
+  ],
+  [
+   "HOT-023",
+   "Hawaii Ocean Timeseries (HOT), Cruise 23",
+   "op_science",
+   "1991-02-01",
+   "1991-02-06",
+   "10.7284/906992",
+   "https://www.rvdata.us/search/cruise/HOT-023",
+   "2026-12-04"
+  ],
+  [
+   "HOT-030",
+   "Hawaii Ocean Timeseries (HOT), Cruise 30",
+   "op_science",
+   "1991-09-16",
+   "1991-09-20",
+   "10.7284/906999",
+   "https://www.rvdata.us/search/cruise/HOT-030",
+   "2026-12-04"
+  ],
+  [
+   "MW9204",
+   "SeaMarc II, Seismic, and Coring Study of the Western Solomon Sea",
+   "op_science",
+   "1992-03-05",
+   "1992-04-12",
+   "10.7284/902037",
+   "https://www.rvdata.us/search/cruise/MW9204",
+   "2026-12-04"
+  ],
+  [
+   "HOT-037",
+   "Hawaii Ocean Timeseries (HOT), Cruise 37",
+   "op_science",
+   "1992-06-07",
+   "1992-06-11",
+   "10.7284/907006",
+   "https://www.rvdata.us/search/cruise/HOT-037",
+   "2026-12-04"
+  ],
+  [
+   "MW9208",
+   "Hawaii Ocean Timeseries (HOT), Cruise 38",
+   "op_science",
+   "1992-07-03",
+   "1992-07-07",
+   "10.7284/907007",
+   "https://www.rvdata.us/search/cruise/MW9208",
+   "2026-12-04"
+  ],
+  [
+   "HOT-039",
+   "Hawaii Ocean Timeseries (HOT), Cruise 39",
+   "op_science",
+   "1992-08-03",
+   "1992-08-08",
+   "10.7284/907008",
+   "https://www.rvdata.us/search/cruise/HOT-039",
+   "2026-12-04"
+  ],
+  [
+   "HOT-040",
+   "Hawaii Ocean Timeseries (HOT), Cruise 40",
+   "op_science",
+   "1992-09-20",
+   "1992-09-25",
+   "10.7284/907009",
+   "https://www.rvdata.us/search/cruise/HOT-040",
+   "2026-12-04"
+  ],
+  [
+   "HOT-041",
+   "Hawaii Ocean Timeseries (HOT), Cruise 41",
+   "op_science",
+   "1992-10-17",
+   "1992-10-22",
+   "10.7284/907010",
+   "https://www.rvdata.us/search/cruise/HOT-041",
+   "2026-12-04"
+  ],
+  [
+   "MW9304",
+   "Propagating Rifts and Spreading Centers into Continents: The Woodlark Basin",
+   "op_science",
+   "1993-04-21",
+   "1993-05-27",
+   "10.7284/902038",
+   "https://www.rvdata.us/search/cruise/MW9304",
+   "2026-12-04"
+  ],
+  [
+   "HOT-049",
+   "Hawaii Ocean Timeseries (HOT), Cruise 49",
+   "op_science",
+   "1993-09-13",
+   "1993-09-17",
+   "10.7284/907018",
+   "https://www.rvdata.us/search/cruise/HOT-049",
+   "2026-12-04"
+  ],
+  [
+   "HOT-050",
+   "Hawaii Ocean Timeseries (HOT), Cruise 50",
+   "op_science",
+   "1993-10-27",
+   "1993-11-01",
+   "10.7284/907019",
+   "https://www.rvdata.us/search/cruise/HOT-050",
+   "2026-12-04"
+  ],
+  [
+   "HOT-051",
+   "Hawaii Ocean Timeseries (HOT), Cruise 51",
+   "op_science",
+   "1994-01-18",
+   "1994-01-23",
+   "10.7284/907020",
+   "https://www.rvdata.us/search/cruise/HOT-051",
+   "2026-12-04"
+  ],
+  [
+   "HOT-052",
+   "Hawaii Ocean Timeseries (HOT), Cruise 52",
+   "op_science",
+   "1994-02-15",
+   "1994-02-20",
+   "10.7284/907021",
+   "https://www.rvdata.us/search/cruise/HOT-052",
+   "2026-12-04"
+  ],
+  [
+   "HOT-053",
+   "Hawaii Ocean Timeseries (HOT), Cruise 53",
+   "op_science",
+   "1994-03-07",
+   "1994-03-12",
+   "10.7284/907022",
+   "https://www.rvdata.us/search/cruise/HOT-053",
+   "2026-12-04"
+  ],
+  [
+   "HOT-054",
+   "Hawaii Ocean Timeseries (HOT), Cruise 54",
+   "op_science",
+   "1994-06-17",
+   "1994-06-22",
+   "10.7284/907023",
+   "https://www.rvdata.us/search/cruise/HOT-054",
+   "2026-12-04"
+  ],
+  [
+   "HOT-055",
+   "Hawaii Ocean Timeseries (HOT), Cruise 55",
+   "op_science",
+   "1994-07-23",
+   "1994-07-28",
+   "10.7284/907024",
+   "https://www.rvdata.us/search/cruise/HOT-055",
+   "2026-12-04"
+  ],
+  [
+   "HOT-056",
+   "Hawaii Ocean Timeseries (HOT), Cruise 56",
+   "op_science",
+   "1994-08-28",
+   "1994-09-02",
+   "10.7284/907025",
+   "https://www.rvdata.us/search/cruise/HOT-056",
+   "2026-12-04"
+  ],
+  [
+   "HOT-057",
+   "Hawaii Ocean Timeseries (HOT), Cruise 57",
+   "op_science",
+   "1994-09-21",
+   "1994-09-26",
+   "10.7284/907026",
+   "https://www.rvdata.us/search/cruise/HOT-057",
+   "2026-12-04"
+  ],
+  [
+   "HOT-058",
+   "Hawaii Ocean Timeseries (HOT), Cruise 58",
+   "op_science",
+   "1994-10-13",
+   "1994-10-18",
+   "10.7284/907027",
+   "https://www.rvdata.us/search/cruise/HOT-058",
+   "2026-12-04"
+  ],
+  [
+   "HOT-059",
+   "Hawaii Ocean Timeseries (HOT), Cruise 59",
+   "op_science",
+   "1994-11-17",
+   "1994-11-21",
+   "10.7284/907028",
+   "https://www.rvdata.us/search/cruise/HOT-059",
+   "2026-12-04"
+  ],
+  [
+   "HOT-060",
+   "Hawaii Ocean Timeseries (HOT), Cruise 60",
+   "op_science",
+   "1995-02-04",
+   "1995-02-09",
+   "10.7284/907029",
+   "https://www.rvdata.us/search/cruise/HOT-060",
+   "2026-12-04"
+  ],
+  [
+   "HOT-061",
+   "Hawaii Ocean Timeseries (HOT), Cruise 61",
+   "op_science",
+   "1995-03-02",
+   "1995-03-07",
+   "10.7284/907030",
+   "https://www.rvdata.us/search/cruise/HOT-061",
+   "2026-12-04"
+  ],
+  [
+   "HOT-062",
+   "Hawaii Ocean Timeseries (HOT), Cruise 62",
+   "op_science",
+   "1995-04-04",
+   "1995-04-09",
+   "10.7284/907031",
+   "https://www.rvdata.us/search/cruise/HOT-062",
+   "2026-12-04"
+  ],
+  [
+   "HOT-063",
+   "Hawaii Ocean Timeseries (HOT), Cruise 63",
+   "op_science",
+   "1995-05-05",
+   "1995-05-10",
+   "10.7284/907032",
+   "https://www.rvdata.us/search/cruise/HOT-063",
+   "2026-12-04"
+  ],
+  [
+   "HOT-065",
+   "Hawaii Ocean Timeseries (HOT), Cruise 65",
+   "op_science",
+   "1995-08-27",
+   "1995-09-01",
+   "10.7284/907033",
+   "https://www.rvdata.us/search/cruise/HOT-065",
+   "2026-12-04"
+  ],
+  [
+   "HOT-066",
+   "Hawaii Ocean Timeseries (HOT), Cruise 66",
+   "op_science",
+   "1995-09-24",
+   "1995-09-29",
+   "10.7284/907034",
+   "https://www.rvdata.us/search/cruise/HOT-066",
+   "2026-12-04"
+  ],
+  [
+   "HOT-067",
+   "Hawaii Ocean Timeseries (HOT), Cruise 67",
+   "op_science",
+   "1995-10-25",
+   "1995-10-30",
+   "10.7284/907035",
+   "https://www.rvdata.us/search/cruise/HOT-067",
+   "2026-12-04"
+  ],
+  [
+   "HOT-068",
+   "Hawaii Ocean Timeseries (HOT), Cruise 68",
+   "op_science",
+   "1995-11-15",
+   "1995-11-19",
+   "10.7284/907036",
+   "https://www.rvdata.us/search/cruise/HOT-068",
+   "2026-12-04"
+  ],
+  [
+   "HOT-069",
+   "Hawaii Ocean Timeseries (HOT), Cruise 69",
+   "op_science",
+   "1996-01-15",
+   "1996-01-19",
+   "10.7284/907037",
+   "https://www.rvdata.us/search/cruise/HOT-069",
+   "2026-12-04"
+  ],
+  [
+   "HOT-070",
+   "Hawaii Ocean Timeseries (HOT), Cruise 70",
+   "op_science",
+   "1996-03-25",
+   "1996-03-29",
+   "10.7284/907038",
+   "https://www.rvdata.us/search/cruise/HOT-070",
+   "2026-12-04"
+  ],
+  [
+   "HOT-071",
+   "Hawaii Ocean Timeseries (HOT), Cruise 71",
+   "op_science",
+   "1996-04-22",
+   "1996-04-26",
+   "10.7284/907039",
+   "https://www.rvdata.us/search/cruise/HOT-071",
+   "2026-12-04"
+  ],
+  [
+   "HOT-072",
+   "Hawaii Ocean Timeseries (HOT), Cruise 72",
+   "op_science",
+   "1996-05-20",
+   "1996-05-24",
+   "10.7284/907040",
+   "https://www.rvdata.us/search/cruise/HOT-072",
+   "2026-12-04"
+  ],
+  [
+   "HOT-073",
+   "Hawaii Ocean Timeseries (HOT), Cruise 73",
+   "op_science",
+   "1996-06-24",
+   "1996-06-28",
+   "10.7284/907041",
+   "https://www.rvdata.us/search/cruise/HOT-073",
+   "2026-12-04"
+  ],
+  [
+   "HOT-074",
+   "Hawaii Ocean Timeseries (HOT), Cruise 74",
+   "op_science",
+   "1996-07-25",
+   "1996-07-29",
+   "10.7284/907042",
+   "https://www.rvdata.us/search/cruise/HOT-074",
+   "2026-12-04"
+  ],
+  [
+   "HOT-075",
+   "Hawaii Ocean Timeseries (HOT), Cruise 75",
+   "op_science",
+   "1996-08-19",
+   "1996-08-23",
+   "10.7284/907043",
+   "https://www.rvdata.us/search/cruise/HOT-075",
+   "2026-12-04"
+  ],
+  [
+   "HOT-076",
+   "Hawaii Ocean Timeseries (HOT), Cruise 76",
+   "op_science",
+   "1996-09-30",
+   "1996-10-04",
+   "10.7284/907044",
+   "https://www.rvdata.us/search/cruise/HOT-076",
+   "2026-12-04"
+  ],
+  [
+   "HOT-077",
+   "Hawaii Ocean Timeseries (HOT), Cruise 77",
+   "op_science",
+   "1996-10-28",
+   "1996-11-01",
+   "10.7284/907045",
+   "https://www.rvdata.us/search/cruise/HOT-077",
+   "2026-12-04"
+  ],
+  [
+   "HOT-078",
+   "Hawaii Ocean Timeseries (HOT), Cruise 78",
+   "op_science",
+   "1996-12-09",
+   "1996-12-13",
+   "10.7284/907046",
+   "https://www.rvdata.us/search/cruise/HOT-078",
+   "2026-12-04"
+  ],
+  [
+   "HOT-079",
+   "Hawaii Ocean Timeseries (HOT), Cruise 79",
+   "op_science",
+   "1997-01-06",
+   "1997-01-10",
+   "10.7284/907047",
+   "https://www.rvdata.us/search/cruise/HOT-079",
+   "2026-12-04"
+  ],
+  [
+   "HOT-080",
+   "Hawaii Ocean Timeseries (HOT), Cruise 80",
+   "op_science",
+   "1997-02-16",
+   "1997-02-20",
+   "10.7284/907048",
+   "https://www.rvdata.us/search/cruise/HOT-080",
+   "2026-12-04"
+  ],
+  [
+   "HOT-081",
+   "Hawaii Ocean Timeseries (HOT), Cruise 81",
+   "op_science",
+   "1997-03-10",
+   "1997-03-14",
+   "10.7284/907049",
+   "https://www.rvdata.us/search/cruise/HOT-081",
+   "2026-12-04"
+  ],
+  [
+   "HOT-082",
+   "Hawaii Ocean Timeseries (HOT), Cruise 82",
+   "op_science",
+   "1997-04-07",
+   "1997-04-11",
+   "10.7284/907050",
+   "https://www.rvdata.us/search/cruise/HOT-082",
+   "2026-12-04"
+  ],
+  [
+   "HOT-083",
+   "Hawaii Ocean Timeseries (HOT), Cruise 83",
+   "op_science",
+   "1997-05-05",
+   "1997-05-09",
+   "10.7284/907051",
+   "https://www.rvdata.us/search/cruise/HOT-083",
+   "2026-12-04"
+  ],
+  [
+   "HOT-084",
+   "Hawaii Ocean Timeseries (HOT), Cruise 84",
+   "op_science",
+   "1997-06-02",
+   "1997-06-06",
+   "10.7284/907052",
+   "https://www.rvdata.us/search/cruise/HOT-084",
+   "2026-12-04"
+  ],
+  [
+   "HOT-085",
+   "Hawaii Ocean Timeseries (HOT), Cruise 85",
+   "op_science",
+   "1997-07-07",
+   "1997-07-11",
+   "10.7284/907053",
+   "https://www.rvdata.us/search/cruise/HOT-085",
+   "2026-12-04"
+  ],
+  [
+   "HOT-086",
+   "Hawaii Ocean Timeseries (HOT), Cruise 86",
+   "op_science",
+   "1997-07-31",
+   "1997-08-04",
+   "10.7284/907054",
+   "https://www.rvdata.us/search/cruise/HOT-086",
+   "2026-12-04"
+  ],
+  [
+   "HOT-088",
+   "Hawaii Ocean Timeseries (HOT), Cruise 88",
+   "op_science",
+   "1997-12-03",
+   "1997-12-07",
+   "10.7284/907056",
+   "https://www.rvdata.us/search/cruise/HOT-088",
+   "2026-12-04"
+  ],
+  [
+   "HOT-089",
+   "Hawaii Ocean Timeseries (HOT), Cruise 89",
+   "op_science",
+   "1998-01-09",
+   "1998-01-13",
+   "10.7284/907057",
+   "https://www.rvdata.us/search/cruise/HOT-089",
+   "2026-12-04"
+  ],
+  [
+   "HOT-090",
+   "Hawaii Ocean Timeseries (HOT), Cruise 90",
+   "op_science",
+   "1998-02-17",
+   "1998-02-21",
+   "10.7284/907058",
+   "https://www.rvdata.us/search/cruise/HOT-090",
+   "2026-12-04"
+  ],
+  [
+   "HOT-091",
+   "Hawaii Ocean Timeseries (HOT), Cruise 91",
+   "op_science",
+   "1998-03-16",
+   "1998-03-20",
+   "10.7284/907059",
+   "https://www.rvdata.us/search/cruise/HOT-091",
+   "2026-12-04"
+  ],
+  [
+   "HOT-092",
+   "Hawaii Ocean Timeseries (HOT), Cruise 92",
+   "op_science",
+   "1998-04-13",
+   "1998-04-17",
+   "10.7284/907060",
+   "https://www.rvdata.us/search/cruise/HOT-092",
+   "2026-12-04"
+  ],
+  [
+   "MW9812",
+   "Hawaii Ocean Timeseries (HOT), Cruise 93",
+   "op_science",
+   "1998-05-11",
+   "1998-05-15",
+   "10.7284/907061",
+   "https://www.rvdata.us/search/cruise/MW9812",
+   "2026-12-04"
+  ],
+  [
+   "HOT-094",
+   "Hawaii Ocean Timeseries (HOT), Cruise 94",
+   "op_science",
+   "1998-06-15",
+   "1998-06-19",
+   "10.7284/907062",
+   "https://www.rvdata.us/search/cruise/HOT-094",
+   "2026-12-04"
+  ],
+  [
+   "HOT-095",
+   "Hawaii Ocean Timeseries (HOT), Cruise 95",
+   "op_science",
+   "1998-07-13",
+   "1998-07-17",
+   "10.7284/907063",
+   "https://www.rvdata.us/search/cruise/HOT-095",
+   "2026-12-04"
+  ],
+  [
+   "MW9817",
+   "Hawaii Ocean Timeseries (HOT), Cruise 96",
+   "op_science",
+   "1998-08-08",
+   "1998-08-12",
+   "10.7284/907064",
+   "https://www.rvdata.us/search/cruise/MW9817",
+   "2026-12-04"
+  ],
+  [
+   "MW9820",
+   "Hawaii Ocean Timeseries (HOT), Cruise 97",
+   "op_science",
+   "1998-09-26",
+   "1998-09-30",
+   "10.7284/907065",
+   "https://www.rvdata.us/search/cruise/MW9820",
+   "2026-12-04"
+  ],
+  [
+   "HOT-098",
+   "Hawaii Ocean Timeseries (HOT), Cruise 98",
+   "op_science",
+   "1998-10-17",
+   "1998-10-21",
+   "10.7284/907066",
+   "https://www.rvdata.us/search/cruise/HOT-098",
+   "2026-12-04"
+  ],
+  [
+   "HOT-099",
+   "Hawaii Ocean Timeseries (HOT), Cruise 99",
+   "op_science",
+   "1998-11-09",
+   "1998-11-12",
+   "10.7284/907067",
+   "https://www.rvdata.us/search/cruise/HOT-099",
+   "2026-12-04"
+  ],
+  [
+   "HOT-100",
+   "Hawaii Ocean Timeseries (HOT), Cruise 100",
+   "op_science",
+   "1998-12-07",
+   "1998-12-11",
+   "10.7284/907068",
+   "https://www.rvdata.us/search/cruise/HOT-100",
+   "2026-12-04"
+  ],
+  [
+   "MW9901",
+   "Hawaii Ocean Timeseries (HOT), Cruise 101",
+   "op_science",
+   "1999-01-11",
+   "1999-01-15",
+   "10.7284/903104",
+   "https://www.rvdata.us/search/cruise/MW9901",
+   "2026-12-04"
+  ],
+  [
+   "MW9902",
+   "Plume Structure and Magmatic Processes at Mauna Loa Volcano",
+   "op_science",
+   "1999-01-21",
+   "1999-01-31",
+   "10.7284/902039",
+   "https://www.rvdata.us/search/cruise/MW9902",
+   "2026-12-04"
+  ],
+  [
+   "MW9903",
+   "Marine Optical Buoy (MOBY-L43)",
+   "op_science",
+   "1999-02-06",
+   "1999-02-11",
+   "10.7284/902040",
+   "https://www.rvdata.us/search/cruise/MW9903",
+   "2026-12-04"
+  ],
+  [
+   "MW9904",
+   "Hawaii Ocean Timeseries (HOT), Cruise 102",
+   "op_science",
+   "1999-02-16",
+   "1999-02-20",
+   "10.7284/903105",
+   "https://www.rvdata.us/search/cruise/MW9904",
+   "2026-12-04"
+  ],
+  [
+   "MW9905",
+   "Hawaii Ocean Timeseries (HOT), Cruise 103",
+   "op_science",
+   "1999-03-15",
+   "1999-03-19",
+   "10.7284/903106",
+   "https://www.rvdata.us/search/cruise/MW9905",
+   "2026-12-04"
+  ],
+  [
+   "MW9906",
+   "Hawaii Ocean Timeseries (HOT), Cruise 104",
+   "op_science",
+   "1999-04-12",
+   "1999-04-16",
+   "10.7284/907069",
+   "https://www.rvdata.us/search/cruise/MW9906",
+   "2026-12-04"
+  ],
+  [
+   "MW9909",
+   "Hawaii Ocean Timeseries (HOT), Cruise 105",
+   "op_science",
+   "1999-05-08",
+   "1999-05-13",
+   "10.7284/907070",
+   "https://www.rvdata.us/search/cruise/MW9909",
+   "2026-12-04"
+  ]
+ ]
+}

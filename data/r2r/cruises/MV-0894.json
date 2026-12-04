@@ -1,0 +1,425 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-0894",
+ "name": "Ronald H. Brown",
+ "r2r_id": "Ronald H. Brown",
+ "r2r_shortname": "Ron Brown",
+ "match": "imo+mmsi+cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Ron%20Brown",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Ronald%20H.%20Brown",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "RB0801",
+   "Climate Variability and Predictability (CLIVAR) P18, Leg2",
+   "op_science",
+   "2008-01-21",
+   "2008-02-21",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0801",
+   "2026-12-04"
+  ],
+  [
+   "RB0802",
+   "Southern Ocean Gas Exchange Experiment (SO-GasEx)",
+   "op_science",
+   "2008-02-01",
+   "2008-04-10",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0802",
+   "2026-12-04"
+  ],
+  [
+   "RB0803",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2008-04-29",
+   "2008-05-19",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0803",
+   "2026-12-04"
+  ],
+  [
+   "RB0806",
+   "Ocean Reference Station (ORS) Stratus 9/VAMOS Ocean Cloud Land Atmosphere Study (VOCALS)",
+   "op_science",
+   "2008-10-21",
+   "2008-12-01",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0806",
+   "2026-12-04"
+  ],
+  [
+   "RB0807",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2008-12-12",
+   "2009-01-10",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0807",
+   "2026-12-04"
+  ],
+  [
+   "RB0901",
+   "Western Boundary Time Series (WBTS): 27N",
+   "op_science",
+   "2009-04-16",
+   "2009-05-05",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0901",
+   "2026-12-04"
+  ],
+  [
+   "RB0902",
+   "Tsunami Hazard Potential in the Caribbean",
+   "op_science",
+   "2009-05-11",
+   "2009-05-25",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0902",
+   "2026-12-04"
+  ],
+  [
+   "RB0903",
+   "Northwest Tropical Atlantic Station (NTAS-9)",
+   "op_science",
+   "2009-06-17",
+   "2009-07-04",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0903",
+   "2026-12-04"
+  ],
+  [
+   "RB0904",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2009-07-11",
+   "2009-08-11",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0904",
+   "2026-12-04"
+  ],
+  [
+   "RB0905",
+   "Lophelia II 2009: Reefs, Rigs, and Wrecks",
+   "op_science",
+   "2009-08-19",
+   "2009-09-12",
+   null,
+   "https://www.rvdata.us/search/cruise/RB0905",
+   "2026-12-04"
+  ],
+  [
+   "RB1001",
+   "Ocean Reference Station (ORS) Stratus 10/VAMOS Ocean Cloud Land Atmosphere Study (VOCALS)",
+   "op_science",
+   "2010-01-02",
+   "2010-01-30",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1001",
+   "2026-12-04"
+  ],
+  [
+   "RB1002",
+   "Climate Variability and Predictability (CLIVAR) A13.5",
+   "op_science",
+   "2010-02-02",
+   "2010-04-19",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1002",
+   "2026-12-04"
+  ],
+  [
+   "RB1003",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2010-04-26",
+   "2010-05-22",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1003",
+   "2026-12-04"
+  ],
+  [
+   "RB1007",
+   "Lophelia II 2010: Oil Seeps and Deep Reefs",
+   "op_science",
+   "2010-10-14",
+   "2010-11-04",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1007",
+   "2026-12-04"
+  ],
+  [
+   "RB1008",
+   "Extreme Corals 2010/South Atlantic Bight",
+   "op_science",
+   "2010-11-08",
+   "2010-11-23",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1008",
+   "2026-12-04"
+  ],
+  [
+   "RB1009",
+   "Western Boundary Time Series (WBTS)/Northwest Tropical Atlantic Station (NTAS-10)",
+   "op_science",
+   "2010-11-28",
+   "2010-12-20",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1009",
+   "2026-12-04"
+  ],
+  [
+   "RB1101",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2011-07-21",
+   "2011-08-21",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1101",
+   "2026-12-04"
+  ],
+  [
+   "RB1102",
+   "Climate Variability and Predictability (CLIVAR) A10",
+   "op_science",
+   "2011-09-26",
+   "2011-10-31",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1102",
+   "2026-12-04"
+  ],
+  [
+   "RB1103",
+   "Northwest Tropical Atlantic Station (NTAS-11)",
+   "op_science",
+   "2011-11-21",
+   "2011-12-06",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1103",
+   "2026-12-04"
+  ],
+  [
+   "RB1201",
+   "RAPID-WATCH Moorings",
+   "op_science",
+   "2012-02-14",
+   "2012-03-06",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1201",
+   "2026-12-04"
+  ],
+  [
+   "RB1202",
+   "U.S. Extended Continental Shelf (ECS) Survey: Atlantic Margin",
+   "op_science",
+   "2012-07-02",
+   "2012-07-17",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1202",
+   "2026-12-04"
+  ],
+  [
+   "RB1203",
+   "Gulf of Mexico and East Coast Carbon Cruise #2 (GOMECC-2)",
+   "op_science",
+   "2012-07-21",
+   "2012-08-13",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1203",
+   "2026-12-04"
+  ],
+  [
+   "RB1204",
+   "Western Atlantic Climate Study (WACS)",
+   "op_science",
+   "2012-08-19",
+   "2012-08-27",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1204",
+   "2026-12-04"
+  ],
+  [
+   "RB1301",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2013-01-08",
+   "2013-01-13",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1301",
+   "2026-12-04"
+  ],
+  [
+   "RB1302",
+   "Western Boundary Time Series (WBTS)/Abaco Time Series",
+   "op_science",
+   "2013-02-19",
+   "2013-03-04",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1302",
+   "2026-12-04"
+  ],
+  [
+   "RB1303",
+   "Deepwater Canyons 2013: Pathways to the Abyss",
+   "op_science",
+   "2013-04-30",
+   "2013-05-27",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1303",
+   "2026-12-04"
+  ],
+  [
+   "RB1304",
+   "Climate Variability and Predictability (CLIVAR) A16N",
+   "op_science",
+   "2013-08-03",
+   "2013-10-02",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1304",
+   "2026-12-04"
+  ],
+  [
+   "RB1305",
+   "Northwest Tropical Atlantic Station (NTAS-13)",
+   "op_science",
+   "2013-10-20",
+   "2013-10-31",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1305",
+   "2026-12-04"
+  ],
+  [
+   "RB1306",
+   "PIRATA Northeast Extension (PNE)/Aerosol and Ocean Science Expedition (AEROSE)",
+   "op_science",
+   "2013-11-11",
+   "2013-12-08",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1306",
+   "2026-12-04"
+  ],
+  [
+   "RB1307",
+   "Climate Variability and Predictability (CLIVAR) A16S",
+   "op_science",
+   "2013-12-24",
+   "2014-02-04",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1307",
+   "2026-12-04"
+  ],
+  [
+   "RB1401",
+   "Ocean Reference Station (ORS) Stratus 13/Deep Ocean Assessment of Tsunami (DART) Buoy",
+   "op_science",
+   "2014-02-28",
+   "2014-03-13",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1401",
+   "2026-12-04"
+  ],
+  [
+   "RB1402",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2014-03-23",
+   "2014-04-08",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1402",
+   "2026-12-04"
+  ],
+  [
+   "RB1403",
+   "NOAA New Millennium Observatory (NeMO) 2014",
+   "op_science",
+   "2014-08-07",
+   "2014-08-19",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1403",
+   "2026-12-04"
+  ],
+  [
+   "RB1404",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2014-08-25",
+   "2014-09-28",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1404",
+   "2026-12-04"
+  ],
+  [
+   "RB1405",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2014-10-06",
+   "2014-11-01",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1405",
+   "2026-12-04"
+  ],
+  [
+   "RB1406",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2014-11-05",
+   "2014-11-24",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1406",
+   "2026-12-04"
+  ],
+  [
+   "RB1501",
+   "CalWater2/ARM Cloud Aerosol Precipitation Experiment (ACAPEX)",
+   "op_science",
+   "2015-01-14",
+   "2015-02-12",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1501",
+   "2026-12-04"
+  ],
+  [
+   "RB1502",
+   "Tropical Atmosphere Ocean (TAO) Array",
+   "op_science",
+   "2015-02-27",
+   "2015-03-30",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1502",
+   "2026-12-04"
+  ],
+  [
+   "RB1503",
+   "Climate Variability and Predictability (CLIVAR) P16N, Leg 1",
+   "op_science",
+   "2015-04-10",
+   "2015-05-12",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1503",
+   "2026-12-04"
+  ],
+  [
+   "RB1504",
+   "NOAA Ocean Acidification Program-Gulf of Alaska",
+   "op_science",
+   "2015-07-14",
+   "2015-07-31",
+   null,
+   "https://www.rvdata.us/search/cruise/RB1504",
+   "2026-12-04"
+  ]
+ ]
+}
