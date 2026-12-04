@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/adcp.js"></script><script src="data/equipment/r2r/index.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/adcp.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script><script src="data/equipment/r2r/index.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile.js"></script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1"><div id="v"><p>Loading…</p></div></main>
@@ -142,20 +142,26 @@ document.addEventListener('DOMContentLoaded',()=>{
   const types=[...new Set(C.map(c=>c.type).filter(Boolean))].sort();
   const tsel=h('select',{class:'form-select',id:'r2rtype'},h('option',{value:''},'All types'),types.map(t=>h('option',{value:t},t)));
   const tbody=h('tbody'),count=h('span',{class:'small text-body-secondary','aria-live':'polite'});
+  const cite=window.RV_ADCP_CRUISE?RV_ADCP_CRUISE.citation():null;if(cite)cite.hidden=true;
   const draw=()=>{
    const y=ysel.value,t=tsel.value,rows=C.filter(c=>(!y||c.year===y)&&(!t||c.type===t));
+   let anyJ=false;
    tbody.replaceChildren(...rows.map(c=>{
     const hasT=!!c.track&&TK.ids.has(c.track);
+    const ad=window.RV_ADCP_CRUISE&&RV_ADCP_CRUISE.box([c.id,c.r2r].filter(Boolean));
+    if(ad&&ad.getAttribute('data-adcp-links')==='jasadcp')anyJ=true;
     return h('tr',{'data-cid':hasT?c.track:null,class:(hasT?'rv-trk-row':'')+(hasT&&TK.sel===c.track?' table-primary':''),title:hasT?'Click to show this cruise track on the map':null},
      h('td',{class:'text-nowrap'},c.url?h('a',{href:c.url,rel:'noopener',class:'fw-semibold'},c.id):h('span',{class:'fw-semibold'},c.id),
       hasT?h('div',{},h('button',{type:'button',class:'btn btn-link btn-sm p-0 small','aria-label':'Show track '+c.track+' on the map'},c.track===c.id?'show track':'show track ('+c.track+')')):null,
-      c.r2r?h('div',{},h('a',{href:RV.safeUrl('https://www.rvdata.us/search/cruise/'+encodeURIComponent(c.r2r)),rel:'noopener',class:'small'},'R2R')):null),
+      c.r2r?h('div',{},h('a',{href:RV.safeUrl('https://www.rvdata.us/search/cruise/'+encodeURIComponent(c.r2r)),rel:'noopener',class:'small'},'R2R')):null,
+      ad),
      h('td',{class:'small'},c.title),
      h('td',{class:'text-nowrap small'},c.start||'?',h('br'),c.end||'',c.approx?h('div',{class:'text-body-secondary'},'month only'):null),
      h('td',{class:'small'},c.route||h('span',{class:'text-body-secondary'},'not listed')),
      h('td',{class:'small'},c.type));
    }));
    count.textContent=rows.length.toLocaleString()+' of '+C.length.toLocaleString()+' expeditions shown';
+   if(cite)cite.hidden=!anyJ;
    if(TK.y!==y||TK.t!==t){TK.y=y;TK.t=t;TK.apply()}
   };
   ysel.addEventListener('input',draw);tsel.addEventListener('input',draw);TK.redraw=draw;
@@ -171,6 +177,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('div',{class:'col-12 col-sm'},count)),
     h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
      h('thead',{class:'table-light'},h('tr',{},['Expedition','Title','Dates','Route','Type'].map(x=>h('th',{scope:'col'},x)))),tbody)),
+    cite,
     h('p',{class:'small text-body-secondary mt-2 mb-0'},'Sources: ',EX.source,'. NOAA data are U.S. Government works (public domain). List generated ',EX.generated,'.')))));
   draw();
  }
@@ -307,15 +314,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   const bars=h('div',{class:'rv-ybars',role:'group','aria-label':'R2R cruises per year. Each bar is a button. Press Enter or Space to filter the list to that year.'});
   allYears.forEach(y=>{const n=byYear[y]||0;const b=h('button',{type:'button',class:'rv-ybar','data-y':y,title:y+': '+n+' cruise'+(n===1?'':'s'),'aria-label':y+': '+n+' cruises'},h('span',{class:'rv-ybar-n'},n?String(n):''),h('span',{class:'rv-ybar-b'}),h('span',{class:'rv-ybar-y'},"'"+y.slice(2)));b.querySelector('.rv-ybar-b').style.height=Math.round(4+56*n/maxN)+'px';if(!n)b.disabled=true;bars.append(b)});
   const tbody=h('tbody'),count=h('span',{class:'small text-body-secondary','aria-live':'polite'});
+  const cite=window.RV_ADCP_CRUISE?RV_ADCP_CRUISE.citation():null;if(cite)cite.hidden=true;
   const linkOrText=(href,txt,cls)=>href?h('a',{href,rel:'noopener',class:cls||null},txt):h('span',{class:cls||null},txt);
   const P2=(window.RV_R2R&&RV_R2R.ports)||{},pn=pid=>P2[pid]?String(P2[pid][0]):'';
   const draw=()=>{
    const y=ysel.value,t=tsel.value;const rows=C.filter(c=>(!y||String(c.dep||'').startsWith(y))&&(!t||c.type===t));
+   let anyJ=false;
    tbody.replaceChildren(...rows.map(c=>{
     const proj=RV.safeUrl(c.project_url),doi=RV.doiHref(c.doi);
     const cid=String(c.id),hasT=TK.ids.has(cid);
+    const ad=window.RV_ADCP_CRUISE&&RV_ADCP_CRUISE.box(c.id);
+    if(ad&&ad.getAttribute('data-adcp-links')==='jasadcp')anyJ=true;
     return h('tr',{'data-cid':cid,class:(hasT?'rv-trk-row':'')+(TK.sel===cid?' table-primary':''),title:hasT?'Click to show this cruise track on the map':null},
-     h('td',{class:'text-nowrap'},linkOrText(RV.r2rCruiseHref(c.id),c.id,'fw-semibold'),hasT?h('div',{},h('button',{type:'button',class:'btn btn-link btn-sm p-0 small','aria-label':'Show track '+cid+' on the map'},'show track')):null,legacyStarts.has(String(c.dep))?h('div',{},h('span',{class:'badge text-bg-light border fw-normal',title:'A legacy schedule entry starts the same day. Not merged.'},'also in legacy list')):null),
+     h('td',{class:'text-nowrap'},linkOrText(RV.r2rCruiseHref(c.id),c.id,'fw-semibold'),hasT?h('div',{},h('button',{type:'button',class:'btn btn-link btn-sm p-0 small','aria-label':'Show track '+cid+' on the map'},'show track')):null,legacyStarts.has(String(c.dep))?h('div',{},h('span',{class:'badge text-bg-light border fw-normal',title:'A legacy schedule entry starts the same day. Not merged.'},'also in legacy list')):null,ad),
      h('td',{},h('div',{class:'small'},c.name),proj?h('a',{href:proj,rel:'noopener nofollow',class:'small'},'project site'):null),
      h('td',{class:'text-nowrap small'},c.dep,h('br'),c.arr),
      h('td',{class:'small'},pn(c.dport)||'?',' → ',pn(c.aport)||'?'),
@@ -325,6 +336,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('td',{class:'small'},(c.awards||[]).map((a,i)=>[i?h('br'):null,linkOrText(RV.safeUrl(a&&a[1]),a&&a[0])])));
    }));
    count.textContent=rows.length.toLocaleString()+' of '+C.length.toLocaleString()+' R2R cruises shown';
+   if(cite)cite.hidden=!anyJ;
    if(TK.y!==y||TK.t!==t){TK.y=y;TK.t=t;TK.apply()}
    bars.querySelectorAll('.rv-ybar').forEach(b=>b.classList.toggle('active',b.getAttribute('data-y')===y));
   };
@@ -344,6 +356,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('div',{class:'col-12 col-sm'},count)),
     h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
      h('thead',{class:'table-light'},h('tr',{},['Cruise','Name','Dates','Route','Chief scientist','Type','Citation','Funding'].map(x=>h('th',{scope:'col'},x)))),tbody)),
+    cite,
     r2rSource()))));
   draw();
  }
@@ -406,9 +419,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   const setVis=on=>['tracks','tracks-hl','tracks-hit'].forEach(l=>map.setLayoutProperty(l,'visibility',on?'visible':'none'));
   tcb.addEventListener('input',()=>setVis(tcb.checked));
   allBtn.addEventListener('click',()=>{TK.select(null);fit(visible())});
-  const popupFor=(f,more)=>{const p=f.properties;return h('div',{class:'small'},h('strong',{},p.cruise_id),p.year!=null?h('span',{class:'text-body-secondary'},' (',String(p.year),')'):null,h('br'),p.dates,
+  const popupFor=(f,more)=>{const p=f.properties;
+   const r2rU=RV.r2rCruiseHref(p.cruise_id);
+   const hasExt=trackSrc==='ncei'?!!p.url:!!r2rU;
+   const el=h('div',{class:'small'},h('strong',{},p.cruise_id),p.year!=null?h('span',{class:'text-body-secondary'},' (',String(p.year),')'):null,h('br'),p.dates,
    p.route?[h('br'),p.route]:null,h('br'),trackSrc==='ncei'?'Chief scientist (NCEI): ':'Chief scientist: ',p.chief_scientist||'not listed',more?[h('br'),h('span',{class:'text-body-secondary'},'+',String(more),' more track',more===1?'':'s',' at this spot')]:null,
-   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):((u=>u?h('a',{href:u,rel:'noopener'},'R2R cruise page'):h('span',{class:'text-body-secondary'},'no R2R page'))(RV.r2rCruiseHref(p.cruise_id)))))};
+   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):((u=>u?h('a',{href:u,rel:'noopener'},'R2R cruise page'):h('span',{class:'text-body-secondary'},'no R2R page'))(r2rU))));
+   if(hasExt&&window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(p.cruise_id);if(ad){el.append(ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')el.append(RV_ADCP_CRUISE.citation())}}
+   return el};
   map.on('click','tracks-hit',ev=>{
    const hits=[...new Set((ev.features||[]).map(f=>String(f.properties&&f.properties.cruise_id)))].filter(x=>TK.byId.has(x));if(!hits.length)return;
    if(TK.sel&&hits.includes(TK.sel))hits.sort((a,b)=>(b===TK.sel)-(a===TK.sel));
