@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/uncrewed_deployments.js"></script><script src="data/track_index.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/uncrewed_deployments.js"></script><script src="data/track_index.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   ks.forEach(k=>{const r=last[k],pr=r.f.properties,li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=shipName(k);li.append(a);
    const st=RV.vessels().find(v=>v.id===k);if(st&&RV.statusBadge){li.append(' ',RV.statusBadge(st.status))}
    li.append(' \u00b7 cruise '+String(pr.cid||'')+(pr.dates?' ('+String(pr.dates).slice(0,60)+')':(r.y?' ('+r.y+')':'')));
-   const cid=String(pr.cid||'');if(k!=='MV-0751'&&/^[A-Za-z0-9_-]{1,40}$/.test(cid)){const l=document.createElement('a');l.setAttribute('href','https://www.rvdata.us/search/cruise/'+encodeURIComponent(cid));l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';li.append(' \u00b7 ',l)}
+   const cid=String(pr.cid||'');if(k!=='MV-0751'&&/^[A-Za-z0-9_-]{1,40}$/.test(cid)){const l=document.createElement('a');l.setAttribute('href','https://www.rvdata.us/search/cruise/'+encodeURIComponent(cid));l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';li.append(' \u00b7 ',l);if(window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(cid);if(ad){li.append(' ',ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')li.append(RV_ADCP_CRUISE.citation())}}}
    ul.append(li)});
   box.append(ul);const n=document.createElement('div');n.className='text-body-secondary';n.textContent='From the imported cruise data, not a live position. Current schedules: see each vessel page.';box.append(n);box.hidden=false;
  }
@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const dl=['dg','da','ais','ais-pt','aisg','aisg-hit','aisg-pt'].filter(l=>map.getLayer(l));if(dl.length&&map.queryRenderedFeatures(ev.point,{layers:dl}).length)return;const pr=f.properties||{},box=document.createElement('div');box.className='small';
    const s=document.createElement('strong'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(String(pr.vid)));a.textContent=shipName(String(pr.vid));s.append(a);
    const c=document.createElement('div');c.textContent='Cruise '+String(pr.cid||'')+(pr.year?' ('+String(pr.year)+')':'');box.append(s,c);
-   const u=String(pr.vid)==='MV-0751'||!/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cid||''))?'':'https://www.rvdata.us/search/cruise/'+encodeURIComponent(String(pr.cid));if(u){const d=document.createElement('div'),l=document.createElement('a');l.setAttribute('href',u);l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';d.append(l);box.append(d)}
+   const u=String(pr.vid)==='MV-0751'||!/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cid||''))?'':'https://www.rvdata.us/search/cruise/'+encodeURIComponent(String(pr.cid));if(u){const d=document.createElement('div'),l=document.createElement('a');l.setAttribute('href',u);l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';d.append(l);box.append(d);if(window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(pr.cid);if(ad){box.append(ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')box.append(RV_ADCP_CRUISE.citation())}}}
    new maplibregl.Popup().setLngLat(ev.lngLat).setDOMContent(box).addTo(map)});
   map.on('mouseenter','trk',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','trk',()=>map.getCanvas().style.cursor='');
   trkDraw();

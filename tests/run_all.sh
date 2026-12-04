@@ -16,6 +16,7 @@ echo "site $B  xss clone $X" > "$OUT/${TAG}_status.txt"
 run(){ name=$1; shift; env "$@" > "$OUT/${TAG}_$name.txt" 2>&1; echo "$name exit $? : $(grep -ahE 'SUMMARY|RESOURCES SMOKE' "$OUT/${TAG}_$name.txt" | tail -1 | cut -c1-400)" >> "$OUT/${TAG}_status.txt"; }
 cd "$ROOT"
 python3 tools/merge_unols_wayback.py --self-test && python3 tools/merge_unols_wayback.py --check || { echo "unols merge check failed"; exit 1; }
+python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
 run review_xss BASE=$X timeout 900 node tests/review_xss.mjs
@@ -45,6 +46,7 @@ run a11y_test BASE=$B timeout 600 node tests/a11y_test.mjs
 run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run adcp_test BASE=$B timeout 600 node tests/adcp_test.mjs
+run adcp_cruises_test BASE=$B timeout 600 node tests/adcp_cruises_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs
 run ais_tracks_test BASE=$B timeout 900 node tests/ais_tracks_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
