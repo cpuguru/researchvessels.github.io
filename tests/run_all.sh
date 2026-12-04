@@ -55,4 +55,5 @@ run adcp_cruises_test BASE=$B timeout 600 node tests/adcp_cruises_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs
 run ais_tracks_test BASE=$B timeout 900 node tests/ais_tracks_test.mjs
 run globe_anim_test BASE=$B timeout 400 node tests/globe_anim_test.mjs
+run video_page_test BASE=$B timeout 180 node tests/video_page_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

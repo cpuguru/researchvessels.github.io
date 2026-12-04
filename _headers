@@ -23,3 +23,12 @@
 /embed.html
   X-Frame-Options: ALLOWALL
   Content-Security-Policy: frame-ancestors *
+
+# Unlisted video page. Not linked from the nav, footer, or sitemap.
+# Repeat the site security headers: a more specific path replaces /*, it does not merge.
+/video/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Robots-Tag: noindex
