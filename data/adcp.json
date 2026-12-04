@@ -1,10 +1,10 @@
 {
  "license": "CC BY 4.0",
- "attribution": "University of Hawaii UHDAS ship list, compiled for ResearchVessels.org",
+ "attribution": "University of Hawaii UHDAS ship list and national ADCP archives, compiled for ResearchVessels.org",
  "source": "University of Hawaii current installation table (UHDAS from ships)",
  "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
  "as_of": "2026-12-03",
- "note": "Hull ADCP models follow the University of Hawaii current installation table. adcp_models is a list of model code strings. A code the table shows in parentheses is stored as an object with model and secondary true, which is UH notation for a secondary or intermittent unit. Marine Facilities Planning and R2R disagreements stay in notes and are not added to adcp_models. uhdas is yes only when that ship is on the public UHDAS list. Ships with no entry are omitted from the vessel page. This file does not claim that UHDAS is used on every research ship.",
+ "note": "Hull ADCP models for ships on the University of Hawaii current installation table follow that table. adcp_models is a list of model code strings. A code the table shows in parentheses is stored as an object with model and secondary true, which is UH notation for a secondary or intermittent unit. Marine Facilities Planning and R2R disagreements stay in notes and are not added to adcp_models. uhdas and uhdas_on_uh_list are yes only when that ship is on the public UHDAS list. adcp_acquisition can still be UHDAS when the ship is missing from the static table. adcp_acquisition is UHDAS, VmDas, TRANSECT, mixed, or unknown. adcp_processing is CODAS, CASCADE, OSADCP, other, or unknown. adcp_processing_by names the operational group. adcp_data_portals lists archive homepages, not per-cruise links. historical marks a past ship whose record is kept for archive holdings. Ships with no entry are omitted from the vessel page.",
  "vessels": {
   "MV-0110": {
    "vessel_id": "MV-0110",
@@ -16,6 +16,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "MFP also lists a Sentinel V100. UHDAS installed 2009."
   },
   "MV-0112": {
@@ -29,6 +50,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2006. R2R also lists historical RDI OS-150, OS-38 and VM-150."
   },
   "MV-0152": {
@@ -41,6 +83,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2016. MFP lists OSII 150F and a Sentinel V RT SV500."
   },
   "MV-0309": {
@@ -54,6 +117,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2012. MFP also lists WM-1200."
   },
   "MV-0398": {
@@ -67,6 +151,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "USCG icebreaker scheduled with the Academic Research Fleet. UHDAS installed 2010."
   },
   "MV-0423": {
@@ -79,6 +184,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2016. MFP and R2R also list a 600 kHz unit."
   },
   "MV-0524": {
@@ -92,6 +218,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2003."
   },
   "MV-0600": {
@@ -104,6 +251,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2011."
   },
   "MV-0690": {
@@ -118,6 +286,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0789": {
@@ -132,6 +321,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2014."
   },
   "MV-0812": {
@@ -145,6 +355,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2012 (UH lists it under other UHDAS ships)."
   },
   "MV-0890": {
@@ -157,6 +388,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2011. Narrowband 300 kHz."
   },
   "MV-0893": {
@@ -173,6 +425,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2005. Parentheses are UH notation for a secondary or intermittent unit."
   },
   "MV-0913": {
@@ -187,6 +460,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0923": {
@@ -203,6 +497,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2017. MFP lists WH300 and WH600."
   },
   "MV-0988": {
@@ -219,6 +534,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2013. MFP also lists a 300 kHz narrowband and OS38 as unverified."
   },
   "MV-1063": {
@@ -231,6 +567,27 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2005. R2R also has some older OS-150 filesets."
   },
   "MV-0138": {
@@ -243,6 +600,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2015."
   },
   "MV-0310": {
@@ -253,6 +625,13 @@
    "uhdas": "no",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "unknown",
+   "adcp_processing": "unknown",
+   "adcp_data_portals": [],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
    "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
   },
   "MV-0316": {
@@ -265,6 +644,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0369": {
@@ -277,6 +671,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0403": {
@@ -289,6 +698,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0673": {
@@ -301,6 +725,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2015."
   },
   "MV-0751": {
@@ -314,6 +753,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2015."
   },
   "MV-0760": {
@@ -324,6 +778,13 @@
    "uhdas": "no",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "unknown",
+   "adcp_processing": "unknown",
+   "adcp_data_portals": [],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
    "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
   },
   "MV-0763": {
@@ -336,6 +797,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2020."
   },
   "MV-0764": {
@@ -348,6 +824,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2015."
   },
   "MV-0803": {
@@ -360,6 +851,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2016."
   },
   "MV-0876": {
@@ -370,6 +876,13 @@
    "uhdas": "no",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "unknown",
+   "adcp_processing": "unknown",
+   "adcp_data_portals": [],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
    "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
   },
   "MV-0882": {
@@ -382,6 +895,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2017."
   },
   "MV-0894": {
@@ -394,6 +922,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2007."
   },
   "MV-1064": {
@@ -406,6 +949,21 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
    "notes": "UHDAS installed 2023."
   },
   "MV-0874": {
@@ -418,7 +976,879 @@
    "uhdas": "yes",
    "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
    "as_of": "2026-12-03",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "UH Currents Group (monitored)",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "processed hull ADCP inventory"
+    },
+    {
+     "name": "R2R",
+     "url": "https://www.rvdata.us/",
+     "what": "raw UHDAS filesets"
+    }
+   ],
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://www.rvdata.us/"
+   ],
    "notes": "UHDAS installed 2022. Distinct from MBARI's Rachel Carson (MV-0873)."
+  },
+  "MV-0544": {
+   "vessel_id": "MV-0544",
+   "vessel": "L'Atalante",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0826": {
+   "vessel_id": "MV-0826",
+   "vessel": "Pourquoi pas?",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-1060": {
+   "vessel_id": "MV-1060",
+   "vessel": "Thalassa",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0605": {
+   "vessel_id": "MV-0605",
+   "vessel": "Marion Dufresne",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0240": {
+   "vessel_id": "MV-0240",
+   "vessel": "Côtes de la Manche",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0045": {
+   "vessel_id": "MV-0045",
+   "vessel": "Alis",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0066": {
+   "vessel_id": "MV-0066",
+   "vessel": "Antea",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-1059": {
+   "vessel_id": "MV-1059",
+   "vessel": "Tethys II",
+   "fleet": "France",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CASCADE processing. Sextant annual collections are described with the SISMER campagnes; this pass has no separate Sextant URL, so the campagnes portal is the link. Some older cruises are in JASADCP."
+  },
+  "MV-0562": {
+   "vessel_id": "MV-0562",
+   "vessel": "Le Suroit",
+   "fleet": "France",
+   "adcp_models": [
+    "BB150"
+   ],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CASCADE",
+   "adcp_processing_by": "SISMER",
+   "historical": true,
+   "historical_text": "BB150 and CASCADE processing on a decommissioned ship",
+   "adcp_data_portals": [
+    {
+     "name": "SISMER campagnes",
+     "url": "https://campagnes.flotteoceanographique.fr/",
+     "what": "French oceanographic cruise catalog"
+    },
+    {
+     "name": "SeaDataNet",
+     "url": "https://cdi.seadatanet.org/",
+     "what": "CDI discovery of converted products"
+    }
+   ],
+   "source_url": "https://campagnes.flotteoceanographique.fr/",
+   "source_name": "SISMER campagnes",
+   "source_urls": [
+    "https://campagnes.flotteoceanographique.fr/",
+    "https://cdi.seadatanet.org/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Historical BB150 and CASCADE processing. The ship is decommissioned. Sextant annual collections have no separate URL in this pass, so the campagnes portal is the link."
+  },
+  "MV-0622": {
+   "vessel_id": "MV-0622",
+   "vessel": "Meteor",
+   "fleet": "Germany",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "OSADCP",
+   "adcp_processing_by": "DAM Underway / PANGAEA",
+   "adcp_data_portals": [
+    {
+     "name": "PANGAEA",
+     "url": "https://www.pangaea.de/",
+     "what": "processed underway ADCP"
+    },
+    {
+     "name": "PANGAEA ADCP wiki",
+     "url": "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+     "what": "ADCP underway data documentation"
+    }
+   ],
+   "source_url": "https://www.pangaea.de/",
+   "source_name": "PANGAEA",
+   "source_urls": [
+    "https://www.pangaea.de/",
+    "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and OSADCP processing for the current DAM large-ship workflow. CMEMS and EMODnet are downstream; this pass has no separate URL for them. This record is Meteor (MV-0622), not METEOR IV."
+  },
+  "MV-1003": {
+   "vessel_id": "MV-1003",
+   "vessel": "Sonne",
+   "fleet": "Germany",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "OSADCP",
+   "adcp_processing_by": "DAM Underway / PANGAEA",
+   "adcp_data_portals": [
+    {
+     "name": "PANGAEA",
+     "url": "https://www.pangaea.de/",
+     "what": "processed underway ADCP"
+    },
+    {
+     "name": "PANGAEA ADCP wiki",
+     "url": "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+     "what": "ADCP underway data documentation"
+    }
+   ],
+   "source_url": "https://www.pangaea.de/",
+   "source_name": "PANGAEA",
+   "source_urls": [
+    "https://www.pangaea.de/",
+    "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and OSADCP processing for the current DAM large-ship workflow. CMEMS and EMODnet are downstream; this pass has no separate URL for them. Registry entry is the RF Reederei German research fleet ship (MV-1003)."
+  },
+  "MV-0602": {
+   "vessel_id": "MV-0602",
+   "vessel": "Maria S. Merian",
+   "fleet": "Germany",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "OSADCP",
+   "adcp_processing_by": "DAM Underway / PANGAEA",
+   "adcp_data_portals": [
+    {
+     "name": "PANGAEA",
+     "url": "https://www.pangaea.de/",
+     "what": "processed underway ADCP"
+    },
+    {
+     "name": "PANGAEA ADCP wiki",
+     "url": "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+     "what": "ADCP underway data documentation"
+    }
+   ],
+   "source_url": "https://www.pangaea.de/",
+   "source_name": "PANGAEA",
+   "source_urls": [
+    "https://www.pangaea.de/",
+    "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and OSADCP processing for the current DAM large-ship workflow. CMEMS and EMODnet are downstream; this pass has no separate URL for them."
+  },
+  "MV-0822": {
+   "vessel_id": "MV-0822",
+   "vessel": "Polarstern",
+   "fleet": "Germany",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "OSADCP",
+   "adcp_processing_by": "DAM Underway / PANGAEA",
+   "adcp_data_portals": [
+    {
+     "name": "PANGAEA",
+     "url": "https://www.pangaea.de/",
+     "what": "processed underway ADCP"
+    },
+    {
+     "name": "PANGAEA ADCP wiki",
+     "url": "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+     "what": "ADCP underway data documentation"
+    }
+   ],
+   "source_url": "https://www.pangaea.de/",
+   "source_name": "PANGAEA",
+   "source_urls": [
+    "https://www.pangaea.de/",
+    "https://wiki.pangaea.de/wiki/ADCP_Underway_Data",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition. OSADCP is confirmed at least for PS148 in 2025. Older cruises may be OSSI or raw. CMEMS and EMODnet are downstream; this pass has no separate URL for them."
+  },
+  "MV-0437": {
+   "vessel_id": "MV-0437",
+   "vessel": "Investigator",
+   "fleet": "Australia",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "CSIRO NCMI DAP",
+   "adcp_data_portals": [
+    {
+     "name": "CSIRO Data Trawler",
+     "url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+     "what": "processed hull ADCP"
+    }
+   ],
+   "source_url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+   "source_name": "CSIRO Data Trawler",
+   "source_urls": [
+    "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Current acquisition is UHDAS with CODAS processing by CSIRO NCMI DAP. Early voyages used VmDas/ENR plus CODAS. Not on the UH static installation table. Marlin metadata is part of the holdings; this pass has no separate Marlin URL, so the Data Trawler portal is the link."
+  },
+  "MV-0334": {
+   "vessel_id": "MV-0334",
+   "vessel": "Franklin (sold to Tiger Marine Systems)",
+   "fleet": "Australia",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "unknown",
+   "adcp_processing": "unknown",
+   "historical": true,
+   "historical_text": "CSIRO warehouse holdings, processing software not confirmed",
+   "adcp_data_portals": [
+    {
+     "name": "CSIRO Data Trawler",
+     "url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+     "what": "processed hull ADCP"
+    },
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "historical holdings"
+    }
+   ],
+   "source_url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+   "source_name": "CSIRO Data Trawler",
+   "source_urls": [
+    "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Historical warehouse holdings. CSIRO processed these in various formats. Processing software is not confirmed, so this record is not labeled UHDAS and has no processing system. JASADCP has Franklin holdings. Marlin has no separate URL in this pass."
+  },
+  "MV-1005": {
+   "vessel_id": "MV-1005",
+   "vessel": "Southern Surveyor",
+   "fleet": "Australia",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "unknown",
+   "adcp_processing": "unknown",
+   "historical": true,
+   "historical_text": "CSIRO warehouse holdings, processing software not confirmed",
+   "adcp_data_portals": [
+    {
+     "name": "CSIRO Data Trawler",
+     "url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+     "what": "processed hull ADCP"
+    }
+   ],
+   "source_url": "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+   "source_name": "CSIRO Data Trawler",
+   "source_urls": [
+    "https://www.marine.csiro.au/data/trawler/overview.cfm?data_type=adcp",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Historical warehouse holdings. CSIRO processed these in various formats. Processing software is not confirmed, so this record is not labeled UHDAS and has no processing system. Marlin has no separate URL in this pass."
+  },
+  "MV-0263": {
+   "vessel_id": "MV-0263",
+   "vessel": "Discovery",
+   "fleet": "United Kingdom",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_data_portals": [
+    {
+     "name": "BODC currents",
+     "url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+     "what": "processed current data"
+    },
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "historical holdings"
+    }
+   ],
+   "source_url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+   "source_name": "BODC currents",
+   "source_urls": [
+    "https://www.bodc.ac.uk/data/bodc_database/currents/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2019). Some historical Discovery cruises are in JASADCP."
+  },
+  "MV-0458": {
+   "vessel_id": "MV-0458",
+   "vessel": "James Cook",
+   "fleet": "United Kingdom",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_data_portals": [
+    {
+     "name": "BODC currents",
+     "url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+     "what": "processed current data"
+    }
+   ],
+   "source_url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+   "source_name": "BODC currents",
+   "source_urls": [
+    "https://www.bodc.ac.uk/data/bodc_database/currents/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2019). Older cruises were VmDas and CODAS."
+  },
+  "MV-0344": {
+   "vessel_id": "MV-0344",
+   "vessel": "G. O. Sars",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2021). IMR still describes some VmDas acquisition in the fleet. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link. Access is often by request."
+  },
+  "MV-0539": {
+   "vessel_id": "MV-0539",
+   "vessel": "Kronprins Haakon",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2023). IMR still describes some VmDas acquisition in the fleet. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link. Access is often by request."
+  },
+  "MV-0470": {
+   "vessel_id": "MV-0470",
+   "vessel": "Johan Hjort",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2023). IMR still describes some VmDas acquisition in the fleet. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link. Access is often by request."
+  },
+  "MV-0278": {
+   "vessel_id": "MV-0278",
+   "vessel": "Dr. Fridtjof Nansen",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2024). IMR still describes some VmDas acquisition in the fleet. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link. Access is often by request."
+  },
+  "MV-0835": {
+   "vessel_id": "MV-0835",
+   "vessel": "Prinsesse Ingrid Alexandra",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2024). IMR still describes some VmDas acquisition in the fleet. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link. Access is often by request."
+  },
+  "MV-0538": {
+   "vessel_id": "MV-0538",
+   "vessel": "Kristine Bonnevie",
+   "fleet": "Norway",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "IMR",
+   "historical": true,
+   "historical_text": "UHDAS in 2017, discontinued on the UH table",
+   "adcp_data_portals": [
+    {
+     "name": "NMDC",
+     "url": "https://www.nmdc.no/",
+     "what": "IMR and NMDC cruise data, access often by request"
+    }
+   ],
+   "source_url": "https://www.nmdc.no/",
+   "source_name": "NMDC",
+   "source_urls": [
+    "https://www.nmdc.no/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Historical UHDAS (2017), listed as discontinued on the UH table. CODAS processing. IMR cruise data has no separate URL in this pass, so the NMDC portal is the link."
+  },
+  "MV-0312": {
+   "vessel_id": "MV-0312",
+   "vessel": "Falkor (too)",
+   "fleet": "Schmidt Ocean Institute",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "SOI with UH hosting",
+   "adcp_data_portals": [
+    {
+     "name": "UH Falkor (too)",
+     "url": "https://currents.soest.hawaii.edu/falkortoo/index.html",
+     "what": "processed CODAS cruises"
+    }
+   ],
+   "source_url": "https://currents.soest.hawaii.edu/falkortoo/index.html",
+   "source_name": "UH Falkor (too) cruise list",
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/falkortoo/index.html",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. Not on the UH static installation table. R2R may hold raw sets for some Schmidt cruises; that is not confirmed for this ship, so no R2R link is stored."
+  },
+  "MV-0311": {
+   "vessel_id": "MV-0311",
+   "vessel": "Falkor",
+   "fleet": "Schmidt Ocean Institute",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "SOI with UH hosting",
+   "historical": true,
+   "historical_text": "UHDAS in 2014, retired, with JASADCP holdings",
+   "adcp_data_portals": [
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "historical holdings"
+    }
+   ],
+   "source_url": "https://uhslc.soest.hawaii.edu/sadcp/",
+   "source_name": "JASADCP",
+   "source_urls": [
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "Historical UHDAS (2014). Treated as retired. Holdings are in JASADCP."
+  },
+  "MV-0190": {
+   "vessel_id": "MV-0190",
+   "vessel": "Celtic Explorer",
+   "fleet": "Ireland",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "unknown",
+   "adcp_data_portals": [],
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "source_urls": [
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS (2024), OS75 on the UH installation table. Data portal not confirmed in this pass. Processing system not confirmed in this pass."
+  },
+  "MV-0056": {
+   "vessel_id": "MV-0056",
+   "vessel": "Amundsen (CCGS)",
+   "fleet": "Canada",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "CODAS",
+   "adcp_processing_by": "Amundsen Science",
+   "adcp_data_portals": [
+    {
+     "name": "Amundsen Science catalogue",
+     "url": "https://catalogue.amundsenscience.com/en/dataset/ca-cioos_ccin-12718",
+     "what": "request access"
+    }
+   ],
+   "source_url": "https://catalogue.amundsenscience.com/en/dataset/ca-cioos_ccin-12718",
+   "source_name": "Amundsen Science catalogue",
+   "source_urls": [
+    "https://catalogue.amundsenscience.com/en/dataset/ca-cioos_ccin-12718",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition and CODAS processing since 2015. Not on the UH installation list. Catalogue files are request access. Historical Hudson and Tully holdings in JASADCP are other ships and are not linked here."
+  },
+  "MV-0632": {
+   "vessel_id": "MV-0632",
+   "vessel": "Mirai",
+   "fleet": "Japan",
+   "adcp_models": [],
+   "uhdas": "no",
+   "uhdas_on_uh_list": "no",
+   "adcp_acquisition": "VmDas",
+   "adcp_processing": "other",
+   "adcp_processing_by": "JAMSTEC DMO",
+   "adcp_data_portals": [
+    {
+     "name": "GODAC DARWIN",
+     "url": "https://www.godac.jamstec.go.jp/darwin/en/",
+     "what": "JAMSTEC DMO products"
+    },
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "some reprocessed cruises"
+    }
+   ],
+   "source_url": "https://www.godac.jamstec.go.jp/darwin/en/",
+   "source_name": "GODAC DARWIN",
+   "source_urls": [
+    "https://www.godac.jamstec.go.jp/darwin/en/",
+    "https://uhslc.soest.hawaii.edu/sadcp/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "VmDas acquisition. Processing is JAMSTEC DMO products. CODAS applies only when a science group reprocesses a cruise. Some cruises are in JASADCP."
   }
  }
 }

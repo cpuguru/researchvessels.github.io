@@ -114,11 +114,16 @@
     updated_at:okDate(str(opts.r2rFetched).slice(0,10)),updated_by_role:'R2R',prov:{verification:'compiled',source:'Rolling Deck to Repository (R2R) vessel instrument list, CC0',source_url:r2rUrl||'https://www.rvdata.us/',by_role:'R2R'}})});
   return items;
  }
- /* Hull ADCP from data/adcp.js (University of Hawaii current installation table).
-    Shown only for a vessel id in that file. Model strings and notes become text nodes.
+ /* Hull ADCP from data/adcp.js. Shown only for a vessel id in that file.
+    Model strings, processing text, portal names, and notes become text nodes.
     A parenthetical UH code is stored as {model, secondary:true} and drawn in parentheses.
     Marine Facilities Planning and R2R disagreements stay in the notes paragraph.
-    uhdas yes means this ship is on the public UHDAS list. Other ships get no block. */
+    uhdas yes means this ship is on the public UHDAS list. adcp_acquisition is separate:
+    UHDAS ships missing from the static table keep Acquisition: UHDAS and a short note.
+    "Not on the public UHDAS list" is only for ships that are off that table and are not UHDAS.
+    Ships with no entry are omitted. An empty model list does not draw "Hull ADCP: Unknown"
+    except the NOAA ships whose acquisition is unknown. */
+ const UH_ADCP_LIST='https://currents.soest.hawaii.edu/uhdas_fromships_static.html';
  function hullAdcpBlock(id){
   const D=window.RV_ADCP;
   if(!D||typeof D!=='object'||!D.vessels||typeof D.vessels!=='object'||!own(D.vessels,id))return null;
@@ -126,6 +131,7 @@
   if(!rec||typeof rec!=='object')return null;
   const uh=str(rec.uhdas);
   if(uh!=='yes'&&uh!=='no')return null;
+  const clip=x=>str(x).replace(CTRL,'').trim();
   const models=[];
   arr(rec.adcp_models).forEach(m=>{
    let code='',secondary=false;
@@ -142,15 +148,53 @@
    models.push(secondary?'('+code+')':code);
   });
   const asOf=/^\d{4}-\d{2}-\d{2}$/.test(str(rec.as_of))?str(rec.as_of):'';
+  const acq=clip(rec.adcp_acquisition).slice(0,40);
+  const proc=clip(rec.adcp_processing).slice(0,40);
+  const by=clip(rec.adcp_processing_by).slice(0,160);
+  const listed=str(rec.uhdas_on_uh_list)==='yes'||str(rec.uhdas_on_uh_list)==='no'?str(rec.uhdas_on_uh_list):(uh==='yes'?'yes':'no');
+  const historical=rec.historical===true;
+  const histText=clip(rec.historical_text).slice(0,300);
+  const showUnknown=!models.length&&uh==='no'&&acq==='unknown'&&!historical&&str(rec.fleet)==='NOAA';
   const url=window.RV.safeUrl(rec.source_url);
-  const a=url&&/^https?:/i.test(url)?h('a',{href:url,target:'_blank',rel:'noopener'},'University of Hawaii UHDAS ship list'):null;
-  const notes=str(rec.notes).replace(CTRL,'').trim().slice(0,1000);
+  const srcLabel=url===UH_ADCP_LIST?'University of Hawaii UHDAS ship list':(clip(rec.source_name).slice(0,160)||'source');
+  const a=url&&/^https?:/i.test(url)?h('a',{href:url,target:'_blank',rel:'noopener'},srcLabel):null;
+  const notes=clip(rec.notes).slice(0,1000);
   const box=h('div',{id:'eq-adcp',class:'border rounded p-2 mb-3','data-section':'hull-adcp'});
-  box.append(
-   h('h3',{class:'h6 mb-1',id:'eq-adcp-h'},'Hull ADCP'),
-   h('p',{class:'small mb-1','data-adcp':'models'},'Hull ADCP: ',models.length?models.join(', '):'Unknown'),
-   h('p',{class:'small mb-1','data-adcp':'acquisition'},uh==='yes'?'Acquisition: UHDAS':'Not on the public UHDAS list'),
-   h('p',{class:'small mb-0','data-adcp':'source'},'Source: ',a||'University of Hawaii UHDAS ship list',asOf?[', as of ',asOf,'.']:'.'));
+  box.append(h('h3',{class:'h6 mb-1',id:'eq-adcp-h'},'Hull ADCP'));
+  if(historical&&histText)box.append(h('p',{class:'small mb-1','data-adcp':'historical'},'Historical: ',histText));
+  if(models.length||showUnknown)box.append(h('p',{class:'small mb-1','data-adcp':'models'},'Hull ADCP: ',models.length?models.join(', '):'Unknown'));
+  if(acq==='UHDAS'||(!acq&&uh==='yes')){
+   const p=h('p',{class:'small mb-1','data-adcp':'acquisition'},'Acquisition: UHDAS');
+   if(listed==='no')p.append(' ',h('span',{class:'text-body-secondary','data-adcp':'uh-table'},'not on the UH static installation table'));
+   box.append(p);
+  }else if(acq){
+   box.append(h('p',{class:'small mb-1','data-adcp':'acquisition'},'Acquisition: ',acq));
+   if(listed==='no')box.append(h('p',{class:'small mb-1','data-adcp':'uh-list'},'Not on the public UHDAS list'));
+  }else if(uh==='no'){
+   box.append(h('p',{class:'small mb-1','data-adcp':'acquisition'},'Not on the public UHDAS list'));
+  }else box.append(h('p',{class:'small mb-1','data-adcp':'acquisition'},'Acquisition: UHDAS'));
+  if(proc){
+   const p=h('p',{class:'small mb-1','data-adcp':'processing'},'Processing: ',proc);
+   if(by)p.append(', by ',by);
+   box.append(p);
+  }
+  if(Array.isArray(rec.adcp_data_portals)){
+   const p=h('p',{class:'small mb-1','data-adcp':'data'},'Data: ');
+   let n=0;
+   arr(rec.adcp_data_portals).forEach(portal=>{
+    if(!portal||typeof portal!=='object')return;
+    const name=clip(portal.name).slice(0,80);
+    if(!name)return;
+    if(n)p.append(', ');
+    n++;
+    const href=window.RV.safeUrl(portal.url);
+    if(href&&/^https?:/i.test(href))p.append(h('a',{href:href,target:'_blank',rel:'noopener'},name));
+    else p.append(name);
+   });
+   if(!n)p.append('not confirmed');
+   box.append(p);
+  }
+  box.append(h('p',{class:'small mb-0','data-adcp':'source'},'Source: ',a||srcLabel,asOf?[', as of ',asOf,'.']:'.'));
   if(notes)box.append(h('p',{class:'small text-body-secondary mt-1 mb-0','data-adcp':'notes'},notes));
   return box;
  }
