@@ -1,0 +1,112 @@
+{
+ "as_of": "2026-12-04",
+ "note": "Conflicts found while adding ownership and operator timelines for the current UNOLS fleet in data/fleet_memberships.json and the 15 current NOAA ships named in tests/noaa_test.mjs. The better-sourced value is what was stored in data/vessel_extra.json. Directory fields in data/vessels.json were not changed. A source that gives only a year or a month was stored at that precision.",
+ "count": 11,
+ "conflicts": [
+  {
+   "id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "year_built",
+   "stored": "Delivered to the Navy on 2015-09-23. ONR owns the ship. WHOI operates it under a charter party.",
+   "source_url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/",
+   "also": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/",
+   "conflict": "data/vessels.json year_built is 1992. Neither the Navy fact file nor the WHOI page states 1992.",
+   "resolution": "Timeline uses the 2015 delivery. year_built was not changed."
+  },
+  {
+   "id": "MV-0988",
+   "name": "Sikuliaq",
+   "field": "year_built and operator",
+   "stored": "Construction began 2009-12. Christened and launched 2012-10-13. Delivered to the University of Alaska Fairbanks on 2014-06-06. NSF owns the ship. UAF operates it.",
+   "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php",
+   "also": "https://www.uaf.edu/cfos/sikuliaq/index.php",
+   "conflict": "data/vessels.json year_built is 2013, operator is NSF, and owner is blank. A 13 October 2012 UAF article said UAF was slated to take control the next summer and that the ship was expected in Seward by January 2014. Those were plans. Delivery was 6 June 2014.",
+   "resolution": "Timeline uses the delivery article and the UAF about page. The 2013 and January 2014 projections were not stored as events. vessels.json was not changed."
+  },
+  {
+   "id": "MV-0600",
+   "name": "Marcus G Langseth",
+   "field": "owner",
+   "stored": "NSF Dear Colleague Letter of 2018-04-10: NSF owned the ship and Lamont-Doherty Earth Observatory operated it. NSF FY2023 Academic Research Fleet chapter: in FY 2020 NSF accepted Columbia University Lamont-Doherty Earth Observatory's proposal to purchase the ship and continue operating it through 2024. LDEO specifications page checked 2026-12-04: owned and operated by LDEO.",
+   "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth",
+   "also": "https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf",
+   "conflict": "The UNOLS cruise-planning table and the UNOLS historical list, both checked 2026-12-04, still list owner NSF and operator Lamont-Doherty. The 10 April 2018 NSF letter anticipated the end of field commitments no later than mid-2020, and said NSF would then implement divestment. That date was a plan.",
+   "resolution": "Current owner stored from the LDEO specifications page, with the FY 2020 purchase acceptance from NSF's own later budget chapter. The UNOLS table is quoted on the timeline as a listing that still says NSF, not as a later ownership change. 'Through 2024' was not stored as a retirement. The 2018 mid-2020 date was not stored as a completed divestment."
+  },
+  {
+   "id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "field": "rename date and operator name",
+   "stored": "2005-10: BIOS purchased Seward Johnson II from Harbor Branch and renamed it Atlantic Explorer (BIOS, 26 April 2019). 2006: UNOLS historical list says the ship, ex. Edwin Link, was purchased in late 2005 and christened Atlantic Explorer in 2006, owner and operator BIOS.",
+   "source_url": "https://bios.asu.edu/currents/after-29-years-ships-chief-engineer-hangs-his-hard-hat",
+   "also": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels",
+   "conflict": "BIOS dates the rename to October 2005. UNOLS dates the christening to 2006 and the purchase to late 2005. data/vessels.json operator is Bermuda Biological Station for Research. The pages used name the operator as the Bermuda Institute of Ocean Sciences. data/vessels.json year_built is 1982, and neither page states that year.",
+   "resolution": "Both the October 2005 purchase and rename and the 2006 christening are stored. They were not collapsed. No dated BBSR-to-BIOS operator event was added. 1982 was not stored. The separate registry record MV-0961 (Seward Johnson II) was not linked, because that record has no IMO to show it is this hull."
+  },
+  {
+   "id": "MV-0812",
+   "name": "Point Sur",
+   "field": "year_built, seller, and current UNOLS membership",
+   "stored": "Built 1980 (University of Southern Mississippi). Renamed from Cape Florida in 1985 (UNOLS historical list: then owner NSF, operator University of Miami, then relocated to Moss Landing). Left UNOLS service at the end of 2014 (UNOLS row: owner NSF, operator Moss Landing). Purchased by USM from San Jose State University in February 2015. LUMCON began operating it in 2015. Current pages: owner USM, operator LUMCON.",
+   "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+   "also": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels",
+   "conflict": "data/vessels.json year_built is 1981. USM says the seller was San Jose State University. The UNOLS historical list describes the pre-2015 ship as NSF-owned and Moss Landing-operated. data/fleet_memberships.json still tags Point Sur as current UNOLS. The UNOLS cruise-planning owner table checked 2026-12-04 does not list it, and LUMCON calls it a former UNOLS vessel.",
+   "resolution": "Timeline uses USM's build year 1980 and USM's February 2015 purchase statement. The UNOLS end-of-2014 row is stored beside it and was not rewritten as a single NSF-to-USM deed. The fleet tag was not removed in this batch."
+  },
+  {
+   "id": "MV-0398",
+   "name": "Healy",
+   "field": "UNOLS membership",
+   "stored": "U.S. Coast Guard history: keel 1996-09-16, launch 1997-11-15, delivered and placed In Commission, Special on 1999-11-10, placed In Commission, Active on 2000-08-21. Owned and operated by the U.S. Coast Guard.",
+   "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/",
+   "also": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+   "conflict": "data/fleet_memberships.json tags Healy as current UNOLS. The UNOLS cruise-planning owner table and the UNOLS historical list, checked 2026-12-04, do not list Healy.",
+   "resolution": "Timeline is taken from the Coast Guard history. No UNOLS ownership or operator change was added from the fleet tag."
+  },
+  {
+   "id": "MV-0760",
+   "name": "Oregon II",
+   "field": "year_built",
+   "stored": "Commissioned 1975-03-12. Built by Ingalls Shipyard, Pascagoula, for the Bureau of Commercial Fisheries, Department of the Interior. OMAO does not give a build year or a dated transfer from Interior to NOAA.",
+   "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "conflict": "data/vessels.json year_built is 1967. The OMAO page used for this timeline does not state 1967.",
+   "resolution": "1967 was not stored. year_built was not changed."
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "field": "year_built",
+   "stored": "Commissioned 1998-08-28. OMAO says the ship was transferred to NOAA from the U.S. Navy, where it served as USNS Relentless, and was converted for research. The page gives no Navy delivery date.",
+   "source_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+   "conflict": "data/vessels.json year_built is 1989. The OMAO page does not state 1989.",
+   "resolution": "1989 was not stored. year_built was not changed. The Navy name Relentless is stored because OMAO states it. No T-AGOS hull number was added."
+  },
+  {
+   "id": "MV-0673",
+   "name": "Nancy Foster",
+   "field": "year_built",
+   "stored": "Navy transferred the ship to NOAA in 2001. Commissioned 2004-05-10. OMAO says it was originally a U.S. Navy yard torpedo test vessel built by McDermott Inc. in Amelia, Louisiana. The page gives no Navy name and no build year.",
+   "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+   "conflict": "data/vessels.json year_built is 1991. The OMAO page does not state 1991.",
+   "resolution": "1991 was not stored. No former Navy name was inferred. year_built was not changed."
+  },
+  {
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "field": "year_built",
+   "stored": "Commissioned 2003-07-08. Formerly USNS Littlehales. OMAO says the ship entered the NOAA fleet in 2003 and does not give Navy service dates.",
+   "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+   "conflict": "data/vessels.json year_built is 1992. The OMAO page does not state 1992.",
+   "resolution": "1992 was not stored. The separate registry record MV-0575 (Littlehales) was not linked, because that record has no IMO to show it is this hull. year_built was not changed."
+  },
+  {
+   "id": "MV-0803",
+   "name": "Pisces",
+   "field": "year_built and ship type label",
+   "stored": "Commissioned 2009-11-06 as a NOAA ship. OMAO's narrative calls it the third of a class of acoustically quiet fisheries survey ships and does not give a build or launch year.",
+   "source_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+   "conflict": "data/vessels.json year_built is 2007. The same OMAO page labels Type of Ship as Hydrographic in the specifications box and describes a fisheries survey ship in the narrative. The existing vessel_extra specifications row already says Hydrographic from that specifications box.",
+   "resolution": "2007 was not stored. The new timeline follows the narrative (fisheries survey class) and does not add a type-change event. The existing Hydrographic specifications row was not changed. year_built was not changed."
+  }
+ ]
+}
