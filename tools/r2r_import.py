@@ -639,7 +639,9 @@ def apply_quality(vessels, extra, status):
     # 1977 and 56.6 m. Wikipedia's RV Zeeleeuw page is this ship (donated to Kenya
     # in 2013, IMO 8424903, MMSI 634124000). MV-0653 is the same name and the same
     # KMFRI operator with no conflicting identifier. Canonical record is MV-0655.
-    # Call sign ORBB is kept; 5ZZI is listed and not written over it.
+    # The 2026-11-30 merge kept call sign ORBB and did not write 5ZZI over it.
+    # The 2026-12-04 identifier review later set 5ZZI and kept ORBB as cs_former.
+    # This function still does not overwrite a call sign that is already filled.
     keep = by_id["MV-0655"]
     other = by_id.get("MV-0654")
     if other and empty(keep.get("imo")) and imo_ok(other.get("imo")):
@@ -659,7 +661,7 @@ def apply_quality(vessels, extra, status):
     extra.setdefault("aliases", {})["MV-0653"] = "MV-0655"
     extra["aliases"]["MV-0654"] = "MV-0655"
     extra.setdefault("alias_notes", {})["MV-0653"] = "Merged 2026-11-30: same KMFRI ship as MV-0655 (RV Mtafiti, ex-Zeeleeuw). This row had the name and operator and no separate identifier."
-    extra["alias_notes"]["MV-0654"] = "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB."
+    extra["alias_notes"]["MV-0654"] = "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB. On 2026-12-04 the reviewed identifier pass set the call sign on MV-0655 to 5ZZI and kept ORBB as cs_former."
     notes.append({"id": "MV-0655", "action": "canonical Mtafiti", "detail": "MV-0653 and MV-0654 removed from the directory and kept as aliases. IMO 8424903 copied onto the empty IMO field. Call sign ORBB kept; 5ZZI not applied.", "source": "https://en.wikipedia.org/wiki/RV_Zeeleeuw"})
     vessels[:] = [v for v in vessels if v["id"] not in ("MV-0653", "MV-0654")]
     for alias in ("MV-0653", "MV-0654"):

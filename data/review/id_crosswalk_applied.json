@@ -1,0 +1,972 @@
+{
+ "as_of": "2026-12-04",
+ "note": "Reviewed rows that were applied. A keep row did not change the stored value. A replace row kept a real superseded call sign or MMSI on cs_former or mmsi_former. USSR and other same-name era codes are on ices_former. Typos were not stored as former identifiers.",
+ "count": 106,
+ "by_field_action": {
+  "ices fill empty field": 33,
+  "cs replace existing": 11,
+  "mmsi keep existing": 21,
+  "cs keep existing": 32,
+  "wikidata fill empty field": 3,
+  "wikidata replace existing": 2,
+  "wod fill empty field": 2,
+  "cs fill empty field": 1,
+  "mmsi replace existing": 1
+ },
+ "rows": [
+  {
+   "conflict_no": 1,
+   "id": "MV-0006",
+   "name": "Academik M. A. Lavrentiev",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUAV"
+  },
+  {
+   "conflict_no": 2,
+   "id": "MV-0011",
+   "name": "Africana",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "ZAUB",
+   "after": "ZUAB"
+  },
+  {
+   "conflict_no": 3,
+   "id": "MV-0022",
+   "name": "Akademik Ioffe",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "UKLP",
+   "after": "UAUN"
+  },
+  {
+   "conflict_no": 4,
+   "id": "MV-0022",
+   "name": "Akademik Ioffe",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUAI"
+  },
+  {
+   "conflict_no": 5,
+   "id": "MV-0026",
+   "name": "Akademik Nikolaj Strakhov",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "273418070",
+   "after": "273418070"
+  },
+  {
+   "conflict_no": 6,
+   "id": "MV-0028",
+   "name": "Akademik Sergey Vavilov",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUSG"
+  },
+  {
+   "conflict_no": 7,
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUBE"
+  },
+  {
+   "conflict_no": 8,
+   "id": "MV-0037",
+   "name": "Albatross IV",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WMVF",
+   "after": "WMVF"
+  },
+  {
+   "conflict_no": 9,
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "IALL",
+   "after": "IALL"
+  },
+  {
+   "conflict_no": 10,
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "IALL",
+   "after": "IALL"
+  },
+  {
+   "conflict_no": 11,
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "247366500",
+   "after": "247366500"
+  },
+  {
+   "conflict_no": 12,
+   "id": "MV-0056",
+   "name": "Amundsen (CCGS)",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "18DL"
+  },
+  {
+   "conflict_no": 13,
+   "id": "MV-0060",
+   "name": "Angeles Anvarino",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "225431000",
+   "after": "225431000"
+  },
+  {
+   "conflict_no": 15,
+   "id": "MV-0099",
+   "name": "Arne Tiselius",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "SDBF",
+   "after": "SDBF"
+  },
+  {
+   "conflict_no": 17,
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "UALU",
+   "after": "UALU"
+  },
+  {
+   "conflict_no": 18,
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUJB"
+  },
+  {
+   "conflict_no": 20,
+   "id": "MV-0114",
+   "name": "Atlantniro",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUNT"
+  },
+  {
+   "conflict_no": 22,
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "LOCY",
+   "after": "LOCY"
+  },
+  {
+   "conflict_no": 23,
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "082G"
+  },
+  {
+   "conflict_no": 24,
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "701833000",
+   "after": "701833000"
+  },
+  {
+   "conflict_no": 25,
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "272983000",
+   "after": "272983000"
+  },
+  {
+   "conflict_no": 26,
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "272983000",
+   "after": "272983000"
+  },
+  {
+   "conflict_no": 27,
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "wikidata",
+   "action": "fill empty field",
+   "before": "",
+   "after": "Q7278032"
+  },
+  {
+   "conflict_no": 28,
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "316440000",
+   "after": "316440000"
+  },
+  {
+   "conflict_no": 29,
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "316440000",
+   "after": "316440000"
+  },
+  {
+   "conflict_no": 30,
+   "id": "MV-0216",
+   "name": "Clupea",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "GYWG",
+   "after": "GYWG"
+  },
+  {
+   "conflict_no": 36,
+   "id": "MV-0254",
+   "name": "Delaware II",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "KNBD",
+   "after": "KNBD"
+  },
+  {
+   "conflict_no": 37,
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "06EZ"
+  },
+  {
+   "conflict_no": 39,
+   "id": "MV-0304",
+   "name": "Explora",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "48AZ"
+  },
+  {
+   "conflict_no": 40,
+   "id": "MV-0306",
+   "name": "Explorer of the Seas",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "ELXW5",
+   "after": "C6SE4"
+  },
+  {
+   "conflict_no": 41,
+   "id": "MV-0306",
+   "name": "Explorer of the Seas",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "C6SE4",
+   "after": "C6SE4"
+  },
+  {
+   "conflict_no": 42,
+   "id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "field": "wikidata",
+   "action": "replace existing",
+   "before": "Q78432522",
+   "after": "Q83639633"
+  },
+  {
+   "conflict_no": 44,
+   "id": "MV-0311",
+   "name": "Falkor",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "319005600",
+   "after": "319005600"
+  },
+  {
+   "conflict_no": 47,
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "ICDA",
+   "after": "ICDA"
+  },
+  {
+   "conflict_no": 48,
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "48YB"
+  },
+  {
+   "conflict_no": 49,
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "33GG"
+  },
+  {
+   "conflict_no": 51,
+   "id": "MV-0382",
+   "name": "Gwen Drez",
+   "field": "wikidata",
+   "action": "replace existing",
+   "before": "Q69354071",
+   "after": "Q122783510"
+  },
+  {
+   "conflict_no": 52,
+   "id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "WDL9840",
+   "after": "WDC9608"
+  },
+  {
+   "conflict_no": 53,
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "18QM"
+  },
+  {
+   "conflict_no": 54,
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "316041341",
+   "after": "316041341"
+  },
+  {
+   "conflict_no": 55,
+   "id": "MV-0445",
+   "name": "Italica",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "T8A2600",
+   "after": "ICSI"
+  },
+  {
+   "conflict_no": 59,
+   "id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "54JR"
+  },
+  {
+   "conflict_no": 60,
+   "id": "MV-0509",
+   "name": "Kapitan Dranitsyn",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUXG"
+  },
+  {
+   "conflict_no": 62,
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "MELY9",
+   "after": "MELY9"
+  },
+  {
+   "conflict_no": 63,
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "232019804",
+   "after": "232019804"
+  },
+  {
+   "conflict_no": 64,
+   "id": "MV-0538",
+   "name": "Kristine Bonnevie",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "58UO"
+  },
+  {
+   "conflict_no": 66,
+   "id": "MV-0552",
+   "name": "Lake Explorer II",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WDD6962",
+   "after": "WDD6962"
+  },
+  {
+   "conflict_no": 67,
+   "id": "MV-0556",
+   "name": "Lance",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "LGKI",
+   "after": "LGKI"
+  },
+  {
+   "conflict_no": 68,
+   "id": "MV-0556",
+   "name": "Lance",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "258236000",
+   "after": "258236000"
+  },
+  {
+   "conflict_no": 69,
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "ZFLS1",
+   "after": "IBDS"
+  },
+  {
+   "conflict_no": 71,
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "487A"
+  },
+  {
+   "conflict_no": 72,
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "247405400",
+   "after": "247405400"
+  },
+  {
+   "conflict_no": 76,
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "LWCP",
+   "after": "LWCP"
+  },
+  {
+   "conflict_no": 78,
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "68R6"
+  },
+  {
+   "conflict_no": 80,
+   "id": "MV-0611",
+   "name": "Maurice Ewing",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WLDZ",
+   "after": "WLDZ"
+  },
+  {
+   "conflict_no": 81,
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WTEJ",
+   "after": "WTEJ"
+  },
+  {
+   "conflict_no": 82,
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "367843000",
+   "after": "367843000"
+  },
+  {
+   "conflict_no": 83,
+   "id": "MV-0622",
+   "name": "Meteor",
+   "field": "wod",
+   "action": "fill empty field",
+   "before": "",
+   "after": "7977"
+  },
+  {
+   "conflict_no": 85,
+   "id": "MV-0638",
+   "name": "Mitra",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "PBZW",
+   "after": "PBZW"
+  },
+  {
+   "conflict_no": 86,
+   "id": "MV-0638",
+   "name": "Mitra",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "64MB"
+  },
+  {
+   "conflict_no": 89,
+   "id": "MV-0648",
+   "name": "Monokristall",
+   "field": "cs",
+   "action": "fill empty field",
+   "before": "",
+   "after": "UERL"
+  },
+  {
+   "conflict_no": 90,
+   "id": "MV-0648",
+   "name": "Monokristall",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUEK"
+  },
+  {
+   "conflict_no": 91,
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "ORBB",
+   "after": "5ZZI"
+  },
+  {
+   "conflict_no": 92,
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "KEMT"
+  },
+  {
+   "conflict_no": 93,
+   "id": "MV-0657",
+   "name": "Muikku",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "OHMM230298000",
+   "after": "OHMM"
+  },
+  {
+   "conflict_no": 95,
+   "id": "MV-0668",
+   "name": "Nadir",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "FZOP",
+   "after": "FZOP"
+  },
+  {
+   "conflict_no": 96,
+   "id": "MV-0677",
+   "name": "Nathaniel B. Palmer",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WBP3210",
+   "after": "WBP3210"
+  },
+  {
+   "conflict_no": 97,
+   "id": "MV-0679",
+   "name": "Nautilus",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "YJQA8",
+   "after": "YJQA8"
+  },
+  {
+   "conflict_no": 98,
+   "id": "MV-0680",
+   "name": "E/V Nautilus",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "SV16"
+  },
+  {
+   "conflict_no": 100,
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "UUEK",
+   "after": "UUEK"
+  },
+  {
+   "conflict_no": 101,
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "UUEK",
+   "after": "UUEK"
+  },
+  {
+   "conflict_no": 102,
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "272183900",
+   "after": "272183900"
+  },
+  {
+   "conflict_no": 103,
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "wikidata",
+   "action": "fill empty field",
+   "before": "",
+   "after": "Q3005066"
+  },
+  {
+   "conflict_no": 105,
+   "id": "MV-0707",
+   "name": "Norseman II",
+   "field": "mmsi",
+   "action": "replace existing",
+   "before": "368294000",
+   "after": "367176270"
+  },
+  {
+   "conflict_no": 106,
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "OZIH2",
+   "after": "OZIH2"
+  },
+  {
+   "conflict_no": 108,
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "219028268",
+   "after": "219028268"
+  },
+  {
+   "conflict_no": 109,
+   "id": "MV-0709",
+   "name": "Northern Karoline",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "0ZIP2",
+   "after": "OZIP2"
+  },
+  {
+   "conflict_no": 110,
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "OZAV2",
+   "after": "OZAV2"
+  },
+  {
+   "conflict_no": 111,
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "219028965",
+   "after": "219028965"
+  },
+  {
+   "conflict_no": 113,
+   "id": "MV-0726",
+   "name": "Ocean Geograph",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "3FXF3",
+   "after": "3FXF3"
+  },
+  {
+   "conflict_no": 114,
+   "id": "MV-0726",
+   "name": "Ocean Geograph",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "372145000",
+   "after": "372145000"
+  },
+  {
+   "conflict_no": 115,
+   "id": "MV-0728",
+   "name": "Ocean Reliance",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "357707000",
+   "after": "357707000"
+  },
+  {
+   "conflict_no": 116,
+   "id": "MV-0729",
+   "name": "OCEAN RESEARCHER",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "74OA"
+  },
+  {
+   "conflict_no": 118,
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "33V1"
+  },
+  {
+   "conflict_no": 119,
+   "id": "MV-0751",
+   "name": "Okeanos Explorer",
+   "field": "wikidata",
+   "action": "fill empty field",
+   "before": "",
+   "after": "Q6954829"
+  },
+  {
+   "conflict_no": 121,
+   "id": "MV-0754",
+   "name": "Onnuri",
+   "field": "cs",
+   "action": "replace existing",
+   "before": "DSQR4",
+   "after": "D9XJ"
+  },
+  {
+   "conflict_no": 123,
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "CWBH",
+   "after": "CWBH"
+  },
+  {
+   "conflict_no": 124,
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "CWBH",
+   "after": "CWBH"
+  },
+  {
+   "conflict_no": 126,
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "770576006",
+   "after": "770576006"
+  },
+  {
+   "conflict_no": 127,
+   "id": "MV-0784",
+   "name": "PAVEL GORDIENKO",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUPG"
+  },
+  {
+   "conflict_no": 128,
+   "id": "MV-0789",
+   "name": "Pelican",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WDD6114",
+   "after": "WDD6114"
+  },
+  {
+   "conflict_no": 129,
+   "id": "MV-0814",
+   "name": "Polar Duke",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "LACS4",
+   "after": "LACS4"
+  },
+  {
+   "conflict_no": 130,
+   "id": "MV-0814",
+   "name": "Polar Duke",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "58DI"
+  },
+  {
+   "conflict_no": 131,
+   "id": "MV-0839",
+   "name": "Professor A. Penck",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "06PK"
+  },
+  {
+   "conflict_no": 132,
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "UDDH",
+   "after": "UDDH"
+  },
+  {
+   "conflict_no": 133,
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUPJ"
+  },
+  {
+   "conflict_no": 135,
+   "id": "MV-0851",
+   "name": "PROFESSOR MULTANOVSKIY",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RUCT"
+  },
+  {
+   "conflict_no": 136,
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "WDJ7333",
+   "after": "WDJ7333"
+  },
+  {
+   "conflict_no": 137,
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "wod",
+   "action": "fill empty field",
+   "before": "",
+   "after": "11796"
+  },
+  {
+   "conflict_no": 140,
+   "id": "MV-0947",
+   "name": "Seifu Maru",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "JIVB",
+   "after": "JIVB"
+  },
+  {
+   "conflict_no": 142,
+   "id": "MV-0994",
+   "name": "Skagerak",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "77SK"
+  },
+  {
+   "conflict_no": 144,
+   "id": "MV-1005",
+   "name": "Southern Surveyor",
+   "field": "cs",
+   "action": "keep existing",
+   "before": "VLHJ",
+   "after": "VLHJ"
+  },
+  {
+   "conflict_no": 146,
+   "id": "MV-1052",
+   "name": "Tara",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "35XI"
+  },
+  {
+   "conflict_no": 148,
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "33TJ"
+  },
+  {
+   "conflict_no": 153,
+   "id": "MV-1170",
+   "name": "Yuzhmorgeologiya",
+   "field": "ices",
+   "action": "fill empty field",
+   "before": "",
+   "after": "RU6B"
+  },
+  {
+   "conflict_no": 157,
+   "id": "MV-1196",
+   "name": "OceanXplorer",
+   "field": "mmsi",
+   "action": "keep existing",
+   "before": "538009611",
+   "after": "538009611"
+  }
+ ]
+}

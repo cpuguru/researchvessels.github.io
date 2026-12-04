@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198).",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -982,9 +982,9 @@
   "MV-0121": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
+   "status_basis": "Same hull as the German research vessel Sonne (MV-1003, IMO 6909777). NERC C17 06BE: Sonne decommissioned 2014-08. NERC C17 082G: renamed Austral, Argentine service from 2015-06-25, call sign LOCY, MMSI 701833000, ICES 082G.",
+   "status_date": "2026-12-04",
+   "status_source": "NERC C17 082G; CONICET vessels page",
    "status_url": "https://www.conicet.gov.ar/our-vessels/",
    "schedule": {
     "kind": "operator",
@@ -2480,10 +2480,11 @@
   },
   "MV-0302": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "Built as Polar Queen. British Antarctic Survey ship RRS Ernest Shackleton from 1999 (NERC C17 74EE, call sign ZDLS1, ICES 74EE). Sold to OGS on 9 May 2019 and renamed Laura Bassi (MV-0559). This record keeps the BAS-era call sign and ICES code.",
+   "status_date": "2026-12-04",
+   "status_source": "NERC C17 74EE; OGS Laura Bassi page",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EE/"
   },
   "MV-0303": {
    "legacy_status": "active",
@@ -2564,8 +2565,8 @@
   "MV-0311": {
    "legacy_status": "out of service",
    "status": "Retired",
-   "status_basis": "Schmidt Ocean Institute donated this hull to Italy's Consiglio Nazionale delle Ricerche (CNR) on 14 March 2022. It was not sold. CNR renamed it Gaia Blu and operates it (MV-0345). It is no longer an SOI ship. This record stays so older Falkor links still resolve.",
-   "status_date": "2026-12-03",
+   "status_basis": "Schmidt Ocean Institute donated this hull to Italy's Consiglio Nazionale delle Ricerche (CNR) on 14 March 2022. It was not sold. CNR renamed it Gaia Blu and operates it (MV-0345). It is no longer an SOI ship. This record stays so older Falkor links still resolve. NERC C17 06SE names the pre-research ship Seefalke. Falkor keeps call sign ZCYL5, MMSI 319005600 and ICES CIFR.",
+   "status_date": "2026-12-04",
    "status_source": "Schmidt Ocean Institute donation announcement; CNR Gaia Blu page",
    "r2r_id": "Falkor",
    "r2r_url": "https://www.rvdata.us/search/vessel/Falkor",
@@ -2847,8 +2848,8 @@
   "MV-0345": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "CNR's Gaia Blu page is live and presents the ship as its research vessel. This is the same hull as R/V Falkor (MV-0311), donated by Schmidt Ocean Institute on 14 March 2022. No dated cruise was checked for this update, so the status is Listed.",
-   "status_date": "2026-12-03",
+   "status_basis": "CNR's Gaia Blu page is live and presents the ship as its research vessel. This is the same hull as R/V Falkor (MV-0311), donated by Schmidt Ocean Institute on 14 March 2022. No dated cruise was checked for this update, so the status is Listed. NERC C17 48YB is the Gaia Blu platform code. Falkor's code CIFR stays on MV-0311. C17 06SE Seefalke was the name before Falkor and is not a separate research record.",
+   "status_date": "2026-12-04",
    "status_source": "CNR Gaia Blu research vessel page",
    "status_url": "https://www.cnr.it/en/gaia-blu-research-vessel",
    "schedule": {
@@ -4574,9 +4575,10 @@
   "MV-0552": {
    "legacy_status": "active",
    "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status_basis": "Formerly NOAA Ship Rude (MV-0899). The U.S. EPA renamed the hull Lake Explorer II after the August 2008 transfer and put it in service on 1 October 2009. Call sign WDD6962 is kept on this record. ICES 31RU stays on the Rude record. Current operation was not re-checked, so the status stays Unconfirmed.",
+   "status_date": "2026-12-04",
+   "status_source": "Wikipedia: NOAAS Rude; U.S. EPA archive page",
+   "status_url": "https://archive.epa.gov/med/med_archive_04/web/html/rv_lake_explorer_ii.html"
   },
   "MV-0553": {
    "legacy_status": "active",
@@ -4629,9 +4631,9 @@
   "MV-0559": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
+   "status_basis": "OGS purchased this hull on 9 May 2019 and renamed it Laura Bassi. It was previously RRS Ernest Shackleton (MV-0302) and, before that, Polar Queen. NERC C17 487A: call sign IBDS, ICES 487A, MMSI 247405400, commissioned 2019-05.",
+   "status_date": "2026-12-04",
+   "status_source": "OGS research vessel Laura Bassi; NERC C17 487A",
    "status_url": "https://www.ogs.it/en/research-vessel-laura-bassi",
    "schedule": {
     "kind": "operator",
@@ -5308,9 +5310,10 @@
   "MV-0638": {
    "legacy_status": "out of service",
    "status": "Retired",
-   "status_basis": "The legacy registry marks it out of service. Not re-checked.",
-   "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
+   "status_basis": "NERC C17 64MB: RV Mitra, call sign PBZW, ICES 64MB, decommissioned 2003. Sold in 2003 for non-research use and renamed Multraship Commander. Sold again in May 2007 and renamed Fugro Commander. No separate research record was added for those names.",
+   "status_date": "2026-12-04",
+   "status_source": "NERC C17 64MB Mitra",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MB/"
   },
   "MV-0639": {
    "legacy_status": "active",
@@ -5404,10 +5407,11 @@
   },
   "MV-0651": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NOAA ship, later the Global Seas research vessel Mt Mitchell (NERC C17 33MI, call sign WDA9674, ICES 33MI, MMSI 369190000). Uruguay incorporated the hull on 17 September 2024 and renamed it ROU 22 Oyarvide (MV-0772). This record keeps the Mt Mitchell call sign, MMSI and ICES code.",
+   "status_date": "2026-12-04",
+   "status_source": "Uruguay presidency; NERC C17 33MI",
+   "status_url": "https://www.gub.uy/presidencia/comunicacion/noticias/buque-cientifico-rou-22-oyarvide-fue-incorporado-flota-armada-nacional"
   },
   "MV-0652": {
    "legacy_status": "active",
@@ -6411,14 +6415,14 @@
   "MV-0772": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
-   "status_url": "https://www.globalseas.com/vessels/mt-mitchell/",
+   "status_basis": "Same hull as Mt Mitchell (MV-0651, IMO 6710932). Uruguay incorporated it on 17 September 2024 and named it ROU 22 Oyarvide. Call sign CWBH and MMSI 770576006 stay on this record. The Mt Mitchell ICES code 33MI stays on MV-0651.",
+   "status_date": "2026-12-04",
+   "status_source": "Uruguayan Navy SOHMA; Uruguay presidency",
+   "status_url": "https://sohma.armada.mil.uy/index.php/rou-22-oyarvide",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
-    "url": "https://www.globalseas.com/vessels/mt-mitchell/"
+    "url": "https://sohma.armada.mil.uy/index.php/rou-22-oyarvide"
    }
   },
   "MV-0773": {
@@ -7469,10 +7473,11 @@
   },
   "MV-0899": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NOAA Ship Rude, IMO 6728185, decommissioned 25 March 2008 (NERC C17 31RU, call sign WTET, ICES 31RU). NOAA transferred the hull to the U.S. EPA in August 2008. The EPA renamed it Lake Explorer II (MV-0552), in service from 1 October 2009. This record keeps the NOAA-era call sign and ICES code.",
+   "status_date": "2026-12-04",
+   "status_source": "NERC C17 31RU; Wikipedia: NOAAS Rude",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/31RU/"
   },
   "MV-0900": {
    "legacy_status": "active",
@@ -8355,10 +8360,11 @@
   },
   "MV-1003": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "NERC C17 06BE: German research vessel Sonne, IMO 6909777, call sign DFCG, ICES 06BE, decommissioned 2014-08. The hull was sold to CONICET and renamed Austral (MV-0121), in service from 2015-06-25 (NERC C17 082G). This record keeps the German-era call sign and ICES code. The Argentine MMSI and call sign are on Austral.",
+   "status_date": "2026-12-04",
+   "status_source": "NERC C17 06BE Sonne",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06BE/"
   },
   "MV-1004": {
    "legacy_status": "active",

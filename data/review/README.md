@@ -6,6 +6,10 @@
 
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
+## Identifier crosswalk, 4 December 2026
+
+`id_crosswalk_applied.json` is the reviewed high and medium confidence rows that were written into `data/vessels.json`. `id_crosswalk_conflicts.json` is what remains: low confidence rows, rows marked needs human check, and the IMO rows, which were not changed. `id_crosswalk_duplicates.json` lists Arne Tiselius (MV-0099 and MV-0100) and Muikku (MV-0657 and MV-0658). Those records were not merged.
+
 ## Provenance
 
 These rows come from UNOLS ship-schedule PDFs for 1991 through 2007. The year index pages on unols.org are behind an Access Denied wall (confirmed 1 December 2026). The PDFs were recovered from Wayback Machine captures of those year pages, using the `id_` capture URL, and from the public PDF URL when unols.org still returned the file. Nothing here was taken from a logged-in session.
