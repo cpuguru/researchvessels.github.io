@@ -114,6 +114,51 @@
     updated_at:okDate(str(opts.r2rFetched).slice(0,10)),updated_by_role:'R2R',prov:{verification:'compiled',source:'Rolling Deck to Repository (R2R) vessel instrument list, CC0',source_url:r2rUrl||'https://www.rvdata.us/',by_role:'R2R'}})});
   return items;
  }
+ /* Hull ADCP from data/adcp.js (University of Hawaii current installation table).
+    Shown only for a vessel id in that file. Model strings and notes become text nodes.
+    A parenthetical UH code is stored as {model, secondary:true} and drawn in parentheses.
+    Marine Facilities Planning and R2R disagreements stay in the notes paragraph.
+    uhdas yes means this ship is on the public UHDAS list. Other ships get no block. */
+ function hullAdcpBlock(id){
+  const D=window.RV_ADCP;
+  if(!D||typeof D!=='object'||!D.vessels||typeof D.vessels!=='object'||!own(D.vessels,id))return null;
+  const rec=D.vessels[id];
+  if(!rec||typeof rec!=='object')return null;
+  const uh=str(rec.uhdas);
+  if(uh!=='yes'&&uh!=='no')return null;
+  const models=[];
+  arr(rec.adcp_models).forEach(m=>{
+   let code='',secondary=false;
+   if(typeof m==='string'){
+    const raw=m.replace(CTRL,'').trim();
+    const paren=/^\(([^)]{1,40})\)$/.exec(raw);
+    code=(paren?paren[1]:raw).trim().slice(0,40);
+    secondary=!!paren;
+   }else if(m&&typeof m==='object'){
+    code=str(m.model!=null?m.model:m.code).replace(CTRL,'').trim().slice(0,40);
+    secondary=m.secondary===true;
+   }else return;
+   if(!code)return;
+   models.push(secondary?'('+code+')':code);
+  });
+  const asOf=/^\d{4}-\d{2}-\d{2}$/.test(str(rec.as_of))?str(rec.as_of):'';
+  const url=window.RV.safeUrl(rec.source_url);
+  const a=url&&/^https?:/i.test(url)?h('a',{href:url,target:'_blank',rel:'noopener'},'University of Hawaii UHDAS ship list'):null;
+  const notes=str(rec.notes).replace(CTRL,'').trim().slice(0,1000);
+  const box=h('div',{id:'eq-adcp',class:'border rounded p-2 mb-3','data-section':'hull-adcp'});
+  box.append(
+   h('h3',{class:'h6 mb-1',id:'eq-adcp-h'},'Hull ADCP'),
+   h('p',{class:'small mb-1','data-adcp':'models'},'Hull ADCP: ',models.length?models.join(', '):'Unknown'),
+   h('p',{class:'small mb-1','data-adcp':'acquisition'},uh==='yes'?'Acquisition: UHDAS':'Not on the public UHDAS list'),
+   h('p',{class:'small mb-0','data-adcp':'source'},'Source: ',a||'University of Hawaii UHDAS ship list',asOf?[', as of ',asOf,'.']:'.'));
+  if(notes)box.append(h('p',{class:'small text-body-secondary mt-1 mb-0','data-adcp':'notes'},notes));
+  return box;
+ }
+ function appendHullAdcp(id,body){
+  const box=hullAdcpBlock(id);if(!box||!body)return;
+  const title=body.querySelector('#eq-public-h');
+  if(title)title.after(box);else body.append(box);
+ }
  function renderPublic(id,v,anchor,opts){
   if(!window.RV||!v)return;
   opts=opts&&typeof opts==='object'?opts:{};
@@ -134,6 +179,7 @@
   const sec=h('section',{class:'card mt-4 rv-anchor',id:'eq-public','aria-labelledby':'eq-public-h','data-rv-menu':'equipment','data-items':String(items.length)});
   const body=h('div',{class:'card-body'},h('h2',{class:'h5 card-title',id:'eq-public-h'},S('eq.public.title'),' ',items.length?h('span',{class:'badge bg-primary-subtle text-primary-emphasis align-middle'},String(items.filter(i=>i.status!=='removed').length)):null));
   sec.append(body);
+  appendHullAdcp(id,body);
   if(!items.length){body.append(h('p',{class:'small mb-2'},S('eq.public.none'),' ',h('a',{href:window.RV.operatorsHref(id)+'#eq-editor'},S('eq.public.invite'))))}
   else{
    body.append(h('p',{class:'small text-body-secondary'},S('eq.public.intro'),' ',S('eq.public.merged')));

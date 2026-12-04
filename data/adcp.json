@@ -1,0 +1,424 @@
+{
+ "license": "CC BY 4.0",
+ "attribution": "University of Hawaii UHDAS ship list, compiled for ResearchVessels.org",
+ "source": "University of Hawaii current installation table (UHDAS from ships)",
+ "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+ "as_of": "2026-12-03",
+ "note": "Hull ADCP models follow the University of Hawaii current installation table. adcp_models is a list of model code strings. A code the table shows in parentheses is stored as an object with model and secondary true, which is UH notation for a secondary or intermittent unit. Marine Facilities Planning and R2R disagreements stay in notes and are not added to adcp_models. uhdas is yes only when that ship is on the public UHDAS list. Ships with no entry are omitted from the vessel page. This file does not claim that UHDAS is used on every research ship.",
+ "vessels": {
+  "MV-0110": {
+   "vessel_id": "MV-0110",
+   "vessel": "Atlantic Explorer",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "MFP also lists a Sentinel V100. UHDAS installed 2009."
+  },
+  "MV-0112": {
+   "vessel_id": "MV-0112",
+   "vessel": "Atlantis",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300",
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2006. R2R also lists historical RDI OS-150, OS-38 and VM-150."
+  },
+  "MV-0152": {
+   "vessel_id": "MV-0152",
+   "vessel": "Blue Heron",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016. MFP lists OSII 150F and a Sentinel V RT SV500."
+  },
+  "MV-0309": {
+   "vessel_id": "MV-0309",
+   "vessel": "F.G. Walton Smith",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH600",
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2012. MFP also lists WM-1200."
+  },
+  "MV-0398": {
+   "vessel_id": "MV-0398",
+   "vessel": "Healy",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS150",
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "USCG icebreaker scheduled with the Academic Research Fleet. UHDAS installed 2010."
+  },
+  "MV-0423": {
+   "vessel_id": "MV-0423",
+   "vessel": "Hugh R. Sharp",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016. MFP and R2R also list a 600 kHz unit."
+  },
+  "MV-0524": {
+   "vessel_id": "MV-0524",
+   "vessel": "Kilo Moana",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300",
+    "OS38"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2003."
+  },
+  "MV-0600": {
+   "vessel_id": "MV-0600",
+   "vessel": "Marcus G Langseth",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2011."
+  },
+  "MV-0690": {
+   "vessel_id": "MV-0690",
+   "vessel": "Neil Armstrong",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300",
+    "OS150",
+    "OS38"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0789": {
+   "vessel_id": "MV-0789",
+   "vessel": "Pelican",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH1200",
+    "WH300",
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2014."
+  },
+  "MV-0812": {
+   "vessel_id": "MV-0812",
+   "vessel": "Point Sur",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300",
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2012 (UH lists it under other UHDAS ships)."
+  },
+  "MV-0890": {
+   "vessel_id": "MV-0890",
+   "vessel": "Robert Gordon Sproul",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "NB300"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2011. Narrowband 300 kHz."
+  },
+  "MV-0893": {
+   "vessel_id": "MV-0893",
+   "vessel": "Roger Revelle",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS150",
+    {
+     "model": "OS75",
+     "secondary": true
+    }
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2005. Parentheses are UH notation for a secondary or intermittent unit."
+  },
+  "MV-0913": {
+   "vessel_id": "MV-0913",
+   "vessel": "Sally Ride",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH300",
+    "OS150",
+    "OS38"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0923": {
+   "vessel_id": "MV-0923",
+   "vessel": "Savannah",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "WH1200",
+    {
+     "model": "WH300",
+     "secondary": true
+    }
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2017. MFP lists WH300 and WH600."
+  },
+  "MV-0988": {
+   "vessel_id": "MV-0988",
+   "vessel": "Sikuliaq",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS150",
+    {
+     "model": "OS75",
+     "secondary": true
+    }
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2013. MFP also lists a 300 kHz narrowband and OS38 as unverified."
+  },
+  "MV-1063": {
+   "vessel_id": "MV-1063",
+   "vessel": "Thomas G. Thompson",
+   "fleet": "UNOLS",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2005. R2R also has some older OS-150 filesets."
+  },
+  "MV-0138": {
+   "vessel_id": "MV-0138",
+   "vessel": "Bell M. Shimada",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2015."
+  },
+  "MV-0310": {
+   "vessel_id": "MV-0310",
+   "vessel": "Fairweather",
+   "fleet": "NOAA",
+   "adcp_models": [],
+   "uhdas": "no",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
+  },
+  "MV-0316": {
+   "vessel_id": "MV-0316",
+   "vessel": "Ferdinand R. Hassler",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0369": {
+   "vessel_id": "MV-0369",
+   "vessel": "Gordon Gunter",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0403": {
+   "vessel_id": "MV-0403",
+   "vessel": "Henry B. Bigelow",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0673": {
+   "vessel_id": "MV-0673",
+   "vessel": "Nancy Foster",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2015."
+  },
+  "MV-0751": {
+   "vessel_id": "MV-0751",
+   "vessel": "Okeanos Explorer",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "WH300",
+    "OS38"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2015."
+  },
+  "MV-0760": {
+   "vessel_id": "MV-0760",
+   "vessel": "Oregon II",
+   "fleet": "NOAA",
+   "adcp_models": [],
+   "uhdas": "no",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
+  },
+  "MV-0763": {
+   "vessel_id": "MV-0763",
+   "vessel": "Oscar Dyson",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2020."
+  },
+  "MV-0764": {
+   "vessel_id": "MV-0764",
+   "vessel": "Oscar Elton Sette",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2015."
+  },
+  "MV-0803": {
+   "vessel_id": "MV-0803",
+   "vessel": "Pisces",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS150"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2016."
+  },
+  "MV-0876": {
+   "vessel_id": "MV-0876",
+   "vessel": "Rainier",
+   "fleet": "NOAA",
+   "adcp_models": [],
+   "uhdas": "no",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "Not on the UH UHDAS installation list. OMAO ship page does not mention an ADCP."
+  },
+  "MV-0882": {
+   "vessel_id": "MV-0882",
+   "vessel": "Reuben Lasker",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2017."
+  },
+  "MV-0894": {
+   "vessel_id": "MV-0894",
+   "vessel": "Ronald H. Brown",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2007."
+  },
+  "MV-1064": {
+   "vessel_id": "MV-1064",
+   "vessel": "Thomas Jefferson",
+   "fleet": "NOAA",
+   "adcp_models": [
+    "OS75"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2023."
+  },
+  "MV-0874": {
+   "vessel_id": "MV-0874",
+   "vessel": "Rachel Carson (University of Washington)",
+   "fleet": "US academic",
+   "adcp_models": [
+    "WH300"
+   ],
+   "uhdas": "yes",
+   "source_url": "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+   "as_of": "2026-12-03",
+   "notes": "UHDAS installed 2022. Distinct from MBARI's Rachel Carson (MV-0873)."
+  }
+ }
+}
