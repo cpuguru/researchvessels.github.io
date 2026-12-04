@@ -1,0 +1,536 @@
+{
+ "schema": "rv-vessel-specs/2026-12",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "note": "Example only, for the schema proposal. One real ship, RV Atlantis (MV-0112), copied from the UNOLS VesselSpecs sheet updated 18 August 2015. Big Kahuna is a fictitious demonstration vessel in the operator portal and is not a registry ship, so it is not used. A null field means that sheet does not give the value. This file is not fleet data and it does not change data/vessels.json.",
+ "example_vessel_id": "MV-0112",
+ "example_name": "Atlantis",
+ "source": {
+  "title": "US Academic Research Fleet Vessel Specifications",
+  "url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+  "as_of": "2015-08-18",
+  "as_of_text": "Updated 08/18/15"
+ },
+ "fields": {
+  "loa_m": {
+   "value": 83.515,
+   "unit": "m",
+   "published": {
+    "text": "274'",
+    "number": 274,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "length_overall"
+  },
+  "lwl_m": {
+   "value": 76.962,
+   "unit": "m",
+   "published": {
+    "text": "252'6\"",
+    "number": 252.5,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "waterline"
+  },
+  "length_m": null,
+  "beam_m": {
+   "value": 16.002,
+   "unit": "m",
+   "published": {
+    "text": "52'6\"",
+    "number": 52.5,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "beam"
+  },
+  "draft_amidships_m": {
+   "value": 5.791,
+   "unit": "m",
+   "published": {
+    "text": "19'",
+    "number": 19,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "amidships"
+  },
+  "draft_max_m": null,
+  "draft_m": null,
+  "hull_depth_m": {
+   "value": 8.534,
+   "unit": "m",
+   "published": {
+    "text": "28'",
+    "number": 28,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "amidships"
+  },
+  "depth_to_main_deck_m": null,
+  "freeboard_m": {
+   "value": 2.743,
+   "unit": "m",
+   "published": {
+    "text": "9",
+    "number": 9,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "freeboard"
+  },
+  "side_rail_m": {
+   "value": 31.699,
+   "unit": "m",
+   "published": {
+    "text": "104",
+    "number": 104,
+    "unit": "ft"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "side_rail"
+  },
+  "lab_main_m2": {
+   "value": 155.71,
+   "unit": "m2",
+   "published": {
+    "text": "1,676",
+    "number": 1676,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "lab_wet_m2": {
+   "value": 21.74,
+   "unit": "m2",
+   "published": {
+    "text": "234",
+    "number": 234,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "lab_additional_m2": {
+   "value": 193.7,
+   "unit": "m2",
+   "published": {
+    "text": "2,085",
+    "number": 2085,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "lab_library_m2": {
+   "value": 38.83,
+   "unit": "m2",
+   "published": {
+    "text": "418",
+    "number": 418,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "lab_temperature_controlled_m2": {
+   "value": null,
+   "unit": "m2",
+   "published": {
+    "text": "63 (fridge); 63 (freezer)",
+    "number": null,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "fridge_and_freezer_not_summed",
+   "note": "The sheet prints two areas and does not print a total. The areas are not added together.",
+   "components": [
+    {
+     "value": 5.85,
+     "unit": "m2",
+     "published": {
+      "text": "63 (fridge)",
+      "number": 63,
+      "unit": "ft2"
+     },
+     "note": "fridge"
+    },
+    {
+     "value": 5.85,
+     "unit": "m2",
+     "published": {
+      "text": "63 (freezer)",
+      "number": 63,
+      "unit": "ft2"
+     },
+     "note": "freezer"
+    }
+   ]
+  },
+  "lab_space_m2": null,
+  "science_storage_m2": {
+   "value": 46.45,
+   "unit": "m2",
+   "published": {
+    "text": "500",
+    "number": 500,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "hazmat_storage_m2": {
+   "value": 7.43,
+   "unit": "m2",
+   "published": {
+    "text": "80 (800 ft3)",
+    "number": 80,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "The same cell also states 800 cubic feet. That volume is hazmat_storage_m3."
+  },
+  "hazmat_storage_m3": {
+   "value": 22.65,
+   "unit": "m3",
+   "published": {
+    "text": "80 (800 ft3)",
+    "number": 800,
+    "unit": "ft3"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Volume from the same cell as the 80 square foot area."
+  },
+  "aft_deck_m2": {
+   "value": 346.71,
+   "unit": "m2",
+   "published": {
+    "text": "3,732",
+    "number": 3732,
+    "unit": "ft2"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "work_deck_m2": null,
+  "ctd_staging_hangar_m2": null,
+  "gross_tonnage_itc": {
+   "value": 3304,
+   "unit": null,
+   "published": {
+    "text": "3,304",
+    "number": 3304,
+    "unit": "GT ITC"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Footnote 1: ITC is International Tonnage Convention. The figure is not a weight."
+  },
+  "displacement_t": {
+   "value": 3568.36,
+   "unit": "t",
+   "published": {
+    "text": "3,512",
+    "number": 3512,
+    "unit": "LT"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "full_load_long_tons",
+   "note": "Unit column is LT (long tons). The row carries a superscript 3. The only note 3 on the sheet describes fisheries acoustics and sub-bottom profilers, so that sentence is not applied to this weight."
+  },
+  "displacement_tons": null,
+  "max_science_load_t": {
+   "value": 81.28,
+   "unit": "t",
+   "published": {
+    "text": "80",
+    "number": 80,
+    "unit": "LT"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "full_load_long_tons"
+  },
+  "speed_cruise_kn": {
+   "value": 11,
+   "unit": "kn",
+   "published": {
+    "text": "11",
+    "number": 11,
+    "unit": "kn"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "cruise"
+  },
+  "speed_max_kn": {
+   "value": 15,
+   "unit": "kn",
+   "published": {
+    "text": "15",
+    "number": 15,
+    "unit": "kn"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "max"
+  },
+  "speed_emergency_kn": null,
+  "speed_kn": null,
+  "range_km": {
+   "value": 32002.56,
+   "unit": "km",
+   "published": {
+    "text": "17,280",
+    "number": 17280,
+    "unit": "nm"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "unstated_speed",
+   "note": "Footnote 2 says range depends on vessel speed. This cell does not name the speed.",
+   "speed_kn": null
+  },
+  "endurance_days": {
+   "value": 60,
+   "unit": "day",
+   "published": {
+    "text": "60",
+    "number": 60,
+    "unit": "day"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "endurance_limited_by": null,
+  "fuel_capacity_l": {
+   "value": 1012749,
+   "unit": "L",
+   "published": {
+    "text": "267,540",
+    "number": 267540,
+    "unit": "US gal"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Treated as US gallons. The sheet says gallons and does not say imperial."
+  },
+  "fuel_consumption_l_per_day": {
+   "value": 11356,
+   "unit": "L/day",
+   "published": {
+    "text": "3,000",
+    "number": 3000,
+    "unit": "US gal/day"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "average_estimate",
+   "note": "The row is labeled average estimate. Treated as US gallons."
+  },
+  "bow_thruster_type": {
+   "value": "360 degree azimuthing jet",
+   "unit": null,
+   "published": {
+    "text": "360 degree azimuthing jet",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "The sheet prints a superscript o after 360, read here as degrees. The word jet is the next line of the same cell."
+  },
+  "bow_thruster_hp": {
+   "value": 1180,
+   "unit": "hp",
+   "published": {
+    "text": "1,180",
+    "number": 1180,
+    "unit": "hp"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "propulsion_type": {
+   "value": "diesel-electric, azimuthing stern thrusters",
+   "unit": null,
+   "published": {
+    "text": "diesel-electric, azimuthing stern thrusters",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "The cell wraps across three lines: diesel-electric, azimuthing stern, thrusters."
+  },
+  "propulsion_hp": {
+   "value": null,
+   "unit": "hp",
+   "published": {
+    "text": "2 x 3,000",
+    "number": null,
+    "unit": "hp"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Two figures. They are not multiplied into one horsepower number."
+  },
+  "urn_below_ices_209": {
+   "value": "no",
+   "unit": null,
+   "published": {
+    "text": "no",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "ice_class": null,
+  "dp_class": {
+   "value": "DP-0",
+   "unit": null,
+   "published": {
+    "text": "DP-0",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Dynamic Positioning Certification cell. A soft hyphen in the PDF is stored as a plain hyphen."
+  },
+  "science_berths": null,
+  "science_marine_tech_berths": {
+   "value": 38,
+   "unit": null,
+   "published": {
+    "text": "38",
+    "number": 38,
+    "unit": "berth"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "Science and marine technicians are one count on this sheet."
+  },
+  "crew_berths": {
+   "value": 22,
+   "unit": null,
+   "published": {
+    "text": "22",
+    "number": 22,
+    "unit": "berth"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "basis": "berths_section",
+   "note": "Printed under Berths, so this is a berth count, not a headcount."
+  },
+  "crew_count": null,
+  "mobility_impaired": {
+   "value": "no",
+   "unit": null,
+   "published": {
+    "text": "no",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "berthing_van": {
+   "value": "no",
+   "unit": null,
+   "published": {
+    "text": "no",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "total_berths": {
+   "value": 60,
+   "unit": null,
+   "published": {
+    "text": "60",
+    "number": 60,
+    "unit": "berth"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "scientists_max": null,
+  "officers_commissioned": null,
+  "officers_licensed_deck": null,
+  "engineers_licensed": null,
+  "engineers_unlicensed": null,
+  "complement_deck": null,
+  "complement_survey": null,
+  "complement_stewards": null,
+  "complement_electronic_technicians": null,
+  "complement_medical_officer": null,
+  "staterooms_single": null,
+  "staterooms_double": null,
+  "staterooms_other": null,
+  "van_locations_20ft": {
+   "value": 6,
+   "unit": null,
+   "published": {
+    "text": "6",
+    "number": 6,
+    "unit": "location"
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "stern_ramp": {
+   "value": "no",
+   "unit": null,
+   "published": {
+    "text": "no",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18"
+  },
+  "removable_bulwarks": {
+   "value": "100%",
+   "unit": null,
+   "published": {
+    "text": "100%",
+    "number": null,
+    "unit": null
+   },
+   "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "as_of": "2015-08-18",
+   "note": "The sheet spells the row Removeable Bulwarks."
+  },
+  "hull_number": null,
+  "call_sign": null,
+  "builder": null,
+  "designer": null,
+  "launched": null,
+  "delivered": null,
+  "commissioned": null,
+  "hull_description": null,
+  "ship_type": null,
+  "area_of_operations": null,
+  "home_port": null
+ }
+}
