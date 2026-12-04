@@ -90,7 +90,7 @@ ok('playback controls exist and are labelled',
   controls&&(controls.play==='Play'||controls.play==='Pause')&&(controls.pressed==='true'||controls.pressed==='false')&&controls.controls==='anim-globe'
   &&controls.speedLab==='Speed'&&controls.speed==='4'&&controls.opts.includes('4 days per second')&&controls.opts.includes('1 day per second')
   &&controls.dayLab==='Date'&&controls.dayType==='range'&&/\d{4}/.test(controls.date||'')
-  &&/AIS position data/.test(controls.caption||'')&&/Not a live feed/.test(controls.caption||'')&&/1348 daily frames/.test(controls.caption||'')&&/previous 7 days/.test(controls.caption||'')
+  &&/AIS position data/.test(controls.caption||'')&&/Not a live feed/.test(controls.caption||'')&&/1348 daily frames/.test(controls.caption||'')&&/previous 30 days/.test(controls.caption||'')
   &&/Arrow keys/.test(controls.help||'')&&controls.legend==='anim-ships-h'&&/Ship names/.test(controls.region||''),
   controls);
 
@@ -113,17 +113,19 @@ ok('a hostile name stays text, a bad path is dropped, and a track is interpolate
   hostile);
 await ev(`document.body.querySelectorAll('.rv-globe-pop').forEach(n=>n.remove())`);
 
-const trailFix=await ev(`(()=>{const A=window.RV_GLOBE_ANIM;const raw={schema:1,source:'AIS position data',t0:'2021-08-09',t1:'2021-08-20',days:12,frames:12,scale:10000,hold_min:720,still:1,v:[
+const trailFix=await ev(`(()=>{const A=window.RV_GLOBE_ANIM;const dense=[];for(let i=0;i<60;i++)dense.push(i*200,0);const raw={schema:1,source:'AIS position data',t0:'2021-08-09',t1:'2021-09-08',days:31,frames:31,scale:10000,hold_min:720,still:1,v:[
  {id:'MV-0988',imo:'9578945',name:'Sikuliaq',c:'#ff1744',s:[[1,0,120,-1570000,210000,-1560000,220000]]},
- {id:'MV-0751',imo:'8835114',name:'Okeanos Explorer',c:'#3cb44b',s:[[1,0,1440,0,0,100000,0],[1,5760,7200,500000,0,600000,0]]},
+ {id:'MV-0751',imo:'8835114',name:'Okeanos Explorer',c:'#3cb44b',s:[[1,0,1440,0,0,100000,0],[1,38880,41760,500000,0,600000,0]]},
  {id:'MV-0398',imo:'9083386',name:'Healy',c:'#000000',s:[[2,0,12000,100000,200000]]},
  {id:'MV-0423',imo:'9227766',name:'Atlantis',c:'#4363d8',s:[[1,0,180,1790000,100000,1794000,100000],[1,240,420,-1794000,100000,-1790000,104000]]},
- {id:'MV-0013',imo:'7628116',name:'S.A. Agulhas',c:'#0072b2',s:[[1,0,360,0,0,20000,0],[1,370,730,0,800000,0,802000]]}
-]};const m=A.parse(raw);const h=A.headingAt(m,'MV-0988',120);const gap=A.trailParts(m,'MV-0751',5860);const stay=A.trailParts(m,'MV-0398',5000);const date=A.trailParts(m,'MV-0423',420);const jump=A.trailParts(m,'MV-0013',730);const mixed=lines=>lines.some(part=>part.pts.some(p=>p[0]<20)&&part.pts.some(p=>p[0]>40));const crosses=lines=>lines.some(part=>part.pts.some(p=>p[0]>170)&&part.pts.some(p=>p[0]<-170));const leaps=lines=>lines.some(part=>part.pts.some(p=>p[1]<5)&&part.pts.some(p=>p[1]>40));const os=gap.map(part=>part.o);return {h,gap:gap.length,stay:stay.length,date:date.length,jump:jump.length,mixed:mixed(gap),crosses:crosses(date),leaps:leaps(jump),minO:Math.min.apply(null,os),maxO:Math.max.apply(null,os),icon:A.SHIP_ICON_SRC,days:A.TRAIL_DAYS,gapMin:A.TRAIL_GAP}})()`);
-ok('a 7 day trail fades, splits on a long gap, the dateline, and a fast jump, and heading follows the course',
-  trailFix&&trailFix.days===7&&trailFix.gapMin===2880&&trailFix.icon===''&&trailFix.h>40&&trailFix.h<46
+ {id:'MV-0013',imo:'7628116',name:'S.A. Agulhas',c:'#0072b2',s:[[1,0,360,0,0,20000,0],[1,370,730,0,800000,0,802000]]},
+ {id:'MV-0554',imo:'1234567',name:'Dense',c:'#56b4e9',s:[[1,0,28800].concat(dense)]}
+]};const m=A.parse(raw);const h=A.headingAt(m,'MV-0988',120);const gap=A.trailParts(m,'MV-0751',40000);const stay=A.trailParts(m,'MV-0398',5000);const date=A.trailParts(m,'MV-0423',420);const jump=A.trailParts(m,'MV-0013',730);const old=A.trailParts(m,'MV-0554',28800);let oldN=0;old.forEach(part=>{oldN+=part.pts.length});const mixed=lines=>lines.some(part=>part.pts.some(p=>p[0]<20)&&part.pts.some(p=>p[0]>40));const crosses=lines=>lines.some(part=>part.pts.some(p=>p[0]>170)&&part.pts.some(p=>p[0]<-170));const leaps=lines=>lines.some(part=>part.pts.some(p=>p[1]<5)&&part.pts.some(p=>p[1]>40));const os=gap.map(part=>part.o);const t0=performance.now();let pts=0;const live=window.__rvAnim.model;const minute=400*1440+720;for(const v of live.vessels){const parts=A.trailParts(live,v.id,minute);for(const part of parts)pts+=part.pts.length}const ms=performance.now()-t0;return {h,gap:gap.length,stay:stay.length,date:date.length,jump:jump.length,mixed:mixed(gap),crosses:crosses(date),leaps:leaps(jump),minO:Math.min.apply(null,os),maxO:Math.max.apply(null,os),icon:A.SHIP_ICON_SRC,days:A.TRAIL_DAYS,gapMin:A.TRAIL_GAP,oldN,pts,ms}})()`);
+ok('a 30 day trail fades, splits on a long gap, the dateline, and a fast jump, and heading follows the course',
+  trailFix&&trailFix.days===30&&trailFix.gapMin===2880&&trailFix.icon===''&&trailFix.h>40&&trailFix.h<46
   &&trailFix.gap>=2&&trailFix.mixed===false&&trailFix.minO<=0.6&&trailFix.maxO>=0.9
-  &&trailFix.stay===0&&trailFix.date>=2&&trailFix.crosses===false&&trailFix.jump>=2&&trailFix.leaps===false,
+  &&trailFix.stay===0&&trailFix.date>=2&&trailFix.crosses===false&&trailFix.jump>=2&&trailFix.leaps===false
+  &&trailFix.oldN>4&&trailFix.oldN<40&&trailFix.pts<8000&&trailFix.ms<80,
   trailFix);
 
 const links=await ev(`(()=>{const as=[...document.querySelectorAll('#anim-legend a')];return {n:as.length,agulhas:as.filter(a=>a.getAttribute('href')==='vessel.html?id=MV-0013').map(a=>a.textContent),bad:as.filter(a=>!/^vessel\\.html\\?id=MV-\\d{4}$/.test(a.getAttribute('href')||'')).map(a=>a.getAttribute('href')),nav:[...document.querySelectorAll('#mainNav a, footer a')].some(a=>(a.getAttribute('href')||'').includes('globe-anim'))}})()`);
