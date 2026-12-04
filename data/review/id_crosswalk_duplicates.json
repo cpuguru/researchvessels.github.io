@@ -1,0 +1,69 @@
+{
+ "as_of": "2026-12-04",
+ "note": "Same IMO on two records. Not deleted and not merged. The owner decides whether each pair is one hull entered twice or two rows that should stay.",
+ "pairs": [
+  {
+   "name": "Arne Tiselius",
+   "imo": "7517624",
+   "records": [
+    {
+     "id": "MV-0099",
+     "name": "Arne Tiselius",
+     "registry_status": "active",
+     "checked_status": "Unconfirmed",
+     "imo": "7517624",
+     "cs": "SDBF",
+     "ices": "77CB",
+     "wod": "6227",
+     "wikidata": "Q10648187",
+     "country": "Sweden",
+     "built": "1976"
+    },
+    {
+     "id": "MV-0100",
+     "name": "Arne Tiselius",
+     "registry_status": "active",
+     "checked_status": "Listed",
+     "imo": "7517624",
+     "mmsi": "219012162",
+     "cs": "OULB2",
+     "wikidata": "Q10648187",
+     "country": "Denmark"
+    }
+   ],
+   "decision": "Left as two records. MV-0099 keeps call sign SDBF, which NERC C17 77CB and the NCEI platform list also give to ARNE TISELIUS. MV-0100 keeps call sign OULB2 and MMSI 219012162."
+  },
+  {
+   "name": "Muikku",
+   "imo": "7935307",
+   "records": [
+    {
+     "id": "MV-0657",
+     "name": "Muikku",
+     "registry_status": "active",
+     "checked_status": "Unconfirmed",
+     "imo": "7935307",
+     "mmsi": "230298000",
+     "cs": "OHMM",
+     "wikidata": "Q11898852",
+     "country": "Finland",
+     "built": "1969"
+    },
+    {
+     "id": "MV-0658",
+     "name": "Muikku",
+     "registry_status": "active",
+     "checked_status": "Unconfirmed",
+     "imo": "7935307",
+     "mmsi": "230298000",
+     "cs": "OHMM",
+     "ices": "34MU",
+     "wod": "7411",
+     "wikidata": "Q11898852",
+     "country": "Finland"
+    }
+   ],
+   "decision": "Left as two records. MV-0657 call sign was the concatenation OHMM230298000 and is now OHMM, matching MV-0658, NERC C17 34MU, the NCEI platform list and Wikidata Q11898852. The concatenated string was not kept. ICES 34MU and WOD 7411 stay only on MV-0658."
+  }
+ ]
+}

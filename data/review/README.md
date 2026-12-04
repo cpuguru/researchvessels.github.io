@@ -1,6 +1,10 @@
 # Review files
 
-`unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`. The other CSV and JSON files in this directory are from earlier reviews (R2R and the operator batch) and are unchanged.
+`unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`. The other CSV files and the older JSON files in this directory are from earlier reviews (R2R and the operator batch).
+
+## Identifier crosswalk, 4 December 2026
+
+`id_crosswalk_applied.json` is the reviewed high and medium confidence rows that were written into `data/vessels.json`. `id_crosswalk_conflicts.json` is what remains: low confidence rows, rows marked needs human check, and the IMO rows, which were not changed. `id_crosswalk_duplicates.json` lists Arne Tiselius (MV-0099 and MV-0100) and Muikku (MV-0657 and MV-0658). Those records were not merged.
 
 ## Provenance
 

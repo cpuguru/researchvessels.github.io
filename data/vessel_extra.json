@@ -13,7 +13,7 @@
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
   "MV-0802": "Merged 2026-11-28: duplicate of MV-0803, NOAA Ship Pisces (R226). Same call sign WTDL, length 63.7 m, 15 science berths and Wikipedia page; NOAA SCSShore lists Pisces with IMO 9349071 and MMSI 369970145, the IMO from MV-0802 and the MMSI from MV-0803.",
   "MV-0653": "Merged 2026-11-30: same KMFRI ship as MV-0655 (RV Mtafiti, ex-Zeeleeuw). This row had the name and operator and no separate identifier.",
-  "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB."
+  "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB. On 2026-12-04 the reviewed identifier pass set the call sign on MV-0655 to 5ZZI and kept ORBB as cs_former."
  },
  "vessels": {
   "MV-0013": {
@@ -99,6 +99,43 @@
     {
      "title": "Wikipedia: S.A. Agulhas",
      "url": "https://en.wikipedia.org/wiki/S._A._Agulhas"
+    }
+   ]
+  },
+  "MV-0121": {
+   "formerly": [
+    "Sonne"
+   ],
+   "name_history": [
+    {
+     "name": "Sonne",
+     "years": "1977-2014",
+     "flag": "Germany"
+    },
+    {
+     "name": "Austral",
+     "years": "2015-",
+     "flag": "Argentina",
+     "operator": "CONICET"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/082G/",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1003",
+     "text": "Same hull, previously",
+     "note": "German research vessel Sonne, decommissioned 2014-08"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 082G Austral",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/082G/"
+    },
+    {
+     "title": "NERC C17 06BE Sonne",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06BE/"
     }
    ]
   },
@@ -422,6 +459,295 @@
     {
      "title": "ERVO engine-replacement presentation",
      "url": "https://www.ervo-group.eu/np4/%7B$clientServletPath%7D/?fileName=Aodhan_Fitzgerald_RV_Celtic_Voyager_engi.pdf&newsId=39"
+    }
+   ]
+  },
+  "MV-0302": {
+   "formerly": [
+    "Polar Queen"
+   ],
+   "name_history": [
+    {
+     "name": "Polar Queen",
+     "years": "1995-1999",
+     "flag": "Norway"
+    },
+    {
+     "name": "Ernest Shackleton",
+     "years": "1999-2019",
+     "flag": "Falkland Islands",
+     "operator": "British Antarctic Survey"
+    },
+    {
+     "name": "Laura Bassi",
+     "years": "2019-",
+     "flag": "Italy",
+     "operator": "OGS"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/74EE/",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0559",
+     "text": "Same hull, later renamed",
+     "note": "Laura Bassi, sold to OGS on 9 May 2019"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 74EE Ernest Shackleton",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EE/"
+    },
+    {
+     "title": "OGS research vessel Laura Bassi",
+     "url": "https://www.ogs.it/en/research-vessel-laura-bassi"
+    }
+   ]
+  },
+  "MV-0552": {
+   "formerly": [
+    "Rude"
+   ],
+   "name_history": [
+    {
+     "name": "Rude",
+     "years": "1967-2008",
+     "flag": "United States",
+     "operator": "NOAA"
+    },
+    {
+     "name": "Lake Explorer II",
+     "years": "2008-",
+     "flag": "United States",
+     "operator": "U.S. EPA"
+    }
+   ],
+   "name_history_source": "https://en.wikipedia.org/wiki/NOAAS_Rude",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0899",
+     "text": "Same hull, previously",
+     "note": "NOAA Ship Rude, decommissioned 25 March 2008"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: NOAAS Rude",
+     "url": "https://en.wikipedia.org/wiki/NOAAS_Rude"
+    },
+    {
+     "title": "U.S. EPA R/V Lake Explorer II (archived)",
+     "url": "https://archive.epa.gov/med/med_archive_04/web/html/rv_lake_explorer_ii.html"
+    }
+   ]
+  },
+  "MV-0559": {
+   "formerly": [
+    "Ernest Shackleton"
+   ],
+   "name_history": [
+    {
+     "name": "Polar Queen",
+     "years": "1995-1999",
+     "flag": "Norway"
+    },
+    {
+     "name": "Ernest Shackleton",
+     "years": "1999-2019",
+     "flag": "Falkland Islands",
+     "operator": "British Antarctic Survey"
+    },
+    {
+     "name": "Laura Bassi",
+     "years": "2019-",
+     "flag": "Italy",
+     "operator": "OGS"
+    }
+   ],
+   "name_history_source": "https://www.ogs.it/en/research-vessel-laura-bassi",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0302",
+     "text": "Same hull, previously",
+     "note": "RRS Ernest Shackleton, British Antarctic Survey"
+    }
+   ],
+   "sources": [
+    {
+     "title": "OGS research vessel Laura Bassi",
+     "url": "https://www.ogs.it/en/research-vessel-laura-bassi"
+    },
+    {
+     "title": "NERC C17 487A Laura Bassi",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/487A/"
+    },
+    {
+     "title": "GC Rieber Shipping sale notice, 9 May 2019",
+     "url": "https://newsweb.oslobors.no/message/476554"
+    }
+   ]
+  },
+  "MV-0638": {
+   "status_note": {
+    "text": "Sold for non-research use in 2003 and renamed Multraship Commander. Sold again in May 2007 and renamed Fugro Commander (NERC C17 64MB). Those later names are not separate research records. This record keeps the Mitra call sign PBZW and ICES 64MB.",
+    "sources": [
+     {
+      "title": "NERC C17 64MB Mitra",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64MB/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 64MB Mitra",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/64MB/"
+    }
+   ]
+  },
+  "MV-0651": {
+   "name_history": [
+    {
+     "name": "Mt Mitchell",
+     "years": "1967-2024",
+     "flag": "United States"
+    },
+    {
+     "name": "Oyarvide",
+     "years": "2024-",
+     "flag": "Uruguay",
+     "operator": "Uruguayan Navy"
+    }
+   ],
+   "name_history_source": "https://www.gub.uy/presidencia/comunicacion/noticias/buque-cientifico-rou-22-oyarvide-fue-incorporado-flota-armada-nacional",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0772",
+     "text": "Same hull, later renamed",
+     "note": "ROU 22 Oyarvide, incorporated 17 September 2024"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Uruguay presidency, Oyarvide reception",
+     "url": "https://www.gub.uy/presidencia/comunicacion/noticias/buque-cientifico-rou-22-oyarvide-fue-incorporado-flota-armada-nacional"
+    },
+    {
+     "title": "NERC C17 33MI Mt. Mitchell",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33MI/"
+    }
+   ]
+  },
+  "MV-0772": {
+   "formerly": [
+    "Mt Mitchell"
+   ],
+   "name_history": [
+    {
+     "name": "Mt Mitchell",
+     "years": "1967-2024",
+     "flag": "United States"
+    },
+    {
+     "name": "Oyarvide",
+     "years": "2024-",
+     "flag": "Uruguay",
+     "operator": "Uruguayan Navy"
+    }
+   ],
+   "name_history_source": "https://www.gub.uy/presidencia/comunicacion/noticias/buque-cientifico-rou-22-oyarvide-fue-incorporado-flota-armada-nacional",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0651",
+     "text": "Same hull, previously",
+     "note": "Mt Mitchell"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Uruguay presidency, Oyarvide reception",
+     "url": "https://www.gub.uy/presidencia/comunicacion/noticias/buque-cientifico-rou-22-oyarvide-fue-incorporado-flota-armada-nacional"
+    },
+    {
+     "title": "Uruguayan Navy SOHMA, ROU 22 Oyarvide",
+     "url": "https://sohma.armada.mil.uy/index.php/rou-22-oyarvide"
+    }
+   ]
+  },
+  "MV-0899": {
+   "name_history": [
+    {
+     "name": "Rude",
+     "years": "1967-2008",
+     "flag": "United States",
+     "operator": "NOAA"
+    },
+    {
+     "name": "Lake Explorer II",
+     "years": "2008-",
+     "flag": "United States",
+     "operator": "U.S. EPA"
+    }
+   ],
+   "name_history_source": "https://en.wikipedia.org/wiki/NOAAS_Rude",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0552",
+     "text": "Same hull, later renamed",
+     "note": "Lake Explorer II, U.S. EPA, in service from 1 October 2009"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: NOAAS Rude",
+     "url": "https://en.wikipedia.org/wiki/NOAAS_Rude"
+    },
+    {
+     "title": "NERC C17 31RU Rude",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31RU/"
+    },
+    {
+     "title": "U.S. EPA R/V Lake Explorer II (archived)",
+     "url": "https://archive.epa.gov/med/med_archive_04/web/html/rv_lake_explorer_ii.html"
+    }
+   ]
+  },
+  "MV-1003": {
+   "name_history": [
+    {
+     "name": "Sonne",
+     "years": "1977-2014",
+     "flag": "Germany"
+    },
+    {
+     "name": "Austral",
+     "years": "2015-",
+     "flag": "Argentina",
+     "operator": "CONICET"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/082G/",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0121",
+     "text": "Same hull, later renamed",
+     "note": "Austral, Argentine service from 2015-06-25"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 06BE Sonne",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06BE/"
+    },
+    {
+     "title": "NERC C17 082G Austral",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/082G/"
     }
    ]
   },
@@ -7772,9 +8098,19 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "NERC C17 06SE Seefalke",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06SE/"
     }
    ],
    "name_history": [
+    {
+     "name": "Seefalke",
+     "years": "1981-2009",
+     "flag": "Germany",
+     "operator": "fishery protection vessel"
+    },
     {
      "name": "Falkor",
      "years": "2012-2022",
@@ -7803,7 +8139,7 @@
     }
    ],
    "status_note": {
-    "text": "SOI science service ran from 2012 until the donation. Built 1981 in Lubeck, Germany, as a fishery protection vessel (the earlier name is not on the SOI specifications page). Eric and Wendy Schmidt acquired the hull in 2009. It was refitted from 2009 to early 2012. SOI donated it to CNR on 14 March 2022. It was not a sale. Cayman Islands flag and Georgetown home port are the SOI-era figures. The current operator is CNR, under the name Gaia Blu.",
+    "text": "SOI science service ran from 2012 until the donation. Built 1981 in Lubeck, Germany, as a fishery protection vessel (the earlier name is not on the SOI specifications page). Eric and Wendy Schmidt acquired the hull in 2009. It was refitted from 2009 to early 2012. SOI donated it to CNR on 14 March 2022. It was not a sale. Cayman Islands flag and Georgetown home port are the SOI-era figures. The current operator is CNR, under the name Gaia Blu. NERC C17 06SE names that earlier ship Seefalke, a German fishery protection vessel decommissioned in 2009. Seefalke is not a separate research record.",
     "sources": [
      {
       "title": "SOI Falkor specifications",
@@ -7869,6 +8205,9 @@
      "value": "2,024 GRT",
      "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/"
     }
+   ],
+   "formerly": [
+    "Seefalke"
    ]
   },
   "MV-0312": {
@@ -9923,6 +10262,12 @@
    ],
    "name_history": [
     {
+     "name": "Seefalke",
+     "years": "1981-2009",
+     "flag": "Germany",
+     "operator": "fishery protection vessel"
+    },
+    {
      "name": "Falkor",
      "years": "2012-2022",
      "flag": "Cayman Islands",
@@ -10029,6 +10374,10 @@
     {
      "title": "SOI donation announcement",
      "url": "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/"
+    },
+    {
+     "title": "NERC C17 48YB Gaia Blu",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48YB/"
     }
    ]
   },
