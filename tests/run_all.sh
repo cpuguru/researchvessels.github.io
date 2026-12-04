@@ -19,6 +19,7 @@ python3 tools/merge_unols_wayback.py --self-test && python3 tools/merge_unols_wa
 python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test failed"; exit 1; }
 python3 tools/id_crosswalk.py --self-test || { echo "id crosswalk self-test failed"; exit 1; }
 python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test failed"; exit 1; }
+python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.py --check || { echo "r2r cruise join check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
@@ -50,6 +51,7 @@ run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
 run id_crosswalk_test BASE=$B timeout 600 node tests/id_crosswalk_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run r2r_cruises_test timeout 120 node tests/r2r_cruises_test.mjs
+run r2r_cruise_join_test BASE=$B timeout 180 node tests/r2r_cruise_join_test.mjs
 run adcp_test BASE=$B timeout 600 node tests/adcp_test.mjs
 run adcp_cruises_test BASE=$B timeout 600 node tests/adcp_cruises_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs

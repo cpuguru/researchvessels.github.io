@@ -40,6 +40,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 CRUISES_JSON = ROOT / "data" / "cruises.json"
@@ -78,6 +79,10 @@ IMMUTABLE_FIELDS = [
     "project",
 ]
 CHIEF_FIELD = "chief_scientist"
+# Stage 2 appends these after chief_scientist. They are not part of the legacy digest.
+JOIN_FIELDS = ["r2r_id", "r2r_url"]
+R2R_CRUISE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,40}$")
+R2R_CRUISE_PAGE = "https://www.rvdata.us/search/cruise/"
 EXPECTED_ROWS = 25214
 EXPECTED_SHIPS = 188
 
@@ -1045,7 +1050,8 @@ def check() -> None:
 
     fields = cruises_obj.get("fields")
     cruises = cruises_obj.get("cruises")
-    if fields != ORIGINAL_FIELDS + [CHIEF_FIELD]:
+    base_fields = ORIGINAL_FIELDS + [CHIEF_FIELD]
+    if fields != base_fields and fields != base_fields + JOIN_FIELDS:
         fail(f"fields are {fields}")
     if not isinstance(cruises, dict):
         fail("cruises is not an object")
@@ -1071,6 +1077,20 @@ def check() -> None:
                 fail(f"{vid} row {i} has an empty or non-string chief scientist")
             if any(ch in (chief or "") for ch in "<>&"):
                 fail(f"{vid} row {i} chief scientist contains HTML metacharacters")
+            if "r2r_id" in index_of:
+                rid = row[index_of["r2r_id"]]
+                url = row[index_of["r2r_url"]]
+                if rid is None and url is None:
+                    pass
+                elif (
+                    isinstance(rid, str)
+                    and R2R_CRUISE_ID.fullmatch(rid)
+                    and url == R2R_CRUISE_PAGE + quote(rid, safe="")
+                    and not any(ch in rid for ch in "<>&\"'")
+                ):
+                    pass
+                else:
+                    fail(f"{vid} row {i} has a bad R2R cruise id or link")
 
     if not errors:
         if immutable_hash(cruises, index_of) != digest.get("immutable_sha256"):
