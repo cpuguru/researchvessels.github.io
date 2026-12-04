@@ -67,7 +67,7 @@ const ALLTXT=['vessels','vessel_extra','vessel_status','institutions','platforms
 ok('no Japanese Wikipedia, JODC, or non-commercial track data was imported',!/ja\.wikipedia\.org|jodc\.jp/i.test(ALLTXT.replace(/ja\.wikipedia\.org[^"]*not used/g,'')),(ALLTXT.match(/.{40}(ja\.wikipedia\.org|jodc\.jp).{40}/i)||[])[0]);
 ok('no cruise tracks were imported for the new or changed Japanese vessels',CHANGED.every(i=>!(TI.tracks||{})[i])&&CHANGED.every(i=>!fs.existsSync(__ROOT+'data/tracks_'+i+'.js')));
 const SM=fs.readFileSync(__ROOT+'sitemap.xml','utf8');
-ok('sitemap lists the six new ship pages and the 22 new institution pages',NEWV.every(i=>SM.includes('vessel.html?id='+i+'</loc>'))&&NEWI.every(i=>SM.includes('institution.html?id='+i+'</loc>')));
+ok('sitemap lists the six new ship pages and the 22 new institution pages',NEWV.every(i=>SM.includes('/vessels/'+i+'.html</loc>'))&&NEWI.every(i=>SM.includes('institution.html?id='+i+'</loc>')));
 ok('vessel links: each new ship points at an operator or fleet page; home ports resolve for the new ships',NEWV.slice(0,4).every(i=>LK[i]&&/^https:\/\//.test(LK[i].institution_url))&&PORTS.home['MV-1184']===61380&&PORTS.home['MV-1183']===undefined);
 
 /* ---- institutions ---- */

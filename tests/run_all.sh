@@ -20,6 +20,7 @@ python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test
 python3 tools/id_crosswalk.py --self-test || { echo "id crosswalk self-test failed"; exit 1; }
 python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test failed"; exit 1; }
 python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.py --check || { echo "r2r cruise join check failed"; exit 1; }
+python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs

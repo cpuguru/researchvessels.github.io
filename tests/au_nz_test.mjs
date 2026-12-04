@@ -49,7 +49,7 @@ ok('Kaharoa II replaces Kaharoa; Nuyina replaces Aurora Australis; Investigator 
 const ALLTXT=['vessels','vessel_extra','vessel_status','institutions','platforms','vessel_links','resources','ports'].map(f=>fs.readFileSync(__ROOT+'data/'+f+'.json','utf8')).join('\n');
 ok('no NIWA DataHub data or links were imported',!/datahub/i.test(ALLTXT.replace(/NIWA DataHub is not used/g,'')),(ALLTXT.match(/.{40}datahub.{40}/i)||[])[0]);
 ok('no cruise tracks were imported for the new or changed AU/NZ vessels',NEW.every(i=>!(TI.tracks||{})[i])&&NEW.every(i=>!fs.existsSync(__ROOT+'data/tracks_'+i+'.js')));
-ok('sitemap lists the Nuyina page and the four new institutions',/vessel\.html\?id=MV-1182<\/loc>/.test(fs.readFileSync(__ROOT+'sitemap.xml','utf8'))&&['aad','aims','csiro-mnf','esnz'].every(i=>fs.readFileSync(__ROOT+'sitemap.xml','utf8').includes('institution.html?id='+i+'</loc>')));
+ok('sitemap lists the Nuyina page and the four new institutions',/\/vessels\/MV-1182\.html<\/loc>/.test(fs.readFileSync(__ROOT+'sitemap.xml','utf8'))&&['aad','aims','csiro-mnf','esnz'].every(i=>fs.readFileSync(__ROOT+'sitemap.xml','utf8').includes('institution.html?id='+i+'</loc>')));
 ok('vessel links: Nuyina, Solander and Cape Ferguson point at the operator pages',/antarctica\.gov\.au\/nuyina/.test(LK['MV-1182'].institution_url)&&/aims\.gov\.au\/about\/facilities\/research-vessels\/rv-solander/.test(LK['MV-0999'].institution_url)&&/rv-cape-ferguson/.test(LK['MV-0176'].institution_url));
 
 /* ---- institutions ---- */

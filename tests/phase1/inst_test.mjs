@@ -141,7 +141,7 @@ const home=await ev(`({btns:[...document.querySelectorAll('a[href="platforms.htm
 ok('home page has a Browse platforms button',home.btns.includes('Browse platforms'),home);
 const sm=await (await fetch(BASE+'sitemap.xml')).text();
 ok('sitemap includes platforms.html, every platform id, institution.html and every institution id, plus the three UD vessels',
-  sm.includes('/platforms.html')&&IDS.every(id=>sm.includes('platform.html?id='+id+'<'))&&sm.includes('/institutions.html<')&&INST.every(i=>sm.includes('institution.html?id='+i.institution_id+'<'))&&['MV-1177','MV-1178','MV-1179'].every(id=>sm.includes('vessel.html?id='+id)));
+  sm.includes('/platforms.html')&&IDS.every(id=>sm.includes('platform.html?id='+id+'<'))&&sm.includes('/institutions.html<')&&INST.every(i=>sm.includes('institution.html?id='+i.institution_id+'<'))&&['MV-1177','MV-1178','MV-1179'].every(id=>sm.includes('/vessels/'+id+'.html')));
 
 // ---- nav on other pages ----
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
