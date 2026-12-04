@@ -2,7 +2,21 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://wms.gebco.net; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://wms.gebco.net https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>ResearchVessels.org: research ships, where they went, and their data</title><link rel="canonical" href="https://researchvessels.org/">
-<meta name="description" content="Open registry of the world's research vessels, their cruises and tracks, and where to find the data they collected."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta name="description" content="Open registry of the world's research vessels, their cruises and tracks, and where to find the data they collected.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "ResearchVessels.org vessel registry",
+  "description": "Compiled public registry of research vessels, with identifiers, operator and status notes, and links to curated sources. The compilation is CC BY 4.0. Upstream sources have their own licenses.",
+  "url": "https://researchvessels.org/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {"@type": "Person", "name": "Doug White"},
+  "publisher": {"@type": "Organization", "name": "ResearchVessels.org", "url": "https://researchvessels.org/"},
+  "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://researchvessels.org/data/vessels.json"}
+}
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>

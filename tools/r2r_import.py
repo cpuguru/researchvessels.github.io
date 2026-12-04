@@ -835,7 +835,7 @@ def retarget_legacy(removed):
 def retarget_sitemap(removed):
     path = ROOT / "sitemap.xml"
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [ln for ln in lines if not any("id=" + old in ln for old in removed)]
+    kept = [ln for ln in lines if not any(("id=" + old in ln) or ("/vessels/" + old + ".html" in ln) for old in removed)]
     path.write_text("".join(kept), encoding="utf-8")
 
 

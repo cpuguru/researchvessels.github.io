@@ -1,0 +1,1103 @@
+#!/usr/bin/env python3
+"""Write static vessel pages and the vessel lines of sitemap.xml.
+
+Stage 1 of the crawlable-pages proposal. A person runs this script and commits
+the HTML. GitHub Pages does not run it. It does not change vessel.html or
+RV.vesselHref.
+
+    python3 tools/build_vessel_pages.py
+    python3 tools/build_vessel_pages.py --check
+    python3 tools/build_vessel_pages.py --self-test
+
+--check renders every page in memory and exits non-zero when a committed page,
+a stub, the sitemap vessel block, or data/vessel_pages_meta.json would change.
+lastmod in the sitemap is the date stored next to a sha256 of that vessel's
+source records. A rerun keeps the date when the hash matches.
+
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+VESSELS_DIR = ROOT / "vessels"
+META_PATH = ROOT / "data" / "vessel_pages_meta.json"
+SITEMAP_PATH = ROOT / "sitemap.xml"
+SITE = "https://researchvessels.org"
+TODAY = date.today().isoformat()
+
+INTERNAL_DOMAINS = (
+    "researchvessels.org",
+    "oceandata.org",
+    "macrofirm.org",
+    "oceanbytes.org",
+)
+
+STATUS_LEVELS = (
+    "Active",
+    "Listed",
+    "Probable",
+    "Dormant",
+    "Unconfirmed",
+    "Under Construction",
+    "Retired",
+)
+STATUS_CLASS = {
+    "Active": "text-bg-success",
+    "Listed": "text-bg-info",
+    "Probable": "text-bg-primary",
+    "Dormant": "text-bg-warning",
+    "Unconfirmed": "text-bg-light border border-secondary text-dark",
+    "Under Construction": "text-bg-secondary",
+    "Retired": "text-bg-dark",
+}
+STATUS_HELP = {
+    "Active": "Used or published within about 12 months of the last check",
+    "Listed": "Listed as current on the operator site or a fleet register; no dated use checked",
+    "Probable": "Seen in use 2021-2025, nothing newer found",
+    "Dormant": "Data trail stopped; no use found for several years",
+    "Unconfirmed": "Not yet verified: a legacy record, only old evidence, or no evidence of use",
+    "Under Construction": "Being built or fitted out; not yet delivered or in service",
+    "Retired": "Reported retired, lost, replaced or out of service, or its program ended",
+}
+
+# Identity-row year. Where a sourced delivery or commission is the preferred
+# date, that date replaces the directory year and the source is linked.
+# Armstrong is the only page that also says the directory year out loud.
+# Point Sur and Knorr already match the preferred year; the row still cites it.
+YEAR_LINE = {
+    "MV-0690": {
+        "label": "Delivered",
+        "value": "2015-09-23",
+        "source": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/",
+        "note": "Directory year built is 1992, which differs from this 2015 delivery.",
+    },
+    "MV-0988": {
+        "label": "Delivered",
+        "value": "2014-06-06",
+        "source": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php",
+    },
+    "MV-0760": {
+        "label": "Commissioned",
+        "value": "1975-03-12",
+        "source": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
+    },
+    "MV-0369": {
+        "label": "Commissioned",
+        "value": "1998-08-28",
+        "source": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+    },
+    "MV-0673": {
+        "label": "Commissioned",
+        "value": "2004-05-10",
+        "source": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+    },
+    "MV-1064": {
+        "label": "Commissioned",
+        "value": "2003-07-08",
+        "source": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+    },
+    "MV-0803": {
+        "label": "Commissioned",
+        "value": "2009-11-06",
+        "source": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+    },
+    "MV-0812": {
+        "label": "Year built",
+        "value": "1980",
+        "source": "https://www.usm.edu/vessels/rv-point-sur.php",
+    },
+    "MV-0527": {
+        "label": "Delivered",
+        "value": "1970-04-15",
+        "source": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+    },
+}
+
+# Directory operator is the owner. The delivery article is the sourced split.
+PARTY_LINE = {
+    "MV-0988": {
+        "owner": "National Science Foundation",
+        "operator": "University of Alaska Fairbanks",
+        "source": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php",
+    },
+}
+
+SPEC_LABELS = {
+    "loa_m": "Length overall",
+    "lwl_m": "Length on the waterline",
+    "length_m": "Length",
+    "beam_m": "Beam",
+    "draft_amidships_m": "Draft amidships",
+    "draft_max_m": "Maximum draft",
+    "draft_m": "Draft",
+    "hull_depth_m": "Hull depth",
+    "depth_to_main_deck_m": "Depth to main deck",
+    "freeboard_m": "Freeboard",
+    "side_rail_m": "Side rail",
+    "lab_main_m2": "Main lab",
+    "lab_wet_m2": "Wet lab",
+    "lab_additional_m2": "Additional labs",
+    "lab_library_m2": "Library, conference, and lounge",
+    "lab_temperature_controlled_m2": "Temperature controlled lab",
+    "lab_space_m2": "Lab space",
+    "science_storage_m2": "Science storage",
+    "hazmat_storage_m2": "Science hazmat area",
+    "hazmat_storage_m3": "Science hazmat volume",
+    "aft_deck_m2": "Aft deck",
+    "work_deck_m2": "Work deck",
+    "ctd_staging_hangar_m2": "CTD staging and hangar",
+    "gross_tonnage_itc": "Gross tonnage (ITC)",
+    "displacement_t": "Full-load displacement",
+    "displacement_tons": "Displacement",
+    "max_science_load_t": "Maximum scientific load",
+    "speed_cruise_kn": "Cruise speed",
+    "speed_max_kn": "Maximum speed",
+    "speed_emergency_kn": "Emergency speed",
+    "speed_kn": "Speed",
+    "range_km": "Range",
+    "endurance_days": "Endurance",
+    "endurance_limited_by": "Endurance limited by",
+    "fuel_capacity_l": "Fuel capacity",
+    "fuel_consumption_l_per_day": "Fuel consumption",
+    "bow_thruster_type": "Bow thruster",
+    "bow_thruster_hp": "Bow thruster horsepower",
+    "propulsion_type": "Propulsion",
+    "propulsion_hp": "Propulsion horsepower",
+    "urn_below_ices_209": "Underwater noise below ICES 209",
+    "ice_class": "Ice class",
+    "dp_class": "Dynamic positioning",
+    "science_berths": "Science berths",
+    "science_marine_tech_berths": "Science and marine technician berths",
+    "crew_berths": "Crew berths",
+    "crew_count": "Crew",
+    "mobility_impaired": "Mobility-impaired berthing",
+    "berthing_van": "Berthing van",
+    "total_berths": "Total berths",
+    "scientists_max": "Scientists (maximum complement)",
+    "officers_commissioned": "Commissioned officers",
+    "officers_licensed_deck": "Licensed deck officers",
+    "engineers_licensed": "Licensed engineers",
+    "engineers_unlicensed": "Unlicensed engineers",
+    "complement_deck": "Deck department",
+    "complement_survey": "Survey complement",
+    "complement_stewards": "Stewards",
+    "complement_electronic_technicians": "Electronic technicians",
+    "complement_medical_officer": "Medical officer",
+    "staterooms_single": "Single staterooms",
+    "staterooms_double": "Double staterooms",
+    "staterooms_other": "Other staterooms",
+    "van_locations_20ft": "20 ft van locations",
+    "stern_ramp": "Stern ramp",
+    "removable_bulwarks": "Removable bulwarks",
+    "hull_number": "Hull number",
+    "call_sign": "Call sign",
+    "builder": "Builder",
+    "designer": "Designer",
+    "launched": "Launched",
+    "delivered": "Delivered",
+    "commissioned": "Commissioned",
+    "hull_description": "Hull description",
+    "ship_type": "Ship type",
+    "area_of_operations": "Area of operations",
+    "home_port": "Home port",
+}
+
+UNIT_SUFFIX = {
+    "m": " m",
+    "m2": " m2",
+    "m3": " m3",
+    "t": " t",
+    "km": " km",
+    "kn": " kn",
+    "day": " days",
+    "L": " L",
+    "L/day": " L/day",
+    "hp": " hp",
+    "tons": " tons",
+}
+
+CSP = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline' "
+    "https://cdn.jsdelivr.net https://static.cloudflareinsights.com; "
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+    "img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; "
+    "font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+    "frame-ancestors 'none'"
+)
+STUB_CSP = (
+    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; "
+    "style-src 'self' 'unsafe-inline'; img-src 'self'; "
+    "connect-src 'self' https://cloudflareinsights.com; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+)
+BEACON = (
+    "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+    "data-cf-beacon='{\"token\": \"b7f10efd09864c59bd0b72598efd9e74\"}'></script>"
+)
+BOOT_CSS = (
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+)
+BOOT_CSS_SRI = "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+BOOT_JS = (
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+)
+BOOT_JS_SRI = "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+
+TIER2 = ("imo", "mmsi", "cs", "owner", "operator", "homeport", "len", "built", "gt", "berths", "url")
+
+
+def fold_dashes(text: str) -> str:
+    return text.replace("\u2014", "-").replace("\u2013", "-")
+
+
+def esc(value) -> str:
+    if value is None:
+        return ""
+    text = fold_dashes(str(value))
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&#39;")
+    )
+
+
+def safe_url(value) -> str:
+    if value is None:
+        return ""
+    raw = str(value).strip()
+    raw = re.sub(r"[\x00\r\n\t]", "", raw)
+    if not raw or raw.startswith("//") or raw.startswith("\\"):
+        return ""
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return ""
+    if parts.scheme not in ("http", "https"):
+        return ""
+    if not parts.netloc:
+        return ""
+    return raw
+
+
+def is_internal(url: str) -> bool:
+    host = urlsplit(url).hostname or ""
+    host = host.lower().rstrip(".")
+    return any(host == domain or host.endswith("." + domain) for domain in INTERNAL_DOMAINS)
+
+
+def ext_attrs(url: str) -> str:
+    if url and not is_internal(url):
+        return ' target="_blank" rel="noopener"'
+    return ""
+
+
+def link(url: str, label: str) -> str:
+    href = safe_url(url)
+    if not href:
+        return esc(label)
+    return f'<a href="{esc(href)}"{ext_attrs(href)}>{esc(label)}</a>'
+
+
+def norm_status(value) -> str:
+    text = "" if value is None else str(value).strip()
+    if text in STATUS_LEVELS:
+        return text
+    low = text.lower()
+    if low in ("out of service", "retired", "scrapped", "lost"):
+        return "Retired"
+    if low in ("under construction", "in construction", "building"):
+        return "Under Construction"
+    return "Unconfirmed"
+
+
+def num_text(value) -> str:
+    if isinstance(value, bool) or value is None:
+        return ""
+    if isinstance(value, float):
+        if value.is_integer():
+            return str(int(value))
+        return format(value, "f").rstrip("0").rstrip(".")
+    if isinstance(value, int):
+        return str(value)
+    return str(value)
+
+
+def short_url(url: str) -> str:
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = parts.path if parts.path != "/" else ""
+    return (host + path)[:60]
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def legacy_ids(text: str) -> dict:
+    found = {}
+    for ship_id, mv in re.findall(r'"(\d+)"\s*:\s*"(MV-[0-9]+)"', text):
+        found.setdefault(mv, []).append(ship_id)
+    for mv in found:
+        found[mv] = sorted(found[mv], key=lambda item: int(item))
+    return found
+
+
+def spec_text(field: dict) -> str:
+    value = field.get("value")
+    unit = field.get("unit")
+    if isinstance(value, str) and value.strip():
+        text = value.strip()
+    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+        text = num_text(value) + UNIT_SUFFIX.get(unit or "", "")
+    else:
+        published = field.get("published") or {}
+        text = str(published.get("text") or "").strip()
+    published = field.get("published") or {}
+    pub = str(published.get("text") or "").strip()
+    if pub and pub != str(value) and pub not in text:
+        text = text + " (published " + pub + ")"
+    if field.get("note"):
+        text = text + " (" + str(field["note"]) + ")"
+    return fold_dashes(text)
+
+
+def content_hash(payload: dict) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def json_ld(obj: dict) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, indent=2)
+    return raw.replace("<", "\\u003c").replace("\u2013", "-").replace("\u2014", "-")
+
+
+class Catalog:
+    def __init__(self):
+        vessels = load_json(ROOT / "data" / "vessels.json")
+        self.by_id = {row["id"]: row for row in vessels}
+        extra = load_json(ROOT / "data" / "vessel_extra.json")
+        self.extra = extra.get("vessels") or {}
+        self.aliases = extra.get("aliases") or {}
+        self.platform_aliases = extra.get("platform_aliases") or {}
+        self.status = (load_json(ROOT / "data" / "vessel_status.json").get("vessels") or {})
+        self.links = (load_json(ROOT / "data" / "vessel_links.json").get("links") or {})
+        self.specs = (load_json(ROOT / "data" / "vessel_specs.json").get("vessels") or {})
+        self.rebuilds = (load_json(ROOT / "data" / "rebuilds.json").get("rebuilds") or {})
+        self.legacy = legacy_ids((ROOT / "data" / "legacy_shipids.js").read_text(encoding="utf-8"))
+
+    def payload(self, vid: str) -> dict:
+        return {
+            "vessel": self.by_id.get(vid),
+            "extra": self.extra.get(vid),
+            "status": self.status.get(vid),
+            "link": self.links.get(vid),
+            "specs": (self.specs.get(vid) or {}).get("fields"),
+            "rebuild": self.rebuilds.get(vid),
+            "legacy": self.legacy.get(vid) or [],
+            "year_line": YEAR_LINE.get(vid),
+            "party_line": PARTY_LINE.get(vid),
+        }
+
+    def content_ids(self) -> list:
+        return sorted(vid for vid in self.by_id if vid not in self.platform_aliases)
+
+    def stub_ids(self) -> list:
+        ids = set(self.platform_aliases) | set(self.aliases)
+        return sorted(ids)
+
+
+def badge(status: str) -> str:
+    return (
+        f'<span class="badge {STATUS_CLASS[status]}" data-status="{esc(status)}" '
+        f'title="{esc(STATUS_HELP[status])}">{esc(status)}</span>'
+    )
+
+
+def dl_rows(rows: list) -> str:
+    parts = []
+    for label, html in rows:
+        if not html:
+            continue
+        parts.append(
+            '<dt class="col-5 col-sm-4 fw-normal text-body-secondary">'
+            + esc(label)
+            + '</dt><dd class="col-7 col-sm-8 mb-1 text-break">'
+            + html
+            + "</dd>"
+        )
+    return "".join(parts)
+
+
+def sourced_value(field: dict) -> str:
+    text = spec_text(field)
+    source = safe_url(field.get("source_url"))
+    bits = esc(text)
+    as_of = str(field.get("as_of") or "")
+    if re.fullmatch(r"\d{4}(-\d{2}){0,2}", as_of):
+        bits += f' <span class="text-body-secondary">as of {esc(as_of)}</span>'
+    if source:
+        bits += " " + link(source, "source")
+    return bits
+
+
+def page_html(cat: Catalog, vid: str) -> str:
+    vessel = cat.by_id[vid]
+    extra = cat.extra.get(vid) or {}
+    status_row = cat.status.get(vid) or {}
+    link_row = cat.links.get(vid) or {}
+    spec_fields = ((cat.specs.get(vid) or {}).get("fields") or {})
+    name = fold_dashes(str(vessel.get("name") or vid))
+    status = norm_status(status_row.get("status") if status_row.get("status") is not None else vessel.get("status"))
+    party = PARTY_LINE.get(vid) or {}
+    owner = party.get("owner") or vessel.get("owner") or ""
+    operator = party.get("operator") or vessel.get("operator") or ""
+    party_source = safe_url(party.get("source")) if party else ""
+
+    def party_html(value: str) -> str:
+        if not value:
+            return ""
+        if party_source:
+            return esc(value) + " " + link(party_source, "source")
+        return esc(value)
+
+    year = YEAR_LINE.get(vid)
+    year_label = "Year built"
+    year_html = ""
+    year_note = ""
+    if year:
+        year_label = year["label"]
+        year_html = esc(year["value"])
+        if year.get("source"):
+            year_html += " " + link(year["source"], "source")
+        year_note = year.get("note") or ""
+    elif vessel.get("built") not in (None, ""):
+        year_html = esc(vessel.get("built"))
+
+    length_html = ""
+    length_label = "Length"
+    promoted = set()
+    loa = spec_fields.get("loa_m") if isinstance(spec_fields.get("loa_m"), dict) else None
+    length_field = spec_fields.get("length_m") if isinstance(spec_fields.get("length_m"), dict) else None
+    if loa and loa.get("value") is not None:
+        length_label = "Length overall"
+        length_html = sourced_value(loa)
+        promoted.add("loa_m")
+    elif length_field and length_field.get("value") is not None:
+        length_html = sourced_value(length_field)
+        promoted.add("length_m")
+    elif vessel.get("len") not in (None, ""):
+        length_html = esc(num_text(vessel.get("len")) + " m")
+
+    berth_field = spec_fields.get("science_berths") if isinstance(spec_fields.get("science_berths"), dict) else None
+    if berth_field and berth_field.get("value") is not None:
+        berth_html = sourced_value(berth_field)
+        promoted.add("science_berths")
+    elif vessel.get("berths") not in (None, ""):
+        berth_html = esc(vessel.get("berths"))
+    else:
+        berth_html = ""
+
+    gt_field = spec_fields.get("gross_tonnage_itc") if isinstance(spec_fields.get("gross_tonnage_itc"), dict) else None
+    if gt_field and gt_field.get("value") is not None:
+        gt_html = sourced_value(gt_field)
+        promoted.add("gross_tonnage_itc")
+    elif vessel.get("gt") not in (None, ""):
+        gt_html = esc(vessel.get("gt"))
+    else:
+        gt_html = ""
+
+    web = safe_url(vessel.get("url"))
+    inst = safe_url(link_row.get("institution_url"))
+    is_legacy = web.startswith("https://researchvessels.org/") or web.startswith("http://researchvessels.org/")
+    is_vc = web.startswith("https://vesselconnect.org/") or web.startswith("http://vesselconnect.org/")
+    web_html = ""
+    if inst:
+        web_html = link(inst, short_url(inst))
+        if web and not is_legacy:
+            secondary = "VesselConnect" if is_vc else short_url(web)
+            prefix = "Also on " if is_vc else ""
+            web_html += f'<br><span class="small">{esc(prefix)}{link(web, secondary)}</span>'
+    elif web and not is_legacy:
+        web_html = link(web, short_url(web))
+
+    ices = vessel.get("ices") if re.fullmatch(r"[0-9A-Z]{4}", str(vessel.get("ices") or "")) else ""
+    ices_html = ""
+    if ices:
+        href = "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/"
+        ices_html = link(href, ices)
+    wod = str(vessel.get("wod") or "")
+    wod_html = ""
+    if re.fullmatch(r"[1-9][0-9]{0,5}", wod):
+        wod_list = "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+        wod_html = esc(wod) + " " + link(wod_list, "NCEI platform list")
+    qid = vessel.get("wikidata") if re.fullmatch(r"Q[1-9][0-9]*", str(vessel.get("wikidata") or "")) else ""
+    wiki = safe_url(vessel.get("wikipedia"))
+
+    legacy = cat.legacy.get(vid) or []
+    rvorg = str(vessel.get("rvorg") or "")
+    if rvorg and rvorg not in legacy:
+        legacy_label = "researchvessels.org shipID " + rvorg
+    elif legacy:
+        legacy_label = "researchvessels.org shipID " + ", ".join(legacy)
+    else:
+        legacy_label = ""
+
+    basis = status_row.get("status_basis")
+    if not basis:
+        basis = (
+            "The legacy registry marks it out of service."
+            if status == "Retired"
+            else "Legacy record: not yet verified against a current source."
+        )
+    status_html = badge(status) + " <span class=\"small\">" + esc(basis) + "</span>"
+    checked = status_row.get("status_date")
+    if isinstance(checked, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
+        status_html += f' <span class="small text-body-secondary">Checked {esc(checked)}.</span>'
+    status_url = safe_url(status_row.get("status_url"))
+    source_name = status_row.get("status_source") or ""
+    if status_url:
+        status_html += ' <span class="small text-body-secondary">Source: ' + link(status_url, source_name or "source") + ".</span>"
+    elif source_name:
+        status_html += f' <span class="small text-body-secondary">Source: {esc(source_name)}.</span>'
+    if status == "Unconfirmed":
+        status_html += ' <span class="small text-body-secondary">Shown as unverified, not as active.</span>'
+
+    schedule = status_row.get("schedule") if isinstance(status_row.get("schedule"), dict) else None
+    sched_html = ""
+    if schedule and safe_url(schedule.get("url")):
+        kind = "unols" if schedule.get("kind") == "unols" else "operator"
+        label = "see UNOLS vessel schedules" if kind == "unols" else "see operator page"
+        sched_html = f'<a href="{esc(safe_url(schedule.get("url")))}"{ext_attrs(safe_url(schedule.get("url")))} data-schedule="{kind}">{esc(label)}</a>'
+        if kind == "unols":
+            klass = status_row.get("unols_class")
+            klass_bit = ", UNOLS class " + esc(klass) if isinstance(klass, str) and re.fullmatch(r"[A-Z]", klass) else ""
+            sched_html += (
+                f' <span class="small text-body-secondary">(U.S. Academic Research Fleet{klass_bit}; '
+                "current schedules are in Marine Facilities Planning, which replaced the retired UNOLS STRS)</span>"
+            )
+    r2r = safe_url(status_row.get("r2r_url")) if isinstance(status_row.get("r2r_url"), str) and status_row.get("r2r_url", "").startswith("https://www.rvdata.us/") else ""
+    r2r_html = link(r2r, "R2R vessel record") if r2r else ""
+
+    variants = vessel.get("name_variants") if isinstance(vessel.get("name_variants"), list) else []
+    former = vessel.get("former_names") if isinstance(vessel.get("former_names"), list) else []
+    also = "; ".join(str(item) for item in variants if item)
+    former_html = esc("; ".join(str(item) for item in former if item))
+
+    rebuild = cat.rebuilds.get(vid) or {}
+    rebuild_html = '<span class="text-body-secondary">not recorded</span>'
+    rebuilt_year = rebuild.get("rebuilt_year")
+    built_year = str(vessel.get("built") or "")
+    if isinstance(rebuilt_year, int) and 1000 <= rebuilt_year <= 2100:
+        if not (re.fullmatch(r"\d{4}", built_year[:4]) and rebuilt_year < int(built_year[:4])):
+            note = str(rebuild.get("rebuilt_note") or "")
+            rebuild_html = esc(str(rebuilt_year) + ((" (" + note + ")") if note else ""))
+            src = safe_url(rebuild.get("rebuilt_source_url"))
+            if src:
+                rebuild_html += " " + link(src, "source")
+
+    who_rows = [
+        ("Status", status_html),
+        ("Owner", party_html(str(owner) if owner else "")),
+        ("Operator", party_html(str(operator) if operator else "")),
+        ("Homeport", esc(vessel.get("homeport")) if vessel.get("homeport") else ""),
+        ("Flag / country", esc(vessel.get("country")) if vessel.get("country") else ""),
+        ("Schedule", sched_html),
+        ("R2R", r2r_html),
+    ]
+    id_rows = [
+        ("IMO", esc(vessel.get("imo")) if vessel.get("imo") else ""),
+        ("MMSI", esc(vessel.get("mmsi")) if vessel.get("mmsi") else ""),
+        ("Former MMSI", esc(vessel.get("mmsi_former")) if isinstance(vessel.get("mmsi_former"), str) and vessel.get("mmsi_former") else ""),
+        ("Call sign", esc(vessel.get("cs")) if vessel.get("cs") else ""),
+        ("Former call sign", esc(vessel.get("cs_former")) if isinstance(vessel.get("cs_former"), str) and vessel.get("cs_former") else ""),
+        ("ICES platform code", ices_html),
+        ("WOD platform code", wod_html),
+        ("Hull number", esc(vessel.get("hull")) if vessel.get("hull") else ""),
+        ("Also written", esc(also) if also else ""),
+        ("Former names", former_html),
+        (length_label, length_html),
+        (year_label, year_html),
+        ("Rebuilt", rebuild_html),
+        ("Gross tonnage", gt_html),
+        ("Science berths", berth_html),
+        ("Website", web_html),
+        ("Wikipedia", link(wiki, "article") if wiki else ""),
+        ("Wikidata", link("https://www.wikidata.org/wiki/" + qid, qid) if qid else ""),
+        ("Legacy ID", esc(legacy_label) if legacy_label else ""),
+        ("Registry ID", esc(vid)),
+        ("Autonomy", esc(vessel.get("autonomy")) if vessel.get("autonomy") else ""),
+        ("Autonomy basis", esc(vessel.get("autonomy_basis")) if vessel.get("autonomy_basis") else ""),
+    ]
+    filled = sum(1 for key in TIER2 if vessel.get(key) not in (None, ""))
+    complete = round(100 * filled / len(TIER2))
+
+    spec_rows = []
+    for key, field in spec_fields.items():
+        if key in promoted or not isinstance(field, dict):
+            continue
+        if field.get("value") is None and not (field.get("published") or {}).get("text"):
+            continue
+        spec_rows.append((SPEC_LABELS.get(key, key.replace("_", " ")), sourced_value(field)))
+
+    extra_rows = []
+    for row in extra.get("specs") or []:
+        if not isinstance(row, dict) or not row.get("label"):
+            continue
+        label = str(row.get("label"))
+        low = label.lower()
+        if "loa_m" in promoted and low in ("length", "length overall", "loa"):
+            continue
+        if "science_berths" in promoted and low == "science berths":
+            continue
+        value = esc(row.get("value"))
+        if row.get("note"):
+            value += f' <span class="text-body-secondary">({esc(row.get("note"))})</span>'
+        if safe_url(row.get("source_url")):
+            value += " " + link(row.get("source_url"), "source")
+        extra_rows.append((label, value))
+
+    history = []
+    for event in extra.get("timeline") or []:
+        if not isinstance(event, dict):
+            continue
+        when = esc(event.get("date"))
+        what = esc(event.get("event"))
+        src = link(event.get("source_url"), "source") if safe_url(event.get("source_url")) else ""
+        history.append(
+            "<tr><td class=\"text-nowrap\">"
+            + when
+            + "</td><td>"
+            + what
+            + "</td><td>"
+            + src
+            + "</td></tr>"
+        )
+
+    relations = []
+    for rel in extra.get("relations") or []:
+        if not isinstance(rel, dict):
+            continue
+        other = str(rel.get("id") or "")
+        other_name = (cat.by_id.get(other) or {}).get("name") or other
+        if other in cat.platform_aliases:
+            href = "/platform.html?id=" + quote(cat.platform_aliases[other])
+        elif other in cat.by_id and other not in cat.platform_aliases:
+            href = "/vessels/" + other + ".html"
+        else:
+            href = ""
+        label = str(rel.get("rel") or "related").replace("_", " ")
+        bit = esc(label[:1].upper() + label[1:]) + ": "
+        if href:
+            bit += f'<a href="{esc(href)}">{esc(other_name)} ({esc(other)})</a>'
+        else:
+            bit += esc(other_name)
+        extra_bits = []
+        if rel.get("text"):
+            extra_bits.append(str(rel.get("text")).strip())
+        if rel.get("note"):
+            extra_bits.append(str(rel.get("note")).strip())
+        if extra_bits:
+            joined = extra_bits[0]
+            for more in extra_bits[1:]:
+                if joined and joined[-1] not in ".!?":
+                    joined += "."
+                joined += " " + more
+            bit += ". " + esc(joined)
+        relations.append("<li>" + bit + "</li>")
+
+    name_history = []
+    for item in extra.get("name_history") or []:
+        if isinstance(item, dict):
+            name_history.append(esc(item.get("years")) + " " + esc(item.get("name") or item.get("text") or ""))
+        elif item:
+            name_history.append(esc(item))
+
+    sources = []
+    for src in extra.get("sources") or []:
+        if isinstance(src, dict) and src.get("title"):
+            sources.append(link(src.get("url"), src.get("title")) if safe_url(src.get("url")) else esc(src.get("title")))
+
+    note_html = ""
+    status_note = extra.get("status_note") if isinstance(extra.get("status_note"), dict) else None
+    if status_note and status_note.get("text"):
+        note_html = '<div class="alert alert-secondary small" role="note">' + esc(status_note.get("text"))
+        cited = []
+        for src in status_note.get("sources") or []:
+            if isinstance(src, dict) and src.get("title"):
+                cited.append(link(src.get("url"), src.get("title")) if safe_url(src.get("url")) else esc(src.get("title")))
+        if cited:
+            note_html += " Sources: " + "; ".join(cited) + "."
+        note_html += "</div>"
+    if year_note:
+        note_html += '<div class="alert alert-secondary small" role="note">' + esc(year_note) + "</div>"
+
+    ais = bool(vessel.get("ais") or vessel.get("imo") or vessel.get("mmsi"))
+    pills = [badge(status), '<span class="badge bg-primary-subtle text-primary-emphasis">' + esc(vessel.get("type") or "Vessel") + "</span>"]
+    if vessel.get("autonomy"):
+        pills.append('<span class="badge text-bg-primary">' + esc(vessel.get("autonomy")) + "</span>")
+    if vessel.get("country"):
+        pills.append('<span class="badge bg-primary-subtle text-primary-emphasis">' + esc(vessel.get("country")) + "</span>")
+    pills.append(
+        '<span class="badge text-bg-success">AIS-queryable</span>'
+        if ais
+        else '<span class="badge text-bg-warning">No IMO/MMSI yet</span>'
+    )
+
+    desc_bits = [f"{name} ({vid})"]
+    if vessel.get("imo"):
+        desc_bits.append("IMO " + str(vessel.get("imo")))
+    if vessel.get("mmsi"):
+        desc_bits.append("MMSI " + str(vessel.get("mmsi")))
+    if operator:
+        desc_bits.append("Operator: " + str(operator))
+    desc_bits.append("Status: " + status)
+    description = ". ".join(desc_bits[:1] + desc_bits[1:])
+    if not description.endswith("."):
+        description += "."
+    description = fold_dashes(description)[:180]
+
+    canonical = f"{SITE}/vessels/{vid}.html"
+    interactive = "/vessel.html?id=" + quote(vid)
+    identifiers = []
+    if vessel.get("imo"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "IMO", "value": str(vessel.get("imo"))})
+    if vessel.get("mmsi"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "MMSI", "value": str(vessel.get("mmsi"))})
+    if ices:
+        identifiers.append({"@type": "PropertyValue", "propertyID": "ICES platform code", "value": ices, "url": "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/"})
+    if wod_html:
+        identifiers.append({"@type": "PropertyValue", "propertyID": "WOD platform code", "value": wod})
+    if vessel.get("hull"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "Hull number", "value": str(vessel.get("hull"))})
+    identifiers.append({"@type": "PropertyValue", "propertyID": "ResearchVessels.org registry id", "value": vid})
+    if qid:
+        identifiers.append({"@type": "PropertyValue", "propertyID": "Wikidata", "value": qid, "url": "https://www.wikidata.org/wiki/" + qid})
+    same = []
+    if qid:
+        same.append("https://www.wikidata.org/wiki/" + qid)
+    if r2r:
+        same.append(r2r)
+    if wiki:
+        same.append(wiki)
+    graph = {
+        "@context": "https://schema.org",
+        "@type": "Vehicle",
+        "name": name,
+        "additionalType": "Research vessel",
+        "url": canonical,
+        "description": description,
+        "identifier": identifiers,
+    }
+    if vessel.get("cs"):
+        graph["callSign"] = str(vessel.get("cs"))
+    if owner:
+        graph["owner"] = {"@type": "Organization", "name": fold_dashes(str(owner))}
+    if same:
+        graph["sameAs"] = same
+    graph["publisher"] = {"@type": "Organization", "name": "ResearchVessels.org", "url": SITE}
+
+    spec_block = ""
+    if spec_rows or extra_rows:
+        spec_block = '<h2 class="h4 mt-5 mb-3">Sourced specifications</h2><div class="row g-4">'
+        if spec_rows:
+            spec_block += '<div class="col-12"><dl class="row mb-0">' + dl_rows(spec_rows) + "</dl></div>"
+        if extra_rows:
+            spec_block += '<div class="col-12"><h3 class="h5">More specifications</h3><dl class="row mb-0">' + dl_rows(extra_rows) + "</dl></div>"
+        spec_block += "</div>"
+    history_block = ""
+    if history:
+        history_block = (
+            '<h2 class="h4 mt-5 mb-3">History</h2><div class="table-responsive">'
+            '<table class="table table-sm small bg-white border mb-0"><caption class="visually-hidden">Vessel history</caption>'
+            '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead><tbody>'
+            + "".join(history)
+            + "</tbody></table></div>"
+        )
+    rel_block = "<ul>" + "".join(relations) + "</ul>" if relations else ""
+    if rel_block:
+        rel_block = '<h2 class="h4 mt-5 mb-3">Related records</h2>' + rel_block
+    names_block = ""
+    if name_history:
+        names_block = '<h2 class="h4 mt-5 mb-3">Names</h2><ul>' + "".join("<li>" + item + "</li>" for item in name_history) + "</ul>"
+    source_block = ""
+    if sources:
+        source_block = '<p class="small text-body-secondary mt-3 mb-0">Sources: ' + " · ".join(sources) + "</p>"
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<title>{esc(name)} · ResearchVessels.org</title>
+<link rel="canonical" href="{esc(canonical)}">
+<meta name="description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(name)} · ResearchVessels.org">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="{BOOT_CSS}" integrity="{BOOT_CSS_SRI}" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="{BOOT_JS}" integrity="{BOOT_JS_SRI}" crossorigin="anonymous" defer></script>
+<script type="application/ld+json">
+{json_ld(graph)}
+</script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white rounded z-3" href="#content">Skip to content</a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation"><div class="container">
+ <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="/index.html"><img src="/assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org"><span>ResearchVessels.org</span></a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+ <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">
+  <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+  <li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle active" id="navExplore" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="navExploreMenu" aria-current="page">Explore</button><ul class="dropdown-menu dropdown-menu-dark" id="navExploreMenu" aria-labelledby="navExplore">
+   <li><a class="dropdown-item active" aria-current="page" href="/vessels.html">Vessels</a></li>
+   <li><a class="dropdown-item" href="/platforms.html">Platforms</a></li>
+   <li><a class="dropdown-item" href="/uncrewed.html">Uncrewed</a></li>
+   <li><a class="dropdown-item" href="/institutions.html">Institutions</a></li>
+   <li><a class="dropdown-item" href="/equipment-search.html">Equipment</a></li>
+   <li><a class="dropdown-item" href="/manuals.html">Manuals</a></li>
+   <li><a class="dropdown-item" href="/data-standards.html">Data standards</a></li>
+   <li><a class="dropdown-item" href="/vans.html">Lab vans</a></li>
+  </ul></li>
+  <li class="nav-item"><a class="nav-link" href="/map.html">Map/Tracks</a></li>
+  <li class="nav-item"><a class="nav-link" href="/fleet.html">Fleet</a></li>
+  <li class="nav-item"><a class="nav-link" href="/operators.html">Operators</a></li>
+  <li class="nav-item"><a class="nav-link" href="/resources.html">Resources</a></li>
+  <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+ </ul></div>
+</div></nav>
+<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Prototype. The vessel registry, legacy cruise schedules, imported cruise tracks, and the Sailwx positions on vessel pages are real historical data; forms, accounts, and API endpoints are mockups.</div>
+<main id="content" class="container py-4 flex-grow-1">
+<nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="/vessels.html">Vessel directory</a></li><li class="breadcrumb-item active" aria-current="page">{esc(name)}</li></ol></nav>
+<h1 class="mb-2">{esc(name)}</h1>
+<p class="d-flex flex-wrap gap-1">{' '.join(pills)}</p>
+<p class="small text-body-secondary">Registry id {esc(vid)}. Charts, cruise tracks, and cruise lists are on the <a href="{esc(interactive)}">interactive vessel page</a>.</p>
+{note_html}
+<div class="row g-4">
+ <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-0">{dl_rows(who_rows)}</dl></div></section></div>
+ <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity and specs</h2><dl class="row mb-2">{dl_rows(id_rows)}</dl>
+ <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields. Sources: {esc(vessel.get("src") or "")}.</p>
+ </div></section></div>
+</div>
+{spec_block}
+{names_block}
+{history_block}
+{rel_block}
+{source_block}
+<h2 class="h4 mt-5 mb-3">Use this record</h2>
+<p><a class="btn btn-outline-primary" href="{esc(interactive)}">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id={esc(quote(vid))}">Update this vessel (operator portal)</a></p>
+<p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
+</main>
+<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
+ <div class="col-12"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></div>
+ <div class="col-12 small"><a class="link-light" href="/manuals.html">Manuals and calibration</a></div>
+ <div class="col-12 small"><a class="link-light" href="/data-standards.html">Data standards and tools</a></div>
+ <div class="col-12 small"><a class="link-light" href="/ship-time.html">How to get ship time</a></div>
+ <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="/about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses).</div>
+</div></footer>
+{BEACON}</body>
+</html>
+"""
+
+
+def stub_html(cat: Catalog, vid: str) -> str:
+    if vid in cat.platform_aliases:
+        target = "/platform.html?id=" + quote(str(cat.platform_aliases[vid]))
+        canonical = SITE + target
+        message = "This vessel record now lives on its platform page."
+    else:
+        dest = str(cat.aliases[vid])
+        target = "/vessels/" + dest + ".html"
+        canonical = SITE + target
+        message = "This record was merged into " + dest + "."
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="{STUB_CSP}">
+<title>This page has moved · ResearchVessels.org</title>
+<link rel="canonical" href="{esc(canonical)}">
+<script src="/assets/legacy-redirect.js" data-target="{esc(target)}"></script>
+<noscript><meta http-equiv="refresh" content="0;url={esc(target)}"></noscript>
+</head>
+<body style="font-family:system-ui,sans-serif;margin:2rem">
+<p>{esc(message)} If you are not redirected, go to <a href="{esc(target)}">{esc(canonical)}</a>.</p>
+{BEACON}</body>
+</html>
+"""
+
+
+def expected_files(cat: Catalog) -> dict:
+    files = {vid: page_html(cat, vid) for vid in cat.content_ids()}
+    files.update({vid: stub_html(cat, vid) for vid in cat.stub_ids()})
+    return files
+
+
+def load_meta() -> dict:
+    if not META_PATH.exists():
+        return {"pages": {}}
+    data = load_json(META_PATH)
+    pages = data.get("pages") if isinstance(data, dict) else None
+    return {"pages": pages or {}}
+
+
+def fresh_meta(cat: Catalog, previous: dict) -> dict:
+    pages = {}
+    old = previous.get("pages") or {}
+    for vid in cat.content_ids():
+        digest = content_hash(cat.payload(vid))
+        prior = old.get(vid) or {}
+        if prior.get("sha256") == digest and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(prior.get("lastmod") or "")):
+            lastmod = prior["lastmod"]
+        else:
+            lastmod = TODAY
+        pages[vid] = {"sha256": digest, "lastmod": lastmod}
+    return {
+        "note": "sha256 of the source records for each static vessel page. lastmod changes only when that hash changes. tools/build_vessel_pages.py maintains this file.",
+        "pages": pages,
+    }
+
+
+def meta_text(meta: dict) -> str:
+    return json.dumps(meta, ensure_ascii=False, indent=1) + "\n"
+
+
+def sitemap_text(existing: str, meta: dict) -> str:
+    lines = existing.splitlines(keepends=True)
+    start = next(i for i, line in enumerate(lines) if "vessel.html?id=" in line or "/vessels/MV-" in line)
+    end = start
+    while end < len(lines) and ("vessel.html?id=" in lines[end] or "/vessels/MV-" in lines[end]):
+        end += 1
+    block = []
+    for vid in sorted(meta["pages"]):
+        lastmod = meta["pages"][vid]["lastmod"]
+        loc = f"{SITE}/vessels/{vid}.html"
+        block.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>\n")
+    return "".join(lines[:start] + block + lines[end:])
+
+
+def write_outputs(files: dict, meta: dict, sitemap: str) -> None:
+    VESSELS_DIR.mkdir(exist_ok=True)
+    expected = {f"{vid}.html" for vid in files}
+    for path in VESSELS_DIR.glob("*.html"):
+        if path.name not in expected:
+            path.unlink()
+    for vid, html in files.items():
+        path = VESSELS_DIR / f"{vid}.html"
+        if not path.exists() or path.read_text(encoding="utf-8") != html:
+            path.write_text(html, encoding="utf-8")
+    META_PATH.write_text(meta_text(meta), encoding="utf-8")
+    SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
+
+
+def check(cat: Catalog) -> int:
+    fails = []
+    files = expected_files(cat)
+    previous = load_meta()
+    meta = fresh_meta(cat, previous)
+    if meta_text(meta) != (META_PATH.read_text(encoding="utf-8") if META_PATH.exists() else ""):
+        fails.append("data/vessel_pages_meta.json does not match the source records")
+    if not SITEMAP_PATH.exists() or sitemap_text(SITEMAP_PATH.read_text(encoding="utf-8"), meta) != SITEMAP_PATH.read_text(encoding="utf-8"):
+        fails.append("sitemap.xml vessel URLs do not match the static pages")
+    on_disk = {path.name for path in VESSELS_DIR.glob("*.html")} if VESSELS_DIR.exists() else set()
+    expected_names = {vid + ".html" for vid in files}
+    if on_disk != expected_names:
+        fails.append("vessels/ file list does not match the registry (" + str(len(on_disk ^ expected_names)) + " names)")
+    stale = []
+    for vid, html in files.items():
+        path = VESSELS_DIR / f"{vid}.html"
+        if not path.exists() or path.read_text(encoding="utf-8") != html:
+            stale.append(vid)
+            if len(stale) >= 8:
+                break
+    if stale:
+        fails.append("stale or missing pages: " + ", ".join(stale))
+    if fails:
+        print("FAIL vessel pages")
+        for item in fails:
+            print(" " + item)
+        return 1
+    print("ok vessel pages (" + str(len(cat.content_ids())) + " pages, " + str(len(cat.stub_ids())) + " stubs)")
+    return 0
+
+
+def self_test() -> int:
+    fails = []
+
+    def check_case(name, cond):
+        if not cond:
+            fails.append(name)
+        print(("ok " if cond else "FAIL ") + name)
+
+    check_case("escape", esc('A & B <script>"\'') == "A &amp; B &lt;script&gt;&quot;&#39;")
+    check_case("fold dash", "\u2013" not in fold_dashes("1997\u20132023") and fold_dashes("1997\u20132023") == "1997-2023")
+    check_case("drop javascript", safe_url("javascript:alert(1)") == "")
+    check_case("drop protocol relative", safe_url("//evil.example/a") == "")
+    check_case("keep https", safe_url("https://www.whoi.edu/ship") == "https://www.whoi.edu/ship")
+    check_case("external attrs", 'target="_blank"' in ext_attrs("https://www.whoi.edu/ship") and ext_attrs("https://researchvessels.org/about.html") == "")
+    cat = Catalog()
+    armstrong = page_html(cat, "MV-0690")
+    check_case("armstrong delivery", "2015-09-23" in armstrong and "Directory year built is 1992, which differs from this 2015 delivery." in armstrong)
+    check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
+    check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong)
+    check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
+    check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
+    sikuliaq = page_html(cat, "MV-0988")
+    check_case("sikuliaq preferred", "2014-06-06" in sikuliaq and "University of Alaska Fairbanks" in sikuliaq and "2013" not in sikuliaq and "differs" not in sikuliaq)
+    oregon = page_html(cat, "MV-0760")
+    check_case("oregon commissioned", "1975-03-12" in oregon and "1967" not in oregon and "differs" not in oregon)
+    stub = stub_html(cat, "MV-0054")
+    check_case("platform stub", 'content="noindex"' in stub and "/platform.html?id=whoi-alvin" in stub and "canonical" in stub)
+    merged = stub_html(cat, "MV-0192")
+    check_case("merged stub", "/vessels/MV-0191.html" in merged and "noindex" in merged)
+    hostile = esc("<img src=x onerror=alert(1)>")
+    check_case("hostile text", "<" not in hostile and "onerror" in hostile)
+    check_case("json ld breakout", "\\u003c" in json_ld({"name": "</script><script>alert(1)"}))
+    if fails:
+        print("SELF-TEST FAILED: " + ", ".join(fails))
+        return 1
+    print("SELF-TEST OK")
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Write committed static vessel pages")
+    parser.add_argument("--check", action="store_true", help="fail if committed pages, meta, or sitemap would change")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    cat = Catalog()
+    if args.check:
+        return check(cat)
+    files = expected_files(cat)
+    meta = fresh_meta(cat, load_meta())
+    sitemap = sitemap_text(SITEMAP_PATH.read_text(encoding="utf-8"), meta)
+    write_outputs(files, meta, sitemap)
+    print("Wrote " + str(len(cat.content_ids())) + " pages and " + str(len(cat.stub_ids())) + " stubs")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
