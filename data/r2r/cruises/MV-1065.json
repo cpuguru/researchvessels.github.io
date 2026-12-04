@@ -1,0 +1,2175 @@
+{
+ "schema": "rv-r2r-cruises/1",
+ "id": "MV-1065",
+ "name": "Thomas Washington",
+ "r2r_id": "Thomas Washington",
+ "r2r_shortname": "Washington",
+ "match": "cs+ices+r2r_id",
+ "as_of": "2026-12-04",
+ "source": "R2R",
+ "license": "CC0",
+ "api": "https://service.rvdata.us/api/cruise/vessel/Washington",
+ "vessel_url": "https://www.rvdata.us/search/vessel/Thomas%20Washington",
+ "columns": [
+  "id",
+  "name",
+  "type",
+  "dep",
+  "arr",
+  "doi",
+  "source_url",
+  "as_of"
+ ],
+ "cruises": [
+  [
+   "W65101WT",
+   "T. WASHINGTON - 65-1 Expedition, Leg 1",
+   "op_science",
+   "1966-02-07",
+   "1966-03-01",
+   "10.7284/904452",
+   "https://www.rvdata.us/search/cruise/W65101WT",
+   "2026-12-04"
+  ],
+  [
+   "TOWI01WT",
+   "TOW ONE Expedition, Leg 1",
+   "op_science",
+   "1966-09-10",
+   "1966-09-25",
+   "10.7284/904427",
+   "https://www.rvdata.us/search/cruise/TOWI01WT",
+   "2026-12-04"
+  ],
+  [
+   "TOWI02WT",
+   "TOW ONE Expedition, Leg 2",
+   "op_science",
+   "1966-09-27",
+   "1966-10-12",
+   "10.7284/904428",
+   "https://www.rvdata.us/search/cruise/TOWI02WT",
+   "2026-12-04"
+  ],
+  [
+   "TOWM01WT",
+   "TOWMAS Expedition, Leg 1",
+   "op_science",
+   "1967-11-07",
+   "1967-12-15",
+   "10.7284/904429",
+   "https://www.rvdata.us/search/cruise/TOWM01WT",
+   "2026-12-04"
+  ],
+  [
+   "TPTW01WT",
+   "TIPTOW Expedition, Leg 1",
+   "op_science",
+   "1968-05-03",
+   "1968-05-25",
+   "10.7284/904430",
+   "https://www.rvdata.us/search/cruise/TPTW01WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR01WT",
+   "PIQUIERO Expedition, Leg 1",
+   "op_science",
+   "1968-12-09",
+   "1969-01-01",
+   "10.7284/904128",
+   "https://www.rvdata.us/search/cruise/PIQR01WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR02WT",
+   "PIQUIERO Expedition, Leg 2",
+   "op_science",
+   "1969-01-02",
+   "1969-01-07",
+   "10.7284/904129",
+   "https://www.rvdata.us/search/cruise/PIQR02WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR03WT",
+   "PIQUIERO Expedition, Leg 3",
+   "op_science",
+   "1969-01-11",
+   "1969-02-19",
+   "10.7284/904130",
+   "https://www.rvdata.us/search/cruise/PIQR03WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR04WT",
+   "PIQUIERO Expedition, Leg 4",
+   "op_science",
+   "1969-02-25",
+   "1969-03-10",
+   "10.7284/904131",
+   "https://www.rvdata.us/search/cruise/PIQR04WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR05WT",
+   "PIQUIERO Expedition, Leg 5",
+   "op_science",
+   "1969-03-14",
+   "1969-04-17",
+   "10.7284/904132",
+   "https://www.rvdata.us/search/cruise/PIQR05WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR06WT",
+   "PIQUIERO Expedition, Leg 6",
+   "op_science",
+   "1969-04-23",
+   "1969-05-20",
+   "10.7284/904133",
+   "https://www.rvdata.us/search/cruise/PIQR06WT",
+   "2026-12-04"
+  ],
+  [
+   "PIQR08WT",
+   "PIQUIERO Expedition, Leg 8",
+   "op_science",
+   "1969-06-25",
+   "1969-07-05",
+   "10.7284/904134",
+   "https://www.rvdata.us/search/cruise/PIQR08WT",
+   "2026-12-04"
+  ],
+  [
+   "QUEB01WT",
+   "QUEBRADA Expedition, Leg 1",
+   "op_science",
+   "1969-11-07",
+   "1969-12-01",
+   "10.7284/904367",
+   "https://www.rvdata.us/search/cruise/QUEB01WT",
+   "2026-12-04"
+  ],
+  [
+   "QUEB02WT",
+   "QUEBRADA Expedition, Leg 2",
+   "op_science",
+   "1969-12-04",
+   "1969-12-20",
+   "10.7284/904368",
+   "https://www.rvdata.us/search/cruise/QUEB02WT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW3BWT",
+   "SEVEN TOW Expedition, Leg 3B",
+   "op_science",
+   "1970-04-07",
+   "1970-04-22",
+   "10.7284/904352",
+   "https://www.rvdata.us/search/cruise/7TOW3BWT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW05WT",
+   "SEVEN TOW Expedition, Leg 5",
+   "op_science",
+   "1970-05-16",
+   "1970-05-30",
+   "10.7284/904348",
+   "https://www.rvdata.us/search/cruise/7TOW05WT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW06WT",
+   "SEVEN TOW Expedition, Leg 6",
+   "op_science",
+   "1970-06-03",
+   "1970-06-29",
+   "10.7284/904349",
+   "https://www.rvdata.us/search/cruise/7TOW06WT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW08WT",
+   "SEVEN TOW Expedition, Leg 8",
+   "op_science",
+   "1970-07-26",
+   "1970-08-17",
+   "10.7284/904350",
+   "https://www.rvdata.us/search/cruise/7TOW08WT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW9AWT",
+   "SEVEN TOW Expedition, Leg 9A",
+   "op_science",
+   "1970-08-21",
+   "1970-09-03",
+   "10.7284/904258",
+   "https://www.rvdata.us/search/cruise/7TOW9AWT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW9BWT",
+   "SEVEN TOW Expedition, Leg 9B",
+   "op_science",
+   "1970-09-04",
+   "1970-09-14",
+   "10.7284/904320",
+   "https://www.rvdata.us/search/cruise/7TOW9BWT",
+   "2026-12-04"
+  ],
+  [
+   "7TOW10WT",
+   "SEVEN TOW Expedition, Leg 10",
+   "op_science",
+   "1970-09-15",
+   "1970-09-25",
+   "10.7284/904351",
+   "https://www.rvdata.us/search/cruise/7TOW10WT",
+   "2026-12-04"
+  ],
+  [
+   "ARES1AWT",
+   "ARIES Expedition, Leg 1A",
+   "op_science",
+   "1970-11-15",
+   "1970-12-02",
+   "10.7284/904364",
+   "https://www.rvdata.us/search/cruise/ARES1AWT",
+   "2026-12-04"
+  ],
+  [
+   "ARES1BWT",
+   "ARIES Expedition, Leg 1B",
+   "op_science",
+   "1970-12-04",
+   "1970-12-22",
+   "10.7284/904365",
+   "https://www.rvdata.us/search/cruise/ARES1BWT",
+   "2026-12-04"
+  ],
+  [
+   "ARES1CWT",
+   "ARIES Expedition, Leg 1C",
+   "op_science",
+   "1970-12-26",
+   "1971-01-04",
+   "10.7284/904157",
+   "https://www.rvdata.us/search/cruise/ARES1CWT",
+   "2026-12-04"
+  ],
+  [
+   "ARES02WT",
+   "ARIES Expedition, Leg 2",
+   "op_science",
+   "1971-01-07",
+   "1971-02-21",
+   "10.7284/904353",
+   "https://www.rvdata.us/search/cruise/ARES02WT",
+   "2026-12-04"
+  ],
+  [
+   "ARES04WT",
+   "ARIES Expedition, Leg 4",
+   "op_science",
+   "1971-04-01",
+   "1971-04-29",
+   "10.7284/904354",
+   "https://www.rvdata.us/search/cruise/ARES04WT",
+   "2026-12-04"
+  ],
+  [
+   "ARES05WT",
+   "ARIES Expedition, Leg 5",
+   "op_science",
+   "1971-05-06",
+   "1971-06-06",
+   "10.7284/904361",
+   "https://www.rvdata.us/search/cruise/ARES05WT",
+   "2026-12-04"
+  ],
+  [
+   "ARES06WT",
+   "ARIES Expedition, Leg 6",
+   "op_science",
+   "1971-06-12",
+   "1971-07-27",
+   "10.7284/904362",
+   "https://www.rvdata.us/search/cruise/ARES06WT",
+   "2026-12-04"
+  ],
+  [
+   "ARES07WT",
+   "ARIES Expedition, Leg 7",
+   "op_science",
+   "1971-07-27",
+   "1971-08-30",
+   "10.7284/904363",
+   "https://www.rvdata.us/search/cruise/ARES07WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW01WT",
+   "SOUTHTOW Expedition, Leg 1",
+   "op_science",
+   "1972-01-05",
+   "1972-02-10",
+   "10.7284/904410",
+   "https://www.rvdata.us/search/cruise/SOTW01WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW02WT",
+   "SOUTHTOW Expedition, Leg 2",
+   "op_science",
+   "1972-02-15",
+   "1972-03-21",
+   "10.7284/904411",
+   "https://www.rvdata.us/search/cruise/SOTW02WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW03WT",
+   "SOUTHTOW Expedition, Leg 3",
+   "op_science",
+   "1972-04-01",
+   "1972-04-21",
+   "10.7284/904412",
+   "https://www.rvdata.us/search/cruise/SOTW03WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW04WT",
+   "SOUTHTOW Expedition, Leg 4",
+   "op_science",
+   "1972-04-26",
+   "1972-05-14",
+   "10.7284/904413",
+   "https://www.rvdata.us/search/cruise/SOTW04WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW05WT",
+   "SOUTHTOW Expedition, Leg 5",
+   "op_science",
+   "1972-05-22",
+   "1972-06-12",
+   "10.7284/904414",
+   "https://www.rvdata.us/search/cruise/SOTW05WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW06WT",
+   "SOUTHTOW Expedition, Leg 6",
+   "op_science",
+   "1972-06-19",
+   "1972-07-12",
+   "10.7284/904415",
+   "https://www.rvdata.us/search/cruise/SOTW06WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW07WT",
+   "SOUTHTOW Expedition, Leg 7",
+   "op_science",
+   "1972-07-18",
+   "1972-08-07",
+   "10.7284/904416",
+   "https://www.rvdata.us/search/cruise/SOTW07WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW08WT",
+   "SOUTHTOW Expedition, Leg 8",
+   "op_science",
+   "1972-08-11",
+   "1972-09-11",
+   "10.7284/904417",
+   "https://www.rvdata.us/search/cruise/SOTW08WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW09WT",
+   "SOUTHTOW Expedition, Leg 9",
+   "op_science",
+   "1972-09-17",
+   "1972-10-19",
+   "10.7284/904418",
+   "https://www.rvdata.us/search/cruise/SOTW09WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW10WT",
+   "SOUTHTOW Expedition, Leg 10",
+   "op_science",
+   "1972-10-26",
+   "1972-11-20",
+   "10.7284/904419",
+   "https://www.rvdata.us/search/cruise/SOTW10WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW11WT",
+   "SOUTHTOW Expedition, Leg 11",
+   "op_science",
+   "1972-11-25",
+   "1972-12-20",
+   "10.7284/904420",
+   "https://www.rvdata.us/search/cruise/SOTW11WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW12WT",
+   "SOUTHTOW Expedition, Leg 12",
+   "op_science",
+   "1972-12-29",
+   "1973-01-23",
+   "10.7284/904421",
+   "https://www.rvdata.us/search/cruise/SOTW12WT",
+   "2026-12-04"
+  ],
+  [
+   "SOTW13WT",
+   "SOUTHTOW Expedition, Leg 13",
+   "op_science",
+   "1973-01-27",
+   "1973-02-21",
+   "10.7284/904422",
+   "https://www.rvdata.us/search/cruise/SOTW13WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY03WT",
+   "TASADAY Expedition, Leg 3",
+   "op_science",
+   "1973-07-21",
+   "1973-08-06",
+   "10.7284/904431",
+   "https://www.rvdata.us/search/cruise/TSDY03WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY04WT",
+   "TASADAY Expedition, Leg 4",
+   "op_science",
+   "1973-08-10",
+   "1973-09-10",
+   "10.7284/904432",
+   "https://www.rvdata.us/search/cruise/TSDY04WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY05WT",
+   "TASADAY Expedition, Leg 5",
+   "op_science",
+   "1973-09-13",
+   "1973-10-06",
+   "10.7284/904433",
+   "https://www.rvdata.us/search/cruise/TSDY05WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY06WT",
+   "TASADAY Expedition, Leg 6",
+   "op_science",
+   "1973-10-13",
+   "1973-11-20",
+   "10.7284/904434",
+   "https://www.rvdata.us/search/cruise/TSDY06WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY07WT",
+   "TASADAY Expedition, Leg 7",
+   "op_science",
+   "1973-11-27",
+   "1973-12-21",
+   "10.7284/904435",
+   "https://www.rvdata.us/search/cruise/TSDY07WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY08WT",
+   "TASADAY Expedition, Leg 8",
+   "op_science",
+   "1973-12-27",
+   "1974-01-16",
+   "10.7284/904436",
+   "https://www.rvdata.us/search/cruise/TSDY08WT",
+   "2026-12-04"
+  ],
+  [
+   "TSDY09WT",
+   "TASADAY Expedition, Leg 9",
+   "op_science",
+   "1974-01-22",
+   "1974-02-17",
+   "10.7284/904437",
+   "https://www.rvdata.us/search/cruise/TSDY09WT",
+   "2026-12-04"
+  ],
+  [
+   "SIQR01WT",
+   "SIQUIEROS Expedition, Leg 1",
+   "op_science",
+   "1974-06-17",
+   "1974-07-21",
+   "10.7284/904408",
+   "https://www.rvdata.us/search/cruise/SIQR01WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC01WT",
+   "EURYDICE Expedition, Leg 1",
+   "op_science",
+   "1974-09-04",
+   "1974-09-16",
+   "10.7284/904175",
+   "https://www.rvdata.us/search/cruise/ERDC01WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC02WT",
+   "EURYDICE Expedition, Leg 2",
+   "op_science",
+   "1974-09-20",
+   "1974-10-30",
+   "10.7284/904176",
+   "https://www.rvdata.us/search/cruise/ERDC02WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC03WT",
+   "EURYDICE Expedition, Leg 3",
+   "op_science",
+   "1974-11-04",
+   "1974-11-30",
+   "10.7284/904177",
+   "https://www.rvdata.us/search/cruise/ERDC03WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC04WT",
+   "EURYDICE Expedition, Leg 4",
+   "op_science",
+   "1974-12-05",
+   "1974-12-22",
+   "10.7284/904178",
+   "https://www.rvdata.us/search/cruise/ERDC04WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC05WT",
+   "EURYDICE Expedition, Leg 5",
+   "op_science",
+   "1974-12-30",
+   "1975-02-08",
+   "10.7284/904179",
+   "https://www.rvdata.us/search/cruise/ERDC05WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC06WT",
+   "EURYDICE Expedition, Leg 6",
+   "op_science",
+   "1975-02-12",
+   "1975-02-18",
+   "10.7284/904180",
+   "https://www.rvdata.us/search/cruise/ERDC06WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC07WT",
+   "EURYDICE Expedition, Leg 7",
+   "op_science",
+   "1975-02-21",
+   "1975-03-19",
+   "10.7284/904181",
+   "https://www.rvdata.us/search/cruise/ERDC07WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC08WT",
+   "EURYDICE Expedition, Leg 8",
+   "op_science",
+   "1975-03-24",
+   "1975-03-31",
+   "10.7284/904182",
+   "https://www.rvdata.us/search/cruise/ERDC08WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC09WT",
+   "EURYDICE Expedition, Leg 9",
+   "op_science",
+   "1975-04-03",
+   "1975-05-05",
+   "10.7284/904183",
+   "https://www.rvdata.us/search/cruise/ERDC09WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC10WT",
+   "EURYDICE Expedition, Leg 10",
+   "op_science",
+   "1975-05-10",
+   "1975-06-13",
+   "10.7284/904184",
+   "https://www.rvdata.us/search/cruise/ERDC10WT",
+   "2026-12-04"
+  ],
+  [
+   "ERDC11WT",
+   "EURYDICE Expedition, Leg 11",
+   "op_science",
+   "1975-06-20",
+   "1975-07-18",
+   "10.7284/904185",
+   "https://www.rvdata.us/search/cruise/ERDC11WT",
+   "2026-12-04"
+  ],
+  [
+   "DPSN01WT",
+   "DEEPSONDE Expedition, Leg 1",
+   "op_science",
+   "1976-01-10",
+   "1976-02-01",
+   "10.7284/904155",
+   "https://www.rvdata.us/search/cruise/DPSN01WT",
+   "2026-12-04"
+  ],
+  [
+   "DPSN02WT",
+   "DEEPSONDE Expedition, Leg 2",
+   "op_science",
+   "1976-02-09",
+   "1976-03-09",
+   "10.7284/904169",
+   "https://www.rvdata.us/search/cruise/DPSN02WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP01WT",
+   "INDOPAC Expedition, Leg 1",
+   "op_science",
+   "1976-03-24",
+   "1976-04-29",
+   "10.7284/904328",
+   "https://www.rvdata.us/search/cruise/INDP01WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP02WT",
+   "INDOPAC Expedition, Leg 2",
+   "op_science",
+   "1976-05-05",
+   "1976-05-18",
+   "10.7284/904333",
+   "https://www.rvdata.us/search/cruise/INDP02WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP03WT",
+   "INDOPAC Expedition, Leg 3",
+   "op_science",
+   "1976-05-25",
+   "1976-06-19",
+   "10.7284/904211",
+   "https://www.rvdata.us/search/cruise/INDP03WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP04WT",
+   "INDOPAC Expedition, Leg 4",
+   "op_science",
+   "1976-06-22",
+   "1976-07-04",
+   "10.7284/902163",
+   "https://www.rvdata.us/search/cruise/INDP04WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP05WT",
+   "INDOPAC Expedition, Leg 5",
+   "op_science",
+   "1976-07-08",
+   "1976-07-22",
+   "10.7284/902199",
+   "https://www.rvdata.us/search/cruise/INDP05WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP06WT",
+   "INDOPAC Expedition, Leg 6",
+   "op_science",
+   "1976-07-31",
+   "1976-08-11",
+   "10.7284/902200",
+   "https://www.rvdata.us/search/cruise/INDP06WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP07WT",
+   "INDOPAC Expedition, Leg 7",
+   "op_science",
+   "1976-08-14",
+   "1976-08-29",
+   "10.7284/902201",
+   "https://www.rvdata.us/search/cruise/INDP07WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP08WT",
+   "INDOPAC Expedition, Leg 8",
+   "op_science",
+   "1976-09-02",
+   "1976-09-29",
+   "10.7284/902710",
+   "https://www.rvdata.us/search/cruise/INDP08WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP09WT",
+   "INDOPAC Expedition, Leg 9",
+   "op_science",
+   "1977-01-12",
+   "1977-01-22",
+   "10.7284/902711",
+   "https://www.rvdata.us/search/cruise/INDP09WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP10WT",
+   "INDOPAC Expedition, Leg 10",
+   "op_science",
+   "1977-01-25",
+   "1977-02-21",
+   "10.7284/903258",
+   "https://www.rvdata.us/search/cruise/INDP10WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP11WT",
+   "INDOPAC Expedition, Leg 11",
+   "op_science",
+   "1977-03-01",
+   "1977-03-21",
+   "10.7284/903323",
+   "https://www.rvdata.us/search/cruise/INDP11WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP12WT",
+   "INDOPAC Expedition, Leg 12",
+   "op_science",
+   "1977-03-24",
+   "1977-04-09",
+   "10.7284/903326",
+   "https://www.rvdata.us/search/cruise/INDP12WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP13WT",
+   "INDOPAC Expedition, Leg 13",
+   "op_science",
+   "1977-04-12",
+   "1977-04-23",
+   "10.7284/903327",
+   "https://www.rvdata.us/search/cruise/INDP13WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP14WT",
+   "INDOPAC Expedition, Leg 14",
+   "op_science",
+   "1977-04-27",
+   "1977-05-28",
+   "10.7284/903328",
+   "https://www.rvdata.us/search/cruise/INDP14WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP15WT",
+   "INDOPAC Expedition, Leg 15",
+   "op_science",
+   "1977-06-03",
+   "1977-06-30",
+   "10.7284/903329",
+   "https://www.rvdata.us/search/cruise/INDP15WT",
+   "2026-12-04"
+  ],
+  [
+   "INDP16WT",
+   "INDOPAC Expedition, Leg 16",
+   "op_science",
+   "1977-07-05",
+   "1977-07-31",
+   "10.7284/903330",
+   "https://www.rvdata.us/search/cruise/INDP16WT",
+   "2026-12-04"
+  ],
+  [
+   "EPPL01WT",
+   "EAST PACIFIC LONGLINE Expedition, Leg 1",
+   "op_science",
+   "1977-10-11",
+   "1977-11-06",
+   "10.7284/904174",
+   "https://www.rvdata.us/search/cruise/EPPL01WT",
+   "2026-12-04"
+  ],
+  [
+   "GUAY01WT",
+   "GUAYMAS Expedition, Leg 1",
+   "op_science",
+   "1978-02-09",
+   "1978-02-24",
+   "10.7284/904236",
+   "https://www.rvdata.us/search/cruise/GUAY01WT",
+   "2026-12-04"
+  ],
+  [
+   "GUAY02WT",
+   "GUAYMAS Expedition, Leg 2",
+   "op_science",
+   "1978-03-02",
+   "1978-03-07",
+   "10.7284/904326",
+   "https://www.rvdata.us/search/cruise/GUAY02WT",
+   "2026-12-04"
+  ],
+  [
+   "GUAY03WT",
+   "GUAYMAS Expedition, Leg 3",
+   "op_science",
+   "1978-03-08",
+   "1978-03-18",
+   "10.7284/904327",
+   "https://www.rvdata.us/search/cruise/GUAY03WT",
+   "2026-12-04"
+  ],
+  [
+   "WHIG01WT",
+   "WOODS HOLE, IGPP Expedition, Leg 1",
+   "op_science",
+   "1978-03-27",
+   "1978-04-15",
+   "10.7284/904453",
+   "https://www.rvdata.us/search/cruise/WHIG01WT",
+   "2026-12-04"
+  ],
+  [
+   "LGN101WT",
+   "LAGAN 1 Expedition, Leg 1",
+   "op_science",
+   "1978-04-23",
+   "1978-04-29",
+   "10.7284/903363",
+   "https://www.rvdata.us/search/cruise/LGN101WT",
+   "2026-12-04"
+  ],
+  [
+   "CENT01WT",
+   "CENTER Expedition, Leg 1",
+   "op_science",
+   "1978-05-06",
+   "1978-06-08",
+   "10.7284/904161",
+   "https://www.rvdata.us/search/cruise/CENT01WT",
+   "2026-12-04"
+  ],
+  [
+   "LGN201WT",
+   "LAGAN 2 Expedition, Leg 1",
+   "op_science",
+   "1978-06-16",
+   "1978-06-20",
+   "10.7284/903419",
+   "https://www.rvdata.us/search/cruise/LGN201WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA01WT",
+   "MARIANA Expedition, Leg 1",
+   "op_science",
+   "1978-07-24",
+   "1978-08-01",
+   "10.7284/903516",
+   "https://www.rvdata.us/search/cruise/MARA01WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA02WT",
+   "MARIANA Expedition, Leg 2",
+   "op_science",
+   "1978-08-03",
+   "1978-09-02",
+   "10.7284/903635",
+   "https://www.rvdata.us/search/cruise/MARA02WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA03WT",
+   "MARIANA Expedition, Leg 3",
+   "op_science",
+   "1978-09-07",
+   "1978-09-20",
+   "10.7284/903723",
+   "https://www.rvdata.us/search/cruise/MARA03WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA04WT",
+   "MARIANA - SEATAR IDOE Expedition, Leg 4",
+   "op_science",
+   "1978-09-23",
+   "1978-10-11",
+   "10.7284/903757",
+   "https://www.rvdata.us/search/cruise/MARA04WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA05WT",
+   "MARIANA - SEATAR IDOE Expedition, Leg 5",
+   "op_science",
+   "1978-10-15",
+   "1978-10-24",
+   "10.7284/903839",
+   "https://www.rvdata.us/search/cruise/MARA05WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA06WT",
+   "MARIANA - SEATAR IDOE Expedition, Leg 6",
+   "op_science",
+   "1978-10-26",
+   "1978-11-15",
+   "10.7284/904114",
+   "https://www.rvdata.us/search/cruise/MARA06WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA07WT",
+   "MARIANA - SEATAR IDOE Expedition, Leg 7",
+   "op_science",
+   "1978-11-20",
+   "1978-12-07",
+   "10.7284/904115",
+   "https://www.rvdata.us/search/cruise/MARA07WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA08WT",
+   "MARIANA Expedition, Leg 8",
+   "op_science",
+   "1978-12-11",
+   "1978-12-22",
+   "10.7284/904116",
+   "https://www.rvdata.us/search/cruise/MARA08WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA09WT",
+   "MARIANA Expedition, Leg 9",
+   "op_science",
+   "1979-01-04",
+   "1979-02-10",
+   "10.7284/904117",
+   "https://www.rvdata.us/search/cruise/MARA09WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA10WT",
+   "MARIANA Expedition, Leg 10",
+   "op_science",
+   "1979-02-16",
+   "1979-03-10",
+   "10.7284/904118",
+   "https://www.rvdata.us/search/cruise/MARA10WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA11WT",
+   "MARIANA Expedition, Leg 11",
+   "op_science",
+   "1979-07-01",
+   "1979-08-01",
+   "10.7284/904119",
+   "https://www.rvdata.us/search/cruise/MARA11WT",
+   "2026-12-04"
+  ],
+  [
+   "MARA12WT",
+   "MARIANA Expedition, Leg 12",
+   "op_science",
+   "1979-08-06",
+   "1979-09-03",
+   "10.7284/904120",
+   "https://www.rvdata.us/search/cruise/MARA12WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA01WT",
+   "RAMA Expedition, Leg 1",
+   "op_science",
+   "1980-03-10",
+   "1980-04-17",
+   "10.7284/904241",
+   "https://www.rvdata.us/search/cruise/RAMA01WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA02WT",
+   "RAMA Expedition, Leg 2",
+   "op_science",
+   "1980-04-23",
+   "1980-05-20",
+   "10.7284/904271",
+   "https://www.rvdata.us/search/cruise/RAMA02WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA03WT",
+   "RAMA Expedition, Leg 3",
+   "op_science",
+   "1980-05-25",
+   "1980-06-25",
+   "10.7284/904302",
+   "https://www.rvdata.us/search/cruise/RAMA03WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA04WT",
+   "RAMA Expedition, Leg 4",
+   "op_science",
+   "1980-07-01",
+   "1980-07-21",
+   "10.7284/904372",
+   "https://www.rvdata.us/search/cruise/RAMA04WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA05WT",
+   "RAMA Expedition, Leg 5",
+   "op_science",
+   "1980-08-22",
+   "1980-09-29",
+   "10.7284/904373",
+   "https://www.rvdata.us/search/cruise/RAMA05WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA06WT",
+   "RAMA Expedition, Leg 6",
+   "op_science",
+   "1980-09-30",
+   "1980-10-26",
+   "10.7284/904374",
+   "https://www.rvdata.us/search/cruise/RAMA06WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA07WT",
+   "RAMA Expedition, Leg 7",
+   "op_science",
+   "1980-10-31",
+   "1980-12-01",
+   "10.7284/904375",
+   "https://www.rvdata.us/search/cruise/RAMA07WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA08WT",
+   "RAMA Expedition, Leg 8",
+   "op_science",
+   "1980-12-03",
+   "1981-01-29",
+   "10.7284/904376",
+   "https://www.rvdata.us/search/cruise/RAMA08WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA09WT",
+   "RAMA Expedition, Leg 9",
+   "op_science",
+   "1981-01-31",
+   "1981-02-16",
+   "10.7284/904377",
+   "https://www.rvdata.us/search/cruise/RAMA09WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA10WT",
+   "RAMA Expedition, Leg 10",
+   "op_science",
+   "1981-02-17",
+   "1981-03-09",
+   "10.7284/904378",
+   "https://www.rvdata.us/search/cruise/RAMA10WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA11WT",
+   "RAMA Expedition, Leg 11",
+   "op_science",
+   "1981-03-10",
+   "1981-03-25",
+   "10.7284/904379",
+   "https://www.rvdata.us/search/cruise/RAMA11WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA12WT",
+   "RAMA Expedition, Leg 12",
+   "op_science",
+   "1981-03-30",
+   "1981-05-05",
+   "10.7284/904380",
+   "https://www.rvdata.us/search/cruise/RAMA12WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA13WT",
+   "RAMA Expedition, Leg 13",
+   "op_science",
+   "1981-05-10",
+   "1981-06-03",
+   "10.7284/904381",
+   "https://www.rvdata.us/search/cruise/RAMA13WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA14WT",
+   "RAMA Expedition, Leg 14",
+   "op_science",
+   "1981-06-07",
+   "1981-06-19",
+   "10.7284/904382",
+   "https://www.rvdata.us/search/cruise/RAMA14WT",
+   "2026-12-04"
+  ],
+  [
+   "RAMA15WT",
+   "RAMA Expedition, Leg 15",
+   "op_science",
+   "1981-06-21",
+   "1981-07-02",
+   "10.7284/904383",
+   "https://www.rvdata.us/search/cruise/RAMA15WT",
+   "2026-12-04"
+  ],
+  [
+   "SEAB0BWT",
+   "SEABEAM TEST Expedition, Leg B",
+   "op_science",
+   "1981-12-18",
+   "1981-12-22",
+   "10.7284/904406",
+   "https://www.rvdata.us/search/cruise/SEAB0BWT",
+   "2026-12-04"
+  ],
+  [
+   "ARIA01WT",
+   "ARIADNE Expedition, Leg 1",
+   "op_science",
+   "1982-01-12",
+   "1982-02-10",
+   "10.7284/904158",
+   "https://www.rvdata.us/search/cruise/ARIA01WT",
+   "2026-12-04"
+  ],
+  [
+   "CNXO01WT",
+   "CNXO Expedition, Leg 1",
+   "op_science",
+   "1982-02-14",
+   "1982-02-16",
+   "10.7284/904165",
+   "https://www.rvdata.us/search/cruise/CNXO01WT",
+   "2026-12-04"
+  ],
+  [
+   "ARIA03WT",
+   "ARIADNE Expedition, Leg 3",
+   "op_science",
+   "1982-04-06",
+   "1982-04-28",
+   "10.7284/904159",
+   "https://www.rvdata.us/search/cruise/ARIA03WT",
+   "2026-12-04"
+  ],
+  [
+   "BONZ02WT",
+   "BONANZA Expedition, Leg 2",
+   "op_science",
+   "1982-06-07",
+   "1982-06-13",
+   "10.7284/904160",
+   "https://www.rvdata.us/search/cruise/BONZ02WT",
+   "2026-12-04"
+  ],
+  [
+   "CERE01WT",
+   "CERES Expedition, Leg 1",
+   "op_science",
+   "1982-06-25",
+   "1982-06-30",
+   "10.7284/904162",
+   "https://www.rvdata.us/search/cruise/CERE01WT",
+   "2026-12-04"
+  ],
+  [
+   "CERE03WT",
+   "CERES Expedition, Leg 3",
+   "op_science",
+   "1982-08-13",
+   "1982-09-11",
+   "10.7284/904163",
+   "https://www.rvdata.us/search/cruise/CERE03WT",
+   "2026-12-04"
+  ],
+  [
+   "CERE04WT",
+   "CERES Expedition, Leg 4",
+   "op_science",
+   "1982-09-16",
+   "1982-10-26",
+   "10.7284/904164",
+   "https://www.rvdata.us/search/cruise/CERE04WT",
+   "2026-12-04"
+  ],
+  [
+   "PASC01WT",
+   "PASCUA Expedition, Leg 1",
+   "op_science",
+   "1983-01-05",
+   "1983-02-01",
+   "10.7284/902798",
+   "https://www.rvdata.us/search/cruise/PASC01WT",
+   "2026-12-04"
+  ],
+  [
+   "PASC02WT",
+   "PASCUA Expedition, Leg 2",
+   "op_science",
+   "1983-02-06",
+   "1983-02-27",
+   "10.7284/903673",
+   "https://www.rvdata.us/search/cruise/PASC02WT",
+   "2026-12-04"
+  ],
+  [
+   "PASC03WT",
+   "PASCUA Expedition, Leg 3",
+   "op_science",
+   "1983-03-03",
+   "1983-03-28",
+   "10.7284/903728",
+   "https://www.rvdata.us/search/cruise/PASC03WT",
+   "2026-12-04"
+  ],
+  [
+   "PASC04WT",
+   "CERES Expedition, Leg 4",
+   "op_science",
+   "1983-04-01",
+   "1983-04-30",
+   "10.7284/903817",
+   "https://www.rvdata.us/search/cruise/PASC04WT",
+   "2026-12-04"
+  ],
+  [
+   "PASC05WT",
+   "PASCUA Expedition, Leg 5",
+   "op_science",
+   "1983-05-04",
+   "1983-05-26",
+   "10.7284/904127",
+   "https://www.rvdata.us/search/cruise/PASC05WT",
+   "2026-12-04"
+  ],
+  [
+   "SMNT01WT",
+   "SEAMOUNT Expedition, Leg 1",
+   "op_science",
+   "1983-06-17",
+   "1983-06-28",
+   "10.7284/904409",
+   "https://www.rvdata.us/search/cruise/SMNT01WT",
+   "2026-12-04"
+  ],
+  [
+   "SPNT02WT",
+   "SPRINT Expedition, Leg 2",
+   "op_science",
+   "1984-03-01",
+   "1984-03-09",
+   "10.7284/904423",
+   "https://www.rvdata.us/search/cruise/SPNT02WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN01WT",
+   "MARATHON Expedition, Leg 1",
+   "op_science",
+   "1984-03-24",
+   "1984-04-27",
+   "10.7284/904121",
+   "https://www.rvdata.us/search/cruise/MRTN01WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN03WT",
+   "MARATHON Expedition, Leg 3",
+   "op_science",
+   "1984-06-10",
+   "1984-07-09",
+   "10.7284/904122",
+   "https://www.rvdata.us/search/cruise/MRTN03WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN04WT",
+   "MARATHON Expedition, Leg 4",
+   "op_science",
+   "1984-07-14",
+   "1984-08-08",
+   "10.7284/904123",
+   "https://www.rvdata.us/search/cruise/MRTN04WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN05WT",
+   "MARATHON Expedition, Leg 5",
+   "op_science",
+   "1984-08-12",
+   "1984-08-21",
+   "10.7284/904124",
+   "https://www.rvdata.us/search/cruise/MRTN05WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN06WT",
+   "MARATHON Expedition, Leg 6",
+   "op_science",
+   "1984-08-23",
+   "1984-09-26",
+   "10.7284/904125",
+   "https://www.rvdata.us/search/cruise/MRTN06WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN07WT",
+   "MARATHON Expedition, Leg 7",
+   "op_science",
+   "1984-10-01",
+   "1984-10-23",
+   "10.7284/904126",
+   "https://www.rvdata.us/search/cruise/MRTN07WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN08WT",
+   "MARATHON Expedition, Leg 8",
+   "op_science",
+   "1984-10-26",
+   "1984-11-17",
+   "10.7284/903928",
+   "https://www.rvdata.us/search/cruise/MRTN08WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN09WT",
+   "MARATHON Expedition, Leg 9",
+   "op_science",
+   "1984-11-20",
+   "1984-12-11",
+   "10.7284/903955",
+   "https://www.rvdata.us/search/cruise/MRTN09WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN10WT",
+   "MARATHON Expedition, Leg 10",
+   "op_science",
+   "1984-12-15",
+   "1985-01-16",
+   "10.7284/904042",
+   "https://www.rvdata.us/search/cruise/MRTN10WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN13WT",
+   "MARATHON Expedition, Leg 13",
+   "op_science",
+   "1985-04-01",
+   "1985-05-01",
+   "10.7284/902553",
+   "https://www.rvdata.us/search/cruise/MRTN13WT",
+   "2026-12-04"
+  ],
+  [
+   "MRTN15WT",
+   "MARATHON Expedition, Leg 15",
+   "op_science",
+   "1985-05-22",
+   "1985-06-12",
+   "10.7284/902758",
+   "https://www.rvdata.us/search/cruise/MRTN15WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU01WT",
+   "PAPATUA Expedition, Leg 1",
+   "op_science",
+   "1985-09-17",
+   "1985-10-16",
+   "10.7284/904143",
+   "https://www.rvdata.us/search/cruise/PPTU01WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU02WT",
+   "PAPATUA Expedition, Leg 2",
+   "op_science",
+   "1985-10-19",
+   "1985-11-17",
+   "10.7284/904144",
+   "https://www.rvdata.us/search/cruise/PPTU02WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU03WT",
+   "PAPATUA Expedition, Leg 3",
+   "op_science",
+   "1985-11-21",
+   "1985-12-26",
+   "10.7284/904145",
+   "https://www.rvdata.us/search/cruise/PPTU03WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU04WT",
+   "PAPATUA Expedition, Leg 4",
+   "op_science",
+   "1986-01-01",
+   "1986-01-27",
+   "10.7284/904146",
+   "https://www.rvdata.us/search/cruise/PPTU04WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU05WT",
+   "PAPATUA Expedition, Leg 5",
+   "op_science",
+   "1986-01-31",
+   "1986-02-13",
+   "10.7284/904147",
+   "https://www.rvdata.us/search/cruise/PPTU05WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU06WT",
+   "PAPATUA Expedition, Leg 6",
+   "op_science",
+   "1986-02-16",
+   "1986-03-14",
+   "10.7284/904148",
+   "https://www.rvdata.us/search/cruise/PPTU06WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU08WT",
+   "PAPATUA Expedition, Leg 8",
+   "op_science",
+   "1986-03-25",
+   "1986-04-22",
+   "10.7284/904149",
+   "https://www.rvdata.us/search/cruise/PPTU08WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU09WT",
+   "PAPATUA Expedition, Leg 9",
+   "op_science",
+   "1986-04-30",
+   "1986-05-11",
+   "10.7284/904150",
+   "https://www.rvdata.us/search/cruise/PPTU09WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU10WT",
+   "PAPATUA Expedition, Leg 10",
+   "op_science",
+   "1986-06-15",
+   "1986-07-19",
+   "10.7284/904151",
+   "https://www.rvdata.us/search/cruise/PPTU10WT",
+   "2026-12-04"
+  ],
+  [
+   "PPTU11WT",
+   "PAPATUA Expedition, Leg 11",
+   "op_science",
+   "1986-07-23",
+   "1986-08-20",
+   "10.7284/904186",
+   "https://www.rvdata.us/search/cruise/PPTU11WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN01WT",
+   "CROSSGRAIN Expedition, Leg 1",
+   "op_science",
+   "1987-02-17",
+   "1987-03-25",
+   "10.7284/904166",
+   "https://www.rvdata.us/search/cruise/CRGN01WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN02WT",
+   "CROSSGRAIN Expedition, Leg 2",
+   "op_science",
+   "1987-03-31",
+   "1987-04-25",
+   "10.7284/904167",
+   "https://www.rvdata.us/search/cruise/CRGN02WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN03WT",
+   "CROSSGRAIN Expedition, Leg 3",
+   "op_science",
+   "1987-04-30",
+   "1987-06-03",
+   "10.7284/904168",
+   "https://www.rvdata.us/search/cruise/CRGN03WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN04WT",
+   "CROSSGRAIN Expedition, Leg 4",
+   "op_science",
+   "1987-06-04",
+   "1987-06-07",
+   "10.7284/901743",
+   "https://www.rvdata.us/search/cruise/CRGN04WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN05WT",
+   "CROSSGRAIN Expedition, Leg 5",
+   "op_science",
+   "1987-06-10",
+   "1987-06-13",
+   "10.7284/901875",
+   "https://www.rvdata.us/search/cruise/CRGN05WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN06WT",
+   "CROSSGRAIN Expedition, Leg 6",
+   "op_science",
+   "1987-06-18",
+   "1987-06-26",
+   "10.7284/902027",
+   "https://www.rvdata.us/search/cruise/CRGN06WT",
+   "2026-12-04"
+  ],
+  [
+   "CRGN07WT",
+   "CROSSGRAIN Expedition, Leg 7",
+   "op_science",
+   "1987-06-30",
+   "1987-08-05",
+   "10.7284/903726",
+   "https://www.rvdata.us/search/cruise/CRGN07WT",
+   "2026-12-04"
+  ],
+  [
+   "TUGA01WT",
+   "TORTUGA Expedition, Leg 1",
+   "op_science",
+   "1987-10-16",
+   "1987-11-06",
+   "10.7284/904438",
+   "https://www.rvdata.us/search/cruise/TUGA01WT",
+   "2026-12-04"
+  ],
+  [
+   "TUGA02WT",
+   "TORTUGA Expedition, Leg 2",
+   "op_science",
+   "1987-11-09",
+   "1987-12-01",
+   "10.7284/904439",
+   "https://www.rvdata.us/search/cruise/TUGA02WT",
+   "2026-12-04"
+  ],
+  [
+   "TUGA03WT",
+   "TORTUGA Expedition, Leg 3",
+   "op_science",
+   "1987-12-03",
+   "1987-12-16",
+   "10.7284/904440",
+   "https://www.rvdata.us/search/cruise/TUGA03WT",
+   "2026-12-04"
+  ],
+  [
+   "RAIT01WT",
+   "RAITT Expedition, Leg 1",
+   "op_science",
+   "1988-01-09",
+   "1988-02-07",
+   "10.7284/904369",
+   "https://www.rvdata.us/search/cruise/RAIT01WT",
+   "2026-12-04"
+  ],
+  [
+   "RAIT02WT",
+   "RAITT Expedition, Leg 2",
+   "op_science",
+   "1988-02-11",
+   "1988-03-13",
+   "10.7284/904370",
+   "https://www.rvdata.us/search/cruise/RAIT02WT",
+   "2026-12-04"
+  ],
+  [
+   "RAIT03WT",
+   "RAITT Expedition, Leg 3",
+   "op_science",
+   "1988-03-15",
+   "1988-04-02",
+   "10.7284/904371",
+   "https://www.rvdata.us/search/cruise/RAIT03WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB01WT",
+   "ROUNDABOUT Expedition, Leg 1",
+   "op_science",
+   "1988-04-29",
+   "1988-05-15",
+   "10.7284/904389",
+   "https://www.rvdata.us/search/cruise/RNDB01WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB02WT",
+   "ROUNDABOUT Expedition, Leg 2",
+   "op_science",
+   "1988-05-18",
+   "1988-06-10",
+   "10.7284/904390",
+   "https://www.rvdata.us/search/cruise/RNDB02WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB03WT",
+   "ROUNDABOUT Expedition, Leg 3",
+   "op_science",
+   "1988-06-13",
+   "1988-06-21",
+   "10.7284/904391",
+   "https://www.rvdata.us/search/cruise/RNDB03WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB04WT",
+   "ROUNDABOUT Expedition, Leg 4",
+   "op_science",
+   "1988-06-24",
+   "1988-07-23",
+   "10.7284/904392",
+   "https://www.rvdata.us/search/cruise/RNDB04WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB05WT",
+   "ROUNDABOUT Expedition, Leg 5",
+   "op_science",
+   "1988-07-27",
+   "1988-08-03",
+   "10.7284/904393",
+   "https://www.rvdata.us/search/cruise/RNDB05WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB06WT",
+   "ROUNDABOUT Expedition, Leg 6",
+   "op_science",
+   "1988-08-05",
+   "1988-09-05",
+   "10.7284/904394",
+   "https://www.rvdata.us/search/cruise/RNDB06WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB07WT",
+   "ROUNDABOUT Expedition, Leg 7",
+   "op_science",
+   "1988-09-11",
+   "1988-09-27",
+   "10.7284/904395",
+   "https://www.rvdata.us/search/cruise/RNDB07WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB08WT",
+   "ROUNDABOUT Expedition, Leg 8",
+   "op_science",
+   "1988-10-01",
+   "1988-10-22",
+   "10.7284/904396",
+   "https://www.rvdata.us/search/cruise/RNDB08WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB09WT",
+   "ROUNDABOUT Expedition, Leg 9",
+   "op_science",
+   "1988-10-25",
+   "1988-11-05",
+   "10.7284/904397",
+   "https://www.rvdata.us/search/cruise/RNDB09WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB10WT",
+   "ROUNDABOUT Expedition, Leg 10",
+   "op_science",
+   "1988-11-09",
+   "1988-12-12",
+   "10.7284/904398",
+   "https://www.rvdata.us/search/cruise/RNDB10WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB11WT",
+   "ROUNDABOUT Expedition, Leg 11",
+   "op_science",
+   "1988-12-17",
+   "1988-12-30",
+   "10.7284/904399",
+   "https://www.rvdata.us/search/cruise/RNDB11WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB12WT",
+   "ROUNDABOUT Expedition, Leg 12",
+   "op_science",
+   "1988-12-31",
+   "1989-01-09",
+   "10.7284/904400",
+   "https://www.rvdata.us/search/cruise/RNDB12WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB13WT",
+   "ROUNDABOUT Expedition, Leg 13",
+   "op_science",
+   "1989-01-10",
+   "1989-01-17",
+   "10.7284/904401",
+   "https://www.rvdata.us/search/cruise/RNDB13WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB14WT",
+   "ROUNDABOUT Expedition, Leg 14",
+   "op_science",
+   "1989-01-25",
+   "1989-01-31",
+   "10.7284/904402",
+   "https://www.rvdata.us/search/cruise/RNDB14WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB15WT",
+   "ROUNDABOUT Expedition, Leg 15",
+   "op_science",
+   "1989-02-01",
+   "1989-03-03",
+   "10.7284/904403",
+   "https://www.rvdata.us/search/cruise/RNDB15WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB16WT",
+   "ROUNDABOUT Expedition, Leg 16",
+   "op_science",
+   "1989-03-05",
+   "1989-03-20",
+   "10.7284/904404",
+   "https://www.rvdata.us/search/cruise/RNDB16WT",
+   "2026-12-04"
+  ],
+  [
+   "RNDB18WT",
+   "ROUNDABOUT Expedition, Leg 18",
+   "op_science",
+   "1989-05-03",
+   "1989-05-30",
+   "10.7284/904405",
+   "https://www.rvdata.us/search/cruise/RNDB18WT",
+   "2026-12-04"
+  ],
+  [
+   "VNTR01WT",
+   "VENTURE Expedition, Leg 1",
+   "op_science",
+   "1989-08-28",
+   "1989-10-02",
+   "10.7284/904449",
+   "https://www.rvdata.us/search/cruise/VNTR01WT",
+   "2026-12-04"
+  ],
+  [
+   "VNTR02WT",
+   "VENTURE Expedition, Leg 2",
+   "op_science",
+   "1989-10-06",
+   "1989-11-07",
+   "10.7284/904450",
+   "https://www.rvdata.us/search/cruise/VNTR02WT",
+   "2026-12-04"
+  ],
+  [
+   "VNTR03WT",
+   "VENTURE Expedition, Leg 3",
+   "op_science",
+   "1989-11-13",
+   "1989-12-15",
+   "10.7284/904451",
+   "https://www.rvdata.us/search/cruise/VNTR03WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM01WT",
+   "PLUME Expedition, Leg 1",
+   "op_science",
+   "1990-01-05",
+   "1990-01-16",
+   "10.7284/904135",
+   "https://www.rvdata.us/search/cruise/PLUM01WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM02WT",
+   "PLUME Expedition, Leg 2",
+   "op_science",
+   "1990-01-17",
+   "1990-02-12",
+   "10.7284/904136",
+   "https://www.rvdata.us/search/cruise/PLUM02WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM03WT",
+   "PLUME Expedition, Leg 3",
+   "op_science",
+   "1990-02-13",
+   "1990-03-05",
+   "10.7284/904137",
+   "https://www.rvdata.us/search/cruise/PLUM03WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM04WT",
+   "PLUME Expedition, Leg 4",
+   "op_science",
+   "1990-03-08",
+   "1990-04-11",
+   "10.7284/904138",
+   "https://www.rvdata.us/search/cruise/PLUM04WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM05WT",
+   "PLUME Expedition, Leg 5",
+   "op_science",
+   "1990-04-18",
+   "1990-05-22",
+   "10.7284/904139",
+   "https://www.rvdata.us/search/cruise/PLUM05WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM07WT",
+   "PLUME Expedition, Leg 7",
+   "op_science",
+   "1990-06-05",
+   "1990-06-26",
+   "10.7284/904140",
+   "https://www.rvdata.us/search/cruise/PLUM07WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM08WT",
+   "PLUME Expedition, Leg 8",
+   "op_science",
+   "1990-06-29",
+   "1990-07-09",
+   "10.7284/904141",
+   "https://www.rvdata.us/search/cruise/PLUM08WT",
+   "2026-12-04"
+  ],
+  [
+   "PLUM09WT",
+   "PLUME Expedition, Leg 9",
+   "op_science",
+   "1990-07-11",
+   "1990-07-26",
+   "10.7284/904142",
+   "https://www.rvdata.us/search/cruise/PLUM09WT",
+   "2026-12-04"
+  ],
+  [
+   "INSV01WT",
+   "INSURV INSPECTION Expedition, Leg 1",
+   "op_inspection",
+   "1990-08-06",
+   "1990-08-07",
+   "10.7284/903331",
+   "https://www.rvdata.us/search/cruise/INSV01WT",
+   "2026-12-04"
+  ],
+  [
+   "DRIL01WT",
+   "DRIFT Expedition, Leg 1",
+   "op_science",
+   "1990-08-19",
+   "1990-09-04",
+   "10.7284/904170",
+   "https://www.rvdata.us/search/cruise/DRIL01WT",
+   "2026-12-04"
+  ],
+  [
+   "DRIL02WT",
+   "DRILL Expedition, Leg 2",
+   "op_science",
+   "1990-09-04",
+   "1990-09-08",
+   "10.7284/904171",
+   "https://www.rvdata.us/search/cruise/DRIL02WT",
+   "2026-12-04"
+  ],
+  [
+   "TO9001WT",
+   "TOPO 1990 Expedition, Leg 1",
+   "op_science",
+   "1990-09-12",
+   "1990-09-19",
+   "10.7284/904425",
+   "https://www.rvdata.us/search/cruise/TO9001WT",
+   "2026-12-04"
+  ],
+  [
+   "TO9002WT",
+   "TOPO 1990 Expedition, Leg 2",
+   "op_science",
+   "1990-09-23",
+   "1990-10-01",
+   "10.7284/904426",
+   "https://www.rvdata.us/search/cruise/TO9002WT",
+   "2026-12-04"
+  ],
+  [
+   "RAPA00WT",
+   "RAPA Expedition, Leg 0",
+   "op_science",
+   "1990-11-04",
+   "1990-11-05",
+   "10.7284/904384",
+   "https://www.rvdata.us/search/cruise/RAPA00WT",
+   "2026-12-04"
+  ],
+  [
+   "WSFL01WT",
+   "WESTFALL Expedition, Leg 1",
+   "op_science",
+   "1990-11-08",
+   "1990-11-12",
+   "10.7284/904347",
+   "https://www.rvdata.us/search/cruise/WSFL01WT",
+   "2026-12-04"
+  ],
+  [
+   "RAPA01WT",
+   "RAPA Expedition, Leg 1",
+   "op_science",
+   "1990-11-15",
+   "1990-12-15",
+   "10.7284/904385",
+   "https://www.rvdata.us/search/cruise/RAPA01WT",
+   "2026-12-04"
+  ],
+  [
+   "RAPA02WT",
+   "RAPA Expedition, Leg 2",
+   "op_science",
+   "1990-12-18",
+   "1991-01-05",
+   "10.7284/904386",
+   "https://www.rvdata.us/search/cruise/RAPA02WT",
+   "2026-12-04"
+  ],
+  [
+   "RAPA03WT",
+   "RAPA Expedition, Leg 3",
+   "op_science",
+   "1991-01-07",
+   "1991-02-18",
+   "10.7284/904387",
+   "https://www.rvdata.us/search/cruise/RAPA03WT",
+   "2026-12-04"
+  ],
+  [
+   "RAPA04WT",
+   "RAPA Expedition, Leg 4",
+   "op_science",
+   "1991-02-20",
+   "1991-03-08",
+   "10.7284/904388",
+   "https://www.rvdata.us/search/cruise/RAPA04WT",
+   "2026-12-04"
+  ],
+  [
+   "TERA01WT",
+   "TERA Expedition, Leg 1",
+   "op_science",
+   "1991-03-26",
+   "1991-05-02",
+   "10.7284/904424",
+   "https://www.rvdata.us/search/cruise/TERA01WT",
+   "2026-12-04"
+  ],
+  [
+   "SERA02WT",
+   "SERRANO Expedition, Leg 2",
+   "op_science",
+   "1991-05-05",
+   "1991-05-21",
+   "10.7284/904407",
+   "https://www.rvdata.us/search/cruise/SERA02WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE01WT",
+   "TUNES Expedition, Leg 1",
+   "op_science",
+   "1991-05-31",
+   "1991-07-11",
+   "10.7284/904441",
+   "https://www.rvdata.us/search/cruise/TUNE01WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE02WT",
+   "TUNES Expedition, Leg 2",
+   "op_science",
+   "1991-07-17",
+   "1991-08-25",
+   "10.7284/904442",
+   "https://www.rvdata.us/search/cruise/TUNE02WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE03WT",
+   "TUNES Expedition, Leg 3",
+   "op_science",
+   "1991-08-31",
+   "1991-10-01",
+   "10.7284/904443",
+   "https://www.rvdata.us/search/cruise/TUNE03WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE04WT",
+   "TUNES Expedition, Leg 4",
+   "op_science",
+   "1991-10-06",
+   "1991-10-16",
+   "10.7284/904444",
+   "https://www.rvdata.us/search/cruise/TUNE04WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE06WT",
+   "TUNES Expedition, Leg 6",
+   "op_science",
+   "1991-10-31",
+   "1991-12-02",
+   "10.7284/904445",
+   "https://www.rvdata.us/search/cruise/TUNE06WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE07WT",
+   "TUNES Expedition, Leg 7",
+   "op_science",
+   "1991-12-06",
+   "1991-12-27",
+   "10.7284/904446",
+   "https://www.rvdata.us/search/cruise/TUNE07WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE08WT",
+   "TUNES Expedition, Leg 8",
+   "op_science",
+   "1992-01-01",
+   "1992-01-31",
+   "10.7284/904447",
+   "https://www.rvdata.us/search/cruise/TUNE08WT",
+   "2026-12-04"
+  ],
+  [
+   "TUNE09WT",
+   "TUNES Expedition, Leg 9",
+   "op_science",
+   "1992-02-03",
+   "1992-02-28",
+   "10.7284/904448",
+   "https://www.rvdata.us/search/cruise/TUNE09WT",
+   "2026-12-04"
+  ],
+  [
+   "ENCR01WT",
+   "ENCORE Expedition, Leg 1",
+   "op_science",
+   "1992-04-02",
+   "1992-05-07",
+   "10.7284/904172",
+   "https://www.rvdata.us/search/cruise/ENCR01WT",
+   "2026-12-04"
+  ],
+  [
+   "ENCR02WT",
+   "ENCORE Expedition, Leg 2",
+   "op_science",
+   "1992-05-09",
+   "1992-05-14",
+   "10.7284/904173",
+   "https://www.rvdata.us/search/cruise/ENCR02WT",
+   "2026-12-04"
+  ],
+  [
+   "JNUS01WT",
+   "JANUS Expedition, Leg 1",
+   "op_science",
+   "1992-06-20",
+   "1992-06-23",
+   "10.7284/903332",
+   "https://www.rvdata.us/search/cruise/JNUS01WT",
+   "2026-12-04"
+  ]
+ ]
+}

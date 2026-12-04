@@ -1,6 +1,10 @@
 # Review files
 
-`unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`. The other CSV files and the older JSON files in this directory are from earlier reviews (R2R and the operator batch).
+`unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.
+
+`r2r_cruise_unmatched.json` is the stage 1 R2R cruise-list review from `tools/import_r2r_cruises.py` (2026-12-04). It lists stored R2R vessel ids that are not in the current R2R vessel catalog, and identifier notes for ships that did get a cruise file under `data/r2r/cruises/`. It is not a join to `data/cruises.json`. `id_crosswalk_conflicts.json` is the identifier crosswalk and is separate.
+
+The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
 ## Identifier crosswalk, 4 December 2026
 
