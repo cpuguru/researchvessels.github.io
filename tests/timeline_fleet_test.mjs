@@ -29,9 +29,9 @@ const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
 ok('generated js matches vessel_extra.json',JSON.stringify(fromJs)===JSON.stringify(extra));
-ok('UNOLS membership is the 17-ship current set',unols.length===17,String(unols.length));
+ok('UNOLS membership is the 15-ship Academic Research Fleet set',unols.length===15&&!unols.includes('MV-0398')&&!unols.includes('MV-0812'),String(unols.length));
 ok('NOAA test fleet is the 15 current hulls',noaa.length===15,String(noaa.length));
-ok('this batch covers every current UNOLS and NOAA ship that had no timeline',batch.length===30,batch.join(','));
+ok('this batch covers every current UNOLS and NOAA ship that had no timeline',batch.length===28,batch.join(','));
 ok('Okeanos Explorer timeline was left in place',((extra.vessels['MV-0751']||{}).timeline||[]).length===10);
 ok('Ronald H. Brown timeline was left in place',((extra.vessels['MV-0894']||{}).timeline||[]).length===4);
 
@@ -70,10 +70,32 @@ batch.forEach(id=>{
   ok(id+' new text does not mention Spire',!/spire/i.test(JSON.stringify({timeline:rec.timeline,formerly:rec.formerly,name_history:rec.name_history,relations:rec.relations})));
 });
 
+const reviewed=['MV-0398','MV-0812','MV-0600','MV-0527'];
+reviewed.forEach(id=>{
+  const rec=extra.vessels[id]||{};
+  const tl=rec.timeline||[];
+  const blob=tl.map(t=>t&&t.event).join('\n');
+  ok(id+' timeline events are sourced',tl.length>0&&tl.every(t=>t&&YEAR.test(t.date)&&typeof t.event==='string'&&t.event&&typeof t.source_url==='string'&&t.source_url.startsWith('https://')&&!/\s/.test(t.source_url)));
+  ok(id+' timeline has no em or en dash',!DASH.test(JSON.stringify({timeline:tl,formerly:rec.formerly,name_history:rec.name_history,relations:rec.relations})));
+  ok(id+' text does not mention Spire',!/spire/i.test(blob));
+});
+const healy=extra.vessels['MV-0398'].timeline.map(t=>t.event).join('\n');
+ok('Healy timeline keeps Coast Guard ownership and the sourced fire',/Coast Guard/.test(healy)&&/2020-08-18/.test(extra.vessels['MV-0398'].timeline.map(t=>t.date).join())&&/not officially part of the U\.S\. Academic Research Fleet/.test(healy));
+ok('Point Sur year built is the owner page year',byId['MV-0812'].built==='1980');
+ok('Point Sur timeline keeps the 1985 rename and the 2015 purchase',extra.vessels['MV-0812'].timeline.some(t=>t.date==='1985')&&extra.vessels['MV-0812'].timeline.some(t=>t.date==='2015-02'&&/San Jose State/.test(t.event)));
+const lang=extra.vessels['MV-0600'].timeline.map(t=>t.event).join('\n');
+ok('Langseth timeline names Western Legend and keeps LDEO as the current owner statement',/Western Legend/.test(lang)&&/owned and operated by Lamont-Doherty/.test(lang));
+ok('Knorr directory status is out of service and the timeline names Rio Tecolutla',byId['MV-0527'].status==='out of service'&&/Rio Tecolutla/.test(extra.vessels['MV-0527'].timeline.map(t=>t.event).join('\n')));
+const st=JSON.parse(readFileSync(root+'data/vessel_status.json','utf8'));
+ok('Knorr checked status is Retired',st.vessels['MV-0527'].status==='Retired');
+ok('Healy keeps a UNOLS schedule link and has no class letter',st.vessels['MV-0398'].schedule&&st.vessels['MV-0398'].schedule.kind==='unols'&&!st.vessels['MV-0398'].unols_class);
+ok('Point Sur has no current UNOLS schedule link',!st.vessels['MV-0812'].schedule&&!st.vessels['MV-0812'].unols_class);
+
 ok('conflicts file has no em or en dash',!DASH.test(conflictsRaw));
 ok('this test has no em or en dash',!DASH.test(self));
 ok('conflicts count matches the rows',conflicts.count===conflicts.conflicts.length,String(conflicts.count));
-ok('every conflict names a ship in this batch and an https source',conflicts.conflicts.every(c=>batch.includes(c.id)&&typeof c.source_url==='string'&&c.source_url.startsWith('https://')&&c.conflict&&c.resolution));
+const allowed=new Set([...batch,...reviewed]);
+ok('every conflict names a reviewed ship and an https source',conflicts.conflicts.every(c=>allowed.has(c.id)&&typeof c.source_url==='string'&&c.source_url.startsWith('https://')&&c.conflict&&c.resolution));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
