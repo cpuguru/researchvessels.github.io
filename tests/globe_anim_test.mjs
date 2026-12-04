@@ -63,10 +63,14 @@ const js=fs.readFileSync(path.join(__ROOT,'assets/globe-anim.js'),'utf8');
 const html=fs.readFileSync(path.join(__ROOT,'globe-anim.html'),'utf8');
 ok('player does not build HTML from data and only fetches the daily file',
   !/innerHTML/.test(js)&&/data\/ais_tracks\/daily\.json/.test(js)&&!/ais_tracks\/tracks/.test(js)&&html.includes('name="robots" content="noindex"'));
-ok('preview is not linked from the home page, the nav script, or the sitemap',
-  !fs.readFileSync(path.join(__ROOT,'index.html'),'utf8').includes('globe-anim')
-  &&!fs.readFileSync(path.join(__ROOT,'assets/globe.js'),'utf8').includes('globe-anim')
-  &&!fs.readFileSync(path.join(__ROOT,'assets/app.js'),'utf8').includes('globe-anim')
+const indexHtml=fs.readFileSync(path.join(__ROOT,'index.html'),'utf8');
+ok('the home page uses the shared globe and links to the full-page view',
+  indexHtml.includes('id="home-anim"')&&indexHtml.includes('assets/globe-anim.js')
+  &&indexHtml.includes('href="globe-anim.html"')&&indexHtml.includes('Open full-page globe')
+  &&!indexHtml.includes('globe_tracks.js')&&!indexHtml.includes('assets/globe.js')
+  &&!indexHtml.includes('unpkg.com/maplibre-gl'));
+ok('the full-page globe is not in the nav script or the sitemap',
+  !fs.readFileSync(path.join(__ROOT,'assets/app.js'),'utf8').includes('globe-anim')
   &&!fs.readFileSync(path.join(__ROOT,'sitemap.xml'),'utf8').includes('globe-anim'));
 
 await viewport(1280,900,false);
@@ -184,6 +188,10 @@ if(view&&view.src){
   &&/\bn\b/.test(drawn.field||'')&&/\b2\b/.test(drawn.width||'')&&drawn.names>=5&&drawn.moved>=1&&drawn.lines>0&&drawn.ships>0&&drawn.icons>=5
   &&frame&&frame.month===frame.expect,
   {frame,drawn});
+ const monthClear=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,map=window.__rvAnim.map;const el=document.querySelector('.rv-anim-month');const canvas=map.getCanvas();const cr=canvas.getBoundingClientRect();const r=el.getBoundingClientRect();const L=r.left-cr.left,T=r.top-cr.top,R=r.right-cr.left,B=r.bottom-cr.top;const zones=[{name:'lakes',lat0:41,lat1:49,lon0:-93,lon1:-76},{name:'gulf',lat0:18,lat1:31,lon0:-98,lon1:-81}];const hit=[];for(const z of zones){let found=false;for(let lat=z.lat0;lat<=z.lat1&&!found;lat+=0.5){for(let lon=z.lon0;lon<=z.lon1;lon+=0.5){const p=map.project([lon,lat]);if(p.x>=L&&p.x<=R&&p.y>=T&&p.y<=B){hit.push(z.name);found=true;break}}}}const c=map.project(A.MONTH_AT);return {at:A.MONTH_AT,hit,inside:c.x>=L&&c.x<=R&&c.y>=T&&c.y<=B,w:Math.round(r.width),h:Math.round(r.height),zoom:+map.getZoom().toFixed(2)}})()`);
+ ok('the month box sits over the US Southwest and stays clear of the Great Lakes and the Gulf',
+  monthClear&&monthClear.at[0]===-104&&monthClear.at[1]===36&&monthClear.inside===true&&monthClear.hit.length===0,
+  monthClear);
  await ev(`document.getElementById('anim-globe').scrollIntoView({block:'center'})`);
  await sleep(300);
  await shot('globe_anim_trails.png',false);
@@ -238,6 +246,57 @@ const stillLater=await ev(`document.getElementById('anim-date').textContent`);
 ok('prefers-reduced-motion shows a static frame and does not autoplay',
   still&&still.reduce===true&&still.pressed==='false'&&still.label==='Play'&&still.date===still.expect&&stillLater===stillDate,
   {still,stillLater});
+
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+const parked=await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('home-anim');if(n)n.style.cssText='position:absolute;top:400vh;left:0;width:100%';});"});
+await nav('index.html',1600);
+const early=await ev(`(()=>{const urls=performance.getEntriesByType('resource').map(e=>e.name);const fb=document.getElementById('anim-fallback');const link=document.querySelector('#home-anim a[href="globe-anim.html"]');return {daily:urls.some(u=>u.indexOf('daily.json')>=0),ml:urls.some(u=>u.indexOf('maplibre')>=0),tracks:urls.some(u=>u.indexOf('globe_tracks')>=0),poster:!!(fb&&!fb.hidden&&fb.querySelector('img')),link:link&&link.textContent,target:link&&link.getAttribute('target'),model:!!(window.__rvAnim&&window.__rvAnim.model)}})()`);
+ok('a home globe below the fold keeps the poster and does not fetch MapLibre or the daily file',
+  early&&early.daily===false&&early.ml===false&&early.tracks===false&&early.poster===true&&early.model===false&&early.link==='Open full-page globe'&&!early.target,
+  early);
+await ev(`(()=>{const n=document.getElementById('home-anim');n.style.cssText='';n.scrollIntoView({block:'center'});return true})()`);
+let home=null;
+for(let i=0;i<40;i++){
+ home=await ev(`(()=>{const a=window.__rvAnim;const b=document.getElementById('anim-play');const fb=document.getElementById('anim-fallback');const urls=performance.getEntriesByType('resource').map(e=>e.name);const tag=document.querySelector('script[src*="maplibre-gl"]');return {src:!!(a&&a.map&&a.map.getSource&&a.map.getSource('anim-ships')),pressed:b&&b.getAttribute('aria-pressed'),poster:!!(fb&&!fb.hidden),daily:urls.some(u=>u.indexOf('daily.json')>=0),tracks:urls.some(u=>u.indexOf('globe_tracks')>=0),sri:tag&&tag.getAttribute('integrity'),cross:tag&&tag.crossOrigin,cap:document.getElementById('anim-caption')&&document.getElementById('anim-caption').textContent}})()`);
+ if(home&&home.src)break;
+ await sleep(500);
+}
+ok('the visible home globe loads AIS positions through the shared player and can play',
+  home&&home.src&&home.daily===true&&home.tracks===false&&home.poster===false&&home.pressed==='true'&&/previous 30 days/.test(home.cap||'')&&/sha384-/.test(home.sri||'')&&home.cross==='anonymous',
+  home);
+const homeMonth=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,map=window.__rvAnim&&window.__rvAnim.map;const el=document.querySelector('.rv-anim-month');if(!map||!el)return null;const cr=map.getCanvas().getBoundingClientRect();const r=el.getBoundingClientRect();const L=r.left-cr.left,T=r.top-cr.top,R=r.right-cr.left,B=r.bottom-cr.top;const zones=[{name:'lakes',lat0:41,lat1:49,lon0:-93,lon1:-76},{name:'gulf',lat0:18,lat1:31,lon0:-98,lon1:-81}];const hit=[];for(const z of zones){let found=false;for(let lat=z.lat0;lat<=z.lat1&&!found;lat+=0.5){for(let lon=z.lon0;lon<=z.lon1;lon+=0.5){const p=map.project([lon,lat]);if(p.x>=L&&p.x<=R&&p.y>=T&&p.y<=B){hit.push(z.name);found=true;break}}}}return {hit,w:Math.round(r.width),h:Math.round(r.height),zoom:+map.getZoom().toFixed(2),at:A.MONTH_AT}})()`);
+ok('the home month box stays clear of the Great Lakes and the Gulf',
+  homeMonth&&homeMonth.hit.length===0&&homeMonth.at[0]===-104&&homeMonth.at[1]===36,
+  homeMonth);
+await ev(`document.getElementById('anim-globe').scrollIntoView({block:'center'})`);
+await sleep(400);
+await shot('home_globe.png',false);
+const homeAxeReady=await ev('typeof axe==="function"||typeof axe==="object"');
+if(!homeAxeReady||homeAxeReady.__err)await send('Runtime.evaluate',{expression:axeSrc,returnByValue:true});
+const homeAxeRes=await send('Runtime.evaluate',{expression:AXE,awaitPromise:true,returnByValue:true});
+const homeAxe=homeAxeRes.result&&homeAxeRes.result.result&&homeAxeRes.result.result.value;
+ok('axe-core reports no WCAG 2.2 AA violations on the home page',homeAxe&&homeAxe.n===0,homeAxe&&homeAxe.n?homeAxe.rules:homeAxe);
+await viewport(320,800,true);
+const homeWide=await ev(`document.documentElement.scrollWidth-document.documentElement.clientWidth`);
+ok('the home page reflows at 320px without a horizontal page scrollbar',typeof homeWide==='number'&&homeWide<=1,homeWide);
+await viewport(1280,900,false);
+const homeExt=await ev(AUDIT);
+ok('home globe credits use target=_blank and rel=noopener, and the full-page link stays in this tab',homeExt&&homeExt.ext>0&&homeExt.ext===homeExt.extOk&&homeExt.intBad===0,homeExt);
+if(parked&&parked.result&&parked.result.identifier)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:parked.result.identifier});
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await nav('index.html',1200);
+let homeStill=null;
+for(let i=0;i<40;i++){
+ homeStill=await ev(`(()=>{const a=window.__rvAnim;const b=document.getElementById('anim-play');if(!a||!a.model||!b||b.disabled)return null;return {pressed:b.getAttribute('aria-pressed'),label:b.textContent,reduce:a.reduce()}})()`);
+ if(homeStill)break;
+ await sleep(400);
+}
+const homeDate=homeStill&&await ev(`document.getElementById('anim-date').textContent`);
+await sleep(1000);
+const homeLater=await ev(`document.getElementById('anim-date').textContent`);
+ok('the home globe stays paused when reduced motion is requested',
+  homeStill&&homeStill.reduce===true&&homeStill.pressed==='false'&&homeStill.label==='Play'&&homeLater===homeDate,
+  {homeStill,homeDate,homeLater});
 
 const fails=t.done('globe_anim');
 t.close();

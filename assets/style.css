@@ -62,7 +62,7 @@ pre.rv-code{background:var(--rv-ink);color:#d6e6f5;padding:1rem;border-radius:.5
 tr.rv-trk-row{cursor:pointer}
 .rv-home-pin-alt{background:#6c757d;box-shadow:0 0 0 2px #6c757d}
 
-/* Home hero: 3D globe of the latest available cruise tracks (assets/globe.js, MapLibre 5 globe projection) */
+/* Home hero: daily AIS globe (assets/globe-anim.js). The still image covers the map until it is ready. */
 .rv-globe-hero{background:radial-gradient(ellipse at 70% 40%,#123a63 0%,#08192d 55%,#050f1c 100%)}
 .rv-globe-wrap{position:relative;width:100%;height:clamp(320px,52vh,560px);border-radius:.75rem;overflow:hidden;background:#06182b}
 .rv-globe-wrap .rv-globe{position:absolute;inset:0;height:auto}
@@ -72,6 +72,9 @@ tr.rv-trk-row{cursor:pointer}
 .rv-globe-fallback img{max-width:100%;max-height:80%;width:auto;height:auto;object-fit:contain;border-radius:.5rem}
 .rv-globe-noscript{position:absolute;inset:auto 0 0 0;margin:0;padding:.5rem;background:rgba(0,0,0,.6)}
 .rv-globe-hero summary{cursor:pointer;color:#cfe2f3}
+.rv-globe-hero .rv-anim-legend a{color:#e6f0fa}
+.rv-globe-wrap .maplibregl-popup-content{padding:0.55rem 1.75rem 0.7rem 0.75rem}
+.rv-globe-wrap .maplibregl-popup-close-button{width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;font-size:1.25rem;line-height:1.5rem;padding:0;right:.15rem;top:.15rem}
 .rv-globe-legend{columns:2 12rem;column-gap:1rem;margin-top:.25rem}
 .rv-globe-legend li{break-inside:avoid;display:flex;align-items:center;gap:.4rem;line-height:1.6}
 .rv-globe-legend a{color:#e6f0fa}
@@ -193,7 +196,7 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  .rv-embed-body{padding:.95rem .75rem 1.1rem}
 }
 
-/* Preview only: daily AIS globe (globe-anim.html). Not used by the home page globe. */
+/* Full-page daily AIS globe (globe-anim.html). The home hero uses the same script. */
 .rv-anim-stage{position:relative;width:100%;height:clamp(320px,62vh,680px);border-radius:.75rem;overflow:hidden;background:#06182b}
 .rv-anim-stage .rv-globe{position:absolute;inset:0;height:auto}
 .rv-anim-fallback{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;background:#06182b;color:#e6f0fa}
