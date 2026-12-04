@@ -16,7 +16,7 @@
   const SCALE=10000;
   const HOLD_MIN=720;
   /* Trailing track length, and the gap that starts a new piece. */
-  const TRAIL_DAYS=7;
+  const TRAIL_DAYS=30;
   const TRAIL_MIN=TRAIL_DAYS*1440;
   const TRAIL_GAP=2*1440;
   const TRAIL_KMH=100;
@@ -238,7 +238,20 @@
     add(b);
     return out;
   }
-  /* Previous 7 days, split at the dateline, at gaps longer than about 2 days, and at jumps faster than about 100 km/h.
+  /* Older than 2 days, drop points that sit close to the last one kept.
+     The last 2 days stay at full track detail. */
+  function thinPiece(pts,minute){
+    if(pts.length<3)return pts;
+    const keep=[pts[0]];
+    for(let i=1;i<pts.length-1;i++){
+      const age=minute-pts[i].t;
+      const minKm=age>7*1440?40:age>2*1440?12:0;
+      if(minKm===0||kmAdj(keep[keep.length-1].p,pts[i].p)>=minKm)keep.push(pts[i]);
+    }
+    keep.push(pts[pts.length-1]);
+    return keep;
+  }
+  /* Previous 30 days, split at the dateline, at gaps longer than about 2 days, and at jumps faster than about 100 km/h.
      Each piece is faded in 7 age bands (older is more transparent). */
   function trailParts(model,id,minute){
     const segs=model&&model.byId&&own(model.byId,id)?model.byId[id].segs:null;
@@ -278,18 +291,19 @@
       let moved=false;
       for(let k=1;k<pts.length;k++)if(kmAdj(pts[0].p,pts[k].p)>2){moved=true;break}
       if(!moved)continue;
+      const slim=thinPiece(pts,minute);
       for(let b=0;b<bands;b++){
         const tLo=minute-TRAIL_MIN+b*span;
         const tHi=b===bands-1?minute+0.001:minute-TRAIL_MIN+(b+1)*span;
         const sl=[];
-        for(let k=0;k<pts.length;k++){
-          const pt=pts[k];
+        for(let k=0;k<slim.length;k++){
+          const pt=slim[k];
           if(pt.t<tLo)continue;
           if(pt.t>tHi){
             if(sl.length)sl.push(pt.p);
             break;
           }
-          if(!sl.length&&k>0)sl.push(pts[k-1].p);
+          if(!sl.length&&k>0)sl.push(slim[k-1].p);
           sl.push(pt.p);
         }
         const line=[];
