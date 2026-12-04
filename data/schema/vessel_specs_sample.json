@@ -1,0 +1,3229 @@
+{
+ "schema": "rv-vessel-specs/2026-12",
+ "status": "proposal",
+ "accessed": "2026-12-04",
+ "note": "Proposal only. This file is not loaded by a page and it does not change data/vessels.json or data/vessel_extra.json.",
+ "vessel": {
+  "id": "MV-0112",
+  "name": "Atlantis",
+  "why": "Big Kahuna is the fictitious Core profile demo (DEMO-KAHUNA in assets/core_profile_demo.js). It is not a registry ship. Atlantis is MV-0112 and is named in both UNOLS spec PDFs, the cruise-planning table, and the R2R vessel API."
+ },
+ "not_used": {
+  "name": "Big Kahuna",
+  "id": "DEMO-KAHUNA",
+  "where": "assets/core_profile_demo.js",
+  "reason": "The file calls it a fictitious ship. No sample values were taken from it."
+ },
+ "factors": {
+  "ft_to_m": "0.3048",
+  "inch_to_m": "0.0254",
+  "ft2_to_m2": "0.09290304",
+  "ft3_to_m3": "0.028316846592",
+  "lt_to_t": "1.0160469",
+  "nm_to_km": "1.852",
+  "us_gallon_in3": "231",
+  "us_gal_to_m3": "0.003785411784",
+  "lbm_to_kg": "0.45359237",
+  "lbf_n": "4.4482216152605",
+  "lbf_to_kn": "0.0044482216152605",
+  "hp_to_kw": "0.74569987158227022",
+  "hp_components": {
+   "ft_lbf_per_s": "550",
+   "ft_to_m": "0.3048",
+   "lbf_n": "4.4482216152605"
+  },
+  "m_s_to_kn": {
+   "num": "3600",
+   "den": "1852"
+  }
+ },
+ "rounding": {
+  "mode": "half_up",
+  "places": {
+   "m": 3,
+   "m2": 2,
+   "m3": 3,
+   "m3/day": 3,
+   "t": 3,
+   "km": 2,
+   "kn": 2,
+   "kW": 3,
+   "kN": 3,
+   "kg": 3
+  },
+  "identity": "Factor 1 and counts and knots that are already knots are stored as published. They are not rounded again.",
+  "field_value": "si_value on a field is set only when every usable reading is a whole-ship figure (no part), none are assumed, and the converted values are identical. Otherwise si_value is null and the readings stay."
+ },
+ "fields": [
+  {
+   "name": "loa_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Length overall. UNOLS 2015 label Length (overall), in feet and inches. UNOLS 2002 column LOA (ft). Cruise-planning column LENGTH (ft). NOAA flier label Length (LOA), in feet; some fliers also print metres. R2R metadata attribute Length (m).",
+   "published_by": [
+    "UNOLS",
+    "NOAA",
+    "R2R"
+   ],
+   "maps_to": "vessels.json len; core loa_m; vessel_extra labels Length and Length overall",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Length (overall)",
+     "published_text": "274'",
+     "published_number": "274",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "LOA (ft)",
+     "published_text": "274",
+     "published_number": "274",
+     "published_unit": "ft",
+     "source_date": "2002-07-05",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m",
+     "note": "Seven values sit in header order on the Atlantis row. The PDF prints no date; CreationDate is 5 July 2002."
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+     "label": "LENGTH (ft)",
+     "published_text": "274",
+     "published_number": "274",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m",
+     "note": "Page prints no date. Fetched 2026-12-04. Global class row, owner cell Navy."
+    },
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "length",
+     "published_text": "83.5",
+     "published_number": "83.5",
+     "published_unit": "m",
+     "factor": "1",
+     "si_value": "83.5",
+     "si_unit": "m",
+     "note": "API field length. Metadata page: Length (m). Fetched 2026-12-04. Already metres, factor 1."
+    }
+   ]
+  },
+  {
+   "name": "lwl_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Length on the waterline. UNOLS 2015 label Length (waterline), in feet and inches. Not on the 2002 sheet, the cruise-planning table, the NOAA fliers, or the R2R vessel metadata.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "76.962",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Length (waterline)",
+     "published_text": "252'6\"",
+     "published_number": "252.5",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "76.962",
+     "si_unit": "m",
+     "note": "252 feet 6 inches = 252.5 ft exactly."
+    }
+   ]
+  },
+  {
+   "name": "beam_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Beam as printed by UNOLS 2015, label Beam, in feet and inches. The sheet does not say moulded or maximum. Not the NOAA breadth field.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core beam_m",
+   "si_value": "16.002",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Beam",
+     "published_text": "52'6\"",
+     "published_number": "52.5",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "16.002",
+     "si_unit": "m",
+     "note": "52 feet 6 inches = 52.5 ft exactly."
+    }
+   ]
+  },
+  {
+   "name": "breadth_moulded_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "NOAA flier label Breadth (moulded), in feet. Moulded breadth, not a synonym of the UNOLS beam cell.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship. No OMAO flier in this set lists it.",
+   "readings": []
+  },
+  {
+   "name": "draft_amidships_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2015 label Draft @ amidships, in feet and inches. Not filled from a column that only says Draft, and not filled from a maximum draft.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "candidate for core draft_m (core calls that navigational draft); not automatic",
+   "si_value": "5.791",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Draft @ amidships",
+     "published_text": "19'",
+     "published_number": "19",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "5.791",
+     "si_unit": "m"
+    }
+   ]
+  },
+  {
+   "name": "draft_unlabeled_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2002 column DRAFT (ft). The header does not say amidships or maximum.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "candidate for core draft_m; not automatic, and not the same cell as Draft @ amidships",
+   "si_value": "5.182",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "DRAFT (ft)",
+     "published_text": "17",
+     "published_number": "17",
+     "published_unit": "ft",
+     "source_date": "2002-07-05",
+     "factor": "0.3048",
+     "si_value": "5.182",
+     "si_unit": "m",
+     "note": "Atlantis row, header order. PDF CreationDate 5 July 2002; no date is printed on the sheet."
+    }
+   ]
+  },
+  {
+   "name": "draft_max_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Maximum draft. NOAA flier label Draft, Maximum, in feet (some fliers also print a centreboard draft). R2R metadata attribute Max Draft (m).",
+   "published_by": [
+    "NOAA",
+    "R2R"
+   ],
+   "maps_to": "vessel_extra label Max draft; candidate for core draft_m only when the source says navigational draft",
+   "si_value": "5",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "max_draft",
+     "published_text": "5",
+     "published_number": "5",
+     "published_unit": "m",
+     "factor": "1",
+     "si_value": "5",
+     "si_unit": "m",
+     "note": "API field max_draft. Metadata page: Max Draft (m). Fetched 2026-12-04."
+    }
+   ]
+  },
+  {
+   "name": "hull_depth_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2015 label Hull Depth @ amidships, in feet and inches.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "8.534",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Hull Depth @ amidships",
+     "published_text": "28'",
+     "published_number": "28",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "8.534",
+     "si_unit": "m"
+    }
+   ]
+  },
+  {
+   "name": "depth_main_deck_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "NOAA flier label Depth to Main Deck, in feet. Not the same label as UNOLS hull depth.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "freeboard_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2015 label Freeboard, in feet.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "2.743",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Freeboard",
+     "published_text": "9",
+     "published_number": "9",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "2.743",
+     "si_unit": "m"
+    }
+   ]
+  },
+  {
+   "name": "side_rail_m",
+   "group": "dimensions",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2015 label Side Rail, in feet.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "31.699",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Side Rail",
+     "published_text": "104",
+     "published_number": "104",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "31.699",
+     "si_unit": "m"
+    }
+   ]
+  },
+  {
+   "name": "gross_tonnage_itc",
+   "group": "tonnage",
+   "type": "integer",
+   "si_unit": null,
+   "definition": "ITC gross tonnage. UNOLS 2015 unit cell GT ITC. Footnote 1: ITC is International Tonnage Convention. Dimensionless. Not a mass, and not displacement.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "vessels.json gt; core gross_tonnage_itc. Do not overwrite gt when the stored figure differs.",
+   "si_value": "3304",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Regulatory Tonnage",
+     "published_text": "3,304",
+     "published_number": "3304",
+     "published_unit": "1",
+     "source_date": "2015-08-18",
+     "si_value": "3304",
+     "note": "Unit cell is GT ITC. Footnote 1 defines ITC. No conversion."
+    }
+   ]
+  },
+  {
+   "name": "displacement_t",
+   "group": "tonnage",
+   "type": "decimal",
+   "si_unit": "t",
+   "definition": "Full-load displacement in metric tonnes. UNOLS 2015 label Displacement (Full Load), unit LT (long tons). NOAA fliers print Displacement in tons, metric tons, or Met. Tons. Convert long tons with 1.0160469. Convert an explicit metric figure with factor 1. Do not convert a bare tons figure.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "core displacement_t. Never copy this into vessels.json gt.",
+   "si_value": "3568.357",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Displacement (Full Load)",
+     "published_text": "3,512",
+     "published_number": "3512",
+     "published_unit": "LT",
+     "source_date": "2015-08-18",
+     "factor": "1.0160469",
+     "si_value": "3568.357",
+     "si_unit": "t",
+     "note": "A superscript 3 is printed on this label. The only footnote 3 on the sheet is about echosounders. That sentence is not applied here."
+    }
+   ]
+  },
+  {
+   "name": "max_science_load_t",
+   "group": "tonnage",
+   "type": "decimal",
+   "si_unit": "t",
+   "definition": "UNOLS 2015 label Maximum Scientific Load, unit LT.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "81.284",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Maximum Scientific Load",
+     "published_text": "80",
+     "published_number": "80",
+     "published_unit": "LT",
+     "source_date": "2015-08-18",
+     "factor": "1.0160469",
+     "si_value": "81.284",
+     "si_unit": "t"
+    }
+   ]
+  },
+  {
+   "name": "lab_main_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Main Lab, unit ft2.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core labs card area_m2, one card, not a directory column",
+   "si_value": "155.71",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Main Lab",
+     "published_text": "1,676",
+     "published_number": "1676",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "155.71",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "lab_wet_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Wet Lab, unit ft2.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core labs card area_m2",
+   "si_value": "21.74",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Wet Lab",
+     "published_text": "234",
+     "published_number": "234",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "21.74",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "lab_additional_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Additional Labs, unit ft2. The sheet does not name the rooms inside this total.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core labs cards only if a later source names the rooms",
+   "si_value": "193.70",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Additional Labs",
+     "published_text": "2,085",
+     "published_number": "2085",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "193.70",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "lab_library_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Library/Conf Rm/Lounge, unit ft2.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "38.83",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Library/Conf Rm/Lounge",
+     "published_text": "418",
+     "published_number": "418",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "38.83",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "lab_temperature_controlled_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Temperature controlled lab space, unit ft2. A cell can list a fridge and a freezer. Parts are not summed.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core labs cards if a later source describes the rooms",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Temperature controlled lab space",
+     "published_text": "63 (fridge)",
+     "published_number": "63",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "5.85",
+     "si_unit": "m2",
+     "part": "fridge"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Temperature controlled lab space",
+     "published_text": "63 (freezer)",
+     "published_number": "63",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "5.85",
+     "si_unit": "m2",
+     "part": "freezer"
+    }
+   ]
+  },
+  {
+   "name": "lab_space_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2002 column LAB SPACE (sq ft). One number for the ship. Not the sum of the 2015 room rows.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "361.39",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "LAB SPACE (sq ft)",
+     "published_text": "3890",
+     "published_number": "3890",
+     "published_unit": "ft2",
+     "source_date": "2002-07-05",
+     "factor": "0.09290304",
+     "si_value": "361.39",
+     "si_unit": "m2",
+     "note": "Atlantis row, header order."
+    }
+   ]
+  },
+  {
+   "name": "science_storage_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Science Storage, unit ft2. Some ships print words instead of a number; only a number is converted.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "46.45",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Science Storage",
+     "published_text": "500",
+     "published_number": "500",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "46.45",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "hazmat_storage_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "Area portion of UNOLS 2015 Sci Hazmat/chemical storage. The unit cell is ft2. The Atlantis cell also prints a cubic-foot volume, stored on hazmat_storage_m3.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "7.43",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Sci Hazmat/chemical storage",
+     "published_text": "80 (800 ft3)",
+     "published_number": "80",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "7.43",
+     "si_unit": "m2",
+     "note": "80 is read as square feet because the unit cell is ft2. The parenthetical is stored on hazmat_storage_m3."
+    }
+   ]
+  },
+  {
+   "name": "hazmat_storage_m3",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m3",
+   "definition": "Volume printed in parentheses in the UNOLS 2015 hazmat cell, unit ft3, when the cell includes one.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "22.653",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Sci Hazmat/chemical storage",
+     "published_text": "80 (800 ft3)",
+     "published_number": "800",
+     "published_unit": "ft3",
+     "source_date": "2015-08-18",
+     "factor": "0.028316846592",
+     "si_value": "22.653",
+     "si_unit": "m3",
+     "note": "800 ft3 is the parenthetical in the same cell as the 80 ft2 area."
+    }
+   ]
+  },
+  {
+   "name": "aft_deck_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label Aft Deck Areas, unit ft2.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core work_decks card area_m2",
+   "si_value": "346.71",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Deck Areas",
+     "published_text": "3,732",
+     "published_number": "3732",
+     "published_unit": "ft2",
+     "source_date": "2015-08-18",
+     "factor": "0.09290304",
+     "si_value": "346.71",
+     "si_unit": "m2"
+    }
+   ]
+  },
+  {
+   "name": "work_deck_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2002 column WORK DECK AREA (sq ft). Not treated as the same cell as Aft Deck Areas.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core work_decks card area_m2 only as its own card, not merged with aft_deck_m2",
+   "si_value": "325.16",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "WORK DECK AREA (sq ft)",
+     "published_text": "3500",
+     "published_number": "3500",
+     "published_unit": "ft2",
+     "source_date": "2002-07-05",
+     "factor": "0.09290304",
+     "si_value": "325.16",
+     "si_unit": "m2",
+     "note": "Atlantis row, header order."
+    }
+   ]
+  },
+  {
+   "name": "ctd_staging_hangar_m2",
+   "group": "areas",
+   "type": "decimal",
+   "si_unit": "m2",
+   "definition": "UNOLS 2015 label CTD Staging Hanger, unit ft2. One cell. The sheet spells Hanger. It does not publish a separate CTD staging area and a separate hangar area.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "CTD Staging Hanger",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "Atlantis cell is a dash. No area is stored.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "van_locations_20ft",
+   "group": "deck",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label 20ft Van Locations, unit number. A range such as 2-4 stays text and is not converted to one count.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "candidate for core van_positions",
+   "si_value": "6",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "20ft Van Locations",
+     "published_text": "6",
+     "published_number": "6",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "6",
+     "si_unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "stern_ramp",
+   "group": "deck",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Stern Ramp, unit yes/no.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Stern Ramp",
+     "published_text": "no",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "removable_bulwarks",
+   "group": "deck",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Removeable Bulwarks (sheet spelling). Free text, for example 100% or a side description. No unit cell.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "100%",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Removeable Bulwarks",
+     "published_text": "100%",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "science_berths",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2002 column SCIENCE BERTHS. The 2015 sheet does not publish a science-only berth count.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "vessels.json berths; core science_berths",
+   "si_value": "37",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "SCIENCE BERTHS",
+     "published_text": "37",
+     "published_number": "37",
+     "published_unit": "count",
+     "source_date": "2002-07-05",
+     "si_value": "37",
+     "si_unit": "count",
+     "note": "Atlantis row, header order."
+    }
+   ]
+  },
+  {
+   "name": "berths_science_martech",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label Science + Mar Techs, under Berths. Science berths and marine-technician berths are one count. Not a NOAA scientist complement.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none. Do not copy into vessels.json berths.",
+   "si_value": "38",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Science + Mar Techs",
+     "published_text": "38",
+     "published_number": "38",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "38",
+     "si_unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "crew_berths",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label Crew, under Berths, unit #. A berth count, not a NOAA crew complement.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core crew_berths",
+   "si_value": "22",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Crew",
+     "published_text": "22",
+     "published_number": "22",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "22",
+     "si_unit": "count",
+     "note": "This Crew row is under the Berths heading."
+    }
+   ]
+  },
+  {
+   "name": "berths_accessible",
+   "group": "berths",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Mobility impaired accessible, unit yes/no/#bunks.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Mobility impaired accessible",
+     "published_text": "no",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "berthing_van",
+   "group": "berths",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Berthing Van Option. Values on the sheet include no and yes/1. The unit cell is #.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Berthing Van Option",
+     "published_text": "no",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "berths_total",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "Total berths. UNOLS 2015 label Total, under Berths. NOAA flier label Total Berths. Same words, separate readings, no silent merge when both exist.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": "60",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Total",
+     "published_text": "60",
+     "published_number": "60",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "60",
+     "si_unit": "count",
+     "note": "Under the Berths heading. 38 + 22 = 60 on this row; the sheet also prints the total."
+    }
+   ]
+  },
+  {
+   "name": "staterooms_single",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Single Staterooms, under Berthing.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "staterooms_double",
+   "group": "berths",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Double Staterooms, under Berthing.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "staterooms_other",
+   "group": "berths",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Other Staterooms. The Sette flier prints 1 four, 1 six, so this stays text.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "officers_mates",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Commissioned Officers/Mates, under Compliment - Maximum (flier spelling).",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "engineers_licensed",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Engineers, Licensed.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "engineers_unlicensed",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Engineer, Unlicensed.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_deck",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Deck, under the maximum complement block.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_survey",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Survey, under the maximum complement block.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_stewards",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Stewards, under the maximum complement block.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_et",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Electronic Technicians, under the maximum complement block.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_usphs",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label USPHS Medical Officer. Present on the Sette, Brown, Lasker, Dyson, and Bigelow text layers. Not present on the Hassler text layer.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "complement_physical_scientist",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Physical Scientist. Printed on the Hassler flier. Not a line on the other five fliers checked.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship. The line is not in the common set.",
+   "readings": []
+  },
+  {
+   "name": "crew_complement",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Total Crew, under Compliment - Maximum. A person count, not UNOLS crew berths.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "candidate for core crew; not core crew_berths",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "scientists_max",
+   "group": "complement",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "NOAA flier label Scientists, under Compliment - Maximum. Not UNOLS science berths and not Science + Mar Techs.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none. Do not copy into vessels.json berths.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "speed_cruise_kn",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "kn",
+   "definition": "Cruising speed in knots. UNOLS 2015 label Cruise Speed, unit kts. NOAA flier label Cruising Speed. The NOAA ship page label is Speed; on the four pages checked it matched Cruising Speed and not Emergency Speed. Knots are kept.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "core speed_cruise_kn",
+   "si_value": "11",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Cruise Speed",
+     "published_text": "11",
+     "published_number": "11",
+     "published_unit": "kn",
+     "source_date": "2015-08-18",
+     "si_value": "11",
+     "si_unit": "kn"
+    }
+   ]
+  },
+  {
+   "name": "speed_max_kn",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "kn",
+   "definition": "Maximum speed in knots. UNOLS 2015 label Max Speed, unit kts. R2R metadata attribute Max Speed (m/s), converted with 3600/1852. NOAA publishes Emergency Speed, which is a different field.",
+   "published_by": [
+    "UNOLS",
+    "R2R"
+   ],
+   "maps_to": "core speed_max_kn; vessel_extra label Max speed",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Max Speed",
+     "published_text": "15",
+     "published_number": "15",
+     "published_unit": "kn",
+     "source_date": "2015-08-18",
+     "si_value": "15",
+     "si_unit": "kn"
+    },
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "max_speed",
+     "published_text": "7.7",
+     "published_number": "7.7",
+     "published_unit": "m/s",
+     "factor": {
+      "num": "3600",
+      "den": "1852"
+     },
+     "si_value": "14.97",
+     "si_unit": "kn",
+     "note": "API field max_speed. Metadata page: Max Speed (m/s). 1 knot = 1852/3600 m/s."
+    }
+   ]
+  },
+  {
+   "name": "speed_emergency_kn",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "kn",
+   "definition": "NOAA flier label Emergency Speed. Not used as maximum speed.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "speed_unlabeled_kn",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "kn",
+   "definition": "UNOLS 2002 column SPEED (knots). The header does not say cruise, maximum, or emergency.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none. Do not copy into speed_cruise_kn or speed_max_kn.",
+   "si_value": "12",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "SPEED (knots)",
+     "published_text": "12",
+     "published_number": "12",
+     "published_unit": "kn",
+     "source_date": "2002-07-05",
+     "si_value": "12",
+     "si_unit": "kn",
+     "note": "Atlantis row, header order."
+    }
+   ]
+  },
+  {
+   "name": "range_km",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "km",
+   "definition": "Range in kilometres. UNOLS 2015 label Range, unit nm, footnote 2 Dependent on vessel speed. Some 2015 cells also print a speed in the cell. UNOLS 2002 column RANGE (nm). NOAA flier label Range (nm). The NOAA ship page says nautical miles and does not name a speed.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "core range_nm, which stays in nautical miles until a later change. This proposal's stored unit is km.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Range",
+     "published_text": "17,280",
+     "published_number": "17280",
+     "published_unit": "nm",
+     "source_date": "2015-08-18",
+     "factor": "1.852",
+     "si_value": "32002.56",
+     "si_unit": "km",
+     "note": "Footnote 2 says dependent on vessel speed. The Atlantis cell does not name a speed."
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "RANGE (nm)",
+     "published_text": "11300",
+     "published_number": "11300",
+     "published_unit": "nm",
+     "source_date": "2002-07-05",
+     "factor": "1.852",
+     "si_value": "20927.60",
+     "si_unit": "km",
+     "note": "Atlantis row, header order. No speed is printed."
+    }
+   ]
+  },
+  {
+   "name": "range_condition",
+   "group": "performance",
+   "type": "string",
+   "si_unit": null,
+   "definition": "Speed or other limit printed for the range. For Atlantis the 2015 cell has no speed; the sheet footnote is stored so the limit is not invented as cruise speed.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "Dependent on vessel speed",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Range footnote 2",
+     "published_text": "Dependent on vessel speed",
+     "source_date": "2015-08-18",
+     "note": "Sheet footnote, not a speed typed in the Atlantis cell."
+    }
+   ]
+  },
+  {
+   "name": "endurance_days",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "days",
+   "definition": "Endurance in days. UNOLS 2015 label Endurance. UNOLS 2002 column Endurance (days). NOAA flier label Endurance (days). NOAA ship page label Endurance.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "core endurance_days",
+   "si_value": "60",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Endurance",
+     "published_text": "60",
+     "published_number": "60",
+     "published_unit": "days",
+     "source_date": "2015-08-18",
+     "si_value": "60",
+     "si_unit": "days",
+     "note": "The Atlantis cell is 60. The next column, Langseth, is 60 (fuel limited) and is not copied here."
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "Endurance (days)",
+     "published_text": "60",
+     "published_number": "60",
+     "published_unit": "days",
+     "source_date": "2002-07-05",
+     "si_value": "60",
+     "si_unit": "days",
+     "note": "Atlantis row, header order."
+    }
+   ]
+  },
+  {
+   "name": "endurance_limited_by",
+   "group": "performance",
+   "type": "string",
+   "si_unit": null,
+   "definition": "What limits endurance, when a source says so. UNOLS 2015 writes it in the Endurance cell for some ships. NOAA flier label Endurance Constraint. Core key endurance_limited_by.",
+   "published_by": [
+    "UNOLS",
+    "NOAA"
+   ],
+   "maps_to": "core endurance_limited_by",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "The Atlantis 2015 cell is 60 with no limit words. The 2002 cell is 60 with no limit words. NOAA does not publish this ship.",
+   "readings": []
+  },
+  {
+   "name": "fuel_capacity_m3",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "m3",
+   "definition": "UNOLS 2015 label Fuel Capacity, unit gallons. Read as US liquid gallons.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "1012.749",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Fuel Capacity",
+     "published_text": "267,540",
+     "published_number": "267540",
+     "published_unit": "US gal",
+     "source_date": "2015-08-18",
+     "factor": "0.003785411784",
+     "si_value": "1012.749",
+     "si_unit": "m3",
+     "note": "The sheet says gallons. US liquid gallon is assumed."
+    }
+   ]
+  },
+  {
+   "name": "fuel_use_m3_per_day",
+   "group": "performance",
+   "type": "decimal",
+   "si_unit": "m3/day",
+   "definition": "UNOLS 2015 label Fuel Consumption (avg est), unit gal/day. Read as US liquid gallons per day.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "11.356",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Fuel Consumption (avg est)",
+     "published_text": "3,000",
+     "published_number": "3000",
+     "published_unit": "US gal/day",
+     "source_date": "2015-08-18",
+     "factor": "0.003785411784",
+     "si_value": "11.356",
+     "si_unit": "m3/day",
+     "note": "Average estimate, as the label says."
+    }
+   ]
+  },
+  {
+   "name": "bow_thruster_type",
+   "group": "propulsion",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Bow Thruster- type (sheet hyphenation), unit type.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core bow_thruster_type",
+   "si_value": null,
+   "text_value": "360o azimuthing jet",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Bow Thruster- type",
+     "published_text": "360o azimuthing jet",
+     "source_date": "2015-08-18",
+     "note": "The text layer has 360, a superscript o, then azimuthing jet. The superscript o is kept as the letter o."
+    }
+   ]
+  },
+  {
+   "name": "bow_thruster_kw",
+   "group": "propulsion",
+   "type": "decimal",
+   "si_unit": "kW",
+   "definition": "UNOLS 2015 label Bow Thruster, unit hp. Converted as mechanical horsepower, 550 ft-lbf/s.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core bow_thruster_hp, which stores horsepower. The published horsepower stays on the reading.",
+   "si_value": "879.926",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Bow Thruster",
+     "published_text": "1,180",
+     "published_number": "1180",
+     "published_unit": "hp",
+     "source_date": "2015-08-18",
+     "factor": "0.74569987158227022",
+     "si_value": "879.926",
+     "si_unit": "kW",
+     "note": "Mechanical horsepower. The sheet does not say metric horsepower or electrical kilowatts."
+    }
+   ]
+  },
+  {
+   "name": "propulsion_type",
+   "group": "propulsion",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Main Propulsion - type, unit type.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core propulsion_type",
+   "si_value": null,
+   "text_value": "diesel-electric, azimuthing stern thrusters",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Main Propulsion - type",
+     "published_text": "diesel-electric, azimuthing stern thrusters",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "propulsion_power_kw",
+   "group": "propulsion",
+   "type": "decimal",
+   "si_unit": "kW",
+   "definition": "UNOLS 2015 label Main Propulsion, unit hp. Atlantis prints 2 x 3,000. Each figure is converted. No combined total is stored, because the sheet does not print one.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "not core shaft_hp. That core field is one shaft figure, and this cell is two thrusters.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Main Propulsion",
+     "published_text": "2 x 3,000",
+     "published_number": "3000",
+     "published_unit": "hp",
+     "source_date": "2015-08-18",
+     "factor": "0.74569987158227022",
+     "si_value": "2237.100",
+     "si_unit": "kW",
+     "note": "Count is 2. The converted value is for each 3,000 hp, not a sum.",
+     "part": "each"
+    }
+   ]
+  },
+  {
+   "name": "below_ices_209",
+   "group": "propulsion",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label URN: Below ICES 209 limits?, unit yes/no.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "URN: Below ICES 209 limits?",
+     "published_text": "no",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "ice_class",
+   "group": "propulsion",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Ice Class, unit class. NOAA FSV fliers add an ABS ice-class note on a later page; that note is not a shared scalar on every flier.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core ice_class in assets/core_profile.js. The Core_Profile_2026-11-30.md scalar table does not list ice_class.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Ice Class",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "The 2015 cell is a dash. That is not stored as zero.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "dp_class",
+   "group": "propulsion",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Dynamic Positioning Certification, unit rating. Example value DP-0.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core dp_class",
+   "si_value": null,
+   "text_value": "DP-0",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Dynamic Positioning Certification",
+     "published_text": "DP-0",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "hull_number",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier and NOAA ship page label Hull Number. Examples R335, R104, S-250.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "vessels.json hull. That directory field also holds Navy designations such as AGOR-25, so the two schemes stay in separate proposal fields.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship. Its directory hull is the designation, stored on designation.",
+   "readings": []
+  },
+  {
+   "name": "designation",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "R2R metadata attribute Designation, described there as typically for military-owned vessels. API field designation.",
+   "published_by": [
+    "R2R"
+   ],
+   "maps_to": "vessels.json hull when the stored hull is this designation",
+   "si_value": null,
+   "text_value": "AGOR-25",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "designation",
+     "published_text": "AGOR-25",
+     "note": "Fetched 2026-12-04. Metadata example is AGOR-27 for a different ship."
+    }
+   ]
+  },
+  {
+   "name": "call_sign",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "Call sign. NOAA flier label Call Sign. R2R metadata attribute Radio Sign, API field call_sign. The fliers checked do not use the label Call Letters.",
+   "published_by": [
+    "NOAA",
+    "R2R"
+   ],
+   "maps_to": "vessels.json cs",
+   "si_value": null,
+   "text_value": "KAQP",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "call_sign",
+     "published_text": "KAQP",
+     "note": "Fetched 2026-12-04. NOAA does not publish a call sign for this ship in the fliers checked."
+    }
+   ]
+  },
+  {
+   "name": "unols_class",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "R2R API field unols_class. A single letter on this payload. The R2R metadata requirements table does not list this attribute.",
+   "published_by": [
+    "R2R"
+   ],
+   "maps_to": "vessel_status.json unols_class",
+   "si_value": null,
+   "text_value": "G",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "unols_class",
+     "published_text": "G",
+     "note": "API field. Not in the metadata requirements table fetched the same day."
+    }
+   ]
+  },
+  {
+   "name": "designer",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Designer.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "builder",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "Builder. NOAA flier label Builder. The NOAA ship page states a builder in the About paragraph, which is a separate reading from the flier label.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "core builder",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "No builder line on the UNOLS sheets or the R2R vessel metadata. NOAA does not publish this ship.",
+   "readings": []
+  },
+  {
+   "name": "launched",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Launched. A date as printed, not a converted year.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none. Do not write this into vessels.json built without a review.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "delivered",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Delivered. Distinct from Launched and Commissioned.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "candidate year for core year_built and vessels.json built, only after a review picks which date",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "commissioned",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Commissioned. The ship page About paragraph also states a commissioned date.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none. Not an automatic fill for vessels.json built.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "hull_description",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Hull Description. Examples include Welded steel and SWATH.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "candidate for core hull_type",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "general_classification",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label General Classification. The ship page label Type of Ship is a different reading and can disagree.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "home_port",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Home Port. The ship page label is Homeport and the place names can differ in wording.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "vessels.json homeport, only when the reading is the port itself and not a mailing address",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship. The cruise-planning table has no home-port column.",
+   "readings": []
+  },
+  {
+   "name": "marine_operations_center",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Marine Operations Center.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "port_office",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Port Office.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "area_of_operations",
+   "group": "identity",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Regular Area of Operations.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "a_frame_height_m",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Height from the UNOLS 2015 A-frame Dimensions cell, unit H(ft) x W(ft).",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core handling card max_clearance_m",
+   "si_value": "5.486",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "A-frame Dimensions",
+     "published_text": "18' x 16'",
+     "published_number": "18",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "5.486",
+     "si_unit": "m",
+     "note": "Height from the cell 18' x 16'. Second line of the same cell: Alvin LARS."
+    }
+   ]
+  },
+  {
+   "name": "a_frame_width_m",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Width from the UNOLS 2015 A-frame Dimensions cell, unit H(ft) x W(ft).",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core handling card",
+   "si_value": "4.877",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "A-frame Dimensions",
+     "published_text": "18' x 16'",
+     "published_number": "16",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "4.877",
+     "si_unit": "m",
+     "note": "Width from the cell 18' x 16'. Second line of the same cell: Alvin LARS."
+    }
+   ]
+  },
+  {
+   "name": "a_frame_swl_kn",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "kN",
+   "definition": "UNOLS 2015 label A-frame Rating, unit SWT (lbf). The Atlantis cell includes a factor-of-safety note, which is kept.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core handling card swl_kg is a mass. This cell is a force in lbf, so it does not map onto swl_kg.",
+   "si_value": "222.411",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "A-frame Rating",
+     "published_text": "50,000 w/2:1 FS",
+     "published_number": "50000",
+     "published_unit": "lbf",
+     "source_date": "2015-08-18",
+     "factor": "0.0044482216152605",
+     "si_value": "222.411",
+     "si_unit": "kN",
+     "note": "w/2:1 FS is part of the cell. The 50,000 is converted as pounds-force. The safety factor is not applied a second time."
+    }
+   ]
+  },
+  {
+   "name": "starboard_frame",
+   "group": "handling",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Starboard A-frame/J-frame, unit H(ft) x W(ft), and the following Rating row, unit SWT (lbf).",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core handling card",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Starboard A-frame/J-frame",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "Atlantis dimension cell and the rating cell are dashes.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "aft_crane_reach_m",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "UNOLS 2015 label Aft Crane Reach, unit ft.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core cargo_cranes card max_reach_m",
+   "si_value": "19.812",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Crane Reach",
+     "published_text": "65'",
+     "published_number": "65",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "19.812",
+     "si_unit": "m"
+    }
+   ]
+  },
+  {
+   "name": "aft_crane_lift_kg",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "kg",
+   "definition": "UNOLS 2015 label Aft Crane(s) Lift, unit SWT (lbm). Atlantis has two ranges in the cell. Endpoints are converted. No single lift is chosen.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core cargo_cranes card swl_max_reach_kg, only when one figure is a single safe working load. These ranges are not that.",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Crane(s) Lift",
+     "published_text": "3,400-42,000",
+     "published_number": "3400",
+     "published_unit": "lbm",
+     "source_date": "2015-08-18",
+     "factor": "0.45359237",
+     "si_value": "1542.214",
+     "si_unit": "kg",
+     "part": "range 1 low"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Crane(s) Lift",
+     "published_text": "3,400-42,000",
+     "published_number": "42000",
+     "published_unit": "lbm",
+     "source_date": "2015-08-18",
+     "factor": "0.45359237",
+     "si_value": "19050.880",
+     "si_unit": "kg",
+     "part": "range 1 high"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Crane(s) Lift",
+     "published_text": "1,700-21,000",
+     "published_number": "1700",
+     "published_unit": "lbm",
+     "source_date": "2015-08-18",
+     "factor": "0.45359237",
+     "si_value": "771.107",
+     "si_unit": "kg",
+     "part": "range 2 low"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Aft Crane(s) Lift",
+     "published_text": "1,700-21,000",
+     "published_number": "21000",
+     "published_unit": "lbm",
+     "source_date": "2015-08-18",
+     "factor": "0.45359237",
+     "si_value": "9525.440",
+     "si_unit": "kg",
+     "part": "range 2 high"
+    }
+   ]
+  },
+  {
+   "name": "foredeck_crane",
+   "group": "handling",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Foredeck Crane, unit SWT (lbm).",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core cargo_cranes card",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Foredeck Crane",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "The 2015 cell is a dash. That is not stored as zero.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "permanent_winches",
+   "group": "handling",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label Permanent Winches, unit #.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "count of core winches cards, not a capacity",
+   "si_value": "4",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Permanent Winches",
+     "published_text": "4",
+     "published_number": "4",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "4",
+     "si_unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "winch_wire_length_m",
+   "group": "handling",
+   "type": "decimal",
+   "si_unit": "m",
+   "definition": "Length token in the UNOLS 2015 rows Winch Wire type and length through length 4. The unit cell says type, L (m). 10K is read as 10000 under that unit. The cable description is not converted.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core winches card wire_length_m and wire_type",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Winch Wire type and length",
+     "published_text": "0.322EM, 10K",
+     "published_number": "10000",
+     "published_unit": "m",
+     "source_date": "2015-08-18",
+     "factor": "1",
+     "si_value": "10000",
+     "si_unit": "m",
+     "note": "10K is read as 10000 because the unit cell says L (m). 0.322EM is left as cable description. Assumed parse.",
+     "assumed": true,
+     "part": "wire 1"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Winch Wire type and length 2",
+     "published_text": "1/4\", 10K",
+     "published_number": "10000",
+     "published_unit": "m",
+     "source_date": "2015-08-18",
+     "factor": "1",
+     "si_value": "10000",
+     "si_unit": "m",
+     "note": "Same 10K reading. 1/4 inch is the printed cable description and is not converted.",
+     "assumed": true,
+     "part": "wire 2"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Winch Wire type and length 3",
+     "published_text": "9/16\", 10K",
+     "published_number": "10000",
+     "published_unit": "m",
+     "source_date": "2015-08-18",
+     "factor": "1",
+     "si_value": "10000",
+     "si_unit": "m",
+     "note": "Same 10K reading.",
+     "assumed": true,
+     "part": "wire 3"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Winch Wire type and length 4",
+     "published_text": "0.681EO, 10K",
+     "published_number": "10000",
+     "published_unit": "m",
+     "source_date": "2015-08-18",
+     "factor": "1",
+     "si_value": "10000",
+     "si_unit": "m",
+     "note": "Same 10K reading. 0.681EO is left as cable description.",
+     "assumed": true,
+     "part": "wire 4"
+    }
+   ]
+  },
+  {
+   "name": "load_handling_system",
+   "group": "handling",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Load Handling System (LHS), unit yes/no.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "yes",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Load Handling System (LHS)",
+     "published_text": "yes",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "met_instrumentation",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Met Instrumentation. Free text.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core instruments cards",
+   "si_value": null,
+   "text_value": "wind speed/direction, barometer, temp, relative humidity, long and short wave radiation, PAR",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Met Instrumentation",
+     "published_text": "wind speed/direction, barometer, temp, relative humidity, long and short wave radiation, PAR",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "met_tower",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Met Tower, unit yes/no.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "yes",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Met Tower",
+     "published_text": "yes",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "retractable_centerboard",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Retractable Centerboard, unit yes/no.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Retractable Centerboard",
+     "published_text": "no",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "adcp_khz",
+   "group": "science_fit",
+   "type": "decimal",
+   "si_unit": "kHz",
+   "definition": "UNOLS 2015 label ADCP(s), unit kHz. Already a frequency.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core instruments card rating",
+   "si_value": "75",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "ADCP(s)",
+     "published_text": "75",
+     "published_number": "75",
+     "published_unit": "kHz",
+     "source_date": "2015-08-18",
+     "factor": "1",
+     "si_value": "75",
+     "si_unit": "kHz"
+    }
+   ]
+  },
+  {
+   "name": "multibeam",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Multibeam sonar, unit KHz. Atlantis cell is not a single clean number.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core instruments card",
+   "si_value": null,
+   "text_value": "12 kHz; (1 x1 Array)",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Multibeam sonar",
+     "published_text": "12 kHz; (1 x1 Array)",
+     "source_date": "2015-08-18",
+     "note": "The text layer also has a superscript o on each 1. Those marks are not read as a beam angle."
+    }
+   ]
+  },
+  {
+   "name": "echosounders",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Echosounder(s), unit kHz. Footnote 3: Includes Fisheries Accoustics and Sub-bottom profilers (sheet spelling Accoustics).",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core instruments cards",
+   "si_value": null,
+   "text_value": "3.5, 12",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Echosounder(s)",
+     "published_text": "3.5, 12",
+     "source_date": "2015-08-18",
+     "note": "Unit cell kHz. Footnote 3 applies to this row."
+    }
+   ]
+  },
+  {
+   "name": "transducer_wells",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Open Transducer well locations, unit yes/no/#.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": "no/",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Open Transducer well locations",
+     "published_text": "no/",
+     "source_date": "2015-08-18",
+     "note": "The text layer ends in a slash. No count was taken from it."
+    }
+   ]
+  },
+  {
+   "name": "work_boats",
+   "group": "science_fit",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label Work/Rescue boats, unit #/#. Atlantis cell is the single number 2.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "2",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Work/Rescue boats",
+     "published_text": "2",
+     "published_number": "2",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "2",
+     "si_unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "fume_hoods",
+   "group": "science_fit",
+   "type": "integer",
+   "si_unit": "count",
+   "definition": "UNOLS 2015 label Fume Hoods, unit #.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": "4",
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Fume Hoods",
+     "published_text": "4",
+     "published_number": "4",
+     "published_unit": "count",
+     "source_date": "2015-08-18",
+     "si_value": "4",
+     "si_unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "science_seawater",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Science seawater system, unit pipe type.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core van_sea_water is about van positions, not this pipe",
+   "si_value": null,
+   "text_value": "teflon-lined stainless steel",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Science seawater system",
+     "published_text": "teflon-lined stainless steel",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "seismic_compressors",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Seismic Air Compressors, unit #/scfm.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Seismic Air Compressors",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "The 2015 cell is a dash. That is not stored as zero.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "satellite_band",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Satellite Band.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "core comms cards and core internet",
+   "si_value": null,
+   "text_value": "C(HiSeasNet), L(FBB)",
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Satellite Band",
+     "published_text": "C(HiSeasNet), L(FBB)",
+     "source_date": "2015-08-18"
+    }
+   ]
+  },
+  {
+   "name": "telecom_center",
+   "group": "science_fit",
+   "type": "string",
+   "si_unit": null,
+   "definition": "UNOLS 2015 label Telecommunications center.",
+   "published_by": [
+    "UNOLS"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Telecommunications center",
+     "published_text": "-",
+     "source_date": "2015-08-18",
+     "note": "The 2015 cell is a dash. That is not stored as zero.",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "name": "medical_facilities",
+   "group": "noaa_text",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Medical Facilities. A sentence, not a count, on the fliers checked.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  },
+  {
+   "name": "food_seating",
+   "group": "noaa_text",
+   "type": "string",
+   "si_unit": null,
+   "definition": "NOAA flier label Food Service Seating Capacity. Room names differ by ship, so the value stays text.",
+   "published_by": [
+    "NOAA"
+   ],
+   "maps_to": "none",
+   "si_value": null,
+   "text_value": null,
+   "coverage": "Atlantis is not a NOAA ship.",
+   "readings": []
+  }
+ ],
+ "worked_examples": [
+  {
+   "name": "sette_displacement_tons",
+   "ship": "Oscar Elton Sette",
+   "definition": "Fliers that say tons, with no long, metric, or short, are not converted.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Oscar%20Elton%20Sette%20-%20Final%2025FEB2014.pdf",
+     "source_date": "2013-12-06",
+     "label": "Displacement",
+     "published_text": "2,014 tons",
+     "published_number": "2014",
+     "published_unit": "tons",
+     "convert": false,
+     "si_value": null,
+     "note": "Printed update date 12/6/2013. The word tons is not qualified."
+    }
+   ]
+  },
+  {
+   "name": "brown_displacement_tons",
+   "ship": "Ronald H. Brown",
+   "definition": "Same bare tons rule on a second flier.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/RB_Specifications_4-16-2015.pdf",
+     "source_date": "2015-04-16",
+     "label": "Displacement",
+     "published_text": "3,250 tons",
+     "published_number": "3250",
+     "published_unit": "tons",
+     "convert": false,
+     "si_value": null,
+     "note": "Printed update date 4/16/2015."
+    }
+   ]
+  },
+  {
+   "name": "bigelow_displacement_tons",
+   "ship": "Henry B. Bigelow",
+   "definition": "Bare tons again. The running header of this file says Bell M. Shimada; the ship block says Henry B. Bigelow, hull R225.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/HB%20SpecSheet%2002JUL2018.pdf",
+     "source_date": "2015-03-14",
+     "label": "Displacement",
+     "published_text": "2479 tons",
+     "published_number": "2479",
+     "published_unit": "tons",
+     "convert": false,
+     "si_value": null,
+     "note": "Page text says Updated 3/14/2015. File name says 02JUL2018. Running header names Shimada."
+    }
+   ]
+  },
+  {
+   "name": "lasker_displacement_t",
+   "ship": "Reuben Lasker",
+   "definition": "Explicit metric tons. Factor 1. No long-ton conversion.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": "2524",
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Reuben%20Lasker%20-%20Final.pdf",
+     "label": "Displacement",
+     "published_text": "2524 metric tons",
+     "published_number": "2524",
+     "published_unit": "metric tons",
+     "factor": "1",
+     "si_value": "2524",
+     "si_unit": "t",
+     "note": "Printed update date 1/31/2014. The words metric tons are on the flier."
+    }
+   ]
+  },
+  {
+   "name": "hassler_displacement_t",
+   "ship": "Ferdinand R. Hassler",
+   "definition": "Explicit metric tons, with a decimal.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": "744.40",
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Ferdinand%20Hassler%20-%20Final%2010Jan2014.pdf",
+     "label": "Displacement",
+     "published_text": "744.40 metric tons",
+     "published_number": "744.40",
+     "published_unit": "metric tons",
+     "factor": "1",
+     "si_value": "744.40",
+     "si_unit": "t",
+     "note": "Printed update date 1/10/2014."
+    }
+   ]
+  },
+  {
+   "name": "dyson_displacement_t",
+   "ship": "Oscar Dyson",
+   "definition": "Met. Tons is read as metric tonnes. The abbreviation is an assumption.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Oscar%20Dyson%20-%20Final.pdf",
+     "label": "Displacement",
+     "published_text": "2479 Met. Tons",
+     "published_number": "2479",
+     "published_unit": "Met. Tons",
+     "factor": "1",
+     "si_value": "2479",
+     "si_unit": "t",
+     "note": "Printed update date 12/6/2013. Met. Tons is read as metric tonnes. Marked assumed.",
+     "assumed": true
+    }
+   ]
+  },
+  {
+   "name": "brown_loa_m",
+   "ship": "Ronald H. Brown",
+   "definition": "The flier prints feet and a parenthetical metre figure. Both are kept. They are not forced to one value.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/RB_Specifications_4-16-2015.pdf",
+     "label": "Length (LOA - FT)",
+     "published_text": "274 ft (83.5 m)",
+     "published_number": "274",
+     "published_unit": "ft",
+     "source_date": "2015-04-16",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m"
+    },
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/RB_Specifications_4-16-2015.pdf",
+     "label": "Length (LOA - FT)",
+     "published_text": "274 ft (83.5 m)",
+     "published_number": "83.5",
+     "published_unit": "m",
+     "source_date": "2015-04-16",
+     "factor": "1",
+     "si_value": "83.5",
+     "si_unit": "m",
+     "note": "Parenthetical metres as printed by NOAA, not recomputed."
+    }
+   ]
+  },
+  {
+   "name": "langseth_loa_m",
+   "ship": "Marcus G. Langseth",
+   "definition": "Three published lengths. The field value stays empty because they differ.",
+   "published_by": [
+    "UNOLS",
+    "R2R"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Length (overall)",
+     "published_text": "237'3\"",
+     "published_feet": "237",
+     "published_inches": "3",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "72.314",
+     "si_unit": "m",
+     "source_date": "2015-08-18",
+     "note": "237 feet 3 inches. Column order on page 1: Atlantis, Langseth, Revelle, Sikuliaq, Thompson."
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+     "label": "LENGTH (ft)",
+     "published_text": "235",
+     "published_number": "235",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "71.628",
+     "si_unit": "m",
+     "note": "Cruise-planning row. Page prints no date. Fetched 2026-12-04."
+    },
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "length",
+     "published_text": "71.6",
+     "published_number": "71.6",
+     "published_unit": "m",
+     "factor": "1",
+     "si_value": "71.6",
+     "si_unit": "m",
+     "note": "API length for Marcus G. Langseth. Fetched 2026-12-04."
+    }
+   ]
+  },
+  {
+   "name": "revelle_loa_m",
+   "ship": "Roger Revelle",
+   "definition": "Four published lengths. The field value stays empty because they differ.",
+   "published_by": [
+    "UNOLS",
+    "R2R"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Length (overall)",
+     "published_text": "273'2\"",
+     "published_feet": "273",
+     "published_inches": "2",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "83.261",
+     "si_unit": "m",
+     "source_date": "2015-08-18"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "label": "LOA (ft)",
+     "published_text": "274",
+     "published_number": "274",
+     "published_unit": "ft",
+     "source_date": "2002-07-05",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m",
+     "note": "2002 sheet, Revelle row, header order."
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+     "label": "LENGTH (ft)",
+     "published_text": "274",
+     "published_number": "274",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "83.515",
+     "si_unit": "m",
+     "note": "Cruise-planning row. Fetched 2026-12-04."
+    },
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "length",
+     "published_text": "84.4",
+     "published_number": "84.4",
+     "published_unit": "m",
+     "factor": "1",
+     "si_value": "84.4",
+     "si_unit": "m",
+     "note": "API length for Roger Revelle. Fetched 2026-12-04."
+    }
+   ]
+  },
+  {
+   "name": "sikuliaq_loa_m",
+   "ship": "Sikuliaq",
+   "definition": "UNOLS length and the R2R length. The field value stays empty because 79.553 m and 80 m differ at three decimal places.",
+   "published_by": [
+    "UNOLS",
+    "R2R"
+   ],
+   "si_value": null,
+   "readings": [
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "label": "Length (overall)",
+     "published_text": "261'",
+     "published_number": "261",
+     "published_unit": "ft",
+     "source_date": "2015-08-18",
+     "factor": "0.3048",
+     "si_value": "79.553",
+     "si_unit": "m"
+    },
+    {
+     "source": "UNOLS",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+     "label": "LENGTH (ft)",
+     "published_text": "261",
+     "published_number": "261",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "79.553",
+     "si_unit": "m",
+     "note": "Cruise-planning row. Fetched 2026-12-04."
+    },
+    {
+     "source": "R2R",
+     "source_url": "https://service.rvdata.us/api/vessel/",
+     "label": "length",
+     "published_text": "80",
+     "published_number": "80",
+     "published_unit": "m",
+     "factor": "1",
+     "si_value": "80",
+     "si_unit": "m",
+     "note": "API length for Sikuliaq. Fetched 2026-12-04."
+    }
+   ]
+  },
+  {
+   "name": "sette_loa_m",
+   "ship": "Oscar Elton Sette",
+   "definition": "Flier LOA and the ship page Length are the same 224 ft. Shown so the foot factor is checked on a NOAA hull.",
+   "published_by": [
+    "NOAA"
+   ],
+   "si_value": "68.275",
+   "readings": [
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Oscar%20Elton%20Sette%20-%20Final%2025FEB2014.pdf",
+     "label": "Length (LOA - ft.)",
+     "published_text": "224",
+     "published_number": "224",
+     "published_unit": "ft",
+     "source_date": "2013-12-06",
+     "factor": "0.3048",
+     "si_value": "68.275",
+     "si_unit": "m"
+    },
+    {
+     "source": "NOAA",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+     "label": "Length",
+     "published_text": "224.00 ft",
+     "published_number": "224.00",
+     "published_unit": "ft",
+     "factor": "0.3048",
+     "si_value": "68.275",
+     "si_unit": "m",
+     "note": "Ship page Specifications block, fetched 2026-12-04. The page does not print a date."
+    }
+   ]
+  }
+ ],
+ "directory_snapshot": {
+  "file": "data/vessels.json",
+  "note": "Copied from the directory so the conflicts can be checked. Not a new measurement.",
+  "rows": [
+   {
+    "id": "MV-0112",
+    "name": "Atlantis",
+    "len": 83.5,
+    "gt": "3200",
+    "berths": "37",
+    "hull": "AGOR-25",
+    "cs": "KAQP",
+    "built": "1997"
+   },
+   {
+    "id": "MV-0600",
+    "name": "Marcus G Langseth",
+    "len": 71.0,
+    "gt": null,
+    "berths": "35",
+    "hull": null,
+    "cs": "WDC6698",
+    "built": "1991"
+   },
+   {
+    "id": "MV-0764",
+    "name": "Oscar Elton Sette",
+    "len": 68.3,
+    "gt": "2014",
+    "berths": "20",
+    "hull": "R335",
+    "cs": "WTEE",
+    "built": "1988"
+   },
+   {
+    "id": "MV-0893",
+    "name": "Roger Revelle",
+    "len": 83.0,
+    "gt": "3350",
+    "berths": "37",
+    "hull": "AGOR-24",
+    "cs": "KAOU",
+    "built": "1996"
+   },
+   {
+    "id": "MV-0894",
+    "name": "Ronald H. Brown",
+    "len": 83.5,
+    "gt": "3250",
+    "berths": "30",
+    "hull": "R104",
+    "cs": "WTEC",
+    "built": "1997"
+   },
+   {
+    "id": "MV-0988",
+    "name": "Sikuliaq",
+    "len": 79.2,
+    "gt": null,
+    "berths": "24",
+    "hull": null,
+    "cs": "WDN7246",
+    "built": "2013"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "unols-vesselspecs-2015",
+   "url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+   "printed_date": "2015-08-18",
+   "what": "US Academic Research Fleet Vessel Specifications, 20 pages"
+  },
+  {
+   "id": "unols-specs-2002",
+   "url": "https://www.unols.org/sites/default/files/specs.pdf",
+   "printed_date": null,
+   "what": "UNOLS SHIP SPECIFICATIONS, one page, PDF CreationDate 2002-07-05"
+  },
+  {
+   "id": "unols-cruise-planning",
+   "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+   "printed_date": null,
+   "what": "Cruise planning table, columns institution, ship, owner, LENGTH (ft). Fetched 2026-12-04."
+  },
+  {
+   "id": "r2r-api",
+   "url": "https://service.rvdata.us/api/vessel/",
+   "printed_date": null,
+   "what": "Vessel catalog JSON, 45 records in this response. Fetched 2026-12-04."
+  },
+  {
+   "id": "r2r-metadata",
+   "url": "https://www.rvdata.us/about/technical-details/metadata",
+   "printed_date": null,
+   "what": "Vessel metadata attributes and units"
+  },
+  {
+   "id": "r2r-page",
+   "url": "https://www.rvdata.us/search/vessel/Atlantis",
+   "printed_date": null,
+   "what": "Atlantis page is a cruise list. It does not print length, draft, or speed."
+  },
+  {
+   "id": "noaa-sette-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Oscar%20Elton%20Sette%20-%20Final%2025FEB2014.pdf",
+   "printed_date": "2013-12-06",
+   "what": "Characteristics and Capabilities"
+  },
+  {
+   "id": "noaa-sette-page",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+   "printed_date": null,
+   "what": "Ship page Specifications block"
+  },
+  {
+   "id": "noaa-brown-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/RB_Specifications_4-16-2015.pdf",
+   "printed_date": "2015-04-16",
+   "what": "Characteristics and Capabilities"
+  },
+  {
+   "id": "noaa-brown-page",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown",
+   "printed_date": null,
+   "what": "Ship page Specifications block"
+  },
+  {
+   "id": "noaa-lasker-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Reuben%20Lasker%20-%20Final.pdf",
+   "printed_date": "2014-01-31",
+   "what": "Characteristics and Capabilities"
+  },
+  {
+   "id": "noaa-lasker-page",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker",
+   "printed_date": null,
+   "what": "Ship page Specifications block"
+  },
+  {
+   "id": "noaa-bigelow-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/HB%20SpecSheet%2002JUL2018.pdf",
+   "printed_date": "2015-03-14",
+   "what": "Characteristics and Capabilities. Running header names Shimada."
+  },
+  {
+   "id": "noaa-hassler-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Ferdinand%20Hassler%20-%20Final%2010Jan2014.pdf",
+   "printed_date": "2014-01-10",
+   "what": "Characteristics and Capabilities"
+  },
+  {
+   "id": "noaa-dyson-flier",
+   "url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Oscar%20Dyson%20-%20Final.pdf",
+   "printed_date": "2013-12-06",
+   "what": "Characteristics and Capabilities"
+  },
+  {
+   "id": "noaa-okeanos-page",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
+   "printed_date": null,
+   "what": "Ship page Specifications block"
+  }
+ ]
+}
