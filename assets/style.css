@@ -206,3 +206,4 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 #anim-day{min-height:1.5rem}
 .rv-anim-stage .maplibregl-popup-content{padding:0.55rem 1.75rem 0.7rem 0.75rem}
 .rv-anim-stage .maplibregl-popup-close-button{width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;font-size:1.25rem;line-height:1.5rem;padding:0;right:.15rem;top:.15rem}
+.rv-anim-month{background:rgba(62,70,78,.78);color:#fff;border-radius:.4rem;padding:.2rem .65rem;font:600 .95rem/1.2 system-ui,sans-serif;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}

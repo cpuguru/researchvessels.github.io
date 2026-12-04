@@ -15,14 +15,22 @@
   const SOURCE='AIS position data';
   const SCALE=10000;
   const HOLD_MIN=720;
-  const TRAIL_MIN=360;
-  const TRAIL_STEP=20;
+  /* Trailing track length, and the gap that starts a new piece. */
+  const TRAIL_DAYS=7;
+  const TRAIL_MIN=TRAIL_DAYS*1440;
+  const TRAIL_GAP=2*1440;
+  const TRAIL_KMH=100;
+  /* Empty draws the built-in silhouette (bow points up). Set this to a same-origin
+     file such as 'assets/ship-icon.svg' to use that image instead. */
+  const SHIP_ICON_SRC='';
+  const MONTH_AT=[-100,45];
   const VID=/^MV-\d{4}$/;
   const IMO=/^\d{7}$/;
   const HEX=/^#[0-9a-fA-F]{6}$/;
   const DAY=/^\d{4}-\d{2}-\d{2}$/;
   const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
   const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const MONTH_LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
   const plain=s=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();
 
@@ -43,6 +51,12 @@
     if(base==null||!Number.isInteger(day))return '';
     const dt=new Date(base+day*86400000);
     return dt.getUTCDate()+' '+MONTHS[dt.getUTCMonth()]+' '+dt.getUTCFullYear();
+  }
+  function monthLabel(t0,day){
+    const base=parseDay(t0);
+    if(base==null||!Number.isInteger(day))return '';
+    const dt=new Date(base+day*86400000);
+    return MONTH_LONG[dt.getUTCMonth()]+' '+dt.getUTCFullYear();
   }
   function utcMinute(t0,iso){
     if(!ISO.test(iso))return null;
@@ -172,45 +186,185 @@
     for(const v of model.vessels)if(positionAt(model,v.id,minute))n++;
     return n;
   }
-  function trailParts(model,id,minute){
+  /* Clockwise degrees from north. Null when the two points are the same place. */
+  function bearingDeg(a,b){
+    let dlon=b[0]-a[0];
+    if(dlon>180)dlon-=360;else if(dlon<-180)dlon+=360;
+    const mid=(a[1]+b[1])*Math.PI/360;
+    const east=dlon*Math.cos(mid);
+    const north=b[1]-a[1];
+    if(east*east+north*north<1e-12)return null;
+    let deg=Math.atan2(east,north)*180/Math.PI;
+    if(deg<0)deg+=360;
+    return deg;
+  }
+  /* Heading of recent motion. Null when the ship has not moved, so the caller can keep the last heading. */
+  function headingAt(model,id,minute){
     const segs=model&&model.byId&&own(model.byId,id)?model.byId[id].segs:null;
     const cur=positionAtSegs(segs,minute);
-    if(!cur)return [];
-    const samples=[cur];
-    const maxKm=100*(TRAIL_STEP/60);
-    for(let age=TRAIL_STEP;age<=TRAIL_MIN;age+=TRAIL_STEP){
-      const q=positionAtSegs(segs,minute-age);
-      if(!q)break;
-      if(kmAdj(samples[samples.length-1],q)>maxKm)break;
-      samples.push(q);
+    if(!cur)return null;
+    const backs=[60,180,360,720,1440,2880,TRAIL_MIN];
+    for(const back of backs){
+      const q=positionAtSegs(segs,minute-back);
+      if(!q||kmAdj(q,cur)<2)continue;
+      const b=bearingDeg(q,cur);
+      if(b!=null)return b;
     }
-    let far=false;
-    for(let i=1;i<samples.length;i++)if(kmAdj(samples[0],samples[i])>2){far=true;break}
-    if(!far)return [];
-    samples.reverse();
+    return null;
+  }
+  function segPointsIn(seg,t0,t1){
+    const a=Math.max(seg.t0,t0),b=Math.min(seg.t1,t1);
+    if(!(b>=a))return [];
+    const pts=seg.pts;
+    if(pts.length<2||seg.t1<=seg.t0)return [{p:pts[0].slice(),t:a}];
+    const acc=[0];
+    for(let i=1;i<pts.length;i++)acc[i]=acc[i-1]+degDist(pts[i-1],pts[i]);
+    const total=acc[pts.length-1];
+    const out=[];
+    const add=t=>{
+      const p=along(seg,t);
+      if(!p)return;
+      const last=out[out.length-1];
+      if(last&&last.p[0]===p[0]&&last.p[1]===p[1]){last.t=t;return}
+      out.push({p,t});
+    };
+    add(a);
+    if(total>0){
+      for(let i=0;i<pts.length;i++){
+        const t=seg.t0+(seg.t1-seg.t0)*(acc[i]/total);
+        if(t>a&&t<b)add(t);
+      }
+    }
+    add(b);
+    return out;
+  }
+  /* Previous 7 days, split at the dateline, at gaps longer than about 2 days, and at jumps faster than about 100 km/h.
+     Each piece is faded in 7 age bands (older is more transparent). */
+  function trailParts(model,id,minute){
+    const segs=model&&model.byId&&own(model.byId,id)?model.byId[id].segs:null;
+    if(!segs||!segs.length||typeof minute!=='number'||!isFinite(minute))return [];
+    const win=minute-TRAIL_MIN;
+    let i=locate(segs,win);
+    if(i<0)i=0;
     const pieces=[];
-    let part=[samples[0]];
-    for(let i=1;i<samples.length;i++){
-      const b=samples[i];
-      if(Math.abs(b[0]-part[part.length-1][0])>180){
+    let part=[],prev=null;
+    const tooFast=(a,b)=>{
+      const hours=(b.t-a.t)/60;
+      const km=kmAdj(a.p,b.p);
+      if(hours<=0)return km>1;
+      return km/hours>TRAIL_KMH;
+    };
+    const canJoin=(a,b)=>b.t-a.t<=TRAIL_GAP&&Math.abs(b.p[0]-a.p[0])<=180&&!tooFast(a,b);
+    const take=pt=>{
+      if(prev&&prev.p[0]===pt.p[0]&&prev.p[1]===pt.p[1]){prev.t=pt.t;return}
+      if(prev&&!canJoin(prev,pt)){
         if(part.length>=2)pieces.push(part);
-        part=[b];
-      }else part.push(b);
+        part=[pt];
+      }else part.push(pt);
+      prev=part[part.length-1];
+    };
+    for(;i<segs.length;i++){
+      const s=segs[i];
+      if(s.t0>minute)break;
+      if(s.t1<win)continue;
+      for(const pt of segPointsIn(s,win,minute))take(pt);
     }
+    const cur=positionAtSegs(segs,minute);
+    if(cur)take({p:cur.slice(),t:minute});
     if(part.length>=2)pieces.push(part);
     const out=[];
+    const bands=7,span=TRAIL_MIN/bands;
     for(const pts of pieces){
-      if(pts.length<4){out.push({pts,o:0.75});continue}
-      const c1=Math.max(1,Math.floor(pts.length/3));
-      const c2=Math.max(c1+1,Math.floor(2*pts.length/3));
-      const cuts=[[0,c1],[c1,c2],[c2,pts.length-1]];
-      const opac=[0.18,0.42,0.8];
-      for(let i=0;i<3;i++){
-        const sl=pts.slice(cuts[i][0],cuts[i][1]+1);
-        if(sl.length>=2)out.push({pts:sl,o:opac[i]});
+      let moved=false;
+      for(let k=1;k<pts.length;k++)if(kmAdj(pts[0].p,pts[k].p)>2){moved=true;break}
+      if(!moved)continue;
+      for(let b=0;b<bands;b++){
+        const tLo=minute-TRAIL_MIN+b*span;
+        const tHi=b===bands-1?minute+0.001:minute-TRAIL_MIN+(b+1)*span;
+        const sl=[];
+        for(let k=0;k<pts.length;k++){
+          const pt=pts[k];
+          if(pt.t<tLo)continue;
+          if(pt.t>tHi){
+            if(sl.length)sl.push(pt.p);
+            break;
+          }
+          if(!sl.length&&k>0)sl.push(pts[k-1].p);
+          sl.push(pt.p);
+        }
+        const line=[];
+        for(const p of sl){
+          const last=line[line.length-1];
+          if(last&&last[0]===p[0]&&last[1]===p[1])continue;
+          line.push(p);
+        }
+        if(line.length<2)continue;
+        out.push({pts:line,o:0.22+(b/(bands-1))*0.70});
       }
     }
     return out;
+  }
+  function shipIconId(color){return 'ship-'+String(color||'').replace('#','').toLowerCase()}
+  /* Top-down hull, bow toward the top of the bitmap, so icon-rotate 0 points north. */
+  function placeholderShip(color){
+    const s=64,c=document.createElement('canvas');
+    c.width=s;c.height=s;
+    const g=c.getContext('2d');
+    g.clearRect(0,0,s,s);
+    g.translate(s/2,s/2);
+    g.beginPath();
+    g.moveTo(0,-26);
+    g.lineTo(12,-8);
+    g.lineTo(12,14);
+    g.lineTo(16,22);
+    g.lineTo(-16,22);
+    g.lineTo(-12,14);
+    g.lineTo(-12,-8);
+    g.closePath();
+    g.fillStyle=HEX.test(color)?color:'#ffd400';
+    g.fill();
+    g.lineWidth=5;
+    g.strokeStyle='#ffffff';
+    g.lineJoin='round';
+    g.stroke();
+    return c;
+  }
+  function tintShip(img,color){
+    const s=64,c=document.createElement('canvas');
+    c.width=s;c.height=s;
+    const g=c.getContext('2d');
+    g.drawImage(img,0,0,s,s);
+    g.globalCompositeOperation='source-in';
+    g.fillStyle=HEX.test(color)?color:'#ffd400';
+    g.fillRect(0,0,s,s);
+    return c;
+  }
+  let shipBitmap=null;
+  function drawShipIcon(color){return shipBitmap?tintShip(shipBitmap,color):placeholderShip(color)}
+  function prepareShipIcon(){
+    if(!SHIP_ICON_SRC)return Promise.resolve();
+    return fetch(SHIP_ICON_SRC,{credentials:'same-origin'}).then(r=>{
+      if(!r.ok)throw new Error('ship icon');
+      return r.blob();
+    }).then(blob=>createImageBitmap(blob)).then(bmp=>{shipBitmap=bmp}).catch(()=>{shipBitmap=null});
+  }
+  function addShipIcons(map,vessels){
+    if(!map||!map.addImage)return;
+    const seen=Object.create(null);
+    for(const v of vessels){
+      const id=shipIconId(v.color);
+      if(seen[id])continue;
+      seen[id]=1;
+      try{
+        if(map.hasImage&&map.hasImage(id)){
+          if(shipBitmap&&map.removeImage)map.removeImage(id);
+          else continue;
+        }
+        const canvas=drawShipIcon(v.color);
+        const img=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+        map.addImage(id,img,{pixelRatio:2});
+      }catch(e){/* a bad bitmap must not stop the globe */}
+    }
   }
 
   function popupNode(model,id,when){
@@ -280,7 +434,8 @@
     const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
     const reduce=()=>!!(mq&&mq.matches);
     let model=null,map=null,mapReady=false,mapFailed=false,playing=false,userSet=false,autoStarted=false;
-    let dayFloat=0,shownDay=-1,dateText='',raf=0,lastTs=0;
+    let dayFloat=0,shownDay=-1,dateText='',raf=0,lastTs=0,monthEl=null;
+    const headings=Object.create(null);
     const api={model:null,map:null,reduce,isPlaying:()=>playing,getDay:()=>dayFloat};
 
     function setBtn(){
@@ -302,12 +457,13 @@
     }
     function rate(){
       const n=Number(speedEl&&speedEl.value);
-      return n===1||n===2||n===4||n===8||n===16||n===32?n:8;
+      return n===1||n===2||n===4||n===8||n===16||n===32?n:4;
     }
     function updateDate(day,fromSlider){
       shownDay=day;
       dateText=dateLabel(model.t0,day);
       if(dateEl)dateEl.textContent=dateText;
+      if(monthEl)monthEl.textContent=monthLabel(model.t0,day);
       if(slider){
         if(!fromSlider&&document.activeElement!==slider)slider.value=String(day);
         slider.min='0';
@@ -335,7 +491,11 @@
       model.vessels.forEach((v,i)=>{
         const p=positionAtSegs(v.segs,minute);
         if(!p)return;
-        ships.features.push({type:'Feature',id:i,geometry:{type:'Point',coordinates:p},properties:{c:v.color,i:i}});
+        let h=headingAt(model,v.id,minute);
+        if(h==null)h=headings[v.id];
+        if(h==null)h=0;
+        headings[v.id]=h;
+        ships.features.push({type:'Feature',id:i,geometry:{type:'Point',coordinates:p},properties:{c:v.color,i:i,n:v.name,h:h,icon:shipIconId(v.color)}});
         for(const part of trailParts(model,v.id,minute)){
           trails.features.push({type:'Feature',geometry:{type:'LineString',coordinates:part.pts},properties:{c:v.color,o:part.o}});
         }
@@ -367,8 +527,7 @@
     }
     function applyModel(next){
       model=next;api.model=model;
-      const hours=Math.round(TRAIL_MIN/60);
-      if(captionEl)captionEl.textContent=model.vessels.length+' research vessels. '+model.days+' daily frames, '+dateLabel(model.t0,0)+' to '+dateLabel(model.t0,model.days-1)+'. Each dot is the position for that day. The trail shows where the ship moved over the previous '+hours+' hours. '+SOURCE+'. Not a live feed.';
+      if(captionEl)captionEl.textContent=model.vessels.length+' research vessels. '+model.days+' daily frames, '+dateLabel(model.t0,0)+' to '+dateLabel(model.t0,model.days-1)+'. Each icon is that day\'s position, pointed along the recent course. The trail is the previous '+TRAIL_DAYS+' days. '+SOURCE+'. Not a live feed.';
       if(legendEl){
         legendEl.textContent='';
         const items=model.vessels.slice().sort((a,b)=>sortName(a.name).localeCompare(sortName(b.name)));
@@ -385,6 +544,7 @@
       if(slider)slider.disabled=false;
       dayFloat=reduce()?Math.min(model.days-0.001,model.still+0.5):0;
       updateDate(Math.floor(dayFloat),false);
+      if(mapReady&&map)addShipIcons(map,model.vessels);
       draw(dayFloat);
       setStatus(reduce()?'Daily positions loaded. Playback is paused.':'Daily positions loaded.');
       setBtn();
@@ -415,17 +575,46 @@
       try{if(map.setSky)map.setSky({'sky-color':'#06182b','horizon-color':'#2a5b8c','atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]})}catch(e){}
       map.addSource('anim-trails',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       map.addSource('anim-ships',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-      map.addLayer({id:'anim-trails',type:'line',source:'anim-trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],0,1.4,5,3],'line-opacity':['get','o']}});
-      map.addLayer({id:'anim-ships',type:'circle',source:'anim-ships',paint:{'circle-radius':['interpolate',['linear'],['zoom'],0,3.5,5,7],'circle-color':['get','c'],'circle-stroke-color':'#ffffff','circle-stroke-width':1.5,'circle-opacity':1}});
+      if(model)addShipIcons(map,model.vessels);
+      map.addLayer({id:'anim-trails',type:'line',source:'anim-trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],0,2,5,3.2],'line-opacity':['get','o']}});
+      map.addLayer({id:'anim-ships',type:'symbol',source:'anim-ships',layout:{
+        'icon-image':['get','icon'],
+        'icon-size':['interpolate',['linear'],['zoom'],0,0.55,3,0.75,6,1],
+        'icon-rotate':['get','h'],
+        'icon-rotation-alignment':'map',
+        'icon-pitch-alignment':'viewport',
+        'icon-allow-overlap':true,
+        'icon-ignore-placement':true,
+        'text-field':['get','n'],
+        'text-font':['Noto Sans Regular'],
+        'text-size':['interpolate',['linear'],['zoom'],0,11,4,13],
+        'text-variable-anchor':['left','right','top','bottom'],
+        'text-radial-offset':0.85,
+        'text-justify':'auto',
+        'text-allow-overlap':false,
+        'text-optional':true,
+        'text-padding':1,
+        'text-max-width':12
+      },paint:{'text-color':'#14202c','text-halo-color':'#ffffff','text-halo-width':1.6}});
       map.addLayer({id:'anim-hit',type:'circle',source:'anim-ships',paint:{'circle-radius':16,'circle-color':'#000','circle-opacity':0}});
+      monthEl=document.createElement('div');
+      monthEl.className='rv-anim-month';
+      monthEl.setAttribute('aria-hidden','true');
+      monthEl.textContent=model?monthLabel(model.t0,Math.max(0,shownDay)):'' ;
+      new maplibregl.Marker({element:monthEl,anchor:'center'}).setLngLat(MONTH_AT).addTo(map);
       const idFrom=e=>{const f=e&&e.features&&e.features[0];const raw=f&&f.properties?f.properties.i:undefined;const i=typeof raw==='number'?raw:typeof raw==='string'&&/^\d+$/.test(raw)?+raw:NaN;return Number.isInteger(i)&&model&&i>=0&&i<model.vessels.length?model.vessels[i].id:null};
       const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,maxWidth:'260px',className:'rv-globe-hover'});
-      map.on('mousemove','anim-hit',e=>{const id=idFrom(e);if(!id)return;map.getCanvas().style.cursor='pointer';
-        const node=popupNode(model,id,dateText);if(node)hover.setLngLat(e.lngLat).setDOMContent(node).addTo(map)});
-      map.on('mouseleave','anim-hit',()=>{map.getCanvas().style.cursor='';if(hover.remove)hover.remove()});
-      map.on('click','anim-hit',e=>{const id=idFrom(e);if(!id)return;pause();if(hover.remove)hover.remove();
+      const showHover=e=>{const id=idFrom(e);if(!id)return;map.getCanvas().style.cursor='pointer';
+        const node=popupNode(model,id,dateText);if(node)hover.setLngLat(e.lngLat).setDOMContent(node).addTo(map)};
+      const openClick=e=>{const id=idFrom(e);if(!id)return;pause();if(hover.remove)hover.remove();
         const node=popupNode(model,id,dateText);if(!node)return;
-        new maplibregl.Popup({maxWidth:'260px'}).setLngLat(e.lngLat).setDOMContent(node).addTo(map)});
+        new maplibregl.Popup({maxWidth:'260px'}).setLngLat(e.lngLat).setDOMContent(node).addTo(map)};
+      map.on('mousemove','anim-hit',showHover);
+      map.on('mousemove','anim-ships',showHover);
+      map.on('mouseleave','anim-hit',()=>{map.getCanvas().style.cursor='';if(hover.remove)hover.remove()});
+      map.on('mouseleave','anim-ships',()=>{map.getCanvas().style.cursor='';if(hover.remove)hover.remove()});
+      map.on('click','anim-hit',openClick);
+      map.on('click','anim-ships',openClick);
       if(model)draw(dayFloat);
       maybeAutoplay();
     }
@@ -446,7 +635,7 @@
         if(styled)return;styled=true;clearTimeout(failT);
         try{if(map.setProjection)map.setProjection({type:'globe'});if(map.jumpTo)map.jumpTo({center:[lon,lat],zoom:fitZoom(globeEl)})}catch(e){}
         try{addBathymetry(map)}catch(e){}
-        setupLayers();
+        prepareShipIcon().then(()=>{if(!mapReady)setupLayers();else if(model){addShipIcons(map,model.vessels);draw(dayFloat)}});
       };
       map.on('style.load',onStyle);
       map.on('load',onStyle);
@@ -481,7 +670,7 @@
     return api;
   }
 
-  window.RV_GLOBE_ANIM={SOURCE,FILE,SCALE,HOLD_MIN,TRAIL_MIN,parse,utcMinute,dateLabel,positionAt,countAt,trailParts,popupNode,mount};
+  window.RV_GLOBE_ANIM={SOURCE,FILE,SCALE,HOLD_MIN,TRAIL_MIN,TRAIL_DAYS,TRAIL_GAP,SHIP_ICON_SRC,MONTH_AT,parse,utcMinute,dateLabel,monthLabel,positionAt,countAt,headingAt,trailParts,popupNode,mount};
   document.addEventListener('DOMContentLoaded',()=>{
     const root=document.getElementById('anim-root');
     if(root&&window.RV)window.__rvAnim=mount(root);
