@@ -1,0 +1,2946 @@
+{
+ "as_of": "2026-12-04",
+ "note": "Nothing in this file was written onto a vessel. A row means two candidates disagreed, or a source disagreed with a value already stored.",
+ "count": 157,
+ "conflicts": [
+  {
+   "id": "MV-0006",
+   "name": "Academik M. A. Lavrentiev",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "90LA",
+     "name": "Akademik M.A. Lavrentiev",
+     "match": "imo",
+     "ices": "90LA"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUAV",
+     "name": "Akademik M.A. Lavrentiev",
+     "match": "imo",
+     "ices": "RUAV"
+    }
+   ]
+  },
+  {
+   "id": "MV-0011",
+   "name": "Africana",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ZAUB",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "ZUAB",
+     "name": "Africana",
+     "match": "imo",
+     "ices": "91AG"
+    }
+   ]
+  },
+  {
+   "id": "MV-0022",
+   "name": "Akademik Ioffe",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UKLP",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "UAUN",
+     "name": "Akademik Ioffe",
+     "match": "imo",
+     "qid": "Q4059123"
+    }
+   ]
+  },
+  {
+   "id": "MV-0022",
+   "name": "Akademik Ioffe",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUAI",
+     "name": "Akademik Ioffe",
+     "match": "imo",
+     "ices": "RUAI"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90KD",
+     "name": "Akademik Ioffe",
+     "match": "imo",
+     "ices": "90KD"
+    }
+   ]
+  },
+  {
+   "id": "MV-0026",
+   "name": "Akademik Nikolaj Strakhov",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "273418070",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "440719000",
+     "name": "Highny",
+     "match": "imo",
+     "qid": "Q115572715"
+    }
+   ]
+  },
+  {
+   "id": "MV-0028",
+   "name": "Akademik Sergey Vavilov",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUSG",
+     "name": "Akademik Sergey Vavilov",
+     "match": "imo",
+     "ices": "RUSG"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90SG",
+     "name": "Akademik Sergey Vavilov",
+     "match": "imo",
+     "ices": "90SG"
+    }
+   ]
+  },
+  {
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUBE",
+     "name": "Akademik Shokalskiy",
+     "match": "imo",
+     "ices": "RUBE"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90BQ",
+     "name": "Akademik Shokalskiy",
+     "match": "imo",
+     "ices": "90BQ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0037",
+   "name": "Albatross IV",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WMVF",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "XCAC8",
+     "name": "UAT 1 CIDIPORT",
+     "match": "imo",
+     "qid": "Q6954809"
+    }
+   ]
+  },
+  {
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "IALL",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "DRMX",
+     "name": "Alliance",
+     "match": "imo",
+     "ices": "06A4"
+    }
+   ]
+  },
+  {
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "IALL",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "DRMX",
+     "name": "Italian ship Alliance",
+     "match": "imo",
+     "qid": "Q2649076"
+    }
+   ]
+  },
+  {
+   "id": "MV-0049",
+   "name": "Alliance",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "247366500",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "211212500",
+     "name": "Italian ship Alliance",
+     "match": "imo",
+     "qid": "Q2649076"
+    }
+   ]
+  },
+  {
+   "id": "MV-0056",
+   "name": "Amundsen (CCGS)",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "18SZ",
+     "name": "Sir John Franklin",
+     "match": "imo",
+     "ices": "18SZ"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "18DL",
+     "name": "Amundsen",
+     "match": "imo",
+     "ices": "18DL"
+    }
+   ]
+  },
+  {
+   "id": "MV-0060",
+   "name": "Angeles Anvarino",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "225431000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "574940000",
+     "name": "Hoang Trieu 69",
+     "match": "imo",
+     "qid": "Q117102926"
+    }
+   ]
+  },
+  {
+   "id": "MV-0066",
+   "name": "Antea",
+   "field": "wikidata",
+   "reason": "source disagrees with the existing value",
+   "existing": "Q69353317",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q25397563",
+     "name": "",
+     "match": "imo",
+     "qid": "Q25397563"
+    }
+   ]
+  },
+  {
+   "id": "MV-0099",
+   "name": "Arne Tiselius",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "SDBF",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "OULB2",
+     "name": "Arne Tiselius",
+     "match": "imo",
+     "qid": "Q10648187"
+    }
+   ]
+  },
+  {
+   "id": "MV-0107",
+   "name": "Atair",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "ncei_platformlist",
+     "value": "12228",
+     "name": "RV ATAIR",
+     "match": "callsign+name",
+     "nodc": "067I"
+    },
+    {
+     "source": "ncei_platformlist",
+     "value": "9266",
+     "name": "ATAIR",
+     "match": "callsign+name",
+     "nodc": "06A7"
+    }
+   ]
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UALU",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "UTTU",
+     "name": "K-1704 Atlantida",
+     "match": "imo",
+     "qid": "Q105726463"
+    }
+   ]
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUAL",
+     "name": "Atlantida",
+     "match": "imo",
+     "ices": "RUAL"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUJB",
+     "name": "Atlantida",
+     "match": "imo",
+     "ices": "RUJB"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90ZO",
+     "name": "Atlantida",
+     "match": "imo",
+     "ices": "90ZO"
+    }
+   ]
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "6728",
+     "name": "Atlantida",
+     "match": "imo",
+     "ices": "RUAL"
+    },
+    {
+     "source": "ncei_platformlist",
+     "value": "11721",
+     "name": "ATLANTIDA",
+     "match": "callsign+name",
+     "nodc": "RUJB"
+    }
+   ]
+  },
+  {
+   "id": "MV-0114",
+   "name": "Atlantniro",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUNT",
+     "name": "Atlantniro",
+     "match": "imo",
+     "ices": "RUNT"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90NT",
+     "name": "Atlantniro",
+     "match": "imo",
+     "ices": "90NT"
+    }
+   ]
+  },
+  {
+   "id": "MV-0114",
+   "name": "Atlantniro",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "ncei_platformlist",
+     "value": "6722",
+     "name": "ATLANTNIRO",
+     "match": "callsign+name",
+     "nodc": "90NT"
+    },
+    {
+     "source": "ncei_platformlist",
+     "value": "9927",
+     "name": "ATLANTNIRO",
+     "match": "callsign+name",
+     "nodc": "RUNT"
+    }
+   ]
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "LOCY",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "DFCG",
+     "name": "Austral",
+     "match": "imo",
+     "qid": "Q2301796"
+    }
+   ]
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06BE",
+     "name": "Sonne",
+     "match": "imo",
+     "ices": "06BE"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "082G",
+     "name": "Austral",
+     "match": "imo",
+     "ices": "082G"
+    }
+   ]
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "701833000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "211216200",
+     "name": "Austral",
+     "match": "imo",
+     "qid": "Q2301796"
+    }
+   ]
+  },
+  {
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "272983000",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "205218000",
+     "name": "Belgica",
+     "match": "imo",
+     "ices": "11BE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "272983000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "205218000",
+     "name": "Borys Aleksandrov",
+     "match": "imo",
+     "qid": "Q7278032"
+    }
+   ]
+  },
+  {
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "field": "wikidata",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q83563863",
+     "name": "Borys Aleksandrov",
+     "match": "imo",
+     "qid": "Q83563863"
+    },
+    {
+     "source": "wikidata",
+     "value": "Q7278032",
+     "name": "Borys Aleksandrov",
+     "match": "imo",
+     "qid": "Q7278032"
+    }
+   ]
+  },
+  {
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "316440000",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "250089000",
+     "name": "Celtic Voyager",
+     "match": "imo",
+     "ices": "45CV"
+    }
+   ]
+  },
+  {
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "316440000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "250089000",
+     "name": "Celtic Voyager",
+     "match": "imo",
+     "qid": "Q43577393"
+    }
+   ]
+  },
+  {
+   "id": "MV-0216",
+   "name": "Clupea",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "GYWG",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "PD8224",
+     "name": "Lifeline",
+     "match": "imo",
+     "qid": "Q5427092"
+    }
+   ]
+  },
+  {
+   "id": "MV-0226",
+   "name": "Connecticut",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDP7131",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WCY4995",
+     "name": "Connecticut",
+     "match": "mmsi+name",
+     "ices": "33LQ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0247",
+   "name": "David Starr Jordan",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WTDK",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WDG2073",
+     "name": "Ocean Starr",
+     "match": "imo",
+     "ices": "32I1"
+    }
+   ]
+  },
+  {
+   "id": "MV-0247",
+   "name": "David Starr Jordan",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WTDK",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDG2073",
+     "name": "NOAAS David Starr Jordan",
+     "match": "imo",
+     "qid": "Q17155890"
+    }
+   ]
+  },
+  {
+   "id": "MV-0247",
+   "name": "David Starr Jordan",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "32I1",
+     "name": "Ocean Starr",
+     "match": "imo",
+     "ices": "32I1"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "31JD",
+     "name": "David Starr Jordan",
+     "match": "imo",
+     "ices": "31JD"
+    }
+   ]
+  },
+  {
+   "id": "MV-0247",
+   "name": "David Starr Jordan",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "10673",
+     "name": "Ocean Starr",
+     "match": "imo",
+     "ices": "32I1"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "1677",
+     "name": "David Starr Jordan",
+     "match": "imo",
+     "ices": "31JD"
+    }
+   ]
+  },
+  {
+   "id": "MV-0254",
+   "name": "Delaware II",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "KNBD",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "E5U2744",
+     "name": "NOAAS Delaware II",
+     "match": "imo",
+     "qid": "Q6954813"
+    }
+   ]
+  },
+  {
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06SC",
+     "name": "Schwedeneck",
+     "match": "imo",
+     "ices": "06SC"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "06EZ",
+     "name": "Elisabeth Mann Borgese",
+     "match": "imo",
+     "ices": "06EZ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0302",
+   "name": "Ernest Shackleton",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "247405400",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "740357000",
+     "name": "Laura Bassi",
+     "match": "imo",
+     "qid": "Q2909165"
+    }
+   ]
+  },
+  {
+   "id": "MV-0304",
+   "name": "Explora",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06EX",
+     "name": "Explora",
+     "match": "imo",
+     "ices": "06EX"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "48AZ",
+     "name": "OGS Explora",
+     "match": "imo",
+     "ices": "48AZ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0306",
+   "name": "Explorer of the Seas",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ELXW5",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "C6SE4",
+     "name": "Explorer Of The Seas",
+     "match": "imo",
+     "ices": "BHEF"
+    }
+   ]
+  },
+  {
+   "id": "MV-0306",
+   "name": "Explorer of the Seas",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ELXW5",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "C6SE4",
+     "name": "Explorer of the Seas",
+     "match": "imo",
+     "qid": "Q606959"
+    }
+   ]
+  },
+  {
+   "id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "field": "wikidata",
+   "reason": "source disagrees with the existing value",
+   "existing": "Q78432522",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q83639633",
+     "name": "Walton Smith",
+     "match": "imo",
+     "qid": "Q83639633"
+    }
+   ]
+  },
+  {
+   "id": "MV-0311",
+   "name": "Falkor",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ZCYL5",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "ICDA",
+     "name": "Falkor",
+     "match": "imo",
+     "qid": "Q2264773"
+    }
+   ]
+  },
+  {
+   "id": "MV-0311",
+   "name": "Falkor",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "319005600",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "247442600",
+     "name": "Falkor",
+     "match": "imo",
+     "qid": "Q2264773"
+    }
+   ]
+  },
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "field": "cs",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WTEZ",
+     "name": "Ferrel",
+     "match": "imo",
+     "ices": "318L"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "WDD2305",
+     "name": "Ferrel",
+     "match": "imo",
+     "ices": "33WW"
+    }
+   ]
+  },
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "318L",
+     "name": "Ferrel",
+     "match": "imo",
+     "ices": "318L"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "33WW",
+     "name": "Ferrel",
+     "match": "imo",
+     "ices": "33WW"
+    }
+   ]
+  },
+  {
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ICDA",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "DBFO",
+     "name": "Seefalke",
+     "match": "imo",
+     "ices": "06SE"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "ZCYL5",
+     "name": "Falkor",
+     "match": "imo",
+     "ices": "CIFR"
+    }
+   ]
+  },
+  {
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06SE",
+     "name": "Seefalke",
+     "match": "imo",
+     "ices": "06SE"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "CIFR",
+     "name": "Falkor",
+     "match": "imo",
+     "ices": "CIFR"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "48YB",
+     "name": "Gaia Blu",
+     "match": "imo",
+     "ices": "48YB"
+    }
+   ]
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "3360",
+     "name": "Relentless",
+     "match": "imo",
+     "ices": "3360"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "33GG",
+     "name": "Gordon Gunter",
+     "match": "imo",
+     "ices": "33GG"
+    }
+   ]
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "field": "wikidata",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q7866694",
+     "name": "USNS Relentless",
+     "match": "imo",
+     "qid": "Q7866694"
+    },
+    {
+     "source": "wikidata",
+     "value": "Q83597310",
+     "name": "USNS Relentless",
+     "match": "imo",
+     "qid": "Q83597310"
+    }
+   ]
+  },
+  {
+   "id": "MV-0382",
+   "name": "Gwen Drez",
+   "field": "wikidata",
+   "reason": "source disagrees with the existing value",
+   "existing": "Q69354071",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q122783510",
+     "name": "Gwen Drez",
+     "match": "imo",
+     "qid": "Q122783510"
+    }
+   ]
+  },
+  {
+   "id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDL9840",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDC9608",
+     "name": "RV Hugh R. Sharp",
+     "match": "imo",
+     "qid": "Q7278045"
+    }
+   ]
+  },
+  {
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "18OK",
+     "name": "Shamook",
+     "match": "imo",
+     "ices": "18OK"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "18QM",
+     "name": "Inquisitor",
+     "match": "imo",
+     "ices": "18QM"
+    }
+   ]
+  },
+  {
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "316041341",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "316001401",
+     "name": "Shamook",
+     "match": "imo",
+     "ices": "18OK"
+    }
+   ]
+  },
+  {
+   "id": "MV-0445",
+   "name": "Italica",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "T8A2600",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "ICSI",
+     "name": "Italica",
+     "match": "imo",
+     "ices": "48IT"
+    }
+   ]
+  },
+  {
+   "id": "MV-0446",
+   "name": "Ivan Kruzenshtern",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UAFH",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "UCVK",
+     "name": "Kruzenshtern",
+     "match": "imo",
+     "qid": "Q568875"
+    }
+   ]
+  },
+  {
+   "id": "MV-0446",
+   "name": "Ivan Kruzenshtern",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "273124000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "273243700",
+     "name": "Kruzenshtern",
+     "match": "imo",
+     "qid": "Q568875"
+    }
+   ]
+  },
+  {
+   "id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "D5BC",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "5BMM3",
+     "name": "JOIDES Resolution",
+     "match": "imo",
+     "qid": "Q1676662"
+    }
+   ]
+  },
+  {
+   "id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "54SD",
+     "name": "Sedco/BP 471",
+     "match": "imo",
+     "ices": "54SD"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "54JR",
+     "name": "JOIDES Resolution",
+     "match": "imo",
+     "ices": "54JR"
+    }
+   ]
+  },
+  {
+   "id": "MV-0509",
+   "name": "Kapitan Dranitsyn",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "90XG",
+     "name": "Kapitan Dranitsyn",
+     "match": "imo",
+     "ices": "90XG"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUXG",
+     "name": "Kapitan Dranitsyn",
+     "match": "imo",
+     "ices": "RUXG"
+    }
+   ]
+  },
+  {
+   "id": "MV-0514",
+   "name": "KBV 005",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "SIFD",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "SCDI",
+     "name": "KBV 005",
+     "match": "imo",
+     "qid": "Q52322880"
+    }
+   ]
+  },
+  {
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "MELY9",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "C6CR4",
+     "name": "Olympic Princess",
+     "match": "imo",
+     "qid": "Q52511151"
+    }
+   ]
+  },
+  {
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "232019804",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "259544000",
+     "name": "Olympic Princess",
+     "match": "imo",
+     "qid": "Q52511151"
+    }
+   ]
+  },
+  {
+   "id": "MV-0538",
+   "name": "Kristine Bonnevie",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "58UO",
+     "name": "Kristine Bonnevie",
+     "match": "imo",
+     "ices": "58UO"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "58D4",
+     "name": "Dr. Fridtjof Nansen",
+     "match": "imo",
+     "ices": "58D4"
+    }
+   ]
+  },
+  {
+   "id": "MV-0543",
+   "name": "L'Astrolabe",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "227819100",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "228090600",
+     "name": "L'Astrolabe",
+     "match": "imo",
+     "qid": "Q22670074"
+    }
+   ]
+  },
+  {
+   "id": "MV-0552",
+   "name": "Lake Explorer II",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDD6962",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WTET",
+     "name": "Rude",
+     "match": "imo",
+     "ices": "31RU"
+    }
+   ]
+  },
+  {
+   "id": "MV-0556",
+   "name": "Lance",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "LGKI",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "V3WS4",
+     "name": "RV Lance",
+     "match": "imo",
+     "qid": "Q56426457"
+    }
+   ]
+  },
+  {
+   "id": "MV-0556",
+   "name": "Lance",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "258236000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "312531000",
+     "name": "RV Lance",
+     "match": "imo",
+     "qid": "Q56426457"
+    }
+   ]
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ZFLS1",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "IBDS",
+     "name": "Laura Bassi",
+     "match": "imo",
+     "ices": "487A"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "LAXK4",
+     "name": "Polar Queen",
+     "match": "imo",
+     "ices": "58PQ"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "ZDLS1",
+     "name": "Ernest Shackleton",
+     "match": "imo",
+     "ices": "74EE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ZFLS1",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "ZDLS1",
+     "name": "Laura Bassi",
+     "match": "imo",
+     "qid": "Q2909165"
+    }
+   ]
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "487A",
+     "name": "Laura Bassi",
+     "match": "imo",
+     "ices": "487A"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "58PQ",
+     "name": "Polar Queen",
+     "match": "imo",
+     "ices": "58PQ"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "74EE",
+     "name": "Ernest Shackleton",
+     "match": "imo",
+     "ices": "74EE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "247405400",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "740357000",
+     "name": "Laura Bassi",
+     "match": "imo",
+     "qid": "Q2909165"
+    }
+   ]
+  },
+  {
+   "id": "MV-0563",
+   "name": "Lee",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "572N",
+     "name": "Antares",
+     "match": "imo",
+     "ices": "572N"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "314J",
+     "name": "Samuel P. Lee",
+     "match": "imo",
+     "ices": "314J"
+    }
+   ]
+  },
+  {
+   "id": "MV-0563",
+   "name": "Lee",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "11785",
+     "name": "Antares",
+     "match": "imo",
+     "ices": "572N"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "2438",
+     "name": "Samuel P. Lee",
+     "match": "imo",
+     "ices": "314J"
+    }
+   ]
+  },
+  {
+   "id": "MV-0567",
+   "name": "Leonardo",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "IALE",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "IAZA",
+     "name": "Leonardo",
+     "match": "imo",
+     "ices": "48LE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "LWCP",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "PCNV",
+     "name": "Lady Amalia",
+     "match": "imo",
+     "qid": "Q83557276"
+    }
+   ]
+  },
+  {
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "field": "imo",
+   "reason": "call sign or MMSI and name match, but the source IMO disagrees",
+   "existing": "9624847",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "9883833",
+     "name": "Mar Argentino",
+     "match": "mmsi+name",
+     "ices": "08LM"
+    }
+   ]
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "68UJ",
+     "name": "Mar Portugal",
+     "match": "imo",
+     "ices": "68UJ"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "68R6",
+     "name": "Mario Ruivo",
+     "match": "imo",
+     "ices": "68R6"
+    }
+   ]
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "field": "wikidata",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q83642078",
+     "name": "Mar Portugal",
+     "match": "imo",
+     "qid": "Q83642078"
+    },
+    {
+     "source": "wikidata",
+     "value": "Q7276976",
+     "name": "RMAS Salmaid",
+     "match": "imo",
+     "qid": "Q7276976"
+    }
+   ]
+  },
+  {
+   "id": "MV-0611",
+   "name": "Maurice Ewing",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WLDZ",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "JZJF",
+     "name": "Maurice Ewing",
+     "match": "imo",
+     "qid": "Q7278051"
+    }
+   ]
+  },
+  {
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WTEJ",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "V7SV6",
+     "name": "Dagon",
+     "match": "imo",
+     "qid": "Q6954825"
+    }
+   ]
+  },
+  {
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "367843000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "538007520",
+     "name": "Dagon",
+     "match": "imo",
+     "qid": "Q6954825"
+    }
+   ]
+  },
+  {
+   "id": "MV-0622",
+   "name": "Meteor",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "ncei_platformlist",
+     "value": "7977",
+     "name": "METEOR",
+     "match": "callsign+name",
+     "nodc": "06M3"
+    },
+    {
+     "source": "ncei_platformlist",
+     "value": "335",
+     "name": "METEOR",
+     "match": "callsign+name",
+     "nodc": "06MT"
+    }
+   ]
+  },
+  {
+   "id": "MV-0624",
+   "name": "Michael Sars",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "OJLU",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "LHUW",
+     "name": "Michael Sars",
+     "match": "imo",
+     "ices": "58M2"
+    }
+   ]
+  },
+  {
+   "id": "MV-0638",
+   "name": "Mitra",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "PBZW",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "HO3057",
+     "name": "IMO 8109266",
+     "match": "imo",
+     "qid": "Q18351139"
+    }
+   ]
+  },
+  {
+   "id": "MV-0638",
+   "name": "Mitra",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "64MB",
+     "name": "Mitra",
+     "match": "imo",
+     "ices": "64MB"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "PA7Y",
+     "name": "Glomar Vantage",
+     "match": "imo",
+     "ices": "PA7Y"
+    }
+   ]
+  },
+  {
+   "id": "MV-0644",
+   "name": "Mogami Maru",
+   "field": "imo",
+   "reason": "call sign or MMSI and name match, but the source IMO disagrees",
+   "existing": "9681716",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "9866213",
+     "name": "Mogami Maru",
+     "match": "mmsi+name",
+     "ices": "493R"
+    }
+   ]
+  },
+  {
+   "id": "MV-0644",
+   "name": "Mogami Maru",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "431543000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "431004824",
+     "name": "Mogami Maru",
+     "match": "imo",
+     "qid": "Q117110492"
+    }
+   ]
+  },
+  {
+   "id": "MV-0648",
+   "name": "Monokristall",
+   "field": "cs",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "LYED",
+     "name": "Monokristall",
+     "match": "imo",
+     "ices": "90MF"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "UERL",
+     "name": "Monokristall",
+     "match": "imo",
+     "ices": "RUEK"
+    }
+   ]
+  },
+  {
+   "id": "MV-0648",
+   "name": "Monokristall",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "90MF",
+     "name": "Monokristall",
+     "match": "imo",
+     "ices": "90MF"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUEK",
+     "name": "Monokristall",
+     "match": "imo",
+     "ices": "RUEK"
+    }
+   ]
+  },
+  {
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "ORBB",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "5ZZI",
+     "name": "RV Zeeleeuw",
+     "match": "imo",
+     "qid": "Q2555032"
+    }
+   ]
+  },
+  {
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "KEMT",
+     "name": "Mtafiti",
+     "match": "imo",
+     "ices": "KEMT"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "11ZW",
+     "name": "Zeeleeuw",
+     "match": "imo",
+     "ices": "11ZW"
+    }
+   ]
+  },
+  {
+   "id": "MV-0657",
+   "name": "Muikku",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "OHMM230298000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "OHMM",
+     "name": "Muikku",
+     "match": "imo",
+     "qid": "Q11898852"
+    }
+   ]
+  },
+  {
+   "id": "MV-0666",
+   "name": "Mytilus",
+   "field": "imo",
+   "reason": "call sign or MMSI and name match, but the source IMO disagrees",
+   "existing": "1093092",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "8326204",
+     "name": "Mytilus",
+     "match": "callsign+name",
+     "ices": "29MY"
+    }
+   ]
+  },
+  {
+   "id": "MV-0668",
+   "name": "Nadir",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "FZOP",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "V7IV2",
+     "name": "MV Alucia",
+     "match": "imo",
+     "qid": "Q24039235"
+    }
+   ]
+  },
+  {
+   "id": "MV-0677",
+   "name": "Nathaniel B. Palmer",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WBP3210",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WPB3210",
+     "name": "Nathaniel B. Palmer",
+     "match": "imo",
+     "ices": "3206"
+    }
+   ]
+  },
+  {
+   "id": "MV-0679",
+   "name": "Nautilus",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "YJQA8",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "9HA4507",
+     "name": "NAUTICAL GEO",
+     "match": "imo",
+     "qid": "Q107752843"
+    }
+   ]
+  },
+  {
+   "id": "MV-0680",
+   "name": "E/V Nautilus",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06VH",
+     "name": "A. V. Humboldt",
+     "match": "imo",
+     "ices": "06VH"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "07AL",
+     "name": "A. V. Humboldt",
+     "match": "imo",
+     "ices": "07AL"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "SV16",
+     "name": "Nautilus",
+     "match": "imo",
+     "ices": "SV16"
+    }
+   ]
+  },
+  {
+   "id": "MV-0695",
+   "name": "New Horizon",
+   "field": "wikidata",
+   "reason": "source disagrees with the existing value",
+   "existing": "Q77972351",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q122788295",
+     "name": "Bold Horizon",
+     "match": "imo",
+     "qid": "Q122788295"
+    }
+   ]
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UUEK",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "ZDLP",
+     "name": "James Clark Ross",
+     "match": "imo",
+     "ices": "74JC"
+    }
+   ]
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UUEK",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "ZDLP",
+     "name": "Noosfera",
+     "match": "imo",
+     "qid": "Q3005066"
+    }
+   ]
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "272183900",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "740339000",
+     "name": "Noosfera",
+     "match": "imo",
+     "qid": "Q3005066"
+    }
+   ]
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "field": "wikidata",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q3005066",
+     "name": "Noosfera",
+     "match": "imo",
+     "qid": "Q3005066"
+    },
+    {
+     "source": "wikidata",
+     "value": "Q83567055",
+     "name": "James Clark Ross",
+     "match": "imo",
+     "qid": "Q83567055"
+    }
+   ]
+  },
+  {
+   "id": "MV-0707",
+   "name": "Norseman II",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDL5932",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WDD6688",
+     "name": "Norseman II",
+     "match": "imo",
+     "ices": "32QO"
+    }
+   ]
+  },
+  {
+   "id": "MV-0707",
+   "name": "Norseman II",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "368294000",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "367176270",
+     "name": "Norseman II",
+     "match": "imo",
+     "ices": "32QO"
+    }
+   ]
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "OZIH2",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "VJJF",
+     "name": "Franklin",
+     "match": "imo",
+     "ices": "09FA"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "SEIN",
+     "name": "Franklin",
+     "match": "imo",
+     "ices": "77FK"
+    }
+   ]
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "09FA",
+     "name": "Franklin",
+     "match": "imo",
+     "ices": "09FA"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "77FK",
+     "name": "Franklin",
+     "match": "imo",
+     "ices": "77FK"
+    }
+   ]
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "219028268",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "266025000",
+     "name": "IMO 8301797",
+     "match": "imo",
+     "qid": "Q7278042"
+    }
+   ]
+  },
+  {
+   "id": "MV-0709",
+   "name": "Northern Karoline",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "0ZIP2",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "OZIP2",
+     "name": "Northern Karoline",
+     "match": "imo",
+     "ices": "26CQ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "OZAV2",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "2ASO2",
+     "name": "Far Splendour",
+     "match": "imo",
+     "qid": "Q52512326"
+    }
+   ]
+  },
+  {
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "219028965",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "235068441",
+     "name": "Far Splendour",
+     "match": "imo",
+     "qid": "Q52512326"
+    }
+   ]
+  },
+  {
+   "id": "MV-0725",
+   "name": "Ocean Endeavour",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "233684000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "233694000",
+     "name": "IMO 8402008",
+     "match": "imo",
+     "qid": "Q7276977"
+    }
+   ]
+  },
+  {
+   "id": "MV-0726",
+   "name": "Ocean Geograph",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "3FXF3",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "LAHK8",
+     "name": "Geograph",
+     "match": "imo",
+     "qid": "Q67676971"
+    }
+   ]
+  },
+  {
+   "id": "MV-0726",
+   "name": "Ocean Geograph",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "372145000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "257068230",
+     "name": "Geograph",
+     "match": "imo",
+     "qid": "Q67676971"
+    }
+   ]
+  },
+  {
+   "id": "MV-0728",
+   "name": "Ocean Reliance",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "357707000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "377339000",
+     "name": "Ocean Reliance",
+     "match": "imo",
+     "qid": "Q52332733"
+    }
+   ]
+  },
+  {
+   "id": "MV-0729",
+   "name": "OCEAN RESEARCHER",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "74AB",
+     "name": "Charles Darwin",
+     "match": "imo",
+     "ices": "74AB"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "74OA",
+     "name": "Ocean Researcher",
+     "match": "imo",
+     "ices": "74OA"
+    }
+   ]
+  },
+  {
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WTEU",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDJ3639",
+     "name": "Ocean Titan",
+     "match": "imo",
+     "qid": "Q7866749"
+    }
+   ]
+  },
+  {
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "33KM",
+     "name": "Ka'imimoana",
+     "match": "imo",
+     "ices": "33KM"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "33V1",
+     "name": "Ocean Titan",
+     "match": "imo",
+     "ices": "33V1"
+    }
+   ]
+  },
+  {
+   "id": "MV-0751",
+   "name": "Okeanos Explorer",
+   "field": "wikidata",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "Q6954829",
+     "name": "NOAAS Okeanos Explorer",
+     "match": "imo",
+     "qid": "Q6954829"
+    },
+    {
+     "source": "wikidata",
+     "value": "Q7866515",
+     "name": "USNS Capable",
+     "match": "imo",
+     "qid": "Q7866515"
+    }
+   ]
+  },
+  {
+   "id": "MV-0754",
+   "name": "Onnuri",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "DSQR4",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "D9XJ",
+     "name": "Onnuri",
+     "match": "imo",
+     "ices": "24NN"
+    }
+   ]
+  },
+  {
+   "id": "MV-0754",
+   "name": "Onnuri",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "DSQR4",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "D9XJ",
+     "name": "RV Onnuri",
+     "match": "imo",
+     "qid": "Q7278058"
+    }
+   ]
+  },
+  {
+   "id": "MV-0760",
+   "name": "Oregon II",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "303976000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "303967000",
+     "name": "NOAAS Oregon II",
+     "match": "imo",
+     "qid": "Q17183124"
+    }
+   ]
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "CWBH",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WDA9674",
+     "name": "Mt. Mitchell",
+     "match": "imo",
+     "ices": "33MI"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "WTEG",
+     "name": "Mt. Mitchell",
+     "match": "imo",
+     "ices": "31M7"
+    }
+   ]
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "CWBH",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDA9674",
+     "name": "NOAAS Mount Mitchell",
+     "match": "imo",
+     "qid": "Q6954826"
+    }
+   ]
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "33MI",
+     "name": "Mt. Mitchell",
+     "match": "imo",
+     "ices": "33MI"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "31M7",
+     "name": "Mt. Mitchell",
+     "match": "imo",
+     "ices": "31M7"
+    }
+   ]
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "770576006",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "369190000",
+     "name": "NOAAS Mount Mitchell",
+     "match": "imo",
+     "qid": "Q6954826"
+    }
+   ]
+  },
+  {
+   "id": "MV-0784",
+   "name": "PAVEL GORDIENKO",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "907H",
+     "name": "Pavel Gordienko",
+     "match": "imo",
+     "ices": "907H"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUPG",
+     "name": "Pavel Gordienko",
+     "match": "imo",
+     "ices": "RUPG"
+    }
+   ]
+  },
+  {
+   "id": "MV-0789",
+   "name": "Pelican",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDD6114",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WSK3051",
+     "name": "Pelican",
+     "match": "imo",
+     "ices": "32PE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0814",
+   "name": "Polar Duke",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "LACS4",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "C6YT7",
+     "name": "RV Polar Duke",
+     "match": "imo",
+     "qid": "Q7278064"
+    }
+   ]
+  },
+  {
+   "id": "MV-0814",
+   "name": "Polar Duke",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "18PK",
+     "name": "Polar Duke",
+     "match": "imo",
+     "ices": "18PK"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "58DI",
+     "name": "Duke",
+     "match": "imo",
+     "ices": "58DI"
+    }
+   ]
+  },
+  {
+   "id": "MV-0839",
+   "name": "Professor A. Penck",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06PK",
+     "name": "Professor Albrecht Penck",
+     "match": "imo",
+     "ices": "06PK"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "07PE",
+     "name": "Professor Albrecht Penck",
+     "match": "imo",
+     "ices": "07PE"
+    }
+   ]
+  },
+  {
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "UDDH",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "UTTW",
+     "name": "V-0146 Professor Kaganovskiy",
+     "match": "imo",
+     "qid": "Q83652729"
+    }
+   ]
+  },
+  {
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "90ZH",
+     "name": "Professor Kaganovskiy",
+     "match": "imo",
+     "ices": "90ZH"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RUPJ",
+     "name": "Professor Kaganovskiy",
+     "match": "imo",
+     "ices": "RUPJ"
+    }
+   ]
+  },
+  {
+   "id": "MV-0844",
+   "name": "PROFESSOR KHROMOV",
+   "field": "imo",
+   "reason": "call sign or MMSI and name match, but the source IMO disagrees",
+   "existing": "8726325",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "8010350",
+     "name": "Professor Khromov",
+     "match": "callsign+name",
+     "ices": "RUCI"
+    }
+   ]
+  },
+  {
+   "id": "MV-0851",
+   "name": "PROFESSOR MULTANOVSKIY",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "RUCT",
+     "name": "Professor Multanovsky",
+     "match": "imo",
+     "ices": "RUCT"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "90CT",
+     "name": "Professor Multanovsky",
+     "match": "imo",
+     "ices": "90CT"
+    }
+   ]
+  },
+  {
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDJ7333",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "VDJ7333",
+     "name": "RV Rachel Carson",
+     "match": "imo",
+     "qid": "Q60755328"
+    }
+   ]
+  },
+  {
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "wod",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "10374",
+     "name": "Aora",
+     "match": "imo",
+     "ices": "74WJ"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "11796",
+     "name": "Rachel Carson",
+     "match": "imo",
+     "ices": "33IY"
+    }
+   ]
+  },
+  {
+   "id": "MV-0923",
+   "name": "Savannah",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDF9415",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WDA5407",
+     "name": "Savannah",
+     "match": "imo",
+     "ices": "33H6"
+    }
+   ]
+  },
+  {
+   "id": "MV-0929",
+   "name": "Scott",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "232002833",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "233844000",
+     "name": "HMS Scott",
+     "match": "imo",
+     "qid": "Q5634251"
+    }
+   ]
+  },
+  {
+   "id": "MV-0947",
+   "name": "Seifu Maru",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "JIVB",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "PA6615",
+     "name": "MY Sam Simon",
+     "match": "imo",
+     "qid": "Q983141"
+    }
+   ]
+  },
+  {
+   "id": "MV-0988",
+   "name": "Sikuliaq",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDN7246",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDG7520",
+     "name": "RV Sikuliaq",
+     "match": "imo",
+     "qid": "Q7513984"
+    }
+   ]
+  },
+  {
+   "id": "MV-0994",
+   "name": "Skagerak",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "06HF",
+     "name": "Friedrich Heincke",
+     "match": "imo",
+     "ices": "06HF"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "77SK",
+     "name": "Skagerak",
+     "match": "imo",
+     "ices": "77SK"
+    }
+   ]
+  },
+  {
+   "id": "MV-1003",
+   "name": "Sonne",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "701833000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "211216200",
+     "name": "Austral",
+     "match": "imo",
+     "qid": "Q2301796"
+    }
+   ]
+  },
+  {
+   "id": "MV-1005",
+   "name": "Southern Surveyor",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "VLHJ",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "JVLH6",
+     "name": "RV Southern Surveyor",
+     "match": "imo",
+     "qid": "Q7278070"
+    }
+   ]
+  },
+  {
+   "id": "MV-1008",
+   "name": "Spencer F. Baird",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "368926074",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "367126940",
+     "name": "MV Spencer F. Baird",
+     "match": "imo",
+     "qid": "Q136481131"
+    }
+   ]
+  },
+  {
+   "id": "MV-1052",
+   "name": "Tara",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "35XI",
+     "name": "Tara",
+     "match": "imo",
+     "ices": "35XI"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "35HI",
+     "name": "Tara V",
+     "match": "imo",
+     "ices": "35HI"
+    }
+   ]
+  },
+  {
+   "id": "MV-1061",
+   "name": "Thalia",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "227270000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "227700000",
+     "name": "",
+     "match": "imo",
+     "qid": "Q69356996"
+    }
+   ]
+  },
+  {
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "33L6",
+     "name": "Littlehales",
+     "match": "imo",
+     "ices": "33L6"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "33TJ",
+     "name": "Thomas Jefferson",
+     "match": "imo",
+     "ices": "33TJ"
+    }
+   ]
+  },
+  {
+   "id": "MV-1079",
+   "name": "Tommy Munro",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WRB2908",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "WDE4584",
+     "name": "Tommy Munro",
+     "match": "imo",
+     "ices": "33TM"
+    }
+   ]
+  },
+  {
+   "id": "MV-1087",
+   "name": "Triton",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "2JAU7",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "MZLP6",
+     "name": "Triton",
+     "match": "imo",
+     "ices": "7407"
+    }
+   ]
+  },
+  {
+   "id": "MV-1148",
+   "name": "Wim Wolff",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "PGBA",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "PBGA",
+     "name": "Wim Wolff",
+     "match": "imo",
+     "ices": "64WW"
+    }
+   ]
+  },
+  {
+   "id": "MV-1166",
+   "name": "Yersin",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "A4DT2",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "9HA3886",
+     "name": "Yersin",
+     "match": "imo",
+     "qid": "Q83638112"
+    }
+   ]
+  },
+  {
+   "id": "MV-1170",
+   "name": "Yuzhmorgeologiya",
+   "field": "ices",
+   "reason": "candidates disagree",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "nerc_c17",
+     "value": "90JU",
+     "name": "Yuzhmorgeologiya",
+     "match": "imo",
+     "ices": "90JU"
+    },
+    {
+     "source": "nerc_c17",
+     "value": "RU6B",
+     "name": "Yuzhmorgeologiya",
+     "match": "imo",
+     "ices": "RU6B"
+    }
+   ]
+  },
+  {
+   "id": "MV-1172",
+   "name": "Zephyr",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "WDA6249",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "WDG9976",
+     "name": "Zephyr",
+     "match": "imo",
+     "qid": "Q52337631"
+    }
+   ]
+  },
+  {
+   "id": "MV-1172",
+   "name": "Zephyr",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "338142000",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "366830310",
+     "name": "Zephyr",
+     "match": "imo",
+     "qid": "Q52337631"
+    }
+   ]
+  },
+  {
+   "id": "MV-1190",
+   "name": "Vema",
+   "field": "cs",
+   "reason": "source disagrees with the existing value",
+   "existing": "J8RU",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "5IM672",
+     "name": "RV Vema",
+     "match": "imo",
+     "qid": "Q7278077"
+    }
+   ]
+  },
+  {
+   "id": "MV-1196",
+   "name": "OceanXplorer",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "538009611",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "248290000",
+     "name": "IMO 9533373",
+     "match": "imo",
+     "qid": "Q101247301"
+    }
+   ]
+  }
+ ]
+}

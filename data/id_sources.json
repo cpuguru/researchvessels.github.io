@@ -1,0 +1,2306 @@
+{
+ "as_of": "2026-12-04",
+ "script": "tools/id_crosswalk.py",
+ "note": "Per-field provenance for the identifier crosswalk. Vessel records do not each carry a source.",
+ "sources": {
+  "existing_wiki": {
+   "title": "Wikipedia and Wikidata URLs already in the wiki field"
+  },
+  "nerc_c17": {
+   "title": "NERC Vocabulary Server collection C17",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/",
+   "fetched": "2026-12-04"
+  },
+  "ices_shipc": {
+   "title": "ICES Platform Codes, code type SHIPC",
+   "url": "https://vocab.ices.dk/",
+   "api": "https://vocab.ices.dk/services/api/Code/SHIPC",
+   "fetched": "2026-12-04"
+  },
+  "wikidata": {
+   "title": "Wikidata SPARQL",
+   "url": "https://query.wikidata.org/sparql",
+   "properties": {
+    "imo": "P458",
+    "mmsi": "P587",
+    "call_sign": "P2317"
+   },
+   "fetched": "2026-12-04"
+  },
+  "ncei_platformlist": {
+   "title": "NCEI platform code list",
+   "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt",
+   "fetched": "2026-12-04"
+  }
+ },
+ "fields": {
+  "wikipedia": {
+   "source": [
+    "existing_wiki"
+   ],
+   "as_of": "2026-12-04",
+   "note": "Wikipedia URLs already stored on the vessel. No new Wikipedia URL was fetched."
+  },
+  "wikidata": {
+   "source": [
+    "existing_wiki",
+    "wikidata"
+   ],
+   "as_of": "2026-12-04",
+   "note": "Q-id. Existing Wikidata URLs were reduced to the Q-id. New Q-ids come from Wikidata SPARQL matched on IMO (P458) or on MMSI (P587) plus the normalized name."
+  },
+  "ices": {
+   "source": [
+    "nerc_c17",
+    "ices_shipc"
+   ],
+   "as_of": "2026-12-04",
+   "note": "ICES platform code. NERC C17 carries the code with IMO, call sign, MMSI and names. ICES SHIPC marks deprecated codes, which are not filled."
+  },
+  "imo": {
+   "source": [
+    "nerc_c17",
+    "wikidata"
+   ],
+   "as_of": "2026-12-04",
+   "note": "Filled only when the source IMO passes the check digit and the match is IMO, or call sign plus name, or MMSI plus name."
+  },
+  "mmsi": {
+   "source": [
+    "nerc_c17",
+    "wikidata"
+   ],
+   "as_of": "2026-12-04"
+  },
+  "cs": {
+   "source": [
+    "nerc_c17",
+    "wikidata"
+   ],
+   "as_of": "2026-12-04"
+  },
+  "wod": {
+   "source": [
+    "nerc_c17",
+    "ncei_platformlist"
+   ],
+   "as_of": "2026-12-04",
+   "note": "World Ocean Database platform code, only where the C17 record or the NCEI platform list states one. The cruise-table NCEI search link is unchanged."
+  }
+ },
+ "counts": {
+  "before": {
+   "n": 1199,
+   "imo": 414,
+   "mmsi": 529,
+   "cs": 641,
+   "ices": 101,
+   "wikipedia": 0,
+   "wikidata": 0,
+   "wod": 0,
+   "wiki": 229
+  },
+  "after": {
+   "n": 1199,
+   "imo": 460,
+   "mmsi": 552,
+   "cs": 653,
+   "ices": 361,
+   "wikipedia": 112,
+   "wikidata": 407,
+   "wod": 283,
+   "wiki": 0
+  }
+ },
+ "fills": {
+  "MV-0004": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0006": {
+   "wikidata": "wikidata"
+  },
+  "MV-0007": {
+   "wikidata": "wikidata"
+  },
+  "MV-0010": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0011": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0013": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0016": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0019": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0020": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0021": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0022": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0024": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0025": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0026": {
+   "wikidata": "wikidata"
+  },
+  "MV-0027": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0028": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0030": {
+   "wikidata": "wikidata"
+  },
+  "MV-0036": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0037": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0041": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0043": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0045": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0046": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0049": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0051": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0052": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0053": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0056": {
+   "wikidata": "wikidata"
+  },
+  "MV-0060": {
+   "wikidata": "wikidata"
+  },
+  "MV-0062": {
+   "wikidata": "wikidata"
+  },
+  "MV-0063": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0066": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0067": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0074": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0082": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0083": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0088": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0090": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0093": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0096": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0097": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0099": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0100": {
+   "imo": "wikidata",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0101": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0102": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0105": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0106": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0107": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0110": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0111": {
+   "wikidata": "wikidata"
+  },
+  "MV-0112": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0113": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0114": {
+   "wikidata": "wikidata"
+  },
+  "MV-0116": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17"
+  },
+  "MV-0117": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0118": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0121": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0123": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0128": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0130": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0135": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0136": {
+   "wikidata": "wikidata"
+  },
+  "MV-0137": {
+   "wikidata": "wikidata"
+  },
+  "MV-0138": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0141": {
+   "ices": "nerc_c17",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0142": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0144": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0145": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0148": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0149": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0152": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0155": {
+   "ices": "nerc_c17"
+  },
+  "MV-0156": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0157": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0160": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0162": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0163": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0164": {
+   "wikidata": "wikidata"
+  },
+  "MV-0166": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0173": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0176": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0177": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0178": {
+   "wikidata": "wikidata"
+  },
+  "MV-0181": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0184": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0187": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0189": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0190": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0191": {
+   "cs": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0195": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0196": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0199": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0201": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0203": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0204": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0205": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0210": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0215": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0216": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0217": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0220": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0224": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0226": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17"
+  },
+  "MV-0231": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0232": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0233": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0234": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0237": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0240": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0242": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0244": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0245": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0247": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0248": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0253": {
+   "wikidata": "wikidata"
+  },
+  "MV-0254": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0256": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0258": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0261": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0263": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0274": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17"
+  },
+  "MV-0278": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0281": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0286": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0289": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0290": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0291": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0292": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0294": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0295": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0302": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0304": {
+   "wikidata": "wikidata"
+  },
+  "MV-0305": {
+   "wikidata": "wikidata"
+  },
+  "MV-0306": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0309": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0310": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0311": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0312": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0313": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0316": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0318": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0320": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0323": {
+   "ices": "nerc_c17"
+  },
+  "MV-0327": {
+   "wikidata": "wikidata"
+  },
+  "MV-0329": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0333": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0337": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0339": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0340": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0343": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0344": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0345": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0349": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0352": {
+   "wikidata": "wikidata"
+  },
+  "MV-0354": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0355": {
+   "wikidata": "wikidata"
+  },
+  "MV-0356": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0357": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0359": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0363": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0367": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0368": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0369": {
+   "wod": "nerc_c17"
+  },
+  "MV-0376": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0381": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0382": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0385": {
+   "wikidata": "wikidata"
+  },
+  "MV-0386": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0390": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0391": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0398": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0399": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0401": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0403": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0405": {
+   "wikidata": "wikidata"
+  },
+  "MV-0408": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0409": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "wikidata",
+   "wikidata": "wikidata"
+  },
+  "MV-0410": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0414": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0418": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0423": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0425": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0427": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0428": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0432": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0433": {
+   "wikidata": "wikidata"
+  },
+  "MV-0436": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0437": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0445": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0446": {
+   "wikidata": "wikidata"
+  },
+  "MV-0452": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0454": {
+   "ices": "nerc_c17"
+  },
+  "MV-0456": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0457": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0458": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0464": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0470": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0471": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0475": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0476": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0480": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0483": {
+   "ices": "nerc_c17"
+  },
+  "MV-0485": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0486": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0488": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0490": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0491": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0492": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0496": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0497": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0498": {
+   "mmsi": "wikidata",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0499": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0501": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0502": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata"
+  },
+  "MV-0503": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0506": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0508": {
+   "wikidata": "wikidata"
+  },
+  "MV-0509": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0514": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0517": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0524": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0526": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0527": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0531": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0532": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0533": {
+   "wikidata": "wikidata"
+  },
+  "MV-0534": {
+   "wikidata": "wikidata"
+  },
+  "MV-0535": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0536": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0538": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0539": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0540": {
+   "ices": "nerc_c17"
+  },
+  "MV-0541": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0543": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0544": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0545": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0548": {
+   "wikidata": "wikidata"
+  },
+  "MV-0552": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0553": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0554": {
+   "wikidata": "wikidata"
+  },
+  "MV-0556": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0559": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0560": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0562": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0563": {
+   "cs": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0567": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0569": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0572": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0576": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0577": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0581": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0582": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0584": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0588": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0596": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0597": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0598": {
+   "wikidata": "wikidata"
+  },
+  "MV-0599": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0600": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0601": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0602": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0603": {
+   "wikidata": "wikidata"
+  },
+  "MV-0605": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0607": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0611": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0614": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0615": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0618": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0620": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0621": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0622": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0623": {
+   "wikidata": "wikidata"
+  },
+  "MV-0624": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0625": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0628": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0629": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0631": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0632": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0633": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0638": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0644": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0648": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0651": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0655": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0657": {
+   "mmsi": "wikidata",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0658": {
+   "ices": "nerc_c17",
+   "imo": "wikidata",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0666": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0667": {
+   "ices": "nerc_c17"
+  },
+  "MV-0668": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0670": {
+   "wikidata": "wikidata"
+  },
+  "MV-0671": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0673": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0675": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0677": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0678": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0679": {
+   "wikidata": "wikidata"
+  },
+  "MV-0680": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0685": {
+   "ices": "nerc_c17"
+  },
+  "MV-0688": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0690": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0691": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0694": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0695": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0697": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0704": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0706": {
+   "ices": "nerc_c17"
+  },
+  "MV-0707": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0708": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0709": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0710": {
+   "wikidata": "wikidata"
+  },
+  "MV-0713": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0714": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0717": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0720": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0725": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0726": {
+   "wikidata": "wikidata"
+  },
+  "MV-0728": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0729": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0730": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0731": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0733": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0734": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0735": {
+   "wikidata": "wikidata"
+  },
+  "MV-0737": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0738": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0739": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0741": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0744": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0745": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0749": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0751": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0754": {
+   "ices": "nerc_c17",
+   "imo": "wikidata",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0757": {
+   "ices": "nerc_c17"
+  },
+  "MV-0760": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0763": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0764": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0765": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0766": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0772": {
+   "wikidata": "wikidata"
+  },
+  "MV-0775": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0777": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0783": {
+   "wikidata": "wikidata"
+  },
+  "MV-0784": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0788": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0789": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0798": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0803": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0807": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0808": {
+   "ices": "nerc_c17"
+  },
+  "MV-0812": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0814": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0817": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0818": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0819": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0821": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0822": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0824": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0825": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0826": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0831": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0832": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0834": {
+   "ices": "nerc_c17"
+  },
+  "MV-0835": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0836": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0839": {
+   "wikidata": "wikidata"
+  },
+  "MV-0840": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0841": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0842": {
+   "wikidata": "wikidata"
+  },
+  "MV-0843": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0844": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0845": {
+   "wikidata": "wikidata"
+  },
+  "MV-0847": {
+   "wikidata": "wikidata"
+  },
+  "MV-0848": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0850": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0851": {
+   "wikidata": "wikidata"
+  },
+  "MV-0855": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17"
+  },
+  "MV-0858": {
+   "ices": "nerc_c17"
+  },
+  "MV-0871": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0873": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0874": {
+   "wikidata": "wikidata"
+  },
+  "MV-0876": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-0877": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0882": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-0885": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0887": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0889": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0890": {
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0893": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0894": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0899": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0901": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0902": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0906": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0907": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0910": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0911": {
+   "ices": "nerc_c17"
+  },
+  "MV-0912": {
+   "ices": "nerc_c17"
+  },
+  "MV-0913": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0916": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0918": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0919": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0920": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0922": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0925": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0926": {
+   "ices": "nerc_c17"
+  },
+  "MV-0928": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0929": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-0933": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-0938": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0939": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0941": {
+   "wikidata": "wikidata"
+  },
+  "MV-0946": {
+   "wikidata": "wikidata"
+  },
+  "MV-0947": {
+   "ices": "nerc_c17",
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0949": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0952": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0953": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0960": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0961": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0976": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0977": {
+   "wikidata": "wikidata"
+  },
+  "MV-0978": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0979": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0980": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-0981": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata"
+  },
+  "MV-0982": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0983": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-0986": {
+   "wikidata": "wikidata"
+  },
+  "MV-0988": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-0990": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0991": {
+   "ices": "nerc_c17"
+  },
+  "MV-0994": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0997": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-0998": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-0999": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1000": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-1002": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1003": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1004": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1005": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1007": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1008": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1009": {
+   "ices": "nerc_c17"
+  },
+  "MV-1011": {
+   "wikidata": "wikidata"
+  },
+  "MV-1024": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1036": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1037": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1042": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-1043": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1046": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-1047": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1048": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1050": {
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1052": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1056": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-1057": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1058": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1059": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1060": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1061": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1063": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1064": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "nerc_c17"
+  },
+  "MV-1065": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1068": {
+   "ices": "nerc_c17"
+  },
+  "MV-1070": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1071": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17"
+  },
+  "MV-1072": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1073": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1077": {
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1079": {
+   "ices": "nerc_c17"
+  },
+  "MV-1081": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1082": {
+   "wod": "nerc_c17"
+  },
+  "MV-1083": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1086": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1087": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1089": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1090": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-1095": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1098": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1101": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1102": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1103": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki"
+  },
+  "MV-1107": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata"
+  },
+  "MV-1109": {
+   "ices": "nerc_c17",
+   "imo": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1112": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1113": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1114": {
+   "wod": "ncei_platformlist"
+  },
+  "MV-1115": {
+   "ices": "nerc_c17"
+  },
+  "MV-1118": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1119": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1120": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1122": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1129": {
+   "wikidata": "existing_wiki"
+  },
+  "MV-1130": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1131": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1134": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1135": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1137": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1139": {
+   "wikidata": "wikidata"
+  },
+  "MV-1142": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1145": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1148": {
+   "ices": "nerc_c17"
+  },
+  "MV-1149": {
+   "ices": "nerc_c17",
+   "wod": "nerc_c17"
+  },
+  "MV-1151": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1152": {
+   "wikidata": "wikidata"
+  },
+  "MV-1153": {
+   "ices": "nerc_c17",
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-1164": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1166": {
+   "wikidata": "wikidata"
+  },
+  "MV-1168": {
+   "wikidata": "wikidata",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1169": {
+   "ices": "nerc_c17"
+  },
+  "MV-1170": {
+   "wikidata": "existing_wiki",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1172": {
+   "wikidata": "wikidata"
+  },
+  "MV-1174": {
+   "ices": "nerc_c17",
+   "wikidata": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1176": {
+   "ices": "nerc_c17",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1182": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1184": {
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1185": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17+ncei_platformlist"
+  },
+  "MV-1186": {
+   "wikidata": "wikidata",
+   "wod": "nerc_c17"
+  },
+  "MV-1189": {
+   "wikipedia": "existing_wiki"
+  },
+  "MV-1190": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1191": {
+   "wikidata": "wikidata",
+   "wikipedia": "existing_wiki",
+   "wod": "ncei_platformlist"
+  },
+  "MV-1194": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata"
+  },
+  "MV-1195": {
+   "mmsi": "wikidata",
+   "wikidata": "wikidata"
+  },
+  "MV-1196": {
+   "cs": "nerc_c17",
+   "ices": "nerc_c17",
+   "mmsi": "nerc_c17",
+   "wikidata": "wikidata"
+  }
+ }
+}
