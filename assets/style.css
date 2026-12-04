@@ -192,3 +192,17 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  .rv-embed-mast span{margin-left:0}
  .rv-embed-body{padding:.95rem .75rem 1.1rem}
 }
+
+/* Preview only: daily AIS globe (globe-anim.html). Not used by the home page globe. */
+.rv-anim-stage{position:relative;width:100%;height:clamp(320px,62vh,680px);border-radius:.75rem;overflow:hidden;background:#06182b}
+.rv-anim-stage .rv-globe{position:absolute;inset:0;height:auto}
+.rv-anim-fallback{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;background:#06182b;color:#e6f0fa}
+.rv-anim-fallback[hidden]{display:none}
+.rv-anim-noscript{position:absolute;inset:auto 0 0 0;z-index:2;margin:0;padding:.5rem;background:rgba(0,0,0,.6);color:#fff}
+.rv-anim-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.15rem 1rem;list-style:none;padding:0;margin:0}
+.rv-anim-legend li{display:flex;align-items:center;gap:.45rem;min-width:0}
+.rv-anim-legend a{overflow-wrap:anywhere}
+.rv-anim-swatch{width:.75rem;height:.75rem;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#anim-day{min-height:1.5rem}
+.rv-anim-stage .maplibregl-popup-content{padding:0.55rem 1.75rem 0.7rem 0.75rem}
+.rv-anim-stage .maplibregl-popup-close-button{width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;font-size:1.25rem;line-height:1.5rem;padding:0;right:.15rem;top:.15rem}

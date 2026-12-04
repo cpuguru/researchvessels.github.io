@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://wms.gebco.net; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://wms.gebco.net https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta name="robots" content="noindex">
+<title>Animated vessel globe (preview) · ResearchVessels.org</title>
+<meta name="description" content="Preview of daily research vessel positions on a globe, 2021 to 2025. AIS position data. This page is not linked from the main navigation.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css">
+<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
+<script src="assets/globe-anim.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<main id="content" class="container py-4 flex-grow-1">
+<div id="anim-root">
+<h1 class="mb-2">Research vessel movements</h1>
+<p class="lead text-body-secondary">Preview of daily positions for the research vessels in the AIS track set. This page is not linked from the main navigation. The home page globe is unchanged.</p>
+<p id="anim-status" class="small" role="status">Loading AIS position data.</p>
+<div class="rv-anim-stage mb-3">
+ <div id="anim-globe" class="rv-globe" role="region" aria-label="Globe of daily research vessel positions. Drag to spin. Ship names and links are in the list below the globe."></div>
+ <div id="anim-fallback" class="rv-anim-fallback" hidden>
+  <p class="mb-0" data-anim-msg>The interactive globe cannot be shown in this browser. The ship list below still names the vessels.</p>
+ </div>
+ <noscript><p class="rv-anim-noscript small">The animated globe needs JavaScript. Each ship page lists its tracks.</p></noscript>
+</div>
+<fieldset class="mb-3">
+ <legend class="h2 fs-5">Playback</legend>
+ <div class="row g-3 align-items-end">
+  <div class="col-auto">
+   <button type="button" class="btn btn-primary" id="anim-play" aria-pressed="false" aria-controls="anim-globe" disabled>Play</button>
+  </div>
+  <div class="col-12 col-sm-auto">
+   <label class="form-label mb-1" for="anim-speed">Speed</label>
+   <select class="form-select" id="anim-speed" disabled>
+    <option value="1">1 day per second</option>
+    <option value="2">2 days per second</option>
+    <option value="4">4 days per second</option>
+    <option value="8" selected>8 days per second</option>
+    <option value="16">16 days per second</option>
+    <option value="32">32 days per second</option>
+   </select>
+  </div>
+  <div class="col-12">
+   <label class="form-label mb-1" for="anim-day">Date</label>
+   <input class="form-range" id="anim-day" type="range" min="0" max="1" value="0" step="1" disabled aria-describedby="anim-help anim-date">
+   <p id="anim-date" class="mb-1 fw-semibold">Loading</p>
+   <p id="anim-help" class="small text-body-secondary mb-0">The slider moves one day at a time. Arrow keys work while it is focused. Dragging pauses playback.</p>
+  </div>
+ </div>
+</fieldset>
+<p id="anim-caption">AIS position data.</p>
+<p id="anim-sources" class="small text-body-secondary">Basemap: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Ocean depths: imagery reproduced from the <a href="https://www.gebco.net/" target="_blank" rel="noopener">GEBCO_2026 Grid, GEBCO Compilation Group (2026)</a>; not for navigation. <a href="about.html#license">Data license</a>.</p>
+<h2 class="h3 mt-4" id="anim-ships-h">Ships</h2>
+<div id="anim-legend" aria-labelledby="anim-ships-h"></div>
+</div>
+</main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
