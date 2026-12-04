@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu. 2026-12-04: Healy (MV-0398) stays Listed as a Coast Guard cutter scheduled through UNOLS and not an Academic Research Fleet ship. Point Sur (MV-0812) stays Listed, owned by the University of Southern Mississippi and operated by LUMCON, and is no longer tagged as current UNOLS. Langseth (MV-0600) stays Listed, owned and operated by Lamont-Doherty Earth Observatory. Knorr (MV-0527) set to Retired after the end-of-2014 UNOLS decommission and the 14 March 2016 WHOI caption of the sale to Mexico and the rename to Rio Tecolutla.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -3285,17 +3285,17 @@
   "MV-0398": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "R2R lists it as an active U.S. Academic Research Fleet (UNOLS class G) vessel; no dated use checked.",
-   "status_date": "2026-11-27",
-   "status_source": "R2R vessel catalog (service.rvdata.us/api/vessel, CC0)",
+   "status_basis": "Owned and operated by the U.S. Coast Guard. NSF solicitation 22-528 says ship time is requested through UNOLS Marine Facilities Planning and that the Coast Guard provides the ship's basic services and develops the schedule with NSF. UNOLS onboarding updated 17 January 2023 says Healy is not officially part of the U.S. Academic Research Fleet. The UNOLS schedule link is kept. The R2R class letter that had placed it in the fleet membership was removed.",
+   "status_date": "2026-12-04",
+   "status_source": "NSF solicitation 22-528; UNOLS onboarding 17 January 2023",
    "r2r_id": "Healy",
    "r2r_url": "https://www.rvdata.us/search/vessel/Healy",
-   "unols_class": "G",
    "schedule": {
     "kind": "unols",
     "label": "UNOLS vessel schedules (Marine Facilities Planning)",
     "url": "https://www.unols.org/vessel-schedules"
-   }
+   },
+   "status_url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf"
   },
   "MV-0399": {
    "legacy_status": "out of service",
@@ -4382,14 +4382,15 @@
    }
   },
   "MV-0527": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null,
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Left the U.S. Academic Research Fleet at the end of 2014. UNOLS said on 10 December 2014 that the Navy-owned, WHOI-operated ship would be decommissioned then. A WHOI caption dated 14 March 2016 says the hull was sold by the U.S. Navy to the government of Mexico and renamed Rio Tecolutla. This record keeps the name Knorr. There is no Rio Tecolutla record to link.",
+   "status_date": "2026-12-04",
+   "status_source": "UNOLS, 10 December 2014; WHOI caption, 14 March 2016",
    "r2r_id": "Knorr",
    "r2r_url": "https://www.rvdata.us/search/vessel/Knorr",
-   "unols_class": "G"
+   "unols_class": "G",
+   "status_url": "https://www.unols.org/news/ships-news/rv-knorr-retires-unols-fleet"
   },
   "MV-0528": {
    "legacy_status": "active",
@@ -4987,9 +4988,9 @@
   "MV-0600": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "R2R lists it as an active U.S. Academic Research Fleet (UNOLS class G) vessel; no dated use checked.",
-   "status_date": "2026-11-27",
-   "status_source": "R2R vessel catalog (service.rvdata.us/api/vessel, CC0)",
+   "status_basis": "Lamont-Doherty Earth Observatory says it owns and operates the ship. UNOLS onboarding updated 17 January 2023 says the same and still lists the ship as the National Oceanographic Seismic Facility. A Congressional Research Service report of 28 October 2026 says the ship continues to operate in the Academic Research Fleet. NSF said on 14 November 2024 that an extension of operations through 2028 is under consideration. That date is a plan, not a retirement.",
+   "status_date": "2026-12-04",
+   "status_source": "LDEO specifications page; UNOLS onboarding 17 January 2023; CRS R49494",
    "r2r_id": "Marcus G. Langseth",
    "r2r_url": "https://www.rvdata.us/search/vessel/Marcus%20G.%20Langseth",
    "unols_class": "G",
@@ -4997,7 +4998,8 @@
     "kind": "unols",
     "label": "UNOLS vessel schedules (Marine Facilities Planning)",
     "url": "https://www.unols.org/vessel-schedules"
-   }
+   },
+   "status_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
   },
   "MV-0601": {
    "legacy_status": "active",
@@ -6738,17 +6740,12 @@
   "MV-0812": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "R2R lists it as an active U.S. Academic Research Fleet (UNOLS class R) vessel; no dated use checked.",
-   "status_date": "2026-11-27",
-   "status_source": "R2R vessel catalog (service.rvdata.us/api/vessel, CC0)",
+   "status_basis": "Owned by the University of Southern Mississippi and operated by LUMCON. USM says it was built in 1980 and purchased from San Jose State University in February 2015. It left UNOLS at the end of 2014. LUMCON's fiscal year 2025 report records 158 operational days. The current operator pages do not give a later sale or a new name.",
+   "status_date": "2026-12-04",
+   "status_source": "University of Southern Mississippi; LUMCON ship page; LUMCON FY2025 annual report",
    "r2r_id": "Point Sur",
    "r2r_url": "https://www.rvdata.us/search/vessel/Point%20Sur",
-   "unols_class": "R",
-   "schedule": {
-    "kind": "unols",
-    "label": "UNOLS vessel schedules (Marine Facilities Planning)",
-    "url": "https://www.unols.org/vessel-schedules"
-   }
+   "status_url": "https://lumcon.edu/vessels/rv-pt-sur/"
   },
   "MV-0813": {
    "legacy_status": "active",

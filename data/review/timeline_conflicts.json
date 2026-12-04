@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
- "note": "Conflicts found while adding ownership and operator timelines for the current UNOLS fleet in data/fleet_memberships.json and the 15 current NOAA ships named in tests/noaa_test.mjs. The better-sourced value is what was stored in data/vessel_extra.json. Directory fields in data/vessels.json were not changed. A source that gives only a year or a month was stored at that precision.",
- "count": 11,
+ "note": "Conflicts found while adding ownership and operator timelines for the current UNOLS fleet and the 15 current NOAA ships, and while reviewing Healy, Point Sur, Marcus G. Langseth, and Knorr on 2026-12-04. The better-sourced value is what was stored. A source that gives only a year or a month was stored at that precision. Plans are labeled as plans.",
+ "count": 12,
  "conflicts": [
   {
    "id": "MV-0690",
@@ -26,12 +26,12 @@
   {
    "id": "MV-0600",
    "name": "Marcus G Langseth",
-   "field": "owner",
-   "stored": "NSF Dear Colleague Letter of 2018-04-10: NSF owned the ship and Lamont-Doherty Earth Observatory operated it. NSF FY2023 Academic Research Fleet chapter: in FY 2020 NSF accepted Columbia University Lamont-Doherty Earth Observatory's proposal to purchase the ship and continue operating it through 2024. LDEO specifications page checked 2026-12-04: owned and operated by LDEO.",
+   "field": "owner, former name, and operating plans",
+   "stored": "Built in 1991 as Western Legend for Western Atlas. Renamed in 2004. NSF funded the purchase from the commercial ship, then described as owned by Western Geco. Dedicated 13 November 2007. Science operations began February 2008. NSF still described itself as owner on 10 April 2018, and the Ulstein page's 2017 note still listed NSF as owner. NSF's FY2023 budget chapter says NSF accepted Columbia's purchase proposal in FY 2020. UNOLS onboarding updated 17 January 2023 says LDEO owns the ship. The LDEO specifications page, checked 2026-12-04, says LDEO owns and operates it. A CRS report of 28 October 2026 says it continues in the Academic Research Fleet.",
    "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth",
-   "also": "https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf",
-   "conflict": "The UNOLS cruise-planning table and the UNOLS historical list, both checked 2026-12-04, still list owner NSF and operator Lamont-Doherty. The 10 April 2018 NSF letter anticipated the end of field commitments no later than mid-2020, and said NSF would then implement divestment. That date was a plan.",
-   "resolution": "Current owner stored from the LDEO specifications page, with the FY 2020 purchase acceptance from NSF's own later budget chapter. The UNOLS table is quoted on the timeline as a listing that still says NSF, not as a later ownership change. 'Through 2024' was not stored as a retirement. The 2018 mid-2020 date was not stored as a completed divestment."
+   "also": "https://ulstein.com/references/yno-226-western-legend",
+   "conflict": "The UNOLS cruise-planning table checked for the previous timeline still listed owner NSF. The Ulstein page's 2017 note also still listed NSF as owner and Columbia as manager. The 17 January 2023 UNOLS slides say LDEO is working to obtain a replacement vessel. NSF's 14 November 2024 bulletin says LDEO is considering operations through calendar year 2028. The May 2026 filename of the operator report lists a 2026 schedule as planned. None of those later documents says the ship was retired or sold.",
+   "resolution": "Current owner and operator follow the LDEO specifications page, with the 17 January 2023 UNOLS slides and the 28 October 2026 CRS report agreeing that LDEO owns it and that it is still operating. The replacement and the 2028 extension are stored as plans. No dated lay-up was found. The UNOLS table's NSF owner cell remains the disagreement recorded on the timeline."
   },
   {
    "id": "MV-0110",
@@ -46,22 +46,32 @@
   {
    "id": "MV-0812",
    "name": "Point Sur",
-   "field": "year_built, seller, and current UNOLS membership",
-   "stored": "Built 1980 (University of Southern Mississippi). Renamed from Cape Florida in 1985 (UNOLS historical list: then owner NSF, operator University of Miami, then relocated to Moss Landing). Left UNOLS service at the end of 2014 (UNOLS row: owner NSF, operator Moss Landing). Purchased by USM from San Jose State University in February 2015. LUMCON began operating it in 2015. Current pages: owner USM, operator LUMCON.",
+   "field": "year built, seller, operating start, and UNOLS membership",
+   "stored": "Directory year built set to 1980 from the University of Southern Mississippi. Purchase stored as February 2015 from San Jose State University. UNOLS end of service remains the end of 2014. Current owner USM and operator LUMCON. Removed from the unols fleet membership.",
    "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
-   "also": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels",
-   "conflict": "data/vessels.json year_built is 1981. USM says the seller was San Jose State University. The UNOLS historical list describes the pre-2015 ship as NSF-owned and Moss Landing-operated. data/fleet_memberships.json still tags Point Sur as current UNOLS. The UNOLS cruise-planning owner table checked 2026-12-04 does not list it, and LUMCON calls it a former UNOLS vessel.",
-   "resolution": "Timeline uses USM's build year 1980 and USM's February 2015 purchase statement. The UNOLS end-of-2014 row is stored beside it and was not rewritten as a single NSF-to-USM deed. The fleet tag was not removed in this batch."
+   "also": "https://mlml.sjsu.edu/history/",
+   "conflict": "The directory previously said built in 1981. USM says 1980. Moss Landing Marine Laboratories heads its operation of the NSF ship as 1987 to 2015, while the UNOLS historical list dates the Cape Florida rename and the move to Moss Landing in 1985. USM says the seller in February 2015 was San Jose State University. Moss Landing says NSF decided to retire the ship in 2014 and that it was sold to USM, without naming San Jose State. A Congressional Research Service footnote dated 28 October 2026 says the NSF transfer to USM was in 2016 and cites the USM page, which says February 2015.",
+   "resolution": "Year built follows the owner's page. Both the UNOLS 1985 rename and the Moss Landing 1987 to 2015 operating period are stored. The February 2015 purchase follows the buyer's page. The 2016 year in the CRS footnote was not stored. No later sale or rename was found on the USM or LUMCON pages, or in the fiscal year 2025 LUMCON report."
+  },
+  {
+   "id": "MV-0527",
+   "name": "Knorr",
+   "field": "status and build year",
+   "stored": "Directory status set to out of service. Checked status set to Retired. Timeline: keel 1967, launched 1968, delivered to WHOI on 15 April 1970, Navy owned and WHOI operated, left the Academic Research Fleet at the end of 2014, sold by the U.S. Navy to Mexico and renamed Rio Tecolutla.",
+   "source_url": "https://www.unols.org/news/ships-news/rv-knorr-retires-unols-fleet",
+   "also": "https://www.whoi.edu/ocean-learning-hub/multimedia/hello-and-good-bye/",
+   "conflict": "The directory status was active and the checked status was Unconfirmed. WHOI dates the keel to 1967, the launch to 1968, and delivery to 15 April 1970. The directory year built remains 1970, the delivery year. A Woods Hole data-library page that was not re-fetched for this pass has been reported elsewhere as saying built in 1969. That page returned HTTP 403 here, so 1969 was not stored.",
+   "resolution": "Status follows the UNOLS decommission notice and the WHOI caption of the completed sale and rename. The record name stays Knorr because there is no Rio Tecolutla record. Directory year built stays 1970. No 2026 Mexican Navy page was used, so the Mexican ship's later status was not stored."
   },
   {
    "id": "MV-0398",
    "name": "Healy",
    "field": "UNOLS membership",
-   "stored": "U.S. Coast Guard history: keel 1996-09-16, launch 1997-11-15, delivered and placed In Commission, Special on 1999-11-10, placed In Commission, Active on 2000-08-21. Owned and operated by the U.S. Coast Guard.",
-   "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/",
-   "also": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
-   "conflict": "data/fleet_memberships.json tags Healy as current UNOLS. The UNOLS cruise-planning owner table and the UNOLS historical list, checked 2026-12-04, do not list Healy.",
-   "resolution": "Timeline is taken from the Coast Guard history. No UNOLS ownership or operator change was added from the fleet tag."
+   "stored": "Owner and operator remain the U.S. Coast Guard. The UNOLS schedule link stays. The UNOLS class letter was removed, and the ship was removed from the unols fleet membership.",
+   "source_url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf",
+   "also": "https://www.nsf.gov/funding/opportunities/ship-based-technical-support-arctic/503383/nsf22-528/solicitation",
+   "conflict": "The R2R catalog fetched 2026-11-27 called Healy an active Academic Research Fleet ship of UNOLS class G, which is why the fleet tag included it. NSF solicitation 22-528, posted 1 December 2021, says the Coast Guard provides the ship's basic services and that science time is requested through UNOLS. UNOLS onboarding updated 17 January 2023 says Healy is not officially part of the U.S. Academic Research Fleet.",
+   "resolution": "Fleet membership follows the UNOLS onboarding and the NSF solicitation. The schedule link is the sourced scheduling path. No date was found for when UNOLS scheduling began, so no start-of-scheduling event was stored. The 18 August 2020 propulsion fire is from the Coast Guard's own release."
   },
   {
    "id": "MV-0760",

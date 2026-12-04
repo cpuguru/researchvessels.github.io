@@ -24,6 +24,8 @@ const DEV=/^[A-Za-z0-9:_-]{1,40}$/;
 const sourceUrls=new Set(Object.values(doc.sources||{}).map(s=>s&&s.url));
 const unols=Object.keys(fleets.vessels||{}).filter(id=>(fleets.vessels[id]||[]).includes('unols')).sort();
 const ARF=['MV-0110','MV-0112','MV-0152','MV-0309','MV-0398','MV-0423','MV-0524','MV-0600','MV-0690','MV-0789','MV-0812','MV-0890','MV-0893','MV-0913','MV-0923','MV-0988','MV-1063'];
+// The archive scope is the 2026-12-04 R2R snapshot. Healy and Point Sur left the current UNOLS membership after that snapshot.
+const FLEET=ARF.filter(id=>id!=='MV-0398'&&id!=='MV-0812');
 const SAMOS=['MV-0110','MV-0112','MV-0312','MV-0398','MV-0524','MV-0677','MV-0690','MV-0890','MV-0893','MV-0913','MV-0988','MV-1063'];
 const inventoryTypes=new Set();
 for(const id of Object.keys(index.vessels)){
@@ -67,7 +69,7 @@ ok('archive_links.json matches the generated script and cites only https sources
   &&!blob.includes('\u2014')&&!blob.includes('\u2013')
   &&jsRaw.startsWith('/* Generated from data/equipment/archive_links.json.')
   &&bad===0
-  &&unols.join()===ARF.join()&&doc.scopes.arf.vessels.join()===ARF.join()
+  &&unols.join()===FLEET.join()&&doc.scopes.arf.vessels.join()===ARF.join()
   &&doc.scopes.samos_2025.vessels.join()===SAMOS.join()
   &&omittedTypes.join()===expectedOmitted.join()
   &&omittedTypes.join()==='USBL,acqsys,adcp,camera,nitrate,sensor:temperature,subbottom,tempprobe_air,waveradar'
