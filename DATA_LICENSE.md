@@ -32,14 +32,14 @@ Those terms are not replaced by CC BY 4.0:
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| Rolling Deck to Repository (R2R), [rvdata.us](https://www.rvdata.us/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cruise, equipment, and navigation used on vessel pages and the home-page globe. |
+| Rolling Deck to Repository (R2R), [rvdata.us](https://www.rvdata.us/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cruise, equipment, and navigation used on vessel pages and the track map. |
 | NOAA NCEI and Ocean Exploration | U.S. Government work, public domain | Including Okeanos Explorer tracks and expeditions. |
 | AIS vessel tracks, 2015-2025 (U.S. waters) | Display copy in this site: CC BY 4.0. Upstream AIS archive: U.S. Government work, public domain | AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management, MarineCadastre.gov. Positions are thinned for display (about 1 point per hour when stationary, Douglas-Peucker 0.5 nm underway). Coverage is U.S. waters only. `data/ais/all_years.json` is a further simplified copy (Douglas-Peucker 0.05 degrees) used when the map year is All years. |
-| AIS position tracks, 2021 to 2025 | CC BY 4.0. Owned by ResearchVessels.org | Simplified tracks in `data/ais_tracks/`, including `daily.json` for the preview globe. Source: AIS position data. Positions are about hourly and are thinned for display. |
+| AIS position tracks, 2021 to 2025 | CC BY 4.0. Owned by ResearchVessels.org | Simplified tracks in `data/ais_tracks/`, including `daily.json` for the home page globe and the full-page globe. Source: AIS position data. Positions are about hourly and are thinned for display. |
 | World Port Index (Pub. 150), National Geospatial-Intelligence Agency | U.S. Government work, public domain (17 U.S.C. § 105) | Port locations and characteristics. Lewes, Delaware is not in the WPI and is not given an invented WPI number. |
 | Marine Institute (Ireland) | CC BY 4.0, where that licence is confirmed | Materials used on Celtic Voyager / Moses Appaqaq pages. The Tom Crean track licence is still unconfirmed and is not republished here. |
 | Photographs | As stated in each caption | Wikimedia Commons CC BY or CC BY-SA, or U.S. Government public domain. Do not treat photos as CC BY 4.0 unless the caption says so. |
-| GEBCO_2026 Grid, GEBCO Compilation Group (2026) | See [GEBCO](https://www.gebco.net/) terms | Bathymetry imagery on the home-page globe; not for navigation. |
+| GEBCO_2026 Grid, GEBCO Compilation Group (2026) | See [GEBCO](https://www.gebco.net/) terms | Bathymetry imagery on the home page globe and the full-page globe; not for navigation. |
 | OpenFreeMap / OpenStreetMap | © OpenStreetMap contributors | Map tiles. |
 
 The dataset descends from the University of Delaware OCEANIC research

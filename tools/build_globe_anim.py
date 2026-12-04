@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/ais_tracks/daily.json for the preview globe (globe-anim.html).
+"""Build data/ais_tracks/daily.json for the home page and full-page globe.
 
 Reads data/ais_tracks/manifest.json and the track files it names.
 Does not fetch anything and does not read any other AIS source.

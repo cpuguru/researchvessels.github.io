@@ -1,4 +1,5 @@
-/* Home-page 3D globe: latest available cruise tracks (data/globe_tracks.js -> window.RV_GLOBE).
+/* Cruise-track globe (data/globe_tracks.js -> window.RV_GLOBE). index.html does not load this file.
+   The home page uses assets/globe-anim.js. This mount still works for a page that includes it.
    Needs MapLibre GL JS 5.x (globe projection), loaded only on index.html. No build step, no API keys.
    Security: RV_GLOBE is treated as untrusted. It is rebuilt into a fresh FeatureCollection with validated
    numbers, ids, dates, and #rrggbb colours; popups and the legend are built with RV.h (text nodes only,

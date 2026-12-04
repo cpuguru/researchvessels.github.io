@@ -7,10 +7,8 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
 <script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/cruises.js"></script><script src="data/events.js"></script><script src="data/platforms.js"></script><script src="assets/resources.js"></script>
-<!-- Home-page globe only: MapLibre 5.x (globe projection). The other map pages stay on 4.7.1. Stylesheet sits after the data scripts so a slow unpkg fetch cannot delay them. -->
-<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
-<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
-<script src="data/globe_tracks.js" defer></script><script src="assets/globe.js?v=20261119b" defer></script></head>
+<!-- The home globe is assets/globe-anim.js. MapLibre is injected when the globe is near the screen. -->
+<script src="assets/globe-anim.js" defer></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="flex-grow-1">
 <section id="globe-hero" class="rv-globe-hero text-white" aria-labelledby="hero-h">
@@ -24,21 +22,43 @@
    <p class="small mb-0">This is a first look at a one-stop research-vessel site. <strong>Tell us what you'd want</strong> — <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
   </div>
   <div class="col-12 col-lg-7">
-   <figure class="mb-0">
+   <figure class="mb-0" id="home-anim">
     <div class="rv-globe-wrap">
-     <div id="globe" class="rv-globe" role="region" aria-label="Interactive 3D globe of the latest available research vessel cruise tracks. Drag to spin, use two fingers or Ctrl and scroll to zoom, select a track for details."></div>
-     <div id="globe-fallback" class="rv-globe-fallback" hidden>
-      <img src="assets/globe-fallback.jpg" width="480" height="480" alt="Still image of a light globe with ocean depth shading, centred on North America, with recent research vessel cruise tracks drawn in colour" loading="lazy">
-      <p class="small mb-0" data-globe-msg>The interactive globe cannot be shown in this browser.</p>
+     <div id="anim-globe" class="rv-globe" role="region" aria-label="Globe of daily research vessel positions. Drag to spin. Ship names are labelled on the globe."></div>
+     <div id="anim-fallback" class="rv-globe-fallback" data-anim-poster>
+      <img src="assets/globe-fallback.jpg" width="480" height="480" alt="Still image of a light globe with ocean depth shading, centred on North America, shown until daily positions load">
+      <p class="small mb-0" data-anim-msg>Loading daily positions.</p>
      </div>
-     <button id="globe-pause" type="button" class="btn btn-sm btn-dark rv-globe-btn" aria-pressed="false" aria-controls="globe">Pause rotation</button>
-     <noscript><p class="rv-globe-noscript small">The interactive globe needs JavaScript. Each ship page lists its cruises and tracks.</p></noscript>
+     <noscript><p class="rv-globe-noscript small">The animated globe needs JavaScript. Each ship page lists its tracks.</p></noscript>
     </div>
-    <figcaption class="small mt-2">
-     <span id="globe-caption">Latest available cruise tracks.</span>
-     <span class="d-block text-white-50" id="globe-sources"></span>
+    <div class="d-flex flex-wrap align-items-end gap-2 mt-2">
+     <button type="button" class="btn btn-light btn-sm" id="anim-play" aria-pressed="false" aria-controls="anim-globe" disabled>Play</button>
+     <a class="btn btn-sm btn-outline-light" href="globe-anim.html">Open full-page globe</a>
+     <div>
+      <label class="form-label mb-0 small" for="anim-speed">Speed</label>
+      <select class="form-select form-select-sm w-auto" id="anim-speed" disabled>
+       <option value="1">1 day per second</option>
+       <option value="2">2 days per second</option>
+       <option value="4" selected>4 days per second</option>
+       <option value="8">8 days per second</option>
+       <option value="16">16 days per second</option>
+       <option value="32">32 days per second</option>
+      </select>
+     </div>
+    </div>
+    <label class="form-label mb-0 mt-2 small" for="anim-day">Date</label>
+    <input class="form-range" id="anim-day" type="range" min="0" max="1" value="0" step="1" disabled aria-describedby="anim-help anim-date">
+    <p id="anim-date" class="mb-1 fw-semibold">Loading</p>
+    <p id="anim-help" class="small text-white-50 mb-2">The slider moves one day at a time. Arrow keys work while it is focused. Dragging pauses playback.</p>
+    <p id="anim-status" class="visually-hidden" role="status">Waiting to load daily positions.</p>
+    <figcaption class="small">
+     <span id="anim-caption">Daily research vessel positions.</span>
     </figcaption>
-    <div id="globe-legend" class="small mt-1"></div>
+    <p class="small text-white-50 mb-1">Basemap: <a href="https://openfreemap.org/" target="_blank" rel="noopener" class="link-light">OpenFreeMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="link-light">OpenStreetMap contributors</a>. Ocean depths: imagery reproduced from the <a href="https://www.gebco.net/" target="_blank" rel="noopener" class="link-light">GEBCO_2026 Grid, GEBCO Compilation Group (2026)</a>; not for navigation.</p>
+    <details class="small">
+     <summary>Ships shown</summary>
+     <div id="anim-legend" class="mt-1"></div>
+    </details>
    </figure>
   </div>
  </div></div>
