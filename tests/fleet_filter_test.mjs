@@ -278,7 +278,9 @@ const MEM=`(()=>{
   return {
     ids,rule,same:ids.join()===rule.join(),n:ids.length,
     opts,
-    hasAtlantis:ids.includes('MV-0112'),hasSharp:ids.includes('MV-0423'),hasSikuliaq:ids.includes('MV-0988'),hasHealy:ids.includes('MV-0398'),
+    hasAtlantis:ids.includes('MV-0112'),hasSharp:ids.includes('MV-0423'),hasSikuliaq:ids.includes('MV-0988'),hasLangseth:ids.includes('MV-0600'),
+    omitsHealy:!ids.includes('MV-0398'),omitsPointSur:!ids.includes('MV-0812'),
+    healyScheduled:!!(byId['MV-0398']&&byId['MV-0398'].schedule&&byId['MV-0398'].schedule.kind==='unols'&&!byId['MV-0398'].unols_class),
     omitsEndeavor:!ids.includes('MV-0295'),omitsHatteras:!ids.includes('MV-0178'),omitsCarson:!ids.includes('MV-0874'),omitsKnorr:!ids.includes('MV-0527'),
     label:(file.memberships.find(m=>m.id==='unols')||{}).label,
     desc:(file.memberships.find(m=>m.id==='unols')||{}).description,
@@ -288,7 +290,7 @@ const MEM=`(()=>{
   };
 })()`;
 let mem=await ev(MEM);
-ok('the UNOLS membership is exactly the ships with a UNOLS schedule link and a UNOLS class, and leaves out unverified class letters',mem&&mem.same&&mem.n===17&&mem.hasAtlantis&&mem.hasSharp&&mem.hasSikuliaq&&mem.hasHealy&&mem.omitsEndeavor&&mem.omitsHatteras&&mem.omitsCarson&&mem.omitsKnorr&&mem.label==='UNOLS fleet'&&mem.opts[0]&&mem.opts[0].v===''&&mem.opts[0].t==='All fleets'&&mem.opts.some(o=>o.v==='unols'&&o.t==='UNOLS fleet (17)'),{n:mem&&mem.n,same:mem&&mem.same,opts:mem&&mem.opts,missing:mem&&mem.rule.filter(id=>!mem.ids.includes(id)),extra:mem&&mem.ids.filter(id=>!mem.rule.includes(id))});
+ok('the UNOLS membership is exactly the ships with a UNOLS schedule link and a UNOLS class, and leaves out unverified class letters',mem&&mem.same&&mem.n===15&&mem.hasAtlantis&&mem.hasSharp&&mem.hasSikuliaq&&mem.hasLangseth&&mem.omitsHealy&&mem.healyScheduled&&mem.omitsPointSur&&mem.omitsEndeavor&&mem.omitsHatteras&&mem.omitsCarson&&mem.omitsKnorr&&mem.label==='UNOLS fleet'&&mem.opts[0]&&mem.opts[0].v===''&&mem.opts[0].t==='All fleets'&&mem.opts.some(o=>o.v==='unols'&&o.t==='UNOLS fleet (15)'),{n:mem&&mem.n,same:mem&&mem.same,opts:mem&&mem.opts,missing:mem&&mem.rule.filter(id=>!mem.ids.includes(id)),extra:mem&&mem.ids.filter(id=>!mem.rule.includes(id))});
 await navFleet('fleet.html?role=operator&org=all&fleet=unols',3000);
 s=await ev(STATE);
 const opView=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const kpis=[...document.querySelectorAll('#kpis .rv-stat')].map(n=>n.textContent);const bars=[...document.querySelectorAll('#bars .rv-fbar')].map(b=>b.getAttribute('aria-label'));const y2000=(bars.find(l=>l&&l.indexOf('2000:')===0)||'').match(/: (\\d+)/);const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));const ids=${JSON.stringify(mem?mem.ids:[])};const cmp=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'})||String(a.id).localeCompare(String(b.id));const exp=ids.map(id=>byId[id]).filter(Boolean).sort(cmp);return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),expIds:exp.map(v=>v.id),expOrgs:exp.map(v=>v.operator||''),heads:[...document.querySelectorAll('#shipHead th')].map(th=>th.textContent),cap:document.getElementById('shipCap')?.textContent,note:document.getElementById('fleetNote')?.textContent,noteHidden:document.getElementById('fleetNote')?.hidden,kpis,y2000:y2000?+y2000[1]:-1,bars:bars.length,tools:document.getElementById('shipTools')?.hidden===false,pager:document.getElementById('shipPager')?.hidden}})()`);

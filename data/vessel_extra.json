@@ -8802,6 +8802,18 @@
     {
      "title": "U.S. Coast Guard Pacific Area: USCGC Healy history",
      "url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    },
+    {
+     "title": "U.S. Coast Guard Pacific Area: Healy fire, 24 August 2020",
+     "url": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/29ba5aa"
+    },
+    {
+     "title": "NSF solicitation 22-528, posted 1 December 2021",
+     "url": "https://www.nsf.gov/funding/opportunities/ship-based-technical-support-arctic/503383/nsf22-528/solicitation"
+    },
+    {
+     "title": "UNOLS onboarding, updated 17 January 2023",
+     "url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf"
     }
    ],
    "timeline": [
@@ -8824,6 +8836,21 @@
      "date": "2000-08-21",
      "event": "Placed In Commission, Active. The Coast Guard history says the ship arrived in Seattle on 9 August 2000. Homeport Seattle. The cutter is owned and operated by the U.S. Coast Guard.",
      "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    },
+    {
+     "date": "2020-08-18",
+     "event": "Electrical fire in one of the main propulsion motors, reported at 9:30 p.m. about 60 nautical miles off Seward, Alaska, while the cutter was en route to the Arctic. The Coast Guard said the fire was out by 9:56 p.m., no one was injured, the starboard propulsion motor and shaft were no longer operational, and the ship was returning to Seattle. Arctic operations were cancelled. The Pacific Area news release is dated 24 August 2020.",
+     "source_url": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/29ba5aa"
+    },
+    {
+     "date": "2021-12-01",
+     "event": "NSF solicitation 22-528, posted this date, says the U.S. Coast Guard provides Healy's basic services and that requests for ship time are made through the UNOLS Marine Facilities Planning system. It also says the Coast Guard develops the icebreaker schedules with NSF and other agencies. The solicitation describes that arrangement as of this date. It does not say when UNOLS scheduling of Healy began.",
+     "source_url": "https://www.nsf.gov/funding/opportunities/ship-based-technical-support-arctic/503383/nsf22-528/solicitation"
+    },
+    {
+     "date": "2023-01-17",
+     "event": "UNOLS onboarding slides updated this date list USCGC Healy with other ice-capable ships and say these ships are not officially part of the U.S. Academic Research Fleet, though NSF and other federal agencies use them. The same slides say the Arctic Icebreaker Coordinating Committee works with NSF and the Coast Guard on Healy ship time.",
+     "source_url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf"
     }
    ]
   },
@@ -8902,6 +8929,87 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "WHOI Oceanus: Farewell to the Knorr, 1 December 2014",
+     "url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/"
+    },
+    {
+     "title": "WHOI: ships and technology, Titanic expeditions",
+     "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/"
+    },
+    {
+     "title": "UNOLS: R/V Knorr retires from the UNOLS fleet, 10 December 2014",
+     "url": "https://www.unols.org/news/ships-news/rv-knorr-retires-unols-fleet"
+    },
+    {
+     "title": "WHOI: Hello and Good-bye, 14 March 2016",
+     "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/hello-and-good-bye/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1967",
+     "event": "Keel laid in Bay City, Michigan. WHOI's December 2014 history says Knorr was one of the research ships designed and owned by the U.S. Navy. The article gives the year of the keel, not a day.",
+     "source_url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/"
+    },
+    {
+     "date": "1968",
+     "event": "Launched. Built by Defoe Shipbuilding Corporation in Bay City, Michigan. WHOI's Titanic technology page gives the year, not a day, and says WHOI has operated the ship since it was built.",
+     "source_url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/"
+    },
+    {
+     "date": "1970-04-15",
+     "event": "Delivered to Woods Hole Oceanographic Institution. The same WHOI page gives this day. A WHOI history dated 1 December 2014 says the ship arrived in Woods Hole in April 1970 and that the Navy owned it. UNOLS later described 44 years of Navy ownership and WHOI operation.",
+     "source_url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/"
+    },
+    {
+     "date": "1991-10",
+     "event": "Returned to Woods Hole after a mid-life refit at McDermott Shipyard in Louisiana. WHOI says the ship had left for the yard three years earlier, was cut and lengthened by 34 feet, and came back on a day in October 1991. The article does not give the day of the month.",
+     "source_url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/"
+    },
+    {
+     "date": "2005",
+     "event": "Returned to a shipyard for a refit to carry the Long Core. WHOI's December 2014 history gives the year, not the yard's name or a day.",
+     "source_url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/"
+    },
+    {
+     "date": "2014-12-10",
+     "event": "UNOLS announced that at the end of 2014 R/V Knorr would be decommissioned from the U.S. Academic Research Fleet. The notice says the ship had been owned by the Navy and operated by Woods Hole Oceanographic Institution for 44 years. As of this date the notice describes the decommission as what would happen at the end of the year.",
+     "source_url": "https://www.unols.org/news/ships-news/rv-knorr-retires-unols-fleet"
+    },
+    {
+     "date": "2016-03-14",
+     "event": "WHOI caption of this date: the hull, formerly R/V Knorr, had been renamed Rio Tecolutla, had been decommissioned in 2014, and in December of the previous year had been sold by the U.S. Navy, its owner, to the government of Mexico. The caption says it returned from a training cruise with Mexican Navy personnel and would act as a survey ship. The caption does not give the December day.",
+     "source_url": "https://www.whoi.edu/ocean-learning-hub/multimedia/hello-and-good-bye/"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Knorr",
+     "years": "until the rename described on 14 March 2016",
+     "flag": "United States",
+     "operator": "U.S. Navy owned the ship"
+    },
+    {
+     "name": "Rio Tecolutla",
+     "years": "from the transfer described on 14 March 2016",
+     "operator": "government of Mexico"
+    }
+   ],
+   "name_history_source": "https://www.whoi.edu/ocean-learning-hub/multimedia/hello-and-good-bye/",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0690",
+     "text": "Replaced at Woods Hole by a different hull",
+     "note": "WHOI's December 2014 history says Neil Armstrong was scheduled to replace Knorr. The ships do not share a hull."
+    },
+    {
+     "rel": "successor",
+     "name": "Rio Tecolutla",
+     "text": "This hull was renamed after the sale to Mexico",
+     "note": "WHOI caption dated 14 March 2016. No separate registry record."
     }
    ]
   },
@@ -8962,6 +9070,34 @@
     {
      "title": "UNOLS: Academic Research Fleet cruise-planning table",
      "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    },
+    {
+     "title": "Ulstein: yard 226, Western Legend",
+     "url": "https://ulstein.com/references/yno-226-western-legend"
+    },
+    {
+     "title": "LDEO: history of Lamont ships",
+     "url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/ship-history"
+    },
+    {
+     "title": "LDEO news: Langseth dedicated, 13 November 2007",
+     "url": "https://lamont.columbia.edu/news/new-research-ship-will-look-deep-under-oceans"
+    },
+    {
+     "title": "UNOLS onboarding, updated 17 January 2023",
+     "url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf"
+    },
+    {
+     "title": "NSF: Langseth regional plan 2026-2028, 14 November 2024",
+     "url": "https://content.govdelivery.com/accounts/USNSF/bulletins/3c1d5cf"
+    },
+    {
+     "title": "UNOLS RVOC operator report, Langseth",
+     "url": "https://www.unols.org/sites/default/files/2026-05/2026rvoc_operators.pdf"
+    },
+    {
+     "title": "Congressional Research Service R49494, 28 October 2026",
+     "url": "https://www.congress.gov/crs-product/R49494"
     }
    ],
    "timeline": [
@@ -8971,9 +9107,19 @@
      "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
     },
     {
+     "date": "1991",
+     "event": "Built by Ulstein Verft as yard 226 for Western Atlas International Inc., Houston, under the name Western Legend. The yard page gives the year and the original owner. It spells the later name Marcus G. Langset.",
+     "source_url": "https://ulstein.com/references/yno-226-western-legend"
+    },
+    {
      "date": "2004",
      "event": "Acquired and refitted to serve as a general-purpose research platform. The specifications page does not name the buyer.",
      "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2004",
+     "event": "Renamed. The Ulstein yard page says the ship was renamed in 2004. The page spells the new name Marcus G. Langset.",
+     "source_url": "https://ulstein.com/references/yno-226-western-legend"
     },
     {
      "date": "early 2005",
@@ -8981,9 +9127,24 @@
      "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
     },
     {
+     "date": "2006",
+     "event": "Lamont-Doherty's ship history says NSF provided more than $20 million to purchase and refit Western Legend, then a commercial seismic vessel owned by Western Geco, Inc., and that after a year-long outfitting it became the academic seismic ship in 2006. The page gives that year, not the purchase day.",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/ship-history"
+    },
+    {
+     "date": "2007-11-13",
+     "event": "Dedicated. The Lamont-Doherty news article of this date says NSF paid more than $20 million to buy and refit the ship, previously used in commercial oil exploration as Western Legend, and that Lamont-Doherty Earth Observatory would operate it.",
+     "source_url": "https://lamont.columbia.edu/news/new-research-ship-will-look-deep-under-oceans"
+    },
+    {
      "date": "2008-02",
      "event": "Began offshore science operations.",
      "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2017",
+     "event": "The Ulstein reference page's 2017 note still listed the owner as the National Science Foundation and the manager as Columbia University, and said the ship was still active. The page gives the year of that note, not a day. It does not record a transfer of title.",
+     "source_url": "https://ulstein.com/references/yno-226-western-legend"
     },
     {
      "date": "2018-04-10",
@@ -8994,6 +9155,26 @@
      "date": "FY 2020",
      "event": "NSF's FY2023 Academic Research Fleet budget chapter says that in FY 2020 NSF accepted a proposal from Columbia University Lamont-Doherty Earth Observatory to purchase R/V Langseth and continue operating the ship through 2024. The chapter does not give a day, and it does not say the ship was retired in 2024.",
      "source_url": "https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf"
+    },
+    {
+     "date": "2023-01-17",
+     "event": "UNOLS onboarding slides updated this date call R/V Marcus G. Langseth the National Oceanographic Seismic Facility and say it is owned by Lamont-Doherty Earth Observatory and funded mainly by NSF. The same slides say LDEO is working to obtain a replacement vessel. That replacement is stated as work in progress, not as a completed sale or retirement.",
+     "source_url": "https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf"
+    },
+    {
+     "date": "2024-11-14",
+     "event": "NSF told the ocean sciences community that Lamont-Doherty is considering plans to extend Langseth operations through calendar year 2028, and that NSF will accept proposals to use the ship in calendar years 2026, 2027, and 2028. The bulletin describes a plan. It does not say the ship was retired or sold.",
+     "source_url": "https://content.govdelivery.com/accounts/USNSF/bulletins/3c1d5cf"
+    },
+    {
+     "date": "2025",
+     "event": "Lamont-Doherty's Office of Marine Operations told the UNOLS Research Vessel Operators' Committee that Langseth completed 286 cruise days in 2025. The same report lists a 2026 schedule as planned, including a shipyard period, and does not give a day for the 2025 total.",
+     "source_url": "https://www.unols.org/sites/default/files/2026-05/2026rvoc_operators.pdf"
+    },
+    {
+     "date": "2026-10-28",
+     "event": "A Congressional Research Service report of this date says NSF transferred Langseth to Columbia University's Lamont-Doherty Earth Observatory and that the ship continues to operate in the Academic Research Fleet. The report's footnote dates that transfer to 2020.",
+     "source_url": "https://www.congress.gov/crs-product/R49494"
     },
     {
      "date": "2026-12-04",
@@ -9013,7 +9194,25 @@
      "text": "Replaced as Lamont's seismic research ship",
      "note": "Different hull. LDEO says Maurice Ewing ended its career in early 2005."
     }
-   ]
+   ],
+   "formerly": [
+    "Western Legend"
+   ],
+   "name_history": [
+    {
+     "name": "Western Legend",
+     "years": "1991 to the 2004 rename",
+     "flag": "United States",
+     "operator": "Western Atlas International Inc."
+    },
+    {
+     "name": "Marcus G. Langseth",
+    "years": "from the 2004 rename",
+    "flag": "United States",
+    "operator": "Columbia University"
+    }
+   ],
+   "name_history_source": "https://ulstein.com/references/yno-226-western-legend"
   },
   "MV-0611": {
    "specs": [
@@ -9366,6 +9565,18 @@
     {
      "title": "LUMCON: R/V Point Sur",
      "url": "https://lumcon.edu/vessels/rv-pt-sur/"
+    },
+    {
+     "title": "Moss Landing Marine Laboratories: history",
+     "url": "https://mlml.sjsu.edu/history/"
+    },
+    {
+     "title": "University of Southern Mississippi: a decade with R/V Point Sur, 30 April 2025",
+     "url": "https://www.usm.edu/news/2025/release/point-sur.php"
+    },
+    {
+     "title": "LUMCON fiscal year 2025 annual report",
+     "url": "https://lumcon.edu/wp-content/uploads/documents/LUMCON-FY2025-Annual-Report.pdf"
     }
    ],
    "timeline": [
@@ -9380,9 +9591,19 @@
      "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
     },
     {
+     "date": "1987",
+     "event": "Moss Landing Marine Laboratories says it operated the National Science Foundation's R/V Point Sur for 28 years and heads that period 1987 to 2015. The page does not give a day, and it does not mention the Cape Florida name.",
+     "source_url": "https://mlml.sjsu.edu/history/"
+    },
+    {
      "date": "end of 2014",
      "event": "Left UNOLS service. The UNOLS historical list row for Point Sur gives owner NSF and operator Moss Landing, and says the ship was originally R/V Cape Florida.",
      "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "date": "2014",
+     "event": "Moss Landing Marine Laboratories says that in 2014 NSF decided to retire R/V Point Sur, and that the vessel was sold to the University of Southern Mississippi. The page gives the year, not the seller's name or a day.",
+     "source_url": "https://mlml.sjsu.edu/history/"
     },
     {
      "date": "2015-02",
@@ -9393,6 +9614,16 @@
      "date": "2015",
      "event": "LUMCON began operating the ship. LUMCON's fleet history calls Point Sur a former UNOLS vessel and says the University of Southern Mississippi acquired it.",
      "source_url": "https://lumcon.edu/vessels/"
+    },
+    {
+     "date": "2015-03-29",
+     "event": "Arrived on the Mississippi Gulf Coast. The University of Southern Mississippi said on 30 April 2025 that the ship, purchased from San Jose State University, reached the Gulf Coast on this day after a transit down the California coast and through the Panama Canal.",
+     "source_url": "https://www.usm.edu/news/2025/release/point-sur.php"
+    },
+    {
+     "date": "FY 2025",
+     "event": "LUMCON's fiscal year 2025 annual report says R/V Point Sur logged 158 operational days across 24 cruises, including work for NOAA, USGS, EPA, the University of Southern Mississippi, and Texas A&M. The report does not announce a sale or a new name.",
+     "source_url": "https://lumcon.edu/wp-content/uploads/documents/LUMCON-FY2025-Annual-Report.pdf"
     },
     {
      "date": "2026-12-04",
