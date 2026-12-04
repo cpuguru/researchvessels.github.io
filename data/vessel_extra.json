@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -1053,6 +1053,44 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "University of Delaware: Hugh R. Sharp commissioned (8 May 2006)",
+     "url": "https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2005-07-16",
+     "event": "Christened and launched at Dakota Creek Industries, Anacortes, Washington. Designed by Bay Marine of Barrington, Rhode Island, and built for the University of Delaware.",
+     "source_url": "https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html"
+    },
+    {
+     "date": "2006-01-11",
+     "event": "Arrived at the University of Delaware campus in Lewes.",
+     "source_url": "https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html"
+    },
+    {
+     "date": "2006-05-07",
+     "event": "Formally commissioned at Lewes as the University of Delaware's research vessel. Replaced R/V Cape Henlopen, which had been in continuous UD service since 1976. Passed inspection and was designated a UNOLS vessel.",
+     "source_url": "https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Delaware and owner UD (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0179",
+     "text": "Replaced as the University of Delaware research vessel",
+     "note": "Different hull. UD says Cape Henlopen was in service from 1976 until Hugh R. Sharp."
     }
    ]
   },
@@ -1222,6 +1260,26 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "WHOI: R/V Atlantis",
+     "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1997-04",
+     "event": "Delivered to Woods Hole. Owned by the U.S. Navy and operated by Woods Hole Oceanographic Institution for the oceanographic community. Built by Halter Marine of Pascagoula, Mississippi, in the same Navy-owned class as R/V Thomas G. Thompson and R/V Roger Revelle.",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Woods Hole Oceanographic Institution and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -1959,6 +2017,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell+M.+Shimada"
+    },
+    {
+     "title": "NOAA OMAO: Bell M. Shimada",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2010-08-25",
+     "event": "Commissioned as NOAA Ship Bell M. Shimada (R 227). Built by Halter Marine, Inc. in Moss Point, Mississippi. Operated by NOAA Office of Marine and Aviation Operations. Homeported at the NOAA Marine Operations Center-Pacific in Newport, Oregon. Fourth of the Oscar Dyson class fisheries survey vessels.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada"
     }
    ]
   },
@@ -2035,6 +2104,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Fairweather"
+    },
+    {
+     "title": "NOAA OMAO: Fairweather",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1968-04-10",
+     "event": "Commissioned as NOAA Ship Fairweather (S 220). Built by Aerojet-General Shipyards in Jacksonville, Florida. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Ketchikan, Alaska.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather"
     }
    ]
   },
@@ -2116,6 +2196,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Ferdinand+R.+Hassler"
+    },
+    {
+     "title": "NOAA OMAO: Ferdinand R. Hassler",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2012-06-08",
+     "event": "Commissioned as NOAA Ship Ferdinand R. Hassler (S 250). Built by VT Halter Marine Inc. in Pascagoula, Mississippi, as a small-waterplane-area twin-hull hydrographic ship. Operated by NOAA Office of Marine and Aviation Operations. Homeported in New Castle, New Hampshire. OMAO says the ship was already deployed, at Coast Guard request after Hurricane Irene, before this commissioning.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
     }
    ]
   },
@@ -2192,8 +2283,37 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Gordon+Gunter"
+    },
+    {
+     "title": "NOAA OMAO: Gordon Gunter",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter"
     }
-   ]
+   ],
+   "timeline": [
+    {
+     "date": "1998-08-28",
+     "event": "Commissioned as NOAA Ship Gordon Gunter (R 336). Built by VT Halter Marine Inc. in Moss Point, Mississippi. OMAO says that after commissioning the ship was transferred to NOAA from the U.S. Navy, where it had served as the U.S. Naval Ship Relentless, and was converted for research. The page does not give the Navy delivery date. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Pascagoula, Mississippi.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter"
+    }
+   ],
+   "formerly": [
+    "Relentless"
+   ],
+   "name_history": [
+    {
+     "name": "Relentless",
+     "years": "U.S. Naval Ship, before NOAA service",
+     "flag": "United States",
+     "operator": "U.S. Navy"
+    },
+    {
+     "name": "Gordon Gunter",
+     "years": "from 28 August 1998",
+     "flag": "United States",
+     "operator": "NOAA Office of Marine and Aviation Operations"
+    }
+   ],
+   "name_history_source": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter"
   },
   "MV-0403": {
    "identifiers": [
@@ -2268,6 +2388,22 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Henry+B.+Bigelow"
+    },
+    {
+     "title": "NOAA OMAO: Henry B. Bigelow",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2005-09",
+     "event": "Launched. Built for NOAA by VT Halter Marine Inc. at Moss Point, Mississippi. OMAO gives the month, not a day.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+    },
+    {
+     "date": "2007-07-16",
+     "event": "Commissioned as NOAA Ship Henry B. Bigelow (R 225). Operated by NOAA Office of Marine and Aviation Operations. Homeported in Newport, Rhode Island. Second of the Oscar Dyson class fisheries survey ships.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
     }
    ]
   },
@@ -2344,6 +2480,22 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Nancy+Foster"
+    },
+    {
+     "title": "NOAA OMAO: Nancy Foster",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2001",
+     "event": "The Navy transferred the ship to NOAA, which converted it into a research vessel. OMAO says it was originally built as a U.S. Navy yard torpedo test vessel by McDermott Inc. in Amelia, Louisiana. The page does not give the Navy name or the build year.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster"
+    },
+    {
+     "date": "2004-05-10",
+     "event": "Commissioned as NOAA Ship Nancy Foster (R 352). Operated by NOAA Office of Marine and Aviation Operations. Homeported in Charleston, South Carolina.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster"
     }
    ]
   },
@@ -2420,6 +2572,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oregon+II"
+    },
+    {
+     "title": "NOAA OMAO: Oregon II",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1975-03-12",
+     "event": "Commissioned. Built by Ingalls Shipyard in Pascagoula, Mississippi, for the Bureau of Commercial Fisheries, Department of the Interior, as a replacement for the fishery research vessel NOAA Ship Oregon. OMAO describes this hull as NOAA Ship Oregon II (R 332), operated by NOAA Office of Marine and Aviation Operations and homeported in Pascagoula. The page does not date a separate transfer from Interior to NOAA, and it does not give a build year apart from the commissioning.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii"
     }
    ]
   },
@@ -2496,6 +2659,22 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Dyson"
+    },
+    {
+     "title": "NOAA OMAO: Oscar Dyson",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2003",
+     "event": "Launched. Built by VT Halter Marine, Inc. in Moss Point, Mississippi. OMAO gives the year, not a day.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson"
+    },
+    {
+     "date": "2005-05-28",
+     "event": "Commissioned as NOAA Ship Oscar Dyson (R 224), the first of this class of fisheries survey vessels. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Kodiak, Alaska.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson"
     }
    ]
   },
@@ -2572,6 +2751,53 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette"
+    },
+    {
+     "title": "NOAA OMAO: Oscar Elton Sette",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1988",
+     "event": "In U.S. Navy Military Sealift Command service as U.S. Naval Ship Adventurous. OMAO gives the Navy name for 1988 to 1992 and says the ship was built by VT Halter Marine, Inc. in Moss Point, Mississippi. The page does not give a day for the start of Navy service.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "date": "1992",
+     "event": "Transferred to NOAA and converted into a research ship. OMAO gives the year, not a day, and does not say whether the Navy name continued until the NOAA commissioning.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    },
+    {
+     "date": "2003-01-23",
+     "event": "Commissioned as NOAA Ship Oscar Elton Sette (R 335). OMAO says it replaced the NOAA Ship Townsend Cromwell in 2003. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Honolulu, Hawaii.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+    }
+   ],
+   "formerly": [
+    "Adventurous"
+   ],
+   "name_history": [
+    {
+     "name": "Adventurous",
+     "years": "1988 to 1992",
+     "flag": "United States",
+     "operator": "U.S. Navy Military Sealift Command"
+    },
+    {
+     "name": "Oscar Elton Sette",
+     "years": "from 23 January 2003",
+     "flag": "United States",
+     "operator": "NOAA Office of Marine and Aviation Operations"
+    }
+   ],
+   "name_history_source": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1083",
+     "text": "Replaced in the NOAA fleet",
+     "note": "Different hull. OMAO says Oscar Elton Sette replaced NOAA Ship Townsend Cromwell in 2003."
     }
    ]
   },
@@ -2633,6 +2859,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Pisces"
+    },
+    {
+     "title": "NOAA OMAO: Pisces",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/pisces"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2009-11-06",
+     "event": "Commissioned as NOAA Ship Pisces (R 226). Built by VT Halter Marine at Moss Point, Mississippi. OMAO's narrative describes it as the third of a class of acoustically quiet fisheries survey ships. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Pascagoula, Mississippi.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces"
     }
    ]
   },
@@ -2709,6 +2946,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier"
+    },
+    {
+     "title": "NOAA OMAO: Rainier",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/rainier"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1968-10-02",
+     "event": "Commissioned as NOAA Ship Rainier (S 221). Built by Aerojet-General Shipyards in Jacksonville, Florida. OMAO calls it a sister ship of NOAA Ship Fairweather. Operated by NOAA Office of Marine and Aviation Operations. Homeported at the NOAA Marine Operations Center-Pacific in Newport, Oregon.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/rainier"
     }
    ]
   },
@@ -2790,6 +3038,17 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Reuben+Lasker"
+    },
+    {
+     "title": "NOAA OMAO: Reuben Lasker",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2014",
+     "event": "Built in Wisconsin by Marinette Marine Corporation and commissioned as NOAA Ship Reuben Lasker (R 228). OMAO gives the year, not a day. Fifth of the Oscar Dyson class. Funded through the American Recovery and Reinvestment Act. Operated by NOAA Office of Marine and Aviation Operations. Homeported in San Diego, California.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker"
     }
    ]
   },
@@ -3054,8 +3313,37 @@
     {
      "title": "NOAA SCSShore ship statistics",
      "url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Thomas+Jefferson"
+    },
+    {
+     "title": "NOAA OMAO: Thomas Jefferson",
+     "url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson"
     }
-   ]
+   ],
+   "timeline": [
+    {
+     "date": "2003-07-08",
+     "event": "Commissioned as NOAA Ship Thomas Jefferson (S 222). Built by Halter Marine Inc. in Moss Point, Mississippi. Formerly the U.S. Naval Ship Littlehales. OMAO says the ship officially entered the NOAA fleet in 2003. The page does not give the Navy service dates. Operated by NOAA Office of Marine and Aviation Operations. Homeported in Norfolk, Virginia.",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+    }
+   ],
+   "formerly": [
+    "Littlehales"
+   ],
+   "name_history": [
+    {
+     "name": "Littlehales",
+     "years": "U.S. Naval Ship, before NOAA service",
+     "flag": "United States",
+     "operator": "U.S. Navy"
+    },
+    {
+     "name": "Thomas Jefferson",
+     "years": "from 8 July 2003",
+     "flag": "United States",
+     "operator": "NOAA Office of Marine and Aviation Operations"
+    }
+   ],
+   "name_history_source": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson"
   },
   "MV-0740": {
    "status_note": {
@@ -7954,8 +8242,62 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "BIOS: chief engineer retirement (26 Apr 2019)",
+     "url": "https://bios.asu.edu/currents/after-29-years-ships-chief-engineer-hangs-his-hard-hat"
+    },
+    {
+     "title": "UNOLS: historical list of all UNOLS vessels",
+     "url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
-   ]
+   ],
+   "timeline": [
+    {
+     "date": "2005-10",
+     "event": "BIOS purchased the vessel from Harbor Branch Oceanographic Institute, where it had been the research vessel Seward Johnson II, and renamed it R/V Atlantic Explorer.",
+     "source_url": "https://bios.asu.edu/currents/after-29-years-ships-chief-engineer-hangs-his-hard-hat"
+    },
+    {
+     "date": "2006",
+     "event": "UNOLS historical list says Seward Johnson II (ex. Edwin Link) was purchased from Harbor Branch in late 2005 and christened R/V Atlantic Explorer in 2006. The same list records owner BIOS and operator BIOS, in service. It does not give a day for the christening.",
+     "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Bermuda Institute for Ocean Sciences and owner BIOS (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "formerly": [
+    "Seward Johnson II",
+    "Edwin Link"
+   ],
+   "name_history": [
+    {
+     "name": "Edwin Link",
+     "years": "before the Seward Johnson II name",
+     "flag": "United States",
+     "operator": "Harbor Branch Oceanographic Institution"
+    },
+    {
+     "name": "Seward Johnson II",
+     "years": "until the late 2005 purchase",
+     "flag": "United States",
+     "operator": "Harbor Branch Oceanographic Institution"
+    },
+    {
+     "name": "Atlantic Explorer",
+     "years": "christened 2006",
+     "flag": "United States",
+     "operator": "Bermuda Institute of Ocean Sciences"
+    }
+   ],
+   "name_history_source": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
   },
   "MV-0152": {
    "specs": [
@@ -7976,6 +8318,31 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "University of Minnesota Duluth Large Lakes Observatory: R/V Blue Heron",
+     "url": "https://scse.d.umn.edu/large-lakes-observatory/vessels/blue-heron"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1985",
+     "event": "Built for fishing on the Grand Banks. The Large Lakes Observatory page does not give a former fishing name, a builder, or a day.",
+     "source_url": "https://scse.d.umn.edu/large-lakes-observatory/vessels/blue-heron"
+    },
+    {
+     "date": "1997",
+     "event": "Purchased by the University of Minnesota and converted into a limnological research vessel during the winter of 1997-98. The Large Lakes Observatory operates the ship.",
+     "source_url": "https://scse.d.umn.edu/large-lakes-observatory/vessels/blue-heron"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Minnesota - Duluth and owner U. Minn (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8375,6 +8742,40 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "University of Miami Rosenstiel School: F.G. Walton Smith",
+     "url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/"
+    },
+    {
+     "title": "University of Miami Marine Operations: 25th anniversary (3 Feb 2025)",
+     "url": "https://news.miami.edu/rosenstiel/stories/2025/02/rv-f-g-walton-smith-celebrates-25-years-of-ocean-research-and-education.html"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1999",
+     "event": "Built to the Rosenstiel School's specifications at Eastern Shipbuilding Group in Panama City, Florida. Designed by Timothy Graul Marine Design.",
+     "source_url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/"
+    },
+    {
+     "date": "2000-01-31",
+     "event": "Delivered. Built by Eastern Shipbuilding Group in Panama City, Florida. University of Miami Marine Operations describes it as a Rosenstiel School ship in the U.S. Academic Research Fleet, managed by the school's Marine Operations Department.",
+     "source_url": "https://news.miami.edu/rosenstiel/stories/2025/02/rv-f-g-walton-smith-celebrates-25-years-of-ocean-research-and-education.html"
+    },
+    {
+     "date": "late 2000",
+     "event": "Placed into service. The Rosenstiel School vessel page says built in 1999 and placed into service in late 2000. It does not give a day.",
+     "source_url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Miami and owner U. Miami (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8397,6 +8798,32 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "U.S. Coast Guard Pacific Area: USCGC Healy history",
+     "url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1996-09-16",
+     "event": "Keel laid. Constructed by Avondale Industries in New Orleans, Louisiana, for the U.S. Coast Guard. Hull WAGB 20.",
+     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    },
+    {
+     "date": "1997-11-15",
+     "event": "Launched.",
+     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    },
+    {
+     "date": "1999-11-10",
+     "event": "Delivered to the U.S. Coast Guard and placed In Commission, Special.",
+     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
+    },
+    {
+     "date": "2000-08-21",
+     "event": "Placed In Commission, Active. The Coast Guard history says the ship arrived in Seattle on 9 August 2000. Homeport Seattle. The cutter is owned and operated by the U.S. Coast Guard.",
+     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/History/"
     }
    ]
   },
@@ -8419,6 +8846,40 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "UH SOEST: blessing of R/V Kilo Moana (6 Sep 2002)",
+     "url": "https://www.soest.hawaii.edu/SOEST_News/PressReleases/KMblessing.htm"
+    },
+    {
+     "title": "University of Hawaii Marine Center: R/V Kilo Moana",
+     "url": "https://www.soest.hawaii.edu/UHMC/KiloMoana.php"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2001-11-17",
+     "event": "Launched. Built under a NAVSEA prime contract to Lockheed Martin Corp. at Atlantic Marine Inc., Jacksonville, Florida. Design agent Guido Perla and Associates.",
+     "source_url": "https://www.soest.hawaii.edu/SOEST_News/PressReleases/KMblessing.htm"
+    },
+    {
+     "date": "2002-06-24",
+     "event": "Delivered to the Navy. Operated by the University of Hawaii School of Ocean and Earth Science and Technology under a charter party agreement with the Office of Naval Research.",
+     "source_url": "https://www.soest.hawaii.edu/SOEST_News/PressReleases/KMblessing.htm"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "University of Hawaii Marine Center page says the ship is owned by the U.S. Navy and operated by that center, and that it was built in 2001 and commissioned in 2002 (page checked this date). The page gives those years, not the launch and delivery days.",
+     "source_url": "https://www.soest.hawaii.edu/UHMC/KiloMoana.php"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Hawaii and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8485,6 +8946,72 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "LDEO: Marcus G. Langseth specifications",
+     "url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "title": "NSF Dear Colleague Letter 18-061 (10 Apr 2018)",
+     "url": "https://www.nsf.gov/funding/information/dcl-towards-new-approach-provision-marine-seismic-capabilities/nsf18-061"
+    },
+    {
+     "title": "NSF FY2023 budget: U.S. Academic Research Fleet",
+     "url": "https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1991",
+     "event": "Built as a dedicated seismic vessel at Ulstein, Norway. The Lamont-Doherty specifications page gives the year and the yard. It does not name a previous owner.",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2004",
+     "event": "Acquired and refitted to serve as a general-purpose research platform. The specifications page does not name the buyer.",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "early 2005",
+     "event": "R/V Maurice Ewing, the previous Lamont-operated seismic ship, ended its career. Langseth replaced Ewing. Different hull.",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2008-02",
+     "event": "Began offshore science operations.",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2018-04-10",
+     "event": "NSF Dear Colleague Letter: R/V Marcus G. Langseth is owned by the National Science Foundation and operated by Lamont-Doherty Earth Observatory of Columbia University. NSF said it would begin divesting from ownership. The letter's anticipated end of field commitments, no later than mid-2020, was a plan, not a completed transfer.",
+     "source_url": "https://www.nsf.gov/funding/information/dcl-towards-new-approach-provision-marine-seismic-capabilities/nsf18-061"
+    },
+    {
+     "date": "FY 2020",
+     "event": "NSF's FY2023 Academic Research Fleet budget chapter says that in FY 2020 NSF accepted a proposal from Columbia University Lamont-Doherty Earth Observatory to purchase R/V Langseth and continue operating the ship through 2024. The chapter does not give a day, and it does not say the ship was retired in 2024.",
+     "source_url": "https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "Lamont-Doherty Earth Observatory specifications page says the ship is owned and operated by Lamont-Doherty Earth Observatory of Columbia University (page checked this date).",
+     "source_url": "https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table still lists owner NSF and operating institution Lamont-Doherty Earth Observatory (page checked this date). That owner cell disagrees with the LDEO specifications page and with the NSF FY2023 chapter. The disagreement is in data/review/timeline_conflicts.json. The stored ownership change is the FY 2020 acceptance, and the current owner statement is the LDEO page.",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0611",
+     "text": "Replaced as Lamont's seismic research ship",
+     "note": "Different hull. LDEO says Maurice Ewing ended its career in early 2005."
     }
    ]
   },
@@ -8642,6 +9169,58 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "WHOI: R/V Neil Armstrong",
+     "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/"
+    },
+    {
+     "title": "U.S. Navy fact file: AGOR (updated 13 Oct 2021)",
+     "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2010-05",
+     "event": "The Office of Naval Research selected Woods Hole Oceanographic Institution to operate one of two new research vessels.",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/"
+    },
+    {
+     "date": "2011-10-14",
+     "event": "Detail design and construction of R/V Neil Armstrong (AGOR 27) awarded to Dakota Creek Industries, Inc. The Navy fact file says the Ocean Class ships are owned by the Office of Naval Research.",
+     "source_url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/"
+    },
+    {
+     "date": "2015-09-23",
+     "event": "Delivered to the Navy. The Navy fact file says the Ocean Class ships are owned by the Office of Naval Research, and that Woods Hole Oceanographic Institution operates AGOR 27 under a charter party agreement with ONR.",
+     "source_url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/"
+    },
+    {
+     "date": "2015-09-23",
+     "event": "Transferred to Woods Hole Oceanographic Institution for operation on the delivery day. WHOI says the ship replaces R/V Knorr, which WHOI had operated since 1970.",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/"
+    },
+    {
+     "date": "2016-04-06",
+     "event": "Arrived in Woods Hole for the first time.",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Woods Hole Oceanographic Institution and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0527",
+     "text": "Replaced as the WHOI-operated general-purpose ship",
+     "note": "Different hull. WHOI says Neil Armstrong replaces R/V Knorr, operated by WHOI since 1970."
     }
    ]
   },
@@ -8712,6 +9291,18 @@
     {
      "title": "Wikipedia: RV Pelican",
      "url": "https://en.wikipedia.org/wiki/RV_Pelican"
+    },
+    {
+     "title": "LUMCON: fleet history",
+     "url": "https://lumcon.edu/vessels/"
+    },
+    {
+     "title": "LUMCON: R/V Pelican cruise planning manual",
+     "url": "https://lumcon.edu/wp-content/uploads/2020/02/cruise-planning-manual.pdf"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ],
    "identifiers": [
@@ -8720,6 +9311,23 @@
      "value": "WSK3051",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PE/",
      "note": "NERC C17 32PE and UNOLS STRS. Current AIS and Wikipedia use WDD6114, which R2R also lists."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1985-05",
+     "event": "Built at Allied Shipyard in LaRose, Louisiana, with capital funds from the State of Louisiana, and sailed into LUMCON's harbor. LUMCON's fleet history says the ship was then 105 feet.",
+     "source_url": "https://lumcon.edu/vessels/"
+    },
+    {
+     "date": "2003",
+     "event": "Refit upgraded most of the scientific equipment and added ten feet to the stem. The LUMCON cruise-planning manual says the vessel is owned by LUMCON and operated from the Marine Center in Cocodrie, Louisiana.",
+     "source_url": "https://lumcon.edu/wp-content/uploads/2020/02/cruise-planning-manual.pdf"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Louisiana Universities Marine Consortium and owner LUMCON (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8742,8 +9350,74 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "University of Southern Mississippi: R/V Point Sur",
+     "url": "https://www.usm.edu/vessels/rv-point-sur.php"
+    },
+    {
+     "title": "UNOLS: historical list of all UNOLS vessels",
+     "url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "title": "LUMCON: fleet history",
+     "url": "https://lumcon.edu/vessels/"
+    },
+    {
+     "title": "LUMCON: R/V Point Sur",
+     "url": "https://lumcon.edu/vessels/rv-pt-sur/"
     }
-   ]
+   ],
+   "timeline": [
+    {
+     "date": "1980",
+     "event": "Built. The University of Southern Mississippi, the current owner, gives the year and does not name the builder.",
+     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php"
+    },
+    {
+     "date": "1985",
+     "event": "UNOLS historical list says R/V Cape Florida, owner NSF and operator University of Miami, was renamed R/V Point Sur after relocation to Moss Landing.",
+     "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "date": "end of 2014",
+     "event": "Left UNOLS service. The UNOLS historical list row for Point Sur gives owner NSF and operator Moss Landing, and says the ship was originally R/V Cape Florida.",
+     "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "date": "2015-02",
+     "event": "Purchased by the University of Southern Mississippi from San Jose State University, with a grant from the Mississippi Department of Environmental Quality. USM states its ownership and a cooperative operating agreement with LUMCON.",
+     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php"
+    },
+    {
+     "date": "2015",
+     "event": "LUMCON began operating the ship. LUMCON's fleet history calls Point Sur a former UNOLS vessel and says the University of Southern Mississippi acquired it.",
+     "source_url": "https://lumcon.edu/vessels/"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "LUMCON ship page says the ship is owned by the University of Southern Mississippi and operated by LUMCON (page checked this date). It is not on the UNOLS cruise-planning owner table checked the same day.",
+     "source_url": "https://lumcon.edu/vessels/rv-pt-sur/"
+    }
+   ],
+   "formerly": [
+    "Cape Florida"
+   ],
+   "name_history": [
+    {
+     "name": "Cape Florida",
+     "years": "until the 1985 rename",
+     "flag": "United States",
+     "operator": "University of Miami"
+    },
+    {
+     "name": "Point Sur",
+     "years": "from 1985",
+     "flag": "United States",
+     "operator": "Moss Landing Marine Laboratories"
+    }
+   ],
+   "name_history_source": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
   },
   "MV-0817": {
    "specs": [
@@ -8840,6 +9514,10 @@
     {
      "title": "Scripps: R/V Robert Gordon Sproul specifications",
      "url": "https://scripps.ucsd.edu/ships/sproul/specifications"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ],
    "identifiers": [
@@ -8848,6 +9526,23 @@
      "value": "8128747 does not match (expected final digit 3)",
      "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "note": "Scripps, Wikipedia, NERC C17 32QU and R2R all publish 8128747. VesselTracker marks the number invalid. It is stored because the operator publishes it."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1981",
+     "event": "Built as a Gulf Coast work boat. Scripps says it originally worked on a charter basis conducting high-resolution geophysical surveys. The page does not name the charter operator or a previous ship name.",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications"
+    },
+    {
+     "date": "1984",
+     "event": "Scripps acquired the vessel and converted it for scientific use, as a replacement for the 95-foot R/V Ellen B. Scripps. Title is held by the Regents of the University of California.",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Scripps Institution of Oceanography and owner SIO (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8870,6 +9565,31 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Scripps: R/V Roger Revelle",
+     "url": "https://scripps.ucsd.edu/ships/revelle"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1996",
+     "event": "Constructed by Halter Marine Inc. and delivered to the Office of Naval Research for operation by Scripps Institution of Oceanography. AGOR 24. Owned by the U.S. Navy and operated by Scripps under a charter agreement with ONR. The operator page gives the year, not a day.",
+     "source_url": "https://scripps.ucsd.edu/ships/revelle"
+    },
+    {
+     "date": "2020",
+     "event": "Mid-life refit completed. Scripps says the ship was repowered, with new controls and science upgrades. The operator page gives the year, not a month or day.",
+     "source_url": "https://scripps.ucsd.edu/ships/revelle"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Scripps Institution of Oceanography and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8892,6 +9612,50 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "Scripps: R/V Sally Ride",
+     "url": "https://scripps.ucsd.edu/ships/sally-ride"
+    },
+    {
+     "title": "U.S. Navy fact file: AGOR (updated 13 Oct 2021)",
+     "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2010-05",
+     "event": "Scripps Institution of Oceanography was competitively awarded operation of AGOR 28.",
+     "source_url": "https://scripps.ucsd.edu/ships/sally-ride"
+    },
+    {
+     "date": "2012-02-03",
+     "event": "The Navy exercised the option for construction of R/V Sally Ride (AGOR 28) with Dakota Creek Industries. The lead ship, R/V Neil Armstrong (AGOR 27), had been awarded on 14 October 2011.",
+     "source_url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2222992/auxiliary-general-purpose-oceanographic-research-vessel-agor/"
+    },
+    {
+     "date": "2014-08-09",
+     "event": "Christened at the shipyard. Tam O'Shaughnessy, ship's sponsor, broke a bottle across the bow.",
+     "source_url": "https://scripps.ucsd.edu/ships/sally-ride"
+    },
+    {
+     "date": "2016-07-01",
+     "event": "Delivered to Scripps and handed over for operation. Built by Dakota Creek Industries, Anacortes, Washington, with naval architect Guido Perla and Associates, Seattle. Owned by the U.S. Navy and operated by Scripps under a charter agreement with the Office of Naval Research.",
+     "source_url": "https://scripps.ucsd.edu/ships/sally-ride"
+    },
+    {
+     "date": "2016-10-28",
+     "event": "Accepted by UNOLS for scientific service in the U.S. Academic Research Fleet, after shakedown and science verification.",
+     "source_url": "https://scripps.ucsd.edu/ships/sally-ride"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Scripps Institution of Oceanography and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8918,6 +9682,18 @@
     {
      "title": "Skidaway Coriolix vessel info",
      "url": "https://coriolix.skio.uga.edu/vessel/info/"
+    },
+    {
+     "title": "UNOLS FIC appendix: R/V Savannah mid-life refit proposal (Nov 2019)",
+     "url": "https://www.unols.org/sites/default/files/201911fic_app10_SAVANNAH.pdf"
+    },
+    {
+     "title": "UNOLS: historical list of all UNOLS vessels",
+     "url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ],
    "identifiers": [
@@ -8926,6 +9702,23 @@
      "value": "WDA5407",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33H6/",
      "note": "R2R and NERC C17 33H6. Not the current public call sign. DILS, the previous directory value, is still the UNOLS STRS call sign and is kept as cs_former."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2001-09",
+     "event": "Delivered to Skidaway Institute of Oceanography. A November 2019 UNOLS Fleet Improvement Committee appendix gives the month, not a day.",
+     "source_url": "https://www.unols.org/sites/default/files/201911fic_app10_SAVANNAH.pdf"
+    },
+    {
+     "date": "late 2001",
+     "event": "UNOLS historical list says R/V Blue Fin was replaced by R/V Savannah in late 2001. The Savannah row lists owner University of Georgia and operator Skidaway, in service.",
+     "source_url": "https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution Skidaway Institute of Oceanography and owner UG (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -8948,6 +9741,40 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "University of Washington: R/V Thomas G. Thompson",
+     "url": "https://www.ocean.washington.edu/story/RV%20Thomas%20G%20Thompson"
+    },
+    {
+     "title": "UNOLS: R/V Thomas G. Thompson completes mid-life refit (2 Feb 2018)",
+     "url": "https://www.unols.org/news/ships-news/rv-thomas-g-thompson-completes-mid-life-refit"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1991-07-08",
+     "event": "Delivered to the Office of Naval Research. AGOR-23, constructed by Halter Marine. Owned by ONR and operated by the University of Washington School of Oceanography under a charter party agreement, as part of the UNOLS Academic Research Fleet.",
+     "source_url": "https://www.ocean.washington.edu/story/RV%20Thomas%20G%20Thompson"
+    },
+    {
+     "date": "2017",
+     "event": "Completed its mid-life overhaul at the end of 2017. The University of Washington operator page gives the year, not a day.",
+     "source_url": "https://www.ocean.washington.edu/story/RV%20Thomas%20G%20Thompson"
+    },
+    {
+     "date": "2018-02-02",
+     "event": "UNOLS reported that the 18-month mid-life refit was complete and that science operations had resumed. The ship was to head to the Southwest Pacific in early February.",
+     "source_url": "https://www.unols.org/news/ships-news/rv-thomas-g-thompson-completes-mid-life-refit"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Washington and owner Navy (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
@@ -9012,6 +9839,44 @@
     {
      "title": "NERC C17 33BI Sikuliaq",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33BI/"
+    },
+    {
+     "title": "UAF: About R/V Sikuliaq",
+     "url": "https://www.uaf.edu/cfos/sikuliaq/index.php"
+    },
+    {
+     "title": "UAF news: launch and christening (13 Oct 2012)",
+     "url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/hundreds-help-launch-rv-sikuliaq-in-wisconsin.php"
+    },
+    {
+     "title": "UAF news: delivery (6 June 2014)",
+     "url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php"
+    },
+    {
+     "title": "UNOLS: Academic Research Fleet cruise-planning table",
+     "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2009-12",
+     "event": "Construction began. Built by Marinette Marine Corporation, Marinette, Wisconsin, and designed by The Glosten Associates, Seattle. Owned by the National Science Foundation and operated by the University of Alaska Fairbanks College of Fisheries and Ocean Sciences.",
+     "source_url": "https://www.uaf.edu/cfos/sikuliaq/index.php"
+    },
+    {
+     "date": "2012-10-13",
+     "event": "Christened and launched at Marinette Marine, Marinette, Wisconsin. UAF reported that the ship is owned by the National Science Foundation and would be operated by the University of Alaska Fairbanks. The article's statements that UAF would take control the next summer and that the ship would reach Seward by January 2014 were plans. Delivery was later.",
+     "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/hundreds-help-launch-rv-sikuliaq-in-wisconsin.php"
+    },
+    {
+     "date": "2014-06-06",
+     "event": "Delivered to the University of Alaska Fairbanks. Documents signed that day handed the ship from Marinette Marine to UAF. Owned by the National Science Foundation and operated by UAF.",
+     "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php"
+    },
+    {
+     "date": "2026-12-04",
+     "event": "UNOLS cruise-planning table lists operating institution University of Alaska Fairbanks and owner NSF (page checked this date).",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
     }
    ]
   },
