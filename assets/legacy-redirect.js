@@ -25,7 +25,7 @@
     var id=String(parseInt(t,10)),M=window.RV_LEGACY_SHIPIDS;
     if(!M||!own(M,id))return null;
     var mv=String(M[id]);if(!/^MV-[0-9]{4,6}$/.test(mv))return null;
-    return '/vessel.html?id='+encodeURIComponent(mv);
+    return '/vessels/'+encodeURIComponent(mv)+'.html';
   }
   function safeTarget(t){return typeof t==='string'&&/^\/(?!\/)[A-Za-z0-9_\-.\/#?=&]*$/.test(t)?t:'/'}
   var mode=s&&s.getAttribute('data-mode');

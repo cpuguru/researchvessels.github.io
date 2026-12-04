@@ -85,8 +85,8 @@ ok('filtered platforms view from uncrewed.html loads cleanly',T.errors.length===
 
 // ================= platform and vessel pages =================
 await nav('platform.html?id=whoi-alvin',2000);
-let pa=await ev(`({secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),text:document.querySelector('main').innerText,sup:[...document.querySelectorAll('main a[href^="vessel.html"]')].map(a=>a.getAttribute('href')),vcf:document.querySelector('a[data-vcf]')?.getAttribute('href')})`);
-ok('Alvin page: support vessel links to Atlantis, Access section, VCF link with the platform id, no errors',pa.sup.includes('vessel.html?id=MV-0112')&&pa.secs.includes('Access')&&pa.vcf==='vehicle_condition_form.html?platform=whoi-alvin'&&T.errors.length===0&&/National facility/.test(pa.text),pa);
+let pa=await ev(`({secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),text:document.querySelector('main').innerText,sup:[...document.querySelectorAll('main a[href*="/vessels/MV-"]')].map(a=>a.getAttribute('href')),vcf:document.querySelector('a[data-vcf]')?.getAttribute('href')})`);
+ok('Alvin page: support vessel links to Atlantis, Access section, VCF link with the platform id, no errors',pa.sup.includes('/vessels/MV-0112.html')&&pa.secs.includes('Access')&&pa.vcf==='vehicle_condition_form.html?platform=whoi-alvin'&&T.errors.length===0&&/National facility/.test(pa.text),pa);
 await shot('platform_alvin_phase2.png');
 await nav('platform.html?id=whoi-sentry',2000);
 ok('Sentry page shows Support vessels and Access with a link to NDSF planning',/Support vessels/.test(await ev(`document.body.innerText`))&&await ev(`[...document.querySelectorAll('a[href]')].some(a=>/ndsf\\.whoi\\.edu/.test(a.href))`));

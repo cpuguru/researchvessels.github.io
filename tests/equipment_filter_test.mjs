@@ -63,7 +63,7 @@ const added=await ev(`(()=>{
 ok('XBT and Wave Radar are labelled filters; XBT lists only the three cited records and Wave Radar lists none',
   added&&/XBT \(3\)/.test(added.xbtLabel)&&/Wave Radar \(0\)/.test(added.waveLabel)
   &&added.ids.slice().sort().join()==='MV-0112,MV-0437,MV-0751'&&added.waveN===0&&added.checked===0
-  &&added.rows.every(r=>r.href==='vessel.html?id='+encodeURIComponent(r.id)&&/XBT/.test(r.text)&&/R2R: Expendable Probe/.test(r.text)&&r.r2r&&r.r2r.target==='_blank'&&/noopener/.test(r.r2r.rel||'')&&/vocabularies\/device-type/.test(r.r2r.href||''))
+  &&added.rows.every(r=>r.href==='/vessels/'+encodeURIComponent(r.id)+'.html'&&/XBT/.test(r.text)&&/R2R: Expendable Probe/.test(r.text)&&r.r2r&&r.r2r.target==='_blank'&&/noopener/.test(r.r2r.rel||'')&&/vocabularies\/device-type/.test(r.r2r.href||''))
   &&added.rows.some(r=>r.id==='MV-0112'&&/expendableprobe Sippican MK12/.test(r.text))
   &&added.rows.some(r=>r.id==='MV-0437'&&/XBT launcher \(Deep Blue\)/.test(r.text))
   &&added.rows.some(r=>r.id==='MV-0751'&&/Sippican Deep Blue XBTs/.test(r.text)),
@@ -83,7 +83,7 @@ const and=await ev(`(()=>{
 ok('multibeam AND HOV support lists only ships that have both, each linked to its vessel page',
   and&&and.cats.join()==='multibeam,hov'&&and.n>=1&&and.n===and.rows.length
   &&and.ids.includes('MV-0112')
-  &&and.rows.every(r=>r.href==='vessel.html?id='+encodeURIComponent(r.id)&&/Multibeam/.test(r.text)&&/R2R: Multibeam Sonar/.test(r.text)&&/HOV/.test(r.text)&&!/R2R: CTD/.test(r.text)&&!/R2R: winch/.test(r.text))
+  &&and.rows.every(r=>r.href==='/vessels/'+encodeURIComponent(r.id)+'.html'&&/Multibeam/.test(r.text)&&/R2R: Multibeam Sonar/.test(r.text)&&/HOV/.test(r.text)&&!/R2R: CTD/.test(r.text)&&!/R2R: winch/.test(r.text))
   &&and.url.includes('cat=multibeam')&&and.url.includes('cat=hov'),
   and);
 

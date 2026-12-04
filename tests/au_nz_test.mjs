@@ -69,13 +69,13 @@ let s=await ev(`(()=>{const B=RV.byId(),V=RV.vessels();return {n:V.length,nuy:!!
 ok('vessel list matches data/vessels.json minus platform aliases and the in-service filter drops the four retired ships ('+s.n+')',s.n===vesselRecords(__ROOT).listed&&s.nuy&&s.inserv.join()==='true,false,false,false,false,true'&&s.st.join()==='Active,Listed,Listed,Retired,Retired',s);
 for(const q of [['Nuyina','MV-1182'],['RSV Nuyina','MV-1182'],['9797060','MV-1182'],['09NX','MV-1182'],['VMIC','MV-1182'],['096U','MV-0437'],['RV Investigator','MV-0437'],['9011571','MV-1048'],['Tiger','MV-0334']]){
  await nav('vessels.html?q='+encodeURIComponent(q[0])+'&status=all',2500);
- const ids=await ev(`[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'))`);
+ const ids=await ev(`[...document.querySelectorAll('#rows a[href*="/vessels/MV-"]')].map(a=>((a.getAttribute('href')||'').match(/MV-\\d+/)||[])[0])`);
  ok('search "'+q[0]+'" finds '+q[1],(ids||[]).includes(q[1]),ids);
 }
 await nav('vessel.html?id=MV-1182',4000);
-s=await ev(`(()=>{const m=document.querySelector('main');return {st:m.querySelector('[data-status]')?.getAttribute('data-status'),txt:m.innerText,a:${AUDIT},rel:[...m.querySelectorAll('a[href^="vessel.html?id="]')].map(a=>a.getAttribute('href')),h1:document.querySelector('h1')?.textContent}})()`);
+s=await ev(`(()=>{const m=document.querySelector('main');return {st:m.querySelector('[data-status]')?.getAttribute('data-status'),txt:m.innerText,a:${AUDIT},rel:[...m.querySelectorAll('a[href*="/vessels/MV-"]')].map(a=>a.getAttribute('href')),h1:document.querySelector('h1')?.textContent}})()`);
 ok('Nuyina page: Active, Hobart with WPI 54760, Serco operator, ICES 09NX, icebreaking, equipment (wet well, containers), timeline, AADC source, link to Aurora Australis',
- s.st==='Active'&&/WPI 54760/.test(s.txt)&&/Serco/.test(s.txt)&&/09NX/.test(s.txt)&&/1\.65 m/.test(s.txt)&&/wet well/i.test(s.txt)&&/Damen/.test(s.txt)&&/16 October 2021|2021-10-16/.test(s.txt)&&/Australian Antarctic Data Centre/.test(s.txt)&&s.rel.includes('vessel.html?id=MV-0118')&&!/No IMO\/MMSI yet/.test(s.txt),{st:s.st,rel:s.rel});
+ s.st==='Active'&&/WPI 54760/.test(s.txt)&&/Serco/.test(s.txt)&&/09NX/.test(s.txt)&&/1\.65 m/.test(s.txt)&&/wet well/i.test(s.txt)&&/Damen/.test(s.txt)&&/16 October 2021|2021-10-16/.test(s.txt)&&/Australian Antarctic Data Centre/.test(s.txt)&&s.rel.includes('/vessels/MV-0118.html')&&!/No IMO\/MMSI yet/.test(s.txt),{st:s.st,rel:s.rel});
 ok('Nuyina page: external links open in a new tab with noopener and no noreferrer; internal links same tab',s.a.ext>0&&s.a.ext===s.a.extOk&&s.a.intBad===0,s.a.bad.slice(0,5));
 ok('Nuyina page has no script errors',clean().length===0,clean());
 await shot('nuyina_1280.png',false);

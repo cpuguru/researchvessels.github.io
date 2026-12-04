@@ -113,7 +113,7 @@ const hostile=await ev(`(()=>{const A=window.RV_GLOBE_ANIM;const raw={schema:1,s
 ok('a hostile name stays text, a bad path is dropped, and a track is interpolated',
   hostile&&hostile.ids.join()==='MV-0988'&&hostile.segs===2&&hostile.mid&&Math.abs(hostile.mid[0]+156.5)<0.001&&Math.abs(hostile.mid[1]-21.5)<0.001
   &&hostile.hold&&Math.abs(hostile.hold[0]+156)<0.001&&Math.abs(hostile.hold[1]-22)<0.001&&hostile.late==null
-  &&hostile.stay&&hostile.stay[0]===-140&&hostile.stay[1]===20&&hostile.html===false&&!hostile.pwn&&hostile.href==='vessel.html?id=MV-0988'&&/1 Aug 2021/.test(hostile.text||'')&&/AIS position data/.test(hostile.text||'')&&!/SHOULD_NOT_SHOW/.test(hostile.text||''),
+  &&hostile.stay&&hostile.stay[0]===-140&&hostile.stay[1]===20&&hostile.html===false&&!hostile.pwn&&hostile.href==='/vessels/MV-0988.html'&&/1 Aug 2021/.test(hostile.text||'')&&/AIS position data/.test(hostile.text||'')&&!/SHOULD_NOT_SHOW/.test(hostile.text||''),
   hostile);
 await ev(`document.body.querySelectorAll('.rv-globe-pop').forEach(n=>n.remove())`);
 
@@ -132,7 +132,7 @@ ok('a 30 day trail fades, splits on a long gap, the dateline, and a fast jump, a
   &&trailFix.oldN>4&&trailFix.oldN<40&&trailFix.pts<8000&&trailFix.ms<80,
   trailFix);
 
-const links=await ev(`(()=>{const as=[...document.querySelectorAll('#anim-legend a')];return {n:as.length,agulhas:as.filter(a=>a.getAttribute('href')==='vessel.html?id=MV-0013').map(a=>a.textContent),bad:as.filter(a=>!/^vessel\\.html\\?id=MV-\\d{4}$/.test(a.getAttribute('href')||'')).map(a=>a.getAttribute('href')),nav:[...document.querySelectorAll('#mainNav a, footer a')].some(a=>(a.getAttribute('href')||'').includes('globe-anim'))}})()`);
+const links=await ev(`(()=>{const as=[...document.querySelectorAll('#anim-legend a')];return {n:as.length,agulhas:as.filter(a=>a.getAttribute('href')==='/vessels/MV-0013.html').map(a=>a.textContent),bad:as.filter(a=>!/^\\/vessels\\/MV-\\d{4}\\.html$/.test(a.getAttribute('href')||'')).map(a=>a.getAttribute('href')),nav:[...document.querySelectorAll('#mainNav a, footer a')].some(a=>(a.getAttribute('href')||'').includes('globe-anim'))}})()`);
 ok('the legend links each ship to its vessel page and the nav does not link here',
   links&&links.n===26&&links.agulhas.join()==='S.A. Agulhas'&&links.bad.length===0&&links.nav===false,links);
 
@@ -204,7 +204,7 @@ if(view&&view.src){
   await sleep(400);
  }
  ok('clicking a ship shows its name and a link to the vessel page',
-  pop&&pop.href==='vessel.html?id=MV-0751'&&/Okeanos Explorer/.test(pop.text||'')&&/AIS position data/.test(pop.text||'')&&pop.html===false,
+  pop&&pop.href==='/vessels/MV-0751.html'&&/Okeanos Explorer/.test(pop.text||'')&&/AIS position data/.test(pop.text||'')&&pop.html===false,
   {clicked,pop});
  await ev(`document.getElementById('anim-globe').scrollIntoView({block:'center'})`);
  await sleep(400);

@@ -2,8 +2,8 @@
 """Write static vessel pages and the vessel lines of sitemap.xml.
 
 Stage 1 of the crawlable-pages proposal. A person runs this script and commits
-the HTML. GitHub Pages does not run it. It does not change vessel.html or
-RV.vesselHref.
+the HTML. GitHub Pages does not run it. Internal directory links use
+RV.vesselHref (Stage 2). This script still writes the static pages and sitemap.
 
     python3 tools/build_vessel_pages.py
     python3 tools/build_vessel_pages.py --check

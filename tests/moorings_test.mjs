@@ -110,7 +110,7 @@ await nav('platform.html?id=imos-sots-sofs',3500);
 s=await ev(`(()=>{const m=document.querySelector('main');const hrefs=[...m.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));return {hrefs,txt:m.innerText}})()`);
 ok('SOFS page: IMOS operator links (CSIRO, Bureau of Meteorology, IMOS) go to institution pages; AODN links present with the CC BY 4.0 licence text; IMOS platform code shown',
  ['csiro','bom','imos'].every(i=>s.hrefs.includes('institution.html?id='+i))&&s.hrefs.some(h=>/portal\.aodn\.org\.au\/search\?uuid=a46f1fe3/.test(h))&&/CC BY 4\.0/.test(s.txt)&&/IMOS platform code/.test(s.txt)&&/SOFS-15/.test(s.txt),s.hrefs.slice(0,40));
-ok('SOFS page shows the Investigator as a support vessel link and a launch vessel link',(await ev(`[...document.querySelectorAll('main a[href*="vessel.html?id=MV-0437"]')].length`))>=2);
+ok('SOFS page shows the Investigator as a support vessel link and a launch vessel link',(await ev(`[...document.querySelectorAll('main a[href*="/vessels/MV-0437.html"]')].length`))>=2);
 await nav('platform.html?id=imos-sots-saz47',3500);
 s=await ev(`document.querySelector('main').innerText`);
 ok('SAZ47 page shows the sediment traps, trap depths of one deployment, and the 1997/1998 note',/Sediment traps/.test(s)&&/1,000 m, 2,000 m, 3,500 m/.test(s)&&/1997/.test(s)&&/1998/.test(s),s.slice(0,200));

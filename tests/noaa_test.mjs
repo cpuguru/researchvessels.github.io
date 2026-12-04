@@ -20,10 +20,10 @@ let s=await ev(`(()=>{const V=RV.vessels(),B=RV.byId();return {lv:RV.STATUS_LEVE
 ok('status levels are the seven, Under Construction before Retired',JSON.stringify(s.lv)===JSON.stringify(SEVEN),s.lv);
 ok('Oceanographer and Discoverer are Under Construction and not in service; Brown is in service',s.norm==='Under Construction'&&s.oc==='Under Construction'&&s.di==='Under Construction'&&s.svc.join()==='false,false,true,false',s);
 ok('vessels.html filter and legend include Under Construction; default is the in-service view',s.sel==='current'&&SEVEN.every(x=>s.opts.includes(x))&&s.legend.includes('Under Construction')&&s.cls&&s.help,s);
-s=await ev(`(()=>{const ids=[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'));return {n:ids.length,uc:ids.filter(i=>i==='MV-0740'||i==='MV-0262')}})()`);
+s=await ev(`(()=>{const ids=[...document.querySelectorAll('#rows a[href*="/vessels/MV-"]')].map(a=>((a.getAttribute('href')||'').match(/MV-\\d+/)||[])[0]);return {n:ids.length,uc:ids.filter(i=>i==='MV-0740'||i==='MV-0262')}})()`);
 ok('default in-service list leaves out the ships under construction',s.n>0&&s.uc.length===0,s);
 await nav('vessels.html?status=Under%20Construction',3000);
-s=await ev(`({sel:document.getElementById('status').value,b:[...document.querySelectorAll('#rows [data-status]')].map(b=>b.getAttribute('data-status')+'|'+b.className),ids:[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'))})`);
+s=await ev(`({sel:document.getElementById('status').value,b:[...document.querySelectorAll('#rows [data-status]')].map(b=>b.getAttribute('data-status')+'|'+b.className),ids:[...document.querySelectorAll('#rows a[href*="/vessels/MV-"]')].map(a=>((a.getAttribute('href')||'').match(/MV-\\d+/)||[])[0])})`);
 ok('?status=Under Construction lists exactly MV-0262, MV-0740, Thuwal II (MV-1067) and Mirai II (MV-1183) with the secondary badge',s.sel==='Under Construction'&&[...new Set(s.ids)].sort().join()==='MV-0262,MV-0740,MV-1067,MV-1183'&&s.b.every(x=>/^Under Construction\|.*text-bg-secondary/.test(x)),s);
 await nav('platforms.html',3000);
 ok('platforms status filter offers Under Construction',await ev(`[...document.getElementById('status').options].some(o=>o.value==='Under Construction')`));
@@ -35,13 +35,13 @@ const RD=fs.readFileSync(__ROOT+'README.md','utf8');ok('README vocabulary includ
 for(const [id,re] of [['MV-0740',/May 2027/],['MV-0262',/June 2028/]]){
  await nav('vessel.html?id='+id,3500);
  s=await ev(`({pill:document.querySelector('h1 + div + p [data-status], main [data-status]')?.getAttribute('data-status'),txt:document.querySelector('main').innerText,
-   rel:[...document.querySelectorAll('main a[href*="vessel.html?id="]')].map(a=>a.getAttribute('href'))})`);
+   rel:[...document.querySelectorAll('main a[href*="/vessels/MV-"]')].map(a=>a.getAttribute('href'))})`);
  ok(id+' shows Under Construction with expected delivery and its source; links the earlier namesake',s.pill==='Under Construction'&&re.test(s.txt)&&/Thoma-Sea/.test(s.txt)&&/unols\.org|RVOC|OEAB/.test(s.txt)&&s.rel.some(h=>/MV-118[01]/.test(h))&&clean().length===0,{pill:s.pill,rel:s.rel,e:clean()});
 }
-ok('Discoverer shows hull R230 and links Okeanos',/R230/.test(s.txt)&&s.rel.includes('vessel.html?id=MV-0751'),s.rel);
+ok('Discoverer shows hull R230 and links Okeanos',/R230/.test(s.txt)&&s.rel.includes('/vessels/MV-0751.html'),s.rel);
 {const L=fs.readFileSync(__ROOT+'data/legacy_shipids.js','utf8');const m=JSON.parse(L.slice(L.indexOf('RV_LEGACY_SHIPIDS=')+18).trim().replace(/;$/,''));s=[m['155'],m['226'],m['999']]}
 ok('legacy shipIDs 155/226 point at the retired 1960s ships, 999 at Pisces MV-0803',s.join()==='MV-1180,MV-1181,MV-0803',s);
-for(const [sid,want] of [['155','MV-1180'],['226','MV-1181'],['999','MV-0803']]){await nav('ship_details.html?shipID='+sid,3500);const u=await ev('location.pathname+location.search');ok('legacy URL shipID='+sid+' ends on '+want,u.includes('id='+want),u)}
+for(const [sid,want] of [['155','MV-1180'],['226','MV-1181'],['999','MV-0803']]){await nav('ship_details.html?shipID='+sid,3500);const u=await ev('location.pathname+location.search');ok('legacy URL shipID='+sid+' ends on '+want,u.includes('/vessels/'+want+'.html'),u)}
 await nav('vessel.html?id=MV-1180',2500);
 s=await ev(`({st:document.querySelector('main [data-status]')?.getAttribute('data-status'),txt:document.querySelector('main').innerText})`);
 ok('MV-1180 is the retired Oceanographer (R101), sourced to the 1989 fleet book',s.st==='Retired'&&/R101/.test(s.txt)&&/1989/.test(s.txt),s.st);
@@ -71,7 +71,7 @@ s=await ev(`document.querySelector('main').innerText`);
 ok('Shimada: name with period, homeport Newport, Oregon',/Bell M\. Shimada/.test(s)&&/Newport, Oregon/.test(s));
 for(const [q,id] of [['Bell M Shimada','MV-0138'],['Ferdinand R Hassler','MV-0316'],['R 337','MV-0751'],['S250','MV-0316'],['Ron Brown','MV-0894']]){
  await nav('vessels.html?q='+encodeURIComponent(q)+'&status=all',2500);
- const ids2=await ev(`[...document.querySelectorAll('#rows a[href*="vessel.html?id="]')].map(a=>new URL(a.href).searchParams.get('id'))`);
+ const ids2=await ev(`[...document.querySelectorAll('#rows a[href*="/vessels/MV-"]')].map(a=>((a.getAttribute('href')||'').match(/MV-\\d+/)||[])[0])`);
  ok('search "'+q+'" finds '+id,(ids2||[]).includes(id),ids2);
 }
 
@@ -88,7 +88,7 @@ await shot('brown_1280.png',false);
 
 /* Okeanos */
 await nav('vessel.html?id=MV-0751',4000);
-s=await ev(`({rel:[...document.querySelectorAll('main a[href="vessel.html?id=MV-0262"]')].length,txt:document.querySelector('main').innerText})`);
+s=await ev(`({rel:[...document.querySelectorAll('main a[href="/vessels/MV-0262.html"]')].length,txt:document.querySelector('main').innerText})`);
 ok('Okeanos links Discoverer MV-0262 and no longer says "not in the registry yet"',s.rel>0&&!/not in the registry yet/.test(s.txt),s.rel);
 
 /* counts */

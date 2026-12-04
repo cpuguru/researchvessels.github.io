@@ -97,6 +97,8 @@ ok('fleet chart is a labelled group of year buttons with a 24px target, and the 
 await nav('vessel.html?id=MV-0423',2500);
 const vessel=await ev(`(()=>{const m=document.getElementById('map');const th=[...document.querySelectorAll('#crows')].length? [...document.querySelectorAll('table caption, table thead th')].length:0;const caps=[...document.querySelectorAll('caption')].map(c=>c.textContent);const scopes=[...document.querySelectorAll('table thead th')].map(x=>x.getAttribute('scope'));return {role:m&&m.getAttribute('role'),described:m&&m.getAttribute('aria-describedby'),text:document.getElementById('map-text')&&document.getElementById('map-text').textContent,caps,badScope:scopes.filter(s=>s!=='col')};})()`);
 ok('vessel map is a labelled region with a text alternative, and cruise tables use column headers',vessel&&vessel.role==='region'&&vessel.described==='map-text'&&/text version of this map/.test(vessel.text||'')&&vessel.caps.some(c=>/Legacy cruise schedule/.test(c))&&vessel.badScope.length===0,vessel);
+const can=await ev(`document.querySelector('link[rel="canonical"]')&&document.querySelector('link[rel="canonical"]').getAttribute('href')`);
+ok('interactive vessel page sets a canonical to the matching static record',can==='https://researchvessels.org/vessels/MV-0423.html',can);
 
 await nav('map.html',1500);
 const map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent')};})()`);
