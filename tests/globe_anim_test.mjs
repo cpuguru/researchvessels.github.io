@@ -88,18 +88,18 @@ ok('page loads the daily positions and enables the controls',ready&&ready.model&
 const controls=await ev(`(()=>{const play=document.getElementById('anim-play');const speed=document.getElementById('anim-speed');const day=document.getElementById('anim-day');const lab=id=>document.querySelector('label[for="'+id+'"]');return {play:play&&play.textContent,pressed:play&&play.getAttribute('aria-pressed'),controls:play&&play.getAttribute('aria-controls'),speedLab:lab('anim-speed')&&lab('anim-speed').textContent,speed:speed&&speed.value,opts:speed?[...speed.options].map(o=>o.textContent):[],dayLab:lab('anim-day')&&lab('anim-day').textContent,dayType:day&&day.type,date:document.getElementById('anim-date')&&document.getElementById('anim-date').textContent,caption:document.getElementById('anim-caption')&&document.getElementById('anim-caption').textContent,help:document.getElementById('anim-help')&&document.getElementById('anim-help').textContent,legend:document.getElementById('anim-legend')&&document.getElementById('anim-legend').getAttribute('aria-labelledby'),region:document.getElementById('anim-globe')&&document.getElementById('anim-globe').getAttribute('aria-label')}})()`);
 ok('playback controls exist and are labelled',
   controls&&(controls.play==='Play'||controls.play==='Pause')&&(controls.pressed==='true'||controls.pressed==='false')&&controls.controls==='anim-globe'
-  &&controls.speedLab==='Speed'&&controls.speed==='8'&&controls.opts.includes('8 days per second')&&controls.opts.includes('1 day per second')
+  &&controls.speedLab==='Speed'&&controls.speed==='4'&&controls.opts.includes('4 days per second')&&controls.opts.includes('1 day per second')
   &&controls.dayLab==='Date'&&controls.dayType==='range'&&/\d{4}/.test(controls.date||'')
-  &&/AIS position data/.test(controls.caption||'')&&/Not a live feed/.test(controls.caption||'')&&/1348 daily frames/.test(controls.caption||'')
+  &&/AIS position data/.test(controls.caption||'')&&/Not a live feed/.test(controls.caption||'')&&/1348 daily frames/.test(controls.caption||'')&&/previous 7 days/.test(controls.caption||'')
   &&/Arrow keys/.test(controls.help||'')&&controls.legend==='anim-ships-h'&&/Ship names/.test(controls.region||''),
   controls);
 
-const data=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model;const noon=A.utcMinute(m.t0,'2025-04-01T12:00Z');const before=A.utcMinute(m.t0,'2025-03-18T12:00Z');const gap=A.utcMinute(m.t0,'2024-06-01T12:00Z');const moving=A.utcMinute(m.t0,'2025-04-10T12:00Z');const p=A.positionAt(m,'MV-0751',noon);const tr=A.trailParts(m,'MV-0751',moving);const stayTr=A.trailParts(m,'MV-0751',noon);let max=-90;m.byId['MV-0398'].segs.forEach(s=>s.pts.forEach(pt=>{if(pt[1]>max)max=pt[1]}));const stillMin=m.still*1440+720;return {days:m.days,t0:m.t0,t1:m.t1,n:m.vessels.length,p,tr:tr.length,stayTr:stayTr.length,max,before:A.positionAt(m,'MV-0751',before),gap:A.positionAt(m,'MV-0988',gap),still:m.still,stillShips:A.countAt(m,stillMin),label0:A.dateLabel(m.t0,0),labelLast:A.dateLabel(m.t0,m.days-1)}})()`);
+const data=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model;const noon=A.utcMinute(m.t0,'2025-04-01T12:00Z');const before=A.utcMinute(m.t0,'2025-03-18T12:00Z');const gap=A.utcMinute(m.t0,'2024-06-01T12:00Z');const moving=A.utcMinute(m.t0,'2025-04-10T12:00Z');const p=A.positionAt(m,'MV-0751',noon);const tr=A.trailParts(m,'MV-0751',moving);let maxO=0;tr.forEach(part=>{if(part.o>maxO)maxO=part.o});let max=-90;m.byId['MV-0398'].segs.forEach(s=>s.pts.forEach(pt=>{if(pt[1]>max)max=pt[1]}));const stillMin=m.still*1440+720;return {days:m.days,t0:m.t0,t1:m.t1,n:m.vessels.length,p,tr:tr.length,maxO,max,before:A.positionAt(m,'MV-0751',before),gap:A.positionAt(m,'MV-0988',gap),still:m.still,stillShips:A.countAt(m,stillMin),label0:A.dateLabel(m.t0,0),labelLast:A.dateLabel(m.t0,m.days-1),month:A.monthLabel(m.t0,100),hd:A.headingAt(m,'MV-0751',moving)}})()`);
 ok('positions follow the daily file, including a stay, a gap, and polar latitude',
   data&&data.days===1348&&data.t0==='2021-08-09'&&data.t1==='2025-04-17'&&data.n===26
   &&data.p&&Math.abs(data.p[0]+157.9659)<0.01&&Math.abs(data.p[1]-21.3663)<0.01
-  &&data.before==null&&data.gap==null&&data.max>85&&data.tr>=1&&data.stayTr===0&&data.stillShips>=18
-  &&data.label0==='9 Aug 2021'&&data.labelLast==='17 Apr 2025',
+  &&data.before==null&&data.gap==null&&data.max>85&&data.tr>=1&&data.maxO>=0.7&&data.stillShips>=18
+  &&data.label0==='9 Aug 2021'&&data.labelLast==='17 Apr 2025'&&data.month==='November 2021'&&typeof data.hd==='number',
   data);
 
 const hostile=await ev(`(()=>{const A=window.RV_GLOBE_ANIM;const raw={schema:1,source:'SHOULD_NOT_SHOW',t0:'2021-08-09',t1:'2021-08-11',days:3,frames:3,scale:10000,hold_min:720,still:1,v:[
@@ -112,6 +112,19 @@ ok('a hostile name stays text, a bad path is dropped, and a track is interpolate
   &&hostile.stay&&hostile.stay[0]===-140&&hostile.stay[1]===20&&hostile.html===false&&!hostile.pwn&&hostile.href==='vessel.html?id=MV-0988'&&/1 Aug 2021/.test(hostile.text||'')&&/AIS position data/.test(hostile.text||'')&&!/SHOULD_NOT_SHOW/.test(hostile.text||''),
   hostile);
 await ev(`document.body.querySelectorAll('.rv-globe-pop').forEach(n=>n.remove())`);
+
+const trailFix=await ev(`(()=>{const A=window.RV_GLOBE_ANIM;const raw={schema:1,source:'AIS position data',t0:'2021-08-09',t1:'2021-08-20',days:12,frames:12,scale:10000,hold_min:720,still:1,v:[
+ {id:'MV-0988',imo:'9578945',name:'Sikuliaq',c:'#ff1744',s:[[1,0,120,-1570000,210000,-1560000,220000]]},
+ {id:'MV-0751',imo:'8835114',name:'Okeanos Explorer',c:'#3cb44b',s:[[1,0,1440,0,0,100000,0],[1,5760,7200,500000,0,600000,0]]},
+ {id:'MV-0398',imo:'9083386',name:'Healy',c:'#000000',s:[[2,0,12000,100000,200000]]},
+ {id:'MV-0423',imo:'9227766',name:'Atlantis',c:'#4363d8',s:[[1,0,180,1790000,100000,1794000,100000],[1,240,420,-1794000,100000,-1790000,104000]]},
+ {id:'MV-0013',imo:'7628116',name:'S.A. Agulhas',c:'#0072b2',s:[[1,0,360,0,0,20000,0],[1,370,730,0,800000,0,802000]]}
+]};const m=A.parse(raw);const h=A.headingAt(m,'MV-0988',120);const gap=A.trailParts(m,'MV-0751',5860);const stay=A.trailParts(m,'MV-0398',5000);const date=A.trailParts(m,'MV-0423',420);const jump=A.trailParts(m,'MV-0013',730);const mixed=lines=>lines.some(part=>part.pts.some(p=>p[0]<20)&&part.pts.some(p=>p[0]>40));const crosses=lines=>lines.some(part=>part.pts.some(p=>p[0]>170)&&part.pts.some(p=>p[0]<-170));const leaps=lines=>lines.some(part=>part.pts.some(p=>p[1]<5)&&part.pts.some(p=>p[1]>40));const os=gap.map(part=>part.o);return {h,gap:gap.length,stay:stay.length,date:date.length,jump:jump.length,mixed:mixed(gap),crosses:crosses(date),leaps:leaps(jump),minO:Math.min.apply(null,os),maxO:Math.max.apply(null,os),icon:A.SHIP_ICON_SRC,days:A.TRAIL_DAYS,gapMin:A.TRAIL_GAP}})()`);
+ok('a 7 day trail fades, splits on a long gap, the dateline, and a fast jump, and heading follows the course',
+  trailFix&&trailFix.days===7&&trailFix.gapMin===2880&&trailFix.icon===''&&trailFix.h>40&&trailFix.h<46
+  &&trailFix.gap>=2&&trailFix.mixed===false&&trailFix.minO<=0.6&&trailFix.maxO>=0.9
+  &&trailFix.stay===0&&trailFix.date>=2&&trailFix.crosses===false&&trailFix.jump>=2&&trailFix.leaps===false,
+  trailFix);
 
 const links=await ev(`(()=>{const as=[...document.querySelectorAll('#anim-legend a')];return {n:as.length,agulhas:as.filter(a=>a.getAttribute('href')==='vessel.html?id=MV-0013').map(a=>a.textContent),bad:as.filter(a=>!/^vessel\\.html\\?id=MV-\\d{4}$/.test(a.getAttribute('href')||'')).map(a=>a.getAttribute('href')),nav:[...document.querySelectorAll('#mainNav a, footer a')].some(a=>(a.getAttribute('href')||'').includes('globe-anim'))}})()`);
 ok('the legend links each ship to its vessel page and the nav does not link here',
@@ -147,16 +160,31 @@ if(view&&view.pressed==='true'){
  ok('playback stays paused when the globe cannot start',view&&view.pressed==='false'&&view.label==='Play',view);
 }
 
-const scrub=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model;const s=document.getElementById('anim-day');s.value='100';s.dispatchEvent(new Event('input',{bubbles:true}));const b=document.getElementById('anim-play');return {date:document.getElementById('anim-date').textContent,expect:A.dateLabel(m.t0,100),pressed:b.getAttribute('aria-pressed'),text:b.textContent,now:s.getAttribute('aria-valuenow'),vt:s.getAttribute('aria-valuetext')}})()`);
+const scrub=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model;const s=document.getElementById('anim-day');s.value='100';s.dispatchEvent(new Event('input',{bubbles:true}));const b=document.getElementById('anim-play');const month=document.querySelector('.rv-anim-month');return {date:document.getElementById('anim-date').textContent,expect:A.dateLabel(m.t0,100),pressed:b.getAttribute('aria-pressed'),text:b.textContent,now:s.getAttribute('aria-valuenow'),vt:s.getAttribute('aria-valuetext'),month:month&&month.textContent,hidden:month&&month.getAttribute('aria-hidden'),marker:!!(month&&month.closest('.maplibregl-marker'))}})()`);
 ok('the date slider scrubs to that day and pauses',
   scrub&&scrub.date==='17 Nov 2021'&&scrub.expect==='17 Nov 2021'&&scrub.pressed==='false'&&scrub.text==='Play'&&scrub.now==='100'&&scrub.vt==='17 Nov 2021',
   scrub);
+ok('the month box shows the month and year on the globe and is hidden from assistive tech',
+  !view||!view.src||(scrub&&scrub.month==='November 2021'&&scrub.hidden==='true'&&scrub.marker===true),
+  scrub);
 
 if(view&&view.src){
- await ev(`(()=>{const m=window.__rvAnim.model,map=window.__rvAnim.map;const s=document.getElementById('anim-day');s.value=String(m.still);s.dispatchEvent(new Event('input',{bubbles:true}));map.jumpTo({center:[-95,38],zoom:1.4});return m.still})()`);
- await sleep(700);
+ const frame=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model,map=window.__rvAnim.map;let best=-1,day=400;for(let d=40;d<m.days-7;d+=5){const minute=d*1440+720;let score=0;for(const v of m.vessels){const parts=A.trailParts(m,v.id,minute);if(!parts.length)continue;score+=20;for(const part of parts)score+=part.pts.length}if(score>best){best=score;day=d}}const s=document.getElementById('anim-day');s.value=String(day);s.dispatchEvent(new Event('input',{bubbles:true}));map.jumpTo({center:[-100,32],zoom:1.8});const month=document.querySelector('.rv-anim-month');return {day,best,month:month&&month.textContent,expect:A.monthLabel(m.t0,day)}})()`);
+ await sleep(900);
+ let drawn=null;
+ for(let i=0;i<8;i++){
+  drawn=await ev(`(()=>{const map=window.__rvAnim.map;const feats=map.querySourceFeatures('anim-ships');const names=feats.filter(f=>f.properties&&f.properties.n);const heads=names.map(f=>Number(f.properties.h)).filter(h=>isFinite(h));let icons=0;try{icons=(map.listImages?map.listImages():[]).filter(id=>String(id).indexOf('ship-')===0).length}catch(e){}return {rot:map.getLayoutProperty('anim-ships','icon-rotation-alignment'),pitch:map.getLayoutProperty('anim-ships','icon-pitch-alignment'),overlap:map.getLayoutProperty('anim-ships','text-allow-overlap'),optional:map.getLayoutProperty('anim-ships','text-optional'),field:JSON.stringify(map.getLayoutProperty('anim-ships','text-field')),width:JSON.stringify(map.getPaintProperty('anim-trails','line-width')),names:names.length,moved:heads.filter(h=>h>1).length,lines:map.queryRenderedFeatures({layers:['anim-trails']}).length,ships:map.queryRenderedFeatures({layers:['anim-ships']}).length,icons}})()`);
+  if(drawn&&drawn.lines>0&&drawn.ships>0)break;
+  await sleep(400);
+ }
+ ok('trails, name labels, and rotated ship icons are on the globe',
+  drawn&&drawn.rot==='map'&&drawn.pitch==='viewport'&&drawn.overlap===false&&drawn.optional===true
+  &&/\bn\b/.test(drawn.field||'')&&/\b2\b/.test(drawn.width||'')&&drawn.names>=5&&drawn.moved>=1&&drawn.lines>0&&drawn.ships>0&&drawn.icons>=5
+  &&frame&&frame.month===frame.expect,
+  {frame,drawn});
  await ev(`document.getElementById('anim-globe').scrollIntoView({block:'center'})`);
- await shot('globe_anim_fleet.png',false);
+ await sleep(300);
+ await shot('globe_anim_trails.png',false);
  const clicked=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model,map=window.__rvAnim.map;const minute=A.utcMinute(m.t0,'2025-04-01T12:00Z');const day=Math.floor(minute/1440);const s=document.getElementById('anim-day');s.value=String(day);s.dispatchEvent(new Event('input',{bubbles:true}));const p=A.positionAt(m,'MV-0751',minute);window.__okeanos=p;map.jumpTo({center:p,zoom:4});return {day,p}})()`);
  await sleep(900);
  let pop=null;
