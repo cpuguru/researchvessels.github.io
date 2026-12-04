@@ -40,6 +40,7 @@ run r2r_device_type_test timeout 60 node tests/r2r_device_type_test.mjs
 run manuals_test timeout 60 node tests/manuals_test.mjs
 run data_standards_test timeout 60 node tests/data_standards_test.mjs
 run vessel_specs_schema_test timeout 60 node tests/vessel_specs_schema_test.mjs
+run vessel_specs_data_test timeout 60 node tests/vessel_specs_data_test.mjs
 run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs

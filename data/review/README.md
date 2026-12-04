@@ -2,6 +2,8 @@
 
 `unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.
 
+`specs_conflicts.json` is where two specification sources disagree, or where a sourced length differs from `data/vessels.json` `len` by more than 0.2 m. It is produced by `tools/build_vessel_specs.py` with `data/vessel_specs.json`. Those rows are not copied into `timeline_conflicts.json`, and the directory values were not changed. `specs_coverage.json` is the fill count for the same run.
+
 `r2r_cruise_unmatched.json` is the stage 1 R2R cruise-list review from `tools/import_r2r_cruises.py` (2026-12-04). It lists stored R2R vessel ids that are not in the current R2R vessel catalog, and identifier notes for ships that did get a cruise file under `data/r2r/cruises/`. It is not a join to `data/cruises.json`. `r2r_cruise_join.json` is the stage 2 review from `tools/join_r2r_cruises.py`. It lists legacy cruises and R2R cruises that overlapped more than one partner, cruise-id text that did not select a row, and the stage 1 ships that stayed unmatched. Those were not linked. `id_crosswalk_conflicts.json` is the identifier crosswalk and is separate.
 
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
