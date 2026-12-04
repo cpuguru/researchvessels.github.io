@@ -122,7 +122,26 @@ def parse_feet(text):
     raw = str(text).strip()
     if not raw or DASH_CELL.match(raw) or raw.upper() in {"TBD", "N/A", "NA"}:
         return None
-    raw = raw.replace("\u2032", "'").replace("\u2033", '"').replace("\u00a0", " ")
+    raw = (
+        raw.replace("\u2032", "'")
+        .replace("\u2033", '"')
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u00a0", " ")
+        .replace("½", " 1/2")
+        .replace("¼", " 1/4")
+        .replace("¾", " 3/4")
+    )
+    raw = re.sub(r"\s+", " ", raw).strip()
+    fraction = re.fullmatch(
+        r"(\d+(?:\.\d+)?)\s*'\s*(\d+)\s+(\d+)\s*/\s*(\d+)\s*\"?",
+        raw,
+    )
+    if fraction:
+        inches = Decimal(fraction.group(2)) + (Decimal(fraction.group(3)) / Decimal(fraction.group(4)))
+        return Decimal(fraction.group(1)) + inches / Decimal(12)
     match = FEET_INCH.match(raw)
     if not match:
         return None
@@ -155,6 +174,8 @@ def self_test() -> int:
     ok("Atlantis full-load displacement", lt_to_t(3512) == 3568.36)
     ok("Atlantis science load", lt_to_t(80) == 81.28)
     ok("274 ft is 83.515 m", ft_to_m(274) == 83.515)
+    ok("fractional inches", parse_feet("65' 5 1/2\"") == Decimal(65) + Decimal(11) / Decimal(24))
+    ok("unicode half inch", parse_feet("19' 7 ½\"") == Decimal("19.625"))
     ok("252 ft 6 in is 76.962 m", ft_to_m(parse_feet("252'6\"")) == 76.962)
     ok("52 ft 6 in is 16.002 m", ft_to_m(parse_feet("52'6\"")) == 16.002)
     ok("19 ft draft", ft_to_m(19) == 5.791)
