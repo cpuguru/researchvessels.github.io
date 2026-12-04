@@ -32,14 +32,14 @@ function namesProvider(text){
 const dash=/\u2013|\u2014/;
 const MP4='video/globetracks_2021-08-09_2024-11-18_1080p.mp4';
 const PAGE='video/index.html';
-const CAP='Daily positions of 24 research vessels from August 9, 2021 to November 18, 2024 (UTC), with 7-day trails. AIS position data. Background: NASA Blue Marble with topography and bathymetry.';
+const CAP='Daily positions of 24 research vessels from August 9, 2021 to November 18, 2024 (UTC). Trails show the previous 30 days, and markers point along the ship\'s heading. AIS position data. Background: NASA Blue Marble with topography and bathymetry.';
 
 const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,ok,send,viewport}=t;
 
 const mp4=fs.readFileSync(path.join(__ROOT,MP4));
 const sha=createHash('sha256').update(mp4).digest('hex');
-ok('the MP4 is the assembled file, unchanged',mp4.length===62256505&&sha==='647a89e5627231b5b71907e3fcc06c84d250d26b36b69dee835fce02457a7270',{bytes:mp4.length,sha});
+ok('the MP4 is the assembled file, unchanged',mp4.length===66057089&&sha==='6cf730eeb0e3559905d8a51a27e3b98ac68251533f6fa47800070fd21d4b356a',{bytes:mp4.length,sha});
 const poster=fs.readFileSync(path.join(__ROOT,'video/globetracks_poster.jpg'));
 ok('the poster is a JPEG under 300 KB',poster.length>0&&poster.length<300*1024&&poster[0]===0xff&&poster[1]===0xd8,{bytes:poster.length});
 
