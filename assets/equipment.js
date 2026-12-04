@@ -69,6 +69,50 @@
   if(it.category_other)out.category_other=str(it.category_other).slice(0,LIM.category_other);
   return out;
  }
+ /* Data archive links from data/equipment/archive_links.js. Shown beside an R2R device-type
+    group when a reviewed rule names that vessel and that type. Names and titles are text.
+    href goes through RV.safeUrl. Ships and types with no confirmed entry are left blank.
+    ADCP is not in that file: the hull ADCP block already lists its portals. */
+ function archiveSpan(vesselId, deviceType){
+  const D=window.RV_EQ_ARCHIVES;
+  if(!D||typeof D!=='object'||!Array.isArray(D.rules)||!window.RV)return null;
+  if(!DEV_RE.test(deviceType))return null;
+  const clip=x=>str(x).replace(CTRL,'').trim();
+  const scopes=D.scopes&&typeof D.scopes==='object'?D.scopes:{};
+  const vrec=D.vessels&&typeof D.vessels==='object'&&own(D.vessels,vesselId)?D.vessels[vesselId]:null;
+  const links=[];
+  const seen=new Set();
+  arr(D.rules).forEach(rule=>{
+   if(!rule||typeof rule!=='object')return;
+   const types=arr(rule.device_types).map(str);
+   if(types.indexOf(deviceType)<0)return;
+   const scope=scopes[str(rule.scope)];
+   const vessels=arr(scope&&scope.vessels).map(str);
+   if(vessels.indexOf(vesselId)<0)return;
+   arr(rule.links).forEach(L=>{
+    if(!L||typeof L!=='object')return;
+    const name=clip(L.name).slice(0,80);
+    if(!name)return;
+    const raw=str(L.url_from)==='r2r_vessel'?(vrec&&vrec.r2r_url):L.url;
+    const href=window.RV.safeUrl(raw);
+    if(!href||!/^https:\/\//i.test(href))return;
+    const key=name+'\n'+href;
+    if(seen.has(key))return;
+    seen.add(key);
+    const by=L.what_by_type&&typeof L.what_by_type==='object'&&own(L.what_by_type,deviceType)?L.what_by_type[deviceType]:L.what;
+    links.push({name,href,what:clip(by).slice(0,300)});
+   });
+  });
+  if(!links.length)return null;
+  const span=h('span',{class:'fw-normal','data-archive':deviceType});
+  span.append('Data archive: ');
+  links.forEach((L,i)=>{
+   if(i)span.append(', ');
+   const a=h('a',{href:L.href,target:'_blank',rel:'noopener',title:L.what||null},L.name);
+   span.append(a);
+  });
+  return span;
+ }
  function sourceNote(doc,items){
   const sample=items.find(isR2R)||{};
   const date=okDate(str(doc&&doc.fetched).slice(0,10))||okDate(str(sample.updated_at))||okDate(str(sample.prov&&sample.prov.at));
@@ -233,7 +277,9 @@
    const tb=h('tbody');
    Object.keys(groups).sort((a,b)=>groups[a].meta.sort.localeCompare(groups[b].meta.sort)).forEach(k=>{
     const G=groups[k].items,upd=G.map(i=>okDate(i.updated_at)).filter(Boolean).sort().pop()||'',allV=G.every(i=>i.prov&&i.prov.verification==='operator-verified');
-    tb.append(h('tr',{class:'table-light'},h('th',{colspan:'6',scope:'rowgroup',class:'small'},groups[k].meta.label,' ',h('span',{class:'fw-normal text-body-secondary'},'(',String(G.length),')'),upd?[' · ',h('span',{class:'fw-normal'},S('eq.public.lastUpdated',{date:upd}))]:null,' ',badge(allV?'operator-verified':'compiled'))));
+    const dtype=str(groups[k].meta.key).indexOf('t:')===0?str(groups[k].meta.key).slice(2):'';
+    const arch=dtype?archiveSpan(id,dtype):null;
+    tb.append(h('tr',{class:'table-light'},h('th',{colspan:'6',scope:'rowgroup',class:'small'},groups[k].meta.label,' ',h('span',{class:'fw-normal text-body-secondary'},'(',String(G.length),')'),upd?[' · ',h('span',{class:'fw-normal'},S('eq.public.lastUpdated',{date:upd}))]:null,' ',badge(allV?'operator-verified':'compiled'),arch?[' \u00b7 ',arch]:null)));
     G.forEach(it=>{const mm=[str(it.make),str(it.model)].filter(Boolean).join(' ');const pv=it.prov&&typeof it.prov==='object'?it.prov:{};
      const qty=Number.isInteger(it.quantity)&&it.quantity>1?String(it.quantity)+' × ':'';const ms=fmtMeasure(it.measure);
      const loc=str(it.location).trim();
