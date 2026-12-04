@@ -59,7 +59,7 @@ JS_HEADER = (
 
 FIELD_ORDER = [
     "id", "name", "former_names", "imo", "mmsi", "mmsi_former", "cs", "cs_former",
-    "ices", "wod", "hull", "name_variants", "country", "status", "type", "owner",
+    "ices", "ices_former", "wod", "hull", "name_variants", "country", "status", "type", "owner",
     "operator", "homeport", "len", "built", "gt", "berths", "url", "wikipedia",
     "wikidata", "rvorg", "ais", "src",
 ]
@@ -930,6 +930,7 @@ def self_test() -> int:
     check("fixture mmsi imo valid", norm_imo("9388443") == "9388443")
     # Second Wikidata item on the same MMSI must not supply its IMO when the name differs.
     check("mmsi does not take the other ship's imo", by["MV-M"].get("imo") != "1000009")
+    check("ices_former follows ices", FIELD_ORDER.index("ices_former") == FIELD_ORDER.index("ices") + 1)
     check("no em dash in module docstring", "\u2014" not in (__doc__ or "") and "\u2013" not in (__doc__ or ""))
 
     if fails:

@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
  "script": "tools/id_crosswalk.py",
- "note": "Per-field provenance for the identifier crosswalk. Vessel records do not each carry a source.",
+ "note": "Per-field provenance for the identifier crosswalk. Vessel records do not each carry a source. A reviewed subset of the identifier conflicts was applied on 2026-12-04. Rows still open stay in data/review/id_crosswalk_conflicts.json. The applied rows are listed in data/review/id_crosswalk_applied.json.",
  "sources": {
   "existing_wiki": {
    "title": "Wikipedia and Wikidata URLs already in the wiki field"
@@ -103,12 +103,12 @@
   "after": {
    "n": 1199,
    "imo": 460,
-   "mmsi": 552,
-   "cs": 653,
-   "ices": 361,
+   "mmsi": 550,
+   "cs": 654,
+   "ices": 393,
    "wikipedia": 112,
-   "wikidata": 407,
-   "wod": 283,
+   "wikidata": 410,
+   "wod": 285,
    "wiki": 0
   }
  },
