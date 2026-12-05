@@ -1,19 +1,28 @@
 import {fileURLToPath as __f2p} from 'node:url';const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// Top navigation: Home plus Ships, For scientists, For operators, and About dropdowns; keyboard open/close.
+// Top navigation: Home plus Ships, For scientists, For technicians, For operators, and About dropdowns; keyboard open/close.
 import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,viewport,send}=t;
 
-const TOP_LABELS=['Home','Ships','Map/Tracks','For scientists','For operators','About'];
-const TOP_HREFS=['index.html',null,'map.html',null,null,null];
+const TOP_LABELS=['Home','Ships','Map/Tracks','For scientists','For technicians','For operators','About'];
+const TOP_HREFS=['index.html',null,'map.html',null,null,null,null];
 const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
+  navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
 };
+const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnicians:'For technicians',navOperators:'For operators',navAbout:'About'};
+const PAGE_ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html'};
+function pageFile(pg){const file=String(pg).split('?')[0];return PAGE_ALIAS[file]||file}
+function expectedActive(pg,current,child){
+  if(!child)return [current];
+  const file=pageFile(pg);
+  return Object.entries(GROUPS).filter(([,g])=>g.items.some(([,h])=>h===file)).map(([id])=>GROUP_LABEL[id]);
+}
 const NAVINFO=`(()=>{
   const top=[...document.querySelectorAll('#mainNav .navbar-nav > .nav-item')].map(li=>{
     const btn=li.querySelector(':scope > a.nav-link, :scope > button.nav-link');
@@ -27,7 +36,7 @@ const NAVINFO=`(()=>{
 function structureOk(n){
   if(!n||n.__err)return {ok:false,why:'eval',n};
   if(!n.bs||!n.bundle)return {ok:false,why:'bootstrap',n};
-  if(n.top.length!==6)return {ok:false,why:'counts',n};
+  if(n.top.length!==7)return {ok:false,why:'counts',n};
   if(n.top.map(x=>x.t).join('|')!==TOP_LABELS.join('|'))return {ok:false,why:'top labels',n};
   if(n.top.some((x,i)=>x.href!==TOP_HREFS[i]))return {ok:false,why:'top hrefs',n};
   const ids=Object.keys(GROUPS);
@@ -82,11 +91,17 @@ for(const [pg,current,child,wait] of PAGES){
   const s=structureOk(n);
   ok(pg+': shared nav structure, unique dropdown ids, Bootstrap bundle',s.ok,s);
   if(!s.ok)continue;
-  const row=groupRow(n,current);
+  const want=expectedActive(pg,current,child);
+  const got=n.top.filter(x=>x.active).map(x=>x.t);
   if(child){
-    ok(pg+': '+current+' trigger is active and '+child+' is aria-current=page',row&&row.active&&!row.cur&&row.items.some(i=>i.t===child&&i.active&&i.cur==='page')&&n.top.filter(x=>x.t!==current).every(x=>!x.active),n);
+    const marks=want.every(label=>{
+      const r=groupRow(n,label);
+      return r&&r.active&&!r.cur&&r.items.some(i=>i.t===child&&i.active&&i.cur==='page');
+    });
+    ok(pg+': '+want.join(' and ')+' trigger(s) active and '+child+' is aria-current=page',marks&&got.length===want.length&&want.every(l=>got.includes(l)),{want,got,n});
   }else{
-    ok(pg+': '+current+' is aria-current=page and no dropdown is active',row&&row.active&&row.cur==='page'&&!row.items&&n.top.filter(x=>x.t!==current).every(x=>!x.active)&&n.top.filter(x=>x.items).every(x=>x.items.every(i=>!i.active&&!i.cur)),n);
+    const row=groupRow(n,current);
+    ok(pg+': '+current+' is aria-current=page and no dropdown is active',row&&row.active&&row.cur==='page'&&!row.items&&got.join('|')===current&&n.top.filter(x=>x.items).every(x=>x.items.every(i=>!i.active&&!i.cur)),n);
   }
   const theme=await ev(`(()=>{const b=document.getElementById('rvTheme');const m=document.getElementById('rvThemeMenu');const items=m?[...m.querySelectorAll('[data-rv-theme-value]')].map(x=>x.getAttribute('data-rv-theme-value')+'|'+(x.textContent||'').trim()):[];return {btn:!!b,tag:b&&b.tagName,type:b&&b.getAttribute('type'),toggle:b&&b.getAttribute('data-bs-toggle'),items,navLink:!!(b&&b.classList.contains('nav-link')),inList:!!(b&&b.closest('.navbar-nav > .nav-item'))}})()`);
   ok(pg+': Theme control is a dropdown with Light, Dark, Auto beside the link list',theme&&theme.btn&&theme.tag==='BUTTON'&&theme.type==='button'&&theme.toggle==='dropdown'&&theme.items.join(',')==='light|Light,dark|Dark,auto|Auto'&&!theme.navLink&&!theme.inList,theme);
@@ -124,6 +139,15 @@ await key('Enter');
 await sleep(400);
 n=await ev(NAVINFO);
 ok('desktop: Enter on For scientists opens that menu, Ships stays closed',groupRow(n,'For scientists').expanded==='true'&&groupRow(n,'For scientists').open&&groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open,n);
+await key('Escape');
+await sleep(400);
+
+await ev(`document.getElementById('navTechnicians').focus()`);
+await sleep(100);
+await key('Enter');
+await sleep(400);
+n=await ev(NAVINFO);
+ok('desktop: Enter on For technicians opens that menu, Ships stays closed',groupRow(n,'For technicians').expanded==='true'&&groupRow(n,'For technicians').open&&groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open,n);
 await key('Escape');
 await sleep(400);
 
