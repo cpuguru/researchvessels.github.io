@@ -145,6 +145,15 @@ function mailtoHref(d){
  const body=summaryText(d).slice(0,1500);
  return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Vehicle Condition Form: '+(d.header.vname||'vehicle')).slice(0,300)+'&body='+encodeURIComponent(body);
 }
+/* Absolute http(s) only. Relative, javascript:, data: and protocol-relative values are dropped. */
+function httpUrl(u){
+ const s=String(u==null?'':u).trim().replace(/[\0\r\n\t]/g,'');
+ if(!s||s.startsWith('//')||s.startsWith('\\'))return '';
+ try{const p=new URL(s);if(p.protocol!=='http:'&&p.protocol!=='https:')return '';return RV.safeUrl(s)}catch(err){return ''}
+}
+function capMailto(subject,body){
+ return 'mailto:'+CONTACT+'?subject='+encodeURIComponent(subject).slice(0,300)+'&body='+encodeURIComponent(String(body).slice(0,1500));
+}
 function preview(d){
  const t=tally(d),box=$('vcf-preview');
  const rows=[];
@@ -161,15 +170,50 @@ function download(){
  a.href=url;a.download='vehicle-condition-'+slug(d.header.vname)+'-'+(d.header.insp_date||new Date().toISOString().slice(0,10))+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-/* ---- prefill from the registry (?platform=<id>) ---- */
+/* ---- prefill from the registry (?platform=<id> or the type-ahead) ---- */
 function setv(id,v){const e=$('f-'+id);if(!e||v==null||v==='')return;v=clean(v,300);if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.value===v);if(o)e.value=v}else e.value=v}
-function prefill(note){
- const raw=RV.qs('platform');
- if(raw==null||raw==='')return;
+function setField(id,v){const e=$('f-'+id);if(!e)return;v=clean(v,e.tagName==='TEXTAREA'?MAXLEN:300);if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.value===v);e.value=o?v:''}else e.value=v}
+let filling=false,dirty=false;
+function markDirty(){if(!filling)dirty=true}
+function isDirty(){return dirty}
+function withFill(fn){filling=true;try{fn()}finally{filling=false;dirty=false}}
+function vehicleClasses(){return window.RVP.CLASSES.filter(c=>c[0]!=='mooring')}
+function makerExtra(p){
+ const n=String(p&&p.manufacturer||'').toLowerCase();if(!n)return [];
+ const mf=(((window.RV_MANUFACTURERS||{}).manufacturers)||[]);
+ return mf.filter(m=>{
+  const a=String(m.name||'').toLowerCase(),b=String(m.ug2_display_name||'').toLowerCase(),id=String(m.manufacturer_id||'').toLowerCase();
+  return n.includes(a)||a.includes(n)||(b&&(n.includes(b)||b.includes(n)))||(id&&n.includes(id));
+ }).flatMap(m=>[m.name,m.ug2_display_name,m.manufacturer_id]);
+}
+function hay(p){
  const P=window.RVP;
- if(!P||!P.validId(raw)){note('The platform ID in the link is not valid, so the form is blank.');return}
+ return [P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,p.owner_org,p.operator_org,p.operating_unit,p.platform_class,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+  ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])])),
+  ...makerExtra(p)].filter(x=>x!=null).map(x=>String(x).toLowerCase());
+}
+/* Same uncrewed set as platforms.html?autonomy=uncrewed, minus moorings (those pages have no Condition form link). */
+function uncrewedForVcf(){
+ const P=window.RVP;if(!P)return [];
+ return (P.data().platforms||[]).filter(p=>p&&P.validId(p.platform_id)&&p.platform_class!=='mooring'&&RV.matchesAutonomyToggle(p,'uncrewed'));
+}
+function searchVehicles(q,limit){
+ const n=limit==null?12:Math.max(0,limit|0);
+ const list=uncrewedForVcf().slice().sort((a,b)=>window.RVP.displayName(a).localeCompare(window.RVP.displayName(b),'en',{numeric:true,sensitivity:'base'}));
+ const s=String(q==null?'':q).trim().toLowerCase();
+ if(!s)return list.slice(0,n);
+ return list.filter(p=>hay(p).some(x=>x.includes(s))).slice(0,n);
+}
+function resolvePlatform(raw,note){
+ const P=window.RVP;
+ if(!P||!P.validId(raw)){if(note)note('The platform ID in the link is not valid, so the form is blank.');return null}
  const p=P.find(raw);
- if(!p){note('No platform with that ID is in the registry, so the form is blank.');return}
+ if(!p){if(note)note('No platform with that ID is in the registry, so the form is blank.');return null}
+ return p;
+}
+/* Single mapping used by ?platform= and by the type-ahead. Callers pass a blank sensor table. */
+function applyPlatform(p,note){
+ const P=window.RVP;
  $('vcf-form').setAttribute('data-platform',p.platform_id);
  setv('vname',p.display_name||p.name);
  const cls=(P.CLASSES.find(c=>c[0]===p.platform_class)||[])[0];setv('vclass',cls);
@@ -177,19 +221,188 @@ function prefill(note){
  setv('operator',p.operator_org);setv('owner',p.owner_org);setv('base',p.home_site);
  setv('maker',p.manufacturer);setv('model',p.model);setv('serial',p.serial_number);setv('year',p.commissioned);
  const d=P.depthOf&&P.depthOf(p);if(d)setv('ph_depth',d);
- const tb=$('vcf-sensors');(Array.isArray(p.sensors)?p.sensors:[]).slice(0,MAXSENS).forEach(s=>{if(s&&typeof s==='object')tb.append(sensorRow({kind:s.kind,maker:s.maker,model:s.model||s.name,serial:s.serial_number,cal:/^\d{4}-\d{2}-\d{2}$/.test(String(s.calibration_date))?s.calibration_date:''}))});
+ const tb=$('vcf-sensors');
+ tb.replaceChildren();
+ (Array.isArray(p.sensors)?p.sensors:[]).slice(0,MAXSENS).forEach(s=>{if(s&&typeof s==='object')tb.append(sensorRow({kind:s.kind,maker:s.maker,model:s.model||s.name,serial:s.serial_number,cal:/^\d{4}-\d{2}-\d{2}$/.test(String(s.calibration_date))?s.calibration_date:''}))});
  const link=h('a',{href:P.detailHref(p.platform_id)},clean(p.display_name||p.name,120));
- note(['Pre-filled from the registry entry for ',link,'. Check every value against the vehicle; the registry can be out of date.']);
+ if(note)note(['Pre-filled from the registry entry for ',link,'. Check every value against the vehicle; the registry can be out of date.']);
+}
+function resetFormFields(){
+ const form=$('vcf-form');
+ if(form){form.reset();form.removeAttribute('data-platform')}
+ const tb=$('vcf-sensors');if(tb)tb.replaceChildren();
+ ['sug_name','sug_type','sug_maker','sug_model','sug_operator','sug_url'].forEach(id=>setField(id,''));
+ const n=$('f-sug_notes');if(n)n.value='';
+ dirty=false;
+}
+function setPlatformQuery(id){
+ const u=new URL(location.href);
+ if(id)u.searchParams.set('platform',id);else u.searchParams.delete('platform');
+ history.replaceState(null,'',u.pathname+u.search+u.hash);
+}
+function fillFromId(id,note,opts){
+ const p=resolvePlatform(id,note);
+ if(!p)return false;
+ withFill(()=>{if(!opts||opts.reset!==false)resetFormFields();applyPlatform(p,note)});
+ setPlatformQuery(p.platform_id);
+ return true;
+}
+function prefill(note){
+ const raw=RV.qs('platform');
+ if(raw==null||raw==='')return;
+ fillFromId(raw,note,{reset:false});
+}
+function confirmIfDirty(msg){if(!dirty)return true;return window.confirm(msg)}
+function suggestionFields(){
+ return {name:val('sug_name'),type:val('sug_type'),manufacturer:val('sug_maker'),model:val('sug_model'),operator:val('sug_operator'),source_url:httpUrl(val('sug_url')),notes:clean(($('f-sug_notes')||{}).value,MAXLEN)};
+}
+function suggestionSummary(s){
+ s=s||suggestionFields();
+ const L=[];
+ L.push('New vehicle suggestion (not added to the site until reviewed).');
+ L.push('Name: '+(s.name||'(not given)'));
+ L.push('Vehicle type: '+(s.type||'(not given)'));
+ L.push('Manufacturer: '+(s.manufacturer||'(not given)'));
+ L.push('Model: '+(s.model||'(not given)'));
+ L.push('Operator / institution: '+(s.operator||'(not given)'));
+ L.push('Source URL: '+(s.source_url||'(none, or not an http/https URL)'));
+ if(s.notes)L.push('Notes: '+s.notes);
+ L.push('','Nothing is sent unless you send this e-mail yourself. The vehicle is not added to the site until it is reviewed.');
+ return L.join('\n');
+}
+function suggestionMailto(s){
+ s=s||suggestionFields();
+ const name=clean(s.name,80)||'vehicle';
+ return capMailto('New vehicle suggestion: '+name,suggestionSummary(s));
+}
+function suggestionPayload(){
+ return {form:'New vehicle suggestion',version:VERSION,note:'Draft suggestion from ResearchVessels.org. Not added to the site until reviewed. Nothing is sent unless you send the e-mail yourself.',
+  created:new Date().toISOString(),vehicle:suggestionFields(),condition:collect()};
+}
+function downloadSuggestion(){
+ const d=suggestionPayload(),blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='vehicle-suggestion-'+slug(d.vehicle.name)+'-'+(new Date().toISOString().slice(0,10))+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function syncSuggestToHeader(){
+ const s=suggestionFields();
+ setField('vname',s.name);setField('vclass',s.type);setField('operator',s.operator);setField('maker',s.manufacturer);setField('model',s.model);
+}
+function pickerEl(setNote){
+ const P=window.RVP;
+ const list=h('ul',{id:'vcf-find-list',class:'list-group vcf-find-list',role:'listbox','aria-label':'Matching vehicles',hidden:''});
+ const inp=h('input',{class:'form-control',id:'vcf-find',type:'search',role:'combobox',name:'vcf-find',maxlength:'80',autocomplete:'off','aria-autocomplete':'list','aria-controls':'vcf-find-list','aria-expanded':'false','aria-haspopup':'listbox'});
+ const status=h('div',{id:'vcf-find-status',class:'form-text',role:'status','aria-live':'polite'});
+ const selected=h('div',{id:'vcf-selected',class:'small mt-2',hidden:''});
+ const suggest=h('div',{id:'vcf-suggest',hidden:''});
+ let active=-1,matches=[];
+ function closeList(){list.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');active=-1}
+ function highlight(){
+  [...list.children].forEach((li,i)=>{const on=i===active;li.setAttribute('aria-selected',on?'true':'false');if(on){inp.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'})}});
+ }
+ function hideSuggest(){sugCard.hidden=true;suggest.hidden=true}
+ function showSuggest(){sugCard.hidden=false;suggest.hidden=false;refreshSuggest()}
+ function selectPlat(p){
+  if(!p)return;
+  if(!confirmIfDirty('Switch to a different vehicle? Fields you have already filled will be replaced.'))return;
+  closeList();
+  status.textContent='';
+  hideSuggest();
+  fillFromId(p.platform_id,setNote,{reset:true});
+  showSelected(p);
+  preview(collect());
+ }
+ function showSelected(p){
+  const name=clean(P.displayName(p),120);
+  inp.value=name;
+  const clr=h('button',{type:'button',class:'btn btn-sm btn-outline-secondary ms-2',id:'vcf-clear-vehicle'},'Clear vehicle');
+  clr.addEventListener('click',()=>{
+   if(!confirmIfDirty('Clear the selected vehicle? Fields you have already filled will be replaced.'))return;
+   hideSuggest();
+   withFill(()=>resetFormFields());setPlatformQuery(null);selected.hidden=true;selected.replaceChildren();inp.value='';setNote('');preview(collect());
+  });
+  const link=h('a',{href:P.detailHref(p.platform_id)},name);
+  selected.replaceChildren('Selected: ',link,' ('+clean(p.platform_class,40)+')',clr);
+  selected.hidden=false;
+ }
+ function renderList(q){
+  matches=searchVehicles(q,12);active=matches.length?0:-1;
+  list.replaceChildren();
+  matches.forEach((p,i)=>{
+   const id='vcf-opt-'+p.platform_id;
+   const li=h('li',{id,class:'list-group-item list-group-item-action',role:'option','aria-selected':i===0?'true':'false','data-id':p.platform_id});
+   li.append(h('span',{class:'fw-semibold d-block'},P.displayName(p)));
+   const sub=[p.platform_class,p.manufacturer||p.model,p.operator_org].filter(Boolean).map(x=>clean(x,80)).join(' · ');
+   if(sub)li.append(h('span',{class:'small text-body-secondary d-block'},sub));
+   li.addEventListener('mousedown',e=>{e.preventDefault();selectPlat(p)});
+   list.append(li);
+  });
+  const n=matches.length;
+  status.textContent=q.trim()?(n?n+' match'+(n===1?'':'es'):'No matching uncrewed vehicles'):'Type a name, class, manufacturer, operator or ID.';
+  list.hidden=!q.trim()||n===0;
+  inp.setAttribute('aria-expanded',list.hidden?'false':'true');
+  if(list.hidden)inp.removeAttribute('aria-activedescendant');else highlight();
+ }
+ inp.addEventListener('input',()=>renderList(inp.value));
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeList();return}
+  if(e.key==='ArrowDown'){e.preventDefault();if(list.hidden){renderList(inp.value);return}if(matches.length){active=Math.min(matches.length-1,active+1);highlight()}return}
+  if(e.key==='ArrowUp'){e.preventDefault();if(matches.length){active=Math.max(0,active-1);highlight()}return}
+  if(e.key==='Enter'){if(!list.hidden&&active>=0&&matches[active]){e.preventDefault();selectPlat(matches[active])}}
+ });
+ inp.addEventListener('blur',()=>setTimeout(closeList,120));
+ const addBtn=h('button',{type:'button',class:'btn btn-outline-primary',id:'vcf-add-new'},'Add a vehicle not listed');
+ addBtn.addEventListener('click',()=>{
+  if(!confirmIfDirty('Start a blank suggestion? Fields you have already filled will be replaced.'))return;
+  withFill(()=>resetFormFields());setPlatformQuery(null);closeList();inp.value='';selected.hidden=true;selected.replaceChildren();
+  setNote('');showSuggest();preview(collect());$('f-sug_name').focus();
+ });
+ const browse=h('p',{class:'small mb-0 mt-2'},h('a',{href:'platforms.html?autonomy=uncrewed'},'Find a vehicle to pre-fill from'),' (open a platform and use its "Condition form" link).');
+ const head=h('section',{class:'card mb-3 vcf-noprint',id:'vcf-start','aria-labelledby':'vcf-start-h'},h('div',{class:'card-body'},
+  h('h2',{class:'h5 card-title',id:'vcf-start-h'},'Start from an existing vehicle'),
+  h('p',{class:'small text-body-secondary'},'Search the uncrewed vehicles already on this site. Choosing one fills the form the same way as the Condition form link on that vehicle\'s page.'),
+  h('div',{class:'row g-2 align-items-end'},
+   h('div',{class:'col-12 col-md'},h('label',{class:'form-label small mb-1',for:'vcf-find'},'Find an uncrewed vehicle'),h('div',{class:'vcf-find-wrap position-relative'},inp,list),status),
+   h('div',{class:'col-12 col-md-auto'},addBtn)),
+  selected,browse));
+ const sugHelp=h('p',{class:'small text-body-secondary'},'Nothing here is added to the site until it is reviewed. Nothing is sent unless you send the e-mail yourself. The condition checks below stay usable.');
+ const sugRow=h('div',{class:'row g-2'});
+ [['sug_name','Vehicle name',true],['sug_type','Vehicle type',false,'select'],['sug_maker','Manufacturer'],['sug_model','Model'],['sug_operator','Operator / institution'],['sug_url','Source URL for this information']].forEach(([id,label,,kind])=>{
+  let opts;if(id==='sug_type')opts=vehicleClasses().concat([['other','Other']]);
+  sugRow.append(field(id,label,kind||'text',opts));
+ });
+ sugRow.append(h('div',{class:'col-12'},h('label',{class:'form-label small mb-1',for:'f-sug_notes'},'Notes (optional)'),h('textarea',{class:'form-control form-control-sm',id:'f-sug_notes',name:'sug_notes',rows:'2',maxlength:String(MAXLEN)})));
+ const srcPrev=h('p',{id:'vcf-sug-url-prev',class:'small mb-2',hidden:''});
+ const mail=h('a',{class:'btn btn-outline-secondary',id:'vcf-suggest-mail',href:'mailto:'+CONTACT,'data-mail':'1'},'Send suggestion');
+ const dl=h('button',{type:'button',class:'btn btn-outline-primary',id:'vcf-suggest-json'},'Download as file');
+ function refreshSuggest(){
+  syncSuggestToHeader();
+  const s=suggestionFields();
+  mail.setAttribute('href',suggestionMailto(s));
+  srcPrev.replaceChildren();
+  const u=s.source_url;
+  if(u){srcPrev.append('Link (opens in a new tab): ',h('a',{href:u},u));srcPrev.hidden=false}else srcPrev.hidden=true;
+ }
+ dl.addEventListener('click',downloadSuggestion);
+ suggest.append(h('h2',{class:'h5 card-title',id:'vcf-sug-h'},'Add a vehicle not listed'),sugHelp,sugRow,srcPrev,
+  h('div',{class:'d-flex flex-wrap gap-2 mt-2'},mail,dl),
+  h('p',{class:'small text-body-secondary mt-2 mb-0'},'Send suggestion opens a draft in your own mail program addressed to '+CONTACT+'. Download as file saves a JSON file on your computer, the same way as Download as JSON on the condition form.'));
+ const sugCard=h('section',{class:'card mb-3 vcf-noprint',id:'vcf-suggest-card','aria-labelledby':'vcf-sug-h',hidden:''},h('div',{class:'card-body'},suggest));
+ suggest.addEventListener('input',()=>{markDirty();refreshSuggest()});
+ suggest.addEventListener('change',()=>{markDirty();refreshSuggest()});
+ return {head,sugCard,showSelected,refreshSuggest,hideSuggest,showSuggest};
 }
 function build(){
  const root=$('vcf-root');
  const note=h('div',{class:'alert alert-info small vcf-noprint',id:'vcf-note',role:'status',hidden:''});
- const setNote=m=>{note.replaceChildren(...(Array.isArray(m)?m:[m]));note.hidden=false};
+ const setNote=m=>{if(m==null||m===''){note.replaceChildren();note.hidden=true;return}note.replaceChildren(...(Array.isArray(m)?m:[m]));note.hidden=false};
  const form=h('form',{id:'vcf-form',novalidate:'',autocomplete:'off'});
  form.addEventListener('submit',e=>e.preventDefault());
+ const pick=pickerEl(setNote);
  const head=h('section',{class:'card mb-3 vcf-section','data-section':'header','aria-labelledby':'vs-header'},h('div',{class:'card-body'},h('h2',{class:'h5 card-title',id:'vs-header'},'1. Vehicle and inspection'),h('div',{class:'row g-2',id:'vcf-header-row'})));
  const hr=head.querySelector('#vcf-header-row');
- HEADER.forEach(([id,label,a,b])=>{const type=b||(a==='date'?'date':(a==='select'?'select':'text'));let opts;if(id==='vclass')opts=window.RVP.CLASSES.filter(c=>c[0]!=='mooring').concat([['other','Other']]);if(id==='autonomy')opts=window.RV.AUTONOMY_LEVELS.map(x=>[x,x]);hr.append(field(id,label,type,opts))});
+ HEADER.forEach(([id,label,a,b])=>{const type=b||(a==='date'?'date':(a==='select'?'select':'text'));let opts;if(id==='vclass')opts=vehicleClasses().concat([['other','Other']]);if(id==='autonomy')opts=window.RV.AUTONOMY_LEVELS.map(x=>[x,x]);hr.append(field(id,label,type,opts))});
  form.append(head);
  SECTIONS.forEach((s,i)=>form.append(sectionEl(s,i)));
  form.append(sensorsEl());
@@ -206,13 +419,15 @@ function build(){
    h('button',{type:'button',class:'btn btn-outline-danger',id:'vcf-reset'},'Clear the form')),
   h('p',{class:'small text-body-secondary mt-2 mb-0'},'The e-mail draft opens in your own mail program with a short summary. Attach the JSON file yourself if you want to send the full form. Sending is up to you.')));
  form.append(prev);
- root.replaceChildren(note,form);
+ root.replaceChildren(pick.head,note,pick.sugCard,form);
  $('vcf-print').addEventListener('click',()=>window.print());
  $('vcf-json').addEventListener('click',download);
- $('vcf-reset').addEventListener('click',()=>{if(confirm('Clear everything on this form?')){form.reset();$('vcf-sensors').replaceChildren();form.removeAttribute('data-platform');preview(collect())}});
- form.addEventListener('input',changed);form.addEventListener('change',changed);
+ $('vcf-reset').addEventListener('click',()=>{if(confirm('Clear everything on this form?')){withFill(()=>resetFormFields());setPlatformQuery(null);const sel=$('vcf-selected');if(sel){sel.hidden=true;sel.replaceChildren()}setNote('');preview(collect())}});
+ form.addEventListener('input',()=>{markDirty();changed()});form.addEventListener('change',()=>{markDirty();changed()});
  prefill(setNote);preview(collect());
+ const pid=$('vcf-form').getAttribute('data-platform');
+ if(pid){const p=window.RVP.find(pid);if(p)pick.showSelected(p)}
 }
-window.RV_VCF={SECTIONS,HEADER,collect,summaryText,mailtoHref,build};
+window.RV_VCF={SECTIONS,HEADER,collect,summaryText,mailtoHref,build,searchVehicles,uncrewedForVcf,fillFromId,applyPlatform,httpUrl,suggestionMailto,suggestionSummary,suggestionPayload,suggestionFields,isDirty};
 document.addEventListener('DOMContentLoaded',build);
 })();
