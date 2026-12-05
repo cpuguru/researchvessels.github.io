@@ -120,11 +120,20 @@
   ['labs','Laboratories',[['description','Description'],['use','Use'],['area_m2','Area (m2)'],['air_conditioned','Air conditioned']]],
   ['work_decks','Working decks',[['description','Description'],['area_m2','Area (m2)'],['deck_load_kg_m2','Deck load (kg/m2)'],['tie_down_spacing','Tie-down spacing']]],
   ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['purpose','Purpose'],['wire_type','Wire type'],['diameter_mm','Diameter (mm)'],['wire_length_m','Wire length (m)'],['swl_t','SWL (t)'],['breaking_load_t','Breaking load (t)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring'],['heave_compensated','Heave compensated']]],
-  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)']]],
-  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)']]],
+  ['handling','A-frames and handling',[['description','Description'],['type','Type'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
+  ['cargo_cranes','Cargo cranes',[['description','Description'],['type','Type'],['manufacturer','Make'],['location','Location'],['max_reach_m','Max reach (m)'],['outreach_m','Outreach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
+  ['lifting_gear','Lifting gear',[['type','Type'],['location','Location'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
   ['instruments','Science instruments and sensors',[['description','Description'],['manufacturer','Make'],['model','Model'],['kind','Kind or parameter'],['rating','Frequency, range, or depth rating']]],
   ['science_power','Science power',[['description','Description'],['source','Source'],['ac_voltage','AC voltage'],['ac_kw','AC power (kW)']]],
   ['comms','Primary communications',[['description','Description'],['manufacturer','Make'],['model','Model']]]
+ ];
+ const LIFTING_GEAR_TYPE=[
+  ['a_frame','A-frame'],
+  ['j_frame','J-frame'],
+  ['crane','Crane'],
+  ['gantry','Gantry'],
+  ['sliding_beam','Sliding beam'],
+  ['boom','Boom']
  ];
  const ROLE_LABEL={
   marine_operations:'Marine operations',
@@ -205,6 +214,90 @@
    return out;
   }).join('');
  }
+ function unknownText(v){
+  if(v==null||typeof v==='object')return null;
+  const s=String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim();
+  if(!s)return null;
+  const fold=s.replace(/[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g,'-');
+  if(/^-+$/.test(fold))return null;
+  if(/^(n\/a|n\.a\.|na|tbd)$/i.test(fold))return null;
+  return s;
+ }
+ function unknownNum(v){
+  const s=unknownText(v);
+  if(s==null)return null;
+  if(!/^\d+(\.\d+)?$/.test(s))return null;
+  const n=Number(s);
+  return isFinite(n)?n:null;
+ }
+ function unknownUrl(v){
+  const s=unknownText(v);
+  if(!s||!/^https?:\/\//i.test(s))return null;
+  return s;
+ }
+ function unknownDate(v){
+  const s=unknownText(v);
+  if(!s||!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s))return null;
+  return s;
+ }
+ function matchLiftingType(raw){
+  const s=unknownText(raw);
+  if(!s)return null;
+  const fold=s.toLowerCase().replace(/[\s-]+/g,'_');
+  for(let i=0;i<LIFTING_GEAR_TYPE.length;i++){
+   const val=LIFTING_GEAR_TYPE[i][0],lab=LIFTING_GEAR_TYPE[i][1];
+   if(s===val||s===lab)return val;
+   if(fold===val||fold===lab.toLowerCase().replace(/[\s-]+/g,'_'))return val;
+  }
+  return null;
+ }
+ function liftingTypeLabel(v){
+  const s=plain(v);
+  if(!s)return '';
+  const hit=LIFTING_GEAR_TYPE.find(p=>p[0]===s);
+  return hit?hit[1]:s;
+ }
+ function cardValues(card){
+  if(!card||typeof card!=='object')return null;
+  return card.values&&typeof card.values==='object'?card.values:card;
+ }
+ function cardHasValues(values){
+  if(!values)return false;
+  return Object.keys(values).some(k=>values[k]!=null&&String(values[k]).trim()!=='');
+ }
+ function liftingGearFromCard(cardType,card){
+  const values=cardValues(card);
+  if(!cardHasValues(values))return null;
+  const type=matchLiftingType(values.type)||(cardType==='cargo_cranes'?'crane':matchLiftingType(values.kind));
+  let swl=unknownNum(values.swl_t);
+  if(swl==null){
+   const kg=unknownNum(values.swl_kg);
+   if(kg!=null)swl=Math.round(kg)/1000;
+  }
+  const outreach=unknownNum(values.outreach_m);
+  return {
+   type:type,
+   location:unknownText(values.location),
+   swl_t:swl,
+   outreach_m:outreach!=null?outreach:unknownNum(values.max_reach_m),
+   radius_m:unknownNum(values.radius_m),
+   note:unknownText(values.note),
+   source_url:unknownUrl(values.source_url),
+   as_of:unknownDate(values.as_of)
+  };
+ }
+ function mapLiftingGear(bag){
+  const out=[];
+  const src=bag&&typeof bag==='object'?bag:{};
+  ['handling','cargo_cranes'].forEach(type=>{
+   const list=Array.isArray(src[type])?src[type]:[];
+   list.forEach(card=>{
+    const row=liftingGearFromCard(type,card);
+    if(row)out.push(row);
+   });
+  });
+  return out;
+ }
  function columnWeight(label){
   const c=String(label||'').toLowerCase();
   if(c==='web page')return 2.15;
@@ -227,7 +320,8 @@
     let any=false;
     defs.forEach(([key])=>{
      if(HIDDEN.test(key))return;
-     const value=plain(values[key]);
+     const raw=values[key];
+     const value=key==='type'?liftingTypeLabel(raw==null?'':raw):plain(raw==null?'':raw);
      cells[key]=value;
      if(value)any=true;
     });
@@ -274,7 +368,11 @@
    if(rows.length)sections.push({heading:heading,rows:rows});
   });
   const cards=[];
-  const bag=src.cards&&typeof src.cards==='object'?src.cards:{};
+  const bag=src.cards&&typeof src.cards==='object'?Object.assign({},src.cards):{};
+  if(!Array.isArray(bag.lifting_gear)||!bag.lifting_gear.length){
+   const mapped=mapLiftingGear(bag);
+   if(mapped.length)bag.lifting_gear=mapped;
+  }
   CARDS.forEach(([type,group,defs])=>{
    const list=Array.isArray(bag[type])?bag[type]:[];
    list.forEach(card=>{
@@ -283,7 +381,8 @@
     const rows=[];
     defs.forEach(([key,label])=>{
      if(HIDDEN.test(key))return;
-     const value=plain(values[key]);
+     const raw=values[key];
+     const value=key==='type'?liftingTypeLabel(raw==null?'':raw):plain(raw==null?'':raw);
      if(!value)return;
      rows.push({label:label,value:value});
     });
@@ -802,6 +901,7 @@
   buildVesselReport:buildVesselReport,
   renderVesselPdf:renderVesselPdf,
   pdfFilename:pdfFilename,
+  mapLiftingGear:mapLiftingGear,
   FOOTER:FOOTER,
   DEMO_NOTICE:DEMO_NOTICE,
   DEMO_BANNER:DEMO_BANNER,
