@@ -19,6 +19,7 @@
  const ICE_CLASS_SYSTEM=[['polar_class','IACS Polar Class'],['finnish_swedish','Finnish-Swedish ice class'],['class_society','Class society ice notation'],['canadian_arctic','Canadian Arctic Class'],['other','Other ice rule system']];
  const DP_IMO=[['0','None (IMO equipment class 0)'],['1','IMO equipment class 1'],['2','IMO equipment class 2'],['3','IMO equipment class 3']];
  const CAPABILITY_TAGS=[['seismic_2d','2D seismic'],['seismic_3d','3D seismic'],['trawl','Trawl'],['fisheries_acoustics','Fisheries acoustics'],['coring_piston','Piston coring'],['multibeam_deep','Deep multibeam'],['rov_support','ROV support'],['auv_support','AUV support'],['hov_support','HOV support'],['mooring_ops','Mooring operations'],['ice_operations','Ice operations'],['drilling','Drilling'],['clean_chemistry','Clean chemistry']];
+ const LIFTING_GEAR_TYPE=[['a_frame','A-frame'],['j_frame','J-frame'],['crane','Crane'],['gantry','Gantry'],['sliding_beam','Sliding beam'],['boom','Boom']];
  const CARD_TYPES=['labs','work_decks','winches','handling','cargo_cranes','instruments','science_power','comms'];
  const CARD_TITLE={labs:'Laboratories',work_decks:'Working decks',winches:'Winches',handling:'A-frames and handling',cargo_cranes:'Cargo cranes',instruments:'Science instruments and sensors',science_power:'Science power',comms:'Primary communications'};
  const DEFAULT_CAT={labs:'labs',work_decks:'other',winches:'winches',handling:'handling',cargo_cranes:'handling',instruments:'acoustics',science_power:'other',comms:'comms'};
@@ -115,8 +116,8 @@
   labs:[['description','Description',160],['use','Use',120],['area_m2','Area (m2)',12,'decimal'],['air_conditioned','Air conditioned',0,'yesno']],
   work_decks:[['description','Description',160],['area_m2','Area (m2)',12,'decimal'],['deck_load_kg_m2','Deck load (kg/m2)',12,'decimal'],['tie_down_spacing','Tie-down spacing',80]],
   winches:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['purpose','Purpose',80],['wire_type','Wire type',80],['diameter_mm','Diameter (mm)',12,'decimal'],['wire_length_m','Wire length (m)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['breaking_load_t','Breaking load (t)',12,'decimal'],['max_line_pull_kn','Max line pull (kN)',12,'decimal'],['slip_ring','Slip ring',0,'yesno'],['heave_compensated','Heave compensated',0,'yesno']],
-  handling:[['description','Description',160],['kind','Kind',80],['location','Location',80],['swl_kg','Safe working load (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['max_clearance_m','Clearance (m)',12,'decimal']],
-  cargo_cranes:[['description','Description',160],['manufacturer','Make',80],['max_reach_m','Max reach (m)',12,'decimal'],['swl_max_reach_kg','SWL at max reach (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['radius_m','Radius (m)',12,'decimal']],
+  handling:[['description','Description',160],['type','Type',40,'enum'],['kind','Kind',80],['location','Location',80],['swl_kg','Safe working load (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['max_clearance_m','Clearance (m)',12,'decimal'],['note','Note',160],['source_url','Source URL',300],['as_of','As of',10,'date']],
+  cargo_cranes:[['description','Description',160],['type','Type',40,'enum'],['manufacturer','Make',80],['location','Location',80],['max_reach_m','Max reach (m)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['swl_max_reach_kg','SWL at max reach (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['note','Note',160],['source_url','Source URL',300],['as_of','As of',10,'date']],
   instruments:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['kind','Kind or parameter',80],['rating','Frequency, range, or depth rating',80]],
   science_power:[['description','Description',160],['source','Source',80],['ac_voltage','AC voltage',40],['ac_kw','AC power (kW)',12,'decimal']],
   comms:[['description','Description',160],['manufacturer','Make',80],['model','Model',80]]
@@ -162,8 +163,9 @@
   ['labs','Laboratories',[['description','Description'],['use','Use'],['area_m2','Area (m2)'],['air_conditioned','Air conditioned']]],
   ['work_decks','Working decks',[['description','Description'],['area_m2','Area (m2)'],['deck_load_kg_m2','Deck load (kg/m2)'],['tie_down_spacing','Tie-down spacing']]],
   ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['purpose','Purpose'],['wire_type','Wire type'],['diameter_mm','Diameter (mm)'],['wire_length_m','Wire length (m)'],['swl_t','SWL (t)'],['breaking_load_t','Breaking load (t)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring'],['heave_compensated','Heave compensated']]],
-  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)']]],
-  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)']]],
+  ['handling','A-frames and handling',[['description','Description'],['type','Type'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
+  ['cargo_cranes','Cargo cranes',[['description','Description'],['type','Type'],['manufacturer','Make'],['location','Location'],['max_reach_m','Max reach (m)'],['outreach_m','Outreach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
+  ['lifting_gear','Lifting gear',[['type','Type'],['location','Location'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['note','Note'],['source_url','Source URL'],['as_of','As of']]],
   ['instruments','Science instruments and sensors',[['description','Description'],['manufacturer','Make'],['model','Model'],['kind','Kind'],['rating','Frequency, range, or depth rating']]],
   ['science_power','Science power',[['description','Description'],['source','Source'],['ac_voltage','AC voltage'],['ac_kw','AC power (kW)']]],
   ['comms','Primary communications',[['description','Description'],['manufacturer','Make'],['model','Model']]]
@@ -756,6 +758,8 @@
   if(type==='comms')return 'The main satcom or underway system, not the full radio list. Time servers already on file are left off.';
   if(type==='labs')return 'For example: wet lab, chemistry, 35 m2, air conditioned.';
   if(type==='winches')return 'For example: Markey winch, 10,000 m of 0.322 hydro wire, slip ring.';
+  if(type==='handling')return 'A-frames, J-frames, gantries, sliding beams and booms. Choose Type from the lifting gear list when you know it. Included rows also fill the lifting_gear spec table.';
+  if(type==='cargo_cranes')return 'Cargo and deck cranes. Type is crane when this group is included unless you pick another Type. Add outreach, SWL in tonnes, location and radius when you have them.';
   return 'All of these fields are optional.';
  }
  function cardFilled(c){return Object.values(c.values).some(v=>str(v).trim()!=='')}
@@ -773,11 +777,18 @@
     const fid=type+'-'+i+'-'+key;
     let input;
     if(kind==='yesno')input=h('select',{class:'form-select form-select-sm',id:fid},h('option',{value:''},''),h('option',{value:'yes'},'Yes'),h('option',{value:'no'},'No'));
-    else input=h('input',{class:'form-control form-control-sm',id:fid,maxlength:String(max||80),inputmode:kind==='decimal'?'decimal':'text'});
+    else if(kind==='enum'){
+     input=h('select',{class:'form-select form-select-sm',id:fid},h('option',{value:''},''));
+     (key==='type'?LIFTING_GEAR_TYPE:[]).forEach(([val,lab])=>input.append(h('option',{value:val},lab)));
+    }else if(kind==='date'){
+     input=h('input',{class:'form-control form-control-sm',id:fid,type:'date'});
+    }else input=h('input',{class:'form-control form-control-sm',id:fid,maxlength:String(max||80),inputmode:kind==='decimal'?'decimal':'text'});
     input.value=c.values[key]||'';
     const changed=(c.values[key]||'')!==(c.base[key]||'');
     input.classList.toggle('rv-changed',changed);
-    input.addEventListener('input',()=>{c.values[key]=input.value;input.classList.toggle('rv-changed',input.value!==(c.base[key]||''));const fl=input.parentNode.querySelector('.rv-changed-flag');if(fl)fl.hidden=input.value===(c.base[key]||'');progress()});
+    const onVal=()=>{c.values[key]=input.value;input.classList.toggle('rv-changed',input.value!==(c.base[key]||''));const fl=input.parentNode.querySelector('.rv-changed-flag');if(fl)fl.hidden=input.value===(c.base[key]||'');progress()};
+    input.addEventListener('input',onVal);
+    if(kind==='enum'||kind==='yesno'||kind==='date')input.addEventListener('change',onVal);
     const flag=h('div',{class:'small rv-changed-flag'},'Changed');flag.hidden=!changed;
     row.append(h('div',{class:'col-12 col-md-6 col-lg-4'},h('label',{class:'form-label small fw-semibold mb-1',for:fid},label),input,flag));
    });
@@ -985,6 +996,13 @@
    });
    if(list.length)core[t]=list;
   });
+  if(included('handling')||included('cargo_cranes')){
+   const bag={};
+   if(included('handling'))bag.handling=st.cards.handling.map(c=>c.values);
+   if(included('cargo_cranes'))bag.cargo_cranes=st.cards.cargo_cranes.map(c=>c.values);
+   const rows=(window.RV_CORE_REPORT&&typeof RV_CORE_REPORT.mapLiftingGear==='function')?RV_CORE_REPORT.mapLiftingGear(bag):[];
+   if(rows&&rows.length)core.lifting_gear=rows;
+  }
   const profile=[];
   FIELDS.forEach(f=>{
    if(!f.profile||!included(f.sec))return;
@@ -1205,6 +1223,8 @@
   if(soc)return soc[1];
   const dp=DP_IMO.find(p=>p[0]===s||p[0]===String(raw));
   if(dp)return dp[1];
+  const lift=LIFTING_GEAR_TYPE.find(p=>p[0]===s);
+  if(lift)return lift[1];
   return s;
  }
  function renderPublic(v){

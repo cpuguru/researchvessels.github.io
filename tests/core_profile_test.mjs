@@ -276,6 +276,71 @@ const equip=await ev(`(()=>{
 ok('adding a lab still produces the equipment submission download and the ships@oceandata.org email',
   equip&&equip.grew&&equip.schema==='rv-equipment-change/1'&&(equip.added||[]).includes('New wet lab')&&equip.dl&&equip.mail.startsWith('mailto:ships@oceandata.org'),equip);
 
+const lifting=await ev(`(()=>{
+  function lastId(type,key){
+    const nodes=[...document.querySelectorAll('[id^="'+type+'-"][id$="-'+key+'"]')];
+    return nodes.length?nodes[nodes.length-1]:null;
+  }
+  document.getElementById('add-handling').click();
+  const hType=lastId('handling','type');
+  const hKind=lastId('handling','kind');
+  const hLoc=lastId('handling','location');
+  const hSwl=lastId('handling','swl_t');
+  const hOut=lastId('handling','outreach_m');
+  const hNote=lastId('handling','note');
+  hType.value='a_frame';hType.dispatchEvent(new Event('change',{bubbles:true}));
+  hKind.value='Stern A-frame';hKind.dispatchEvent(new Event('input',{bubbles:true}));
+  hLoc.value='Stern';hLoc.dispatchEvent(new Event('input',{bubbles:true}));
+  hSwl.value='22';hSwl.dispatchEvent(new Event('input',{bubbles:true}));
+  hOut.value='n/a';hOut.dispatchEvent(new Event('input',{bubbles:true}));
+  hNote.value='-';hNote.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('add-handling').click();
+  const kKind=lastId('handling','kind');
+  const kLoc=lastId('handling','location');
+  kKind.value='overboard davit';kKind.dispatchEvent(new Event('input',{bubbles:true}));
+  kLoc.value='Port';kLoc.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('add-cargo_cranes').click();
+  const cDesc=lastId('cargo_cranes','description');
+  const cReach=lastId('cargo_cranes','max_reach_m');
+  const cSwl=lastId('cargo_cranes','swl_t');
+  const cLoc=lastId('cargo_cranes','location');
+  cDesc.value='Main deck crane';cDesc.dispatchEvent(new Event('input',{bubbles:true}));
+  cReach.value='13';cReach.dispatchEvent(new Event('input',{bubbles:true}));
+  cSwl.value='11';cSwl.dispatchEvent(new Event('input',{bubbles:true}));
+  cLoc.value='starboard';cLoc.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('inc-handling').checked=true;
+  document.getElementById('inc-handling').dispatchEvent(new Event('change',{bubbles:true}));
+  document.getElementById('inc-cargo_cranes').checked=true;
+  document.getElementById('inc-cargo_cranes').dispatchEvent(new Event('change',{bubbles:true}));
+  document.getElementById('preview').click();
+  const raw=(document.getElementById('change-json')||{}).textContent||'';
+  let cs=null;try{cs=JSON.parse(raw)}catch(e){return {err:String(e),raw:raw.slice(0,200)}}
+  const core=cs.core_profile||{};
+  const rows=core.lifting_gear||[];
+  const aFrame=rows.find(r=>r&&r.type==='a_frame');
+  const davit=rows.find(r=>r&&r.location==='Port');
+  const crane=rows.find(r=>r&&r.type==='crane');
+  const handling=core.handling||[];
+  const cranes=core.cargo_cranes||[];
+  const blob=JSON.stringify(core);
+  return {
+    n:rows.length,
+    aFrame,
+    davit,
+    crane,
+    handlingKind:handling.some(r=>r.kind==='Stern A-frame')&&handling.some(r=>r.kind==='overboard davit'),
+    craneKept:cranes.some(r=>r.description==='Main deck crane'&&r.max_reach_m==='13'),
+    blank:/""|"-"|n\\/a/i.test(JSON.stringify(rows)),
+    typeSelect:!!document.getElementById('handling-0-type'),
+    dash:/\u2014|\u2013/.test(blob)
+  };
+})()`);
+ok('handling and cargo crane cards map into lifting_gear without dropping the card inventories',
+  lifting&&lifting.n>=3&&lifting.aFrame&&lifting.aFrame.location==='Stern'&&lifting.aFrame.swl_t===22&&lifting.aFrame.outreach_m===null&&lifting.aFrame.note===null
+  &&lifting.davit&&lifting.davit.type===null
+  &&lifting.crane&&lifting.crane.swl_t===11&&lifting.crane.outreach_m===13&&lifting.crane.location==='starboard'
+  &&lifting.handlingKind&&lifting.craneKept&&lifting.blank===false&&lifting.typeSelect&&lifting.dash===false,lifting);
+
 await shot('core_operators_1280.png',false);
 const hashChange=await ev(`(async()=>{
   location.hash='#all';

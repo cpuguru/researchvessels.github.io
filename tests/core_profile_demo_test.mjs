@@ -41,6 +41,7 @@ const demo=await ev(`(()=>{
     imoInvalid:document.getElementById('f-imo')&&document.getElementById('f-imo').classList.contains('is-invalid'),
     mmsiInvalid:document.getElementById('f-mmsi')&&document.getElementById('f-mmsi').classList.contains('is-invalid'),
     dash:/\u2014|\u2013/.test((root&&root.innerText)||''),
+    liftingType:!!document.getElementById('handling-0-type')&&!!document.getElementById('cargo_cranes-0-type'),
     harper:/Harper|Seacock/i.test((root&&root.innerText)||''),
     mail:(document.getElementById('ct-email-0')||{}).value,
     person:(document.getElementById('ct-name-0')||{}).value,
@@ -74,7 +75,7 @@ ok('demo equipment cards include the added science systems and every card group'
   &&/IMO DP Equipment Class 1/.test(demo.gear.instruments)
   &&!/Kahuna Demo Instruments/.test(demo.gear.instruments)
   &&demo.gear.work_decks&&demo.gear.winches&&demo.gear.handling&&demo.gear.cargo_cranes
-  &&demo.gear.science_power&&demo.gear.comms
+  &&demo.gear.science_power&&demo.gear.comms&&demo.liftingType
   &&demo.mail==='marine-ops@example.org'&&demo.person==='Casey Example'&&demo.phone==='555-0101'
   &&demo.mailboxes.includes('scheduling@example.org')&&demo.mailboxes.includes('science-support@example.org')&&demo.mailboxes.includes('info@example.org'),demo);
 
@@ -106,12 +107,13 @@ const pdf=await ev(`(()=>{
     grav:/Gravimeter/.test(blob),
     mail:/marine-ops@example.org/.test(blob),
     guru:/CPU Guru|cpu-guru\\.com/i.test(blob),
-    dash:/\\u2014|\\u2013/.test(blob)
+    dash:/\\u2014|\\u2013/.test(blob),
+    lift:(rep.equipment||[]).some(g=>g.heading==='Lifting gear')
   };
 })()`);
 ok('demo PDF download includes the fictitious notice, Kahuna specs, and the site footer',
   pdf&&pdf.saved==='big-kahuna-fictitious-core-profile.pdf'&&pdf.isDemo===true&&pdf.len&&pdf.grav&&pdf.mail
-  &&/fictitious/.test(pdf.notice||'')&&pdf.footer==='A feature of ResearchVessels.org'&&pdf.guru===false&&pdf.dash===false,pdf);
+  &&/fictitious/.test(pdf.notice||'')&&pdf.footer==='A feature of ResearchVessels.org'&&pdf.guru===false&&pdf.dash===false&&pdf.lift,pdf);
 
 const drafted=await ev(`(()=>{
   const name=document.getElementById('f-name');

@@ -17,7 +17,36 @@ function walk(v,out){
  if(typeof v==='object')Object.values(v).forEach(x=>walk(x,out));
 }
 
-ok('builder is exported',!!api&&typeof api.buildVesselReport==='function'&&api.FOOTER==='A feature of ResearchVessels.org');
+ok('builder is exported',!!api&&typeof api.buildVesselReport==='function'&&api.FOOTER==='A feature of ResearchVessels.org'&&typeof api.mapLiftingGear==='function');
+
+const mapped=api.mapLiftingGear({
+ handling:[
+  {type:'a_frame',kind:'A-frame',location:'Stern',swl_t:'22',outreach_m:'n/a',note:'-'},
+  {kind:'J-frame',location:'Starboard',swl_kg:'2268'},
+  {kind:'Hydro boom',location:'Forward',swl_kg:'680'},
+  {kind:'overboard davit',location:'Port'}
+ ],
+ cargo_cranes:[
+  {description:'Main deck crane',max_reach_m:'13',swl_t:'11',location:'starboard'},
+  {type:'gantry',description:'Gantry',swl_t:'8'}
+ ]
+});
+const aFrame=mapped.find(r=>r.type==='a_frame');
+const jFrame=mapped.find(r=>r.type==='j_frame');
+const boom=mapped.find(r=>r.location==='Forward');
+const davit=mapped.find(r=>r.location==='Port');
+const crane=mapped.find(r=>r.type==='crane');
+const gantry=mapped.find(r=>r.type==='gantry');
+ok('mapLiftingGear uses enum types, converts kg SWL, and leaves unknown type and blank stand-ins as null',
+ mapped.length===6
+ &&aFrame&&aFrame.location==='Stern'&&aFrame.swl_t===22&&aFrame.outreach_m===null&&aFrame.note===null
+ &&jFrame&&jFrame.swl_t===2.268
+ &&boom&&boom.type===null&&boom.swl_t===0.68
+ &&davit&&davit.type===null
+ &&crane&&crane.outreach_m===13&&crane.swl_t===11
+ &&gantry&&gantry.swl_t===8
+ &&!mapped.some(r=>r.outreach_m==='n/a'||r.note==='-'||r.note===''),
+ mapped);
 
 const hostile=api.buildVesselReport({
  id:'MV-0001',
@@ -217,7 +246,10 @@ ok('full Big Kahuna model keeps every gear group and marks blank cells Not liste
  &&full.summary.some(item=>item.label==='Home port'&&item.value==='Cape May, New Jersey')
  &&full.summary.some(item=>item.label==='Built'&&item.value==='2001')
  &&full.summary.some(item=>item.label==='Last refit'&&item.value==='2019')
- &&full.equipment.length===8
+ &&full.equipment.length===9
+ &&full.equipment.find(g=>g.heading==='Lifting gear')
+ &&full.equipment.find(g=>g.heading==='Lifting gear').rows.some(r=>r.includes('A-frame'))
+ &&full.equipment.find(g=>g.heading==='Lifting gear').rows.some(r=>r.includes('Crane'))
  &&full.personnel&&full.personnel.rows.length===4
  &&full.personnel.rows.some(r=>r.includes('Casey Example'))
  &&full.equipment.find(g=>g.heading==='Laboratories').columns.includes('Air conditioned')
