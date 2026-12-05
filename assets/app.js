@@ -1,18 +1,30 @@
 /* Shared helpers for the researchvessels.org prototype. No build step; data comes from data/*.js globals. */
 (function(){
-  /* Top-level items and the Explore dropdown. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
-     The collapse toggler and the Explore dropdown both use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine. */
-  const TOP=[['index.html','Home'],['map.html','Map/Tracks'],['fleet.html','Fleet'],['operators.html','Operators'],['resources.html','Resources'],['about.html','About']];
-  const EXPLORE=[['vessels.html','Vessels'],['platforms.html','Platforms'],['uncrewed.html','Uncrewed'],['institutions.html','Institutions'],['equipment-search.html','Equipment'],['manuals.html','Manuals'],['data-standards.html','Data standards'],['vans.html','Lab vans']];
-  const EXPLORE_ID='navExplore';
-  const EXPLORE_MENU='navExploreMenu';
-  const here=(location.pathname.split('/').pop()||'index.html').replace(/^platform\.html$/,'platforms.html').replace(/^institution\.html$/,'institutions.html').replace(/^vessel\.html$/,'vessels.html').replace(/^vehicle_condition_form\.html$/,'operators.html');
+  /* Top-level items and dropdowns. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
+     The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
+     Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, and ABOUT. */
+  const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
+  const SCIENTISTS=[['ship-time.html','Get ship time'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
+  const ABOUT=[['about.html','About'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ']];
+  const TOP=[
+    ['index.html','Home'],
+    {id:'navShips',menu:'navShipsMenu',label:'Ships',items:SHIPS},
+    ['map.html','Map/Tracks'],
+    {id:'navScientists',menu:'navScientistsMenu',label:'For scientists',items:SCIENTISTS},
+    ['operators.html','For operators'],
+    {id:'navAbout',menu:'navAboutMenu',label:'About',items:ABOUT}
+  ];
+  const ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html','vehicle_condition_form.html':'operators.html','ship_details.html':'vessels.html','about_ships.html':'fleet.html','non_research_ships.html':'resources.html'};
+  const file=location.pathname.split('/').pop()||'index.html';
+  const here=ALIAS[file]||file;
   const logo='<img src="assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org">';
   const pageLink=(h,t)=>{const cur=h===here;return `<li class="nav-item"><a class="nav-link${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`};
-  const exploreOpen=EXPLORE.some(([h])=>h===here);
-  const exploreItems=EXPLORE.map(([h,t])=>{const cur=h===here;return `<li><a class="dropdown-item${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`}).join('');
-  const exploreHtml=`<li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle${exploreOpen?' active':''}" id="${EXPLORE_ID}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="${EXPLORE_MENU}">Explore</button><ul class="dropdown-menu dropdown-menu-dark" id="${EXPLORE_MENU}" aria-labelledby="${EXPLORE_ID}">${exploreItems}</ul></li>`;
-  const navItems=pageLink(TOP[0][0],TOP[0][1])+exploreHtml+TOP.slice(1).map(([h,t])=>pageLink(h,t)).join('');
+  const dropItems=items=>items.map(([h,t])=>{const cur=h===here;return `<li><a class="dropdown-item${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`}).join('');
+  const dropHtml=g=>{
+    const open=g.items.some(([h])=>h===here);
+    return `<li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle${open?' active':''}" id="${g.id}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="${g.menu}">${g.label}</button><ul class="dropdown-menu dropdown-menu-dark" id="${g.menu}" aria-labelledby="${g.id}">${dropItems(g.items)}</ul></li>`;
+  };
+  const navItems=TOP.map(x=>Array.isArray(x)?pageLink(x[0],x[1]):dropHtml(x)).join('');
   const header=`<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white rounded z-3" href="#content">Skip to content</a>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation"><div class="container">
   <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html">${logo}<span>ResearchVessels.org</span></a>

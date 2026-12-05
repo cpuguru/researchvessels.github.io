@@ -1,37 +1,47 @@
-import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// Top navigation: Explore dropdown, shortened labels, keyboard open/close, 2026-11-29.
-import fs from 'node:fs';
-import { start, sleep, AUDIT } from './lib.mjs';
+import {fileURLToPath as __f2p} from 'node:url';const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
+// Top navigation: Home plus Ships, For scientists, and About dropdowns; keyboard open/close.
+import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const t=await start({base:BASE,shots:SHOTS});
-const {ev,nav,shot,ok,T,viewport,send}=t;
+const {ev,nav,shot,ok,viewport,send}=t;
 
-const TOP_LABELS=['Home','Explore','Map/Tracks','Fleet','Operators','Resources','About'];
-const TOP_HREFS=['index.html',null,'map.html','fleet.html','operators.html','resources.html','about.html'];
-const EXPLORE_ITEMS=[['Vessels','vessels.html'],['Platforms','platforms.html'],['Uncrewed','uncrewed.html'],['Institutions','institutions.html'],['Equipment','equipment-search.html'],['Manuals','manuals.html'],['Data standards','data-standards.html'],['Lab vans','vans.html']];
+const TOP_LABELS=['Home','Ships','Map/Tracks','For scientists','For operators','About'];
+const TOP_HREFS=['index.html',null,'map.html',null,'operators.html',null];
+const GROUPS={
+  navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
+  navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
+  navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
+};
 const NAVINFO=`(()=>{
   const top=[...document.querySelectorAll('#mainNav .navbar-nav > .nav-item')].map(li=>{
     const btn=li.querySelector(':scope > a.nav-link, :scope > button.nav-link');
-    return {t:(btn?.textContent||'').trim(),href:btn?btn.getAttribute('href'):null,tag:btn?.tagName||null,id:btn?.id||null,expanded:btn?btn.getAttribute('aria-expanded'):null,controls:btn?btn.getAttribute('aria-controls'):null,toggle:btn?btn.getAttribute('data-bs-toggle'):null,type:btn?btn.getAttribute('type'):null,active:!!(btn&&btn.classList.contains('active')),cur:btn?btn.getAttribute('aria-current'):null};
+    const menu=li.querySelector(':scope > .dropdown-menu');
+    const items=menu?[...menu.querySelectorAll('a.dropdown-item')].map(a=>({t:a.textContent.trim(),href:a.getAttribute('href'),active:a.classList.contains('active'),cur:a.getAttribute('aria-current')})):null;
+    return {t:(btn?.textContent||'').trim(),href:btn?btn.getAttribute('href'):null,tag:btn?.tagName||null,id:btn?.id||null,expanded:btn?btn.getAttribute('aria-expanded'):null,controls:btn?btn.getAttribute('aria-controls'):null,toggle:btn?btn.getAttribute('data-bs-toggle'):null,type:btn?btn.getAttribute('type'):null,active:!!(btn&&btn.classList.contains('active')),cur:btn?btn.getAttribute('aria-current'):null,labelled:menu?menu.getAttribute('aria-labelledby'):null,menuId:menu?menu.id:null,menuDark:!!(menu&&menu.classList.contains('dropdown-menu-dark')),open:!!(menu&&menu.classList.contains('show')),items};
   });
-  const items=[...document.querySelectorAll('#navExploreMenu a.dropdown-item')].map(a=>({t:a.textContent.trim(),href:a.getAttribute('href'),active:a.classList.contains('active'),cur:a.getAttribute('aria-current')}));
-  const menu=document.getElementById('navExploreMenu');
-  return {top,items,menuId:menu&&menu.id,labelled:menu&&menu.getAttribute('aria-labelledby'),open:menu&&menu.classList.contains('show'),bs:typeof bootstrap!=='undefined'&&!!bootstrap.Dropdown,bundle:[...document.querySelectorAll('script[src]')].some(s=>/bootstrap\\.bundle/.test(s.src)),focusId:document.activeElement&&document.activeElement.id,focusTag:document.activeElement&&document.activeElement.tagName};
+  return {top,ids:top.map(x=>x.id).filter(Boolean),bs:typeof bootstrap!=='undefined'&&!!bootstrap.Dropdown,bundle:[...document.querySelectorAll('script[src]')].some(s=>/bootstrap\\.bundle/.test(s.src)),focusId:document.activeElement&&document.activeElement.id,focusTag:document.activeElement&&document.activeElement.tagName};
 })()`;
 
 function structureOk(n){
   if(!n||n.__err)return {ok:false,why:'eval',n};
   if(!n.bs||!n.bundle)return {ok:false,why:'bootstrap',n};
-  if(n.top.length!==7||n.items.length!==8)return {ok:false,why:'counts',n};
+  if(n.top.length!==6)return {ok:false,why:'counts',n};
   if(n.top.map(x=>x.t).join('|')!==TOP_LABELS.join('|'))return {ok:false,why:'top labels',n};
   if(n.top.some((x,i)=>x.href!==TOP_HREFS[i]))return {ok:false,why:'top hrefs',n};
-  const ex=n.top[1];
-  if(ex.tag!=='BUTTON'||ex.type!=='button'||ex.id!=='navExplore'||ex.toggle!=='dropdown'||ex.controls!=='navExploreMenu')return {ok:false,why:'explore button',n};
-  if(n.menuId!=='navExploreMenu'||n.labelled!=='navExplore')return {ok:false,why:'menu attrs',n};
-  if(EXPLORE_ITEMS.some(([t,h],i)=>n.items[i].t!==t||n.items[i].href!==h))return {ok:false,why:'explore items',n};
+  const ids=Object.keys(GROUPS);
+  if(n.ids.join('|')!==ids.join('|')||new Set(n.ids).size!==ids.length)return {ok:false,why:'dropdown ids',n};
+  for(const row of n.top){
+    if(!row.items)continue;
+    const g=GROUPS[row.id];
+    if(!g)return {ok:false,why:'unknown dropdown',n};
+    if(row.tag!=='BUTTON'||row.type!=='button'||row.toggle!=='dropdown'||row.controls!==g.menu||row.menuId!==g.menu||row.labelled!==row.id||!row.menuDark)return {ok:false,why:'dropdown attrs '+row.id,n};
+    if(g.items.some(([t,h],i)=>!row.items[i]||row.items[i].t!==t||row.items[i].href!==h))return {ok:false,why:'dropdown items '+row.id,n};
+  }
   return {ok:true,n};
 }
+
+function groupRow(n,label){return n.top.find(x=>x.t===label)}
 
 async function key(k){
   const map={Enter:{code:'Enter',key:'Enter',windowsVirtualKeyCode:13,text:'\r'},Escape:{code:'Escape',key:'Escape',windowsVirtualKeyCode:27},' ':{code:'Space',key:' ',text:' ',windowsVirtualKeyCode:32},ArrowDown:{code:'ArrowDown',key:'ArrowDown',windowsVirtualKeyCode:40}};
@@ -44,23 +54,24 @@ async function key(k){
 
 const PAGES=[
   ['index.html','Home',null,6000],
-  ['vessels.html','Explore','Vessels',2500],
-  ['vessel.html?id=MV-0423','Explore','Vessels',6000],
-  ['platforms.html','Explore','Platforms',2500],
-  ['platform.html?id=ud_134','Explore','Platforms',2500],
-  ['uncrewed.html','Explore','Uncrewed',2500],
-  ['institutions.html','Explore','Institutions',2500],
-  ['institution.html?id=whoi','Explore','Institutions',2500],
-  ['equipment-search.html','Explore','Equipment',2500],
-  ['manuals.html','Explore','Manuals',2500],
-  ['data-standards.html','Explore','Data standards',2500],
-  ['vans.html','Explore','Lab vans',2500],
+  ['vessels.html','Ships','Vessels',2500],
+  ['vessel.html?id=MV-0423','Ships','Vessels',6000],
+  ['platforms.html','Ships','Platforms',2500],
+  ['platform.html?id=ud_134','Ships','Platforms',2500],
+  ['uncrewed.html','Ships','Uncrewed',2500],
+  ['institutions.html','Ships','Institutions',2500],
+  ['institution.html?id=whoi','Ships','Institutions',2500],
+  ['fleet.html','Ships','Fleet',2500],
+  ['vans.html','Ships','Lab vans',2500],
+  ['equipment-search.html','For scientists','Equipment search',2500],
+  ['manuals.html','For scientists','Manuals',2500],
+  ['ship-time.html','For scientists','Get ship time',2500],
+  ['data-standards.html','About','Data standards',2500],
+  ['resources.html','About','Resources',2500],
+  ['about.html','About','About',2500],
   ['map.html','Map/Tracks',null,6000],
-  ['fleet.html','Fleet',null,2500],
-  ['operators.html','Operators',null,2500],
-  ['vehicle_condition_form.html','Operators',null,2500],
-  ['resources.html','Resources',null,2500],
-  ['about.html','About',null,2500]
+  ['operators.html','For operators',null,2500],
+  ['vehicle_condition_form.html','For operators',null,2500]
 ];
 
 await viewport(1280,900,false);
@@ -68,58 +79,70 @@ for(const [pg,current,child,wait] of PAGES){
   await nav(pg,wait);
   const n=await ev(NAVINFO);
   const s=structureOk(n);
-  ok(pg+': shared nav structure, Explore dropdown, Bootstrap bundle',s.ok,s);
+  ok(pg+': shared nav structure, unique dropdown ids, Bootstrap bundle',s.ok,s);
   if(!s.ok)continue;
-  if(current==='Explore'){
-    ok(pg+': Explore trigger is active and '+child+' is aria-current=page',n.top[1].active&&!n.top[1].cur&&n.items.some(i=>i.t===child&&i.active&&i.cur==='page'),n);
+  const row=groupRow(n,current);
+  if(child){
+    ok(pg+': '+current+' trigger is active and '+child+' is aria-current=page',row&&row.active&&!row.cur&&row.items.some(i=>i.t===child&&i.active&&i.cur==='page')&&n.top.filter(x=>x.t!==current).every(x=>!x.active),n);
   }else{
-    ok(pg+': '+current+' is aria-current=page and Explore is not active',n.top.some(x=>x.t===current&&x.active&&x.cur==='page')&&!n.top[1].active&&n.items.every(i=>!i.active&&!i.cur),n);
+    ok(pg+': '+current+' is aria-current=page and no dropdown is active',row&&row.active&&row.cur==='page'&&!row.items&&n.top.filter(x=>x.t!==current).every(x=>!x.active)&&n.top.filter(x=>x.items).every(x=>x.items.every(i=>!i.active&&!i.cur)),n);
   }
 }
 
 // Keyboard: Enter opens, Escape closes and returns focus (desktop)
 await nav('index.html',3000);
-await ev(`document.getElementById('navExplore').focus()`);
+await ev(`document.getElementById('navShips').focus()`);
 await sleep(100);
 await key('Enter');
 await sleep(400);
 let n=await ev(NAVINFO);
-ok('desktop: Enter on Explore opens the dropdown (aria-expanded true, menu shown)',n.top[1].expanded==='true'&&n.open,n);
-await shot('nav_desktop_explore_open.png',false);
+const ships=groupRow(n,'Ships');
+ok('desktop: Enter on Ships opens the dropdown (aria-expanded true, menu shown)',ships&&ships.expanded==='true'&&ships.open,n);
+await shot('nav_desktop_ships_open.png',false);
 await key('Escape');
 await sleep(400);
 n=await ev(NAVINFO);
-ok('desktop: Escape closes the dropdown and returns focus to Explore',n.top[1].expanded==='false'&&!n.open&&n.focusId==='navExplore',n);
+ok('desktop: Escape closes the dropdown and returns focus to Ships',groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open&&n.focusId==='navShips',n);
 
 // Space also opens
 await key(' ');
 await sleep(400);
 n=await ev(NAVINFO);
-ok('desktop: Space on Explore opens the dropdown',n.top[1].expanded==='true'&&n.open,n);
+ok('desktop: Space on Ships opens the dropdown',groupRow(n,'Ships').expanded==='true'&&groupRow(n,'Ships').open,n);
 await key('Escape');
 await sleep(400);
 n=await ev(NAVINFO);
-ok('desktop: Escape closes after Space open',n.top[1].expanded==='false'&&!n.open&&n.focusId==='navExplore',n);
+ok('desktop: Escape closes after Space open',groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open&&n.focusId==='navShips',n);
+
+// A second dropdown has its own id and opens independently
+await ev(`document.getElementById('navScientists').focus()`);
+await sleep(100);
+await key('Enter');
+await sleep(400);
+n=await ev(NAVINFO);
+ok('desktop: Enter on For scientists opens that menu, Ships stays closed',groupRow(n,'For scientists').expanded==='true'&&groupRow(n,'For scientists').open&&groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open,n);
+await key('Escape');
+await sleep(400);
 
 // Mobile collapsed navbar
 await viewport(375,800,true);
 await nav('index.html',3000);
 n=await ev(NAVINFO);
-ok('mobile 375px: Explore starts closed and the toggler is visible',n.top[1].expanded==='false'&&!n.open&&(await ev(`(()=>{const t=document.querySelector('.navbar-toggler');return t&&getComputedStyle(t).display!=='none'})()`)),n);
+ok('mobile 375px: Ships starts closed and the toggler is visible',groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open&&(await ev(`(()=>{const t=document.querySelector('.navbar-toggler');return t&&getComputedStyle(t).display!=='none'})()`)),n);
 await ev(`document.querySelector('.navbar-toggler').click()`);
 await sleep(700);
-await ev(`document.getElementById('navExplore').focus()`);
+await ev(`document.getElementById('navShips').focus()`);
 await sleep(100);
 await key('Enter');
 await sleep(400);
 n=await ev(NAVINFO);
-const vis=await ev(`(()=>{const a=document.querySelector('#navExploreMenu a[href="platforms.html"]');const b=document.getElementById('navExplore');const ra=a.getBoundingClientRect();const rb=b.getBoundingClientRect();return {platforms:ra.height>0&&ra.width>0,explore:rb.height>0&&rb.width>0,expanded:b.getAttribute('aria-expanded')}})()`);
-ok('mobile: Enter on Explore (after opening the hamburger) shows dropdown items',n.top[1].expanded==='true'&&n.open&&vis.platforms&&vis.explore, {n,vis});
-await shot('nav_mobile_explore_open.png',false);
+const vis=await ev(`(()=>{const a=document.querySelector('#navShipsMenu a[href="platforms.html"]');const b=document.getElementById('navShips');const ra=a.getBoundingClientRect();const rb=b.getBoundingClientRect();return {platforms:ra.height>0&&ra.width>0,ships:rb.height>0&&rb.width>0,expanded:b.getAttribute('aria-expanded')}})()`);
+ok('mobile: Enter on Ships (after opening the hamburger) shows dropdown items',groupRow(n,'Ships').expanded==='true'&&groupRow(n,'Ships').open&&vis.platforms&&vis.ships, {n,vis});
+await shot('nav_mobile_ships_open.png',false);
 await key('Escape');
 await sleep(400);
 n=await ev(NAVINFO);
-ok('mobile: Escape closes the Explore dropdown and returns focus to Explore',n.top[1].expanded==='false'&&!n.open&&n.focusId==='navExplore',n);
+ok('mobile: Escape closes the Ships dropdown and returns focus to Ships',groupRow(n,'Ships').expanded==='false'&&!groupRow(n,'Ships').open&&n.focusId==='navShips',n);
 
 await viewport(1280,900,false);
 const code=t.done('nav_test');

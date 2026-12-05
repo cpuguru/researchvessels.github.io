@@ -61,7 +61,7 @@ for(const pg of pages){await nav(pg, pg==='map.html'?3500:1500);
   if(r!=='Uncrewed')missingNav.push(pg)}
 ok('"Uncrewed" nav item on every page that loads the shared nav ('+pages.length+' pages)',missingNav.length===0,{missingNav,stubs});
 await nav('uncrewed.html',1200);
-ok('nav item is marked current on uncrewed.html',await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');const btn=document.getElementById('navExplore');return a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&btn.classList.contains('active')})()`));
+ok('nav item is marked current on uncrewed.html',await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');const btn=document.getElementById('navShips');return a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&btn.classList.contains('active')})()`));
 
 // ================= uncrewed.html =================
 await nav('uncrewed.html',2500);
