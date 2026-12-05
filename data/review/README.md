@@ -10,7 +10,9 @@ The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_j
 
 ## Underway sensors Stage A, 5 December 2026
 
-`underway_sensors_candidates.json` is the owner-review inventory of hull ADCP, meteorological, flow-through seawater, echosounder, gravimeter, magnetometer, GNSS/heading, and data-acquisition systems for the current UNOLS Academic Research Fleet and the 15 NOAA OMAO ships already in site data. `underway_sensors_report.md` is the coverage table, conflict list, and Stage B display proposal. Nothing in those files is loaded by the site. `tools/build_underway_sensors_candidates.py` rebuilds both files from `data/adcp.json`, `data/equipment/r2r/`, and operator/NOAA pages cited in the report. Conflicts keep both sides. Unknown models stay `unknown`.
+`underway_sensors_candidates.json` is the owner-review inventory of hull ADCP, meteorological, flow-through seawater, echosounder, gravimeter, magnetometer, GNSS/heading, and data-acquisition systems for the current UNOLS Academic Research Fleet and the 15 NOAA OMAO ships already in site data. `underway_sensors_report.md` is the coverage table, conflict list, and Stage B display proposal. Those review files stay as provenance and are not loaded by the site.
+
+Stage B (owner decisions 5 December 2026) promotes accepted rows to `data/underway_sensors.json`, which the vessel pages load. UH UHDAS, operator, and MAC models are current. R2R and MFP extra or predecessor models are historical. Unknown categories are omitted. Magnetometers stay off the page unless a source says permanently installed. Rebuild with `python3 tools/build_underway_sensors.py`.
 
 ## Identifier crosswalk, 4 December 2026
 
