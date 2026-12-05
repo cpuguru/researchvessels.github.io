@@ -19,7 +19,7 @@ ok('picker is labelled, combobox-linked, and the add-vehicle control is present'
   &&add&&/Add a vehicle not listed/.test(add.textContent)&&old&&/Find a vehicle to pre-fill from/.test(old.textContent)
   &&document.getElementById('vcf-suggest-card').hidden);
 })()`));
-ok('page title and h1 were not renamed by this change',await ev(`document.title.startsWith('Vehicle Condition Form')&&document.querySelector('h1').textContent.includes('Vehicle Condition Form')`));
+ok('page title and h1 use Uncrewed Vehicle Condition Form',await ev(`document.title.startsWith('Uncrewed Vehicle Condition Form')&&document.querySelector('h1').textContent.includes('Uncrewed Vehicle Condition Form')`));
 
 const sr=await ev(`(()=>{
  const ids=RV_VCF.searchVehicles('sentry').map(p=>p.platform_id);

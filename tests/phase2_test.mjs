@@ -61,7 +61,7 @@ for(const pg of pages){await nav(pg, pg==='map.html'?3500:1500);
   if(r!=='Uncrewed')missingNav.push(pg)}
 ok('"Uncrewed" nav item on every page that loads the shared nav ('+pages.length+' pages)',missingNav.length===0,{missingNav,stubs});
 await nav('uncrewed.html',1200);
-ok('nav item is marked current on uncrewed.html',await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');const btn=document.getElementById('navExplore');return a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&btn.classList.contains('active')})()`));
+ok('nav item is marked current on uncrewed.html',await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');const btn=document.getElementById('navShips');return a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&btn.classList.contains('active')})()`));
 
 // ================= uncrewed.html =================
 await nav('uncrewed.html',2500);
@@ -100,7 +100,7 @@ ok('Bellows vessel page shows USV launch and recovery support from the GMSO flee
 await nav('vessel.html?id=MV-0423',3000);
 ok('a vessel with no vehicle links shows neither new section',await ev(`!document.querySelector('[data-section="launch-recovery"]')&&!document.querySelector('[data-section="vehicles-supported"]')`)&&T.errors.length===0);
 await nav('operators.html',1500);
-ok('operators.html links to the Vehicle Condition Form',await ev(`!!document.querySelector('a[href="vehicle_condition_form.html"]')`)&&T.errors.length===0);
+ok('operators.html links to the Uncrewed Vehicle Condition Form',await ev(`(()=>{const a=document.querySelector('main a[href="vehicle_condition_form.html"]');return a&&/Uncrewed Vehicle Condition Form/.test(a.textContent)})()`)&&T.errors.length===0);
 
 // ================= Resources =================
 await nav('resources.html#grp-uncrewed-ocean-mapping',2500);

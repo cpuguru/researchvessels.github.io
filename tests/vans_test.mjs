@@ -244,7 +244,7 @@ const live=await ev(`(()=>{
     weight:tr.querySelector('[data-spec=weight]')?.textContent||''
   }));
   const sched=[...document.querySelectorAll('#scheduling a')].map(a=>({t:a.textContent.trim(),href:a.getAttribute('href'),target:a.target,rel:a.getAttribute('rel')}));
-  const nav=document.querySelector('#navExploreMenu a[href="vans.html"]');
+  const nav=document.querySelector('#navShipsMenu a[href="vans.html"]');
   return {h1:document.querySelector('h1')?.textContent,rows:rows.length,powerBlank:rows.every(r=>r.power===''),sched,active:!!(nav&&nav.classList.contains('active')&&nav.getAttribute('aria-current')==='page'),avail:document.body.innerText.includes('does not show availability')};
 })()`);
 ok('rendered page lists twenty vans, blank power, an active Lab vans item, and the scheduling note',live&&live.rows===20&&live.powerBlank&&live.active&&live.avail&&live.h1==='Portable laboratory vans',live);

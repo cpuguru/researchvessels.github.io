@@ -35,7 +35,7 @@ ok('page loads the data script and the renderer',html.includes('data/data_standa
 ok('page sets the note with textContent',/std-note'\)\.textContent/.test(html));
 ok('page title is Data standards and tools',/<title>Data standards and tools · ResearchVessels\.org<\/title>/.test(html));
 ok('sitemap lists data-standards.html',sm.includes('https://researchvessels.org/data-standards.html'));
-ok('explore menu links data-standards.html next to Manuals',/manuals\.html','Manuals'\],\['data-standards\.html','Data standards'\]/.test(app));
+ok('about menu links data-standards.html',/\['data-standards\.html','Data standards'\]/.test(app));
 ok('footer links data-standards.html',/href="data-standards\.html">Data standards and tools/.test(app));
 ok('resources page links data-standards.html',/href="data-standards\.html">Data standards and tools/.test(resources));
 

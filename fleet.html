@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  document.addEventListener('keydown',ev=>{
   if(ev.key!=='Escape'||ev.defaultPrevented)return;
-  if(document.querySelector('#navExploreMenu.show,#mainNav.show,.dropdown-menu.show'))return;
+  if(document.querySelector('#mainNav.show,.dropdown-menu.show'))return;
   if(ev.target&&(ev.target.tagName==='SELECT'||ev.target.tagName==='INPUT'||ev.target.tagName==='TEXTAREA'))return;
   if(!range().active)return;
   ev.preventDefault();setRange('','');draw();

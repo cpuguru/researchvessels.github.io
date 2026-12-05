@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const ph=p.photos||[];
  if(ph.length)kids.push(sec('ph-h','Photos',h('p',{class:'small text-body-secondary mb-1'},'Links only. We do not copy photos without permission.'),h('ul',{class:'mb-0'},ph.map(x=>h('li',null,h('a',{href:x.url},x.label||'Photo'),x.credit?h('div',{class:'small text-body-secondary'},'Credit: '+x.credit+(x.licence?'. '+x.licence+'.':'')):null,cite(x.source_id))))));
  if((p.notes||[]).length)kids.push(sec('no-h','Notes',h('ul',{class:'mb-0'},p.notes.map(n=>h('li',null,n)))));
- if(p.platform_class!=='mooring')kids.push(sec('vc-h','Condition form',h('p',{class:'mb-0'},h('a',{href:RVP.VCF_HREF(p.platform_id),'data-vcf':'1'},'Vehicle Condition Form'),' (draft). A printable checklist for inspecting this kind of vehicle. It opens pre-filled with this record and nothing is sent anywhere.')));
+ if(p.platform_class!=='mooring')kids.push(sec('vc-h','Condition form',h('p',{class:'mb-0'},h('a',{href:RVP.VCF_HREF(p.platform_id),'data-vcf':'1'},'Uncrewed Vehicle Condition Form'),' (draft). A printable checklist for inspecting this kind of vehicle. It opens pre-filled with this record and nothing is sent anywhere.')));
  /* provenance */
  const pv=p.provenance||{};
  kids.push(sec('pv-h','Provenance',dl([['Record status',pv.record_status?h('span',{class:'badge text-bg-warning'},pv.record_status):null],['Last verified',pv.last_verified],['Method',pv.verified_by],['Confidence',pv.confidence],['Known gaps',(pv.gaps||[]).join('; ')]]),
