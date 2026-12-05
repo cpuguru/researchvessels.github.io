@@ -72,7 +72,10 @@ const pdfSharp=await ev(`(()=>{
   return {
     type:btn&&btn.getAttribute('type'),
     cls:btn&&btn.className,
+    aria:btn&&btn.getAttribute('aria-label'),
     printType:printBtn&&printBtn.getAttribute('type'),
+    printCls:printBtn&&printBtn.className,
+    printAria:printBtn&&printBtn.getAttribute('aria-label'),
     saved:window.__savedPdf,
     filename:rep.filename,
     isDemo:rep.isDemo,
@@ -89,8 +92,10 @@ const pdfSharp=await ev(`(()=>{
   };
 })()`);
 ok('Download PDF on Hugh R. Sharp uses Sharp data and the ResearchVessels.org footer',
-  pdfSharp&&pdfSharp.type==='button'&&/\bbtn-sm\b/.test(pdfSharp.cls||'')&&/\bbtn-outline-secondary\b/.test(pdfSharp.cls||'')
-  &&pdfSharp.printType==='button'&&pdfSharp.saved==='hugh-r-sharp-core-profile.pdf'&&pdfSharp.filename===pdfSharp.saved
+  pdfSharp&&pdfSharp.type==='button'&&/\bbtn-primary\b/.test(pdfSharp.cls||'')&&!/\bbtn-outline-secondary\b/.test(pdfSharp.cls||'')&&!/\bbtn-sm\b/.test(pdfSharp.cls||'')
+  &&pdfSharp.printType==='button'&&/\bbtn-primary\b/.test(pdfSharp.printCls||'')&&!/\bbtn-outline-secondary\b/.test(pdfSharp.printCls||'')&&!/\bbtn-sm\b/.test(pdfSharp.printCls||'')
+  &&pdfSharp.aria==='Download PDF'&&pdfSharp.printAria==='Print'
+  &&pdfSharp.saved==='hugh-r-sharp-core-profile.pdf'&&pdfSharp.filename===pdfSharp.saved
   &&pdfSharp.isDemo===false&&pdfSharp.title==='Core profile: Hugh R. Sharp'&&pdfSharp.footer==='A feature of ResearchVessels.org'
   &&pdfSharp.name==='Hugh R. Sharp'&&pdfSharp.ice===''&&pdfSharp.bannerHidden===true&&pdfSharp.kahuna===false
   &&pdfSharp.guru===false&&pdfSharp.dash===false&&pdfSharp.printHtml===false&&pdfSharp.printGuru===false,pdfSharp);
@@ -106,13 +111,14 @@ const accState=await ev(`(()=>{
     parents:panels.filter(p=>p.hasAttribute('data-bs-parent')).length,
     n:panels.length,
     open:panels.filter(p=>p.classList.contains('show')).map(p=>p.id),
+    expanded:[...document.querySelectorAll('#core-acc .accordion-button')].filter(b=>b.getAttribute('aria-expanded')==='true'&&!b.classList.contains('collapsed')).length,
     name:(document.getElementById('f-name')||{}).value,
     progress:(document.getElementById('core-progress-text')||{}).textContent
   };
 })()`);
-ok('accordion starts with Identity open and an Expand all button',
-  accState&&accState.label==='Expand all'&&accState.type==='button'&&accState.n===10&&accState.parents===0
-  &&accState.open.length===1&&accState.open[0]==='core-identity-panel'
+ok('accordion starts with every section open and a Collapse all button',
+  accState&&accState.label==='Collapse all'&&accState.type==='button'&&accState.n===10&&accState.parents===0
+  &&accState.open.length===10&&accState.expanded===10
   &&accState.controls==='core-identity-panel core-specs-panel core-speed-panel core-capacity-panel core-propulsion-panel core-refit-panel core-service-panel eq-editor-panel core-contacts-panel core-review-panel'
   &&/\bbtn\b/.test(accState.cls||'')&&/\bbtn-sm\b/.test(accState.cls||'')&&/\bbtn-outline-secondary\b/.test(accState.cls||'')
   &&accState.name==='Hugh R. Sharp'&&/of 16 sections included/.test(accState.progress||''),accState);
@@ -128,9 +134,7 @@ const toggled=await ev(`(async()=>{
       tick();
     });
   };
-  btn.click();
-  await waitFor(()=>panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all');
-  const afterExpand={
+  const afterStart={
     label:btn.textContent,
     open:panels().filter(p=>p.classList.contains('show')).length,
     headers:headers().filter(b=>b.getAttribute('aria-expanded')==='true'&&!b.classList.contains('collapsed')).length
@@ -150,7 +154,7 @@ const toggled=await ev(`(async()=>{
   btn.click();
   await waitFor(()=>panels().every(p=>!p.classList.contains('show'))&&btn.textContent==='Expand all');
   return {
-    afterExpand,afterManual,
+    afterStart,afterManual,
     label:btn.textContent,
     open:panels().filter(p=>p.classList.contains('show')).length,
     closed:headers().filter(b=>b.getAttribute('aria-expanded')==='false'&&b.classList.contains('collapsed')).length,
@@ -158,12 +162,37 @@ const toggled=await ev(`(async()=>{
     progress:document.getElementById('core-progress-text').textContent
   };
 })()`);
-ok('Expand all opens every section, a manual close updates the label, and Collapse all closes them',
-  toggled&&toggled.afterExpand.label==='Collapse all'&&toggled.afterExpand.open===10&&toggled.afterExpand.headers===10
+ok('a manual close updates the label, Expand all opens every section, and Collapse all closes them',
+  toggled&&toggled.afterStart.label==='Collapse all'&&toggled.afterStart.open===10&&toggled.afterStart.headers===10
   &&toggled.afterManual.label==='Expand all'&&toggled.afterManual.open===9&&toggled.afterManual.specs===false&&toggled.afterManual.aria==='false'&&toggled.afterManual.collapsed===true
   &&toggled.label==='Expand all'&&toggled.open===0&&toggled.closed===10
   &&toggled.name==='Hugh R. Sharp'&&/of 16 sections included/.test(toggled.progress||''),toggled);
 ok('accordion toggles do not log console errors',(t.T.errors||[]).length===0,t.T.errors);
+
+const pdfClosed=await ev(`(()=>{
+  document.getElementById('core-download-pdf').click();
+  const rep=window.__rvLastReport||{};
+  const headings=(rep.sections||[]).map(s=>s.heading);
+  window.__printed=false;
+  const realPrint=window.print;
+  window.print=function(){window.__printed=true};
+  document.getElementById('core-print').click();
+  window.print=realPrint;
+  const host=document.getElementById('core-print-root');
+  const printed=[...((host&&host.querySelectorAll('h2'))||[])].map(n=>n.textContent);
+  return {
+    open:[...document.querySelectorAll('#core-acc .accordion-collapse.show')].length,
+    n:headings.length,
+    headings,
+    printed,
+    printedOk:window.__printed===true,
+    name:rep.vesselName
+  };
+})()`);
+ok('Download PDF and Print still include every filled section when the accordion is collapsed',
+  pdfClosed&&pdfClosed.open===0&&pdfClosed.n>=4&&pdfClosed.name==='Hugh R. Sharp'&&pdfClosed.printedOk
+  &&(pdfClosed.headings||[]).includes('Identity and registry')&&(pdfClosed.headings||[]).includes('Dimensions')
+  &&(pdfClosed.printed||[]).includes('Identity and registry')&&(pdfClosed.printed||[]).includes('Dimensions'),pdfClosed);
 
 await nav('about.html',600);
 await nav('operators.html?id=MV-0423#core-cruise',2000);
@@ -289,7 +318,27 @@ const specsLink=await ev(`(()=>{
   const open=panels.filter(p=>p.classList.contains('show')).map(p=>p.id);
   return {label:btn&&btn.textContent,open,specs:!!document.getElementById('f-beam')};
 })()`);
-ok('a section deep link still opens only that section',specsLink&&specsLink.label==='Expand all'&&specsLink.open.length===1&&specsLink.open[0]==='core-specs-panel'&&specsLink.specs,specsLink);
+ok('a section deep link keeps every section open and still shows that section',specsLink&&specsLink.label==='Collapse all'&&specsLink.open.length===10&&specsLink.open.includes('core-specs-panel')&&specsLink.specs,specsLink);
+
+await nav('operators.html?id=MV-0423&expand=none',2500);
+deepErrs.push(...(t.T.errors||[]));
+const noneQuery=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  const headers=[...document.querySelectorAll('#core-acc .accordion-button')];
+  return {label:btn&&btn.textContent,open:panels.filter(p=>p.classList.contains('show')).length,closed:headers.filter(b=>b.getAttribute('aria-expanded')==='false'&&b.classList.contains('collapsed')).length};
+})()`);
+ok('?expand=none starts with every section closed',noneQuery&&noneQuery.label==='Expand all'&&noneQuery.open===0&&noneQuery.closed===10,noneQuery);
+
+await nav('operators.html?id=MV-0423&expand=none#core-specs',2000);
+deepErrs.push(...(t.T.errors||[]));
+const noneSpecs=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  const open=panels.filter(p=>p.classList.contains('show')).map(p=>p.id);
+  return {label:btn&&btn.textContent,open,specs:!!document.getElementById('f-beam')};
+})()`);
+ok('?expand=none with a section hash opens only that section',noneSpecs&&noneSpecs.label==='Expand all'&&noneSpecs.open.length===1&&noneSpecs.open[0]==='core-specs-panel'&&noneSpecs.specs,noneSpecs);
 ok('expand-all deep links do not log console errors',deepErrs.length===0,deepErrs);
 
 await viewport(375,800,true);
