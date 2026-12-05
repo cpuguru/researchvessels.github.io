@@ -115,10 +115,10 @@ ok('Resources page has no script errors',clean().length===0,clean());
 await nav('index.html',3000);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
  const n=document.querySelector('#stat-vessels .rv-stat')?.textContent;if(!n)throw new Error('stat-vessels not rendered');
- const ships=RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;
- return {n,ships}})()`);
-if(s&&s.__err)ok('home vessel count matches the ship records',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
-else ok('home vessel count matches the ship records ('+s.n+' vs '+s.ships+')',s.n===s.ships.toLocaleString('en-US'),s);
+ const dir=RV.directoryCount();
+ return {n,dir}})()`);
+if(s&&s.__err)ok('home vessel count matches the directory',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('home vessel count matches the directory ('+s.n+' vs '+s.dir+')',s.n===s.dir.toLocaleString('en-US'),s);
 
 /* ---- XSS clone ---- */
 if(XBASE){

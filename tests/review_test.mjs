@@ -93,13 +93,13 @@ await shot('map_tracks_1280.png',false);
 /* ---------- item 5: home counts ---------- */
 await nav('index.html',3000);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
- const V=RV.vessels();const ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;const P=(RV_PLATFORMS.platforms||[]).length;
+ const n=RV.directoryCount();const P=(RV_PLATFORMS.platforms||[]).length;
  const num=id=>+(document.getElementById(id)?.innerText.match(/[\\d,]+/)?.[0]||'').replace(/,/g,'');
  const sv=num('stat-vessels'),sp=num('stat-platforms');
  if(!sv)throw new Error('stat-vessels not rendered');
- return {ships,plat:P+(V.length-ships),sv,sp,tv:document.getElementById('stat-vessels')?.innerText,tp:document.getElementById('stat-platforms')?.innerText}})()`);
-if(s&&s.__err)ok('5 home shows research vessels and platforms separately, computed from data',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
-else ok('5 home shows research vessels ('+s.sv+') and platforms ('+s.sp+') separately, computed from data',s.sv===s.ships&&s.sp===s.plat&&s.sv>1000&&s.sp>90&&/vessel/i.test(s.tv)&&/platform/i.test(s.tp),s);
+ return {n,plat:P,sv,sp,tv:document.getElementById('stat-vessels')?.innerText,tp:document.getElementById('stat-platforms')?.innerText}})()`);
+if(s&&s.__err)ok('5 home shows vessels and vehicles and platforms separately, computed from data',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('5 home shows vessels and vehicles ('+s.sv+') and platforms ('+s.sp+') separately, computed from data',s.sv===s.n&&s.sp===s.plat&&s.sv>1000&&s.sp>90&&/vessel/i.test(s.tv)&&/platform/i.test(s.tp),s);
 
 /* ---------- item 6: platform display names ---------- */
 await nav('platforms.html',3000);
