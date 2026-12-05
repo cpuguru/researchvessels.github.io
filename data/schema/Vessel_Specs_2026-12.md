@@ -35,11 +35,11 @@ These were expected and the documents do not print them as their own fields.
 
 Library / conference / lounge area, total berths, fuel capacity, fuel consumption, bow thruster type and horsepower, main propulsion type and horsepower, URN below ICES 209, ice class, dynamic positioning certification, NOAA emergency speed, endurance constraint, depth to main deck, hull description, designer, launched, delivered, commissioned, complement breakdown, stateroom counts, SCSShore licensed deck officers, the 2002 combined lab space and work deck, and the three R2R measures.
 
-Winches, wires, cranes, A-frames, ADCPs, echosounders, multibeam, met sensors, boats, fume hoods, seawater piping, air compressors, and satellite bands are on VS. They are not fields in this schema. Gear of that kind already has a home in the equipment records (`data/schema/R2R_Equipment_2026-12-01.md` and `data/equipment.json`). The VS cells are free text, often several lines, and are not a single converted quantity. Copying them here would duplicate that inventory.
+Winches, wires, cranes, A-frames, ADCPs, echosounders, multibeam, met sensors, boats, fume hoods, seawater piping, air compressors, and satellite bands are on VS. Those UNOLS free-text cells stay in the equipment records (`data/schema/R2R_Equipment_2026-12-01.md` and `data/equipment.json`). Foreign operator sheets publish structured lifting-gear and winch tables; those live in the sourced `lifting_gear` and `winches` fields below. Core profile handling, cargo crane and winch cards stay the operator inventory path and are not overwritten from those tables.
 
 ## Units, factors, rounding
 
-Stored units are metres, square metres, cubic metres, metric tonnes, kilometres, days, litres, and knots. Gross tonnage is a bare number. Counts are integers. Yes/no and notes stay text.
+Stored units are metres, square metres, cubic metres, metric tonnes, kilometres, days, litres, kilowatts, and knots. Gross tonnage is a bare number. Counts are integers. Yes/no and notes stay text. Force ratings on lifting gear and winches are metric tonnes; convert kilonewtons at 1 t = 9.80665 kN. Fuel volume for the foreign fields is cubic metres (litres divide by 1,000). `fuel_capacity_l` is unchanged.
 
 | From | Factor | To |
 | --- | --- | --- |
@@ -49,6 +49,8 @@ Stored units are metres, square metres, cubic metres, metric tonnes, kilometres,
 | long ton (LT) | 1.0160469 | metric tonne |
 | nautical mile | 1.852 | kilometre |
 | US gallon | 3.785411784 | litre |
+| litre | 0.001 | cubic metre |
+| kilonewton | 1/9.80665 | metric tonne |
 | metre per second | 3600/1852 | knot |
 
 Knots printed as knots are stored as printed. They are not run back through the metres-per-second conversion. Horsepower stays horsepower, matching `shaft_hp` and `bow_thruster_hp` on the Core profile. A NOAA figure whose unit is only "tons" is stored as `displacement_tons` and is not converted.
@@ -72,7 +74,7 @@ A missing value is JSON `null`. A present value is:
 | Key | Meaning |
 | --- | --- |
 | `value` | Converted number, or the canonical text, or null when the cell is text that must not be forced into one number |
-| `unit` | `m`, `m2`, `m3`, `t`, `km`, `kn`, `day`, `L`, `L/day`, `hp`, or null |
+| `unit` | `m`, `m2`, `m3`, `t`, `km`, `kn`, `day`, `L`, `L/day`, `hp`, `kW`, or null |
 | `basis` | Which kind of measure, when the sources use different words for a similar quantity. Omitted when the field name already says it |
 | `published.text` | The cell, commas and foot marks kept |
 | `published.number` | The number used in the conversion, or null |
@@ -164,6 +166,32 @@ A missing value is JSON `null`. A present value is:
 | `ship_type` | text | none | Classification or type of ship | NF, NP, TC | none. Directory `type` is the registry class, usually Vessel |
 | `area_of_operations` | text | none | Regular area of operations | NF, NS, TC | none |
 | `home_port` | text | none | Home port as printed on the spec sheet | NF, NS, TC | Directory `homeport` |
+| `class_society` | enum | none | Classification society code: `LR`, `DNV`, `BV`, `ABS`, `GL`, `RINA`, `NK`, `CCS`, `other` | operator / class string | Core `class_society` |
+| `class_notation` | text | none | Full class string as published | operator / class string | Core `class_notation` |
+| `ice_class_system` | enum | none | Rule system for `ice_class`: `polar_class`, `finnish_swedish`, `class_society`, `canadian_arctic`, `other` | operator / class string | Core `ice_class_system` |
+| `dp_imo_class` | integer | none | IMO MSC.1/Circ.645 equipment class: 0 = none, 1, 2, 3. Null = unknown. Existing `dp_class` stays the verbatim UNOLS/operator text | operator / class string | Core `dp_imo_class` |
+| `dp_notation` | text | none | Verbatim class society DP notation | operator / class string | Core `dp_notation` |
+| `noise_standard` | text | none | Named noise standard, for example ICES CRR 209 or DNV Silent-R. Not a boolean. Existing `urn_below_ices_209` stays the UNOLS yes/no/TBD cell | operator / class string | Core `noise_standard` |
+| `has_moon_pool` | boolean | none | Shaft through the hull. Drop keels and gondolas are not moon pools. Null = unknown, false = published no | operator | Core `has_moon_pool` |
+| `moon_pool_length_m` | number | m | Moon pool opening length | operator | Core `moon_pool_length_m` |
+| `moon_pool_width_m` | number | m | Moon pool opening width | operator | Core `moon_pool_width_m` |
+| `supports_rov` | boolean | none | Published launch and recovery support for an ROV | operator | Core `supports_rov` |
+| `supports_auv` | boolean | none | Published launch and recovery support for an AUV | operator | Core `supports_auv` |
+| `supports_hov` | boolean | none | Published launch and recovery support for an HOV | operator | Core `supports_hov` |
+| `persons_on_board_max` | integer | person | Certified total complement. Do not derive from berths | operator | Core `persons_on_board_max` |
+| `lifting_gear` | array | t, m | Rows: `type` (`a_frame`, `j_frame`, `crane`, `gantry`, `sliding_beam`, `boom`), `location`, `swl_t`, `outreach_m`, `radius_m` | operator | Related to Core `handling` and `cargo_cranes`. Not copied onto those cards |
+| `winches` | array | mm, m, t | Rows: `purpose`, `cable_type`, `diameter_mm`, `length_m`, `swl_t`, `breaking_load_t`, `heave_compensated`. Distinct from Core winch cards | operator | Related to Core `winches`. Not copied onto those cards |
+| `fuel_capacity_m3` | number | m3 | Fuel tank capacity in cubic metres. Distinct from `fuel_capacity_l` | operator, EurOcean | Core `fuel_capacity_m3` |
+| `fresh_water_capacity_m3` | number | m3 | Fresh water tank capacity | operator | Core `fresh_water_capacity_m3` |
+| `installed_power_kw` | number | kW | Total installed power. Say in a note what the number covers | operator | Core `installed_power_kw` |
+| `has_helideck` | boolean | none | Published helicopter deck | operator | Core `has_helideck` |
+| `helideck_d_value_m` | number | m | Helideck D-value | operator | Core `helideck_d_value_m` |
+| `helicopter_hangar_capacity` | integer | aircraft | How many helicopters the hangar is published as holding | operator | Core `helicopter_hangar_capacity` |
+| `capability_tags` | tags | none | Controlled strings: `seismic_2d`, `seismic_3d`, `trawl`, `fisheries_acoustics`, `coring_piston`, `multibeam_deep`, `rov_support`, `auv_support`, `hov_support`, `mooring_ops`, `ice_operations`, `drilling`, `clean_chemistry` | operator | Core `capability_tags` |
+| `normal_operating_area` | text | none | Operator description of where the ship normally works. Distinct from NOAA `area_of_operations` | operator, Eurofleets | Core `normal_operating_area` |
+| `official_registry_number` | text | none | National registry or official number | operator | Core `official_registry_number` |
+
+Allowed enum values, row object keys, unknown versus none, and group labels are in `data/schema/vessel_spec_fields.json`. A fictitious filled example is `data/schema/vessel_specs_foreign_sample.json` (`DEMO-FOREIGN-SPECS`, not a registry ship). Live `data/vessel_specs.json` rows have these keys as null until a sourced population pass.
 
 ## Conflicts
 
@@ -197,7 +225,9 @@ A difference within the rounding step (0.001 m, 0.01 t, 0.001 km, 0.1 kn) is the
 
 ## Sample
 
-`data/schema/vessel_specs_sample.json` is Atlantis from VesselSpecs only. Fields that sheet does not print are null. The cold rooms are two components. The propulsion horsepower stays "2 x 3,000".
+`data/schema/vessel_specs_sample.json` is Atlantis from VesselSpecs only. Fields that sheet does not print are null, including the Tier 1 and Tier 2 foreign fields. The cold rooms are two components. The propulsion horsepower stays "2 x 3,000".
+
+`data/schema/vessel_specs_foreign_sample.json` is a fictitious ship used only to show the new field shapes. It is not fleet data.
 
 ## Assumptions
 
@@ -212,3 +242,15 @@ A difference within the rounding step (0.001 m, 0.01 t, 0.001 km, 0.1 kn) is the
 - Personnel names, phone numbers, and email addresses on the NOAA sheets are out of scope, same rule as the Core profile.
 - Trading-card lengths are out of scope until a readable text source exists. The scan's text layer is not that source.
 - Equipment rows on VesselSpecs stay in the equipment inventory rather than in this field list.
+- Existing `dp_class` stays verbatim text (for example DP-0). The IMO integer class is a new field, `dp_imo_class`, so live UNOLS values are not retagged.
+- Existing `ice_class` stays verbatim text. `ice_class_system` names the rule system. Systems are not ranked against each other.
+- Existing `urn_below_ices_209` stays the UNOLS yes/no/TBD cell. `noise_standard` stores the named standard, not a boolean.
+- Existing `fuel_capacity_l` stays litres from US gallons. `fuel_capacity_m3` is a separate cubic-metre field. They are not auto-converted.
+- Existing NOAA `area_of_operations` stays. `normal_operating_area` is the operator/Eurofleets wording.
+- `lifting_gear` and spec `winches` are sourced tables. Core profile `handling`, `cargo_cranes` and `winches` cards stay the operator inventory path and are not overwritten from these tables.
+- Boolean false means the source published no. JSON null means unknown. `dp_imo_class` 0 means published none or IMO class 0.
+- Moon pool excludes drop keels and gondolas.
+- `persons_on_board_max` is never derived by adding berth or complement fields.
+- Kilonewton load ratings convert at 1 t = 9.80665 kN. Horsepower is not converted to kilowatts unless the source names metric or mechanical horsepower.
+- Do not bulk import from EurOcean or Eurofleets. Prefer the operator page, with URL and retrieval date.
+- Trade-press silent or ice claims stay unconfirmed until an operator or class source says it.

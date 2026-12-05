@@ -1,0 +1,342 @@
+{
+  "schema": "rv-vessel-specs/2026-12",
+  "license": "CC BY 4.0",
+  "attribution": "Data compiled by Doug White / researchvessels.org",
+  "note": "Example only, for the Tier 1 and Tier 2 field shapes. DEMO-FOREIGN-SPECS is a fictitious vessel. It is not in data/vessels.json and must not be copied into live fleet data. Values are labelled as examples. A later population pass will use operator pages with retrieval dates.",
+  "example_vessel_id": "DEMO-FOREIGN-SPECS",
+  "example_name": "Example Foreign Specs (fictitious)",
+  "source": {
+    "title": "Fictitious operator specification sheet (example)",
+    "url": "https://example.org/ships/example-foreign-specs",
+    "as_of": "2026-12-04",
+    "as_of_text": "Example date 4 December 2026"
+  },
+  "fields": {
+    "class_society": {
+      "value": "DNV",
+      "unit": null,
+      "published": {
+        "text": "DNV",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "class_notation": {
+      "value": "+1A1, Ice C, E0, Dynpos AUT, Silent-R",
+      "unit": null,
+      "published": {
+        "text": "+1A1, Ice C, E0, Dynpos AUT, Silent-R",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "ice_class": {
+      "value": "Ice C",
+      "unit": null,
+      "published": {
+        "text": "Ice C",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "ice_class_system": {
+      "value": "class_society",
+      "unit": null,
+      "published": {
+        "text": "Ice C",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "dp_class": {
+      "value": "DP-1",
+      "unit": null,
+      "published": {
+        "text": "Dynpos AUT",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04",
+      "note": "Existing verbatim UNOLS-style text field. The IMO integer class is dp_imo_class."
+    },
+    "dp_imo_class": {
+      "value": 1,
+      "unit": null,
+      "published": {
+        "text": "Dynpos AUT",
+        "number": 1,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04",
+      "note": "Mapped from the published Dynpos AUT notation. Not inferred from the words dynamic positioning alone."
+    },
+    "dp_notation": {
+      "value": "Dynpos AUT",
+      "unit": null,
+      "published": {
+        "text": "Dynpos AUT",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "noise_standard": {
+      "value": "DNV Silent-R",
+      "unit": null,
+      "published": {
+        "text": "Silent-R",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "has_moon_pool": {
+      "value": true,
+      "unit": null,
+      "published": {
+        "text": "moon pool 4 m x 4 m",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "moon_pool_length_m": {
+      "value": 4,
+      "unit": "m",
+      "published": {
+        "text": "4 m",
+        "number": 4,
+        "unit": "m"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "moon_pool_width_m": {
+      "value": 4,
+      "unit": "m",
+      "published": {
+        "text": "4 m",
+        "number": 4,
+        "unit": "m"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "supports_rov": {
+      "value": true,
+      "unit": null,
+      "published": {
+        "text": "ROV launch and recovery",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04",
+      "note": "Named vehicle in the operator note: Example ROV 6000."
+    },
+    "supports_auv": {
+      "value": true,
+      "unit": null,
+      "published": {
+        "text": "AUV support",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "supports_hov": {
+      "value": false,
+      "unit": null,
+      "published": {
+        "text": "no manned submersible support",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "persons_on_board_max": {
+      "value": 45,
+      "unit": null,
+      "published": {
+        "text": "45",
+        "number": 45,
+        "unit": "person"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04",
+      "note": "Certified complement. Not a sum of berth counts."
+    },
+    "lifting_gear": {
+      "value": [
+        {
+          "type": "a_frame",
+          "location": "stern",
+          "swl_t": 22,
+          "outreach_m": null,
+          "radius_m": null
+        },
+        {
+          "type": "crane",
+          "location": "starboard",
+          "swl_t": 11,
+          "outreach_m": null,
+          "radius_m": 13
+        }
+      ],
+      "unit": null,
+      "published": {
+        "text": "22 t stern A-frame; 11 t crane at 13 m",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "winches": {
+      "value": [
+        {
+          "purpose": "CTD",
+          "cable_type": "conductor cable",
+          "diameter_mm": 12,
+          "length_m": 6000,
+          "swl_t": 5,
+          "breaking_load_t": null,
+          "heave_compensated": true
+        },
+        {
+          "purpose": "trawl",
+          "cable_type": "steel wire",
+          "diameter_mm": 26,
+          "length_m": 4000,
+          "swl_t": 35,
+          "breaking_load_t": null,
+          "heave_compensated": false
+        }
+      ],
+      "unit": null,
+      "published": {
+        "text": "CTD 12 mm x 6000 m, 5 t, AHC; trawl 26 mm x 4000 m, 35 t",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "fuel_capacity_m3": {
+      "value": 695,
+      "unit": "m3",
+      "published": {
+        "text": "695 m3",
+        "number": 695,
+        "unit": "m3"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "fresh_water_capacity_m3": {
+      "value": 38,
+      "unit": "m3",
+      "published": {
+        "text": "38 m3",
+        "number": 38,
+        "unit": "m3"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "installed_power_kw": {
+      "value": 3600,
+      "unit": "kW",
+      "published": {
+        "text": "3600 kW",
+        "number": 3600,
+        "unit": "kW"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04",
+      "basis": "total_installed",
+      "note": "Total installed power as published."
+    },
+    "has_helideck": {
+      "value": true,
+      "unit": null,
+      "published": {
+        "text": "helideck",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "helideck_d_value_m": {
+      "value": 12.8,
+      "unit": "m",
+      "published": {
+        "text": "12.8 m",
+        "number": 12.8,
+        "unit": "m"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "helicopter_hangar_capacity": {
+      "value": 2,
+      "unit": null,
+      "published": {
+        "text": "two small helicopters",
+        "number": 2,
+        "unit": "aircraft"
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "capability_tags": {
+      "value": ["multibeam_deep", "rov_support", "auv_support", "mooring_ops"],
+      "unit": null,
+      "published": {
+        "text": "hydrography, ROV, AUV, moorings",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "normal_operating_area": {
+      "value": "North Atlantic, ice edge in summer",
+      "unit": null,
+      "published": {
+        "text": "North Atlantic, ice edge in summer",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    },
+    "official_registry_number": {
+      "value": "EX-0001",
+      "unit": null,
+      "published": {
+        "text": "EX-0001",
+        "number": null,
+        "unit": null
+      },
+      "source_url": "https://example.org/ships/example-foreign-specs",
+      "as_of": "2026-12-04"
+    }
+  }
+}

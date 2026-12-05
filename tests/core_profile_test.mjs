@@ -35,14 +35,15 @@ const ready=await ev(`(()=>{
     cruise:!!document.getElementById('c-start')||!!document.getElementById('core-cruise')||/Upcoming cruise|Departure port|Funding agency/.test(document.getElementById('core-root').innerText||''),
     contacts:!!document.getElementById('eq-add-contact'),
     eq:!!document.getElementById('eq-editor'),
-    specs:!!document.getElementById('core-specs')
+    specs:!!document.getElementById('core-specs'),
+    foreign:['class_society','class_notation','ice_class_system','dp_imo_class','dp_notation','noise_standard','has_moon_pool','supports_rov','supports_auv','supports_hov','persons_on_board_max','fuel_capacity_m3','fresh_water_capacity_m3','installed_power_kw','has_helideck','capability_tags','official_registry_number'].every(id=>document.getElementById('f-'+id))
   };
 })()`);
 ok('portal prefills Hugh R. Sharp from the registry, including compiled max speed and draft',
   ready&&ready.name==='Hugh R. Sharp'&&ready.imo==='9388443'&&ready.speed==='12.1'&&ready.draft==='2.7'&&ready.status==='active'&&/udel\.edu/.test(ready.url||'')&&!/vesselconnect/i.test(ready.urlAlso||''),ready);
 ok('one Update a vessel form holds specs and equipment; the old equipment heading is gone',
   ready&&ready.sections.includes('eq-editor')&&ready.sections.includes('core-specs')&&ready.sections.includes('core-contacts')&&!ready.sections.includes('core-cruise')
-  &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise===false&&ready.contacts&&ready.eq&&ready.specs,ready);
+  &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise===false&&ready.contacts&&ready.eq&&ready.specs&&ready.foreign,ready);
 ok('SCF survey is linked, there is no do-not-publish opt-out, and the form copy has no em dash',
   ready&&ready.scf==='https://scf.researchvessels.org'&&!ready.scfTarget&&ready.optOut===false&&ready.holdName===false&&ready.holdDate===false&&ready.dateField&&/of 16 sections included/.test(ready.progress||'')&&ready.dash===false,ready);
 
@@ -330,11 +331,20 @@ if(XBASE){
       beam:/SECRETBEAM-1/.test(text),
       hidden:text.includes('SN-SHOULD-NOT-SHOW')||text.includes('hidden-person@example.com')||text.includes('condition'),
       escaped:html.includes('&lt;img')&&!html.includes('<img'),
-      literal:text.includes('<img')
+      literal:text.includes('<img'),
+      sourced:!!document.getElementById('vx-sourced-specs'),
+      sourcedText:(document.getElementById('vx-sourced-specs')||{}).textContent||'',
+      sourcedHtml:(document.getElementById('vx-sourced-specs')||{}).innerHTML||'',
+      sourcedInj:document.querySelectorAll('#vx-sourced-specs img[src="x"], #vx-sourced-specs script, #vx-sourced-specs [onerror]').length
     };
   })()`);
   x.ok('hostile core values render as text, dates and opted-out values are shown, and serials stay off the page',
     xss&&xss.host&&!xss.pwn&&xss.inj===0&&xss.dp&&xss.dates&&xss.beam&&xss.hidden===false&&xss.escaped&&xss.literal,xss);
+  x.ok('hostile sourced spec values render as text and boolean no is shown',
+    xss&&xss.sourced&&xss.sourcedInj===0&&!xss.pwn
+    &&xss.sourcedText.includes('<img')
+    &&/no/.test(xss.sourcedText)
+    &&xss.sourcedHtml.includes('&lt;img')&&!xss.sourcedHtml.includes('<img src=x'),xss);
   await x.shot('core_vessel_xss_1280.png',false);
   const fails=t.R.checks.concat(x.R.checks);
   const bad=fails.filter(c=>!c.pass);

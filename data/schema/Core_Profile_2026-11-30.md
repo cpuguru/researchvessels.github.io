@@ -24,6 +24,7 @@ Never store personnel names, phone numbers, email addresses, serial numbers, def
 | `crew_berths` | Crew berths | count |
 | `crew` | Normal crew count | count, not names |
 | `technicians` | Normal technician count | count, not names |
+| `persons_on_board_max` | Certified persons on board | count. Not a sum of berths |
 | `hull_type` | Hull type | text |
 | `propulsion_type` | Propulsion type | text |
 | `shaft_hp` | Shaft horsepower | horsepower |
@@ -31,7 +32,29 @@ Never store personnel names, phone numbers, email addresses, serial numbers, def
 | `bow_thruster_hp` | Bow thruster horsepower | horsepower |
 | `stern_thruster_type` | Stern thruster | text, or none |
 | `stern_thruster_hp` | Stern thruster horsepower | horsepower |
+| `ice_class` | Ice class as published | text, for example ICE-1C or none |
+| `ice_class_system` | Ice class rule system | `polar_class`, `finnish_swedish`, `class_society`, `canadian_arctic`, or `other` |
+| `class_society` | Classification society | `LR`, `DNV`, `BV`, `ABS`, `GL`, `RINA`, `NK`, `CCS`, or `other` |
+| `class_notation` | Full class string | text, as published |
 | `dp_class` | Dynamic positioning class | optional text, for example DP-1 or none |
+| `dp_imo_class` | IMO DP equipment class | 0 = none, 1, 2, 3. Empty means unknown |
+| `dp_notation` | Class society DP notation | text, for example DYNAPOS AM/AT R |
+| `noise_standard` | Named radiated-noise standard | text, for example ICES CRR 209 or DNV Silent-R |
+| `has_moon_pool` | Moon pool | yes or no. Not a drop keel or gondola |
+| `moon_pool_length_m` | Moon pool length | metres |
+| `moon_pool_width_m` | Moon pool width | metres |
+| `supports_rov` | ROV launch and recovery support | yes or no |
+| `supports_auv` | AUV launch and recovery support | yes or no |
+| `supports_hov` | HOV launch and recovery support | yes or no |
+| `fuel_capacity_m3` | Fuel capacity | cubic metres |
+| `fresh_water_capacity_m3` | Fresh water capacity | cubic metres |
+| `installed_power_kw` | Total installed power | kilowatts |
+| `has_helideck` | Helideck | yes or no |
+| `helideck_d_value_m` | Helideck D-value | metres |
+| `helicopter_hangar_capacity` | Helicopter hangar capacity | count of aircraft |
+| `capability_tags` | What the ship is suitable for | array of controlled strings (see `data/schema/vessel_spec_fields.json`) |
+| `normal_operating_area` | Normal operating area | text |
+| `official_registry_number` | Official registry number | text |
 | `last_conversion` | Last major conversion or refit | text. Directory fields `rebuilt_year` and `rebuilt_note` remain |
 | `inspection_date` | Inspection date | date, public |
 | `last_overhaul` | Last overhaul | date, public |
@@ -53,14 +76,16 @@ Each value is an array of objects. Unknown keys on a card (including `serial`, `
 | --- | --- |
 | `labs` | `description`, `use`, `area_m2`, `air_conditioned` |
 | `work_decks` | `description`, `area_m2`, `deck_load_kg_m2`, `tie_down_spacing` |
-| `winches` | `description`, `manufacturer`, `model`, `wire_type`, `wire_length_m`, `max_line_pull_kn`, `slip_ring` |
-| `handling` | `description`, `kind`, `location`, `swl_kg`, `max_clearance_m` |
-| `cargo_cranes` | `description`, `manufacturer`, `max_reach_m`, `swl_max_reach_kg` |
+| `winches` | `description`, `manufacturer`, `model`, `purpose`, `wire_type`, `diameter_mm`, `wire_length_m`, `swl_t`, `breaking_load_t`, `max_line_pull_kn`, `slip_ring`, `heave_compensated` |
+| `handling` | `description`, `kind`, `location`, `swl_kg`, `swl_t`, `outreach_m`, `radius_m`, `max_clearance_m` |
+| `cargo_cranes` | `description`, `manufacturer`, `max_reach_m`, `swl_max_reach_kg`, `swl_t`, `radius_m` |
 | `instruments` | `description`, `manufacturer`, `model`, `kind`, `rating` |
 | `science_power` | `description`, `source`, `ac_voltage`, `ac_kw` |
 | `comms` | `description`, `manufacturer`, `model` |
 
 `rating` is a short frequency, range or depth note, not a condition score.
+
+Sourced spec tables `lifting_gear` and `winches` in `data/vessel_specs.json` are not Core keys. Do not copy them onto these cards.
 
 ## Suggestion shape
 

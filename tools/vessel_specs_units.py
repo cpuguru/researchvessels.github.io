@@ -32,6 +32,10 @@ NM_TO_KM = Decimal("1.852")
 US_GAL_TO_L = Decimal("3.785411784")
 # 1 knot = 1852 m / 3600 s. Same ratio tools/r2r_import.py uses.
 MS_TO_KN = Decimal(3600) / Decimal(1852)
+# Litres to cubic metres for foreign tank capacities.
+L_TO_M3 = Decimal("0.001")
+# Safe working load: 1 metric tonne-force = 9.80665 kN.
+KN_TO_T = Decimal("1") / Decimal("9.80665")
 
 PLACES = {
     "m": 3,
@@ -42,6 +46,7 @@ PLACES = {
     "L": 0,
     "L/day": 0,
     "kn": 1,
+    "kW": 0,
 }
 
 DASH_CELL = re.compile(r"^[\-\u2010\u2011\u2012\u2013\u2014\u2212\u00ad]+$")
@@ -109,6 +114,16 @@ def us_gal_to_l(gallons):
 
 def ms_to_kn(metres_per_second):
     out = convert(metres_per_second, MS_TO_KN, "kn")
+    return None if out is None else as_number(out)
+
+
+def l_to_m3(litres):
+    out = convert(litres, L_TO_M3, "m3")
+    return None if out is None else as_number(out)
+
+
+def kn_to_t(kilonewtons):
+    out = convert(kilonewtons, KN_TO_T, "t")
     return None if out is None else as_number(out)
 
 
@@ -189,6 +204,8 @@ def self_test() -> int:
     ok("Atlantis fuel capacity", us_gal_to_l(267540) == 1012749)
     ok("R2R 7.7 m/s rounds to 15 kn", ms_to_kn(Decimal("7.7")) == 15)
     ok("R2R 5.1 m/s is 9.9 kn", ms_to_kn(Decimal("5.1")) == 9.9)
+    ok("1000 L is 1 m3", l_to_m3(1000) == 1)
+    ok("200 kN is 20.39 t", kn_to_t(200) == 20.39)
     ok("published knots are not passed through ms_to_kn", 11 == 11)
     ok("dash is not a length", parse_feet("--") is None and parse_feet("-") is None)
     ok("TBD is not a length", parse_feet("TBD") is None)

@@ -15,6 +15,10 @@
  const PERSONAL=/^[a-z]+[._-][a-z]+$|^[a-z]\.?[a-z]{2,}$/i;
  const ROLEW=/ops|operation|marine|ship|vessel|science|tech|info|office|schedul|enquir|contact|admin|support|research|fleet|desk|team|group/i;
  const KN=0.514444, DAY=86400, NM=1852;
+ const CLASS_SOCIETY=[['LR',"Lloyd's Register (LR)"],['DNV','DNV'],['BV','Bureau Veritas (BV)'],['ABS','American Bureau of Shipping (ABS)'],['GL','Germanischer Lloyd (GL)'],['RINA','RINA'],['NK','Nippon Kaiji Kyokai (ClassNK)'],['CCS','China Classification Society (CCS)'],['other','Other (name the society in class notation)']];
+ const ICE_CLASS_SYSTEM=[['polar_class','IACS Polar Class'],['finnish_swedish','Finnish-Swedish ice class'],['class_society','Class society ice notation'],['canadian_arctic','Canadian Arctic Class'],['other','Other ice rule system']];
+ const DP_IMO=[['0','None (IMO equipment class 0)'],['1','IMO equipment class 1'],['2','IMO equipment class 2'],['3','IMO equipment class 3']];
+ const CAPABILITY_TAGS=[['seismic_2d','2D seismic'],['seismic_3d','3D seismic'],['trawl','Trawl'],['fisheries_acoustics','Fisheries acoustics'],['coring_piston','Piston coring'],['multibeam_deep','Deep multibeam'],['rov_support','ROV support'],['auv_support','AUV support'],['hov_support','HOV support'],['mooring_ops','Mooring operations'],['ice_operations','Ice operations'],['drilling','Drilling'],['clean_chemistry','Clean chemistry']];
  const CARD_TYPES=['labs','work_decks','winches','handling','cargo_cranes','instruments','science_power','comms'];
  const CARD_TITLE={labs:'Laboratories',work_decks:'Working decks',winches:'Winches',handling:'A-frames and handling',cargo_cranes:'Cargo cranes',instruments:'Science instruments and sensors',science_power:'Science power',comms:'Primary communications'};
  const DEFAULT_CAT={labs:'labs',work_decks:'other',winches:'winches',handling:'handling',cargo_cranes:'handling',instruments:'acoustics',science_power:'other',comms:'comms'};
@@ -49,6 +53,9 @@
   {id:'flag',sec:'core-identity',label:'Flag state',max:80,vessel:'country',help:'For example: US.',carry:true},
   {id:'status',sec:'core-identity',label:'Status',kind:'status',carry:true,help:'Active, out of service, or under construction. After review, the public page uses the registry status vocabulary.'},
   {id:'url',sec:'core-identity',label:'Ship web page',max:300,kind:'url',carry:true,help:'The operating institution page when we have one. A second public link is noted underneath.'},
+  {id:'class_society',sec:'core-identity',label:'Classification society',kind:'enum',options:CLASS_SOCIETY,core:'class_society',help:'Short society code as published. Use other when the society is not in the list, and put the name in class notation.'},
+  {id:'class_notation',sec:'core-identity',label:'Class notation',max:240,core:'class_notation',help:'The full class string as published. Do not normalize.'},
+  {id:'official_registry_number',sec:'core-identity',label:'Official registry number',max:40,core:'official_registry_number'},
   {id:'len',sec:'core-specs',label:'Length overall (m)',max:12,vessel:'len',core:'loa_m',kind:'decimal',profile:['length',1],inputmode:'decimal'},
   {id:'beam',sec:'core-specs',label:'Beam (m)',max:12,core:'beam_m',kind:'decimal',profile:['beam',1],extra:/^beam\b/i,numeric:true,inputmode:'decimal'},
   {id:'draft',sec:'core-specs',label:'Navigational draft (m)',max:12,core:'draft_m',kind:'decimal',profile:['draft',1],extra:/draft/i,numeric:true,inputmode:'decimal'},
@@ -63,15 +70,19 @@
   {id:'crew_berths',sec:'core-capacity',label:'Crew berths',max:6,core:'crew_berths',kind:'int',inputmode:'numeric'},
   {id:'crew',sec:'core-capacity',label:'Normal crew',max:6,core:'crew',kind:'int',profile:['crew',1],inputmode:'numeric',help:'Typical number of crew. Not a list of names.'},
   {id:'technicians',sec:'core-capacity',label:'Technicians',max:6,core:'technicians',kind:'int',inputmode:'numeric',help:'Typical number of marine technicians. Not a list of names.'},
+  {id:'persons_on_board_max',sec:'core-capacity',label:'Persons on board (max)',max:6,core:'persons_on_board_max',kind:'int',inputmode:'numeric',help:'Certified total complement. Do not add berth counts to get this number.'},
   {id:'hull_type',sec:'core-propulsion',label:'Hull type',max:80,core:'hull_type',extra:/hull type|type of ship/i},
-  {id:'ice_class',sec:'core-propulsion',label:'Ice class',max:40,core:'ice_class',help:'For example: none, or a class notation such as ICE-1C.'},
+  {id:'ice_class',sec:'core-propulsion',label:'Ice class',max:40,core:'ice_class',help:'For example: none, or a class notation such as ICE-1C. Leave blank when unknown. Do not invent none.'},
+  {id:'ice_class_system',sec:'core-propulsion',label:'Ice class system',kind:'enum',options:ICE_CLASS_SYSTEM,core:'ice_class_system',help:'Which rule system the ice class uses. A second rating stays in class notation.'},
   {id:'propulsion_type',sec:'core-propulsion',label:'Propulsion type',max:80,core:'propulsion_type',extra:/^propulsion\b/i},
   {id:'shaft_hp',sec:'core-propulsion',label:'Shaft horsepower',max:12,core:'shaft_hp',kind:'decimal',inputmode:'decimal'},
   {id:'bow_thruster_type',sec:'core-propulsion',label:'Bow thruster type',max:80,core:'bow_thruster_type',help:'For example: tunnel, or none.'},
   {id:'bow_thruster_hp',sec:'core-propulsion',label:'Bow thruster horsepower',max:12,core:'bow_thruster_hp',kind:'decimal',inputmode:'decimal'},
   {id:'stern_thruster_type',sec:'core-propulsion',label:'Stern thruster type',max:80,core:'stern_thruster_type',help:'Use none when the ship has no stern thruster.'},
   {id:'stern_thruster_hp',sec:'core-propulsion',label:'Stern thruster horsepower',max:12,core:'stern_thruster_hp',kind:'decimal',inputmode:'decimal'},
-  {id:'dp_class',sec:'core-propulsion',label:'Dynamic positioning class',max:40,core:'dp_class',extra:/dynamic positioning|^dp class$/i,help:'Optional. For example DP-1, or none.'},
+  {id:'dp_class',sec:'core-propulsion',label:'Dynamic positioning class',max:40,core:'dp_class',extra:/dynamic positioning|^dp class$/i,help:'Verbatim notation as published, for example DP-1 or none. The IMO integer class is a separate field.'},
+  {id:'dp_imo_class',sec:'core-propulsion',label:'IMO DP class',kind:'enum',options:DP_IMO,core:'dp_imo_class',help:'IMO MSC.1/Circ.645 equipment class. Choose none when the source says the ship has no DP. Leave blank when unknown. Do not infer a class from the words dynamic positioning alone.'},
+  {id:'dp_notation',sec:'core-propulsion',label:'DP notation',max:80,core:'dp_notation',help:'Verbatim class society DP notation, for example DYNAPOS AM/AT R or DP(AM).'},
   {id:'rebuilt_year',sec:'core-refit',label:'Last conversion (year)',max:4,vessel:'rebuilt_year',kind:'year',inputmode:'numeric',help:'Last hull stretch, midlife refit, or major conversion. Leave blank if none.'},
   {id:'rebuilt_note',sec:'core-refit',label:'Rebuild note',max:120,vessel:'rebuilt_note',carry:true,help:'For example: lengthened 12 m; new propulsion.'},
   {id:'rebuilt_source',sec:'core-refit',label:'Rebuild source',max:300,vessel:'rebuilt_source',carry:true,help:'URL or document citation for the conversion.'},
@@ -83,14 +94,29 @@
   {id:'internet',sec:'core-service',label:'Internet',max:160,core:'internet',help:'For example: Starlink and FleetBroadband.'},
   {id:'van_positions',sec:'core-service',label:'Van positions',max:6,core:'van_positions',kind:'int',inputmode:'numeric'},
   {id:'van_power',sec:'core-service',label:'Van power',max:80,core:'van_power'},
-  {id:'van_sea_water',sec:'core-service',label:'Van seawater',max:40,core:'van_sea_water',kind:'yesno'}
+  {id:'van_sea_water',sec:'core-service',label:'Van seawater',max:40,core:'van_sea_water',kind:'yesno'},
+  {id:'noise_standard',sec:'core-service',label:'Noise standard',max:80,core:'noise_standard',help:'The named standard, for example ICES CRR 209 or DNV Silent-R. Not a yes/no. Fill only when an operator or class statement names it.'},
+  {id:'has_moon_pool',sec:'core-service',label:'Moon pool',core:'has_moon_pool',kind:'yesno',help:'A shaft through the hull for deploying gear. Drop keels, gondolas and gates are not moon pools.'},
+  {id:'moon_pool_length_m',sec:'core-service',label:'Moon pool length (m)',max:12,core:'moon_pool_length_m',kind:'decimal',inputmode:'decimal'},
+  {id:'moon_pool_width_m',sec:'core-service',label:'Moon pool width (m)',max:12,core:'moon_pool_width_m',kind:'decimal',inputmode:'decimal'},
+  {id:'supports_rov',sec:'core-service',label:'ROV support',core:'supports_rov',kind:'yesno',help:'Published launch and recovery support. Name vehicles in a note on the equipment cards.'},
+  {id:'supports_auv',sec:'core-service',label:'AUV support',core:'supports_auv',kind:'yesno'},
+  {id:'supports_hov',sec:'core-service',label:'HOV support',core:'supports_hov',kind:'yesno'},
+  {id:'fuel_capacity_m3',sec:'core-service',label:'Fuel capacity (m3)',max:12,core:'fuel_capacity_m3',kind:'decimal',inputmode:'decimal'},
+  {id:'fresh_water_capacity_m3',sec:'core-service',label:'Fresh water capacity (m3)',max:12,core:'fresh_water_capacity_m3',kind:'decimal',inputmode:'decimal'},
+  {id:'installed_power_kw',sec:'core-service',label:'Installed power (kW)',max:12,core:'installed_power_kw',kind:'decimal',inputmode:'decimal',help:'Total installed power. Say in source notes what the number covers.'},
+  {id:'has_helideck',sec:'core-service',label:'Helideck',core:'has_helideck',kind:'yesno'},
+  {id:'helideck_d_value_m',sec:'core-service',label:'Helideck D-value (m)',max:12,core:'helideck_d_value_m',kind:'decimal',inputmode:'decimal'},
+  {id:'helicopter_hangar_capacity',sec:'core-service',label:'Helicopter hangar capacity',max:6,core:'helicopter_hangar_capacity',kind:'int',inputmode:'numeric',help:'How many helicopters the hangar is published as holding.'},
+  {id:'normal_operating_area',sec:'core-service',label:'Normal operating area',max:160,core:'normal_operating_area',help:'Where the ship normally works, as the operator states it.'},
+  {id:'capability_tags',sec:'core-service',label:'Capability tags',kind:'tags',options:CAPABILITY_TAGS,core:'capability_tags',max:300,help:'What the ship is published as suitable for. Assign only from an operator or class statement.'}
  ];
  const CARD_FIELDS={
   labs:[['description','Description',160],['use','Use',120],['area_m2','Area (m2)',12,'decimal'],['air_conditioned','Air conditioned',0,'yesno']],
   work_decks:[['description','Description',160],['area_m2','Area (m2)',12,'decimal'],['deck_load_kg_m2','Deck load (kg/m2)',12,'decimal'],['tie_down_spacing','Tie-down spacing',80]],
-  winches:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['wire_type','Wire type',80],['wire_length_m','Wire length (m)',12,'decimal'],['max_line_pull_kn','Max line pull (kN)',12,'decimal'],['slip_ring','Slip ring',0,'yesno']],
-  handling:[['description','Description',160],['kind','Kind',80],['location','Location',80],['swl_kg','Safe working load (kg)',12,'decimal'],['max_clearance_m','Clearance (m)',12,'decimal']],
-  cargo_cranes:[['description','Description',160],['manufacturer','Make',80],['max_reach_m','Max reach (m)',12,'decimal'],['swl_max_reach_kg','SWL at max reach (kg)',12,'decimal']],
+  winches:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['purpose','Purpose',80],['wire_type','Wire type',80],['diameter_mm','Diameter (mm)',12,'decimal'],['wire_length_m','Wire length (m)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['breaking_load_t','Breaking load (t)',12,'decimal'],['max_line_pull_kn','Max line pull (kN)',12,'decimal'],['slip_ring','Slip ring',0,'yesno'],['heave_compensated','Heave compensated',0,'yesno']],
+  handling:[['description','Description',160],['kind','Kind',80],['location','Location',80],['swl_kg','Safe working load (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['max_clearance_m','Clearance (m)',12,'decimal']],
+  cargo_cranes:[['description','Description',160],['manufacturer','Make',80],['max_reach_m','Max reach (m)',12,'decimal'],['swl_max_reach_kg','SWL at max reach (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['radius_m','Radius (m)',12,'decimal']],
   instruments:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['kind','Kind or parameter',80],['rating','Frequency, range, or depth rating',80]],
   science_power:[['description','Description',160],['source','Source',80],['ac_voltage','AC voltage',40],['ac_kw','AC power (kW)',12,'decimal']],
   comms:[['description','Description',160],['manufacturer','Make',80],['model','Model',80]]
@@ -98,9 +124,11 @@
  const CORE_FROM={
   builder:'builder',year_built:'built',loa_m:'len',beam_m:'beam',draft_m:'draft',displacement_t:'displacement',gross_tonnage_itc:'gt',
   speed_cruise_kn:'speed_cruise_kn',speed_max_kn:'speed_max_kn',range_nm:'range_nm',endurance_days:'endurance_days',endurance_limited_by:'endurance_limited_by',
-  science_berths:'berths',crew_berths:'crew_berths',crew:'crew',technicians:'technicians',hull_type:'hull_type',ice_class:'ice_class',propulsion_type:'propulsion_type',shaft_hp:'shaft_hp',
-  bow_thruster_type:'bow_thruster_type',bow_thruster_hp:'bow_thruster_hp',stern_thruster_type:'stern_thruster_type',stern_thruster_hp:'stern_thruster_hp',dp_class:'dp_class',
+  science_berths:'berths',crew_berths:'crew_berths',crew:'crew',technicians:'technicians',persons_on_board_max:'persons_on_board_max',hull_type:'hull_type',ice_class:'ice_class',ice_class_system:'ice_class_system',class_society:'class_society',class_notation:'class_notation',official_registry_number:'official_registry_number',propulsion_type:'propulsion_type',shaft_hp:'shaft_hp',
+  bow_thruster_type:'bow_thruster_type',bow_thruster_hp:'bow_thruster_hp',stern_thruster_type:'stern_thruster_type',stern_thruster_hp:'stern_thruster_hp',dp_class:'dp_class',dp_imo_class:'dp_imo_class',dp_notation:'dp_notation',
   primary_voltage:'primary_voltage',underway_data_system:'underway_data_system',internet:'internet',van_positions:'van_positions',van_power:'van_power',van_sea_water:'van_sea_water',
+  noise_standard:'noise_standard',has_moon_pool:'has_moon_pool',moon_pool_length_m:'moon_pool_length_m',moon_pool_width_m:'moon_pool_width_m',supports_rov:'supports_rov',supports_auv:'supports_auv',supports_hov:'supports_hov',
+  fuel_capacity_m3:'fuel_capacity_m3',fresh_water_capacity_m3:'fresh_water_capacity_m3',installed_power_kw:'installed_power_kw',has_helideck:'has_helideck',helideck_d_value_m:'helideck_d_value_m',helicopter_hangar_capacity:'helicopter_hangar_capacity',normal_operating_area:'normal_operating_area',capability_tags:'capability_tags',
   inspection_date:'inspection_date',last_overhaul:'last_overhaul',last_drydock:'last_drydock'
  };
  const FIELD_CORE={};
@@ -119,12 +147,23 @@
   ['primary_voltage','Ship-service voltage'],['underway_data_system','Underway data system'],
   ['internet','Internet'],['van_positions','Van positions'],['van_power','Van power'],['van_sea_water','Van seawater']
  ];
+ const PUBLIC_GROUPS=[
+  ['Classification',[['class_society','Classification society'],['class_notation','Class notation'],['official_registry_number','Official registry number']]],
+  ['Ice',[['ice_class_system','Ice class system']]],
+  ['Dynamic positioning',[['dp_imo_class','IMO DP class'],['dp_notation','DP notation']]],
+  ['Acoustics',[['noise_standard','Noise standard']]],
+  ['Science support',[['has_moon_pool','Moon pool'],['moon_pool_length_m','Moon pool length','m'],['moon_pool_width_m','Moon pool width','m'],['supports_rov','ROV support'],['supports_auv','AUV support'],['supports_hov','HOV support'],['capability_tags','Capability tags']]],
+  ['Accommodation',[['persons_on_board_max','Persons on board (max)']]],
+  ['Tanks and power',[['fuel_capacity_m3','Fuel capacity','m3'],['fresh_water_capacity_m3','Fresh water capacity','m3'],['installed_power_kw','Installed power','kW']]],
+  ['Helideck',[['has_helideck','Helideck'],['helideck_d_value_m','Helideck D-value','m'],['helicopter_hangar_capacity','Helicopter hangar capacity']]],
+  ['Operating area',[['normal_operating_area','Normal operating area']]]
+ ];
  const PUBLIC_CARDS=[
   ['labs','Laboratories',[['description','Description'],['use','Use'],['area_m2','Area (m2)'],['air_conditioned','Air conditioned']]],
   ['work_decks','Working decks',[['description','Description'],['area_m2','Area (m2)'],['deck_load_kg_m2','Deck load (kg/m2)'],['tie_down_spacing','Tie-down spacing']]],
-  ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['wire_type','Wire type'],['wire_length_m','Wire length (m)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring']]],
-  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['max_clearance_m','Clearance (m)']]],
-  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)']]],
+  ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['purpose','Purpose'],['wire_type','Wire type'],['diameter_mm','Diameter (mm)'],['wire_length_m','Wire length (m)'],['swl_t','SWL (t)'],['breaking_load_t','Breaking load (t)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring'],['heave_compensated','Heave compensated']]],
+  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)']]],
+  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)']]],
   ['instruments','Science instruments and sensors',[['description','Description'],['manufacturer','Make'],['model','Model'],['kind','Kind'],['rating','Frequency, range, or depth rating']]],
   ['science_power','Science power',[['description','Description'],['source','Source'],['ac_voltage','AC voltage'],['ac_kw','AC power (kW)']]],
   ['comms','Primary communications',[['description','Description'],['manufacturer','Make'],['model','Model']]]
@@ -180,11 +219,14 @@
  }
  function scalar(raw){
   if(raw==null||raw==='')return '';
+  if(typeof raw==='boolean')return raw?'yes':'no';
   if(typeof raw==='object'){
-   if(Array.isArray(raw))return '';
+   if(Array.isArray(raw))return raw.map(item=>str(item).trim()).filter(Boolean).join(',');
    if(own(raw,'value'))return scalar(raw.value);
    return '';
   }
+  if(raw===true||raw==='true')return 'yes';
+  if(raw===false||raw==='false')return 'no';
   return raw;
  }
  function firstNum(s){const m=str(s).replace(/,/g,'').match(/(\d+(?:\.\d+)?)/);return m?m[1]:''}
@@ -448,6 +490,10 @@
    const el=els.fields[f.id];if(!el)return;
    const row=st.fields[f.id];
    if(el.input.value!==row.value)el.input.value=row.value;
+   if(f.kind==='tags'){
+    const on=new Set(String(row.value||'').split(',').map(s=>s.trim()).filter(Boolean));
+    document.querySelectorAll('#f-'+f.id+'-boxes input[type=checkbox]').forEach(cb=>{cb.checked=on.has(cb.value)});
+   }
    mark(f.id);
    if(el.hint){el.hint.textContent=isDemoVessel()?exampleHint():COMPILED_HINT;el.hint.hidden=!row.base}
   });
@@ -516,6 +562,11 @@
    input=h('select',{class:'form-select',id},h('option',{value:'active'},'Active'),h('option',{value:'out of service'},'Out of service'),h('option',{value:'under construction'},'Under construction'));
   }else if(f.kind==='yesno'){
    input=h('select',{class:'form-select',id},h('option',{value:''},''),h('option',{value:'yes'},'Yes'),h('option',{value:'no'},'No'));
+  }else if(f.kind==='enum'){
+   input=h('select',{class:'form-select',id},h('option',{value:''},''));
+   (f.options||[]).forEach(([val,lab])=>input.append(h('option',{value:String(val)},lab)));
+  }else if(f.kind==='tags'){
+   input=h('input',{class:'form-control',id,type:'hidden'});
   }else if(f.kind==='date'){
    input=h('input',{class:'form-control',id,type:'date'});
   }else{
@@ -528,12 +579,30 @@
   input.setAttribute('aria-describedby',[f.help?id+'-help':'',err.id].filter(Boolean).join(' '));
   const flag=h('div',{class:'small rv-changed-flag',id:'chg-'+f.id},'Changed');flag.hidden=true;
   const hint=h('div',{class:'form-text rv-prefill-hint'},COMPILED_HINT);hint.hidden=true;
-  input.addEventListener('input',()=>{st.fields[f.id].value=input.value;mark(f.id);progress()});
-  const kids=[h('label',{class:'form-label fw-semibold small mb-1',for:id},f.label),input];
+  if(f.kind!=='tags')input.addEventListener('input',()=>{st.fields[f.id].value=input.value;mark(f.id);progress()});
+  if(f.kind==='enum')input.addEventListener('change',()=>{st.fields[f.id].value=input.value;mark(f.id);progress()});
+  const kids=[h('label',{class:'form-label fw-semibold small mb-1',for:id},f.label)];
+  if(f.kind==='tags'){
+   const box=h('div',{class:'d-flex flex-wrap gap-2',id:id+'-boxes'});
+   (f.options||[]).forEach(([val,lab])=>{
+    const cid=id+'-'+val;
+    const cb=h('input',{type:'checkbox',class:'form-check-input',id:cid,value:val});
+    cb.addEventListener('change',()=>{
+     const on=[...box.querySelectorAll('input:checked')].map(n=>n.value);
+     st.fields[f.id].value=on.join(',');
+     input.value=st.fields[f.id].value;
+     mark(f.id);progress();
+    });
+    box.append(h('div',{class:'form-check'},cb,h('label',{class:'form-check-label small',for:cid},lab)));
+   });
+   kids.push(input,box);
+  }else{
+   kids.push(input);
+  }
   if(f.help)kids.push(h('div',{class:'form-text',id:id+'-help'},f.help));
   kids.push(hint,flag,err);
   if(f.id==='url')kids.push(h('div',{class:'form-text',id:'url-also'}));
-  const wrap=h('div',{class:'col-12 col-md-6 col-lg-4 rv-core-field','data-core-field':f.id},...kids);
+  const wrap=h('div',{class:f.kind==='tags'?'col-12 rv-core-field':'col-12 col-md-6 col-lg-4 rv-core-field','data-core-field':f.id},...kids);
   els.fields[f.id]={input,flag,hint,err};
   return wrap;
  }
@@ -881,8 +950,12 @@
    const key=REGISTRY_CHANGE[f.id];
    if(key&&nv!==ov)changes.push({field:key,old:ov||null,new:nv||null});
    if(f.core&&nv){
-    const out=f.kind==='decimal'||f.kind==='int'||f.kind==='year'?numOrNull(nv):nv;
-    if(out!=null&&out!=='')core[f.core]=out;
+    let out;
+    if(f.kind==='decimal'||f.kind==='int'||f.kind==='year')out=numOrNull(nv);
+    else if(f.kind==='tags')out=nv.split(',').map(s=>s.trim()).filter(Boolean);
+    else if(f.id==='dp_imo_class')out=numOrNull(nv);
+    else out=nv;
+    if(out!=null&&out!==''&&!(Array.isArray(out)&&!out.length))core[f.core]=out;
    }
   });
   if(included('core-refit')){
@@ -1100,13 +1173,30 @@
 
  function publicText(raw){
   if(raw==null||raw==='')return '';
+  if(typeof raw==='boolean')return raw?'Yes':'No';
   if(typeof raw==='object'){
-   if(Array.isArray(raw))return '';
+   if(Array.isArray(raw)){
+    const tags=CAPABILITY_TAGS.reduce((m,pair)=>{m[pair[0]]=pair[1];return m},{});
+    return raw.map(item=>{
+     const s=str(item).trim();
+     return tags[s]||s;
+    }).filter(Boolean).join('; ');
+   }
    if(own(raw,'value'))return publicText(raw.value);
    return '';
   }
   const s=str(raw).trim();
   if(!s||s==='null')return '';
+  if(s==='yes'||s==='true')return 'Yes';
+  if(s==='no'||s==='false')return 'No';
+  const tags=CAPABILITY_TAGS.reduce((m,pair)=>{m[pair[0]]=pair[1];return m},{});
+  if(own(tags,s))return tags[s];
+  const ice=ICE_CLASS_SYSTEM.find(p=>p[0]===s);
+  if(ice)return ice[1];
+  const soc=CLASS_SOCIETY.find(p=>p[0]===s);
+  if(soc)return soc[1];
+  const dp=DP_IMO.find(p=>p[0]===s||p[0]===String(raw));
+  if(dp)return dp[1];
   return s;
  }
  function renderPublic(v){
@@ -1122,6 +1212,17 @@
    dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},label),h('dd',{class:'col-7 col-sm-8 mb-1'},unit?text+' '+unit:text));
   });
   const blocks=[];
+  PUBLIC_GROUPS.forEach(([title,rows])=>{
+   const g=h('dl',{class:'row small mb-0'});
+   let gn=0;
+   rows.forEach(([key,label,unit])=>{
+    const text=publicText(core[key]);
+    if(!text)return;
+    gn++;n++;
+    g.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},label),h('dd',{class:'col-7 col-sm-8 mb-1'},unit?text+' '+unit:text));
+   });
+   if(gn)blocks.push(h('div',{class:'mt-3'},h('h3',{class:'h6'},title),g));
+  });
   PUBLIC_CARDS.forEach(([key,title,fields])=>{
    const arr=Array.isArray(core[key])?core[key]:[];
    const vis=arr.filter(it=>it&&typeof it==='object');

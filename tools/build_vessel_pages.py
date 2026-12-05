@@ -28,6 +28,12 @@ import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+import sys
+
+TOOLS = Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+import vessel_spec_fields as SF  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VESSELS_DIR = ROOT / "vessels"
@@ -213,6 +219,9 @@ SPEC_LABELS = {
     "area_of_operations": "Area of operations",
     "home_port": "Home port",
 }
+SPEC_CATALOG = SF.load_catalog()
+SPEC_FOREIGN_KEYS = SF.grouped_keys(SPEC_CATALOG)
+SPEC_LABELS.update(SF.labels(SPEC_CATALOG))
 
 UNIT_SUFFIX = {
     "m": " m",
@@ -225,6 +234,7 @@ UNIT_SUFFIX = {
     "L": " L",
     "L/day": " L/day",
     "hp": " hp",
+    "kW": " kW",
     "tons": " tons",
 }
 
@@ -358,10 +368,14 @@ def legacy_ids(text: str) -> dict:
     return found
 
 
-def spec_text(field: dict) -> str:
+def spec_text(field: dict, key: str = "") -> str:
+    if key in SPEC_FOREIGN_KEYS:
+        return fold_dashes(SF.format_spec_value(key, field, SPEC_CATALOG))
     value = field.get("value")
     unit = field.get("unit")
-    if isinstance(value, str) and value.strip():
+    if isinstance(value, bool):
+        text = "yes" if value else "no"
+    elif isinstance(value, str) and value.strip():
         text = value.strip()
     elif isinstance(value, (int, float)) and not isinstance(value, bool):
         text = num_text(value) + UNIT_SUFFIX.get(unit or "", "")
@@ -665,6 +679,11 @@ def page_json_ld(
     if gt_value is not None and not unresolved_conflict(cat, vid, gt_key or "gt", gt_value):
         extras.append({"@type": "PropertyValue", "name": "Gross tonnage (ITC)", "value": gt_value})
     extras.append({"@type": "PropertyValue", "name": "Registry status", "value": status})
+    for _gid, _glabel, rows in SF.group_filled(spec_fields, SPEC_CATALOG):
+        for key, flabel, field in rows:
+            text = spec_text(field, key)
+            if text:
+                extras.append({"@type": "PropertyValue", "name": flabel, "value": fold_dashes(text)})
 
     same = []
     if qid:
@@ -816,8 +835,8 @@ def dl_rows(rows: list) -> str:
     return "".join(parts)
 
 
-def sourced_value(field: dict) -> str:
-    text = spec_text(field)
+def sourced_value(field: dict, key: str = "") -> str:
+    text = spec_text(field, key)
     source = safe_url(field.get("source_url"))
     bits = esc(text)
     as_of = str(field.get("as_of") or "")
@@ -1010,11 +1029,16 @@ def page_html(cat: Catalog, vid: str) -> str:
 
     spec_rows = []
     for key, field in spec_fields.items():
-        if key in promoted or not isinstance(field, dict):
+        if key in promoted or key in SPEC_FOREIGN_KEYS or not isinstance(field, dict):
             continue
         if field.get("value") is None and not (field.get("published") or {}).get("text"):
             continue
-        spec_rows.append((SPEC_LABELS.get(key, key.replace("_", " ")), sourced_value(field)))
+        spec_rows.append((SPEC_LABELS.get(key, key.replace("_", " ")), sourced_value(field, key)))
+    foreign_groups = []
+    for _gid, glabel, rows in SF.group_filled(spec_fields, SPEC_CATALOG):
+        rendered = [(flabel, sourced_value(field, key)) for key, flabel, field in rows]
+        if rendered:
+            foreign_groups.append((glabel, rendered))
 
     extra_rows = []
     for row in extra.get("specs") or []:
@@ -1162,10 +1186,18 @@ def page_html(cat: Catalog, vid: str) -> str:
     )
 
     spec_block = ""
-    if spec_rows or extra_rows:
+    if spec_rows or extra_rows or foreign_groups:
         spec_block = '<h2 class="h4 mt-5 mb-3">Sourced specifications</h2><div class="row g-4">'
         if spec_rows:
             spec_block += '<div class="col-12"><dl class="row mb-0">' + dl_rows(spec_rows) + "</dl></div>"
+        for glabel, rows in foreign_groups:
+            spec_block += (
+                '<div class="col-12"><h3 class="h5">'
+                + esc(glabel)
+                + '</h3><dl class="row mb-0">'
+                + dl_rows(rows)
+                + "</dl></div>"
+            )
         if extra_rows:
             spec_block += '<div class="col-12"><h3 class="h5">More specifications</h3><dl class="row mb-0">' + dl_rows(extra_rows) + "</dl></div>"
         spec_block += "</div>"
@@ -1498,6 +1530,22 @@ def self_test() -> int:
         and ">Website<" not in western_html,
     )
     check_case("atlantis json ld dashes", "\u2013" not in atl_blob and "\u2014" not in atl_blob)
+    check_case(
+        "atlantis omits empty foreign spec groups",
+        '<h3 class="h5">Classification</h3>' not in atlantis_html
+        and "Persons on board (max)" not in atlantis_html
+        and ld_prop(atl_v, "Classification society") is None
+        and ld_prop(atl_v, "IMO DP class") is None,
+    )
+    foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
+    foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)
+    check_case(
+        "foreign sample groups render",
+        [g[1] for g in foreign_groups] == [g["label"] for g in SPEC_CATALOG["groups"]]
+        and "yes" in spec_text(foreign["fields"]["has_moon_pool"], "has_moon_pool")
+        and "no" in spec_text(foreign["fields"]["supports_hov"], "supports_hov")
+        and "example.org" not in page_html(cat, "MV-0112"),
+    )
 
     armstrong_ld = ld_script(armstrong)
     arm_v = ld_node(armstrong_ld, "Vehicle") or {}
