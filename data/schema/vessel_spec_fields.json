@@ -1,0 +1,374 @@
+{
+  "schema": "rv-vessel-specs-fields/2026-12",
+  "license": "CC BY 4.0",
+  "attribution": "Data compiled by Doug White / researchvessels.org",
+  "note": "Catalog of Tier 1 and Tier 2 specification fields added for foreign and international sheets. Values live in data/vessel_specs.json using the same sourced value object as rv-vessel-specs/2026-12 (value, unit, published, source_url, as_of). Null means unknown. This file is not fleet data. ice_class and dp_class already exist as verbatim text; dp_imo_class is the IMO integer class beside that text.",
+  "unknown": "JSON null. Do not store blank, dash, n/a, none, or TBD as a stand-in for unknown.",
+  "none_versus_unknown": {
+    "boolean": "true = published yes, false = published no, null = unknown. A false value is shown as no.",
+    "dp_imo_class": "0 = published none or IMO equipment class 0, 1/2/3 = IMO class, null = unknown. Never infer a class from the words dynamic positioning alone.",
+    "ice_class": "Store the notation as published. The word none is allowed when the source prints it. Do not invent none when the source is silent."
+  },
+  "groups": [
+    {
+      "id": "classification",
+      "label": "Classification",
+      "keys": ["class_society", "class_notation", "official_registry_number"]
+    },
+    {
+      "id": "ice",
+      "label": "Ice",
+      "keys": ["ice_class_system"]
+    },
+    {
+      "id": "dynamic_positioning",
+      "label": "Dynamic positioning",
+      "keys": ["dp_imo_class", "dp_notation"]
+    },
+    {
+      "id": "acoustics",
+      "label": "Acoustics",
+      "keys": ["noise_standard"]
+    },
+    {
+      "id": "science_support",
+      "label": "Science support",
+      "keys": ["has_moon_pool", "moon_pool_length_m", "moon_pool_width_m", "supports_rov", "supports_auv", "supports_hov", "capability_tags"]
+    },
+    {
+      "id": "accommodation",
+      "label": "Accommodation",
+      "keys": ["persons_on_board_max"]
+    },
+    {
+      "id": "lifting_gear",
+      "label": "Lifting gear",
+      "keys": ["lifting_gear"]
+    },
+    {
+      "id": "winches",
+      "label": "Winches",
+      "keys": ["winches"]
+    },
+    {
+      "id": "tanks_and_power",
+      "label": "Tanks and power",
+      "keys": ["fuel_capacity_m3", "fresh_water_capacity_m3", "installed_power_kw"]
+    },
+    {
+      "id": "helideck",
+      "label": "Helideck",
+      "keys": ["has_helideck", "helideck_d_value_m", "helicopter_hangar_capacity"]
+    },
+    {
+      "id": "operating_area",
+      "label": "Operating area",
+      "keys": ["normal_operating_area"]
+    }
+  ],
+  "enums": {
+    "class_society": [
+      {"value": "LR", "label": "Lloyd's Register (LR)"},
+      {"value": "DNV", "label": "DNV"},
+      {"value": "BV", "label": "Bureau Veritas (BV)"},
+      {"value": "ABS", "label": "American Bureau of Shipping (ABS)"},
+      {"value": "GL", "label": "Germanischer Lloyd (GL)"},
+      {"value": "RINA", "label": "RINA"},
+      {"value": "NK", "label": "Nippon Kaiji Kyokai (ClassNK)"},
+      {"value": "CCS", "label": "China Classification Society (CCS)"},
+      {"value": "other", "label": "Other (name the society in class_notation)"}
+    ],
+    "ice_class_system": [
+      {"value": "polar_class", "label": "IACS Polar Class"},
+      {"value": "finnish_swedish", "label": "Finnish-Swedish ice class"},
+      {"value": "class_society", "label": "Class society ice notation"},
+      {"value": "canadian_arctic", "label": "Canadian Arctic Class"},
+      {"value": "other", "label": "Other ice rule system"}
+    ],
+    "dp_imo_class": [
+      {"value": 0, "label": "None (IMO equipment class 0)"},
+      {"value": 1, "label": "IMO equipment class 1"},
+      {"value": 2, "label": "IMO equipment class 2"},
+      {"value": 3, "label": "IMO equipment class 3"}
+    ],
+    "lifting_gear_type": [
+      {"value": "a_frame", "label": "A-frame"},
+      {"value": "j_frame", "label": "J-frame"},
+      {"value": "crane", "label": "Crane"},
+      {"value": "gantry", "label": "Gantry"},
+      {"value": "sliding_beam", "label": "Sliding beam"},
+      {"value": "boom", "label": "Boom"}
+    ],
+    "capability_tags": [
+      {"value": "seismic_2d", "label": "2D seismic"},
+      {"value": "seismic_3d", "label": "3D seismic"},
+      {"value": "trawl", "label": "Trawl"},
+      {"value": "fisheries_acoustics", "label": "Fisheries acoustics"},
+      {"value": "coring_piston", "label": "Piston coring"},
+      {"value": "multibeam_deep", "label": "Deep multibeam"},
+      {"value": "rov_support", "label": "ROV support"},
+      {"value": "auv_support", "label": "AUV support"},
+      {"value": "hov_support", "label": "HOV support"},
+      {"value": "mooring_ops", "label": "Mooring operations"},
+      {"value": "ice_operations", "label": "Ice operations"},
+      {"value": "drilling", "label": "Drilling"},
+      {"value": "clean_chemistry", "label": "Clean chemistry"}
+    ]
+  },
+  "row_objects": {
+    "lifting_gear": {
+      "keys": ["type", "location", "swl_t", "outreach_m", "radius_m", "note", "source_url", "as_of"],
+      "required": ["type"],
+      "types": {
+        "type": "enum:lifting_gear_type",
+        "location": "text",
+        "swl_t": "number",
+        "outreach_m": "number",
+        "radius_m": "number",
+        "note": "text",
+        "source_url": "url",
+        "as_of": "date"
+      }
+    },
+    "winches": {
+      "keys": ["purpose", "cable_type", "diameter_mm", "length_m", "swl_t", "breaking_load_t", "heave_compensated", "note", "source_url", "as_of"],
+      "required": [],
+      "types": {
+        "purpose": "text",
+        "cable_type": "text",
+        "diameter_mm": "number",
+        "length_m": "number",
+        "swl_t": "number",
+        "breaking_load_t": "number",
+        "heave_compensated": "boolean",
+        "note": "text",
+        "source_url": "url",
+        "as_of": "date"
+      }
+    }
+  },
+  "fields": {
+    "class_society": {
+      "label": "Classification society",
+      "type": "enum",
+      "enum": "class_society",
+      "unit": null,
+      "tier": 1,
+      "core": "class_society",
+      "group": "classification",
+      "help": "Short society code as published. Use other when the society is not in the list, and put the name in class_notation."
+    },
+    "class_notation": {
+      "label": "Class notation",
+      "type": "text",
+      "unit": null,
+      "tier": 1,
+      "core": "class_notation",
+      "group": "classification",
+      "help": "The full class string as published. Do not normalize."
+    },
+    "ice_class_system": {
+      "label": "Ice class system",
+      "type": "enum",
+      "enum": "ice_class_system",
+      "unit": null,
+      "tier": 1,
+      "core": "ice_class_system",
+      "group": "ice",
+      "help": "Which rule system ice_class uses. A second rating stays in class_notation."
+    },
+    "dp_imo_class": {
+      "label": "IMO DP class",
+      "type": "enum",
+      "enum": "dp_imo_class",
+      "unit": null,
+      "tier": 1,
+      "core": "dp_imo_class",
+      "group": "dynamic_positioning",
+      "help": "IMO MSC.1/Circ.645 equipment class. 0 means none. Null means unknown. Map a class society notation only when the notation itself states the class, and cite dp_notation."
+    },
+    "dp_notation": {
+      "label": "DP notation",
+      "type": "text",
+      "unit": null,
+      "tier": 1,
+      "core": "dp_notation",
+      "group": "dynamic_positioning",
+      "help": "Verbatim class society DP notation, for example DYNAPOS AM/AT R or DP(AM)."
+    },
+    "noise_standard": {
+      "label": "Noise standard",
+      "type": "text",
+      "unit": null,
+      "tier": 1,
+      "core": "noise_standard",
+      "group": "acoustics",
+      "help": "The named standard, for example ICES CRR 209 or DNV Silent-R. Not a yes/no. Fill only when an operator or class statement names it."
+    },
+    "has_moon_pool": {
+      "label": "Moon pool",
+      "type": "boolean",
+      "unit": null,
+      "tier": 1,
+      "core": "has_moon_pool",
+      "group": "science_support",
+      "help": "A shaft through the hull for deploying gear. Drop keels, gondolas and gates are not moon pools."
+    },
+    "moon_pool_length_m": {
+      "label": "Moon pool length",
+      "type": "number",
+      "unit": "m",
+      "tier": 1,
+      "core": "moon_pool_length_m",
+      "group": "science_support",
+      "help": "Length of the moon pool opening, metres, only when published."
+    },
+    "moon_pool_width_m": {
+      "label": "Moon pool width",
+      "type": "number",
+      "unit": "m",
+      "tier": 1,
+      "core": "moon_pool_width_m",
+      "group": "science_support",
+      "help": "Width of the moon pool opening, metres, only when published."
+    },
+    "supports_rov": {
+      "label": "ROV support",
+      "type": "boolean",
+      "unit": null,
+      "tier": 1,
+      "core": "supports_rov",
+      "group": "science_support",
+      "help": "The ship publishes launch and recovery support for an ROV. Name vehicles in a note. This is not a claim that a vehicle is on board."
+    },
+    "supports_auv": {
+      "label": "AUV support",
+      "type": "boolean",
+      "unit": null,
+      "tier": 1,
+      "core": "supports_auv",
+      "group": "science_support",
+      "help": "The ship publishes launch and recovery support for an AUV. Name vehicles in a note."
+    },
+    "supports_hov": {
+      "label": "HOV support",
+      "type": "boolean",
+      "unit": null,
+      "tier": 1,
+      "core": "supports_hov",
+      "group": "science_support",
+      "help": "The ship publishes launch and recovery support for a human occupied vehicle. Name vehicles in a note."
+    },
+    "persons_on_board_max": {
+      "label": "Persons on board (max)",
+      "type": "integer",
+      "unit": "person",
+      "tier": 1,
+      "core": "persons_on_board_max",
+      "group": "accommodation",
+      "help": "Certified total complement. Do not sum berth fields to get this number."
+    },
+    "lifting_gear": {
+      "label": "Lifting gear",
+      "type": "array",
+      "row": "lifting_gear",
+      "unit": null,
+      "tier": 2,
+      "core": null,
+      "group": "lifting_gear",
+      "help": "A-frames, cranes, gantries, sliding beams and booms. Safe working load in metric tonnes. Convert kN at 1 t = 9.80665 kN. State radius for a crane rating. Operator Core profile handling and cargo crane cards stay the inventory path for US sheets."
+    },
+    "winches": {
+      "label": "Winches",
+      "type": "array",
+      "row": "winches",
+      "unit": null,
+      "tier": 2,
+      "core": null,
+      "group": "winches",
+      "help": "Winch table: purpose, cable type, diameter, length, SWL, breaking load, heave compensation. Distinct from Core profile winch cards, which remain the operator inventory path."
+    },
+    "fuel_capacity_m3": {
+      "label": "Fuel capacity",
+      "type": "number",
+      "unit": "m3",
+      "tier": 2,
+      "core": "fuel_capacity_m3",
+      "group": "tanks_and_power",
+      "help": "Fuel tank capacity in cubic metres. Distinct from fuel_capacity_l (US gallons converted to litres). Convert mass only with a stated density. Litres divide by 1,000."
+    },
+    "fresh_water_capacity_m3": {
+      "label": "Fresh water capacity",
+      "type": "number",
+      "unit": "m3",
+      "tier": 2,
+      "core": "fresh_water_capacity_m3",
+      "group": "tanks_and_power",
+      "help": "Fresh water tank capacity in cubic metres."
+    },
+    "installed_power_kw": {
+      "label": "Installed power",
+      "type": "number",
+      "unit": "kW",
+      "tier": 2,
+      "core": "installed_power_kw",
+      "group": "tanks_and_power",
+      "help": "Total installed power in kilowatts. Say in a note whether the figure is total installed, main engines, propulsion motors or auxiliaries. Prefer a published kW figure; do not convert horsepower unless the source names the horsepower kind."
+    },
+    "has_helideck": {
+      "label": "Helideck",
+      "type": "boolean",
+      "unit": null,
+      "tier": 2,
+      "core": "has_helideck",
+      "group": "helideck",
+      "help": "A published helicopter deck. Hangar area on UNOLS sheets stays on the Core hangar/CTD staging field when that is what the sheet prints."
+    },
+    "helideck_d_value_m": {
+      "label": "Helideck D-value",
+      "type": "number",
+      "unit": "m",
+      "tier": 2,
+      "core": "helideck_d_value_m",
+      "group": "helideck",
+      "help": "Helideck D-value in metres when published."
+    },
+    "helicopter_hangar_capacity": {
+      "label": "Helicopter hangar capacity",
+      "type": "integer",
+      "unit": "aircraft",
+      "tier": 2,
+      "core": "helicopter_hangar_capacity",
+      "group": "helideck",
+      "help": "How many helicopters the hangar is published as holding."
+    },
+    "capability_tags": {
+      "label": "Capability tags",
+      "type": "tags",
+      "enum": "capability_tags",
+      "unit": null,
+      "tier": 2,
+      "core": "capability_tags",
+      "group": "science_support",
+      "help": "Controlled list of what the ship is published as suitable for. Assign only from an operator or class statement, not from trade press."
+    },
+    "normal_operating_area": {
+      "label": "Normal operating area",
+      "type": "text",
+      "unit": null,
+      "tier": 2,
+      "core": "normal_operating_area",
+      "group": "operating_area",
+      "help": "Operator description of where the ship normally works. Distinct from NOAA area_of_operations and from a regulatory class of voyage."
+    },
+    "official_registry_number": {
+      "label": "Official registry number",
+      "type": "text",
+      "unit": null,
+      "tier": 2,
+      "core": "official_registry_number",
+      "group": "classification",
+      "help": "National registry or official number as published."
+    }
+  }
+}

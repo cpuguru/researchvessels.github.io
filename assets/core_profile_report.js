@@ -44,6 +44,9 @@
   {id:'flag',sec:'core-identity',label:'Flag state'},
   {id:'status',sec:'core-identity',label:'Status'},
   {id:'url',sec:'core-identity',label:'Ship web page'},
+  {id:'class_society',sec:'core-identity',label:'Classification society'},
+  {id:'class_notation',sec:'core-identity',label:'Class notation'},
+  {id:'official_registry_number',sec:'core-identity',label:'Official registry number'},
   {id:'len',sec:'core-specs',label:'Length overall (m)'},
   {id:'beam',sec:'core-specs',label:'Beam (m)'},
   {id:'draft',sec:'core-specs',label:'Navigational draft (m)'},
@@ -58,8 +61,10 @@
   {id:'crew_berths',sec:'core-capacity',label:'Crew berths'},
   {id:'crew',sec:'core-capacity',label:'Normal crew'},
   {id:'technicians',sec:'core-capacity',label:'Technicians'},
+  {id:'persons_on_board_max',sec:'core-capacity',label:'Persons on board (max)'},
   {id:'hull_type',sec:'core-propulsion',label:'Hull type'},
   {id:'ice_class',sec:'core-propulsion',label:'Ice class'},
+  {id:'ice_class_system',sec:'core-propulsion',label:'Ice class system'},
   {id:'propulsion_type',sec:'core-propulsion',label:'Propulsion type'},
   {id:'shaft_hp',sec:'core-propulsion',label:'Shaft horsepower'},
   {id:'bow_thruster_type',sec:'core-propulsion',label:'Bow thruster type'},
@@ -67,6 +72,8 @@
   {id:'stern_thruster_type',sec:'core-propulsion',label:'Stern thruster type'},
   {id:'stern_thruster_hp',sec:'core-propulsion',label:'Stern thruster horsepower'},
   {id:'dp_class',sec:'core-propulsion',label:'Dynamic positioning class'},
+  {id:'dp_imo_class',sec:'core-propulsion',label:'IMO DP class'},
+  {id:'dp_notation',sec:'core-propulsion',label:'DP notation'},
   {id:'rebuilt_year',sec:'core-refit',label:'Last conversion (year)'},
   {id:'rebuilt_note',sec:'core-refit',label:'Rebuild note'},
   {id:'rebuilt_source',sec:'core-refit',label:'Rebuild source'},
@@ -78,7 +85,22 @@
   {id:'internet',sec:'core-service',label:'Internet'},
   {id:'van_positions',sec:'core-service',label:'Van positions'},
   {id:'van_power',sec:'core-service',label:'Van power'},
-  {id:'van_sea_water',sec:'core-service',label:'Van seawater'}
+  {id:'van_sea_water',sec:'core-service',label:'Van seawater'},
+  {id:'noise_standard',sec:'core-service',label:'Noise standard'},
+  {id:'has_moon_pool',sec:'core-service',label:'Moon pool'},
+  {id:'moon_pool_length_m',sec:'core-service',label:'Moon pool length (m)'},
+  {id:'moon_pool_width_m',sec:'core-service',label:'Moon pool width (m)'},
+  {id:'supports_rov',sec:'core-service',label:'ROV support'},
+  {id:'supports_auv',sec:'core-service',label:'AUV support'},
+  {id:'supports_hov',sec:'core-service',label:'HOV support'},
+  {id:'fuel_capacity_m3',sec:'core-service',label:'Fuel capacity (m3)'},
+  {id:'fresh_water_capacity_m3',sec:'core-service',label:'Fresh water capacity (m3)'},
+  {id:'installed_power_kw',sec:'core-service',label:'Installed power (kW)'},
+  {id:'has_helideck',sec:'core-service',label:'Helideck'},
+  {id:'helideck_d_value_m',sec:'core-service',label:'Helideck D-value (m)'},
+  {id:'helicopter_hangar_capacity',sec:'core-service',label:'Helicopter hangar capacity'},
+  {id:'normal_operating_area',sec:'core-service',label:'Normal operating area'},
+  {id:'capability_tags',sec:'core-service',label:'Capability tags'}
  ];
  const SUMMARY=[
   ['len','Length','m'],
@@ -97,9 +119,9 @@
  const CARDS=[
   ['labs','Laboratories',[['description','Description'],['use','Use'],['area_m2','Area (m2)'],['air_conditioned','Air conditioned']]],
   ['work_decks','Working decks',[['description','Description'],['area_m2','Area (m2)'],['deck_load_kg_m2','Deck load (kg/m2)'],['tie_down_spacing','Tie-down spacing']]],
-  ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['wire_type','Wire type'],['wire_length_m','Wire length (m)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring']]],
-  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['max_clearance_m','Clearance (m)']]],
-  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)']]],
+  ['winches','Winches',[['description','Description'],['manufacturer','Make'],['model','Model'],['purpose','Purpose'],['wire_type','Wire type'],['diameter_mm','Diameter (mm)'],['wire_length_m','Wire length (m)'],['swl_t','SWL (t)'],['breaking_load_t','Breaking load (t)'],['max_line_pull_kn','Max line pull (kN)'],['slip_ring','Slip ring'],['heave_compensated','Heave compensated']]],
+  ['handling','A-frames and handling',[['description','Description'],['kind','Kind'],['location','Location'],['swl_kg','Safe working load (kg)'],['swl_t','SWL (t)'],['outreach_m','Outreach (m)'],['radius_m','Radius (m)'],['max_clearance_m','Clearance (m)']]],
+  ['cargo_cranes','Cargo cranes',[['description','Description'],['manufacturer','Make'],['max_reach_m','Max reach (m)'],['swl_max_reach_kg','SWL at max reach (kg)'],['swl_t','SWL (t)'],['radius_m','Radius (m)']]],
   ['instruments','Science instruments and sensors',[['description','Description'],['manufacturer','Make'],['model','Model'],['kind','Kind or parameter'],['rating','Frequency, range, or depth rating']]],
   ['science_power','Science power',[['description','Description'],['source','Source'],['ac_voltage','AC voltage'],['ac_kw','AC power (kW)']]],
   ['comms','Primary communications',[['description','Description'],['manufacturer','Make'],['model','Model']]]
@@ -149,7 +171,8 @@
  function fieldValue(fields,id){
   if(!fields||typeof fields!=='object')return '';
   const row=fields[id];
-  if(row&&typeof row==='object'&&!Array.isArray(row)&&Object.prototype.hasOwnProperty.call(row,'value'))return plain(row.value);
+  if(Array.isArray(row))return plain(row.map(x=>x==null?'':String(x)).filter(Boolean).join('; '));
+  if(row&&typeof row==='object'&&Object.prototype.hasOwnProperty.call(row,'value'))return fieldValue({v:row.value},'v');
   return plain(row);
  }
  function withUnit(value,unit){

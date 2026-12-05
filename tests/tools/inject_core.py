@@ -50,4 +50,27 @@ for v in vessels:
 if not hit:
     raise SystemExit("MV-0423 not in vessels.js")
 write_js(vessels, "vessels.js", "RV_VESSELS")
+
+specs_path = DEST / "data" / "vessel_specs.js"
+if specs_path.exists():
+    specs = read_js("vessel_specs.js", "RV_VESSEL_SPECS")
+    rec = (specs.get("vessels") or {}).get("MV-0423")
+    if not rec:
+        raise SystemExit("MV-0423 not in vessel_specs.js")
+    fields = rec.setdefault("fields", {})
+    fields["class_notation"] = {
+        "value": "ABS " + P,
+        "unit": None,
+        "published": {"text": "ABS " + P, "number": None, "unit": None},
+        "source_url": "https://example.org/hostile-class",
+        "as_of": "2026-12-04",
+    }
+    fields["supports_hov"] = {
+        "value": False,
+        "unit": None,
+        "published": {"text": "no HOV " + P, "number": None, "unit": None},
+        "source_url": "https://example.org/hostile-hov",
+        "as_of": "2026-12-04",
+    }
+    write_js(specs, "vessel_specs.js", "RV_VESSEL_SPECS")
 print("core profile injection written")
