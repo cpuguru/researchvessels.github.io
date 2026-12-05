@@ -101,7 +101,8 @@ INTEGER_FIELDS = {
     "gross_tonnage_itc",
 }
 YEAR_FIELDS = {"launched", "delivered", "commissioned"}
-KINDS = {"fill_empty", "no_spec_row", "new_field", "confirms"}
+KINDS = {"fill_empty", "no_spec_row", "new_field", "confirms", "replace"}
+CONFIRM_LABEL = "Sources differ; operator confirmation requested"
 
 
 def fold_dashes(text: str) -> str:
@@ -379,7 +380,7 @@ def build_overlay(approved_csv: Path, excluded_csv: Path) -> tuple[dict, list, d
             continue
         rec["fields"][field] = entry
 
-    applied = {"fill_empty": 0, "no_spec_row": 0, "new_field": 0, "confirms": 0}
+    applied = {"fill_empty": 0, "no_spec_row": 0, "new_field": 0, "confirms": 0, "replace": 0}
     vessels_out = {}
     for vid in sorted(grouped):
         rec = grouped[vid]
@@ -408,6 +409,12 @@ def build_overlay(approved_csv: Path, excluded_csv: Path) -> tuple[dict, list, d
                         entry["applied_as"] = "confirms_existing_equal"
                     fields_out[field] = entry
                     applied["confirms"] += 1
+                    continue
+                if kind == "replace":
+                    entry = dict(entry)
+                    entry["previous_value"] = base_value(current)
+                    fields_out[field] = entry
+                    applied["replace"] = applied.get("replace", 0) + 1
                     continue
                 if kind == "confirms":
                     skipped.append(
@@ -458,9 +465,29 @@ def build_overlay(approved_csv: Path, excluded_csv: Path) -> tuple[dict, list, d
     return doc, skipped, excluded_doc
 
 
+def copy_confirmation(out, overlay_field):
+    """Copy operator-confirmation metadata onto a merged field."""
+    if not isinstance(overlay_field, dict):
+        return out
+    flagged = bool(overlay_field.get("needs_operator_confirmation"))
+    alts = overlay_field.get("alternates")
+    note = overlay_field.get("note")
+    if not flagged and not alts and not note:
+        return out
+    result = dict(out) if isinstance(out, dict) else {}
+    if flagged:
+        result["needs_operator_confirmation"] = True
+    if alts:
+        result["alternates"] = alts
+    if note and not result.get("note"):
+        result["note"] = note
+    return result
+
+
 def merge_field(key: str, base_field, overlay_field) -> dict | None:
     if overlay_field is None:
         return base_field if isinstance(base_field, dict) or base_field is None else base_field
+    kind = (overlay_field or {}).get("kind")
     if key in LIST_FIELDS:
         base_tags = tag_list(base_field)
         overlay_tags = tag_list(overlay_field)
@@ -475,20 +502,21 @@ def merge_field(key: str, base_field, overlay_field) -> dict | None:
             out["value"] = merged_tags
             if not out.get("source_url"):
                 out["source_url"] = overlay_field.get("source_url")
-            return out
+            return copy_confirmation(out, overlay_field)
         out = dict(overlay_field)
         out["value"] = merged_tags
         return out
+    if kind == "replace":
+        return overlay_field
     if field_has_value(base_field):
-        kind = (overlay_field or {}).get("kind")
         if kind == "confirms" or values_equal(key, base_value(base_field), overlay_field.get("value"), load_catalog()):
+            out = base_field if isinstance(base_field, dict) else {}
             if isinstance(base_field, dict) and not base_field.get("source_url") and overlay_field.get("source_url"):
                 out = dict(base_field)
                 out["source_url"] = overlay_field.get("source_url")
                 if not out.get("as_of"):
                     out["as_of"] = overlay_field.get("as_of")
-                return out
-            return base_field
+            return copy_confirmation(out, overlay_field)
         return base_field
     return overlay_field
 
@@ -579,6 +607,45 @@ def self_test() -> int:
     confirm = {"speed_cruise_kn": {"value": 11, "kind": "confirms", "source_url": "https://example.org/d", "published_text": "11"}}
     confirmed = merge_fields(base, confirm)
     ok("confirms keeps the base value", confirmed["speed_cruise_kn"]["value"] == 11 and confirmed["speed_cruise_kn"]["source_url"] == "https://example.org/a")
+    replace = {
+        "speed_cruise_kn": {
+            "value": 12,
+            "unit": "kn",
+            "kind": "replace",
+            "previous_value": 11,
+            "source_url": "https://example.org/e",
+            "published_text": "12 kn",
+            "needs_operator_confirmation": True,
+            "alternates": [{"value": 11, "unit": "kn", "source_url": "https://example.org/a", "published_text": "11", "as_of": "2015-08-18"}],
+        }
+    }
+    replaced = merge_fields(base, replace)
+    ok(
+        "replace overwrites a different base value",
+        replaced["speed_cruise_kn"]["value"] == 12 and replaced["speed_cruise_kn"].get("previous_value") == 11,
+    )
+    ok(
+        "replace keeps operator confirmation metadata",
+        replaced["speed_cruise_kn"].get("needs_operator_confirmation") is True
+        and len(replaced["speed_cruise_kn"].get("alternates") or []) == 1,
+    )
+    confirm_flag = {
+        "speed_cruise_kn": {
+            "value": 11,
+            "kind": "confirms",
+            "source_url": "https://example.org/d",
+            "published_text": "11",
+            "needs_operator_confirmation": True,
+            "alternates": [{"value": 12, "unit": "kn", "source_url": "https://example.org/b", "published_text": "12 kn", "as_of": "2026-12-05"}],
+        }
+    }
+    flagged = merge_fields(base, confirm_flag)
+    ok(
+        "confirms with a flag keeps the base value and copies alternates",
+        flagged["speed_cruise_kn"]["value"] == 11
+        and flagged["speed_cruise_kn"].get("needs_operator_confirmation") is True
+        and flagged["speed_cruise_kn"]["alternates"][0]["value"] == 12,
+    )
     ok("boolean parse", parse_csv_value("has_moon_pool", "True", catalog) is True)
     ok("enum parse", parse_csv_value("class_society", "DNV", catalog) == "DNV")
     ok("fold dashes", fold_dashes("a\u2013b") == "a-b")
@@ -601,9 +668,22 @@ def self_test() -> int:
                 if (not url.startswith("https://") and not url.startswith("http://")) or not str(entry.get("published_text") or "").strip():
                     missing_src = True
                 base_field = ((base_map.get(vid) or {}).get("fields") or {}).get(key)
-                if entry.get("kind") != "confirms" and key not in LIST_FIELDS and field_has_value(base_field):
+                kind = entry.get("kind")
+                if kind == "replace":
+                    if "previous_value" not in entry:
+                        bad_over = True
+                elif kind != "confirms" and key not in LIST_FIELDS and field_has_value(base_field):
                     if not values_equal(key, base_value(base_field), entry.get("value"), catalog):
                         bad_over = True
+                if entry.get("needs_operator_confirmation"):
+                    alts = entry.get("alternates")
+                    if not isinstance(alts, list) or not alts:
+                        missing_src = True
+                    else:
+                        for alt in alts:
+                            url = (alt or {}).get("source_url") or ""
+                            if (not url.startswith("https://") and not url.startswith("http://")) or not str((alt or {}).get("published_text") or "").strip():
+                                missing_src = True
         ok("committed overlay has sources", not missing_src)
         ok("committed overlay avoids excluded pairs and overwrites", not bad_over)
         ok("overlay json has no em or en dash", not dash)

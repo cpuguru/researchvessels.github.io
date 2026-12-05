@@ -369,6 +369,19 @@ def legacy_ids(text: str) -> dict:
     return found
 
 
+def spec_value_occupied(field: dict) -> bool:
+    value = field.get("value")
+    if isinstance(value, bool):
+        return True
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return True
+    if isinstance(value, str) and value.strip():
+        return True
+    if isinstance(value, list) and value:
+        return True
+    return False
+
+
 def specform_value(key: str, field: dict):
     """Compact value for the fillable spec PDF. None means omit the key."""
     spec = SPEC_CATALOG.get("fields", {}).get(key) or {}
@@ -389,6 +402,8 @@ def specform_value(key: str, field: dict):
             return value
         return None
     if value is None and isinstance(field, dict):
+        if specform_flag_true(field.get("needs_operator_confirmation")) and not spec_value_occupied(field):
+            return None
         published = field.get("published") or {}
         text = str(published.get("text") or field.get("published_text") or "").strip()
         if kind in ("text", "number", "integer") and text:
@@ -448,6 +463,12 @@ def specform_alternates(raw) -> list:
             entry["unit"] = unit
         if source:
             entry["source"] = source
+        published_text = fold_dashes(str(item.get("published_text") or "")).strip()
+        if published_text:
+            entry["published_text"] = published_text
+        as_of = str(item.get("as_of") or "").strip()
+        if as_of:
+            entry["as_of"] = as_of
         out.append(entry)
     return out
 
@@ -522,7 +543,8 @@ SPEC_FORM_BOOT = """<script>
 
 
 def spec_text(field: dict, key: str = "") -> str:
-    if key in SPEC_FOREIGN_KEYS:
+    flagged_blank = bool(field.get("needs_operator_confirmation")) and not spec_value_occupied(field)
+    if key in SPEC_FOREIGN_KEYS and not flagged_blank:
         return fold_dashes(SF.format_spec_value(key, field, SPEC_CATALOG))
     value = field.get("value")
     unit = field.get("unit")
@@ -532,12 +554,14 @@ def spec_text(field: dict, key: str = "") -> str:
         text = value.strip()
     elif isinstance(value, (int, float)) and not isinstance(value, bool):
         text = num_text(value) + UNIT_SUFFIX.get(unit or "", "")
+    elif flagged_blank:
+        text = ""
     else:
         published = field.get("published") or {}
         text = str(published.get("text") or "").strip()
     published = field.get("published") or {}
     pub = str(published.get("text") or "").strip()
-    if pub and pub != str(value) and pub not in text:
+    if not flagged_blank and pub and pub != str(value) and pub not in text:
         text = text + " (published " + pub + ")"
     if field.get("note"):
         text = text + " (" + str(field["note"]) + ")"
@@ -1001,6 +1025,48 @@ def dl_rows(rows: list) -> str:
     return "".join(parts)
 
 
+def operator_confirm_html(field: dict) -> str:
+    if not field.get("needs_operator_confirmation"):
+        return ""
+    html = (
+        ' <span class="rv-spec-confirm badge rounded-pill">'
+        + esc(SC.CONFIRM_LABEL)
+        + "</span>"
+    )
+    alts = field.get("alternates") or []
+    if not alts:
+        return html
+    items = []
+    for alt in alts:
+        if not isinstance(alt, dict):
+            continue
+        bits = []
+        if alt.get("value") not in (None, ""):
+            piece = str(alt["value"])
+            if alt.get("unit"):
+                piece += " " + str(alt["unit"])
+            bits.append(piece)
+        if alt.get("published_text"):
+            bits.append(str(alt["published_text"]))
+        item = esc(" | ".join(bits) if bits else "other published figure")
+        as_of = str(alt.get("as_of") or "")
+        if re.fullmatch(r"\d{4}(-\d{2}){0,2}", as_of):
+            item += f' <span class="text-body-secondary">as of {esc(as_of)}</span>'
+        href = safe_url(alt.get("source_url"))
+        if href:
+            item += " " + link(href, "source")
+        items.append("<li>" + item + "</li>")
+    if items:
+        html += (
+            '<details class="rv-spec-alternates"><summary>'
+            + esc("Other published figures")
+            + "</summary><ul>"
+            + "".join(items)
+            + "</ul></details>"
+        )
+    return html
+
+
 def sourced_value(field: dict, key: str = "") -> str:
     text = spec_text(field, key)
     source = safe_url(field.get("source_url"))
@@ -1010,6 +1076,7 @@ def sourced_value(field: dict, key: str = "") -> str:
         bits += f' <span class="text-body-secondary">as of {esc(as_of)}</span>'
     if source:
         bits += " " + link(source, "source")
+    bits += operator_confirm_html(field)
     return bits
 
 
@@ -1426,7 +1493,11 @@ def page_html(cat: Catalog, vid: str) -> str:
     for key, field in spec_fields.items():
         if key in promoted or key in SPEC_FOREIGN_KEYS or not isinstance(field, dict):
             continue
-        if field.get("value") is None and not (field.get("published") or {}).get("text"):
+        if (
+            field.get("value") is None
+            and not (field.get("published") or {}).get("text")
+            and not field.get("needs_operator_confirmation")
+        ):
             continue
         spec_rows.append((SPEC_LABELS.get(key, key.replace("_", " ")), sourced_value(field, key)))
     foreign_groups = []
@@ -1987,7 +2058,14 @@ def self_test() -> int:
         and 'rel="noopener"' in atlantis_html
         and "whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications" in atlantis_html,
     )
-    atl_prefill = specform_payload("MV-0112", "Atlantis", (cat.specs.get("MV-0112") or {}).get("fields") or {})
+    atl_overlay = (cat.overlay_vessels.get("MV-0112") or {}).get("fields") or {}
+    atl_prefill = specform_payload(
+        "MV-0112",
+        "Atlantis",
+        (cat.specs.get("MV-0112") or {}).get("fields") or {},
+        atl_overlay,
+    )
+    atl_confirm = atl_prefill.get("confirm") or {}
     check_case(
         "atlantis spec form button",
         'id="rv-specform-download"' in atlantis_html
@@ -1997,7 +2075,10 @@ def self_test() -> int:
         and "\u2013" not in SPEC_FORM_BUTTON
         and "\u2014" not in SPEC_FORM_HELP
         and atl_prefill["fields"].get("supports_rov") is True
-        and "confirm" not in atl_prefill,
+        and atl_confirm.get("lab_space_m2", {}).get("needs") is True
+        and atl_confirm.get("gross_tonnage_itc", {}).get("needs") is True
+        and atl_confirm.get("speed_kn", {}).get("needs") is True
+        and (atl_confirm.get("lab_space_m2", {}).get("alternates") or [{}])[0].get("source"),
     )
     fake_overlay = {
         "fuel_capacity_m3": {
@@ -2024,6 +2105,13 @@ def self_test() -> int:
         'id="rv-specform-download"' in anyo_html
         and "rv-specform-prefill" in anyo_html
         and specform_payload("MV-0071", "Anyo", (cat.specs.get("MV-0071") or {}).get("fields") or {})["fields"] == {},
+    )
+    check_case(
+        "atlantis operator confirmation badge",
+        "Sources differ; operator confirmation requested" in atlantis_html
+        and "rv-spec-confirm" in atlantis_html
+        and "Other published figures" in atlantis_html
+        and "Laboratories: 3,517 sq. ft." in atlantis_html,
     )
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)

@@ -80,6 +80,8 @@ def field_has_value(field) -> bool:
         return True
     if isinstance(value, list) and value:
         return True
+    if field.get("needs_operator_confirmation"):
+        return True
     published = field.get("published") or {}
     text = str(published.get("text") or "").strip()
     return bool(text)
@@ -183,12 +185,19 @@ def format_spec_value(key: str, field: dict, catalog: dict | None = None) -> str
         text = value.strip()
     elif isinstance(value, (int, float)) and not isinstance(value, bool):
         text = num_text(value) + UNIT_SUFFIX.get(unit or "", "")
+    occupied = value is True or value is False or (
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+    ) or (isinstance(value, str) and value.strip()) or (isinstance(value, list) and value)
+    flagged_blank = bool(field.get("needs_operator_confirmation")) and not occupied
     if not text:
-        published = field.get("published") or {}
-        text = str(published.get("text") or "").strip()
+        if flagged_blank:
+            text = ""
+        else:
+            published = field.get("published") or {}
+            text = str(published.get("text") or "").strip()
     published = field.get("published") or {}
     pub = str(published.get("text") or "").strip()
-    if pub and pub != str(value) and pub not in text:
+    if not flagged_blank and pub and pub != str(value) and pub not in text:
         text = text + " (published " + pub + ")"
     if field.get("note"):
         text = text + " (" + str(field["note"]) + ")"
