@@ -88,6 +88,8 @@ for(const [pg,current,child,wait] of PAGES){
   }else{
     ok(pg+': '+current+' is aria-current=page and no dropdown is active',row&&row.active&&row.cur==='page'&&!row.items&&n.top.filter(x=>x.t!==current).every(x=>!x.active)&&n.top.filter(x=>x.items).every(x=>x.items.every(i=>!i.active&&!i.cur)),n);
   }
+  const theme=await ev(`(()=>{const b=document.getElementById('rvTheme');const m=document.getElementById('rvThemeMenu');const items=m?[...m.querySelectorAll('[data-rv-theme-value]')].map(x=>x.getAttribute('data-rv-theme-value')+'|'+(x.textContent||'').trim()):[];return {btn:!!b,tag:b&&b.tagName,type:b&&b.getAttribute('type'),toggle:b&&b.getAttribute('data-bs-toggle'),items,navLink:!!(b&&b.classList.contains('nav-link')),inList:!!(b&&b.closest('.navbar-nav > .nav-item'))}})()`);
+  ok(pg+': Theme control is a dropdown with Light, Dark, Auto beside the link list',theme&&theme.btn&&theme.tag==='BUTTON'&&theme.type==='button'&&theme.toggle==='dropdown'&&theme.items.join(',')==='light|Light,dark|Dark,auto|Auto'&&!theme.navLink&&!theme.inList,theme);
 }
 
 // Keyboard: Enter opens, Escape closes and returns focus (desktop)

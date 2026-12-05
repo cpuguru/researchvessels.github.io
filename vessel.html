@@ -2,6 +2,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Vessel · ResearchVessels.org</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
@@ -106,7 +107,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div id="cruises" class="rv-anchor"><div id="r2r-cr"></div></div>
  <h2 class="h4 mt-5 mb-3 rv-anchor" id="legacy-cruises">Cruises: legacy schedule database <span class="text-body-secondary small fw-normal">(${cr.length.toLocaleString()})</span></h2>
  ${cr.length?`<div class="row g-2 mb-3"><div class="col-auto"><label class="form-label fw-semibold small mb-1" for="yr">Year</label><select class="form-select" id="yr"><option value="">All years</option>${[...new Set(cr.map(c=>String(c.start).slice(0,4)))].reverse().map(y=>`<option value="${e(y)}">${e(y)}</option>`).join('')}</select></div></div>
- <div class="table-responsive rv-scroll border rounded bg-white" style="max-height:50vh"><table class="table table-striped table-hover table-sm align-top mb-0"><caption class="visually-hidden">Legacy cruise schedule</caption><thead class="table-light"><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">From → To</th><th scope="col">Area</th><th scope="col">Discipline</th><th scope="col">Agency</th><th scope="col">Chief scientist</th><th scope="col">Project</th><th scope="col">Data</th></tr></thead><tbody id="crows"></tbody></table></div>
+ <div class="table-responsive rv-scroll border rounded bg-body" style="max-height:50vh"><table class="table table-striped table-hover table-sm align-top mb-0"><caption class="visually-hidden">Legacy cruise schedule</caption><thead class="table-light"><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">From → To</th><th scope="col">Area</th><th scope="col">Discipline</th><th scope="col">Agency</th><th scope="col">Chief scientist</th><th scope="col">Project</th><th scope="col">Data</th></tr></thead><tbody id="crows"></tbody></table></div>
  <p class="small text-body-secondary mt-2 mb-0">Area detail, discipline and agency codes are shown as published in the original schedule database. No translation key is available yet.</p>
  <div class="alert alert-info small mt-2" role="note">Source: legacy researchvessels.org schedule database (1990-2015). Chief scientist names are shown when a 1991-2007 cruise matched an archived UNOLS schedule. Names are kept as published. Other principal investigator names are still omitted. "Data" links search public archives by ship and date; future versions link dataset DOIs. When a row matches one Rolling Deck to Repository (R2R) cruise, Data links to that R2R cruise page. R2R (rvdata.us) is the source of the cruise id and the link.</div>`:'<div class="alert alert-secondary" role="note">No cruises on record yet. Operators will be able to add schedules through the operator portal.</div>'}
  <h2 class="h4 mt-5 mb-3">Use this record</h2><div class="row g-4"><div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">JSON (proposed API)</h3><pre class="rv-code">GET /api/v1/vessels/${e(id)}</pre><pre class="rv-code mb-0">${e(JSON.stringify(v,['id','name','former_names','imo','mmsi','mmsi_former','cs','cs_former','hull','name_variants','ices','ices_former','wod','vc','merged_ids','country','status','legacy_status','status_date','type','owner','operator','homeport','len','built','rebuilt_year','rebuilt_note','rebuilt_source','rebuilt_source_url','gt','berths','institution_url','url','wikipedia','wikidata','src'],1))}</pre></div></div></div>
@@ -191,7 +192,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('div',{class:'col-6 col-sm-auto'},h('label',{class:'form-label fw-semibold small mb-1',for:'r2ryr'},'Year'),ysel),
      h('div',{class:'col-6 col-sm-auto'},h('label',{class:'form-label fw-semibold small mb-1',for:'r2rtype'},'Type'),tsel),
      h('div',{class:'col-12 col-sm'},count)),
-    h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
+    h('div',{class:'table-responsive rv-scroll border rounded bg-body',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
      h('thead',{class:'table-light'},h('tr',{},['Expedition','Title','Dates','Route','Type'].map(x=>h('th',{scope:'col'},x)))),tbody)),
     cite,
     h('p',{class:'small text-body-secondary mt-2 mb-0'},'Sources: ',EX.source,'. NOAA data are U.S. Government works (public domain). List generated ',EX.generated,'.')))));
@@ -241,7 +242,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    cards.push(h('div',{class:'col-12 col-lg-6'},h('section',{class:'card h-100'},body)))}
   if(cards.length)kids.push(h('div',{class:'row g-4'},cards));
   if(arr(X.timeline).length){const tb=h('tbody');arr(X.timeline).forEach(t=>{if(!t)return;tb.append(h('tr',{},h('td',{class:'text-nowrap'},str(t.date)),h('td',{},str(t.event)),h('td',{},link(t.source_url,'source'))))});
-   kids.push(h('h3',{class:'h5 mt-4'},'History'),h('div',{class:'table-responsive'},h('table',{class:'table table-sm small bg-white border mb-0'},h('caption',{class:'visually-hidden'},'Vessel history'),h('thead',{class:'table-light'},h('tr',{},h('th',{scope:'col'},'Date'),h('th',{scope:'col'},'Event'),h('th',{scope:'col'},'Source'))),tb)))}
+   kids.push(h('h3',{class:'h5 mt-4'},'History'),h('div',{class:'table-responsive'},h('table',{class:'table table-sm small bg-body border mb-0'},h('caption',{class:'visually-hidden'},'Vessel history'),h('thead',{class:'table-light'},h('tr',{},h('th',{scope:'col'},'Date'),h('th',{scope:'col'},'Event'),h('th',{scope:'col'},'Source'))),tb)))}
   if(arr(X.sources).length)kids.push(h('p',{class:'small text-body-secondary mt-2 mb-0'},'Sources: ',arr(X.sources).map((s,i)=>[i?' · ':'',link(s.url,str(s.title))||str(s.title)])));
   if(kids.length)more.append(h('h2',{class:'h4 mt-5 mb-3'},'Vessel details'),...kids);
  }
@@ -286,7 +287,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    });
    kids.push(h('section',{class:'mb-4','aria-labelledby':'vs-h','data-section':'vehicles-supported'},h('h3',{class:'h5',id:'vs-h'},'Vehicles supported ',h('span',{class:'text-body-secondary small fw-normal'},'(',String(SUP.length),')')),
     h('p',{class:'small text-body-secondary'},'Derived from the support-ship lists on each vehicle record in the platform registry, so a vehicle and its ships always agree. Rows marked unverified were not confirmed against the source page.'),
-    h('div',{class:'table-responsive'},h('table',{class:'table table-sm align-middle bg-white border'},h('thead',{class:'table-light'},h('tr',{},['Vehicle','Class','Role','Evidence','Check'].map(x=>h('th',{scope:'col'},x)))),tb))));
+    h('div',{class:'table-responsive'},h('table',{class:'table table-sm align-middle bg-body border'},h('thead',{class:'table-light'},h('tr',{},['Vehicle','Class','Role','Evidence','Check'].map(x=>h('th',{scope:'col'},x)))),tb))));
   }
   host.append(h('h2',{class:'h4 mt-5 mb-3'},'Uncrewed vehicles'),...kids);
  }
@@ -311,7 +312,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    eqHost.append(h('section',{class:'card mt-4','aria-labelledby':'eq-h'},h('div',{class:'card-body'},
     h('h2',{class:'h5 card-title',id:'eq-h'},'Onboard equipment (R2R) ',h('span',{class:'badge bg-info-subtle text-info-emphasis align-middle'},String(R2.eq.length),' instruments')),
     h('p',{class:'small text-body-secondary'},'Underway science instruments R2R records for this ship, by device type. Labs, winches, endurance, and safety equipment are mostly not covered.'),
-    h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:50vh'},h('table',{class:'table table-sm align-top mb-0'},
+    h('div',{class:'table-responsive rv-scroll border rounded bg-body',style:'max-height:50vh'},h('table',{class:'table table-sm align-top mb-0'},
      h('thead',{class:'table-light'},h('tr',{},h('th',{scope:'col'},'Make'),h('th',{scope:'col'},'Model'),hasSer?h('th',{scope:'col'},'Serial'):null,hasLoc?h('th',{scope:'col'},'Location'):null)),body)),
     r2rSource())));
   }
@@ -372,7 +373,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('div',{class:'col-6 col-sm-auto'},h('label',{class:'form-label fw-semibold small mb-1',for:'r2ryr'},'Year'),ysel),
      h('div',{class:'col-6 col-sm-auto'},h('label',{class:'form-label fw-semibold small mb-1',for:'r2rtype'},'Cruise type'),tsel),
      h('div',{class:'col-12 col-sm'},count)),
-    h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
+    h('div',{class:'table-responsive rv-scroll border rounded bg-body',style:'max-height:60vh'},h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
      h('thead',{class:'table-light'},h('tr',{},['Cruise','Name','Dates','Route','Chief scientist','Type','Citation','Funding'].map(x=>h('th',{scope:'col'},x)))),tbody)),
     cite,
     r2rSource()))));
