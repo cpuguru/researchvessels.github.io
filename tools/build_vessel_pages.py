@@ -792,9 +792,18 @@ class Catalog:
             for row in load_json(conflict_path).get("conflicts") or []:
                 if isinstance(row, dict) and row.get("vessel_id") and row.get("field"):
                     self.spec_conflicts.setdefault((row["vessel_id"], row["field"]), []).append(row)
+        uw_path = ROOT / "data" / "underway_sensors.json"
+        adcp_path = ROOT / "data" / "adcp.json"
+        self.underway = {}
+        self.underway_labels = {}
+        if uw_path.exists():
+            uw_doc = load_json(uw_path)
+            self.underway = uw_doc.get("vessels") or {}
+            self.underway_labels = uw_doc.get("labels") or {}
+        self.adcp = (load_json(adcp_path).get("vessels") or {}) if adcp_path.exists() else {}
 
     def payload(self, vid: str) -> dict:
-        return {
+        data = {
             "vessel": self.by_id.get(vid),
             "extra": self.extra.get(vid),
             "status": self.status.get(vid),
@@ -805,6 +814,9 @@ class Catalog:
             "year_line": YEAR_LINE.get(vid),
             "party_line": PARTY_LINE.get(vid),
         }
+        if vid in self.underway:
+            data["underway"] = self.underway.get(vid)
+        return data
 
     def content_ids(self) -> list:
         return sorted(vid for vid in self.by_id if vid not in self.platform_aliases)
@@ -846,6 +858,235 @@ def sourced_value(field: dict, key: str = "") -> str:
     if source:
         bits += " " + link(source, "source")
     return bits
+
+
+UW_ORDER = (
+    "hull_adcp",
+    "meteorological_package",
+    "underway_seawater",
+    "echosounder",
+    "gravimeter",
+    "magnetometer",
+    "gnss_attitude",
+    "data_acquisition",
+)
+UH_ADCP_LIST = "https://currents.soest.hawaii.edu/uhdas_fromships_static.html"
+
+
+def uw_make_model(item: dict) -> str:
+    make = fold_dashes(str(item.get("make") or "")).strip()
+    model = fold_dashes(str(item.get("model") or "")).strip()
+    bits = []
+    if make and make != "unknown":
+        bits.append(make)
+    if model and model != "unknown":
+        bits.append(model)
+    return " ".join(bits) if bits else "Unknown"
+
+
+def uw_item_html(item: dict) -> str:
+    label = uw_make_model(item)
+    cat = str(item.get("system_category") or "")
+    status = str(item.get("status") or "")
+    ident = str(item.get("id") or "")
+    comp = fold_dashes(str(item.get("component") or "")).strip()
+    bits = ['<li class="mb-2" data-uw-item=""']
+    if cat:
+        bits.append(' data-uw-item-cat="' + esc(cat) + '"')
+    if status:
+        bits.append(' data-uw-status="' + esc(status) + '"')
+    if ident:
+        bits.append(' data-uw-id="' + esc(ident) + '"')
+    bits.append("><div><span class=\"fw-semibold\">" + esc(label) + "</span>")
+    if comp and comp != cat:
+        bits.append(' <span class="text-body-secondary">(' + esc(comp) + ")</span>")
+    if str(item.get("confidence") or "") == "low":
+        bits.append(
+            ' <span class="badge bg-warning-subtle text-warning-emphasis fw-normal ms-1">low confidence</span>'
+        )
+    bits.append("</div>")
+    notes = fold_dashes(str(item.get("notes") or "")).strip()
+    if notes:
+        bits.append('<div class="text-body-secondary">' + esc(notes) + "</div>")
+    src = safe_url(item.get("source_url"))
+    name = fold_dashes(str(item.get("source_name") or "source")).strip() or "source"
+    as_of = str(item.get("as_of") or "")
+    src_html = link(src, name) if src else esc(name)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
+        src_html += ", as of " + esc(as_of)
+    bits.append('<div class="small">' + src_html + "</div></li>")
+    return "".join(bits)
+
+
+def uw_historical_html(items: list) -> str:
+    vis = [it for it in items if it and it.get("display") is not False]
+    if not vis:
+        return ""
+    return (
+        '<details class="small mt-2" data-uw="historical"><summary>Historical / other listings</summary>'
+        '<ul class="mb-0">'
+        + "".join(uw_item_html(it) for it in vis)
+        + "</ul></details>"
+    )
+
+
+def adcp_section_html(rec: dict) -> str:
+    if not rec or str(rec.get("uhdas") or "") not in ("yes", "no"):
+        return ""
+    models = []
+    for m in rec.get("adcp_models") or []:
+        if isinstance(m, str):
+            raw = fold_dashes(m).strip()
+            paren = re.fullmatch(r"\(([^)]{1,40})\)", raw)
+            models.append("(" + paren.group(1).strip() + ")" if paren else raw)
+        elif isinstance(m, dict) and m.get("secondary") is True:
+            models.append("(" + fold_dashes(str(m.get("model") or "")).strip() + ")")
+        elif isinstance(m, dict):
+            code = fold_dashes(str(m.get("model") or m.get("code") or "")).strip()
+            if code:
+                models.append(code)
+    uh = str(rec.get("uhdas") or "")
+    acq = fold_dashes(str(rec.get("adcp_acquisition") or "")).strip()[:40]
+    proc = fold_dashes(str(rec.get("adcp_processing") or "")).strip()[:40]
+    by = fold_dashes(str(rec.get("adcp_processing_by") or "")).strip()[:160]
+    listed = str(rec.get("uhdas_on_uh_list") or "")
+    if listed not in ("yes", "no"):
+        listed = "yes" if uh == "yes" else "no"
+    historical = rec.get("historical") is True
+    hist_text = fold_dashes(str(rec.get("historical_text") or "")).strip()[:300]
+    show_unknown = (
+        not models
+        and uh == "no"
+        and acq == "unknown"
+        and not historical
+        and str(rec.get("fleet") or "") == "NOAA"
+    )
+    url = safe_url(rec.get("source_url"))
+    src_label = (
+        "University of Hawaii UHDAS ship list"
+        if url == UH_ADCP_LIST
+        else (fold_dashes(str(rec.get("source_name") or "")).strip()[:160] or "source")
+    )
+    as_of = str(rec.get("as_of") or "")
+    notes = fold_dashes(str(rec.get("notes") or "")).strip()[:1000]
+    parts = [
+        '<div id="eq-adcp" class="border rounded p-2 mb-3" data-section="hull-adcp">',
+        '<h3 class="h6 mb-1" id="eq-adcp-h">Hull ADCP</h3>',
+    ]
+    if historical and hist_text:
+        parts.append('<p class="small mb-1" data-adcp="historical">Historical: ' + esc(hist_text) + "</p>")
+    if models or show_unknown:
+        parts.append(
+            '<p class="small mb-1" data-adcp="models">Hull ADCP: '
+            + esc(", ".join(models) if models else "Unknown")
+            + "</p>"
+        )
+    if acq == "UHDAS" or (not acq and uh == "yes"):
+        acq_html = '<p class="small mb-1" data-adcp="acquisition">Acquisition: UHDAS'
+        if listed == "no":
+            acq_html += (
+                ' <span class="text-body-secondary" data-adcp="uh-table">'
+                "not on the UH static installation table</span>"
+            )
+        parts.append(acq_html + "</p>")
+    elif acq:
+        parts.append('<p class="small mb-1" data-adcp="acquisition">Acquisition: ' + esc(acq) + "</p>")
+        if listed == "no":
+            parts.append(
+                '<p class="small mb-1" data-adcp="uh-list">Not on the public UHDAS list</p>'
+            )
+    elif uh == "no":
+        parts.append(
+            '<p class="small mb-1" data-adcp="acquisition">Not on the public UHDAS list</p>'
+        )
+    else:
+        parts.append('<p class="small mb-1" data-adcp="acquisition">Acquisition: UHDAS</p>')
+    if proc:
+        proc_html = '<p class="small mb-1" data-adcp="processing">Processing: ' + esc(proc)
+        if by:
+            proc_html += ", by " + esc(by)
+        parts.append(proc_html + "</p>")
+    portals = rec.get("adcp_data_portals")
+    if isinstance(portals, list):
+        links = []
+        for portal in portals:
+            if not isinstance(portal, dict):
+                continue
+            name = fold_dashes(str(portal.get("name") or "")).strip()[:80]
+            if not name:
+                continue
+            href = safe_url(portal.get("url"))
+            links.append(link(href, name) if href else esc(name))
+        parts.append(
+            '<p class="small mb-1" data-adcp="data">Data: '
+            + (", ".join(links) if links else "not confirmed")
+            + "</p>"
+        )
+    src_html = link(url, src_label) if url else esc(src_label)
+    as_bit = ", as of " + esc(as_of) + "." if re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of) else "."
+    parts.append('<p class="small mb-0" data-adcp="source">Source: ' + src_html + as_bit + "</p>")
+    if notes:
+        parts.append('<p class="small text-body-secondary mt-1 mb-0" data-adcp="notes">' + esc(notes) + "</p>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def underway_section_html(cat: Catalog, vid: str) -> str:
+    rec = cat.underway.get(vid)
+    if not rec:
+        return ""
+    labels = cat.underway_labels or {}
+    items = [it for it in (rec.get("items") or []) if isinstance(it, dict)]
+    by = {key: {"current": [], "historical": []} for key in UW_ORDER}
+    for it in items:
+        key = str(it.get("system_category") or "")
+        if key not in by:
+            continue
+        if it.get("display") is False:
+            continue
+        if it.get("status") == "current":
+            by[key]["current"].append(it)
+        elif it.get("status") == "historical":
+            by[key]["historical"].append(it)
+    notes = rec.get("category_notes") if isinstance(rec.get("category_notes"), dict) else {}
+    parts = [
+        '<section class="card mt-4" id="eq-underway" aria-labelledby="eq-underway-h">',
+        '<div class="card-body">',
+        '<h2 class="h5 card-title" id="eq-underway-h">Underway systems</h2>',
+        '<p class="small text-body-secondary mb-2">Public operator, UNOLS, NOAA, R2R, and University of Hawaii listings. Categories with no public source are omitted.</p>',
+    ]
+    adcp_html = adcp_section_html(cat.adcp.get(vid) or {})
+    note = fold_dashes(str(notes.get("hull_adcp") or "")).strip()
+    hist = uw_historical_html(by["hull_adcp"]["historical"])
+    if adcp_html or note or hist:
+        parts.append('<div data-underway-adcp="">')
+        if adcp_html:
+            parts.append(adcp_html)
+        if note:
+            parts.append('<p class="small mb-1" data-uw-note="hull_adcp">' + esc(note) + "</p>")
+        if hist:
+            parts.append(hist)
+        parts.append("</div>")
+    for key in UW_ORDER:
+        if key == "hull_adcp":
+            continue
+        G = by[key]
+        note = fold_dashes(str(notes.get(key) or "")).strip()
+        if not G["current"] and not G["historical"] and not note:
+            continue
+        label = fold_dashes(str(labels.get(key) or key))
+        parts.append('<div class="border rounded p-2 mb-3" data-uw-cat="' + esc(key) + '">')
+        parts.append('<h3 class="h6 mb-1">' + esc(label) + "</h3>")
+        if note:
+            parts.append('<p class="small mb-1" data-uw-note="' + esc(key) + '">' + esc(note) + "</p>")
+        if G["current"]:
+            parts.append('<ul class="small mb-0">' + "".join(uw_item_html(it) for it in G["current"]) + "</ul>")
+        hist = uw_historical_html(G["historical"])
+        if hist:
+            parts.append(hist)
+        parts.append("</div>")
+    parts.append("</div></section>")
+    return "".join(parts)
 
 
 def page_html(cat: Catalog, vid: str) -> str:
@@ -1202,6 +1443,9 @@ def page_html(cat: Catalog, vid: str) -> str:
         if extra_rows:
             spec_block += '<div class="col-12"><h3 class="h5">More specifications</h3><dl class="row mb-0">' + dl_rows(extra_rows) + "</dl></div>"
         spec_block += "</div>"
+    underway_block = underway_section_html(cat, vid)
+    if underway_block:
+        spec_block = (spec_block + "\n" if spec_block else "") + underway_block
     history_block = ""
     if history:
         history_block = (
@@ -1470,7 +1714,13 @@ def self_test() -> int:
     check_case("armstrong theme pre-paint", theme_i != -1 and boot_i != -1 and theme_i < boot_i and 'src="/assets/app.js"' in armstrong)
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
     sikuliaq = page_html(cat, "MV-0988")
-    check_case("sikuliaq preferred", "2014-06-06" in sikuliaq and "University of Alaska Fairbanks" in sikuliaq and "2013" not in sikuliaq and "differs" not in sikuliaq)
+    check_case(
+        "sikuliaq preferred",
+        "2014-06-06" in sikuliaq
+        and "University of Alaska Fairbanks" in sikuliaq
+        and "differs" not in sikuliaq
+        and "Delivered" in sikuliaq,
+    )
     oregon = page_html(cat, "MV-0760")
     check_case("oregon commissioned", "1975-03-12" in oregon and "1967" not in oregon and "differs" not in oregon)
     stub = stub_html(cat, "MV-0054")
@@ -1482,6 +1732,21 @@ def self_test() -> int:
     check_case("json ld breakout", "\\u003c" in json_ld({"name": "</script><script>alert(1)"}))
 
     atlantis_html = page_html(cat, "MV-0112")
+    check_case(
+        "atlantis underway section",
+        'id="eq-underway"' in atlantis_html
+        and "Underway systems" in atlantis_html
+        and 'id="eq-adcp"' in atlantis_html
+        and "EM124" in atlantis_html
+        and "Historical / other listings" in atlantis_html,
+    )
+    sav_html = page_html(cat, "MV-0923")
+    sav_uw = sav_html.split('id="eq-underway"', 1)[-1] if 'id="eq-underway"' in sav_html else ""
+    check_case(
+        "savannah underway scs",
+        "NOAA SCS" in sav_uw and 'data-uw-cat="data_acquisition"' in sav_uw,
+    )
+    check_case("underway no dash", "\u2013" not in atlantis_html and "\u2014" not in sav_html)
     atlantis = ld_script(atlantis_html)
     atl_v = ld_node(atlantis, "Vehicle") or {}
     atl_types = {node.get("@type") for node in (atlantis or {}).get("@graph") or []}

@@ -22,6 +22,8 @@ python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test 
 python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.py --check || { echo "r2r cruise join check failed"; exit 1; }
 python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
+python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
+python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
 run review_xss BASE=$X timeout 900 node tests/review_xss.mjs
@@ -47,6 +49,7 @@ run vessel_specs_schema_test timeout 60 node tests/vessel_specs_schema_test.mjs
 run vessel_specs_data_test timeout 60 node tests/vessel_specs_data_test.mjs
 run vessel_specs_foreign_test timeout 60 node tests/vessel_specs_foreign_test.mjs
 run specs_curated_test timeout 60 node tests/specs_curated_test.mjs
+run underway_sensors_test BASE=$B timeout 180 node tests/underway_sensors_test.mjs
 run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs

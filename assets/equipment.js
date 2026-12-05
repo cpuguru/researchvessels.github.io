@@ -247,6 +247,121 @@
   const title=body.querySelector('#eq-public-h');
   if(title)title.after(box);else body.append(box);
  }
+ const UW_ORDER=['hull_adcp','meteorological_package','underway_seawater','echosounder','gravimeter','magnetometer','gnss_attitude','data_acquisition'];
+ function underwayRec(id){
+  const D=window.RV_UNDERWAY;
+  if(!D||typeof D!=='object'||!D.vessels||typeof D.vessels!=='object'||!own(D.vessels,id))return null;
+  const rec=D.vessels[id];
+  return rec&&typeof rec==='object'?rec:null;
+ }
+ function clipUw(x){return str(x).replace(CTRL,'').trim()}
+ function uwLabel(cat){
+  const D=window.RV_UNDERWAY;
+  const labels=D&&D.labels&&typeof D.labels==='object'?D.labels:{};
+  return clipUw(labels[cat]||cat).slice(0,80)||cat;
+ }
+ function uwMakeModel(it){
+  const make=clipUw(it&&it.make).slice(0,80);
+  const model=clipUw(it&&it.model).slice(0,80);
+  const bits=[];
+  if(make&&make!=='unknown')bits.push(make);
+  if(model&&model!=='unknown')bits.push(model);
+  return bits.length?bits.join(' '):'Unknown';
+ }
+ function uwSource(it){
+  if(!it||!window.RV)return null;
+  const href=window.RV.safeUrl(it.source_url);
+  const name=clipUw(it.source_name).slice(0,160)||'source';
+  const asOf=/^\d{4}-\d{2}-\d{2}$/.test(str(it.as_of))?str(it.as_of):'';
+  const span=h('span',{class:'text-body-secondary'});
+  if(href&&/^https?:/i.test(href))span.append(h('a',{href:href,target:'_blank',rel:'noopener'},name));
+  else span.append(name);
+  if(asOf)span.append(', as of ',asOf);
+  return span;
+ }
+ function uwItem(it){
+  const li=h('li',{class:'mb-2','data-uw-item':'','data-uw-item-cat':clipUw(it.system_category).slice(0,40),'data-uw-status':clipUw(it.status).slice(0,20),'data-uw-id':clipUw(it.id).slice(0,20)});
+  const line=h('div',{});
+  line.append(h('span',{class:'fw-semibold'},uwMakeModel(it)));
+  const comp=clipUw(it.component).slice(0,80);
+  if(comp&&comp!==clipUw(it.system_category))line.append(' ',h('span',{class:'text-body-secondary'},'('+comp+')'));
+  if(str(it.confidence)==='low')line.append(' ',h('span',{class:'badge bg-warning-subtle text-warning-emphasis fw-normal ms-1'},'low confidence'));
+  li.append(line);
+  const notes=clipUw(it.notes).slice(0,1000);
+  if(notes)li.append(h('div',{class:'text-body-secondary'},notes));
+  const src=uwSource(it);
+  if(src)li.append(h('div',{class:'small'},src));
+  return li;
+ }
+ function uwHistorical(items){
+  const vis=arr(items).filter(it=>it&&it.display!==false);
+  if(!vis.length)return null;
+  const det=h('details',{class:'small mt-2','data-uw':'historical'});
+  det.append(h('summary',{},'Historical / other listings'));
+  const ul=h('ul',{class:'mb-0'});
+  vis.forEach(it=>ul.append(uwItem(it)));
+  det.append(ul);
+  return det;
+ }
+ function underwayBlock(id){
+  const rec=underwayRec(id);
+  if(!rec)return null;
+  const items=arr(rec.items).filter(it=>it&&typeof it==='object');
+  const by={};
+  items.forEach(it=>{
+   const cat=clipUw(it.system_category);
+   if(UW_ORDER.indexOf(cat)<0)return;
+   (by[cat]=by[cat]||{current:[],historical:[]});
+   if(it.display===false)return;
+   if(it.status==='current')by[cat].current.push(it);
+   else if(it.status==='historical')by[cat].historical.push(it);
+  });
+  const notes=rec.category_notes&&typeof rec.category_notes==='object'?rec.category_notes:{};
+  const wrap=h('div',{id:'eq-underway',class:'mb-4','data-section':'underway'});
+  wrap.append(
+   h('h3',{class:'h6',id:'eq-underway-h'},'Underway systems'),
+   h('p',{class:'small text-body-secondary mb-2'},'Public operator, UNOLS, NOAA, R2R, and University of Hawaii listings. Categories with no public source are omitted.')
+  );
+  const adcpHost=h('div',{'data-underway-adcp':''});
+  wrap.append(adcpHost);
+  UW_ORDER.forEach(cat=>{
+   const G=by[cat]||{current:[],historical:[]};
+   const note=clipUw(notes[cat]).slice(0,500);
+   if(cat==='hull_adcp'){
+    if(note)adcpHost.append(h('p',{class:'small mb-1','data-uw-note':cat},note));
+    const hist=uwHistorical(G.historical);
+    if(hist)adcpHost.append(hist);
+    return;
+   }
+   if(!G.current.length&&!G.historical.length&&!note)return;
+   const box=h('div',{class:'border rounded p-2 mb-3','data-uw-cat':cat});
+   box.append(h('h4',{class:'h6 mb-1'},uwLabel(cat)));
+   if(note)box.append(h('p',{class:'small mb-1','data-uw-note':cat},note));
+   if(G.current.length){
+    const ul=h('ul',{class:'small mb-0'});
+    G.current.forEach(it=>ul.append(uwItem(it)));
+    box.append(ul);
+   }
+   const hist=uwHistorical(G.historical);
+   if(hist)box.append(hist);
+   wrap.append(box);
+  });
+  return wrap;
+ }
+ function appendUnderwayOrAdcp(id,body){
+  if(!body)return;
+  const uw=underwayBlock(id);
+  const adcp=hullAdcpBlock(id);
+  const title=body.querySelector('#eq-public-h');
+  if(uw){
+   const host=uw.querySelector('[data-underway-adcp]');
+   if(adcp&&host)host.prepend(adcp);
+   else if(adcp)uw.prepend(adcp);
+   if(title)title.after(uw);else body.append(uw);
+   return;
+  }
+  if(adcp){if(title)title.after(adcp);else body.append(adcp)}
+ }
  function renderPublic(id,v,anchor,opts){
   if(!window.RV||!v)return;
   opts=opts&&typeof opts==='object'?opts:{};
@@ -267,7 +382,7 @@
   const sec=h('section',{class:'card mt-4 rv-anchor',id:'eq-public','aria-labelledby':'eq-public-h','data-rv-menu':'equipment','data-items':String(items.length)});
   const body=h('div',{class:'card-body'},h('h2',{class:'h5 card-title',id:'eq-public-h'},S('eq.public.title'),' ',items.length?h('span',{class:'badge bg-primary-subtle text-primary-emphasis align-middle'},String(items.filter(i=>i.status!=='removed').length)):null));
   sec.append(body);
-  appendHullAdcp(id,body);
+  appendUnderwayOrAdcp(id,body);
   if(!items.length){body.append(h('p',{class:'small mb-2'},S('eq.public.none'),' ',h('a',{href:window.RV.operatorsHref(id)+'#eq-editor'},S('eq.public.invite'))))}
   else{
    body.append(h('p',{class:'small text-body-secondary'},S('eq.public.intro'),' ',S('eq.public.merged')));
@@ -594,5 +709,5 @@
    window.__rvLastSubmission=sub});
   pick.addEventListener('input',load);pick.addEventListener('change',load);load();
  }
- window.RV_EQ={renderPublic,renderCategories,fillR2RInventory,initEditor,recordFor,mergedProfile,fmtQ,S};
+ window.RV_EQ={renderPublic,renderCategories,fillR2RInventory,initEditor,recordFor,mergedProfile,fmtQ,S,underwayBlock};
 })();
