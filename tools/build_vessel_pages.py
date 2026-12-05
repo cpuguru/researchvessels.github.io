@@ -369,6 +369,85 @@ def legacy_ids(text: str) -> dict:
     return found
 
 
+def specform_value(key: str, field: dict):
+    """Compact value for the fillable spec PDF. None means omit the key."""
+    spec = SPEC_CATALOG.get("fields", {}).get(key) or {}
+    kind = spec.get("type")
+    value = field.get("value") if isinstance(field, dict) else None
+    if kind == "boolean":
+        if value is True:
+            return True
+        if value is False:
+            return False
+        return None
+    if kind == "tags":
+        if isinstance(value, list):
+            return [str(item) for item in value if item is not None and str(item).strip()]
+        return None
+    if kind == "array":
+        if isinstance(value, list) and value:
+            return value
+        return None
+    if value is None and isinstance(field, dict):
+        published = field.get("published") or {}
+        text = str(published.get("text") or field.get("published_text") or "").strip()
+        if kind in ("text", "number", "integer") and text:
+            return text
+        return None
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return value
+    text = str(value).strip() if value is not None else ""
+    return text or None
+
+
+def specform_payload(vid: str, name: str, spec_fields) -> dict:
+    fields = {}
+    src = spec_fields if isinstance(spec_fields, dict) else {}
+    for key in SPEC_CATALOG.get("fields") or {}:
+        field = src.get(key)
+        if not SF.field_has_value(field):
+            continue
+        value = specform_value(key, field)
+        if value is None or value == []:
+            continue
+        fields[key] = value
+    return {"vessel_id": vid, "vessel_name": name, "fields": fields}
+
+
+def specform_json(payload: dict) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    return raw.replace("<", "\\u003c").replace("\u2013", "-").replace("\u2014", "-")
+
+
+SPEC_FORM_BUTTON = "Download fillable spec form (PDF)"
+SPEC_FORM_HELP = (
+    "A fillable PDF of the specification fields, prefilled from this record. "
+    "Fill it in offline and email it to ships@oceandata.org. "
+    "Nothing is published until it is reviewed."
+)
+SPEC_FORM_BOOT = """<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>"""
+
+
 def spec_text(field: dict, key: str = "") -> str:
     if key in SPEC_FOREIGN_KEYS:
         return fold_dashes(SF.format_spec_value(key, field, SPEC_CATALOG))
@@ -1551,6 +1630,10 @@ def page_html(cat: Catalog, vid: str) -> str:
 {source_block}
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="{esc(interactive)}">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id={esc(quote(vid))}">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">{SPEC_FORM_BUTTON}</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">{esc(SPEC_FORM_HELP)}</p>
+<script type="application/json" id="rv-specform-prefill">{specform_json(specform_payload(vid, name, spec_fields))}</script>
+{SPEC_FORM_BOOT}
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
@@ -1829,6 +1912,24 @@ def self_test() -> int:
         and "Official registry number" in atlantis_html
         and 'rel="noopener"' in atlantis_html
         and "whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications" in atlantis_html,
+    )
+    atl_prefill = specform_payload("MV-0112", "Atlantis", (cat.specs.get("MV-0112") or {}).get("fields") or {})
+    check_case(
+        "atlantis spec form button",
+        'id="rv-specform-download"' in atlantis_html
+        and SPEC_FORM_BUTTON in atlantis_html
+        and 'id="rv-specform-prefill"' in atlantis_html
+        and "/assets/specform.js" in atlantis_html
+        and "\u2013" not in SPEC_FORM_BUTTON
+        and "\u2014" not in SPEC_FORM_HELP
+        and atl_prefill["fields"].get("supports_rov") is True,
+    )
+    anyo_html = page_html(cat, "MV-0071")
+    check_case(
+        "sparse spec form button",
+        'id="rv-specform-download"' in anyo_html
+        and "rv-specform-prefill" in anyo_html
+        and specform_payload("MV-0071", "Anyo", (cat.specs.get("MV-0071") or {}).get("fields") or {})["fields"] == {},
     )
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)

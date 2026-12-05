@@ -45,6 +45,8 @@
 <p class="small mb-2">A printable pre-deployment checklist for gliders, AUVs, ROVs, USVs and floats: hull and pressure housing, battery chemistry and certification, communications, remote control and emergency abort, tracking and recovery aids, launch and recovery gear, sensor calibration dates, software and firmware, and insurance and permits (including foreign-waters consent).</p>
 <p class="small mb-0"><a class="btn btn-sm btn-outline-primary" href="vehicle_condition_form.html">Open the Uncrewed Vehicle Condition Form</a> <span class="text-body-secondary ms-2">It runs in your browser, saves nothing and sends nothing. You print it, download it or e-mail it yourself.</span></p></div></section>
 
+<section class="card mt-4" aria-labelledby="specform-op-h"><div class="card-body" id="specform-op-body"></div></section>
+
 <h2 class="h4 mt-5 mb-3">Your data, back to you</h2>
 <div class="row g-4">
 <div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Proposed API (read is public; write needs an operator key)</h3>
@@ -100,6 +102,35 @@ document.addEventListener('DOMContentLoaded',()=>{
  const want=pickId(q)||(q?'':demoId)||pickId('MV-0423')||pickId('9388443');
  if(want)pick.value=want;
  if(window.RV_CORE)RV_CORE.init({pick});
+ const specHost=document.getElementById('specform-op-body');
+ if(specHost){
+  const h3=document.createElement('h3');
+  h3.className='h5 card-title';
+  h3.id='specform-op-h';
+  h3.textContent='Vessel specification form';
+  const p=document.createElement('p');
+  p.className='small mb-2';
+  p.textContent='Download a blank fillable PDF of the specification fields for a vessel that is not yet listed. Fill in the name and the fields you know, save the file, and email it to ships@oceandata.org. Nothing is published until it is reviewed. For a ship that is already on the site, use the download button on that vessel page so the form is prefilled.';
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='btn btn-sm btn-outline-primary';
+  btn.id='rv-specform-blank';
+  btn.textContent='Download blank fillable spec form (PDF)';
+  specHost.append(h3,p,btn);
+  btn.addEventListener('click',()=>{
+   const run=()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()};
+   if(window.RV_SPECFORM){run();return}
+   const s=document.createElement('script');
+   s.src='assets/specform.js';
+   s.addEventListener('load',run);
+   s.addEventListener('error',()=>{
+    let st=document.getElementById('rv-specform-status');
+    if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+    st.textContent='The form script could not be loaded.';
+   });
+   document.head.appendChild(s);
+  });
+ }
  const embedCode=document.getElementById('embed-snippet');
  const embedText='<!-- ResearchVessels.org Core profile embed. Replace DEMO-KAHUNA with a vessel id. -->\n<iframe src="https://researchvessels.org/embed.html?id=DEMO-KAHUNA"\n  title="Core profile: Big Kahuna (fictitious)"\n  width="100%" height="900" style="border:0" loading="lazy"></iframe>';
  if(embedCode)embedCode.textContent=embedText;

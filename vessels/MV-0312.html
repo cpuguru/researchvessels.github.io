@@ -275,6 +275,28 @@
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://schmidtocean.org/falkortoo_specifications/" target="_blank" rel="noopener">SOI Falkor (too) specifications</a> · <a href="https://schmidtocean.org/education/falkor-too-qa/" target="_blank" rel="noopener">SOI Falkor (too) Q&amp;A</a> · <a href="https://schmidtocean.org/soi-acquires-new-research-vessel/" target="_blank" rel="noopener">SOI acquisition announcement</a> · <a href="https://vocab.ices.dk/?CodeID=264837&amp;CodeTypeRelID=102" target="_blank" rel="noopener">ICES SHIPC FALKOR (TOO), code CIRF</a> · <a href="https://service.rvdata.us/api/vessel/" target="_blank" rel="noopener">R2R vessel catalog (CC0)</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-0312">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-0312">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0312","vessel_name":"Falkor (too)","fields":{"supports_rov":true,"supports_auv":true,"persons_on_board_max":44,"fuel_capacity_m3":398,"installed_power_kw":2941}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">

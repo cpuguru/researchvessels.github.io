@@ -266,6 +266,28 @@ scientific operations) <span class="text-body-secondary">as of 2026-12-05</span>
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://omao.noaa.gov/marine-operations/ships/okeanos-explorer" target="_blank" rel="noopener">NOAA OMAO: Okeanos Explorer</a> · <a href="https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Okeanos+Explorer" target="_blank" rel="noopener">NOAA SCSShore ship statistics</a> · <a href="https://oceanexplorer.noaa.gov/okeanos/about/" target="_blank" rel="noopener">NOAA Ocean Exploration: About the ship</a> · <a href="https://oceanexplorer.noaa.gov/wp-content/uploads/2024/04/EX_Capabilities_Overview.pdf" target="_blank" rel="noopener">NOAA Ocean Exploration: capabilities overview (2024)</a> · <a href="https://oceanexplorer.noaa.gov/wp-content/uploads/2018/04/rovs-factsheet.pdf" target="_blank" rel="noopener">NOAA Ocean Exploration: ROV fact sheet</a> · <a href="https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Okeanos%20Explorer%20-%20Final%2014Jan2014.pdf" target="_blank" rel="noopener">OMAO ship capabilities sheet (Jan 2014)</a> · <a href="https://archive.oceanexplorer.noaa.gov/okeanos/explorations/10index/background/info/media/okeanos_explorer_fact_sheet.pdf" target="_blank" rel="noopener">NOAA fact sheet (2010)</a> · <a href="https://repository.library.noaa.gov/view/noaa/23456/noaa_23456_DS1.pdf" target="_blank" rel="noopener">Mapping Systems Readiness Report 2019</a> · <a href="https://www.navsource.net/archives/09/66/6616.htm" target="_blank" rel="noopener">NavSource: USNS Capable (T-AGOS-16)</a> · <a href="https://magazines.marinelink.com/Magazines/MaritimeReporter/198812/content/christens-surveillance-85million-201037" target="_blank" rel="noopener">Maritime Reporter, Dec 1988: Capable christened</a> · <a href="https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/" target="_blank" rel="noopener">NCEI: Okeanos Explorer expeditions</a> · <a href="https://vocab.nerc.ac.uk/collection/C17/current/334A/" target="_blank" rel="noopener">NERC/ICES platform code 334A</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-0751">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-0751">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0751","vessel_name":"Okeanos Explorer","fields":{"supports_rov":true,"supports_auv":true}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">

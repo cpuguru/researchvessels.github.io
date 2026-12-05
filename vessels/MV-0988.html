@@ -260,6 +260,28 @@
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://ops.sikuliaq.alaska.edu/cruise-planning/vessel-specifications-and-equipment" target="_blank" rel="noopener">UAF Sikuliaq vessel specifications</a> · <a href="https://vocab.nerc.ac.uk/collection/C17/current/33BI/" target="_blank" rel="noopener">NERC C17 33BI Sikuliaq</a> · <a href="https://www.uaf.edu/cfos/sikuliaq/index.php" target="_blank" rel="noopener">UAF: About R/V Sikuliaq</a> · <a href="https://www.uaf.edu/news/archives/news-archives-2010-2021/hundreds-help-launch-rv-sikuliaq-in-wisconsin.php" target="_blank" rel="noopener">UAF news: launch and christening (13 Oct 2012)</a> · <a href="https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php" target="_blank" rel="noopener">UAF news: delivery (6 June 2014)</a> · <a href="https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites" target="_blank" rel="noopener">UNOLS: Academic Research Fleet cruise-planning table</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-0988">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-0988">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0988","vessel_name":"Sikuliaq","fields":{"class_notation":"Societies (IACS) Polar class 5 (PC 5) standard. As such Sikuliaq can provide yea","fuel_capacity_m3":643.52}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
