@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* map + forms */
  kids.push(h('section',{class:'mb-4','aria-labelledby':'u-more-h'},h('h2',{class:'h4 mb-3',id:'u-more-h'},'Maps and forms'),h('ul',{class:'mb-0'},
   h('li',null,h('a',{href:'map.html?layer=uncrewed'},'Map of active uncrewed deployments'),' \u2013 IOOS Glider DAC positions and Argo floats, kept separate from the historical ship positions.'),
-  h('li',null,h('a',{href:P.VCF_HREF()},'Vehicle Condition Form'),' \u2013 printable pre-deployment checklist for AUVs, gliders, USVs, ROVs and floats. Nothing is sent anywhere.'),
+  h('li',null,h('a',{href:P.VCF_HREF()},'Uncrewed Vehicle Condition Form'),' \u2013 printable pre-deployment checklist for AUVs, gliders, USVs, ROVs and floats. Nothing is sent anywhere.'),
   h('li',null,h('a',{href:'platforms.html'},'All platforms beyond ships'),' \u00b7 ',h('a',{href:'vessels.html'},'Vessel directory'),' with the Crewed / Uncrewed / All switch.'))));
  /* resources */
  const RG=((window.RV_RESOURCES||{}).research_links||[]).filter(g=>g&&/^(Uncrewed|Profiling floats)/.test(String(g.group)));

@@ -1,5 +1,5 @@
 import {fileURLToPath as __f2p} from 'node:url';const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// Top navigation: Home plus Ships, For scientists, and About dropdowns; keyboard open/close.
+// Top navigation: Home plus Ships, For scientists, For operators, and About dropdowns; keyboard open/close.
 import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
@@ -7,10 +7,11 @@ const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,viewport,send}=t;
 
 const TOP_LABELS=['Home','Ships','Map/Tracks','For scientists','For operators','About'];
-const TOP_HREFS=['index.html',null,'map.html',null,'operators.html',null];
+const TOP_HREFS=['index.html',null,'map.html',null,null,null];
 const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
+  navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
 };
 const NAVINFO=`(()=>{
@@ -70,8 +71,8 @@ const PAGES=[
   ['resources.html','About','Resources',2500],
   ['about.html','About','About',2500],
   ['map.html','Map/Tracks',null,6000],
-  ['operators.html','For operators',null,2500],
-  ['vehicle_condition_form.html','For operators',null,2500]
+  ['operators.html','For operators','Operator profiles',2500],
+  ['vehicle_condition_form.html','For operators','Uncrewed Vehicle Condition Form',2500]
 ];
 
 await viewport(1280,900,false);

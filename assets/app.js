@@ -2,19 +2,20 @@
 (function(){
   /* Top-level items and dropdowns. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
-     Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, and ABOUT. */
+     Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, OPERATORS, and ABOUT. */
   const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
+  const OPERATORS=[['operators.html','Operator profiles'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const ABOUT=[['about.html','About'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ']];
   const TOP=[
     ['index.html','Home'],
     {id:'navShips',menu:'navShipsMenu',label:'Ships',items:SHIPS},
     ['map.html','Map/Tracks'],
     {id:'navScientists',menu:'navScientistsMenu',label:'For scientists',items:SCIENTISTS},
-    ['operators.html','For operators'],
+    {id:'navOperators',menu:'navOperatorsMenu',label:'For operators',items:OPERATORS},
     {id:'navAbout',menu:'navAboutMenu',label:'About',items:ABOUT}
   ];
-  const ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html','vehicle_condition_form.html':'operators.html','ship_details.html':'vessels.html','about_ships.html':'fleet.html','non_research_ships.html':'resources.html'};
+  const ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html','ship_details.html':'vessels.html','about_ships.html':'fleet.html','non_research_ships.html':'resources.html'};
   const file=location.pathname.split('/').pop()||'index.html';
   const here=ALIAS[file]||file;
   const logo='<img src="assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org">';

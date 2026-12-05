@@ -132,7 +132,7 @@ function collect(){
 function tally(d){let ok=0,def=0,na=0,nc=0;const defs=[];d.sections.forEach(s=>s.items.forEach(i=>{if(i.status==='ok')ok++;else if(i.status==='def'){def++;defs.push(s.title+': '+i.label+(i.note?' ('+i.note+')':''))}else if(i.status==='na')na++;else nc++}));return {ok,def,na,nc,defs}}
 function summaryText(d){
  const t=tally(d),H=d.header,L=[];
- L.push('Vehicle Condition Form (draft '+VERSION+')');
+ L.push('Uncrewed Vehicle Condition Form (draft '+VERSION+')');
  L.push('Vehicle: '+(H.vname||'(not given)')+(H.vclass?' ['+H.vclass+']':''));
  if(H.operator)L.push('Operator: '+H.operator);
  if(H.insp_date)L.push('Inspected: '+H.insp_date+(H.inspector?' by '+H.inspector:''));
@@ -143,7 +143,7 @@ function summaryText(d){
 }
 function mailtoHref(d){
  const body=summaryText(d).slice(0,1500);
- return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Vehicle Condition Form: '+(d.header.vname||'vehicle')).slice(0,300)+'&body='+encodeURIComponent(body);
+ return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Uncrewed Vehicle Condition Form: '+(d.header.vname||'vehicle')).slice(0,300)+'&body='+encodeURIComponent(body);
 }
 /* Absolute http(s) only. Relative, javascript:, data: and protocol-relative values are dropped. */
 function httpUrl(u){

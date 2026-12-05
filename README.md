@@ -33,7 +33,7 @@ Source for **https://researchvessels.org/**, an open registry of research vessel
 
 ## Moorings (P1, 2026-11-28)
 
-- New platform class **mooring** (schema 0.5-draft): a fixed, moored observatory or array, shown as a "Mooring" badge on the platform list, platform pages, institution pages, the uncrewed overview and the vessel pages of ships that service them. Moorings are left out of the Vehicle Condition Form (no checklist for them).
+- New platform class **mooring** (schema 0.5-draft): a fixed, moored observatory or array, shown as a "Mooring" badge on the platform list, platform pages, institution pages, the uncrewed overview and the vessel pages of ships that service them. Moorings are left out of the Uncrewed Vehicle Condition Form (no checklist for them).
 - New optional field `part_of` on a platform record: the `platform_id` of a parent collection record. The parent page lists its children as "Components" and each child links back; an id that does not resolve, or points at the record itself, is ignored.
 - Records: the Southern Ocean Time Series observatory (`imos-sots`) with its two current moorings, SOFS (`imos-sots-sofs`) and SAZ47 (`imos-sots-saz47`), plus four **Retired** IMOS Deep Water Arrays: East Australian Current (`imos-eac-array`), Indonesian Throughflow (`imos-itf-array`), Mertz Polynya (`imos-mertz-polynya-array`) and Totten Polynya (`imos-totten-polynya-array`). New institution: Bureau of Meteorology (`bom`).
 - Nothing from the moorings is imported: only links to the AODN Portal, CSIRO Data Access Portal and data.gov.au records, each with its licence (IMOS data are CC BY 4.0 and need the IMOS acknowledgement, which the records carry). The IMOS National Reference Stations and New Zealand moorings are not in the registry yet.
