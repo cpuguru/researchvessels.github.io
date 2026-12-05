@@ -1,0 +1,533 @@
+{
+ "note": "Vessel and field pairs from the stage-2 excluded-conflicts list. The curated overlay must not include these pairs.",
+ "pairs": [
+  {
+   "vessel_id": "MV-0110",
+   "field": "endurance_days"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "bow_thruster_hp"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "crew_berths"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "delivered"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "displacement_t"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "endurance_days"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "gross_tonnage_itc"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "lab_main_m2"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "lab_space_m2"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "range_km"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "science_berths"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "work_deck_m2"
+  },
+  {
+   "vessel_id": "MV-0138",
+   "field": "area_of_operations"
+  },
+  {
+   "vessel_id": "MV-0138",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0138",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0138",
+   "field": "ship_type"
+  },
+  {
+   "vessel_id": "MV-0152",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0178",
+   "field": "class_notation"
+  },
+  {
+   "vessel_id": "MV-0310",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0310",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "crew_count"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "hull_depth_m"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "launched"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0311",
+   "field": "speed_max_kn"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "crew_count"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "hull_depth_m"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "launched"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0312",
+   "field": "speed_max_kn"
+  },
+  {
+   "vessel_id": "MV-0316",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0369",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0398",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0403",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0403",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0403",
+   "field": "range_km"
+  },
+  {
+   "vessel_id": "MV-0423",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0423",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0480",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0524",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0524",
+   "field": "speed_cruise_kn"
+  },
+  {
+   "vessel_id": "MV-0524",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "class_notation"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "displacement_t"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "ice_class"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0673",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "class_notation"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "crew_count"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "designer"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "displacement_t"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "ice_class"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "field": "lwl_m"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "beam_m"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "displacement_t"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "endurance_days"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "range_km"
+  },
+  {
+   "vessel_id": "MV-0690",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0734",
+   "field": "ice_class"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "designer"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "hull_depth_m"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0751",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0760",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0763",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0764",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0764",
+   "field": "endurance_days"
+  },
+  {
+   "vessel_id": "MV-0764",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0764",
+   "field": "range_km"
+  },
+  {
+   "vessel_id": "MV-0789",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0789",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0803",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "class_notation"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "draft_m"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "draft_max_m"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "range_km"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0874",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "area_of_operations"
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "designer"
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0882",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "draft_max_m"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "endurance_days"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "freeboard_m"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "fuel_consumption_l_per_day"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "gross_tonnage_itc"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "speed_cruise_kn"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "field": "speed_kn"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0894",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0894",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0900",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0923",
+   "field": "loa_m"
+  },
+  {
+   "vessel_id": "MV-0923",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0923",
+   "field": "speed_cruise_kn"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "bow_thruster_hp"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "designer"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "home_port"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "hull_depth_m"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0988",
+   "field": "speed_cruise_kn"
+  },
+  {
+   "vessel_id": "MV-1064",
+   "field": "builder"
+  },
+  {
+   "vessel_id": "MV-1064",
+   "field": "home_port"
+  }
+ ]
+}

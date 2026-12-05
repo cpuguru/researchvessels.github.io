@@ -45,6 +45,7 @@ run data_standards_test timeout 60 node tests/data_standards_test.mjs
 run vessel_specs_schema_test timeout 60 node tests/vessel_specs_schema_test.mjs
 run vessel_specs_data_test timeout 60 node tests/vessel_specs_data_test.mjs
 run vessel_specs_foreign_test timeout 60 node tests/vessel_specs_foreign_test.mjs
+run specs_curated_test timeout 60 node tests/specs_curated_test.mjs
 run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs

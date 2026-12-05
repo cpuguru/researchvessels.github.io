@@ -1,7 +1,8 @@
 /* Sourced Tier 1 and Tier 2 spec fields on the interactive vessel page.
-   Data: window.RV_VESSEL_SPECS and window.RV_VESSEL_SPEC_FIELDS.
-   Strings become text nodes through RV.h. URLs go through RV.safeUrl.
-   A field with no value is omitted. Empty groups are omitted. */
+   Data: window.RV_VESSEL_SPECS, window.RV_SPECS_CURATED, window.RV_VESSEL_SPEC_FIELDS.
+   Overlay values merge over the base spec file at load. Strings become text
+   nodes through RV.h. URLs go through RV.safeUrl. A field with no value is
+   omitted. Empty groups are omitted. */
 (function(){
  'use strict';
  function h(...a){return window.RV.h(...a)}
@@ -9,11 +10,107 @@
  function str(x){return x==null?'':String(x)}
  function fold(s){return str(s).replace(/[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g,'-')}
  function catalog(){return window.RV_VESSEL_SPEC_FIELDS||{fields:{},groups:[],enums:{}}}
+ const CORE_LABEL={
+  loa_m:'Length overall',lwl_m:'Length on the waterline',length_m:'Length',beam_m:'Beam',
+  draft_amidships_m:'Draft amidships',draft_max_m:'Maximum draft',draft_m:'Draft',
+  hull_depth_m:'Hull depth',depth_to_main_deck_m:'Depth to main deck',freeboard_m:'Freeboard',
+  side_rail_m:'Side rail',lab_main_m2:'Main lab',lab_wet_m2:'Wet lab',lab_additional_m2:'Additional labs',
+  lab_library_m2:'Library, conference, and lounge',lab_temperature_controlled_m2:'Temperature controlled lab',
+  lab_space_m2:'Lab space',science_storage_m2:'Science storage',hazmat_storage_m2:'Science hazmat area',
+  hazmat_storage_m3:'Science hazmat volume',aft_deck_m2:'Aft deck',work_deck_m2:'Work deck',
+  ctd_staging_hangar_m2:'CTD staging and hangar',gross_tonnage_itc:'Gross tonnage (ITC)',
+  displacement_t:'Full-load displacement',displacement_tons:'Displacement',
+  max_science_load_t:'Maximum scientific load',speed_cruise_kn:'Cruise speed',
+  speed_max_kn:'Maximum speed',speed_emergency_kn:'Emergency speed',speed_kn:'Speed',
+  range_km:'Range',endurance_days:'Endurance',endurance_limited_by:'Endurance limited by',
+  fuel_capacity_l:'Fuel capacity',fuel_consumption_l_per_day:'Fuel consumption',
+  bow_thruster_type:'Bow thruster',bow_thruster_hp:'Bow thruster horsepower',
+  propulsion_type:'Propulsion',propulsion_hp:'Propulsion horsepower',
+  urn_below_ices_209:'Underwater noise below ICES 209',ice_class:'Ice class',
+  dp_class:'Dynamic positioning',science_berths:'Science berths',
+  science_marine_tech_berths:'Science and marine technician berths',crew_berths:'Crew berths',
+  crew_count:'Crew',mobility_impaired:'Mobility-impaired berthing',berthing_van:'Berthing van',
+  total_berths:'Total berths',scientists_max:'Scientists (maximum complement)',
+  officers_commissioned:'Commissioned officers',officers_licensed_deck:'Licensed deck officers',
+  engineers_licensed:'Licensed engineers',engineers_unlicensed:'Unlicensed engineers',
+  complement_deck:'Deck department',complement_survey:'Survey complement',
+  complement_stewards:'Stewards',complement_electronic_technicians:'Electronic technicians',
+  complement_medical_officer:'Medical officer',staterooms_single:'Single staterooms',
+  staterooms_double:'Double staterooms',staterooms_other:'Other staterooms',
+  van_locations_20ft:'20 ft van locations',stern_ramp:'Stern ramp',
+  removable_bulwarks:'Removable bulwarks',hull_number:'Hull number',call_sign:'Call sign',
+  builder:'Builder',designer:'Designer',launched:'Launched',delivered:'Delivered',
+  commissioned:'Commissioned',hull_description:'Hull description',ship_type:'Ship type',
+  area_of_operations:'Area of operations',home_port:'Home port'
+ };
+ function fieldHasValue(field){
+  if(!field||typeof field!=='object'||Array.isArray(field))return false;
+  const value=field.value;
+  if(typeof value==='boolean')return true;
+  if(typeof value==='number'&&isFinite(value))return true;
+  if(typeof value==='string'&&value.trim())return true;
+  if(Array.isArray(value)&&value.length)return true;
+  const pub=field.published||{};
+  return !!(pub.text&&String(pub.text).trim())||!!(field.published_text&&String(field.published_text).trim());
+ }
+ function tagList(field){
+  if(!field||typeof field!=='object')return [];
+  const value=field.value;
+  if(Array.isArray(value))return value.map(str).filter(Boolean);
+  if(typeof value==='string'&&value.trim())return [value.trim()];
+  return [];
+ }
+ function valuesEqual(key,left,right){
+  if(key==='capability_tags'){
+   const a=tagList({value:left}),b=tagList({value:right});
+   if(a.length!==b.length)return false;
+   const set=new Set(a);
+   return b.every(x=>set.has(x));
+  }
+  if(typeof left==='boolean'||typeof right==='boolean')return left===right;
+  if(typeof left==='number'&&typeof right==='number')return Math.abs(left-right)<1e-6;
+  if(left==null||right==null)return left===right;
+  return fold(str(left)).trim()===fold(str(right)).trim();
+ }
+ function mergeField(key,baseField,overlayField){
+  if(!overlayField)return baseField;
+  if(key==='capability_tags'){
+   const merged=[];
+   tagList(baseField).concat(tagList(overlayField)).forEach(tag=>{if(merged.indexOf(tag)<0)merged.push(tag)});
+   if(!merged.length)return fieldHasValue(baseField)?baseField:overlayField;
+   if(fieldHasValue(baseField)){
+    const out=Object.assign({},baseField,{value:merged});
+    if(!out.source_url&&overlayField.source_url)out.source_url=overlayField.source_url;
+    return out;
+   }
+   return Object.assign({},overlayField,{value:merged});
+  }
+  if(fieldHasValue(baseField)){
+   const kind=overlayField.kind;
+   if(kind==='confirms'||valuesEqual(key,baseField.value,overlayField.value)){
+    if(baseField&&typeof baseField==='object'&&!baseField.source_url&&overlayField.source_url){
+     const out=Object.assign({},baseField,{source_url:overlayField.source_url});
+     if(!out.as_of)out.as_of=overlayField.as_of;
+     return out;
+    }
+    return baseField;
+   }
+   return baseField;
+  }
+  return overlayField;
+ }
+ function mergeFields(baseFields,overlayFields){
+  const out=Object.assign({},baseFields||{});
+  Object.keys(overlayFields||{}).forEach(key=>{out[key]=mergeField(key,out[key],overlayFields[key])});
+  return out;
+ }
  function specsFor(id){
   const D=window.RV_VESSEL_SPECS;
-  if(!D||!D.vessels||!own(D.vessels,id))return null;
-  const rec=D.vessels[id];
-  return rec&&rec.fields&&typeof rec.fields==='object'?rec.fields:null;
+  const C=window.RV_SPECS_CURATED;
+  const base=D&&D.vessels&&own(D.vessels,id)?D.vessels[id].fields:null;
+  const overlay=C&&C.vessels&&own(C.vessels,id)?C.vessels[id].fields:null;
+  if((!base||typeof base!=='object')&&(!overlay||typeof overlay!=='object'))return null;
+  return mergeFields(base&&typeof base==='object'?base:{},overlay&&typeof overlay==='object'?overlay:{});
  }
  function enumLabel(enumName,value){
   const items=(catalog().enums||{})[enumName]||[];
@@ -30,17 +127,7 @@
   }
   return str(value);
  }
- function fieldHasValue(field){
-  if(!field||typeof field!=='object'||Array.isArray(field))return false;
-  const value=field.value;
-  if(typeof value==='boolean')return true;
-  if(typeof value==='number'&&isFinite(value))return true;
-  if(typeof value==='string'&&value.trim())return true;
-  if(Array.isArray(value)&&value.length)return true;
-  const pub=field.published||{};
-  return !!(pub.text&&String(pub.text).trim());
- }
- function liftingRow(row,cat){
+ function liftingRow(row){
   if(!row||typeof row!=='object')return '';
   const kind=enumLabel('lifting_gear_type',row.type)||str(row.type||'');
   const bits=[];
@@ -92,10 +179,10 @@
   }
   if(!text){
    const pub=field.published||{};
-   text=str(pub.text||'').trim();
+   text=str(pub.text||field.published_text||'').trim();
   }
   const pub=field.published||{};
-  const published=str(pub.text||'').trim();
+  const published=str(pub.text||field.published_text||'').trim();
   if(published&&published!==str(value)&&text.indexOf(published)<0)text=text+' (published '+published+')';
   if(field.note)text=text+' ('+str(field.note)+')';
   return fold(text);
@@ -124,6 +211,26 @@
   });
   return out;
  }
+ function foreignKeys(){
+  const keys={};
+  (catalog().groups||[]).forEach(group=>{(group.keys||[]).forEach(key=>{keys[key]=true})});
+  return keys;
+ }
+ function overlayCoreRows(id,fields){
+  const C=window.RV_SPECS_CURATED;
+  const ov=C&&C.vessels&&own(C.vessels,id)?C.vessels[id].fields:null;
+  if(!ov)return [];
+  const skip=foreignKeys();
+  const rows=[];
+  Object.keys(ov).forEach(key=>{
+   if(skip[key])return;
+   const field=fields&&own(fields,key)?fields[key]:null;
+   if(!fieldHasValue(field))return;
+   const label=CORE_LABEL[key]||((catalog().fields||{})[key]||{}).label||key.replace(/_/g,' ');
+   rows.push({key,label,field});
+  });
+  return rows;
+ }
  function renderPublic(id,host){
   const target=host||document.getElementById('vx-sourced-specs');
   if(!target||!id)return;
@@ -131,21 +238,36 @@
   const fields=specsFor(id);
   if(!fields)return;
   const groups=groupFilled(fields);
-  if(!groups.length)return;
-  const kids=[h('h2',{class:'h4 mt-5 mb-3',id:'sourced-foreign-h'},'Classification and science support')];
-  groups.forEach(group=>{
+  const core=overlayCoreRows(id,fields);
+  if(!groups.length&&!core.length)return;
+  const kids=[];
+  if(core.length){
+   kids.push(h('h2',{class:'h4 mt-5 mb-3',id:'sourced-specs-h'},'Sourced specifications'));
    const dl=h('dl',{class:'row mb-0'});
-   group.rows.forEach(row=>{
+   core.forEach(row=>{
     const text=formatValue(row.key,row.field);
     if(!text)return;
     const dd=h('dd',{class:'col-7 col-sm-8 mb-1 text-break'},text,asOf(row.field),sourceLink(row.field));
     dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},row.label),dd);
    });
-   if(dl.childNodes.length){
-    kids.push(h('h3',{class:'h5 mt-3'},group.label),dl);
-   }
-  });
-  if(kids.length>1)target.append(...kids);
+   if(dl.childNodes.length)kids.push(dl);
+  }
+  if(groups.length){
+   kids.push(h('h2',{class:'h4 mt-5 mb-3',id:'sourced-foreign-h'},'Classification and science support'));
+   groups.forEach(group=>{
+    const dl=h('dl',{class:'row mb-0'});
+    group.rows.forEach(row=>{
+     const text=formatValue(row.key,row.field);
+     if(!text)return;
+     const dd=h('dd',{class:'col-7 col-sm-8 mb-1 text-break'},text,asOf(row.field),sourceLink(row.field));
+     dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},row.label),dd);
+    });
+    if(dl.childNodes.length){
+     kids.push(h('h3',{class:'h5 mt-3'},group.label),dl);
+    }
+   });
+  }
+  if(kids.length)target.append(...kids);
  }
- window.RV_SPECS={renderPublic,fieldHasValue,formatValue,groupFilled,specsFor};
+ window.RV_SPECS={renderPublic,fieldHasValue,formatValue,groupFilled,specsFor,mergeFields};
 })();

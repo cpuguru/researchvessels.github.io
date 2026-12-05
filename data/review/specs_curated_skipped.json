@@ -1,0 +1,84 @@
+{
+ "note": "Approved CSV rows not applied to the overlay. Base files were not changed.",
+ "count": 10,
+ "rows": [
+  {
+   "vessel_id": "MV-0751",
+   "field": "launched",
+   "kind": "fill_empty",
+   "reason": "as_of is not an ISO date"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "field": "propulsion_hp",
+   "kind": "fill_empty",
+   "reason": "base already stores a published cell (value left blank)",
+   "base": null,
+   "overlay": 2350
+  },
+  {
+   "vessel_id": "MV-0178",
+   "field": "speed_max_kn",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 12.1,
+   "overlay": 12
+  },
+  {
+   "vessel_id": "MV-0316",
+   "field": "loa_m",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 37.704,
+   "overlay": 37.451
+  },
+  {
+   "vessel_id": "MV-0423",
+   "field": "speed_cruise_kn",
+   "kind": "fill_empty",
+   "reason": "base already stores a published cell (value left blank)",
+   "base": null,
+   "overlay": 18
+  },
+  {
+   "vessel_id": "MV-0673",
+   "field": "loa_m",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 56.998,
+   "overlay": 56.845
+  },
+  {
+   "vessel_id": "MV-0789",
+   "field": "displacement_t",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 522.25,
+   "overlay": 522.85
+  },
+  {
+   "vessel_id": "MV-0803",
+   "field": "loa_m",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 63.398,
+   "overlay": 63.581
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "speed_max_kn",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": 11.1,
+   "overlay": 11
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "ship_type",
+   "kind": "confirms",
+   "reason": "confirm no longer matches base value",
+   "base": "Hydrographic",
+   "overlay": "Hydrographic Survey Vessel"
+  }
+ ]
+}
