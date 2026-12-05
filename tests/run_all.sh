@@ -35,6 +35,7 @@ run au_nz_test BASE=$B XBASE=$X timeout 900 node tests/au_nz_test.mjs
 run japan_test BASE=$B XBASE=$X timeout 900 node tests/japan_test.mjs
 run moorings_test BASE=$B XBASE=$X timeout 900 node tests/moorings_test.mjs
 run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
+run theme_test BASE=$B timeout 600 node tests/theme_test.mjs
 run vcf_picker_test BASE=$B timeout 180 node tests/vcf_picker_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs

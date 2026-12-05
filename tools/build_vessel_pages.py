@@ -1205,7 +1205,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     if history:
         history_block = (
             '<h2 class="h4 mt-5 mb-3">History</h2><div class="table-responsive">'
-            '<table class="table table-sm small bg-white border mb-0"><caption class="visually-hidden">Vessel history</caption>'
+            '<table class="table table-sm small bg-body border mb-0"><caption class="visually-hidden">Vessel history</caption>'
             '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead><tbody>'
             + "".join(history)
             + "</tbody></table></div>"
@@ -1237,15 +1237,17 @@ def page_html(cat: Catalog, vid: str) -> str:
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="{BOOT_CSS}" integrity="{BOOT_CSS_SRI}" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="{BOOT_JS}" integrity="{BOOT_JS_SRI}" crossorigin="anonymous" defer></script>
+<script src="/assets/app.js"></script>
 <script type="application/ld+json">
 {json_ld(graph)}
 </script>
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white rounded z-3" href="#content">Skip to content</a>
+<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-body text-body rounded z-3" href="#content">Skip to content</a>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation"><div class="container">
  <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="/index.html"><img src="/assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org"><span>ResearchVessels.org</span></a>
  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -1455,6 +1457,9 @@ def self_test() -> int:
     check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
     check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong)
     check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
+    theme_i = armstrong.find('src="/assets/theme.js"')
+    boot_i = armstrong.find("bootstrap@5.3.9/dist/css/bootstrap.min.css")
+    check_case("armstrong theme pre-paint", theme_i != -1 and boot_i != -1 and theme_i < boot_i and 'src="/assets/app.js"' in armstrong)
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
     sikuliaq = page_html(cat, "MV-0988")
     check_case("sikuliaq preferred", "2014-06-06" in sikuliaq and "University of Alaska Fairbanks" in sikuliaq and "2013" not in sikuliaq and "differs" not in sikuliaq)

@@ -26,7 +26,7 @@
     return `<li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle${open?' active':''}" id="${g.id}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="${g.menu}">${g.label}</button><ul class="dropdown-menu dropdown-menu-dark" id="${g.menu}" aria-labelledby="${g.id}">${dropItems(g.items)}</ul></li>`;
   };
   const navItems=TOP.map(x=>Array.isArray(x)?pageLink(x[0],x[1]):dropHtml(x)).join('');
-  const header=`<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white rounded z-3" href="#content">Skip to content</a>
+  const header=`<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-body text-body rounded z-3" href="#content">Skip to content</a>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation"><div class="container">
   <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html">${logo}<span>ResearchVessels.org</span></a>
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -44,11 +44,52 @@
    <div class="col-12 col-md-6 text-md-end small">&copy; 2026 Doug White / ResearchVessels.org &middot; Photo: R/V Hugh R. Sharp</div>
    <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
   </div></div></footer>`;
+  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at six. */
+  const THEME_OPTS=Object.freeze([['light','Light'],['dark','Dark'],['auto','Auto']]);
+  const themeNode=(tag,attrs)=>{
+    const el=document.createElement(tag);
+    Object.entries(attrs||{}).forEach(([k,v])=>{if(v==null||v===false)return;if(k==='class')el.className=String(v);else el.setAttribute(k,v===true?'':String(v))});
+    return el;
+  };
+  const syncThemeNav=()=>{
+    if(!window.RVTheme)return;
+    const pref=window.RVTheme.get();
+    const btn=document.getElementById('rvTheme');
+    if(btn)btn.setAttribute('aria-label','Theme: '+pref);
+    document.querySelectorAll('#rvThemeMenu [data-rv-theme-value]').forEach(b=>{
+      const on=b.getAttribute('data-rv-theme-value')===pref;
+      b.classList.toggle('active',on);
+      if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    });
+  };
+  const mountThemeNav=()=>{
+    const host=document.getElementById('mainNav');
+    if(!host||document.getElementById('rvTheme')||!window.RVTheme)return;
+    const wrap=themeNode('div',{id:'rv-theme-wrap',class:'ms-lg-2'});
+    const btn=themeNode('button',{type:'button',id:'rvTheme',class:'btn btn-link py-2 px-lg-2 text-white','data-bs-toggle':'dropdown','aria-expanded':'false','aria-controls':'rvThemeMenu','aria-label':'Theme'});
+    btn.append(document.createTextNode('Theme'));
+    const menu=themeNode('ul',{id:'rvThemeMenu',class:'dropdown-menu dropdown-menu-dark dropdown-menu-end','aria-labelledby':'rvTheme'});
+    THEME_OPTS.forEach(([value,label])=>{
+      const li=document.createElement('li');
+      const item=themeNode('button',{type:'button',class:'dropdown-item','data-rv-theme-value':value});
+      item.append(document.createTextNode(label));
+      item.addEventListener('click',()=>{window.RVTheme.set(value);syncThemeNav()});
+      li.append(item);menu.append(li);
+    });
+    wrap.append(btn,menu);
+    host.append(wrap);
+    syncThemeNav();
+    document.addEventListener('rv-theme',syncThemeNav);
+  };
   document.addEventListener('DOMContentLoaded',()=>{
     /* Chrome-free pages (the Core profile embed) set data-rv-bare on <html>. */
     if(document.documentElement.hasAttribute('data-rv-bare'))return;
-    document.body.insertAdjacentHTML('afterbegin',header);
-    document.body.insertAdjacentHTML('beforeend',footer);
+    /* Pages that already ship a navbar keep it; only add chrome when #mainNav is missing. */
+    if(!document.getElementById('mainNav')){
+      document.body.insertAdjacentHTML('afterbegin',header);
+      document.body.insertAdjacentHTML('beforeend',footer);
+    }
+    mountThemeNav();
   });
   const esc=s=>s==null?'':String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   /* Allow only http(s) URLs, or same-document relative paths. Rejects javascript:, data:, vbscript:, and protocol-relative URLs. */
