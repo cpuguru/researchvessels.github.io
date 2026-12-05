@@ -62,20 +62,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  const wdHref=qid?'https://www.wikidata.org/wiki/'+qid:'';
  const rowHtml=(k,html)=>html?`<dt class="col-5 col-sm-4 fw-normal text-body-secondary">${e(k)}</dt><dd class="col-7 col-sm-8 mb-1 text-break">${html}</dd>`:'';
  const web=RV.safeUrl(v.url),wp=RV.safeUrl(v.wikipedia),inst=RV.safeUrl(v.institution_url),shortUrl=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')+(x.pathname==='/'?'':x.pathname)}catch(err){return String(u)}};
- const isVC=/^https:\/\/vesselconnect\.org\//i.test(web),isLegacy=/^https:\/\/researchvessels\.org\//i.test(web);
+ const isVC=/^https?:\/\/vesselconnect\.org\//i.test(web),isLegacy=/^https:\/\/researchvessels\.org\//i.test(web);
  /* VesselConnect ID is the record's vc field only. No ID is inferred from a URL. */
  const vcRaw=v.vc==null?'':String(v.vc).trim(),vcId=/^[0-9]{1,8}$/.test(vcRaw)?vcRaw:'',vcHref=vcId?RV.safeUrl('https://vessels.greenwaterfoundation.org/vessels/'+vcId):'';
- /* When vc is set, the Related line replaces "Also on VesselConnect" so the same directory is not linked twice. */
- const hideVcUrl=!!vcHref&&isVC;
- /* Website: the operating institution's own page when verified (data/vessel_links.js); the old link is kept as a secondary link, except links to the legacy researchvessels.org pages, which are hidden because they now redirect back here. */
- const webHtml=inst?`<a href="${e(inst)}"${RV.extAttrs(inst)}>${e(shortUrl(inst).slice(0,60))}</a>${web&&!isLegacy&&!hideVcUrl?`<br><span class="small">${isVC?'Also on ':''}<a href="${e(web)}"${RV.extAttrs(web)}>${isVC?'VesselConnect':isLegacy?'Legacy researchvessels.org page':e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a></span>`:''}`
-   :(web&&!isLegacy&&!hideVcUrl?`<a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a>`:'');
+ /* Website: the operating institution's own page when verified (data/vessel_links.js). VesselConnect and legacy researchvessels.org URLs are not shown as website links. */
+ const webHtml=inst?`<a href="${e(inst)}"${RV.extAttrs(inst)}>${e(shortUrl(inst).slice(0,60))}</a>${web&&!isLegacy&&!isVC?`<br><span class="small"><a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a></span>`:''}`
+   :(web&&!isLegacy&&!isVC?`<a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a>`:'');
  const rbSrc=RV.safeUrl(v.rebuilt_source_url);
  const rebuiltHtml=v.rebuilt_year?`${e(RV.rebuiltText(v))}${rbSrc?` <a class="small" href="${e(rbSrc)}"${RV.extAttrs(rbSrc)} title="${e(v.rebuilt_source)}">source</a>`:''}`:'<span class="text-body-secondary">not recorded</span>';
+ const extraIds=X&&Array.isArray(X.identifiers)?X.identifiers:[];
+ const keepVcSrc=/^https?:\/\/vesselconnect\.org\//i.test(String(v.rebuilt_source_url||''))||extraIds.some(row=>row&&row.label!=='VesselConnect ID'&&/^https?:\/\/vesselconnect\.org\//i.test(String(row.source_url||'')));
+ const srcParts=String(v.src||'').split(';').map(s=>s.trim()).filter(Boolean);
+ const srcShown=(keepVcSrc?srcParts:srcParts.filter(s=>s!=='VesselConnect')).join('; ');
+ const srcHtml=srcShown?' Sources: '+e(srcShown)+'.':'';
  const homeCap=HOME?RV.wpiCaption(HOME):RV.wpiCaption(RV.wpiForHome(id));
  const homeWpiName=HOME&&HOME.wpi_name?HOME.wpi_name:((RV.wpiForHome(id)||{}).name||'');
  const homeExtra=homeCap?(homeWpiName&&v.homeport&&!String(v.homeport).toLowerCase().includes(String(homeWpiName).toLowerCase())?e(homeWpiName)+' · ':'')+e(homeCap):(HOME&&HOME.supplement?'Project supplement (not in the World Port Index)':'');
- const stSrc=v.status_url?`<a href="${e(v.status_url)}"${RV.extAttrs(v.status_url)}>${e(v.status_source||'source')}</a>`:e(v.status_source||'');
+ const stLabel=v.status_source==='VesselConnect url_ship (operator-supplied ship page)'?'operator-supplied ship page':(v.status_source||'');
+ const stSrc=v.status_url?`<a href="${e(v.status_url)}"${RV.extAttrs(v.status_url)}>${e(stLabel||'source')}</a>`:e(stLabel);
  const statusHtml=`${RV.statusPill(v)} <span class="small">${e(v.status_basis)}</span>${v.status_date?` <span class="small text-body-secondary">Checked ${e(v.status_date)}.</span>`:''}${stSrc?` <span class="small text-body-secondary">Source: ${stSrc}.</span>`:''}${RV.normStatus(v.status)==='Unconfirmed'?' <span class="small text-body-secondary">Shown as unverified, not as active.</span>':''}`;
  const sch=v.schedule,schedHtml=sch&&sch.url?`<a href="${e(sch.url)}"${RV.extAttrs(sch.url)} data-schedule="${sch.kind==='unols'?'unols':'operator'}">see ${sch.kind==='unols'?'UNOLS vessel schedules':'operator page'}</a>${sch.kind==='unols'?` <span class="small text-body-secondary">${v.unols_class?`(U.S. Academic Research Fleet, UNOLS class ${e(v.unols_class)}; current schedules are in Marine Facilities Planning, which replaced the retired UNOLS STRS)`:'(Scheduled through UNOLS Marine Facilities Planning. Not an Academic Research Fleet ship.)'}</span>`:''}`:'';
  const r2rLink=v.r2r_url?`<a href="${e(v.r2r_url)}"${RV.extAttrs(v.r2r_url)}>R2R vessel record</a>`:'';
@@ -87,7 +91,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-2">${rowHtml('Status',statusHtml)}${row('Owner',v.owner)}${row('Operator',v.operator)}${rowHtml('Homeport',homeHtml)}${row('Flag / country',v.country)}${rowHtml('Schedule',schedHtml)}${rowHtml('R2R',r2rLink)}</dl>
    <p class="small text-body-secondary mb-0">The new schema keeps owner, operator, homeport, and flag as separate dated relationships, each with a source.</p></div></section></div>
   <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity &amp; specs</h2><dl class="row mb-2" id="specs-dl">${row('IMO',v.imo)}${row('MMSI',v.mmsi)}${row('Former MMSI',typeof v.mmsi_former==='string'?v.mmsi_former:'')}${row('Call sign',v.cs)}${row('Former call sign',typeof v.cs_former==='string'?v.cs_former:'')}${rowHtml('ICES platform code',icesHtml)}${rowHtml('Former ICES platform code',icesFormerHtml)}${rowHtml('WOD platform code',wodHtml)}${row('Hull number',v.hull)}${row('Also written',RV.nameVariants(v).join('; '))}${row('Length',v.len?v.len+' m':'')}${row('Year built',v.built)}${rowHtml('Rebuilt',rebuiltHtml)}${row('Gross tonnage',v.gt)}${row('Science berths',v.berths)}${rowHtml('Website',webHtml)}${rowHtml('Wikipedia',wp?`<a href="${e(wp)}"${RV.extAttrs(wp)}>article</a>`:'')}${rowHtml('Wikidata',wdHref?`<a href="${e(wdHref)}"${RV.extAttrs(wdHref)}>${e(qid)}</a>`:'')}${row('Legacy ID',v.rvorg?'researchvessels.org shipID '+v.rvorg:'')}${row('Registry ID',v.id)}${row('Autonomy',v.autonomy)}${row('Autonomy basis',v.autonomy_basis)}${row('Vehicle class',v.vehicle_class&&v.vehicle_class!=='ship'?v.vehicle_class:'')}</dl>
-   <p class="small text-body-secondary mb-0">Record completeness: <strong>${comp}%</strong> of key fields. Sources: ${e(v.src)}.</p></div></section></div>
+   <p class="small text-body-secondary mb-0">Record completeness: <strong>${comp}%</strong> of key fields.${srcHtml}</p></div></section></div>
  </div>
  <div id="vx-photos"></div><div id="vx-more"></div><div id="vx-uncrewed" class="rv-anchor"></div>
  <div id="r2r-eq"></div>

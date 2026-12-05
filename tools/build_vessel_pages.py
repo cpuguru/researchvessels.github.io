@@ -481,6 +481,41 @@ def rebuilt_shown(rebuild: dict, vessel: dict):
     return None
 
 
+def is_vc_url(url: str) -> bool:
+    href = (url or "").strip().lower()
+    return href.startswith("https://vesselconnect.org/") or href.startswith("http://vesselconnect.org/")
+
+
+def status_source_label(name: str) -> str:
+    text = str(name or "")
+    if text == "VesselConnect url_ship (operator-supplied ship page)":
+        return "operator-supplied ship page"
+    return text
+
+
+def vc_only_displayed(cat: "Catalog", vid: str) -> bool:
+    """True when a value shown on the page is cited only from VesselConnect."""
+    rebuild = cat.rebuilds.get(vid) or {}
+    if is_vc_url(str(rebuild.get("rebuilt_source_url") or "")):
+        return True
+    extra = cat.extra.get(vid) or {}
+    for row in extra.get("identifiers") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("label") or "") == "VesselConnect ID":
+            continue
+        if is_vc_url(str(row.get("source_url") or "")):
+            return True
+    return False
+
+
+def sources_line(vessel: dict, keep_vc: bool) -> str:
+    parts = [part.strip() for part in str(vessel.get("src") or "").split(";") if part.strip()]
+    if not keep_vc:
+        parts = [part for part in parts if part != "VesselConnect"]
+    return "; ".join(parts)
+
+
 def spec_number(spec_fields, key):
     field = spec_field(spec_fields, key)
     if field and field.get("value") is not None:
@@ -852,15 +887,13 @@ def page_html(cat: Catalog, vid: str) -> str:
     web = safe_url(vessel.get("url"))
     inst = safe_url(link_row.get("institution_url"))
     is_legacy = web.startswith("https://researchvessels.org/") or web.startswith("http://researchvessels.org/")
-    is_vc = web.startswith("https://vesselconnect.org/") or web.startswith("http://vesselconnect.org/")
+    is_vc = is_vc_url(web)
     web_html = ""
     if inst:
         web_html = link(inst, short_url(inst))
-        if web and not is_legacy:
-            secondary = "VesselConnect" if is_vc else short_url(web)
-            prefix = "Also on " if is_vc else ""
-            web_html += f'<br><span class="small">{esc(prefix)}{link(web, secondary)}</span>'
-    elif web and not is_legacy:
+        if web and not is_legacy and not is_vc:
+            web_html += f'<br><span class="small">{link(web, short_url(web))}</span>'
+    elif web and not is_legacy and not is_vc:
         web_html = link(web, short_url(web))
 
     ices = vessel.get("ices") if re.fullmatch(r"[0-9A-Z]{4}", str(vessel.get("ices") or "")) else ""
@@ -897,7 +930,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     if isinstance(checked, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
         status_html += f' <span class="small text-body-secondary">Checked {esc(checked)}.</span>'
     status_url = safe_url(status_row.get("status_url"))
-    source_name = status_row.get("status_source") or ""
+    source_name = status_source_label(status_row.get("status_source") or "")
     if status_url:
         status_html += ' <span class="small text-body-secondary">Source: ' + link(status_url, source_name or "source") + ".</span>"
     elif source_name:
@@ -971,6 +1004,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     ]
     filled = sum(1 for key in TIER2 if vessel.get(key) not in (None, ""))
     complete = round(100 * filled / len(TIER2))
+    keep_vc = vc_only_displayed(cat, vid)
+    src_shown = sources_line(vessel, keep_vc)
+    src_html = f" Sources: {esc(src_shown)}." if src_shown else ""
 
     spec_rows = []
     for key, field in spec_fields.items():
@@ -1210,7 +1246,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <div class="row g-4">
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-0">{dl_rows(who_rows)}</dl></div></section></div>
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity and specs</h2><dl class="row mb-2">{dl_rows(id_rows)}</dl>
- <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields. Sources: {esc(vessel.get("src") or "")}.</p>
+ <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields.{src_html}</p>
  </div></section></div>
 </div>
 {spec_block}
@@ -1441,7 +1477,26 @@ def self_test() -> int:
         (atl_v.get("subjectOf") or {}).get("@id") == DATASET_ID
         and (ld_node(atlantis, "WebPage") or {}).get("isPartOf", {}).get("@id") == DATASET_ID,
     )
-    check_case("atlantis html vesselconnect kept", "Also on" in atlantis_html and "vesselconnect.org/vessels/138" in atlantis_html)
+    check_case(
+        "atlantis html vesselconnect omitted",
+        "Also on" not in atlantis_html
+        and "vesselconnect.org" not in atlantis_html
+        and "VesselConnect" not in atlantis_html,
+    )
+    slover_html = page_html(cat, "MV-0315")
+    check_case(
+        "slover vc-only rebuild keeps source",
+        "vesselconnect.org/vessels/1211" in slover_html
+        and "Sources: VesselConnect;" in slover_html
+        and "Also on" not in slover_html,
+    )
+    western_html = page_html(cat, "MV-1138")
+    check_case(
+        "western flyer website empty without operator page fallback",
+        "Sources: VesselConnect" not in western_html
+        and "vesselconnect.org" not in western_html
+        and ">Website<" not in western_html,
+    )
     check_case("atlantis json ld dashes", "\u2013" not in atl_blob and "\u2014" not in atl_blob)
 
     armstrong_ld = ld_script(armstrong)
