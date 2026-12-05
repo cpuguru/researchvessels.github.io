@@ -2,9 +2,10 @@
 (function(){
   /* Top-level items and dropdowns. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
-     Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, OPERATORS, and ABOUT. */
+     Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, TECHNICIANS, OPERATORS, and ABOUT. Technician pages are also listed in the other menus they already belong to. */
   const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
+  const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const OPERATORS=[['operators.html','Operator profiles'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const ABOUT=[['about.html','About'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ']];
   const TOP=[
@@ -12,6 +13,7 @@
     {id:'navShips',menu:'navShipsMenu',label:'Ships',items:SHIPS},
     ['map.html','Map/Tracks'],
     {id:'navScientists',menu:'navScientistsMenu',label:'For scientists',items:SCIENTISTS},
+    {id:'navTechnicians',menu:'navTechniciansMenu',label:'For technicians',items:TECHNICIANS},
     {id:'navOperators',menu:'navOperatorsMenu',label:'For operators',items:OPERATORS},
     {id:'navAbout',menu:'navAboutMenu',label:'About',items:ABOUT}
   ];
@@ -44,7 +46,7 @@
    <div class="col-12 col-md-6 text-md-end small">&copy; 2026 Doug White / ResearchVessels.org &middot; Photo: R/V Hugh R. Sharp</div>
    <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
   </div></div></footer>`;
-  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at six. */
+  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at seven. */
   const THEME_OPTS=Object.freeze([['light','Light'],['dark','Dark'],['auto','Auto']]);
   const themeNode=(tag,attrs)=>{
     const el=document.createElement(tag);
