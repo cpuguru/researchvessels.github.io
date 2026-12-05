@@ -21,43 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Lake Explorer II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0552.html",
-  "description": "Lake Explorer II (MV-0552). IMO 6728185. Operator: Mid-Continent Ecology Division (EPA). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6728185"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0552.html#vessel",
+      "name": "Lake Explorer II",
+      "alternateName": "Rude",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0552.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0552.html",
+      "description": "Lake Explorer II (MV-0552). IMO 6728185. Operator: Mid-Continent Ecology Division (EPA). Status: Unconfirmed.",
+      "callSign": "WDD6962",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6728185"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0552"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "990"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q6954835",
+          "url": "https://www.wikidata.org/wiki/Q6954835"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Environmental Protection Agency (EPA)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Mid-Continent Ecology Division (EPA)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Duluth, Minnesota, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 27.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1966"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 150
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6954835",
+        "https://en.wikipedia.org/wiki/NOAAS_Rude"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0552"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0552.html",
+      "url": "https://researchvessels.org/vessels/MV-0552.html",
+      "name": "Lake Explorer II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0552.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0552.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q6954835",
-      "url": "https://www.wikidata.org/wiki/Q6954835"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0552.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lake Explorer II",
+          "item": "https://researchvessels.org/vessels/MV-0552.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDD6962",
-  "owner": {
-    "@type": "Organization",
-    "name": "Environmental Protection Agency (EPA)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q6954835",
-    "https://en.wikipedia.org/wiki/NOAAS_Rude"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

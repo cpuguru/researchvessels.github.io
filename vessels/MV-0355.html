@@ -21,47 +21,132 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Geofizik",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0355.html",
-  "description": "Geofizik (MV-0355). IMO 8138798. MMSI 273453700. Operator: SCS Shipping Consulting & Service GmbH. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8138798"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0355.html#vessel",
+      "name": "Geofizik",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0355.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0355.html",
+      "description": "Geofizik (MV-0355). IMO 8138798. MMSI 273453700. Operator: SCS Shipping Consulting & Service GmbH. Status: Unconfirmed.",
+      "callSign": "UAMO",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8138798"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273453700"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0355"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "908"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83628055",
+          "url": "https://www.wikidata.org/wiki/Q83628055"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Marine Arctic Geological Expedition (MAGE), Murmansk"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "SCS Shipping Consulting & Service GmbH"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Murmansk, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 55.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1983"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83628055"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273453700"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0355.html",
+      "url": "https://researchvessels.org/vessels/MV-0355.html",
+      "name": "Geofizik · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0355.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0355.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0355"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83628055",
-      "url": "https://www.wikidata.org/wiki/Q83628055"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0355.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Geofizik",
+          "item": "https://researchvessels.org/vessels/MV-0355.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UAMO",
-  "owner": {
-    "@type": "Organization",
-    "name": "Marine Arctic Geological Expedition (MAGE), Murmansk"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83628055"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

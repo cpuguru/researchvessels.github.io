@@ -21,54 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Capricornio",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0187.html",
-  "description": "Capricornio (MV-0187). IMO 7004299. MMSI 263549000. Operator: Instituto Português de Investigação das Pescas e do Mar - IPIMAR. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7004299"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0187.html#vessel",
+      "name": "Capricornio",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0187.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0187.html",
+      "description": "Capricornio (MV-0187). IMO 7004299. MMSI 263549000. Operator: Instituto Português de Investigação das Pescas e do Mar - IPIMAR. Status: Unconfirmed.",
+      "callSign": "CSOZ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7004299"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "263549000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "68VG",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/68VG/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11791"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0187"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "149"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83638269",
+          "url": "https://www.wikidata.org/wiki/Q83638269"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Instituto Português de Investigação das Pescas e do Mar - IPIMAR"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Portugal"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Lisbon, Portugal"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 46.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1969"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 476
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83638269"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "263549000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0187.html",
+      "url": "https://researchvessels.org/vessels/MV-0187.html",
+      "name": "Capricornio · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0187.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0187.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "68VG",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/68VG/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11791"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0187"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83638269",
-      "url": "https://www.wikidata.org/wiki/Q83638269"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0187.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Capricornio",
+          "item": "https://researchvessels.org/vessels/MV-0187.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CSOZ",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83638269"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

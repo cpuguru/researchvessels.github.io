@@ -21,54 +21,136 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Austral",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0121.html",
-  "description": "Austral (MV-0121). IMO 6909777. MMSI 701833000. Operator: Naval Hydrography Service (SHN). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6909777"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0121.html#vessel",
+      "name": "Austral",
+      "alternateName": "Sonne",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0121.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0121.html",
+      "description": "Austral (MV-0121). IMO 6909777. MMSI 701833000. Operator: Naval Hydrography Service (SHN). Status: Listed.",
+      "callSign": "LOCY",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6909777"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "701833000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "082G",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/082G/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0121"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2301796",
+          "url": "https://www.wikidata.org/wiki/Q2301796"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "RF Forschungsschiffahrt"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Naval Hydrography Service (SHN)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Argentina"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Mar del Plata, Argentina"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 97,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1969"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2301796",
+        "https://en.wikipedia.org/wiki/RV_Sonne_%281968%29",
+        "https://www.conicet.gov.ar/our-vessels/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "701833000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0121.html",
+      "url": "https://researchvessels.org/vessels/MV-0121.html",
+      "name": "Austral · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0121.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0121.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "082G",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/082G/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0121"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2301796",
-      "url": "https://www.wikidata.org/wiki/Q2301796"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0121.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Austral",
+          "item": "https://researchvessels.org/vessels/MV-0121.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LOCY",
-  "owner": {
-    "@type": "Organization",
-    "name": "RF Forschungsschiffahrt"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2301796",
-    "https://en.wikipedia.org/wiki/RV_Sonne_%281968%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

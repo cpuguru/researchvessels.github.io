@@ -21,27 +21,112 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Erie Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0300.html",
-  "description": "Erie Explorer (MV-0300). Operator: Ontario Ministry of Natural Resources (OMNR). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0300"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0300.html#vessel",
+      "name": "Erie Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0300.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0300.html",
+      "description": "Erie Explorer (MV-0300). Operator: Ontario Ministry of Natural Resources (OMNR). Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "812"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ontario Ministry of Natural Resources (OMNR)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ontario Ministry of Natural Resources (OMNR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Port Dover/Lake Erie (home port Lake), Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 18.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0300.html",
+      "url": "https://researchvessels.org/vessels/MV-0300.html",
+      "name": "Erie Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0300.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0300.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0300.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Erie Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0300.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Ontario Ministry of Natural Resources (OMNR)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

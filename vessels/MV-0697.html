@@ -21,48 +21,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Newton",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0697.html",
-  "description": "Newton (MV-0697). IMO 7342940. Operator: MoD, Royal Maritime Auxiliary Service. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7342940"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0697.html#vessel",
+      "name": "Newton",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0697.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0697.html",
+      "description": "Newton (MV-0697). IMO 7342940. Operator: MoD, Royal Maritime Auxiliary Service. Status: Unconfirmed.",
+      "callSign": "GURN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7342940"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "7440",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/7440/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0697"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "860"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83644858",
+          "url": "https://www.wikidata.org/wiki/Q83644858"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ministry of Defence (MoD)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "MoD, Royal Maritime Auxiliary Service"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 98.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2779
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83644858"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "7440",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/7440/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0697.html",
+      "url": "https://researchvessels.org/vessels/MV-0697.html",
+      "name": "Newton · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0697.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0697.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0697"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83644858",
-      "url": "https://www.wikidata.org/wiki/Q83644858"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0697.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Newton",
+          "item": "https://researchvessels.org/vessels/MV-0697.html"
+        }
+      ]
     }
-  ],
-  "callSign": "GURN",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ministry of Defence (MoD)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83644858"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

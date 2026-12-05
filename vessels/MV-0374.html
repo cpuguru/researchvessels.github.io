@@ -21,27 +21,115 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "GS-3",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0374.html",
-  "description": "GS-3 (MV-0374). Operator: Division of Geological Survey. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0374"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0374.html#vessel",
+      "name": "GS-3",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0374.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0374.html",
+      "description": "GS-3 (MV-0374). Operator: Division of Geological Survey. Status: Listed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0374"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "818"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ohio Department of Natural Resources"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Division of Geological Survey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Put-in-Bay, Ohio, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 7.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1994"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://ohioseagrant.osu.edu/research/facilities"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0374.html",
+      "url": "https://researchvessels.org/vessels/MV-0374.html",
+      "name": "GS-3 · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0374.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0374.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0374.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GS-3",
+          "item": "https://researchvessels.org/vessels/MV-0374.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Ohio Department of Natural Resources"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Baltica",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0123.html",
-  "description": "Baltica (MV-0123). IMO 9032745. MMSI 261061000. Operator: MIR. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9032745"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0123.html#vessel",
+      "name": "Baltica",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0123.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0123.html",
+      "description": "Baltica (MV-0123). IMO 9032745. MMSI 261061000. Operator: MIR. Status: Listed.",
+      "callSign": "SNGH",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9032745"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "261061000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "67BC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/67BC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "6757"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0123"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "147"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11833146",
+          "url": "https://www.wikidata.org/wiki/Q11833146"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Sea Fisheries Institute and Institute of Meteorology and Water Management"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "MIR"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Poland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Gdynia, Poland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 41,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1993"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 620
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11833146",
+        "https://mir.gdynia.pl/rv-baltica/?lang=en"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "261061000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0123.html",
+      "url": "https://researchvessels.org/vessels/MV-0123.html",
+      "name": "Baltica · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0123.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0123.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "67BC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/67BC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "6757"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0123"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11833146",
-      "url": "https://www.wikidata.org/wiki/Q11833146"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0123.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Baltica",
+          "item": "https://researchvessels.org/vessels/MV-0123.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SNGH",
-  "owner": {
-    "@type": "Organization",
-    "name": "Sea Fisheries Institute and Institute of Meteorology and Water Management"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11833146"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

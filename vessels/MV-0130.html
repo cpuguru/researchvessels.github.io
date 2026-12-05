@@ -21,49 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Baruna Jaya VIII",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0130.html",
-  "description": "Baruna Jaya VIII (MV-0130). IMO 9155171. MMSI 525019003. Operator: Oceanography-Lembaga Ilmu Pengetahuan Indonesia. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9155171"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0130.html#vessel",
+      "name": "Baruna Jaya VIII",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0130.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0130.html",
+      "description": "Baruna Jaya VIII (MV-0130). IMO 9155171. MMSI 525019003. Operator: Oceanography-Lembaga Ilmu Pengetahuan Indonesia. Status: Unconfirmed.",
+      "callSign": "YFZQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9155171"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "525019003"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "42BY",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/42BY/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9559"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0130"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "779"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "The Indonesian Institute of Sciences"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Oceanography-Lembaga Ilmu Pengetahuan Indonesia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Indonesia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Indonesia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1998"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "525019003"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0130.html",
+      "url": "https://researchvessels.org/vessels/MV-0130.html",
+      "name": "Baruna Jaya VIII · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0130.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0130.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "42BY",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/42BY/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9559"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0130"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0130.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Baruna Jaya VIII",
+          "item": "https://researchvessels.org/vessels/MV-0130.html"
+        }
+      ]
     }
-  ],
-  "callSign": "YFZQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "The Indonesian Institute of Sciences"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,38 +21,128 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Oceanographer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1180.html",
-  "description": "Oceanographer (MV-1180). Operator: NOAA. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "31OC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/31OC/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1180.html#vessel",
+      "name": "Oceanographer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1180.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1180.html",
+      "description": "Oceanographer (MV-1180). Operator: NOAA. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "31OC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/31OC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "R101"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1180"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "155"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Seattle, Washington"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 92.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1964"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 3701
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "R101"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1180.html",
+      "url": "https://researchvessels.org/vessels/MV-1180.html",
+      "name": "Oceanographer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1180.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1180.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1180"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1180.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oceanographer",
+          "item": "https://researchvessels.org/vessels/MV-1180.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

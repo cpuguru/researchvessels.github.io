@@ -21,26 +21,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "James Cook",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0457.html",
-  "description": "James Cook (MV-0457). Operator: NO LONGER IN SERVICE, was:  Ministry of Agriculture & Fisheries. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0457"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0457.html#vessel",
+      "name": "James Cook",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0457.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0457.html",
+      "description": "James Cook (MV-0457). Operator: NO LONGER IN SERVICE, was:  Ministry of Agriculture & Fisheries. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0457"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "103"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NO LONGER IN SERVICE, was:  Ministry of Agriculture & Fisheries"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 42,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1966"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 500
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/GRV_James_Cook"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0457.html",
+      "url": "https://researchvessels.org/vessels/MV-0457.html",
+      "name": "James Cook · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0457.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0457.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0457.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "James Cook",
+          "item": "https://researchvessels.org/vessels/MV-0457.html"
+        }
+      ]
     }
-  ],
-  "sameAs": [
-    "https://en.wikipedia.org/wiki/GRV_James_Cook"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

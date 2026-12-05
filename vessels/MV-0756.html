@@ -21,29 +21,109 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ontario Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0756.html",
-  "description": "Ontario Explorer (MV-0756). MMSI 316018336. Operator: Lake Ontario Management Unit. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316018336"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0756.html#vessel",
+      "name": "Ontario Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0756.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0756.html",
+      "description": "Ontario Explorer (MV-0756). MMSI 316018336. Operator: Lake Ontario Management Unit. Status: Unconfirmed.",
+      "callSign": "NOTAVAILABLE",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316018336"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0756"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Lake Ontario Management Unit"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Glenora, Ontario, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 19,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2010"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0756"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0756.html",
+      "url": "https://researchvessels.org/vessels/MV-0756.html",
+      "name": "Ontario Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0756.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0756.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0756.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ontario Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0756.html"
+        }
+      ]
     }
-  ],
-  "callSign": "NOTAVAILABLE",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,33 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "UROV 7K (ROV)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1100.html",
-  "description": "UROV 7K (ROV) (MV-1100). Operator: Nippon Marine Enterprises, Ltd.. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "498G",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1100.html#vessel",
+      "name": "UROV 7K (ROV)",
+      "additionalType": "Remotely operated vehicle",
+      "url": "https://researchvessels.org/vessels/MV-1100.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1100.html",
+      "description": "UROV 7K (ROV) (MV-1100). Operator: Nippon Marine Enterprises, Ltd.. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "498G",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/498G/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "729"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JAMSTEC"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Nippon Marine Enterprises, Ltd."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 2.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1100"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1100.html",
+      "url": "https://researchvessels.org/vessels/MV-1100.html",
+      "name": "UROV 7K (ROV) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1100.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1100.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1100.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "UROV 7K (ROV)",
+          "item": "https://researchvessels.org/vessels/MV-1100.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "JAMSTEC"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

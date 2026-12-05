@@ -21,58 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Celtic Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0190.html",
-  "description": "Celtic Explorer (MV-0190). IMO 9244439. MMSI 250487000. Operator: Marine Institute. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9244439"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0190.html#vessel",
+      "name": "Celtic Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0190.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0190.html",
+      "description": "Celtic Explorer (MV-0190). IMO 9244439. MMSI 250487000. Operator: Marine Institute. Status: Unconfirmed.",
+      "callSign": "EIGB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9244439"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "250487000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "45CE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/45CE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9215"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0190"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "607"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q30589419",
+          "url": "https://www.wikidata.org/wiki/Q30589419"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Marine Institute"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Marine Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Ireland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Galway, Ireland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 65.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2002"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q30589419"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "250487000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0190.html",
+      "url": "https://researchvessels.org/vessels/MV-0190.html",
+      "name": "Celtic Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0190.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0190.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "45CE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/45CE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9215"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0190"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q30589419",
-      "url": "https://www.wikidata.org/wiki/Q30589419"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0190.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Celtic Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0190.html"
+        }
+      ]
     }
-  ],
-  "callSign": "EIGB",
-  "owner": {
-    "@type": "Organization",
-    "name": "Marine Institute"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q30589419"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

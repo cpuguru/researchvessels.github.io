@@ -21,35 +21,125 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Juku",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0485.html",
-  "description": "Juku (MV-0485). Operator: Nautical College of Estonian Maritime Academy. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "ESJU",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/ESJU/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0485.html#vessel",
+      "name": "Juku",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0485.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0485.html",
+      "description": "Juku (MV-0485). Operator: Nautical College of Estonian Maritime Academy. Status: Unconfirmed.",
+      "callSign": "ES2246",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "ESJU",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/ESJU/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9779"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0485"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "685"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Nautical College of Estonian Maritime Academy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Estonia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tallinn, Estonia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 23.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1953"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 71
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9779"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0485.html",
+      "url": "https://researchvessels.org/vessels/MV-0485.html",
+      "name": "Juku · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0485.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0485.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0485"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0485.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Juku",
+          "item": "https://researchvessels.org/vessels/MV-0485.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ES2246",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

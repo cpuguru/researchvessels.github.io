@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "K. Piri Reis",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0488.html",
-  "description": "K. Piri Reis (MV-0488). IMO 7614783. MMSI 271015037. Operator: Institute of marine Sciences and Technology (IMST). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7614783"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0488.html#vessel",
+      "name": "K. Piri Reis",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0488.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0488.html",
+      "description": "K. Piri Reis (MV-0488). IMO 7614783. MMSI 271015037. Operator: Institute of marine Sciences and Technology (IMST). Status: Unconfirmed.",
+      "callSign": "TC3163",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7614783"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "271015037"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "89PR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/89PR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0488"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "45"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278046",
+          "url": "https://www.wikidata.org/wiki/Q7278046"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Marine Sciences"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of marine Sciences and Technology (IMST)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Turkey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Urla, İzmir, Turkey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 36,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1978"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 280
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278046"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "271015037"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0488.html",
+      "url": "https://researchvessels.org/vessels/MV-0488.html",
+      "name": "K. Piri Reis · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0488.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0488.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "89PR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/89PR/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0488"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278046",
-      "url": "https://www.wikidata.org/wiki/Q7278046"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0488.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "K. Piri Reis",
+          "item": "https://researchvessels.org/vessels/MV-0488.html"
+        }
+      ]
     }
-  ],
-  "callSign": "TC3163",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Marine Sciences"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278046"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

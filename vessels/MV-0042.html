@@ -21,28 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Alfred Needler (CCGS)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0042.html",
-  "description": "Alfred Needler (CCGS) (MV-0042). Operator: Bedford Institute of Oceanography (BIO). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0042"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0042.html#vessel",
+      "name": "Alfred Needler (CCGS)",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0042.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0042.html",
+      "description": "Alfred Needler (CCGS) (MV-0042). Operator: Bedford Institute of Oceanography (BIO). Status: Unconfirmed.",
+      "callSign": "CG2683",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0042"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "1"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Canadian Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Bedford Institute of Oceanography (BIO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Dartmouth, Nova Scotia, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 50.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 958.9
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0042.html",
+      "url": "https://researchvessels.org/vessels/MV-0042.html",
+      "name": "Alfred Needler (CCGS) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0042.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0042.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0042.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alfred Needler (CCGS)",
+          "item": "https://researchvessels.org/vessels/MV-0042.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CG2683",
-  "owner": {
-    "@type": "Organization",
-    "name": "Canadian Coast Guard"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

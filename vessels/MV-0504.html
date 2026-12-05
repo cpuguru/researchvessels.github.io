@@ -21,23 +21,83 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kaiyo Maru No.7",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0504.html",
-  "description": "Kaiyo Maru No.7 (MV-0504). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0504"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0504.html#vessel",
+      "name": "Kaiyo Maru No.7",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0504.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0504.html",
+      "description": "Kaiyo Maru No.7 (MV-0504). Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0504"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "563"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0504.html",
+      "url": "https://researchvessels.org/vessels/MV-0504.html",
+      "name": "Kaiyo Maru No.7 · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0504.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0504.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0504.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaiyo Maru No.7",
+          "item": "https://researchvessels.org/vessels/MV-0504.html"
+        }
+      ]
     }
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

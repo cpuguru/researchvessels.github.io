@@ -21,23 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "DayDream",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0249.html",
-  "description": "DayDream (MV-0249). Operator: Marine Science And Nautical Training Academy. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0249"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0249.html#vessel",
+      "name": "DayDream",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0249.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0249.html",
+      "description": "DayDream (MV-0249). Operator: Marine Science And Nautical Training Academy. Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0249"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Marine Science And Nautical Training Academy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "British Virgin Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "United States Virgin Islands, Charlotte amalie, Virgin Islands (US), British Virgin Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 18.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2002"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2023"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0249.html",
+      "url": "https://researchvessels.org/vessels/MV-0249.html",
+      "name": "DayDream · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0249.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0249.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0249.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DayDream",
+          "item": "https://researchvessels.org/vessels/MV-0249.html"
+        }
+      ]
     }
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Urania",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1098.html",
-  "description": "Urania (MV-1098). IMO 9013220. Operator: SO.PRO.MAR. Spa. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9013220"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1098.html#vessel",
+      "name": "Urania",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1098.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1098.html",
+      "description": "Urania (MV-1098). IMO 9013220. Operator: SO.PRO.MAR. Spa. Status: Unconfirmed.",
+      "callSign": "IQSU",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9013220"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "48UR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/48UR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "4535"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1098"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "323"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q61976141",
+          "url": "https://www.wikidata.org/wiki/Q61976141"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "SO.PRO.MAR. Spa"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "SO.PRO.MAR. Spa"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Naples, Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 61.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1992"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1115
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q61976141"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "48UR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48UR/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1098.html",
+      "url": "https://researchvessels.org/vessels/MV-1098.html",
+      "name": "Urania · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1098.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1098.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "4535"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1098"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q61976141",
-      "url": "https://www.wikidata.org/wiki/Q61976141"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1098.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Urania",
+          "item": "https://researchvessels.org/vessels/MV-1098.html"
+        }
+      ]
     }
-  ],
-  "callSign": "IQSU",
-  "owner": {
-    "@type": "Organization",
-    "name": "SO.PRO.MAR. Spa"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q61976141"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

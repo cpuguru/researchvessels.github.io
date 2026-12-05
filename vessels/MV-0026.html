@@ -21,43 +21,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Akademik Nikolaj Strakhov",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0026.html",
-  "description": "Akademik Nikolaj Strakhov (MV-0026). IMO 8606068. MMSI 273418070. Operator: Geological Institute. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8606068"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0026.html#vessel",
+      "name": "Akademik Nikolaj Strakhov",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0026.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0026.html",
+      "description": "Akademik Nikolaj Strakhov (MV-0026). IMO 8606068. MMSI 273418070. Operator: Geological Institute. Status: Unconfirmed.",
+      "callSign": "UBDQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8606068"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273418070"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0026"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "448"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q115572715",
+          "url": "https://www.wikidata.org/wiki/Q115572715"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Geological Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 75.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1985"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2600
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q115572715"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273418070"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0026.html",
+      "url": "https://researchvessels.org/vessels/MV-0026.html",
+      "name": "Akademik Nikolaj Strakhov · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0026.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0026.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0026"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q115572715",
-      "url": "https://www.wikidata.org/wiki/Q115572715"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Akademik Nikolaj Strakhov",
+          "item": "https://researchvessels.org/vessels/MV-0026.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UBDQ",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q115572715"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

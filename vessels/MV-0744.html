@@ -21,59 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Oden",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0744.html",
-  "description": "Oden (MV-0744). IMO 8700876. MMSI 265182000. Operator: Swedish Maritime Administration. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8700876"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0744.html#vessel",
+      "name": "Oden",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0744.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0744.html",
+      "description": "Oden (MV-0744). IMO 8700876. MMSI 265182000. Operator: Swedish Maritime Administration. Status: Unconfirmed.",
+      "callSign": "SMLQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8700876"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "265182000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "77DN",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/77DN/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "6228"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0744"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "776"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q1131711",
+          "url": "https://www.wikidata.org/wiki/Q1131711"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Svenskt Isbrytarkonsortium KB, Stockholm, Sweden"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Swedish Maritime Administration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Luleå, Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 107.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1988"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1131711",
+        "https://en.wikipedia.org/wiki/Oden_%281988_icebreaker%29"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "265182000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0744.html",
+      "url": "https://researchvessels.org/vessels/MV-0744.html",
+      "name": "Oden · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0744.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0744.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "77DN",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77DN/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "6228"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0744"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q1131711",
-      "url": "https://www.wikidata.org/wiki/Q1131711"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0744.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oden",
+          "item": "https://researchvessels.org/vessels/MV-0744.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SMLQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Svenskt Isbrytarkonsortium KB, Stockholm, Sweden"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q1131711",
-    "https://en.wikipedia.org/wiki/Oden_%281988_icebreaker%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

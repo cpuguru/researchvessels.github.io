@@ -21,28 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Shark (CCGS)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0964.html",
-  "description": "Shark (CCGS) (MV-0964). Operator: Fisheries and Oceans Canada (DFO). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0964"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0964.html#vessel",
+      "name": "Shark (CCGS)",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0964.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0964.html",
+      "description": "Shark (CCGS) (MV-0964). Operator: Fisheries and Oceans Canada (DFO). Status: Unconfirmed.",
+      "callSign": "VX5809",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0964"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "763"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Canadian Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Fisheries and Oceans Canada (DFO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Burlington, Ontario, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 16,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1971"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 29.82
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0964.html",
+      "url": "https://researchvessels.org/vessels/MV-0964.html",
+      "name": "Shark (CCGS) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0964.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0964.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0964.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shark (CCGS)",
+          "item": "https://researchvessels.org/vessels/MV-0964.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VX5809",
-  "owner": {
-    "@type": "Organization",
-    "name": "Canadian Coast Guard"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Argus",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0097.html",
-  "description": "Argus (MV-0097). IMO 8404185. MMSI 245323000. Operator: Meetinformatiedienst Zeeland. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8404185"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0097.html#vessel",
+      "name": "Argus",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0097.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0097.html",
+      "description": "Argus (MV-0097). IMO 8404185. MMSI 245323000. Operator: Meetinformatiedienst Zeeland. Status: Unconfirmed.",
+      "callSign": "PBVR",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8404185"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "245323000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "64AS",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/64AS/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "5564"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0097"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "549"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122800271",
+          "url": "https://www.wikidata.org/wiki/Q122800271"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Rijkswaterstaat Directie Zeeland"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Meetinformatiedienst Zeeland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Vlissingen, Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 33,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1985"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 226
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122800271"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "245323000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0097.html",
+      "url": "https://researchvessels.org/vessels/MV-0097.html",
+      "name": "Argus · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0097.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0097.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "64AS",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64AS/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "5564"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0097"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122800271",
-      "url": "https://www.wikidata.org/wiki/Q122800271"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0097.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Argus",
+          "item": "https://researchvessels.org/vessels/MV-0097.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PBVR",
-  "owner": {
-    "@type": "Organization",
-    "name": "Rijkswaterstaat Directie Zeeland"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122800271"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

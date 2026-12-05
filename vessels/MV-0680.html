@@ -21,59 +21,150 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "E/V Nautilus",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0680.html",
-  "description": "E/V Nautilus (MV-0680). IMO 6711883. MMSI 376404000. Operator: Ocean Exploration Trust. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6711883"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0680.html#vessel",
+      "name": "E/V Nautilus",
+      "alternateName": [
+        "Nautilus",
+        "Georgius Agricola",
+        "Alexander von Humboldt"
+      ],
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0680.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0680.html",
+      "description": "E/V Nautilus (MV-0680). IMO 6711883. MMSI 376404000. Operator: Ocean Exploration Trust. Status: Listed.",
+      "callSign": "J8B3605",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6711883"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "376404000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "SV16",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11786"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0680"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q279236",
+          "url": "https://www.wikidata.org/wiki/Q279236"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ocean Exploration Trust"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ocean Exploration Trust"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Saint Vincent and the Grenadines"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "AltaSea, San Pedro, California"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 68.23,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1967"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2008"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q279236",
+        "https://www.rvdata.us/search/vessel/Nautilus",
+        "https://nautiluslive.org/tech/ev-nautilus"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "376404000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0680.html",
+      "url": "https://researchvessels.org/vessels/MV-0680.html",
+      "name": "E/V Nautilus · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0680.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0680.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "SV16",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11786"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0680"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q279236",
-      "url": "https://www.wikidata.org/wiki/Q279236"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0680.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "E/V Nautilus",
+          "item": "https://researchvessels.org/vessels/MV-0680.html"
+        }
+      ]
     }
-  ],
-  "callSign": "J8B3605",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ocean Exploration Trust"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q279236",
-    "https://www.rvdata.us/search/vessel/Nautilus"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

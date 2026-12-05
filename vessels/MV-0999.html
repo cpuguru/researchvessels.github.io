@@ -21,58 +21,139 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Solander",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0999.html",
-  "description": "Solander (MV-0999). IMO 9423463. MMSI 503540000. Operator: Australian Institute of Marine Science. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9423463"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0999.html#vessel",
+      "name": "Solander",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0999.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0999.html",
+      "description": "Solander (MV-0999). IMO 9423463. MMSI 503540000. Operator: Australian Institute of Marine Science. Status: Listed.",
+      "callSign": "VMQ9273",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9423463"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "503540000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "09CX",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10521"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0999"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83629104",
+          "url": "https://www.wikidata.org/wiki/Q83629104"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Australian Institute of Marine Science"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Australian Institute of Marine Science"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Townsville, Queensland, Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 34.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2007"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83629104",
+        "https://www.aims.gov.au/about/facilities/research-vessels/rv-solander"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "503540000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0999.html",
+      "url": "https://researchvessels.org/vessels/MV-0999.html",
+      "name": "Solander · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0999.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0999.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "09CX",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09CX/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10521"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0999"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83629104",
-      "url": "https://www.wikidata.org/wiki/Q83629104"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0999.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solander",
+          "item": "https://researchvessels.org/vessels/MV-0999.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VMQ9273",
-  "owner": {
-    "@type": "Organization",
-    "name": "Australian Institute of Marine Science"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83629104"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,43 +21,114 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Arne Tiselius",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0100.html",
-  "description": "Arne Tiselius (MV-0100). IMO 7517624. MMSI 219012162. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7517624"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0100.html#vessel",
+      "name": "Arne Tiselius",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0100.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0100.html",
+      "description": "Arne Tiselius (MV-0100). IMO 7517624. MMSI 219012162. Status: Listed.",
+      "callSign": "OULB2",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7517624"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "219012162"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q10648187",
+          "url": "https://www.wikidata.org/wiki/Q10648187"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Marstal, Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 31,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q10648187",
+        "https://os-energy.de/flotte/arne-tiselius/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "219012162"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0100.html",
+      "url": "https://researchvessels.org/vessels/MV-0100.html",
+      "name": "Arne Tiselius · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0100.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0100.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0100"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q10648187",
-      "url": "https://www.wikidata.org/wiki/Q10648187"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0100.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arne Tiselius",
+          "item": "https://researchvessels.org/vessels/MV-0100.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OULB2",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q10648187"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

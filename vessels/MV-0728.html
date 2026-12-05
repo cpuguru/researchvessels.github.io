@@ -21,47 +21,132 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ocean Reliance",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0728.html",
-  "description": "Ocean Reliance (MV-0728). IMO 8616609. MMSI 357707000. Operator: Garline. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8616609"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0728.html#vessel",
+      "name": "Ocean Reliance",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0728.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0728.html",
+      "description": "Ocean Reliance (MV-0728). IMO 8616609. MMSI 357707000. Operator: Garline. Status: Unconfirmed.",
+      "callSign": "HP6391",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8616609"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "357707000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0728"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52332733",
+          "url": "https://www.wikidata.org/wiki/Q52332733"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Gardline"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Garline"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Panama"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Panama"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 85,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1988"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52332733"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "357707000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0728.html",
+      "url": "https://researchvessels.org/vessels/MV-0728.html",
+      "name": "Ocean Reliance · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0728.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0728.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0728"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52332733",
-      "url": "https://www.wikidata.org/wiki/Q52332733"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0728.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ocean Reliance",
+          "item": "https://researchvessels.org/vessels/MV-0728.html"
+        }
+      ]
     }
-  ],
-  "callSign": "HP6391",
-  "owner": {
-    "@type": "Organization",
-    "name": "Gardline"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52332733"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

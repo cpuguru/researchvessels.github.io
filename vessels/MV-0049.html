@@ -21,49 +21,125 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Alliance",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0049.html",
-  "description": "Alliance (MV-0049). IMO 8833752. MMSI 247366500. Operator: NATO - Centre for Marine Research & Exper.. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8833752"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0049.html#vessel",
+      "name": "Alliance",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0049.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0049.html",
+      "description": "Alliance (MV-0049). IMO 8833752. MMSI 247366500. Operator: NATO - Centre for Marine Research & Exper.. Status: Listed.",
+      "callSign": "IALL",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8833752"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "247366500"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06A4",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A4/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0049"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2649076",
+          "url": "https://www.wikidata.org/wiki/Q2649076"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NATO - Centre for Marine Research & Exper."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "La Spezia, Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 93,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2649076",
+        "https://en.wikipedia.org/wiki/Italian_ship_Alliance"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "247366500"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0049.html",
+      "url": "https://researchvessels.org/vessels/MV-0049.html",
+      "name": "Alliance · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0049.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0049.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06A4",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A4/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0049"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2649076",
-      "url": "https://www.wikidata.org/wiki/Q2649076"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0049.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alliance",
+          "item": "https://researchvessels.org/vessels/MV-0049.html"
+        }
+      ]
     }
-  ],
-  "callSign": "IALL",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2649076"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

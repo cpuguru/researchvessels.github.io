@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Lance",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0556.html",
-  "description": "Lance (MV-0556). IMO 7638351. MMSI 258236000. Operator: Troms Fylkes Dampskibsselskap. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7638351"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0556.html#vessel",
+      "name": "Lance",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0556.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0556.html",
+      "description": "Lance (MV-0556). IMO 7638351. MMSI 258236000. Operator: Troms Fylkes Dampskibsselskap. Status: Unconfirmed.",
+      "callSign": "LGKI",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7638351"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "258236000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58LA",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58LA/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "6855"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0556"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "106"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q56426457",
+          "url": "https://www.wikidata.org/wiki/Q56426457"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Norwegian Polar Institute"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Troms Fylkes Dampskibsselskap"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tromso, Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 60.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1978"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1334
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q56426457"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "258236000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0556.html",
+      "url": "https://researchvessels.org/vessels/MV-0556.html",
+      "name": "Lance · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0556.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0556.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58LA",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58LA/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "6855"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0556"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q56426457",
-      "url": "https://www.wikidata.org/wiki/Q56426457"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0556.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lance",
+          "item": "https://researchvessels.org/vessels/MV-0556.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LGKI",
-  "owner": {
-    "@type": "Organization",
-    "name": "Norwegian Polar Institute"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q56426457"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

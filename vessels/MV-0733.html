@@ -21,58 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ocean Surveyor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0733.html",
-  "description": "Ocean Surveyor (MV-0733). IMO 8316819. MMSI 265226000. Operator: SGU. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8316819"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0733.html#vessel",
+      "name": "Ocean Surveyor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0733.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0733.html",
+      "description": "Ocean Surveyor (MV-0733). IMO 8316819. MMSI 265226000. Operator: SGU. Status: Listed.",
+      "callSign": "SBJO",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8316819"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "265226000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "77SU",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SU/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9627"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0733"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q10659363",
+          "url": "https://www.wikidata.org/wiki/Q10659363"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "SGU"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "SGU"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 38,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q10659363",
+        "https://www.sgu.se/en/products/sgus-research-vessels/facts-about-ocean-surveyor/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "265226000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0733.html",
+      "url": "https://researchvessels.org/vessels/MV-0733.html",
+      "name": "Ocean Surveyor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0733.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0733.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "77SU",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SU/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9627"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0733"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q10659363",
-      "url": "https://www.wikidata.org/wiki/Q10659363"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0733.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ocean Surveyor",
+          "item": "https://researchvessels.org/vessels/MV-0733.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SBJO",
-  "owner": {
-    "@type": "Organization",
-    "name": "SGU"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q10659363"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

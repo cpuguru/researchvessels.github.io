@@ -21,59 +21,172 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Atlantic Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0110.html",
-  "description": "Atlantic Explorer (MV-0110). IMO 8120014. MMSI 303591000. Operator: Bermuda Biological Station for Research. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8120014"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0110.html#vessel",
+      "name": "Atlantic Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0110.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0110.html",
+      "description": "Atlantic Explorer (MV-0110). IMO 8120014. MMSI 303591000. Operator: Bermuda Biological Station for Research. Status: Listed.",
+      "callSign": "WDC9417",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8120014"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "303591000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33H4",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33H4/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9957"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0110"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "984"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278029",
+          "url": "https://www.wikidata.org/wiki/Q7278029"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Bermuda Institute of Ocean Sciences"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 11.582,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 11,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Bermuda Biological Station for Research"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "St. George’s, Bermuda, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 52.121,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 3.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 861
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278029",
+        "https://www.rvdata.us/search/vessel/Atlantic%20Explorer",
+        "https://bios.asu.edu/research/facilities/atlantic-explorer"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "303591000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0110.html",
+      "url": "https://researchvessels.org/vessels/MV-0110.html",
+      "name": "Atlantic Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0110.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0110.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33H4",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33H4/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9957"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0110"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278029",
-      "url": "https://www.wikidata.org/wiki/Q7278029"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0110.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Atlantic Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0110.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDC9417",
-  "owner": {
-    "@type": "Organization",
-    "name": "Bermuda Institute of Ocean Sciences"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278029",
-    "https://www.rvdata.us/search/vessel/Atlantic%20Explorer"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

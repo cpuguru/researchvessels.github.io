@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Academik M. A. Lavrentiev",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0006.html",
-  "description": "Academik M. A. Lavrentiev (MV-0006). IMO 8211162. MMSI 273430900. Operator: Russian Academy of Sciences. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8211162"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0006.html#vessel",
+      "name": "Academik M. A. Lavrentiev",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0006.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0006.html",
+      "description": "Academik M. A. Lavrentiev (MV-0006). IMO 8211162. MMSI 273430900. Operator: Russian Academy of Sciences. Status: Unconfirmed.",
+      "callSign": "UBWR",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8211162"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273430900"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "RUAV",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAV/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0006"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "668"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83604884",
+          "url": "https://www.wikidata.org/wiki/Q83604884"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Department of Marine Research Fleet (DMRF)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Russian Academy of Sciences"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Vladivostok, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 75.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2318
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83604884"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273430900"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0006.html",
+      "url": "https://researchvessels.org/vessels/MV-0006.html",
+      "name": "Academik M. A. Lavrentiev · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0006.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0006.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "RUAV",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAV/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0006"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83604884",
-      "url": "https://www.wikidata.org/wiki/Q83604884"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0006.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Academik M. A. Lavrentiev",
+          "item": "https://researchvessels.org/vessels/MV-0006.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UBWR",
-  "owner": {
-    "@type": "Organization",
-    "name": "Department of Marine Research Fleet (DMRF)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83604884"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

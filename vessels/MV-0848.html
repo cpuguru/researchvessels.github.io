@@ -21,52 +21,137 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Professor Logachev",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0848.html",
-  "description": "Professor Logachev (MV-0848). IMO 8834691. MMSI 273456410. Operator: Polar Marine Geosurvey Expedition. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8834691"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0848.html#vessel",
+      "name": "Professor Logachev",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0848.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0848.html",
+      "description": "Professor Logachev (MV-0848). IMO 8834691. MMSI 273456410. Operator: Polar Marine Geosurvey Expedition. Status: Unconfirmed.",
+      "callSign": "UADZ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8834691"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273456410"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7571"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0848"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "414"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q18455002",
+          "url": "https://www.wikidata.org/wiki/Q18455002"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Polar Marine Geosurvey Expedition (PMGRE)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Polar Marine Geosurvey Expedition"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 105,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1985"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q18455002"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273456410"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0848.html",
+      "url": "https://researchvessels.org/vessels/MV-0848.html",
+      "name": "Professor Logachev · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0848.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0848.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7571"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0848"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q18455002",
-      "url": "https://www.wikidata.org/wiki/Q18455002"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0848.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Professor Logachev",
+          "item": "https://researchvessels.org/vessels/MV-0848.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UADZ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Polar Marine Geosurvey Expedition (PMGRE)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q18455002"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

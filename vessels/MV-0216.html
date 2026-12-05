@@ -21,53 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Clupea",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0216.html",
-  "description": "Clupea (MV-0216). IMO 6825842. Operator: FRS Marine Laboratory. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6825842"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0216.html#vessel",
+      "name": "Clupea",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0216.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0216.html",
+      "description": "Clupea (MV-0216). IMO 6825842. Operator: FRS Marine Laboratory. Status: Unconfirmed.",
+      "callSign": "GYWG",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6825842"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74CU",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74CU/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "5717"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0216"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "618"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q5427092",
+          "url": "https://www.wikidata.org/wiki/Q5427092"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Scottish Executive Environment and Rural Affairs Department, Fisheries Research Services (FRS)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "FRS Marine Laboratory"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 32.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1968"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 176
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5427092"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74CU",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74CU/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0216.html",
+      "url": "https://researchvessels.org/vessels/MV-0216.html",
+      "name": "Clupea · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0216.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0216.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "5717"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0216"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q5427092",
-      "url": "https://www.wikidata.org/wiki/Q5427092"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0216.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Clupea",
+          "item": "https://researchvessels.org/vessels/MV-0216.html"
+        }
+      ]
     }
-  ],
-  "callSign": "GYWG",
-  "owner": {
-    "@type": "Organization",
-    "name": "Scottish Executive Environment and Rural Affairs Department, Fisheries Research Services (FRS)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q5427092"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

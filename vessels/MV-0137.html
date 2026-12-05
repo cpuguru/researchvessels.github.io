@@ -21,43 +21,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Bei Dou",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0137.html",
-  "description": "Bei Dou (MV-0137). IMO 8319988. MMSI 412320010. Operator: Yellow Sea Fisheries Research Institute. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8319988"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0137.html#vessel",
+      "name": "Bei Dou",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0137.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0137.html",
+      "description": "Bei Dou (MV-0137). IMO 8319988. MMSI 412320010. Operator: Yellow Sea Fisheries Research Institute. Status: Unconfirmed.",
+      "callSign": "BBNT",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8319988"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "412320010"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0137"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "279"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122799736",
+          "url": "https://www.wikidata.org/wiki/Q122799736"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Yellow Sea Fisheries Research Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1147
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122799736"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "412320010"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0137.html",
+      "url": "https://researchvessels.org/vessels/MV-0137.html",
+      "name": "Bei Dou · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0137.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0137.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0137"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122799736",
-      "url": "https://www.wikidata.org/wiki/Q122799736"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0137.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bei Dou",
+          "item": "https://researchvessels.org/vessels/MV-0137.html"
+        }
+      ]
     }
-  ],
-  "callSign": "BBNT",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122799736"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,38 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Limitless",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0571.html",
-  "description": "Limitless (MV-0571). IMO 9584281. MMSI 503400100. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9584281"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0571.html#vessel",
+      "name": "Limitless",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0571.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0571.html",
+      "description": "Limitless (MV-0571). IMO 9584281. MMSI 503400100. Status: Unconfirmed.",
+      "callSign": "VMQ9679",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9584281"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "503400100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0571"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Offshore Unlimited"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Hobart, Tasmania, Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 28,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "503400100"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0571.html",
+      "url": "https://researchvessels.org/vessels/MV-0571.html",
+      "name": "Limitless · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0571.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0571.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0571"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0571.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Limitless",
+          "item": "https://researchvessels.org/vessels/MV-0571.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VMQ9679",
-  "owner": {
-    "@type": "Organization",
-    "name": "Offshore Unlimited"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

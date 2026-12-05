@@ -21,39 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Schollevaar",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0926.html",
-  "description": "Schollevaar (MV-0926). MMSI 244770341. Operator: Ministry of Agriculture, Nature and Food Quality. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "244770341"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0926.html#vessel",
+      "name": "Schollevaar",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0926.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0926.html",
+      "description": "Schollevaar (MV-0926). MMSI 244770341. Operator: Ministry of Agriculture, Nature and Food Quality. Status: Unconfirmed.",
+      "callSign": "PD3967",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "244770341"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "646A",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/646A/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0926"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "586"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ministry of Agriculture, Nature and Food Quality"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ministry of Agriculture, Nature and Food Quality"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yerseke (inland), Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 20.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1963"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 75
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "646A",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/646A/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0926.html",
+      "url": "https://researchvessels.org/vessels/MV-0926.html",
+      "name": "Schollevaar · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0926.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0926.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0926"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0926.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Schollevaar",
+          "item": "https://researchvessels.org/vessels/MV-0926.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PD3967",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ministry of Agriculture, Nature and Food Quality"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

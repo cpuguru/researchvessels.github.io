@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ocean Endeavour",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0725.html",
-  "description": "Ocean Endeavour (MV-0725). IMO 8402008. MMSI 233684000. Operator: Gardline. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8402008"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0725.html#vessel",
+      "name": "Ocean Endeavour",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0725.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0725.html",
+      "description": "Ocean Endeavour (MV-0725). IMO 8402008. MMSI 233684000. Operator: Gardline. Status: Unconfirmed.",
+      "callSign": "GAAL",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8402008"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "233684000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74EO",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EO/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9118"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0725"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "867"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7276977",
+          "url": "https://www.wikidata.org/wiki/Q7276977"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Gardline"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Gardline"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Great Yarmouth, England, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 77.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1986"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1967
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7276977",
+        "https://en.wikipedia.org/wiki/RMAS_Salmaster"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "233684000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0725.html",
+      "url": "https://researchvessels.org/vessels/MV-0725.html",
+      "name": "Ocean Endeavour · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0725.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0725.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74EO",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EO/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9118"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0725"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7276977",
-      "url": "https://www.wikidata.org/wiki/Q7276977"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0725.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ocean Endeavour",
+          "item": "https://researchvessels.org/vessels/MV-0725.html"
+        }
+      ]
     }
-  ],
-  "callSign": "GAAL",
-  "owner": {
-    "@type": "Organization",
-    "name": "Gardline"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7276977",
-    "https://en.wikipedia.org/wiki/RMAS_Salmaster"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

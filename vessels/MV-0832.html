@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Prince Madog",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0832.html",
-  "description": "Prince Madog (MV-0832). IMO 9229611. MMSI 235234000. Operator: Bangor University. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9229611"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0832.html#vessel",
+      "name": "Prince Madog",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0832.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0832.html",
+      "description": "Prince Madog (MV-0832). IMO 9229611. MMSI 235234000. Operator: Bangor University. Status: Listed.",
+      "callSign": "ZNLJ5",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9229611"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "235234000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74P2",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74P2/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9047"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0832"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "507"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52350786",
+          "url": "https://www.wikidata.org/wiki/Q52350786"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Bangor University"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Bangor University"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Menai Bridge, North Wales, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 34.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2001"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 390
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52350786",
+        "https://www.bangor.ac.uk/sos/the-rv-prince-madog"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "235234000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0832.html",
+      "url": "https://researchvessels.org/vessels/MV-0832.html",
+      "name": "Prince Madog · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0832.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0832.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74P2",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74P2/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9047"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0832"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52350786",
-      "url": "https://www.wikidata.org/wiki/Q52350786"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0832.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Prince Madog",
+          "item": "https://researchvessels.org/vessels/MV-0832.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZNLJ5",
-  "owner": {
-    "@type": "Organization",
-    "name": "Bangor University"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52350786"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

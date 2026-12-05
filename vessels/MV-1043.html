@@ -21,41 +21,106 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Taani",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1043.html",
-  "description": "Taani (MV-1043). IMO 9900019. Operator: Oregon State University. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9900019"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1043.html#vessel",
+      "name": "Taani",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1043.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1043.html",
+      "description": "Taani (MV-1043). IMO 9900019. Operator: Oregon State University. Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9900019"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1043"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q118955191",
+          "url": "https://www.wikidata.org/wiki/Q118955191"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "OSU"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Oregon State University"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Newport, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q118955191"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1043"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1043.html",
+      "url": "https://researchvessels.org/vessels/MV-1043.html",
+      "name": "Taani · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1043.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1043.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q118955191",
-      "url": "https://www.wikidata.org/wiki/Q118955191"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1043.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Taani",
+          "item": "https://researchvessels.org/vessels/MV-1043.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "OSU"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q118955191"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

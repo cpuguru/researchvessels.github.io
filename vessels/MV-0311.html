@@ -21,60 +21,176 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Falkor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0311.html",
-  "description": "Falkor (MV-0311). IMO 7928677. MMSI 319005600. Operator: Schmidt Ocean Institute. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7928677"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0311.html#vessel",
+      "name": "Falkor",
+      "alternateName": [
+        "R/V Falkor",
+        "Seefalke"
+      ],
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0311.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0311.html",
+      "description": "Falkor (MV-0311). IMO 7928677. MMSI 319005600. Operator: Schmidt Ocean Institute. Status: Retired.",
+      "callSign": "ZCYL5",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7928677"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "319005600"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "CIFR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/CIFR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10643"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0311"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "1001"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2264773",
+          "url": "https://www.wikidata.org/wiki/Q2264773"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Schmidt Ocean Institute"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 19.8,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Schmidt Ocean Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Cayman Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Georgetown, Cayman, Cayman Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 82.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 4.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2024
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2264773",
+        "https://www.rvdata.us/search/vessel/Falkor",
+        "https://en.wikipedia.org/wiki/Gaia_Blu",
+        "https://schmidtocean.org/rv-falkor/ship-specifications/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "319005600"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0311.html",
+      "url": "https://researchvessels.org/vessels/MV-0311.html",
+      "name": "Falkor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0311.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0311.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "CIFR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/CIFR/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10643"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0311"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2264773",
-      "url": "https://www.wikidata.org/wiki/Q2264773"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0311.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Falkor",
+          "item": "https://researchvessels.org/vessels/MV-0311.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZCYL5",
-  "owner": {
-    "@type": "Organization",
-    "name": "Schmidt Ocean Institute"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2264773",
-    "https://www.rvdata.us/search/vessel/Falkor",
-    "https://en.wikipedia.org/wiki/Gaia_Blu"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

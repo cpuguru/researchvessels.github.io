@@ -21,58 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "H.U. Sverdrup II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0386.html",
-  "description": "H.U. Sverdrup II (MV-0386). IMO 8921925. MMSI 257113000. Operator: Institute of Marine Research (IMR). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8921925"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0386.html#vessel",
+      "name": "H.U. Sverdrup II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0386.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0386.html",
+      "description": "H.U. Sverdrup II (MV-0386). IMO 8921925. MMSI 257113000. Operator: Institute of Marine Research (IMR). Status: Listed.",
+      "callSign": "LCMO",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8921925"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "257113000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58S2",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58S2/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7206"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0386"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q19380701",
+          "url": "https://www.wikidata.org/wiki/Q19380701"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Norwegian Defense Research Establishment"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q19380701",
+        "https://www.hi.no/en/hi/about-us/facilities/our-vessels/h.u.-sverdrup-ii?_gl=1*15cfbwi*_up*MQ..*_ga*NTMxNDEyMy4xNzU0Nzc3NjAz*_ga_ST62YQW615*czE3NTQ3Nzc2MDIkbzEkZzEkdDE3NTQ3Nzc2NjAkajIkbDAkaDA."
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "257113000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0386.html",
+      "url": "https://researchvessels.org/vessels/MV-0386.html",
+      "name": "H.U. Sverdrup II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0386.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0386.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58S2",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58S2/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7206"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0386"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q19380701",
-      "url": "https://www.wikidata.org/wiki/Q19380701"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0386.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "H.U. Sverdrup II",
+          "item": "https://researchvessels.org/vessels/MV-0386.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LCMO",
-  "owner": {
-    "@type": "Organization",
-    "name": "Norwegian Defense Research Establishment"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q19380701"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

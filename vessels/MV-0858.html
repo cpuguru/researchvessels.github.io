@@ -21,40 +21,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Puerto Deseado",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0858.html",
-  "description": "Puerto Deseado (MV-0858). IMO 7357282. MMSI 701000015. Operator: CONICET. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7357282"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0858.html#vessel",
+      "name": "Puerto Deseado",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0858.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0858.html",
+      "description": "Puerto Deseado (MV-0858). IMO 7357282. MMSI 701000015. Operator: CONICET. Status: Listed.",
+      "callSign": "LOPD",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7357282"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "701000015"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "08PD",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/08PD/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0858"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "177"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "CONICET"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Argentina"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Mar del Plata, Argentina"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 76.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2400
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.conicet.gov.ar/our-vessels/#:~:text=From%202009%2C%20the%20Puerto%20Deseado%20Oceanographic%20Vessel,from%20all%20over%20the%20country%20have%20participated."
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "701000015"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0858.html",
+      "url": "https://researchvessels.org/vessels/MV-0858.html",
+      "name": "Puerto Deseado · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0858.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0858.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "08PD",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/08PD/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0858"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0858.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Puerto Deseado",
+          "item": "https://researchvessels.org/vessels/MV-0858.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LOPD",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

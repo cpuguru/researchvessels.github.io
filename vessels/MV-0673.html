@@ -21,64 +21,161 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Nancy Foster",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0673.html",
-  "description": "Nancy Foster (MV-0673). IMO 8993227. MMSI 369912000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8993227"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0673.html#vessel",
+      "name": "Nancy Foster",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0673.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0673.html",
+      "description": "Nancy Foster (MV-0673). IMO 8993227. MMSI 369912000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
+      "callSign": "WTER",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8993227"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369912000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33NF",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33NF/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "8690"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "R352"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0673"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "678"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q6954827",
+          "url": "https://www.wikidata.org/wiki/Q6954827"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 12.192,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Charleston, South Carolina, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56.998,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Commissioned",
+          "value": "2004-05-10"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 894
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6954827",
+        "https://en.wikipedia.org/wiki/NOAAS_Nancy_Foster",
+        "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369912000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0673.html",
+      "url": "https://researchvessels.org/vessels/MV-0673.html",
+      "name": "Nancy Foster · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0673.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0673.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33NF",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33NF/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "8690"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "R352"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0673"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q6954827",
-      "url": "https://www.wikidata.org/wiki/Q6954827"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0673.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nancy Foster",
+          "item": "https://researchvessels.org/vessels/MV-0673.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTER",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q6954827",
-    "https://en.wikipedia.org/wiki/NOAAS_Nancy_Foster"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

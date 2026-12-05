@@ -21,48 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "McArthur",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0614.html",
-  "description": "McArthur (MV-0614). IMO 6602082. MMSI 616941000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6602082"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0614.html#vessel",
+      "name": "McArthur",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0614.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0614.html",
+      "description": "McArthur (MV-0614). IMO 6602082. MMSI 616941000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Retired.",
+      "callSign": "D6FS6",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6602082"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "616941000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0614"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "248"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q168165",
+          "url": "https://www.wikidata.org/wiki/Q168165"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "MOC - Seattle, WA, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 53.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1966"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 854
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q168165",
+        "https://en.wikipedia.org/wiki/NOAAS_McArthur"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "616941000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0614.html",
+      "url": "https://researchvessels.org/vessels/MV-0614.html",
+      "name": "McArthur · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0614.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0614.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0614"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q168165",
-      "url": "https://www.wikidata.org/wiki/Q168165"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0614.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "McArthur",
+          "item": "https://researchvessels.org/vessels/MV-0614.html"
+        }
+      ]
     }
-  ],
-  "callSign": "D6FS6",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q168165",
-    "https://en.wikipedia.org/wiki/NOAAS_McArthur"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Marion Dufresne",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0605.html",
-  "description": "Marion Dufresne (MV-0605). IMO 9050814. MMSI 227235000. Operator: Compagnie Générale Maritime (CGM). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9050814"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0605.html#vessel",
+      "name": "Marion Dufresne",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0605.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0605.html",
+      "description": "Marion Dufresne (MV-0605). IMO 9050814. MMSI 227235000. Operator: Compagnie Générale Maritime (CGM). Status: Unconfirmed.",
+      "callSign": "FNIN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9050814"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "227235000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35MV",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35MV/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "8851"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0605"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "303"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2258618",
+          "url": "https://www.wikidata.org/wiki/Q2258618"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "GIE MD2"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Compagnie Générale Maritime (CGM)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Kerguelen, France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 120.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1995"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 9403
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2258618",
+        "https://en.wikipedia.org/wiki/Marion_Dufresne_%281994%29"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "227235000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0605.html",
+      "url": "https://researchvessels.org/vessels/MV-0605.html",
+      "name": "Marion Dufresne · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0605.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0605.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35MV",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35MV/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "8851"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0605"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2258618",
-      "url": "https://www.wikidata.org/wiki/Q2258618"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0605.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Marion Dufresne",
+          "item": "https://researchvessels.org/vessels/MV-0605.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FNIN",
-  "owner": {
-    "@type": "Organization",
-    "name": "GIE MD2"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2258618",
-    "https://en.wikipedia.org/wiki/Marion_Dufresne_%281994%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

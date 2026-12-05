@@ -21,39 +21,122 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Yoldia",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1169.html",
-  "description": "Yoldia (MV-1169). MMSI 265033720. Operator: Stockholm University Baltic Sea Centre. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "265033720"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1169.html#vessel",
+      "name": "Yoldia",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1169.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1169.html",
+      "description": "Yoldia (MV-1169). MMSI 265033720. Operator: Stockholm University Baltic Sea Centre. Status: Listed.",
+      "callSign": "SFE4584",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "265033720"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "774D",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/774D/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1169"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Stockholm University Baltic Sea Centre"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Stockholm University Baltic Sea Centre"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 15,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2014"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvyoldia"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "774D",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/774D/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1169.html",
+      "url": "https://researchvessels.org/vessels/MV-1169.html",
+      "name": "Yoldia · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1169.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1169.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1169"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1169.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Yoldia",
+          "item": "https://researchvessels.org/vessels/MV-1169.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SFE4584",
-  "owner": {
-    "@type": "Organization",
-    "name": "Stockholm University Baltic Sea Centre"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,28 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Argo Maine",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0095.html",
-  "description": "Argo Maine (MV-0095). Operator: Downeast Marine Resources, Inc.. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0095"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0095.html#vessel",
+      "name": "Argo Maine",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0095.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0095.html",
+      "description": "Argo Maine (MV-0095). Operator: Downeast Marine Resources, Inc.. Status: Retired.",
+      "callSign": "WDA6952",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0095"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "216"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Downeast Marine Resources, Inc."
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Downeast Marine Resources, Inc."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Castine, Maine, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 24.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1968"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 173
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0095.html",
+      "url": "https://researchvessels.org/vessels/MV-0095.html",
+      "name": "Argo Maine · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0095.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0095.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0095.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Argo Maine",
+          "item": "https://researchvessels.org/vessels/MV-0095.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDA6952",
-  "owner": {
-    "@type": "Organization",
-    "name": "Downeast Marine Resources, Inc."
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

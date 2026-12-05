@@ -21,47 +21,137 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Geolog Dmitriy Nalivkin",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0357.html",
-  "description": "Geolog Dmitriy Nalivkin (MV-0357). IMO 8119039. MMSI 273454700. Operator: SCS Shipping Consulting & Service GmbH. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8119039"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0357.html#vessel",
+      "name": "Geolog Dmitriy Nalivkin",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0357.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0357.html",
+      "description": "Geolog Dmitriy Nalivkin (MV-0357). IMO 8119039. MMSI 273454700. Operator: SCS Shipping Consulting & Service GmbH. Status: Unconfirmed.",
+      "callSign": "UAMN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8119039"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273454700"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0357"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "904"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122795793",
+          "url": "https://www.wikidata.org/wiki/Q122795793"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JSC MAGE"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "SCS Shipping Consulting & Service GmbH"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Murmansk, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 71.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1985"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1935
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122795793"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273454700"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0357.html",
+      "url": "https://researchvessels.org/vessels/MV-0357.html",
+      "name": "Geolog Dmitriy Nalivkin · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0357.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0357.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0357"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122795793",
-      "url": "https://www.wikidata.org/wiki/Q122795793"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0357.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Geolog Dmitriy Nalivkin",
+          "item": "https://researchvessels.org/vessels/MV-0357.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UAMN",
-  "owner": {
-    "@type": "Organization",
-    "name": "JSC MAGE"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122795793"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

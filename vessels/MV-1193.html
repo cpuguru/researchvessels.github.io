@@ -21,32 +21,93 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Na'Ina",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1193.html",
-  "description": "Na'Ina (MV-1193). Operator: University of Hawaii. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33NA",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33NA/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1193.html#vessel",
+      "name": "Na'Ina",
+      "alternateName": "Naina",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1193.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1193.html",
+      "description": "Na'Ina (MV-1193). Operator: University of Hawaii. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33NA",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33NA/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1193"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of Hawaii"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.rvdata.us/search/vessel/Na%27Ina"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1193"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1193.html",
+      "url": "https://researchvessels.org/vessels/MV-1193.html",
+      "name": "Na'Ina · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1193.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1193.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1193.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Na'Ina",
+          "item": "https://researchvessels.org/vessels/MV-1193.html"
+        }
+      ]
     }
-  ],
-  "sameAs": [
-    "https://www.rvdata.us/search/vessel/Na%27Ina"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

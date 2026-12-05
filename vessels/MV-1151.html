@@ -21,50 +21,135 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Wyuna",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1151.html",
-  "description": "Wyuna (MV-1151). IMO 5393907. Operator: Australian Maritime College (AMC). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "5393907"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1151.html#vessel",
+      "name": "Wyuna",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1151.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1151.html",
+      "description": "Wyuna (MV-1151). IMO 5393907. Operator: Australian Maritime College (AMC). Status: Unconfirmed.",
+      "callSign": "VKVS",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "5393907"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "09WY",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/09WY/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9172"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1151"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "120"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q8040685",
+          "url": "https://www.wikidata.org/wiki/Q8040685"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Australian Maritime College (AMC)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1953"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1313
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q8040685",
+        "https://en.wikipedia.org/wiki/Wyuna"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "09WY",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09WY/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1151.html",
+      "url": "https://researchvessels.org/vessels/MV-1151.html",
+      "name": "Wyuna · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1151.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1151.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9172"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1151"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q8040685",
-      "url": "https://www.wikidata.org/wiki/Q8040685"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1151.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wyuna",
+          "item": "https://researchvessels.org/vessels/MV-1151.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VKVS",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q8040685",
-    "https://en.wikipedia.org/wiki/Wyuna"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

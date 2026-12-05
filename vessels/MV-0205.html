@@ -21,45 +21,125 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Chokai Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0205.html",
-  "description": "Chokai Maru (MV-0205). IMO 9579999. MMSI 431002191. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9579999"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0205.html#vessel",
+      "name": "Chokai Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0205.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0205.html",
+      "description": "Chokai Maru (MV-0205). IMO 9579999. MMSI 431002191. Status: Unconfirmed.",
+      "callSign": "JD3143",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9579999"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431002191"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49J7",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11725"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0205"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "555"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 45,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2011"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431002191"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0205.html",
+      "url": "https://researchvessels.org/vessels/MV-0205.html",
+      "name": "Chokai Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0205.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0205.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49J7",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49J7/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11725"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0205"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0205.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Chokai Maru",
+          "item": "https://researchvessels.org/vessels/MV-0205.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JD3143",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

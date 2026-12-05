@@ -21,49 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tubitak Marmara",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1090.html",
-  "description": "Tubitak Marmara (MV-1090). IMO 9633355. MMSI 271043343. Operator: TUBITAK MARMARA RESEARCH CENTER. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9633355"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1090.html#vessel",
+      "name": "Tubitak Marmara",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1090.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1090.html",
+      "description": "Tubitak Marmara (MV-1090). IMO 9633355. MMSI 271043343. Operator: TUBITAK MARMARA RESEARCH CENTER. Status: Unconfirmed.",
+      "callSign": "TCVK2",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9633355"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "271043343"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "89XL",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/89XL/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1090"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q6543202",
+          "url": "https://www.wikidata.org/wiki/Q6543202"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "TUBITAK MARMARA RESEARCH CENTER"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Turkey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Istanbul, Turkey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 41.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 495
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6543202"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "271043343"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1090.html",
+      "url": "https://researchvessels.org/vessels/MV-1090.html",
+      "name": "Tubitak Marmara · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1090.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1090.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "89XL",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/89XL/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1090"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q6543202",
-      "url": "https://www.wikidata.org/wiki/Q6543202"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1090.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tubitak Marmara",
+          "item": "https://researchvessels.org/vessels/MV-1090.html"
+        }
+      ]
     }
-  ],
-  "callSign": "TCVK2",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q6543202"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

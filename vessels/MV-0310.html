@@ -21,64 +21,171 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Fairweather",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0310.html",
-  "description": "Fairweather (MV-0310). IMO 6710920. MMSI 369960000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6710920"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0310.html#vessel",
+      "name": "Fairweather",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0310.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0310.html",
+      "description": "Fairweather (MV-0310). IMO 6710920. MMSI 369960000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
+      "callSign": "WTEB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6710920"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369960000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "317W",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/317W/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "2557"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "S220"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0310"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "231"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q6954816",
+          "url": "https://www.wikidata.org/wiki/Q6954816"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 12.802,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Ketchikan, Alaska, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 70.409,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1968"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 4.724,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1591
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6954816",
+        "https://en.wikipedia.org/wiki/NOAAS_Fairweather",
+        "https://www.omao.noaa.gov/marine-operations/ships/fairweather"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369960000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0310.html",
+      "url": "https://researchvessels.org/vessels/MV-0310.html",
+      "name": "Fairweather · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0310.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0310.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "317W",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/317W/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "2557"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "S220"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0310"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q6954816",
-      "url": "https://www.wikidata.org/wiki/Q6954816"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0310.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fairweather",
+          "item": "https://researchvessels.org/vessels/MV-0310.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTEB",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q6954816",
-    "https://en.wikipedia.org/wiki/NOAAS_Fairweather"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

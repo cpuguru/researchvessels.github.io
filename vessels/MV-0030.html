@@ -21,49 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "AKADEMIK SHOKALSKIY",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0030.html",
-  "description": "AKADEMIK SHOKALSKIY (MV-0030). IMO 8010336. MMSI 273458210. Operator: Far Eastern Regional Hydrometeorological Institute (FERHRI). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8010336"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0030.html#vessel",
+      "name": "AKADEMIK SHOKALSKIY",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0030.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0030.html",
+      "description": "AKADEMIK SHOKALSKIY (MV-0030). IMO 8010336. MMSI 273458210. Operator: Far Eastern Regional Hydrometeorological Institute (FERHRI). Status: Unconfirmed.",
+      "callSign": "UBNF",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8010336"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273458210"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "RUBE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0030"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q414593",
+          "url": "https://www.wikidata.org/wiki/Q414593"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Far Eastern Regional Hydrometeorological Institute (FERHRI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Vladivostok, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 71,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q414593"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273458210"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0030.html",
+      "url": "https://researchvessels.org/vessels/MV-0030.html",
+      "name": "AKADEMIK SHOKALSKIY · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0030.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0030.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "RUBE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0030"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q414593",
-      "url": "https://www.wikidata.org/wiki/Q414593"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0030.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AKADEMIK SHOKALSKIY",
+          "item": "https://researchvessels.org/vessels/MV-0030.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UBNF",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q414593"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

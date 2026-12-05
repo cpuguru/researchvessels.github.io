@@ -21,58 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Sagar Nidhi",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0907.html",
-  "description": "Sagar Nidhi (MV-0907). IMO 9384485. MMSI 419683000. Operator: National Institute of Ocean Technology. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9384485"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0907.html#vessel",
+      "name": "Sagar Nidhi",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0907.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0907.html",
+      "description": "Sagar Nidhi (MV-0907). IMO 9384485. MMSI 419683000. Operator: National Institute of Ocean Technology. Status: Unconfirmed.",
+      "callSign": "AUCE",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9384485"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "419683000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "41SN",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/41SN/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10118"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0907"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "909"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7072952",
+          "url": "https://www.wikidata.org/wiki/Q7072952"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Department of Ocean Development"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "National Institute of Ocean Technology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "India"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "India"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 104.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2006"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7072952"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "419683000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0907.html",
+      "url": "https://researchvessels.org/vessels/MV-0907.html",
+      "name": "Sagar Nidhi · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0907.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0907.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "41SN",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/41SN/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10118"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0907"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7072952",
-      "url": "https://www.wikidata.org/wiki/Q7072952"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0907.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sagar Nidhi",
+          "item": "https://researchvessels.org/vessels/MV-0907.html"
+        }
+      ]
     }
-  ],
-  "callSign": "AUCE",
-  "owner": {
-    "@type": "Organization",
-    "name": "Department of Ocean Development"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7072952"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,171 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Endeavor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0295.html",
-  "description": "Endeavor (MV-0295). IMO 7604300. MMSI 303471000. Operator: University of Rhode Island Graduate School of Oceanography. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7604300"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0295.html#vessel",
+      "name": "Endeavor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0295.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0295.html",
+      "description": "Endeavor (MV-0295). IMO 7604300. MMSI 303471000. Operator: University of Rhode Island Graduate School of Oceanography. Status: Unconfirmed.",
+      "callSign": "WCE5063",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7604300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "303471000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "32EV",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/32EV/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "2809"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0295"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "122"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278041",
+          "url": "https://www.wikidata.org/wiki/Q7278041"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "National Science Foundation (NSF)"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 10.058,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 14,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of Rhode Island Graduate School of Oceanography"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Narragansett, RI, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56.388,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 5.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 298
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278041",
+        "https://www.rvdata.us/search/vessel/Endeavor"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "303471000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0295.html",
+      "url": "https://researchvessels.org/vessels/MV-0295.html",
+      "name": "Endeavor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0295.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0295.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "32EV",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/32EV/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "2809"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0295"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278041",
-      "url": "https://www.wikidata.org/wiki/Q7278041"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0295.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Endeavor",
+          "item": "https://researchvessels.org/vessels/MV-0295.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WCE5063",
-  "owner": {
-    "@type": "Organization",
-    "name": "National Science Foundation (NSF)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278041",
-    "https://www.rvdata.us/search/vessel/Endeavor"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

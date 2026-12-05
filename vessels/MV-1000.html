@@ -21,53 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Solea",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1000.html",
-  "description": "Solea (MV-1000). IMO 9314583. MMSI 211417590. Operator: Thunen. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9314583"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1000.html#vessel",
+      "name": "Solea",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1000.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1000.html",
+      "description": "Solea (MV-1000). IMO 9314583. MMSI 211417590. Operator: Thunen. Status: Unconfirmed.",
+      "callSign": "DBFH",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9314583"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211417590"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06SL",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06SL/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "599"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q14552568",
+          "url": "https://www.wikidata.org/wiki/Q14552568"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Federal Ministry for Consumer Protection, Food and Agriculture"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Thunen"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Cuxhaven (North Sea), Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 42.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2004"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q14552568"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211417590"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1000.html",
+      "url": "https://researchvessels.org/vessels/MV-1000.html",
+      "name": "Solea · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1000.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1000.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06SL",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06SL/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1000"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q14552568",
-      "url": "https://www.wikidata.org/wiki/Q14552568"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1000.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solea",
+          "item": "https://researchvessels.org/vessels/MV-1000.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBFH",
-  "owner": {
-    "@type": "Organization",
-    "name": "Federal Ministry for Consumer Protection, Food and Agriculture"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q14552568"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

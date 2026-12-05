@@ -21,49 +21,139 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Atlantida",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0111.html",
-  "description": "Atlantida (MV-0111). IMO 8607000. MMSI 273242100. Operator: Zaprybpromrazvedka. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8607000"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0111.html#vessel",
+      "name": "Atlantida",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0111.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0111.html",
+      "description": "Atlantida (MV-0111). IMO 8607000. MMSI 273242100. Operator: Zaprybpromrazvedka. Status: Unconfirmed.",
+      "callSign": "UALU",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8607000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273242100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "RUJB",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUJB/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0111"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "196"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q105726463",
+          "url": "https://www.wikidata.org/wiki/Q105726463"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Zaprybpromrazvedka"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 62.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1987"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2062
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q105726463"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273242100"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0111.html",
+      "url": "https://researchvessels.org/vessels/MV-0111.html",
+      "name": "Atlantida · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0111.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0111.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "RUJB",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUJB/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0111"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q105726463",
-      "url": "https://www.wikidata.org/wiki/Q105726463"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0111.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Atlantida",
+          "item": "https://researchvessels.org/vessels/MV-0111.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UALU",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q105726463"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

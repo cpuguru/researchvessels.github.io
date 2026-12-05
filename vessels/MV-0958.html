@@ -21,33 +21,126 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Sepia",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0958.html",
-  "description": "Sepia (MV-0958). MMSI 235017255. Operator: Marine Biological Association. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "235017255"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0958.html#vessel",
+      "name": "Sepia",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0958.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0958.html",
+      "description": "Sepia (MV-0958). MMSI 235017255. Operator: Marine Biological Association. Status: Listed.",
+      "callSign": "MENE6",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "235017255"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0958"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "512"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Marine Biological Association"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Marine Biological Association"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Plymouth, England, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 12,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1967"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 12
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.mba.ac.uk/our-facilities/research-vessels/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0958"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0958.html",
+      "url": "https://researchvessels.org/vessels/MV-0958.html",
+      "name": "Sepia · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0958.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0958.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0958.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sepia",
+          "item": "https://researchvessels.org/vessels/MV-0958.html"
+        }
+      ]
     }
-  ],
-  "callSign": "MENE6",
-  "owner": {
-    "@type": "Organization",
-    "name": "Marine Biological Association"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

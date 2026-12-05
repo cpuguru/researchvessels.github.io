@@ -21,44 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Darius",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0245.html",
-  "description": "Darius (MV-0245). IMO 9100956. Operator: Fishery Research Laboratory. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9100956"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0245.html#vessel",
+      "name": "Darius",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0245.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0245.html",
+      "description": "Darius (MV-0245). IMO 9100956. Operator: Fishery Research Laboratory. Status: Unconfirmed.",
+      "callSign": "LYII",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9100956"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "LTDA",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/LTDA/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10022"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0245"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "528"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Lithuanian State Pisciculture and Fishery Research Centrum Fishery Research Laboratory"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Fishery Research Laboratory"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Lithuania"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Klaipeda, Lithuania"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 23.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1993"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 117
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "LTDA",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/LTDA/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0245.html",
+      "url": "https://researchvessels.org/vessels/MV-0245.html",
+      "name": "Darius · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0245.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0245.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10022"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0245"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0245.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Darius",
+          "item": "https://researchvessels.org/vessels/MV-0245.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LYII",
-  "owner": {
-    "@type": "Organization",
-    "name": "Lithuanian State Pisciculture and Fishery Research Centrum Fishery Research Laboratory"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

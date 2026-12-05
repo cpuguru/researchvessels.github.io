@@ -21,27 +21,97 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tiburon (ROV)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1069.html",
-  "description": "Tiburon (ROV) (MV-1069). Operator: Monterey Bay Aquarium Research Institute (MBARI). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1069"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1069.html#vessel",
+      "name": "Tiburon (ROV)",
+      "additionalType": "Remotely operated vehicle",
+      "url": "https://researchvessels.org/vessels/MV-1069.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1069.html",
+      "description": "Tiburon (ROV) (MV-1069). Operator: Monterey Bay Aquarium Research Institute (MBARI). Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1069"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "718"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Monterey Bay Aquarium Research Institute (MBARI)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Monterey Bay Aquarium Research Institute (MBARI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 3.7
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1069.html",
+      "url": "https://researchvessels.org/vessels/MV-1069.html",
+      "name": "Tiburon (ROV) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1069.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1069.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1069.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tiburon (ROV)",
+          "item": "https://researchvessels.org/vessels/MV-1069.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Monterey Bay Aquarium Research Institute (MBARI)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

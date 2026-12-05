@@ -21,44 +21,132 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Shirase",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0978.html",
-  "description": "Shirase (MV-0978). MMSI 431999533. Operator: Japan Maritime Self-Defense Force. Status: Active.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431999533"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0978.html#vessel",
+      "name": "Shirase",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0978.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0978.html",
+      "description": "Shirase (MV-0978). MMSI 431999533. Operator: Japan Maritime Self-Defense Force. Status: Active.",
+      "callSign": "JSNJ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431999533"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49ZQ",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11050"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0978"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "365"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Japan Maritime Self-Defense Force"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Japan Maritime Self-Defense Force"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yokosuka, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 138,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2009"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Active"
+        }
+      ],
+      "sameAs": [
+        "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku68/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49ZQ",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0978.html",
+      "url": "https://researchvessels.org/vessels/MV-0978.html",
+      "name": "Shirase · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0978.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0978.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11050"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0978"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0978.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shirase",
+          "item": "https://researchvessels.org/vessels/MV-0978.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JSNJ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Japan Maritime Self-Defense Force"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

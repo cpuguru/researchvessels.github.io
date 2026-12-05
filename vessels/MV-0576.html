@@ -21,53 +21,139 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Littorina",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0576.html",
-  "description": "Littorina (MV-0576). IMO 7360942. MMSI 211214250. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7360942"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0576.html#vessel",
+      "name": "Littorina",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0576.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0576.html",
+      "description": "Littorina (MV-0576). IMO 7360942. MMSI 211214250. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Listed.",
+      "callSign": "DLMG",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7360942"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211214250"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06LT",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06LT/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0576"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "596"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q1865915",
+          "url": "https://www.wikidata.org/wiki/Q1865915"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Marine Research, University of Kiel"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "GEOMAR Helmholtz Centre for Ocean Research Kiel"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Kiel, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 29.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1975"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1865915",
+        "https://www.geomar.de/en/centre/research-infrastructure/geomar-research-vessels/littorina"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211214250"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0576.html",
+      "url": "https://researchvessels.org/vessels/MV-0576.html",
+      "name": "Littorina · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0576.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0576.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06LT",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06LT/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0576"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q1865915",
-      "url": "https://www.wikidata.org/wiki/Q1865915"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0576.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Littorina",
+          "item": "https://researchvessels.org/vessels/MV-0576.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DLMG",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Marine Research, University of Kiel"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q1865915"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

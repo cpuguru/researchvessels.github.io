@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Coriollis II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0231.html",
-  "description": "Coriollis II (MV-0231). IMO 8818570. MMSI 316133000. Operator: REFORMAR. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8818570"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0231.html#vessel",
+      "name": "Coriollis II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0231.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0231.html",
+      "description": "Coriollis II (MV-0231). IMO 8818570. MMSI 316133000. Operator: REFORMAR. Status: Unconfirmed.",
+      "callSign": "CGDN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8818570"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316133000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "18OL",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0231"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "669"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2997377",
+          "url": "https://www.wikidata.org/wiki/Q2997377"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "University of Quebec in Rimouski"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "REFORMAR"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Rimouski, Quebec, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 50,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 836
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2997377"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316133000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0231.html",
+      "url": "https://researchvessels.org/vessels/MV-0231.html",
+      "name": "Coriollis II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0231.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0231.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "18OL",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0231"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2997377",
-      "url": "https://www.wikidata.org/wiki/Q2997377"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0231.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Coriollis II",
+          "item": "https://researchvessels.org/vessels/MV-0231.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CGDN",
-  "owner": {
-    "@type": "Organization",
-    "name": "University of Quebec in Rimouski"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2997377"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

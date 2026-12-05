@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Koyo Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0536.html",
-  "description": "Koyo Maru (MV-0536). IMO 9392688. MMSI 432596000. Operator: FRA National Fisheries University. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9392688"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0536.html#vessel",
+      "name": "Koyo Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0536.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0536.html",
+      "description": "Koyo Maru (MV-0536). IMO 9392688. MMSI 432596000. Operator: FRA National Fisheries University. Status: Listed.",
+      "callSign": "7JBZ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9392688"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "432596000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49LO",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9976"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0536"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "346"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q28690343",
+          "url": "https://www.wikidata.org/wiki/Q28690343"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Japan Fisheries Research and Education Agency (FRA)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "FRA National Fisheries University"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Shimonoseki, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 87.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2007"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2352
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q28690343",
+        "https://www.fra.go.jp/home/about/ship/koyo.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "432596000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0536.html",
+      "url": "https://researchvessels.org/vessels/MV-0536.html",
+      "name": "Koyo Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0536.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0536.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49LO",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49LO/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9976"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0536"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q28690343",
-      "url": "https://www.wikidata.org/wiki/Q28690343"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0536.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Koyo Maru",
+          "item": "https://researchvessels.org/vessels/MV-0536.html"
+        }
+      ]
     }
-  ],
-  "callSign": "7JBZ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Japan Fisheries Research and Education Agency (FRA)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q28690343"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

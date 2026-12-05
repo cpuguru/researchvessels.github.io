@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kristine Bonnevie",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0538.html",
-  "description": "Kristine Bonnevie (MV-0538). IMO 9062934. MMSI 258523000. Operator: Institute of Marine Research (IMR). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9062934"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0538.html#vessel",
+      "name": "Kristine Bonnevie",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0538.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0538.html",
+      "description": "Kristine Bonnevie (MV-0538). IMO 9062934. MMSI 258523000. Operator: Institute of Marine Research (IMR). Status: Unconfirmed.",
+      "callSign": "LGWS",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9062934"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "258523000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58UO",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58UO/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11260"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0538"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "496"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11968289",
+          "url": "https://www.wikidata.org/wiki/Q11968289"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Marine Research (IMR)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Bergen, Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1993"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1444
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11968289"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "258523000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0538.html",
+      "url": "https://researchvessels.org/vessels/MV-0538.html",
+      "name": "Kristine Bonnevie · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0538.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0538.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58UO",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58UO/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11260"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0538"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11968289",
-      "url": "https://www.wikidata.org/wiki/Q11968289"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0538.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kristine Bonnevie",
+          "item": "https://researchvessels.org/vessels/MV-0538.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LGWS",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Marine Research (IMR)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11968289"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

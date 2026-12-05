@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Poseidon",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0824.html",
-  "description": "Poseidon (MV-0824). IMO 7427518. MMSI 211204360. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7427518"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0824.html#vessel",
+      "name": "Poseidon",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0824.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0824.html",
+      "description": "Poseidon (MV-0824). IMO 7427518. MMSI 211204360. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Unconfirmed.",
+      "callSign": "DBKV",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7427518"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211204360"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06PO",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06PO/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "348"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0824"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "261"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2105600",
+          "url": "https://www.wikidata.org/wiki/Q2105600"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Leibniz-Institute for Marine-Science at the University of Kiel (IFM-GEOMAR)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "GEOMAR Helmholtz Centre for Ocean Research Kiel"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Kiel, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 60.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1105
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2105600",
+        "https://en.wikipedia.org/wiki/Sea-Watch_4"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211204360"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0824.html",
+      "url": "https://researchvessels.org/vessels/MV-0824.html",
+      "name": "Poseidon · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0824.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0824.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06PO",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06PO/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "348"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0824"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2105600",
-      "url": "https://www.wikidata.org/wiki/Q2105600"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0824.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Poseidon",
+          "item": "https://researchvessels.org/vessels/MV-0824.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBKV",
-  "owner": {
-    "@type": "Organization",
-    "name": "Leibniz-Institute for Marine-Science at the University of Kiel (IFM-GEOMAR)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2105600",
-    "https://en.wikipedia.org/wiki/Sea-Watch_4"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,49 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ramon Margalef",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0877.html",
-  "description": "Ramon Margalef (MV-0877). IMO 9524633. MMSI 224511000. Operator: Instituto Español de Oceanografia (IOE). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9524633"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0877.html#vessel",
+      "name": "Ramon Margalef",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0877.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0877.html",
+      "description": "Ramon Margalef (MV-0877). IMO 9524633. MMSI 224511000. Operator: Instituto Español de Oceanografia (IOE). Status: Unconfirmed.",
+      "callSign": "EAEF",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9524633"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "224511000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "29RM",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/29RM/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0877"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q16624302",
+          "url": "https://www.wikidata.org/wiki/Q16624302"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Instituto Español de Oceanografia (IOE)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "VIgo, Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 46.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 988
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q16624302"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "224511000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0877.html",
+      "url": "https://researchvessels.org/vessels/MV-0877.html",
+      "name": "Ramon Margalef · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0877.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0877.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "29RM",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/29RM/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0877"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q16624302",
-      "url": "https://www.wikidata.org/wiki/Q16624302"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0877.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ramon Margalef",
+          "item": "https://researchvessels.org/vessels/MV-0877.html"
+        }
+      ]
     }
-  ],
-  "callSign": "EAEF",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q16624302"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

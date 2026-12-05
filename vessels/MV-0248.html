@@ -21,43 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Davidson",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0248.html",
-  "description": "Davidson (MV-0248). IMO 6613914. MMSI 657262000. Operator: National Geodetic Survey. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6613914"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0248.html#vessel",
+      "name": "Davidson",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0248.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0248.html",
+      "description": "Davidson (MV-0248). IMO 6613914. MMSI 657262000. Operator: National Geodetic Survey. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6613914"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "657262000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0248"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "225"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q6954811",
+          "url": "https://www.wikidata.org/wiki/Q6954811"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "National Geodetic Survey"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6954811",
+        "https://en.wikipedia.org/wiki/NOAAS_Davidson"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "657262000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0248.html",
+      "url": "https://researchvessels.org/vessels/MV-0248.html",
+      "name": "Davidson · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0248.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0248.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0248"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q6954811",
-      "url": "https://www.wikidata.org/wiki/Q6954811"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0248.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Davidson",
+          "item": "https://researchvessels.org/vessels/MV-0248.html"
+        }
+      ]
     }
-  ],
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q6954811",
-    "https://en.wikipedia.org/wiki/NOAAS_Davidson"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

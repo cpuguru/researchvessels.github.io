@@ -21,58 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kaimei",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0496.html",
-  "description": "Kaimei (MV-0496). IMO 9712448. MMSI 431273000. Operator: Nippon Marine Enterprises, Ltd.. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9712448"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0496.html#vessel",
+      "name": "Kaimei",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0496.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0496.html",
+      "description": "Kaimei (MV-0496). IMO 9712448. MMSI 431273000. Operator: Nippon Marine Enterprises, Ltd.. Status: Listed.",
+      "callSign": "7JVB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9712448"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431273000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "490T",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11148"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0496"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q22131024",
+          "url": "https://www.wikidata.org/wiki/Q22131024"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JAMSTEC"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Nippon Marine Enterprises, Ltd."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yokosuka, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 100.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2016"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 5747
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q22131024",
+        "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431273000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0496.html",
+      "url": "https://researchvessels.org/vessels/MV-0496.html",
+      "name": "Kaimei · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0496.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0496.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "490T",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/490T/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11148"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0496"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q22131024",
-      "url": "https://www.wikidata.org/wiki/Q22131024"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0496.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaimei",
+          "item": "https://researchvessels.org/vessels/MV-0496.html"
+        }
+      ]
     }
-  ],
-  "callSign": "7JVB",
-  "owner": {
-    "@type": "Organization",
-    "name": "JAMSTEC"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q22131024"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

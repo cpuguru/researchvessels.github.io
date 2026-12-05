@@ -21,53 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Sagar Sampada",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0910.html",
-  "description": "Sagar Sampada (MV-0910). IMO 8300080. MMSI 419323000. Operator: Centre for Marine Living Resources & Ecology. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8300080"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0910.html#vessel",
+      "name": "Sagar Sampada",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0910.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0910.html",
+      "description": "Sagar Sampada (MV-0910). IMO 8300080. MMSI 419323000. Operator: Centre for Marine Living Resources & Ecology. Status: Listed.",
+      "callSign": "VWXS",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8300080"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "419323000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "41SS",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/41SS/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0910"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "38"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q5426894",
+          "url": "https://www.wikidata.org/wiki/Q5426894"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ministry of Earth Sciences"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Centre for Marine Living Resources & Ecology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "India"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "India"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 71.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2661
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5426894",
+        "https://www.cmlre.gov.in/research-vessel/forv-sagar-sampada/about-sampada"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "419323000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0910.html",
+      "url": "https://researchvessels.org/vessels/MV-0910.html",
+      "name": "Sagar Sampada · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0910.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0910.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "41SS",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/41SS/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0910"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q5426894",
-      "url": "https://www.wikidata.org/wiki/Q5426894"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0910.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sagar Sampada",
+          "item": "https://researchvessels.org/vessels/MV-0910.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VWXS",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ministry of Earth Sciences"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q5426894"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

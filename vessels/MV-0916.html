@@ -21,54 +21,139 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Sanna",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0916.html",
-  "description": "Sanna (MV-0916). IMO 9606065. MMSI 331394000. Operator: Greenland Institute of Natural Resources. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9606065"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0916.html#vessel",
+      "name": "Sanna",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0916.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0916.html",
+      "description": "Sanna (MV-0916). IMO 9606065. MMSI 331394000. Operator: Greenland Institute of Natural Resources. Status: Unconfirmed.",
+      "callSign": "OZEK",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9606065"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "331394000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "GLSW",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/GLSW/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11587"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0916"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q71838635",
+          "url": "https://www.wikidata.org/wiki/Q71838635"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Greenland Institute of Natural Resources"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Greenland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Nuuk, Greenland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 32.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 458
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q71838635"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "331394000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0916.html",
+      "url": "https://researchvessels.org/vessels/MV-0916.html",
+      "name": "Sanna · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0916.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0916.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "GLSW",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/GLSW/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11587"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0916"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q71838635",
-      "url": "https://www.wikidata.org/wiki/Q71838635"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0916.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sanna",
+          "item": "https://researchvessels.org/vessels/MV-0916.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OZEK",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q71838635"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

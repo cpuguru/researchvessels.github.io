@@ -21,59 +21,165 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Alpha Helix",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0052.html",
-  "description": "Alpha Helix (MV-0052). IMO 6600905. MMSI 368625000. Operator: University of Alaska, Fairbanks. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6600905"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0052.html#vessel",
+      "name": "Alpha Helix",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0052.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0052.html",
+      "description": "Alpha Helix (MV-0052). IMO 6600905. MMSI 368625000. Operator: University of Alaska, Fairbanks. Status: Unconfirmed.",
+      "callSign": "WSD7078",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6600905"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "368625000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "31HX",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/31HX/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "1626"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0052"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "71"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q79117693",
+          "url": "https://www.wikidata.org/wiki/Q79117693"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "National Science Foundation (NSF)"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 10.5,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of Alaska, Fairbanks"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Seward, Alaska, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 40.538,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1966"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 4.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 289
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q79117693",
+        "https://www.rvdata.us/search/vessel/Alpha%20Helix"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "368625000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0052.html",
+      "url": "https://researchvessels.org/vessels/MV-0052.html",
+      "name": "Alpha Helix · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0052.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0052.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "31HX",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/31HX/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "1626"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0052"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q79117693",
-      "url": "https://www.wikidata.org/wiki/Q79117693"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0052.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alpha Helix",
+          "item": "https://researchvessels.org/vessels/MV-0052.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WSD7078",
-  "owner": {
-    "@type": "Organization",
-    "name": "National Science Foundation (NSF)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q79117693",
-    "https://www.rvdata.us/search/vessel/Alpha%20Helix"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

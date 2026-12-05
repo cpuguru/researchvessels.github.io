@@ -21,48 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ernest Shackleton",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0302.html",
-  "description": "Ernest Shackleton (MV-0302). IMO 9114256. Operator: British Antarctic Survey (NERC). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9114256"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0302.html#vessel",
+      "name": "Ernest Shackleton",
+      "alternateName": "Polar Queen",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0302.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0302.html",
+      "description": "Ernest Shackleton (MV-0302). IMO 9114256. Operator: British Antarctic Survey (NERC). Status: Retired.",
+      "callSign": "ZDLS1",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9114256"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74EE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0302"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "604"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2909165",
+          "url": "https://www.wikidata.org/wiki/Q2909165"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "British Antarctic Survey (NERC)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "British Antarctic Survey (NERC)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 80,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1995"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1910
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2909165"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74EE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EE/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0302.html",
+      "url": "https://researchvessels.org/vessels/MV-0302.html",
+      "name": "Ernest Shackleton · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0302.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0302.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0302"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2909165",
-      "url": "https://www.wikidata.org/wiki/Q2909165"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0302.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ernest Shackleton",
+          "item": "https://researchvessels.org/vessels/MV-0302.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZDLS1",
-  "owner": {
-    "@type": "Organization",
-    "name": "British Antarctic Survey (NERC)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2909165"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

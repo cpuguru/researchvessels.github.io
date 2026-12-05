@@ -21,54 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Muikku",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0658.html",
-  "description": "Muikku (MV-0658). IMO 7935307. MMSI 230298000. Operator: Univ of Eastern Finland, Large Lakes Research Unit. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7935307"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0658.html#vessel",
+      "name": "Muikku",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0658.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0658.html",
+      "description": "Muikku (MV-0658). IMO 7935307. MMSI 230298000. Operator: Univ of Eastern Finland, Large Lakes Research Unit. Status: Unconfirmed.",
+      "callSign": "OHMM",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7935307"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "230298000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "34MU",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/34MU/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7411"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0658"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11898852",
+          "url": "https://www.wikidata.org/wiki/Q11898852"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Univ of Eastern Finland, Large Lakes Research Unit"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Finland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Joensuu, Finland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 27.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11898852"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "230298000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0658.html",
+      "url": "https://researchvessels.org/vessels/MV-0658.html",
+      "name": "Muikku · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0658.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0658.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "34MU",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/34MU/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7411"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0658"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11898852",
-      "url": "https://www.wikidata.org/wiki/Q11898852"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0658.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muikku",
+          "item": "https://researchvessels.org/vessels/MV-0658.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OHMM",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11898852"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>
