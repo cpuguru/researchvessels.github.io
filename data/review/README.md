@@ -8,6 +8,10 @@
 
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
+## Underway sensors Stage A, 5 December 2026
+
+`underway_sensors_candidates.json` is the owner-review inventory of hull ADCP, meteorological, flow-through seawater, echosounder, gravimeter, magnetometer, GNSS/heading, and data-acquisition systems for the current UNOLS Academic Research Fleet and the 15 NOAA OMAO ships already in site data. `underway_sensors_report.md` is the coverage table, conflict list, and Stage B display proposal. Nothing in those files is loaded by the site. `tools/build_underway_sensors_candidates.py` rebuilds both files from `data/adcp.json`, `data/equipment/r2r/`, and operator/NOAA pages cited in the report. Conflicts keep both sides. Unknown models stay `unknown`.
+
 ## Identifier crosswalk, 4 December 2026
 
 `id_crosswalk_applied.json` is the reviewed high and medium confidence rows that were written into `data/vessels.json`. `id_crosswalk_conflicts.json` is what remains: low confidence rows, rows marked needs human check, and the IMO rows, which were not changed. `id_crosswalk_duplicates.json` lists Arne Tiselius (MV-0099 and MV-0100) and Muikku (MV-0657 and MV-0658). Those records were not merged.
