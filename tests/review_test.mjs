@@ -41,7 +41,7 @@ for(const [mv,pid] of Object.entries(MERGED)){
  ok('2 '+mv+' redirects to platform '+pid+' and says it was merged',r.u==='/platform.html?id='+pid+'&from='+mv&&r.body.includes(mv)&&/merged|formerly/i.test(r.body)&&clean().length===0,{r:{...r,body:r.body.slice(0,300)},e:clean()});
 }
 await nav('ship_details.html?shipID=739',3500);
-ok('2 legacy URL ship_details.html?shipID=739 (old Alvin page) ends on platform whoi-alvin',await ev('location.pathname+location.search')==='/platform.html?id=whoi-alvin&from=MV-0054');
+ok('2 legacy URL ship_details.html?shipID=739 (old Alvin page) ends on platform whoi-alvin',await ev('location.pathname+location.search')==='/platform.html?id=whoi-alvin');
 s=await ev(`(()=>{const V=RV.vessels();return {left:V.filter(v=>${JSON.stringify(Object.keys(MERGED))}.includes(v.id)).map(v=>v.id),n:V.length,al:${JSON.stringify(Object.keys(MERGED))}.map(k=>RV.platformAlias(k)),
  leg:RV_PLATFORMS.platforms.filter(p=>p.vessel_id).map(p=>p.platform_id+':'+p.vessel_id+':'+(p.legacy_ids||[]).join('/')),
  inst:(RV_INSTITUTIONS.institutions||[]).filter(i=>(i.vessel_ids||[]).some(x=>${JSON.stringify(Object.keys(MERGED))}.includes(x))).map(i=>i.institution_id)}})()`);

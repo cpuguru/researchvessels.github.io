@@ -19,7 +19,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(palias){const t='platform.html?id='+encodeURIComponent(palias)+'&from='+encodeURIComponent(String(reqId).slice(0,40));try{location.replace(t)}catch(err){location.href=t}return}
  const id=RV.resolveAlias(reqId),v=RV.byId()[id],el=document.getElementById('v'),e=RV.esc;
  /* Merged record: old links (e.g. ?id=MV-0192) land on the canonical id; the address bar is updated without a reload. */
- const aliased=id!==reqId&&!!v;if(aliased&&history.replaceState){try{history.replaceState(null,'',RV.vesselHref(id))}catch(err){}}
+ const aliased=id!==reqId&&!!v;if(aliased&&history.replaceState){try{history.replaceState(null,'','vessel.html?id='+encodeURIComponent(id))}catch(err){}}
+ if(v){const href='https://researchvessels.org'+RV.vesselHref(id);let can=document.querySelector('link[rel="canonical"]');if(!can){can=document.createElement('link');can.setAttribute('rel','canonical');document.head.appendChild(can)}can.setAttribute('href',href)}
  const X=RV.extraFor(id);
  if(!v){el.replaceChildren();const h=document.createElement('h1');h.textContent='Vessel not found';const p=document.createElement('p');const a=document.createElement('a');a.href='vessels.html';a.textContent='Back to the directory';p.append('No vessel with ID ',id,'. ',a,'.');el.append(h,p);return}
  document.title=v.name+' · ResearchVessels.org';

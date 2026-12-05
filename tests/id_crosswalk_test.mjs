@@ -126,7 +126,7 @@ for(let i=0;i<20;i++){
   await new Promise(r=>setTimeout(r,250));
 }
 okb('Laura Bassi page names Ernest Shackleton and shows the Italian identifiers',
-  lb&&/Formerly Ernest Shackleton/.test(lb.head)&&/Predecessor/.test(lb.head)&&lb.hrefs.includes('vessel.html?id=MV-0302')&&String(lb.cs).includes('IBDS')&&String(lb.ices).includes('487A')&&String(lb.mmsi).includes('247405400'),lb);
+  lb&&/Formerly Ernest Shackleton/.test(lb.head)&&/Predecessor/.test(lb.head)&&lb.hrefs.includes('/vessels/MV-0302.html')&&String(lb.cs).includes('IBDS')&&String(lb.ices).includes('487A')&&String(lb.mmsi).includes('247405400'),lb);
 await nav('vessel.html?id=MV-1003',1800);
 let so=null;
 for(let i=0;i<20;i++){
@@ -135,7 +135,7 @@ for(let i=0;i<20;i++){
   await new Promise(r=>setTimeout(r,250));
 }
 okb('Sonne page keeps the German identity and points at Austral',
-  so&&/Retired/.test(so.status||'')&&/Austral/.test(so.head)&&so.hrefs.includes('vessel.html?id=MV-0121')&&String(so.cs).includes('DFCG')&&!/701833000/.test(String(so.mmsi||'')),so);
+  so&&/Retired/.test(so.status||'')&&/Austral/.test(so.head)&&so.hrefs.includes('/vessels/MV-0121.html')&&String(so.cs).includes('DFCG')&&!/701833000/.test(String(so.mmsi||'')),so);
 const listed=async q=>{
  await nav('vessels.html?q='+encodeURIComponent(q)+'&status=all',2000);
  let rows=null;

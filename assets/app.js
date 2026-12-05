@@ -93,7 +93,7 @@
     return a;
   };
   const extAttrs=u=>isExternalHref(u)?' target="_blank" rel="noopener"':'';
-  const vesselHref=id=>'vessel.html?id='+encodeURIComponent(id==null?'':String(id));
+  const vesselHref=id=>'/vessels/'+encodeURIComponent(id==null?'':String(id))+'.html';
   const operatorsHref=id=>'operators.html?id='+encodeURIComponent(id==null?'':String(id));
   const nceiHref=(text,start,end,bbox)=>{
     // Omit the link when there is no search text: NCEI's /all?text= (empty) is a 404.

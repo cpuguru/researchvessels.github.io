@@ -113,11 +113,11 @@ await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__t=1`});
 const linkTest=await ev(`(()=>{const p=RV_PLATFORMS.platforms.find(x=>x.platform_id==='ud_476');p.deployments[1].launch_vessel.vessel_id='MV-0423';return 1})()`);
 // launch-vessel links to the new directory records
 await nav('platform.html?id=ud_476',2000);
-let lv=await ev(`([...document.querySelectorAll('main a[href^="vessel.html"]')].map(a=>({href:a.getAttribute('href'),text:a.textContent,target:a.target||''})))`);
-ok('ud_476 deployment links to R/V Joanne Daiber (MV-1177)',lv.some(a=>a.href==='vessel.html?id=MV-1177'&&/Joanne Daiber/.test(a.text)&&!a.target),lv);
+let lv=await ev(`([...document.querySelectorAll('main a[href*="/vessels/MV-"]')].map(a=>({href:a.getAttribute('href'),text:a.textContent,target:a.target||''})))`);
+ok('ud_476 deployment links to R/V Joanne Daiber (MV-1177)',lv.some(a=>a.href==='/vessels/MV-1177.html'&&/Joanne Daiber/.test(a.text)&&!a.target),lv);
 await nav('platform.html?id=ud_orris',2000);
-lv=await ev(`([...document.querySelectorAll('main a[href^="vessel.html"]')].map(a=>({href:a.getAttribute('href'),text:a.textContent,target:a.target||''})))`);
-ok('ud_orris deployment links to Tips Up (MV-1178)',lv.some(a=>a.href==='vessel.html?id=MV-1178'&&/Tips Up/.test(a.text)&&!a.target),lv);
+lv=await ev(`([...document.querySelectorAll('main a[href*="/vessels/MV-"]')].map(a=>({href:a.getAttribute('href'),text:a.textContent,target:a.target||''})))`);
+ok('ud_orris deployment links to Tips Up (MV-1178)',lv.some(a=>a.href==='/vessels/MV-1178.html'&&/Tips Up/.test(a.text)&&!a.target),lv);
 await nav('platform.html?id=ud_275',1800);
 ok('ud_275 status is Dormant, basis cites 2013-09-30',await ev(`({st:[...document.querySelectorAll('.badge')].map(b=>b.textContent),t:document.body.innerText})`).then(d=>d.st.includes('Dormant')&&/2013-09-30/.test(d.t)));
 await nav('platforms.html?status=Dormant',2000);
@@ -265,7 +265,7 @@ for(const b of ['nope','%3Cscript%3Ealert(1)%3C%2Fscript%3E','__proto__','constr
 }
 // platform page institution links and new sections
 await nav('platform.html?id=whoi-alvin',2000);
-let al=await ev(`({inst:[...document.querySelectorAll('main a[href^="institution.html?id="]')].map(a=>a.getAttribute('href')+'|'+(a.target||'')),vessel:[...document.querySelectorAll('main a[href^="vessel.html?id="]')].map(a=>a.getAttribute('href')),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),t:document.body.innerText})`);
+let al=await ev(`({inst:[...document.querySelectorAll('main a[href^="institution.html?id="]')].map(a=>a.getAttribute('href')+'|'+(a.target||'')),vessel:[...document.querySelectorAll('main a[href*="/vessels/MV-"]')].map(a=>a.getAttribute('href')),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),t:document.body.innerText})`);
 ok('Alvin page: owner U.S. Navy + operator WHOI/NDSF linked, merged vessel entry MV-0054 noted, Access section, photo credit, draft names both',al.inst.includes('institution.html?id=usn|')&&al.inst.includes('institution.html?id=whoi|')&&al.inst.includes('institution.html?id=whoi-ndsf|')&&/Merged vessel entry[\s\S]*MV-0054/.test(al.t)&&al.secs.includes('Access')&&/Credit: Luis Lamar/.test(al.t)&&/checked by Woods Hole Oceanographic Institution/.test(al.t),al.inst);
 await nav('platform.html?id=navy-orca-xluuv',1800);
 ok('Orca XLUUV shows limited-information flag',/Limited public information/.test(await ev('document.body.innerText')));
