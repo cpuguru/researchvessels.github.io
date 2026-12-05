@@ -210,7 +210,12 @@
   if(pub==='Under Construction'||leg==='under construction')return 'under construction';
   return 'active';
  }
- function primaryUrl(v){return (v&&v.institution_url&&str(v.institution_url).trim())||(v&&v.url!=null?str(v.url):'')}
+ function isVcUrl(u){return /^https?:\/\/vesselconnect\.org\//i.test(str(u))}
+ function primaryUrl(v){
+  if(v&&v.institution_url&&str(v.institution_url).trim())return str(v.institution_url);
+  const web=v&&v.url!=null?str(v.url):'';
+  return isVcUrl(web)?'':web;
+ }
 
  function prefill(v){
   const X=window.RV.extraFor?window.RV.extraFor(st.id):null;
@@ -264,7 +269,7 @@
    prefillEquipment(rec,X);
    filled.forEach(t=>{st.cards[t]=keep[t];st.loaded[t]=keep[t].map(c=>c.eqId).filter(Boolean)});
   }
-  st.urlAlso=v.url&&v.institution_url&&str(v.url)!==str(v.institution_url)?str(v.url):'';
+  st.urlAlso=v.url&&!isVcUrl(v.url)&&v.institution_url&&str(v.url)!==str(v.institution_url)?str(v.url):'';
   const contacts=rec&&Array.isArray(rec.contacts)?rec.contacts:[];
   st.contactBase=contacts.filter(c=>c&&typeof c==='object').slice(0,12).map(c=>({role:str(c.role||'marine_operations'),email:str(c.email||''),url:str(c.url||'')}));
   st.contacts=st.contactBase.map(c=>Object.assign({},c));
@@ -468,11 +473,10 @@
  function paintUrlAlso(){
   const host=document.getElementById('url-also');if(!host)return;
   host.replaceChildren();
-  const web=st.urlAlso, href=web&&window.RV.safeUrl(web);
+  const web=st.urlAlso, href=web&&!isVcUrl(web)&&window.RV.safeUrl(web);
   if(!href)return;
-  const isVC=/^https:\/\/vesselconnect\.org\//i.test(web);
-  const a=h('a',{href},isVC?'VesselConnect':web.replace(/^https?:\/\//,'').slice(0,50));
-  host.append(isVC?'Also on ':'Also listed at ',a);
+  const a=h('a',{href},web.replace(/^https?:\/\//,'').slice(0,50));
+  host.append('Also listed at ',a);
  }
  function mark(id){
   const el=els.fields[id];if(!el)return;

@@ -39,7 +39,7 @@ const ready=await ev(`(()=>{
   };
 })()`);
 ok('portal prefills Hugh R. Sharp from the registry, including compiled max speed and draft',
-  ready&&ready.name==='Hugh R. Sharp'&&ready.imo==='9388443'&&ready.speed==='12.1'&&ready.draft==='2.7'&&ready.status==='active'&&/udel\.edu/.test(ready.url||'')&&/vesselconnect/i.test(ready.urlAlso||''),ready);
+  ready&&ready.name==='Hugh R. Sharp'&&ready.imo==='9388443'&&ready.speed==='12.1'&&ready.draft==='2.7'&&ready.status==='active'&&/udel\.edu/.test(ready.url||'')&&!/vesselconnect/i.test(ready.urlAlso||''),ready);
 ok('one Update a vessel form holds specs and equipment; the old equipment heading is gone',
   ready&&ready.sections.includes('eq-editor')&&ready.sections.includes('core-specs')&&ready.sections.includes('core-contacts')&&!ready.sections.includes('core-cruise')
   &&!ready.oldHeading.some(h=>/On-board equipment and specs/.test(h))&&ready.mmsi&&ready.cruise===false&&ready.contacts&&ready.eq&&ready.specs,ready);
