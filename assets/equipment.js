@@ -280,7 +280,7 @@
   return span;
  }
  function uwItem(it){
-  const li=h('li',{class:'mb-2','data-uw-item':'','data-cat':clipUw(it.system_category).slice(0,40),'data-status':clipUw(it.status).slice(0,20),'data-id':clipUw(it.id).slice(0,20)});
+  const li=h('li',{class:'mb-2','data-uw-item':'','data-uw-item-cat':clipUw(it.system_category).slice(0,40),'data-uw-status':clipUw(it.status).slice(0,20),'data-uw-id':clipUw(it.id).slice(0,20)});
   const line=h('div',{});
   line.append(h('span',{class:'fw-semibold'},uwMakeModel(it)));
   const comp=clipUw(it.component).slice(0,80);

@@ -892,11 +892,11 @@ def uw_item_html(item: dict) -> str:
     comp = fold_dashes(str(item.get("component") or "")).strip()
     bits = ['<li class="mb-2" data-uw-item=""']
     if cat:
-        bits.append(' data-cat="' + esc(cat) + '"')
+        bits.append(' data-uw-item-cat="' + esc(cat) + '"')
     if status:
-        bits.append(' data-status="' + esc(status) + '"')
+        bits.append(' data-uw-status="' + esc(status) + '"')
     if ident:
-        bits.append(' data-id="' + esc(ident) + '"')
+        bits.append(' data-uw-id="' + esc(ident) + '"')
     bits.append("><div><span class=\"fw-semibold\">" + esc(label) + "</span>")
     if comp and comp != cat:
         bits.append(' <span class="text-body-secondary">(' + esc(comp) + ")</span>")

@@ -112,7 +112,7 @@ const rainPage=fs.readFileSync(root+'vessels/MV-0876.html','utf8');
 ok('static Atlantis has Underway systems and eq-adcp',/id="eq-underway"/.test(atlPage)&&/id="eq-adcp"/.test(atlPage)&&/EM124/.test(atlPage));
 ok('static Atlantis keeps EM122 in historical details',/Historical \/ other listings/.test(atlPage)&&/EM122/.test(atlPage));
 ok('static Savannah shows NOAA SCS and the 600 kHz note',/NOAA SCS/.test(savPage)&&/600 kHz/.test(savPage));
-ok('static Atlantis lists Calliope as current data acquisition',/data-cat="data_acquisition" data-status="current"[^>]*>[\s\S]{0,160}Calliope/.test(atlPage));
+ok('static Atlantis lists Calliope as current data acquisition',/data-uw-item-cat="data_acquisition" data-uw-status="current"[^>]*>[\s\S]{0,160}Calliope/.test(atlPage));
 ok('static Thompson notes EM124 current and EM302 historical',/EM124/.test(thPage)&&/EM302/.test(thPage)&&/December 2025 SAT/.test(thPage));
 ok('static Rainier does not list Reson 7125 as a hull sensor',!/SeaBat 7125/.test(rainPage)&&!/>Reson SeaBat 7125</.test(rainPage));
 ok('static pages have no em dash',!DASH.test(atlPage+savPage+thPage));
@@ -137,10 +137,10 @@ const read=`()=>{
   const adcp=document.getElementById('eq-adcp');
   const clean=s=>String(s||'').replace(/ \\(opens in new tab\\)/g,'');
   const cats=[...document.querySelectorAll('#eq-underway [data-uw-cat]')].map(el=>el.getAttribute('data-uw-cat'));
-  const current=[...document.querySelectorAll('#eq-underway [data-uw-item][data-status="current"]')].map(el=>({
-    cat:el.getAttribute('data-cat'),
+  const current=[...document.querySelectorAll('#eq-underway [data-uw-item][data-uw-status="current"]')].map(el=>({
+    cat:el.getAttribute('data-uw-item-cat'),
     text:clean(el.textContent),
-    id:el.getAttribute('data-id')
+    id:el.getAttribute('data-uw-id')
   }));
   const links=[...document.querySelectorAll('#eq-underway a')].map(a=>({
     href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')
