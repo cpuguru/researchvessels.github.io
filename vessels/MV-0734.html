@@ -21,59 +21,150 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ocean Titan",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0734.html",
-  "description": "Ocean Titan (MV-0734). IMO 8835231. MMSI 369228000. Operator: Pacific Survey Group. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8835231"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0734.html#vessel",
+      "name": "Ocean Titan",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0734.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0734.html",
+      "description": "Ocean Titan (MV-0734). IMO 8835231. MMSI 369228000. Operator: Pacific Survey Group. Status: Listed.",
+      "callSign": "WTEU",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8835231"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369228000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33V1",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33V1/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7426"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0734"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "88"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7866749",
+          "url": "https://www.wikidata.org/wiki/Q7866749"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Pacific Survey Group"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Seattle, Washington, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 68.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1989"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2014
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7866749",
+        "https://en.wikipedia.org/wiki/USNS_Titan",
+        "https://psgllc.com/vessels/ocean-rover-2/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369228000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0734.html",
+      "url": "https://researchvessels.org/vessels/MV-0734.html",
+      "name": "Ocean Titan · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0734.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0734.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33V1",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33V1/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7426"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0734"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7866749",
-      "url": "https://www.wikidata.org/wiki/Q7866749"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0734.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ocean Titan",
+          "item": "https://researchvessels.org/vessels/MV-0734.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTEU",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7866749",
-    "https://en.wikipedia.org/wiki/USNS_Titan"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

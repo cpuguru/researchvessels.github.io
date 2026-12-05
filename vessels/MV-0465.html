@@ -21,27 +21,107 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Jim Dan D",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0465.html",
-  "description": "Jim Dan D (MV-0465). Operator: Ontario Ministry of Natural Resources (OMNR). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0465"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0465.html#vessel",
+      "name": "Jim Dan D",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0465.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0465.html",
+      "description": "Jim Dan D (MV-0465). Operator: Ontario Ministry of Natural Resources (OMNR). Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0465"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "825"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ontario Ministry of Natural Resources (OMNR)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ontario Ministry of Natural Resources (OMNR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Nipigon, Ontario/Lake Superior (home port lake), Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 12.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0465.html",
+      "url": "https://researchvessels.org/vessels/MV-0465.html",
+      "name": "Jim Dan D · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0465.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0465.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0465.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jim Dan D",
+          "item": "https://researchvessels.org/vessels/MV-0465.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Ontario Ministry of Natural Resources (OMNR)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

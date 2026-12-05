@@ -21,33 +21,123 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Teleost (CCGS)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1054.html",
-  "description": "Teleost (CCGS) (MV-1054). MMSI 316002140. Operator: Canadian Coast Guard. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316002140"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1054.html#vessel",
+      "name": "Teleost (CCGS)",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1054.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1054.html",
+      "description": "Teleost (CCGS) (MV-1054). MMSI 316002140. Operator: Canadian Coast Guard. Status: Unconfirmed.",
+      "callSign": "CGCB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316002140"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1054"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "752"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Canadian Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Canadian Coast Guard"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "St. John's, Newfoundland and Labrador, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1988"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2405
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1054"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1054.html",
+      "url": "https://researchvessels.org/vessels/MV-1054.html",
+      "name": "Teleost (CCGS) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1054.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1054.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1054.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Teleost (CCGS)",
+          "item": "https://researchvessels.org/vessels/MV-1054.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CGCB",
-  "owner": {
-    "@type": "Organization",
-    "name": "Canadian Coast Guard"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

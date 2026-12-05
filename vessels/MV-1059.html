@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tethys II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1059.html",
-  "description": "Tethys II (MV-1059). IMO 9066007. MMSI 227212000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9066007"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1059.html#vessel",
+      "name": "Tethys II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1059.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1059.html",
+      "description": "Tethys II (MV-1059). IMO 9066007. MMSI 227212000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
+      "callSign": "FGTO",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9066007"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "227212000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35TT",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35TT/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7529"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1059"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "625"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52340805",
+          "url": "https://www.wikidata.org/wiki/Q52340805"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "CNRS"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ifremer / Genavir"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 24.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1993"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 224
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52340805"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "227212000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1059.html",
+      "url": "https://researchvessels.org/vessels/MV-1059.html",
+      "name": "Tethys II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1059.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1059.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35TT",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35TT/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7529"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1059"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52340805",
-      "url": "https://www.wikidata.org/wiki/Q52340805"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1059.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tethys II",
+          "item": "https://researchvessels.org/vessels/MV-1059.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FGTO",
-  "owner": {
-    "@type": "Organization",
-    "name": "CNRS"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52340805"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Le Suroit",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0562.html",
-  "description": "Le Suroit (MV-0562). IMO 7360368. MMSI 227223000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7360368"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0562.html#vessel",
+      "name": "Le Suroit",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0562.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0562.html",
+      "description": "Le Suroit (MV-0562). IMO 7360368. MMSI 227223000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
+      "callSign": "FZVN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7360368"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "227223000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35LU",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35LU/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "4198"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0562"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "235"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q3227465",
+          "url": "https://www.wikidata.org/wiki/Q3227465"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ifremer"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ifremer / Genavir"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Brest, France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56.3,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1975"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 943
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3227465",
+        "https://en.wikipedia.org/wiki/RV_Le_Suro%C3%AEt"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "227223000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0562.html",
+      "url": "https://researchvessels.org/vessels/MV-0562.html",
+      "name": "Le Suroit · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0562.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0562.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35LU",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35LU/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "4198"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0562"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q3227465",
-      "url": "https://www.wikidata.org/wiki/Q3227465"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0562.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Le Suroit",
+          "item": "https://researchvessels.org/vessels/MV-0562.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FZVN",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ifremer"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q3227465",
-    "https://en.wikipedia.org/wiki/RV_Le_Suro%C3%AEt"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

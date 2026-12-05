@@ -21,53 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Discovery",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0263.html",
-  "description": "Discovery (MV-0263). IMO 5090660. MMSI 233882000. Operator: National Oceanography Centre (NOC). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "5090660"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0263.html#vessel",
+      "name": "Discovery",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0263.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0263.html",
+      "description": "Discovery (MV-0263). IMO 5090660. MMSI 233882000. Operator: National Oceanography Centre (NOC). Status: Listed.",
+      "callSign": "GLNE",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "5090660"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "233882000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74E3",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0263"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "267"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q3415311",
+          "url": "https://www.wikidata.org/wiki/Q3415311"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Natural Environment Research Council"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "National Oceanography Centre (NOC)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Southampton, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 90.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1962"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 3008
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3415311",
+        "https://noc.ac.uk/facilities/ships/rrs-discovery"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "233882000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0263.html",
+      "url": "https://researchvessels.org/vessels/MV-0263.html",
+      "name": "Discovery · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0263.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0263.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74E3",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0263"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q3415311",
-      "url": "https://www.wikidata.org/wiki/Q3415311"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0263.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Discovery",
+          "item": "https://researchvessels.org/vessels/MV-0263.html"
+        }
+      ]
     }
-  ],
-  "callSign": "GLNE",
-  "owner": {
-    "@type": "Organization",
-    "name": "Natural Environment Research Council"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q3415311"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

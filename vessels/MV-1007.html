@@ -21,52 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Soyo Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1007.html",
-  "description": "Soyo Maru (MV-1007). IMO 9073452. MMSI 431673000. Operator: FRA Fisheries Resources Institute. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9073452"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1007.html#vessel",
+      "name": "Soyo Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1007.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1007.html",
+      "description": "Soyo Maru (MV-1007). IMO 9073452. MMSI 431673000. Operator: FRA Fisheries Resources Institute. Status: Listed.",
+      "callSign": "JGKL",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9073452"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431673000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9498"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1007"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "373"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11621552",
+          "url": "https://www.wikidata.org/wiki/Q11621552"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Japan Fisheries Research and Education Agency (FRA)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "FRA Fisheries Resources Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yokohama, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 67.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1994"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 892
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11621552",
+        "https://www.fra.go.jp/home/about/ship/soyo.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431673000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1007.html",
+      "url": "https://researchvessels.org/vessels/MV-1007.html",
+      "name": "Soyo Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1007.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1007.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9498"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1007"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11621552",
-      "url": "https://www.wikidata.org/wiki/Q11621552"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1007.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Soyo Maru",
+          "item": "https://researchvessels.org/vessels/MV-1007.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JGKL",
-  "owner": {
-    "@type": "Organization",
-    "name": "Japan Fisheries Research and Education Agency (FRA)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11621552"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,34 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "José Rioja",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0483.html",
-  "description": "José Rioja (MV-0483). Operator: Instituto Español de Oceanografia (IOE). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "29JR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/29JR/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0483.html#vessel",
+      "name": "José Rioja",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0483.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0483.html",
+      "description": "José Rioja (MV-0483). Operator: Instituto Español de Oceanografia (IOE). Status: Unconfirmed.",
+      "callSign": "EA7823",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "29JR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/29JR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0483"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "611"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Instituto Español de Oceanografía (IEO)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Instituto Español de Oceanografia (IOE)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Santander, Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 15.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 31.26
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0483"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0483.html",
+      "url": "https://researchvessels.org/vessels/MV-0483.html",
+      "name": "José Rioja · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0483.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0483.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0483.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "José Rioja",
+          "item": "https://researchvessels.org/vessels/MV-0483.html"
+        }
+      ]
     }
-  ],
-  "callSign": "EA7823",
-  "owner": {
-    "@type": "Organization",
-    "name": "Instituto Español de Oceanografía (IEO)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

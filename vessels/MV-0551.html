@@ -21,27 +21,112 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Lake Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0551.html",
-  "description": "Lake Explorer (MV-0551). Operator: U.S. Environmental Protection Agency. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0551"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0551.html#vessel",
+      "name": "Lake Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0551.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0551.html",
+      "description": "Lake Explorer (MV-0551). Operator: U.S. Environmental Protection Agency. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0551"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "832"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "U.S. Environmental Protection Agency"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "U.S. Environmental Protection Agency"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Duluth, MN/Lake Superior (home port Lake), United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 25,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1963"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0551.html",
+      "url": "https://researchvessels.org/vessels/MV-0551.html",
+      "name": "Lake Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0551.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0551.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0551.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lake Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0551.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "U.S. Environmental Protection Agency"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

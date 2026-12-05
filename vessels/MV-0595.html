@@ -21,29 +21,107 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Malizia Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0595.html",
-  "description": "Malizia Explorer (MV-0595). MMSI 228230700. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "228230700"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0595.html#vessel",
+      "name": "Malizia Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0595.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0595.html",
+      "description": "Malizia Explorer (MV-0595). MMSI 228230700. Status: Listed.",
+      "callSign": "9HA5583",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "228230700"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0595"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Monaco"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Monaco"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 26,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2025"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.malizia-explorer.com/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0595"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0595.html",
+      "url": "https://researchvessels.org/vessels/MV-0595.html",
+      "name": "Malizia Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0595.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0595.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0595.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Malizia Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0595.html"
+        }
+      ]
     }
-  ],
-  "callSign": "9HA5583",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

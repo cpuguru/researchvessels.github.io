@@ -21,59 +21,161 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Robert C Seamans",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0889.html",
-  "description": "Robert C Seamans (MV-0889). IMO 9245483. MMSI 369503000. Operator: Sea Education Association. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9245483"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0889.html#vessel",
+      "name": "Robert C Seamans",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0889.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0889.html",
+      "description": "Robert C Seamans (MV-0889). IMO 9245483. MMSI 369503000. Operator: Sea Education Association. Status: Listed.",
+      "callSign": "WDA4486",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9245483"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369503000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33GY",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33GY/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "8894"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0889"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "695"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7342656",
+          "url": "https://www.wikidata.org/wiki/Q7342656"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Sea Education Association"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 9.9,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Sea Education Association"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Woods Hole, Massachusetts, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 40.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2001"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7342656",
+        "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans",
+        "https://sea.edu/explore/sea-ships/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369503000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0889.html",
+      "url": "https://researchvessels.org/vessels/MV-0889.html",
+      "name": "Robert C Seamans · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0889.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0889.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33GY",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33GY/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "8894"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0889"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7342656",
-      "url": "https://www.wikidata.org/wiki/Q7342656"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0889.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Robert C Seamans",
+          "item": "https://researchvessels.org/vessels/MV-0889.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDA4486",
-  "owner": {
-    "@type": "Organization",
-    "name": "Sea Education Association"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7342656",
-    "https://www.rvdata.us/search/vessel/Robert%20C.%20Seamans"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

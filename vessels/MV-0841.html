@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Professor Bogorov",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0841.html",
-  "description": "Professor Bogorov (MV-0841). IMO 7406124. MMSI 273435800. Operator: Russian Academy of Sciences. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7406124"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0841.html#vessel",
+      "name": "Professor Bogorov",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0841.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0841.html",
+      "description": "Professor Bogorov (MV-0841). IMO 7406124. MMSI 273435800. Operator: Russian Academy of Sciences. Status: Unconfirmed.",
+      "callSign": "UABD",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7406124"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "273435800"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "RU73",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/RU73/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0841"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "667"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q108374959",
+          "url": "https://www.wikidata.org/wiki/Q108374959"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Department of Marine Research Fleet (DMRF)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Russian Academy of Sciences"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Vladivostok, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 68.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1275
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q108374959"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "273435800"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0841.html",
+      "url": "https://researchvessels.org/vessels/MV-0841.html",
+      "name": "Professor Bogorov · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0841.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0841.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "RU73",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/RU73/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0841"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q108374959",
-      "url": "https://www.wikidata.org/wiki/Q108374959"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0841.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Professor Bogorov",
+          "item": "https://researchvessels.org/vessels/MV-0841.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UABD",
-  "owner": {
-    "@type": "Organization",
-    "name": "Department of Marine Research Fleet (DMRF)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q108374959"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

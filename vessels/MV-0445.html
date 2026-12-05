@@ -21,53 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Italica",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0445.html",
-  "description": "Italica (MV-0445). IMO 7942075. MMSI 511515000. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7942075"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0445.html#vessel",
+      "name": "Italica",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0445.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0445.html",
+      "description": "Italica (MV-0445). IMO 7942075. MMSI 511515000. Status: Unconfirmed.",
+      "callSign": "ICSI",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7942075"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "511515000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "48IT",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/48IT/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0445"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "626"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q1528476",
+          "url": "https://www.wikidata.org/wiki/Q1528476"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "DIAMAR"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Napoli, Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 130,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 6000
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1528476"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "511515000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0445.html",
+      "url": "https://researchvessels.org/vessels/MV-0445.html",
+      "name": "Italica · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0445.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0445.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "48IT",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48IT/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0445"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q1528476",
-      "url": "https://www.wikidata.org/wiki/Q1528476"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0445.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Italica",
+          "item": "https://researchvessels.org/vessels/MV-0445.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ICSI",
-  "owner": {
-    "@type": "Organization",
-    "name": "DIAMAR"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q1528476"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

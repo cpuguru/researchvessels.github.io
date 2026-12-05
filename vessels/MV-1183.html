@@ -21,27 +21,110 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Mirai II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1183.html",
-  "description": "Mirai II (MV-1183). Operator: Mitsui O.S.K. Lines. Status: Under Construction.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1183"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1183.html#vessel",
+      "name": "Mirai II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1183.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1183.html",
+      "description": "Mirai II (MV-1183). Operator: Mitsui O.S.K. Lines. Status: Under Construction.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1183"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JAMSTEC"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Mitsui O.S.K. Lines"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Mutsu, Aomori, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 128,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 13000
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Under Construction"
+        }
+      ],
+      "sameAs": [
+        "https://www.jamstec.go.jp/parv/e/overview/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1183.html",
+      "url": "https://researchvessels.org/vessels/MV-1183.html",
+      "name": "Mirai II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1183.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1183.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1183.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mirai II",
+          "item": "https://researchvessels.org/vessels/MV-1183.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "JAMSTEC"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

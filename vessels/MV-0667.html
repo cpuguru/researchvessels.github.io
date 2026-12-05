@@ -21,44 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Naalak Nappaaluk",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0667.html",
-  "description": "Naalak Nappaaluk (MV-0667). IMO 9916733. MMSI 316053901. Operator: Bedford Institute of Oceanography (BIO). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9916733"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0667.html#vessel",
+      "name": "Naalak Nappaaluk",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0667.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0667.html",
+      "description": "Naalak Nappaaluk (MV-0667). IMO 9916733. MMSI 316053901. Operator: Bedford Institute of Oceanography (BIO). Status: Unconfirmed.",
+      "callSign": "CGDG",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9916733"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316053901"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "18QK",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QK/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0667"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "4"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Canadian Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Bedford Institute of Oceanography (BIO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Dartmouth, Nova Scotia, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 87.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2024"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 3740
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316053901"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0667.html",
+      "url": "https://researchvessels.org/vessels/MV-0667.html",
+      "name": "Naalak Nappaaluk · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0667.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0667.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "18QK",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QK/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0667"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0667.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Naalak Nappaaluk",
+          "item": "https://researchvessels.org/vessels/MV-0667.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CGDG",
-  "owner": {
-    "@type": "Organization",
-    "name": "Canadian Coast Guard"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

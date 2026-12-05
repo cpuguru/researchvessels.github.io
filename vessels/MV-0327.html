@@ -21,47 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Fortuna Bluebird",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0327.html",
-  "description": "Fortuna Bluebird (MV-0327). IMO 1122283. MMSI 219035637. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "1122283"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0327.html#vessel",
+      "name": "Fortuna Bluebird",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0327.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0327.html",
+      "description": "Fortuna Bluebird (MV-0327). IMO 1122283. MMSI 219035637. Status: Listed.",
+      "callSign": "OVTE2",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "1122283"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "219035637"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0327"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q139623020",
+          "url": "https://www.wikidata.org/wiki/Q139623020"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "O.S. Energy"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 43,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q139623020",
+        "https://os-energy.de/flotte/fortuna-bluebird/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "219035637"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0327.html",
+      "url": "https://researchvessels.org/vessels/MV-0327.html",
+      "name": "Fortuna Bluebird · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0327.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0327.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0327"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q139623020",
-      "url": "https://www.wikidata.org/wiki/Q139623020"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0327.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fortuna Bluebird",
+          "item": "https://researchvessels.org/vessels/MV-0327.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OVTE2",
-  "owner": {
-    "@type": "Organization",
-    "name": "O.S. Energy"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q139623020"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

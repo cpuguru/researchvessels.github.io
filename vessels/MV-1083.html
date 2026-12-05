@@ -21,55 +21,145 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Townsend Cromwell",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1083.html",
-  "description": "Townsend Cromwell (MV-1083). IMO 7309546. MMSI 303938000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7309546"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1083.html#vessel",
+      "name": "Townsend Cromwell",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1083.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1083.html",
+      "description": "Townsend Cromwell (MV-1083). IMO 7309546. MMSI 303938000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Retired.",
+      "callSign": "3DTT",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7309546"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "303938000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "31TC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/31TC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1083"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "91"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q17184021",
+          "url": "https://www.wikidata.org/wiki/Q17184021"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Honolulu, HI, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 49.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1963"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 564
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q17184021",
+        "https://www.rvdata.us/search/vessel/Townsend%20Cromwell",
+        "https://en.wikipedia.org/wiki/NOAAS_Townsend_Cromwell"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "303938000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1083.html",
+      "url": "https://researchvessels.org/vessels/MV-1083.html",
+      "name": "Townsend Cromwell · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1083.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1083.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "31TC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/31TC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1083"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q17184021",
-      "url": "https://www.wikidata.org/wiki/Q17184021"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1083.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Townsend Cromwell",
+          "item": "https://researchvessels.org/vessels/MV-1083.html"
+        }
+      ]
     }
-  ],
-  "callSign": "3DTT",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q17184021",
-    "https://www.rvdata.us/search/vessel/Townsend%20Cromwell",
-    "https://en.wikipedia.org/wiki/NOAAS_Townsend_Cromwell"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

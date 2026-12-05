@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Luctor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0584.html",
-  "description": "Luctor (MV-0584). IMO 8510697. MMSI 244486000. Operator: Netherlands Institute of Ecology. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8510697"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0584.html#vessel",
+      "name": "Luctor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0584.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0584.html",
+      "description": "Luctor (MV-0584). IMO 8510697. MMSI 244486000. Operator: Netherlands Institute of Ecology. Status: Unconfirmed.",
+      "callSign": "PFQN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8510697"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "244486000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "64LC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/64LC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10019"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0584"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "597"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83641853",
+          "url": "https://www.wikidata.org/wiki/Q83641853"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Royal Netherlands Academy of Arts and Sciences"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Netherlands Institute of Ecology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 34.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 176
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83641853"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "244486000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0584.html",
+      "url": "https://researchvessels.org/vessels/MV-0584.html",
+      "name": "Luctor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0584.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0584.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "64LC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64LC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10019"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0584"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83641853",
-      "url": "https://www.wikidata.org/wiki/Q83641853"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0584.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luctor",
+          "item": "https://researchvessels.org/vessels/MV-0584.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PFQN",
-  "owner": {
-    "@type": "Organization",
-    "name": "Royal Netherlands Academy of Arts and Sciences"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83641853"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

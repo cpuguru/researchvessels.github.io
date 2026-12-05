@@ -21,55 +21,140 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Beautemps-Beaupré",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0135.html",
-  "description": "Beautemps-Beaupré (MV-0135). IMO 9098361. MMSI 228798000. Operator: French Naval Hydrographic & Oceanographic Service. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9098361"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0135.html#vessel",
+      "name": "Beautemps-Beaupré",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0135.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0135.html",
+      "description": "Beautemps-Beaupré (MV-0135). IMO 9098361. MMSI 228798000. Operator: French Naval Hydrographic & Oceanographic Service. Status: Unconfirmed.",
+      "callSign": "FABB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9098361"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "228798000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35B5",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35B5/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "8852"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0135"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "844"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2893298",
+          "url": "https://www.wikidata.org/wiki/Q2893298"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "French Naval Hydrographic & Oceanographic Service"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 80.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2003"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2893298",
+        "https://en.wikipedia.org/wiki/French_cruiser_Beautemps-Beaupr%C3%A9"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "228798000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0135.html",
+      "url": "https://researchvessels.org/vessels/MV-0135.html",
+      "name": "Beautemps-Beaupré · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0135.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0135.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35B5",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35B5/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "8852"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0135"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2893298",
-      "url": "https://www.wikidata.org/wiki/Q2893298"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0135.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Beautemps-Beaupré",
+          "item": "https://researchvessels.org/vessels/MV-0135.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FABB",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2893298",
-    "https://en.wikipedia.org/wiki/French_cruiser_Beautemps-Beaupr%C3%A9"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

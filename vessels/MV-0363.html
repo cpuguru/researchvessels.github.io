@@ -21,37 +21,122 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Gidronavt",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0363.html",
-  "description": "Gidronavt (MV-0363). IMO 7731854. Operator: Underwater Scientific Research Center. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7731854"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0363.html#vessel",
+      "name": "Gidronavt",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0363.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0363.html",
+      "description": "Gidronavt (MV-0363). IMO 7731854. Operator: Underwater Scientific Research Center. Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7731854"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0363"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "59"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122788549",
+          "url": "https://www.wikidata.org/wiki/Q122788549"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Underwater Scientific Research Center"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Ukraine"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 53.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1978"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 788
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122788549"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0363"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0363.html",
+      "url": "https://researchvessels.org/vessels/MV-0363.html",
+      "name": "Gidronavt · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0363.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0363.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122788549",
-      "url": "https://www.wikidata.org/wiki/Q122788549"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0363.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gidronavt",
+          "item": "https://researchvessels.org/vessels/MV-0363.html"
+        }
+      ]
     }
-  ],
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122788549"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

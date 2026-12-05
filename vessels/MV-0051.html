@@ -21,61 +21,142 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Alpha Crucis",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0051.html",
-  "description": "Alpha Crucis (MV-0051). IMO 7319008. MMSI 710000435. Operator: University of São Paulo. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7319008"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0051.html#vessel",
+      "name": "Alpha Crucis",
+      "alternateName": "Moana Wave",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0051.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0051.html",
+      "description": "Alpha Crucis (MV-0051). IMO 7319008. MMSI 710000435. Operator: University of São Paulo. Status: Unconfirmed.",
+      "callSign": "PQ3082",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7319008"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "710000435"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "32MW",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10555"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "AGOR-22"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0051"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q4735016",
+          "url": "https://www.wikidata.org/wiki/Q4735016"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of São Paulo"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Brazil"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Santos, Brazil"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 64,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1974"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q4735016",
+        "https://www.rvdata.us/search/vessel/Moana%20Wave",
+        "https://en.wikipedia.org/wiki/Alpha_Crucis_%28research_vessel%29"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "710000435"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0051.html",
+      "url": "https://researchvessels.org/vessels/MV-0051.html",
+      "name": "Alpha Crucis · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0051.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0051.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "32MW",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10555"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "AGOR-22"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0051"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q4735016",
-      "url": "https://www.wikidata.org/wiki/Q4735016"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0051.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alpha Crucis",
+          "item": "https://researchvessels.org/vessels/MV-0051.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PQ3082",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q4735016",
-    "https://www.rvdata.us/search/vessel/Moana%20Wave",
-    "https://en.wikipedia.org/wiki/Alpha_Crucis_%28research_vessel%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

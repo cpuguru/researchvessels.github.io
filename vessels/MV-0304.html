@@ -21,53 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Explora",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0304.html",
-  "description": "Explora (MV-0304). IMO 7310868. MMSI 247028700. Operator: Istituto Nazionale di Oceanografia e di Geofisica Sperimentale - OGS. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7310868"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0304.html#vessel",
+      "name": "Explora",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0304.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0304.html",
+      "description": "Explora (MV-0304). IMO 7310868. MMSI 247028700. Operator: Istituto Nazionale di Oceanografia e di Geofisica Sperimentale - OGS. Status: Listed.",
+      "callSign": "IXWQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7310868"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "247028700"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "48AZ",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/48AZ/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0304"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "321"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83652646",
+          "url": "https://www.wikidata.org/wiki/Q83652646"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Istituto Nazionale di Oceanografia e di Geofisica Sperimentale - OGS"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Istituto Nazionale di Oceanografia e di Geofisica Sperimentale - OGS"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Trieste, Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 72.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1973"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1408
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83652646",
+        "https://www.ogs.it/en/rv-ogs-explora"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "247028700"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0304.html",
+      "url": "https://researchvessels.org/vessels/MV-0304.html",
+      "name": "Explora · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0304.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0304.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "48AZ",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48AZ/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0304"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83652646",
-      "url": "https://www.wikidata.org/wiki/Q83652646"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0304.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Explora",
+          "item": "https://researchvessels.org/vessels/MV-0304.html"
+        }
+      ]
     }
-  ],
-  "callSign": "IXWQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Istituto Nazionale di Oceanografia e di Geofisica Sperimentale - OGS"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83652646"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

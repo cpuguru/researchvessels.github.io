@@ -21,28 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "NAVAIR Acoustic Pioneer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0681.html",
-  "description": "NAVAIR Acoustic Pioneer (MV-0681). Operator: Seaward Services Inc.. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0681"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0681.html#vessel",
+      "name": "NAVAIR Acoustic Pioneer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0681.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0681.html",
+      "description": "NAVAIR Acoustic Pioneer (MV-0681). Operator: Seaward Services Inc.. Status: Unconfirmed.",
+      "callSign": "ACOUSTICPIONEER",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0681"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "492"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "US Navy / NAVAIR"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Seaward Services Inc."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Key West, Florida, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 57.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1983"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 295
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0681.html",
+      "url": "https://researchvessels.org/vessels/MV-0681.html",
+      "name": "NAVAIR Acoustic Pioneer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0681.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0681.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0681.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NAVAIR Acoustic Pioneer",
+          "item": "https://researchvessels.org/vessels/MV-0681.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ACOUSTICPIONEER",
-  "owner": {
-    "@type": "Organization",
-    "name": "US Navy / NAVAIR"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

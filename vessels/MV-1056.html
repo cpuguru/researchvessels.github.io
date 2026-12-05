@@ -21,38 +21,131 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ten'yo",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1056.html",
-  "description": "Ten'yo (MV-1056). MMSI 431100350. Operator: Japan Coast Guard. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431100350"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1056.html#vessel",
+      "name": "Ten'yo",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1056.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1056.html",
+      "description": "Ten'yo (MV-1056). MMSI 431100350. Operator: Japan Coast Guard. Status: Listed.",
+      "callSign": "JBBC",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431100350"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "4675"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1056"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "482"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Japan Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Japan Coast Guard"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tokyo, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 56,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1986"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 430
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "4675"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1056.html",
+      "url": "https://researchvessels.org/vessels/MV-1056.html",
+      "name": "Ten'yo · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1056.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1056.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1056"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1056.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ten'yo",
+          "item": "https://researchvessels.org/vessels/MV-1056.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JBBC",
-  "owner": {
-    "@type": "Organization",
-    "name": "Japan Coast Guard"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

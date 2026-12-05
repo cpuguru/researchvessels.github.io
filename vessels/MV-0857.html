@@ -21,33 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Proteus",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0857.html",
-  "description": "Proteus (MV-0857). MMSI 577207000. Operator: TDI-Brooks International. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "577207000"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0857.html#vessel",
+      "name": "Proteus",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0857.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0857.html",
+      "description": "Proteus (MV-0857). MMSI 577207000. Operator: TDI-Brooks International. Status: Unconfirmed.",
+      "callSign": "YJTP5",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "577207000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0857"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "TDI-Brooks International"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "TDI-Brooks International"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Vanuatu"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Freeport, Texas, Vanuatu"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 49,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2014"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0857"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0857.html",
+      "url": "https://researchvessels.org/vessels/MV-0857.html",
+      "name": "Proteus · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0857.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0857.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0857.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proteus",
+          "item": "https://researchvessels.org/vessels/MV-0857.html"
+        }
+      ]
     }
-  ],
-  "callSign": "YJTP5",
-  "owner": {
-    "@type": "Organization",
-    "name": "TDI-Brooks International"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

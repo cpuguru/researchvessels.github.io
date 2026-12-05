@@ -21,43 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Zephyr",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1172.html",
-  "description": "Zephyr (MV-1172). IMO 8992845. MMSI 338142000. Operator: Outbound Marine LLC. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8992845"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1172.html#vessel",
+      "name": "Zephyr",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1172.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1172.html",
+      "description": "Zephyr (MV-1172). IMO 8992845. MMSI 338142000. Operator: Outbound Marine LLC. Status: Listed.",
+      "callSign": "WDA6249",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8992845"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "338142000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1172"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "497"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52337631",
+          "url": "https://www.wikidata.org/wiki/Q52337631"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Outbound Marine LLC"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Portland, Oregon, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 26,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 134
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52337631",
+        "https://zephyrnw.com/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "338142000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1172.html",
+      "url": "https://researchvessels.org/vessels/MV-1172.html",
+      "name": "Zephyr · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1172.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1172.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1172"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52337631",
-      "url": "https://www.wikidata.org/wiki/Q52337631"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1172.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zephyr",
+          "item": "https://researchvessels.org/vessels/MV-1172.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDA6249",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52337631"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

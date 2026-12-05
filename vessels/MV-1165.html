@@ -21,33 +21,126 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Yellowfin",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1165.html",
-  "description": "Yellowfin (MV-1165). MMSI 367000160. Operator: Southern California Marine Institute. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367000160"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1165.html#vessel",
+      "name": "Yellowfin",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1165.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1165.html",
+      "description": "Yellowfin (MV-1165). MMSI 367000160. Operator: Southern California Marine Institute. Status: Listed.",
+      "callSign": "WCW2778",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367000160"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1165"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "82"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Southern California Marine Institute (SCMI)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Southern California Marine Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Terminal Island, Los Angeles, California, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 23.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1987"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 109
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.scmi.net/r-v-yellowfin/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1165"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1165.html",
+      "url": "https://researchvessels.org/vessels/MV-1165.html",
+      "name": "Yellowfin · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1165.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1165.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1165.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Yellowfin",
+          "item": "https://researchvessels.org/vessels/MV-1165.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WCW2778",
-  "owner": {
-    "@type": "Organization",
-    "name": "Southern California Marine Institute (SCMI)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

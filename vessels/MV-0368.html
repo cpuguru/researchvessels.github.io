@@ -21,32 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Gloria Michelle",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0368.html",
-  "description": "Gloria Michelle (MV-0368). MMSI 338066383. Operator: NOAA. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "338066383"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0368.html#vessel",
+      "name": "Gloria Michelle",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0368.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0368.html",
+      "description": "Gloria Michelle (MV-0368). MMSI 338066383. Operator: NOAA. Status: Listed.",
+      "callSign": "KJLW",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "338066383"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0368"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Woods Hole, Massachusetts, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 22,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/RV_Gloria_Michelle",
+        "https://www.fisheries.noaa.gov/new-england-mid-atlantic/about-us/r-v-gloria-michelle"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0368"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0368.html",
+      "url": "https://researchvessels.org/vessels/MV-0368.html",
+      "name": "Gloria Michelle · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0368.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0368.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0368.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gloria Michelle",
+          "item": "https://researchvessels.org/vessels/MV-0368.html"
+        }
+      ]
     }
-  ],
-  "callSign": "KJLW",
-  "sameAs": [
-    "https://en.wikipedia.org/wiki/RV_Gloria_Michelle"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

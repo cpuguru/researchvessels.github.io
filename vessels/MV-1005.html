@@ -21,50 +21,140 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Southern Surveyor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1005.html",
-  "description": "Southern Surveyor (MV-1005). IMO 7113002. Operator: CSIRO Marine and Atmospheric Research. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7113002"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1005.html#vessel",
+      "name": "Southern Surveyor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1005.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1005.html",
+      "description": "Southern Surveyor (MV-1005). IMO 7113002. Operator: CSIRO Marine and Atmospheric Research. Status: Retired.",
+      "callSign": "VLHJ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7113002"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "09SS",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7569"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1005"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "175"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278070",
+          "url": "https://www.wikidata.org/wiki/Q7278070"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "CSIRO Marine and Atmospheric Research"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Hobart, Tasmania, Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 66.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1972"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1594
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278070",
+        "https://en.wikipedia.org/wiki/RV_Southern_Surveyor"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "09SS",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09SS/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1005.html",
+      "url": "https://researchvessels.org/vessels/MV-1005.html",
+      "name": "Southern Surveyor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1005.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1005.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7569"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1005"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278070",
-      "url": "https://www.wikidata.org/wiki/Q7278070"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1005.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Southern Surveyor",
+          "item": "https://researchvessels.org/vessels/MV-1005.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VLHJ",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278070",
-    "https://en.wikipedia.org/wiki/RV_Southern_Surveyor"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,43 +21,108 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Koshiji Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0535.html",
-  "description": "Koshiji Maru (MV-0535). IMO 7850258. MMSI 431014525. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7850258"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0535.html#vessel",
+      "name": "Koshiji Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0535.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0535.html",
+      "description": "Koshiji Maru (MV-0535). IMO 7850258. MMSI 431014525. Status: Unconfirmed.",
+      "callSign": "JD4698",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7850258"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431014525"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0535"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "565"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122792511",
+          "url": "https://www.wikidata.org/wiki/Q122792511"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122792511"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431014525"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0535.html",
+      "url": "https://researchvessels.org/vessels/MV-0535.html",
+      "name": "Koshiji Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0535.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0535.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0535"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122792511",
-      "url": "https://www.wikidata.org/wiki/Q122792511"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0535.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Koshiji Maru",
+          "item": "https://researchvessels.org/vessels/MV-0535.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JD4698",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122792511"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

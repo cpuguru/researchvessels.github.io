@@ -21,58 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tansei Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1050.html",
-  "description": "Tansei Maru (MV-1050). IMO 8130265. MMSI 431083000. Operator: Ocean Research Institute, University of Tokyo. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8130265"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1050.html#vessel",
+      "name": "Tansei Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1050.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1050.html",
+      "description": "Tansei Maru (MV-1050). IMO 8130265. MMSI 431083000. Operator: Ocean Research Institute, University of Tokyo. Status: Retired.",
+      "callSign": "JIQY",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8130265"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431083000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49TD",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "4995"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1050"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "378"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11559842",
+          "url": "https://www.wikidata.org/wiki/Q11559842"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JAMSTEC"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ocean Research Institute, University of Tokyo"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 51,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 610
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11559842",
+        "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431083000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1050.html",
+      "url": "https://researchvessels.org/vessels/MV-1050.html",
+      "name": "Tansei Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1050.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1050.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49TD",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49TD/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "4995"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1050"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11559842",
-      "url": "https://www.wikidata.org/wiki/Q11559842"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1050.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tansei Maru",
+          "item": "https://researchvessels.org/vessels/MV-1050.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JIQY",
-  "owner": {
-    "@type": "Organization",
-    "name": "JAMSTEC"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11559842"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

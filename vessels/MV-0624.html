@@ -21,54 +21,139 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Michael Sars",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0624.html",
-  "description": "Michael Sars (MV-0624). IMO 7805136. MMSI 230989260. Operator: Institute of Marine Research (IMR). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7805136"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0624.html#vessel",
+      "name": "Michael Sars",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0624.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0624.html",
+      "description": "Michael Sars (MV-0624). IMO 7805136. MMSI 230989260. Operator: Institute of Marine Research (IMR). Status: Retired.",
+      "callSign": "OJLU",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7805136"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "230989260"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58M2",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58M2/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0624"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "110"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q10583789",
+          "url": "https://www.wikidata.org/wiki/Q10583789"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ålands Landskapsregering"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 49,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1979"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 493
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q10583789",
+        "https://en.wikipedia.org/wiki/MS_Michael_Sars"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "230989260"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0624.html",
+      "url": "https://researchvessels.org/vessels/MV-0624.html",
+      "name": "Michael Sars · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0624.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0624.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58M2",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58M2/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0624"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q10583789",
-      "url": "https://www.wikidata.org/wiki/Q10583789"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0624.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Michael Sars",
+          "item": "https://researchvessels.org/vessels/MV-0624.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OJLU",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ålands Landskapsregering"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q10583789",
-    "https://en.wikipedia.org/wiki/MS_Michael_Sars"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

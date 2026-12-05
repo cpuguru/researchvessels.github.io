@@ -21,53 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Electra af Askö",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0291.html",
-  "description": "Electra af Askö (MV-0291). MMSI 265769030. Operator: Stockholm University Baltic Sea Centre. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "265769030"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0291.html#vessel",
+      "name": "Electra af Askö",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0291.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0291.html",
+      "description": "Electra af Askö (MV-0291). MMSI 265769030. Operator: Stockholm University Baltic Sea Centre. Status: Listed.",
+      "callSign": "SBUE",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "265769030"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "77WX",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/77WX/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11584"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0291"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q31897901",
+          "url": "https://www.wikidata.org/wiki/Q31897901"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Stockholm University Baltic Sea Centre"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Stockholm University Baltic Sea Centre"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 24,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q31897901",
+        "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvelectraafask%C3%B6"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "77WX",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77WX/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0291.html",
+      "url": "https://researchvessels.org/vessels/MV-0291.html",
+      "name": "Electra af Askö · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0291.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0291.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11584"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0291"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q31897901",
-      "url": "https://www.wikidata.org/wiki/Q31897901"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0291.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Electra af Askö",
+          "item": "https://researchvessels.org/vessels/MV-0291.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SBUE",
-  "owner": {
-    "@type": "Organization",
-    "name": "Stockholm University Baltic Sea Centre"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q31897901"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

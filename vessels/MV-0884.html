@@ -21,33 +21,126 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Richardson Point",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0884.html",
-  "description": "Richardson Point (MV-0884). MMSI 316003871. Operator: Seaward Engineering and Research Ltd.. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316003871"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0884.html#vessel",
+      "name": "Richardson Point",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0884.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0884.html",
+      "description": "Richardson Point (MV-0884). MMSI 316003871. Operator: Seaward Engineering and Research Ltd.. Status: Listed.",
+      "callSign": "CFC5928",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316003871"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0884"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "505"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Seaward Engineering and Research Ltd."
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Seaward Engineering and Research Ltd."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Victoria, British Columbia, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 20,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1962"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 60
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://seawardltd.com/?page_id=58"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0884"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0884.html",
+      "url": "https://researchvessels.org/vessels/MV-0884.html",
+      "name": "Richardson Point · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0884.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0884.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0884.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Richardson Point",
+          "item": "https://researchvessels.org/vessels/MV-0884.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CFC5928",
-  "owner": {
-    "@type": "Organization",
-    "name": "Seaward Engineering and Research Ltd."
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

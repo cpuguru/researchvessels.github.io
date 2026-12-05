@@ -21,58 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Bios Dva",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0148.html",
-  "description": "Bios Dva (MV-0148). IMO 9491185. MMSI 238928540. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9491185"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0148.html#vessel",
+      "name": "Bios Dva",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0148.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0148.html",
+      "description": "Bios Dva (MV-0148). IMO 9491185. MMSI 238928540. Status: Listed.",
+      "callSign": "9AA6693",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9491185"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "238928540"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "HRBS",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/HRBS/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10224"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0148"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q98606359",
+          "url": "https://www.wikidata.org/wiki/Q98606359"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Oceanography and Fisheries"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Croatia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Split, Croatia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 27.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2009"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q98606359",
+        "https://galijula.izor.hr/brod-bios-dva/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "238928540"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0148.html",
+      "url": "https://researchvessels.org/vessels/MV-0148.html",
+      "name": "Bios Dva · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0148.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0148.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "HRBS",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/HRBS/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10224"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0148"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q98606359",
-      "url": "https://www.wikidata.org/wiki/Q98606359"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0148.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bios Dva",
+          "item": "https://researchvessels.org/vessels/MV-0148.html"
+        }
+      ]
     }
-  ],
-  "callSign": "9AA6693",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Oceanography and Fisheries"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q98606359"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

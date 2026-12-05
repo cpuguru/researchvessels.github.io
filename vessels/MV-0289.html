@@ -21,47 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "El Puma",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0289.html",
-  "description": "El Puma (MV-0289). IMO 7925132. MMSI 345080008. Operator: Coordinacion de Plataformas Oceanograficas, UNAM. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7925132"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0289.html#vessel",
+      "name": "El Puma",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0289.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0289.html",
+      "description": "El Puma (MV-0289). IMO 7925132. MMSI 345080008. Operator: Coordinacion de Plataformas Oceanograficas, UNAM. Status: Listed.",
+      "callSign": "XCUM",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7925132"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "345080008"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0289"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "96"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52323166",
+          "url": "https://www.wikidata.org/wiki/Q52323166"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Universidad Nacional Autonoma de Mexico"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Coordinacion de Plataformas Oceanograficas, UNAM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Mexico"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Mazatlán, Sinaloa, Mexico"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 50,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1980"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 638
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52323166",
+        "https://buques.cic.unam.mx/en/about-us/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "345080008"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0289.html",
+      "url": "https://researchvessels.org/vessels/MV-0289.html",
+      "name": "El Puma · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0289.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0289.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0289"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52323166",
-      "url": "https://www.wikidata.org/wiki/Q52323166"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0289.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El Puma",
+          "item": "https://researchvessels.org/vessels/MV-0289.html"
+        }
+      ]
     }
-  ],
-  "callSign": "XCUM",
-  "owner": {
-    "@type": "Organization",
-    "name": "Universidad Nacional Autonoma de Mexico"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52323166"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,44 +21,134 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "G. M. Dannevig",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0343.html",
-  "description": "G. M. Dannevig (MV-0343). MMSI 258517000. Operator: Institute of Marine Research (IMR). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "258517000"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0343.html#vessel",
+      "name": "G. M. Dannevig",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0343.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0343.html",
+      "description": "G. M. Dannevig (MV-0343). MMSI 258517000. Operator: Institute of Marine Research (IMR). Status: Unconfirmed.",
+      "callSign": "LINW",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "258517000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58D2",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58D2/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "5338"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0343"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "495"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Marine Research (IMR)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Flødevigen, Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 27.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1979"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 171
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58D2",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58D2/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0343.html",
+      "url": "https://researchvessels.org/vessels/MV-0343.html",
+      "name": "G. M. Dannevig · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0343.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0343.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "5338"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0343"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0343.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "G. M. Dannevig",
+          "item": "https://researchvessels.org/vessels/MV-0343.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LINW",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Marine Research (IMR)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,47 +21,137 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Imor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0433.html",
-  "description": "Imor (MV-0433). IMO 9212565. MMSI 261379000. Operator: Maritime Institute, Gdansk. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9212565"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0433.html#vessel",
+      "name": "Imor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0433.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0433.html",
+      "description": "Imor (MV-0433). IMO 9212565. MMSI 261379000. Operator: Maritime Institute, Gdansk. Status: Unconfirmed.",
+      "callSign": "SNKB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9212565"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "261379000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0433"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "976"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11833148",
+          "url": "https://www.wikidata.org/wiki/Q11833148"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Maritime Institute, Gdansk"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Maritime Institute, Gdansk"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Poland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Gda&#241;sk, Poland"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 32.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2005"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 372
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11833148"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "261379000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0433.html",
+      "url": "https://researchvessels.org/vessels/MV-0433.html",
+      "name": "Imor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0433.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0433.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0433"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11833148",
-      "url": "https://www.wikidata.org/wiki/Q11833148"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0433.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Imor",
+          "item": "https://researchvessels.org/vessels/MV-0433.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SNKB",
-  "owner": {
-    "@type": "Organization",
-    "name": "Maritime Institute, Gdansk"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11833148"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

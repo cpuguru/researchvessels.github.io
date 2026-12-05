@@ -21,53 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Shinyo Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0977.html",
-  "description": "Shinyo Maru (MV-0977). IMO 9767675. MMSI 431328000. Operator: Tokyo University of Marine Science and Technology. Status: Active.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9767675"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0977.html#vessel",
+      "name": "Shinyo Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0977.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0977.html",
+      "description": "Shinyo Maru (MV-0977). IMO 9767675. MMSI 431328000. Operator: Tokyo University of Marine Science and Technology. Status: Active.",
+      "callSign": "7JVV",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9767675"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431328000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49JX",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0977"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "364"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q28691249",
+          "url": "https://www.wikidata.org/wiki/Q28691249"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Tokyo University of Marine Science and Technology"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Tokyo University of Marine Science and Technology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tokyo, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 64.55,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2016"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 986
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Active"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q28691249",
+        "https://www.kaiyodai.ac.jp/overview/docs/post-3.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431328000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0977.html",
+      "url": "https://researchvessels.org/vessels/MV-0977.html",
+      "name": "Shinyo Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0977.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0977.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49JX",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49JX/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0977"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q28691249",
-      "url": "https://www.wikidata.org/wiki/Q28691249"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0977.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shinyo Maru",
+          "item": "https://researchvessels.org/vessels/MV-0977.html"
+        }
+      ]
     }
-  ],
-  "callSign": "7JVV",
-  "owner": {
-    "@type": "Organization",
-    "name": "Tokyo University of Marine Science and Technology"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q28691249"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

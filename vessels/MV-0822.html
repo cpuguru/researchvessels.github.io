@@ -21,58 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Polarstern",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0822.html",
-  "description": "Polarstern (MV-0822). IMO 8013132. MMSI 211202460. Operator: Alfred Wegener Institute (AWI). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8013132"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0822.html#vessel",
+      "name": "Polarstern",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0822.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0822.html",
+      "description": "Polarstern (MV-0822). IMO 8013132. MMSI 211202460. Operator: Alfred Wegener Institute (AWI). Status: Listed.",
+      "callSign": "DBLK",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8013132"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211202460"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06AQ",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06AQ/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "199"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0822"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "260"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q558338",
+          "url": "https://www.wikidata.org/wiki/Q558338"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Federal Republic of Germany"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Alfred Wegener Institute (AWI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Bremerhaven, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 118,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q558338",
+        "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-polarstern"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211202460"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0822.html",
+      "url": "https://researchvessels.org/vessels/MV-0822.html",
+      "name": "Polarstern · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0822.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0822.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06AQ",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06AQ/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "199"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0822"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q558338",
-      "url": "https://www.wikidata.org/wiki/Q558338"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0822.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Polarstern",
+          "item": "https://researchvessels.org/vessels/MV-0822.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBLK",
-  "owner": {
-    "@type": "Organization",
-    "name": "Federal Republic of Germany"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q558338"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

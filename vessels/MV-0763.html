@@ -21,63 +21,160 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Oscar Dyson",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0763.html",
-  "description": "Oscar Dyson (MV-0763). IMO 9270335. MMSI 369959000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9270335"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0763.html#vessel",
+      "name": "Oscar Dyson",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0763.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0763.html",
+      "description": "Oscar Dyson (MV-0763). IMO 9270335. MMSI 369959000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
+      "callSign": "WTEP",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9270335"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369959000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33OA",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33OA/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9064"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "R224"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0763"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "697"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q17194314",
+          "url": "https://www.wikidata.org/wiki/Q17194314"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 14.996,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Kodiak, Alaska, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63.581,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2003"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2479
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q17194314",
+        "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369959000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0763.html",
+      "url": "https://researchvessels.org/vessels/MV-0763.html",
+      "name": "Oscar Dyson · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0763.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0763.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33OA",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33OA/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9064"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "R224"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0763"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q17194314",
-      "url": "https://www.wikidata.org/wiki/Q17194314"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0763.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oscar Dyson",
+          "item": "https://researchvessels.org/vessels/MV-0763.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTEP",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q17194314"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

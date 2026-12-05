@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Vector (CCGS)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1107.html",
-  "description": "Vector (CCGS) (MV-1107). IMO 6717760. MMSI 316115000. Operator: CCGS. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6717760"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1107.html#vessel",
+      "name": "Vector (CCGS)",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1107.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1107.html",
+      "description": "Vector (CCGS) (MV-1107). IMO 6717760. MMSI 316115000. Operator: CCGS. Status: Unconfirmed.",
+      "callSign": "CGBW",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6717760"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316115000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "18VT",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VT/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1107"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "757"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q5009573",
+          "url": "https://www.wikidata.org/wiki/Q5009573"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Canadian Coast Guard"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "CCGS"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Patricia Bay, British Columbia, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 39.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1967"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 515
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5009573"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316115000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1107.html",
+      "url": "https://researchvessels.org/vessels/MV-1107.html",
+      "name": "Vector (CCGS) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1107.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1107.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "18VT",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VT/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1107"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q5009573",
-      "url": "https://www.wikidata.org/wiki/Q5009573"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1107.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vector (CCGS)",
+          "item": "https://researchvessels.org/vessels/MV-1107.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CGBW",
-  "owner": {
-    "@type": "Organization",
-    "name": "Canadian Coast Guard"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q5009573"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

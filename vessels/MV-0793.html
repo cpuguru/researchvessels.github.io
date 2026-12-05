@@ -21,34 +21,109 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Persévérance",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0793.html",
-  "description": "Persévérance (MV-0793). IMO 9961659. MMSI 228443600. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9961659"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0793.html#vessel",
+      "name": "Persévérance",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0793.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0793.html",
+      "description": "Persévérance (MV-0793). IMO 9961659. MMSI 228443600. Status: Unconfirmed.",
+      "callSign": "FMVP",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9961659"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "228443600"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0793"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 43,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2022"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "228443600"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0793.html",
+      "url": "https://researchvessels.org/vessels/MV-0793.html",
+      "name": "Persévérance · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0793.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0793.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0793"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0793.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Persévérance",
+          "item": "https://researchvessels.org/vessels/MV-0793.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FMVP",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

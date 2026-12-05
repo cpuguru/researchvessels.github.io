@@ -21,60 +21,166 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Laurence M. Gould",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0560.html",
-  "description": "Laurence M. Gould (MV-0560). IMO 9137337. MMSI 368138000. Operator: Raytheon Polar Services Company. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9137337"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0560.html#vessel",
+      "name": "Laurence M. Gould",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0560.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0560.html",
+      "description": "Laurence M. Gould (MV-0560). IMO 9137337. MMSI 368138000. Operator: Raytheon Polar Services Company. Status: Unconfirmed.",
+      "callSign": "WCX7445",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9137337"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "368138000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33LG",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33LG/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7611"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0560"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "119"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278047",
+          "url": "https://www.wikidata.org/wiki/Q7278047"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Edison Chouest Offshore"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 11.3,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Raytheon Polar Services Company"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Galliano, Louisiana, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 70.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1997"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 5.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2966
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278047",
+        "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould",
+        "https://en.wikipedia.org/wiki/RV_Laurence_M._Gould"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "368138000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0560.html",
+      "url": "https://researchvessels.org/vessels/MV-0560.html",
+      "name": "Laurence M. Gould · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0560.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0560.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33LG",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33LG/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7611"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0560"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278047",
-      "url": "https://www.wikidata.org/wiki/Q7278047"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0560.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Laurence M. Gould",
+          "item": "https://researchvessels.org/vessels/MV-0560.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WCX7445",
-  "owner": {
-    "@type": "Organization",
-    "name": "Edison Chouest Offshore"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278047",
-    "https://www.rvdata.us/search/vessel/Laurence%20M.%20Gould",
-    "https://en.wikipedia.org/wiki/RV_Laurence_M._Gould"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

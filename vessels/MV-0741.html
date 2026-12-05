@@ -21,59 +21,171 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Oceanus",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0741.html",
-  "description": "Oceanus (MV-0741). IMO 7603617. MMSI 367977000. Operator: Woods Hole Oceanographic Institution (WHOI). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7603617"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0741.html#vessel",
+      "name": "Oceanus",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0741.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0741.html",
+      "description": "Oceanus (MV-0741). IMO 7603617. MMSI 367977000. Operator: Woods Hole Oceanographic Institution (WHOI). Status: Unconfirmed.",
+      "callSign": "WXAQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7603617"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367977000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "32OC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/32OC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "3146"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0741"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "78"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278053",
+          "url": "https://www.wikidata.org/wiki/Q7278053"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "National Science Foundation (NSF)"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 10.058,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 14,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Woods Hole Oceanographic Institution (WHOI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Woods Hole, MA, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 53.95,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 261
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278053",
+        "https://www.rvdata.us/search/vessel/Oceanus"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367977000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0741.html",
+      "url": "https://researchvessels.org/vessels/MV-0741.html",
+      "name": "Oceanus · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0741.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0741.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "32OC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/32OC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "3146"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0741"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278053",
-      "url": "https://www.wikidata.org/wiki/Q7278053"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0741.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oceanus",
+          "item": "https://researchvessels.org/vessels/MV-0741.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WXAQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "National Science Foundation (NSF)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278053",
-    "https://www.rvdata.us/search/vessel/Oceanus"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

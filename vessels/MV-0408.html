@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Hespérides",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0408.html",
-  "description": "Hespérides (MV-0408). IMO 8803563. MMSI 224886000. Operator: The Marine Technology Unit (UTM) of the CSIC. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8803563"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0408.html#vessel",
+      "name": "Hespérides",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0408.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0408.html",
+      "description": "Hespérides (MV-0408). IMO 8803563. MMSI 224886000. Operator: The Marine Technology Unit (UTM) of the CSIC. Status: Unconfirmed.",
+      "callSign": "EBBW",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8803563"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "224886000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "29HE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/29HE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0408"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "47"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q1352725",
+          "url": "https://www.wikidata.org/wiki/Q1352725"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Spanish Navy"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "The Marine Technology Unit (UTM) of the CSIC"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Parquet Cornish teatro romano de cartegena, Cartagena, Region of Murcia, Spain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 82,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2823
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1352725"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "224886000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0408.html",
+      "url": "https://researchvessels.org/vessels/MV-0408.html",
+      "name": "Hespérides · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0408.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0408.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "29HE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/29HE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0408"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q1352725",
-      "url": "https://www.wikidata.org/wiki/Q1352725"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0408.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hespérides",
+          "item": "https://researchvessels.org/vessels/MV-0408.html"
+        }
+      ]
     }
-  ],
-  "callSign": "EBBW",
-  "owner": {
-    "@type": "Organization",
-    "name": "Spanish Navy"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q1352725"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

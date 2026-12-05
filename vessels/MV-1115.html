@@ -21,34 +21,119 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Vilma",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1115.html",
-  "description": "Vilma (MV-1115). Operator: Estonian Marine Institute of Tartu University. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "ESVI",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/ESVI/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1115.html#vessel",
+      "name": "Vilma",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1115.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1115.html",
+      "description": "Vilma (MV-1115). Operator: Estonian Marine Institute of Tartu University. Status: Unconfirmed.",
+      "callSign": "ES2118",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "ESVI",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/ESVI/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1115"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "693"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "University of Tartu"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Estonian Marine Institute of Tartu University"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Estonia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "PÄRNU, Estonia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 15,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1968"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1115"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1115.html",
+      "url": "https://researchvessels.org/vessels/MV-1115.html",
+      "name": "Vilma · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1115.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1115.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1115.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vilma",
+          "item": "https://researchvessels.org/vessels/MV-1115.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ES2118",
-  "owner": {
-    "@type": "Organization",
-    "name": "University of Tartu"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

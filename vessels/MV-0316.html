@@ -21,59 +21,147 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ferdinand R. Hassler",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0316.html",
-  "description": "Ferdinand R. Hassler (MV-0316). IMO 9478559. MMSI 369970091. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9478559"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0316.html#vessel",
+      "name": "Ferdinand R. Hassler",
+      "alternateName": "Ferdinand R Hassler",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0316.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0316.html",
+      "description": "Ferdinand R. Hassler (MV-0316). IMO 9478559. MMSI 369970091. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
+      "callSign": "WTEK",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9478559"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "369970091"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33FI",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33FI/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "S250"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0316"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q15637675",
+          "url": "https://www.wikidata.org/wiki/Q15637675"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 18.501,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "New Castle, New Hampshire, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 37.704,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q15637675",
+        "https://en.wikipedia.org/wiki/NOAAS_Ferdinand_R._Hassler",
+        "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "369970091"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0316.html",
+      "url": "https://researchvessels.org/vessels/MV-0316.html",
+      "name": "Ferdinand R. Hassler · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0316.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0316.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33FI",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33FI/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "S250"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0316"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q15637675",
-      "url": "https://www.wikidata.org/wiki/Q15637675"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0316.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ferdinand R. Hassler",
+          "item": "https://researchvessels.org/vessels/MV-0316.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTEK",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q15637675",
-    "https://en.wikipedia.org/wiki/NOAAS_Ferdinand_R._Hassler"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

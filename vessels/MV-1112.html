@@ -21,42 +21,127 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Vidal Gormaz",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1112.html",
-  "description": "Vidal Gormaz (MV-1112). IMO 7742164. Operator: Servicio Hidrografico Y Oceanografico De La Armada De Chile. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7742164"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1112.html#vessel",
+      "name": "Vidal Gormaz",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1112.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1112.html",
+      "description": "Vidal Gormaz (MV-1112). IMO 7742164. Operator: Servicio Hidrografico Y Oceanografico De La Armada De Chile. Status: Unconfirmed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7742164"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1112"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "113"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7866745",
+          "url": "https://www.wikidata.org/wiki/Q7866745"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "US Navy"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Servicio Hidrografico Y Oceanografico De La Armada De Chile"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Chile"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1965"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1490
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7866745",
+        "https://en.wikipedia.org/wiki/USNS_Thomas_Washington"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1112"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1112.html",
+      "url": "https://researchvessels.org/vessels/MV-1112.html",
+      "name": "Vidal Gormaz · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1112.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1112.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7866745",
-      "url": "https://www.wikidata.org/wiki/Q7866745"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1112.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vidal Gormaz",
+          "item": "https://researchvessels.org/vessels/MV-1112.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "US Navy"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7866745",
-    "https://en.wikipedia.org/wiki/USNS_Thomas_Washington"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

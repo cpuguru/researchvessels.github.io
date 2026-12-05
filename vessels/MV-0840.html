@@ -21,39 +21,129 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Professor A. Valkanov",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0840.html",
-  "description": "Professor A. Valkanov (MV-0840). Operator: Institute of Fisheries and Aqua Culture. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "15PV",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/15PV/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0840.html#vessel",
+      "name": "Professor A. Valkanov",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0840.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0840.html",
+      "description": "Professor A. Valkanov (MV-0840). Operator: Institute of Fisheries and Aqua Culture. Status: Unconfirmed.",
+      "callSign": "LZTG",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "15PV",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/15PV/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9262"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0840"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "614"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Institute of Fisheries and Aqua Culture"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Fisheries and Aqua Culture"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Bulgaria"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Varna, Bulgaria"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 34,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1979"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 164
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9262"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0840.html",
+      "url": "https://researchvessels.org/vessels/MV-0840.html",
+      "name": "Professor A. Valkanov · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0840.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0840.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0840"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0840.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Professor A. Valkanov",
+          "item": "https://researchvessels.org/vessels/MV-0840.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LZTG",
-  "owner": {
-    "@type": "Organization",
-    "name": "Institute of Fisheries and Aqua Culture"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

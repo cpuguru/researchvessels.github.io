@@ -21,33 +21,126 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Neeskay",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0689.html",
-  "description": "Neeskay (MV-0689). MMSI 367011430. Operator: Univ of Wisconsin Milwaukee. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367011430"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0689.html#vessel",
+      "name": "Neeskay",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0689.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0689.html",
+      "description": "Neeskay (MV-0689). MMSI 367011430. Operator: Univ of Wisconsin Milwaukee. Status: Listed.",
+      "callSign": "WY8293",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367011430"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0689"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "154"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "University of Wisconsin-Milwaukee"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Univ of Wisconsin Milwaukee"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Milwaukee, Wisconsin/Lake Michigan (home port lake), United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 21.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1953"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 75
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://uwm.edu/freshwater/research/fleet-and-facilities/fleet-research-vessels/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0689"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0689.html",
+      "url": "https://researchvessels.org/vessels/MV-0689.html",
+      "name": "Neeskay · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0689.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0689.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0689.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Neeskay",
+          "item": "https://researchvessels.org/vessels/MV-0689.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WY8293",
-  "owner": {
-    "@type": "Organization",
-    "name": "University of Wisconsin-Milwaukee"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

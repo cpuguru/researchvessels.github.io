@@ -21,59 +21,156 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Moses Appaqaq",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0191.html",
-  "description": "Moses Appaqaq (MV-0191). IMO 9154842. MMSI 316440000. Operator: Nunavut Marine Innovation and Research (NMIR) for Qikiqtaaluk Corporation. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9154842"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0191.html#vessel",
+      "name": "Moses Appaqaq",
+      "alternateName": "Celtic Voyager",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0191.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0191.html",
+      "description": "Moses Appaqaq (MV-0191). IMO 9154842. MMSI 316440000. Operator: Nunavut Marine Innovation and Research (NMIR) for Qikiqtaaluk Corporation. Status: Listed.",
+      "callSign": "EIQN",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9154842"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316440000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "45CV",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/45CV/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9711"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0191"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "319"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q43577393",
+          "url": "https://www.wikidata.org/wiki/Q43577393"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Qikiqtaaluk Corporation"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Nunavut Marine Innovation and Research (NMIR) for Qikiqtaaluk Corporation"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Iqaluit, Nunavut, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 31.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1997"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2015"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 340
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q43577393",
+        "https://en.wikipedia.org/wiki/RV_Celtic_Voyager",
+        "https://www.qikiqtaalukfisheries.ca/fleet/moses-appaqaq/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316440000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0191.html",
+      "url": "https://researchvessels.org/vessels/MV-0191.html",
+      "name": "Moses Appaqaq · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0191.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0191.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "45CV",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/45CV/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9711"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0191"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q43577393",
-      "url": "https://www.wikidata.org/wiki/Q43577393"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0191.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Moses Appaqaq",
+          "item": "https://researchvessels.org/vessels/MV-0191.html"
+        }
+      ]
     }
-  ],
-  "callSign": "EIQN",
-  "owner": {
-    "@type": "Organization",
-    "name": "Qikiqtaaluk Corporation"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q43577393",
-    "https://en.wikipedia.org/wiki/RV_Celtic_Voyager"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

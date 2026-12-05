@@ -21,33 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "W. G. Jackson",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1125.html",
-  "description": "W. G. Jackson (MV-1125). MMSI 367161620. Operator: GVSU Annis Water Resources Institute. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367161620"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1125.html#vessel",
+      "name": "W. G. Jackson",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1125.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1125.html",
+      "description": "W. G. Jackson (MV-1125). MMSI 367161620. Operator: GVSU Annis Water Resources Institute. Status: Unconfirmed.",
+      "callSign": "WCX2963",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367161620"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1125"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "919"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Grand Valley State University (GVSU)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "GVSU Annis Water Resources Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Muskegon, Michigan, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 19.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1996"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1125"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1125.html",
+      "url": "https://researchvessels.org/vessels/MV-1125.html",
+      "name": "W. G. Jackson · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1125.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1125.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1125.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "W. G. Jackson",
+          "item": "https://researchvessels.org/vessels/MV-1125.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WCX2963",
-  "owner": {
-    "@type": "Organization",
-    "name": "Grand Valley State University (GVSU)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

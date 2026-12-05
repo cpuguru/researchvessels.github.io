@@ -21,54 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Triton",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1087.html",
-  "description": "Triton (MV-1087). IMO 4906551. MMSI 235114368. Operator: Gardline. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "4906551"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1087.html#vessel",
+      "name": "Triton",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1087.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1087.html",
+      "description": "Triton (MV-1087). IMO 4906551. MMSI 235114368. Operator: Gardline. Status: Unconfirmed.",
+      "callSign": "2JAU7",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "4906551"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "235114368"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "7407",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/7407/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1087"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "861"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2454314",
+          "url": "https://www.wikidata.org/wiki/Q2454314"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Gardline"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Gardline"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Great Yarmouth, Norfolk, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 98.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2000"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2236
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2454314",
+        "https://en.wikipedia.org/wiki/RV_Triton"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "235114368"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1087.html",
+      "url": "https://researchvessels.org/vessels/MV-1087.html",
+      "name": "Triton · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1087.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1087.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "7407",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/7407/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1087"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2454314",
-      "url": "https://www.wikidata.org/wiki/Q2454314"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1087.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Triton",
+          "item": "https://researchvessels.org/vessels/MV-1087.html"
+        }
+      ]
     }
-  ],
-  "callSign": "2JAU7",
-  "owner": {
-    "@type": "Organization",
-    "name": "Gardline"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2454314",
-    "https://en.wikipedia.org/wiki/RV_Triton"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kaharoa",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0491.html",
-  "description": "Kaharoa (MV-0491). IMO 8000898. MMSI 512119000. Operator: NIWA Vessel Management Ltd. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8000898"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0491.html#vessel",
+      "name": "Kaharoa",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0491.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0491.html",
+      "description": "Kaharoa (MV-0491). IMO 8000898. MMSI 512119000. Operator: NIWA Vessel Management Ltd. Status: Retired.",
+      "callSign": "ZM7552",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8000898"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "512119000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "61LY",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "5423"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0491"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "465"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q49045757",
+          "url": "https://www.wikidata.org/wiki/Q49045757"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NIWA Vessel Management Ltd"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NIWA Vessel Management Ltd"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Wellington, New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 28,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 300
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q49045757",
+        "https://en.wikipedia.org/wiki/RV_Kaharoa"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "512119000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0491.html",
+      "url": "https://researchvessels.org/vessels/MV-0491.html",
+      "name": "Kaharoa · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0491.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0491.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "61LY",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/61LY/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "5423"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0491"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q49045757",
-      "url": "https://www.wikidata.org/wiki/Q49045757"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0491.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaharoa",
+          "item": "https://researchvessels.org/vessels/MV-0491.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZM7552",
-  "owner": {
-    "@type": "Organization",
-    "name": "NIWA Vessel Management Ltd"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q49045757",
-    "https://en.wikipedia.org/wiki/RV_Kaharoa"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

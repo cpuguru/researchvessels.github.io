@@ -21,29 +21,119 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Xiang Yang Hong No. 7",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1156.html",
-  "description": "Xiang Yang Hong No. 7 (MV-1156). MMSI 413403130. Operator: North China Sea Branch S.O.A.. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "413403130"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1156.html#vessel",
+      "name": "Xiang Yang Hong No. 7",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1156.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1156.html",
+      "description": "Xiang Yang Hong No. 7 (MV-1156). MMSI 413403130. Operator: North China Sea Branch S.O.A.. Status: Unconfirmed.",
+      "callSign": "BQIB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "413403130"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1156"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "290"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "North China Sea Branch S.O.A."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 74,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1972"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 748
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1156"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1156.html",
+      "url": "https://researchvessels.org/vessels/MV-1156.html",
+      "name": "Xiang Yang Hong No. 7 · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1156.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1156.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1156.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Xiang Yang Hong No. 7",
+          "item": "https://researchvessels.org/vessels/MV-1156.html"
+        }
+      ]
     }
-  ],
-  "callSign": "BQIB",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

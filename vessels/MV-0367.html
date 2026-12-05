@@ -21,47 +21,117 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Glomar Worker",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0367.html",
-  "description": "Glomar Worker (MV-0367). IMO 9344227. MMSI 352110000. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9344227"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0367.html#vessel",
+      "name": "Glomar Worker",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0367.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0367.html",
+      "description": "Glomar Worker (MV-0367). IMO 9344227. MMSI 352110000. Status: Unconfirmed.",
+      "callSign": "3EKK8",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9344227"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "352110000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0367"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q105765267",
+          "url": "https://www.wikidata.org/wiki/Q105765267"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Glomar"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Panama"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Panama"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 60,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q105765267"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "352110000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0367.html",
+      "url": "https://researchvessels.org/vessels/MV-0367.html",
+      "name": "Glomar Worker · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0367.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0367.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0367"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q105765267",
-      "url": "https://www.wikidata.org/wiki/Q105765267"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0367.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glomar Worker",
+          "item": "https://researchvessels.org/vessels/MV-0367.html"
+        }
+      ]
     }
-  ],
-  "callSign": "3EKK8",
-  "owner": {
-    "@type": "Organization",
-    "name": "Glomar"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q105765267"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

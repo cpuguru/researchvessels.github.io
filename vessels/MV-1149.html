@@ -21,45 +21,128 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Wolstad",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1149.html",
-  "description": "Wolstad (MV-1149). IMO 8305640. MMSI 367752980. Operator: Support Vessels of Alaska (SVA). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8305640"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1149.html#vessel",
+      "name": "Wolstad",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1149.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1149.html",
+      "description": "Wolstad (MV-1149). IMO 8305640. MMSI 367752980. Operator: Support Vessels of Alaska (SVA). Status: Listed.",
+      "callSign": "WDI9874",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8305640"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367752980"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33WO",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33WO/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11917"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1149"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Support Vessels of Alaska (SVA)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Homer, Alaska, USA"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 37,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 149
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://gmsoresearchvessels.com/fleet/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367752980"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1149.html",
+      "url": "https://researchvessels.org/vessels/MV-1149.html",
+      "name": "Wolstad · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1149.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1149.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33WO",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33WO/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11917"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1149"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1149.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wolstad",
+          "item": "https://researchvessels.org/vessels/MV-1149.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDI9874",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

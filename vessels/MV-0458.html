@@ -21,59 +21,140 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "James Cook",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0458.html",
-  "description": "James Cook (MV-0458). IMO 9338242. MMSI 235010700. Operator: National Oceanography Centre (NOC). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9338242"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0458.html#vessel",
+      "name": "James Cook",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0458.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0458.html",
+      "description": "James Cook (MV-0458). IMO 9338242. MMSI 235010700. Operator: National Oceanography Centre (NOC). Status: Listed.",
+      "callSign": "MLRM6",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9338242"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "235010700"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "740H",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/740H/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9058"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0458"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7277666",
+          "url": "https://www.wikidata.org/wiki/Q7277666"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NERC Research Ship Unit"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "National Oceanography Centre (NOC)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Southampton, United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 89,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2005"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7277666",
+        "https://en.wikipedia.org/wiki/RRS_James_Cook",
+        "https://noc.ac.uk/facilities/ships/rrs-james-cook"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "235010700"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0458.html",
+      "url": "https://researchvessels.org/vessels/MV-0458.html",
+      "name": "James Cook · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0458.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0458.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "740H",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/740H/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9058"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0458"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7277666",
-      "url": "https://www.wikidata.org/wiki/Q7277666"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0458.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "James Cook",
+          "item": "https://researchvessels.org/vessels/MV-0458.html"
+        }
+      ]
     }
-  ],
-  "callSign": "MLRM6",
-  "owner": {
-    "@type": "Organization",
-    "name": "NERC Research Ship Unit"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7277666",
-    "https://en.wikipedia.org/wiki/RRS_James_Cook"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

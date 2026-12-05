@@ -21,53 +21,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Arne Tiselius",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0099.html",
-  "description": "Arne Tiselius (MV-0099). IMO 7517624. Operator: Kristineberg Marine Research Station  (KMRS). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7517624"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0099.html#vessel",
+      "name": "Arne Tiselius",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0099.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0099.html",
+      "description": "Arne Tiselius (MV-0099). IMO 7517624. Operator: Kristineberg Marine Research Station  (KMRS). Status: Unconfirmed.",
+      "callSign": "SDBF",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7517624"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "77CB",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/77CB/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "6227"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0099"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "616"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q10648187",
+          "url": "https://www.wikidata.org/wiki/Q10648187"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Royal Swedish Academy of Sciences"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Kristineberg Marine Research Station  (KMRS)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Sweden"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 31,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q10648187"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "77CB",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77CB/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0099.html",
+      "url": "https://researchvessels.org/vessels/MV-0099.html",
+      "name": "Arne Tiselius · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0099.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0099.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "6227"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0099"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q10648187",
-      "url": "https://www.wikidata.org/wiki/Q10648187"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0099.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arne Tiselius",
+          "item": "https://researchvessels.org/vessels/MV-0099.html"
+        }
+      ]
     }
-  ],
-  "callSign": "SDBF",
-  "owner": {
-    "@type": "Organization",
-    "name": "Royal Swedish Academy of Sciences"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q10648187"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

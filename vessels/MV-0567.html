@@ -21,49 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Leonardo",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0567.html",
-  "description": "Leonardo (MV-0567). IMO 9251303. MMSI 247155800. Operator: NATO. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9251303"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0567.html#vessel",
+      "name": "Leonardo",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0567.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0567.html",
+      "description": "Leonardo (MV-0567). IMO 9251303. MMSI 247155800. Operator: NATO. Status: Unconfirmed.",
+      "callSign": "IALE",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9251303"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "247155800"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "48LE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/48LE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0567"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q28064599",
+          "url": "https://www.wikidata.org/wiki/Q28064599"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NATO"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Italy"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 28.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q28064599"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "247155800"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0567.html",
+      "url": "https://researchvessels.org/vessels/MV-0567.html",
+      "name": "Leonardo · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0567.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0567.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "48LE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48LE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0567"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q28064599",
-      "url": "https://www.wikidata.org/wiki/Q28064599"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0567.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leonardo",
+          "item": "https://researchvessels.org/vessels/MV-0567.html"
+        }
+      ]
     }
-  ],
-  "callSign": "IALE",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q28064599"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

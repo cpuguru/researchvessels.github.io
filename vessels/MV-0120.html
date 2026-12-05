@@ -21,33 +21,123 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Aurora Magnetica",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0120.html",
-  "description": "Aurora Magnetica (MV-0120). MMSI 235104712. Operator: Aurora Magnetica ltd. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "235104712"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0120.html#vessel",
+      "name": "Aurora Magnetica",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0120.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0120.html",
+      "description": "Aurora Magnetica (MV-0120). MMSI 235104712. Operator: Aurora Magnetica ltd. Status: Unconfirmed.",
+      "callSign": "MGGY",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "235104712"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0120"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "989"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Aurora Magnetica ltd"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Aurora Magnetica ltd"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yellowknife, Northwest Territories, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 18.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2003"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 40.48
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0120"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0120.html",
+      "url": "https://researchvessels.org/vessels/MV-0120.html",
+      "name": "Aurora Magnetica · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0120.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0120.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0120.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Aurora Magnetica",
+          "item": "https://researchvessels.org/vessels/MV-0120.html"
+        }
+      ]
     }
-  ],
-  "callSign": "MGGY",
-  "owner": {
-    "@type": "Organization",
-    "name": "Aurora Magnetica ltd"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

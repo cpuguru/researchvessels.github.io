@@ -21,27 +21,87 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tethys",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1199.html",
-  "description": "Tethys (MV-1199). Operator: Smithsonian Tropical Research Institute (STRI). Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1199"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1199.html#vessel",
+      "name": "Tethys",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1199.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1199.html",
+      "description": "Tethys (MV-1199). Operator: Smithsonian Tropical Research Institute (STRI). Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1199"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Smithsonian Institution"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Smithsonian Tropical Research Institute (STRI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1199.html",
+      "url": "https://researchvessels.org/vessels/MV-1199.html",
+      "name": "Tethys · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1199.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1199.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1199.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tethys",
+          "item": "https://researchvessels.org/vessels/MV-1199.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Smithsonian Institution"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

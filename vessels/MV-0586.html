@@ -21,28 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Lugovoe",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0586.html",
-  "description": "Lugovoe (MV-0586). Operator: Department of Marine Research Fleet (DMRF). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0586"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0586.html#vessel",
+      "name": "Lugovoe",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0586.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0586.html",
+      "description": "Lugovoe (MV-0586). Operator: Department of Marine Research Fleet (DMRF). Status: Unconfirmed.",
+      "callSign": "UABH",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0586"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "665"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Department of Marine Research Fleet (DMRF)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Department of Marine Research Fleet (DMRF)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Bay of the Golden Horn, Vladivostok, Russia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 34,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1986"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 193
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0586.html",
+      "url": "https://researchvessels.org/vessels/MV-0586.html",
+      "name": "Lugovoe · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0586.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0586.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0586.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lugovoe",
+          "item": "https://researchvessels.org/vessels/MV-0586.html"
+        }
+      ]
     }
-  ],
-  "callSign": "UABH",
-  "owner": {
-    "@type": "Organization",
-    "name": "Department of Marine Research Fleet (DMRF)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

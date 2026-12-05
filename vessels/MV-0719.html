@@ -21,33 +21,123 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "NRP \"D. Carlos I\"",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0719.html",
-  "description": "NRP \"D. Carlos I\" (MV-0719). MMSI 263144000. Operator: Instituto Hidrográfico. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "263144000"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0719.html#vessel",
+      "name": "NRP \"D. Carlos I\"",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0719.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0719.html",
+      "description": "NRP \"D. Carlos I\" (MV-0719). MMSI 263144000. Operator: Instituto Hidrográfico. Status: Unconfirmed.",
+      "callSign": "CTHJ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "263144000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0719"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "527"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Marinha de Guerra Portuguesa - Instituto Hidrográfico"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Instituto Hidrográfico"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Portugal"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Lisbon - Alfeite, Portugal"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 68.2,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1989"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2300
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0719"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0719.html",
+      "url": "https://researchvessels.org/vessels/MV-0719.html",
+      "name": "NRP \"D. Carlos I\" · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0719.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0719.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0719.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NRP \"D. Carlos I\"",
+          "item": "https://researchvessels.org/vessels/MV-0719.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CTHJ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Marinha de Guerra Portuguesa - Instituto Hidrográfico"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

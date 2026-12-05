@@ -21,59 +21,156 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Oregon II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0760.html",
-  "description": "Oregon II (MV-0760). IMO 6728068. MMSI 303976000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "6728068"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0760.html#vessel",
+      "name": "Oregon II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0760.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0760.html",
+      "description": "Oregon II (MV-0760). IMO 6728068. MMSI 303976000. Operator: NOAA Office of Marine and Aviation Operations (OMAO). Status: Listed.",
+      "callSign": "WTDO",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "6728068"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "303976000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "316O",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/316O/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hull number",
+          "value": "R332"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0760"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "158"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q17183124",
+          "url": "https://www.wikidata.org/wiki/Q17183124"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "NOAA"
+      },
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 10.363,
+        "unitCode": "MTR",
+        "unitText": "m"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NOAA Office of Marine and Aviation Operations (OMAO)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Pascagoula, Mississippi, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 51.816,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Commissioned",
+          "value": "1975-03-12"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 703
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q17183124",
+        "https://en.wikipedia.org/wiki/NOAAS_Oregon_II",
+        "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "303976000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0760.html",
+      "url": "https://researchvessels.org/vessels/MV-0760.html",
+      "name": "Oregon II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0760.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0760.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "316O",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/316O/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Hull number",
-      "value": "R332"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0760"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q17183124",
-      "url": "https://www.wikidata.org/wiki/Q17183124"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0760.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oregon II",
+          "item": "https://researchvessels.org/vessels/MV-0760.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WTDO",
-  "owner": {
-    "@type": "Organization",
-    "name": "NOAA"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q17183124",
-    "https://en.wikipedia.org/wiki/NOAAS_Oregon_II"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

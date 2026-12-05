@@ -21,42 +21,117 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Bulldog",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0166.html",
-  "description": "Bulldog (MV-0166). IMO 4902907. Operator: MoD. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "4902907"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0166.html#vessel",
+      "name": "Bulldog",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0166.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0166.html",
+      "description": "Bulldog (MV-0166). IMO 4902907. Operator: MoD. Status: Retired.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "4902907"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0166"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "852"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q5631708",
+          "url": "https://www.wikidata.org/wiki/Q5631708"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ministry of Defence (MoD)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "MoD"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 57.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5631708",
+        "https://en.wikipedia.org/wiki/HMS_Bulldog_%28A317%29"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0166"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0166.html",
+      "url": "https://researchvessels.org/vessels/MV-0166.html",
+      "name": "Bulldog · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0166.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0166.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q5631708",
-      "url": "https://www.wikidata.org/wiki/Q5631708"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0166.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bulldog",
+          "item": "https://researchvessels.org/vessels/MV-0166.html"
+        }
+      ]
     }
-  ],
-  "owner": {
-    "@type": "Organization",
-    "name": "Ministry of Defence (MoD)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q5631708",
-    "https://en.wikipedia.org/wiki/HMS_Bulldog_%28A317%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

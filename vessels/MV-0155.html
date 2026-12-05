@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Borys Aleksandrov",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0155.html",
-  "description": "Borys Aleksandrov (MV-0155). IMO 8222563. MMSI 272983000. Operator: Ukrainian Research Center for Marine Ecology. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8222563"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0155.html#vessel",
+      "name": "Borys Aleksandrov",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0155.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0155.html",
+      "description": "Borys Aleksandrov (MV-0155). IMO 8222563. MMSI 272983000. Operator: Ukrainian Research Center for Marine Ecology. Status: Unconfirmed.",
+      "callSign": "ORGQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8222563"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "272983000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "11BE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0155"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "7"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278032",
+          "url": "https://www.wikidata.org/wiki/Q7278032"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ukrainian Research Center for Marine Ecology"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ukrainian Research Center for Marine Ecology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Ukraine"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Odesa, Ukraine"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 50.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1984"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 765
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278032"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "272983000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0155.html",
+      "url": "https://researchvessels.org/vessels/MV-0155.html",
+      "name": "Borys Aleksandrov · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0155.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0155.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "11BE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0155"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278032",
-      "url": "https://www.wikidata.org/wiki/Q7278032"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0155.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Borys Aleksandrov",
+          "item": "https://researchvessels.org/vessels/MV-0155.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ORGQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ukrainian Research Center for Marine Ecology"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278032"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

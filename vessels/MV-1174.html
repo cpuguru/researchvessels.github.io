@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Zirfaea",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1174.html",
-  "description": "Zirfaea (MV-1174). IMO 9046497. MMSI 246096000. Operator: North Sea Directorate of Rijkswaterstaat. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9046497"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1174.html#vessel",
+      "name": "Zirfaea",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1174.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1174.html",
+      "description": "Zirfaea (MV-1174). IMO 9046497. MMSI 246096000. Operator: North Sea Directorate of Rijkswaterstaat. Status: Unconfirmed.",
+      "callSign": "PBZV",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9046497"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "246096000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "64ZF",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/64ZF/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11560"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1174"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "543"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q83626942",
+          "url": "https://www.wikidata.org/wiki/Q83626942"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "North Sea Directorate of Rijkswaterstaat"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "North Sea Directorate of Rijkswaterstaat"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1993"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1261
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q83626942"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "246096000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1174.html",
+      "url": "https://researchvessels.org/vessels/MV-1174.html",
+      "name": "Zirfaea · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1174.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1174.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "64ZF",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64ZF/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11560"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1174"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q83626942",
-      "url": "https://www.wikidata.org/wiki/Q83626942"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1174.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zirfaea",
+          "item": "https://researchvessels.org/vessels/MV-1174.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PBZV",
-  "owner": {
-    "@type": "Organization",
-    "name": "North Sea Directorate of Rijkswaterstaat"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q83626942"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

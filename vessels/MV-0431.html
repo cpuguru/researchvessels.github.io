@@ -21,29 +21,112 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Ikatere",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0431.html",
-  "description": "Ikatere (MV-0431). MMSI 512001497. Operator: NIWA Vessel Management Ltd. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "512001497"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0431.html#vessel",
+      "name": "Ikatere",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0431.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0431.html",
+      "description": "Ikatere (MV-0431). MMSI 512001497. Operator: NIWA Vessel Management Ltd. Status: Listed.",
+      "callSign": "ZMG2259",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "512001497"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0431"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NIWA Vessel Management Ltd"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Wellington, New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 13.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2009"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://niwa.co.nz/vessels/rv-ikatere"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0431"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0431.html",
+      "url": "https://researchvessels.org/vessels/MV-0431.html",
+      "name": "Ikatere · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0431.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0431.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0431.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ikatere",
+          "item": "https://researchvessels.org/vessels/MV-0431.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZMG2259",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

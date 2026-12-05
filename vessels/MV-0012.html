@@ -21,33 +21,118 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Agassiz",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0012.html",
-  "description": "Agassiz (MV-0012). MMSI 366869640. Operator: Michigan Technological University. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "366869640"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0012.html#vessel",
+      "name": "Agassiz",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0012.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0012.html",
+      "description": "Agassiz (MV-0012). MMSI 366869640. Operator: Michigan Technological University. Status: Unconfirmed.",
+      "callSign": "WDA9847",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "366869640"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0012"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "794"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Michigan Technological University"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Michigan Technological University"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Houghton, Michigan, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 11,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2002"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0012"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0012.html",
+      "url": "https://researchvessels.org/vessels/MV-0012.html",
+      "name": "Agassiz · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0012.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0012.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0012.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Agassiz",
+          "item": "https://researchvessels.org/vessels/MV-0012.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDA9847",
-  "owner": {
-    "@type": "Organization",
-    "name": "Michigan Technological University"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

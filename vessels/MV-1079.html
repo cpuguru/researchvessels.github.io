@@ -21,44 +21,137 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Tommy Munro",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1079.html",
-  "description": "Tommy Munro (MV-1079). IMO 8201088. MMSI 367527750. Operator: University of Southern Mississippi Gulf Coast Research Laboratory. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8201088"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1079.html#vessel",
+      "name": "Tommy Munro",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1079.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1079.html",
+      "description": "Tommy Munro (MV-1079). IMO 8201088. MMSI 367527750. Operator: University of Southern Mississippi Gulf Coast Research Laboratory. Status: Listed.",
+      "callSign": "WRB2908",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8201088"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "367527750"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "33TM",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/33TM/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1079"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "153"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "University of Southern Mississippi"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of Southern Mississippi Gulf Coast Research Laboratory"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Ocean Springs, Mississippi, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 29.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 159
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.usm.edu/vessels/rv-tommy-munro.php"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "367527750"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1079.html",
+      "url": "https://researchvessels.org/vessels/MV-1079.html",
+      "name": "Tommy Munro · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1079.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1079.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "33TM",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33TM/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1079"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1079.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tommy Munro",
+          "item": "https://researchvessels.org/vessels/MV-1079.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WRB2908",
-  "owner": {
-    "@type": "Organization",
-    "name": "University of Southern Mississippi"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Polar Duke",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0814.html",
-  "description": "Polar Duke (MV-0814). IMO 8200838. MMSI 311044800. Operator: Rieber Shipping AS. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8200838"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0814.html#vessel",
+      "name": "Polar Duke",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0814.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0814.html",
+      "description": "Polar Duke (MV-0814). IMO 8200838. MMSI 311044800. Operator: Rieber Shipping AS. Status: Unconfirmed.",
+      "callSign": "LACS4",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8200838"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "311044800"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58DI",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58DI/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7095"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0814"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "162"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7278064",
+          "url": "https://www.wikidata.org/wiki/Q7278064"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "GC Rieber Shipping"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Rieber Shipping AS"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 66.7,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1983"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1646.49
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7278064",
+        "https://en.wikipedia.org/wiki/RV_Polar_Duke"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "311044800"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0814.html",
+      "url": "https://researchvessels.org/vessels/MV-0814.html",
+      "name": "Polar Duke · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0814.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0814.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58DI",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58DI/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7095"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0814"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7278064",
-      "url": "https://www.wikidata.org/wiki/Q7278064"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0814.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Polar Duke",
+          "item": "https://researchvessels.org/vessels/MV-0814.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LACS4",
-  "owner": {
-    "@type": "Organization",
-    "name": "GC Rieber Shipping"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7278064",
-    "https://en.wikipedia.org/wiki/RV_Polar_Duke"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

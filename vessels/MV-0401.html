@@ -21,58 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Heincke",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0401.html",
-  "description": "Heincke (MV-0401). IMO 8806113. MMSI 211208720. Operator: Alfred Wegener Institute (AWI). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8806113"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0401.html#vessel",
+      "name": "Heincke",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0401.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0401.html",
+      "description": "Heincke (MV-0401). IMO 8806113. MMSI 211208720. Operator: Alfred Wegener Institute (AWI). Status: Listed.",
+      "callSign": "DBCK",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8806113"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211208720"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06HK",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06HK/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7384"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0401"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "595"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q1595951",
+          "url": "https://www.wikidata.org/wiki/Q1595951"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Biologische Anstalt Helgoland, Hamburg"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Alfred Wegener Institute (AWI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Bremen, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 55,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1595951",
+        "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-heincke.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211208720"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0401.html",
+      "url": "https://researchvessels.org/vessels/MV-0401.html",
+      "name": "Heincke · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0401.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0401.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06HK",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06HK/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7384"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0401"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q1595951",
-      "url": "https://www.wikidata.org/wiki/Q1595951"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0401.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Heincke",
+          "item": "https://researchvessels.org/vessels/MV-0401.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBCK",
-  "owner": {
-    "@type": "Organization",
-    "name": "Biologische Anstalt Helgoland, Hamburg"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q1595951"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

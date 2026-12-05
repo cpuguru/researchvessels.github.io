@@ -21,59 +21,170 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Falkor (too)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0312.html",
-  "description": "Falkor (too) (MV-0312). IMO 9523378. MMSI 319210400. Operator: Schmidt Ocean Institute. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9523378"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0312.html#vessel",
+      "name": "Falkor (too)",
+      "alternateName": [
+        "R/V Falkor (too)",
+        "Polar Queen"
+      ],
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0312.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0312.html",
+      "description": "Falkor (too) (MV-0312). IMO 9523378. MMSI 319210400. Operator: Schmidt Ocean Institute. Status: Listed.",
+      "callSign": "ZGOJ7",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9523378"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "319210400"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "CIRF",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/CIRF/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "12131"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0312"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q106553070",
+          "url": "https://www.wikidata.org/wiki/Q106553070"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Schmidt Ocean Institute"
+      },
+      "speed": {
+        "@type": "QuantitativeValue",
+        "value": 13,
+        "unitCode": "KNT",
+        "unitText": "kn"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Schmidt Ocean Institute"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Cayman Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Cayman Islands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 110.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2011"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Rebuilt",
+          "value": "2022"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum draft",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 8.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 7257
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q106553070",
+        "https://www.rvdata.us/search/vessel/Falkor%20(too)",
+        "https://schmidtocean.org/falkortoo_specifications/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "319210400"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0312.html",
+      "url": "https://researchvessels.org/vessels/MV-0312.html",
+      "name": "Falkor (too) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0312.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0312.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "CIRF",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/CIRF/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "12131"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0312"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q106553070",
-      "url": "https://www.wikidata.org/wiki/Q106553070"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0312.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Falkor (too)",
+          "item": "https://researchvessels.org/vessels/MV-0312.html"
+        }
+      ]
     }
-  ],
-  "callSign": "ZGOJ7",
-  "owner": {
-    "@type": "Organization",
-    "name": "Schmidt Ocean Institute"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q106553070",
-    "https://www.rvdata.us/search/vessel/Falkor%20(too)"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

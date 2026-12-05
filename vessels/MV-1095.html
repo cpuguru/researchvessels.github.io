@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Umitaka Maru",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1095.html",
-  "description": "Umitaka Maru (MV-1095). IMO 9231078. MMSI 432187000. Operator: Tokyo University of Marine Science and Technology. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9231078"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1095.html#vessel",
+      "name": "Umitaka Maru",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1095.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1095.html",
+      "description": "Umitaka Maru (MV-1095). IMO 9231078. MMSI 432187000. Operator: Tokyo University of Marine Science and Technology. Status: Listed.",
+      "callSign": "JPAT",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9231078"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "432187000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49Z5",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "11648"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1095"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "384"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11559429",
+          "url": "https://www.wikidata.org/wiki/Q11559429"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Tokyo University of Marine Science and Technology"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Tokyo University of Marine Science and Technology"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tokyo, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 93,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2000"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1886
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11559429",
+        "https://www.kaiyodai.ac.jp/faculty/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "432187000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1095.html",
+      "url": "https://researchvessels.org/vessels/MV-1095.html",
+      "name": "Umitaka Maru · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1095.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1095.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49Z5",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Z5/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "11648"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1095"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11559429",
-      "url": "https://www.wikidata.org/wiki/Q11559429"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1095.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Umitaka Maru",
+          "item": "https://researchvessels.org/vessels/MV-1095.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JPAT",
-  "owner": {
-    "@type": "Organization",
-    "name": "Tokyo University of Marine Science and Technology"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11559429"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

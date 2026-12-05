@@ -21,54 +21,145 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Johan Hjort",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0470.html",
-  "description": "Johan Hjort (MV-0470). IMO 8915768. MMSI 257139000. Operator: Institute of Marine Research (IMR). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8915768"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0470.html#vessel",
+      "name": "Johan Hjort",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0470.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0470.html",
+      "description": "Johan Hjort (MV-0470). IMO 8915768. MMSI 257139000. Operator: Institute of Marine Research (IMR). Status: Listed.",
+      "callSign": "LDGJ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8915768"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "257139000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58J3",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58J3/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "5359"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0470"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "105"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11968293",
+          "url": "https://www.wikidata.org/wiki/Q11968293"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Bergen, Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 64.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1828
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11968293",
+        "https://www.hi.no/en/hi/about-us/facilities/our-vessels/johan-hjort#:~:text=%22Johan%20Hjort%22%20is%20equipped%20for%20fisheries%20and,mainly%20in%20the%20Norwegian%20Exclusive%20Economic%20Zone."
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "257139000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0470.html",
+      "url": "https://researchvessels.org/vessels/MV-0470.html",
+      "name": "Johan Hjort · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0470.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0470.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58J3",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58J3/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "5359"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0470"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11968293",
-      "url": "https://www.wikidata.org/wiki/Q11968293"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0470.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Johan Hjort",
+          "item": "https://researchvessels.org/vessels/MV-0470.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LDGJ",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11968293"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

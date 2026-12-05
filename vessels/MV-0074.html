@@ -21,42 +21,128 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Apalachee",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0074.html",
-  "description": "Apalachee (MV-0074). MMSI 368262450. Operator: FSU Coastal and Marine Laboratory. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "368262450"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0074.html#vessel",
+      "name": "Apalachee",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0074.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0074.html",
+      "description": "Apalachee (MV-0074). MMSI 368262450. Operator: FSU Coastal and Marine Laboratory. Status: Listed.",
+      "callSign": "WDN2471",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "368262450"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0074"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "1000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q134157759",
+          "url": "https://www.wikidata.org/wiki/Q134157759"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Florida State University"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "FSU Coastal and Marine Laboratory"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "St. Teresa, Florida, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 63,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q134157759",
+        "https://marinelab.fsu.edu/marine-ops/apalachee/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0074"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0074.html",
+      "url": "https://researchvessels.org/vessels/MV-0074.html",
+      "name": "Apalachee · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0074.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0074.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q134157759",
-      "url": "https://www.wikidata.org/wiki/Q134157759"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0074.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apalachee",
+          "item": "https://researchvessels.org/vessels/MV-0074.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDN2471",
-  "owner": {
-    "@type": "Organization",
-    "name": "Florida State University"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q134157759"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

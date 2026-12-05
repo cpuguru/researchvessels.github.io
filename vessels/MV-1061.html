@@ -21,58 +21,148 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Thalia",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1061.html",
-  "description": "Thalia (MV-1061). IMO 7700013. MMSI 227270000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7700013"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1061.html#vessel",
+      "name": "Thalia",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1061.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1061.html",
+      "description": "Thalia (MV-1061). IMO 7700013. MMSI 227270000. Operator: Ifremer / Genavir. Status: Unconfirmed.",
+      "callSign": "FPCS",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7700013"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "227270000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35TC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35TC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "8582"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1061"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "237"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q69356996",
+          "url": "https://www.wikidata.org/wiki/Q69356996"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Ifremer"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Ifremer / Genavir"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Brest, France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 24.5,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1978"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 135.4
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q69356996"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "227270000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1061.html",
+      "url": "https://researchvessels.org/vessels/MV-1061.html",
+      "name": "Thalia · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1061.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1061.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35TC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35TC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "8582"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1061"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q69356996",
-      "url": "https://www.wikidata.org/wiki/Q69356996"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1061.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Thalia",
+          "item": "https://researchvessels.org/vessels/MV-1061.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FPCS",
-  "owner": {
-    "@type": "Organization",
-    "name": "Ifremer"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q69356996"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

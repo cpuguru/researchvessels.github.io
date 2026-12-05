@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Alkor",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0046.html",
-  "description": "Alkor (MV-0046). IMO 8905880. MMSI 211216570. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8905880"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0046.html#vessel",
+      "name": "Alkor",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0046.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0046.html",
+      "description": "Alkor (MV-0046). IMO 8905880. MMSI 211216570. Operator: GEOMAR Helmholtz Centre for Ocean Research Kiel. Status: Listed.",
+      "callSign": "DBND",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8905880"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211216570"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06A6",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A6/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9267"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0046"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "253"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2647508",
+          "url": "https://www.wikidata.org/wiki/Q2647508"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "federal state of Schleswig-Holstein."
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "GEOMAR Helmholtz Centre for Ocean Research Kiel"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Kiel, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 54.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1000
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2647508",
+        "https://www.geomar.de/en/alkor"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211216570"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0046.html",
+      "url": "https://researchvessels.org/vessels/MV-0046.html",
+      "name": "Alkor · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0046.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0046.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06A6",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A6/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9267"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0046"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2647508",
-      "url": "https://www.wikidata.org/wiki/Q2647508"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0046.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alkor",
+          "item": "https://researchvessels.org/vessels/MV-0046.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBND",
-  "owner": {
-    "@type": "Organization",
-    "name": "federal state of Schleswig-Holstein."
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2647508"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,54 +21,120 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Prinsesse Ingrid Alexandra",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0835.html",
-  "description": "Prinsesse Ingrid Alexandra (MV-0835). IMO 9941477. MMSI 259016200. Operator: Institute of Marine Research (IMR). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9941477"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0835.html#vessel",
+      "name": "Prinsesse Ingrid Alexandra",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0835.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0835.html",
+      "description": "Prinsesse Ingrid Alexandra (MV-0835). IMO 9941477. MMSI 259016200. Operator: Institute of Marine Research (IMR). Status: Listed.",
+      "callSign": "LGXD",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9941477"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "259016200"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "58KN",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/58KN/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "12230"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0835"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q124449686",
+          "url": "https://www.wikidata.org/wiki/Q124449686"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Institute of Marine Research (IMR)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Tromsø, Norway"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q124449686",
+        "https://www.hi.no/en/hi/about-us/facilities/our-vessels/prinsesse-ingrid-alexandra?_gl=1*126uz49*_up*MQ..*_ga*OTExNjYzODIuMTc1NDY4ODc4NA..*_ga_ST62YQW615*czE3NTQ2ODg3ODMkbzEkZzAkdDE3NTQ2ODg3ODMkajYwJGwwJGgw"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "259016200"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0835.html",
+      "url": "https://researchvessels.org/vessels/MV-0835.html",
+      "name": "Prinsesse Ingrid Alexandra · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0835.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0835.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "58KN",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58KN/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "12230"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0835"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q124449686",
-      "url": "https://www.wikidata.org/wiki/Q124449686"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0835.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Prinsesse Ingrid Alexandra",
+          "item": "https://researchvessels.org/vessels/MV-0835.html"
+        }
+      ]
     }
-  ],
-  "callSign": "LGXD",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q124449686"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,39 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Roagan",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0887.html",
-  "description": "Roagan (MV-0887). Operator: Port Erin Marine Laboratory (UOL). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "740V",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/740V/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0887.html#vessel",
+      "name": "Roagan",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0887.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0887.html",
+      "description": "Roagan (MV-0887). Operator: Port Erin Marine Laboratory (UOL). Status: Unconfirmed.",
+      "callSign": "MNCN7",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "740V",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/740V/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9068"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0887"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "628"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Port Erin Marine Laboratory, University of Liverpool"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Port Erin Marine Laboratory (UOL)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 23.8,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 104.44
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9068"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0887.html",
+      "url": "https://researchvessels.org/vessels/MV-0887.html",
+      "name": "Roagan · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0887.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0887.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0887"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0887.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Roagan",
+          "item": "https://researchvessels.org/vessels/MV-0887.html"
+        }
+      ]
     }
-  ],
-  "callSign": "MNCN7",
-  "owner": {
-    "@type": "Organization",
-    "name": "Port Erin Marine Laboratory, University of Liverpool"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

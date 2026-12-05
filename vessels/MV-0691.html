@@ -21,44 +21,119 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Neomysis",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0691.html",
-  "description": "Neomysis (MV-0691). MMSI 227786490. Operator: INSU (CNRS). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "227786490"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0691.html#vessel",
+      "name": "Neomysis",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0691.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0691.html",
+      "description": "Neomysis (MV-0691). MMSI 227786490. Operator: INSU (CNRS). Status: Unconfirmed.",
+      "callSign": "FGG2872",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "227786490"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "35NY",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/35NY/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "10281"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0691"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "INSU (CNRS)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "INSU (CNRS)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "France"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 12,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "35NY",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35NY/"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0691.html",
+      "url": "https://researchvessels.org/vessels/MV-0691.html",
+      "name": "Neomysis · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0691.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0691.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "10281"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0691"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0691.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Neomysis",
+          "item": "https://researchvessels.org/vessels/MV-0691.html"
+        }
+      ]
     }
-  ],
-  "callSign": "FGG2872",
-  "owner": {
-    "@type": "Organization",
-    "name": "INSU (CNRS)"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

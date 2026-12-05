@@ -21,38 +21,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "COASTAL EXPLORER",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0219.html",
-  "description": "COASTAL EXPLORER (MV-0219). IMO 9884849. MMSI 368106360. Operator: Coastal Carolina University Center for Marine and Wetland Studies. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9884849"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0219.html#vessel",
+      "name": "COASTAL EXPLORER",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0219.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0219.html",
+      "description": "COASTAL EXPLORER (MV-0219). IMO 9884849. MMSI 368106360. Operator: Coastal Carolina University Center for Marine and Wetland Studies. Status: Listed.",
+      "callSign": "WDK9747",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9884849"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "368106360"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0219"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Coastal Carolina University"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Coastal Carolina University Center for Marine and Wetland Studies"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Georgetown, SC, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2013"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.coastal.edu/science/boatoperations/vesselinformation/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "368106360"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0219.html",
+      "url": "https://researchvessels.org/vessels/MV-0219.html",
+      "name": "COASTAL EXPLORER · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0219.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0219.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0219"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0219.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "COASTAL EXPLORER",
+          "item": "https://researchvessels.org/vessels/MV-0219.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDK9747",
-  "owner": {
-    "@type": "Organization",
-    "name": "Coastal Carolina University"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

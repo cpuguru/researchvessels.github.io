@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Dana",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0244.html",
-  "description": "Dana (MV-0244). IMO 7912680. MMSI 219384000. Operator: Technical University of Denmark. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7912680"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0244.html#vessel",
+      "name": "Dana",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0244.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0244.html",
+      "description": "Dana (MV-0244). IMO 7912680. MMSI 219384000. Operator: Technical University of Denmark. Status: Listed.",
+      "callSign": "OXBH",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7912680"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "219384000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "26D4",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/26D4/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9938"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0244"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "298"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q60792655",
+          "url": "https://www.wikidata.org/wiki/Q60792655"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "DFU"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Technical University of Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Hirtshals, Denmark"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 78.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2484
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q60792655",
+        "https://www.aqua.dtu.dk/english/facilities/research-vessel-dana-iv"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "219384000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0244.html",
+      "url": "https://researchvessels.org/vessels/MV-0244.html",
+      "name": "Dana · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0244.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0244.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "26D4",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/26D4/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9938"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0244"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q60792655",
-      "url": "https://www.wikidata.org/wiki/Q60792655"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0244.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dana",
+          "item": "https://researchvessels.org/vessels/MV-0244.html"
+        }
+      ]
     }
-  ],
-  "callSign": "OXBH",
-  "owner": {
-    "@type": "Organization",
-    "name": "DFU"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q60792655"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

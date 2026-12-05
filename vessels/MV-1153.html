@@ -21,54 +21,144 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Xiang Yang Hong No. 14",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1153.html",
-  "description": "Xiang Yang Hong No. 14 (MV-1153). IMO 8425000. MMSI 412921000. Operator: South China Sea Branch S.O.A.. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8425000"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1153.html#vessel",
+      "name": "Xiang Yang Hong No. 14",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1153.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1153.html",
+      "description": "Xiang Yang Hong No. 14 (MV-1153). IMO 8425000. MMSI 412921000. Operator: South China Sea Branch S.O.A.. Status: Unconfirmed.",
+      "callSign": "BNTB",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8425000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "412921000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "76X9",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/76X9/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "6161"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1153"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "294"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q122800935",
+          "url": "https://www.wikidata.org/wiki/Q122800935"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "South China Sea Branch S.O.A."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "China"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 110.6,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1981"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 2985
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q122800935"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "412921000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1153.html",
+      "url": "https://researchvessels.org/vessels/MV-1153.html",
+      "name": "Xiang Yang Hong No. 14 · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1153.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1153.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "76X9",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/76X9/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "6161"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1153"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q122800935",
-      "url": "https://www.wikidata.org/wiki/Q122800935"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1153.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Xiang Yang Hong No. 14",
+          "item": "https://researchvessels.org/vessels/MV-1153.html"
+        }
+      ]
     }
-  ],
-  "callSign": "BNTB",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q122800935"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

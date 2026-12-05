@@ -21,59 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Pelagia",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0788.html",
-  "description": "Pelagia (MV-0788). IMO 9001461. MMSI 244925000. Operator: NIOZ- Royal Netherlans Institute for Sea Research. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9001461"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0788.html#vessel",
+      "name": "Pelagia",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0788.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0788.html",
+      "description": "Pelagia (MV-0788). IMO 9001461. MMSI 244925000. Operator: NIOZ- Royal Netherlans Institute for Sea Research. Status: Unconfirmed.",
+      "callSign": "PGRQ",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9001461"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "244925000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "64PE",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/64PE/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "7660"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0788"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q14292691",
+          "url": "https://www.wikidata.org/wiki/Q14292691"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Nederlands Instituut voor Onderzoek der Zee (NlOZ)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NIOZ- Royal Netherlans Institute for Sea Research"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Texel, Netherlands"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 66,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1615
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q14292691",
+        "https://en.wikipedia.org/wiki/RV_Pelagia"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "244925000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0788.html",
+      "url": "https://researchvessels.org/vessels/MV-0788.html",
+      "name": "Pelagia · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0788.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0788.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "64PE",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64PE/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "7660"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0788"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q14292691",
-      "url": "https://www.wikidata.org/wiki/Q14292691"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0788.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pelagia",
+          "item": "https://researchvessels.org/vessels/MV-0788.html"
+        }
+      ]
     }
-  ],
-  "callSign": "PGRQ",
-  "owner": {
-    "@type": "Organization",
-    "name": "Nederlands Instituut voor Onderzoek der Zee (NlOZ)"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q14292691",
-    "https://en.wikipedia.org/wiki/RV_Pelagia"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

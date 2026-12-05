@@ -21,53 +21,143 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Sea Explorer",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0933.html",
-  "description": "Sea Explorer (MV-0933). IMO 7504249. MMSI 309325000. Operator: Gardline. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7504249"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0933.html#vessel",
+      "name": "Sea Explorer",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0933.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0933.html",
+      "description": "Sea Explorer (MV-0933). IMO 7504249. MMSI 309325000. Operator: Gardline. Status: Unconfirmed.",
+      "callSign": "C6NG6",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7504249"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "309325000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "BHUW",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/BHUW/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0933"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "866"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q52317764",
+          "url": "https://www.wikidata.org/wiki/Q52317764"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Gardline"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Gardline"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Bahamas"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Great Yarmouth, Bahamas"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 58.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1976"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 1385
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q52317764"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "309325000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0933.html",
+      "url": "https://researchvessels.org/vessels/MV-0933.html",
+      "name": "Sea Explorer · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0933.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0933.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "BHUW",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/BHUW/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0933"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q52317764",
-      "url": "https://www.wikidata.org/wiki/Q52317764"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0933.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sea Explorer",
+          "item": "https://researchvessels.org/vessels/MV-0933.html"
+        }
+      ]
     }
-  ],
-  "callSign": "C6NG6",
-  "owner": {
-    "@type": "Organization",
-    "name": "Gardline"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q52317764"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

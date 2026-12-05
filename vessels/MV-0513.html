@@ -21,29 +21,104 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kaunana",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0513.html",
-  "description": "Kaunana (MV-0513). MMSI 368268830. Operator: University of Hawaii. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "368268830"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0513.html#vessel",
+      "name": "Kaunana",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0513.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0513.html",
+      "description": "Kaunana (MV-0513). MMSI 368268830. Operator: University of Hawaii. Status: Unconfirmed.",
+      "callSign": "WDN3144",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "368268830"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0513"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "University of Hawaii"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Honolulu, Hawaii, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 12.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0513"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0513.html",
+      "url": "https://researchvessels.org/vessels/MV-0513.html",
+      "name": "Kaunana · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0513.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0513.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0513.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaunana",
+          "item": "https://researchvessels.org/vessels/MV-0513.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WDN3144",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

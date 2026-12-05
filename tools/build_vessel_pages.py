@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Write static vessel pages and the vessel lines of sitemap.xml.
 
-Stage 1 of the crawlable-pages proposal. A person runs this script and commits
+Stage 3 of the crawlable-pages proposal. A person runs this script and commits
 the HTML. GitHub Pages does not run it. Internal directory links use
 RV.vesselHref (Stage 2). This script still writes the static pages and sitemap.
+Content pages carry a Vehicle, WebPage, and BreadcrumbList JSON-LD graph.
+Stubs stay without JSON-LD.
 
     python3 tools/build_vessel_pages.py
     python3 tools/build_vessel_pages.py --check
@@ -32,6 +34,7 @@ VESSELS_DIR = ROOT / "vessels"
 META_PATH = ROOT / "data" / "vessel_pages_meta.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 SITE = "https://researchvessels.org"
+DATASET_ID = SITE + "/#vessel-registry"
 TODAY = date.today().isoformat()
 
 INTERNAL_DOMAINS = (
@@ -384,6 +387,337 @@ def json_ld(obj: dict) -> str:
     return raw.replace("<", "\\u003c").replace("\u2013", "-").replace("\u2014", "-")
 
 
+def json_number(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        if value.is_integer():
+            return int(value)
+        return value
+    text = str(value).strip()
+    if re.fullmatch(r"-?\d+", text):
+        return int(text)
+    if re.fullmatch(r"-?\d+\.\d+", text):
+        number = float(text)
+        if number.is_integer():
+            return int(number)
+        return number
+    return None
+
+
+def quantitative(value, unit_code: str, unit_text: str) -> dict:
+    return {
+        "@type": "QuantitativeValue",
+        "value": value,
+        "unitCode": unit_code,
+        "unitText": unit_text,
+    }
+
+
+def spec_field(spec_fields, key):
+    if not isinstance(spec_fields, dict):
+        return None
+    field = spec_fields.get(key)
+    return field if isinstance(field, dict) else None
+
+
+def additional_type(vessel: dict) -> str:
+    vc = vessel.get("vehicle_class")
+    typ = vessel.get("type")
+    if typ == "Fixed-wing aircraft":
+        return "Fixed-wing aircraft"
+    if vc == "HOV":
+        return "Human occupied vehicle"
+    if vc == "ROV":
+        return "Remotely operated vehicle"
+    return "Research vessel"
+
+
+def party_names(vid: str, vessel: dict) -> tuple:
+    party = PARTY_LINE.get(vid) or {}
+    owner = party.get("owner") or vessel.get("owner") or ""
+    operator = party.get("operator") or vessel.get("operator") or ""
+    return (str(owner) if owner else "", str(operator) if operator else "", party)
+
+
+def year_shown(vid: str, vessel: dict) -> tuple:
+    year = YEAR_LINE.get(vid)
+    if year:
+        return year["label"], str(year["value"]), year
+    if vessel.get("built") not in (None, ""):
+        return "Year built", str(vessel.get("built")), None
+    return "Year built", "", None
+
+
+def length_shown(spec_fields, vessel: dict) -> tuple:
+    loa = spec_field(spec_fields, "loa_m")
+    length_field = spec_field(spec_fields, "length_m")
+    if loa and loa.get("value") is not None:
+        return "Length overall", json_number(loa.get("value")), loa, "loa_m"
+    if length_field and length_field.get("value") is not None:
+        return "Length", json_number(length_field.get("value")), length_field, "length_m"
+    if vessel.get("len") not in (None, ""):
+        return "Length", json_number(vessel.get("len")), None, "len"
+    return "Length", None, None, None
+
+
+def gt_shown(spec_fields, vessel: dict) -> tuple:
+    field = spec_field(spec_fields, "gross_tonnage_itc")
+    if field and field.get("value") is not None:
+        return json_number(field.get("value")), field, "gross_tonnage_itc"
+    if vessel.get("gt") not in (None, ""):
+        return json_number(vessel.get("gt")), None, "gt"
+    return None, None, None
+
+
+def rebuilt_shown(rebuild: dict, vessel: dict):
+    rebuilt_year = rebuild.get("rebuilt_year")
+    built_year = str(vessel.get("built") or "")
+    if isinstance(rebuilt_year, int) and 1000 <= rebuilt_year <= 2100:
+        if not (re.fullmatch(r"\d{4}", built_year[:4]) and rebuilt_year < int(built_year[:4])):
+            return str(rebuilt_year)
+    return None
+
+
+def spec_number(spec_fields, key):
+    field = spec_field(spec_fields, key)
+    if field and field.get("value") is not None:
+        return json_number(field.get("value"))
+    return None
+
+
+def unresolved_conflict(cat: "Catalog", vid: str, field: str, shown) -> bool:
+    if not cat.spec_conflicts.get((vid, field)):
+        return False
+    return json_number(shown) is None
+
+
+def ld_script(html: str):
+    found = re.search(
+        r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+        html,
+        re.S,
+    )
+    if not found:
+        return None
+    return json.loads(found.group(1))
+
+
+def ld_node(graph: dict, typ: str):
+    for node in graph.get("@graph") or []:
+        if node.get("@type") == typ:
+            return node
+    return None
+
+
+def ld_prop(vehicle: dict, name: str):
+    props = vehicle.get("additionalProperty") or []
+    if isinstance(props, dict):
+        props = [props]
+    for item in props:
+        if item.get("name") == name:
+            return item
+    return None
+
+
+def page_json_ld(
+    cat: "Catalog",
+    vid: str,
+    *,
+    name: str,
+    description: str,
+    canonical: str,
+    status: str,
+    vessel: dict,
+    spec_fields: dict,
+    owner: str,
+    operator: str,
+    year_label: str,
+    year_value: str,
+    length_label: str,
+    length_value,
+    length_key,
+    rebuilt_value,
+    ices: str,
+    wod: str,
+    qid: str,
+    wiki: str,
+    r2r: str,
+    inst: str,
+    legacy: list,
+) -> dict:
+    vehicle_id = canonical + "#vessel"
+    breadcrumb_id = canonical + "#breadcrumb"
+    identifiers = []
+    if vessel.get("imo"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "IMO", "value": str(vessel.get("imo"))})
+    if vessel.get("mmsi"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "MMSI", "value": str(vessel.get("mmsi"))})
+    if ices:
+        identifiers.append(
+            {
+                "@type": "PropertyValue",
+                "propertyID": "ICES platform code",
+                "value": ices,
+                "url": "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/",
+            }
+        )
+    if wod:
+        identifiers.append({"@type": "PropertyValue", "propertyID": "WOD platform code", "value": wod})
+    if vessel.get("hull"):
+        identifiers.append({"@type": "PropertyValue", "propertyID": "Hull number", "value": str(vessel.get("hull"))})
+    identifiers.append({"@type": "PropertyValue", "propertyID": "ResearchVessels.org registry id", "value": vid})
+    rvorg = str(vessel.get("rvorg") or "")
+    ship_ids = []
+    if rvorg and rvorg not in legacy:
+        ship_ids = [rvorg]
+    elif legacy:
+        ship_ids = list(legacy)
+    elif rvorg:
+        ship_ids = [rvorg]
+    for ship_id in ship_ids:
+        identifiers.append(
+            {
+                "@type": "PropertyValue",
+                "propertyID": "researchvessels.org shipID",
+                "value": str(ship_id),
+            }
+        )
+    if qid:
+        identifiers.append(
+            {
+                "@type": "PropertyValue",
+                "propertyID": "Wikidata",
+                "value": qid,
+                "url": "https://www.wikidata.org/wiki/" + qid,
+            }
+        )
+
+    extras = []
+    if operator:
+        extras.append({"@type": "PropertyValue", "name": "Operator", "value": fold_dashes(operator)})
+    if vessel.get("country"):
+        extras.append({"@type": "PropertyValue", "name": "Flag / country", "value": fold_dashes(str(vessel.get("country")))})
+    if vessel.get("homeport"):
+        extras.append({"@type": "PropertyValue", "name": "Homeport", "value": fold_dashes(str(vessel.get("homeport")))})
+    if (
+        length_value is not None
+        and not unresolved_conflict(cat, vid, length_key or "len", length_value)
+    ):
+        extras.append(
+            {
+                "@type": "PropertyValue",
+                "name": length_label,
+                "value": quantitative(length_value, "MTR", "m"),
+            }
+        )
+    if year_value:
+        extras.append({"@type": "PropertyValue", "name": year_label, "value": fold_dashes(year_value)})
+    if rebuilt_value:
+        extras.append({"@type": "PropertyValue", "name": "Rebuilt", "value": rebuilt_value})
+    draft_max = spec_number(spec_fields, "draft_max_m")
+    if draft_max is not None and not unresolved_conflict(cat, vid, "draft_max_m", draft_max):
+        extras.append(
+            {
+                "@type": "PropertyValue",
+                "name": "Maximum draft",
+                "value": quantitative(draft_max, "MTR", "m"),
+            }
+        )
+    gt_value, _gt_field, gt_key = gt_shown(spec_fields, vessel)
+    if gt_value is not None and not unresolved_conflict(cat, vid, gt_key or "gt", gt_value):
+        extras.append({"@type": "PropertyValue", "name": "Gross tonnage (ITC)", "value": gt_value})
+    extras.append({"@type": "PropertyValue", "name": "Registry status", "value": status})
+
+    same = []
+    if qid:
+        same.append("https://www.wikidata.org/wiki/" + qid)
+    if r2r:
+        same.append(r2r)
+    if wiki:
+        same.append(wiki)
+    if inst and "vesselconnect.org" not in inst.lower():
+        same.append(inst)
+    same_out = []
+    for url in same:
+        if url not in same_out:
+            same_out.append(url)
+
+    alts = []
+    variants = vessel.get("name_variants") if isinstance(vessel.get("name_variants"), list) else []
+    former = vessel.get("former_names") if isinstance(vessel.get("former_names"), list) else []
+    for item in list(variants) + list(former):
+        text = fold_dashes(str(item)).strip()
+        if text and text != name and text not in alts:
+            alts.append(text)
+
+    vehicle = {
+        "@type": "Vehicle",
+        "@id": vehicle_id,
+        "name": name,
+    }
+    if alts:
+        vehicle["alternateName"] = alts[0] if len(alts) == 1 else alts
+    vehicle["additionalType"] = additional_type(vessel)
+    vehicle["url"] = canonical
+    vehicle["mainEntityOfPage"] = canonical
+    vehicle["description"] = description
+    if vessel.get("cs"):
+        vehicle["callSign"] = str(vessel.get("cs"))
+    vehicle["identifier"] = identifiers
+    if owner:
+        vehicle["owner"] = {"@type": "Organization", "name": fold_dashes(owner)}
+    beam = spec_number(spec_fields, "beam_m")
+    if beam is not None and not unresolved_conflict(cat, vid, "beam_m", beam):
+        vehicle["width"] = quantitative(beam, "MTR", "m")
+    speed = spec_number(spec_fields, "speed_max_kn")
+    if speed is not None and not unresolved_conflict(cat, vid, "speed_max_kn", speed):
+        vehicle["speed"] = quantitative(speed, "KNT", "kn")
+    if extras:
+        vehicle["additionalProperty"] = extras
+    if same_out:
+        vehicle["sameAs"] = same_out
+    vehicle["subjectOf"] = {"@type": "Dataset", "@id": DATASET_ID}
+    vehicle["publisher"] = {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": SITE + "/",
+    }
+    webpage = {
+        "@type": "WebPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": name + " · ResearchVessels.org",
+        "isPartOf": {"@id": DATASET_ID},
+        "mainEntity": {"@id": vehicle_id},
+        "breadcrumb": {"@id": breadcrumb_id},
+    }
+    breadcrumb = {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumb_id,
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Vessel directory",
+                "item": SITE + "/vessels.html",
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": name,
+                "item": canonical,
+            },
+        ],
+    }
+    return {
+        "@context": "https://schema.org",
+        "@graph": [vehicle, webpage, breadcrumb],
+    }
+
+
 class Catalog:
     def __init__(self):
         vessels = load_json(ROOT / "data" / "vessels.json")
@@ -397,6 +731,12 @@ class Catalog:
         self.specs = (load_json(ROOT / "data" / "vessel_specs.json").get("vessels") or {})
         self.rebuilds = (load_json(ROOT / "data" / "rebuilds.json").get("rebuilds") or {})
         self.legacy = legacy_ids((ROOT / "data" / "legacy_shipids.js").read_text(encoding="utf-8"))
+        self.spec_conflicts = {}
+        conflict_path = ROOT / "data" / "review" / "specs_conflicts.json"
+        if conflict_path.exists():
+            for row in load_json(conflict_path).get("conflicts") or []:
+                if isinstance(row, dict) and row.get("vessel_id") and row.get("field"):
+                    self.spec_conflicts.setdefault((row["vessel_id"], row["field"]), []).append(row)
 
     def payload(self, vid: str) -> dict:
         return {
@@ -461,9 +801,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     spec_fields = ((cat.specs.get(vid) or {}).get("fields") or {})
     name = fold_dashes(str(vessel.get("name") or vid))
     status = norm_status(status_row.get("status") if status_row.get("status") is not None else vessel.get("status"))
-    party = PARTY_LINE.get(vid) or {}
-    owner = party.get("owner") or vessel.get("owner") or ""
-    operator = party.get("operator") or vessel.get("operator") or ""
+    owner, operator, party = party_names(vid, vessel)
     party_source = safe_url(party.get("source")) if party else ""
 
     def party_html(value: str) -> str:
@@ -473,35 +811,27 @@ def page_html(cat: Catalog, vid: str) -> str:
             return esc(value) + " " + link(party_source, "source")
         return esc(value)
 
-    year = YEAR_LINE.get(vid)
-    year_label = "Year built"
+    year_label, year_value, year = year_shown(vid, vessel)
     year_html = ""
     year_note = ""
     if year:
-        year_label = year["label"]
         year_html = esc(year["value"])
         if year.get("source"):
             year_html += " " + link(year["source"], "source")
         year_note = year.get("note") or ""
-    elif vessel.get("built") not in (None, ""):
-        year_html = esc(vessel.get("built"))
+    elif year_value:
+        year_html = esc(year_value)
 
+    length_label, length_value, length_field, length_key = length_shown(spec_fields, vessel)
     length_html = ""
-    length_label = "Length"
     promoted = set()
-    loa = spec_fields.get("loa_m") if isinstance(spec_fields.get("loa_m"), dict) else None
-    length_field = spec_fields.get("length_m") if isinstance(spec_fields.get("length_m"), dict) else None
-    if loa and loa.get("value") is not None:
-        length_label = "Length overall"
-        length_html = sourced_value(loa)
-        promoted.add("loa_m")
-    elif length_field and length_field.get("value") is not None:
+    if length_key in ("loa_m", "length_m") and length_field:
         length_html = sourced_value(length_field)
-        promoted.add("length_m")
-    elif vessel.get("len") not in (None, ""):
+        promoted.add(length_key)
+    elif length_key == "len" and vessel.get("len") not in (None, ""):
         length_html = esc(num_text(vessel.get("len")) + " m")
 
-    berth_field = spec_fields.get("science_berths") if isinstance(spec_fields.get("science_berths"), dict) else None
+    berth_field = spec_field(spec_fields, "science_berths")
     if berth_field and berth_field.get("value") is not None:
         berth_html = sourced_value(berth_field)
         promoted.add("science_berths")
@@ -510,11 +840,11 @@ def page_html(cat: Catalog, vid: str) -> str:
     else:
         berth_html = ""
 
-    gt_field = spec_fields.get("gross_tonnage_itc") if isinstance(spec_fields.get("gross_tonnage_itc"), dict) else None
-    if gt_field and gt_field.get("value") is not None:
+    gt_value, gt_field, gt_key = gt_shown(spec_fields, vessel)
+    if gt_key == "gross_tonnage_itc" and gt_field:
         gt_html = sourced_value(gt_field)
         promoted.add("gross_tonnage_itc")
-    elif vessel.get("gt") not in (None, ""):
+    elif gt_key == "gt" and vessel.get("gt") not in (None, ""):
         gt_html = esc(vessel.get("gt"))
     else:
         gt_html = ""
@@ -598,15 +928,13 @@ def page_html(cat: Catalog, vid: str) -> str:
 
     rebuild = cat.rebuilds.get(vid) or {}
     rebuild_html = '<span class="text-body-secondary">not recorded</span>'
-    rebuilt_year = rebuild.get("rebuilt_year")
-    built_year = str(vessel.get("built") or "")
-    if isinstance(rebuilt_year, int) and 1000 <= rebuilt_year <= 2100:
-        if not (re.fullmatch(r"\d{4}", built_year[:4]) and rebuilt_year < int(built_year[:4])):
-            note = str(rebuild.get("rebuilt_note") or "")
-            rebuild_html = esc(str(rebuilt_year) + ((" (" + note + ")") if note else ""))
-            src = safe_url(rebuild.get("rebuilt_source_url"))
-            if src:
-                rebuild_html += " " + link(src, "source")
+    rebuilt_value = rebuilt_shown(rebuild, vessel)
+    if rebuilt_value:
+        note = str(rebuild.get("rebuilt_note") or "")
+        rebuild_html = esc(rebuilt_value + ((" (" + note + ")") if note else ""))
+        src = safe_url(rebuild.get("rebuilt_source_url"))
+        if src:
+            rebuild_html += " " + link(src, "source")
 
     who_rows = [
         ("Status", status_html),
@@ -771,43 +1099,31 @@ def page_html(cat: Catalog, vid: str) -> str:
 
     canonical = f"{SITE}/vessels/{vid}.html"
     interactive = "/vessel.html?id=" + quote(vid)
-    identifiers = []
-    if vessel.get("imo"):
-        identifiers.append({"@type": "PropertyValue", "propertyID": "IMO", "value": str(vessel.get("imo"))})
-    if vessel.get("mmsi"):
-        identifiers.append({"@type": "PropertyValue", "propertyID": "MMSI", "value": str(vessel.get("mmsi"))})
-    if ices:
-        identifiers.append({"@type": "PropertyValue", "propertyID": "ICES platform code", "value": ices, "url": "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/"})
-    if wod_html:
-        identifiers.append({"@type": "PropertyValue", "propertyID": "WOD platform code", "value": wod})
-    if vessel.get("hull"):
-        identifiers.append({"@type": "PropertyValue", "propertyID": "Hull number", "value": str(vessel.get("hull"))})
-    identifiers.append({"@type": "PropertyValue", "propertyID": "ResearchVessels.org registry id", "value": vid})
-    if qid:
-        identifiers.append({"@type": "PropertyValue", "propertyID": "Wikidata", "value": qid, "url": "https://www.wikidata.org/wiki/" + qid})
-    same = []
-    if qid:
-        same.append("https://www.wikidata.org/wiki/" + qid)
-    if r2r:
-        same.append(r2r)
-    if wiki:
-        same.append(wiki)
-    graph = {
-        "@context": "https://schema.org",
-        "@type": "Vehicle",
-        "name": name,
-        "additionalType": "Research vessel",
-        "url": canonical,
-        "description": description,
-        "identifier": identifiers,
-    }
-    if vessel.get("cs"):
-        graph["callSign"] = str(vessel.get("cs"))
-    if owner:
-        graph["owner"] = {"@type": "Organization", "name": fold_dashes(str(owner))}
-    if same:
-        graph["sameAs"] = same
-    graph["publisher"] = {"@type": "Organization", "name": "ResearchVessels.org", "url": SITE}
+    graph = page_json_ld(
+        cat,
+        vid,
+        name=name,
+        description=description,
+        canonical=canonical,
+        status=status,
+        vessel=vessel,
+        spec_fields=spec_fields,
+        owner=owner,
+        operator=operator,
+        year_label=year_label,
+        year_value=year_value,
+        length_label=length_label,
+        length_value=length_value,
+        length_key=length_key,
+        rebuilt_value=rebuilt_value,
+        ices=ices,
+        wod=wod if wod_html else "",
+        qid=qid,
+        wiki=wiki,
+        r2r=r2r,
+        inst=inst,
+        legacy=legacy,
+    )
 
     spec_block = ""
     if spec_rows or extra_rows:
@@ -1074,6 +1390,122 @@ def self_test() -> int:
     hostile = esc("<img src=x onerror=alert(1)>")
     check_case("hostile text", "<" not in hostile and "onerror" in hostile)
     check_case("json ld breakout", "\\u003c" in json_ld({"name": "</script><script>alert(1)"}))
+
+    atlantis_html = page_html(cat, "MV-0112")
+    atlantis = ld_script(atlantis_html)
+    atl_v = ld_node(atlantis, "Vehicle") or {}
+    atl_types = {node.get("@type") for node in (atlantis or {}).get("@graph") or []}
+    atl_ids = {item.get("propertyID"): item.get("value") for item in atl_v.get("identifier") or []}
+    atl_len = ((ld_prop(atl_v, "Length overall") or {}).get("value") or {})
+    atl_same = atl_v.get("sameAs") or []
+    atl_blob = json.dumps(atlantis)
+    check_case(
+        "atlantis json ld",
+        atlantis is not None
+        and "Vehicle" in atl_types
+        and "BreadcrumbList" in atl_types
+        and "WebPage" in atl_types,
+    )
+    check_case(
+        "atlantis identifiers",
+        atl_ids.get("ResearchVessels.org registry id") == "MV-0112"
+        and atl_ids.get("IMO") == "9105798"
+        and atl_ids.get("researchvessels.org shipID") == "138",
+    )
+    check_case(
+        "atlantis length overall",
+        atl_len.get("value") == 83.515
+        and atl_len.get("unitCode") == "MTR"
+        and 83.5
+        not in [
+            ((ld_prop(atl_v, name) or {}).get("value") or {}).get("value")
+            if isinstance((ld_prop(atl_v, name) or {}).get("value"), dict)
+            else (ld_prop(atl_v, name) or {}).get("value")
+            for name in ("Length overall", "Length")
+        ],
+    )
+    check_case(
+        "atlantis sameAs",
+        "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/" in atl_same
+        and all("vesselconnect.org" not in url for url in atl_same),
+    )
+    check_case(
+        "atlantis omitted fields",
+        "productionDate" not in atl_v
+        and ld_prop(atl_v, "Science berths") is None
+        and (ld_prop(atl_v, "Rebuilt") or {}).get("value") == "2021"
+        and (ld_prop(atl_v, "Year built") or {}).get("value") == "1997",
+    )
+    check_case(
+        "atlantis dataset link",
+        (atl_v.get("subjectOf") or {}).get("@id") == DATASET_ID
+        and (ld_node(atlantis, "WebPage") or {}).get("isPartOf", {}).get("@id") == DATASET_ID,
+    )
+    check_case("atlantis html vesselconnect kept", "Also on" in atlantis_html and "vesselconnect.org/vessels/138" in atlantis_html)
+    check_case("atlantis json ld dashes", "\u2013" not in atl_blob and "\u2014" not in atl_blob)
+
+    armstrong_ld = ld_script(armstrong)
+    arm_v = ld_node(armstrong_ld, "Vehicle") or {}
+    check_case(
+        "armstrong json ld year",
+        (ld_prop(arm_v, "Delivered") or {}).get("value") == "2015-09-23"
+        and ld_prop(arm_v, "Year built") is None
+        and "productionDate" not in arm_v
+        and "1992" not in json.dumps(arm_v),
+    )
+    arm_len = ((ld_prop(arm_v, "Length overall") or {}).get("value") or {})
+    check_case("armstrong json ld length", arm_len.get("value") == 72.542)
+
+    anyo = ld_script(page_html(cat, "MV-0071"))
+    anyo_v = ld_node(anyo, "Vehicle") or {}
+    anyo_ids = {item.get("propertyID") for item in anyo_v.get("identifier") or []}
+    anyo_names = {item.get("name") for item in anyo_v.get("additionalProperty") or []}
+    check_case(
+        "sparse json ld",
+        anyo is not None
+        and {node.get("@type") for node in anyo.get("@graph") or []} == {"Vehicle", "WebPage", "BreadcrumbList"}
+        and "IMO" not in anyo_ids
+        and "MMSI" not in anyo_ids
+        and "Operator" not in anyo_names
+        and "Length" not in anyo_names
+        and "Length overall" not in anyo_names
+        and "sameAs" not in anyo_v
+        and "ResearchVessels.org registry id" in anyo_ids
+        and "Registry status" in anyo_names,
+    )
+
+    rov = ld_node(ld_script(page_html(cat, "MV-0094")), "Vehicle") or {}
+    hov = ld_node(ld_script(page_html(cat, "MV-0079")), "Vehicle") or {}
+    plane = ld_node(ld_script(page_html(cat, "MV-0211")), "Vehicle") or {}
+    check_case(
+        "non-ship additionalType",
+        rov.get("additionalType") == "Remotely operated vehicle"
+        and hov.get("additionalType") == "Human occupied vehicle"
+        and plane.get("additionalType") == "Fixed-wing aircraft"
+        and rov.get("additionalType") != "Research vessel",
+    )
+
+    check_case("platform stub no json ld", "application/ld+json" not in stub)
+    check_case("merged stub no json ld", "application/ld+json" not in merged)
+
+    sikuliaq_ld = ld_script(sikuliaq)
+    sik_v = ld_node(sikuliaq_ld, "Vehicle") or {}
+    check_case(
+        "sikuliaq json ld parties",
+        (sik_v.get("owner") or {}).get("name") == "National Science Foundation"
+        and (ld_prop(sik_v, "Operator") or {}).get("value") == "University of Alaska Fairbanks"
+        and "url" not in (sik_v.get("owner") or {}),
+    )
+
+    crumb = ld_node(atlantis, "BreadcrumbList") or {}
+    items = crumb.get("itemListElement") or []
+    check_case(
+        "breadcrumb trail",
+        len(items) == 2
+        and items[0].get("name") == "Vessel directory"
+        and items[1].get("name") == "Atlantis"
+        and "Home" not in json.dumps(crumb),
+    )
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))
         return 1

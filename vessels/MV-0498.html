@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kairei",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0498.html",
-  "description": "Kairei (MV-0498). IMO 9165920. MMSI 431899000. Operator: Nippon Marine Enterprises, Ltd.. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9165920"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0498.html#vessel",
+      "name": "Kairei",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0498.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0498.html",
+      "description": "Kairei (MV-0498). IMO 9165920. MMSI 431899000. Operator: Nippon Marine Enterprises, Ltd.. Status: Retired.",
+      "callSign": "JRZH",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9165920"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "431899000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "49ZR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9216"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0498"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "562"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q11263537",
+          "url": "https://www.wikidata.org/wiki/Q11263537"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "JAMSTEC"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Nippon Marine Enterprises, Ltd."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Yokosuka-city, Japan"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 104.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1997"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 4628
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11263537",
+        "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "431899000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0498.html",
+      "url": "https://researchvessels.org/vessels/MV-0498.html",
+      "name": "Kairei · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0498.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0498.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "49ZR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9216"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0498"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q11263537",
-      "url": "https://www.wikidata.org/wiki/Q11263537"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0498.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kairei",
+          "item": "https://researchvessels.org/vessels/MV-0498.html"
+        }
+      ]
     }
-  ],
-  "callSign": "JRZH",
-  "owner": {
-    "@type": "Organization",
-    "name": "JAMSTEC"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q11263537"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

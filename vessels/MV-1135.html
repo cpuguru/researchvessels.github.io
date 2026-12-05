@@ -21,58 +21,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Wega",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1135.html",
-  "description": "Wega (MV-1135). IMO 8901054. MMSI 211205970. Operator: BSH (Federal Maritime and Hydrographic Agency). Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8901054"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1135.html#vessel",
+      "name": "Wega",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1135.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1135.html",
+      "description": "Wega (MV-1135). IMO 8901054. MMSI 211205970. Operator: BSH (Federal Maritime and Hydrographic Agency). Status: Listed.",
+      "callSign": "DBBC",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8901054"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "211205970"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "06AC",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/06AC/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "186"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1135"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "264"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q2554116",
+          "url": "https://www.wikidata.org/wiki/Q2554116"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Federal Ministry of Transport, Building and Housing"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "BSH (Federal Maritime and Hydrographic Agency)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Hamburg, Germany"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 52,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1990"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 969
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2554116",
+        "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "211205970"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1135.html",
+      "url": "https://researchvessels.org/vessels/MV-1135.html",
+      "name": "Wega · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1135.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1135.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "06AC",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06AC/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "186"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1135"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q2554116",
-      "url": "https://www.wikidata.org/wiki/Q2554116"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1135.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wega",
+          "item": "https://researchvessels.org/vessels/MV-1135.html"
+        }
+      ]
     }
-  ],
-  "callSign": "DBBC",
-  "owner": {
-    "@type": "Organization",
-    "name": "Federal Ministry of Transport, Building and Housing"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q2554116"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

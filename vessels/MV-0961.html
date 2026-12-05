@@ -21,31 +21,121 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Seward Johnson II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0961.html",
-  "description": "Seward Johnson II (MV-0961). Operator: Harbor Branch Oceanographic Institution (HBOI). Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0961"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0961.html#vessel",
+      "name": "Seward Johnson II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0961.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0961.html",
+      "description": "Seward Johnson II (MV-0961). Operator: Harbor Branch Oceanographic Institution (HBOI). Status: Unconfirmed.",
+      "callSign": "WST4798",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0961"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "460"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Harbor Branch Oceanographic Institution (HBOI)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Harbor Branch Oceanographic Institution (HBOI)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Ft. Pierce, Florida, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length overall",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 51.206,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1982"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 288.19
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/RV_Atlantic_Explorer"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0961.html",
+      "url": "https://researchvessels.org/vessels/MV-0961.html",
+      "name": "Seward Johnson II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0961.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0961.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0961.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seward Johnson II",
+          "item": "https://researchvessels.org/vessels/MV-0961.html"
+        }
+      ]
     }
-  ],
-  "callSign": "WST4798",
-  "owner": {
-    "@type": "Organization",
-    "name": "Harbor Branch Oceanographic Institution (HBOI)"
-  },
-  "sameAs": [
-    "https://en.wikipedia.org/wiki/RV_Atlantic_Explorer"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

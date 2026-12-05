@@ -21,53 +21,138 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Amundsen (CCGS)",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0056.html",
-  "description": "Amundsen (CCGS) (MV-0056). IMO 7510846. MMSI 316050000. Operator: Amundsen Science. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "7510846"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0056.html#vessel",
+      "name": "Amundsen (CCGS)",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0056.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0056.html",
+      "description": "Amundsen (CCGS) (MV-0056). IMO 7510846. MMSI 316050000. Operator: Amundsen Science. Status: Unconfirmed.",
+      "callSign": "CGDT",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "7510846"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "316050000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "18DL",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/18DL/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0056"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "777"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q3285706",
+          "url": "https://www.wikidata.org/wiki/Q3285706"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Federal Goverment of Canada"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Amundsen Science"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Québec City, Quebec, Canada"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 98,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1978"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3285706"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "316050000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0056.html",
+      "url": "https://researchvessels.org/vessels/MV-0056.html",
+      "name": "Amundsen (CCGS) · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0056.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0056.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "18DL",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18DL/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0056"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q3285706",
-      "url": "https://www.wikidata.org/wiki/Q3285706"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0056.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Amundsen (CCGS)",
+          "item": "https://researchvessels.org/vessels/MV-0056.html"
+        }
+      ]
     }
-  ],
-  "callSign": "CGDT",
-  "owner": {
-    "@type": "Organization",
-    "name": "Federal Goverment of Canada"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q3285706"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

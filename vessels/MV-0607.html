@@ -21,53 +21,128 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Mary Sears",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0607.html",
-  "description": "Mary Sears (MV-0607). IMO 9207077. MMSI 303859000. Operator: Military Sealift Command. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9207077"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0607.html#vessel",
+      "name": "Mary Sears",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0607.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0607.html",
+      "description": "Mary Sears (MV-0607). IMO 9207077. MMSI 303859000. Operator: Military Sealift Command. Status: Unconfirmed.",
+      "callSign": "NRFR",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9207077"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "303859000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "39CM",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/39CM/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0607"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q7866607",
+          "url": "https://www.wikidata.org/wiki/Q7866607"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "US Navy"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Military Sealift Command"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Norfolk, Virginia, United States"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 100,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7866607"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "303859000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0607.html",
+      "url": "https://researchvessels.org/vessels/MV-0607.html",
+      "name": "Mary Sears · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0607.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0607.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "39CM",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/39CM/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0607"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q7866607",
-      "url": "https://www.wikidata.org/wiki/Q7866607"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0607.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mary Sears",
+          "item": "https://researchvessels.org/vessels/MV-0607.html"
+        }
+      ]
     }
-  ],
-  "callSign": "NRFR",
-  "owner": {
-    "@type": "Organization",
-    "name": "US Navy"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q7866607"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

@@ -21,59 +21,145 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Aurora Australis",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0118.html",
-  "description": "Aurora Australis (MV-0118). IMO 8717283. MMSI 503043000. Operator: P&O Polar Australia Pty Ltd. Status: Retired.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "8717283"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0118.html#vessel",
+      "name": "Aurora Australis",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0118.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0118.html",
+      "description": "Aurora Australis (MV-0118). IMO 8717283. MMSI 503043000. Operator: P&O Polar Australia Pty Ltd. Status: Retired.",
+      "callSign": "VNAA",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "8717283"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "503043000"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "09AR",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/09AR/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "533"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0118"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "173"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q5765948",
+          "url": "https://www.wikidata.org/wiki/Q5765948"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Antarctic Shipping Pty Ltd"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "P&O Polar Australia Pty Ltd"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Port of Hobart, Australia"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 94.9,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 6574
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Retired"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5765948",
+        "https://en.wikipedia.org/wiki/Aurora_Australis_%28icebreaker%29",
+        "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "503043000"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0118.html",
+      "url": "https://researchvessels.org/vessels/MV-0118.html",
+      "name": "Aurora Australis · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0118.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0118.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "09AR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09AR/"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "533"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0118"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Wikidata",
-      "value": "Q5765948",
-      "url": "https://www.wikidata.org/wiki/Q5765948"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0118.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Aurora Australis",
+          "item": "https://researchvessels.org/vessels/MV-0118.html"
+        }
+      ]
     }
-  ],
-  "callSign": "VNAA",
-  "owner": {
-    "@type": "Organization",
-    "name": "Antarctic Shipping Pty Ltd"
-  },
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q5765948",
-    "https://en.wikipedia.org/wiki/Aurora_Australis_%28icebreaker%29"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

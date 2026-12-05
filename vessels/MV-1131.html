@@ -21,39 +21,124 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Water Guardian",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-1131.html",
-  "description": "Water Guardian (MV-1131). Operator: Environment Agency, National Marine Service. Status: Unconfirmed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "ICES platform code",
-      "value": "74WN",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74WN/"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-1131.html#vessel",
+      "name": "Water Guardian",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-1131.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-1131.html",
+      "description": "Water Guardian (MV-1131). Operator: Environment Agency, National Marine Service. Status: Unconfirmed.",
+      "callSign": "MPUJ4",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICES platform code",
+          "value": "74WN",
+          "url": "https://vocab.nerc.ac.uk/collection/C17/current/74WN/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "WOD platform code",
+          "value": "9087"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-1131"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "researchvessels.org shipID",
+          "value": "542"
+        }
+      ],
+      "owner": {
+        "@type": "Organization",
+        "name": "Environment Agency, National Marine Service"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "Environment Agency, National Marine Service"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "United Kingdom"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 16.4,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "1992"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 51.31
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Unconfirmed"
+        }
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "WOD platform code",
-      "value": "9087"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-1131.html",
+      "url": "https://researchvessels.org/vessels/MV-1131.html",
+      "name": "Water Guardian · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-1131.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-1131.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-1131"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-1131.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Water Guardian",
+          "item": "https://researchvessels.org/vessels/MV-1131.html"
+        }
+      ]
     }
-  ],
-  "callSign": "MPUJ4",
-  "owner": {
-    "@type": "Organization",
-    "name": "Environment Agency, National Marine Service"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>

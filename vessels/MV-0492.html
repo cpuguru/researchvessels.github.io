@@ -21,36 +21,122 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Vehicle",
-  "name": "Kaharoa II",
-  "additionalType": "Research vessel",
-  "url": "https://researchvessels.org/vessels/MV-0492.html",
-  "description": "Kaharoa II (MV-0492). IMO 9968372. MMSI 512207100. Operator: NIWA Vessel Management Ltd. Status: Listed.",
-  "identifier": [
+  "@graph": [
     {
-      "@type": "PropertyValue",
-      "propertyID": "IMO",
-      "value": "9968372"
+      "@type": "Vehicle",
+      "@id": "https://researchvessels.org/vessels/MV-0492.html#vessel",
+      "name": "Kaharoa II",
+      "additionalType": "Research vessel",
+      "url": "https://researchvessels.org/vessels/MV-0492.html",
+      "mainEntityOfPage": "https://researchvessels.org/vessels/MV-0492.html",
+      "description": "Kaharoa II (MV-0492). IMO 9968372. MMSI 512207100. Operator: NIWA Vessel Management Ltd. Status: Listed.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "IMO",
+          "value": "9968372"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "MMSI",
+          "value": "512207100"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ResearchVessels.org registry id",
+          "value": "MV-0492"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Operator",
+          "value": "NIWA Vessel Management Ltd"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Flag / country",
+          "value": "New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Homeport",
+          "value": "Wellington, New Zealand"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Length",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": 36.1,
+            "unitCode": "MTR",
+            "unitText": "m"
+          }
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Year built",
+          "value": "2024"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gross tonnage (ITC)",
+          "value": 492
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Registry status",
+          "value": "Listed"
+        }
+      ],
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/RV_Kaharoa_II",
+        "https://niwa.co.nz/vessels/kaharoa-ii"
+      ],
+      "subjectOf": {
+        "@type": "Dataset",
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ResearchVessels.org",
+        "url": "https://researchvessels.org/"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "MMSI",
-      "value": "512207100"
+      "@type": "WebPage",
+      "@id": "https://researchvessels.org/vessels/MV-0492.html",
+      "url": "https://researchvessels.org/vessels/MV-0492.html",
+      "name": "Kaharoa II · ResearchVessels.org",
+      "isPartOf": {
+        "@id": "https://researchvessels.org/#vessel-registry"
+      },
+      "mainEntity": {
+        "@id": "https://researchvessels.org/vessels/MV-0492.html#vessel"
+      },
+      "breadcrumb": {
+        "@id": "https://researchvessels.org/vessels/MV-0492.html#breadcrumb"
+      }
     },
     {
-      "@type": "PropertyValue",
-      "propertyID": "ResearchVessels.org registry id",
-      "value": "MV-0492"
+      "@type": "BreadcrumbList",
+      "@id": "https://researchvessels.org/vessels/MV-0492.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vessel directory",
+          "item": "https://researchvessels.org/vessels.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaharoa II",
+          "item": "https://researchvessels.org/vessels/MV-0492.html"
+        }
+      ]
     }
-  ],
-  "sameAs": [
-    "https://en.wikipedia.org/wiki/RV_Kaharoa_II"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "ResearchVessels.org",
-    "url": "https://researchvessels.org"
-  }
+  ]
 }
 </script>
 </head>
