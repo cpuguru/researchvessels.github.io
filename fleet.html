@@ -30,7 +30,17 @@
 <div class="row g-2 align-items-end mb-2" id="shipTools" hidden>
 <div class="col-12 col-md-6 col-lg-4"><label class="form-label fw-semibold small mb-1" for="shipQ">Filter this list</label><input class="form-control form-control-sm" id="shipQ" type="search" maxlength="80" autocomplete="off" placeholder="Ship name or organization"></div>
 </div>
-<div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><caption class="visually-hidden" id="shipCap">Ships for the organization or funding agency selected above</caption><thead class="table-light"><tr id="shipHead"><th scope="col">Vessel</th><th scope="col">Status</th><th scope="col">Operator</th><th scope="col">Owner</th><th scope="col">Built</th><th scope="col">Length</th><th scope="col" id="cruiseCol">Legacy cruises</th><th scope="col">Record completeness</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small text-body-secondary mb-2">Click a column heading to sort; click it again to reverse.</p>
+<div class="table-responsive rv-scroll border rounded bg-white"><table class="table table-striped table-hover table-sm align-middle mb-0"><caption class="visually-hidden" id="shipCap">Ships for the organization or funding agency selected above</caption><thead class="table-light"><tr id="shipHead">
+<th scope="col" aria-sort="ascending"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="name">Vessel</button></th>
+<th aria-sort="none" scope="col"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="status">Status</button></th>
+<th aria-sort="none" scope="col"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="operator">Operator</button></th>
+<th aria-sort="none" scope="col"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="owner">Owner</button></th>
+<th aria-sort="none" scope="col"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="built">Built</button></th>
+<th aria-sort="none" scope="col" class="text-nowrap"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="len">Length</button></th>
+<th aria-sort="none" scope="col" id="cruiseCol"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="cruises">Legacy cruises</button></th>
+<th aria-sort="none" scope="col" class="text-nowrap"><button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none" data-sort="complete">Record completeness</button></th>
+</tr></thead><tbody id="rows"></tbody></table></div>
 <nav class="flex-wrap align-items-center gap-2 mt-2" id="shipPager" aria-label="Ship list pages" hidden>
 <button type="button" class="btn btn-sm btn-outline-secondary" id="shipPrev">Previous</button>
 <span class="small text-body-secondary" id="shipPage" aria-live="polite"></span>
@@ -48,8 +58,17 @@ document.addEventListener('DOMContentLoaded',()=>{
  fillYears($('fromYear'));fillYears($('toYear'));
  const ag={};Object.values(C).flat().forEach(r=>{if(r[ai])ag[r[ai]]=(ag[r[ai]]||0)+1});
  Object.entries(ag).sort((a,b)=>b[1]-a[1]).slice(0,40).forEach(([a,n])=>$('agency').append(h('option',{value:a},a+' ('+n.toLocaleString()+' cruises)')));
- const ALL='all', PAGE=100;
+ const ALL='all', PAGE=100, SORTS=['name','org','status','operator','owner','built','len','cruises','complete'];
+ const SB='btn btn-link btn-sm p-0 fw-semibold text-dark text-decoration-none';
  let page=0, pageKey='';
+ let sk='name',dir=1;
+ if(SORTS.includes(RV.qs('sort')))sk=RV.qs('sort');
+ if(RV.qs('dir')==='desc')dir=-1;
+ const coll=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+ const empty=v=>v==null||String(v).trim()==='';
+ const txt=(a,b,d)=>{const ea=empty(a),eb=empty(b);if(ea&&eb)return 0;if(ea)return 1;if(eb)return -1;return coll.compare(String(a),String(b))*d};
+ const num=(a,b,d)=>{const na=Number(a),nb=Number(b),ea=a==null||a===''||!Number.isFinite(na),eb=b==null||b===''||!Number.isFinite(nb);if(ea&&eb)return 0;if(ea)return 1;if(eb)return -1;return (na-nb)*d};
+ const byName=(a,b)=>txt(a.name,b.name,1)||String(a.id||'').localeCompare(String(b.id||''));
  const fleetIndex=(()=>{
   const F=window.RV_FLEETS,list=F&&Array.isArray(F.memberships)?F.memberships:[],vessels=F&&F.vessels&&typeof F.vessels==='object'?F.vessels:{};
   const known=new Set(V.map(v=>v.id)),out=[],sets={};
@@ -83,7 +102,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('org').replaceChildren(h('option',{value:ALL},'All organizations ('+total+')'),...entries.map(([o,n])=>h('option',{value:o},o+' ('+n+')')));
   const opts=[...$('org').options];
   if(want&&opts.some(o=>o.value===want))$('org').value=want;
-  else if(opts[1])$('org').value=opts[1].value;
+  else $('org').value=ALL;
  }
  function range(){
   const a=$('fromYear').value,b=$('toYear').value,active=!!(a||b);
@@ -100,6 +119,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    const fl=$('fleet').value;if(fl)u.searchParams.set('fleet',fl);else u.searchParams.delete('fleet');
    if(a)u.searchParams.set('from',a);else u.searchParams.delete('from');
    if(b)u.searchParams.set('to',b);else u.searchParams.delete('to');
+   if(sk!=='name')u.searchParams.set('sort',sk);else u.searchParams.delete('sort');
+   if(dir<0)u.searchParams.set('dir','desc');else u.searchParams.delete('dir');
    const next=u.pathname+u.search+u.hash;if(next!==location.pathname+location.search+location.hash)history.replaceState(null,'',next);
   }catch(err){}
  }
@@ -141,18 +162,31 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('barlab').replaceChildren(h('span',{},'1991'),h('span',{},'2003'),h('span',{},'2015'));
   const ag2={};chartRows.forEach(r=>{const x=r[ai]||'not recorded';ag2[x]=(ag2[x]||0)+1});
   $('agencies').replaceChildren(h('span',{class:'me-1'},'Funding agencies recorded:'),...Object.entries(ag2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x,n])=>h('span',{class:'badge bg-primary-subtle text-primary-emphasis'},x+': '+n)));
-  $('cruiseCol').textContent=active?'Cruises in range':'Legacy cruises';
+  const cruiseBtn=$('cruiseCol').querySelector('[data-sort]');
+  if(cruiseBtn)cruiseBtn.textContent=active?'Cruises in range':'Legacy cruises';
   $('shipCap').textContent=agency?'Ships with cruises funded by the agency selected above':showOrg?(mem?'Ships in the selected fleet for all organizations':'Ships for all organizations'):(mem?'Ships in the selected fleet for the organization selected above':'Ships for the organization selected above');
   const head=$('shipHead');
   let orgTh=$('orgHead');
-  if(showOrg){if(!orgTh){orgTh=h('th',{scope:'col',id:'orgHead','aria-sort':'ascending'},'Organization');head.insertBefore(orgTh,head.children[1]||null)}}
+  if(showOrg){if(!orgTh){orgTh=h('th',{scope:'col',id:'orgHead','aria-sort':'none'},h('button',{type:'button',class:SB,'data-sort':'org'},'Organization'));head.insertBefore(orgTh,head.children[1]||null)}}
   else if(orgTh)orgTh.remove();
-  const byOrg=(a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),undefined,{sensitivity:'base',numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id||'').localeCompare(String(b.id||''));
-  const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'})||String(a.id||'').localeCompare(String(b.id||''));
-  const sorted=mem?[...ships].sort(byName):showOrg?[...ships].sort(byOrg):[...ships].sort((a,b)=>a.name.localeCompare(b.name));
+  const cruiseVal=v=>{const total=(C[v.id]||[]).length,n=matching(v,agency,from,to,active).length;return active?n:(total||null)};
+  const cmp=(a,b)=>{let c=0;
+   if(sk==='len')c=num(a.len,b.len,dir);
+   else if(sk==='built')c=num(a.built,b.built,dir);
+   else if(sk==='cruises')c=num(cruiseVal(a),cruiseVal(b),dir);
+   else if(sk==='complete')c=num(RV.completeness(a),RV.completeness(b),dir);
+   else if(sk==='org')c=txt(a[k],b[k],dir);
+   else if(sk==='status')c=txt(a.status,b.status,dir);
+   else if(sk==='operator')c=txt(a.operator,b.operator,dir);
+   else if(sk==='owner')c=txt(a.owner,b.owner,dir);
+   else c=txt(a.name,b.name,dir);
+   return c||(sk==='name'?String(a.id||'').localeCompare(String(b.id||'')):byName(a,b));
+  };
+  const sorted=[...ships].sort(cmp);
+  document.querySelectorAll('#shipHead th[scope="col"]').forEach(th=>{const b=th.querySelector('[data-sort]');if(!b)return;const key=b.getAttribute('data-sort');th.setAttribute('aria-sort',key===sk?(dir>0?'ascending':'descending'):'none')});
   const qRaw=showOrg?$('shipQ').value.trim().slice(0,80):'';
   const q=qRaw.toLowerCase();
-  const viewKey=[agency,k,showOrg?ALL:o,mem?mem.id:'',from,to,q].join('|');
+  const viewKey=[agency,k,showOrg?ALL:o,mem?mem.id:'',from,to,q,sk,String(dir)].join('|');
   if(viewKey!==pageKey){page=0;pageKey=viewKey}
   const listed=q?sorted.filter(v=>[v.name,v[k],v.owner,v.operator].some(x=>x!=null&&String(x).toLowerCase().includes(q))):sorted;
   $('shipTools').hidden=!showOrg;
@@ -218,11 +252,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('shipQ').addEventListener('input',draw);
  $('shipPrev').addEventListener('click',()=>{if(page>0)page--;draw()});
  $('shipNext').addEventListener('click',()=>{page++;draw()});
+ $('shipHead').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-sort]');if(!b||!$('shipHead').contains(b))return;
+  const key=b.getAttribute('data-sort');if(!SORTS.includes(key))return;
+  if(key===sk)dir=-dir;else{sk=key;dir=1}
+  draw();
+ });
  orgs();fillFleet();
  const qRole=RV.qs('role');if(qRole==='operator'||qRole==='owner'){$('role').value=qRole;orgs()}
  const qAg=RV.qs('agency');if(qAg&&![...$('agency').options].some(o=>o.value===qAg))$('agency').append(h('option',{value:qAg},qAg));if(qAg&&[...$('agency').options].some(o=>o.value===qAg))$('agency').value=qAg;
- const qOrg=RV.qs('org');if(!qOrg&&!qAg){if($('fleet').value)$('org').value=ALL;else{const n=[...$('org').options].find(o=>o.value==='NOAA');if(n)$('org').value='NOAA'}}
- if(qOrg===ALL){const qq=RV.qs('q');if(qq)$('shipQ').value=qq.slice(0,80)}
+ if($('org').value===ALL){const qq=RV.qs('q');if(qq)$('shipQ').value=qq.slice(0,80)}
  let fy=parseY('from'),ty=parseY('to');if(fy&&ty&&+fy>+ty){const t=fy;fy=ty;ty=t}
  setRange(fy,ty);
  draw();
