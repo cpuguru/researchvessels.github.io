@@ -636,9 +636,17 @@
   accPanels().forEach(p=>setPanelOpen(p,open));
   syncExpandBtn();
  }
+ function queryParam(name){
+  try{return String(new URLSearchParams(location.search).get(name)||'').toLowerCase()}catch(err){return ''}
+ }
  function expandAllRequested(){
   if(location.hash.replace(/^#/,'')==='all')return true;
-  try{return new URLSearchParams(location.search).get('expand')==='all'}catch(err){return false}
+  return queryParam('expand')==='all';
+ }
+ function collapseAllRequested(){
+  const e=queryParam('expand');
+  const c=queryParam('collapse');
+  return e==='none'||e==='0'||e==='closed'||c==='all'||c==='1'||c==='true';
  }
  function ensureShell(root){
   if(builtShell)return;
@@ -647,8 +655,8 @@
   const prog=h('div',{class:'progress mb-1',id:'core-progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0','aria-labelledby':'core-progress-text'},bar);
   const acc=h('div',{class:'accordion',id:'core-acc'});
   const hash=location.hash.replace(/^#/,'');
-  const openAll=expandAllRequested();
-  const openId=SECTIONS.some(s=>s.id===hash)?hash:'core-identity';
+  const openAll=expandAllRequested()||!collapseAllRequested();
+  const openId=!openAll&&SECTIONS.some(s=>s.id===hash)?hash:'';
   const panelIds=[];
   SECTIONS.forEach(s=>{
    const panelId=s.id+'-panel';

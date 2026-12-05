@@ -126,6 +126,9 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 /* Core profile: changed fields are labelled in text as well as outlined. */
 #core-acc .accordion-button{white-space:normal}
 #core-acc .accordion-item{scroll-margin-top:72px}
+/* Operator portal Download PDF / Print: filled brand navy, default size, extra gap from the vessel picker. */
+.rv-core-export{margin-top:.25rem}
+.rv-core-export .btn{font-weight:600;min-width:9rem}
 .rv-changed{border-color:#997404 !important;box-shadow:0 0 0 .15rem rgba(153,116,4,.25)}
 .rv-changed-flag{color:#7a5b04;font-weight:600}
 #core-public dt{overflow-wrap:anywhere}
@@ -147,6 +150,7 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  #core-print-root table{width:100%;border-collapse:collapse;margin:0 0 10pt}
  #core-print-root th,#core-print-root td{border:1px solid #000;padding:3pt 6pt;text-align:left;vertical-align:top}
  #core-print-root a{color:#000}
+ #core-acc .accordion-collapse{display:block !important;height:auto !important;overflow:visible !important;visibility:visible !important}
 }
 
 /* Core profile embed. Same navy and accent as the vessel PDF, and it stays inside the iframe. */
