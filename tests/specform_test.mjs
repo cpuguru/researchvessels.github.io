@@ -26,6 +26,10 @@ ok('specform.js pins pdf-lib 1.17.1 with sha384 SRI',
   &&specJs.includes('sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI')
   &&specJs.includes("FORM_VERSION='rv-spec-1'")
   &&specJs.includes('ships@oceandata.org'));
+ok('specform.js reads needs_operator_confirmation and names confirm boxes key__confirmed',
+  specJs.includes('needs_operator_confirmation')
+  &&specJs.includes("key+'__confirmed'")
+  &&specJs.includes('Sources differ, please confirm or correct'));
 ok('specform.js builds the file with createElement and textContent',
   /document\.createElement\('script'\)/.test(specJs)&&/textContent/.test(specJs)&&/createObjectURL/.test(specJs));
 ok('interactive vessel page mounts the download button with createElement',
@@ -164,6 +168,9 @@ if(expected){
   ok('Atlantis prefill_count matches the number of filled schema fields',
     atlMap.prefill_count&&atlMap.prefill_count.text===String(Object.keys(expected).length),
     {count:atlMap.prefill_count&&atlMap.prefill_count.text,n:Object.keys(expected).length});
+  ok('Atlantis live overlay has no confirm checkboxes yet',
+    !(parsed.fields||[]).some(f=>/__confirmed$/.test(f.name)),
+    (parsed.fields||[]).filter(f=>/__confirmed$/.test(f.name)).map(f=>f.name));
 }
 
 const b64=parsed?await ev(`(async()=>{
@@ -174,9 +181,24 @@ const b64=parsed?await ev(`(async()=>{
   for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
   return btoa(s);
 })()`):null;
+function extractPdfText(pdfPath){
+  const py='import sys\nfrom pathlib import Path\ntry:\n import pypdfium2 as pdfium\nexcept ImportError:\n sys.exit(2)\npdf=pdfium.PdfDocument(sys.argv[1])\nfor i in range(len(pdf)):\n print(pdf[i].get_textpage().get_text_bounded())\n';
+  const r=spawnSync('python3',['-c',py,pdfPath],{encoding:'utf8'});
+  if(r.status===2)return {ok:false,skipped:true,text:''};
+  return {ok:r.status===0,text:r.stdout||'',err:r.stderr||''};
+}
 if(b64){
-  fs.writeFileSync(path.join(__OUT,'specform_atlantis.pdf'),Buffer.from(b64,'base64'));
+  const atlBuf=Buffer.from(b64,'base64');
+  fs.writeFileSync(path.join(__OUT,'specform_atlantis.pdf'),atlBuf);
   ok('wrote Atlantis PDF fixture',fs.existsSync(path.join(__OUT,'specform_atlantis.pdf')));
+  const atlText=extractPdfText(path.join(__OUT,'specform_atlantis.pdf'));
+  if(atlText.skipped){
+    ok('PDF text extract is optional when pypdfium2 is not installed',true,{skipped:true});
+  }else{
+    ok('Atlantis PDF does not print the per-field Sources differ prompt when overlay flags are absent',
+      atlText.ok&&!atlText.text.includes('Sources differ, please confirm or correct'),
+      {ok:atlText.ok,has:atlText.text.includes('Sources differ, please confirm or correct')});
+  }
 }
 
 await ev(`localStorage.setItem('rv-theme','light')`);
@@ -251,6 +273,77 @@ ok('generated Atlantis PDF has every schema field and matching prefill',
   genParsed&&genCov.missing.length===0&&genMap.vessel_id&&genMap.vessel_id.text==='MV-0112'
   &&genMap.supports_rov&&(genMap.supports_rov.selected||[]).includes('yes'),
   {missing:genCov.missing.slice(0,8),rov:genMap.supports_rov});
+ok('generated Atlantis prefill JSON omits confirm when the overlay has no flags',
+  genBtn&&genBtn.json&&!genBtn.json.confirm,genBtn&&genBtn.json&&genBtn.json.confirm);
+
+const fixture=await ev(`(async()=>{
+  if(!window.RV_SPECFORM)return {ok:false};
+  const out=await RV_SPECFORM.buildPdf({
+    vessel_id:'DEMO-CONFIRM',
+    vessel_name:'Confirm Fixture',
+    blank:false,
+    nameEditable:false,
+    fields:{
+      fuel_capacity_m3:{
+        value:7.57,
+        unit:'m3',
+        needs_operator_confirmation:true,
+        alternates:[
+          {value:416,unit:'m3',source:'https://example.org/operator-sheet'},
+          {value:8.2,unit:'m3',source_url:'https://example.org/other'}
+        ]
+      },
+      supports_rov:{
+        value:true,
+        needs_operator_confirmation:true,
+        alternates:[{value:false,unit:'',source:'https://example.org/other'}]
+      }
+    }
+  });
+  window.__specPdf=new Blob([out.bytes],{type:'application/pdf'});
+  return {ok:true,count:out.count,version:out.version,bytes:out.bytes.length};
+})()`);
+ok('fixture PDF built from sourced fields with needs_operator_confirmation',fixture&&fixture.ok&&fixture.bytes>1000,fixture);
+let fixtureParsed=null;
+if(fixture&&fixture.ok){
+  fixtureParsed=await ev(PARSE);
+}
+const fixtureMap=fixtureParsed?byName(fixtureParsed):{};
+const fixtureCov=fixtureParsed?schemaCoverage(fixtureParsed,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+ok('fixture PDF still contains every schema field',fixtureParsed&&fixtureCov.missing.length===0&&fixtureCov.wrong.length===0,fixtureCov);
+ok('fixture PDF has fuel_capacity_m3__confirmed and supports_rov__confirmed checkboxes unchecked',
+  fixtureMap['fuel_capacity_m3__confirmed']&&fixtureMap['fuel_capacity_m3__confirmed'].type==='checkbox'&&fixtureMap['fuel_capacity_m3__confirmed'].checked===false
+  &&fixtureMap['supports_rov__confirmed']&&fixtureMap['supports_rov__confirmed'].type==='checkbox'&&fixtureMap['supports_rov__confirmed'].checked===false,
+  {fuel:fixtureMap['fuel_capacity_m3__confirmed'],rov:fixtureMap['supports_rov__confirmed']});
+ok('fixture PDF prefills the disputed values',
+  fixtureMap.fuel_capacity_m3&&fixtureMap.fuel_capacity_m3.text==='7.57'
+  &&fixtureMap.supports_rov&&(fixtureMap.supports_rov.selected||[]).includes('yes'),
+  {fuel:fixtureMap.fuel_capacity_m3,rov:fixtureMap.supports_rov});
+const fixtureB64=fixtureParsed?await ev(`(async()=>{
+  const buf=await window.__specPdf.arrayBuffer();
+  const bytes=new Uint8Array(buf);
+  let s='';
+  const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+  return btoa(s);
+})()`):null;
+if(fixtureB64){
+  const fixtureBuf=Buffer.from(fixtureB64,'base64');
+  const fixturePath=path.join(__OUT,'specform_confirm_fixture.pdf');
+  fs.writeFileSync(fixturePath,fixtureBuf);
+  const fxText=extractPdfText(fixturePath);
+  if(fxText.skipped){
+    ok('PDF text extract is optional when pypdfium2 is not installed',true,{skipped:true});
+  }else{
+    ok('fixture PDF prints Sources differ and the alternate values',
+      fxText.ok
+      &&fxText.text.includes('Sources differ, please confirm or correct')
+      &&fxText.text.includes('416 m3')
+      &&fxText.text.includes('example.org/operator-sheet')
+      &&fxText.text.includes('Confirm this field'),
+      {ok:fxText.ok,hasMsg:fxText.text.includes('Sources differ, please confirm or correct'),has416:fxText.text.includes('416 m3')});
+  }
+}
 
 const errors=t.T.errors.filter(e=>!/source map|sourcemap/i.test(String(e)));
 ok('no console errors while generating spec forms',errors.length===0,errors.slice(0,5));

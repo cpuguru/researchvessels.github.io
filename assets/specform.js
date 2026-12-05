@@ -1,7 +1,10 @@
 /* Fillable vessel specification PDF (Stage 1). Runs in the browser.
    pdf-lib is loaded from a pinned CDN URL with SRI on first click.
    Field names match data/schema/vessel_spec_fields.json keys. Values go
-   through text nodes and AcroForm APIs, not HTML injection. */
+   through text nodes and AcroForm APIs, not HTML injection.
+   If a sourced field or overlay entry sets needs_operator_confirmation,
+   the PDF highlights that field, prints alternate values, and adds a
+   <key>__confirmed checkbox. Absent flags are a no-op. */
 (function(){
 'use strict';
 const FORM_VERSION='rv-spec-1';
@@ -112,6 +115,70 @@ function normalizeFields(raw,cat){
  });
  return out;
 }
+function confirmFieldName(key){return key+'__confirmed'}
+function flagTrue(v){return v===true||v==='true'||v===1}
+function altSource(item){
+ if(!item||typeof item!=='object')return '';
+ const s=item.source||item.source_url||item.source_name;
+ if(s==null)return '';
+ const t=String(s).trim();
+ if(!t||/^\s*(javascript|data|vbscript):/i.test(t))return '';
+ return pdfText(t,80);
+}
+function normalizeAlternates(raw){
+ const list=Array.isArray(raw)?raw:(raw&&typeof raw==='object'&&(own(raw,'value')||own(raw,'unit')||own(raw,'source')||own(raw,'source_url'))?[raw]:[]);
+ const out=[];
+ list.forEach(item=>{
+  if(item==null)return;
+  if(typeof item!=='object'){
+   const t=pdfText(item,40);
+   if(t)out.push({value:t,unit:'',source:''});
+   return;
+  }
+  let value='';
+  if(typeof item.value==='boolean')value=item.value?'yes':'no';
+  else if(typeof item.value==='number'&&isFinite(item.value))value=numText(item.value);
+  else if(item.value!=null)value=pdfText(item.value,40);
+  const unit=item.unit==null?'':pdfText(item.unit,12);
+  const source=altSource(item);
+  if(value===''&&unit===''&&source==='')return;
+  out.push({value,unit,source});
+ });
+ return out;
+}
+function confirmationFor(field){
+ if(field==null||typeof field!=='object'||Array.isArray(field))return null;
+ if(!flagTrue(field.needs_operator_confirmation))return null;
+ return {needs:true,alternates:normalizeAlternates(field.alternates)};
+}
+function overlayFieldsFor(id){
+ const C=window.RV_SPECS_CURATED;
+ if(!id||!C||!C.vessels||!own(C.vessels,id))return {};
+ const f=C.vessels[id].fields;
+ return f&&typeof f==='object'&&!Array.isArray(f)?f:{};
+}
+function confirmationMap(fields,overlay,extra){
+ const out={};
+ function take(src){
+  Object.keys(src||{}).forEach(key=>{
+   const info=confirmationFor(src[key]);
+   if(info)out[key]=info;
+  });
+ }
+ take(fields);
+ take(overlay);
+ Object.keys(extra||{}).forEach(key=>{
+  const info=extra[key];
+  if(!info)return;
+  if(info===true||flagTrue(info.needs)||flagTrue(info.needs_operator_confirmation)){
+   out[key]={needs:true,alternates:normalizeAlternates(info.alternates)};
+  }else{
+   const fromField=confirmationFor(info);
+   if(fromField)out[key]=fromField;
+  }
+ });
+ return out;
+}
 function pageContext(){
  const jsonEl=document.getElementById('rv-specform-prefill');
  if(jsonEl){
@@ -121,12 +188,13 @@ function pageContext(){
    vessel_id:pdfText(parsed.vessel_id||'',40),
    vessel_name:pdfText(parsed.vessel_name||'',120),
    fields:parsed.fields&&typeof parsed.fields==='object'?parsed.fields:{},
+   confirm:parsed.confirm&&typeof parsed.confirm==='object'?parsed.confirm:{},
    blank:false,
    nameEditable:false
   };
  }
  const blank=!!document.getElementById('rv-specform-blank')&&!document.getElementById('rv-specform-download');
- if(blank)return {vessel_id:'',vessel_name:'',fields:{},blank:true,nameEditable:true};
+ if(blank)return {vessel_id:'',vessel_name:'',fields:{},confirm:{},blank:true,nameEditable:true};
  const id=(window.RV&&RV.qs)?(RV.qs('id')||''):'';
  const rec=(window.RV&&RV.byId)?RV.byId()[id]:null;
  const fields=(window.RV_SPECS&&typeof RV_SPECS.specsFor==='function')?(RV_SPECS.specsFor(id)||{}):{};
@@ -134,6 +202,7 @@ function pageContext(){
   vessel_id:pdfText(id,40),
   vessel_name:pdfText(rec&&rec.name||'',120),
   fields:fields,
+  confirm:confirmationMap(fields,overlayFieldsFor(id),{}),
   blank:false,
   nameEditable:false
  };
@@ -203,6 +272,7 @@ async function buildPdf(ctx){
  await loadDeps();
  const cat=catalog();
  const fields=normalizeFields(ctx.fields||{},cat);
+ const confirm=confirmationMap(ctx.fields||{},overlayFieldsFor(ctx.vessel_id),ctx.confirm);
  const count=Object.keys(fields).length;
  const hash=await prefillHash(fields);
  const generated=new Date().toISOString();
@@ -328,6 +398,7 @@ async function buildPdf(ctx){
   'Add notes in the notes field on each section page.',
   'Save the PDF and email it to '+CONTACT+'.',
   'Use free Adobe Acrobat Reader to fill this form. Some viewers (Apple Preview, some phone apps) can flatten or drop form fields.',
+  'If a field says Sources differ, confirm or correct it and check its confirm box.',
   'Nothing is published until it is reviewed.'
  ];
  instructions.forEach(item=>{
@@ -376,6 +447,45 @@ async function buildPdf(ctx){
   y-=8;
   const contentW=PAGE_W-MARGIN*2;
   const inputX=MARGIN+210,inputW=contentW-210;
+  const CONFIRM_MSG='Sources differ, please confirm or correct';
+  function formatAlternates(alts){
+   if(!alts||!alts.length)return 'No other value is listed. Please confirm or correct the value above.';
+   const bits=alts.map(a=>{
+    const v=a&&a.value!=null?String(a.value):'';
+    const u=a&&a.unit?(' '+a.unit):'';
+    const src=a&&a.source?(' from '+a.source):'';
+    return (v+u+src).trim();
+   }).filter(Boolean);
+   return bits.length?('Also listed: '+bits.join('; ')):'No other value is listed. Please confirm or correct the value above.';
+  }
+  function confirmLines(info){
+   if(!info)return [];
+   return [CONFIRM_MSG].concat(wrap(formatAlternates(info.alternates),font,8,contentW-24));
+  }
+  function confirmNeed(info){
+   if(!info)return 0;
+   return 16+confirmLines(info).length*11+22+14;
+  }
+  function drawConfirm(key,info){
+   if(!info)return;
+   const lines=confirmLines(info);
+   const boxH=16+lines.length*11+22;
+   ensureSpace(boxH+12);
+   const bottom=y-boxH;
+   page.drawRectangle({
+    x:MARGIN-2,y:bottom,width:contentW+4,height:boxH,
+    color:P.rgb(0.92,0.92,0.92),borderColor:black,borderWidth:0.7
+   });
+   let yy=y-10;
+   lines.forEach((line,i)=>{
+    page.drawText(line,{x:MARGIN+6,y:yy,size:8,font:i===0?fontB:font,color:black});
+    yy-=11;
+   });
+   const cbY=bottom+8;
+   checkbox(confirmFieldName(key),page,{x:MARGIN+6,y:cbY,w:11,h:11},false);
+   page.drawText('Confirm this field',{x:MARGIN+22,y:cbY+2,size:9,font,color:black});
+   y=bottom-14;
+  }
   function ensureSpace(need){
    if(y-need>56)return;
    footer(page);
@@ -391,11 +501,14 @@ async function buildPdf(ctx){
    const help=pdfText(spec.help||'',240);
    const kind=spec.type;
    const current=own(fields,key)?fields[key]:null;
+   const info=own(confirm,key)?confirm[key]:null;
    if(kind==='tags'){
     const items=enumItems(cat,spec.enum);
     const selected=new Set(Array.isArray(current)?current.map(String):[]);
     const rows=Math.ceil(items.length/2)||1;
-    ensureSpace(36+rows*18+24);
+    const extra=confirmNeed(info);
+    ensureSpace(36+rows*18+24+extra);
+    if(info)page.drawRectangle({x:MARGIN-8,y:y-(36+rows*18+extra)+8,width:4,height:36+rows*18+extra,color:black});
     page.drawText(label,{x:MARGIN,y,size:10,font:fontB,color:black});
     y-=14;
     if(help){
@@ -413,10 +526,11 @@ async function buildPdf(ctx){
      page.drawText(disp,{x:x+16,y:yy,size:9,font,color:black});
     });
     y-=rows*18+10;
+    drawConfirm(key,info);
     return;
    }
    if(kind==='array'){
-    ensureSpace(120);
+    ensureSpace(120+confirmNeed(info));
     page.drawText(label+(unit?' ('+unit+')':''),{x:MARGIN,y,size:10,font:fontB,color:black});
     y-=14;
     const arrayHelp=help+' Use a JSON array of objects, one object per item. Leave blank if unknown.';
@@ -426,11 +540,14 @@ async function buildPdf(ctx){
     const json=current==null?'':(typeof current==='string'?current:JSON.stringify(current,null,2));
     textField(key,page,{x:MARGIN,y:y-h,w:contentW,h:h},json,{multiline:true,max:8000,size:8});
     y-=h+12;
+    drawConfirm(key,info);
     return;
    }
    const helpLines=help?wrap(help,font,8,200).slice(0,3):[];
    const rowH=Math.max(26,18+helpLines.length*10);
-   ensureSpace(rowH+8);
+   const extra=confirmNeed(info);
+   ensureSpace(rowH+8+extra);
+   if(info)page.drawRectangle({x:MARGIN-8,y:y-rowH-extra+12,width:4,height:rowH+extra-4,color:black});
    page.drawText(label,{x:MARGIN,y:y,size:9,font:fontB,color:black});
    helpLines.forEach((line,i)=>{page.drawText(line,{x:MARGIN,y:y-12-i*10,size:8,font,color:gray})});
    const boxW=unit?Math.max(120,inputW-28):inputW;
@@ -451,6 +568,7 @@ async function buildPdf(ctx){
     textField(key,page,box,text,{max:500});
    }
    y-=rowH;
+   drawConfirm(key,info);
   });
   ensureSpace(70);
   page.drawText('Notes for this section',{x:MARGIN,y,size:9,font:fontB,color:black});
@@ -496,7 +614,7 @@ async function downloadFromPage(){
 
 window.RV_SPECFORM={
  FORM_VERSION,CONTACT,PDF_LIB_URL,PDF_LIB_SRI,LABEL,
- catalog,schemaKeys,tagFieldName,notesFieldName,normalizeFields,hasValue,
- pageContext,buildPdf,downloadFromPage,loadDeps,filename,pdfText
+ catalog,schemaKeys,tagFieldName,notesFieldName,confirmFieldName,normalizeFields,hasValue,
+ confirmationFor,confirmationMap,pageContext,buildPdf,downloadFromPage,loadDeps,filename,pdfText
 };
 })();

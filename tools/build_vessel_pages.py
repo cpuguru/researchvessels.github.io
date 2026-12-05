@@ -402,7 +402,76 @@ def specform_value(key: str, field: dict):
     return text or None
 
 
-def specform_payload(vid: str, name: str, spec_fields) -> dict:
+def specform_flag_true(value) -> bool:
+    return value is True or value == "true" or value == 1
+
+
+def specform_alt_source(item: dict) -> str:
+    if not isinstance(item, dict):
+        return ""
+    raw = item.get("source") or item.get("source_url") or item.get("source_name") or ""
+    text = fold_dashes(str(raw)).strip()
+    if not text or re.match(r"(?i)^\s*(javascript|data|vbscript):", text):
+        return ""
+    return text[:80]
+
+
+def specform_alternates(raw) -> list:
+    if isinstance(raw, dict) and any(k in raw for k in ("value", "unit", "source", "source_url")):
+        items = [raw]
+    elif isinstance(raw, list):
+        items = raw
+    else:
+        items = []
+    out = []
+    for item in items:
+        if item is None:
+            continue
+        if not isinstance(item, dict):
+            text = fold_dashes(str(item)).strip()
+            if text:
+                out.append({"value": text})
+            continue
+        value = item.get("value")
+        if isinstance(value, bool):
+            val = "yes" if value else "no"
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            val = str(value)
+        else:
+            val = fold_dashes(str(value)).strip() if value is not None else ""
+        unit = fold_dashes(str(item.get("unit") or "")).strip()
+        source = specform_alt_source(item)
+        if not val and not unit and not source:
+            continue
+        entry = {"value": val}
+        if unit:
+            entry["unit"] = unit
+        if source:
+            entry["source"] = source
+        out.append(entry)
+    return out
+
+
+def specform_confirm_info(field) -> dict | None:
+    if not isinstance(field, dict):
+        return None
+    if not specform_flag_true(field.get("needs_operator_confirmation")):
+        return None
+    return {"needs": True, "alternates": specform_alternates(field.get("alternates"))}
+
+
+def specform_confirm_map(spec_fields, overlay_fields) -> dict:
+    out = {}
+    src = spec_fields if isinstance(spec_fields, dict) else {}
+    overlay = overlay_fields if isinstance(overlay_fields, dict) else {}
+    for key in SPEC_CATALOG.get("fields") or {}:
+        info = specform_confirm_info(src.get(key)) or specform_confirm_info(overlay.get(key))
+        if info:
+            out[key] = info
+    return out
+
+
+def specform_payload(vid: str, name: str, spec_fields, overlay_fields=None) -> dict:
     fields = {}
     src = spec_fields if isinstance(spec_fields, dict) else {}
     for key in SPEC_CATALOG.get("fields") or {}:
@@ -413,7 +482,11 @@ def specform_payload(vid: str, name: str, spec_fields) -> dict:
         if value is None or value == []:
             continue
         fields[key] = value
-    return {"vessel_id": vid, "vessel_name": name, "fields": fields}
+    payload = {"vessel_id": vid, "vessel_name": name, "fields": fields}
+    confirm = specform_confirm_map(src, overlay_fields)
+    if confirm:
+        payload["confirm"] = confirm
+    return payload
 
 
 def specform_json(payload: dict) -> str:
@@ -863,6 +936,7 @@ class Catalog:
         self.status = (load_json(ROOT / "data" / "vessel_status.json").get("vessels") or {})
         self.links = (load_json(ROOT / "data" / "vessel_links.json").get("links") or {})
         self.specs = SC.merge_specs_map(load_json(ROOT / "data" / "vessel_specs.json").get("vessels") or {})
+        self.overlay_vessels = (SC.load_overlay().get("vessels") or {})
         self.rebuilds = (load_json(ROOT / "data" / "rebuilds.json").get("rebuilds") or {})
         self.legacy = legacy_ids((ROOT / "data" / "legacy_shipids.js").read_text(encoding="utf-8"))
         self.spec_conflicts = {}
@@ -1632,7 +1706,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <p><a class="btn btn-outline-primary" href="{esc(interactive)}">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id={esc(quote(vid))}">Update this vessel (operator portal)</a></p>
 <p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">{SPEC_FORM_BUTTON}</button></p>
 <p class="small text-body-secondary mb-2" id="rv-specform-help">{esc(SPEC_FORM_HELP)}</p>
-<script type="application/json" id="rv-specform-prefill">{specform_json(specform_payload(vid, name, spec_fields))}</script>
+<script type="application/json" id="rv-specform-prefill">{specform_json(specform_payload(vid, name, spec_fields, ((cat.overlay_vessels.get(vid) or {}).get("fields") or {})))}</script>
 {SPEC_FORM_BOOT}
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
@@ -1922,7 +1996,27 @@ def self_test() -> int:
         and "/assets/specform.js" in atlantis_html
         and "\u2013" not in SPEC_FORM_BUTTON
         and "\u2014" not in SPEC_FORM_HELP
-        and atl_prefill["fields"].get("supports_rov") is True,
+        and atl_prefill["fields"].get("supports_rov") is True
+        and "confirm" not in atl_prefill,
+    )
+    fake_overlay = {
+        "fuel_capacity_m3": {
+            "value": 7.57,
+            "needs_operator_confirmation": True,
+            "alternates": [{"value": 416, "unit": "m3", "source": "https://example.org/sheet"}],
+        }
+    }
+    fake_payload = specform_payload(
+        "MV-0112",
+        "Atlantis",
+        (cat.specs.get("MV-0112") or {}).get("fields") or {},
+        fake_overlay,
+    )
+    check_case(
+        "specform confirm payload reads overlay flag",
+        fake_payload.get("confirm", {}).get("fuel_capacity_m3", {}).get("needs") is True
+        and fake_payload["confirm"]["fuel_capacity_m3"]["alternates"][0]["value"] == "416"
+        and fake_payload["confirm"]["fuel_capacity_m3"]["alternates"][0]["unit"] == "m3",
     )
     anyo_html = page_html(cat, "MV-0071")
     check_case(
