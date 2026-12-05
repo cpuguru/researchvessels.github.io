@@ -255,6 +255,14 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 #rvTheme{white-space:nowrap}
 #rvThemeMenu{min-width:8rem}
 
+/* Sourced spec values and source links use color-mode tokens. */
+.rv-sourced-specs,#vx-sourced-specs{color:var(--bs-body-color)}
+.rv-sourced-specs dt,#vx-sourced-specs dt{color:var(--bs-secondary-color)}
+.rv-sourced-specs dd,#vx-sourced-specs dd{color:var(--bs-body-color)}
+.rv-sourced-specs .text-body-secondary,#vx-sourced-specs .text-body-secondary{color:var(--bs-secondary-color)!important}
+.rv-sourced-specs a,#vx-sourced-specs a{color:var(--bs-link-color)}
+.rv-sourced-specs a:hover,#vx-sourced-specs a:hover{color:var(--bs-link-hover-color)}
+
 @media print{
   html{color-scheme:light!important}
   html,body,body.bg-body,body.bg-body-tertiary,.bg-body,.bg-body-tertiary,.bg-white{

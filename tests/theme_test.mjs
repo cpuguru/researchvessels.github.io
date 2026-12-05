@@ -127,6 +127,8 @@ const PAGES=[
   ['equipment-search.html',1600],
   ['vessels.html',1800],
   ['vessel.html?id=MV-0423',2800],
+  ['vessel.html?id=MV-0112',2800],
+  ['vessels/MV-0112.html',2000],
   ['video/index.html',2000]
 ];
 await ev(`RVTheme.set('dark')`);
@@ -138,6 +140,27 @@ for(const [pg,wait] of PAGES){
 }
 await shot('theme_map_dark.png',false);
 await shot('theme_vcf_dark.png',false);
+
+await nav('vessels/MV-0112.html',2000);
+const specDark=await ev(`(()=>{
+  const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
+  const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
+  const ratio=(a,b)=>{const L1=lum(a),L2=lum(b);return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05)};
+  const sample=el=>{if(!el)return null;const cs=getComputedStyle(el);const fg=parse(cs.color);const body=parse(getComputedStyle(document.body).backgroundColor);const bg=parse(cs.backgroundColor);const use=bg&&bg[0]+bg[1]+bg[2]>0?bg:body;return {text:(el.innerText||'').slice(0,60),fg:cs.color,r:fg&&use?ratio(fg,use):null};};
+  const host=document.querySelector('.rv-sourced-specs');
+  const src=host&&[...host.querySelectorAll('a')].find(a=>/source/i.test(a.textContent||''));
+  return {
+    theme:document.documentElement.getAttribute('data-bs-theme'),
+    host:!!host,
+    rov:/ROV support/.test((host&&host.innerText)||''),
+    dt:sample(host&&host.querySelector('dt')),
+    dd:sample(host&&host.querySelector('dd')),
+    src:sample(src)
+  };
+})()`);
+ok('Atlantis sourced specs show in dark mode',specDark&&specDark.theme==='dark'&&specDark.host&&specDark.rov&&specDark.src,specDark);
+ok('Atlantis sourced spec values and source links meet WCAG AA in dark mode',
+  specDark&&specDark.dt&&specDark.dt.r>=4.5&&specDark.dd&&specDark.dd.r>=4.5&&specDark.src&&specDark.src.r>=4.5,specDark);
 
 await nav('embed.html?id=DEMO-KAHUNA',1500);
 const embed=await ev(`({theme:document.documentElement.getAttribute('data-bs-theme'),bare:document.documentElement.hasAttribute('data-rv-bare'),toggle:!!document.getElementById('rvTheme')})`);

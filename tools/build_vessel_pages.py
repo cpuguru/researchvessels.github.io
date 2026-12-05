@@ -34,6 +34,7 @@ TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 import vessel_spec_fields as SF  # noqa: E402
+import specs_curated as SC  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VESSELS_DIR = ROOT / "vessels"
@@ -782,7 +783,7 @@ class Catalog:
         self.platform_aliases = extra.get("platform_aliases") or {}
         self.status = (load_json(ROOT / "data" / "vessel_status.json").get("vessels") or {})
         self.links = (load_json(ROOT / "data" / "vessel_links.json").get("links") or {})
-        self.specs = (load_json(ROOT / "data" / "vessel_specs.json").get("vessels") or {})
+        self.specs = SC.merge_specs_map(load_json(ROOT / "data" / "vessel_specs.json").get("vessels") or {})
         self.rebuilds = (load_json(ROOT / "data" / "rebuilds.json").get("rebuilds") or {})
         self.legacy = legacy_ids((ROOT / "data" / "legacy_shipids.js").read_text(encoding="utf-8"))
         self.spec_conflicts = {}
@@ -1187,7 +1188,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 
     spec_block = ""
     if spec_rows or extra_rows or foreign_groups:
-        spec_block = '<h2 class="h4 mt-5 mb-3">Sourced specifications</h2><div class="row g-4">'
+        spec_block = '<h2 class="h4 mt-5 mb-3">Sourced specifications</h2><div class="row g-4 rv-sourced-specs">'
         if spec_rows:
             spec_block += '<div class="col-12"><dl class="row mb-0">' + dl_rows(spec_rows) + "</dl></div>"
         for glabel, rows in foreign_groups:
@@ -1546,10 +1547,16 @@ def self_test() -> int:
     check_case("atlantis json ld dashes", "\u2013" not in atl_blob and "\u2014" not in atl_blob)
     check_case(
         "atlantis omits empty foreign spec groups",
-        '<h3 class="h5">Classification</h3>' not in atlantis_html
-        and "Persons on board (max)" not in atlantis_html
+        "Persons on board (max)" not in atlantis_html
         and ld_prop(atl_v, "Classification society") is None
         and ld_prop(atl_v, "IMO DP class") is None,
+    )
+    check_case(
+        "atlantis curated overlay fields",
+        "ROV support" in atlantis_html
+        and "Official registry number" in atlantis_html
+        and 'rel="noopener"' in atlantis_html
+        and "whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications" in atlantis_html,
     )
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)
