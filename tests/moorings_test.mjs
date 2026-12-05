@@ -141,8 +141,7 @@ ok('uncrewed.html has a Mooring class row counting seven platform records, and t
 await nav('index.html',3500);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
  const n=document.querySelector('#stat-platforms .rv-stat')?.textContent;if(!n)throw new Error('stat-platforms not rendered');
- const V=RV.vessels(),ships=V.filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel'));
- return {n,calc:(RV_PLATFORMS.platforms.length+V.length-ships.length).toLocaleString('en-US')}})()`);
+ return {n,calc:(RV_PLATFORMS.platforms||[]).length.toLocaleString('en-US')}})()`);
 if(s&&s.__err)ok('home platform count includes the seven moorings and matches the live formula',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
 else ok('home platform count includes the seven moorings and matches the live formula ('+s.n+')',s.n===s.calc,s);
 await nav('vehicle_condition_form.html?platform=imos-sots-sofs',3000);

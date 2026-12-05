@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   pb.hidden=pr.length===0;
   $('plat-count').textContent=pr.length?pr.length+' platform'+(pr.length===1?'':'s')+' also match.':'';
-  $('count').textContent=r.length.toLocaleString()+' of '+V.length.toLocaleString()+' vessels'+(pr.length?'; '+pr.length.toLocaleString()+' of '+L.length.toLocaleString()+' platforms':'');
+  $('count').textContent=r.length.toLocaleString()+' of '+RV.directoryCount().toLocaleString()+' vessels'+(pr.length?'; '+pr.length.toLocaleString()+' of '+L.length.toLocaleString()+' platforms':'');
   const u=new URLSearchParams();
   if(q)u.set('q',$('q').value.trim());
   if(tog&&tog!=='all')u.set('autonomy',tog);

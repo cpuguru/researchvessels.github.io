@@ -23,7 +23,7 @@
 
   const footer=`<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
   <div class="row gy-2 align-items-center">
-   <div class="col-12"><p class="small mb-2" id="rv-beta-note">Beta — feedback welcome: <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>. (Static footer line; remove this paragraph from assets/app.js when you no longer want the notice.)</p></div>
+   <div class="col-12"><p class="small mb-2" id="rv-beta-note">Beta, feedback welcome: <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p></div>
    <div class="col-12 col-md-6 rv-ft-anchor-k4"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></div>
    <div class="col-12 small"><a class="link-light" href="manuals.html">Manuals and calibration</a></div>
    <div class="col-12 small"><a class="link-light" href="data-standards.html">Data standards and tools</a></div>
@@ -139,6 +139,8 @@
       return o});
     merged={src:window.RV_VESSELS,list};return list;
   };
+  /* Directory size used on the home page and the vessel directory: vessels.json records minus platform_aliases. */
+  const directoryCount=()=>vessels().length;
   /* "2015 (midlife refit)" when recorded; '' when not. Never inferred. */
   const rebuiltText=v=>v&&v.rebuilt_year?String(v.rebuilt_year)+(v.rebuilt_note?' ('+v.rebuilt_note+')':''):'';
   /* ---------- Ports: World Port Index is the master list (data/ports.js) ----------
@@ -744,5 +746,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();

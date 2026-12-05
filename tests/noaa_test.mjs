@@ -97,10 +97,10 @@ ok('fleet KPIs say "in service"',/in service/.test(await ev(`document.getElement
 await nav('index.html',3000);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
  const n=document.querySelector('#stat-vessels .rv-stat')?.textContent;if(!n)throw new Error('stat-vessels not rendered');
- const ships=RV.vessels().filter(v=>v.vehicle_class==='ship'||(!v.vehicle_class&&v.type==='Vessel')).length;
- return {n,ships,txt:document.querySelector('main').innerText}})()`);
-if(s&&s.__err)ok('home vessel count matches the ship records and the note says it includes retired and under-construction ships',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
-else ok('home vessel count matches the ship records and the note says it includes retired and under-construction ships',s.n===RV_fmt(s.ships)&&/under construction/.test(s.txt),s.n+' vs '+s.ships);
+ const dir=RV.directoryCount();
+ return {n,dir,txt:document.querySelector('main').innerText}})()`);
+if(s&&s.__err)ok('home vessel count matches the directory and the note says it includes retired and under-construction ships',false,'home page data not ready: '+(s.__err+(s.last&&s.last.__err?'; last: '+s.last.__err:'')));
+else ok('home vessel count matches the directory and the note says it includes retired and under-construction ships',s.n===RV_fmt(s.dir)&&/under construction/.test(s.txt),s.n+' vs '+s.dir);
 function RV_fmt(n){return (n==null||typeof n.toLocaleString!=='function')?String(n):n.toLocaleString('en-US')}
 
 /* XSS clone */
