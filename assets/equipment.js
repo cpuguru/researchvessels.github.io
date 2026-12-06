@@ -31,7 +31,7 @@
  const fmtMeasure=m=>{if(!m||!own(MP,m.param)||!num(m.value_si))return '';return MP[m.param].label+' '+fmtQ(m.value_si,MP[m.param].q,m.display_unit)};
  const badge=ver=>ver==='operator-verified'
   ?h('span',{class:'badge text-bg-success fw-normal',title:S('eq.badge.verifiedTitle')},S('eq.badge.verified'))
-  :h('span',{class:'badge text-bg-light border fw-normal',title:S('eq.badge.compiledTitle')},S('eq.badge.compiled'));
+  :h('span',{class:'badge bg-body-secondary text-body border fw-normal',title:S('eq.badge.compiledTitle')},S('eq.badge.compiled'));
  const statusBadge=s=>{const k=STATUSES.includes(s)?s:'installed';return h('span',{class:'badge fw-normal '+(k==='installed'?'bg-success-subtle text-success-emphasis':k==='planned'?'bg-info-subtle text-info-emphasis':'text-bg-secondary')},S('eq.status.'+k))};
  const link=(u,t)=>{const s=window.RV.safeUrl(u);return s&&/^https?:/i.test(s)?h('a',{href:s,rel:'noopener'},t):null};
  const mailtoEl=(email,text)=>{if(typeof email!=='string'||!EMAIL.test(email))return null;const a=document.createElement('a');a.setAttribute('href','mailto:'+email);a.textContent=text||email;return a};
@@ -370,7 +370,7 @@
   const prevVerified=document.getElementById('eq-verified');if(prevVerified)prevVerified.remove();
   const rec=recordFor(id),items=assembleItems(id,opts,imported);
   const srcCell=pv=>{const r=/R2R|Rolling Deck/i.test(str(pv.source));
-   return [badge(pv.verification),' ',r?h('span',{class:'badge bg-info-subtle text-info-emphasis fw-normal','data-src':'r2r'},'R2R'):h('span',{class:'badge text-bg-light border fw-normal','data-src':pv.verification==='operator-verified'?'operator':'compiled'},pv.verification==='operator-verified'?'Operator':'Compiled'),' ',
+   return [badge(pv.verification),' ',r?h('span',{class:'badge bg-info-subtle text-info-emphasis fw-normal','data-src':'r2r'},'R2R'):h('span',{class:'badge bg-body-secondary text-body border fw-normal','data-src':pv.verification==='operator-verified'?'operator':'compiled'},pv.verification==='operator-verified'?'Operator':'Compiled'),' ',
     link(pv.source_url,r?'R2R record':'source')||(pv.source?h('span',{class:'text-body-secondary'},str(pv.source).slice(0,120)):null)]};
   const lv=okDate(rec&&rec.last_operator_verified);
   /* Last verified by operator: under the vessel name. */
@@ -498,7 +498,7 @@
     const src=link(it.source_url,'source');
     const badge=it.verification==='unverified'
      ?h('span',{class:'badge text-bg-warning fw-normal ms-1'},'unverified')
-     :h('span',{class:'badge text-bg-light border fw-normal ms-1'},'compiled');
+     :h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-1'},'compiled');
     ul.append(h('li',{class:'mb-1'},
      h('span',{class:'fw-semibold'},label[it.category]||str(it.category)),r2rTypeMark(meta[it.category]),badge,
      it.detail?h('div',{},str(it.detail).slice(0,500)):null,

@@ -57,6 +57,11 @@ ok('equipment tables and underway boxes use bg-body tokens, not bg-white',
 const platformsHtml=fs.readFileSync(path.join(__ROOT,'platforms.html'),'utf8');
 ok('platform institution group links use link-body-emphasis, not text-dark',
   /class:'link-body-emphasis'/.test(platformsHtml)&&!/class:'text-dark'/.test(platformsHtml));
+const JS_SCAN=['assets/equipment.js','assets/equipment-search.js','assets/core_profile.js','assets/app.js','assets/platforms.js','assets/resources.js','assets/adcp_cruises.js'];
+const whiteJs=JS_SCAN.filter(f=>/\bbg-white\b|\bbg-light\b/.test(fs.readFileSync(path.join(__ROOT,f),'utf8')));
+ok('hand-authored JS does not use bg-white or bg-light on generated markup',whiteJs.length===0,whiteJs);
+const lightBadgeJs=JS_SCAN.filter(f=>/text-bg-light/.test(fs.readFileSync(path.join(__ROOT,f),'utf8')));
+ok('hand-authored JS does not use text-bg-light badges',lightBadgeJs.length===0,lightBadgeJs);
 
 const CONTRAST=`(()=>{
   const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
@@ -188,6 +193,67 @@ for(const [pg,wait] of PAGES){
 }
 await shot('theme_map_dark.png',false);
 await shot('theme_vcf_dark.png',false);
+
+const BADGE=`(()=>{
+  const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
+  const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
+  const ratio=(a,b)=>{const L1=lum(a),L2=lum(b);return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05)};
+  const sample=el=>{if(!el)return null;const cs=getComputedStyle(el);const fg=parse(cs.color);const body=parse(getComputedStyle(document.body).backgroundColor);const bg=parse(cs.backgroundColor);const use=bg&&bg[0]+bg[1]+bg[2]>0?bg:body;return {text:(el.innerText||'').slice(0,40),cls:String(el.className||''),fg:cs.color,bg:cs.backgroundColor,lum:use?lum(use):null,r:fg&&use?ratio(fg,use):null};};
+  return {
+    theme:document.documentElement.getAttribute('data-bs-theme'),
+    result:sample(document.querySelector('#eq-results .list-group-item')),
+    compiled:sample(document.querySelector('#eq-results .badge.bg-body-secondary')),
+    unconfirmed:sample(document.querySelector('[data-status="Unconfirmed"]')),
+    tableHead:sample(document.querySelector('thead.table-light th, thead.table-light'))
+  };
+})()`;
+
+await nav('equipment-search.html',2000);
+const eqReady=await t.waitEv(`(()=>{const n=document.querySelectorAll('#eq-results .list-group-item').length;if(n<1)throw new Error('eq results');return n})()`);
+ok('equipment search lists result cards',eqReady>=1,eqReady);
+await ev(`(()=>{const q=document.getElementById('eq-q');if(!q)return false;q.value='WETStar';q.dispatchEvent(new Event('input'));return true})()`);
+await t.waitEv(`(()=>{const el=document.querySelector('#eq-results .badge.bg-body-secondary');if(!el)throw new Error('compiled badge');return el.textContent})()`);
+const eqDarkBadge=await ev(BADGE);
+ok('equipment search result cards are not white in dark mode',
+  eqDarkBadge&&eqDarkBadge.theme==='dark'&&eqDarkBadge.result&&eqDarkBadge.result.lum!=null&&eqDarkBadge.result.lum<0.4&&!/bg-white|text-bg-light/.test(eqDarkBadge.result.cls||''),eqDarkBadge);
+ok('equipment search compiled badges meet WCAG AA in dark mode',
+  eqDarkBadge&&eqDarkBadge.compiled&&eqDarkBadge.compiled.lum!=null&&eqDarkBadge.compiled.lum<0.5&&eqDarkBadge.compiled.r>=4.5&&!/text-bg-light/.test(eqDarkBadge.compiled.cls||''),eqDarkBadge);
+await ev(`document.getElementById('eq-results')&&document.getElementById('eq-results').scrollIntoView()`);
+await sleep(200);
+await shot('theme_equipment_results_dark.png',false);
+
+await nav('vessels/MV-0264.html',2000);
+const vesDarkBadge=await ev(BADGE);
+ok('static Unconfirmed badge remaps off white in dark mode',
+  vesDarkBadge&&vesDarkBadge.theme==='dark'&&vesDarkBadge.unconfirmed&&vesDarkBadge.unconfirmed.lum!=null&&vesDarkBadge.unconfirmed.lum<0.5&&vesDarkBadge.unconfirmed.r>=4.5,vesDarkBadge);
+ok('static table-light header remaps off white in dark mode',
+  !vesDarkBadge.tableHead||(vesDarkBadge.tableHead.lum!=null&&vesDarkBadge.tableHead.lum<0.5&&vesDarkBadge.tableHead.r>=4.5),vesDarkBadge);
+await ev(`document.querySelector('[data-status="Unconfirmed"]')&&document.querySelector('[data-status="Unconfirmed"]').scrollIntoView({block:'center'})`);
+await sleep(200);
+await shot('theme_vessel_badges_dark.png',false);
+
+await ev(`RVTheme.set('light')`);
+await nav('equipment-search.html',1800);
+await t.waitEv(`(()=>{const n=document.querySelectorAll('#eq-results .list-group-item').length;if(n<1)throw new Error('eq light');return n})()`);
+await ev(`(()=>{const q=document.getElementById('eq-q');if(!q)return false;q.value='WETStar';q.dispatchEvent(new Event('input'));return true})()`);
+await t.waitEv(`(()=>{const el=document.querySelector('#eq-results .badge.bg-body-secondary');if(!el)throw new Error('compiled light');return el.textContent})()`);
+const eqLightBadge=await ev(BADGE);
+ok('equipment search compiled badges stay readable in light mode',
+  eqLightBadge&&eqLightBadge.theme==='light'&&eqLightBadge.compiled&&eqLightBadge.compiled.lum!=null&&eqLightBadge.compiled.lum>0.7&&eqLightBadge.compiled.r>=4.5,eqLightBadge);
+ok('equipment search result cards stay light in light mode',
+  eqLightBadge&&eqLightBadge.result&&eqLightBadge.result.lum!=null&&eqLightBadge.result.lum>0.7,eqLightBadge);
+await ev(`document.getElementById('eq-results')&&document.getElementById('eq-results').scrollIntoView()`);
+await sleep(200);
+await shot('theme_equipment_results_light.png',false);
+
+await nav('vessels/MV-0264.html',1800);
+const vesLightBadge=await ev(BADGE);
+ok('static Unconfirmed badge stays readable in light mode',
+  vesLightBadge&&vesLightBadge.theme==='light'&&vesLightBadge.unconfirmed&&vesLightBadge.unconfirmed.lum!=null&&vesLightBadge.unconfirmed.lum>0.7&&vesLightBadge.unconfirmed.r>=4.5,vesLightBadge);
+await ev(`document.querySelector('[data-status="Unconfirmed"]')&&document.querySelector('[data-status="Unconfirmed"]').scrollIntoView({block:'center'})`);
+await sleep(200);
+await shot('theme_vessel_badges_light.png',false);
+await ev(`RVTheme.set('dark')`);
 
 await nav('vessels/MV-0112.html',2000);
 const specDark=await ev(`(()=>{
