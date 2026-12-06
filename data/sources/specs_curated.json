@@ -3,12 +3,13 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "extracted": "2026-12-05",
- "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json.",
+ "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review.",
  "counts": {
-  "fill_empty": 199,
-  "no_spec_row": 105,
-  "new_field": 55,
-  "confirms": 167
+  "fill_empty": 237,
+  "no_spec_row": 107,
+  "new_field": 59,
+  "confirms": 214,
+  "replace": 33
  },
  "vessels": {
   "MV-0074": {
@@ -324,6 +325,33 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "d2bb14e2e66183837a695e204c5b502efd5a83c221991af3859cb2f6ba78cd50"
+    },
+    "endurance_days": {
+     "value": 28,
+     "unit": "day",
+     "source_url": "https://bios.asu.edu/sites/default/files/imported-bios/cruise_manual.pdf",
+     "published_text": "Endurance 28 days (4 hrs hove to for science for every 6 hrs underway)",
+     "published": {
+      "text": "Endurance 28 days (4 hrs hove to for science for every 6 hrs underway)",
+      "number": 28,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 30,
+     "note": "4 hrs hove to for science for every 6 hrs underway",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 30,
+       "unit": "day",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "30",
+       "as_of": "2015-08-18"
+      }
+     ]
     }
    }
   },
@@ -570,6 +598,277 @@
      "kind": "new_field",
      "confidence": "medium",
      "source_sha256": "a32a176b407961f54599155bad3a4979fbc2d48c93e62c878e230b73339fbe7c"
+    },
+    "loa_m": {
+     "value": 83.515,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Length: 274 ft.",
+     "published": {
+      "text": "Length: 274 ft.",
+      "number": 274,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "beam_m": {
+     "value": 16.002,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Beam: 52.5 ft.",
+     "published": {
+      "text": "Beam: 52.5 ft.",
+      "number": 52.5,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "draft_m": {
+     "value": 5.791,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Draft: 19 feet (5.8 m)",
+     "published": {
+      "text": "Draft: 19 feet (5.8 m)",
+      "number": 19,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "displacement_t": {
+     "value": 3566.32,
+     "unit": "t",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Displacement: 3,510 LT (long tons)",
+     "published": {
+      "text": "Displacement: 3,510 LT (long tons)",
+      "number": 3510,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "range_km": {
+     "value": 32002.56,
+     "unit": "km",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Range: 17,280 NM",
+     "published": {
+      "text": "Range: 17,280 NM",
+      "number": 17280,
+      "unit": "nm"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "endurance_days": {
+     "value": 60,
+     "unit": "day",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Endurance: 60 days",
+     "published": {
+      "text": "Endurance: 60 days",
+      "number": 60,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "bow_thruster_hp": {
+     "value": 1180,
+     "unit": "hp",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "1,180",
+     "published": {
+      "text": "1,180",
+      "number": 1180,
+      "unit": "hp"
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "crew_berths": {
+     "value": 22,
+     "unit": null,
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Crew berths: 22",
+     "published": {
+      "text": "Crew berths: 22",
+      "number": 22,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "science_berths": {
+     "value": null,
+     "unit": null,
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "24 (Alvin cruise); 34 (non-Alvin cruise)",
+     "published": {
+      "text": "24 (Alvin cruise); 34 (non-Alvin cruise)",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "delivered": {
+     "value": 1997,
+     "unit": null,
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+     "published_text": "Delivered to Woods Hole in April 1997",
+     "published": {
+      "text": "Delivered to Woods Hole in April 1997",
+      "number": 1997,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "lab_main_m2": {
+     "value": 155.71,
+     "unit": "m2",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "1,676",
+     "published": {
+      "text": "1,676",
+      "number": 1676,
+      "unit": "m2"
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "work_deck_m2": {
+     "value": 325.16,
+     "unit": "m2",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "3500",
+     "published": {
+      "text": "3500",
+      "number": 3500,
+      "unit": "m2"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "speed_kn": {
+     "value": 12,
+     "unit": "kn",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "12",
+     "published": {
+      "text": "12",
+      "number": 12,
+      "unit": "kn"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 11,
+       "unit": "kn",
+       "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+       "published_text": "Speed: 11.0 kts. cruising",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "propulsion_type": {
+     "value": "(x2) Diesel-electric, azimuthing stern thrusters",
+     "unit": null,
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Propulsion: (x2) Diesel-electric, azimuthing stern thrusters",
+     "published": {
+      "text": "Propulsion: (x2) Diesel-electric, azimuthing stern thrusters",
+      "number": 2,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "lab_space_m2": {
+     "value": 326.74,
+     "unit": "m2",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+     "published_text": "Laboratories: 3,517 sq. ft.",
+     "published": {
+      "text": "Laboratories: 3,517 sq. ft.",
+      "number": 3517,
+      "unit": "ft2"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 361.39,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 361.39,
+       "unit": "m2",
+       "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+       "published_text": "3890",
+       "as_of": "2002-07-05"
+      }
+     ]
+    },
+    "gross_tonnage_itc": {
+     "value": 3304,
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "3,304",
+     "published": {
+      "text": "3,304",
+      "number": 3304,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 3200,
+       "unit": null,
+       "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/",
+       "published_text": "Gross Tons: 3,200 T",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -1077,6 +1376,98 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "1393972bc4f3cbf5ed2012804db1c350621aabe764b26f73f4f06369381355a7"
+    },
+    "home_port": {
+     "value": "Newport, OR",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada",
+     "published_text": "Homeport: Newport , OR",
+     "published": {
+      "text": "Homeport: Newport , OR",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Newport",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Newport",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada",
+       "published_text": "Newport",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "builder": {
+     "value": "Halter Marine, Inc., Moss Point, Mississippi",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/bell-shimada-specifications.pdf",
+     "published_text": "Builder: Halter Marine, Inc., Moss Point, Mississippi",
+     "published": {
+      "text": "Builder: Halter Marine, Inc., Moss Point, Mississippi",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "ship_type": {
+     "value": "Fishery Survey Vessel",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/bell-shimada-specifications.pdf",
+     "published_text": "General Classification Fishery Survey Vessel",
+     "published": {
+      "text": "General Classification Fishery Survey Vessel",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Fisheries",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Fisheries",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada",
+       "published_text": "Fisheries",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "area_of_operations": {
+     "value": "West Coast",
+     "unit": null,
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Bell%20M.%20Shimada",
+     "published_text": "West Coast",
+     "published": {
+      "text": "West Coast",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-04",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Pacific",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/bell-shimada-specifications.pdf",
+       "published_text": "Regular Area of Operations Pacific",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -1099,6 +1490,31 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "ee1a70ccb1fb921615df6e505944a12da58232d341066cc9321ac813ee2f707f"
+    },
+    "propulsion_type": {
+     "value": "direct-drive, conventional single screw",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "direct-drive, conventional single screw",
+     "published": {
+      "text": "direct-drive, conventional single screw",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "One Caterpillar 3508TA diesel, 775",
+       "unit": null,
+       "source_url": "https://drive.google.com/file/d/1ZpqoR-enZqhJzZ00E9h1H0gAWfPaRd_d/view",
+       "published_text": "Propulsion: One Caterpillar 3508TA diesel, 775",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -1427,6 +1843,21 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "d514df44626054dd66fc0dd992bf4baa3b414cc2ecd8895200a6ce60168087d6"
+    },
+    "class_notation": {
+     "value": "American Bureau of Shipping as A1 AMS Research Vessel",
+     "unit": null,
+     "source_url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/ship-description-and-specifications/",
+     "published_text": "Classification | American Bureau of Shipping as A1 AMS Research Vessel. U.S. Coa",
+     "published": {
+      "text": "Classification | American Bureau of Shipping as A1 AMS Research Vessel. U.S. Coa",
+      "number": 1,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "new_field"
     }
    }
   },
@@ -1923,6 +2354,47 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "c77e59600e2601e41129d56672262bb04f48d8107868206c79e9b2a3466323cf"
+    },
+    "home_port": {
+     "value": "Ketchikan, AK",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather",
+     "published_text": "Homeport: Ketchikan , AK",
+     "published": {
+      "text": "Homeport: Ketchikan , AK",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Ketchikan",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Ketchikan",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather",
+       "published_text": "Ketchikan",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "builder": {
+     "value": "Aerojet-General Shipyards, Jacksonville, Florida",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather",
+     "published_text": "built by Aerojet-General Shipyards in Jacksonville, Florida.",
+     "published": {
+      "text": "built by Aerojet-General Shipyards in Jacksonville, Florida.",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
     }
    }
   },
@@ -2149,6 +2621,133 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "871692a9c7631918430f2389afab5337290d848f0b7e607a1da6c6af5244b3f8"
+    },
+    "loa_m": {
+     "value": 82.9,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "Length Overall 82.90 meters",
+     "published": {
+      "text": "Length Overall 82.90 meters",
+      "number": 82.9,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "beam_m": {
+     "value": 13,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "Beam, overall 13.00 meters",
+     "published": {
+      "text": "Beam, overall 13.00 meters",
+      "number": 13,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "hull_depth_m": {
+     "value": 6.67,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "Depth (moulded) 6.67 meters",
+     "published": {
+      "text": "Depth (moulded) 6.67 meters",
+      "number": 6.67,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "speed_max_kn": {
+     "value": 17,
+     "unit": "kn",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "Maximum Speed 17 knots",
+     "published": {
+      "text": "Maximum Speed 17 knots",
+      "number": 17,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 19.8,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 19.8,
+       "unit": "kn",
+       "source_url": "https://www.rvdata.us/search/vessel/Falkor",
+       "published_text": "10.185 m/s",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "crew_count": {
+     "value": 23,
+     "unit": null,
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "23 ship's crew inclusive of marine technicians (total crew complement may vary depending on cruise requirements)",
+     "published": {
+      "text": "23 ship's crew inclusive of marine technicians (total crew complement may vary depending on cruise requirements)",
+      "number": 23,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "draft_m": {
+     "value": 4.8,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+     "published_text": "Draft (design) 4.80 meters",
+     "published": {
+      "text": "Draft (design) 4.80 meters",
+      "number": 4.8,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "launched": {
+     "value": null,
+     "unit": null,
+     "source_url": "https://schmidtocean.org/about/our-story/",
+     "published_text": "launched December, 2015",
+     "published": {
+      "text": "launched December, 2015",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "note": "No launched year stored.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2015,
+       "unit": null,
+       "source_url": "https://schmidtocean.org/about/our-story/",
+       "published_text": "launched December, 2015",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -2409,6 +3008,118 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "728caed2e7aa34009b3d24066ad2985c613d932483b77eef1b75cc7fdf58cf90"
+    },
+    "loa_m": {
+     "value": 110.6,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+     "published_text": "Length Overall 110.6 meters",
+     "published": {
+      "text": "Length Overall 110.6 meters",
+      "number": 110.6,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "beam_m": {
+     "value": 20,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+     "published_text": "Beam, overall 20.0 meters",
+     "published": {
+      "text": "Beam, overall 20.0 meters",
+      "number": 20,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "hull_depth_m": {
+     "value": 9.81,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+     "published_text": "Depth (moulded) 9.81 meters",
+     "published": {
+      "text": "Depth (moulded) 9.81 meters",
+      "number": 9.81,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "speed_max_kn": {
+     "value": 13,
+     "unit": "kn",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+     "published_text": "Maximum Speed 13 knots",
+     "published": {
+      "text": "Maximum Speed 13 knots",
+      "number": 13,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "draft_m": {
+     "value": null,
+     "unit": "m",
+     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+     "published_text": "Draft (gondola) 8.5 meters",
+     "published": {
+      "text": "Draft (gondola) 8.5 meters",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "note": "Draft left blank. Gondola draft is listed under other published figures.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 8.5,
+       "unit": "m",
+       "source_url": "https://schmidtocean.org/falkortoo_specifications/",
+       "published_text": "Draft (gondola) 8.5 meters",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "launched": {
+     "value": null,
+     "unit": null,
+     "source_url": "https://schmidtocean.org/57-new-marine-species-submarine-canyons/",
+     "published_text": "Launched in April 2023",
+     "published": {
+      "text": "Launched in April 2023",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "note": "No launched year stored pending operator review.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2023,
+       "unit": null,
+       "source_url": "https://schmidtocean.org/57-new-marine-species-submarine-canyons/",
+       "published_text": "Launched in April 2023",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -2618,6 +3329,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "8d404cf15793fda625fe8ba5bb90b36bf35ce48c1ac4fe581756b4484359f398"
+    },
+    "home_port": {
+     "value": "New Castle, NH",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler",
+     "published_text": "Homeport: New Castle , NH",
+     "published": {
+      "text": "Homeport: New Castle , NH",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "New Castle",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "New Castle",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler",
+       "published_text": "New Castle",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -2861,6 +3598,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "6e30bdcf258e8efdc6bfe52c2585847fca175af69e05181d6585669b4895b7fa"
+    },
+    "home_port": {
+     "value": "Pascagoula, MS",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+     "published_text": "Homeport: Pascagoula , MS",
+     "published": {
+      "text": "Homeport: Pascagoula , MS",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Pascagoula",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Pascagoula",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+       "published_text": "Pascagoula",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -3053,6 +3816,21 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "d1bf2eb618b510bd7130b558d2bc3cb5f000ce9dd702f90974043e6798b6c26c"
+    },
+    "propulsion_type": {
+     "value": "Diesel Electric, AC/AC Cycloconvertor",
+     "unit": null,
+     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Area-Cutters/CGC-Healy/Ship/",
+     "published_text": "Propulsion Diesel Electric, AC/AC Cycloconvertor",
+     "published": {
+      "text": "Propulsion Diesel Electric, AC/AC Cycloconvertor",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
     }
    }
   },
@@ -3347,6 +4125,73 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "54b6d3906df1c9d8e300a091de93908eca76c61a0c95ea9147710b1aa4f1a60f"
+    },
+    "home_port": {
+     "value": "Newport, RI",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow",
+     "published_text": "Homeport: Newport , RI",
+     "published": {
+      "text": "Homeport: Newport , RI",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Newport",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Newport",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow",
+       "published_text": "Newport",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "builder": {
+     "value": "VT Halter Marine Inc., Moss Point, Mississippi",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow",
+     "published_text": "built by VT Halter Marine Inc. at Moss Point, Mississippi.",
+     "published": {
+      "text": "built by VT Halter Marine Inc. at Moss Point, Mississippi.",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "range_km": {
+     "value": 22224,
+     "unit": "km",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/HB%20SpecSheet%2002JUL2018.pdf",
+     "published_text": "Range (nm): 12000",
+     "published": {
+      "text": "Range (nm): 12000",
+      "number": 12000,
+      "unit": "nm"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 2222.4,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2222.4,
+       "unit": "km",
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow",
+       "published_text": "1200",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -3527,6 +4372,36 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "692bdd8dffc07aeae2d6ac9b28cdf282e041f3691436fe0258f846e19b4b4c63"
+    },
+    "builder": {
+     "value": "Dakota Creek Industries, Anacortes, Wash.",
+     "unit": null,
+     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
+     "published_text": "built by Dakota Creek Industries in Anacortes, Wash., and commissioned into service in May 2006.",
+     "published": {
+      "text": "built by Dakota Creek Industries in Anacortes, Wash., and commissioned into service in May 2006.",
+      "number": 2006,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "propulsion_type": {
+     "value": "diesel-electric, azimuthing stern thrusters",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "diesel-electric, azimuthing stern thrusters",
+     "published": {
+      "text": "diesel-electric, azimuthing stern thrusters",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
     }
    }
   },
@@ -3685,6 +4560,21 @@
      "kind": "no_spec_row",
      "confidence": "high",
      "source_sha256": "158a8e7d6927cf090afbf7b5d919b49b1d7b0662cf259a351f8c11cbade94663"
+    },
+    "propulsion_type": {
+     "value": "12 ea. 750 hp thrusters (10 retractable)",
+     "unit": null,
+     "source_url": "https://iodp.tamu.edu/labs/ship/ship_brochure.pdf",
+     "published_text": "Propulsion 12 ea. 750 hp thrusters (10 retractable)",
+     "published": {
+      "text": "Propulsion 12 ea. 750 hp thrusters (10 retractable)",
+      "number": 12,
+      "unit": "hp"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "no_spec_row"
     }
    }
   },
@@ -3724,6 +4614,21 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "dc52329751afde76851b3d811806ff8e49fd0c378a68c6d3b42312080727c139"
+    },
+    "builder": {
+     "value": "Mangrove Shipbuilding Co., Houston, Texas",
+     "unit": null,
+     "source_url": "https://www.soest.hawaii.edu/UHMC/KOK.php",
+     "published_text": "built by Mangrove Shipbuilding Co., Houston, Texas in 1979 (Hull #126).",
+     "published": {
+      "text": "built by Mangrove Shipbuilding Co., Houston, Texas in 1979 (Hull #126).",
+      "number": 1979,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
     }
    }
   },
@@ -3955,6 +4860,72 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "d1b5be370606beebbe1723ff6974d238d83557a57bfad677dc7b36fcc6c65bef"
+    },
+    "propulsion_type": {
+     "value": "diesel-electric, conventional twin-screw w/ fixed pitch propellers",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "diesel-electric, conventional twin-screw w/ fixed pitch propellers",
+     "published": {
+      "text": "diesel-electric, conventional twin-screw w/ fixed pitch propellers",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "speed_cruise_kn": {
+     "value": 12,
+     "unit": "kn",
+     "source_url": "https://www.soest.hawaii.edu/UHMC/KiloMoana.php",
+     "published_text": "cruising speed is 12 kt.",
+     "published": {
+      "text": "cruising speed is 12 kt.",
+      "number": 12,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 11,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 11,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "11",
+       "as_of": "2015-08-18"
+      }
+     ]
+    },
+    "speed_kn": {
+     "value": 12,
+     "unit": "kn",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "12",
+     "published": {
+      "text": "12",
+      "number": 12,
+      "unit": "kn"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 15,
+       "unit": "kn",
+       "source_url": "https://www.soest.hawaii.edu/SOEST_News/PressReleases/KMblessing.htm",
+       "published_text": "15 kts max; 12 kts survey",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -4324,6 +5295,111 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "d1b5ef2946180daf6d216f10ebad565d8bc08ba45096af0f3faf15e9febd7326"
+    },
+    "loa_m": {
+     "value": 70.104,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Length Overall 230 ft / 70.2 m",
+     "published": {
+      "text": "Length Overall 230 ft / 70.2 m",
+      "number": 230,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "beam_m": {
+     "value": 14.021,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Breadth (molded) 46 ft / 14.02 m",
+     "published": {
+      "text": "Breadth (molded) 46 ft / 14.02 m",
+      "number": 46,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "draft_m": {
+     "value": 5.486,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Draft 18 ft / 5.49 m",
+     "published": {
+      "text": "Draft 18 ft / 5.49 m",
+      "number": 18,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "displacement_t": {
+     "value": 3840.66,
+     "unit": "t",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Loadline Displacement 3780 LT / 3841 t",
+     "published": {
+      "text": "Loadline Displacement 3780 LT / 3841 t",
+      "number": 3780,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "ice_class": {
+     "value": "ABS A1",
+     "unit": null,
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Classification / Ice Class ABS A1",
+     "published": {
+      "text": "Classification / Ice Class ABS A1",
+      "number": 1,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "builder": {
+     "value": "North American Shipbuilding, U.S.A.",
+     "unit": null,
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+     "published_text": "Builder / North American Shipbuilding, U.S.A.",
+     "published": {
+      "text": "Builder / North American Shipbuilding, U.S.A.",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "class_notation": {
+     "value": "ABS-A1, capable of breaking one foot of level ice with continuous forward motion",
+     "unit": null,
+     "source_url": "https://www.usap.gov/vesselscienceandoperations/1626/",
+     "published_text": "classed ABS-A1, capable of breaking one foot of level ice with continuous forward motion",
+     "published": {
+      "text": "classed ABS-A1, capable of breaking one foot of level ice with continuous forward motion",
+      "number": 1,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "new_field"
     }
    }
   },
@@ -4599,6 +5675,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "703ab3f86edf68ef2ca32ce57d5eb2c5f66150966398374ffe2215988bee26de"
+    },
+    "home_port": {
+     "value": "Charleston, SC",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+     "published_text": "Homeport: Charleston , SC",
+     "published": {
+      "text": "Homeport: Charleston , SC",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Charleston",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Charleston",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+       "published_text": "Charleston",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -4808,6 +5910,126 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "f93f9bcefd891c3f77cca487336daec6cb082bfabfe49521d1f2f43aa8ced069"
+    },
+    "loa_m": {
+     "value": 94.031,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Length Overall 308.50 ft 94.0 m",
+     "published": {
+      "text": "Length Overall 308.50 ft 94.0 m",
+      "number": 308.5,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "lwl_m": {
+     "value": 85.298,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Length on Waterline 279.85 ft 85.3 m",
+     "published": {
+      "text": "Length on Waterline 279.85 ft 85.3 m",
+      "number": 279.85,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "beam_m": {
+     "value": 18.288,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Breadth Moulded 60 ft 18.3 m",
+     "published": {
+      "text": "Breadth Moulded 60 ft 18.3 m",
+      "number": 60,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "draft_m": {
+     "value": 6.858,
+     "unit": "m",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Draft, Design 22.5 ft 6.8 m",
+     "published": {
+      "text": "Draft, Design 22.5 ft 6.8 m",
+      "number": 22.5,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "displacement_t": {
+     "value": 6909.12,
+     "unit": "t",
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Displacement 6,800 Long Tons (LT) 6,909 t",
+     "published": {
+      "text": "Displacement 6,800 Long Tons (LT) 6,909 t",
+      "number": 6800,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "ice_class": {
+     "value": "ABS Ice Class A2",
+     "unit": null,
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Classification ABS A1, AMS, E, ACC, Ice Class A2",
+     "published": {
+      "text": "Classification ABS A1, AMS, E, ACC, Ice Class A2",
+      "number": 1,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "crew_count": {
+     "value": 22,
+     "unit": null,
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Crew | Owner 22",
+     "published": {
+      "text": "Crew | Owner 22",
+      "number": 22,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "class_notation": {
+     "value": "ABS A1, AMS, E, ACC, Ice Class A2",
+     "unit": null,
+     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/NBP_Systems.pdf",
+     "published_text": "Classification ABS A1, AMS, E, ACC, Ice Class A2",
+     "published": {
+      "text": "Classification ABS A1, AMS, E, ACC, Ice Class A2",
+      "number": 1,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "new_field"
     }
    }
   },
@@ -5054,6 +6276,111 @@
      "kind": "new_field",
      "confidence": "medium",
      "source_sha256": "a32a176b407961f54599155bad3a4979fbc2d48c93e62c878e230b73339fbe7c"
+    },
+    "loa_m": {
+     "value": 72.542,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Length: Overall (LOA): 238 ft.",
+     "published": {
+      "text": "Length: Overall (LOA): 238 ft.",
+      "number": 238,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "draft_m": {
+     "value": 4.572,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Draft: 15 ft.",
+     "published": {
+      "text": "Draft: 15 ft.",
+      "number": 15,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "displacement_t": {
+     "value": 3255.41,
+     "unit": "t",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Displacement: 3,204 LT (long tons)",
+     "published": {
+      "text": "Displacement: 3,204 LT (long tons)",
+      "number": 3204,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "beam_m": {
+     "value": 15.24,
+     "unit": "m",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Beam: 50 ft.",
+     "published": {
+      "text": "Beam: 50 ft.",
+      "number": 50,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "range_km": {
+     "value": 21298,
+     "unit": "km",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Range: 11,500 nm",
+     "published": {
+      "text": "Range: 11,500 nm",
+      "number": 11500,
+      "unit": "nm"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "endurance_days": {
+     "value": 40,
+     "unit": "day",
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Endurance: 40 days",
+     "published": {
+      "text": "Endurance: 40 days",
+      "number": 40,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "propulsion_type": {
+     "value": "(x2) Siemens AC Electric Motors, 876 kW ea. (1175 hp ea.), 1752 kW total (2350 hp total)",
+     "unit": null,
+     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+     "published_text": "Propulsion: (x2) Siemens AC Electric Motors, 876 kW ea. (1175 hp ea.), 1752 kW total (2350 hp total)",
+     "published": {
+      "text": "Propulsion: (x2) Siemens AC Electric Motors, 876 kW ea. (1175 hp ea.), 1752 kW total (2350 hp total)",
+      "number": 2,
+      "unit": "hp"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
     }
    }
   },
@@ -5144,6 +6471,21 @@
      "kind": "no_spec_row",
      "confidence": "high",
      "source_sha256": "2620a43ba2eee0e94abc4509c8620e576462666f334817cd0c47e88b8ee87189"
+    },
+    "ice_class": {
+     "value": "Ice Class C",
+     "unit": null,
+     "source_url": "https://psgllc.com/vessels/ocean-rover-2/",
+     "published_text": "ABS, Ice Class C DP2",
+     "published": {
+      "text": "ABS, Ice Class C DP2",
+      "number": 2,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "no_spec_row"
     }
    }
   },
@@ -5353,6 +6695,77 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "d031e6209cc4cac0580610c2e83ff39815f9d2367a6df3dfb1538c2384afe7e3"
+    },
+    "home_port": {
+     "value": "Newport, RI",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
+     "published_text": "Homeport: Newport , RI",
+     "published": {
+      "text": "Homeport: Newport , RI",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Newport",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "North Kingstown",
+       "unit": null,
+       "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Okeanos+Explorer",
+       "published_text": "Home Port | North Kingstown",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "speed_kn": {
+     "value": 10,
+     "unit": "kn",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
+     "published_text": "Speed: 10.00 knots",
+     "published": {
+      "text": "Speed: 10.00 knots",
+      "number": 10,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-04",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "builder": {
+     "value": "VT Halter Marine, Moss Point, Mississippi",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
+     "published_text": "built by VT Halter Marine, Inc. in Moss Point, Mississippi.",
+     "published": {
+      "text": "built by VT Halter Marine, Inc. in Moss Point, Mississippi.",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "designer": {
+     "value": "Halter Marine",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Okeanos%20Explorer%20-%20Final%2014Jan2014.pdf",
+     "published_text": "Designer: Halter Marine",
+     "published": {
+      "text": "Designer: Halter Marine",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
     }
    }
   },
@@ -5443,6 +6856,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "79dfc8b5c65d9229ec79634d600eff1e459d1176be34015c33f1debc7b4c2486"
+    },
+    "home_port": {
+     "value": "Pascagoula, MS",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
+     "published_text": "Homeport: Pascagoula , MS",
+     "published": {
+      "text": "Homeport: Pascagoula , MS",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Pascagoula",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Pascagoula",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
+       "published_text": "Pascagoula",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -5737,6 +7176,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "1ac461ce9170ce5842b05e7b7b9c66aab6ee81d0638becd580ed3161354af257"
+    },
+    "home_port": {
+     "value": "Kodiak, AK",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson",
+     "published_text": "Homeport: Kodiak , AK",
+     "published": {
+      "text": "Homeport: Kodiak , AK",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Kodiak",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Kodiak",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson",
+       "published_text": "Kodiak",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -6014,6 +7479,97 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "b5dc711857f706ca90b62fb6c670e008a2ed80777bfdc352c1e56d2bce25cf64"
+    },
+    "home_port": {
+     "value": "Honolulu, HI",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+     "published_text": "Homeport: Honolulu , HI",
+     "published": {
+      "text": "Homeport: Honolulu , HI",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Honolulu",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Honolulu",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+       "published_text": "Honolulu",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "builder": {
+     "value": "VT Halter Marine",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+     "published_text": "built by VT Halter Marine",
+     "published": {
+      "text": "built by VT Halter Marine",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "range_km": {
+     "value": 32385.924,
+     "unit": "km",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+     "published_text": "Range: 17487 nautical miles",
+     "published": {
+      "text": "Range: 17487 nautical miles",
+      "number": 17487,
+      "unit": "nm"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 10186,
+       "unit": "km",
+       "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette",
+       "published_text": "Range NM | 5500",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "endurance_days": {
+     "value": 60,
+     "unit": "day",
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+     "published_text": "Endurance: 60 days",
+     "published": {
+      "text": "Endurance: 60 days",
+      "number": 60,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 30,
+       "unit": "day",
+       "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oscar+Elton+Sette",
+       "published_text": "Endurance Days | 30",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -6143,6 +7699,81 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "64f68f1d65b49dd56d97757424beb2fb427b328411fd43ff165b08f093aff01a"
+    },
+    "speed_kn": {
+     "value": 10,
+     "unit": "kn",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "10",
+     "published": {
+      "text": "10",
+      "number": 10,
+      "unit": "kn"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 9.2,
+       "unit": "kn",
+       "source_url": "https://lumcon.edu/wp-content/uploads/2020/02/cruise-planning-manual.pdf",
+       "published_text": "Maximum sustained speed 9.2 knots",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "speed_max_kn": {
+     "value": 9.2,
+     "unit": "kn",
+     "source_url": "https://lumcon.edu/wp-content/uploads/2020/02/cruise-planning-manual.pdf",
+     "published_text": "Maximum sustained speed 9.2 knots",
+     "published": {
+      "text": "Maximum sustained speed 9.2 knots",
+      "number": 9.2,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 10,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+       "published_text": "10",
+       "as_of": "2002-07-05"
+      }
+     ]
+    },
+    "propulsion_type": {
+     "value": "direct-drive, conventional single screw",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "direct-drive, conventional single screw",
+     "published": {
+      "text": "direct-drive, conventional single screw",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "2x 3412 Caterpillar Diesel Engines",
+       "unit": null,
+       "source_url": "https://lumcon.edu/wp-content/uploads/2020/02/cruise-planning-manual.pdf",
+       "published_text": "Propulsion 2x 3412 Caterpillar Diesel Engines",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -6216,6 +7847,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "0fde7325d9825ebc9655f1e961ff101ab9a1c2056fa664405926120fbc8035c0"
+    },
+    "home_port": {
+     "value": "Pascagoula, MS",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+     "published_text": "Homeport: Pascagoula , MS",
+     "published": {
+      "text": "Homeport: Pascagoula , MS",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Pascagoula",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Pascagoula",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+       "published_text": "Pascagoula",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -6356,7 +8013,17 @@
      "basis": "retrieval_date",
      "kind": "fill_empty",
      "confidence": "high",
-     "source_sha256": "0b4f0184a0915309457a33b513974d1a5322a046307031a30512b67ac09780b3"
+     "source_sha256": "0b4f0184a0915309457a33b513974d1a5322a046307031a30512b67ac09780b3",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 9,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+       "published_text": "9",
+       "as_of": "2002-07-05"
+      }
+     ]
     },
     "endurance_days": {
      "value": 21,
@@ -6527,6 +8194,124 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "0b4f0184a0915309457a33b513974d1a5322a046307031a30512b67ac09780b3"
+    },
+    "draft_max_m": {
+     "value": 2.743,
+     "unit": "m",
+     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+     "published_text": "DRAFT (max): 9 feet",
+     "published": {
+      "text": "DRAFT (max): 9 feet",
+      "number": 9,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 2.7,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2.7,
+       "unit": "m",
+       "source_url": "https://www.rvdata.us/search/vessel/Point%20Sur",
+       "published_text": "2.7",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "class_notation": {
+     "value": "American Bureau of Shipping (ABS) Certification of Classification #8123440; ABS Load line certification: 8123440-1959169-001",
+     "unit": null,
+     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+     "published_text": "CLASSIFICATION: American Bureau of Shipping (ABS) Certification of Classification #8123440. ABS Load line certification: 8123440-1959169-001",
+     "published": {
+      "text": "CLASSIFICATION: American Bureau of Shipping (ABS) Certification of Classification #8123440. ABS Load line certification: 8123440-1959169-001",
+      "number": 8123440,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "new_field"
+    },
+    "range_km": {
+     "value": 12593.6,
+     "unit": "km",
+     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+     "published_text": "RANGE: 6,800 NM at 10 Knots",
+     "published": {
+      "text": "RANGE: 6,800 NM at 10 Knots",
+      "number": 6800,
+      "unit": "nm"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "speed_kn": 10,
+     "previous_value": 14223.36,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 14223.36,
+       "unit": "km",
+       "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+       "published_text": "7680",
+       "as_of": "2002-07-05"
+      }
+     ]
+    },
+    "draft_m": {
+     "value": 3.048,
+     "unit": "m",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "10",
+     "published": {
+      "text": "10",
+      "number": 10,
+      "unit": "m"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2.743,
+       "unit": "m",
+       "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+       "published_text": "DRAFT (max): 9 feet",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "speed_kn": {
+     "value": 9,
+     "unit": "kn",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "9",
+     "published": {
+      "text": "9",
+      "number": 9,
+      "unit": "kn"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 9.5,
+       "unit": "kn",
+       "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+       "published_text": "CRUISING: 9.5 knots",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -6870,6 +8655,21 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
+    },
+    "loa_m": {
+     "value": 21.946,
+     "unit": "m",
+     "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+     "published_text": "72",
+     "published": {
+      "text": "72",
+      "number": 72,
+      "unit": "m"
+     },
+     "as_of": "2026-12-04",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
     }
    }
   },
@@ -7232,6 +9032,87 @@
      "kind": "confirms",
      "confidence": "high",
      "source_sha256": "014673f95952a7683fd9d4d2ab9ddcd43710f86ab6d99455b29cf5bde250bb2f"
+    },
+    "home_port": {
+     "value": "Newport, OR",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/rainier",
+     "published_text": "Homeport: Newport , OR",
+     "published": {
+      "text": "Homeport: Newport , OR",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Newport",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Newport",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/rainier",
+       "published_text": "Newport",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "designer": {
+     "value": "Maritime Administration",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Rainier%20-%20Final.pdf",
+     "published_text": "Designer: Maritime Administration",
+     "published": {
+      "text": "Designer: Maritime Administration",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "builder": {
+     "value": "Aerojet-General Shipyards, Jacksonville, FL",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Rainier%20-%20Final.pdf",
+     "published_text": "Builder: Aerojet-General Shipyards, Jacksonville, FL",
+     "published": {
+      "text": "Builder: Aerojet-General Shipyards, Jacksonville, FL",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "area_of_operations": {
+     "value": "Alaska",
+     "unit": null,
+     "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Rainier",
+     "published_text": "Alaska",
+     "published": {
+      "text": "Alaska",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-04",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Pacific",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Ship%20Rainier%20-%20Final.pdf",
+       "published_text": "Regular Area of Operations Pacific",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -7458,6 +9339,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "08477a94078f95b295fba8ccff124386005bc516877f284cb366ec41628a8f75"
+    },
+    "home_port": {
+     "value": "San Diego, CA",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker",
+     "published_text": "Homeport: San Diego , CA",
+     "published": {
+      "text": "Homeport: San Diego , CA",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "San Diego",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "San Diego",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker",
+       "published_text": "San Diego",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -7757,6 +9664,245 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "8dfad8c64a302a8429a712bca4bf7bcd2e0eef3382b774db573ac184349d3cda"
+    },
+    "draft_max_m": {
+     "value": 2.896,
+     "unit": "m",
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Draft (maximum): 9.5 feet",
+     "published": {
+      "text": "Draft (maximum): 9.5 feet",
+      "number": 9.5,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 2.5,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 2.5,
+       "unit": "m",
+       "source_url": "https://www.rvdata.us/search/vessel/Robert%20Gordon%20Sproul",
+       "published_text": "2.5",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "gross_tonnage_itc": {
+     "value": 355,
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "355",
+     "published": {
+      "text": "355",
+      "number": 355,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 85,
+       "unit": null,
+       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "published_text": "Gross tonnage: 85 tons (Registered)",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "speed_cruise_kn": {
+     "value": 8,
+     "unit": "kn",
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Speed, cruising: 8.0 knots (use for planning transits)",
+     "published": {
+      "text": "Speed, cruising: 8.0 knots (use for planning transits)",
+      "number": 8,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 8.5,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 8.5,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "8.5",
+       "as_of": "2015-08-18"
+      }
+     ]
+    },
+    "endurance_days": {
+     "value": 14,
+     "unit": "day",
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Endurance: 14 days @ max RPM (limited by fuel)",
+     "published": {
+      "text": "Endurance: 14 days @ max RPM (limited by fuel)",
+      "number": 14,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms",
+     "note": "14 days at max RPM (limited by fuel); 21 days limited by provisions",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 21,
+       "unit": "day",
+       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "published_text": "Endurance: 21 days (limited by provisions)",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "endurance_limited_by": {
+     "value": "14 days at max RPM (limited by fuel); 21 days limited by provisions",
+     "unit": null,
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Endurance: 21 days (limited by provisions); Endurance: 14 days @ max RPM (limited by fuel)",
+     "published": {
+      "text": "Endurance: 21 days (limited by provisions); Endurance: 14 days @ max RPM (limited by fuel)",
+      "number": 21,
+      "unit": "day"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty",
+     "note": "Numeric endurance_days stores the fuel-limited 14 days.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 21,
+       "unit": "day",
+       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "published_text": "Endurance: 21 days (limited by provisions)",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "fuel_consumption_l_per_day": {
+     "value": 3180,
+     "unit": "L/day",
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Fuel consumption: 840 gallons / day (average)",
+     "published": {
+      "text": "Fuel consumption: 840 gallons / day (average)",
+      "number": 840,
+      "unit": "gal"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 3218,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 3218,
+       "unit": "L/day",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "850",
+       "as_of": "2015-08-18"
+      },
+      {
+       "value": 5110,
+       "unit": "L/day",
+       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "published_text": "Fuel consumption: 1,350 gallons / day (max RPM)",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "freeboard_m": {
+     "value": 0.305,
+     "unit": "m",
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Freeboard: 1 foot",
+     "published": {
+      "text": "Freeboard: 1 foot",
+      "number": 1,
+      "unit": "m"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 0.61,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 0.61,
+       "unit": "m",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "2",
+       "as_of": "2015-08-18"
+      }
+     ]
+    },
+    "speed_kn": {
+     "value": 9,
+     "unit": "kn",
+     "source_url": "https://www.unols.org/sites/default/files/specs.pdf",
+     "published_text": "9",
+     "published": {
+      "text": "9",
+      "number": 9,
+      "unit": "kn"
+     },
+     "as_of": "2002-07-05",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 8,
+       "unit": "kn",
+       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "published_text": "Speed, cruising: 8.0 knots",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "propulsion_type": {
+     "value": "Dual fixed-pitch propellers",
+     "unit": null,
+     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "published_text": "Propulsion: Dual fixed-pitch propellers",
+     "published": {
+      "text": "Propulsion: Dual fixed-pitch propellers",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "direct-drive, conventional single screw",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "direct-drive, conventional single screw",
+       "unit": null,
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "direct-drive, conventional single screw",
+       "as_of": "2015-08-18"
+      }
+     ]
     }
    }
   },
@@ -7779,6 +9925,32 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "838343554928fe7db82cc03760ec80dc481f1b01df50d1642757caddf943d44f"
+    },
+    "propulsion_type": {
+     "value": "twin \"Z\" drive propellers aft, trainable 360 degrees",
+     "unit": null,
+     "source_url": "https://scripps.ucsd.edu/ships/revelle/handbook/section-4-ships-and-scientific-equipment-description",
+     "published_text": "PROPULSION - Roger Revelle is equipped with twin \"Z\" drive propellers aft, trainable 360 degrees.",
+     "published": {
+      "text": "PROPULSION - Roger Revelle is equipped with twin \"Z\" drive propellers aft, trainable 360 degrees.",
+      "number": 360,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "diesel-electric, azimuthing stern thrusters",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "diesel-electric, azimuthing stern thrusters",
+       "unit": null,
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "diesel-electric, azimuthing stern thrusters",
+       "as_of": "2015-08-18"
+      }
+     ]
     }
    }
   },
@@ -8022,6 +10194,47 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "7a473e5e952f564e9cbc1d1a912db6e7b5e0084c6105c0b21606bea644aed058"
+    },
+    "loa_m": {
+     "value": 83.515,
+     "unit": "m",
+     "source_url": "https://www.omao.noaa.gov/sites/default/files/documents/RB_Specifications_4-16-2015.pdf",
+     "published_text": "LOA 274 ft (83.5 m)",
+     "published": {
+      "text": "LOA 274 ft (83.5 m)",
+      "number": 274,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "confirms"
+    },
+    "home_port": {
+     "value": "Charleston, SC",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown",
+     "published_text": "Homeport: Charleston , SC",
+     "published": {
+      "text": "Homeport: Charleston , SC",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Charleston",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Charleston",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown",
+       "published_text": "Charleston",
+       "as_of": "2026-12-04"
+      }
+     ]
     }
    }
   },
@@ -8173,6 +10386,89 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "04890a973d9584461ea21f95f00e1d713abc7cce174dcc32317ebc68582bc7b6"
+    },
+    "loa_m": {
+     "value": 31.699,
+     "unit": "m",
+     "source_url": "https://www.skio.uga.edu/marine-ops-2/rv-savannah-2/",
+     "published_text": "Length - 104' (overall)",
+     "published": {
+      "text": "Length - 104' (overall)",
+      "number": 104,
+      "unit": "ft"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 28.042,
+     "note": "April 2026 cruise-planning manual lists Length overall 103.6 feet.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 28.042,
+       "unit": "m",
+       "source_url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites",
+       "published_text": "92",
+       "as_of": "2026-12-04"
+      },
+      {
+       "value": 31.577,
+       "unit": "m",
+       "source_url": "https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningManual_v4.0_FINAL.pdf",
+       "published_text": "Length overall: 103.6 feet",
+       "as_of": "2026-12-05"
+      }
+     ]
+    },
+    "propulsion_type": {
+     "value": "direct-drive, conventional single screw",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "direct-drive, conventional single screw",
+     "published": {
+      "text": "direct-drive, conventional single screw",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "speed_cruise_kn": {
+     "value": 9,
+     "unit": "kn",
+     "source_url": "https://www.skio.uga.edu/marine-ops-2/rv-savannah-2/",
+     "published_text": "Cruising Speed: 9.0 knots",
+     "published": {
+      "text": "Cruising Speed: 9.0 knots",
+      "number": 9,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 8,
+     "note": "April 2026 cruise-planning manual says Cruise Speed 9.5 kts.",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 8,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "8",
+       "as_of": "2015-08-18"
+      },
+      {
+       "value": 9.5,
+       "unit": "kn",
+       "source_url": "https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningManual_v4.0_FINAL.pdf",
+       "published_text": "Cruise Speed: 9.5 kts.",
+       "as_of": "2026-12-05"
+      }
+     ]
     }
    }
   },
@@ -8297,6 +10593,133 @@
      "kind": "new_field",
      "confidence": "medium",
      "source_sha256": "d06b47adafd30c4c8840eff703e95a84dd048dc3b33c7ba71ad5a98e5c6d401d"
+    },
+    "builder": {
+     "value": "Marinette Marine Corp. of Marinette, Wisconsin",
+     "unit": null,
+     "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php",
+     "published_text": "built by Marinette Marine Corp. of Marinette, Wisconsin",
+     "published": {
+      "text": "built by Marinette Marine Corp. of Marinette, Wisconsin",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "designer": {
+     "value": "Seattle-based Glosten Associates",
+     "unit": null,
+     "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/hundreds-help-launch-rv-sikuliaq-in-wisconsin.php",
+     "published_text": "designed by Seattle-based Glosten Associates",
+     "published": {
+      "text": "designed by Seattle-based Glosten Associates",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "home_port": {
+     "value": "Seward, Alaska",
+     "unit": null,
+     "source_url": "https://www.uaf.edu/news/archives/news-archives-2010-2021/uaf-takes-delivery-research-vessel-sikuliaq.php",
+     "published_text": "homeport of Seward, Alaska, is scheduled for March 2015.",
+     "published": {
+      "text": "homeport of Seward, Alaska, is scheduled for March 2015.",
+      "number": 2015,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
+    },
+    "propulsion_type": {
+     "value": "diesel-electric, azimuthing stern thrusters",
+     "unit": null,
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "diesel-electric, azimuthing stern thrusters",
+     "published": {
+      "text": "diesel-electric, azimuthing stern thrusters",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "hull_depth_m": {
+     "value": 8.611,
+     "unit": "m",
+     "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+     "published_text": "28'3\"",
+     "published": {
+      "text": "28'3\"",
+      "number": 28,
+      "unit": "ft"
+     },
+     "as_of": "2015-08-18",
+     "as_of_basis": "document_date",
+     "basis": "document_date",
+     "kind": "confirms"
+    },
+    "bow_thruster_hp": {
+     "value": 1150,
+     "unit": "hp",
+     "source_url": "https://ops.sikuliaq.alaska.edu/cruise-planning/propulsion-system-and-power-plant",
+     "published_text": "bow thruster powered by a 1150 hp A/C motor",
+     "published": {
+      "text": "bow thruster powered by a 1150 hp A/C motor",
+      "number": 1150,
+      "unit": "hp"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 920,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 920,
+       "unit": "hp",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "920",
+       "as_of": "2015-08-18"
+      }
+     ]
+    },
+    "speed_cruise_kn": {
+     "value": 10,
+     "unit": "kn",
+     "source_url": "https://www.uaf.edu/cfos/files/about-us/publications/CFOS-Sikuliaq-Flyer-4-2026.pdf",
+     "published_text": "Cruising speed 10 knots",
+     "published": {
+      "text": "Cruising speed 10 knots",
+      "number": 10,
+      "unit": "kn"
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": 11,
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": 11,
+       "unit": "kn",
+       "source_url": "https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf",
+       "published_text": "11",
+       "as_of": "2015-08-18"
+      }
+     ]
     }
    }
   },
@@ -8766,6 +11189,47 @@
      "kind": "confirms",
      "confidence": "high",
      "source_sha256": "6c88351d7d5285a726e752cfebe8089b33f74529cb8734ccdd2e408bbed320ad"
+    },
+    "home_port": {
+     "value": "Norfolk, VA",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+     "published_text": "Homeport: Norfolk , VA",
+     "published": {
+      "text": "Homeport: Norfolk , VA",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "replace",
+     "previous_value": "Norfolk",
+     "needs_operator_confirmation": true,
+     "alternates": [
+      {
+       "value": "Norfolk",
+       "unit": null,
+       "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+       "published_text": "Norfolk",
+       "as_of": "2026-12-04"
+      }
+     ]
+    },
+    "builder": {
+     "value": "Halter Marine Inc., Moss Point, Mississippi",
+     "unit": null,
+     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+     "published_text": "built by Halter Marine Inc. in Moss Point, Mississippi.",
+     "published": {
+      "text": "built by Halter Marine Inc. in Moss Point, Mississippi.",
+      "number": null,
+      "unit": null
+     },
+     "as_of": "2026-12-05",
+     "as_of_basis": "retrieval_date",
+     "basis": "retrieval_date",
+     "kind": "fill_empty"
     }
    }
   },

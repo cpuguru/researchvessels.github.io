@@ -1,0 +1,11 @@
+{
+ "note": "Stage-3 rows not applied to the overlay. Base files were not changed.",
+ "count": 0,
+ "rows": [],
+ "resolved_row_fate": {
+  "confirm": 32,
+  "fill": 43,
+  "replace": 17,
+  "drop": 10
+ }
+}

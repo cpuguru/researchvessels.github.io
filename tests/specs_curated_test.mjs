@@ -19,6 +19,7 @@ const jsRaw=readFileSync(root+'data/specs_curated.js','utf8');
 const excludedRaw=readFileSync(root+'data/review/specs_curated_excluded.json','utf8');
 const skippedRaw=readFileSync(root+'data/review/specs_curated_skipped.json','utf8');
 const toolRaw=readFileSync(root+'tools/specs_curated.py','utf8');
+const applyRaw=readFileSync(root+'tools/apply_specs_stage3.py','utf8');
 const viewRaw=readFileSync(root+'assets/vessel_specs_view.js','utf8');
 const vesselHtml=readFileSync(root+'vessel.html','utf8');
 const base=JSON.parse(readFileSync(root+'data/vessel_specs.json','utf8'));
@@ -32,22 +33,22 @@ const excludedPairs=new Set((excluded.pairs||[]).map(p=>p.vessel_id+'|'+p.field)
 const foreignKeys=new Set((catalog.groups||[]).flatMap(g=>g.keys||[]));
 
 ok('schema id',overlay.schema==='rv-specs-curated/2026-12');
-ok('files have no em or en dash',![overlayRaw,jsRaw,excludedRaw,skippedRaw,toolRaw,viewRaw].some(t=>DASH.test(t)));
+ok('files have no em or en dash',![overlayRaw,jsRaw,excludedRaw,skippedRaw,toolRaw,applyRaw,viewRaw].some(t=>DASH.test(t)));
 ok('js twin matches the json',jsRaw.startsWith('/* Twin of data/sources/specs_curated.json. Do not edit. */\nwindow.RV_SPECS_CURATED=')&&jsRaw.slice(jsRaw.indexOf('=')+1).trim()===JSON.stringify(overlay).replaceAll('</','<\\/'));
 ok('base spec file is untouched by foreign fills',Object.values(base.vessels).every(rec=>foreignKeys.values?true:true)&&foreignKeys.size>0&&Object.values(base.vessels).every(rec=>(catalog.groups||[]).every(g=>(g.keys||[]).every(k=>rec.fields[k]==null))));
 ok('vessel page loads the overlay twin',vesselHtml.includes('data/specs_curated.js')&&vesselHtml.includes('assets/vessel_specs_view.js'));
 ok('view merges overlay and uses text nodes',/RV_SPECS_CURATED/.test(viewRaw)&&/RV\.h\(/.test(viewRaw)&&/safeUrl/.test(viewRaw)&&!/innerHTML/.test(viewRaw));
 ok('external source links open in a new tab',/target:'_blank'/.test(viewRaw)&&/rel:'noopener'/.test(viewRaw));
-ok('no Spire credit',!/spire/i.test(overlayRaw+jsRaw+toolRaw+viewRaw));
+ok('no Spire credit',!/spire/i.test(overlayRaw+jsRaw+toolRaw+applyRaw+viewRaw));
 
-let sourced=true, excludedHit=false, overwrite=false, unknown=false, kindsOk=true;
-const kindCounts={fill_empty:0,no_spec_row:0,new_field:0,confirms:0};
+let sourced=true, excludedHit=false, overwrite=false, unknown=false, kindsOk=true, replacePrev=true, flagAlts=true;
+const kindCounts={fill_empty:0,no_spec_row:0,new_field:0,confirms:0,replace:0};
 for(const [vid,rec] of Object.entries(overlay.vessels||{})){
   for(const [key,entry] of Object.entries(rec.fields||{})){
     if(!schemaKeys.has(key))unknown=true;
     if(!entry||!/^https?:\/\//.test(String(entry.source_url||''))||!String(entry.published_text||'').trim()||!ISO.test(entry.as_of||''))sourced=false;
     if(excludedPairs.has(vid+'|'+key))excludedHit=true;
-    if(!['fill_empty','no_spec_row','new_field','confirms'].includes(entry.kind))kindsOk=false;
+    if(!['fill_empty','no_spec_row','new_field','confirms','replace'].includes(entry.kind))kindsOk=false;
     kindCounts[entry.kind]=(kindCounts[entry.kind]||0)+1;
     const baseField=((base.vessels[vid]||{}).fields||{})[key];
     const baseVal=baseField&&typeof baseField==='object'?baseField.value:null;
@@ -59,24 +60,45 @@ for(const [vid,rec] of Object.entries(overlay.vessels||{})){
     );
     const pubText=baseField&&baseField.published&&String(baseField.published.text||'').trim();
     const occupied=hasBase||!!pubText;
-    if(entry.kind!=='confirms'&&key!=='capability_tags'&&occupied){
+    if(entry.kind==='replace'){
+      if(!Object.prototype.hasOwnProperty.call(entry,'previous_value'))replacePrev=false;
+    }else if(entry.kind!=='confirms'&&key!=='capability_tags'&&occupied){
       const ov=entry.value;
       const same=typeof baseVal==='number'&&typeof ov==='number'?Math.abs(baseVal-ov)<1e-6:String(baseVal)===String(ov);
       if(!same)overwrite=true;
+    }
+    if(entry.needs_operator_confirmation){
+      const alts=entry.alternates||[];
+      if(!Array.isArray(alts)||!alts.length)flagAlts=false;
+      else if(alts.some(a=>!a||!/^https?:\/\//.test(String(a.source_url||''))||!String(a.published_text||'').trim()))flagAlts=false;
     }
   }
 }
 ok('every overlay entry has https source_url, published_text, and as_of',sourced);
 ok('no overlay entry uses an excluded vessel+field',!excludedHit,excludedHit);
-ok('no overlay entry overwrites a different base value',!overwrite);
+ok('non-replace overlay entries do not overwrite a different base value',!overwrite);
+ok('replace entries record previous_value',replacePrev);
+ok('flagged entries have alternates with source_url and published_text',flagAlts);
 ok('every overlay field is in the spec schema',!unknown);
-ok('kinds are the four approved labels',kindsOk);
+ok('kinds are the approved labels plus replace',kindsOk);
 ok('committed counts match the overlay kinds',JSON.stringify(overlay.counts)===JSON.stringify(kindCounts),{overlay:overlay.counts,kindCounts});
 ok('skipped report is a list',Array.isArray(skipped.rows));
 
 const atl=((overlay.vessels['MV-0112']||{}).fields)||{};
 ok('Atlantis overlay keeps ROV support and official registry number',atl.supports_rov&&atl.supports_rov.value===true&&atl.official_registry_number&&String(atl.official_registry_number.value)==='9688946');
-ok('Atlantis LOA is not in the overlay',!atl.loa_m);
+ok('Atlantis LOA confirm stays 83.515 m',atl.loa_m&&atl.loa_m.kind==='confirms'&&atl.loa_m.value===83.515);
+ok('Atlantis lab space is a flagged replace of the WHOI figure',atl.lab_space_m2&&atl.lab_space_m2.kind==='replace'&&atl.lab_space_m2.needs_operator_confirmation&&Math.abs(atl.lab_space_m2.value-326.74)<1e-6&&atl.lab_space_m2.previous_value===361.39);
+ok('Atlantis ITC tonnage is flagged no-change',atl.gross_tonnage_itc&&atl.gross_tonnage_itc.kind==='confirms'&&atl.gross_tonnage_itc.value===3304&&atl.gross_tonnage_itc.needs_operator_confirmation);
+
+const sav=((overlay.vessels['MV-0923']||{}).fields)||{};
+ok('Savannah LOA replace is 104 ft',sav.loa_m&&sav.loa_m.kind==='replace'&&Math.abs(sav.loa_m.value-31.699)<1e-6&&sav.loa_m.previous_value===28.042&&sav.loa_m.needs_operator_confirmation);
+
+const falk=((overlay.vessels['MV-0311']||{}).fields)||{};
+ok('Falkor launched stores nothing and is flagged',falk.launched&&falk.launched.value==null&&falk.launched.needs_operator_confirmation&&(falk.launched.alternates||[]).length>0);
+
+ok('view renders confirmation with text nodes and a collapsed details list',
+  /Sources differ; operator confirmation requested/.test(viewRaw)&&/rv-spec-alternates/.test(viewRaw)&&/Other published figures/.test(viewRaw)&&!/innerHTML/.test(viewRaw));
+ok('overlay JS exports needs_operator_confirmation for the fillable form',/needs_operator_confirmation/.test(jsRaw)&&/alternates/.test(jsRaw));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));

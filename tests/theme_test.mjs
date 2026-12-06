@@ -149,18 +149,23 @@ const specDark=await ev(`(()=>{
   const sample=el=>{if(!el)return null;const cs=getComputedStyle(el);const fg=parse(cs.color);const body=parse(getComputedStyle(document.body).backgroundColor);const bg=parse(cs.backgroundColor);const use=bg&&bg[0]+bg[1]+bg[2]>0?bg:body;return {text:(el.innerText||'').slice(0,60),fg:cs.color,r:fg&&use?ratio(fg,use):null};};
   const host=document.querySelector('.rv-sourced-specs');
   const src=host&&[...host.querySelectorAll('a')].find(a=>/source/i.test(a.textContent||''));
+  const badge=host&&host.querySelector('.rv-spec-confirm');
   return {
     theme:document.documentElement.getAttribute('data-bs-theme'),
     host:!!host,
     rov:/ROV support/.test((host&&host.innerText)||''),
+    confirm:/Sources differ; operator confirmation requested/.test((host&&host.innerText)||''),
     dt:sample(host&&host.querySelector('dt')),
     dd:sample(host&&host.querySelector('dd')),
-    src:sample(src)
+    src:sample(src),
+    badge:sample(badge)
   };
 })()`);
 ok('Atlantis sourced specs show in dark mode',specDark&&specDark.theme==='dark'&&specDark.host&&specDark.rov&&specDark.src,specDark);
 ok('Atlantis sourced spec values and source links meet WCAG AA in dark mode',
   specDark&&specDark.dt&&specDark.dt.r>=4.5&&specDark.dd&&specDark.dd.r>=4.5&&specDark.src&&specDark.src.r>=4.5,specDark);
+ok('Atlantis operator confirmation badge shows in dark mode',specDark&&specDark.confirm&&specDark.badge,specDark);
+ok('Atlantis operator confirmation badge meets WCAG AA in dark mode',specDark&&specDark.badge&&specDark.badge.r>=4.5,specDark);
 
 await nav('embed.html?id=DEMO-KAHUNA',1500);
 const embed=await ev(`({theme:document.documentElement.getAttribute('data-bs-theme'),bare:document.documentElement.hasAttribute('data-rv-bare'),toggle:!!document.getElementById('rvTheme')})`);
