@@ -151,6 +151,7 @@
   const extAttrs=u=>isExternalHref(u)?' target="_blank" rel="noopener"':'';
   const vesselHref=id=>'/vessels/'+encodeURIComponent(id==null?'':String(id))+'.html';
   const operatorsHref=id=>'operators.html?id='+encodeURIComponent(id==null?'':String(id));
+  const submitHref=id=>'operators.html?vessel='+encodeURIComponent(id==null?'':String(id))+'#submit';
   const nceiHref=(text,start,end,bbox)=>{
     // Omit the link when there is no search text: NCEI's /all?text= (empty) is a 404.
     const qtext=(text==null?'':String(text)).trim();
@@ -802,5 +803,5 @@
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
 })();

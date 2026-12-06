@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob: https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com https://challenges.cloudflare.com https://researchvessels-api.dougwhite.workers.dev https://api.researchvessels.org; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Operator portal (prototype) · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/operators.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js"></script><script src="assets/core_profile_report.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js"></script><script src="assets/core_profile_report.js"></script><script src="assets/submit.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" integrity="sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF" crossorigin="anonymous" defer></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
@@ -46,6 +46,115 @@
 <p class="small mb-0"><a class="btn btn-sm btn-outline-primary" href="vehicle_condition_form.html">Open the Uncrewed Vehicle Condition Form</a> <span class="text-body-secondary ms-2">It runs in your browser, saves nothing and sends nothing. You print it, download it or e-mail it yourself.</span></p></div></section>
 
 <section class="card mt-4" aria-labelledby="specform-op-h"><div class="card-body" id="specform-op-body"></div></section>
+
+<section class="card mt-4" aria-labelledby="rv-submit-h" id="submit"><div class="card-body" id="rv-submit-body">
+<h3 class="h5 card-title" id="rv-submit-h">Submit a vessel spec online</h3>
+<p class="small mb-3">Send a short correction or a new-vessel note for review. The full specification still goes by the <a href="#specform-op-body">fillable PDF and email</a> route to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Nothing is published until it is reviewed.</p>
+<div class="alert alert-info mb-3" role="status" id="rv-submit-closed">Online submissions are not open yet. Please use the <a class="alert-link" href="#specform-op-body">email and fillable PDF route</a> for now.</div>
+<form id="rv-submit-form" novalidate>
+<fieldset class="mb-3">
+<legend class="form-label fw-semibold small mb-2" id="rv-submit-kind-legend">Submission type</legend>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="rv-submit-kind" id="rv-submit-kind-listed" value="problem_report" checked>
+<label class="form-check-label" for="rv-submit-kind-listed">Correction for a listed vessel</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="rv-submit-kind" id="rv-submit-kind-new" value="new">
+<label class="form-check-label" for="rv-submit-kind-new">Vessel not yet listed</label>
+</div>
+<div class="form-text text-danger" id="rv-submit-err-kind" hidden></div>
+</fieldset>
+<div id="rv-submit-listed-fields">
+<div class="mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-vessel">Vessel</label>
+<input class="form-control" id="rv-submit-vessel" type="text" list="rv-submit-vessel-list" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="rv-submit-vessel-hint rv-submit-err-vessel">
+<datalist id="rv-submit-vessel-list"></datalist>
+<div class="form-text" id="rv-submit-vessel-hint">Type a name, operator, IMO, call sign, or id.</div>
+<div class="form-text text-danger" id="rv-submit-err-vessel" hidden></div>
+</div>
+</div>
+<div id="rv-submit-new-fields" hidden>
+<div class="row g-2">
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-name">Vessel name</label>
+<input class="form-control" id="rv-submit-name" type="text" maxlength="80" autocomplete="off" aria-describedby="rv-submit-err-name">
+<div class="form-text text-danger" id="rv-submit-err-name" hidden></div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-operator">Operating institution</label>
+<input class="form-control" id="rv-submit-operator" type="text" maxlength="120" autocomplete="organization" aria-describedby="rv-submit-err-operator">
+<div class="form-text text-danger" id="rv-submit-err-operator" hidden></div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-type-local">Type</label>
+<input class="form-control" id="rv-submit-type-local" type="text" maxlength="80" autocomplete="off" aria-describedby="rv-submit-type-hint rv-submit-err-type-local">
+<div class="form-text" id="rv-submit-type-hint">A short type label, for example research vessel.</div>
+<div class="form-text text-danger" id="rv-submit-err-type-local" hidden></div>
+</div>
+</div>
+</div>
+<div class="row g-2">
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-contact-name">Your name</label>
+<input class="form-control" id="rv-submit-contact-name" type="text" maxlength="120" autocomplete="name" required aria-describedby="rv-submit-err-contact-name">
+<div class="form-text text-danger" id="rv-submit-err-contact-name" hidden></div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-contact-email">Work email</label>
+<input class="form-control" id="rv-submit-contact-email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="rv-submit-err-contact-email">
+<div class="form-text text-danger" id="rv-submit-err-contact-email" hidden></div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-contact-role">Role</label>
+<input class="form-control" id="rv-submit-contact-role" type="text" maxlength="120" autocomplete="organization-title" aria-describedby="rv-submit-err-contact-role">
+<div class="form-text text-danger" id="rv-submit-err-contact-role" hidden></div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-organization">Organization</label>
+<input class="form-control" id="rv-submit-organization" type="text" maxlength="120" autocomplete="organization" aria-describedby="rv-submit-err-organization">
+<div class="form-text text-danger" id="rv-submit-err-organization" hidden></div>
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-claim">Why you can submit this</label>
+<textarea class="form-control" id="rv-submit-claim" rows="2" maxlength="200" required aria-describedby="rv-submit-claim-hint rv-submit-err-claim"></textarea>
+<div class="form-text" id="rv-submit-claim-hint">A short sentence (1 to 200 characters). For example: I schedule this vessel for the operating institution.</div>
+<div class="form-text text-danger" id="rv-submit-err-claim" hidden></div>
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-notes">Correction or note</label>
+<textarea class="form-control" id="rv-submit-notes" rows="3" maxlength="300" aria-describedby="rv-submit-notes-hint rv-submit-err-notes"></textarea>
+<div class="form-text" id="rv-submit-notes-hint">Optional. Up to 300 characters. Use the fillable PDF for a full specification.</div>
+<div class="form-text text-danger" id="rv-submit-err-notes" hidden></div>
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold small mb-1" for="rv-submit-source">Source URL</label>
+<input class="form-control" id="rv-submit-source" type="url" maxlength="300" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="rv-submit-source-hint rv-submit-err-source" placeholder="https://">
+<div class="form-text" id="rv-submit-source-hint">Optional. An https page that supports the change.</div>
+<div class="form-text text-danger" id="rv-submit-err-source" hidden></div>
+</div>
+<div class="visually-hidden">
+<label for="rv-submit-company-website">Company website</label>
+<input id="rv-submit-company-website" type="text" name="company_website" value="" maxlength="200" tabindex="-1" autocomplete="off">
+</div>
+<div class="form-check mb-2">
+<input class="form-check-input" type="checkbox" id="rv-submit-authority" required aria-describedby="rv-submit-err-authority">
+<label class="form-check-label" for="rv-submit-authority">I confirm I am authorized to submit this information.</label>
+<div class="form-text text-danger" id="rv-submit-err-authority" hidden></div>
+</div>
+<div class="form-check mb-3">
+<input class="form-check-input" type="checkbox" id="rv-submit-license" required aria-describedby="rv-submit-err-license">
+<label class="form-check-label" for="rv-submit-license">I agree that ResearchVessels.org may publish this information under CC BY 4.0.</label>
+<div class="form-text text-danger" id="rv-submit-err-license" hidden></div>
+</div>
+<div class="mb-3">
+<div id="rv-submit-turnstile" aria-describedby="rv-submit-err-turnstile"></div>
+<div class="form-text text-danger" id="rv-submit-err-turnstile" hidden></div>
+</div>
+<p class="mb-0"><button type="submit" class="btn btn-primary" id="rv-submit-send">Submit for review</button></p>
+</form>
+<div class="alert alert-info mt-3 mb-0" id="rv-submit-status" role="status" aria-live="polite" hidden></div>
+</div></section>
 
 <h2 class="h4 mt-5 mb-3">Your data, back to you</h2>
 <div class="row g-4">
