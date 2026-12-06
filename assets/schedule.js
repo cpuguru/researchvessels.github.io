@@ -22,6 +22,7 @@
   function visibleTypes(){return (idx()&&idx().asset_types||[]).filter(t=>(byType()[t]||0)>0);}
   function visibleKinds(){return (idx()&&idx().entry_kinds||[]).filter(k=>(byKind()[k]||0)>0);}
   function visibleStatuses(){return (idx()&&idx().statuses||[]).filter(s=>(byStatus()[s]||0)>0);}
+  function currentCalendarYear(){return String(new Date().getFullYear());}
 
   function params(){
     const p=new URLSearchParams(location.search);
@@ -41,23 +42,49 @@
     if(next.asset)p.set('asset',next.asset);
     if(next.kind)p.set('kind',next.kind);
     if(next.status)p.set('status',next.status);
-    if(next.q)p.set('q',next.q);
+    const name=next.ship?shipName(next.ship):'';
+    if(next.q&&next.q!==name)p.set('q',next.q);
     const q=p.toString();
     const href=location.pathname.split('/').pop()+(q?'?'+q:'');
     try{history.replaceState(null,'',href);}catch(err){}
   }
-  function defaultYear(state){
-    const list=years();
-    if(!list.length)return '';
-    if(state.year&&list.includes(state.year))return state.year;
+  function yearsForFilter(state){
+    const all=years();
     if(state.ship){
-      const preview=(idx().ships||{})[state.ship];
-      const sy=(preview&&preview.years)||[];
-      if(sy.length)return sy[sy.length-1];
+      const sy=((idx().ships||{})[state.ship]||{}).years||[];
+      return all.filter(y=>sy.includes(y));
     }
-    const now=String(new Date().getUTCFullYear());
+    if(state.asset){
+      const recs=idx().years||[];
+      return all.filter(y=>{
+        const rec=recs.find(r=>r.year===y);
+        return rec&&((rec.by_asset_type||{})[state.asset]||0)>0;
+      });
+    }
+    return all;
+  }
+  function yearList(state){
+    const list=yearsForFilter(state);
+    const all=years();
+    if(state.year&&all.includes(state.year)&&!list.includes(state.year)){
+      return all.filter(y=>list.includes(y)||y===state.year);
+    }
+    return list;
+  }
+  function pickDefaultYear(list){
+    if(!list.length)return '';
+    const now=currentCalendarYear();
     if(list.includes(now))return now;
+    const upcoming=list.filter(y=>y>now).sort();
+    if(upcoming.length)return upcoming[0];
+    const past=list.filter(y=>y<now).sort();
+    if(past.length)return past[past.length-1];
     return list[list.length-1];
+  }
+  function defaultYear(state){
+    const all=years();
+    if(state.year&&all.includes(state.year))return state.year;
+    return pickDefaultYear(yearsForFilter(state));
   }
   function loadYear(year){
     return new Promise((res,rej)=>{
@@ -100,7 +127,7 @@
     if(state.asset&&a.type!==state.asset)return false;
     if(state.kind&&entry.entry_kind!==state.kind)return false;
     if(state.status&&entry.status!==state.status)return false;
-    if(state.q){
+    if(state.q&&!state.ship){
       const q=state.q.toLowerCase();
       const blob=[assetLabel(entry),entry.title,entry.entry_kind,entry.status,entry.cruise_id,entry.r2r_cruise_id,
         portText((entry.ports||{}).depart),portText((entry.ports||{}).arrive),a.name_as_published,a.id].join(' ').toLowerCase();
@@ -129,13 +156,19 @@
     const kind=[...document.querySelectorAll('#sched-kinds input:checked')].map(i=>i.value);
     const status=[...document.querySelectorAll('#sched-status input:checked')].map(i=>i.value);
     const start=params();
+    const q=qEl?qEl.value.trim():'';
+    let ship=start.ship||'';
+    if(ship){
+      const name=shipName(ship);
+      if(!q||q!==name)ship='';
+    }
     return {
       year:yearEl?yearEl.value:'',
-      ship:start.ship,
+      ship,
       asset:type.length===1?type[0]:(type.length?start.asset:''),
       kind:kind.length===1?kind[0]:(kind.length?start.kind:''),
       status:status.length===1?status[0]:(status.length?start.status:''),
-      q:qEl?qEl.value.trim():''
+      q
     };
   }
   function renderSources(){
@@ -172,7 +205,7 @@
     const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
     const href=a.type==='ship'&&a.id?(window.RV&&RV.vesselHref?RV.vesselHref(a.id):'vessel.html?id='+encodeURIComponent(a.id)):null;
     const name=href?h('a',{href:href},assetLabel(entry)):assetLabel(entry);
-    const srcLink=src.url?h('a',{href:src.url,rel:'noopener'},src.type||'source'):(src.type||'');
+    const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},src.type||'source'):(src.type||'');
     const route=from||to?(from||'?')+' to '+(to||'?'):'';
     return h('tr',{},
       h('td',{class:'text-nowrap'},String(entry.start||''),entry.end&&entry.end!==entry.start?[h('br'),String(entry.end)]:[],
@@ -256,26 +289,33 @@
       draw();
     });
   }
-  function fillForm(state){
+  function fillYears(state){
     const yearEl=document.getElementById('sched-year');
+    if(!yearEl||!h)return;
+    const list=yearList(state);
+    yearEl.replaceChildren();
+    list.forEach(y=>{
+      const opt=h('option',{value:y},y);
+      if(y===state.year)opt.selected=true;
+      yearEl.append(opt);
+    });
+    if(state.year)yearEl.value=state.year;
+  }
+  function fillForm(state){
     const qEl=document.getElementById('sched-q');
-    if(yearEl){
-      yearEl.replaceChildren();
-      years().forEach(y=>{
-        const opt=h('option',{value:y},y);
-        if(y===state.year)opt.selected=true;
-        yearEl.append(opt);
-      });
-      if(state.year)yearEl.value=state.year;
+    fillYears(state);
+    if(qEl){
+      if(state.ship&&!state.q)qEl.value=shipName(state.ship);
+      else qEl.value=state.q||'';
     }
-    if(qEl)qEl.value=state.q||'';
     fillChecks(document.getElementById('sched-types'),document.getElementById('sched-type-wrap'),'asset',visibleTypes(),TYPE_LABEL,state.asset);
     fillChecks(document.getElementById('sched-kinds'),document.getElementById('sched-kind-wrap'),'kind',visibleKinds(),KIND_LABEL,state.kind);
     fillChecks(document.getElementById('sched-status'),document.getElementById('sched-status-wrap'),'status',visibleStatuses(),{},state.status);
   }
   function draw(){
     const state=currentState();
-    state.year=state.year||defaultYear(state);
+    state.year=defaultYear(state);
+    fillYears(state);
     writeParams(state);
     renderShipBanner(state);
     loadYear(state.year).then(doc=>{
@@ -293,6 +333,7 @@
       return;
     }
     const start=params();
+    if(start.ship&&!start.q)start.q=shipName(start.ship);
     start.year=defaultYear(start);
     fillForm(start);
     bind();

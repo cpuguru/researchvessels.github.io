@@ -131,7 +131,19 @@ def expected_files(root: Path) -> dict:
     year_files = {}
     for year in sorted(by_year):
         rows = by_year[year]
-        years.append({"year": year, "n": len(rows), "file": "data/schedules/" + year + ".json"})
+        type_n = defaultdict(int)
+        for entry in rows:
+            typ = (entry.get("asset") or {}).get("type")
+            if typ:
+                type_n[typ] += 1
+        years.append(
+            {
+                "year": year,
+                "n": len(rows),
+                "file": "data/schedules/" + year + ".json",
+                "by_asset_type": dict(type_n),
+            }
+        )
         year_doc = {
             "schema": S.SCHEMA,
             "year": year,

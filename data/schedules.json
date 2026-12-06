@@ -122,372 +122,604 @@
   {
    "year": "1954",
    "n": 1,
-   "file": "data/schedules/1954.json"
+   "file": "data/schedules/1954.json",
+   "by_asset_type": {
+    "ship": 1
+   }
   },
   {
    "year": "1955",
    "n": 6,
-   "file": "data/schedules/1955.json"
+   "file": "data/schedules/1955.json",
+   "by_asset_type": {
+    "ship": 6
+   }
   },
   {
    "year": "1956",
    "n": 7,
-   "file": "data/schedules/1956.json"
+   "file": "data/schedules/1956.json",
+   "by_asset_type": {
+    "ship": 7
+   }
   },
   {
    "year": "1957",
    "n": 5,
-   "file": "data/schedules/1957.json"
+   "file": "data/schedules/1957.json",
+   "by_asset_type": {
+    "ship": 5
+   }
   },
   {
    "year": "1958",
    "n": 19,
-   "file": "data/schedules/1958.json"
+   "file": "data/schedules/1958.json",
+   "by_asset_type": {
+    "ship": 19
+   }
   },
   {
    "year": "1959",
    "n": 17,
-   "file": "data/schedules/1959.json"
+   "file": "data/schedules/1959.json",
+   "by_asset_type": {
+    "ship": 17
+   }
   },
   {
    "year": "1960",
    "n": 14,
-   "file": "data/schedules/1960.json"
+   "file": "data/schedules/1960.json",
+   "by_asset_type": {
+    "ship": 14
+   }
   },
   {
    "year": "1961",
    "n": 16,
-   "file": "data/schedules/1961.json"
+   "file": "data/schedules/1961.json",
+   "by_asset_type": {
+    "ship": 16
+   }
   },
   {
    "year": "1962",
    "n": 23,
-   "file": "data/schedules/1962.json"
+   "file": "data/schedules/1962.json",
+   "by_asset_type": {
+    "ship": 23
+   }
   },
   {
    "year": "1963",
    "n": 39,
-   "file": "data/schedules/1963.json"
+   "file": "data/schedules/1963.json",
+   "by_asset_type": {
+    "ship": 39
+   }
   },
   {
    "year": "1964",
    "n": 30,
-   "file": "data/schedules/1964.json"
+   "file": "data/schedules/1964.json",
+   "by_asset_type": {
+    "ship": 30
+   }
   },
   {
    "year": "1965",
    "n": 31,
-   "file": "data/schedules/1965.json"
+   "file": "data/schedules/1965.json",
+   "by_asset_type": {
+    "ship": 31
+   }
   },
   {
    "year": "1966",
    "n": 34,
-   "file": "data/schedules/1966.json"
+   "file": "data/schedules/1966.json",
+   "by_asset_type": {
+    "ship": 34
+   }
   },
   {
    "year": "1967",
    "n": 29,
-   "file": "data/schedules/1967.json"
+   "file": "data/schedules/1967.json",
+   "by_asset_type": {
+    "ship": 29
+   }
   },
   {
    "year": "1968",
    "n": 28,
-   "file": "data/schedules/1968.json"
+   "file": "data/schedules/1968.json",
+   "by_asset_type": {
+    "ship": 28
+   }
   },
   {
    "year": "1969",
    "n": 39,
-   "file": "data/schedules/1969.json"
+   "file": "data/schedules/1969.json",
+   "by_asset_type": {
+    "ship": 39
+   }
   },
   {
    "year": "1970",
    "n": 46,
-   "file": "data/schedules/1970.json"
+   "file": "data/schedules/1970.json",
+   "by_asset_type": {
+    "ship": 46
+   }
   },
   {
    "year": "1971",
    "n": 41,
-   "file": "data/schedules/1971.json"
+   "file": "data/schedules/1971.json",
+   "by_asset_type": {
+    "ship": 41
+   }
   },
   {
    "year": "1972",
    "n": 52,
-   "file": "data/schedules/1972.json"
+   "file": "data/schedules/1972.json",
+   "by_asset_type": {
+    "ship": 52
+   }
   },
   {
    "year": "1973",
    "n": 38,
-   "file": "data/schedules/1973.json"
+   "file": "data/schedules/1973.json",
+   "by_asset_type": {
+    "ship": 38
+   }
   },
   {
    "year": "1974",
    "n": 39,
-   "file": "data/schedules/1974.json"
+   "file": "data/schedules/1974.json",
+   "by_asset_type": {
+    "ship": 39
+   }
   },
   {
    "year": "1975",
    "n": 34,
-   "file": "data/schedules/1975.json"
+   "file": "data/schedules/1975.json",
+   "by_asset_type": {
+    "ship": 34
+   }
   },
   {
    "year": "1976",
    "n": 37,
-   "file": "data/schedules/1976.json"
+   "file": "data/schedules/1976.json",
+   "by_asset_type": {
+    "ship": 37
+   }
   },
   {
    "year": "1977",
    "n": 40,
-   "file": "data/schedules/1977.json"
+   "file": "data/schedules/1977.json",
+   "by_asset_type": {
+    "ship": 40
+   }
   },
   {
    "year": "1978",
    "n": 44,
-   "file": "data/schedules/1978.json"
+   "file": "data/schedules/1978.json",
+   "by_asset_type": {
+    "ship": 44
+   }
   },
   {
    "year": "1979",
    "n": 29,
-   "file": "data/schedules/1979.json"
+   "file": "data/schedules/1979.json",
+   "by_asset_type": {
+    "ship": 29
+   }
   },
   {
    "year": "1980",
    "n": 26,
-   "file": "data/schedules/1980.json"
+   "file": "data/schedules/1980.json",
+   "by_asset_type": {
+    "ship": 26
+   }
   },
   {
    "year": "1981",
    "n": 18,
-   "file": "data/schedules/1981.json"
+   "file": "data/schedules/1981.json",
+   "by_asset_type": {
+    "ship": 18
+   }
   },
   {
    "year": "1982",
    "n": 28,
-   "file": "data/schedules/1982.json"
+   "file": "data/schedules/1982.json",
+   "by_asset_type": {
+    "ship": 28
+   }
   },
   {
    "year": "1983",
    "n": 26,
-   "file": "data/schedules/1983.json"
+   "file": "data/schedules/1983.json",
+   "by_asset_type": {
+    "ship": 26
+   }
   },
   {
    "year": "1984",
    "n": 29,
-   "file": "data/schedules/1984.json"
+   "file": "data/schedules/1984.json",
+   "by_asset_type": {
+    "ship": 29
+   }
   },
   {
    "year": "1985",
    "n": 21,
-   "file": "data/schedules/1985.json"
+   "file": "data/schedules/1985.json",
+   "by_asset_type": {
+    "ship": 21
+   }
   },
   {
    "year": "1986",
    "n": 25,
-   "file": "data/schedules/1986.json"
+   "file": "data/schedules/1986.json",
+   "by_asset_type": {
+    "ship": 25
+   }
   },
   {
    "year": "1987",
    "n": 31,
-   "file": "data/schedules/1987.json"
+   "file": "data/schedules/1987.json",
+   "by_asset_type": {
+    "ship": 31
+   }
   },
   {
    "year": "1988",
    "n": 31,
-   "file": "data/schedules/1988.json"
+   "file": "data/schedules/1988.json",
+   "by_asset_type": {
+    "ship": 31
+   }
   },
   {
    "year": "1989",
    "n": 26,
-   "file": "data/schedules/1989.json"
+   "file": "data/schedules/1989.json",
+   "by_asset_type": {
+    "ship": 26
+   }
   },
   {
    "year": "1990",
    "n": 31,
-   "file": "data/schedules/1990.json"
+   "file": "data/schedules/1990.json",
+   "by_asset_type": {
+    "ship": 31
+   }
   },
   {
    "year": "1991",
    "n": 27,
-   "file": "data/schedules/1991.json"
+   "file": "data/schedules/1991.json",
+   "by_asset_type": {
+    "ship": 27
+   }
   },
   {
    "year": "1992",
    "n": 40,
-   "file": "data/schedules/1992.json"
+   "file": "data/schedules/1992.json",
+   "by_asset_type": {
+    "ship": 40
+   }
   },
   {
    "year": "1993",
    "n": 31,
-   "file": "data/schedules/1993.json"
+   "file": "data/schedules/1993.json",
+   "by_asset_type": {
+    "ship": 31
+   }
   },
   {
    "year": "1994",
    "n": 40,
-   "file": "data/schedules/1994.json"
+   "file": "data/schedules/1994.json",
+   "by_asset_type": {
+    "ship": 40
+   }
   },
   {
    "year": "1995",
    "n": 41,
-   "file": "data/schedules/1995.json"
+   "file": "data/schedules/1995.json",
+   "by_asset_type": {
+    "ship": 41
+   }
   },
   {
    "year": "1996",
    "n": 42,
-   "file": "data/schedules/1996.json"
+   "file": "data/schedules/1996.json",
+   "by_asset_type": {
+    "ship": 42
+   }
   },
   {
    "year": "1997",
    "n": 57,
-   "file": "data/schedules/1997.json"
+   "file": "data/schedules/1997.json",
+   "by_asset_type": {
+    "ship": 57
+   }
   },
   {
    "year": "1998",
    "n": 71,
-   "file": "data/schedules/1998.json"
+   "file": "data/schedules/1998.json",
+   "by_asset_type": {
+    "ship": 71
+   }
   },
   {
    "year": "1999",
    "n": 74,
-   "file": "data/schedules/1999.json"
+   "file": "data/schedules/1999.json",
+   "by_asset_type": {
+    "ship": 74
+   }
   },
   {
    "year": "2000",
    "n": 122,
-   "file": "data/schedules/2000.json"
+   "file": "data/schedules/2000.json",
+   "by_asset_type": {
+    "ship": 122
+   }
   },
   {
    "year": "2001",
    "n": 129,
-   "file": "data/schedules/2001.json"
+   "file": "data/schedules/2001.json",
+   "by_asset_type": {
+    "ship": 129
+   }
   },
   {
    "year": "2002",
    "n": 157,
-   "file": "data/schedules/2002.json"
+   "file": "data/schedules/2002.json",
+   "by_asset_type": {
+    "ship": 157
+   }
   },
   {
    "year": "2003",
    "n": 157,
-   "file": "data/schedules/2003.json"
+   "file": "data/schedules/2003.json",
+   "by_asset_type": {
+    "ship": 157
+   }
   },
   {
    "year": "2004",
    "n": 165,
-   "file": "data/schedules/2004.json"
+   "file": "data/schedules/2004.json",
+   "by_asset_type": {
+    "ship": 165
+   }
   },
   {
    "year": "2005",
    "n": 145,
-   "file": "data/schedules/2005.json"
+   "file": "data/schedules/2005.json",
+   "by_asset_type": {
+    "ship": 145
+   }
   },
   {
    "year": "2006",
    "n": 226,
-   "file": "data/schedules/2006.json"
+   "file": "data/schedules/2006.json",
+   "by_asset_type": {
+    "ship": 226
+   }
   },
   {
    "year": "2007",
    "n": 239,
-   "file": "data/schedules/2007.json"
+   "file": "data/schedules/2007.json",
+   "by_asset_type": {
+    "ship": 239
+   }
   },
   {
    "year": "2008",
    "n": 338,
-   "file": "data/schedules/2008.json"
+   "file": "data/schedules/2008.json",
+   "by_asset_type": {
+    "ship": 338
+   }
   },
   {
    "year": "2009",
    "n": 429,
-   "file": "data/schedules/2009.json"
+   "file": "data/schedules/2009.json",
+   "by_asset_type": {
+    "ship": 429
+   }
   },
   {
    "year": "2010",
    "n": 461,
-   "file": "data/schedules/2010.json"
+   "file": "data/schedules/2010.json",
+   "by_asset_type": {
+    "ship": 461
+   }
   },
   {
    "year": "2011",
    "n": 461,
-   "file": "data/schedules/2011.json"
+   "file": "data/schedules/2011.json",
+   "by_asset_type": {
+    "ship": 461
+   }
   },
   {
    "year": "2012",
    "n": 443,
-   "file": "data/schedules/2012.json"
+   "file": "data/schedules/2012.json",
+   "by_asset_type": {
+    "ship": 441,
+    "van": 2
+   }
   },
   {
    "year": "2013",
    "n": 455,
-   "file": "data/schedules/2013.json"
+   "file": "data/schedules/2013.json",
+   "by_asset_type": {
+    "ship": 451,
+    "van": 4
+   }
   },
   {
    "year": "2014",
    "n": 427,
-   "file": "data/schedules/2014.json"
+   "file": "data/schedules/2014.json",
+   "by_asset_type": {
+    "ship": 424,
+    "van": 3
+   }
   },
   {
    "year": "2015",
    "n": 430,
-   "file": "data/schedules/2015.json"
+   "file": "data/schedules/2015.json",
+   "by_asset_type": {
+    "ship": 423,
+    "van": 7
+   }
   },
   {
    "year": "2016",
    "n": 426,
-   "file": "data/schedules/2016.json"
+   "file": "data/schedules/2016.json",
+   "by_asset_type": {
+    "ship": 424,
+    "van": 2
+   }
   },
   {
    "year": "2017",
    "n": 426,
-   "file": "data/schedules/2017.json"
+   "file": "data/schedules/2017.json",
+   "by_asset_type": {
+    "ship": 423,
+    "van": 3
+   }
   },
   {
    "year": "2018",
    "n": 395,
-   "file": "data/schedules/2018.json"
+   "file": "data/schedules/2018.json",
+   "by_asset_type": {
+    "ship": 395
+   }
   },
   {
    "year": "2019",
    "n": 431,
-   "file": "data/schedules/2019.json"
+   "file": "data/schedules/2019.json",
+   "by_asset_type": {
+    "ship": 431
+   }
   },
   {
    "year": "2020",
    "n": 228,
-   "file": "data/schedules/2020.json"
+   "file": "data/schedules/2020.json",
+   "by_asset_type": {
+    "ship": 225,
+    "van": 3
+   }
   },
   {
    "year": "2021",
    "n": 364,
-   "file": "data/schedules/2021.json"
+   "file": "data/schedules/2021.json",
+   "by_asset_type": {
+    "ship": 341,
+    "van": 23
+   }
   },
   {
    "year": "2022",
    "n": 358,
-   "file": "data/schedules/2022.json"
+   "file": "data/schedules/2022.json",
+   "by_asset_type": {
+    "ship": 358
+   }
   },
   {
    "year": "2023",
    "n": 377,
-   "file": "data/schedules/2023.json"
+   "file": "data/schedules/2023.json",
+   "by_asset_type": {
+    "ship": 377
+   }
   },
   {
    "year": "2024",
    "n": 333,
-   "file": "data/schedules/2024.json"
+   "file": "data/schedules/2024.json",
+   "by_asset_type": {
+    "ship": 333
+   }
   },
   {
    "year": "2025",
    "n": 365,
-   "file": "data/schedules/2025.json"
+   "file": "data/schedules/2025.json",
+   "by_asset_type": {
+    "van": 19,
+    "ship": 346
+   }
   },
   {
    "year": "2026",
    "n": 293,
-   "file": "data/schedules/2026.json"
+   "file": "data/schedules/2026.json",
+   "by_asset_type": {
+    "ship": 287,
+    "van": 6
+   }
   },
   {
    "year": "2027",
    "n": 88,
-   "file": "data/schedules/2027.json"
+   "file": "data/schedules/2027.json",
+   "by_asset_type": {
+    "ship": 88
+   }
   }
  ],
  "ships": {
