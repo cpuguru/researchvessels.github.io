@@ -320,10 +320,10 @@
         bits.append(h('li',{'data-equip':str(it.id).slice(0,64)},
           h('span',{},str(it.name).slice(0,120)),
           mm?h('span',{},' '+mm.slice(0,160)):null,
-          h('span',{class:'badge text-bg-light border fw-normal ms-1'},op?'Operator':'Compiled')));
+          h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-1'},op?'Operator':'Compiled')));
       });
       const showSource=r.devices.length&&r2r&&r2r.fetched;
-      ul.append(h('li',{class:'list-group-item','data-vessel-id':r.id},
+      ul.append(h('li',{class:'list-group-item bg-body','data-vessel-id':r.id},
         h('div',{},title),
         meta?h('div',{class:'small text-body-secondary'},meta):null,
         bits,

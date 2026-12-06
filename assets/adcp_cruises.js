@@ -54,7 +54,7 @@
    const title=L.kind==='r2r'
     ?(L.served?'UHDAS raw fileset':'UHDAS raw fileset entry on the R2R cruise page')
     :'JASADCP science-ready product';
-   nodes.push(RV.h('a',{href:L.href,target:'_blank',rel:'noopener',class:'badge text-bg-light border fw-normal','data-adcp-cruise':L.kind,title:title},L.label));
+   nodes.push(RV.h('a',{href:L.href,target:'_blank',rel:'noopener',class:'badge bg-body-secondary text-body border fw-normal','data-adcp-cruise':L.kind,title:title},L.label));
   }));
   if(!nodes.length)return null;
   return RV.h('div',{class:'d-flex flex-wrap gap-1 mt-1','data-adcp-links':jas?'jasadcp':'r2r'},nodes);

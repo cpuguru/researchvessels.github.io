@@ -39,7 +39,7 @@
   const partOf=p=>{const x=p&&p.part_of;if(!validId(x)||x===p.platform_id)return null;return find(x)};
   const componentsOf=p=>p&&validId(p.platform_id)?D().platforms.filter(c=>c&&c.platform_id!==p.platform_id&&c.part_of===p.platform_id):[];
   const detailHref=id=>'platform.html?id='+encodeURIComponent(String(id));
-  const classBadge=c=>h('span',{class:'badge text-bg-light border text-dark',title:own(CLASS_NAME,c)?CLASS_NAME[c]:''},c==null?'':String(c));
+  const classBadge=c=>h('span',{class:'badge bg-body-secondary text-body border',title:own(CLASS_NAME,c)?CLASS_NAME[c]:''},c==null?'':String(c));
   const statusBadge=s=>RV.statusBadge(s);
   /* Human-readable display name (item 6). A recorded display_name wins unless it is just the raw id; a trailing
      "(raw_id)" is dropped because the raw id is shown separately. Otherwise: model + "#serial" + "(owner short name)",

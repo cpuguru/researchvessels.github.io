@@ -65,7 +65,7 @@ STATUS_CLASS = {
     "Listed": "text-bg-info",
     "Probable": "text-bg-primary",
     "Dormant": "text-bg-warning",
-    "Unconfirmed": "text-bg-light border border-secondary text-dark",
+    "Unconfirmed": "bg-body-secondary text-body border border-secondary",
     "Under Construction": "text-bg-secondary",
     "Retired": "text-bg-dark",
 }
@@ -1205,7 +1205,7 @@ def adcp_section_html(rec: dict) -> str:
     as_of = str(rec.get("as_of") or "")
     notes = fold_dashes(str(rec.get("notes") or "")).strip()[:1000]
     parts = [
-        '<div id="eq-adcp" class="border rounded p-2 mb-3" data-section="hull-adcp">',
+        '<div id="eq-adcp" class="border border-subtle rounded p-2 mb-3 bg-body-tertiary" data-section="hull-adcp">',
         '<h3 class="h6 mb-1" id="eq-adcp-h">Hull ADCP</h3>',
     ]
     if historical and hist_text:
@@ -1310,7 +1310,7 @@ def underway_section_html(cat: Catalog, vid: str) -> str:
         if not G["current"] and not G["historical"] and not note:
             continue
         label = fold_dashes(str(labels.get(key) or key))
-        parts.append('<div class="border rounded p-2 mb-3" data-uw-cat="' + esc(key) + '">')
+        parts.append('<div class="border border-subtle rounded p-2 mb-3 bg-body-tertiary" data-uw-cat="' + esc(key) + '">')
         parts.append('<h3 class="h6 mb-1">' + esc(label) + "</h3>")
         if note:
             parts.append('<p class="small mb-1" data-uw-note="' + esc(key) + '">' + esc(note) + "</p>")
@@ -1991,6 +1991,16 @@ def self_test() -> int:
         and 'id="eq-adcp"' in atlantis_html
         and "EM124" in atlantis_html
         and "Historical / other listings" in atlantis_html,
+    )
+    check_case(
+        "underway boxes use theme tokens",
+        'border border-subtle rounded p-2 mb-3 bg-body-tertiary' in atlantis_html
+        and 'text-bg-light' not in atlantis_html.split('id="eq-underway"', 1)[-1],
+    )
+    check_case(
+        "unconfirmed badge uses body tokens",
+        STATUS_CLASS["Unconfirmed"] == "bg-body-secondary text-body border border-secondary"
+        and "text-bg-light" not in STATUS_CLASS["Unconfirmed"],
     )
     sav_html = page_html(cat, "MV-0923")
     sav_uw = sav_html.split('id="eq-underway"', 1)[-1] if 'id="eq-underway"' in sav_html else ""
