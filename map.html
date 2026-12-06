@@ -1062,6 +1062,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.addLayer({id:'ais',type:'line',source:'ais',layout:{visibility:'none','line-join':'round','line-cap':'round'},paint:{'line-color':'#be123c','line-width':1.25,'line-opacity':0.85}},before);
   map.addLayer({id:'ais-pt',type:'circle',source:'ais-pt',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,1.6,6,3.5],'circle-color':'#881337','circle-opacity':0.9,'circle-stroke-color':'#ffffff','circle-stroke-width':0.6}},before);
   const popup=ev=>{
+   if(!AIS.on)return;
    const layers=['ais','ais-pt'].filter(l=>map.getLayer(l));
    const top=['dg','da'].filter(l=>map.getLayer(l));
    if(top.length&&map.queryRenderedFeatures(ev.point,{layers:top}).length)return;
