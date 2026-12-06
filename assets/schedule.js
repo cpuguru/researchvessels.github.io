@@ -10,6 +10,9 @@
     van_storage:'Van storage',deployment:'Deployment'
   };
   const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const SORTS=['dates','asset','title','source'];
+  const SORT_LABEL={dates:'Dates',asset:'Asset',title:'Title / ports',source:'Source'};
+  const SORT_BTN='btn btn-link btn-sm p-0 fw-semibold text-body text-decoration-none';
   const loaded={};
 
   function idx(){
@@ -24,6 +27,8 @@
   function visibleStatuses(){return (idx()&&idx().statuses||[]).filter(s=>(byStatus()[s]||0)>0);}
   function currentCalendarYear(){return String(new Date().getFullYear());}
 
+  function parseSort(raw){return SORTS.includes(raw)?raw:'dates'}
+  function parseDir(raw){return raw==='desc'?'desc':'asc'}
   function params(){
     const p=new URLSearchParams(location.search);
     return {
@@ -32,7 +37,9 @@
       asset:p.get('asset')||'',
       kind:p.get('kind')||'',
       status:p.get('status')||'',
-      q:(p.get('q')||'').trim()
+      q:(p.get('q')||'').trim(),
+      sort:parseSort(p.get('sort')),
+      dir:parseDir(p.get('dir'))
     };
   }
   function writeParams(next){
@@ -44,6 +51,8 @@
     if(next.status)p.set('status',next.status);
     const name=next.ship?shipName(next.ship):'';
     if(next.q&&next.q!==name)p.set('q',next.q);
+    if(next.sort&&next.sort!=='dates')p.set('sort',next.sort);
+    if(next.dir==='desc')p.set('dir','desc');
     const q=p.toString();
     const href=location.pathname.split('/').pop()+(q?'?'+q:'');
     try{history.replaceState(null,'',href);}catch(err){}
@@ -108,6 +117,64 @@
     if(a.type==='ship'&&a.id)return shipName(a.id);
     return a.name_as_published||a.id||'Unmatched';
   }
+  function titleText(entry){
+    const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
+    const ports=entry.ports||{};
+    const from=portText(ports.depart);
+    const to=portText(ports.arrive);
+    const route=from||to?(from||'?')+' to '+(to||'?'):'';
+    return [title,route].filter(Boolean).join(' ');
+  }
+  function sourceText(entry){
+    const src=entry.source||{};
+    return src.type||'';
+  }
+  function isEmpty(v){return v==null||String(v).trim()===''}
+  function cmpEmptyLast(a,b,dir,cmp){
+    const ea=isEmpty(a),eb=isEmpty(b);
+    if(ea||eb){
+      if(ea&&eb)return 0;
+      return ea?1:-1;
+    }
+    const c=cmp(a,b);
+    return dir==='desc'?-c:c;
+  }
+  function cmpText(a,b,dir){
+    return cmpEmptyLast(a,b,dir,(x,y)=>String(x).localeCompare(String(y),'en',{sensitivity:'base',numeric:true}));
+  }
+  function cmpDate(a,b,dir){
+    return cmpEmptyLast(a,b,dir,(x,y)=>String(x).localeCompare(String(y)));
+  }
+  function sortRows(rows,state){
+    const key=SORTS.includes(state.sort)?state.sort:'dates';
+    const dir=state.dir==='desc'?'desc':'asc';
+    rows.sort((a,b)=>{
+      let c=0;
+      if(key==='dates'){
+        c=cmpDate(a.start,b.start,dir);
+        if(!c)c=cmpDate(a.end,b.end,dir);
+        if(!c)c=cmpText(assetLabel(a),assetLabel(b),'asc');
+      }else if(key==='asset'){
+        c=cmpText(assetLabel(a),assetLabel(b),dir);
+        if(!c)c=cmpDate(a.start,b.start,'asc');
+      }else if(key==='title'){
+        c=cmpText(titleText(a),titleText(b),dir);
+        if(!c)c=cmpDate(a.start,b.start,'asc');
+      }else{
+        c=cmpText(sourceText(a),sourceText(b),dir);
+        if(!c)c=cmpDate(a.start,b.start,'asc');
+      }
+      if(!c)c=String(a.id||'').localeCompare(String(b.id||''));
+      return c;
+    });
+    return rows;
+  }
+  function sortTh(key,state){
+    const on=(state.sort||'dates')===key;
+    const aria=on?((state.dir==='desc')?'descending':'ascending'):'none';
+    return h('th',{scope:'col','aria-sort':aria},
+      h('button',{type:'button',class:SORT_BTN,'data-sort':key},SORT_LABEL[key]));
+  }
   function portText(side){
     const p=(side&&(side.raw||side.id))||'';
     return p||'';
@@ -168,7 +235,9 @@
       asset:type.length===1?type[0]:(type.length?start.asset:''),
       kind:kind.length===1?kind[0]:(kind.length?start.kind:''),
       status:status.length===1?status[0]:(status.length?start.status:''),
-      q
+      q,
+      sort:start.sort||'dates',
+      dir:start.dir||'asc'
     };
   }
   function renderSources(){
@@ -207,7 +276,7 @@
     const name=href?h('a',{href:href},assetLabel(entry)):assetLabel(entry);
     const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},src.type||'source'):(src.type||'');
     const route=from||to?(from||'?')+' to '+(to||'?'):'';
-    return h('tr',{},
+    return h('tr',{'data-start':entry.start||'','data-end':entry.end||'','data-asset':assetLabel(entry),'data-title':titleText(entry),'data-source':sourceText(entry)},
       h('td',{class:'text-nowrap'},String(entry.start||''),entry.end&&entry.end!==entry.start?[h('br'),String(entry.end)]:[],
         entry.status?h('div',{class:'small text-body-secondary'},String(entry.status)):null),
       h('td',{},name,h('div',{class:'small text-body-secondary'},KIND_LABEL[entry.entry_kind]||entry.entry_kind||'')),
@@ -220,33 +289,39 @@
     const host=document.getElementById('sched-list');
     const count=document.getElementById('sched-count');
     if(!host||!h)return;
-    const rows=entries.filter(e=>match(e,state));
-    rows.sort((a,b)=>String(a.start||'').localeCompare(String(b.start||''))||String(a.id||'').localeCompare(String(b.id||'')));
+    const rows=sortRows(entries.filter(e=>match(e,state)),state);
     if(count)count.textContent=rows.length.toLocaleString()+' of '+entries.length.toLocaleString()+' entries in '+state.year;
     if(!rows.length){
       host.replaceChildren(h('div',{class:'alert alert-secondary',role:'note'},'No entries match these filters.'));
       return;
     }
-    const groups=[];
-    rows.forEach(e=>{
-      const key=monthKey(e);
-      const last=groups[groups.length-1];
-      if(!last||last.key!==key)groups.push({key,rows:[e]});
-      else last.rows.push(e);
-    });
+    const byDates=(state.sort||'dates')==='dates';
+    let body;
+    if(byDates){
+      const groups=[];
+      rows.forEach(e=>{
+        const key=monthKey(e);
+        const last=groups[groups.length-1];
+        if(!last||last.key!==key)groups.push({key,rows:[e]});
+        else last.rows.push(e);
+      });
+      body=groups.map(g=>[
+        h('tr',{},h('th',{scope:'colgroup',colspan:'4',class:'table-light'},monthTitle(g.key))),
+        g.rows.map(row)
+      ]);
+    }else{
+      body=rows.map(row);
+    }
     const table=h('div',{class:'table-responsive rv-scroll border rounded bg-body'},
-      h('table',{class:'table table-striped table-hover table-sm align-top mb-0'},
+      h('table',{class:'table table-striped table-hover table-sm align-top mb-0',id:'sched-table'},
         h('caption',{class:'visually-hidden'},'Compiled schedule entries for '+state.year),
         h('thead',{class:'table-light'},h('tr',{},
-          h('th',{scope:'col'},'Dates'),
-          h('th',{scope:'col'},'Asset'),
-          h('th',{scope:'col'},'Title / ports'),
-          h('th',{scope:'col'},'Source')
+          sortTh('dates',state),
+          sortTh('asset',state),
+          sortTh('title',state),
+          sortTh('source',state)
         )),
-        h('tbody',{},groups.map(g=>[
-          h('tr',{},h('th',{scope:'colgroup',colspan:'4',class:'table-light'},monthTitle(g.key))),
-          g.rows.map(row)
-        ]))
+        h('tbody',{},body)
       )
     );
     host.replaceChildren(table);
@@ -268,6 +343,17 @@
     const on=()=>draw();
     if(yearEl)yearEl.addEventListener('change',on);
     if(qEl)qEl.addEventListener('input',on);
+    const list=document.getElementById('sched-list');
+    if(list)list.addEventListener('click',ev=>{
+      const b=ev.target.closest('button[data-sort]');
+      if(!b||!list.contains(b))return;
+      const key=parseSort(b.getAttribute('data-sort'));
+      const start=currentState();
+      if(start.sort===key)start.dir=start.dir==='desc'?'asc':'desc';
+      else{start.sort=key;start.dir='asc'}
+      writeParams(start);
+      draw();
+    });
     ['sched-types','sched-kinds','sched-status'].forEach(id=>{
       const el=document.getElementById(id);
       if(el)el.addEventListener('change',ev=>{

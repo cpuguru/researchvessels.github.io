@@ -12,7 +12,7 @@ const DASH=/\u2014|\u2013/;
 const PHONE=/(?:\+?1[\s.-]*)?(?:\(?\d{3}\)?[\s.-]*)\d{3}[\s.-]*\d{4}/;
 
 const t=await start({base:BASE,shots:SHOTS});
-const {ev,nav,shot,ok,viewport,sleep}=t;
+const {ev,nav,shot,ok,viewport,sleep,waitEv,send,T}=t;
 
 function runPy(args){
   try{return {code:0,out:execFileSync('python3',args,{encoding:'utf8',cwd:root})};}
@@ -73,6 +73,12 @@ ok('state file stores sha256 per source',state.schema==='rv-schedule-state/1'&&s
 const html=readFileSync(root+'schedule.html','utf8');
 const js=readFileSync(root+'assets/schedule.js','utf8');
 ok('schedule page uses Bootstrap 5.3 CDN and RV.h, not innerHTML with data',/bootstrap@5\.3\./.test(html)&&/assets\/schedule\.js/.test(html)&&/const h=window\.RV&&RV\.h/.test(js)&&!/innerHTML\s*=/.test(js)&&!DASH.test(html)&&!DASH.test(js));
+ok('results table headings are real buttons with data-sort and aria-sort',
+  /SORTS=\['dates','asset','title','source'\]/.test(js)&&/type:'button'/.test(js)
+  &&/'data-sort':key/.test(js)&&/'aria-sort':aria/.test(js)&&/cmpEmptyLast/.test(js));
+ok('style.css marks the active sort direction on th[aria-sort]',
+  /th\[aria-sort="ascending"\]/.test(readFileSync(root+'assets/style.css','utf8'))
+  &&/th\[aria-sort="descending"\]/.test(readFileSync(root+'assets/style.css','utf8')));
 ok('year default uses the browser calendar year, not a hard-coded year or UTC-only year',
   /new Date\(\)\.getFullYear\(\)/.test(js)&&!/getUTCFullYear/.test(js)&&!/year.*2026|2026.*default/.test(js));
 ok('ship id filter does not require the free-text blob to match',/if\(state\.q&&!state\.ship\)/.test(js));
@@ -119,6 +125,201 @@ const nowYear=String(new Date().getFullYear());
 ok('schedule page loads a year, hides empty types, and credits sources',
   live&&live.h1==='Schedules'&&live.yearN===years.length&&live.yearVal===nowYear&&live.rows>0&&/R2R|r2r|credited/i.test(live.sources)&&live.hiddenEq===false&&live.nav&&live.cruise,live);
 await shot('schedules_desktop.png',false);
+
+const SORT_STATE=`(()=>{
+  const headers=[...document.querySelectorAll('#sched-list th[scope="col"]')].map(th=>{
+    const b=th.querySelector('[data-sort]');
+    return {k:b&&b.getAttribute('data-sort'),label:(b?b.textContent:th.textContent).trim(),aria:th.getAttribute('aria-sort'),tag:b&&b.tagName,type:b&&b.getAttribute('type')};
+  });
+  const rows=[...document.querySelectorAll('#sched-list tbody tr[data-start]')].map(tr=>({
+    start:tr.getAttribute('data-start')||'',
+    end:tr.getAttribute('data-end')||'',
+    asset:tr.getAttribute('data-asset')||'',
+    title:tr.getAttribute('data-title')||'',
+    source:tr.getAttribute('data-source')||''
+  }));
+  return {headers,rows,n:rows.length,url:location.search,year:document.getElementById('sched-year')?.value};
+})()`;
+const SORT_COLS=[['dates','Dates','start'],['asset','Asset','asset'],['title','Title / ports','title'],['source','Source','source']];
+function empty(v){return v==null||String(v).trim()===''}
+function ariaOf(s){const o={};for(const h of (s.headers||[]))o[h.k]=h.aria;return o}
+function datesOrdered(rows,dir){
+  const sign=dir==='desc'?-1:1;
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i];
+    const ea=empty(a.start),eb=empty(b.start);
+    if(ea||eb){if(ea&&!eb)return {ok:false,why:'empty start not last',i,a,b};continue}
+    const cs=String(a.start).localeCompare(String(b.start));
+    if(cs*sign>0)return {ok:false,why:'start',i,a,b};
+    if(cs)continue;
+    const eea=empty(a.end),eeb=empty(b.end);
+    if(eea||eeb){if(eea&&!eeb)return {ok:false,why:'empty end not last',i,a,b};continue}
+    const ce=String(a.end).localeCompare(String(b.end));
+    if(ce*sign>0)return {ok:false,why:'end',i,a,b};
+    if(ce)continue;
+    if(String(a.asset).localeCompare(String(b.asset),'en',{sensitivity:'base',numeric:true})>0)return {ok:false,why:'asset tie',i,a,b};
+  }
+  return {ok:true,n:rows.length};
+}
+function textOrdered(vals,dir){
+  const sign=dir==='desc'?-1:1;
+  let i=0;while(i<vals.length&&!empty(vals[i]))i++;
+  const filled=vals.slice(0,i),rest=vals.slice(i);
+  if(!rest.every(empty))return {ok:false,why:'empty not last',at:i,sample:vals.slice(Math.max(0,i-2),i+3)};
+  for(let j=1;j<filled.length;j++){
+    if(String(filled[j-1]).localeCompare(String(filled[j]),'en',{sensitivity:'base',numeric:true})*sign>0)
+      return {ok:false,why:'out of order',j,a:filled[j-1],b:filled[j]};
+  }
+  return {ok:true,n:filled.length,first:filled[0],last:filled.at(-1)};
+}
+async function sortState(){return ev(SORT_STATE)}
+async function clickSort(k,aria){
+  const want=aria||'ascending';
+  await ev(`document.querySelector('#sched-list button[data-sort=${JSON.stringify(k)}]').click()`);
+  await waitEv(`(()=>{
+    const th=[...document.querySelectorAll('#sched-list th[scope="col"]')].find(t=>{
+      const b=t.querySelector('[data-sort]');
+      return b&&b.getAttribute('data-sort')===${JSON.stringify(k)};
+    });
+    if(!th||th.getAttribute('aria-sort')!==${JSON.stringify(want)})throw new Error('sort');
+    const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
+    if(!n)throw new Error('rows');
+    return n;
+  })()`);
+  return sortState();
+}
+async function key(k){
+  const map={Enter:{code:'Enter',key:'Enter',windowsVirtualKeyCode:13,text:'\r'},' ':{code:'Space',key:' ',text:' ',windowsVirtualKeyCode:32}};
+  const m=map[k];
+  const base={key:m.key,code:m.code,windowsVirtualKeyCode:m.windowsVirtualKeyCode,nativeVirtualKeyCode:m.windowsVirtualKeyCode};
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',...base});
+  if(m.text)await send('Input.dispatchKeyEvent',{type:'char',...base,text:m.text,unmodifiedText:m.text});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',...base});
+}
+
+let s=await sortState();
+ok('heading cells are buttons inside th with data-sort',
+  s&&!s.__err&&s.n>1&&s.headers.length===4&&s.headers.every(h=>h.tag==='BUTTON'&&h.type==='button')
+  &&s.headers.every((h,i)=>h.k===SORT_COLS[i][0]&&h.label===SORT_COLS[i][1]),{n:s.n,headers:s.headers,err:s.__err});
+const a0=ariaOf(s);
+const defDates=datesOrdered(s.rows,'asc');
+ok('default sort is Dates ascending; other columns aria-sort=none; default omitted from the URL',
+  a0.dates==='ascending'&&SORT_COLS.slice(1).every(c=>a0[c[0]]==='none')&&!/[?&]sort=/.test(s.url)&&!/[?&]dir=/.test(s.url)&&defDates.ok,
+  {aria:a0,url:s.url,defDates,sample:s.rows.slice(0,3)});
+
+s=await clickSort('dates','descending');
+const aDates=ariaOf(s);
+const descDates=datesOrdered(s.rows,'desc');
+ok('click Dates toggles to descending and sets aria-sort',
+  aDates.dates==='descending'&&SORT_COLS.slice(1).every(c=>aDates[c[0]]==='none')&&descDates.ok
+  &&new URLSearchParams(s.url).get('dir')==='desc'&&!/[?&]sort=/.test(s.url),
+  {aria:aDates,url:s.url,descDates});
+
+s=await clickSort('asset','ascending');
+const aAsset=ariaOf(s);
+const assetAsc=textOrdered(s.rows.map(r=>r.asset),'asc');
+ok('click Asset sorts ascending, sets aria-sort, and puts sort=asset in the URL',
+  aAsset.asset==='ascending'&&SORT_COLS.every(c=>c[0]==='asset'||aAsset[c[0]]==='none')&&assetAsc.ok
+  &&new URLSearchParams(s.url).get('sort')==='asset'&&!/[?&]dir=/.test(s.url),
+  {aria:aAsset,url:s.url,assetAsc,sample:s.rows.slice(0,4).map(r=>r.asset)});
+s=await clickSort('asset','descending');
+const aAssetD=ariaOf(s);
+const assetDesc=textOrdered(s.rows.map(r=>r.asset),'desc');
+ok('click Asset again reverses to descending',
+  aAssetD.asset==='descending'&&assetDesc.ok&&new URLSearchParams(s.url).get('dir')==='desc'
+  &&new URLSearchParams(s.url).get('sort')==='asset',
+  {aria:aAssetD,url:s.url,assetDesc});
+
+s=await clickSort('title','ascending');
+ok('click Title / ports sorts ascending',
+  ariaOf(s).title==='ascending'&&textOrdered(s.rows.map(r=>r.title),'asc').ok&&new URLSearchParams(s.url).get('sort')==='title',
+  {aria:ariaOf(s),url:s.url,ord:textOrdered(s.rows.map(r=>r.title),'asc')});
+s=await clickSort('source','ascending');
+ok('click Source sorts ascending',
+  ariaOf(s).source==='ascending'&&textOrdered(s.rows.map(r=>r.source),'asc').ok&&new URLSearchParams(s.url).get('sort')==='source',
+  {aria:ariaOf(s),url:s.url,ord:textOrdered(s.rows.map(r=>r.source),'asc')});
+await shot('schedules_sort_source.png',false);
+
+await ev(`document.querySelector('#sched-list button[data-sort="asset"]').focus()`);
+await sleep(80);
+await key('Enter');
+await waitEv(`(()=>{const a=document.querySelector('#sched-list th[aria-sort="ascending"] [data-sort]');if(!a||a.getAttribute('data-sort')!=='asset')throw new Error('not asset');return true})()`);
+s=await sortState();
+ok('keyboard Enter on Asset sorts by Asset ascending',
+  ariaOf(s).asset==='ascending'&&textOrdered(s.rows.map(r=>r.asset),'asc').ok&&new URLSearchParams(s.url).get('sort')==='asset',
+  {aria:ariaOf(s),url:s.url});
+await ev(`document.querySelector('#sched-list button[data-sort="asset"]').focus()`);
+await sleep(80);
+await key(' ');
+await waitEv(`(()=>{const a=document.querySelector('#sched-list th[aria-sort="descending"] [data-sort]');if(!a||a.getAttribute('data-sort')!=='asset')throw new Error('not desc');return true})()`);
+s=await sortState();
+ok('keyboard Space on Asset toggles to descending',
+  ariaOf(s).asset==='descending'&&textOrdered(s.rows.map(r=>r.asset),'desc').ok&&new URLSearchParams(s.url).get('dir')==='desc',
+  {aria:ariaOf(s),url:s.url});
+
+const yearSwap=await ev(`(()=>{
+  const y=document.getElementById('sched-year');
+  const cur=y.value;
+  const next=[...y.options].map(o=>o.value).find(v=>v!==cur);
+  y.value=next;
+  y.dispatchEvent(new Event('change',{bubbles:true}));
+  return {cur,next};
+})()`);
+await waitEv(`(()=>{
+  const y=document.getElementById('sched-year');
+  const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
+  if(!${JSON.stringify(yearSwap.next)}||y.value!==${JSON.stringify(yearSwap.next)}||!n)throw new Error('year');
+  return n;
+})()`,{timeout:8000});
+s=await sortState();
+ok('changing year keeps the current sort and dir',
+  yearSwap&&yearSwap.next&&s.year===yearSwap.next&&ariaOf(s).asset==='descending'
+  &&new URLSearchParams(s.url).get('sort')==='asset'&&new URLSearchParams(s.url).get('dir')==='desc'
+  &&textOrdered(s.rows.map(r=>r.asset),'desc').ok,
+  {yearSwap,aria:ariaOf(s),url:s.url,year:s.year,n:s.n});
+
+const typeKeep=await ev(`(()=>{
+  const box=document.querySelector('#sched-types input[value="ship"]');
+  if(!box)return {ok:false};
+  box.checked=true;
+  box.dispatchEvent(new Event('change',{bubbles:true}));
+  return {ok:true};
+})()`);
+await waitEv(`(()=>{
+  const u=new URL(location.href);
+  if(u.searchParams.get('asset')!=='ship')throw new Error('asset');
+  const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
+  if(!n)throw new Error('rows');
+  return n;
+})()`);
+s=await sortState();
+ok('asset type filter keeps the current sort',
+  typeKeep&&typeKeep.ok&&ariaOf(s).asset==='descending'&&new URLSearchParams(s.url).get('asset')==='ship'
+  &&new URLSearchParams(s.url).get('sort')==='asset'&&new URLSearchParams(s.url).get('dir')==='desc',
+  {aria:ariaOf(s),url:s.url,n:s.n});
+
+await nav('schedule.html?sort=title&dir=desc',2500);
+await waitEv(`(()=>{const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('no rows');return n})()`);
+s=await sortState();
+ok('?sort=title&dir=desc opens Title descending',
+  ariaOf(s).title==='descending'&&textOrdered(s.rows.map(r=>r.title),'desc').ok
+  &&new URLSearchParams(s.url).get('sort')==='title'&&new URLSearchParams(s.url).get('dir')==='desc',
+  {aria:ariaOf(s),url:s.url});
+
+await nav('schedule.html?sort=nope&dir=up',2500);
+await waitEv(`(()=>{const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('no rows');return n})()`);
+s=await sortState();
+ok('unknown sort and dir values are ignored; default Dates ascending, params dropped',
+  ariaOf(s).dates==='ascending'&&!/[?&]sort=/.test(s.url)&&!/[?&]dir=/.test(s.url)&&datesOrdered(s.rows,'asc').ok,
+  {aria:ariaOf(s),url:s.url});
+
+await nav('schedule.html?sort=%3Cscript%3Ealert(1)%3C/script%3E&dir=%3Cimg%3E',2500);
+await waitEv(`(()=>{const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('no rows');return n})()`);
+s=await sortState();
+const inj=await ev(`({inj:document.querySelectorAll('main script:not([src]), main [onerror], #sched-list b').length})`);
+ok('hostile sort/dir URL params are inert',
+  T.errors.length===0&&inj&&inj.inj===0&&ariaOf(s).dates==='ascending'&&!/[?&]sort=/.test(s.url),
+  {aria:ariaOf(s),url:s.url,inj,errors:T.errors.slice(0,3)});
 
 await nav('schedule.html?asset=van',2500);
 const vans=await ev(`(()=>{
