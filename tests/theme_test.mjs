@@ -46,6 +46,15 @@ ok('every Bootstrap page loads assets/theme.js',missing.length===0,missing.slice
 ok('theme.js is in <head> before Bootstrap CSS (no white flash)',orderBad.length===0,orderBad.slice(0,20));
 ok('theme.js and the Theme menu code have no em dash or en dash',!DASH.test(themeJs)&&!DASH.test(app.match(/THEME_OPTS[\s\S]{0,1800}/)[0]));
 
+const JS_SCAN=['assets/equipment.js','assets/equipment-search.js','assets/core_profile.js','assets/app.js','assets/platforms.js','assets/resources.js','assets/adcp_cruises.js'];
+const whiteJs=JS_SCAN.filter(f=>/bg-white|\bbg-light\b/.test(fs.readFileSync(path.join(__ROOT,f),'utf8')));
+ok('hand-authored JS does not use bg-white or bg-light on generated markup',whiteJs.length===0,whiteJs);
+const lightBadgeJs=JS_SCAN.filter(f=>/text-bg-light/.test(fs.readFileSync(path.join(__ROOT,f),'utf8')));
+ok('hand-authored JS does not use text-bg-light badges',lightBadgeJs.length===0,lightBadgeJs);
+const eqJs=fs.readFileSync(path.join(__ROOT,'assets/equipment.js'),'utf8');
+ok('equipment underway boxes use body-tertiary and border-subtle tokens',
+  /bg-body-tertiary/.test(eqJs)&&/border-subtle/.test(eqJs)&&/bg-body/.test(eqJs));
+
 const CONTRAST=`(()=>{
   const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
   const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
@@ -140,6 +149,67 @@ for(const [pg,wait] of PAGES){
 }
 await shot('theme_map_dark.png',false);
 await shot('theme_vcf_dark.png',false);
+
+const SURF=`(()=>{
+  const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
+  const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
+  const of=sel=>{const el=document.querySelector(sel);if(!el)return null;const cs=getComputedStyle(el);const raw=parse(cs.backgroundColor);const body=parse(getComputedStyle(document.body).backgroundColor);const use=raw&&raw[0]+raw[1]+raw[2]+(cs.backgroundColor.includes('0)')?0:1)>0?raw:body;return {sel,bg:cs.backgroundColor,lum:use?lum(use):null,cls:String(el.className||'')};};
+  return {
+    theme:document.documentElement.getAttribute('data-bs-theme'),
+    results:of('#eq-results .list-group-item'),
+    form:of('#eq-search.card, form.card'),
+    eq:of('#eq-public'),
+    uw:of('[data-uw-cat]'),
+    adcp:of('#eq-adcp'),
+    table:of('#eq-public .table-responsive')
+  };
+})()`;
+
+await nav('equipment-search.html',2000);
+const eqReady=await t.waitEv(`(()=>{const n=document.querySelectorAll('#eq-results .list-group-item').length;if(n<1)throw new Error('eq results');return n})()`);
+ok('equipment search lists result cards',eqReady>=1,eqReady);
+const eqDarkSurf=await ev(SURF);
+ok('equipment search result cards are not white in dark mode',
+  eqDarkSurf&&eqDarkSurf.theme==='dark'&&eqDarkSurf.results&&eqDarkSurf.results.lum!=null&&eqDarkSurf.results.lum<0.4&&!/bg-white/.test(eqDarkSurf.results.cls||''),eqDarkSurf);
+ok('equipment search form card is not white in dark mode',
+  eqDarkSurf&&eqDarkSurf.form&&eqDarkSurf.form.lum!=null&&eqDarkSurf.form.lum<0.4,eqDarkSurf);
+await shot('theme_equipment_dark.png',false);
+await ev(`document.getElementById('eq-results')&&document.getElementById('eq-results').scrollIntoView()`);
+await sleep(200);
+await shot('theme_equipment_results_dark.png',false);
+
+await nav('vessel.html?id=MV-0112',2800);
+const uwReady=await t.waitEv(`(()=>{const el=document.getElementById('eq-underway')||document.querySelector('[data-uw-cat]');if(!el)throw new Error('underway');return true})()`);
+ok('Atlantis underway systems are on the vessel page',uwReady===true,uwReady);
+const vesDarkSurf=await ev(SURF);
+ok('Atlantis equipment card is not white in dark mode',
+  vesDarkSurf&&vesDarkSurf.theme==='dark'&&((vesDarkSurf.eq&&vesDarkSurf.eq.lum<0.4)||(vesDarkSurf.table&&vesDarkSurf.table.lum<0.4)||(vesDarkSurf.uw&&vesDarkSurf.uw.lum<0.4)),vesDarkSurf);
+ok('Atlantis underway system boxes are not white in dark mode',
+  vesDarkSurf&&vesDarkSurf.uw&&vesDarkSurf.uw.lum!=null&&vesDarkSurf.uw.lum<0.4&&/bg-body-tertiary/.test(vesDarkSurf.uw.cls||''),vesDarkSurf);
+await ev(`(document.getElementById('eq-underway')||document.getElementById('eq-public')).scrollIntoView()`);
+await sleep(200);
+await shot('theme_vessel_atlantis_dark.png',false);
+
+await ev(`RVTheme.set('light')`);
+await nav('equipment-search.html',1800);
+await t.waitEv(`(()=>{const n=document.querySelectorAll('#eq-results .list-group-item').length;if(n<1)throw new Error('eq light');return n})()`);
+const eqLightSurf=await ev(SURF);
+ok('equipment search result cards stay light in light mode',
+  eqLightSurf&&eqLightSurf.theme==='light'&&eqLightSurf.results&&eqLightSurf.results.lum!=null&&eqLightSurf.results.lum>0.7,eqLightSurf);
+await shot('theme_equipment_light.png',false);
+await ev(`document.getElementById('eq-results')&&document.getElementById('eq-results').scrollIntoView()`);
+await sleep(200);
+await shot('theme_equipment_results_light.png',false);
+
+await nav('vessel.html?id=MV-0112',2500);
+await t.waitEv(`(()=>{if(!document.querySelector('[data-uw-cat]'))throw new Error('uw light');return true})()`);
+const vesLightSurf=await ev(SURF);
+ok('Atlantis underway boxes stay light in light mode',
+  vesLightSurf&&vesLightSurf.theme==='light'&&vesLightSurf.uw&&vesLightSurf.uw.lum!=null&&vesLightSurf.uw.lum>0.7,vesLightSurf);
+await ev(`(document.getElementById('eq-underway')||document.getElementById('eq-public')).scrollIntoView()`);
+await sleep(200);
+await shot('theme_vessel_atlantis_light.png',false);
+await ev(`RVTheme.set('dark')`);
 
 await nav('vessels/MV-0112.html',2000);
 const specDark=await ev(`(()=>{

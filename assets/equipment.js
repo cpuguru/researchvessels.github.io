@@ -31,7 +31,7 @@
  const fmtMeasure=m=>{if(!m||!own(MP,m.param)||!num(m.value_si))return '';return MP[m.param].label+' '+fmtQ(m.value_si,MP[m.param].q,m.display_unit)};
  const badge=ver=>ver==='operator-verified'
   ?h('span',{class:'badge text-bg-success fw-normal',title:S('eq.badge.verifiedTitle')},S('eq.badge.verified'))
-  :h('span',{class:'badge text-bg-light border fw-normal',title:S('eq.badge.compiledTitle')},S('eq.badge.compiled'));
+  :h('span',{class:'badge bg-body-secondary text-body border fw-normal',title:S('eq.badge.compiledTitle')},S('eq.badge.compiled'));
  const statusBadge=s=>{const k=STATUSES.includes(s)?s:'installed';return h('span',{class:'badge fw-normal '+(k==='installed'?'bg-success-subtle text-success-emphasis':k==='planned'?'bg-info-subtle text-info-emphasis':'text-bg-secondary')},S('eq.status.'+k))};
  const link=(u,t)=>{const s=window.RV.safeUrl(u);return s&&/^https?:/i.test(s)?h('a',{href:s,rel:'noopener'},t):null};
  const mailtoEl=(email,text)=>{if(typeof email!=='string'||!EMAIL.test(email))return null;const a=document.createElement('a');a.setAttribute('href','mailto:'+email);a.textContent=text||email;return a};
@@ -203,7 +203,7 @@
   const srcLabel=url===UH_ADCP_LIST?'University of Hawaii UHDAS ship list':(clip(rec.source_name).slice(0,160)||'source');
   const a=url&&/^https?:/i.test(url)?h('a',{href:url,target:'_blank',rel:'noopener'},srcLabel):null;
   const notes=clip(rec.notes).slice(0,1000);
-  const box=h('div',{id:'eq-adcp',class:'border rounded p-2 mb-3','data-section':'hull-adcp'});
+  const box=h('div',{id:'eq-adcp',class:'border border-subtle rounded p-2 mb-3 bg-body-tertiary','data-section':'hull-adcp'});
   box.append(h('h3',{class:'h6 mb-1',id:'eq-adcp-h'},'Hull ADCP'));
   if(historical&&histText)box.append(h('p',{class:'small mb-1','data-adcp':'historical'},'Historical: ',histText));
   if(models.length||showUnknown)box.append(h('p',{class:'small mb-1','data-adcp':'models'},'Hull ADCP: ',models.length?models.join(', '):'Unknown'));
@@ -334,7 +334,7 @@
     return;
    }
    if(!G.current.length&&!G.historical.length&&!note)return;
-   const box=h('div',{class:'border rounded p-2 mb-3','data-uw-cat':cat});
+   const box=h('div',{class:'border border-subtle rounded p-2 mb-3 bg-body-tertiary','data-uw-cat':cat});
    box.append(h('h4',{class:'h6 mb-1'},uwLabel(cat)));
    if(note)box.append(h('p',{class:'small mb-1','data-uw-note':cat},note));
    if(G.current.length){
@@ -370,7 +370,7 @@
   const prevVerified=document.getElementById('eq-verified');if(prevVerified)prevVerified.remove();
   const rec=recordFor(id),items=assembleItems(id,opts,imported);
   const srcCell=pv=>{const r=/R2R|Rolling Deck/i.test(str(pv.source));
-   return [badge(pv.verification),' ',r?h('span',{class:'badge bg-info-subtle text-info-emphasis fw-normal','data-src':'r2r'},'R2R'):h('span',{class:'badge text-bg-light border fw-normal','data-src':pv.verification==='operator-verified'?'operator':'compiled'},pv.verification==='operator-verified'?'Operator':'Compiled'),' ',
+   return [badge(pv.verification),' ',r?h('span',{class:'badge bg-info-subtle text-info-emphasis fw-normal','data-src':'r2r'},'R2R'):h('span',{class:'badge bg-body-secondary text-body border fw-normal','data-src':pv.verification==='operator-verified'?'operator':'compiled'},pv.verification==='operator-verified'?'Operator':'Compiled'),' ',
     link(pv.source_url,r?'R2R record':'source')||(pv.source?h('span',{class:'text-body-secondary'},str(pv.source).slice(0,120)):null)]};
   const lv=okDate(rec&&rec.last_operator_verified);
   /* Last verified by operator: under the vessel name. */
@@ -405,7 +405,7 @@
       h('td',{class:'small'},notesNodes(it)),
       h('td',{class:'small text-nowrap'},okDate(it.updated_at),it.updated_by_role?h('div',{class:'text-body-secondary'},str(it.updated_by_role).slice(0,80)):null),
       h('td',{class:'small'},srcCell(pv))))})});
-   body.append(h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:60vh'},h('table',{class:'table table-sm align-top mb-0'},
+   body.append(h('div',{class:'table-responsive rv-scroll border border-subtle rounded bg-body',style:'max-height:60vh'},h('table',{class:'table table-sm align-top mb-0'},
     h('thead',{class:'table-light'},h('tr',{},['eq.col.item','eq.col.qty','eq.col.status','eq.col.notes','eq.col.updated','eq.col.source'].map(k=>h('th',{scope:'col'},S(k))))),tb)));
    body.append(h('p',{class:'small text-body-secondary mt-2 mb-0'},S('eq.public.vocab'),items.some(i=>i.status==='removed')?' '+S('eq.public.removedNote'):''));
    if(items.some(isR2R)){const R=window.RV_R2R||{};const sample=items.find(isR2R)||{};const rowUrl=window.RV.safeUrl((imported&&imported.r2r_url)||(sample.prov&&sample.prov.source_url)||'');
@@ -498,7 +498,7 @@
     const src=link(it.source_url,'source');
     const badge=it.verification==='unverified'
      ?h('span',{class:'badge text-bg-warning fw-normal ms-1'},'unverified')
-     :h('span',{class:'badge text-bg-light border fw-normal ms-1'},'compiled');
+     :h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-1'},'compiled');
     ul.append(h('li',{class:'mb-1'},
      h('span',{class:'fw-semibold'},label[it.category]||str(it.category)),r2rTypeMark(meta[it.category]),badge,
      it.detail?h('div',{},str(it.detail).slice(0,500)):null,
@@ -599,7 +599,7 @@
     rm.addEventListener('click',()=>{if(isNew){st.items=st.items.filter(x=>x.id!==it.id)}else if(gone)st.removed.delete(it.id);else st.removed.add(it.id);renderItems()});
     tb.append(h('tr',{class:gone?'text-decoration-line-through text-body-secondary':null},h('td',{},str(it.name).slice(0,LIM.name),h('div',{class:'small text-body-secondary'},[str(it.make),str(it.model)].filter(Boolean).join(' ').slice(0,170))),h('td',{},statusBadge(it.status)),h('td',{class:'small'},badge(it.prov&&it.prov.verification)),h('td',{class:'text-nowrap text-end'},ed,' ',rm)))});
    const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary mt-2',id:'eq-add-item'},S('eq.ed.addItem'));add.disabled=st.items.length>=LIM.items;add.addEventListener('click',()=>openForm(null));
-   itemsHost.replaceChildren(all.length?h('div',{class:'table-responsive rv-scroll border rounded bg-white',style:'max-height:45vh'},h('table',{class:'table table-sm align-middle mb-0'},tb)):h('p',{class:'small text-body-secondary mb-0'},S('eq.ed.empty')),add)}
+   itemsHost.replaceChildren(all.length?h('div',{class:'table-responsive rv-scroll border border-subtle rounded bg-body',style:'max-height:45vh'},h('table',{class:'table table-sm align-middle mb-0'},tb)):h('p',{class:'small text-body-secondary mb-0'},S('eq.ed.empty')),add)}
   /* Add / edit one item. */
   function openForm(itemId){
    const it=itemId?st.items.find(x=>x.id===itemId):null;const src=it||{category:'acoustics',status:'installed',notes:{},notes_original_lang:fLang.ctl.value||'en'};

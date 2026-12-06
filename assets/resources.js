@@ -34,7 +34,7 @@
     const L=(E&&Array.isArray(E.events))?E.events.filter(e=>e&&approved(e)&&parts(e.start)&&str(parts(e.end)?e.end:e.start)>=t):[];
     return L.sort((x,y)=>str(x.start).localeCompare(str(y.start))||str(x.title).localeCompare(str(y.title)));
   };
-  const typeBadge=t=>h('span',{class:'badge rounded-pill text-bg-light border ms-1 align-middle'},str(t));
+  const typeBadge=t=>h('span',{class:'badge rounded-pill bg-body-secondary text-body border ms-1 align-middle'},str(t));
   const eventItem=(e,today,compact)=>{
     const now=str(e.start)<=today;
     const title=e.url&&RV.safeUrl(e.url)?h('a',{href:e.url,rel:'noopener'},str(e.title)):h('span',null,str(e.title));

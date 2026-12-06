@@ -1194,7 +1194,7 @@ def adcp_section_html(rec: dict) -> str:
     as_of = str(rec.get("as_of") or "")
     notes = fold_dashes(str(rec.get("notes") or "")).strip()[:1000]
     parts = [
-        '<div id="eq-adcp" class="border rounded p-2 mb-3" data-section="hull-adcp">',
+        '<div id="eq-adcp" class="border border-subtle rounded p-2 mb-3 bg-body-tertiary" data-section="hull-adcp">',
         '<h3 class="h6 mb-1" id="eq-adcp-h">Hull ADCP</h3>',
     ]
     if historical and hist_text:
@@ -1299,7 +1299,7 @@ def underway_section_html(cat: Catalog, vid: str) -> str:
         if not G["current"] and not G["historical"] and not note:
             continue
         label = fold_dashes(str(labels.get(key) or key))
-        parts.append('<div class="border rounded p-2 mb-3" data-uw-cat="' + esc(key) + '">')
+        parts.append('<div class="border border-subtle rounded p-2 mb-3 bg-body-tertiary" data-uw-cat="' + esc(key) + '">')
         parts.append('<h3 class="h6 mb-1">' + esc(label) + "</h3>")
         if note:
             parts.append('<p class="small mb-1" data-uw-note="' + esc(key) + '">' + esc(note) + "</p>")
