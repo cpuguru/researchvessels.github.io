@@ -24,7 +24,7 @@ ok('submit.js keeps the Worker origin in one CONFIG constant',
   submitJs.includes("API_BASE:'https://researchvessels-api.dougwhite.workers.dev'")
   &&submitJs.includes("TURNSTILE_SITE_KEY:'0x4AAAAAAGe4gPQv-SuH6BY-'")
   &&submitJs.includes("TURNSTILE_ACTION:'submit'")
-  &&submitJs.includes("ENTITY_KIND:'van'")
+  &&submitJs.includes("ENTITY_KIND:'ship'")
   &&submitJs.includes('SUBMISSIONS_OPEN:false')
   &&submitJs.includes("CONFIG.API_BASE+'/api/submit'")
   &&!/0x4AAAAAAGe4gPQv-SuH6BY-.{0,40}secret/i.test(submitJs));
@@ -37,6 +37,9 @@ ok('submit.js posts JSON with Turnstile token, honeypot, and form_opened_at fiel
   &&submitJs.includes('claim_text')
   &&submitJs.includes('contact_name')
   &&submitJs.includes('contact_email')
+  &&submitJs.includes("kind:kind")
+  &&submitJs.includes("kindValue()==='new'?'new':'update'")
+  &&submitJs.includes('VESSEL_ID_RE')
   &&submitJs.includes('submissions_closed')
   &&submitJs.includes('try_later')
   &&submitJs.includes('textContent')
@@ -52,6 +55,8 @@ ok('operators page hosts the online form beside the PDF card and the closed noti
   &&operatorsHtml.includes('https://researchvessels-api.dougwhite.workers.dev')
   &&operatorsHtml.includes('https://api.researchvessels.org')
   &&operatorsHtml.includes('ships@oceandata.org')
+  &&operatorsHtml.includes('id="rv-submit-kind-listed"')
+  &&operatorsHtml.includes('value="update"')
   &&operatorsHtml.includes('id="rv-submit-send"')
   &&/id="rv-submit-send"[^>]*\bdisabled\b/.test(operatorsHtml)
   &&operatorsHtml.includes('aria-disabled="true"')
@@ -204,8 +209,10 @@ ok('mocked 403 submissions_closed shows the closed notice and posts the Worker f
   posted&&posted.req&&posted.req.method==='POST'
   &&String(posted.req.url).includes('researchvessels-api.dougwhite.workers.dev/api/submit')
   &&posted.req.type==='application/json'
-  &&posted.body&&posted.body.entity_kind==='van'&&posted.body.kind==='problem_report'
+  &&posted.body&&posted.body.entity_kind==='ship'&&posted.body.kind==='update'
   &&posted.body.unit_id==='MV-0112'&&posted.body.turnstile_token==='token-value'
+  &&posted.body.target_slug===undefined&&posted.body.pool===undefined&&posted.body.type===undefined
+  &&posted.body.availability===undefined&&posted.body.calendar===undefined
   &&posted.body.company_website===''&&posted.body.authority_confirmed===true
   &&posted.body.license_consent===true&&posted.body.contact
   &&posted.body.contact.contact_name==='Ada Operator'
@@ -234,6 +241,22 @@ const rate=await ev(`(async()=>{
 })()`);
 ok('mocked 429 try_later is shown in plain language without injecting HTML',
   rate&&/Too many submissions/i.test(rate.text)&&!/<img|<script/i.test(rate.html),rate);
+
+const neu=await ev(`(()=>{
+  document.getElementById('rv-submit-kind-new').checked=true;
+  document.getElementById('rv-submit-kind-new').dispatchEvent(new Event('change',{bubbles:true}));
+  document.getElementById('rv-submit-name').value='Demo Ship';
+  document.getElementById('rv-submit-operator').value='Demo Operator';
+  document.getElementById('rv-submit-type-local').value='research vessel';
+  const built=window.RV_SUBMIT.buildPayload('token-value');
+  document.getElementById('rv-submit-kind-listed').checked=true;
+  document.getElementById('rv-submit-kind-listed').dispatchEvent(new Event('change',{bubbles:true}));
+  return built&&built.payload;
+})()`);
+ok('new vessel payload is kind new with type_local and no unit_id',
+  neu&&neu.entity_kind==='ship'&&neu.kind==='new'&&neu.unit_id===undefined
+  &&neu.name==='Demo Ship'&&neu.operator==='Demo Operator'&&neu.type_local==='research vessel'
+  &&neu.target_slug===undefined,neu);
 
 await nav('vessel.html?id=MV-0112',3000);
 const vLink=await ev(`(()=>{

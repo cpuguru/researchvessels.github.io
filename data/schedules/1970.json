@@ -1,0 +1,1920 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1970",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:V2710",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-01-02",
+   "end": "1970-01-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2710",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12730",
+     "raw": "Recife, Brazil"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -36.016197,
+    -38.56741,
+    18.454212,
+    -8.074998
+   ],
+   "r2r_cruise_id": "V2710",
+   "project": "10.7284/906085",
+   "chief_scientist": "Renard, Vincent"
+  },
+  {
+   "id": "r2r:ELT41A",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-01-29",
+   "end": "1970-02-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT41A",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "54220",
+     "raw": "Port Adelaide, Australia"
+    },
+    "arrive": {
+     "id": "54220",
+     "raw": "Port Adelaide, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    130.473999,
+    -60.00899,
+    138.216644,
+    -34.95
+   ],
+   "r2r_cruise_id": "ELT41A",
+   "project": "10.7284/905165",
+   "chief_scientist": "Snodgrass, Frank"
+  },
+  {
+   "id": "r2r:RC1305",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-01-30",
+   "end": "1970-03-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1305",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55540",
+     "raw": "Suva, Fiji"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.995148,
+    -17.87333,
+    179.990475,
+    14.04051
+   ],
+   "r2r_cruise_id": "RC1305",
+   "project": "10.7284/905679",
+   "chief_scientist": "Sullivan, Lawrence"
+  },
+  {
+   "id": "r2r:V2711",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-02-06",
+   "end": "1970-02-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2711",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    15.043537,
+    -33.85667,
+    18.407611,
+    -29.69474
+   ],
+   "r2r_cruise_id": "V2711",
+   "project": "10.7284/906086",
+   "chief_scientist": "Bryan, George"
+  },
+  {
+   "id": "r2r:V2712",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-02-13",
+   "end": "1970-03-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2712",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "46000",
+     "raw": "Abidjan, Cote D'Ivoire"
+    },
+    "via": []
+   },
+   "bbox": [
+    -4.0,
+    -34.14001,
+    18.329998,
+    5.224999
+   ],
+   "r2r_cruise_id": "V2712",
+   "project": "10.7284/906087",
+   "chief_scientist": "Bryan, George"
+  },
+  {
+   "id": "r2r:ELT42",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-02-28",
+   "end": "1970-04-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT42",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "54220",
+     "raw": "Port Adelaide, Australia"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.997755,
+    -70.02705,
+    179.99054,
+    -34.975
+   ],
+   "r2r_cruise_id": "ELT42",
+   "project": "10.7284/905166",
+   "chief_scientist": "Houtz, Robert"
+  },
+  {
+   "id": "r2r:RC1306",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-03-06",
+   "end": "1970-04-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1306",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "14950",
+     "raw": "Callao, Peru"
+    },
+    "via": []
+   },
+   "bbox": [
+    -149.228332,
+    -19.03517,
+    -76.57022,
+    -12.55666
+   ],
+   "r2r_cruise_id": "RC1306",
+   "project": "10.7284/905680",
+   "chief_scientist": "Carpenter, George"
+  },
+  {
+   "id": "r2r:V2713",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-03-15",
+   "end": "1970-04-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2713",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46000",
+     "raw": "Abidjan, Cote D'Ivoire"
+    },
+    "arrive": {
+     "id": "45880",
+     "raw": "Porto Grande, Cape Verde"
+    },
+    "via": []
+   },
+   "bbox": [
+    -25.106212,
+    -7.821665,
+    -1.341062,
+    16.83333
+   ],
+   "r2r_cruise_id": "V2713",
+   "project": "10.7284/906088",
+   "chief_scientist": "Pitman, Walter"
+  },
+  {
+   "id": "r2r:7TOW3BWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-04-07",
+   "end": "1970-04-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW3BWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW3BWT",
+   "title": "SEVEN TOW Expedition, Leg 3B",
+   "project": "10.7284/904352",
+   "chief_scientist": "Smith, Stuart"
+  },
+  {
+   "id": "r2r:V2714",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-04-13",
+   "end": "1970-05-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2714",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "45880",
+     "raw": "Porto Grande, Cape Verde"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.064987,
+    16.965,
+    -24.871219,
+    40.28
+   ],
+   "r2r_cruise_id": "V2714",
+   "project": "10.7284/906089",
+   "chief_scientist": "Pitman, Walter"
+  },
+  {
+   "id": "r2r:RC1307",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-04-19",
+   "end": "1970-05-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1307",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14950",
+     "raw": "Callao, Peru"
+    },
+    "arrive": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "via": []
+   },
+   "bbox": [
+    -107.296661,
+    -11.73667,
+    -77.193328,
+    16.78333
+   ],
+   "r2r_cruise_id": "RC1307",
+   "project": "10.7284/905681",
+   "chief_scientist": "Buhl, Peter"
+  },
+  {
+   "id": "r2r:ELT43",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-04-21",
+   "end": "1970-06-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT43",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.998963,
+    -66.13815,
+    179.98971,
+    -41.5
+   ],
+   "r2r_cruise_id": "ELT43",
+   "project": "10.7284/905167",
+   "chief_scientist": "Hayes, Dennis"
+  },
+  {
+   "id": "r2r:7TOW05WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-05-16",
+   "end": "1970-05-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW05WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55590",
+     "raw": "Nuku'alofa, Tonga"
+    },
+    "arrive": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW05WT",
+   "title": "SEVEN TOW Expedition, Leg 5",
+   "project": "10.7284/904348",
+   "chief_scientist": "Sclater, John"
+  },
+  {
+   "id": "r2r:RC1308",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-05-22",
+   "end": "1970-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1308",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "arrive": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -100.488143,
+    -1.026666,
+    -79.506195,
+    16.71666
+   ],
+   "r2r_cruise_id": "RC1308",
+   "project": "10.7284/905682",
+   "chief_scientist": "Buhl, Peter"
+  },
+  {
+   "id": "r2r:7TOW06WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-06-03",
+   "end": "1970-06-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW06WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW06WT",
+   "title": "SEVEN TOW Expedition, Leg 6",
+   "project": "10.7284/904349",
+   "chief_scientist": "Winterer, Edward"
+  },
+  {
+   "id": "r2r:ANTP01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-06-16",
+   "end": "1970-06-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16300",
+     "raw": "San Francisco, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP01MV",
+   "title": "ANTIPODE Expedition, Leg 1",
+   "project": "10.7284/902501",
+   "chief_scientist": "Curray, Joseph"
+  },
+  {
+   "id": "r2r:RC1309",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-06-21",
+   "end": "1970-06-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1309",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "arrive": {
+     "id": "11910",
+     "raw": "Cartagena, Colombia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.836654,
+    8.698413,
+    -75.769989,
+    10.33333
+   ],
+   "r2r_cruise_id": "RC1309",
+   "project": "10.7284/905683",
+   "chief_scientist": "Buhl, Peter"
+  },
+  {
+   "id": "r2r:ELT44",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-06-24",
+   "end": "1970-08-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT44",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "arrive": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    114.756759,
+    -61.61527,
+    174.521972,
+    -31.92649
+   ],
+   "r2r_cruise_id": "ELT44",
+   "project": "10.7284/905168",
+   "chief_scientist": "Gordon, Arnold"
+  },
+  {
+   "id": "r2r:V2801",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-06-26",
+   "end": "1970-07-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2801",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "100",
+     "raw": "Reykjavik, Iceland"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.829803,
+    35.76472,
+    -22.438331,
+    64.155
+   ],
+   "r2r_cruise_id": "V2801",
+   "project": "10.7284/906090",
+   "chief_scientist": "Windisch, Charles"
+  },
+  {
+   "id": "r2r:RC1310",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-06-27",
+   "end": "1970-07-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1310",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11910",
+     "raw": "Cartagena, Colombia"
+    },
+    "arrive": {
+     "id": "11720",
+     "raw": "Port of Spain, Trinidad and Tobago"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.994369,
+    9.557748,
+    -59.981758,
+    17.03417
+   ],
+   "r2r_cruise_id": "RC1310",
+   "project": "10.7284/905684",
+   "chief_scientist": "Ludwig, William"
+  },
+  {
+   "id": "r2r:ANTP02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-07-03",
+   "end": "1970-07-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16300",
+     "raw": "San Francisco, California"
+    },
+    "arrive": {
+     "id": "20140",
+     "raw": "Adak, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP02MV",
+   "title": "ANTIPODE Expedition, Leg 2",
+   "project": "10.7284/902548",
+   "chief_scientist": "Shor, George"
+  },
+  {
+   "id": "r2r:V2802",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-07-18",
+   "end": "1970-08-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2802",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "100",
+     "raw": "Reykjavik, Iceland"
+    },
+    "arrive": {
+     "id": "23120",
+     "raw": "Alesund, Norway"
+    },
+    "via": []
+   },
+   "bbox": [
+    -32.580787,
+    62.80666,
+    9.675035,
+    77.25586
+   ],
+   "r2r_cruise_id": "V2802",
+   "project": "10.7284/906091",
+   "chief_scientist": "Windisch, Charles"
+  },
+  {
+   "id": "r2r:ANTP03MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-07-25",
+   "end": "1970-08-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP03MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20140",
+     "raw": "Adak, Alaska"
+    },
+    "arrive": {
+     "id": "61380",
+     "raw": "Tokyo, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP03MV",
+   "title": "ANTIPODE Expedition, Leg 3",
+   "project": "10.7284/902554",
+   "chief_scientist": "Shor, George"
+  },
+  {
+   "id": "r2r:7TOW08WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-07-26",
+   "end": "1970-08-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW08WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20140",
+     "raw": "Adak, Alaska"
+    },
+    "arrive": {
+     "id": "16850",
+     "raw": "Astoria, Oregon"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW08WT",
+   "title": "SEVEN TOW Expedition, Leg 8",
+   "project": "10.7284/904350",
+   "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "r2r:RC1311",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-07-31",
+   "end": "1970-08-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1311",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11720",
+     "raw": "Port of Spain, Trinidad and Tobago"
+    },
+    "arrive": {
+     "id": "46000",
+     "raw": "Abidjan, Cote D'Ivoire"
+    },
+    "via": []
+   },
+   "bbox": [
+    -61.764999,
+    0.064647,
+    -4.098332,
+    12.19007
+   ],
+   "r2r_cruise_id": "RC1311",
+   "project": "10.7284/905685",
+   "chief_scientist": "Markl, Rudi"
+  },
+  {
+   "id": "r2r:V2803",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-08-06",
+   "end": "1970-09-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2803",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "23120",
+     "raw": "Alesund, Norway"
+    },
+    "arrive": {
+     "id": "23090",
+     "raw": "Trondheim, Norway"
+    },
+    "via": []
+   },
+   "bbox": [
+    -20.158363,
+    61.55446,
+    20.051177,
+    74.90416
+   ],
+   "r2r_cruise_id": "V2803",
+   "project": "10.7284/906092",
+   "chief_scientist": "Talwani, Manik"
+  },
+  {
+   "id": "r2r:7TOW9AWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-08-21",
+   "end": "1970-09-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW9AWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16850",
+     "raw": "Astoria, Oregon"
+    },
+    "arrive": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW9AWT",
+   "title": "SEVEN TOW Expedition, Leg 9A",
+   "project": "10.7284/904258",
+   "chief_scientist": "Silver, Eli"
+  },
+  {
+   "id": "r2r:ANTP04MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-08-28",
+   "end": "1970-09-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP04MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61380",
+     "raw": "Tokyo, Japan"
+    },
+    "arrive": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP04MV",
+   "title": "ANTIPODE Expedition, Leg 4",
+   "project": "10.7284/902574",
+   "chief_scientist": "Rosenblatt, Richard"
+  },
+  {
+   "id": "r2r:RC1312",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-09-02",
+   "end": "1970-10-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1312",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46000",
+     "raw": "Abidjan, Cote D'Ivoire"
+    },
+    "arrive": {
+     "id": "46610",
+     "raw": "Mocamedes, Angola"
+    },
+    "via": []
+   },
+   "bbox": [
+    -10.616664,
+    -15.34644,
+    13.513435,
+    5.186666
+   ],
+   "r2r_cruise_id": "RC1312",
+   "project": "10.7284/905686",
+   "chief_scientist": "Leyden, Robert"
+  },
+  {
+   "id": "r2r:7TOW9BWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-09-04",
+   "end": "1970-09-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW9BWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "arrive": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW9BWT",
+   "title": "SEVEN TOW Expedition, Leg 9B",
+   "project": "10.7284/904320",
+   "chief_scientist": "Curray, Joseph"
+  },
+  {
+   "id": "r2r:ELT45",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-09-09",
+   "end": "1970-10-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT45",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "arrive": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    99.947494,
+    -61.36197,
+    115.241653,
+    -29.10235
+   ],
+   "r2r_cruise_id": "ELT45",
+   "project": "10.7284/905169",
+   "chief_scientist": "Frakes, Lawrence"
+  },
+  {
+   "id": "r2r:V2804",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-09-10",
+   "end": "1970-10-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2804",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "23090",
+     "raw": "Trondheim, Norway"
+    },
+    "arrive": {
+     "id": "34360",
+     "raw": "Cork, Ireland"
+    },
+    "via": []
+   },
+   "bbox": [
+    -25.746482,
+    48.35619,
+    7.979519,
+    68.36383
+   ],
+   "r2r_cruise_id": "V2804",
+   "project": "10.7284/906093",
+   "chief_scientist": "Jones, John"
+  },
+  {
+   "id": "r2r:7TOW10WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-09-15",
+   "end": "1970-09-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/7TOW10WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "7TOW10WT",
+   "title": "SEVEN TOW Expedition, Leg 10",
+   "project": "10.7284/904351",
+   "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "r2r:ANTP05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-09-24",
+   "end": "1970-10-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "arrive": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP05MV",
+   "title": "ANTIPODE Expedition, Leg 5",
+   "project": "10.7284/902599",
+   "chief_scientist": "Fisher, Robert"
+  },
+  {
+   "id": "r2r:RC1313",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-10-03",
+   "end": "1970-11-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1313",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46610",
+     "raw": "Mocamedes, Angola"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -8.988571,
+    -37.55112,
+    19.28646,
+    -14.97503
+   ],
+   "r2r_cruise_id": "RC1313",
+   "project": "10.7284/905687",
+   "chief_scientist": "Bryan, George"
+  },
+  {
+   "id": "r2r:V2805",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-10-11",
+   "end": "1970-11-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2805",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "34360",
+     "raw": "Cork, Ireland"
+    },
+    "arrive": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.508499,
+    32.45049,
+    -8.256666,
+    54.02588
+   ],
+   "r2r_cruise_id": "V2805",
+   "project": "10.7284/906094",
+   "chief_scientist": "Hunkins, Kenneth"
+  },
+  {
+   "id": "r2r:ANTP06MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-10-26",
+   "end": "1970-11-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP06MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "arrive": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP06MV",
+   "title": "ANTIPODE Expedition, Leg 6",
+   "project": "10.7284/902629",
+   "chief_scientist": "Fisher, Robert"
+  },
+  {
+   "id": "r2r:V2806",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-11-06",
+   "end": "1970-11-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2806",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "arrive": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.608322,
+    25.17207,
+    -44.991447,
+    32.40816
+   ],
+   "r2r_cruise_id": "V2806",
+   "project": "10.7284/906095",
+   "chief_scientist": "Lieber, Steven"
+  },
+  {
+   "id": "r2r:ARES1AWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-11-15",
+   "end": "1970-12-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ARES1AWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ARES1AWT",
+   "title": "ARIES Expedition, Leg 1A",
+   "project": "10.7284/904364",
+   "chief_scientist": "Brinton, Edward"
+  },
+  {
+   "id": "r2r:ELT46",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1970-11-20",
+   "end": "1971-01-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT46",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "arrive": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    70.59999,
+    -65.48833,
+    115.908325,
+    -32.04999
+   ],
+   "r2r_cruise_id": "ELT46",
+   "project": "10.7284/905170",
+   "chief_scientist": "El-Sayed, Sayed"
+  },
+  {
+   "id": "r2r:V2807",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-11-24",
+   "end": "1970-12-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2807",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "arrive": {
+     "id": "10770",
+     "raw": "Kingston, Jamaica"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.946151,
+    13.00891,
+    -64.51593,
+    32.38898
+   ],
+   "r2r_cruise_id": "V2807",
+   "project": "10.7284/906096",
+   "chief_scientist": "Renard, Vincent"
+  },
+  {
+   "id": "r2r:ANTP07MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1970-11-27",
+   "end": "1970-12-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ANTP07MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "arrive": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ANTP07MV",
+   "title": "ANTIPODE Expedition, Leg 7",
+   "project": "10.7284/902690",
+   "chief_scientist": "Fisher, Robert"
+  },
+  {
+   "id": "r2r:ARES1BWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-12-04",
+   "end": "1970-12-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ARES1BWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ARES1BWT",
+   "title": "ARIES Expedition, Leg 1B",
+   "project": "10.7284/904365",
+   "chief_scientist": "Brinton, Edward"
+  },
+  {
+   "id": "r2r:RC1314",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1970-12-09",
+   "end": "1971-01-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1314",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -9.666273,
+    -58.20311,
+    18.561935,
+    -33.84666
+   ],
+   "r2r_cruise_id": "RC1314",
+   "project": "10.7284/905688",
+   "chief_scientist": "Iglesias, Miguel"
+  },
+  {
+   "id": "r2r:ARES1CWT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1970-12-26",
+   "end": "1971-01-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ARES1CWT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ARES1CWT",
+   "title": "ARIES Expedition, Leg 1C",
+   "project": "10.7284/904157",
+   "chief_scientist": "Venrick, Elizabeth"
+  },
+  {
+   "id": "r2r:V2808",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1970-12-28",
+   "end": "1971-01-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2808",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "10770",
+     "raw": "Kingston, Jamaica"
+    },
+    "arrive": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -83.060562,
+    9.545915,
+    -75.458724,
+    17.82333
+   ],
+   "r2r_cruise_id": "V2808",
+   "project": "10.7284/906097",
+   "chief_scientist": "Aitken, Thomas"
+  }
+ ]
+}

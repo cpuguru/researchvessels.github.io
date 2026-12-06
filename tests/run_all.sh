@@ -20,6 +20,9 @@ python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test
 python3 tools/id_crosswalk.py --self-test || { echo "id crosswalk self-test failed"; exit 1; }
 python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test failed"; exit 1; }
 python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.py --check || { echo "r2r cruise join check failed"; exit 1; }
+python3 tools/schedules_lib.py --self-test || { echo "schedules lib self-test failed"; exit 1; }
+python3 tools/check_schedules.py --self-test || { echo "schedule check self-test failed"; exit 1; }
+python3 tools/build_schedules.py --self-test && python3 tools/build_schedules.py --check || { echo "schedules build check failed"; exit 1; }
 python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
@@ -55,6 +58,7 @@ run specform_test BASE=$B timeout 180 node tests/specform_test.mjs
 run submit_test BASE=$B timeout 180 node tests/submit_test.mjs
 run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
+run schedules_test BASE=$B timeout 240 node tests/schedules_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs
 run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.mjs
 run core_profile_demo_test BASE=$B timeout 600 node tests/core_profile_demo_test.mjs

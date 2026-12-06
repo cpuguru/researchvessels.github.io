@@ -4,14 +4,15 @@
      The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
      Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, TECHNICIANS, OPERATORS, and ABOUT. Technician pages are also listed in the other menus they already belong to. */
   const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
-  const SCIENTISTS=[['ship-time.html','Get ship time'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
+  const SCIENTISTS=[['ship-time.html','Get ship time'],['schedule.html','Cruise schedules'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
-  const OPERATORS=[['operators.html','Operator profiles'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
+  const OPERATORS=[['operators.html','Operator portal'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const ABOUT=[['about.html','About'],['guide.html','How to use this site'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ']];
   const TOP=[
     ['index.html','Home'],
     {id:'navShips',menu:'navShipsMenu',label:'Ships',items:SHIPS},
     ['map.html','Map/Tracks'],
+    ['schedule.html','Schedules'],
     {id:'navScientists',menu:'navScientistsMenu',label:'For scientists',items:SCIENTISTS},
     {id:'navTechnicians',menu:'navTechniciansMenu',label:'For technicians',items:TECHNICIANS},
     {id:'navOperators',menu:'navOperatorsMenu',label:'For operators',items:OPERATORS},
@@ -45,10 +46,11 @@
    <div class="col-12 small"><a class="link-light" href="manuals.html">Manuals and calibration</a></div>
    <div class="col-12 small"><a class="link-light" href="data-standards.html">Data standards and tools</a></div>
    <div class="col-12 small"><a class="link-light" href="ship-time.html">How to get ship time</a></div>
+   <div class="col-12 small"><a class="link-light" href="schedule.html">Schedules</a></div>
    <div class="col-12 col-md-6 text-md-end small">&copy; 2026 Doug White / ResearchVessels.org &middot; Photo: R/V Hugh R. Sharp</div>
    <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
   </div></div></footer>`;
-  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at seven. */
+  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at eight. */
   const THEME_OPTS=Object.freeze([['light','Light'],['dark','Dark'],['auto','Auto']]);
   const themeNode=(tag,attrs)=>{
     const el=document.createElement(tag);

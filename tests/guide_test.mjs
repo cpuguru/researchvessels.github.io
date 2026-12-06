@@ -30,6 +30,8 @@ ok('h1 is unique and sections use h2 then h3',
   (html.match(/<h1\b/g)||[]).length===1&&
   /<h2 id="ships-h"/.test(html)&&
   /<h3 id="g-vessels-h"/.test(html));
+ok('operators section uses Operator portal, not Operator profiles',
+  html.includes('>Operator portal<')&&!html.includes('Operator profiles'));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));

@@ -1,0 +1,1343 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1965",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:RC0904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-01-21",
+   "end": "1965-02-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "arrive": {
+     "id": "14660",
+     "raw": "Antofagasta, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -85.941986,
+    -23.635,
+    -70.516662,
+    8.709999
+   ],
+   "r2r_cruise_id": "RC0904",
+   "project": "10.7284/905621",
+   "chief_scientist": "Be, Allen"
+  },
+  {
+   "id": "r2r:ELT16",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-01-28",
+   "end": "1965-02-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT16",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "55060",
+     "raw": "Auckland, New Zealand"
+    },
+    "arrive": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    158.383331,
+    -59.06667,
+    179.583312,
+    -36.39999
+   ],
+   "r2r_cruise_id": "ELT16",
+   "project": "10.7284/905138",
+   "chief_scientist": "Smith, Philip"
+  },
+  {
+   "id": "r2r:V2101",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-02-11",
+   "end": "1965-02-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2101",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "8640",
+     "raw": "Miami, Florida"
+    },
+    "via": []
+   },
+   "bbox": [
+    -80.09349,
+    24.63508,
+    -64.454025,
+    40.41666
+   ],
+   "r2r_cruise_id": "V2101",
+   "project": "10.7284/906021",
+   "chief_scientist": "Worzel, Joseph"
+  },
+  {
+   "id": "r2r:RC0905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-02-12",
+   "end": "1965-03-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14660",
+     "raw": "Antofagasta, Chile"
+    },
+    "arrive": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.996808,
+    -43.5624,
+    179.980872,
+    -20.00235
+   ],
+   "r2r_cruise_id": "RC0905",
+   "project": "10.7284/905622",
+   "chief_scientist": "Lonardi, Alberto"
+  },
+  {
+   "id": "r2r:V2103",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-02-28",
+   "end": "1965-03-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2103",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "8640",
+     "raw": "Miami, Florida"
+    },
+    "arrive": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -86.476165,
+    9.458332,
+    -79.12857,
+    25.70833
+   ],
+   "r2r_cruise_id": "V2103",
+   "project": "10.7284/906022",
+   "chief_scientist": "Worzel, Joseph"
+  },
+  {
+   "id": "r2r:ELT17",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-03-12",
+   "end": "1965-05-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT17",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.946436,
+    -68.95,
+    179.9922,
+    -33.09229
+   ],
+   "r2r_cruise_id": "ELT17",
+   "project": "10.7284/905139",
+   "chief_scientist": "Dawson, Merle"
+  },
+  {
+   "id": "r2r:V2104",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-03-14",
+   "end": "1965-04-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2104",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -150.411956,
+    -28.4278,
+    -79.466659,
+    8.849998
+   ],
+   "r2r_cruise_id": "V2104",
+   "project": "10.7284/906023",
+   "chief_scientist": "Windisch, Charles"
+  },
+  {
+   "id": "r2r:RC0906",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-03-22",
+   "end": "1965-04-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55150",
+     "raw": "Wellington, New Zealand"
+    },
+    "arrive": {
+     "id": "54760",
+     "raw": "Hobart, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.994571,
+    -46.53033,
+    179.999083,
+    -23.08883
+   ],
+   "r2r_cruise_id": "RC0906",
+   "project": "10.7284/905623",
+   "chief_scientist": "Lonardi, Alberto"
+  },
+  {
+   "id": "r2r:V2105",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-04-14",
+   "end": "1965-05-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2105",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -172.995697,
+    -17.38333,
+    -149.699981,
+    21.26667
+   ],
+   "r2r_cruise_id": "V2105",
+   "project": "10.7284/906024",
+   "chief_scientist": "Windisch, Charles"
+  },
+  {
+   "id": "r2r:RC0907",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-04-23",
+   "end": "1965-05-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0907",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "54760",
+     "raw": "Hobart, Australia"
+    },
+    "arrive": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    111.347488,
+    -52.28383,
+    148.407989,
+    -31.84587
+   ],
+   "r2r_cruise_id": "RC0907",
+   "project": "10.7284/905624",
+   "chief_scientist": "Langseth, Marcus"
+  },
+  {
+   "id": "r2r:V2106",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-05-07",
+   "end": "1965-05-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2106",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "61380",
+     "raw": "Tokyo, Japan"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.987148,
+    20.90833,
+    179.984597,
+    35.20833
+   ],
+   "r2r_cruise_id": "V2106",
+   "project": "10.7284/906025",
+   "chief_scientist": "Broecker, Wallace"
+  },
+  {
+   "id": "r2r:RC0909",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-05-20",
+   "end": "1965-06-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    79.811111,
+    -32.03333,
+    115.708663,
+    6.650171
+   ],
+   "r2r_cruise_id": "RC0909",
+   "project": "10.7284/905626",
+   "chief_scientist": "Langseth, Marcus"
+  },
+  {
+   "id": "r2r:ELT18",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-05-25",
+   "end": "1965-06-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT18",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": "14420",
+     "raw": "Talcahuano, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -99.59999,
+    -58.14999,
+    -71.666656,
+    -33.0
+   ],
+   "r2r_cruise_id": "ELT18",
+   "project": "10.7284/905140",
+   "chief_scientist": "Dawson, Merle"
+  },
+  {
+   "id": "r2r:RC0910",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-06-13",
+   "end": "1965-07-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0910",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "48190",
+     "raw": "Aden, Yemen"
+    },
+    "via": []
+   },
+   "bbox": [
+    44.969993,
+    5.448441,
+    79.823318,
+    20.21854
+   ],
+   "r2r_cruise_id": "RC0910",
+   "project": "10.7284/905627",
+   "chief_scientist": "Langseth, Marcus"
+  },
+  {
+   "id": "r2r:V2107",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-06-15",
+   "end": "1965-07-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2107",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61380",
+     "raw": "Tokyo, Japan"
+    },
+    "arrive": {
+     "id": "62500",
+     "raw": "Naha, Japan"
+    },
+    "via": []
+   },
+   "bbox": [
+    125.000839,
+    22.81226,
+    146.677947,
+    35.11666
+   ],
+   "r2r_cruise_id": "V2107",
+   "project": "10.7284/906026",
+   "chief_scientist": "Ludwig, William"
+  },
+  {
+   "id": "r2r:RC0911A",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-07-04",
+   "end": "1965-07-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0911A",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "48190",
+     "raw": "Aden, Yemen"
+    },
+    "arrive": {
+     "id": "45140",
+     "raw": "Port Said, Egypt"
+    },
+    "via": []
+   },
+   "bbox": [
+    32.54332,
+    11.66833,
+    44.95165,
+    29.87333
+   ],
+   "r2r_cruise_id": "RC0911A",
+   "project": "10.7284/905628",
+   "chief_scientist": "Aitken, Thomas"
+  },
+  {
+   "id": "r2r:ELT19",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-07-06",
+   "end": "1965-09-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT19",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14420",
+     "raw": "Talcahuano, Chile"
+    },
+    "arrive": {
+     "id": "55060",
+     "raw": "Auckland, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.992537,
+    -62.25,
+    179.984493,
+    -36.28333
+   ],
+   "r2r_cruise_id": "ELT19",
+   "project": "10.7284/905141",
+   "chief_scientist": "Dawson, Merle"
+  },
+  {
+   "id": "r2r:V2108",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-07-08",
+   "end": "1965-07-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2108",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "62500",
+     "raw": "Naha, Japan"
+    },
+    "arrive": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "via": []
+   },
+   "bbox": [
+    120.514999,
+    12.48167,
+    141.0,
+    26.2
+   ],
+   "r2r_cruise_id": "V2108",
+   "project": "10.7284/906027",
+   "chief_scientist": "Ludwig, William"
+  },
+  {
+   "id": "r2r:RC0911B",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-07-14",
+   "end": "1965-07-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0911B",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "45140",
+     "raw": "Port Said, Egypt"
+    },
+    "arrive": {
+     "id": "39960",
+     "raw": "Naples, Italy"
+    },
+    "via": []
+   },
+   "bbox": [
+    13.45166,
+    31.32833,
+    32.52333,
+    40.73333
+   ],
+   "r2r_cruise_id": "RC0911B",
+   "project": "10.7284/905629",
+   "chief_scientist": "Ewing, Maurice"
+  },
+  {
+   "id": "r2r:RC0912",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-07-29",
+   "end": "1965-08-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0912",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "39960",
+     "raw": "Naples, Italy"
+    },
+    "arrive": {
+     "id": "35370",
+     "raw": "Plymouth, United Kingdom"
+    },
+    "via": []
+   },
+   "bbox": [
+    -16.434997,
+    35.50166,
+    14.298332,
+    50.25
+   ],
+   "r2r_cruise_id": "RC0912",
+   "project": "10.7284/905630",
+   "chief_scientist": "Ewing, Maurice"
+  },
+  {
+   "id": "r2r:V2109B",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-08-03",
+   "end": "1965-08-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2109B",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "arrive": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "via": []
+   },
+   "bbox": [
+    117.77499,
+    14.29167,
+    120.96665,
+    16.47333
+   ],
+   "r2r_cruise_id": "V2109B",
+   "project": "10.7284/906029",
+   "chief_scientist": "Ludwig, William"
+  },
+  {
+   "id": "r2r:V2110",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-08-08",
+   "end": "1965-09-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2110",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "arrive": {
+     "id": "20140",
+     "raw": "Adak, Alaska"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.956501,
+    14.38333,
+    179.996956,
+    57.96037
+   ],
+   "r2r_cruise_id": "V2110",
+   "project": "10.7284/906030",
+   "chief_scientist": "Chelminski, Paul"
+  },
+  {
+   "id": "r2r:RC0913",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-08-27",
+   "end": "1965-09-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC0913",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "35370",
+     "raw": "Plymouth, United Kingdom"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.086654,
+    39.13983,
+    -4.379999,
+    56.19514
+   ],
+   "r2r_cruise_id": "RC0913",
+   "project": "10.7284/905631",
+   "chief_scientist": "Houtz, Robert"
+  },
+  {
+   "id": "r2r:V2111",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-09-06",
+   "end": "1965-09-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2111",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20140",
+     "raw": "Adak, Alaska"
+    },
+    "arrive": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.99577,
+    50.93333,
+    179.998321,
+    59.935
+   ],
+   "r2r_cruise_id": "V2111",
+   "project": "10.7284/906031",
+   "chief_scientist": "Chelminski, Paul"
+  },
+  {
+   "id": "r2r:ELT20",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-09-14",
+   "end": "1965-11-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT20",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "55060",
+     "raw": "Auckland, New Zealand"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.997625,
+    -62.16666,
+    179.989336,
+    -33.04999
+   ],
+   "r2r_cruise_id": "ELT20",
+   "project": "10.7284/905142",
+   "chief_scientist": "Crary, Albert"
+  },
+  {
+   "id": "r2r:V2112",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-09-17",
+   "end": "1965-09-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2112",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -165.94165,
+    20.79208,
+    -156.958312,
+    53.73333
+   ],
+   "r2r_cruise_id": "V2112",
+   "project": "10.7284/906032",
+   "chief_scientist": "Hayes, Dennis"
+  },
+  {
+   "id": "r2r:V2113",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-10-11",
+   "end": "1965-11-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2113",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -158.175964,
+    0.014933,
+    -77.5,
+    21.28722
+   ],
+   "r2r_cruise_id": "V2113",
+   "project": "10.7284/906033",
+   "chief_scientist": "Hayes, Dennis"
+  },
+  {
+   "id": "r2r:V2114",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1965-11-14",
+   "end": "1965-12-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V2114",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -82.907058,
+    9.416666,
+    -71.101364,
+    40.39999
+   ],
+   "r2r_cruise_id": "V2114",
+   "project": "10.7284/906034",
+   "chief_scientist": "Ewing, John"
+  },
+  {
+   "id": "r2r:ELT21",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1189",
+    "name_as_published": "Eltanin"
+   },
+   "start": "1965-11-23",
+   "end": "1966-01-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ELT21",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -120.433319,
+    -62.51666,
+    -70.766662,
+    -32.95
+   ],
+   "r2r_cruise_id": "ELT21",
+   "project": "10.7284/905143",
+   "chief_scientist": "Toney, George"
+  },
+  {
+   "id": "r2r:RC1001",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-12-01",
+   "end": "1965-12-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1001",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "10770",
+     "raw": "Kingston, Jamaica"
+    },
+    "via": []
+   },
+   "bbox": [
+    -76.783462,
+    16.4613,
+    -54.24897,
+    40.335
+   ],
+   "r2r_cruise_id": "RC1001",
+   "project": "10.7284/905632",
+   "chief_scientist": "Heirtzler, James"
+  },
+  {
+   "id": "r2r:RC1003",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1965-12-28",
+   "end": "1966-01-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC1003",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "10770",
+     "raw": "Kingston, Jamaica"
+    },
+    "arrive": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -87.996612,
+    9.529998,
+    -66.755355,
+    24.24026
+   ],
+   "r2r_cruise_id": "RC1003",
+   "project": "10.7284/905633",
+   "chief_scientist": "Wall, Robert"
+  }
+ ]
+}

@@ -1,0 +1,3065 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1999",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:LMG9901",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-01-02",
+   "end": "1999-02-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9901",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.069333,
+    -68.185,
+    -61.332833,
+    -52.3525
+   ],
+   "r2r_cruise_id": "LMG9901",
+   "title": "Long-Term Ecological Research (LTER) on the Antarctic Marine Ecosystem",
+   "project": "10.7284/905197",
+   "chief_scientist": "Fraser, William"
+  },
+  {
+   "id": "r2r:AVON01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-01-06",
+   "end": "1999-01-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON01MV",
+   "title": "AVON Expedition, Leg 1",
+   "project": "10.7284/903428",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:ACLV01RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-01-07",
+   "end": "1999-01-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ACLV01RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ACLV01RR",
+   "title": "ACOUSTIC LEVEL TEST Expedition, Leg 1",
+   "project": "10.7284/904580",
+   "chief_scientist": "DeMoustier, Christian"
+  },
+  {
+   "id": "r2r:MW9901",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-01-11",
+   "end": "1999-01-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9901",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -158.353058,
+    21.255327,
+    -157.868578,
+    22.896512
+   ],
+   "r2r_cruise_id": "MW9901",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 101",
+   "project": "10.7284/903104",
+   "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "r2r:MW9902",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-01-21",
+   "end": "1999-01-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9902",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -157.886353,
+    18.616283,
+    -155.694541,
+    21.315942
+   ],
+   "r2r_cruise_id": "MW9902",
+   "title": "Plume Structure and Magmatic Processes at Mauna Loa Volcano",
+   "project": "10.7284/902039",
+   "chief_scientist": "Garcia, Michael O."
+  },
+  {
+   "id": "r2r:AVON02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-01-26",
+   "end": "1999-03-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "arrive": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON02MV",
+   "title": "AVON Expedition, Leg 2",
+   "project": "10.7284/903455",
+   "chief_scientist": "Staudigel, Hubertus"
+  },
+  {
+   "id": "r2r:EW9901",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-01-30",
+   "end": "1999-02-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9901",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "8280",
+     "raw": "Norfolk, Virginia"
+    },
+    "arrive": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "via": []
+   },
+   "bbox": [
+    -76.3383,
+    13.1017,
+    -34.3446,
+    37.0061
+   ],
+   "r2r_cruise_id": "EW9901",
+   "title": "Long Term Monitoring of Seismicity at the Mid-Atlantic Ridge Using Autonomous Underwater Hydrophones",
+   "project": "10.7284/901327",
+   "chief_scientist": "Smith, Deborah K."
+  },
+  {
+   "id": "r2r:MW9903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-02-06",
+   "end": "1999-02-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -157.886431,
+    20.600582,
+    -156.890077,
+    21.31597
+   ],
+   "r2r_cruise_id": "MW9903",
+   "title": "Marine Optical Buoy (MOBY-L43)",
+   "project": "10.7284/902040",
+   "chief_scientist": "Clark, Dennis"
+  },
+  {
+   "id": "r2r:NBP9902",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-02-12",
+   "end": "1999-03-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9902",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "63130",
+     "raw": "McMurdo Station, Antarctica"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.99884,
+    -78.15932,
+    179.99788,
+    -58.14542
+   ],
+   "r2r_cruise_id": "NBP9902",
+   "title": "Timing of Retreat of the West Antarctic Ice Sheet",
+   "project": "10.7284/905441",
+   "chief_scientist": "Anderson, John"
+  },
+  {
+   "id": "r2r:MW9904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-02-16",
+   "end": "1999-02-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -158.335545,
+    21.256055,
+    -157.867705,
+    22.782241
+   ],
+   "r2r_cruise_id": "MW9904",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 102",
+   "project": "10.7284/903105",
+   "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "r2r:HNRO01RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-02-18",
+   "end": "1999-02-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO01RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO01RR",
+   "title": "HAHNARO Expedition, Leg 1",
+   "project": "10.7284/904649",
+   "chief_scientist": "Pinkel, Robert"
+  },
+  {
+   "id": "r2r:LMG9902",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-02-22",
+   "end": "1999-03-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9902",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.906167,
+    -64.889167,
+    70.906167,
+    70.906167
+   ],
+   "r2r_cruise_id": "LMG9902",
+   "title": "Influence of Seasonal Ice Cover on Pelagic and Benthic Communities/Adaptations of Organisms at the Sulfide- and Methane-Containing Hydrothermal Areas of Deception Island",
+   "project": "10.7284/905198",
+   "chief_scientist": "Smith, Kenneth"
+  },
+  {
+   "id": "r2r:EW9902",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-02-28",
+   "end": "1999-03-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9902",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "arrive": {
+     "id": "9860",
+     "raw": "Cristobal, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.9192,
+    9.35067,
+    -59.6293,
+    13.5329
+   ],
+   "r2r_cruise_id": "EW9902",
+   "title": "Transit",
+   "project": "10.7284/901328"
+  },
+  {
+   "id": "r2r:EW9903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-03-10",
+   "end": "1999-04-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9860",
+     "raw": "Cristobal, Panama"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "bbox": [
+    -117.197,
+    6.47138,
+    -79.4867,
+    31.4796
+   ],
+   "r2r_cruise_id": "EW9903",
+   "title": "Structure of Oceanic Crust Formed at 200 mm/yr. Spreading Rate",
+   "project": "10.7284/901329",
+   "chief_scientist": "Harding, Alistair"
+  },
+  {
+   "id": "r2r:AVON03MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-03-11",
+   "end": "1999-03-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON03MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "arrive": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -171.764163,
+    -14.708817,
+    -168.085138,
+    -13.790213
+   ],
+   "r2r_cruise_id": "AVON03MV",
+   "title": "AVON Expedition, Leg 3",
+   "project": "10.7284/903483",
+   "chief_scientist": "Hart, Stanley"
+  },
+  {
+   "id": "r2r:HX217",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1999-03-14",
+   "end": "1999-03-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HX217",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "arrive": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HX217",
+   "title": "GLOBEC Long Term Observation Program (LTOP)",
+   "project": "10.7284/901891",
+   "chief_scientist": "Weingartner, Thomas"
+  },
+  {
+   "id": "r2r:MW9905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-03-15",
+   "end": "1999-03-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -158.332468,
+    21.257752,
+    -157.879881,
+    23.132562
+   ],
+   "r2r_cruise_id": "MW9905",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 103",
+   "project": "10.7284/903106",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:AVON04MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-03-20",
+   "end": "1999-04-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON04MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "arrive": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON04MV",
+   "title": "AVON Expedition, Leg 4",
+   "project": "10.7284/903485",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:LMG9903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-03-21",
+   "end": "1999-04-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.907667,
+    -65.132833,
+    70.906167,
+    70.906167
+   ],
+   "r2r_cruise_id": "LMG9903",
+   "title": "Evolution of an Oxygen-binding Hemoprotein in a Unique Environment/Structure, Function and Expression of Cold-Adapted Tubulins and Microtubule-Dependent Motors from Antarctic Fishes/Characterization of Indigenous and Introduced Toxic Phytoplankton, Leg 1",
+   "project": "10.7284/905199",
+   "chief_scientist": "Detrich, William"
+  },
+  {
+   "id": "r2r:NBP9903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-03-28",
+   "end": "1999-04-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.90652,
+    -67.21548,
+    -61.40707,
+    -52.35771
+   ],
+   "r2r_cruise_id": "NBP9903",
+   "title": "Palmer Deep, Andvord Bay and Lallemand Fjord Geology and Geophysics Studies",
+   "project": "10.7284/905442",
+   "chief_scientist": "Domack, Eugene"
+  },
+  {
+   "id": "r2r:MW9906",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-04-12",
+   "end": "1999-04-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "MW9906",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 104",
+   "project": "10.7284/907069",
+   "chief_scientist": "Santiago-Mandujano, Fernando"
+  },
+  {
+   "id": "r2r:AVON05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-04-15",
+   "end": "1999-04-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55670",
+     "raw": "Apia, Samoa"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON05MV",
+   "title": "AVON Expedition, Leg 5",
+   "project": "10.7284/904454",
+   "chief_scientist": "Larson, Roger"
+  },
+  {
+   "id": "r2r:NBP9904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-04-15",
+   "end": "1999-05-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.90651,
+    -62.82325,
+    -54.0534,
+    -52.3542
+   ],
+   "r2r_cruise_id": "NBP9904",
+   "title": "Heat and Chemical Exchange During the Early Stages of Back-Arc Rifting in a Polar Region: Hydrothermal Activity in Bransfield Strait, Antarctica/Multibeam Trials",
+   "project": "10.7284/905443",
+   "chief_scientist": "Klinkhammer, Gary"
+  },
+  {
+   "id": "r2r:EW9904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-04-17",
+   "end": "1999-05-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "via": []
+   },
+   "bbox": [
+    -130.941,
+    32.6363,
+    -117.161,
+    46.4955
+   ],
+   "r2r_cruise_id": "EW9904",
+   "title": "Active Seismic Imaging of Axial Volcano",
+   "project": "10.7284/901330",
+   "chief_scientist": "Tolstoy, Maria"
+  },
+  {
+   "id": "r2r:LMG9904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-04-27",
+   "end": "1999-06-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.9065,
+    -66.333333,
+    -58.023,
+    -52.358167
+   ],
+   "r2r_cruise_id": "LMG9904",
+   "title": "Evolution of an Oxygen-binding Hemoprotein in a Unique Environment/Structure, Function and Expression of Cold-Adapted Tubulins and Microtubule-Dependent Motors from Antarctic Fishes/Characterization of Indigenous and Introduced Toxic Phytoplankton, Leg 2",
+   "project": "10.7284/905200",
+   "chief_scientist": "Sidell, Bruce"
+  },
+  {
+   "id": "r2r:AVON06MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-04-28",
+   "end": "1999-05-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON06MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON06MV",
+   "title": "AVON Expedition, Leg 6",
+   "project": "10.7284/904455",
+   "chief_scientist": "Josep, Devorah"
+  },
+  {
+   "id": "r2r:EW9905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-05-05",
+   "end": "1999-05-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "arrive": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "via": []
+   },
+   "bbox": [
+    -126.46,
+    39.8604,
+    -124.036,
+    44.6269
+   ],
+   "r2r_cruise_id": "EW9905",
+   "title": "Origin and Tectonic Development of the Gorda Escarpment",
+   "project": "10.7284/901331",
+   "chief_scientist": "Tr\u00e9hu, Anne"
+  },
+  {
+   "id": "r2r:HNRO04RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-05-05",
+   "end": "1999-05-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO04RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO04RR",
+   "title": "HAHNARO Expedition, Leg 4",
+   "project": "10.7284/904650"
+  },
+  {
+   "id": "r2r:AT3-34",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0112",
+    "name_as_published": "Atlantis"
+   },
+   "start": "1999-05-08",
+   "end": "1999-06-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AT3-34",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "whoi",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15770",
+     "raw": "Manzanillo, Mexico"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AT3-34",
+   "title": "Microbial Life in Extreme Hydrothermal Environments",
+   "project": "10.7284/906698",
+   "chief_scientist": "Cary, S. Craig"
+  },
+  {
+   "id": "r2r:MW9909",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1999-05-08",
+   "end": "1999-05-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "MW9909",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 105",
+   "project": "10.7284/907070",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:NBP9905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-05-13",
+   "end": "1999-06-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.90591,
+    -65.39052,
+    -54.9187,
+    -52.35621
+   ],
+   "r2r_cruise_id": "NBP9905",
+   "title": "Study of the Structure and Tectonics in the Bransfield Strait Area/A Broadband Seismic Experiment for Study of the Tectonics and Structure of the Antarctic Peninsula and Scotia Plate",
+   "project": "10.7284/905444",
+   "chief_scientist": "Wiens, Douglas"
+  },
+  {
+   "id": "r2r:HX220",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1999-05-17",
+   "end": "1999-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HX220",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "arrive": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HX220",
+   "title": "Fisheries-Oceanography Coordinated Investigations (FOCI)",
+   "project": "10.7284/902065",
+   "chief_scientist": "Salo, Sigrid"
+  },
+  {
+   "id": "r2r:HNRO05RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-05-19",
+   "end": "1999-06-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO05RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO05RR",
+   "title": "HAHNARO Expedition, Leg 5",
+   "project": "10.7284/904651",
+   "chief_scientist": "Lee, Craig"
+  },
+  {
+   "id": "r2r:AVON07MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-05-24",
+   "end": "1999-06-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON07MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON07MV",
+   "title": "AVON Expedition, Leg 7",
+   "project": "10.7284/904456",
+   "chief_scientist": "Druffel, Ellen"
+  },
+  {
+   "id": "r2r:EW9906",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-05-27",
+   "end": "1999-06-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "arrive": {
+     "id": "61390",
+     "raw": "Yokohama, Japan"
+    },
+    "via": []
+   },
+   "bbox": [
+    139.66855,
+    34.7519,
+    -124.038,
+    51.5183
+   ],
+   "r2r_cruise_id": "EW9906",
+   "title": "Transit",
+   "project": "10.7284/901332",
+   "chief_scientist": "Bangs, Nathan"
+  },
+  {
+   "id": "r2r:HNRO06RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-06-06",
+   "end": "1999-06-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO06RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO06RR",
+   "title": "HAHNARO Expedition, Leg 6",
+   "project": "10.7284/904652",
+   "chief_scientist": "Watts, D. Randolph"
+  },
+  {
+   "id": "r2r:LMG9905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-06-06",
+   "end": "1999-07-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.907,
+    -65.252167,
+    -60.726833,
+    -52.354333
+   ],
+   "r2r_cruise_id": "LMG9905",
+   "title": "Evolution of an Oxygen-binding Hemoprotein in a Unique Environment/Structure, Function and Expression of Cold-Adapted Tubulins and Microtubule-Dependent Motors from Antarctic Fishes/Characterization of Indigenous and Introduced Toxic Phytoplankton, Leg 3",
+   "project": "10.7284/905201",
+   "chief_scientist": "Sidell, Bruce"
+  },
+  {
+   "id": "r2r:NBP9906",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-06-11",
+   "end": "1999-07-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.68459,
+    -69.42809,
+    -61.34913,
+    -52.36474
+   ],
+   "r2r_cruise_id": "NBP9906",
+   "title": "Long-Term Ecological Research (LTER) on the Antarctic Marine Ecosystem",
+   "project": "10.7284/905445",
+   "chief_scientist": "Smith, Raymond"
+  },
+  {
+   "id": "r2r:EW9907",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-06-18",
+   "end": "1999-07-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9907",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61390",
+     "raw": "Yokohama, Japan"
+    },
+    "arrive": {
+     "id": "61970",
+     "raw": "Kochi, Japan"
+    },
+    "via": []
+   },
+   "bbox": [
+    133.582,
+    31.7552,
+    139.772,
+    35.457
+   ],
+   "r2r_cruise_id": "EW9907",
+   "title": "A 3-D Seismic Investigation of the Sediment-to-Rock Transition and Its Relationship to Nankai Subduction Thrust Seismicity",
+   "project": "10.7284/901333",
+   "chief_scientist": "Bangs, Nathan"
+  },
+  {
+   "id": "r2r:AVON08MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-06-19",
+   "end": "1999-07-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON08MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "16850",
+     "raw": "Astoria, Oregon"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON08MV",
+   "title": "AVON Expedition, Leg 8",
+   "project": "10.7284/903532",
+   "chief_scientist": "Colosi, John"
+  },
+  {
+   "id": "r2r:HNRO07RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-06-24",
+   "end": "1999-07-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO07RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO07RR",
+   "title": "HAHNARO Expedition, Leg 7",
+   "project": "10.7284/904653",
+   "chief_scientist": "Talley, Lynne"
+  },
+  {
+   "id": "r2r:AVON09MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-07-07",
+   "end": "1999-08-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON09MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16850",
+     "raw": "Astoria, Oregon"
+    },
+    "arrive": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "AVON09MV",
+   "title": "AVON Expedition, Leg 9",
+   "project": "10.7284/904457",
+   "chief_scientist": "Goldfinger, Chris"
+  },
+  {
+   "id": "r2r:LMG9906",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-07-09",
+   "end": "1999-07-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "LMG9906",
+   "title": "Transit",
+   "project": "10.7284/905202"
+  },
+  {
+   "id": "r2r:HOT-106",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0497",
+    "name_as_published": "Ka`imikai-O-Kanaloa"
+   },
+   "start": "1999-07-12",
+   "end": "1999-07-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-106",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "edu.hawaii",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-106",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 106",
+   "project": "10.7284/907071",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:HX222",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1999-07-18",
+   "end": "1999-08-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HX222",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "arrive": {
+     "id": "19760",
+     "raw": "Seward, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HX222",
+   "title": "Dynamics and Ecosystem Implications of Post-Bloom Production",
+   "project": "10.7284/900813",
+   "chief_scientist": "Hunt, George Jr."
+  },
+  {
+   "id": "r2r:EW9908",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-07-21",
+   "end": "1999-08-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9908",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61970",
+     "raw": "Kochi, Japan"
+    },
+    "arrive": {
+     "id": "61390",
+     "raw": "Yokohama, Japan"
+    },
+    "via": []
+   },
+   "bbox": [
+    133.583,
+    31.8319,
+    139.784,
+    35.4344
+   ],
+   "r2r_cruise_id": "EW9908",
+   "title": "A 3-D Seismic Investigation of the Sediment-to-Rock Transition and Its Relationship to Nankai Subduction Thrust Seismicity",
+   "project": "10.7284/901334",
+   "chief_scientist": "Bangs, Nathan"
+  },
+  {
+   "id": "r2r:NBP9907",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-07-21",
+   "end": "1999-07-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9907",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14420",
+     "raw": "Talcahuano, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "NBP9907",
+   "title": "Transit",
+   "project": "10.7284/905446"
+  },
+  {
+   "id": "r2r:LMG9907",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-08-01",
+   "end": "1999-09-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9907",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "LMG9907",
+   "title": "Transit",
+   "project": "10.7284/905203"
+  },
+  {
+   "id": "r2r:HOT-107",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0497",
+    "name_as_published": "Ka`imikai-O-Kanaloa"
+   },
+   "start": "1999-08-11",
+   "end": "1999-08-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-107",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "edu.hawaii",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-107",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 107",
+   "project": "10.7284/907072",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:AVON11MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-08-14",
+   "end": "1999-08-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON11MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16300",
+     "raw": "San Francisco, California"
+    },
+    "arrive": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "via": []
+   },
+   "bbox": [
+    -124.63959,
+    37.308322,
+    -122.382823,
+    40.79489
+   ],
+   "r2r_cruise_id": "AVON11MV",
+   "title": "AVON Expedition, Leg 11",
+   "project": "10.7284/904459",
+   "chief_scientist": "Mercer, James"
+  },
+  {
+   "id": "r2r:NBP9908",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-08-17",
+   "end": "1999-09-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9908",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14420",
+     "raw": "Talcahuano, Chile"
+    },
+    "arrive": {
+     "id": "55320",
+     "raw": "Lyttelton, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.99997,
+    -44.50026,
+    179.99586,
+    -36.85323
+   ],
+   "r2r_cruise_id": "NBP9908",
+   "title": "Late Cretaceous and Cenozoic Reconstructions of the Southwest Pacific",
+   "project": "10.7284/905447",
+   "chief_scientist": "Cande, Steven"
+  },
+  {
+   "id": "r2r:AVON12MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-08-19",
+   "end": "1999-08-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/AVON12MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16670",
+     "raw": "Eureka, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "bbox": [
+    -124.74472,
+    32.617765,
+    -117.225842,
+    40.838513
+   ],
+   "r2r_cruise_id": "AVON12MV",
+   "title": "AVON Expedition, Leg 12",
+   "project": "10.7284/903599",
+   "chief_scientist": "Kastner, Miriam"
+  },
+  {
+   "id": "r2r:EW9909",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-08-21",
+   "end": "1999-08-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61390",
+     "raw": "Yokohama, Japan"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "via": []
+   },
+   "bbox": [
+    139.642,
+    13.4504,
+    144.652,
+    35.4569
+   ],
+   "r2r_cruise_id": "EW9909",
+   "title": "Transit",
+   "project": "10.7284/901323",
+   "chief_scientist": "Diebold, John"
+  },
+  {
+   "id": "r2r:EW9910",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-08-30",
+   "end": "1999-09-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9910",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "arrive": {
+     "id": "53230",
+     "raw": "Lae, Papua New Guinea"
+    },
+    "via": []
+   },
+   "bbox": [
+    142.088,
+    -9.98359,
+    151.932,
+    13.4636
+   ],
+   "r2r_cruise_id": "EW9910",
+   "title": "Natural Seismicity Investigation of Active Continental Breakup in the Western Woodlark Basin",
+   "project": "10.7284/901335",
+   "chief_scientist": "Mutter, John"
+  },
+  {
+   "id": "r2r:LWAD99MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-09-05",
+   "end": "1999-09-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LWAD99MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "LWAD99MV",
+   "title": "LITTORAL WARFARE ADVANCED DEVELOPMENT Expedition, Leg 99",
+   "project": "10.7284/904511",
+   "chief_scientist": "McEachern, James"
+  },
+  {
+   "id": "r2r:LMG9908",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-09-14",
+   "end": "1999-09-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9908",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.907167,
+    -64.879833,
+    -58.115667,
+    -52.353
+   ],
+   "r2r_cruise_id": "LMG9908",
+   "title": "ADCP Trials/Palmer Station Turnover",
+   "project": "10.7284/905204",
+   "chief_scientist": "Chereskin, Teresa"
+  },
+  {
+   "id": "r2r:EW9911",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-09-18",
+   "end": "1999-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9911",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "53230",
+     "raw": "Lae, Papua New Guinea"
+    },
+    "arrive": {
+     "id": "53380",
+     "raw": "Townsville, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    146.817,
+    -19.2511,
+    154.565,
+    -6.73941
+   ],
+   "r2r_cruise_id": "EW9911",
+   "title": "Geothermal Study of Continental Rifting in the Woodlark Basin",
+   "project": "10.7284/901336",
+   "chief_scientist": "Martinez, Fernando"
+  },
+  {
+   "id": "r2r:MOCE05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-10-01",
+   "end": "1999-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MOCE05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "MOCE05MV",
+   "title": "MODERATE RESOLUTION IMAGING SPECTROMETER EXP FOR OCEANS Expedition, Leg 5",
+   "project": "10.7284/904516",
+   "chief_scientist": "Clark, Dennis"
+  },
+  {
+   "id": "r2r:HNRO11RR",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-10-02",
+   "end": "1999-10-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO11RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "62500",
+     "raw": "Naha, Japan"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO11RR",
+   "title": "HAHNARO Expedition, Leg 11",
+   "project": "10.7284/900849"
+  },
+  {
+   "id": "r2r:HNRO12RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-10-09",
+   "end": "1999-10-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO12RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO12RR",
+   "title": "HAHNARO Expedition, Leg 12",
+   "project": "10.7284/904654"
+  },
+  {
+   "id": "r2r:LMG9908B",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-10-09",
+   "end": "1999-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9908B",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "LMG9908B",
+   "title": "Transit",
+   "project": "10.7284/905206"
+  },
+  {
+   "id": "r2r:HOT-108",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0497",
+    "name_as_published": "Ka`imikai-O-Kanaloa"
+   },
+   "start": "1999-10-13",
+   "end": "1999-10-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-108",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "edu.hawaii",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-108",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 108",
+   "project": "10.7284/907073",
+   "chief_scientist": "Houlihan, Terrence"
+  },
+  {
+   "id": "r2r:HNRO13RR",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0893",
+    "name_as_published": "Roger Revelle"
+   },
+   "start": "1999-10-24",
+   "end": "1999-10-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HNRO13RR",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "60390",
+     "raw": "Pusan, South Korea"
+    },
+    "arrive": {
+     "id": "62380",
+     "raw": "Sasebo, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HNRO13RR",
+   "title": "HAHNARO Expedition, Leg 13",
+   "project": "10.7284/904655"
+  },
+  {
+   "id": "r2r:LMG9909",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-10-25",
+   "end": "1999-11-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.481667,
+    -64.981833,
+    -60.332667,
+    -52.353
+   ],
+   "r2r_cruise_id": "LMG9909",
+   "title": "Influence of Seasonal Ice Cover on Pelagic and Benthic Communities",
+   "project": "10.7284/905207",
+   "chief_scientist": "Smith, Kenneth"
+  },
+  {
+   "id": "r2r:EW9912",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-10-27",
+   "end": "1999-11-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9912",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "53380",
+     "raw": "Townsville, Australia"
+    },
+    "arrive": {
+     "id": "53380",
+     "raw": "Townsville, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    120.563,
+    -19.2515,
+    147.454,
+    -9.21141
+   ],
+   "r2r_cruise_id": "EW9912",
+   "title": "Nitrogen Fixation as a Source of New Nitrogen in the Oligotrophic Tropical Oceans",
+   "project": "10.7284/901337",
+   "chief_scientist": "Capone, Douglas"
+  },
+  {
+   "id": "r2r:OXMZ01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-10-29",
+   "end": "1999-11-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/OXMZ01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "OXMZ01MV",
+   "title": "OXYGEN MINIMUM ZONE Expedition, Leg 1",
+   "project": "10.7284/904526",
+   "chief_scientist": "Van Geen, Alexander"
+  },
+  {
+   "id": "r2r:HOT-109",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0497",
+    "name_as_published": "Ka`imikai-O-Kanaloa"
+   },
+   "start": "1999-11-07",
+   "end": "1999-11-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-109",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "edu.hawaii",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-109",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 109",
+   "project": "10.7284/907074",
+   "chief_scientist": "Nosse, Craig"
+  },
+  {
+   "id": "r2r:LMG9910",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-11-20",
+   "end": "1999-12-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9910",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.907167,
+    -65.189167,
+    -61.401833,
+    -52.3555
+   ],
+   "r2r_cruise_id": "LMG9910",
+   "title": "Impact and Fate of Bloom Material on the Sea Floor/Mooring Recovery",
+   "project": "10.7284/905208",
+   "chief_scientist": "DeMaster, David"
+  },
+  {
+   "id": "r2r:CORE01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1999-11-30",
+   "end": "1999-12-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/CORE01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "CORE01MV",
+   "title": "CORER AND REALTIME VIDEO Expedition, Leg 1",
+   "project": "10.7284/904673",
+   "chief_scientist": "Fryer, Patricia"
+  },
+  {
+   "id": "r2r:EW9914",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1999-12-10",
+   "end": "1999-12-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9914",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55540",
+     "raw": "Suva, Fiji"
+    },
+    "arrive": {
+     "id": "55320",
+     "raw": "Lyttelton, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    146.81737,
+    -43.6129,
+    -175.697,
+    -17.7253
+   ],
+   "r2r_cruise_id": "EW9914",
+   "title": "A MCS Survey of the Lau Spreading Center: A New Look into Crustal Accretion at Back Arc Spreading Centers",
+   "project": "10.7284/901342",
+   "chief_scientist": "Harding, Alistair"
+  },
+  {
+   "id": "r2r:HOT-110",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0497",
+    "name_as_published": "Ka`imikai-O-Kanaloa"
+   },
+   "start": "1999-12-13",
+   "end": "1999-12-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-110",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "edu.hawaii",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-110",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 110",
+   "project": "10.7284/907075",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:LMG9911",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-12-13",
+   "end": "1999-12-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG9911",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.907167,
+    -64.891,
+    -58.188167,
+    -52.3515
+   ],
+   "r2r_cruise_id": "LMG9911",
+   "title": "Transit",
+   "project": "10.7284/905209"
+  },
+  {
+   "id": "r2r:LMG0001",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0560",
+    "name_as_published": "Laurence M. Gould"
+   },
+   "start": "1999-12-17",
+   "end": "2000-02-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/LMG0001",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.110333,
+    -67.9175,
+    -62.628,
+    -52.358667
+   ],
+   "r2r_cruise_id": "LMG0001",
+   "title": "Long-Term Ecological Research (LTER) on the Antarctic Marine Ecosystem",
+   "project": "10.7284/905210",
+   "chief_scientist": "Fraser, William"
+  },
+  {
+   "id": "r2r:NBP9909",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1999-12-20",
+   "end": "2000-02-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "55320",
+     "raw": "Lyttelton, New Zealand"
+    },
+    "arrive": {
+     "id": "63130",
+     "raw": "McMurdo Station, Antarctica"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.99906,
+    -78.47946,
+    179.99995,
+    -43.57162
+   ],
+   "r2r_cruise_id": "NBP9909",
+   "title": "Antarctic Pack Ice Seals",
+   "project": "10.7284/905449",
+   "chief_scientist": "Bengtson, John"
+  }
+ ]
+}

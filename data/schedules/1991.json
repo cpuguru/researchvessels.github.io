@@ -1,0 +1,1088 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1991",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:RAPA03WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-01-07",
+   "end": "1991-02-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAPA03WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAPA03WT",
+   "title": "RAPA Expedition, Leg 3",
+   "project": "10.7284/904387",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:MW9102",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1991-01-22",
+   "end": "1991-01-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9102",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "bbox": [
+    -156.402,
+    19.67603,
+    -156.067,
+    19.80475
+   ],
+   "r2r_cruise_id": "MW9102",
+   "title": "Deep Underwater Muon and Neutrino Detector (DUMAND) Site Survey",
+   "project": "10.7284/902036",
+   "chief_scientist": "Learned, John"
+  },
+  {
+   "id": "r2r:EW9101",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-02-01",
+   "end": "1991-03-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9101",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -79.8162,
+    -69.4356,
+    -55.4652,
+    -52.3385
+   ],
+   "r2r_cruise_id": "EW9101",
+   "title": "The Bransfield Strait-South Shetland Islands/Trench",
+   "project": "10.7284/901261",
+   "chief_scientist": "Austin, James"
+  },
+  {
+   "id": "r2r:HOT-023",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1991-02-01",
+   "end": "1991-02-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-023",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-023",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 23",
+   "project": "10.7284/906992",
+   "chief_scientist": "Chiswell, Stephen"
+  },
+  {
+   "id": "r2r:RAPA04WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-02-20",
+   "end": "1991-03-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAPA04WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAPA04WT",
+   "title": "RAPA Expedition, Leg 4",
+   "project": "10.7284/904388",
+   "chief_scientist": "Scheirer, Daniel"
+  },
+  {
+   "id": "r2r:HOT-024",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-03-05",
+   "end": "1991-03-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-024",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-024",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 24",
+   "project": "10.7284/906993",
+   "chief_scientist": "Karl, David"
+  },
+  {
+   "id": "r2r:EW9102",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-03-21",
+   "end": "1991-05-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9102",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -149.598,
+    -53.9379,
+    -70.8295,
+    -13.2919
+   ],
+   "r2r_cruise_id": "EW9102",
+   "title": "Two-Ship Multichannel Seismic Investigation of the East Pacific Rise South of the Garret Fracture Zone",
+   "project": "10.7284/901262",
+   "chief_scientist": "Detrick, Robert"
+  },
+  {
+   "id": "r2r:TERA01WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-03-26",
+   "end": "1991-05-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TERA01WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "15770",
+     "raw": "Manzanillo, Mexico"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TERA01WT",
+   "title": "TERA Expedition, Leg 1",
+   "project": "10.7284/904424",
+   "chief_scientist": "Orcutt, John"
+  },
+  {
+   "id": "r2r:HOT-025",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-04-08",
+   "end": "1991-04-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-025",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-025",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 25",
+   "project": "10.7284/906994",
+   "chief_scientist": "Lukas, Roger"
+  },
+  {
+   "id": "r2r:SERA02WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-05-05",
+   "end": "1991-05-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/SERA02WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15770",
+     "raw": "Manzanillo, Mexico"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "SERA02WT",
+   "title": "SERRANO Expedition, Leg 2",
+   "project": "10.7284/904407",
+   "chief_scientist": "Hildebrand, John"
+  },
+  {
+   "id": "r2r:HOT-026",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-05-06",
+   "end": "1991-05-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-026",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-026",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 26",
+   "project": "10.7284/906995",
+   "chief_scientist": "Winn, Christopher"
+  },
+  {
+   "id": "r2r:EW9103",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-05-12",
+   "end": "1991-06-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9103",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -151.25,
+    -20.2888,
+    -136.573,
+    -6.34501
+   ],
+   "r2r_cruise_id": "EW9103",
+   "title": "Structure of Two Polynesian Volcanic Chains: Marquesas and Societies",
+   "project": "10.7284/901263",
+   "chief_scientist": "McNutt, Marcia"
+  },
+  {
+   "id": "r2r:TUNE01WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-05-31",
+   "end": "1991-07-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE01WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE01WT",
+   "title": "TUNES Expedition, Leg 1",
+   "project": "10.7284/904441",
+   "chief_scientist": "Tsuchiya, Mizuki"
+  },
+  {
+   "id": "r2r:HOT-027",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-06-03",
+   "end": "1991-06-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-027",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-027",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 27",
+   "project": "10.7284/906996",
+   "chief_scientist": "Lukas, Roger"
+  },
+  {
+   "id": "r2r:EW9104",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-06-16",
+   "end": "1991-07-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9104",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -149.596,
+    -35.2199,
+    -80.7103,
+    -17.4543
+   ],
+   "r2r_cruise_id": "EW9104",
+   "title": "Gloria, Sea Beam, Geophysical Investigation of the Juan Fernandez Microplate at the Pacific-Antarctic-Nazca Triple Junction",
+   "project": "10.7284/901264",
+   "chief_scientist": "Larson, Roger"
+  },
+  {
+   "id": "r2r:HOT-028",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-07-08",
+   "end": "1991-07-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-028",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-028",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 28",
+   "project": "10.7284/906997",
+   "chief_scientist": "Winn, Christopher"
+  },
+  {
+   "id": "r2r:TUNE02WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-07-17",
+   "end": "1991-08-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE02WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE02WT",
+   "title": "TUNES Expedition, Leg 2",
+   "project": "10.7284/904442",
+   "chief_scientist": "Swift, James"
+  },
+  {
+   "id": "r2r:EW9105",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-08-04",
+   "end": "1991-09-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9105",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -112.415,
+    -27.4691,
+    -79.6862,
+    -6.61569
+   ],
+   "r2r_cruise_id": "EW9105",
+   "title": "A Three-Dimensional Study of Isostasy and Morphology at a Superfast Mid-Ocean Ridge Crest and Flank and Transform",
+   "project": "10.7284/903001",
+   "chief_scientist": "Cochran, James"
+  },
+  {
+   "id": "r2r:HOT-029",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0052",
+    "name_as_published": "Alpha Helix"
+   },
+   "start": "1991-08-08",
+   "end": "1991-08-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-029",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-029",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 29",
+   "project": "10.7284/906998",
+   "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "r2r:TUNE03WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-08-31",
+   "end": "1991-10-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE03WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE03WT",
+   "title": "TUNES Expedition, Leg 3",
+   "project": "10.7284/904443",
+   "chief_scientist": "Talley, Lynne"
+  },
+  {
+   "id": "r2r:HOT-030",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1991-09-16",
+   "end": "1991-09-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-030",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-030",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 30",
+   "project": "10.7284/906999",
+   "chief_scientist": "Winn, Christopher"
+  },
+  {
+   "id": "r2r:EW9106",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1991-09-21",
+   "end": "1991-10-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9106",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": "55320",
+     "raw": "Lyttelton, New Zealand"
+    },
+    "via": []
+   },
+   "bbox": [
+    172.71738,
+    -43.613,
+    -109.444,
+    -8.84379
+   ],
+   "r2r_cruise_id": "EW9106",
+   "title": "Fracture Zone-Hot Spot Interactions Along the Marquesas Fracture Zone",
+   "project": "10.7284/901266",
+   "chief_scientist": "McNutt, Marcia"
+  },
+  {
+   "id": "r2r:TUNE04WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-10-06",
+   "end": "1991-10-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE04WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE04WT",
+   "title": "TUNES Expedition, Leg 4",
+   "project": "10.7284/904444",
+   "chief_scientist": "Constable, Steven"
+  },
+  {
+   "id": "r2r:HOT-031",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1134",
+    "name_as_published": "Wecoma"
+   },
+   "start": "1991-10-19",
+   "end": "1991-10-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-031",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-031",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 31",
+   "project": "10.7284/907000",
+   "chief_scientist": "Firing, Eric"
+  },
+  {
+   "id": "r2r:TUNE06WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-10-31",
+   "end": "1991-12-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE06WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56370",
+     "raw": "Kwajalein, Marshall Islands"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE06WT",
+   "title": "TUNES Expedition, Leg 6",
+   "project": "10.7284/904445",
+   "chief_scientist": "Staudigel, Hubertus"
+  },
+  {
+   "id": "r2r:HOT-032",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1134",
+    "name_as_published": "Wecoma"
+   },
+   "start": "1991-12-04",
+   "end": "1991-12-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-032",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-032",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 32",
+   "project": "10.7284/907001",
+   "chief_scientist": "Winn, Christopher"
+  },
+  {
+   "id": "r2r:TUNE07WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1991-12-06",
+   "end": "1991-12-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/TUNE07WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "TUNE07WT",
+   "title": "TUNES Expedition, Leg 7",
+   "project": "10.7284/904446",
+   "chief_scientist": "Bloomer, Sherman"
+  }
+ ]
+}
