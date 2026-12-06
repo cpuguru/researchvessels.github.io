@@ -1,0 +1,827 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1958",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:V1405",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-01-02",
+   "end": "1958-01-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1405",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "arrive": {
+     "id": "13760",
+     "raw": "Buenos Aires, Argentina"
+    },
+    "via": []
+   },
+   "bbox": [
+    -56.13333,
+    -35.5,
+    -42.54999,
+    -22.93333
+   ],
+   "r2r_cruise_id": "V1405",
+   "project": "10.7284/905906",
+   "chief_scientist": "Ludwig, William"
+  },
+  {
+   "id": "r2r:V1406",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-01-17",
+   "end": "1958-01-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1406",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "13760",
+     "raw": "Buenos Aires, Argentina"
+    },
+    "arrive": {
+     "id": "13810",
+     "raw": "Puerto Belgrano, Argentina"
+    },
+    "via": []
+   },
+   "bbox": [
+    -61.53333,
+    -40.28333,
+    -51.46665,
+    -35.55833
+   ],
+   "r2r_cruise_id": "V1406",
+   "project": "10.7284/905907",
+   "chief_scientist": "Ewing, Maurice"
+  },
+  {
+   "id": "r2r:V1407",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-01-30",
+   "end": "1958-02-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1407",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "13810",
+     "raw": "Puerto Belgrano, Argentina"
+    },
+    "arrive": {
+     "id": "13980",
+     "raw": "Ushuaia, Argentina"
+    },
+    "via": []
+   },
+   "bbox": [
+    -68.31832,
+    -55.13667,
+    -60.60499,
+    -39.26666
+   ],
+   "r2r_cruise_id": "V1407",
+   "project": "10.7284/905908",
+   "chief_scientist": "Ewing, Maurice"
+  },
+  {
+   "id": "r2r:V1408",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-02-17",
+   "end": "1958-03-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1408",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "13980",
+     "raw": "Ushuaia, Argentina"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Saunders, South Georgia and the South Sandwich Islands"
+    },
+    "via": []
+   },
+   "bbox": [
+    -68.41333,
+    -57.82666,
+    -24.133331,
+    -48.74166
+   ],
+   "r2r_cruise_id": "V1408",
+   "project": "10.7284/905909",
+   "chief_scientist": "Ewing, Maurice"
+  },
+  {
+   "id": "r2r:V1409",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-03-14",
+   "end": "1958-04-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1409",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Saunders, South Georgia and the South Sandwich Islands"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -26.316665,
+    -57.86666,
+    18.399997,
+    -33.75833
+   ],
+   "r2r_cruise_id": "V1409",
+   "project": "10.7284/905910",
+   "chief_scientist": "Takahashi, Taro"
+  },
+  {
+   "id": "r2r:V1411",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-04-23",
+   "end": "1958-05-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1411",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46850",
+     "raw": "Durban, South Africa"
+    },
+    "arrive": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "via": []
+   },
+   "bbox": [
+    31.449996,
+    -29.925,
+    58.316664,
+    -19.80833
+   ],
+   "r2r_cruise_id": "V1411",
+   "project": "10.7284/905912",
+   "chief_scientist": "Nafe, Jack"
+  },
+  {
+   "id": "r2r:V1412",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-05-11",
+   "end": "1958-06-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1412",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "arrive": {
+     "id": "48190",
+     "raw": "Aden, Yemen"
+    },
+    "via": []
+   },
+   "bbox": [
+    45.683336,
+    -20.15,
+    70.266664,
+    14.35
+   ],
+   "r2r_cruise_id": "V1412",
+   "project": "10.7284/905913",
+   "chief_scientist": "Nafe, Jack"
+  },
+  {
+   "id": "r2r:V1413",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-06-09",
+   "end": "1958-06-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1413",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "48190",
+     "raw": "Aden, Yemen"
+    },
+    "arrive": {
+     "id": "45140",
+     "raw": "Port Said, Egypt"
+    },
+    "via": []
+   },
+   "bbox": [
+    32.596668,
+    11.34,
+    45.005001,
+    29.675
+   ],
+   "r2r_cruise_id": "V1413",
+   "project": "10.7284/905914",
+   "chief_scientist": "Drake, Charles"
+  },
+  {
+   "id": "r2r:V1414",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-07-01",
+   "end": "1958-07-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1414",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "45140",
+     "raw": "Port Said, Egypt"
+    },
+    "arrive": {
+     "id": "45165",
+     "raw": "Alexandria, Egypt"
+    },
+    "via": []
+   },
+   "bbox": [
+    29.733329,
+    31.20833,
+    32.383331,
+    33.76666
+   ],
+   "r2r_cruise_id": "V1414",
+   "project": "10.7284/905915",
+   "chief_scientist": "Drake, Charles"
+  },
+  {
+   "id": "r2r:V1415",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-07-06",
+   "end": "1958-07-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1415",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "45165",
+     "raw": "Alexandria, Egypt"
+    },
+    "arrive": {
+     "id": "39960",
+     "raw": "Naples, Italy"
+    },
+    "via": []
+   },
+   "bbox": [
+    11.81666,
+    31.24166,
+    30.09999,
+    40.80833
+   ],
+   "r2r_cruise_id": "V1415",
+   "project": "10.7284/905916",
+   "chief_scientist": "Drake, Charles"
+  },
+  {
+   "id": "r2r:V1416",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-07-23",
+   "end": "1958-08-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1416",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "39960",
+     "raw": "Naples, Italy"
+    },
+    "arrive": {
+     "id": "38290",
+     "raw": "Cadiz, Spain"
+    },
+    "via": []
+   },
+   "bbox": [
+    -5.96333,
+    35.39666,
+    14.28333,
+    41.66666
+   ],
+   "r2r_cruise_id": "V1416",
+   "project": "10.7284/905917",
+   "chief_scientist": "Drake, Charles"
+  },
+  {
+   "id": "r2r:V1417",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-08-10",
+   "end": "1958-08-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1417",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38290",
+     "raw": "Cadiz, Spain"
+    },
+    "arrive": {
+     "id": "38100",
+     "raw": "Ponta Delgada, Portugal"
+    },
+    "via": []
+   },
+   "bbox": [
+    -25.57332,
+    37.63166,
+    -24.97999,
+    37.69333
+   ],
+   "r2r_cruise_id": "V1417",
+   "project": "10.7284/905918",
+   "chief_scientist": "Kershaw, Charles"
+  },
+  {
+   "id": "r2r:V1418",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-08-14",
+   "end": "1958-08-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1418",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38100",
+     "raw": "Ponta Delgada, Portugal"
+    },
+    "arrive": {
+     "id": "6340",
+     "raw": "Halifax, Canada"
+    },
+    "via": []
+   },
+   "bbox": [
+    -62.65166,
+    38.39999,
+    -28.52999,
+    44.48167
+   ],
+   "r2r_cruise_id": "V1418",
+   "project": "10.7284/905919",
+   "chief_scientist": "Kershaw, Charles"
+  },
+  {
+   "id": "r2r:V1419",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-09-06",
+   "end": "1958-09-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1419",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "6340",
+     "raw": "Halifax, Canada"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -69.69999,
+    40.23333,
+    -68.16665,
+    40.34166
+   ],
+   "r2r_cruise_id": "V1419",
+   "project": "10.7284/905920",
+   "chief_scientist": "Kershaw, Charles"
+  },
+  {
+   "id": "r2r:V1501",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-10-17",
+   "end": "1958-10-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1501",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "8530",
+     "raw": "Savannah, Georgia"
+    },
+    "via": []
+   },
+   "bbox": [
+    -80.205001,
+    31.37,
+    -72.236663,
+    40.48333
+   ],
+   "r2r_cruise_id": "V1501",
+   "project": "10.7284/905921",
+   "chief_scientist": "Worzel, Joseph"
+  },
+  {
+   "id": "r2r:V1501A",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-10-29",
+   "end": "1958-10-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1501A",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "8530",
+     "raw": "Savannah, Georgia"
+    },
+    "arrive": {
+     "id": "8500",
+     "raw": "Charleston, South Carolina"
+    },
+    "via": []
+   },
+   "bbox": [
+    -80.633331,
+    31.84166,
+    -78.958328,
+    32.6
+   ],
+   "r2r_cruise_id": "V1501A",
+   "project": "10.7284/905922",
+   "chief_scientist": "Worzel, Joseph"
+  },
+  {
+   "id": "r2r:V1502A",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-11-11",
+   "end": "1958-11-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1502A",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "arrive": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "V1502A",
+   "project": "10.7284/905924",
+   "chief_scientist": "Worzel, Joseph",
+   "bbox": [
+    -79.991653,
+    9.416666,
+    -71.933319,
+    31.60389
+   ]
+  },
+  {
+   "id": "r2r:V1503",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-11-13",
+   "end": "1958-12-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1503",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "arrive": {
+     "id": "14950",
+     "raw": "Callao, Peru"
+    },
+    "via": []
+   },
+   "bbox": [
+    -90.516662,
+    -12.05,
+    -77.183319,
+    12.93333
+   ],
+   "r2r_cruise_id": "V1503",
+   "project": "10.7284/905925",
+   "chief_scientist": "Worzel, Joseph"
+  },
+  {
+   "id": "r2r:V1504",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1958-12-17",
+   "end": "1959-01-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1504",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14950",
+     "raw": "Callao, Peru"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -87.400001,
+    -33.01667,
+    -71.283332,
+    -7.4
+   ],
+   "r2r_cruise_id": "V1504",
+   "project": "10.7284/905926",
+   "chief_scientist": "Menzies, Robert"
+  }
+ ]
+}

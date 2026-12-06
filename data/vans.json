@@ -360,7 +360,8 @@
       "id": "scheduling",
       "title": "Scheduling",
       "paragraphs": [
-        "Schedule a van through the pool that holds it. Each pool runs its own request process. This page does not show availability."
+        "Schedule a van through the pool that holds it. Each pool runs its own request process. This page does not show availability.",
+        "Compiled van movements from the West Coast Van Pool public feed are listed on the Schedules page. East Coast pool PDFs are listed as sources there and are not parsed into entries yet."
       ],
       "links": [
         {
@@ -370,6 +371,10 @@
         {
           "text": "West Coast Van Pool, Oregon State University",
           "href": "https://marineops.oregonstate.edu/west-coast-van-pool"
+        },
+        {
+          "text": "Schedules",
+          "href": "schedule.html?asset=van"
         }
       ]
     }

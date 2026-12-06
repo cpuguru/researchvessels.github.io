@@ -1,0 +1,27 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "source": "ecvp",
+ "retrieved": "2026-12-06T20:18:25Z",
+ "license_note": "No reuse terms are stated by the East Coast Van Pool; source credited with link.",
+ "todo": "East Coast Van Pool Schedule CY PDFs are Gantt charts; text extraction is not reliable. No entries were invented. Revisit when a structured source exists.",
+ "pdfs": [
+  {
+   "url": "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY.pdf",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "e55803af0565fafbf5d3607ad973bf936759631d13bc7635c24d650f0f7380a9",
+   "bytes": 155035,
+   "retrieved": "2026-12-06T20:18:25Z",
+   "status": 200,
+   "pdf_moddate": "2026-06-17T10:08:14",
+   "pdf_creationdate": "2026-06-17T10:08:14"
+  }
+ ],
+ "listed_urls": [
+  "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY.pdf",
+  "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY1.pdf"
+ ],
+ "unreachable": [],
+ "unmatched": [],
+ "entries": []
+}

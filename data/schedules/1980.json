@@ -1,0 +1,1084 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1980",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:RC2219",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1980-01-05",
+   "end": "1980-01-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2219",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "arrive": {
+     "id": "15410",
+     "raw": "Balboa, Panama"
+    },
+    "via": []
+   },
+   "bbox": [
+    -86.110893,
+    0.541499,
+    -79.540496,
+    8.154166
+   ],
+   "r2r_cruise_id": "RC2219",
+   "project": "10.7284/905793",
+   "chief_scientist": "Malahoff, Alexander"
+  },
+  {
+   "id": "r2r:V3607",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-01-13",
+   "end": "1980-02-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3607",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "arrive": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "via": []
+   },
+   "bbox": [
+    111.500213,
+    16.75062,
+    116.467239,
+    22.20217
+   ],
+   "r2r_cruise_id": "V3607",
+   "project": "10.7284/906195",
+   "chief_scientist": "Windisch, Charles"
+  },
+  {
+   "id": "r2r:RC2220",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1980-01-31",
+   "end": "1980-02-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2220",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9865",
+     "raw": "Colon, Panama"
+    },
+    "arrive": {
+     "id": "8670",
+     "raw": "Tampa, Florida"
+    },
+    "via": []
+   },
+   "bbox": [
+    -85.205917,
+    9.909667,
+    -79.950836,
+    27.06209
+   ],
+   "r2r_cruise_id": "RC2220",
+   "project": "10.7284/905794",
+   "chief_scientist": "Iltzsche, Martin"
+  },
+  {
+   "id": "r2r:V3608",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-02-11",
+   "end": "1980-03-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3608",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "arrive": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "via": []
+   },
+   "bbox": [
+    113.266181,
+    17.48565,
+    119.232353,
+    22.82482
+   ],
+   "r2r_cruise_id": "V3608",
+   "project": "10.7284/906196",
+   "chief_scientist": "Talwani, Manik"
+  },
+  {
+   "id": "r2r:V3609",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-03-07",
+   "end": "1980-04-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3609",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "bbox": [
+    114.411666,
+    13.46333,
+    144.544998,
+    22.03083
+   ],
+   "r2r_cruise_id": "V3609",
+   "project": "10.7284/906197",
+   "chief_scientist": "Lewis, Stephen"
+  },
+  {
+   "id": "r2r:RAMA01WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-03-10",
+   "end": "1980-04-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA01WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA01WT",
+   "title": "RAMA Expedition, Leg 1",
+   "project": "10.7284/904241",
+   "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "r2r:V3610",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-04-08",
+   "end": "1980-04-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3610",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "arrive": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.998285,
+    -14.48951,
+    179.997192,
+    13.35683
+   ],
+   "r2r_cruise_id": "V3610",
+   "project": "10.7284/906198",
+   "chief_scientist": "Jarrard, Richard"
+  },
+  {
+   "id": "r2r:RAMA02WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-04-23",
+   "end": "1980-05-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA02WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56328",
+     "raw": "Midway Island, U.S. Minor Outlying Islands"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA02WT",
+   "title": "RAMA Expedition, Leg 2",
+   "project": "10.7284/904271",
+   "chief_scientist": "Smith, Kenneth"
+  },
+  {
+   "id": "r2r:V3611",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-05-02",
+   "end": "1980-05-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3611",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.991454,
+    -14.448,
+    179.997135,
+    13.10171
+   ],
+   "r2r_cruise_id": "V3611",
+   "project": "10.7284/906199",
+   "chief_scientist": "Jarrard, Richard"
+  },
+  {
+   "id": "r2r:V3612",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-05-24",
+   "end": "1980-06-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3612",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "bbox": [
+    144.664505,
+    13.96567,
+    165.06578,
+    34.05206
+   ],
+   "r2r_cruise_id": "V3612",
+   "project": "10.7284/906200",
+   "chief_scientist": "Damuth, John"
+  },
+  {
+   "id": "r2r:RAMA03WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-05-25",
+   "end": "1980-06-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA03WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56328",
+     "raw": "Midway Island, U.S. Minor Outlying Islands"
+    },
+    "arrive": {
+     "id": "61400",
+     "raw": "Yokosuka, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA03WT",
+   "title": "RAMA Expedition, Leg 3",
+   "project": "10.7284/904302",
+   "chief_scientist": "Winterer, Edward"
+  },
+  {
+   "id": "r2r:V3613",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-06-28",
+   "end": "1980-07-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3613",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "arrive": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "via": []
+   },
+   "bbox": [
+    118.478836,
+    13.49883,
+    144.296661,
+    21.56326
+   ],
+   "r2r_cruise_id": "V3613",
+   "project": "10.7284/906201",
+   "chief_scientist": "Hayes, Dennis"
+  },
+  {
+   "id": "r2r:RAMA04WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-07-01",
+   "end": "1980-07-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA04WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61400",
+     "raw": "Yokosuka, Japan"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA04WT",
+   "title": "RAMA Expedition, Leg 4",
+   "project": "10.7284/904372",
+   "chief_scientist": "Bradley, Keith"
+  },
+  {
+   "id": "r2r:V3614",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-08-02",
+   "end": "1980-08-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3614",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "58370",
+     "raw": "Manila, Philippines"
+    },
+    "arrive": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "via": []
+   },
+   "bbox": [
+    111.935722,
+    14.30282,
+    120.55867,
+    22.62633
+   ],
+   "r2r_cruise_id": "V3614",
+   "project": "10.7284/906202",
+   "chief_scientist": "Leyden, Robert"
+  },
+  {
+   "id": "r2r:RAMA05WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-08-22",
+   "end": "1980-09-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA05WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "arrive": {
+     "id": "50450",
+     "raw": "Padang, Indonesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA05WT",
+   "title": "RAMA Expedition, Leg 5",
+   "project": "10.7284/904373",
+   "chief_scientist": "Moore, Gregory"
+  },
+  {
+   "id": "r2r:V3615",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-08-27",
+   "end": "1980-09-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3615",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "57840",
+     "raw": "Hong Kong, China"
+    },
+    "arrive": {
+     "id": "50000",
+     "raw": "Singapore, Singapore"
+    },
+    "via": []
+   },
+   "bbox": [
+    104.889335,
+    4.257762,
+    114.358169,
+    21.59626
+   ],
+   "r2r_cruise_id": "V3615",
+   "project": "10.7284/906203",
+   "chief_scientist": "Houtz, Robert"
+  },
+  {
+   "id": "r2r:V3616",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-09-12",
+   "end": "1980-10-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3616",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "50000",
+     "raw": "Singapore, Singapore"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    78.862167,
+    -8.565121,
+    103.189331,
+    6.368333
+   ],
+   "r2r_cruise_id": "V3616",
+   "project": "10.7284/906204",
+   "chief_scientist": "Weissel, Jeffrey"
+  },
+  {
+   "id": "r2r:RAMA06WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-09-30",
+   "end": "1980-10-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA06WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "50450",
+     "raw": "Padang, Indonesia"
+    },
+    "arrive": {
+     "id": "50000",
+     "raw": "Singapore, Singapore"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA06WT",
+   "title": "RAMA Expedition, Leg 6",
+   "project": "10.7284/904374",
+   "chief_scientist": "Shor, George"
+  },
+  {
+   "id": "r2r:VLCN02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1980-10-04",
+   "end": "1980-10-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/VLCN02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14950",
+     "raw": "Callao, Peru"
+    },
+    "arrive": {
+     "id": "14660",
+     "raw": "Antofagasta, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "VLCN02MV",
+   "title": "VULCAN Expedition, Leg 2",
+   "project": "10.7284/905110",
+   "chief_scientist": "Scheidegger, Kenneth"
+  },
+  {
+   "id": "r2r:V3617",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-10-15",
+   "end": "1980-11-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3617",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "47100",
+     "raw": "Mombasa, Kenya"
+    },
+    "via": []
+   },
+   "bbox": [
+    39.924999,
+    -4.132999,
+    79.39933,
+    19.7416
+   ],
+   "r2r_cruise_id": "V3617",
+   "project": "10.7284/906205",
+   "chief_scientist": "Cochran, James"
+  },
+  {
+   "id": "r2r:RAMA07WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-10-31",
+   "end": "1980-12-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA07WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "50000",
+     "raw": "Singapore, Singapore"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA07WT",
+   "title": "RAMA Expedition, Leg 7",
+   "project": "10.7284/904375",
+   "chief_scientist": "Yayanos, Aristides"
+  },
+  {
+   "id": "r2r:VLCN04MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1980-11-10",
+   "end": "1980-11-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/VLCN04MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "VLCN04MV",
+   "title": "VULCAN Expedition, Leg 4",
+   "project": "10.7284/901082",
+   "chief_scientist": "Kulm, Laverne"
+  },
+  {
+   "id": "r2r:V3618",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-11-17",
+   "end": "1980-12-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3618",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47100",
+     "raw": "Mombasa, Kenya"
+    },
+    "arrive": {
+     "id": "47010",
+     "raw": "Dar Es Salaam, Tanzania"
+    },
+    "via": []
+   },
+   "bbox": [
+    39.385734,
+    -9.157254,
+    46.017551,
+    -0.061488
+   ],
+   "r2r_cruise_id": "V3618",
+   "project": "10.7284/906206",
+   "chief_scientist": "Rabinowitz, Philip"
+  },
+  {
+   "id": "r2r:VLCN05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1980-12-02",
+   "end": "1981-01-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/VLCN05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "VLCN05MV",
+   "title": "VULCAN Expedition, Leg 5",
+   "project": "10.7284/901470",
+   "chief_scientist": "Dick, Henry"
+  },
+  {
+   "id": "r2r:RAMA08WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1980-12-03",
+   "end": "1981-01-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAMA08WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Agana, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAMA08WT",
+   "title": "RAMA Expedition, Leg 8",
+   "project": "10.7284/904376",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:V3619",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1980-12-20",
+   "end": "1981-01-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V3619",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47010",
+     "raw": "Dar Es Salaam, Tanzania"
+    },
+    "arrive": {
+     "id": "46850",
+     "raw": "Durban, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    31.826166,
+    -29.46283,
+    48.09362,
+    0.779
+   ],
+   "r2r_cruise_id": "V3619",
+   "project": "10.7284/906207",
+   "chief_scientist": "Falvey, David"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "rv-schedule-state/1",
+ "sources": {
+  "r2r_vessel": {
+   "url": "https://service.rvdata.us/api/vessel/",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "c5dea4d4862d9b1704a7dc0f01af993ba4d83b91493c84edfccd4bb1bf53ee2c",
+   "bytes": 440074,
+   "retrieved": "2026-12-06T20:18:52Z",
+   "status": 200
+  },
+  "r2r_cruise_index": {
+   "url": "https://service.rvdata.us/api/cruise/",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "1780216c64d4a0624a15d59eb63a98c7bc5a1e96de2a5dcea6aa5621e54ced0f",
+   "bytes": 810204,
+   "retrieved": "2026-12-06T20:18:52Z",
+   "status": 200,
+   "entry_count": 10334
+  },
+  "r2r_cruise_by_vessel": {
+   "url": "https://service.rvdata.us/api/cruise/vessel/{shortname}",
+   "sha256": "2f3779ace64b8b01ddfcc8b26263632b9f269762a1919d27f8cf32f4a6181b95",
+   "retrieved": "2026-12-06T20:18:52Z",
+   "vessels": 45
+  },
+  "mfp_unols": {
+   "url": "https://www.mfp.us/programme/gridtimeline",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "f976ab880cdac9178f5ba2272fdd91e0ab852097b618738d93f011cf9b8a843c",
+   "bytes": 1264350,
+   "retrieved": "2026-12-06T20:19:37Z",
+   "status": 200,
+   "entry_count": 554
+  },
+  "mfp_noaa": {
+   "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "d5ac020316b36f47647703720fc9944642bc566eb4af6504aab591788bf42cd1",
+   "bytes": 273769,
+   "retrieved": "2026-12-06T20:19:37Z",
+   "status": 200,
+   "entry_count": 103
+  },
+  "wcvp": {
+   "url": "https://calendar.google.com/calendar/ical/8ifbo0b186bi7hadc7m1ru1ai4%40group.calendar.google.com/public/basic.ics",
+   "etag": null,
+   "last_modified": null,
+   "sha256": "042b24d5f4500d4c51f538be07414a7b9bf7d044c5422b2b7a91718c43445d25",
+   "bytes": 32969,
+   "retrieved": "2026-12-06T20:18:52Z",
+   "status": 200,
+   "vevents": 74
+  },
+  "ecvp": {
+   "url": "https://marops.ceoe.udel.edu/UECVP/",
+   "sha256": "2faecbdc26617faeb2c3bcaa950f45d1f7880dc717175311286e2366e44a7d1c",
+   "pdfs": [
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY.pdf",
+     "etag": null,
+     "last_modified": null,
+     "sha256": "e55803af0565fafbf5d3607ad973bf936759631d13bc7635c24d650f0f7380a9",
+     "bytes": 155035,
+     "retrieved": "2026-12-06T20:18:25Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:08:14",
+     "pdf_creationdate": "2026-06-17T10:08:14"
+    }
+   ],
+   "retrieved": "2026-12-06T20:18:25Z",
+   "bytes": 155035
+  }
+ }
+}

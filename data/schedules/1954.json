@@ -1,0 +1,53 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1954",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:V0405",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1954-08-27",
+   "end": "1954-09-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V0405",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "37990",
+     "raw": "Lisbon, Portugal"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -68.56666,
+    31.13333,
+    -10.83333,
+    37.51666
+   ],
+   "r2r_cruise_id": "V0405",
+   "project": "10.7284/905886",
+   "chief_scientist": "Heezen, Bruce"
+  }
+ ]
+}

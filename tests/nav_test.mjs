@@ -1,16 +1,16 @@
 import {fileURLToPath as __f2p} from 'node:url';const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// Top navigation: Home plus Ships, For scientists, For technicians, For operators, and About dropdowns; keyboard open/close.
+// Top navigation: Home, Ships, Map/Tracks, Schedules, then For scientists (Cruise schedules after Get ship time), For technicians, For operators (Submit or correct a vessel after Operator profiles; hash is not aria-current), and About; keyboard open/close.
 import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,viewport,send}=t;
 
-const TOP_LABELS=['Home','Ships','Map/Tracks','For scientists','For technicians','For operators','About'];
-const TOP_HREFS=['index.html',null,'map.html',null,null,null,null];
+const TOP_LABELS=['Home','Ships','Map/Tracks','Schedules','For scientists','For technicians','For operators','About'];
+const TOP_HREFS=['index.html',null,'map.html','schedule.html',null,null,null,null];
 const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
-  navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
+  navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Cruise schedules','schedule.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
@@ -19,9 +19,15 @@ const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnician
 const PAGE_ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html'};
 function pageFile(pg){const file=String(pg).split('#')[0].split('?')[0];return PAGE_ALIAS[file]||file}
 function expectedActive(pg,current,child){
-  if(!child)return [current];
   const file=pageFile(pg);
-  return Object.entries(GROUPS).filter(([,g])=>g.items.some(([,h])=>h===file)).map(([id])=>GROUP_LABEL[id]);
+  const groups=Object.entries(GROUPS).filter(([,g])=>g.items.some(([,h])=>h===file)).map(([id])=>GROUP_LABEL[id]);
+  const topIdx=TOP_HREFS.indexOf(file);
+  const topLabel=topIdx>=0?TOP_LABELS[topIdx]:null;
+  if(!child)return [current];
+  const out=[];
+  if(topLabel)out.push(topLabel);
+  for(const label of groups){if(!out.includes(label))out.push(label)}
+  return out.length?out:[current];
 }
 const NAVINFO=`(()=>{
   const top=[...document.querySelectorAll('#mainNav .navbar-nav > .nav-item')].map(li=>{
@@ -36,7 +42,7 @@ const NAVINFO=`(()=>{
 function structureOk(n){
   if(!n||n.__err)return {ok:false,why:'eval',n};
   if(!n.bs||!n.bundle)return {ok:false,why:'bootstrap',n};
-  if(n.top.length!==7)return {ok:false,why:'counts',n};
+  if(n.top.length!==8)return {ok:false,why:'counts',n};
   if(n.top.map(x=>x.t).join('|')!==TOP_LABELS.join('|'))return {ok:false,why:'top labels',n};
   if(n.top.some((x,i)=>x.href!==TOP_HREFS[i]))return {ok:false,why:'top hrefs',n};
   const ids=Object.keys(GROUPS);
@@ -73,6 +79,7 @@ const PAGES=[
   ['institution.html?id=whoi','Ships','Institutions',2500],
   ['fleet.html','Ships','Fleet',2500],
   ['vans.html','Ships','Lab vans',2500],
+  ['schedule.html','Schedules','Cruise schedules',2500],
   ['equipment-search.html','For scientists','Equipment search',2500],
   ['manuals.html','For scientists','Manuals',2500],
   ['ship-time.html','For scientists','Get ship time',2500],
@@ -97,7 +104,9 @@ for(const [pg,current,child,wait] of PAGES){
   if(child){
     const marks=want.every(label=>{
       const r=groupRow(n,label);
-      return r&&r.active&&!r.cur&&r.items.some(i=>i.t===child&&i.active&&i.cur==='page');
+      if(!r||!r.active)return false;
+      if(!r.items)return r.cur==='page';
+      return !r.cur&&r.items.some(i=>i.t===child&&i.active&&i.cur==='page');
     });
     ok(pg+': '+want.join(' and ')+' trigger(s) active and '+child+' is aria-current=page',marks&&got.length===want.length&&want.every(l=>got.includes(l)),{want,got,n});
     if(pg==='operators.html'||pg==='operators.html#submit'){
