@@ -292,6 +292,28 @@ by engineers at WHOI, the) <span class="text-body-secondary">as of 2026-12-05</s
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://service.rvdata.us/api/vessel/" target="_blank" rel="noopener">R2R vessel catalog (CC0)</a> · <a href="https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/" target="_blank" rel="noopener">WHOI: R/V Atlantis</a> · <a href="https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites" target="_blank" rel="noopener">UNOLS: Academic Research Fleet cruise-planning table</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-0112">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-0112">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0112","vessel_name":"Atlantis","fields":{"supports_rov":true,"fuel_capacity_m3":7.57,"installed_power_kw":4176,"capability_tags":["rov_support","hov_support"],"official_registry_number":"9688946"}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">

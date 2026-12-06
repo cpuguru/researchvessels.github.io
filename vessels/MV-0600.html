@@ -253,6 +253,28 @@
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://service.rvdata.us/api/vessel/" target="_blank" rel="noopener">R2R vessel catalog (CC0)</a> · <a href="https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/langseth" target="_blank" rel="noopener">LDEO: Marcus G. Langseth specifications</a> · <a href="https://www.nsf.gov/funding/information/dcl-towards-new-approach-provision-marine-seismic-capabilities/nsf18-061" target="_blank" rel="noopener">NSF Dear Colleague Letter 18-061 (10 Apr 2018)</a> · <a href="https://nsf-gov-resources.nsf.gov/about/budget/fy2023/pdf/40_fy2023.pdf" target="_blank" rel="noopener">NSF FY2023 budget: U.S. Academic Research Fleet</a> · <a href="https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites" target="_blank" rel="noopener">UNOLS: Academic Research Fleet cruise-planning table</a> · <a href="https://ulstein.com/references/yno-226-western-legend" target="_blank" rel="noopener">Ulstein: yard 226, Western Legend</a> · <a href="https://lamont.columbia.edu/research-divisions/marine-large-programs/office-marine-operations/ship-history" target="_blank" rel="noopener">LDEO: history of Lamont ships</a> · <a href="https://lamont.columbia.edu/news/new-research-ship-will-look-deep-under-oceans" target="_blank" rel="noopener">LDEO news: Langseth dedicated, 13 November 2007</a> · <a href="https://www.unols.org/sites/default/files/2023_UNOLS_Onboarding.pdf" target="_blank" rel="noopener">UNOLS onboarding, updated 17 January 2023</a> · <a href="https://content.govdelivery.com/accounts/USNSF/bulletins/3c1d5cf" target="_blank" rel="noopener">NSF: Langseth regional plan 2026-2028, 14 November 2024</a> · <a href="https://www.unols.org/sites/default/files/2026-05/2026rvoc_operators.pdf" target="_blank" rel="noopener">UNOLS RVOC operator report, Langseth</a> · <a href="https://www.congress.gov/crs-product/R49494" target="_blank" rel="noopener">Congressional Research Service R49494, 28 October 2026</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-0600">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-0600">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0600","vessel_name":"Marcus G Langseth","fields":{}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">

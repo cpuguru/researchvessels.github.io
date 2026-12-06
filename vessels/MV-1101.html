@@ -209,6 +209,28 @@
 <p class="small text-body-secondary mt-3 mb-0">Sources: <a href="https://siarchives.si.edu/collections/siris_sic_7108" target="_blank" rel="noopener">Smithsonian Institution Archives: New STRI Research Vessel Urraca (Torch, June 1994)</a> · <a href="https://web.archive.org/web/20040804092303/http://www.stri.org/english/research/facilities/marine/urraca/index.php" target="_blank" rel="noopener">STRI Urraca page, captured 4 August 2004</a> · <a href="https://stri-sites.si.edu/docs/publications/pdfs/STRI-Robertson_etal_2009.pdf" target="_blank" rel="noopener">Robertson et al. 2009, Smithsonian Contributions to the Marine Sciences 38 (PDF)</a> · <a href="https://doi.org/10.5479/si.01960768.38.73" target="_blank" rel="noopener">Robertson et al. 2009 (DOI 10.5479/si.01960768.38.73)</a> · <a href="https://www.unols.org/ships-facilities/unols-vessels/historical-list-all-unols-vessels" target="_blank" rel="noopener">UNOLS historical list of all UNOLS vessels</a> · <a href="https://www.marine.usf.edu/documents/Fleet_Improvement_Plan_2009_Final.pdf" target="_blank" rel="noopener">UNOLS Fleet Improvement Plan 2009</a> · <a href="https://www.unols.org/sites/default/files/fltplan.pdf" target="_blank" rel="noopener">UNOLS FIC past trends fleet table</a> · <a href="https://www.unols.org/sites/default/files/retire_date_report_Oct04%281%29.PDF" target="_blank" rel="noopener">UNOLS projected retirement report, October 2004</a> · <a href="https://www.unols.org/sites/default/files/199809nsf_searchable_lo_res.pdf" target="_blank" rel="noopener">NSF Academic Fleet Review, September 1998</a> · <a href="https://vocab.nerc.ac.uk/collection/C17/current/33H7/" target="_blank" rel="noopener">ICES / NERC C17 33H7</a> · <a href="https://strs-dev.azurewebsites.net/public/diu_ship_view.aspx?ship_id=10024" target="_blank" rel="noopener">UNOLS STRS ship record (includes the 2008 final schedule)</a> · <a href="https://www.unols.org/sites/default/files/Urraca_03.pdf" target="_blank" rel="noopener">Urraca 2003 final schedule (PDF)</a> · <a href="https://www.unols.org/sites/default/files/Urraca_2007.pdf" target="_blank" rel="noopener">Urraca 2007 schedule (PDF)</a> · <a href="https://www.unols.org/1999-unols-ship-schedules" target="_blank" rel="noopener">1999 UNOLS ship schedules index</a> · <a href="https://stri.si.edu/facility/naos/research-boats" target="_blank" rel="noopener">STRI Naos research boats (current small boats only)</a></p>
 <h2 class="h4 mt-5 mb-3">Use this record</h2>
 <p><a class="btn btn-outline-primary" href="/vessel.html?id=MV-1101">Open the interactive page</a> <a class="btn btn-outline-primary" href="/operators.html?id=MV-1101">Update this vessel (operator portal)</a></p>
+<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
+<p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
+<script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-1101","vessel_name":"Urraca","fields":{}}</script>
+<script>
+(function(){
+ var btn=document.getElementById('rv-specform-download');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
+  if(window.RV_SPECFORM){run();return}
+  var s=document.createElement('script');
+  s.src='/assets/specform.js';
+  s.addEventListener('load',run);
+  s.addEventListener('error',function(){
+   var st=document.getElementById('rv-specform-status');
+   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+   st.textContent='The form script could not be loaded.';
+  });
+  document.head.appendChild(s);
+ });
+})();
+</script>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">

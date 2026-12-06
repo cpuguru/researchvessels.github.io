@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(cr.length){const cell=v=>v==null?'':v;const draw=()=>{const y=document.getElementById('yr').value;document.getElementById('crows').replaceChildren(...cr.filter(c=>!y||String(c.start).startsWith(y)).slice().reverse().map(c=>{const ncei=RV.nceiHref(v.name,c.start,c.end||c.start);const r2r=c.r2r_id?RV.r2rCruiseHref(c.r2r_id):'';const links=[];if(ncei)links.push(h('a',{href:ncei,rel:'noopener'},'NCEI'));if(r2r)links.push(ncei?' ':'',h('a',{href:r2r,rel:'noopener'},'R2R'));return h('tr',{},h('td',{class:'text-nowrap'},cell(c.start)),h('td',{class:'text-nowrap'},cell(c.end)),h('td',{},cell(c.from),c.to?[' → ',c.to]:null),h('td',{},cell(c.area),c.detail?[h('br'),h('span',{class:'small text-body-secondary'},c.detail)]:null),h('td',{},cell(c.discipline)),h('td',{},cell(c.agency)),h('td',{},cell(c.chief_scientist)),h('td',{},cell(c.project)),h('td',{},links))}))};document.getElementById('yr').addEventListener('input',draw);draw()}
  if(window.RV_CORE){try{RV_CORE.renderPublic(v)}catch(err){console.error(err)}}
  if(window.RV_SPECS){try{RV_SPECS.renderPublic(id)}catch(err){console.error(err)}}
+ mountSpecForm();
  renderExtra();
  renderUncrewed();
  /* Operator-maintained equipment + spec provenance (assets/equipment.js; DOM builder only). */
@@ -132,6 +133,28 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(R2)renderR2R(R2,cr);
  expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
  buildMenu();
+ function mountSpecForm(){
+  const host=document.querySelector('#update .card-body');
+  if(!host||document.getElementById('rv-specform-download'))return;
+  const btn=h('button',{type:'button',class:'btn btn-outline-primary mt-2',id:'rv-specform-download'},'Download fillable spec form (PDF)');
+  const help=h('p',{class:'small text-body-secondary mt-2 mb-0',id:'rv-specform-help'},'A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.');
+  const portal=host.querySelector('a.btn');
+  if(portal)portal.after(btn,help);
+  else host.append(btn,help);
+  btn.addEventListener('click',()=>{
+   const run=()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()};
+   if(window.RV_SPECFORM){run();return}
+   const s=document.createElement('script');
+   s.src='assets/specform.js';
+   s.addEventListener('load',run);
+   s.addEventListener('error',()=>{
+    let st=document.getElementById('rv-specform-status');
+    if(!st){st=h('p',{class:'small text-body-secondary mt-2 mb-0',id:'rv-specform-status',role:'status'});btn.after(st)}
+    st.textContent='The form script could not be loaded.';
+   });
+   document.head.appendChild(s);
+  });
+ }
  /* ---------- Sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, AIS, Update. Only sections that exist and
     have content get an entry. Built from constant labels and fixed ids only. AIS calls buildMenu again once its
     section has rows, so the entry appears after the index loads. ---------- */
