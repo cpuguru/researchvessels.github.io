@@ -240,7 +240,8 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 }
 [data-bs-theme=dark] .table-responsive.bg-white,
 [data-bs-theme=dark] .rv-scroll.bg-white,
-[data-bs-theme=dark] table.bg-white{background-color:var(--bs-body-bg)!important}
+[data-bs-theme=dark] table.bg-white,
+[data-bs-theme=dark] .bg-white{background-color:var(--bs-body-bg)!important}
 [data-bs-theme=dark] .table-light{
   --bs-table-bg:var(--bs-secondary-bg);--bs-table-color:var(--bs-body-color);--bs-table-border-color:var(--bs-border-color);
   --bs-table-striped-bg:var(--bs-tertiary-bg);--bs-table-hover-bg:var(--bs-tertiary-bg);

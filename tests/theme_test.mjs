@@ -46,6 +46,18 @@ ok('every Bootstrap page loads assets/theme.js',missing.length===0,missing.slice
 ok('theme.js is in <head> before Bootstrap CSS (no white flash)',orderBad.length===0,orderBad.slice(0,20));
 ok('theme.js and the Theme menu code have no em dash or en dash',!DASH.test(themeJs)&&!DASH.test(app.match(/THEME_OPTS[\s\S]{0,1800}/)[0]));
 
+const coreJs=fs.readFileSync(path.join(__ROOT,'assets/core_profile.js'),'utf8');
+const eqJs=fs.readFileSync(path.join(__ROOT,'assets/equipment.js'),'utf8');
+ok('operator Equipment cards use Bootstrap theme tokens, not bg-white',
+  /class:'border border-subtle rounded p-2 mb-2 bg-body-tertiary'/.test(coreJs)&&!/\bbg-white\b/.test(coreJs));
+ok('equipment tables and underway boxes use bg-body tokens, not bg-white',
+  /table-responsive rv-scroll border border-subtle rounded bg-body/.test(eqJs)
+  &&/border border-subtle rounded p-2 mb-3 bg-body-tertiary/.test(eqJs)
+  &&!/\bbg-white\b/.test(eqJs));
+const platformsHtml=fs.readFileSync(path.join(__ROOT,'platforms.html'),'utf8');
+ok('platform institution group links use link-body-emphasis, not text-dark',
+  /class:'link-body-emphasis'/.test(platformsHtml)&&!/class:'text-dark'/.test(platformsHtml));
+
 const CONTRAST=`(()=>{
   const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
   const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
@@ -132,6 +144,42 @@ const PAGES=[
   ['video/index.html',2000]
 ];
 await ev(`RVTheme.set('dark')`);
+await nav('operators.html',4000);
+const eqCard=await t.waitEv(`(()=>{
+  const box=document.querySelector('#cards-instruments > div');
+  if(!box)return null;
+  const cs=getComputedStyle(box);
+  const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
+  const rgb=parse(cs.backgroundColor);
+  return {
+    theme:document.documentElement.getAttribute('data-bs-theme'),
+    cls:box.className,
+    bg:cs.backgroundColor,
+    rgb,
+    white:!!(rgb&&rgb[0]>=250&&rgb[1]>=250&&rgb[2]>=250)
+  };
+})()`,{timeout:15000});
+ok('Operators Equipment cards use theme tokens in dark mode',
+  eqCard&&eqCard.theme==='dark'&&/bg-body-tertiary/.test(eqCard.cls||'')&&!/\bbg-white\b/.test(eqCard.cls||'')&&eqCard.white===false,eqCard);
+await ev(`document.getElementById('eq-editor')&&document.getElementById('eq-editor').scrollIntoView({block:'start'})`);
+await sleep(300);
+await shot('theme_operators_eq_dark.png',false);
+
+await ev(`RVTheme.set('light')`);
+await sleep(200);
+const eqLight=await ev(`(()=>{
+  const box=document.querySelector('#cards-instruments > div');
+  if(!box)return null;
+  const cs=getComputedStyle(box);
+  return {theme:document.documentElement.getAttribute('data-bs-theme'),cls:box.className,bg:cs.backgroundColor};
+})()`);
+ok('Operators Equipment cards stay themed in light mode',
+  eqLight&&eqLight.theme==='light'&&/bg-body-tertiary/.test(eqLight.cls||'')&&!/\bbg-white\b/.test(eqLight.cls||''),eqLight);
+await ev(`document.getElementById('eq-editor')&&document.getElementById('eq-editor').scrollIntoView({block:'start'})`);
+await sleep(300);
+await shot('theme_operators_eq_light.png',false);
+await ev(`RVTheme.set('dark')`);
+
 for(const [pg,wait] of PAGES){
   await nav(pg,wait);
   const r=await ev(`({theme:document.documentElement.getAttribute('data-bs-theme'),title:document.title,h1:(document.querySelector('h1')||{}).textContent||'',toggle:!!document.getElementById('rvTheme'),bare:document.documentElement.hasAttribute('data-rv-bare'),path:location.pathname})`);
