@@ -485,7 +485,11 @@ def specform_confirm_map(spec_fields, overlay_fields) -> dict:
     out = {}
     src = spec_fields if isinstance(spec_fields, dict) else {}
     overlay = overlay_fields if isinstance(overlay_fields, dict) else {}
-    for key in SPEC_CATALOG.get("fields") or {}:
+    keys = list(SPEC_CATALOG.get("fields") or {})
+    for key in list(src) + list(overlay):
+        if key not in keys:
+            keys.append(key)
+    for key in keys:
         info = specform_confirm_info(src.get(key)) or specform_confirm_info(overlay.get(key))
         if info:
             out[key] = info

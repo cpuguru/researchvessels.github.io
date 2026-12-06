@@ -168,9 +168,22 @@ if(expected){
   ok('Atlantis prefill_count matches the number of filled schema fields',
     atlMap.prefill_count&&atlMap.prefill_count.text===String(Object.keys(expected).length),
     {count:atlMap.prefill_count&&atlMap.prefill_count.text,n:Object.keys(expected).length});
-  ok('Atlantis live overlay has no confirm checkboxes yet',
+  ok('Atlantis Stage 1 catalog fields have no confirm checkboxes',
     !(parsed.fields||[]).some(f=>/__confirmed$/.test(f.name)),
     (parsed.fields||[]).filter(f=>/__confirmed$/.test(f.name)).map(f=>f.name));
+  const cmap=await ev(`(()=>{
+    if(!window.RV_SPECFORM||!window.RV_SPECS_CURATED)return null;
+    const fields=RV_SPECS.specsFor('MV-0112')||{};
+    const overlay=(RV_SPECS_CURATED.vessels['MV-0112']||{}).fields||{};
+    return RV_SPECFORM.confirmationMap(fields,overlay,{});
+  })()`);
+  ok('specform.js reads overlay needs_operator_confirmation and source_url alternates',
+    cmap&&cmap.lab_space_m2&&cmap.lab_space_m2.needs===true
+    &&cmap.lab_space_m2.alternates&&cmap.lab_space_m2.alternates[0]
+    &&String(cmap.lab_space_m2.alternates[0].value)==='361.39'
+    &&/unols\.org/.test(String(cmap.lab_space_m2.alternates[0].source||''))
+    &&cmap.gross_tonnage_itc&&cmap.speed_kn,
+    cmap);
 }
 
 const b64=parsed?await ev(`(async()=>{
@@ -195,7 +208,7 @@ if(b64){
   if(atlText.skipped){
     ok('PDF text extract is optional when pypdfium2 is not installed',true,{skipped:true});
   }else{
-    ok('Atlantis PDF does not print the per-field Sources differ prompt when overlay flags are absent',
+    ok('Atlantis PDF does not print Sources differ on Stage 1 catalog fields',
       atlText.ok&&!atlText.text.includes('Sources differ, please confirm or correct'),
       {ok:atlText.ok,has:atlText.text.includes('Sources differ, please confirm or correct')});
   }
@@ -273,8 +286,15 @@ ok('generated Atlantis PDF has every schema field and matching prefill',
   genParsed&&genCov.missing.length===0&&genMap.vessel_id&&genMap.vessel_id.text==='MV-0112'
   &&genMap.supports_rov&&(genMap.supports_rov.selected||[]).includes('yes'),
   {missing:genCov.missing.slice(0,8),rov:genMap.supports_rov});
-ok('generated Atlantis prefill JSON omits confirm when the overlay has no flags',
-  genBtn&&genBtn.json&&!genBtn.json.confirm,genBtn&&genBtn.json&&genBtn.json.confirm);
+ok('generated Atlantis prefill JSON exports needs_operator_confirmation as confirm plus alternates',
+  genBtn&&genBtn.json&&genBtn.json.confirm
+  &&genBtn.json.confirm.lab_space_m2&&genBtn.json.confirm.lab_space_m2.needs===true
+  &&Array.isArray(genBtn.json.confirm.lab_space_m2.alternates)
+  &&genBtn.json.confirm.lab_space_m2.alternates[0]
+  &&String(genBtn.json.confirm.lab_space_m2.alternates[0].value)==='361.39'
+  &&/unols\.org/.test(String(genBtn.json.confirm.lab_space_m2.alternates[0].source||''))
+  &&genBtn.json.confirm.gross_tonnage_itc&&genBtn.json.confirm.speed_kn,
+  genBtn&&genBtn.json&&genBtn.json.confirm);
 
 const fixture=await ev(`(async()=>{
   if(!window.RV_SPECFORM)return {ok:false};
