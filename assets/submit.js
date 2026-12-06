@@ -1,6 +1,6 @@
 /* Public vessel-spec intake. Posts JSON to POST /api/submit.
    One CONFIG object holds the Worker origin (move it to api.researchvessels.org
-   later), the Turnstile site key, the only entity_kind the Worker accepts, and
+   later), the Turnstile site key, entity_kind ship, and
    SUBMISSIONS_OPEN (flip to true in stage 4). Rendering uses createElement and
    textContent only. Turnstile loads only when this form is on the page. */
 (function(){
@@ -9,7 +9,7 @@ const CONFIG={
  API_BASE:'https://researchvessels-api.dougwhite.workers.dev',
  TURNSTILE_SITE_KEY:'0x4AAAAAAGe4gPQv-SuH6BY-',
  TURNSTILE_ACTION:'submit',
- ENTITY_KIND:'van',
+ ENTITY_KIND:'ship',
  SUBMISSIONS_OPEN:false
 };
 const TURNSTILE_SRC='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -25,6 +25,8 @@ const PDF_HREF='#specform-op-body';
 const PDF_LINK='email and fillable PDF route';
 const EMAIL_RE=/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
 const TOKEN_RE=/^\S{1,2048}$/;
+const VESSEL_ID_RE=/^MV-[0-9]{4}$/;
+const SHIP_DISALLOWED=['target_slug','pool','type','length','tare_weight_lb','weight_basis','access_model','availability','calendar'];
 
 let openedAt=0;
 let turnstileToken='';
@@ -37,7 +39,7 @@ function val(id){const el=$(id);return el?String(el.value||''):''}
 function checked(id){const el=$(id);return !!(el&&el.checked)}
 function kindValue(){
  const el=document.querySelector('input[name="rv-submit-kind"]:checked');
- return el?String(el.value||''):'problem_report';
+ return el?String(el.value||''):'update';
 }
 function trimField(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
 function nowMs(){return Date.now()}
@@ -187,8 +189,9 @@ function readUrl(raw){
 function clientErrors(payload,now){
  const errs=[];
  const push=(field,code)=>errs.push({field,code});
- if(payload.entity_kind!=='van')push('entity_kind','enum');
- if(payload.kind!=='new'&&payload.kind!=='problem_report')push('kind','enum');
+ if(payload.entity_kind!==CONFIG.ENTITY_KIND)push('entity_kind','enum');
+ if(payload.kind!=='new'&&payload.kind!=='update')push('kind','enum');
+ SHIP_DISALLOWED.forEach(k=>{if(Object.prototype.hasOwnProperty.call(payload,k))push(k,'not_allowed')});
  if(payload.company_website!=='')push('company_website','honeypot');
  if(typeof payload.form_opened_at!=='number'||!isFinite(payload.form_opened_at))push('form_opened_at','type');
  else{
@@ -206,11 +209,15 @@ function clientErrors(payload,now){
  if(typeof contact.contact_name!=='string'||contact.contact_name.length<1||contact.contact_name.length>120)push('contact.contact_name','required');
  if(typeof contact.contact_email!=='string'||!EMAIL_RE.test(contact.contact_email)||contact.contact_email.length>120)push('contact.contact_email','email');
  if(payload.kind==='new'){
+  if(payload.unit_id)push('unit_id','not_allowed');
   if(!payload.name||payload.name.length<2||payload.name.length>80)push('name','required');
   if(!payload.operator||payload.operator.length<2||payload.operator.length>120)push('operator','required');
   if(!payload.type_local)push('type_local','required');
  }
- if(payload.kind==='problem_report'&&!payload.unit_id&&!payload.name)push('target_slug','required');
+ if(payload.kind==='update'){
+  const uid=typeof payload.unit_id==='string'?payload.unit_id.toUpperCase():'';
+  if(!VESSEL_ID_RE.test(uid))push('unit_id','vessel_id');
+ }
  return errs;
 }
 
@@ -236,7 +243,7 @@ function humanError(err){
 }
 
 function buildPayload(token){
- const kind=kindValue()==='new'?'new':'problem_report';
+ const kind=kindValue()==='new'?'new':'update';
  const contactName=trimField(val('rv-submit-contact-name')).slice(0,120);
  const contactEmail=trimField(val('rv-submit-contact-email')).toLowerCase().slice(0,120);
  const contactRole=trimField(val('rv-submit-contact-role')).slice(0,120);
@@ -272,7 +279,8 @@ function buildPayload(token){
  }else{
   const id=resolveVessel(val('rv-submit-vessel'));
   const rec=vesselRecord(id);
-  if(id)payload.unit_id=String(id).slice(0,80);
+  const unit=String(id||'').toUpperCase();
+  if(VESSEL_ID_RE.test(unit))payload.unit_id=unit;
   if(rec&&rec.name)payload.name=trimField(rec.name).slice(0,80);
   if(rec&&rec.operator)payload.operator=trimField(rec.operator).slice(0,120);
  }
