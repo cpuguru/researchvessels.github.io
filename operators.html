@@ -110,25 +110,114 @@ document.addEventListener('DOMContentLoaded',()=>{
   h3.textContent='Vessel specification form';
   const p=document.createElement('p');
   p.className='small mb-2';
-  p.textContent='Download a blank fillable PDF of the specification fields for a vessel that is not yet listed. Fill in the name and the fields you know, save the file, and email it to ships@oceandata.org. Nothing is published until it is reviewed. For a ship that is already on the site, use the download button on that vessel page so the form is prefilled.';
+  p.textContent='Download a blank fillable PDF of the specification fields for a vessel that is not yet listed. Fill in the name and the fields you know, save the file, and email it to ships@oceandata.org. Nothing is published until it is reviewed.';
   const btn=document.createElement('button');
   btn.type='button';
   btn.className='btn btn-sm btn-outline-primary';
   btn.id='rv-specform-blank';
   btn.textContent='Download blank fillable spec form (PDF)';
-  specHost.append(h3,p,btn);
-  btn.addEventListener('click',()=>{
-   const run=()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()};
+  const listed=document.createElement('div');
+  listed.className='mt-4';
+  listed.id='rv-specform-listed';
+  const listedH=document.createElement('h4');
+  listedH.className='h6';
+  listedH.id='rv-specform-listed-h';
+  listedH.textContent='Listed vessel';
+  const listedP=document.createElement('p');
+  listedP.className='small mb-2';
+  listedP.id='rv-specform-listed-help';
+  listedP.textContent='Pick a vessel that already has a page to download the same prefilled fillable PDF as that vessel page. Save the file and email it to ships@oceandata.org. Nothing is published until it is reviewed.';
+  const row=document.createElement('div');
+  row.className='row g-2 align-items-end';
+  const colPick=document.createElement('div');
+  colPick.className='col-12 col-md-8';
+  const lab=document.createElement('label');
+  lab.className='form-label fw-semibold small mb-1';
+  lab.setAttribute('for','rv-specform-vessel');
+  lab.textContent='Vessel';
+  const inp=document.createElement('input');
+  inp.type='text';
+  inp.className='form-control';
+  inp.id='rv-specform-vessel';
+  inp.setAttribute('list','rv-specform-vessel-list');
+  inp.setAttribute('autocomplete','off');
+  inp.setAttribute('spellcheck','false');
+  inp.setAttribute('aria-describedby','rv-specform-vessel-hint');
+  const dl=document.createElement('datalist');
+  dl.id='rv-specform-vessel-list';
+  const byLabel={};
+  const listedVessels=V.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  listedVessels.forEach(v=>{
+   if(!v||!v.id)return;
+   const name=String(v.name||v.id);
+   const extra=v.operator?String(v.operator):(v.imo?('IMO '+v.imo):(v.cs?String(v.cs):''));
+   const label=extra?name+' · '+extra+' · '+v.id:name+' · '+v.id;
+   const opt=document.createElement('option');
+   opt.value=label;
+   dl.append(opt);
+   byLabel[label]=String(v.id);
+  });
+  colPick.append(lab,inp,dl);
+  const colBtn=document.createElement('div');
+  colBtn.className='col-12 col-md-4';
+  const preBtn=document.createElement('button');
+  preBtn.type='button';
+  preBtn.className='btn btn-sm btn-outline-primary';
+  preBtn.id='rv-specform-prefill-download';
+  preBtn.textContent='Download prefilled form';
+  preBtn.disabled=true;
+  preBtn.setAttribute('aria-describedby','rv-specform-listed-help');
+  colBtn.append(preBtn);
+  row.append(colPick,colBtn);
+  const hint=document.createElement('div');
+  hint.className='form-text';
+  hint.id='rv-specform-vessel-hint';
+  hint.textContent='Type a name, operator, IMO, call sign, or id. Repeated names include the operator or id.';
+  listed.append(listedH,listedP,row,hint);
+  specHost.append(h3,p,btn,listed);
+  function specformLoad(run,after){
    if(window.RV_SPECFORM){run();return}
    const s=document.createElement('script');
    s.src='assets/specform.js';
    s.addEventListener('load',run);
    s.addEventListener('error',()=>{
     let st=document.getElementById('rv-specform-status');
-    if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
+    if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');(after||btn).after(st)}
     st.textContent='The form script could not be loaded.';
    });
    document.head.appendChild(s);
+  }
+  function resolveListedVessel(raw){
+   const s=String(raw||'').trim();
+   if(!s)return '';
+   if(byLabel[s])return byLabel[s];
+   if(B[s])return s;
+   const imo=s.replace(/^IMO/i,'').trim();
+   if(/^[0-9]{7}$/.test(imo)){
+    const hits=listedVessels.filter(v=>String(v.imo||'')===imo);
+    if(hits.length===1)return String(hits[0].id);
+   }
+   const csHits=listedVessels.filter(v=>String(v.cs||'')===s);
+   if(csHits.length===1)return String(csHits[0].id);
+   const nameHits=listedVessels.filter(v=>String(v.name||'')===s);
+   if(nameHits.length===1)return String(nameHits[0].id);
+   return '';
+  }
+  function syncPrefillBtn(){
+   const id=resolveListedVessel(inp.value);
+   preBtn.disabled=!id;
+   preBtn.setAttribute('aria-disabled',id?'false':'true');
+   return id;
+  }
+  inp.addEventListener('input',syncPrefillBtn);
+  inp.addEventListener('change',syncPrefillBtn);
+  btn.addEventListener('click',()=>{
+   specformLoad(()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadBlank()});
+  });
+  preBtn.addEventListener('click',()=>{
+   const id=syncPrefillBtn();
+   if(!id)return;
+   specformLoad(()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadForVessel(id)},preBtn);
   });
  }
  const embedCode=document.getElementById('embed-snippet');

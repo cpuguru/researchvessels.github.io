@@ -9,7 +9,7 @@ const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8844/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const t=await start({base:BASE,shots:SHOTS});
-const {ev,nav,shot,ok,viewport}=t;
+const {ev,nav,shot,ok,viewport,send}=t;
 
 const DASH=/\u2013|\u2014/;
 const specJs=fs.readFileSync(path.join(__ROOT,'assets/specform.js'),'utf8');
@@ -56,6 +56,13 @@ ok('interactive vessel page mounts the download button with createElement',
 ok('operators page has a blank-form button built with createElement',
   operatorsHtml.includes("id='rv-specform-blank'")||operatorsHtml.includes('id="rv-specform-blank"')
   ||/rv-specform-blank/.test(operatorsHtml));
+ok('operators page mounts a searchable listed-vessel picker with createElement and no innerHTML',
+  /rv-specform-vessel/.test(operatorsHtml)
+  &&/rv-specform-prefill-download/.test(operatorsHtml)
+  &&/rv-specform-vessel-list/.test(operatorsHtml)
+  &&/Download prefilled form/.test(operatorsHtml)
+  &&!/specform-op-body[\s\S]{0,2500}innerHTML/.test(operatorsHtml)
+  &&!DASH.test(operatorsHtml.match(/id=['"]rv-specform-listed-help['"][\s\S]{0,400}/)?.[0]||''));
 ok('generated Atlantis and sparse pages include the download button and prefill JSON',
   genHtml.includes('id="rv-specform-download"')&&genHtml.includes('id="rv-specform-prefill"')
   &&genHtml.includes('/assets/specform.js')&&genSparse.includes('id="rv-specform-download"')
@@ -291,10 +298,58 @@ ok('sparse PDF vessel_id is MV-0071 and most spec values are empty',
 await nav('operators.html',2500);
 const blankUi=await ev(`(()=>{
   const b=document.getElementById('rv-specform-blank');
-  return {ok:!!b,text:b&&b.textContent,h:(document.getElementById('specform-op-h')||{}).textContent||''};
+  const inp=document.getElementById('rv-specform-vessel');
+  const pre=document.getElementById('rv-specform-prefill-download');
+  const opts=[...document.querySelectorAll('#rv-specform-vessel-list option')].map(o=>o.value);
+  const atl=opts.find(v=>String(v).includes('MV-0112'))||'';
+  const dupName=opts.filter(v=>v.startsWith('Atlantis ')).length;
+  const specsLoaded=[...document.scripts].some(s=>/vessel_specs\.js/.test(s.src||''));
+  return {
+    ok:!!b,text:b&&b.textContent,h:(document.getElementById('specform-op-h')||{}).textContent||'',
+    inp:!!inp,list:inp&&inp.getAttribute('list'),cls:inp&&inp.className,preText:pre&&pre.textContent,
+    preDisabled:!!(pre&&pre.disabled),n:opts.length,atl,dupName,specsLoaded,
+    lab:(document.querySelector('label[for="rv-specform-vessel"]')||{}).textContent||'',
+    mail:/ships@oceandata\.org/.test((document.getElementById('specform-op-body')||{}).textContent||'')
+  };
 })()`);
 ok('operators page offers a blank fillable spec form',
   blankUi&&blankUi.ok&&/blank fillable spec form/i.test(blankUi.text)&&/Vessel specification form/.test(blankUi.h),blankUi);
+ok('operators page lists vessel pages in a Bootstrap form-control datalist and keeps prefilled download disabled',
+  blankUi&&blankUi.inp&&blankUi.list==='rv-specform-vessel-list'&&/form-control/.test(blankUi.cls)
+  &&blankUi.preText==='Download prefilled form'&&blankUi.preDisabled===true
+  &&blankUi.n>100&&String(blankUi.atl).includes('MV-0112')&&blankUi.lab==='Vessel'
+  &&blankUi.mail&&blankUi.specsLoaded===false,
+  blankUi);
+async function shotSpecformOp(name){
+ const box=await ev(`(()=>{
+  const el=document.getElementById('specform-op-body');
+  if(!el)return null;
+  const r=el.getBoundingClientRect();
+  return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height};
+ })()`);
+ if(!box||!box.w||!box.h)return box;
+ const pad=12;
+ const clip={
+  x:Math.max(0,box.x-pad),
+  y:Math.max(0,box.y-pad),
+  width:box.w+pad*2,
+  height:box.h+pad*2,
+  scale:1
+ };
+ const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
+ fs.writeFileSync(path.join(SHOTS,name),Buffer.from(r.result.data,'base64'));
+ return box;
+}
+const opBox=await shotSpecformOp('specform_op_picker_light.png');
+ok('operators spec form card screenshot captured in light theme',opBox&&opBox.w>200&&opBox.h>120,opBox);
+await ev(`document.querySelector('#rvThemeMenu [data-rv-theme-value="dark"]').click()`);
+await sleep(250);
+const opDark=await ev(`document.documentElement.getAttribute('data-bs-theme')`);
+ok('operators page dark theme is applied for the spec form picker screenshot',opDark==='dark',opDark);
+const opBoxDark=await shotSpecformOp('specform_op_picker_dark.png');
+ok('operators spec form card screenshot captured in dark theme',opBoxDark&&opBoxDark.w>200&&opBoxDark.h>120,opBoxDark);
+await ev(`document.querySelector('#rvThemeMenu [data-rv-theme-value="light"]').click()`);
+await sleep(200);
 await ev(intercept());
 await ev(`document.getElementById('rv-specform-blank').click()`);
 let blank=null;
@@ -317,6 +372,48 @@ ok('blank PDF has no __confirmed checkboxes',
   (blank&&blank.fields||[]).filter(f=>/__confirmed$/.test(f.name)).map(f=>f.name));
 ok('blank PDF vessel name field is present as a text field',
   blankMap.vessel_name&&blankMap.vessel_name.type==='text',blankMap.vessel_name);
+
+const pickState=await ev(`(()=>{
+  const inp=document.getElementById('rv-specform-vessel');
+  const pre=document.getElementById('rv-specform-prefill-download');
+  const atl=[...document.querySelectorAll('#rv-specform-vessel-list option')].map(o=>o.value).find(v=>String(v).includes('MV-0112'));
+  inp.value=atl||'';
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  inp.dispatchEvent(new Event('change',{bubbles:true}));
+  return {atl,value:inp.value,disabled:pre.disabled};
+})()`);
+ok('selecting Atlantis on operators.html enables the prefilled download',
+  pickState&&String(pickState.atl||'').includes('MV-0112')&&pickState.disabled===false,pickState);
+await ev(intercept());
+await ev(`document.getElementById('rv-specform-prefill-download').click()`);
+let opPrefill=null;
+for(let i=0;i<80;i++){
+  const ready=await ev(`!!window.__specPdf`);
+  if(ready){opPrefill=await ev(PARSE);break}
+  await sleep(250);
+}
+const opMap=opPrefill?byName(opPrefill):{};
+const opCov=opPrefill?schemaCoverage(opPrefill,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+ok('operators prefilled PDF vessel_id is MV-0112 and matches the Atlantis vessel-page prefill',
+  opPrefill&&opCov.missing.length===0&&opMap.vessel_id&&opMap.vessel_id.text==='MV-0112'
+  &&opMap.form_version&&opMap.form_version.text==='rv-spec-2'
+  &&opMap.loa_m&&opMap.loa_m.text==='83.515'
+  &&opMap.supports_rov&&(opMap.supports_rov.selected||[]).includes('yes')
+  &&atlMap.loa_m&&opMap.loa_m.text===atlMap.loa_m.text
+  &&atlMap.prefill_count&&opMap.prefill_count&&opMap.prefill_count.text===atlMap.prefill_count.text
+  &&opMap['lab_space_m2__confirmed']&&opMap['lab_space_m2__confirmed'].type==='checkbox',
+  {id:opMap.vessel_id,loa:opMap.loa_m,rov:opMap.supports_rov,count:opMap.prefill_count,
+   atlCount:atlMap.prefill_count&&atlMap.prefill_count.text,missing:opCov.missing.slice(0,8)});
+const opLazy=await ev(`(()=>{
+  const scripts=[...document.scripts].map(s=>s.src||'');
+  return {
+    specs:scripts.some(s=>/vessel_specs\\.js/.test(s)),
+    curated:scripts.some(s=>/specs_curated\\.js/.test(s)),
+    specform:scripts.some(s=>/specform\\.js/.test(s))
+  };
+})()`);
+ok('operators prefilled download does not load the full vessel spec dataset',
+  opLazy&&opLazy.specform===true&&opLazy.specs===false&&opLazy.curated===false,opLazy);
 
 await nav('vessels/MV-0112.html',2500);
 const genBtn=await ev(`(()=>{
