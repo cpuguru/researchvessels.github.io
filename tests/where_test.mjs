@@ -14,7 +14,23 @@ const ST=`({on:document.getElementById('trk-on').checked,n:+document.getElementB
  sail:/sailwx|weather report|VOS|AIS-like|ship-days|historical positions/i.test(document.querySelector('main').innerText),kind:!!document.getElementById('kind'),
  pos:[...document.querySelectorAll('script[src]')].some(s=>/positions\\.js/.test(s.src))||performance.getEntriesByType('resource').some(r=>/positions\\.js/.test(r.name)),
  layers:window.__rvMapLayers||null})`;
-await viewport(1280,900,false);
+const FOLD=`(()=>{
+  const m=document.getElementById('map'),about=document.getElementById('trk-about'),tools=document.querySelector('.rv-map-tools');
+  const r=m&&m.getBoundingClientRect();
+  const canvas=m&&m.querySelector('canvas');
+  const order=about?m.compareDocumentPosition(about):0;
+  const toolsAfter=tools?m.compareDocumentPosition(tools):0;
+  return {
+    top:r&&r.top, bottom:r&&r.bottom, height:r&&r.height, width:r&&r.width,
+    vh:innerHeight, vw:innerWidth, y:scrollY,
+    before:!!(about&&(order&Node.DOCUMENT_POSITION_FOLLOWING)),
+    toolsAfter:!!(tools&&(toolsAfter&Node.DOCUMENT_POSITION_FOLLOWING)),
+    canvas:!!canvas, cw:canvas&&canvas.clientWidth, ch:canvas&&canvas.clientHeight,
+    draw:!!document.getElementById('draw'), tm0:!!document.getElementById('tm0'),
+    res:!!document.getElementById('results')
+  };
+})()`;
+await viewport(1280,800,false);
 // Wait until every ship in the track index is in the recent-cruise list. A fixed sleep is not
 // enough: the first map.html load races MapLibre and can drop one of the large track files.
 const allRec=s=>/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec);
@@ -37,6 +53,17 @@ ok('map.html has a Copy link button and no innerHTML writes',/id="copy-link"/.te
 ok('map.html Copy link and results wording have no em or en dash',
   !DASH.test((mapHtml.match(/id="copy-link"[^>]*>[^<]+/)||[''])[0])
   &&!DASH.test((mapHtml.match(/Results list ships[\s\S]{0,500}/)||[''])[0]));
+ok('map.html map container appears before the long explanatory text',
+  mapHtml.indexOf('id="map"')>=0
+  &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('id="trk-about"')
+  &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('About this data')
+  &&mapHtml.indexOf('id="trk-about"')>mapHtml.indexOf('id="map-about"'));
+ok('map.html keeps About this data wording, collapse controls, and map.resize',
+  /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
+  &&/All years is the default\. Imported cruise tracks stay off until you turn them on\./.test(mapHtml)
+  &&/Cruise tracks, not positions\./.test(mapHtml)
+  &&/map\.resize\(\)/.test(mapHtml)
+  &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
 ok('map.html has labelled time sliders, play/pause, speed, and the honest cruise-timing note',
   /id="tm0"/.test(mapHtml)&&/id="tm1"/.test(mapHtml)&&/id="time-play"/.test(mapHtml)&&/id="time-speed"/.test(mapHtml)
   &&/for="tm0"/.test(mapHtml)&&/for="tm1"/.test(mapHtml)&&/for="time-speed"/.test(mapHtml)
@@ -73,6 +100,15 @@ ok('map.html: time slider and playback controls are labelled and keyboard-ready'
 ok('map.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
 ok('map.html: uncrewed layer still off by default, no feed request',!s.dep&&/^Off/.test(s.depSt)&&feedReq.length===0,{depSt:s.depSt,feedReq});
 ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
+let fold1280=await ev(FOLD);
+for(let i=0;i<20&&!(fold1280&&fold1280.canvas);i++){await sleep(200);fold1280=await ev(FOLD)}
+ok('map.html at 1280x800: map top is in the first viewport, before About this data',
+  fold1280&&fold1280.top>=0&&fold1280.top<fold1280.vh&&fold1280.y===0
+  &&fold1280.before&&fold1280.toolsAfter&&fold1280.canvas
+  &&fold1280.draw&&fold1280.tm0&&fold1280.res
+  &&fold1280.cw>100&&Math.abs(fold1280.cw-fold1280.width)<4,
+  fold1280);
+await viewport(1280,900,false);
 const parsed=await ev(`(()=>{const P=window.__rvMapParse;if(!P)return {missing:true};return {
   bbox:P.parseBbox('-76,36,-72,40'),
   badBbox:P.parseBbox('<img src=x onerror=window.__pwn=1>'),
@@ -373,6 +409,15 @@ await nav('vessel.html?id=MV-0423',5000);
 ok('vessel pages still load positions.js (Sailwx stays there)',await ev(`[...document.querySelectorAll('script[src]')].some(s=>/positions\\.js/.test(s.src))`));
 // 375px
 await viewport(375,812,true);
+await nav('map.html',2000);
+let fold375=await ev(FOLD);
+for(let i=0;i<20&&!(fold375&&fold375.canvas);i++){await sleep(200);fold375=await ev(FOLD)}
+ok('map.html at 375 width: map top is in the first viewport, before About this data',
+  fold375&&fold375.top>=0&&fold375.top<fold375.vh&&fold375.y===0
+  &&fold375.before&&fold375.toolsAfter&&fold375.canvas
+  &&fold375.draw&&fold375.tm0&&fold375.res
+  &&fold375.cw>100&&Math.abs(fold375.cw-fold375.width)<4,
+  fold375);
 for(const [p,n] of [['map.html?bbox=-98,18,-80,31','map_gulf_of_mexico'],['map.html','map_default'],['map.html?bbox=-76,36,-72,40','map_midatlantic'],['map.html?tracks=off','map_tracks_off']]){await nav(p,7000);
  const o=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})`);ok('375px '+p+': no horizontal overflow',o.sw<=o.cw+1,o);await shot(n+'_375.png',true);}
 await viewport(1280,900,false);await nav('map.html?tracks=off',5000);await shot('map_tracks_off_1280.png',false);
