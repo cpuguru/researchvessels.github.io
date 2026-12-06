@@ -406,9 +406,9 @@ def specform_value(key: str, field: dict):
             return None
         published = field.get("published") or {}
         text = str(published.get("text") or field.get("published_text") or "").strip()
-        if kind in ("text", "number", "integer") and text:
-            return text
-        return None
+        if kind in ("boolean", "tags", "array"):
+            return None
+        return text or None
     if isinstance(value, bool):
         return value
     if isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -496,10 +496,21 @@ def specform_confirm_map(spec_fields, overlay_fields) -> dict:
     return out
 
 
+def specform_keys(src=None) -> list:
+    keys = list(SPEC_LABELS)
+    seen = set(keys)
+    if isinstance(src, dict):
+        for key in src:
+            if key not in seen:
+                keys.append(key)
+                seen.add(key)
+    return keys
+
+
 def specform_payload(vid: str, name: str, spec_fields, overlay_fields=None) -> dict:
     fields = {}
     src = spec_fields if isinstance(spec_fields, dict) else {}
-    for key in SPEC_CATALOG.get("fields") or {}:
+    for key in specform_keys(src):
         field = src.get(key)
         if not SF.field_has_value(field):
             continue
@@ -2079,6 +2090,7 @@ def self_test() -> int:
         and "\u2013" not in SPEC_FORM_BUTTON
         and "\u2014" not in SPEC_FORM_HELP
         and atl_prefill["fields"].get("supports_rov") is True
+        and atl_prefill["fields"].get("loa_m") == 83.515
         and atl_confirm.get("lab_space_m2", {}).get("needs") is True
         and atl_confirm.get("gross_tonnage_itc", {}).get("needs") is True
         and atl_confirm.get("speed_kn", {}).get("needs") is True

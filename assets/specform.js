@@ -1,19 +1,155 @@
-/* Fillable vessel specification PDF (Stage 1). Runs in the browser.
+/* Fillable vessel specification PDF. Runs in the browser.
    pdf-lib is loaded from a pinned CDN URL with SRI on first click.
-   Field names match data/schema/vessel_spec_fields.json keys. Values go
-   through text nodes and AcroForm APIs, not HTML injection.
+   Fields are the union of published spec keys (data/vessel_specs.json and
+   the curated overlay, including new_field entries) plus the 24 catalog
+   keys in data/schema/vessel_spec_fields.json. Labels match the vessel
+   page. Values go through text nodes and AcroForm APIs, not HTML injection.
    If a sourced field or overlay entry sets needs_operator_confirmation,
    the PDF highlights that field, prints alternate values, and adds a
    <key>__confirmed checkbox. Absent flags are a no-op. */
 (function(){
 'use strict';
-const FORM_VERSION='rv-spec-1';
+const FORM_VERSION='rv-spec-2';
 const CONTACT='ships@oceandata.org';
 const PDF_LIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
 const PDF_LIB_SRI='sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI';
 const PAGE_W=612,PAGE_H=792,MARGIN=48;
 const LABEL='Download fillable spec form (PDF)';
 const DASH=/[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g;
+/* Labels copied from assets/vessel_specs_view.js CORE_LABEL and
+   tools/build_vessel_pages.py SPEC_LABELS. Do not invent new wording. */
+const CORE_LABEL={
+ loa_m:'Length overall',lwl_m:'Length on the waterline',length_m:'Length',beam_m:'Beam',
+ draft_amidships_m:'Draft amidships',draft_max_m:'Maximum draft',draft_m:'Draft',
+ hull_depth_m:'Hull depth',depth_to_main_deck_m:'Depth to main deck',freeboard_m:'Freeboard',
+ side_rail_m:'Side rail',lab_main_m2:'Main lab',lab_wet_m2:'Wet lab',lab_additional_m2:'Additional labs',
+ lab_library_m2:'Library, conference, and lounge',lab_temperature_controlled_m2:'Temperature controlled lab',
+ lab_space_m2:'Lab space',science_storage_m2:'Science storage',hazmat_storage_m2:'Science hazmat area',
+ hazmat_storage_m3:'Science hazmat volume',aft_deck_m2:'Aft deck',work_deck_m2:'Work deck',
+ ctd_staging_hangar_m2:'CTD staging and hangar',gross_tonnage_itc:'Gross tonnage (ITC)',
+ displacement_t:'Full-load displacement',displacement_tons:'Displacement',
+ max_science_load_t:'Maximum scientific load',speed_cruise_kn:'Cruise speed',
+ speed_max_kn:'Maximum speed',speed_emergency_kn:'Emergency speed',speed_kn:'Speed',
+ range_km:'Range',endurance_days:'Endurance',endurance_limited_by:'Endurance limited by',
+ fuel_capacity_l:'Fuel capacity',fuel_consumption_l_per_day:'Fuel consumption',
+ bow_thruster_type:'Bow thruster',bow_thruster_hp:'Bow thruster horsepower',
+ propulsion_type:'Propulsion',propulsion_hp:'Propulsion horsepower',
+ urn_below_ices_209:'Underwater noise below ICES 209',ice_class:'Ice class',
+ dp_class:'Dynamic positioning',science_berths:'Science berths',
+ science_marine_tech_berths:'Science and marine technician berths',crew_berths:'Crew berths',
+ crew_count:'Crew',mobility_impaired:'Mobility-impaired berthing',berthing_van:'Berthing van',
+ total_berths:'Total berths',scientists_max:'Scientists (maximum complement)',
+ officers_commissioned:'Commissioned officers',officers_licensed_deck:'Licensed deck officers',
+ engineers_licensed:'Licensed engineers',engineers_unlicensed:'Unlicensed engineers',
+ complement_deck:'Deck department',complement_survey:'Survey complement',
+ complement_stewards:'Stewards',complement_electronic_technicians:'Electronic technicians',
+ complement_medical_officer:'Medical officer',staterooms_single:'Single staterooms',
+ staterooms_double:'Double staterooms',staterooms_other:'Other staterooms',
+ van_locations_20ft:'20 ft van locations',stern_ramp:'Stern ramp',
+ removable_bulwarks:'Removable bulwarks',hull_number:'Hull number',call_sign:'Call sign',
+ builder:'Builder',designer:'Designer',launched:'Launched',delivered:'Delivered',
+ commissioned:'Commissioned',hull_description:'Hull description',ship_type:'Ship type',
+ area_of_operations:'Area of operations',home_port:'Home port'
+};
+/* Types and units from data/schema/Vessel_Specs_2026-12.md. Help is the
+   schema definition, shortened for the form. */
+const CORE_SPEC={
+ loa_m:{type:'number',unit:'m',help:'Length overall.'},
+ lwl_m:{type:'number',unit:'m',help:'Length on the waterline.'},
+ length_m:{type:'number',unit:'m',help:'Length when the source does not say overall or waterline.'},
+ beam_m:{type:'number',unit:'m',help:'Beam. Some sheets call this breadth (moulded).'},
+ draft_amidships_m:{type:'number',unit:'m',help:'Draft at amidships.'},
+ draft_max_m:{type:'number',unit:'m',help:'Maximum draft.'},
+ draft_m:{type:'number',unit:'m',help:'Draft with no amidships or maximum label.'},
+ hull_depth_m:{type:'number',unit:'m',help:'Hull depth at amidships.'},
+ depth_to_main_deck_m:{type:'number',unit:'m',help:'Depth to the main deck. Not hull depth.'},
+ freeboard_m:{type:'number',unit:'m',help:'Freeboard.'},
+ side_rail_m:{type:'number',unit:'m',help:'Side rail length.'},
+ lab_main_m2:{type:'number',unit:'m2',help:'Main lab.'},
+ lab_wet_m2:{type:'number',unit:'m2',help:'Wet lab.'},
+ lab_additional_m2:{type:'number',unit:'m2',help:'Additional labs, one figure.'},
+ lab_library_m2:{type:'number',unit:'m2',help:'Library, conference room, and lounge.'},
+ lab_temperature_controlled_m2:{type:'number',unit:'m2',help:'Temperature controlled lab. Keep fridge and freezer parts separate when the sheet splits them.'},
+ lab_space_m2:{type:'number',unit:'m2',help:'Single lab-space figure. Not a sum of the later lab rows.'},
+ science_storage_m2:{type:'number',unit:'m2',help:'Science storage.'},
+ hazmat_storage_m2:{type:'number',unit:'m2',help:'Science hazmat area when the cell gives an area.'},
+ hazmat_storage_m3:{type:'number',unit:'m3',help:'Science hazmat volume when the cell gives a volume.'},
+ aft_deck_m2:{type:'number',unit:'m2',help:'Aft deck area.'},
+ work_deck_m2:{type:'number',unit:'m2',help:'Work deck area. Not the same label as aft deck.'},
+ ctd_staging_hangar_m2:{type:'number',unit:'m2',help:'CTD staging and hangar, one row.'},
+ gross_tonnage_itc:{type:'number',unit:null,help:'ITC gross tonnage. Not a weight.'},
+ displacement_t:{type:'number',unit:'t',help:'Full-load displacement.'},
+ displacement_tons:{type:'number',unit:'tons',help:'Displacement whose ton convention is not stated. Not converted.'},
+ max_science_load_t:{type:'number',unit:'t',help:'Maximum scientific load.'},
+ speed_cruise_kn:{type:'number',unit:'kn',help:'Cruise or cruising speed.'},
+ speed_max_kn:{type:'number',unit:'kn',help:'Maximum speed.'},
+ speed_emergency_kn:{type:'number',unit:'kn',help:'Emergency speed.'},
+ speed_kn:{type:'number',unit:'kn',help:'Speed with no cruise, max, or emergency label.'},
+ range_km:{type:'number',unit:'km',help:'Range. Note the speed if the figure was quoted at a named speed.'},
+ endurance_days:{type:'number',unit:'day',help:'Endurance.'},
+ endurance_limited_by:{type:'text',unit:null,help:'What the source says limits endurance, such as food or fuel.'},
+ fuel_capacity_l:{type:'number',unit:'L',help:'Fuel capacity in litres. Distinct from fuel capacity in cubic metres.'},
+ fuel_consumption_l_per_day:{type:'number',unit:'L/day',help:'Average estimated fuel consumption.'},
+ bow_thruster_type:{type:'text',unit:null,help:'Bow thruster type.'},
+ bow_thruster_hp:{type:'number',unit:'hp',help:'Bow thruster horsepower, only when one figure is printed.'},
+ propulsion_type:{type:'text',unit:null,help:'Main propulsion type.'},
+ propulsion_hp:{type:'number',unit:'hp',help:'Main propulsion horsepower. A 2 x figure stays as text and is not multiplied.'},
+ urn_below_ices_209:{type:'text',unit:null,help:'Whether underwater radiated noise is below ICES 209. yes, no, or TBD as printed.'},
+ ice_class:{type:'text',unit:null,help:'Ice class as printed.'},
+ dp_class:{type:'text',unit:null,help:'Dynamic positioning certification as printed, such as DP-0.'},
+ science_berths:{type:'number',unit:'berth',help:'Science berths, only when the source uses that label.'},
+ science_marine_tech_berths:{type:'number',unit:'berth',help:'Science plus marine technicians, one count.'},
+ crew_berths:{type:'number',unit:'berth',help:'Crew figure printed under Berths.'},
+ crew_count:{type:'number',unit:'person',help:'Total crew headcount.'},
+ mobility_impaired:{type:'text',unit:null,help:'Mobility-impaired accessible berthing, as printed.'},
+ berthing_van:{type:'text',unit:null,help:'Berthing van option, as printed.'},
+ total_berths:{type:'number',unit:'berth',help:'Total berths.'},
+ scientists_max:{type:'number',unit:'person',help:'Scientists on the maximum complement. Not science berths.'},
+ officers_commissioned:{type:'number',unit:'person',help:'Commissioned officers, or officers and mates when that is the label.'},
+ officers_licensed_deck:{type:'number',unit:'person',help:'Licensed deck officers.'},
+ engineers_licensed:{type:'number',unit:'person',help:'Licensed engineers.'},
+ engineers_unlicensed:{type:'number',unit:'person',help:'Unlicensed engineers.'},
+ complement_deck:{type:'number',unit:'person',help:'Deck department on the maximum complement.'},
+ complement_survey:{type:'number',unit:'person',help:'Survey billet on that complement.'},
+ complement_stewards:{type:'number',unit:'person',help:'Stewards on that complement.'},
+ complement_electronic_technicians:{type:'number',unit:'person',help:'Electronic technicians on that complement.'},
+ complement_medical_officer:{type:'number',unit:'person',help:'Medical officer count.'},
+ staterooms_single:{type:'number',unit:'room',help:'Single staterooms.'},
+ staterooms_double:{type:'number',unit:'room',help:'Double staterooms.'},
+ staterooms_other:{type:'text',unit:null,help:'Other staterooms as printed.'},
+ van_locations_20ft:{type:'number',unit:'location',help:'20 ft van locations.'},
+ stern_ramp:{type:'text',unit:null,help:'Stern ramp as printed (yes or no). Not a yes/no catalog field.'},
+ removable_bulwarks:{type:'text',unit:null,help:'Removable bulwarks as printed, such as 100% or partial.'},
+ hull_number:{type:'text',unit:null,help:'Hull number.'},
+ call_sign:{type:'text',unit:null,help:'Call sign or call letters.'},
+ builder:{type:'text',unit:null,help:'Builder.'},
+ designer:{type:'text',unit:null,help:'Designer.'},
+ launched:{type:'text',unit:null,help:'Launch date as printed.'},
+ delivered:{type:'text',unit:null,help:'Delivery date as printed.'},
+ commissioned:{type:'text',unit:null,help:'Commission date as printed.'},
+ hull_description:{type:'text',unit:null,help:'Hull description, such as welded steel.'},
+ ship_type:{type:'text',unit:null,help:'Classification or type of ship.'},
+ area_of_operations:{type:'text',unit:null,help:'Regular area of operations. Distinct from normal operating area.'},
+ home_port:{type:'text',unit:null,help:'Home port as printed on the spec sheet.'}
+};
+const FORM_GROUPS=[
+ {id:'identity',label:'Identity and construction',keys:['hull_number','call_sign','builder','designer','launched','delivered','commissioned','hull_description','ship_type','home_port']},
+ {id:'dimensions',label:'Dimensions',keys:['loa_m','lwl_m','length_m','beam_m','draft_amidships_m','draft_max_m','draft_m','hull_depth_m','depth_to_main_deck_m','freeboard_m','side_rail_m']},
+ {id:'tonnage',label:'Tonnage and displacement',keys:['gross_tonnage_itc','displacement_t','displacement_tons','max_science_load_t']},
+ {id:'laboratories',label:'Laboratories and decks',keys:['lab_main_m2','lab_wet_m2','lab_additional_m2','lab_library_m2','lab_temperature_controlled_m2','lab_space_m2','science_storage_m2','hazmat_storage_m2','hazmat_storage_m3','aft_deck_m2','work_deck_m2','ctd_staging_hangar_m2']},
+ {id:'speed',label:'Speed, range, and endurance',keys:['speed_cruise_kn','speed_max_kn','speed_emergency_kn','speed_kn','range_km','endurance_days','endurance_limited_by']},
+ {id:'tanks_and_power',label:'Tanks, propulsion, and power',keys:['fuel_capacity_l','fuel_capacity_m3','fuel_consumption_l_per_day','fresh_water_capacity_m3','bow_thruster_type','bow_thruster_hp','propulsion_type','propulsion_hp','installed_power_kw']},
+ {id:'classification',label:'Classification and ice',keys:['class_society','class_notation','official_registry_number','ice_class','ice_class_system']},
+ {id:'dynamic_positioning',label:'Dynamic positioning',keys:['dp_class','dp_imo_class','dp_notation']},
+ {id:'acoustics',label:'Acoustics',keys:['urn_below_ices_209','noise_standard']},
+ {id:'science_support',label:'Science support',keys:['has_moon_pool','moon_pool_length_m','moon_pool_width_m','supports_rov','supports_auv','supports_hov','capability_tags','van_locations_20ft','stern_ramp','removable_bulwarks']},
+ {id:'berthing',label:'Berthing',keys:['science_berths','science_marine_tech_berths','crew_berths','crew_count','total_berths','scientists_max','persons_on_board_max','mobility_impaired','berthing_van']},
+ {id:'complement',label:'Complement and staterooms',keys:['officers_commissioned','officers_licensed_deck','engineers_licensed','engineers_unlicensed','complement_deck','complement_survey','complement_stewards','complement_electronic_technicians','complement_medical_officer','staterooms_single','staterooms_double','staterooms_other']},
+ {id:'lifting_gear',label:'Lifting gear',keys:['lifting_gear']},
+ {id:'winches',label:'Winches',keys:['winches']},
+ {id:'helideck',label:'Helideck',keys:['has_helideck','helideck_d_value_m','helicopter_hangar_capacity']},
+ {id:'operating_area',label:'Operating area',keys:['area_of_operations','normal_operating_area']}
+];
 
 function siteRoot(){
  const app=[...document.querySelectorAll('script[src]')].find(s=>/assets\/app\.js$/.test(s.getAttribute('src')||''));
@@ -54,6 +190,39 @@ function setStatus(msg){
  el.textContent=msg==null?'':String(msg);
 }
 function catalog(){return window.RV_VESSEL_SPEC_FIELDS||{fields:{},groups:[],enums:{}}}
+function formCatalog(extras){
+ const cat=catalog();
+ const fields={};
+ Object.keys(CORE_SPEC).forEach(key=>{
+  const spec=CORE_SPEC[key]||{};
+  fields[key]={
+   label:CORE_LABEL[key]||key.replace(/_/g,' '),
+   type:spec.type||'text',
+   unit:spec.unit==null?null:spec.unit,
+   help:spec.help||''
+  };
+ });
+ Object.keys(cat.fields||{}).forEach(key=>{fields[key]=cat.fields[key]});
+ const groups=FORM_GROUPS.map(g=>({id:g.id,label:g.label,keys:(g.keys||[]).slice()}));
+ const grouped=new Set();
+ groups.forEach(g=>(g.keys||[]).forEach(key=>grouped.add(key)));
+ function addKey(key,src){
+  if(!key||grouped.has(key))return;
+  const unit=src&&typeof src==='object'&&!Array.isArray(src)&&(src.unit!=null)?src.unit:null;
+  if(!own(fields,key)){
+   fields[key]={label:CORE_LABEL[key]||key.replace(/_/g,' '),type:'text',unit:unit,help:''};
+  }
+  grouped.add(key);
+  let other=groups.find(g=>g.id==='other');
+  if(!other){other={id:'other',label:'Other specifications',keys:[]};groups.push(other)}
+  other.keys.push(key);
+ }
+ (Array.isArray(extras)?extras:[extras]).forEach(src=>{
+  if(!src||typeof src!=='object'||Array.isArray(src))return;
+  Object.keys(src).forEach(key=>addKey(key,src[key]));
+ });
+ return {fields,groups,enums:cat.enums||{}};
+}
 function own(o,k){return o!=null&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,k)}
 function isSourced(field){return field!=null&&typeof field==='object'&&!Array.isArray(field)&&own(field,'value')}
 function fieldValue(field){return isSourced(field)?field.value:field}
@@ -85,7 +254,17 @@ function numText(v){
 }
 function tagFieldName(key,value){return key+'.'+value}
 function notesFieldName(id){return 'notes.'+id}
-function schemaKeys(cat){return Object.keys((cat||catalog()).fields||{})}
+function schemaKeys(cat){
+ const form=cat&&cat.fields&&cat.groups?cat:formCatalog();
+ const keys=[],seen=new Set();
+ (form.groups||[]).forEach(group=>{(group.keys||[]).forEach(key=>{
+  if(seen.has(key))return;
+  seen.add(key);
+  keys.push(key);
+ })});
+ Object.keys(form.fields||{}).forEach(key=>{if(!seen.has(key))keys.push(key)});
+ return keys;
+}
 function enumItems(cat,name){return ((cat||catalog()).enums||{})[name]||[]}
 function slug(s){
  const t=pdfText(s,60).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -101,7 +280,7 @@ function normalizeFields(raw,cat){
   let v=fieldValue(field);
   if((v==null||v==='')&&isSourced(field)){
    const pub=String((field.published||{}).text||field.published_text||'').trim();
-   if(spec.type==='text'||spec.type==='number'||spec.type==='integer')v=pub;
+   if(spec.type!=='boolean'&&spec.type!=='tags'&&spec.type!=='array')v=pub;
   }
   if(spec.type==='tags'){
    v=Array.isArray(v)?v.map(x=>String(x)).filter(Boolean):[];
@@ -110,6 +289,9 @@ function normalizeFields(raw,cat){
    if(!Array.isArray(v)||!v.length)return;
   }else if(spec.type==='boolean'){
    if(v!==true&&v!==false)return;
+  }else if(v!=null&&typeof v==='object'){
+   try{v=JSON.stringify(v)}catch(err){return}
+   if(!v||v==='{}'||v==='[]')return;
   }else if(v==null||v==='')return;
   out[key]=v;
  });
@@ -141,8 +323,9 @@ function normalizeAlternates(raw){
   else if(item.value!=null)value=pdfText(item.value,40);
   const unit=item.unit==null?'':pdfText(item.unit,12);
   const source=altSource(item);
-  if(value===''&&unit===''&&source==='')return;
-  out.push({value,unit,source});
+  const published=item.published_text==null?(item.published==null?'':pdfText(item.published,80)):pdfText(item.published_text,80);
+  if(value===''&&unit===''&&source===''&&published==='')return;
+  out.push({value,unit,source,published});
  });
  return out;
 }
@@ -270,7 +453,7 @@ function filename(ctx){
 
 async function buildPdf(ctx){
  await loadDeps();
- const cat=catalog();
+ const cat=formCatalog([ctx.fields,ctx.confirm,overlayFieldsFor(ctx.vessel_id)]);
  const fields=normalizeFields(ctx.fields||{},cat);
  const confirm=confirmationMap(ctx.fields||{},overlayFieldsFor(ctx.vessel_id),ctx.confirm);
  const count=Object.keys(fields).length;
@@ -453,8 +636,9 @@ async function buildPdf(ctx){
    const bits=alts.map(a=>{
     const v=a&&a.value!=null?String(a.value):'';
     const u=a&&a.unit?(' '+a.unit):'';
+    const pub=a&&a.published&&String(a.published)!==v?(' published '+a.published):'';
     const src=a&&a.source?(' from '+a.source):'';
-    return (v+u+src).trim();
+    return (v+u+pub+src).trim();
    }).filter(Boolean);
    return bits.length?('Also listed: '+bits.join('; ')):'No other value is listed. Please confirm or correct the value above.';
   }
@@ -613,8 +797,8 @@ async function downloadFromPage(){
 }
 
 window.RV_SPECFORM={
- FORM_VERSION,CONTACT,PDF_LIB_URL,PDF_LIB_SRI,LABEL,
- catalog,schemaKeys,tagFieldName,notesFieldName,confirmFieldName,normalizeFields,hasValue,
+ FORM_VERSION,CONTACT,PDF_LIB_URL,PDF_LIB_SRI,LABEL,CORE_LABEL,CORE_SPEC,FORM_GROUPS,
+ catalog,formCatalog,schemaKeys,tagFieldName,notesFieldName,confirmFieldName,normalizeFields,hasValue,
  confirmationFor,confirmationMap,pageContext,buildPdf,downloadFromPage,loadDeps,filename,pdfText
 };
 })();
