@@ -102,7 +102,7 @@ ok('interactive vessel page sets a canonical to the matching static record',can=
 
 await nav('map.html',1500);
 const map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent')};})()`);
-ok('where-were-ships map is a labelled region and keeps a text list of cruises',map&&map.role==='region'&&/lists beside the map/.test(map.label||'')&&map.list===true,map);
+ok('where-were-ships map is a labelled region and keeps a text list of cruises',map&&map.role==='region'&&/lists below the map/.test(map.label||'')&&map.list===true,map);
 
 await nav('about.html',800);
 const links=await ev(AUDIT);
