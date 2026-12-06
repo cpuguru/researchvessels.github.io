@@ -767,7 +767,7 @@
   const host=document.getElementById('cards-'+type);if(!host)return;
   host.replaceChildren();
   st.cards[type].forEach((c,i)=>{
-   const box=h('div',{class:'border rounded p-2 mb-2 bg-white'});
+   const box=h('div',{class:'border border-subtle rounded p-2 mb-2 bg-body-tertiary'});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove '+CARD_TITLE[type]+' card '+(i+1)},'Remove');
    rm.addEventListener('click',()=>{sync();const gone=st.cards[type].splice(i,1)[0];if(gone&&gone.eqId)st.removed[type].push(gone.eqId);renderCards(type);progress()});
    box.append(h('div',{class:'d-flex justify-content-end mb-2'},rm));
