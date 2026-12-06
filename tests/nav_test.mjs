@@ -12,12 +12,12 @@ const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
-  navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
+  navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
 };
 const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnicians:'For technicians',navOperators:'For operators',navAbout:'About'};
 const PAGE_ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html'};
-function pageFile(pg){const file=String(pg).split('?')[0];return PAGE_ALIAS[file]||file}
+function pageFile(pg){const file=String(pg).split('#')[0].split('?')[0];return PAGE_ALIAS[file]||file}
 function expectedActive(pg,current,child){
   if(!child)return [current];
   const file=pageFile(pg);
@@ -81,6 +81,7 @@ const PAGES=[
   ['about.html','About','About',2500],
   ['map.html','Map/Tracks',null,6000],
   ['operators.html','For operators','Operator profiles',2500],
+  ['operators.html#submit','For operators','Operator profiles',2500],
   ['vehicle_condition_form.html','For operators','Uncrewed Vehicle Condition Form',2500]
 ];
 
@@ -99,6 +100,11 @@ for(const [pg,current,child,wait] of PAGES){
       return r&&r.active&&!r.cur&&r.items.some(i=>i.t===child&&i.active&&i.cur==='page');
     });
     ok(pg+': '+want.join(' and ')+' trigger(s) active and '+child+' is aria-current=page',marks&&got.length===want.length&&want.every(l=>got.includes(l)),{want,got,n});
+    if(pg==='operators.html'||pg==='operators.html#submit'){
+      const ops=groupRow(n,'For operators');
+      const submit=ops&&ops.items.find(i=>i.href==='operators.html#submit');
+      ok(pg+': Submit hash link is in the Operators menu and is not aria-current',submit&&submit.t==='Submit or correct a vessel'&&!submit.active&&!submit.cur,submit);
+    }
   }else{
     const row=groupRow(n,current);
     ok(pg+': '+current+' is aria-current=page and no dropdown is active',row&&row.active&&row.cur==='page'&&!row.items&&got.join('|')===current&&n.top.filter(x=>x.items).every(x=>x.items.every(i=>!i.active&&!i.cur)),n);
