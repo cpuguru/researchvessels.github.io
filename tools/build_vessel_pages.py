@@ -1770,7 +1770,7 @@ def page_html(cat: Catalog, vid: str) -> str:
   </ul></li>
  </ul></div>
 </div></nav>
-<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Prototype. The vessel registry, legacy cruise schedules, imported cruise tracks, and the Sailwx positions on vessel pages are real historical data; forms, accounts, and API endpoints are mockups.</div>
+<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submission forms and accounts are coming soon; operators can update specs now with the <a class="alert-link" href="/operators.html#specform-op-body">fillable PDF form</a>.</div>
 <main id="content" class="container py-4 flex-grow-1">
 <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="/vessels.html">Vessel directory</a></li><li class="breadcrumb-item active" aria-current="page">{esc(name)}</li></ol></nav>
 <h1 class="mb-2">{esc(name)}</h1>
@@ -1956,6 +1956,15 @@ def self_test() -> int:
     boot_i = armstrong.find("bootstrap@5.3.9/dist/css/bootstrap.min.css")
     check_case("armstrong theme pre-paint", theme_i != -1 and boot_i != -1 and theme_i < boot_i and 'src="/assets/app.js"' in armstrong)
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
+    check_case(
+        "beta banner",
+        "Beta." in armstrong
+        and "Prototype." not in armstrong
+        and "mockups" not in armstrong
+        and "Sailwx" not in armstrong
+        and 'href="/operators.html#specform-op-body"' in armstrong
+        and 'target="_blank"' not in armstrong.split("fillable PDF form", 1)[0][-400:],
+    )
     sikuliaq = page_html(cat, "MV-0988")
     check_case(
         "sikuliaq preferred",

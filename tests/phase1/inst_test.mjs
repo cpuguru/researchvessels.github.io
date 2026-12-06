@@ -137,8 +137,10 @@ ok('existing Hugh R. Sharp record unchanged',(await ev(`document.querySelector('
 
 // home page Browse platforms button; sitemap lists platforms
 await nav('index.html',6000);
-const home=await ev(`({btns:[...document.querySelectorAll('a[href="platforms.html"]')].map(a=>a.textContent.trim()),draft:document.body.innerText.includes('Prototype')})`);
+const home=await ev(`({btns:[...document.querySelectorAll('a[href="platforms.html"]')].map(a=>a.textContent.trim()),banner:[...document.querySelectorAll('[role="note"]')].map(n=>({t:n.textContent.trim(),href:(n.querySelector('a')||{}).getAttribute?.('href')||null}))[0]})`);
 ok('home page has a Browse platforms button',home.btns.includes('Browse platforms'),home);
+ok('home banner is a Beta note with a same-tab operators form link',
+  home.banner&&/^Beta\./.test(home.banner.t)&&!/Prototype|mockups|Sailwx/.test(home.banner.t)&&home.banner.href==='operators.html#specform-op-body',home.banner);
 const sm=await (await fetch(BASE+'sitemap.xml')).text();
 ok('sitemap includes platforms.html, every platform id, institution.html and every institution id, plus the three UD vessels',
   sm.includes('/platforms.html')&&IDS.every(id=>sm.includes('platform.html?id='+id+'<'))&&sm.includes('/institutions.html<')&&INST.every(i=>sm.includes('institution.html?id='+i.institution_id+'<'))&&['MV-1177','MV-1178','MV-1179'].every(id=>sm.includes('/vessels/'+id+'.html')));
