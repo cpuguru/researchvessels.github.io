@@ -74,7 +74,7 @@ const html=readFileSync(root+'schedule.html','utf8');
 const js=readFileSync(root+'assets/schedule.js','utf8');
 ok('schedule page uses Bootstrap 5.3 CDN and RV.h, not innerHTML with data',/bootstrap@5\.3\./.test(html)&&/assets\/schedule\.js/.test(html)&&/const h=window\.RV&&RV\.h/.test(js)&&!/innerHTML\s*=/.test(js)&&!DASH.test(html)&&!DASH.test(js));
 ok('results table headings are real buttons with data-sort and aria-sort',
-  /SORTS=\['dates','asset','title','source'\]/.test(js)&&/type:'button'/.test(js)
+  /KIND_UI=/.test(js)&&/type:'button'/.test(js)
   &&/'data-sort':key/.test(js)&&/'aria-sort':aria/.test(js)&&/cmpEmptyLast/.test(js));
 ok('style.css marks the active sort direction on th[aria-sort]',
   /th\[aria-sort="ascending"\]/.test(readFileSync(root+'assets/style.css','utf8'))
@@ -82,12 +82,20 @@ ok('style.css marks the active sort direction on th[aria-sort]',
 ok('year default uses the browser calendar year, not a hard-coded year or UTC-only year',
   /new Date\(\)\.getFullYear\(\)/.test(js)&&!/getUTCFullYear/.test(js)&&!/year.*2026|2026.*default/.test(js));
 ok('ship id filter does not require the free-text blob to match',/if\(state\.q&&!state\.ship\)/.test(js));
-ok('empty asset types are hidden from filters',/visibleTypes\(\)\{return[\s\S]*filter\(t=>\(byType\(\)\[t\]\|\|0\)>0\)/.test(js));
+ok('empty asset types are hidden from tabs',/visibleTypes\(\)\{return TYPE_ORDER\.filter\(t=>\(byType\(\)\[t\]\|\|0\)>0\)/.test(js)
+  &&/nav nav-tabs/.test(html)&&/id="sched-tabs"/.test(html)&&/data-kind/.test(js));
+ok('index has a vans map so van deep links do not load shards for years',
+  index.vans&&index.vans['r-5']&&Array.isArray(index.vans['r-5'].years)&&index.vans['r-5'].name
+  &&index.counts.vans===Object.keys(index.vans).length);
 ok('sitemap lists schedule.html',readFileSync(root+'sitemap.xml','utf8').includes('https://researchvessels.org/schedule.html'));
 ok('nav lists Schedules after Map/Tracks and Cruise schedules under For scientists',/\[.map\.html.,.Map\/Tracks.\],\s*\[.schedule\.html.,.Schedules.\]/.test(readFileSync(root+'assets/app.js','utf8'))&&/ship-time\.html','Get ship time'\],\['schedule\.html','Cruise schedules'/.test(readFileSync(root+'assets/app.js','utf8'))&&!/vans\.html','Lab vans'\],\['schedule\.html'/.test(readFileSync(root+'assets/app.js','utf8')));
 ok('DATA_LICENSE does not call the R2R schedule ingest CC0',/Do not treat this ingest as CC0/.test(readFileSync(root+'DATA_LICENSE.md','utf8')));
-ok('vans.html links to the van filter and does not say calendar',/schedule\.html\?asset=van/.test(readFileSync(root+'vans.html','utf8'))&&!/calendar/i.test(readFileSync(root+'vans.html','utf8')));
-ok('vessel.html renders a Schedule section with RV.h',/id="rv-schedule"/.test(readFileSync(root+'vessel.html','utf8'))&&/renderSchedule/.test(readFileSync(root+'vessel.html','utf8')));
+ok('vans.html links to the van tab and does not say calendar',/schedule\.html\?kind=van/.test(readFileSync(root+'vans.html','utf8'))&&!/calendar/i.test(readFileSync(root+'vans.html','utf8')));
+ok('vessel.html renders a Schedule section with RV.h and kind=ship',/id="rv-schedule"/.test(readFileSync(root+'vessel.html','utf8'))&&/renderSchedule/.test(readFileSync(root+'vessel.html','utf8'))
+  &&/schedule\.html\?kind=ship&ship=/.test(readFileSync(root+'vessel.html','utf8')));
+ok('generated vessel pages link to the Ships tab',
+  /schedule\.html\?kind=ship&ship=/.test(readFileSync(root+'tools/build_vessel_pages.py','utf8'))
+  &&/schedule\.html\?kind=ship&amp;ship=MV-0423/.test(readFileSync(root+'vessels/MV-0423.html','utf8')));
 ok('wrapper is stdlib and mentions Windows',/subprocess/.test(readFileSync(root+'tools/check_schedules.py','utf8'))&&/Windows/.test(readFileSync(root+'tools/check_schedules.py','utf8'))&&!/import requests/.test(readFileSync(root+'tools/check_schedules.py','utf8')));
 
 const wf=existsSync(root+'.github/workflows')?readdirSync(root+'.github/workflows'):[];
@@ -105,25 +113,48 @@ if(offline){
 await viewport(1280,900,false);
 await nav('schedule.html',2500);
 const live=await ev(`(()=>{
-  const types=[...document.querySelectorAll('#sched-types .form-check-label')].map(l=>l.textContent.trim());
+  const tabs=[...document.querySelectorAll('#sched-tabs button[data-kind]')].map(b=>({
+    kind:b.getAttribute('data-kind'),
+    label:b.textContent.trim(),
+    selected:b.getAttribute('aria-selected')==='true',
+    active:b.classList.contains('active')
+  }));
   const year=document.getElementById('sched-year');
   const rows=document.querySelectorAll('#sched-list tbody tr').length;
   const sources=document.getElementById('sched-source-list')?.textContent||'';
+  const u=new URL(location.href);
   return {
     h1:document.querySelector('h1')?.textContent,
-    types,
+    tabs,
+    kinds:tabs.map(t=>t.kind),
     yearN:year?year.options.length:0,
     yearVal:year?year.value:'',
     rows,
     sources,
-    hiddenEq:types.includes('Equipment')||types.includes('Aircraft'),
+    kind:u.searchParams.get('kind'),
     nav:!!document.querySelector('#mainNav a.nav-link[href="schedule.html"][aria-current="page"]'),
     cruise:!!document.querySelector('#navScientistsMenu a[href="schedule.html"][aria-current="page"]')
   };
 })()`);
 const nowYear=String(new Date().getFullYear());
-ok('schedule page loads a year, hides empty types, and credits sources',
-  live&&live.h1==='Schedules'&&live.yearN===years.length&&live.yearVal===nowYear&&live.rows>0&&/R2R|r2r|credited/i.test(live.sources)&&live.hiddenEq===false&&live.nav&&live.cruise,live);
+function expectYear(ys){
+  if(ys.includes(nowYear))return nowYear;
+  const up=ys.filter(y=>y>nowYear).sort()[0];
+  if(up)return up;
+  const past=ys.filter(y=>y<nowYear).sort();
+  return past.length?past[past.length-1]:'';
+}
+const shipYears=years.filter(y=>{
+  const rec=index.years.find(r=>r.year===y);
+  return rec&&rec.by_asset_type&&rec.by_asset_type.ship;
+});
+ok('schedule page loads Ships by default, hides empty types, and credits sources',
+  live&&live.h1==='Schedules'&&live.kinds.join()==='ship,van'&&live.tabs[0].selected&&live.tabs[0].active
+  &&live.tabs.every(t=>t.kind==='ship'||t.kind==='van')&&live.kind==='ship'
+  &&live.yearN===shipYears.length&&live.yearVal===nowYear&&live.rows>0
+  &&/R2R|r2r|credited/i.test(live.sources)&&live.nav&&live.cruise
+  &&live.tabs.some(t=>t.kind==='ship'&&/10,249|10249/.test(t.label.replace(/\s/g,'')))
+  &&live.tabs.some(t=>t.kind==='van'&&/\b72\b/.test(t.label)),live);
 await shot('schedules_desktop.png',false);
 
 const SORT_STATE=`(()=>{
@@ -278,25 +309,47 @@ ok('changing year keeps the current sort and dir',
   &&textOrdered(s.rows.map(r=>r.asset),'desc').ok,
   {yearSwap,aria:ariaOf(s),url:s.url,year:s.year,n:s.n});
 
-const typeKeep=await ev(`(()=>{
-  const box=document.querySelector('#sched-types input[value="ship"]');
-  if(!box)return {ok:false};
-  box.checked=true;
-  box.dispatchEvent(new Event('change',{bubbles:true}));
+const tabKeep=await ev(`(()=>{
+  const van=document.querySelector('#sched-tabs button[data-kind="van"]');
+  if(!van)return {ok:false};
+  van.click();
   return {ok:true};
 })()`);
 await waitEv(`(()=>{
   const u=new URL(location.href);
-  if(u.searchParams.get('asset')!=='ship')throw new Error('asset');
+  if(u.searchParams.get('kind')!=='van')throw new Error('kind');
+  const tab=document.querySelector('#sched-tabs button[data-kind="van"]');
+  if(!tab||tab.getAttribute('aria-selected')!=='true')throw new Error('tab');
   const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
   if(!n)throw new Error('rows');
   return n;
-})()`);
+})()`,{timeout:8000});
 s=await sortState();
-ok('asset type filter keeps the current sort',
-  typeKeep&&typeKeep.ok&&ariaOf(s).asset==='descending'&&new URLSearchParams(s.url).get('asset')==='ship'
-  &&new URLSearchParams(s.url).get('sort')==='asset'&&new URLSearchParams(s.url).get('dir')==='desc',
-  {aria:ariaOf(s),url:s.url,n:s.n});
+ok('switching to Vans uses that tab sort and writes kind=van',
+  tabKeep&&tabKeep.ok&&ariaOf(s).dates==='ascending'&&new URLSearchParams(s.url).get('kind')==='van'
+  &&!/[?&]sort=/.test(s.url)&&!/[?&]dir=/.test(s.url),
+  {aria:ariaOf(s),url:s.url,n:s.n,headers:s.headers});
+const backShips=await ev(`(()=>{
+  document.querySelector('#sched-tabs button[data-kind="ship"]').click();
+  return true;
+})()`);
+await waitEv(`(()=>{
+  const u=new URL(location.href);
+  if(u.searchParams.get('kind')!=='ship')throw new Error('kind');
+  if(u.searchParams.get('sort')!=='asset')throw new Error('sort');
+  if(u.searchParams.get('dir')!=='desc')throw new Error('dir');
+  const th=document.querySelector('#sched-list th[aria-sort="descending"] [data-sort="asset"]');
+  if(!th)throw new Error('aria');
+  const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
+  if(!n)throw new Error('rows');
+  return n;
+})()`,{timeout:8000});
+s=await sortState();
+ok('switching back to Ships restores that tab sort and year',
+  backShips&&ariaOf(s).asset==='descending'&&s.year===yearSwap.next
+  &&new URLSearchParams(s.url).get('sort')==='asset'&&new URLSearchParams(s.url).get('dir')==='desc'
+  &&new URLSearchParams(s.url).get('kind')==='ship',
+  {aria:ariaOf(s),url:s.url,year:s.year,n:s.n});
 
 await nav('schedule.html?sort=title&dir=desc',2500);
 await waitEv(`(()=>{const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('no rows');return n})()`);
@@ -321,19 +374,102 @@ ok('hostile sort/dir URL params are inert',
   T.errors.length===0&&inj&&inj.inj===0&&ariaOf(s).dates==='ascending'&&!/[?&]sort=/.test(s.url),
   {aria:ariaOf(s),url:s.url,inj,errors:T.errors.slice(0,3)});
 
-await nav('schedule.html?asset=van',2500);
-const vans=await ev(`(()=>{
-  const rows=[...document.querySelectorAll('#sched-list tbody tr')].map(tr=>tr.innerText).filter(t=>!/January|February|March|April|May|June|July|August|September|October|November|December|Date not stated/.test(t.split('\\n')[0]||''));
-  const checked=[...document.querySelectorAll('#sched-types input:checked')].map(i=>i.value);
-  const year=document.getElementById('sched-year');
-  return {checked,n:rows.length,sample:rows.slice(0,3),yearOpts:[...year?year.options:[]].map(o=>o.value),yearVal:year?year.value:''};
-})()`);
-ok('?asset=van filters to van entries',vans&&vans.checked.join()==='van',vans);
+function tabSnap(){
+  return `(()=>{
+    const tab=[...document.querySelectorAll('#sched-tabs button[data-kind]')].map(b=>({
+      kind:b.getAttribute('data-kind'),
+      selected:b.getAttribute('aria-selected')==='true',
+      label:b.textContent.trim()
+    }));
+    const year=document.getElementById('sched-year');
+    const headers=[...document.querySelectorAll('#sched-list th[scope="col"]')].map(th=>{
+      const b=th.querySelector('[data-sort]');
+      return {k:b&&b.getAttribute('data-sort'),label:(b?b.textContent:th.textContent).trim(),aria:th.getAttribute('aria-sort')};
+    });
+    const rows=[...document.querySelectorAll('#sched-list tbody tr[data-start]')].map(tr=>({
+      id:tr.getAttribute('data-id')||'',
+      start:tr.getAttribute('data-start')||'',
+      end:tr.getAttribute('data-end')||'',
+      asset:tr.getAttribute('data-asset')||'',
+      host:tr.getAttribute('data-host')||'',
+      hrefs:[...tr.querySelectorAll('a')].map(a=>a.getAttribute('href')||'')
+    }));
+    const u=new URL(location.href);
+    return {
+      tabs:tab,
+      selected:(tab.find(t=>t.selected)||{}).kind,
+      headers,
+      rows,
+      n:rows.length,
+      yearOpts:[...year?year.options:[]].map(o=>o.value),
+      yearVal:year?year.value:'',
+      url:u.search,
+      kind:u.searchParams.get('kind'),
+      ship:u.searchParams.get('ship'),
+      q:document.getElementById('sched-q')?.value||'',
+      notListed:[...document.querySelectorAll('#sched-list tbody tr[data-start] td')].some(td=>td.textContent==='Not listed')
+    };
+  })()`;
+}
 const vanYears=years.filter(y=>{
   const rec=index.years.find(r=>r.year===y);
   return rec&&rec.by_asset_type&&rec.by_asset_type.van;
 });
+await nav('schedule.html?asset=van',2500);
+await waitEv(`(()=>{const t=document.querySelector('#sched-tabs button[data-kind="van"][aria-selected="true"]');if(!t)throw new Error('tab');const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('rows');return n})()`);
+let vans=await ev(tabSnap());
+ok('?asset=van still opens the Vans tab',vans&&vans.selected==='van'&&vans.kind==='van',vans);
 ok('?asset=van year menu lists only years with van entries',vans&&vans.yearOpts&&vans.yearOpts.join()===vanYears.join()&&vans.yearVal===(vanYears.includes(nowYear)?nowYear:vanYears.filter(y=>y>nowYear).sort()[0]||vanYears.filter(y=>y<nowYear).sort().pop()),vans);
+
+await nav('schedule.html?kind=van',2500);
+await waitEv(`(()=>{const t=document.querySelector('#sched-tabs button[data-kind="van"][aria-selected="true"]');if(!t)throw new Error('tab');const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('rows');return n})()`);
+vans=await ev(tabSnap());
+ok('?kind=van selects Vans, van columns, and van years',
+  vans&&vans.selected==='van'&&vans.kind==='van'
+  &&vans.headers.map(h=>h.k).join()==='asset,host,dates,source'
+  &&vans.headers.map(h=>h.label).join()==='Van,Host ship,Dates,Source'
+  &&vans.yearOpts.join()===vanYears.join()&&vans.yearVal===expectYear(vanYears)
+  &&vans.n>0&&vans.rows.every(r=>r.asset),vans);
+
+await nav('schedule.html?kind=van&year=2026',3000);
+await waitEv(`(()=>{const y=document.getElementById('sched-year');if(!y||y.value!=='2026')throw new Error('year');const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('rows');return n})()`);
+const overlap=await ev(tabSnap());
+const ovRows=(overlap.rows||[]).filter(r=>r.start&&r.end);
+function overlaps(a,b){return a.start<=b.end&&b.start<=a.end}
+const ovPair=ovRows.find((a,i)=>ovRows.slice(i+1).some(b=>a.asset!==b.asset&&overlaps(a,b)));
+ok('overlapping van entries all display on the Vans tab',
+  overlap&&overlap.selected==='van'&&overlap.yearVal==='2026'&&ovRows.length>=2&&!!ovPair
+  &&ovRows.some(r=>/gp-?1/i.test(r.asset))
+  &&ovRows.some(r=>/gp-?2/i.test(r.asset)),
+  {n:ovRows.length,pair:ovPair,sample:ovRows.slice(0,6)});
+ok('van host ship links to the vessel page and a ship schedule when listed',
+  overlap&&overlap.rows.some(r=>r.host&&r.hrefs.some(h=>/vessels\/MV-/.test(h))&&r.hrefs.some(h=>/kind=ship/.test(h)))
+  &&(overlap.notListed||overlap.rows.some(r=>!r.host)),overlap);
+
+await nav('schedule.html?kind=van&sort=asset&dir=desc',2500);
+await waitEv(`(()=>{const a=document.querySelector('#sched-list th[aria-sort="descending"] [data-sort="asset"]');if(!a)throw new Error('sort');return true})()`);
+s=await sortState();
+ok('Vans tab honors ?sort= and ?dir=',
+  s&&ariaOf(s).asset==='descending'&&textOrdered(s.rows.map(r=>r.asset),'desc').ok
+  &&new URLSearchParams(s.url).get('kind')==='van'&&new URLSearchParams(s.url).get('sort')==='asset',
+  {aria:ariaOf(s),url:s.url});
+
+await nav('schedule.html?ship=r-5',3000);
+await waitEv(`(()=>{const t=document.querySelector('#sched-tabs button[data-kind="van"][aria-selected="true"]');if(!t)throw new Error('tab');const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('rows');return n})()`);
+const vanId=await ev(tabSnap());
+ok('?ship=r-5 lands on Vans, prefills the van name, and limits years to that van',
+  vanId&&vanId.selected==='van'&&vanId.kind==='van'&&vanId.ship==='r-5'
+  &&vanId.q===(index.vans['r-5'].name)&&vanId.yearOpts.join()===index.vans['r-5'].years.join()
+  &&vanId.yearVal===expectYear(index.vans['r-5'].years)
+  &&vanId.rows.length>0&&vanId.rows.every(r=>r.asset===index.vans['r-5'].name||r.asset==='r-5'),vanId);
+
+await nav('schedule.html?kind=ship',2500);
+await waitEv(`(()=>{const t=document.querySelector('#sched-tabs button[data-kind="ship"][aria-selected="true"]');if(!t)throw new Error('tab');const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;if(!n)throw new Error('rows');return n})()`);
+const kindShip=await ev(tabSnap());
+ok('?kind=ship selects Ships and ship columns',
+  kindShip&&kindShip.selected==='ship'&&kindShip.kind==='ship'
+  &&kindShip.headers.map(h=>h.k).join()==='dates,asset,title,source'
+  &&kindShip.yearOpts.join()===shipYears.join(),kindShip);
 
 await nav('schedule.html?ship=MV-0112',3000);
 const ship=await ev(`(()=>{
@@ -342,14 +478,6 @@ const ship=await ev(`(()=>{
   return {hidden:banner?banner.hidden:true,text:banner?banner.textContent:'',link};
 })()`);
 ok('?ship=MV-0112 shows the Atlantis banner',ship&&ship.hidden===false&&/Atlantis/.test(ship.text),ship);
-
-function expectYear(ys){
-  if(ys.includes(nowYear))return nowYear;
-  const up=ys.filter(y=>y>nowYear).sort()[0];
-  if(up)return up;
-  const past=ys.filter(y=>y<nowYear).sort();
-  return past.length?past[past.length-1]:'';
-}
 
 await nav('schedule.html?ship=MV-0423',3000);
 const sharp=await ev(`(()=>{
@@ -367,12 +495,14 @@ const sharp=await ev(`(()=>{
     yearParam:u.searchParams.get('year'),
     banner:document.getElementById('sched-ship')?.textContent||'',
     shipHrefs,
-    otherShip:shipHrefs.some(h=>!/MV-0423/.test(h))
+    otherShip:shipHrefs.some(h=>!/MV-0423/.test(h)),
+    kind:u.searchParams.get('kind'),
+    tab:document.querySelector('#sched-tabs button[data-kind="ship"]')?.getAttribute('aria-selected')
   };
 })()`);
 const sharpYears=index.ships['MV-0423'].years;
 ok('?ship=MV-0423 prefills Hugh R. Sharp, keeps the ship id filter, and defaults the year from the index',
-  sharp&&sharp.q==='Hugh R. Sharp'&&sharp.ship==='MV-0423'&&!sharp.qParam
+  sharp&&sharp.q==='Hugh R. Sharp'&&sharp.ship==='MV-0423'&&!sharp.qParam&&sharp.kind==='ship'&&sharp.tab==='true'
   &&sharp.years.join()===sharpYears.join()&&sharp.yearVal===expectYear(sharpYears)&&sharp.yearParam===sharp.yearVal
   &&sharp.banner.includes('Hugh R. Sharp')&&sharp.shipHrefs.length>0&&sharp.otherShip===false,sharp);
 

@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const host=document.getElementById('rv-schedule');
   if(!host||!h)return;
   const preview=((window.RV_SCHEDULES&&RV_SCHEDULES.ships)||{})[id]||{n:0,next:[],recent:[]};
-  const href='schedule.html?ship='+encodeURIComponent(id);
+  const href='schedule.html?kind=ship&ship='+encodeURIComponent(id);
   const body=h('div',{class:'card-body'});
   body.append(h('h2',{id:'schedule-h',class:'h5 card-title'},'Schedule'));
   if(preview.n){

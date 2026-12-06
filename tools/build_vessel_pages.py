@@ -1033,7 +1033,7 @@ def badge(status: str) -> str:
 
 def schedule_section_html(cat: Catalog, vid: str) -> str:
     preview = cat.schedules.get(vid) or {"n": 0, "next": [], "recent": []}
-    href = "/schedule.html?ship=" + quote(vid)
+    href = "/schedule.html?kind=ship&ship=" + quote(vid)
     parts = [
         '<section class="card mt-4 rv-anchor" id="schedule" aria-labelledby="schedule-h"><div class="card-body">',
         '<h2 id="schedule-h" class="h5 card-title">Schedule</h2>',
@@ -2005,7 +2005,7 @@ def self_test() -> int:
     check_case(
         "schedule section always present",
         'id="schedule"' in armstrong
-        and "/schedule.html?ship=MV-0690" in armstrong
+        and "/schedule.html?kind=ship&amp;ship=MV-0690" in armstrong
         and 'href="/map.html">Map/Tracks</a>' in armstrong
         and armstrong.split("Map/Tracks", 1)[-1].split("For scientists", 1)[0].count('href="/schedule.html">Schedules</a>') == 1
         and "Cruise schedules" in armstrong.split('id="navScientistsMenu"', 1)[-1].split("</ul>", 1)[0],
