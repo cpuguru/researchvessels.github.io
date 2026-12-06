@@ -32,6 +32,16 @@ ok('h1 is unique and sections use h2 then h3',
   /<h3 id="g-vessels-h"/.test(html));
 ok('operators section uses Operator portal, not Operator profiles',
   html.includes('>Operator portal<')&&!html.includes('Operator profiles'));
+ok('schedules section describes kind tabs, ?kind= deep links, Host ship, and overlapping vans',
+  /Tabs split the table by kind: Ships, Vans, Equipment, Aircraft, and Platforms/.test(html)
+  &&html.includes('Only kinds that have entries appear')
+  &&html.includes('Ships is the default')
+  &&html.includes('?kind=ship')
+  &&html.includes('?kind=van')
+  &&html.includes('Host ship')
+  &&html.includes('Not listed')
+  &&/Overlapping van rows are expected/.test(html)
+  &&html.includes('Each tab remembers its own Year, Free text, and sort'));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));

@@ -114,6 +114,7 @@ def expected_files(root: Path) -> dict:
     compact = [S.compact_entry(e) for e in merged]
     by_year = defaultdict(list)
     by_ship = defaultdict(list)
+    by_van = defaultdict(list)
     by_type = defaultdict(int)
     by_kind = defaultdict(int)
     by_status = defaultdict(int)
@@ -124,9 +125,12 @@ def expected_files(root: Path) -> dict:
         by_type[asset.get("type") or ""] += 1
         by_kind[entry.get("entry_kind") or ""] += 1
         by_status[entry.get("status") or ""] += 1
-        vid = asset.get("id") if asset.get("type") == "ship" else entry.get("ship_id")
-        if vid:
-            by_ship[vid].append(entry)
+        aid = asset.get("id")
+        atype = asset.get("type")
+        if atype == "ship" and aid:
+            by_ship[aid].append(entry)
+        elif atype == "van" and aid:
+            by_van[aid].append(entry)
     years = []
     year_files = {}
     for year in sorted(by_year):
@@ -156,6 +160,19 @@ def expected_files(root: Path) -> dict:
         year_files[year] = year_doc
     unmatched = unique_unmatched(unmatched_raw)
     ships = {vid: preview_for_ship(rows) for vid, rows in sorted(by_ship.items())}
+    vans = {}
+    for vid, rows in sorted(by_van.items()):
+        preview = preview_for_ship(rows)
+        name = ""
+        for entry in rows:
+            asset = entry.get("asset") or {}
+            label = asset.get("name_as_published") or asset.get("id") or ""
+            if label:
+                name = label
+                break
+        if name:
+            preview["name"] = name
+        vans[vid] = preview
     index = {
         "schema": S.SCHEMA,
         "license": COMPILATION_LICENSE,
@@ -177,6 +194,7 @@ def expected_files(root: Path) -> dict:
             "entries": len(compact),
             "years": len(years),
             "ships": len(ships),
+            "vans": len(vans),
             "unmatched": len(unmatched),
             "merged": len(notes),
             "by_asset_type": dict(by_type),
@@ -185,6 +203,7 @@ def expected_files(root: Path) -> dict:
         },
         "years": years,
         "ships": ships,
+        "vans": vans,
         "unmatched_preview": unmatched[:80],
     }
     review = {

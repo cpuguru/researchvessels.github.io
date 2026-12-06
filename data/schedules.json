@@ -96,6 +96,7 @@
   "entries": 10321,
   "years": 74,
   "ships": 57,
+  "vans": 7,
   "unmatched": 6,
   "merged": 539,
   "by_asset_type": {
@@ -974,7 +975,7 @@
    ]
   },
   "MV-0112": {
-   "n": 356,
+   "n": 355,
    "years": [
     "1997",
     "1999",
@@ -2119,7 +2120,7 @@
    ]
   },
   "MV-0524": {
-   "n": 517,
+   "n": 515,
    "years": [
     "2002",
     "2003",
@@ -2981,7 +2982,7 @@
    ]
   },
   "MV-0741": {
-   "n": 347,
+   "n": 345,
    "years": [
     "1995",
     "2000",
@@ -3971,7 +3972,7 @@
    ]
   },
   "MV-0913": {
-   "n": 202,
+   "n": 196,
    "years": [
     "2016",
     "2017",
@@ -4204,7 +4205,7 @@
    ]
   },
   "MV-0988": {
-   "n": 181,
+   "n": 180,
    "years": [
     "2014",
     "2015",
@@ -4305,20 +4306,20 @@
      "title": "West Coast Ocean Acidification Cruise"
     },
     {
-     "id": "wcvp:0mh9dg83ser9mms70obspaip9g",
-     "start": "2026-07-18",
-     "end": "2026-08-19",
-     "status": "completed",
-     "entry_kind": "deployment",
-     "title": "R-4: Sikuliaq, Qin (Matthias), SFO-HNL"
-    },
-    {
      "id": "r2r:SKQ2605S",
      "start": "2026-07-13",
      "end": "2026-07-17",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Sikuliaq Acoustic Calibrations 2026"
+    },
+    {
+     "id": "mfp:unols:6493",
+     "start": "2026-06-01T08:00:00Z",
+     "end": "2026-06-13T08:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "SKQ Cals 2026"
     }
    ]
   },
@@ -4890,6 +4891,361 @@
      "title": null
     }
    ]
+  }
+ },
+ "vans": {
+  "c-1": {
+   "n": 5,
+   "years": [
+    "2021",
+    "2025"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:4s6bck8itufu527q9hrvhv3an1",
+     "start": "2025-10-27",
+     "end": "2025-11-20",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-1: Kilo Moana, K. Mizell, HNL-HNL"
+    },
+    {
+     "id": "wcvp:26q32fcgpdesu5gvv3mqq61f16",
+     "start": "2025-06-14",
+     "end": "2025-08-07",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-1: Thompson, A. Bourbonnais, Phuket-Phuket"
+    },
+    {
+     "id": "wcvp:1p4cp8dd5sad85t89qnvl6va4a",
+     "start": "2021-11-09",
+     "end": "2022-01-25",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "SR: Altabet C-1"
+    },
+    {
+     "id": "wcvp:5buce2ppbap3j3tscec1v2ades",
+     "start": "2021-11-05",
+     "end": "2021-11-08",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "Ship C-1 - ONP to SAN"
+    },
+    {
+     "id": "wcvp:5p8p98bvbu1kko1dl6dh2datk9",
+     "start": "2021-06-14",
+     "end": "2021-06-14",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-1 returns"
+    }
+   ],
+   "name": "C-1"
+  },
+  "c-2": {
+   "n": 3,
+   "years": [
+    "2025"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:3qju68r215omo51rkjo744p0g8",
+     "start": "2025-07-14",
+     "end": "2025-09-04",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-2: Langseth, Seim/Marchetti, SAN-SAN"
+    },
+    {
+     "id": "wcvp:5uomvg06q8vd4oguvv70etutmr",
+     "start": "2025-06-12",
+     "end": "2025-07-11",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-2: Langseth, K. Popendorf, SAN-SAN"
+    },
+    {
+     "id": "wcvp:2ppkndo1aolcan9tpc0hfaipai",
+     "start": "2025-04-07",
+     "end": "2025-04-24",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "C-2: Sally Ride, Dekas, SFO-SFO"
+    }
+   ],
+   "name": "C-2"
+  },
+  "gp-1": {
+   "n": 8,
+   "years": [
+    "2016",
+    "2017",
+    "2021",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:5kffast4k9m54gac81agef0qft",
+     "start": "2026-04-03",
+     "end": "2026-07-14",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-1: Langseth, Gayatan, SAN-Charleston"
+    },
+    {
+     "id": "wcvp:2v24pi2pvso4eo7hd69vd38jsc",
+     "start": "2025-05-07",
+     "end": "2025-08-01",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-1: Revelle, M. Shettig, Woods Hole - Reykjavik"
+    },
+    {
+     "id": "wcvp:2hosg96jfv1a7umbgkpl3so3v3",
+     "start": "2021-08-18",
+     "end": "2021-08-19",
+     "status": "completed",
+     "entry_kind": "van_transport",
+     "title": "GP-1 & CAL-1 Transport to Seattle"
+    },
+    {
+     "id": "wcvp:1388ncs79tqeobuhqll67cgqpj",
+     "start": "2021-06-25",
+     "end": "2021-06-25",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP1 & R3 to SALLY RIDE"
+    },
+    {
+     "id": "wcvp:1rvckc19nm6kt53ulmujv2tqr2",
+     "start": "2017-11-28",
+     "end": "2017-12-01",
+     "status": "completed",
+     "entry_kind": "van_transport",
+     "title": "Transport: GP-1 van SanD-Newport"
+    },
+    {
+     "id": "wcvp:b68fab4danlrtkamv9fp3v617c",
+     "start": "2017-11-24",
+     "end": "2017-11-24",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-1: van transit to Npt from SanD"
+    }
+   ],
+   "name": "GP1"
+  },
+  "gp-2": {
+   "n": 4,
+   "years": [
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:1gg4l9fhoqcl0umq81qih49lfj",
+     "start": "2026-04-03",
+     "end": "2026-07-14",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-2: Langseth, Gayatan, SAN-Charleston"
+    },
+    {
+     "id": "wcvp:14qks5v4dn56htn0rfiofq0qli",
+     "start": "2025-11-07",
+     "end": "2025-11-19",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-2: Sally Ride, K. Vogel, SAN-SAN"
+    },
+    {
+     "id": "wcvp:45jfq5pv5u7le13c67ufjnf9ca",
+     "start": "2025-08-01",
+     "end": "2025-11-06",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-2: Remains in SAN"
+    },
+    {
+     "id": "wcvp:2j6hl5nbunibetlf16ip2v4bvp",
+     "start": "2025-07-12",
+     "end": "2025-07-31",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "GP-2: Sally Ride, K. Vogel, SAN-SAN"
+    }
+   ],
+   "name": "GP-2"
+  },
+  "r-3": {
+   "n": 11,
+   "years": [
+    "2021",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:2sl17k7ct3j80kif8n05g88bck",
+     "start": "2026-06-23",
+     "end": "2026-07-16",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-3: Shimada, Vogel (Adams), SAN-SFO"
+    },
+    {
+     "id": "wcvp:1taqmp7ihtjrrmadegbpthi9td",
+     "start": "2026-04-23",
+     "end": "2026-06-06",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-3: Kilo Moana, Raven, SAN-SAN"
+    },
+    {
+     "id": "wcvp:40v3q4rsgmm6bio62gjlievhgq",
+     "start": "2025-11-07",
+     "end": "2026-01-31",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-3: Sally Ride, K. Vogel, SAN-SAN"
+    },
+    {
+     "id": "wcvp:2cr56n54irj82b8300dime0qf9",
+     "start": "2025-03-14",
+     "end": "2025-04-22",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-3: Shimada, K. Vogel, ONP-ONP"
+    },
+    {
+     "id": "wcvp:24mjkum8ktavbrn0aufeir8sg6",
+     "start": "2025-01-01",
+     "end": "2025-01-30",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-3: Sally Ride, K. Vogel, SAN-SAN"
+    },
+    {
+     "id": "wcvp:6evfkt2jkb6sidfh6r0mrnj84s",
+     "start": "2021-12-28",
+     "end": "2021-12-31",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "Ship R-3 - SAN to ONP"
+    }
+   ],
+   "name": "R3"
+  },
+  "r-4": {
+   "n": 4,
+   "years": [
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:0mh9dg83ser9mms70obspaip9g",
+     "start": "2026-07-18",
+     "end": "2026-08-19",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-4: Sikuliaq, Qin (Matthias), SFO-HNL"
+    },
+    {
+     "id": "wcvp:4uiqt36anjerdeo0siut73rb2m",
+     "start": "2025-08-01",
+     "end": "2025-08-17",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-4: Transit on Sally Ride to ONP"
+    },
+    {
+     "id": "wcvp:11i3l5ndcosp2ln4irgitctfp3",
+     "start": "2025-07-12",
+     "end": "2025-07-31",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-4: Sally Ride, K. Vogel, SAN-SAN"
+    },
+    {
+     "id": "wcvp:3nc05t3mepdcs7c8hrri5vpi7q",
+     "start": "2025-06-12",
+     "end": "2025-07-11",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-4: Langseth, K. Popendorf, SAN-SAN"
+    }
+   ],
+   "name": "R-4"
+  },
+  "r-5": {
+   "n": 10,
+   "years": [
+    "2021",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "wcvp:47ukug4v9c9pf2aprpseai8fli",
+     "start": "2026-03-31",
+     "end": "2026-04-24",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-5: Shimada, J. Adams (Vogel), SAN-SAN"
+    },
+    {
+     "id": "wcvp:5bcav8q2qbn4ntago5rqo1nc7h",
+     "start": "2025-10-03",
+     "end": "2025-11-19",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-5: Atlantis, F. Morrison, SAN-SAN"
+    },
+    {
+     "id": "wcvp:0km427qgpsmlarggdu62n4pu4b",
+     "start": "2025-06-14",
+     "end": "2025-08-07",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-5: Thompson, A. Bourbonnais, Phuket-Phuket"
+    },
+    {
+     "id": "wcvp:17pql04lt09jvh4l8dkleser20",
+     "start": "2025-03-09",
+     "end": "2025-06-13",
+     "status": "completed",
+     "entry_kind": "van_storage",
+     "title": "R-5: Remains on Thompson"
+    },
+    {
+     "id": "wcvp:1jk282d02nmsii9ikk231i15i5",
+     "start": "2025-01-01",
+     "end": "2025-03-08",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "R-5: Thompson, C. Lee, Guam"
+    },
+    {
+     "id": "wcvp:6klgt7lt6hic3v5akff0qst6fu",
+     "start": "2021-10-26",
+     "end": "2021-11-15",
+     "status": "completed",
+     "entry_kind": "deployment",
+     "title": "SR2112: D. Schuller R-5 & MST"
+    }
+   ],
+   "name": "R-5"
   }
  },
  "unmatched_preview": [

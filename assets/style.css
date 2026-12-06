@@ -117,6 +117,8 @@ th[scope="col"] button[data-sort]:hover::after,th[scope="col"] button[data-sort]
 th[aria-sort="ascending"] button[data-sort]::after,th[aria-sort="ascending"] button[data-sort]:hover::after,th[aria-sort="ascending"] button[data-sort]:focus-visible::after{opacity:1}
 th[aria-sort="descending"] button[data-sort]::after,th[aria-sort="descending"] button[data-sort]:hover::after,th[aria-sort="descending"] button[data-sort]:focus-visible::after{opacity:1;border-bottom:0;border-top:5px solid currentColor}
 
+#sched-tabs .nav-link{white-space:nowrap}
+
 /* WCAG 2.5.8: stacked text links in lists and table cells need a 24px tall target. Nav pills and buttons are already large enough. */
 main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;padding-block:.2rem}
 

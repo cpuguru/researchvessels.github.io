@@ -115,12 +115,12 @@
 
 <section class="mb-5" id="schedules" aria-labelledby="schedules-h">
 <h2 id="schedules-h" class="h3 mb-3"><a href="schedule.html">Schedules</a></h2>
-<p>The <a href="schedule.html">Schedules</a> page lists compiled cruise and van movements from public sources (R2R, Marine Facilities Planning, and the West Coast Van Pool public feed). East Coast Van Pool PDFs are named as sources and are not turned into rows. A year file loads only when you pick that year. Empty asset types stay hidden; equipment and aircraft have no entries in this ingest. This page does not take bookings (those fields are reserved and empty). Removed future rows are kept as cancelled, not deleted.</p>
+<p>The <a href="schedule.html">Schedules</a> page lists compiled cruise and van movements from public sources (R2R, Marine Facilities Planning, and the West Coast Van Pool public feed). East Coast Van Pool PDFs are named as sources and are not turned into rows. Tabs split the table by kind: Ships, Vans, Equipment, Aircraft, and Platforms. Only kinds that have entries appear, with a count on each tab. Ships is the default. Equipment, aircraft, and platforms stay hidden until this ingest has rows for them. A year file loads only when you pick that year. This page does not take bookings (those fields are reserved and empty). Removed future rows are kept as cancelled, not deleted.</p>
 <p class="small text-body-secondary">Mainly for: anyone checking compiled cruise or van dates, and for jumping from a ship page into that ship's entries.</p>
 <ol>
-<li>Open <a href="schedule.html">Schedules</a>. The Year menu defaults to the current calendar year when that year has entries; otherwise the next year with entries, or the latest past year. Use Free text to search a ship, van, title, or port. Optional Asset type, Entry kind, and Status filters appear when those values exist.</li>
-<li>Click a column heading (Dates, Asset, Title / ports, or Source) to sort. Click the same heading again to reverse. The default is Dates ascending by start date. While Dates is the sort, rows are grouped by month.</li>
-<li>To see one ship, open it from <a href="vessels.html">Vessels</a> and follow All compiled schedule entries for this ship. That uses <code>?ship=MV-####</code>, fills Free text with the ship name, limits Year to years that have entries for that ship, and still defaults to the current year when that year is in the list. Clearing Free text drops the ship filter and restores the full year list.</li>
+<li>Open <a href="schedule.html">Schedules</a>. The Ships tab is selected. Switch to Vans (or another tab when it has entries) to see that kind only. The Year menu for the selected tab defaults to the current calendar year when that year has entries for that tab; otherwise the next year with entries, or the latest past year. Use Free text to search a ship, van, title, or port. Optional Entry kind and Status filters appear when those values exist. Each tab remembers its own Year, Free text, and sort.</li>
+<li>Click a column heading to sort. Click the same heading again to reverse. The default is Dates ascending by start date. Ships keep Dates, Asset, Title / ports, and Source. Vans show Van, Host ship, Dates, and Source. Host ship names the ship that van sails on when the data lists it, with links to that ship's page and to that ship's schedule; when the host is unknown the cell says Not listed. Overlapping van rows are expected (a van can have back-to-back or overlapping assignments) and all of them display. While Dates is the sort, rows are grouped by month.</li>
+<li>To see one ship, open it from <a href="vessels.html">Vessels</a> and follow All compiled schedule entries for this ship. That uses <code>?kind=ship&amp;ship=MV-####</code>, fills Free text with the ship name, opens the Ships tab, limits Year to years that have entries for that ship, and still defaults to the current year when that year is in the list. A van id in <code>?ship=</code> (or <a href="vans.html">Lab vans</a> linking to <code>?kind=van</code>) opens the Vans tab the same way. Clearing Free text drops the ship or van filter and restores that tab's full year list.</li>
 </ol>
 <p class="mb-0">Each ship page can also show a short Next / Recent preview of compiled entries, plus the older legacy cruise table (1990-2015) and, for some ships, R2R cruise history. Sources for the compiled table are listed at the bottom of the Schedules page. R2R ingest is credited; do not treat that ingest as CC0.</p>
 </section>
@@ -142,12 +142,12 @@
 
 <section class="card mb-3" aria-labelledby="g-sci-cruises-h"><div class="card-body">
 <h3 id="g-sci-cruises-h" class="h5 card-title"><a href="schedule.html">Cruise schedules</a></h3>
-<p>Same compiled table as the top-level <a href="#schedules">Schedules</a> item. For scientists, the menu label is Cruise schedules.</p>
+<p>Same compiled table as the top-level <a href="#schedules">Schedules</a> item, including the Ships and Vans tabs. For scientists, the menu label is Cruise schedules.</p>
 <p class="small text-body-secondary">Mainly for: scientists checking compiled cruise or van dates for a ship or year.</p>
 <ol class="mb-0">
-<li>Open <a href="schedule.html">Cruise schedules</a> (or Schedules in the top menu).</li>
-<li>Pick a Year, then search or filter. Click a column heading to sort; click it again to reverse (default is start date, oldest first).</li>
-<li>From a ship page, use All compiled schedule entries for this ship to open the table with that ship already filled in. To request time on a future cruise, use <a href="ship-time.html">How to get ship time</a>, not this table.</li>
+<li>Open <a href="schedule.html">Cruise schedules</a> (or Schedules in the top menu). Pick the Ships or Vans tab.</li>
+<li>Pick a Year, then search or filter. Click a column heading to sort; click it again to reverse (default is start date, oldest first). Year and sort stay with that tab.</li>
+<li>From a ship page, use All compiled schedule entries for this ship to open the Ships tab with that ship already filled in. To request time on a future cruise, use <a href="ship-time.html">How to get ship time</a>, not this table.</li>
 </ol>
 </div></section>
 

@@ -16,18 +16,15 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Schedules</h1>
-<p class="lead text-body-secondary">Past and future cruise and van movements compiled from public sources. A year is loaded only when you choose it. Empty asset types stay hidden.</p>
+<p class="lead text-body-secondary">Past and future cruise and van movements compiled from public sources. A year is loaded only when you choose it. Tabs show only asset types that have entries.</p>
 <p class="small text-body-secondary">ais_link, visibility, and booking are reserved fields and are not populated. Equipment and aircraft have no entries in this ingest. Removed future rows are kept as cancelled, not deleted. R2R ingest is credited; do not treat that ingest as CC0.</p>
+<ul id="sched-tabs" class="nav nav-tabs mb-3 flex-wrap" role="tablist"></ul>
 <form id="sched-filters" class="card mb-3" role="search" onsubmit="return false"><div class="card-body">
 <div class="row g-3 align-items-end">
  <div class="col-12 col-md-4"><label class="form-label fw-semibold small mb-1" for="sched-year">Year</label>
   <select id="sched-year" class="form-select"></select></div>
  <div class="col-12 col-md-8"><label class="form-label fw-semibold small mb-1" for="sched-q">Free text</label>
   <input id="sched-q" class="form-control" type="search" placeholder="Ship, van, title, port" autocomplete="off"></div>
-</div>
-<div id="sched-type-wrap" class="mt-3" hidden>
- <fieldset class="mb-0"><legend class="form-label fw-semibold small mb-1">Asset type</legend>
-  <div id="sched-types" class="d-flex flex-wrap gap-2"></div></fieldset>
 </div>
 <div id="sched-kind-wrap" class="mt-3" hidden>
  <fieldset class="mb-0"><legend class="form-label fw-semibold small mb-1">Entry kind</legend>
@@ -43,7 +40,7 @@
 </div></form>
 <p id="sched-count" class="small text-body-secondary" aria-live="polite"></p>
 <div id="sched-ship" class="mb-3" hidden></div>
-<div id="sched-list"></div>
+<div id="sched-list" role="tabpanel"></div>
 <section class="card mt-4" id="sched-sources" aria-labelledby="sched-sources-h"><div class="card-body">
 <h2 id="sched-sources-h" class="h5 card-title">Sources</h2>
 <div id="sched-source-list"></div>
