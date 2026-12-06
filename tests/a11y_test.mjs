@@ -62,6 +62,7 @@ const PAGES=[
  ['operators.html',1600],
  ['resources.html',1600],
  ['about.html',1200],
+ ['guide.html',1200],
  ['platforms.html',1800],
  ['platform.html?id=whoi-alvin',2000],
  ['institutions.html',1600],

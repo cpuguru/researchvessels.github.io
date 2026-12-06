@@ -1,5 +1,5 @@
 import {fileURLToPath as __f2p} from 'node:url';const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// Top navigation: Home, Ships, Map/Tracks, Schedules, then For scientists (Cruise schedules after Get ship time), For technicians, For operators (Submit or correct a vessel after Operator profiles; hash is not aria-current), and About; keyboard open/close.
+// Top navigation: Home, Ships, Map/Tracks, Schedules, then For scientists (Cruise schedules after Get ship time), For technicians, For operators (Submit or correct a vessel after Operator portal; hash is not aria-current), and About; keyboard open/close.
 import { start, sleep } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
@@ -12,8 +12,8 @@ const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Cruise schedules','schedule.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
-  navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
-  navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
+  navOperators:{menu:'navOperatorsMenu',items:[['Operator portal','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
+  navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['How to use this site','guide.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
 };
 const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnicians:'For technicians',navOperators:'For operators',navAbout:'About'};
 const PAGE_ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html'};
@@ -86,9 +86,10 @@ const PAGES=[
   ['data-standards.html','About','Data standards',2500],
   ['resources.html','About','Resources',2500],
   ['about.html','About','About',2500],
+  ['guide.html','About','How to use this site',2500],
   ['map.html','Map/Tracks',null,6000],
-  ['operators.html','For operators','Operator profiles',2500],
-  ['operators.html#submit','For operators','Operator profiles',2500],
+  ['operators.html','For operators','Operator portal',2500],
+  ['operators.html#submit','For operators','Operator portal',2500],
   ['vehicle_condition_form.html','For operators','Uncrewed Vehicle Condition Form',2500]
 ];
 
