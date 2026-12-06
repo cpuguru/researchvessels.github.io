@@ -34,7 +34,7 @@
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
   <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">${navItems}</ul></div>
   </div></nav>
-  <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Prototype. The vessel registry, legacy cruise schedules, imported cruise tracks, and the Sailwx positions on vessel pages are real historical data; forms, accounts, and API endpoints are mockups.</div>`;
+  <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submission forms and accounts are coming soon; operators can update specs now with the <a class="alert-link" href="operators.html#specform-op-body">fillable PDF form</a>.</div>`;
 
   const footer=`<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
   <div class="row gy-2 align-items-center">
