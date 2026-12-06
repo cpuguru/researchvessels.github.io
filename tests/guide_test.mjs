@@ -1,0 +1,37 @@
+// How to use this site: page exists, About menu placement, no em or en dashes.
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const html=readFileSync(root+'guide.html','utf8');
+const app=readFileSync(root+'assets/app.js','utf8');
+const sm=readFileSync(root+'sitemap.xml','utf8');
+const DASH=/\u2013|\u2014/;
+const checks=[];
+const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
+
+ok('guide.html exists and titles How to use this site',/<title>How to use this site · ResearchVessels\.org<\/title>/.test(html)&&/<h1 class="mb-2">How to use this site<\/h1>/.test(html));
+ok('page has no em dash or en dash',!DASH.test(html));
+ok('page does not write data with innerHTML',!/innerHTML/.test(html));
+ok('page does not use the For Dummies phrase',!/For Dummies/.test(html));
+ok('external links that set target=_blank also set rel=noopener',(()=>{
+  const tags=html.match(/<a\b[^>]*>/g)||[];
+  const bad=tags.filter(t=>/target="_blank"/.test(t)&&!/\brel="noopener"/.test(t));
+  return bad.length===0;
+})());
+ok('about menu lists How to use this site immediately after About',
+  /\['about\.html','About'\],\['guide\.html','How to use this site'\]/.test(app));
+ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
+ok('sitemap lists guide.html',sm.includes('https://researchvessels.org/guide.html'));
+ok('page has on-this-page landmarks for each top-level section',
+  ['#ships','#map','#schedules','#scientists','#technicians','#operators','#about'].every(id=>html.includes('href="'+id+'"'))&&
+  /<nav aria-label="On this page"/.test(html));
+ok('h1 is unique and sections use h2 then h3',
+  (html.match(/<h1\b/g)||[]).length===1&&
+  /<h2 id="ships-h"/.test(html)&&
+  /<h3 id="g-vessels-h"/.test(html));
+
+const fails=checks.filter(c=>!c.pass);
+console.log(JSON.stringify(fails,null,1));
+console.log('guide_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
+process.exit(fails.length?1:0);

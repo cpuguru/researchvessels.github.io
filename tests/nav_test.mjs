@@ -13,7 +13,7 @@ const GROUPS={
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navOperators:{menu:'navOperatorsMenu',items:[['Operator profiles','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
-  navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
+  navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['How to use this site','guide.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html']]}
 };
 const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnicians:'For technicians',navOperators:'For operators',navAbout:'About'};
 const PAGE_ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html'};
@@ -79,6 +79,7 @@ const PAGES=[
   ['data-standards.html','About','Data standards',2500],
   ['resources.html','About','Resources',2500],
   ['about.html','About','About',2500],
+  ['guide.html','About','How to use this site',2500],
   ['map.html','Map/Tracks',null,6000],
   ['operators.html','For operators','Operator profiles',2500],
   ['operators.html#submit','For operators','Operator profiles',2500],

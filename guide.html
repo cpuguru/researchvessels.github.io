@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>How to use this site · ResearchVessels.org</title>
+<link rel="canonical" href="https://researchvessels.org/guide.html">
+<meta name="description" content="A beginner's guide to ResearchVessels.org: what each section is for and how to find ships, maps, schedules, equipment, and operator forms.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<main id="content" class="container py-4 flex-grow-1">
+<h1 class="mb-2">How to use this site</h1>
+<p class="lead text-body-secondary">A short tour of ResearchVessels.org for first-time visitors. You do not need an account to read anything here.</p>
+<p>The yellow bar at the top is a beta note: the vessel list, older cruise schedules, and cruise tracks are real historical data. Spec values are still being checked with operators. Online submission forms and accounts are coming; until then, operators can send spec updates with the fillable PDF on the operators page.</p>
+<p>Questions or a correction: <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
+
+<nav aria-label="On this page" class="mb-4">
+<ul class="nav nav-pills gap-2 flex-wrap">
+ <li class="nav-item"><a class="nav-link border" href="#ships">Ships</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#map">Map/Tracks</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#schedules">Schedules</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#scientists">For scientists</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#technicians">For technicians</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#operators">For operators</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#about">About</a></li>
+</ul>
+</nav>
+
+<section class="mb-5" id="ships" aria-labelledby="ships-h">
+<h2 id="ships-h" class="h3 mb-3">Ships</h2>
+<p class="text-body-secondary">The Ships menu is the directory of research vessels and related platforms. It is for anyone who needs a ship's identity, specs, operator, or status, and for people browsing uncrewed vehicles, institutions, or portable lab vans.</p>
+
+<section class="card mb-3" aria-labelledby="g-vessels-h"><div class="card-body">
+<h3 id="g-vessels-h" class="h5 card-title"><a href="vessels.html">Vessels</a></h3>
+<p>The vessel directory searches ships and matching platform records together. Filter by crewed or uncrewed, vehicle class, flag, type, status, size class, IMO/MMSI, or a recorded rebuild. Search matches names (including former names), call sign, IMO, MMSI, owner, operator, and homeport.</p>
+<p class="small text-body-secondary">Mainly for: scientists, operators, and anyone looking up a ship.</p>
+<ol class="mb-0">
+<li>Open <a href="vessels.html">Vessels</a> and type a name, call sign, or IMO in Search (for example Sharp or WTEP).</li>
+<li>Click a column heading (Name, Length, Built, and so on) to sort; click it again to reverse.</li>
+<li>Open a ship name to see specs, identifiers, and the rest of that record. Default status is in-service ships (not retired and not still under construction).</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-fleet-h"><div class="card-body">
+<h3 id="g-fleet-h" class="h5 card-title"><a href="fleet.html">Fleet</a></h3>
+<p>Fleet dashboards group ships by owner or operator, or by a fleet membership such as the UNOLS fleet. You can also limit the list to ships with legacy cruises funded by an agency. Charts show cruises per year from the 1990-2015 schedule database, not current UNOLS or NOAA calendars.</p>
+<p class="small text-body-secondary">Mainly for: program managers comparing a fleet's age, record completeness, and past cruise activity.</p>
+<ol class="mb-0">
+<li>Choose Show ships by Owner or Operator, then pick an organization (or All organizations).</li>
+<li>Optionally pick a Fleet membership, or an agency in the funded-by menu.</li>
+<li>Click a year bar (or set From year / To year) to filter the ship list. Click a column heading to sort.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-uncrewed-h"><div class="card-body">
+<h3 id="g-uncrewed-h" class="h5 card-title"><a href="uncrewed.html">Uncrewed</a></h3>
+<p>A summary of gliders, AUVs, ROVs, uncrewed surface and aerial vehicles, floats, and moorings in the registry. It counts records, lists institutions and support ships, and links to filtered directory views. Counts show what is in this registry, not how many vehicles exist worldwide.</p>
+<p class="small text-body-secondary">Mainly for: people looking for vehicles rather than crewed ships.</p>
+<ol class="mb-0">
+<li>Open <a href="uncrewed.html">Uncrewed</a> and use the count cards or the class table to jump into a filtered list.</li>
+<li>Follow an institution or support-ship name for that record.</li>
+<li>Use Maps and forms for the uncrewed map layer and the vehicle condition form.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-platforms-h"><div class="card-body">
+<h3 id="g-platforms-h" class="h5 card-title"><a href="platforms.html">Platforms</a></h3>
+<p>Non-ship platforms (gliders, AUVs, ROVs, submersibles, uncrewed surface and aerial vehicles, moorings, and similar) listed by the institution or group that owns or operates them. Records are compiled from public sources and are marked draft until operators confirm them.</p>
+<p class="small text-body-secondary">Mainly for: people comparing vehicles across labs and agencies.</p>
+<ol class="mb-0">
+<li>Search a name, alias, or identifier (for example Alvin or a WMO number).</li>
+<li>Filter by institution, country, crewed or uncrewed, class, or status. Group by institution is on by default.</li>
+<li>Click a platform name for specifications, sources, and access notes when those fields are filled in.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-institutions-h"><div class="card-body">
+<h3 id="g-institutions-h" class="h5 card-title"><a href="institutions.html">Institutions</a></h3>
+<p>Universities, agencies, labs, and facilities tied to ships and platforms in the registry, with vessel and platform counts (including nested groups).</p>
+<p class="small text-body-secondary">Mainly for: finding who operates a fleet or which vehicles sit under a lab.</p>
+<ol class="mb-0">
+<li>Search a name (WHOI, NOAA, JAMSTEC) or filter by country and type.</li>
+<li>Click a column heading to sort by name, type, country, or counts.</li>
+<li>Open an institution for its groups, platforms, and matching ships.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-vans-h"><div class="card-body">
+<h3 id="g-vans-h" class="h5 card-title"><a href="vans.html">Lab vans</a></h3>
+<p>Portable laboratory vans in the East Coast Van Pool (University of Delaware) and the West Coast Van Pool (Oregon State University), grouped by lab type, plus notes on a few other programs. Specs appear only when a source page states them. This page does not show van availability.</p>
+<p class="small text-body-secondary">Mainly for: scientists and technicians planning extra lab space on Academic Research Fleet ships.</p>
+<ol class="mb-0">
+<li>Open <a href="vans.html">Lab vans</a> and jump to a type (general purpose, wet, isotope, and so on).</li>
+<li>Follow a van name to the pool's own page for that unit.</li>
+<li>Schedule a van on the pool site linked under <a href="vans.html#scheduling">Scheduling</a>, not on this site.</li>
+</ol>
+</div></section>
+</section>
+
+<section class="mb-5" id="map" aria-labelledby="map-h">
+<h2 id="map-h" class="h3 mb-3"><a href="map.html">Map/Tracks</a></h2>
+<p>The <a href="map.html">Where were ships?</a> map shows AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) when the page opens. You can draw a box, pick years, and turn on imported cruise tracks (R2R / NCEI) or active uncrewed deployments (IOOS gliders and Argo floats). Cruise tracks stay off until you turn them on. Only ships in the track index have imported tracks; nothing is drawn from schedules by guesswork.</p>
+<p class="small text-body-secondary">Mainly for: anyone asking which research ships were in an area, and for looking at imported cruise lines.</p>
+<ol>
+<li>Click Draw an area, then drag a box on the map (or use a preset such as Gulf of Mexico). Results list ships whose loaded tracks or AIS positions cross that box.</li>
+<li>To see imported cruise lines, turn on Cruise tracks (R2R / NCEI). Use From year / To year and the month window if you want a shorter span.</li>
+<li>To see one ship's tracks with its cruise tables, open that ship from <a href="vessels.html">Vessels</a>, go to Where it's been, and use Show track on a cruise when tracks exist. The AIS Vessel menu on the map filters AIS positions, not the cruise-track layer.</li>
+</ol>
+<p>The older <a href="tracks.html">tracks.html</a> address redirects here with cruise tracks turned on.</p>
+</section>
+
+<section class="mb-5" id="schedules" aria-labelledby="schedules-h">
+<h2 id="schedules-h" class="h3 mb-3">Schedules</h2>
+<p>There is no separate Schedules item in the top menu. Past cruises live on each ship's page. This site does not publish upcoming cruise calendars.</p>
+<p class="small text-body-secondary">Mainly for: people looking up where a ship went, not for booking the next cruise.</p>
+<ol class="mb-0">
+<li>Open a ship from <a href="vessels.html">Vessels</a>. If the ship has a published operator or UNOLS schedule link, it appears with the identity fields.</li>
+<li>Scroll to Cruise history (R2R) when that block is present: filter by year or cruise type, or click a year bar. Use Show track when that cruise has imported navigation.</li>
+<li>The legacy schedule table (1990-2015) lists newest first. Use the Year menu to show one year. Data links search NCEI by ship and dates, and link to R2R when a cruise id was joined.</li>
+</ol>
+<p class="mt-3 mb-0">For current and future schedules, use the operator pages collected on <a href="ship-time.html">How to get ship time</a> and the <a href="about.html#faq">FAQ</a> (UNOLS vessel schedules and NOAA OMAO Ship Finder). Van booking is on the pool sites, not here.</p>
+</section>
+
+<section class="mb-5" id="scientists" aria-labelledby="scientists-h">
+<h2 id="scientists-h" class="h3 mb-3">For scientists</h2>
+<p class="text-body-secondary">This menu points to ship-time instructions, equipment search, and instrument manuals. Cruise lists are on ship pages, as in <a href="#schedules">Schedules</a> above. There is no Cruise schedules link in the For scientists menu today.</p>
+
+<section class="card mb-3" aria-labelledby="g-shiptime-h"><div class="card-body">
+<h3 id="g-shiptime-h" class="h5 card-title"><a href="ship-time.html">Get ship time</a></h3>
+<p>Pointers to public pages where ship time is requested (U.S. Academic Research Fleet / UNOLS, NOAA, Schmidt Ocean Institute, and several national fleets). Apply on the program's own site. Eligibility and deadlines are those of the current call. This page does not take applications.</p>
+<p class="small text-body-secondary">Mainly for: principal investigators and students planning sea time.</p>
+<ol class="mb-0">
+<li>Open <a href="ship-time.html">How to get ship time</a> and pick the fleet that matches your work.</li>
+<li>Follow the official link (for example Marine Facilities Planning at mfp.us for the U.S. academic fleet) and read the current call there.</li>
+<li>For spare berths and training opportunities, use the Spare berths section on that page.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-sci-cruises-h"><div class="card-body">
+<h3 id="g-sci-cruises-h" class="h5 card-title">Cruise schedules</h3>
+<p>Upcoming schedules are not hosted here. Historical cruises (legacy 1990-2015 and, for some ships, R2R cruise history) are on the ship page. See <a href="#schedules">Schedules</a>.</p>
+<p class="small text-body-secondary">Mainly for: scientists checking past work in an area, or finding the operator's current calendar.</p>
+<ol class="mb-0">
+<li>Find the ship in <a href="vessels.html">Vessels</a> and open it.</li>
+<li>Use the Year filter on the legacy table, or year and type on the R2R table, to narrow the list.</li>
+<li>For dates still ahead, follow the UNOLS or operator schedule link on the ship page, or the links on <a href="ship-time.html">How to get ship time</a>.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-eq-h"><div class="card-body">
+<h3 id="g-eq-h" class="h5 card-title"><a href="equipment-search.html">Equipment search</a></h3>
+<p>Find ships by vessel name, free text (make or model), compiled capability flags, and R2R device types. A ship is listed only when it matches the selected vessel and has every capability and every device type you select. Personal contacts are never shown. This search does not use the private NSF Ship Condition Form database.</p>
+<p class="small text-body-secondary">Mainly for: scientists matching gear to a ship, and technicians checking an inventory snapshot.</p>
+<ol class="mb-0">
+<li>Open <a href="equipment-search.html">Equipment search</a>. Type a model (for example EM124) or pick one vessel.</li>
+<li>Open More filters for capability checkboxes and R2R device types. Selecting more than one requires the ship to have all of them.</li>
+<li>Open a ship name for the full record. Clear filters to start over.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-man-h"><div class="card-body">
+<h3 id="g-man-h" class="h5 card-title"><a href="manuals.html">Manuals</a></h3>
+<p>Links to official instrument manuals, calibration pages, and R2R references for the equipment categories used on this site. ResearchVessels.org does not host the files. A manufacturer site may require a login.</p>
+<p class="small text-body-secondary">Mainly for: scientists and technicians who need the vendor or R2R page for an instrument.</p>
+<ol class="mb-0">
+<li>Open <a href="manuals.html">Manuals and calibration</a>.</li>
+<li>Use Filter categories, or the on-this-page pills, to jump to a group.</li>
+<li>Follow a link to the publisher's site. To suggest a missing manual, email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</li>
+</ol>
+</div></section>
+</section>
+
+<section class="mb-5" id="technicians" aria-labelledby="technicians-h">
+<h2 id="technicians-h" class="h3 mb-3">For technicians</h2>
+<p class="text-body-secondary">The same manuals, equipment search, and lab vans as above, plus data-format links and a printable uncrewed-vehicle checklist.</p>
+
+<section class="card mb-3" aria-labelledby="g-tech-man-h"><div class="card-body">
+<h3 id="g-tech-man-h" class="h5 card-title"><a href="manuals.html">Manuals</a></h3>
+<p>Same page as in For scientists: manufacturer and R2R links, filtered by category. See <a href="#g-man-h">Manuals</a>.</p>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-tech-eq-h"><div class="card-body">
+<h3 id="g-tech-eq-h" class="h5 card-title"><a href="equipment-search.html">Equipment search</a></h3>
+<p>Same search as in For scientists. See <a href="#g-eq-h">Equipment search</a>.</p>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-std-h"><div class="card-body">
+<h3 id="g-std-h" class="h5 card-title"><a href="data-standards.html">Data standards</a></h3>
+<p>Official formats, quality tools, metadata vocabularies, and archives used by marine technicians. Each link opens the publisher's page. This site does not host the standards or tools.</p>
+<p class="small text-body-secondary">Mainly for: marine technicians and data managers.</p>
+<ol class="mb-0">
+<li>Open <a href="data-standards.html">Data standards and tools</a>.</li>
+<li>Filter by category, publisher, or name, or use the on-this-page pills.</li>
+<li>Follow a link for the current official page.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-tech-vans-h"><div class="card-body">
+<h3 id="g-tech-vans-h" class="h5 card-title"><a href="vans.html">Lab vans</a></h3>
+<p>Same van catalogue as in Ships. See <a href="#g-vans-h">Lab vans</a>.</p>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-vcf-h"><div class="card-body">
+<h3 id="g-vcf-h" class="h5 card-title"><a href="vehicle_condition_form.html">Uncrewed Vehicle Condition Form</a></h3>
+<p>A draft, printable pre-deployment checklist for gliders, AUVs, ROVs, USVs, towed systems, and floats (hull, batteries, communications, abort, tracking, launch gear, sensors, software, insurance and permits). It is not an official inspection record. Everything you type stays in the browser unless you print, download, or email it yourself.</p>
+<p class="small text-body-secondary">Mainly for: technicians and operators preparing an uncrewed vehicle.</p>
+<ol class="mb-0">
+<li>Open the <a href="vehicle_condition_form.html">Uncrewed Vehicle Condition Form</a>.</li>
+<li>Optionally search the registry to prefill a known vehicle, then work through the checks.</li>
+<li>Print the page, download the file, or start an email draft from the form. Nothing is uploaded to ResearchVessels.org.</li>
+</ol>
+</div></section>
+</section>
+
+<section class="mb-5" id="operators" aria-labelledby="operators-h">
+<h2 id="operators-h" class="h3 mb-3">For operators</h2>
+<p class="text-body-secondary">The operators page is a prototype portal for updating a ship record. The first menu item is labelled Operator profiles; the page itself is the operator portal (Core profile, PDF, and a closed online form), not a public directory of operator organizations. Use <a href="institutions.html">Institutions</a> for that list.</p>
+
+<section class="card mb-3" aria-labelledby="g-op-h"><div class="card-body">
+<h3 id="g-op-h" class="h5 card-title"><a href="operators.html">Operator profiles</a></h3>
+<p>Choose a vessel and review a Core profile: about 40 facts plus equipment cards, with published values filled in so you can confirm or correct them. You can preview a change set, download a PDF, or print. Submit for review on that form is disabled in this prototype. A longer Ship Condition Form lives separately at <a href="https://scf.researchvessels.org" target="_blank" rel="noopener">scf.researchvessels.org</a>.</p>
+<p class="small text-body-secondary">Mainly for: marine superintendents and technicians who keep ship facts current.</p>
+<ol class="mb-0">
+<li>Open <a href="operators.html">Operator portal</a> and pick a vessel.</li>
+<li>Tick Include this section for the parts you want, edit fields, then Preview change set or Download PDF / Print.</li>
+<li>Email the result to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Nothing is published until an editor reviews it.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-submit-h"><div class="card-body">
+<h3 id="g-submit-h" class="h5 card-title"><a href="operators.html#submit">Submit or correct a vessel</a></h3>
+<p>A short web form for a correction to a listed vessel or a note about a vessel not yet listed. <strong>Online submissions are not open yet</strong>, so Submit is turned off. Use the fillable PDF and email route on the same page for a full specification. You can also write to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
+<p class="small text-body-secondary">Mainly for: operators sending a small correction now, without waiting for accounts.</p>
+<ol class="mb-0">
+<li>Open <a href="operators.html#submit">Submit or correct a vessel</a> to see the form and the closed-state notice.</li>
+<li>Use the fillable PDF linked in the spec-form section (also linked from the yellow beta bar) and email it to ships@oceandata.org.</li>
+<li>On a ship page, Suggest a correction jumps to this form with that vessel selected; Submit is still closed until online intake opens.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-op-vcf-h"><div class="card-body">
+<h3 id="g-op-vcf-h" class="h5 card-title"><a href="vehicle_condition_form.html">Uncrewed Vehicle Condition Form</a></h3>
+<p>Same private checklist as in For technicians. See <a href="#g-vcf-h">Uncrewed Vehicle Condition Form</a>.</p>
+</div></section>
+</section>
+
+<section class="mb-5" id="about" aria-labelledby="about-h">
+<h2 id="about-h" class="h3 mb-3">About</h2>
+<p class="text-body-secondary">Background, related links, technician data-format links, and common questions. This guide sits in the same menu, just after About.</p>
+
+<section class="card mb-3" aria-labelledby="g-res-h"><div class="card-body">
+<h3 id="g-res-h" class="h5 card-title"><a href="resources.html">Resources</a></h3>
+<p>Meetings and events for the research-vessel community, research data links, other websites that list research ships, and an archive of older technical links. Event dates are taken from the organizer's own page.</p>
+<p class="small text-body-secondary">Mainly for: anyone looking for meetings, related directories, or archived link lists.</p>
+<ol class="mb-0">
+<li>Open <a href="resources.html">Resources</a> and use the on-this-page links (events, research links, other sites, archive).</li>
+<li>Follow an event or directory link to the organizer's site (those links open in a new tab).</li>
+<li>Instrument manuals, data standards, and ship-time instructions have their own pages, also linked from Resources.</li>
+</ol>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-about-std-h"><div class="card-body">
+<h3 id="g-about-std-h" class="h5 card-title"><a href="data-standards.html">Data standards</a></h3>
+<p>Same list as in For technicians. See <a href="#g-std-h">Data standards</a>.</p>
+</div></section>
+
+<section class="card mb-3" aria-labelledby="g-faq-h"><div class="card-body">
+<h3 id="g-faq-h" class="h5 card-title"><a href="faq.html">FAQ</a></h3>
+<p>The FAQ item opens a short redirect to the questions on the <a href="about.html#faq">About page</a>: where to find upcoming schedules, what happened to old ship pages, how to update a ship's information, why pages stay light, and how to reuse the compiled data (CC BY 4.0, with credit).</p>
+<p class="small text-body-secondary">Mainly for: first-time visitors and people arriving from old bookmarks.</p>
+<ol class="mb-0">
+<li>Use <a href="about.html#faq">Frequently asked questions</a> on the About page (or the FAQ menu item, which lands there).</li>
+<li>For history, license, and what the status labels mean, stay on <a href="about.html">About ResearchVessels.org</a>.</li>
+<li>To reuse the registry, read the license section and credit: Data compiled by Doug White / researchvessels.org, plus each fact's original source where one is shown.</li>
+</ol>
+</div></section>
+</section>
+
+<p class="text-body-secondary mb-0">Still stuck? Write to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. This guide describes the pages as they work today and will need an update when online submissions open.</p>
+</main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
