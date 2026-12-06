@@ -25,6 +25,7 @@ ok('submit.js keeps the Worker origin in one CONFIG constant',
   &&submitJs.includes("TURNSTILE_SITE_KEY:'0x4AAAAAAGe4gPQv-SuH6BY-'")
   &&submitJs.includes("TURNSTILE_ACTION:'submit'")
   &&submitJs.includes("ENTITY_KIND:'van'")
+  &&submitJs.includes('SUBMISSIONS_OPEN:false')
   &&submitJs.includes("CONFIG.API_BASE+'/api/submit'")
   &&!/0x4AAAAAAGe4gPQv-SuH6BY-.{0,40}secret/i.test(submitJs));
 ok('submit.js posts JSON with Turnstile token, honeypot, and form_opened_at field names from the Worker',
@@ -51,6 +52,12 @@ ok('operators page hosts the online form beside the PDF card and the closed noti
   &&operatorsHtml.includes('https://researchvessels-api.dougwhite.workers.dev')
   &&operatorsHtml.includes('https://api.researchvessels.org')
   &&operatorsHtml.includes('ships@oceandata.org')
+  &&operatorsHtml.includes('id="rv-submit-send"')
+  &&/id="rv-submit-send"[^>]*\bdisabled\b/.test(operatorsHtml)
+  &&operatorsHtml.includes('aria-disabled="true"')
+  &&operatorsHtml.includes('The Core profile and spec builder stay on your device')
+  &&operatorsHtml.includes('The online form below sends what you submit to ResearchVessels.org for review')
+  &&!/Nothing you enter here is sent/.test(operatorsHtml)
   &&!DASH.test(operatorsHtml)
   &&!/submit[\s\S]{0,200}innerHTML/.test(operatorsHtml));
 ok('Turnstile and the Worker origin stay off pages that do not host the form',
@@ -80,10 +87,12 @@ const rendered=await ev(`(()=>{
   const scripts=[...document.scripts].map(s=>s.src||'');
   const labels=[...form.querySelectorAll('label')].map(l=>l.getAttribute('for'));
   const live=document.getElementById('rv-submit-status');
+  const btn=document.getElementById('rv-submit-send');
+  const banner=document.querySelector('#content > .alert-warning[role="note"]');
   const r=form?form.getBoundingClientRect():null;
   return {
     form:!!form,
-    closed:!!(closed&&/not open yet/i.test(closed.textContent||'')&&closed.querySelector('a[href="#specform-op-body"]')),
+    closed:!!(closed&&/not open yet/i.test(closed.textContent||'')&&/Submit is turned off/i.test(closed.textContent||'')&&closed.querySelector('a[href="#specform-op-body"]')),
     pdf:!!pdf,
     submitJs:scripts.some(s=>/assets\\/submit\\.js/.test(s)),
     turnstile:scripts.some(s=>/challenges\\.cloudflare\\.com/.test(s)),
@@ -95,7 +104,11 @@ const rendered=await ev(`(()=>{
     open:panels.filter(p=>p.classList.contains('show')).length,
     expand:(document.getElementById('core-expand-all')||{}).textContent||'',
     visible:!!(r&&r.bottom>0&&r.top<window.innerHeight),
-    home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||''
+    home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||'',
+    btnDisabled:!!(btn&&btn.disabled),
+    btnAria:btn?btn.getAttribute('aria-disabled'):null,
+    flag:window.RV_SUBMIT&&window.RV_SUBMIT.CONFIG&&window.RV_SUBMIT.CONFIG.SUBMISSIONS_OPEN===false,
+    banner:banner?banner.textContent:''
   };
 })()`);
 ok('online form renders with closed notice, labels, and #submit selected for Atlantis',
@@ -103,11 +116,38 @@ ok('online form renders with closed notice, labels, and #submit selected for Atl
   &&rendered.live&&rendered.labels&&rendered.kind
   &&/MV-0112/.test(rendered.vessel)&&rendered.hash==='#submit'
   &&rendered.open===0&&rendered.expand==='Expand all'&&rendered.visible
-  &&rendered.home==='Home',rendered);
+  &&rendered.home==='Home'
+  &&rendered.btnDisabled&&rendered.btnAria==='true'&&rendered.flag
+  &&/Core profile and spec builder stay on your device/.test(rendered.banner)
+  &&/online form below sends what you submit/.test(rendered.banner)
+  &&!/Nothing you enter here is sent/.test(rendered.banner),rendered);
 
 await ev(`document.getElementById('submit').scrollIntoView({block:'start'})`);
 await sleep(200);
 await shot('submit_form_1280.png',false);
+
+const blocked=await ev(`(async()=>{
+  let posted=false;
+  window.fetch=async function(url){
+    if(String(url).indexOf('/api/submit')>=0){
+      posted=true;
+      return new Response(JSON.stringify({accepted:true,reference:'x'}),{status:202,headers:{'content-type':'application/json'}});
+    }
+    return new Response('{}');
+  };
+  const btn=document.getElementById('rv-submit-send');
+  btn.click();
+  document.getElementById('rv-submit-form').requestSubmit();
+  const closed=document.getElementById('rv-submit-closed');
+  return {
+    posted,
+    disabled:!!btn.disabled,
+    aria:btn.getAttribute('aria-disabled'),
+    closed:!!(closed&&/Submit is turned off/i.test(closed.textContent||'')&&closed.querySelector('a[href="#specform-op-body"]'))
+  };
+})()`);
+ok('closed CONFIG flag keeps Submit disabled and does not POST',
+  blocked&&blocked.posted===false&&blocked.disabled&&blocked.aria==='true'&&blocked.closed,blocked);
 
 const posted=await ev(`(async()=>{
   const orig=window.fetch;
@@ -137,8 +177,11 @@ const posted=await ev(`(async()=>{
   document.getElementById('rv-submit-notes').value='Draft figure on the public page needs a check.';
   document.getElementById('rv-submit-authority').checked=true;
   document.getElementById('rv-submit-license').checked=true;
+  window.RV_SUBMIT.setOpen(true);
   window.RV_SUBMIT.setToken('token-value');
   window.RV_SUBMIT.setOpenedAt(Date.now()-10000);
+  const btn=document.getElementById('rv-submit-send');
+  const before={disabled:!!btn.disabled,aria:btn.getAttribute('aria-disabled')};
   await window.RV_SUBMIT.submit();
   const status=document.getElementById('rv-submit-status');
   let body=null;
@@ -150,7 +193,11 @@ const posted=await ev(`(async()=>{
     statusHtml:status?status.innerHTML:'',
     link:status&&status.querySelector('a')?status.querySelector('a').getAttribute('href'):'',
     hidden:!!(status&&status.hidden),
-    inj:status?status.querySelectorAll('img,script').length:0
+    inj:status?status.querySelectorAll('img,script').length:0,
+    before,
+    afterDisabled:!!btn.disabled,
+    afterAria:btn.getAttribute('aria-disabled'),
+    flag:window.RV_SUBMIT.CONFIG.SUBMISSIONS_OPEN
   };
 })()`);
 ok('mocked 403 submissions_closed shows the closed notice and posts the Worker field names',
@@ -167,7 +214,9 @@ ok('mocked 403 submissions_closed shows the closed notice and posts the Worker f
   &&/not open yet/i.test(posted.statusText)
   &&posted.link==='#specform-op-body'
   &&!/<img|<script/i.test(posted.statusHtml)
-  &&posted.inj===0&&posted.hidden===false,posted);
+  &&posted.inj===0&&posted.hidden===false
+  &&posted.before&&posted.before.disabled===false&&posted.before.aria===null
+  &&posted.afterDisabled&&posted.afterAria==='true'&&posted.flag===false,posted);
 
 const rate=await ev(`(async()=>{
   window.fetch=async function(url){
@@ -176,6 +225,7 @@ const rate=await ev(`(async()=>{
     }
     return new Response('{}');
   };
+  window.RV_SUBMIT.setOpen(true);
   window.RV_SUBMIT.setToken('token-value');
   window.RV_SUBMIT.setOpenedAt(Date.now()-10000);
   await window.RV_SUBMIT.submit();

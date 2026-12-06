@@ -1,15 +1,16 @@
 /* Public vessel-spec intake. Posts JSON to POST /api/submit.
    One CONFIG object holds the Worker origin (move it to api.researchvessels.org
-   later), the Turnstile site key, and the only entity_kind the Worker accepts.
-   Rendering uses createElement and textContent only. Turnstile loads only when
-   this form is on the page. */
+   later), the Turnstile site key, the only entity_kind the Worker accepts, and
+   SUBMISSIONS_OPEN (flip to true in stage 4). Rendering uses createElement and
+   textContent only. Turnstile loads only when this form is on the page. */
 (function(){
 'use strict';
 const CONFIG={
  API_BASE:'https://researchvessels-api.dougwhite.workers.dev',
  TURNSTILE_SITE_KEY:'0x4AAAAAAGe4gPQv-SuH6BY-',
  TURNSTILE_ACTION:'submit',
- ENTITY_KIND:'van'
+ ENTITY_KIND:'van',
+ SUBMISSIONS_OPEN:false
 };
 const TURNSTILE_SRC='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const MIN_FILL_MS=3000;
@@ -58,14 +59,28 @@ function pdfLink(){
  a.textContent=PDF_LINK;
  return a;
 }
+function submissionsOpen(){return CONFIG.SUBMISSIONS_OPEN===true}
 function closedParts(prefix){
- return [prefix||CLOSED_MSG,'. Please use the ',pdfLink(),' for now.'];
+ return [prefix||CLOSED_MSG,', so Submit is turned off. Please use the ',pdfLink(),' for now.'];
 }
 function showClosedNotice(){
  const box=$('rv-submit-closed');
  if(!box)return;
  setLive(box,'alert alert-info mb-3',closedParts(CLOSED_MSG));
  box.hidden=false;
+}
+function hideClosedNotice(){
+ const box=$('rv-submit-closed');
+ if(box)box.hidden=true;
+}
+function syncClosedUi(){
+ if(submissionsOpen())hideClosedNotice();
+ else showClosedNotice();
+ setBusy(false);
+}
+function markServerClosed(){
+ CONFIG.SUBMISSIONS_OPEN=false;
+ syncClosedUi();
 }
 function showStatus(kind,parts){
  const el=$('rv-submit-status');
@@ -387,14 +402,22 @@ function prefillFromQuery(){
 
 function setBusy(busy){
  const btn=$('rv-submit-send');
- if(btn){
-  btn.disabled=!!busy;
-  btn.setAttribute('aria-busy',busy?'true':'false');
- }
+ if(!btn)return;
+ const closed=!submissionsOpen();
+ btn.disabled=closed||!!busy;
+ if(closed)btn.setAttribute('aria-disabled','true');
+ else btn.removeAttribute('aria-disabled');
+ btn.setAttribute('aria-busy',busy?'true':'false');
 }
 
 async function onSubmit(ev){
  if(ev)ev.preventDefault();
+ if(!submissionsOpen()){
+  showClosedNotice();
+  showStatus('info',closedParts());
+  setBusy(false);
+  return {ok:false,reason:'closed'};
+ }
  clearErrors();
  const built=buildPayload(turnstileToken);
  if(built.urlError){
@@ -414,7 +437,7 @@ async function onSubmit(ev){
   const result=await postPayload(built.payload);
   const msg=messageFor(result.status,result.body);
   showStatus(msg.kind,msg.parts);
-  if(result.status===403&&result.body&&result.body.error==='submissions_closed')showClosedNotice();
+  if(result.status===403&&result.body&&result.body.error==='submissions_closed')markServerClosed();
   if(result.status>=200&&result.status<300)resetTurnstile();
   else resetTurnstile();
   return {ok:result.status>=200&&result.status<300,status:result.status,body:result.body};
@@ -447,7 +470,7 @@ function bind(){
  document.addEventListener('rv-theme',function(){
   if(window.turnstile)renderTurnstile();
  });
- showClosedNotice();
+ syncClosedUi();
  prefillFromQuery();
  form.addEventListener('focusin',function onFocus(){
   form.removeEventListener('focusin',onFocus);
@@ -471,6 +494,7 @@ window.RV_SUBMIT={
  loadTurnstile:loadTurnstile,
  setToken:function(t){turnstileToken=typeof t==='string'?t:''},
  setOpenedAt:function(t){openedAt=typeof t==='number'?t:nowMs()},
+ setOpen:function(v){CONFIG.SUBMISSIONS_OPEN=!!v;syncClosedUi()},
  prefillFromQuery:prefillFromQuery,
  populateList:populateList
 };

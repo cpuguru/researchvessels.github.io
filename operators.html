@@ -12,7 +12,7 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-3">Operator portal</h1>
-<div class="alert alert-warning" role="note"><strong>Prototype. Nothing you enter here is sent.</strong> You can save a section in this browser only. Preview builds a suggestion for review. Nothing is published from this page. In production, an approved suggestion updates the public record, your API feed, and your website widgets.</div>
+<div class="alert alert-warning" role="note"><strong>Prototype.</strong> The Core profile and spec builder stay on your device. You can save a section in this browser only. Preview builds a suggestion for review. The online form below sends what you submit to ResearchVessels.org for review; nothing is published until it is reviewed. In production, an approved suggestion updates the public record, your API feed, and your website widgets.</div>
 <div class="row g-4">
 <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">1 · Update once</div><h3 class="h5 card-title mt-1">One form for specs and contacts</h3><p class="card-text text-body-secondary">Fields you've already given us are pre-filled. Every change records who made it and the source, and is reviewed before it's published.</p></div></div></div>
 <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">2 · Use it in-house</div><h3 class="h5 card-title mt-1">Your data back, as JSON or CSV</h3><p class="card-text text-body-secondary">A private API key gives you your fleet as JSON, CSV, or GeoJSON for schedulers, dashboards, and reports. No retyping.</p></div></div></div>
@@ -50,7 +50,7 @@
 <section class="card mt-4" aria-labelledby="rv-submit-h" id="submit"><div class="card-body" id="rv-submit-body">
 <h3 class="h5 card-title" id="rv-submit-h">Submit a vessel spec online</h3>
 <p class="small mb-3">Send a short correction or a new-vessel note for review. The full specification still goes by the <a href="#specform-op-body">fillable PDF and email</a> route to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Nothing is published until it is reviewed.</p>
-<div class="alert alert-info mb-3" role="status" id="rv-submit-closed">Online submissions are not open yet. Please use the <a class="alert-link" href="#specform-op-body">email and fillable PDF route</a> for now.</div>
+<div class="alert alert-info mb-3" role="status" id="rv-submit-closed">Online submissions are not open yet, so Submit is turned off. Please use the <a class="alert-link" href="#specform-op-body">email and fillable PDF route</a> for now.</div>
 <form id="rv-submit-form" novalidate>
 <fieldset class="mb-3">
 <legend class="form-label fw-semibold small mb-2" id="rv-submit-kind-legend">Submission type</legend>
@@ -151,7 +151,7 @@
 <div id="rv-submit-turnstile" aria-describedby="rv-submit-err-turnstile"></div>
 <div class="form-text text-danger" id="rv-submit-err-turnstile" hidden></div>
 </div>
-<p class="mb-0"><button type="submit" class="btn btn-primary" id="rv-submit-send">Submit for review</button></p>
+<p class="mb-0"><button type="submit" class="btn btn-primary" id="rv-submit-send" disabled aria-disabled="true" aria-describedby="rv-submit-closed">Submit for review</button></p>
 </form>
 <div class="alert alert-info mt-3 mb-0" id="rv-submit-status" role="status" aria-live="polite" hidden></div>
 </div></section>
