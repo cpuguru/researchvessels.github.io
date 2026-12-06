@@ -16,18 +16,24 @@ const ST=`({on:document.getElementById('trk-on').checked,n:+document.getElementB
  layers:window.__rvMapLayers||null})`;
 const FOLD=`(()=>{
   const m=document.getElementById('map'),about=document.getElementById('trk-about'),tools=document.querySelector('.rv-map-tools');
+  const resEl=document.getElementById('results');
   const r=m&&m.getBoundingClientRect();
+  const rr=resEl&&resEl.getBoundingClientRect();
   const canvas=m&&m.querySelector('canvas');
   const order=about?m.compareDocumentPosition(about):0;
   const toolsAfter=tools?m.compareDocumentPosition(tools):0;
+  const resAfter=resEl?m.compareDocumentPosition(resEl):0;
   return {
     top:r&&r.top, bottom:r&&r.bottom, height:r&&r.height, width:r&&r.width,
     vh:innerHeight, vw:innerWidth, y:scrollY,
     before:!!(about&&(order&Node.DOCUMENT_POSITION_FOLLOWING)),
     toolsAfter:!!(tools&&(toolsAfter&Node.DOCUMENT_POSITION_FOLLOWING)),
+    resAfter:!!(resEl&&(resAfter&Node.DOCUMENT_POSITION_FOLLOWING)),
+    resInTools:!!(tools&&resEl&&tools.contains(resEl)),
+    resTop:rr&&rr.top, resW:rr&&rr.width,
     canvas:!!canvas, cw:canvas&&canvas.clientWidth, ch:canvas&&canvas.clientHeight,
     draw:!!document.getElementById('draw'), tm0:!!document.getElementById('tm0'),
-    res:!!document.getElementById('results')
+    res:!!resEl
   };
 })()`;
 await viewport(1280,800,false);
@@ -58,6 +64,11 @@ ok('map.html map container appears before the long explanatory text',
   &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('id="trk-about"')
   &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('About this data')
   &&mapHtml.indexOf('id="trk-about"')>mapHtml.indexOf('id="map-about"'));
+ok('map.html This area / Results panel follows the map container, not the side tools',
+  mapHtml.indexOf('id="map"')>=0
+  &&mapHtml.indexOf('id="results"')>mapHtml.indexOf('id="map"')
+  &&mapHtml.indexOf('id="results"')<mapHtml.indexOf('class="rv-map-tools"')
+  &&mapHtml.indexOf('textContent=\'This area\'')>=0);
 ok('map.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
   &&/All years is the default\. Imported cruise tracks stay off until you turn them on\./.test(mapHtml)
@@ -102,11 +113,16 @@ ok('map.html: uncrewed layer still off by default, no feed request',!s.dep&&/^Of
 ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
 let fold1280=await ev(FOLD);
 for(let i=0;i<20&&!(fold1280&&fold1280.canvas);i++){await sleep(200);fold1280=await ev(FOLD)}
-ok('map.html at 1280x800: map top is in the first viewport, before About this data',
-  fold1280&&fold1280.top>=0&&fold1280.top<fold1280.vh&&fold1280.y===0
+ok('map.html at 1280x800: map is fully in the first viewport, before About this data',
+  fold1280&&fold1280.top>=0&&fold1280.bottom<=fold1280.vh&&fold1280.y===0
   &&fold1280.before&&fold1280.toolsAfter&&fold1280.canvas
   &&fold1280.draw&&fold1280.tm0&&fold1280.res
   &&fold1280.cw>100&&Math.abs(fold1280.cw-fold1280.width)<4,
+  fold1280);
+ok('map.html at 1280x800: This area / Results sits below the map at map-column width',
+  fold1280&&fold1280.resAfter&&fold1280.resInTools===false
+  &&fold1280.resTop>=fold1280.bottom-1
+  &&Math.abs(fold1280.resW-fold1280.width)<8,
   fold1280);
 await viewport(1280,900,false);
 const parsed=await ev(`(()=>{const P=window.__rvMapParse;if(!P)return {missing:true};return {
@@ -417,6 +433,11 @@ ok('map.html at 375 width: map top is in the first viewport, before About this d
   &&fold375.before&&fold375.toolsAfter&&fold375.canvas
   &&fold375.draw&&fold375.tm0&&fold375.res
   &&fold375.cw>100&&Math.abs(fold375.cw-fold375.width)<4,
+  fold375);
+ok('map.html at 375 width: This area / Results sits below the map, not in the tools column',
+  fold375&&fold375.resAfter&&fold375.resInTools===false
+  &&fold375.resTop>=fold375.bottom-1
+  &&Math.abs(fold375.resW-fold375.width)<8,
   fold375);
 for(const [p,n] of [['map.html?bbox=-98,18,-80,31','map_gulf_of_mexico'],['map.html','map_default'],['map.html?bbox=-76,36,-72,40','map_midatlantic'],['map.html?tracks=off','map_tracks_off']]){await nav(p,7000);
  const o=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})`);ok('375px '+p+': no horizontal overflow',o.sw<=o.cw+1,o);await shot(n+'_375.png',true);}

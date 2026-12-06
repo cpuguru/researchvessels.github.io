@@ -1,7 +1,7 @@
 import {fileURLToPath as __f2p} from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import {start, AUDIT} from './lib.mjs';
+import {start, sleep, AUDIT} from './lib.mjs';
 const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));
 const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8831/';
@@ -100,9 +100,10 @@ ok('vessel map is a labelled region with a text alternative, and cruise tables u
 const can=await ev(`document.querySelector('link[rel="canonical"]')&&document.querySelector('link[rel="canonical"]').getAttribute('href')`);
 ok('interactive vessel page sets a canonical to the matching static record',can==='https://researchvessels.org/vessels/MV-0423.html',can);
 
-await nav('map.html',1500);
-const map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent')};})()`);
-ok('where-were-ships map is a labelled region and keeps a text list of cruises',map&&map.role==='region'&&/lists beside the map/.test(map.label||'')&&map.list===true,map);
+await nav('map.html',2200);
+let map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent'),path:location.pathname};})()`);
+for(let i=0;i<20&&!(map&&map.role==='region'&&map.list);i++){await sleep(200);map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent'),path:location.pathname};})()`)}
+ok('where-were-ships map is a labelled region and keeps a text list of cruises',map&&map.role==='region'&&/lists below the map/.test(map.label||'')&&map.list===true,map);
 
 await nav('about.html',800);
 const links=await ev(AUDIT);
