@@ -362,23 +362,24 @@ function confirmationMap(fields,overlay,extra){
  });
  return out;
 }
-function pageContext(){
- const jsonEl=document.getElementById('rv-specform-prefill');
- if(jsonEl){
-  let parsed={};
-  try{parsed=JSON.parse(jsonEl.textContent||'{}')}catch(err){parsed={}}
-  return {
-   vessel_id:pdfText(parsed.vessel_id||'',40),
-   vessel_name:pdfText(parsed.vessel_name||'',120),
-   fields:parsed.fields&&typeof parsed.fields==='object'?parsed.fields:{},
-   confirm:parsed.confirm&&typeof parsed.confirm==='object'?parsed.confirm:{},
-   blank:false,
-   nameEditable:false
-  };
- }
- const blank=!!document.getElementById('rv-specform-blank')&&!document.getElementById('rv-specform-download');
- if(blank)return {vessel_id:'',vessel_name:'',fields:{},confirm:{},blank:true,nameEditable:true};
- const id=(window.RV&&RV.qs)?(RV.qs('id')||''):'';
+function blankContext(){
+ return {vessel_id:'',vessel_name:'',fields:{},confirm:{},blank:true,nameEditable:true};
+}
+function contextFromParsed(parsed){
+ const src=parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{};
+ const id=pdfText(src.vessel_id||'',40);
+ const fields=src.fields&&typeof src.fields==='object'&&!Array.isArray(src.fields)?src.fields:{};
+ const confirm=src.confirm&&typeof src.confirm==='object'&&!Array.isArray(src.confirm)?src.confirm:{};
+ return {
+  vessel_id:id,
+  vessel_name:pdfText(src.vessel_name||'',120),
+  fields:fields,
+  confirm:confirm,
+  blank:false,
+  nameEditable:false
+ };
+}
+function contextFromSpecs(id){
  const rec=(window.RV&&RV.byId)?RV.byId()[id]:null;
  const fields=(window.RV_SPECS&&typeof RV_SPECS.specsFor==='function')?(RV_SPECS.specsFor(id)||{}):{};
  return {
@@ -389,6 +390,48 @@ function pageContext(){
   blank:false,
   nameEditable:false
  };
+}
+function parsePrefillFromHtml(html){
+ const s=String(html||'');
+ let i=s.indexOf('id="rv-specform-prefill"');
+ if(i<0)i=s.indexOf("id='rv-specform-prefill'");
+ if(i<0)throw new Error('That vessel page has no prefill data.');
+ const gt=s.indexOf('>',i);
+ if(gt<0)throw new Error('That vessel page has no prefill data.');
+ const end=s.indexOf('</script>',gt);
+ if(end<0)throw new Error('That vessel page has no prefill data.');
+ let parsed={};
+ try{parsed=JSON.parse(s.slice(gt+1,end).trim()||'{}')}catch(err){throw new Error('Prefill JSON could not be read.')}
+ return parsed;
+}
+function vesselPageHref(id){
+ const raw=id==null?'':String(id);
+ if((window.RV&&typeof RV.vesselHref==='function'))return RV.vesselHref(raw);
+ return '/vessels/'+encodeURIComponent(raw)+'.html';
+}
+async function contextFromVesselPage(id){
+ const want=pdfText(id||'',40);
+ if(!want)throw new Error('Pick a vessel first.');
+ const href=vesselPageHref(want);
+ const url=(()=>{try{return new URL(href,location.href).href}catch(err){return href}})();
+ const res=await fetch(url,{credentials:'same-origin'});
+ if(!res.ok)throw new Error('That vessel page could not be loaded.');
+ const parsed=parsePrefillFromHtml(await res.text());
+ const ctx=contextFromParsed(parsed);
+ if(ctx.vessel_id!==want)throw new Error('Prefill vessel id does not match the selected vessel.');
+ return ctx;
+}
+function pageContext(){
+ const jsonEl=document.getElementById('rv-specform-prefill');
+ if(jsonEl){
+  let parsed={};
+  try{parsed=JSON.parse(jsonEl.textContent||'{}')}catch(err){parsed={}}
+  return contextFromParsed(parsed);
+ }
+ const blank=!!document.getElementById('rv-specform-blank')&&!document.getElementById('rv-specform-download');
+ if(blank)return blankContext();
+ const id=(window.RV&&RV.qs)?(RV.qs('id')||''):'';
+ return contextFromSpecs(id);
 }
 function hexHash(buf){
  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -787,18 +830,34 @@ function triggerDownload(bytes,name){
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
-async function downloadFromPage(){
+async function downloadContext(ctx){
  setStatus('Building the fillable PDF…');
- const ctx=pageContext();
  const out=await buildPdf(ctx);
  triggerDownload(out.bytes,out.filename);
  setStatus('Saved '+out.filename+'. Email it to '+CONTACT+'. Nothing is published until it is reviewed.');
  return out;
 }
+async function downloadFromPage(){
+ return downloadContext(pageContext());
+}
+async function downloadBlank(){
+ return downloadContext(blankContext());
+}
+async function downloadForVessel(id){
+ try{
+  const ctx=await contextFromVesselPage(id);
+  return await downloadContext(ctx);
+ }catch(err){
+  setStatus(err&&err.message?String(err.message):'The form could not be built.');
+  throw err;
+ }
+}
 
 window.RV_SPECFORM={
  FORM_VERSION,CONTACT,PDF_LIB_URL,PDF_LIB_SRI,LABEL,CORE_LABEL,CORE_SPEC,FORM_GROUPS,
  catalog,formCatalog,schemaKeys,tagFieldName,notesFieldName,confirmFieldName,normalizeFields,hasValue,
- confirmationFor,confirmationMap,pageContext,buildPdf,downloadFromPage,loadDeps,filename,pdfText
+ confirmationFor,confirmationMap,pageContext,blankContext,contextFromParsed,contextFromSpecs,
+ parsePrefillFromHtml,contextFromVesselPage,buildPdf,downloadContext,downloadFromPage,downloadBlank,
+ downloadForVessel,loadDeps,filename,pdfText
 };
 })();
