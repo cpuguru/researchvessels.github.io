@@ -9,15 +9,20 @@
 <script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/uncrewed_deployments.js"></script><script src="data/track_index.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<main id="content" class="container py-4 flex-grow-1">
+<main id="content" class="container pt-3 pb-4 flex-grow-1">
 <h1 class="mb-2">Where were ships?</h1>
-<p class="lead text-body-secondary">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens. All years is the default. Imported cruise tracks stay off until you turn them on.</p>
-<div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
-<div class="row g-2 align-items-end mb-3">
- <div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y0">From year</label><select class="form-select" id="y0" disabled><option value="">Any</option></select></div><div class="col-6 col-sm-3 col-lg-auto"><label class="form-label fw-semibold small mb-1" for="y1">To year</label><select class="form-select" id="y1" disabled><option value="">Any</option></select></div>
+<p class="lead text-body-secondary mb-3">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens.</p>
+<div class="row g-3 align-items-start">
+<div class="col-12 col-lg-8">
+<div id="map" role="region" aria-label="Map of AIS positions in U.S. waters, worldwide AIS position data, optional imported cruise tracks, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div>
+</div>
+<div class="col-12 col-lg-4">
+<div class="rv-map-tools">
+<div class="row g-2 align-items-end mb-2">
+ <div class="col-6 col-sm-3 col-lg-6"><label class="form-label fw-semibold small mb-1" for="y0">From year</label><select class="form-select" id="y0" disabled><option value="">Any</option></select></div><div class="col-6 col-sm-3 col-lg-6"><label class="form-label fw-semibold small mb-1" for="y1">To year</label><select class="form-select" id="y1" disabled><option value="">Any</option></select></div>
  <div class="col-auto"><button id="draw" type="button" class="btn btn-primary" aria-pressed="false">Draw an area</button></div><div class="col-auto"><button id="clear" type="button" class="btn btn-outline-secondary">Clear area</button></div><div class="col-auto"><button id="copy-link" type="button" class="btn btn-outline-secondary">Copy link</button></div>
 </div>
-<div class="card mb-3" id="time-panel" aria-labelledby="time-h">
+<div class="card mb-2" id="time-panel" aria-labelledby="time-h">
  <div class="card-body py-2">
   <fieldset class="border-0 p-0 m-0">
    <legend class="h6 mb-2" id="time-h">Time window</legend>
@@ -55,7 +60,7 @@
   </fieldset>
  </div>
 </div>
-<div class="card mb-3" id="dep-panel" aria-labelledby="dep-h"><div class="card-body py-2">
+<div class="card mb-2" id="dep-panel" aria-labelledby="dep-h"><div class="card-body py-2">
  <div class="d-flex flex-wrap align-items-center gap-3">
   <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="dep-on"><label class="form-check-label fw-semibold" for="dep-on" id="dep-h">Active uncrewed deployments</label></div>
   <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="dep-gl" checked disabled><label class="form-check-label small" for="dep-gl">Gliders (IOOS Glider DAC)</label></div>
@@ -65,7 +70,7 @@
  <p class="small text-body-secondary mb-0 mt-1" id="dep-status" aria-live="polite">Off. This layer is separate from the ship cruise tracks. Turn it on to load the latest glider and Argo float positions.</p>
  <p class="small text-body-secondary mb-0" id="dep-attr" hidden></p>
 </div></div>
-<div class="card mb-3" id="trk-panel" aria-labelledby="trk-h"><div class="card-body py-2">
+<div class="card mb-2" id="trk-panel" aria-labelledby="trk-h"><div class="card-body py-2">
  <div class="d-flex flex-wrap align-items-center gap-3">
   <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="trk-on"><label class="form-check-label fw-semibold" for="trk-on" id="trk-h">Cruise tracks (R2R / NCEI)</label></div>
   <div class="legend small"><span><i class="dot" style="background:#7b2cbf"></i>Imported cruise track</span></div>
@@ -74,7 +79,7 @@
  <div class="small mb-0" id="trk-recent" hidden></div>
  <p class="small text-body-secondary mb-0" id="trk-none" data-state="no-track-data"></p>
 </div></div>
-<div class="card mb-3" id="ais-panel" aria-labelledby="ais-h"><div class="card-body py-2">
+<div class="card mb-2" id="ais-panel" aria-labelledby="ais-h"><div class="card-body py-2">
  <div id="ais-controls">
   <div class="d-flex flex-wrap align-items-end gap-3">
    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="ais-on" aria-describedby="ais-attr" checked><label class="form-check-label fw-semibold" for="ais-on" id="ais-h">AIS positions, US waters</label></div>
@@ -91,10 +96,19 @@
  <p class="small text-body-secondary mb-0 mt-1" id="ais-attr"></p>
  <p class="small text-body-secondary mb-0" id="aisg-attr">Source: AIS position data.</p>
 </div></div>
-<div class="row g-3"><div class="col-12 col-lg-8"><div id="map" role="region" aria-label="Map of AIS positions in U.S. waters, worldwide AIS position data, optional imported cruise tracks, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists beside the map name the same ships and cruises."></div></div>
-<div class="col-12 col-lg-4"><aside class="card rv-side" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
-<p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside></div></div>
-<p class="small text-body-secondary mt-3">Results list ships whose loaded cruise tracks or AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded. Click an imported cruise track for the cruise id, dates, and a source link when the track file has one.</p>
+<aside class="card rv-side" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
+<p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside>
+</div>
+</div>
+</div>
+<div class="mt-3">
+<button type="button" class="btn btn-outline-secondary btn-sm" id="map-about-btn" data-bs-toggle="collapse" data-bs-target="#map-about" aria-expanded="false" aria-controls="map-about">About this data</button>
+<div class="collapse mt-2" id="map-about">
+<p class="small text-body-secondary">All years is the default. Imported cruise tracks stay off until you turn them on.</p>
+<div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
+<p class="small text-body-secondary mb-0">Results list ships whose loaded cruise tracks or AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded. Click an imported cruise track for the cruise id, dates, and a source link when the track file has one.</p>
+</div>
+</div>
 </main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script>
@@ -206,7 +220,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  let bbox=parseBbox(RV.qs('bbox'));
  if(!window.maplibregl){$('map').textContent='';const p=document.createElement('p');p.className='p-3';p.textContent='The map library could not load (no internet?). Area search still works from the presets.';$('map').append(p)}
  const map=window.maplibregl?new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[startLon!=null?startLon:-30,startLat!=null?startLat:30],zoom:startZoom!=null?startZoom:1.6,renderWorldCopies:false}):null;
- if(map)window.__rvMap=map;
+ if(map){
+  window.__rvMap=map;
+  const mapEl=$('map');
+  const bump=()=>{try{map.resize()}catch(err){}};
+  map.on('load',bump);
+  if(typeof ResizeObserver==='function'&&mapEl)new ResizeObserver(()=>bump()).observe(mapEl);
+  window.addEventListener('resize',bump);
+  document.addEventListener('shown.bs.collapse',bump);
+  document.addEventListener('hidden.bs.collapse',bump);
+ }
  const boxgj=b=>({type:'FeatureCollection',features:b?[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]]]}}]:[]});
  function refresh(){if(map&&map.getSource('box'))map.getSource('box').setData(boxgj(bbox));if(bbox){areaHead();trkResults();aisResults();depResults()}}
  /* Area header (DOM/text only). The ship list comes from the imported cruise tracks (trkResults) and the
