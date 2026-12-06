@@ -173,6 +173,49 @@
   return bits.join(', ');
  }
  const UNIT={m:' m',m2:' m2',m3:' m3',t:' t',km:' km',kn:' kn',day:' days',L:' L','L/day':' L/day',hp:' hp',kW:' kW',tons:' tons',mm:' mm'};
+ const LABELISH=/^(launched|delivered|commissioned|built|builder|designer|designed|call sign|imo number|homeport|home port|length|beam|draft|speed|range|endurance|fuel capacity)\b[\s:|]*/i;
+ function looksTruncated(text){
+  const compact=fold(text).replace(/\s+/g,' ').trim();
+  if(compact.length<8)return false;
+  if(/[.!?"]$/.test(compact))return false;
+  const bits=compact.split(/[\s/]+/);
+  let last=(bits[bits.length-1]||'').replace(/[.,;:()[\]"']/g,'');
+  const low=last.toLowerCase();
+  const stop={the:1,a:1,an:1,and:1,of:1,to:1,for:1,by:1,at:1,with:1,from:1,as:1,its:1,their:1,this:1,that:1,which:1,in:1};
+  const keep={us:1,un:1,uk:1,rv:1,ii:1,iii:1,llc:1,inc:1,co:1,ltd:1,st:1,mt:1,ft:1,nm:1,hp:1,kw:1,gt:1,dp:1,noaa:1,whoi:1,unols:1,abs:1,dnv:1,imo:1,itc:1,loa:1,lwl:1,auv:1,rov:1,hov:1,scs:1,pdf:1};
+  if(keep[low])return false;
+  if(stop[low])return true;
+  if(/^[A-Z]$/.test(last)&&compact.length>20)return true;
+  if(/^[A-Z][a-z]{1,3}$/.test(last)&&compact.length>24)return true;
+  if(/^[a-z]{2,3}$/.test(last)&&compact.length>50&&!keep[low])return true;
+  return false;
+ }
+ function publishedAdds(key,value,formatted,published){
+  const pub=fold(published).replace(/\s+/g,' ').trim();
+  const text=fold(formatted).replace(/\s+/g,' ').trim();
+  if(!pub)return false;
+  if(looksTruncated(pub))return false;
+  const val=value==null?'':fold(String(value)).replace(/\s+/g,' ').trim();
+  if(pub===val)return false;
+  if(text.indexOf(pub)>=0)return false;
+  if(typeof value==='number'&&isFinite(value)){
+   const number=Math.floor(value)===value?String(value):String(value);
+   if(new RegExp('^(launched|delivered|commissioned)\\s+in\\s+'+number.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i').test(pub))return false;
+   let stripped=pub.replace(LABELISH,'');
+   stripped=stripped.replace(/^(in|on|by|:|\|)\s+/i,'').replace(/^[ .|]+|[ .|]+$/g,'');
+   if(stripped===number||stripped===val)return false;
+   return true;
+  }
+  if(val&&pub.indexOf(val)>=0){
+   let remainder=pub.replace(val,'');
+   remainder=remainder.replace(LABELISH,'');
+   remainder=remainder.replace(/\b(built by|designed by|designed|built|in|on|by|:|\|)\b/ig,' ');
+   remainder=remainder.replace(/\b(and|the|a|an|of|to|for)\b/ig,' ');
+   remainder=remainder.replace(/\s+/g,' ').replace(/^[ .,|]+|[ .,|]+$/g,'');
+   if(!remainder)return false;
+  }
+  return true;
+ }
  function formatValue(key,field){
   const spec=(catalog().fields||{})[key]||{};
   const value=field.value;
@@ -206,7 +249,8 @@
   }
   const pub=field.published||{};
   const published=str(pub.text||field.published_text||'').trim();
-  if(!(field.needs_operator_confirmation&&!valueOccupied(field))&&published&&published!==str(value)&&text.indexOf(published)<0)text=text+' (published '+published+')';
+  const flaggedBlank=!!(field.needs_operator_confirmation&&!valueOccupied(field));
+  if(!flaggedBlank&&published&&publishedAdds(key,value,text,published))text=text+' (published '+published+')';
   if(field.note)text=text+' ('+str(field.note)+')';
   return fold(text);
  }

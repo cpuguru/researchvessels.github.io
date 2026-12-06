@@ -1,0 +1,960 @@
+{
+ "schema": "rv-specs-quality-audit/2026-12",
+ "note": "Sourced-spec text quality. Overlay rows the cleaner dropped or rewrote, plus items left for the owner. data/vessel_specs.json was not changed.",
+ "before": {
+  "issue_rows": 84,
+  "unique_fields": 69,
+  "counts": {
+   "prose_fragment": 16,
+   "cross_vessel_url": 24,
+   "identity": 7,
+   "truncated": 12,
+   "wrong_field": 10,
+   "brochure_bleed": 8,
+   "date_order": 7
+  }
+ },
+ "after": {
+  "issue_rows": 3,
+  "unique_fields": 3,
+  "counts": {
+   "identity": 3
+  }
+ },
+ "changes": [
+  {
+   "vessel_id": "MV-0074",
+   "name": "Apalachee",
+   "field": "home_port",
+   "old": "in St",
+   "new": null,
+   "source": "https://marinelab.fsu.edu/media/5746/fsucml-rv-apalachee-cruise-planning-manual_rev-aug-2023.pdf",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "field": "call_sign",
+   "old": "is WDC9417.",
+   "new": "WDC9417",
+   "source": "https://bios.asu.edu/sites/default/files/imported-bios/cruise_manual.pdf",
+   "action": "correct",
+   "reason": "Stripped wrapper words; remaining call sign matches the directory and the published text.",
+   "issues": []
+  },
+  {
+   "vessel_id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "field": "home_port",
+   "old": "in support of a given scientific",
+   "new": null,
+   "source": "https://bios.asu.edu/sites/default/files/imported-bios/cruise_manual.pdf",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "installed_power_kw",
+   "old": 4176,
+   "new": null,
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0690)",
+   "issues": [
+    "cross_vessel_url:MV-0690"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "call_sign",
+   "old": "WARL",
+   "new": null,
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+   "action": "drop",
+   "reason": "Identity value came from another ship's page (call_sign WARL != directory KAQP).",
+   "issues": [
+    "cross_vessel_url:MV-0690",
+    "identity:call_sign WARL != directory KAQP"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "official_registry_number",
+   "old": "9688946",
+   "new": null,
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
+   "action": "drop",
+   "reason": "Identity value came from another ship's page (registry 9688946 != directory IMO 9105798).",
+   "issues": [
+    "cross_vessel_url:MV-0690",
+    "identity:registry 9688946 != directory IMO 9105798"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "builder",
+   "old": "Halter Marine of Pascagoula, Mississippi. Her sister ships are R/V Thomas G. Tho",
+   "new": "Halter Marine of Pascagoula, Mississippi",
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+   "action": "correct",
+   "reason": "WHOI Atlantis page names Halter Marine of Pascagoula, Mississippi. The stored cell was cut at Thomas G. Tho.",
+   "issues": [
+    "truncated:ends_mid_word"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "scientists_max",
+   "old": 60,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count); brochure_bleed (scientists_max)",
+   "issues": [
+    "wrong_field:days_stored_as_count",
+    "brochure_bleed:scientists_max"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "designer",
+   "old": "engineers at WHOI, the",
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "truncated (ends_mid_clause); prose_fragment (starts_lowercase); brochure_bleed (designer)",
+   "issues": [
+    "truncated:ends_mid_clause",
+    "prose_fragment:starts_lowercase",
+    "brochure_bleed:designer"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "launched",
+   "old": 2004,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "brochure_bleed (launched); date_order (launched 2004 after commissioned 1964); date_order (launched 2004 after delivered 1997)",
+   "issues": [
+    "brochure_bleed:launched",
+    "date_order:launched 2004 after commissioned 1964",
+    "date_order:launched 2004 after delivered 1997"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "commissioned",
+   "old": 1964,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "brochure_bleed (commissioned)",
+   "issues": [
+    "brochure_bleed:commissioned"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "crew_count",
+   "old": 275,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2026/09/RVAtlantis-fact-sheet.pdf",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-0112",
+   "name": "Atlantis",
+   "field": "fuel_capacity_m3",
+   "old": 7.57,
+   "new": null,
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-tioga/tioga-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-1073)",
+   "issues": [
+    "cross_vessel_url:MV-1073"
+   ]
+  },
+  {
+   "vessel_id": "MV-0116",
+   "name": "Auk",
+   "field": "crew_count",
+   "old": 2,
+   "new": null,
+   "source": "https://stellwagen.noaa.gov/about/vessels.html",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-0178",
+   "name": "Cape Hatteras",
+   "field": "home_port",
+   "old": "on Pivers Island in",
+   "new": null,
+   "source": "https://cfcc.edu/marine-technology/wp-content/uploads/sites/103/2019/10/CHCruiseManualDraft.pdf",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0233",
+   "name": "Corwith Cramer",
+   "field": "home_port",
+   "old": "from Boston to Woods Hole, along with the SEA headquarters in 1982.",
+   "new": null,
+   "source": "https://sea.edu/explore/sea-ships/",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0246",
+   "name": "David Packard",
+   "field": "scientists_max",
+   "old": 10,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-david-packard/",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "field": "designer",
+   "old": "Timothy Graul Marine Design and built at Eastern Shipbuilding Group in Panama Ci",
+   "new": null,
+   "source": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/index.html",
+   "action": "drop",
+   "reason": "truncated (ends_mid_word)",
+   "issues": [
+    "truncated:ends_mid_word"
+   ]
+  },
+  {
+   "vessel_id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "field": "builder",
+   "old": "the Eastern Shipbuilding Group in Panama City, Florida, and delivered on Jan. 31",
+   "new": null,
+   "source": "https://news.miami.edu/rosenstiel/stories/2025/02/rv-f-g-walton-smith-celebrates-25-years-of-ocean-research-and-education.html",
+   "action": "drop",
+   "reason": "prose_fragment (starts_lowercase)",
+   "issues": [
+    "prose_fragment:starts_lowercase"
+   ]
+  },
+  {
+   "vessel_id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "field": "launched",
+   "old": 2003,
+   "new": null,
+   "source": "https://www.earth.miami.edu/index.html",
+   "action": "drop",
+   "reason": "date_order (launched 2003 after delivered 2000)",
+   "issues": [
+    "date_order:launched 2003 after delivered 2000"
+   ]
+  },
+  {
+   "vessel_id": "MV-0311",
+   "name": "Falkor",
+   "field": "speed_cruise_kn",
+   "old": 8.5,
+   "new": null,
+   "source": "https://schmidtocean.org/falkortoo_specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0312)",
+   "issues": [
+    "cross_vessel_url:MV-0312"
+   ]
+  },
+  {
+   "vessel_id": "MV-0311",
+   "name": "Falkor",
+   "field": "ice_class",
+   "old": "C, Polar Ship Certificate (Pending)",
+   "new": null,
+   "source": "https://schmidtocean.org/falkortoo_specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0312)",
+   "issues": [
+    "cross_vessel_url:MV-0312"
+   ]
+  },
+  {
+   "vessel_id": "MV-0311",
+   "name": "Falkor",
+   "field": "designer",
+   "old": "s, Performers and Musicians to Celebrate the Ocean",
+   "new": null,
+   "source": "https://schmidtocean.org/about/for-media/",
+   "action": "drop",
+   "reason": "prose_fragment (starts_lowercase)",
+   "issues": [
+    "prose_fragment:starts_lowercase"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "freeboard_m",
+   "old": 2.28,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "gross_tonnage_itc",
+   "old": 2024,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "fuel_capacity_m3",
+   "old": 398,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "range_km",
+   "old": 14816,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "endurance_days",
+   "old": 36,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "science_berths",
+   "old": 17,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "persons_on_board_max",
+   "old": 44,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "bow_thruster_hp",
+   "old": 536,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "bow_thruster_type",
+   "old": "Tunnel Thruster",
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "installed_power_kw",
+   "old": 2941,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "supports_rov",
+   "old": true,
+   "new": null,
+   "source": "https://schmidtocean.org/rv-falkor/ship-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0311)",
+   "issues": [
+    "cross_vessel_url:MV-0311"
+   ]
+  },
+  {
+   "vessel_id": "MV-0312",
+   "name": "Falkor (too)",
+   "field": "designer",
+   "old": "s, Performers and Musicians to Celebrate the Ocean",
+   "new": null,
+   "source": "https://schmidtocean.org/about/for-media/",
+   "action": "drop",
+   "reason": "prose_fragment (starts_lowercase)",
+   "issues": [
+    "prose_fragment:starts_lowercase"
+   ]
+  },
+  {
+   "vessel_id": "MV-0316",
+   "name": "Ferdinand R. Hassler",
+   "field": "builder",
+   "old": "VT Halter Marine Inc. in Pascagoula, Mississippi. The ship was commissioned on J",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler",
+   "action": "drop",
+   "reason": "truncated (ends_mid_word)",
+   "issues": [
+    "truncated:ends_mid_word"
+   ]
+  },
+  {
+   "vessel_id": "MV-0369",
+   "name": "Gordon Gunter",
+   "field": "builder",
+   "old": "VT Halter Marine Inc. in Moss Point, Mississippi. The ship was commissioned on A",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+   "action": "drop",
+   "reason": "truncated (ends_mid_clause)",
+   "issues": [
+    "truncated:ends_mid_clause"
+   ]
+  },
+  {
+   "vessel_id": "MV-0398",
+   "name": "Healy",
+   "field": "home_port",
+   "old": "in Seattle for further inspection and repairs.",
+   "new": null,
+   "source": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/29ba5aa",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "field": "scientists_max",
+   "old": 14,
+   "new": null,
+   "source": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-0524",
+   "name": "Kilo Moana",
+   "field": "home_port",
+   "old": ", the ship is accessed via a gangway on the main deck so this is, in effect, the",
+   "new": null,
+   "source": "https://www.soest.hawaii.edu/UHMC/KiloMoana.php",
+   "action": "drop",
+   "reason": "truncated (ends_mid_clause); prose_fragment (home_port_prose)",
+   "issues": [
+    "truncated:ends_mid_clause",
+    "prose_fragment:home_port_prose"
+   ]
+  },
+  {
+   "vessel_id": "MV-0527",
+   "name": "Knorr",
+   "field": "builder",
+   "old": "Defoe Shipbuilding Corporation in Bay City, Michigan, the 245-foot Knorr was lau",
+   "new": null,
+   "source": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+   "action": "drop",
+   "reason": "truncated (ends_mid_word)",
+   "issues": [
+    "truncated:ends_mid_word"
+   ]
+  },
+  {
+   "vessel_id": "MV-0560",
+   "name": "Laurence M. Gould",
+   "field": "scientists_max",
+   "old": 75,
+   "new": null,
+   "source": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-0673",
+   "name": "Nancy Foster",
+   "field": "builder",
+   "old": "McDermott Inc. in Amelia, Louisiana. The ship was commissioned on May 10, 2004 a",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+   "action": "drop",
+   "reason": "truncated (ends_mid_clause)",
+   "issues": [
+    "truncated:ends_mid_clause"
+   ]
+  },
+  {
+   "vessel_id": "MV-0677",
+   "name": "Nathaniel B. Palmer",
+   "field": "home_port",
+   "old": "is Seattle, Washington, and it is under the control of the U.S",
+   "new": "Seattle, Washington",
+   "source": "https://www.nsf.gov/od/opp/ail/usap-ships-boats",
+   "action": "correct",
+   "reason": "Kept the place name the cited cell actually prints.",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "scientists_max",
+   "old": 60,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count); brochure_bleed (scientists_max)",
+   "issues": [
+    "wrong_field:days_stored_as_count",
+    "brochure_bleed:scientists_max"
+   ]
+  },
+  {
+   "vessel_id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "designer",
+   "old": "engineers at WHOI, the",
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "truncated (ends_mid_clause); prose_fragment (starts_lowercase); brochure_bleed (designer)",
+   "issues": [
+    "truncated:ends_mid_clause",
+    "prose_fragment:starts_lowercase",
+    "brochure_bleed:designer"
+   ]
+  },
+  {
+   "vessel_id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "launched",
+   "old": 2004,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "brochure_bleed (launched); date_order (launched 2004 after commissioned 1964)",
+   "issues": [
+    "brochure_bleed:launched",
+    "date_order:launched 2004 after commissioned 1964"
+   ]
+  },
+  {
+   "vessel_id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "commissioned",
+   "old": 1964,
+   "new": null,
+   "source": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
+   "action": "drop",
+   "reason": "brochure_bleed (commissioned)",
+   "issues": [
+    "brochure_bleed:commissioned"
+   ]
+  },
+  {
+   "vessel_id": "MV-0690",
+   "name": "Neil Armstrong",
+   "field": "fuel_capacity_m3",
+   "old": 7.57,
+   "new": null,
+   "source": "https://www.whoi.edu/what-we-do/explore/ships/ships-tioga/tioga-specifications/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-1073)",
+   "issues": [
+    "cross_vessel_url:MV-1073"
+   ]
+  },
+  {
+   "vessel_id": "MV-0760",
+   "name": "Oregon II",
+   "field": "builder",
+   "old": "Ingalls Shipyard in Pascagoula, Mississippi. The ship was commissioned on March",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "action": "drop",
+   "reason": "truncated (cut_mid_sentence)",
+   "issues": [
+    "truncated:cut_mid_sentence"
+   ]
+  },
+  {
+   "vessel_id": "MV-0803",
+   "name": "Pisces",
+   "field": "builder",
+   "old": "VT Halter Marine at Moss Point, Mississippi. The ship was commissioned on Novemb",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+   "action": "drop",
+   "reason": "truncated (cut_mid_sentence)",
+   "issues": [
+    "truncated:cut_mid_sentence"
+   ]
+  },
+  {
+   "vessel_id": "MV-0812",
+   "name": "Point Sur",
+   "field": "designer",
+   "old": "s (JMS Naval",
+   "new": null,
+   "source": "https://lumcon.edu/wp-content/uploads/documents/LUMCON-FY2025-Annual-Report.pdf",
+   "action": "drop",
+   "reason": "prose_fragment (starts_lowercase)",
+   "issues": [
+    "prose_fragment:starts_lowercase"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "beam_m",
+   "old": 10.4,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0873)",
+   "issues": [
+    "cross_vessel_url:MV-0873"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "draft_m",
+   "old": 2.7,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0873)",
+   "issues": [
+    "cross_vessel_url:MV-0873"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "fuel_capacity_m3",
+   "old": 189.27,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0873)",
+   "issues": [
+    "cross_vessel_url:MV-0873"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "bow_thruster_hp",
+   "old": 384,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0873)",
+   "issues": [
+    "cross_vessel_url:MV-0873"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "call_sign",
+   "old": "WDF9370",
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "Identity value came from another ship's page (call_sign WDF9370 != directory WDJ7333).",
+   "issues": [
+    "cross_vessel_url:MV-0873",
+    "identity:call_sign WDF9370 != directory WDJ7333"
+   ]
+  },
+  {
+   "vessel_id": "MV-0874",
+   "name": "Rachel Carson",
+   "field": "supports_auv",
+   "old": true,
+   "new": null,
+   "source": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "action": "drop",
+   "reason": "cross_vessel_url (MV-0873)",
+   "issues": [
+    "cross_vessel_url:MV-0873"
+   ]
+  },
+  {
+   "vessel_id": "MV-0889",
+   "name": "Robert C Seamans",
+   "field": "home_port",
+   "old": "from Boston to Woods Hole, along with the SEA headquarters in 1982.",
+   "new": null,
+   "source": "https://sea.edu/explore/sea-ships/",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0890",
+   "name": "Robert Gordon Sproul",
+   "field": "call_sign",
+   "old": "WSQ 2674",
+   "new": "WSQ2674",
+   "source": "http://scripps.ucsd.edu/ships/sproul/specifications",
+   "action": "correct",
+   "reason": "Stripped wrapper words; remaining call sign matches the directory and the published text.",
+   "issues": []
+  },
+  {
+   "vessel_id": "MV-0923",
+   "name": "Savannah",
+   "field": "home_port",
+   "old": "load/unload charge rate is",
+   "new": null,
+   "source": "https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningManual_v4.0_FINAL.pdf",
+   "action": "drop",
+   "reason": "prose_fragment (home_port_fragment)",
+   "issues": [
+    "prose_fragment:home_port_fragment"
+   ]
+  },
+  {
+   "vessel_id": "MV-0923",
+   "name": "Savannah",
+   "field": "launched",
+   "old": 2015,
+   "new": null,
+   "source": "https://www.skio.uga.edu/about/campus-partners/",
+   "action": "drop",
+   "reason": "date_order (launched 2015 after delivered 2001)",
+   "issues": [
+    "date_order:launched 2015 after delivered 2001"
+   ]
+  },
+  {
+   "vessel_id": "MV-0988",
+   "name": "Sikuliaq",
+   "field": "class_notation",
+   "old": "Societies (IACS) Polar class 5 (PC 5) standard. As such Sikuliaq can provide yea",
+   "new": null,
+   "source": "https://ops.sikuliaq.alaska.edu/cruise-planning/vessel-specifications-and-equipment",
+   "action": "drop",
+   "reason": "truncated (ends_mid_word)",
+   "issues": [
+    "truncated:ends_mid_word"
+   ]
+  },
+  {
+   "vessel_id": "MV-1011",
+   "name": "State of Michigan",
+   "field": "builder",
+   "old": "the Christy Corporation of Sturgeon Bay, Wisconsin and delivered",
+   "new": null,
+   "source": "https://www.nmc.edu/maritime/about/facilities-vessels.html",
+   "action": "drop",
+   "reason": "prose_fragment (starts_lowercase)",
+   "issues": [
+    "prose_fragment:starts_lowercase"
+   ]
+  },
+  {
+   "vessel_id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "field": "official_registry_number",
+   "old": "S222",
+   "new": null,
+   "source": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+   "action": "drop",
+   "reason": "Stored a hull number on official_registry_number. The cited cell is not an IMO or official number.",
+   "issues": [
+    "identity:hull_stored_as_registry"
+   ]
+  },
+  {
+   "vessel_id": "MV-1165",
+   "name": "Yellowfin",
+   "field": "scientists_max",
+   "old": 40,
+   "new": null,
+   "source": "https://www.scmi.net/r-v-yellowfin-specifications/",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  },
+  {
+   "vessel_id": "MV-1165",
+   "name": "Yellowfin",
+   "field": "hull_depth_m",
+   "old": 25,
+   "new": null,
+   "source": "https://www.scmi.net/r-v-yellowfin-scientific-equipment-water-quality/",
+   "action": "drop",
+   "reason": "wrong_field (sensor_depth_not_hull)",
+   "issues": [
+    "wrong_field:sensor_depth_not_hull"
+   ]
+  },
+  {
+   "vessel_id": "MV-1177",
+   "name": "Joanne Daiber",
+   "field": "scientists_max",
+   "old": 14,
+   "new": null,
+   "source": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
+   "action": "drop",
+   "reason": "wrong_field (days_stored_as_count)",
+   "issues": [
+    "wrong_field:days_stored_as_count"
+   ]
+  }
+ ],
+ "flagged": [
+  {
+   "vessel_id": "MV-0178",
+   "name": "Cape Hatteras",
+   "field": "call_sign",
+   "old": "WDH2987",
+   "new": "WDH2987",
+   "source": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/ship-description-and-specifications/",
+   "action": "flag",
+   "reason": "call_sign WDH2987 != directory WRZ8934",
+   "issues": [
+    "identity:call_sign WDH2987 != directory WRZ8934"
+   ]
+  },
+  {
+   "vessel_id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "field": "call_sign",
+   "old": "5BMM3",
+   "new": "5BMM3",
+   "source": "https://iodp.tamu.edu/labs/ship/ship_brochure.pdf",
+   "action": "flag",
+   "reason": "call_sign 5BMM3 != directory D5BC",
+   "issues": [
+    "identity:call_sign 5BMM3 != directory D5BC"
+   ]
+  },
+  {
+   "vessel_id": "MV-0812",
+   "name": "Point Sur",
+   "field": "call_sign",
+   "old": "WDI6566",
+   "new": "WDI6566",
+   "source": "https://www.usm.edu/vessels/rv-point-sur.php",
+   "action": "flag",
+   "reason": "call_sign WDI6566 != directory WSC2276",
+   "issues": [
+    "identity:call_sign WDI6566 != directory WSC2276"
+   ]
+  }
+ ]
+}

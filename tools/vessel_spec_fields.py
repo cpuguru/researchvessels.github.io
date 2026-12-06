@@ -157,6 +157,13 @@ def winch_row_text(row: dict) -> str:
     return ", ".join(bits)
 
 
+def published_adds_information(key: str, value, formatted: str, published: str) -> bool:
+    """False when published text only restates the stored value or field label."""
+    import specs_quality as SQ  # noqa: WPS433
+
+    return SQ.published_adds_information(key, value, formatted, published)
+
+
 def format_spec_value(key: str, field: dict, catalog: dict | None = None) -> str:
     cat = catalog or load_catalog()
     spec = (cat.get("fields") or {}).get(key) or {}
@@ -197,7 +204,7 @@ def format_spec_value(key: str, field: dict, catalog: dict | None = None) -> str
             text = str(published.get("text") or "").strip()
     published = field.get("published") or {}
     pub = str(published.get("text") or "").strip()
-    if not flagged_blank and pub and pub != str(value) and pub not in text:
+    if not flagged_blank and pub and published_adds_information(key, value, text, pub):
         text = text + " (published " + pub + ")"
     if field.get("note"):
         text = text + " (" + str(field["note"]) + ")"
@@ -570,6 +577,31 @@ def self_test() -> int:
                 filled += 1
     ok("live vessel_specs values for new keys stay null", filled == 0, filled)
     fields = sample["fields"]
+    ok(
+        "year restatement is not echoed",
+        format_spec_value("launched", {"value": 2004, "published": {"text": "Launched in 2004"}}, cat) == "2004",
+    )
+    ok(
+        "converted feet stay as published",
+        "published 274" in format_spec_value("loa_m", {"value": 83.515, "unit": "m", "published": {"text": "274'"}}, cat),
+    )
+    ok(
+        "truncated published text is not echoed",
+        "(published" not in format_spec_value(
+            "class_notation",
+            {"value": "ABS A1 AMS", "published": {"text": "Classification | American Bureau of Shipping as A1 AMS Research Vessel. U.S. Coa"}},
+            cat,
+        ),
+    )
+    ok(
+        "designed and built by is not echoed",
+        format_spec_value(
+            "builder",
+            {"value": "Halter Marine of Pascagoula, Mississippi", "published": {"text": "designed and built by Halter Marine of Pascagoula, Mississippi"}},
+            cat,
+        )
+        == "Halter Marine of Pascagoula, Mississippi",
+    )
     ok("boolean yes", format_spec_value("has_moon_pool", fields["has_moon_pool"], cat).startswith("yes"))
     ok("boolean no", format_spec_value("supports_hov", fields["supports_hov"], cat).startswith("no"))
     ok("dp class 1 labelled", "IMO equipment class 1" in format_spec_value("dp_imo_class", fields["dp_imo_class"], cat))

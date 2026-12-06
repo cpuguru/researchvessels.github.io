@@ -558,29 +558,7 @@ SPEC_FORM_BOOT = """<script>
 
 
 def spec_text(field: dict, key: str = "") -> str:
-    flagged_blank = bool(field.get("needs_operator_confirmation")) and not spec_value_occupied(field)
-    if key in SPEC_FOREIGN_KEYS and not flagged_blank:
-        return fold_dashes(SF.format_spec_value(key, field, SPEC_CATALOG))
-    value = field.get("value")
-    unit = field.get("unit")
-    if isinstance(value, bool):
-        text = "yes" if value else "no"
-    elif isinstance(value, str) and value.strip():
-        text = value.strip()
-    elif isinstance(value, (int, float)) and not isinstance(value, bool):
-        text = num_text(value) + UNIT_SUFFIX.get(unit or "", "")
-    elif flagged_blank:
-        text = ""
-    else:
-        published = field.get("published") or {}
-        text = str(published.get("text") or "").strip()
-    published = field.get("published") or {}
-    pub = str(published.get("text") or "").strip()
-    if not flagged_blank and pub and pub != str(value) and pub not in text:
-        text = text + " (published " + pub + ")"
-    if field.get("note"):
-        text = text + " (" + str(field["note"]) + ")"
-    return fold_dashes(text)
+    return fold_dashes(SF.format_spec_value(key, field, SPEC_CATALOG))
 
 
 def content_hash(payload: dict) -> str:
@@ -2227,7 +2205,11 @@ def self_test() -> int:
     check_case(
         "atlantis curated overlay fields",
         "ROV support" in atlantis_html
-        and "Official registry number" in atlantis_html
+        and "Official registry number" not in atlantis_html
+        and "Halter Marine of Pascagoula, Mississippi" in atlantis_html
+        and "Her sister ships are R/V Thomas G. Tho" not in atlantis_html
+        and "engineers at WHOI, the" not in atlantis_html
+        and "WARL" not in atlantis_html.split('id="sourced-specs"', 1)[-1]
         and 'rel="noopener"' in atlantis_html
         and "whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications" in atlantis_html,
     )
@@ -2317,13 +2299,13 @@ def self_test() -> int:
         and "rv-spec-sources" in atl_specs
         and atl_specs.count(">source</a>") >= 1,
     )
-    packard_html = page_html(cat, "MV-0246")
-    pack_specs = packard_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in packard_html else ""
+    manta_html = page_html(cat, "MV-0597")
+    manta_specs = manta_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in manta_html else ""
     check_case(
         "sparse sourced specs still render",
-        "Scientists (maximum complement)" in pack_specs
-        and 'data-spec-group="accommodation"' in pack_specs
-        and ">Berths and crew counts<" in pack_specs,
+        "Moon pool" in manta_specs
+        and 'data-spec-group="science_support"' in manta_specs
+        and "flowergarden.noaa.gov" in manta_specs,
     )
     mirai_html = page_html(cat, "MV-0201")
     mirai_specs = mirai_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in mirai_html else ""
@@ -2346,8 +2328,13 @@ def self_test() -> int:
             chunk = chunk.split('id="sourced-specs-sources"', 1)[0]
         return chunk.count("<dt ")
 
-    check_case("atlantis spec row count", sourced_dt_count(atlantis_html) == 58)
-    check_case("packard spec row count", sourced_dt_count(packard_html) == 1)
+    packard_html = page_html(cat, "MV-0246")
+    check_case("atlantis spec row count", sourced_dt_count(atlantis_html) == 49)
+    check_case(
+        "packard drops the misread 10-day scientists figure",
+        sourced_dt_count(packard_html) == 0 and 'id="sourced-specs"' not in packard_html,
+    )
+    check_case("manta spec row count", sourced_dt_count(manta_html) == 1)
     check_case("mirai spec row count", sourced_dt_count(mirai_html) == 5)
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)

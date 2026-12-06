@@ -10,8 +10,8 @@ const __OUT=process.env.RV_OUT||fileURLToPath(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
-const BEFORE_DT=1944;
-const BEFORE_SRC=2113;
+const BEFORE_DT=1882;
+const BEFORE_SRC=2051;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
@@ -61,8 +61,8 @@ for(const name of files){
 }
 ok('pages with sourced specs still have grouped cards',pages>0&&missingGroup===0,{pages,missingGroup});
 ok('pages with sourced specs include a source list',pages>0&&missingSrcList===0,{pages,missingSrcList});
-ok('rendered spec value count matches the pre-redesign dump',totalDt===BEFORE_DT,{totalDt,BEFORE_DT,pages});
-ok('per-value source links are preserved',totalSrc===BEFORE_SRC,{totalSrc,BEFORE_SRC});
+ok('rendered spec value count matches the quality-pass dump',totalDt===BEFORE_DT,{totalDt,BEFORE_DT,pages});
+ok('per-value source links match the quality-pass dump',totalSrc===BEFORE_SRC,{totalSrc,BEFORE_SRC});
 
 const atlantis=fs.readFileSync(path.join(dir,'MV-0112.html'),'utf8');
 const atl=specChunk(atlantis);
@@ -78,9 +78,15 @@ ok('Atlantis source URLs still present',
 ok('Atlantis headings are nested h2 then h3',
   /id="sourced-specs-h"/.test(atlantis)&&/<h3 class="h6 mb-0" id="spec-g-dimensions">Dimensions<\/h3>/.test(atl));
 
-const packard=specChunk(fs.readFileSync(path.join(dir,'MV-0246.html'),'utf8'));
-ok('sparse Packard page keeps its one berth value',
-  /Scientists \(maximum complement\)/.test(packard)&&/data-spec-group="accommodation"/.test(packard)&&dtCount(fs.readFileSync(path.join(dir,'MV-0246.html'),'utf8'))===1);
+const packardHtml=fs.readFileSync(path.join(dir,'MV-0246.html'),'utf8');
+const packard=specChunk(packardHtml);
+ok('Packard page drops the misread 10-day scientists figure',
+  !packard&&!/id="sourced-specs"/.test(packardHtml));
+
+const mantaHtml=fs.readFileSync(path.join(dir,'MV-0597.html'),'utf8');
+const manta=specChunk(mantaHtml);
+ok('sparse Manta page keeps moon pool',
+  /Moon pool/.test(manta)&&/data-spec-group="science_support"/.test(manta)&&dtCount(mantaHtml)===1);
 
 const mirai=specChunk(fs.readFileSync(path.join(dir,'MV-0201.html'),'utf8'));
 ok('international Mirai extra specs are grouped, not one dump',
@@ -167,8 +173,12 @@ const miraiLive=await ev(`({groups:[...document.querySelectorAll('[data-spec-gro
 bok('Mirai live page shows grouped extra specs',miraiLive&&miraiLive.groups.includes('dimensions')&&miraiLive.groups.includes('identity')&&miraiLive.len,miraiLive);
 
 await nav('vessels/MV-0246.html',1500);
-const packLive=await ev(`({groups:[...document.querySelectorAll('[data-spec-group]')].map(el=>el.getAttribute('data-spec-group')),n:document.querySelectorAll('.rv-sourced-specs dt').length})`);
-bok('Packard live page keeps the single grouped value',packLive&&packLive.groups.includes('accommodation')&&packLive.n===1,packLive);
+const packLive=await ev(`({groups:[...document.querySelectorAll('[data-spec-group]')].map(el=>el.getAttribute('data-spec-group')),n:document.querySelectorAll('.rv-sourced-specs dt').length,host:!!document.getElementById('sourced-specs')})`);
+bok('Packard live page has no sourced specs section',packLive&&packLive.groups.length===0&&packLive.n===0&&!packLive.host,packLive);
+
+await nav('vessels/MV-0597.html',1500);
+const mantaLive=await ev(`({groups:[...document.querySelectorAll('[data-spec-group]')].map(el=>el.getAttribute('data-spec-group')),n:document.querySelectorAll('.rv-sourced-specs dt').length})`);
+bok('Manta live page keeps the single grouped value',mantaLive&&mantaLive.groups.includes('science_support')&&mantaLive.n===1,mantaLive);
 
 await nav('vessel.html?id=MV-0112',2500);
 const interactive=await ev(`(()=>{
