@@ -30,6 +30,9 @@
 .ais-field{max-width:100%;min-width:0}
 #ais-year,#ais-vessel-year,#ais-span-year{width:8.5rem;max-width:100%}
 #ais-ship{display:block;width:min(16rem,100%);max-width:100%}
+#time-panel .form-range{max-width:100%}
+#time-speed,#cruise-speed{width:auto;max-width:100%}
+.rv-play-mark{width:14px;height:14px;border-radius:50%;background:var(--bs-primary);border:2px solid var(--bs-body-bg);box-shadow:0 0 0 1px var(--bs-border-color);pointer-events:none}
 
 /* Fleet bar chart. The button is the full column (keyboard and 24px target); the span is the visible bar. */
 .bars{display:flex;align-items:stretch;gap:2px;height:140px;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--bs-border-color);padding-top:.5rem}

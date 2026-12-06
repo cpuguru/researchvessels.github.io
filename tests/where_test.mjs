@@ -37,6 +37,13 @@ ok('map.html has a Copy link button and no innerHTML writes',/id="copy-link"/.te
 ok('map.html Copy link and results wording have no em or en dash',
   !DASH.test((mapHtml.match(/id="copy-link"[^>]*>[^<]+/)||[''])[0])
   &&!DASH.test((mapHtml.match(/Results list ships[\s\S]{0,500}/)||[''])[0]));
+ok('map.html has labelled time sliders, play/pause, speed, and the honest cruise-timing note',
+  /id="tm0"/.test(mapHtml)&&/id="tm1"/.test(mapHtml)&&/id="time-play"/.test(mapHtml)&&/id="time-speed"/.test(mapHtml)
+  &&/for="tm0"/.test(mapHtml)&&/for="tm1"/.test(mapHtml)&&/for="time-speed"/.test(mapHtml)
+  &&/Play this cruise/.test(mapHtml)
+  &&/Playback follows track order; timing is not to scale\./.test(mapHtml)
+  &&!DASH.test((mapHtml.match(/id="time-help"[\s\S]{0,800}/)||[''])[0])
+  &&!DASH.test((mapHtml.match(/Playback follows track order[\s\S]{0,80}/)||[''])[0]));
 ok('tracks.html is a legacy stub that redirects to map.html with cruise tracks on',
   /name="rv-legacy-stub"/.test(tracksHtml)&&/content="noindex"/.test(tracksHtml)
   &&/meta http-equiv="refresh" content="0;url=\/map.html\?tracks=on"/.test(tracksHtml)
@@ -53,6 +60,16 @@ ok('map.html: cruise tracks are off by default and nothing is drawn',s.on===fals
 ok('map.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
 ok('map.html: Results text does not claim a PostGIS backend',!/PostGIS|ST_Intersects/.test(s.res)&&!(await ev(`/PostGIS|ST_Intersects/.test(document.querySelector('main').innerText)`)));
 ok('map.html: Copy link button is present',await ev(`(()=>{const b=document.getElementById('copy-link');return !!b&&b.tagName==='BUTTON'&&b.type==='button'&&b.textContent==='Copy link'})()`));
+ok('map.html: time slider and playback controls are labelled and keyboard-ready',
+  await ev(`(()=>{
+    const a=document.getElementById('tm0'),b=document.getElementById('tm1'),p=document.getElementById('time-play'),s=document.getElementById('time-speed');
+    const la=document.querySelector('label[for="tm0"]'),lb=document.querySelector('label[for="tm1"]'),ls=document.querySelector('label[for="time-speed"]');
+    return !!(a&&b&&p&&s&&la&&lb&&ls)
+      &&a.type==='range'&&b.type==='range'&&p.tagName==='BUTTON'&&s.tagName==='SELECT'
+      &&p.getAttribute('aria-pressed')==='false'&&p.textContent==='Play'
+      &&document.getElementById('time-label')&&document.getElementById('time-help')
+      &&document.getElementById('cruise-play').hidden===true;
+  })()`));
 ok('map.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
 ok('map.html: uncrewed layer still off by default, no feed request',!s.dep&&/^Off/.test(s.depSt)&&feedReq.length===0,{depSt:s.depSt,feedReq});
 ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
@@ -72,7 +89,22 @@ const parsed=await ev(`(()=>{const P=window.__rvMapParse;if(!P)return {missing:t
   z:P.parseZoom('-3'),
   y:P.parseYear('abc'),
   y2:P.parseYear('2024'),
-  y3:P.parseYear('3000')
+  y3:P.parseYear('3000'),
+  m:P.parseMonth('2024-06'),
+  mBad:P.parseMonth('2024-13'),
+  mXss:P.parseMonth('<img>'),
+  mZero:P.parseMonth('2024-00'),
+  spd:P.parseSpeed('99',P.TIME_SPEEDS,2),
+  spd2:P.parseSpeed('4',P.TIME_SPEEDS,2),
+  pi:P.parsePointIndex('-3'),
+  pi2:P.parsePointIndex('12'),
+  pc:P.parseCruiseKey('MV-0423:HRS2510'),
+  pcBad:P.parseCruiseKey('MV-9999:HRS2510'),
+  pcXss:P.parseCruiseKey('MV-0423:<img>'),
+  filter:window.__rvTime&&window.__rvTime.featureOverlaps({dates:'2024-06-20 to 2024-10-17',year:2024},P.parseMonth('2024-07'),P.parseMonth('2024-07')),
+  miss:window.__rvTime&&window.__rvTime.featureOverlaps({dates:'2024-06-20 to 2024-10-17',year:2024},P.parseMonth('2024-01'),P.parseMonth('2024-01')),
+  ncei:window.__rvTime&&window.__rvTime.spanMonths('2008-09-08 to 2008-09-22 · Mapping Operations Shakedown',2008),
+  yearOnly:window.__rvTime&&window.__rvTime.spanMonths('',2024)
 }})()`);
 ok('URL param sanitization clamps numbers, drops unknown layers, and checks vessel ids',
   parsed&&parsed.bbox&&parsed.bbox.join(',')==='-76,36,-72,40'
@@ -83,6 +115,15 @@ ok('URL param sanitization clamps numbers, drops unknown layers, and checks vess
   &&parsed.v==='MV-0423'&&parsed.badV===''&&parsed.xssV===''
   &&parsed.lat===85&&parsed.lon===179&&parsed.z===0.5
   &&parsed.y===null&&parsed.y2===2024&&parsed.y3===null,
+  parsed);
+ok('time params: month parse, speed allowlist, cruise key check, and month overlap',
+  parsed&&parsed.m===2024*12+5&&parsed.mBad===null&&parsed.mXss===null&&parsed.mZero===null
+  &&parsed.spd===2&&parsed.spd2===4&&parsed.pi===null&&parsed.pi2===12
+  &&parsed.pc&&parsed.pc.vid==='MV-0423'&&parsed.pc.cid==='HRS2510'
+  &&parsed.pcBad===null&&parsed.pcXss===null
+  &&parsed.filter===true&&parsed.miss===false
+  &&parsed.ncei&&parsed.ncei[0]===2008*12+8&&parsed.ncei[1]===2008*12+8
+  &&parsed.yearOnly&&parsed.yearOnly[0]===2024*12&&parsed.yearOnly[1]===2024*12+11,
   parsed);
 await shot('map_default_1280.png',false);
 // map canvas actually has the track layer with features
@@ -115,6 +156,11 @@ ok('cruise-track popup shows stored fields only, with vessel and R2R links',
   &&pop.links.some(l=>l.h==='/vessels/MV-0423.html'&&!l.target)
   &&pop.links.some(l=>/^https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+$/.test(l.h)&&l.target==='_blank'&&l.rel==='noopener'&&/^R2R cruise page/.test(l.t))
   &&!pop.img,{text:(pop&&pop.text||'').slice(0,240),links:pop&&pop.links});
+ok('cruise-track popup has Play this cruise and the honest timing note',
+  pop&&/Play this cruise/.test(pop.text||'')&&/Playback follows track order; timing is not to scale/.test(pop.text||'')
+  &&!DASH.test(pop.text||'')
+  &&(await ev(`(()=>{const fc=RV.tracksFor('MV-0423');const sample=fc&&fc.features[0];const box=window.__rvTrackPopup({vid:'MV-0423',cid:sample.properties.cruise_id,year:sample.properties.year,dates:sample.properties.dates,src:'r2r'});const btn=box.querySelector('[data-play-cruise]');return btn&&btn.tagName==='BUTTON'&&btn.getAttribute('type')==='button'&&btn.getAttribute('data-play-cruise')==='MV-0423'&&btn.getAttribute('data-play-cid')===String(sample.properties.cruise_id)&&box.querySelector('[data-play-note]')&&!box.querySelector('img,script,[onerror]')})()`)),
+  {text:(pop&&pop.text||'').slice(0,400)});
 ok('NCEI track popup uses the stored NCEI url and does not invent an R2R link',
   pop&&/Okeanos Explorer/.test(pop.nceiText||'')&&/Source: NCEI/.test(pop.nceiText||'')
   &&pop.nceiLinks.some(l=>l.h==='https://www.ngdc.noaa.gov/ships/okeanos_explorer/EX0801_mb.html'&&l.target==='_blank'&&l.rel==='noopener'&&/^NCEI page/.test(l.t))
@@ -157,7 +203,27 @@ await shot('map_gulf_of_mexico_1280.png',false);
 await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025');
 const exp=await ev(`(()=>{let n=0;for(const id of RV.trackIds()){const fc=RV.tracksFor(id);if(fc)n+=fc.features.filter(f=>f.properties.year>=2024&&f.properties.year<=2025).length}return n})()`);
 ok('?y0=2024&y1=2025 filters drawn tracks to those years ('+s.n+' = '+exp+')',s.y0==='2024'&&s.y1==='2025'&&s.n===exp&&/2024 to 2025/.test(s.res),{n:s.n,exp,res:s.res.slice(0,200)});
-await ev(`(()=>{const a=document.getElementById('y0'),b=document.getElementById('y1');a.value='2001';b.value='2001';a.dispatchEvent(new Event('input',{bubbles:true}))})()`);await sleep(600);s=await ev(ST);
+await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off',2000);
+s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off');
+const jan=await ev(`(()=>{
+  const T=window.__rvTime,P=window.__rvMapParse,m=P.parseMonth('2024-01');
+  let n=0,all=0;
+  for(const id of RV.trackIds()){
+    const fc=RV.tracksFor(id);if(!fc)continue;
+    all+=fc.features.filter(f=>f.properties.year===2024||f.properties.year==='2024').length;
+    n+=T.filterCruises(fc.features,m,m,2024,2024).length;
+  }
+  const pan=document.getElementById('time-panel');
+  return {n,all,drawn:+document.getElementById('trk-panel').dataset.tracks,t0:pan.getAttribute('data-t0'),t1:pan.getAttribute('data-t1'),label:document.getElementById('time-label').innerText,y0:document.getElementById('y0').value,y1:document.getElementById('y1').value};
+})()`);
+ok('time slider January 2024 is inside From/To 2024 and draws only overlapping cruises',
+  jan&&jan.y0==='2024'&&jan.y1==='2024'&&jan.t0==='2024-01'&&jan.t1==='2024-01'
+  &&jan.drawn===jan.n&&jan.n<jan.all&&jan.n>=0
+  &&/January 2024/.test(jan.label||'')&&!DASH.test(jan.label||''),
+  jan);
+await ev(`(()=>{const a=document.getElementById('y0'),b=document.getElementById('y1');
+  for(const s of [a,b]){if(![...s.options].some(o=>o.value==='2001')){const o=document.createElement('option');o.value='2001';o.textContent='2001';s.append(o)}}
+  a.value='2001';b.value='2001';a.dispatchEvent(new Event('input',{bubbles:true}))})()`);await sleep(600);s=await ev(ST);
 ok('an empty year range says no tracks cross and that other ships have no data yet',/None of the imported tracks cross this box/.test(s.res)&&/no track data yet/i.test(s.res),s.res.slice(0,300));
 await nav('map.html?tracks=off&bbox=-76,36,-72,40',5000);s=await ev(ST);
 ok('area search with tracks off explains that tracks are off',/Cruise tracks are off/.test(s.res),s.res.slice(0,200));
@@ -193,6 +259,78 @@ ok('shareable URL restores tracks, bbox, years, AIS off, worldwide AIS off, vess
   &&typeof round.lon==='number'&&Math.abs(round.lon-(-74))<1
   &&typeof round.lat==='number'&&Math.abs(round.lat-38)<1,
   round);
+await nav('map.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off',2000);
+s=await waitTracks(t,'map.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off');
+const timeUrl=await ev(`(()=>{
+  const pan=document.getElementById('time-panel');
+  const share=window.__rvMapShare?window.__rvMapShare():null;
+  const q=share&&new URL(share.href).searchParams;
+  return {
+    t0:pan.getAttribute('data-t0'),t1:pan.getAttribute('data-t1'),
+    speed:document.getElementById('time-speed').value,
+    play:document.getElementById('time-play').getAttribute('aria-pressed'),
+    label:document.getElementById('time-label').innerText,
+    qt0:q&&q.get('t0'),qt1:q&&q.get('t1'),qspd:q&&q.get('tspd'),qplay:q&&q.get('tplay')
+  };
+})()`);
+ok('shareable URL restores the time window and non-default speed',
+  timeUrl&&timeUrl.t0==='2024-03'&&timeUrl.t1==='2024-06'&&timeUrl.speed==='4'
+  &&timeUrl.play==='false'&&timeUrl.qt0==='2024-03'&&timeUrl.qt1==='2024-06'&&timeUrl.qspd==='4'&&!timeUrl.qplay
+  &&/March 2024 to June 2024/.test(timeUrl.label||''),
+  timeUrl);
+const cruisePlay=await ev(`(()=>{
+  const fc=RV.tracksFor('MV-0423');
+  const f=(fc&&fc.features||[]).find(x=>x.properties&&x.properties.year===2024)||(fc&&fc.features[0]);
+  if(!f||!window.__rvTime)return {missing:true};
+  const ok=window.__rvTime.startCruise('MV-0423',f.properties.cruise_id,0,false);
+  const pan=document.getElementById('time-panel');
+  const box=document.getElementById('cruise-play');
+  const share=window.__rvMapShare?window.__rvMapShare():null;
+  const q=share&&new URL(share.href).searchParams;
+  const P=window.__rvTime.PLAY;
+  return {
+    ok,cid:f.properties.cruise_id,
+    hidden:box.hidden,
+    note:document.getElementById('cruise-play-note').innerText,
+    status:document.getElementById('cruise-play-status').innerText,
+    dc:pan.getAttribute('data-cruise'),
+    pc:q&&q.get('pc'),pi:q&&q.get('pi'),cplay:q&&q.get('cplay'),
+    n:P.n,i:P.i,playing:!!P.playing,vid:P.vid,
+    tog:document.getElementById('cruise-play-toggle').textContent,
+    stop:document.getElementById('cruise-play-stop').textContent
+  };
+})()`);
+ok('Play this cruise shows the honest timing note and shareable pc param, without autoplay',
+  cruisePlay&&cruisePlay.ok&&cruisePlay.hidden===false
+  &&/Playback follows track order; timing is not to scale/.test(cruisePlay.note||'')
+  &&!DASH.test(cruisePlay.note||'')
+  &&cruisePlay.pc==='MV-0423:'+cruisePlay.cid
+  &&cruisePlay.vid==='MV-0423'&&cruisePlay.n>=2&&cruisePlay.i===0&&cruisePlay.playing===false
+  &&!cruisePlay.cplay
+  &&/Play cruise/.test(cruisePlay.tog||'')&&/Stop cruise/.test(cruisePlay.stop||''),
+  cruisePlay);
+await nav('map.html?t0=nope&t1=2024-13&tplay=evil&tspd=99&pc=MV-9999:HRS1&pi=-3&cplay=1&cspd=7',2500);
+const hostileTime=await ev(`(()=>{
+  const P=window.__rvMapParse,T=window.__rvTime,pan=document.getElementById('time-panel');
+  const q=new URL(location.href).searchParams;
+  return {
+    t0:pan.getAttribute('data-t0'),t1:pan.getAttribute('data-t1'),
+    playing:pan.getAttribute('data-playing'),cruise:pan.getAttribute('data-cruise'),
+    speed:document.getElementById('time-speed').value,
+    hidden:document.getElementById('cruise-play').hidden,
+    m:P.parseMonth(q.get('t0')),m1:P.parseMonth(q.get('t1')),
+    spd:P.parseSpeed(q.get('tspd'),P.TIME_SPEEDS,2),
+    pc:P.parseCruiseKey(q.get('pc')),
+    pi:P.parsePointIndex(q.get('pi')),
+    full:T&&T.TIME&&T.TIME.full
+  };
+})()`);
+ok('hostile time and playback params are ignored or clamped',
+  hostileTime&&hostileTime.m===null&&hostileTime.m1===null&&hostileTime.spd===2
+  &&hostileTime.pc===null&&hostileTime.pi===null
+  &&hostileTime.playing==='0'&&!hostileTime.cruise&&hostileTime.hidden===true
+  &&hostileTime.speed==='2'&&hostileTime.full===true,
+  hostileTime);
 await nav('map.html?layers=bogus,evil&vessel=MV-9999&bbox=nope&y0=abc&lat=999&lon=200&z=-4&ais=%3Cimg%3E',2500);
 const hostileUrl=await ev(`(()=>{
   const m=window.__rvMap,c=m&&m.getCenter&&m.getCenter();
