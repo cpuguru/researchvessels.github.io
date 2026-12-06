@@ -228,8 +228,14 @@ ok('2022 shows U.S. waters and worldwide AIS together, with the manifest ships i
   coast&&coast.y==='2022'&&coast.v>20&&world&&world.lines>100&&world.pts>0&&world.max<=85&&world.drawn>0&&world.coastDrawn>0&&world.vis==='visible'&&world.coastVis==='visible'&&world.ships>26&&world.healy&&world.siku&&world.sharp&&world.agulhas&&/2022:/.test(world.st||'')&&/about hourly/.test(world.st||''),
   {coast,world,err:clean().slice(0,4)});
 await ev(`document.getElementById('ais-on').click()`);
-await sleep(300);
-const mapPop=await ev(`(()=>{const map=window.__rvMap;const feats=map.queryRenderedFeatures({layers:['aisg-hit','aisg-pt']});const f=feats.find(x=>x.geometry);if(!f)return {none:true,n:feats.length};const c=f.geometry.type==='Point'?f.geometry.coordinates:(f.geometry.coordinates[0]||f.geometry.coordinates);const px=map.project(c);const canvas=map.getCanvas();const r=canvas.getBoundingClientRect();canvas.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+px.x,clientY:r.top+px.y}));const el=document.querySelector('.maplibregl-popup-content');return {text:el?el.innerText:null,imgs:document.querySelectorAll('.maplibregl-popup img, .maplibregl-popup script').length}})()`);
+let aisOff=null;
+for(let i=0;i<20;i++){
+  aisOff=await ev(`(()=>{const map=window.__rvMap;return {on:document.getElementById('ais-on').checked,vis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);
+  if(aisOff&&aisOff.on===false&&aisOff.vis==='none')break;
+  await sleep(200);
+}
+ok('turning off U.S. waters AIS hides that layer before the worldwide popup click',aisOff&&aisOff.on===false&&aisOff.vis==='none',aisOff);
+const mapPop=await ev(`(()=>{const map=window.__rvMap;document.querySelectorAll('.maplibregl-popup').forEach(el=>el.remove());const feats=map.queryRenderedFeatures({layers:['aisg-hit','aisg-pt']});const f=feats.find(x=>x.geometry);if(!f)return {none:true,n:feats.length};const c=f.geometry.type==='Point'?f.geometry.coordinates:(f.geometry.coordinates[0]||f.geometry.coordinates);const px=map.project(c);const canvas=map.getCanvas();const r=canvas.getBoundingClientRect();canvas.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+px.x,clientY:r.top+px.y}));const el=document.querySelector('.maplibregl-popup-content');return {text:el?el.innerText:null,imgs:document.querySelectorAll('.maplibregl-popup img, .maplibregl-popup script').length}})()`);
 ok('a worldwide track popup names the ship and the UTC dates as text',mapPop&&/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z/.test(mapPop.text||'')&&/AIS position data/.test(mapPop.text||'')&&mapPop.imgs===0&&mapPop.text.length>12,mapPop);
 await ev(`document.getElementById('ais-on').click()`);
 await sleep(800);
