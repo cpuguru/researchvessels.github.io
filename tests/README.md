@@ -23,7 +23,7 @@ Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, u
 
 | File | What it checks |
 |---|---|
-| `where_test.mjs` | "Where were ships?" (`map.html`): no Sailwx, cruise tracks off until `?tracks=on` or `?layer=tracks`, `?tracks=off`, year filter, presets, hostile track data, 1280/375 px screenshots |
+| `where_test.mjs` | "Where were ships?" (`map.html`): no Sailwx, no PostGIS mockup text, cruise tracks off until `?tracks=on` or `?layer=tracks`, `?tracks=off`, year filter, presets, shareable URL state (layers, bbox, years, vessel, camera) with sanitization and Copy link, clickable-track popup fields, `tracks.html` redirect, hostile track data, 1280/375 px screenshots |
 | `review_test.mjs` / `review_xss.mjs` | 2026-11-27 review fixes: statuses, merged records, equipment, sticky menu, counts, display names, institutions, governance, noopener; plus XSS on the new fields |
 | `phase2_test.mjs` / `phase2_xss.mjs` | Uncrewed pages, the deployments map layer, the vehicle form, and their XSS cases |
 | `phase1/inst_test.mjs`, `phase1/xss_test.mjs`, `phase1/resources_smoke.mjs` | Platform registry, institution pages, nav, Resources links. The platforms list is grouped by institution by default; `?group=none` (or `group=0`) turns grouping off, and `?group=1` or `?group=institution` keeps it on |
