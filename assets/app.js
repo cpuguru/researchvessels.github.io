@@ -6,7 +6,7 @@
   const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
-  const OPERATORS=[['operators.html','Operator profiles'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
+  const OPERATORS=[['operators.html','Operator profiles'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const ABOUT=[['about.html','About'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ']];
   const TOP=[
     ['index.html','Home'],
@@ -20,11 +20,13 @@
   const ALIAS={'platform.html':'platforms.html','institution.html':'institutions.html','vessel.html':'vessels.html','ship_details.html':'vessels.html','about_ships.html':'fleet.html','non_research_ships.html':'resources.html'};
   const file=location.pathname.split('/').pop()||'index.html';
   const here=ALIAS[file]||file;
+  const navPath=h=>String(h||'').split('#')[0].split('?')[0];
+  const isCurrentPage=h=>navPath(h)===here&&String(h).indexOf('#')<0;
   const logo='<img src="assets/logo-rv.svg" width="32" height="32" alt="ResearchVessels.org">';
-  const pageLink=(h,t)=>{const cur=h===here;return `<li class="nav-item"><a class="nav-link${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`};
-  const dropItems=items=>items.map(([h,t])=>{const cur=h===here;return `<li><a class="dropdown-item${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`}).join('');
+  const pageLink=(h,t)=>{const cur=isCurrentPage(h);return `<li class="nav-item"><a class="nav-link${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`};
+  const dropItems=items=>items.map(([h,t])=>{const cur=isCurrentPage(h);return `<li><a class="dropdown-item${cur?' active':''}"${cur?' aria-current="page"':''} href="${h}">${t}</a></li>`}).join('');
   const dropHtml=g=>{
-    const open=g.items.some(([h])=>h===here);
+    const open=g.items.some(([h])=>navPath(h)===here);
     return `<li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle${open?' active':''}" id="${g.id}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="${g.menu}">${g.label}</button><ul class="dropdown-menu dropdown-menu-dark" id="${g.menu}" aria-labelledby="${g.id}">${dropItems(g.items)}</ul></li>`;
   };
   const navItems=TOP.map(x=>Array.isArray(x)?pageLink(x[0],x[1]):dropHtml(x)).join('');
