@@ -1842,6 +1842,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <p class="small text-body-secondary mb-2" id="rv-specform-help">{esc(SPEC_FORM_HELP)}</p>
 <script type="application/json" id="rv-specform-prefill">{specform_json(specform_payload(vid, name, spec_fields, ((cat.overlay_vessels.get(vid) or {}).get("fields") or {})))}</script>
 {SPEC_FORM_BOOT}
+<p class="small mt-2 mb-2"><a id="rv-submit-correct" href="/operators.html?vessel={esc(quote(vid))}#submit">Suggest a correction</a></p>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
 <footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
@@ -2163,6 +2164,9 @@ def self_test() -> int:
         and SPEC_FORM_BUTTON in atlantis_html
         and 'id="rv-specform-prefill"' in atlantis_html
         and "/assets/specform.js" in atlantis_html
+        and 'href="/operators.html?vessel=MV-0112#submit"' in atlantis_html
+        and "Suggest a correction" in atlantis_html
+        and "challenges.cloudflare.com" not in atlantis_html
         and "\u2013" not in SPEC_FORM_BUTTON
         and "\u2014" not in SPEC_FORM_HELP
         and atl_prefill["fields"].get("supports_rov") is True
@@ -2196,6 +2200,7 @@ def self_test() -> int:
         "sparse spec form button",
         'id="rv-specform-download"' in anyo_html
         and "rv-specform-prefill" in anyo_html
+        and 'href="/operators.html?vessel=MV-0071#submit"' in anyo_html
         and specform_payload("MV-0071", "Anyo", (cat.specs.get("MV-0071") or {}).get("fields") or {})["fields"] == {},
     )
     check_case(
