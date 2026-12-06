@@ -107,6 +107,7 @@ const accState=await ev(`(()=>{
     label:btn&&btn.textContent,
     type:btn&&btn.getAttribute('type'),
     controls:btn&&btn.getAttribute('aria-controls'),
+    aria:btn&&btn.getAttribute('aria-expanded'),
     cls:btn&&btn.className,
     parents:panels.filter(p=>p.hasAttribute('data-bs-parent')).length,
     n:panels.length,
@@ -116,9 +117,10 @@ const accState=await ev(`(()=>{
     progress:(document.getElementById('core-progress-text')||{}).textContent
   };
 })()`);
-ok('accordion starts with every section open and a Collapse all button',
-  accState&&accState.label==='Collapse all'&&accState.type==='button'&&accState.n===10&&accState.parents===0
-  &&accState.open.length===10&&accState.expanded===10
+ok('accordion starts collapsed with an Expand all button',
+  accState&&accState.label==='Expand all'&&accState.type==='button'&&accState.n===10&&accState.parents===0
+  &&accState.open.length===0&&accState.expanded===0
+  &&accState.aria==='false'
   &&accState.controls==='core-identity-panel core-specs-panel core-speed-panel core-capacity-panel core-propulsion-panel core-refit-panel core-service-panel eq-editor-panel core-contacts-panel core-review-panel'
   &&/\bbtn\b/.test(accState.cls||'')&&/\bbtn-sm\b/.test(accState.cls||'')&&/\bbtn-outline-secondary\b/.test(accState.cls||'')
   &&accState.name==='Hugh R. Sharp'&&/of 16 sections included/.test(accState.progress||''),accState);
@@ -136,36 +138,45 @@ const toggled=await ev(`(async()=>{
   };
   const afterStart={
     label:btn.textContent,
+    aria:btn.getAttribute('aria-expanded'),
     open:panels().filter(p=>p.classList.contains('show')).length,
     headers:headers().filter(b=>b.getAttribute('aria-expanded')==='true'&&!b.classList.contains('collapsed')).length
   };
   const specsBtn=document.querySelector('#core-specs .accordion-button');
   specsBtn.click();
-  await waitFor(()=>!document.getElementById('core-specs-panel').classList.contains('show')&&btn.textContent==='Expand all');
+  await waitFor(()=>document.getElementById('core-specs-panel').classList.contains('show')&&btn.textContent==='Expand all');
   const afterManual={
     label:btn.textContent,
+    aria:btn.getAttribute('aria-expanded'),
     open:panels().filter(p=>p.classList.contains('show')).length,
     specs:document.getElementById('core-specs-panel').classList.contains('show'),
-    aria:specsBtn.getAttribute('aria-expanded'),
+    specsAria:specsBtn.getAttribute('aria-expanded'),
     collapsed:specsBtn.classList.contains('collapsed')
   };
   btn.click();
   await waitFor(()=>panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all');
+  const afterExpand={
+    label:btn.textContent,
+    aria:btn.getAttribute('aria-expanded'),
+    open:panels().filter(p=>p.classList.contains('show')).length
+  };
   btn.click();
   await waitFor(()=>panels().every(p=>!p.classList.contains('show'))&&btn.textContent==='Expand all');
   return {
-    afterStart,afterManual,
+    afterStart,afterManual,afterExpand,
     label:btn.textContent,
+    aria:btn.getAttribute('aria-expanded'),
     open:panels().filter(p=>p.classList.contains('show')).length,
     closed:headers().filter(b=>b.getAttribute('aria-expanded')==='false'&&b.classList.contains('collapsed')).length,
     name:document.getElementById('f-name').value,
     progress:document.getElementById('core-progress-text').textContent
   };
 })()`);
-ok('a manual close updates the label, Expand all opens every section, and Collapse all closes them',
-  toggled&&toggled.afterStart.label==='Collapse all'&&toggled.afterStart.open===10&&toggled.afterStart.headers===10
-  &&toggled.afterManual.label==='Expand all'&&toggled.afterManual.open===9&&toggled.afterManual.specs===false&&toggled.afterManual.aria==='false'&&toggled.afterManual.collapsed===true
-  &&toggled.label==='Expand all'&&toggled.open===0&&toggled.closed===10
+ok('a manual open updates the label, Expand all opens every section, and Collapse all closes them',
+  toggled&&toggled.afterStart.label==='Expand all'&&toggled.afterStart.aria==='false'&&toggled.afterStart.open===0&&toggled.afterStart.headers===0
+  &&toggled.afterManual.label==='Expand all'&&toggled.afterManual.aria==='false'&&toggled.afterManual.open===1&&toggled.afterManual.specs===true&&toggled.afterManual.specsAria==='true'&&toggled.afterManual.collapsed===false
+  &&toggled.afterExpand.label==='Collapse all'&&toggled.afterExpand.aria==='true'&&toggled.afterExpand.open===10
+  &&toggled.label==='Expand all'&&toggled.aria==='false'&&toggled.open===0&&toggled.closed===10
   &&toggled.name==='Hugh R. Sharp'&&/of 16 sections included/.test(toggled.progress||''),toggled);
 ok('accordion toggles do not log console errors',(t.T.errors||[]).length===0,t.T.errors);
 
@@ -383,7 +394,7 @@ const specsLink=await ev(`(()=>{
   const open=panels.filter(p=>p.classList.contains('show')).map(p=>p.id);
   return {label:btn&&btn.textContent,open,specs:!!document.getElementById('f-beam')};
 })()`);
-ok('a section deep link keeps every section open and still shows that section',specsLink&&specsLink.label==='Collapse all'&&specsLink.open.length===10&&specsLink.open.includes('core-specs-panel')&&specsLink.specs,specsLink);
+ok('a section deep link opens only that section',specsLink&&specsLink.label==='Expand all'&&specsLink.open.length===1&&specsLink.open[0]==='core-specs-panel'&&specsLink.specs,specsLink);
 
 await nav('operators.html?id=MV-0423&expand=none',2500);
 deepErrs.push(...(t.T.errors||[]));
