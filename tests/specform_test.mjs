@@ -320,6 +320,58 @@ ok('operators page lists vessel pages in a Bootstrap form-control datalist and k
   &&blankUi.n>100&&String(blankUi.atl).includes('MV-0112')&&blankUi.lab==='Vessel'
   &&blankUi.mail&&blankUi.specsLoaded===false,
   blankUi);
+
+const defaultAcc=await ev(`(()=>{
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  const btn=document.getElementById('core-expand-all');
+  const host=document.getElementById('specform-op-body');
+  return {
+    n:panels.length,
+    open:panels.filter(p=>p.classList.contains('show')).length,
+    label:btn&&btn.textContent,
+    aria:btn&&btn.getAttribute('aria-expanded'),
+    controls:btn&&btn.getAttribute('aria-controls'),
+    host:!!host,
+    inside:!!(host&&host.closest('#core-acc'))
+  };
+})()`);
+ok('operators Core profile sections start collapsed and the spec form card is outside that accordion',
+  defaultAcc&&defaultAcc.n===10&&defaultAcc.open===0&&defaultAcc.label==='Expand all'
+  &&defaultAcc.aria==='false'&&/core-specs-panel/.test(defaultAcc.controls||'')
+  &&defaultAcc.host&&defaultAcc.inside===false,defaultAcc);
+const expandedAcc=await ev(`(async()=>{
+  const btn=document.getElementById('core-expand-all');
+  const panels=()=>[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  btn.click();
+  const t0=Date.now();
+  while(Date.now()-t0<4000){
+    if(panels().every(p=>p.classList.contains('show'))&&btn.textContent==='Collapse all')break;
+    await new Promise(r=>setTimeout(r,40));
+  }
+  return {open:panels().filter(p=>p.classList.contains('show')).length,label:btn.textContent,aria:btn.getAttribute('aria-expanded')};
+})()`);
+ok('Expand all opens every Core profile section',
+  expandedAcc&&expandedAcc.open===10&&expandedAcc.label==='Collapse all'&&expandedAcc.aria==='true',expandedAcc);
+await nav('about.html',600);
+await nav('operators.html#specform-op-body',2500);
+const bannerHash=await ev(`(()=>{
+  const el=document.getElementById('specform-op-body');
+  const blank=document.getElementById('rv-specform-blank');
+  const r=el?el.getBoundingClientRect():null;
+  const panels=[...document.querySelectorAll('#core-acc .accordion-collapse')];
+  return {
+    ok:!!el&&!!blank,
+    heading:(document.getElementById('specform-op-h')||{}).textContent||'',
+    top:r&&r.top,
+    visible:!!(r&&r.bottom>0&&r.top<window.innerHeight),
+    coreOpen:panels.filter(p=>p.classList.contains('show')).length,
+    hash:location.hash
+  };
+})()`);
+ok('banner hash #specform-op-body still reaches the fillable spec form',
+  bannerHash&&bannerHash.ok&&/Vessel specification form/.test(bannerHash.heading)
+  &&bannerHash.hash==='#specform-op-body'&&bannerHash.visible
+  &&bannerHash.coreOpen===0,bannerHash);
 async function shotSpecformOp(name){
  const box=await ev(`(()=>{
   const el=document.getElementById('specform-op-body');

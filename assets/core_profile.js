@@ -619,7 +619,9 @@
  function syncExpandBtn(){
   const btn=document.getElementById('core-expand-all');
   if(!btn)return;
-  btn.textContent=panelsAllOpen()?'Collapse all':'Expand all';
+  const all=panelsAllOpen();
+  btn.textContent=all?'Collapse all':'Expand all';
+  btn.setAttribute('aria-expanded',all?'true':'false');
  }
  function collapseApi(){
   return window.bootstrap&&window.bootstrap.Collapse?window.bootstrap.Collapse:null;
@@ -657,7 +659,7 @@
   const prog=h('div',{class:'progress mb-1',id:'core-progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0','aria-labelledby':'core-progress-text'},bar);
   const acc=h('div',{class:'accordion',id:'core-acc'});
   const hash=location.hash.replace(/^#/,'');
-  const openAll=expandAllRequested()||!collapseAllRequested();
+  const openAll=expandAllRequested()&&!collapseAllRequested();
   const openId=!openAll&&SECTIONS.some(s=>s.id===hash)?hash:'';
   const panelIds=[];
   SECTIONS.forEach(s=>{
@@ -671,7 +673,7 @@
    panelIds.push(panelId);
    s._body=body;
   });
-  const expandBtn=h('button',{type:'button',class:'btn btn-sm btn-outline-secondary mt-2',id:'core-expand-all','aria-controls':panelIds.join(' ')},openAll?'Collapse all':'Expand all');
+  const expandBtn=h('button',{type:'button',class:'btn btn-sm btn-outline-secondary mt-2',id:'core-expand-all','aria-controls':panelIds.join(' '),'aria-expanded':openAll?'true':'false'},openAll?'Collapse all':'Expand all');
   expandBtn.addEventListener('click',()=>setAllOpen(!panelsAllOpen()));
   acc.addEventListener('shown.bs.collapse',syncExpandBtn);
   acc.addEventListener('hidden.bs.collapse',syncExpandBtn);
@@ -1193,8 +1195,14 @@
   const panel=document.getElementById(alias+'-panel');
   const item=document.getElementById(alias);
   if(panel)setPanelOpen(panel,true);
+  else{
+   const el=document.getElementById(id);
+   const inside=el&&el.closest?el.closest('#core-acc .accordion-collapse'):null;
+   if(inside)setPanelOpen(inside,true);
+  }
   syncExpandBtn();
-  if(item&&item.scrollIntoView)item.scrollIntoView({block:'start'});
+  const target=item||document.getElementById(id);
+  if(target&&target.scrollIntoView)target.scrollIntoView({block:'start'});
  }
 
  function publicText(raw){
