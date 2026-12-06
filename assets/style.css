@@ -281,6 +281,11 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 .rv-sourced-specs .text-body-secondary,#vx-sourced-specs .text-body-secondary{color:var(--bs-secondary-color)!important}
 .rv-sourced-specs a,#vx-sourced-specs a{color:var(--bs-link-color)}
 .rv-sourced-specs a:hover,#vx-sourced-specs a:hover{color:var(--bs-link-hover-color)}
+.rv-sourced-specs .card-header,.rv-sourced-specs .card-body{border-color:var(--bs-border-color)}
+.rv-sourced-specs .card-header{color:var(--bs-body-color)}
+.rv-spec-src{white-space:nowrap}
+.rv-spec-sources{padding-left:1.25rem}
+.rv-spec-sources a{overflow-wrap:anywhere}
 .rv-spec-confirm{
   font-weight:500;
   font-size:.75em;

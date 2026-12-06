@@ -238,8 +238,8 @@
  function sourceLink(field){
   const href=window.RV.safeUrl(field&&field.source_url);
   if(!href)return null;
-  const a=h('a',{href,target:'_blank',rel:'noopener'},'source');
-  return h('span',{class:'small'},' ',a);
+  const a=h('a',{class:'small rv-spec-src',href,target:'_blank',rel:'noopener'},'source');
+  return [' ',a];
  }
  function asOf(field){
   const d=str(field&&field.as_of||'');
@@ -259,25 +259,119 @@
   });
   return out;
  }
- function foreignKeys(){
-  const keys={};
-  (catalog().groups||[]).forEach(group=>{(group.keys||[]).forEach(key=>{keys[key]=true})});
-  return keys;
+ const DISPLAY_GROUPS=[
+  {id:'identity',label:'Identity and registry',keys:['hull_number','call_sign','builder','designer','launched','delivered','commissioned','hull_description','ship_type','class_society','class_notation','official_registry_number']},
+  {id:'dimensions',label:'Dimensions',keys:['loa_m','lwl_m','length_m','beam_m','draft_amidships_m','draft_max_m','draft_m','hull_depth_m','depth_to_main_deck_m','freeboard_m','side_rail_m']},
+  {id:'tonnage',label:'Tonnage',keys:['gross_tonnage_itc','displacement_t','displacement_tons','max_science_load_t']},
+  {id:'speed',label:'Speed and endurance',keys:['speed_cruise_kn','speed_max_kn','speed_emergency_kn','speed_kn','range_km','endurance_days','endurance_limited_by','fuel_capacity_l','fuel_consumption_l_per_day']},
+  {id:'propulsion',label:'Hull, propulsion and dynamic positioning',keys:['bow_thruster_type','bow_thruster_hp','propulsion_type','propulsion_hp','urn_below_ices_209','ice_class','ice_class_system','dp_class','dp_imo_class','dp_notation']},
+  {id:'acoustics',label:'Acoustics',keys:['noise_standard']},
+  {id:'accommodation',label:'Berths and crew counts',keys:['science_berths','science_marine_tech_berths','crew_berths','crew_count','mobility_impaired','berthing_van','total_berths','scientists_max','officers_commissioned','officers_licensed_deck','engineers_licensed','engineers_unlicensed','complement_deck','complement_survey','complement_stewards','complement_electronic_technicians','complement_medical_officer','staterooms_single','staterooms_double','staterooms_other','persons_on_board_max']},
+  {id:'labs',label:'Laboratories',keys:['lab_main_m2','lab_wet_m2','lab_additional_m2','lab_library_m2','lab_temperature_controlled_m2','lab_space_m2','science_storage_m2','hazmat_storage_m2','hazmat_storage_m3']},
+  {id:'decks',label:'Working decks',keys:['aft_deck_m2','work_deck_m2','ctd_staging_hangar_m2','van_locations_20ft','stern_ramp','removable_bulwarks']},
+  {id:'science_support',label:'Science support',keys:['has_moon_pool','moon_pool_length_m','moon_pool_width_m','supports_rov','supports_auv','supports_hov','capability_tags']},
+  {id:'lifting_gear',label:'Lifting gear',keys:['lifting_gear']},
+  {id:'winches',label:'Winches',keys:['winches']},
+  {id:'tanks',label:'Tanks and power',keys:['fuel_capacity_m3','fresh_water_capacity_m3','installed_power_kw']},
+  {id:'helideck',label:'Helideck',keys:['has_helideck','helideck_d_value_m','helicopter_hangar_capacity']},
+  {id:'operating_area',label:'Operating area',keys:['area_of_operations','home_port','normal_operating_area']}
+ ];
+ const MORE_GROUP={id:'more',label:'More specifications'};
+ const EXTRA_GROUP_RULES=[
+  [/laborator/i,'labs'],
+  [/accommodation|complement|science berth|science party|\bberths\b|scientists \(maximum/i,'accommodation'],
+  [/propulsion|main engine|\bengine\b|thruster|ice class|icebreak|dynamic positioning|hull type|\bnoise\b/i,'propulsion'],
+  [/speed|range|endurance|sea days|voyage|fuel|cruis/i,'speed'],
+  [/gross tonnage|displacement|uscg tonnage|maximum load/i,'tonnage'],
+  [/length|beam|draft|draught|hull length/i,'dimensions'],
+  [/homeport|operating area|port of registry/i,'operating_area'],
+  [/built|builder|launch|deliver|commission|keel|completed|design|pennant|type of ship|hull designation|unols class|\bclass\b|place of build|acquisition|donation|original owner|\bowner\b|\boperator\b|manager|managed|service window|mnf service|stri use|\bservice\b|name in the directory|\bhull\b/i,'identity']
+ ];
+ function extraGroupId(label){
+  const text=str(label).trim();
+  if(!text)return MORE_GROUP.id;
+  const folded=text.toLowerCase();
+  const cat=catalog();
+  for(let g=0;g<DISPLAY_GROUPS.length;g++){
+   const group=DISPLAY_GROUPS[g];
+   for(let i=0;i<group.keys.length;i++){
+    const key=group.keys[i];
+    const flabel=CORE_LABEL[key]||((cat.fields||{})[key]||{}).label||'';
+    if(flabel&&flabel.toLowerCase()===folded)return group.id;
+   }
+  }
+  for(let i=0;i<EXTRA_GROUP_RULES.length;i++){
+   if(EXTRA_GROUP_RULES[i][0].test(text))return EXTRA_GROUP_RULES[i][1];
+  }
+  return MORE_GROUP.id;
  }
- function overlayCoreRows(id,fields){
-  const C=window.RV_SPECS_CURATED;
-  const ov=C&&C.vessels&&own(C.vessels,id)?C.vessels[id].fields:null;
-  if(!ov)return [];
-  const skip=foreignKeys();
-  const rows=[];
-  Object.keys(ov).forEach(key=>{
-   if(skip[key])return;
-   const field=fields&&own(fields,key)?fields[key]:null;
-   if(!fieldHasValue(field))return;
-   const label=CORE_LABEL[key]||((catalog().fields||{})[key]||{}).label||key.replace(/_/g,' ');
-   rows.push({key,label,field});
+ function groupDisplay(fields){
+  const cat=catalog();
+  const used={};
+  const out=[];
+  DISPLAY_GROUPS.forEach(group=>{
+   const rows=[];
+   group.keys.forEach(key=>{
+    const field=fields&&own(fields,key)?fields[key]:null;
+    if(!fieldHasValue(field))return;
+    const label=CORE_LABEL[key]||((cat.fields||{})[key]||{}).label||key.replace(/_/g,' ');
+    rows.push({key,label,field});
+    used[key]=true;
+   });
+   if(rows.length)out.push({id:group.id,label:group.label,rows});
   });
-  return rows;
+  if(fields&&typeof fields==='object'){
+   const leftover=[];
+   Object.keys(fields).forEach(key=>{
+    if(used[key]||!fieldHasValue(fields[key]))return;
+    leftover.push({key,label:CORE_LABEL[key]||((cat.fields||{})[key]||{}).label||key.replace(/_/g,' '),field:fields[key]});
+   });
+   if(leftover.length)out.push({id:MORE_GROUP.id,label:MORE_GROUP.label,rows:leftover});
+  }
+  return out;
+ }
+ function appendValue(dl,row){
+  const text=formatValue(row.key,row.field);
+  if(!text&&!(row.field&&row.field.needs_operator_confirmation))return;
+  const dd=h('dd',{class:'col-7 col-sm-8 mb-1 text-break'},text,asOf(row.field),sourceLink(row.field),...confirmNote(row.field));
+  dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},row.label),dd);
+ }
+ function sourceList(fields,groups){
+  const urls=[];
+  const seen={};
+  const add=raw=>{
+   const href=window.RV.safeUrl(raw);
+   if(!href||seen[href])return;
+   seen[href]=true;
+   urls.push(href);
+  };
+  groups.forEach(group=>{
+   group.rows.forEach(row=>{
+    add(row.field&&row.field.source_url);
+    (row.field&&row.field.alternates||[]).forEach(alt=>{if(alt)add(alt.source_url)});
+   });
+  });
+  return urls;
+ }
+ function shortHost(url){
+  try{
+   const u=new URL(url);
+   let host=(u.hostname||'').replace(/^www\./,'');
+   const path=u.pathname==='/'?'':u.pathname;
+   return (host+path).slice(0,60)||'source';
+  }catch(e){return 'source'}
+ }
+ function specCard(group,col){
+  const dl=h('dl',{class:'row mb-0'});
+  group.rows.forEach(row=>appendValue(dl,row));
+  if(!dl.childNodes.length)return null;
+  const hid='spec-g-'+group.id;
+  return h('div',{class:col||'col-12 col-lg-6'},
+   h('section',{class:'card h-100','data-spec-group':group.id,'aria-labelledby':hid},
+    h('div',{class:'card-header py-2 bg-body-tertiary'},h('h3',{class:'h6 mb-0',id:hid},group.label)),
+    h('div',{class:'card-body py-2'},dl)
+   )
+  );
  }
  function renderPublic(id,host){
   const target=host||document.getElementById('vx-sourced-specs');
@@ -285,37 +379,29 @@
   target.replaceChildren();
   const fields=specsFor(id);
   if(!fields)return;
-  const groups=groupFilled(fields);
-  const core=overlayCoreRows(id,fields);
-  if(!groups.length&&!core.length)return;
-  const kids=[];
-  if(core.length){
-   kids.push(h('h2',{class:'h4 mt-5 mb-3',id:'sourced-specs-h'},'Sourced specifications'));
-   const dl=h('dl',{class:'row mb-0'});
-   core.forEach(row=>{
-    const text=formatValue(row.key,row.field);
-    if(!text&&!(row.field&&row.field.needs_operator_confirmation))return;
-    const dd=h('dd',{class:'col-7 col-sm-8 mb-1 text-break'},text,asOf(row.field),sourceLink(row.field),...confirmNote(row.field));
-    dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},row.label),dd);
+  const groups=groupDisplay(fields);
+  if(!groups.length)return;
+  const row=h('div',{class:'row g-3 rv-sourced-specs'});
+  const col=groups.length===1?'col-12':'col-12 col-lg-6';
+  groups.forEach(group=>{
+   const card=specCard(group,col);
+   if(card)row.append(card);
+  });
+  const urls=sourceList(fields,groups);
+  if(urls.length){
+   const ol=h('ol',{class:'small text-body-secondary mb-0 rv-spec-sources'});
+   urls.forEach((href,i)=>{
+    const li=h('li',{id:'spec-src-'+(i+1)});
+    li.append(h('a',{href,target:'_blank',rel:'noopener'},shortHost(href)));
+    ol.append(li);
    });
-   if(dl.childNodes.length)kids.push(dl);
+   row.append(h('div',{class:'col-12'},h('h3',{class:'h6 mt-1 mb-2',id:'sourced-specs-sources'},'Sources'),ol));
   }
-  if(groups.length){
-   kids.push(h('h2',{class:'h4 mt-5 mb-3',id:'sourced-foreign-h'},'Classification and science support'));
-   groups.forEach(group=>{
-    const dl=h('dl',{class:'row mb-0'});
-    group.rows.forEach(row=>{
-     const text=formatValue(row.key,row.field);
-     if(!text&&!(row.field&&row.field.needs_operator_confirmation))return;
-     const dd=h('dd',{class:'col-7 col-sm-8 mb-1 text-break'},text,asOf(row.field),sourceLink(row.field),...confirmNote(row.field));
-     dl.append(h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},row.label),dd);
-    });
-    if(dl.childNodes.length){
-     kids.push(h('h3',{class:'h5 mt-3'},group.label),dl);
-    }
-   });
-  }
-  if(kids.length)target.append(...kids);
+  if(!row.childNodes.length)return;
+  target.append(
+   h('h2',{class:'h4 mt-5 mb-3',id:'sourced-specs-h'},'Sourced specifications'),
+   row
+  );
  }
- window.RV_SPECS={renderPublic,fieldHasValue,formatValue,groupFilled,specsFor,mergeFields};
+ window.RV_SPECS={renderPublic,fieldHasValue,formatValue,groupFilled,groupDisplay,extraGroupId,DISPLAY_GROUPS,specsFor,mergeFields};
 })();

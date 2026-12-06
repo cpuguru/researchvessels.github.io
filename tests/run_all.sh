@@ -53,6 +53,7 @@ run vessel_specs_schema_test timeout 60 node tests/vessel_specs_schema_test.mjs
 run vessel_specs_data_test timeout 60 node tests/vessel_specs_data_test.mjs
 run vessel_specs_foreign_test timeout 60 node tests/vessel_specs_foreign_test.mjs
 run specs_curated_test timeout 60 node tests/specs_curated_test.mjs
+run sourced_specs_layout_test BASE=$B timeout 180 node tests/sourced_specs_layout_test.mjs
 run underway_sensors_test BASE=$B timeout 180 node tests/underway_sensors_test.mjs
 run specform_test BASE=$B timeout 180 node tests/specform_test.mjs
 run submit_test BASE=$B timeout 180 node tests/submit_test.mjs

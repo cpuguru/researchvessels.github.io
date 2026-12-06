@@ -1126,17 +1126,108 @@ def operator_confirm_html(field: dict) -> str:
     return html
 
 
+def source_badge(url: str) -> str:
+    href = safe_url(url)
+    if not href:
+        return ""
+    return (
+        ' <a class="small rv-spec-src" href="'
+        + esc(href)
+        + '"'
+        + ext_attrs(href)
+        + ">source</a>"
+    )
+
+
 def sourced_value(field: dict, key: str = "") -> str:
     text = spec_text(field, key)
-    source = safe_url(field.get("source_url"))
     bits = esc(text)
     as_of = str(field.get("as_of") or "")
     if re.fullmatch(r"\d{4}(-\d{2}){0,2}", as_of):
         bits += f' <span class="text-body-secondary">as of {esc(as_of)}</span>'
-    if source:
-        bits += " " + link(source, "source")
+    bits += source_badge(field.get("source_url"))
     bits += operator_confirm_html(field)
     return bits
+
+
+def spec_field_visible(field, key: str = "") -> bool:
+    if not isinstance(field, dict):
+        return False
+    if key in SPEC_FOREIGN_KEYS:
+        return SF.field_has_value(field)
+    if field.get("needs_operator_confirmation"):
+        return True
+    if field.get("value") is not None:
+        return True
+    return bool((field.get("published") or {}).get("text"))
+
+
+def collect_spec_source_urls(field: dict) -> list:
+    urls = []
+    seen = set()
+
+    def add(raw):
+        href = safe_url(raw)
+        if href and href not in seen:
+            seen.add(href)
+            urls.append(href)
+
+    add(field.get("source_url"))
+    for alt in field.get("alternates") or []:
+        if isinstance(alt, dict):
+            add(alt.get("source_url"))
+    return urls
+
+
+def sourced_specs_html(groups: list, source_urls: list) -> str:
+    if not groups:
+        return ""
+    parts = [
+        '<section class="mt-5 rv-anchor" id="sourced-specs" aria-labelledby="sourced-specs-h">',
+        '<h2 class="h4 mb-3" id="sourced-specs-h">Sourced specifications</h2>',
+        '<div class="row g-3 rv-sourced-specs">',
+    ]
+    col_class = "col-12" if len(groups) == 1 else "col-12 col-lg-6"
+    for gid, glabel, rows in groups:
+        heading_id = "spec-g-" + gid
+        parts.append(
+            '<div class="'
+            + col_class
+            + '">'
+            '<section class="card h-100" data-spec-group="'
+            + esc(gid)
+            + '" aria-labelledby="'
+            + esc(heading_id)
+            + '">'
+            '<div class="card-header py-2 bg-body-tertiary">'
+            '<h3 class="h6 mb-0" id="'
+            + esc(heading_id)
+            + '">'
+            + esc(glabel)
+            + "</h3></div>"
+            '<div class="card-body py-2"><dl class="row mb-0">'
+            + dl_rows(rows)
+            + "</dl></div></section></div>"
+        )
+    if source_urls:
+        items = []
+        for i, href in enumerate(source_urls, start=1):
+            items.append(
+                '<li id="spec-src-'
+                + str(i)
+                + '">'
+                + link(href, short_url(href) or "source")
+                + "</li>"
+            )
+        parts.append(
+            '<div class="col-12">'
+            '<h3 class="h6 mt-1 mb-2" id="sourced-specs-sources">Sources</h3>'
+            '<ol class="small text-body-secondary mb-0 rv-spec-sources">'
+            + "".join(items)
+            + "</ol></div>"
+        )
+    parts.append("</div></section>")
+    return "".join(parts)
 
 
 UW_ORDER = (
@@ -1548,22 +1639,23 @@ def page_html(cat: Catalog, vid: str) -> str:
     src_shown = sources_line(vessel, keep_vc)
     src_html = f" Sources: {esc(src_shown)}." if src_shown else ""
 
-    spec_rows = []
+    keyed_rows = {}
+    source_urls = []
+    source_seen = set()
+
+    def remember_source(raw):
+        href = safe_url(raw)
+        if href and href not in source_seen:
+            source_seen.add(href)
+            source_urls.append(href)
+
     for key, field in spec_fields.items():
-        if key in promoted or key in SPEC_FOREIGN_KEYS or not isinstance(field, dict):
+        if key in promoted or not spec_field_visible(field, key):
             continue
-        if (
-            field.get("value") is None
-            and not (field.get("published") or {}).get("text")
-            and not field.get("needs_operator_confirmation")
-        ):
-            continue
-        spec_rows.append((SPEC_LABELS.get(key, key.replace("_", " ")), sourced_value(field, key)))
-    foreign_groups = []
-    for _gid, glabel, rows in SF.group_filled(spec_fields, SPEC_CATALOG):
-        rendered = [(flabel, sourced_value(field, key)) for key, flabel, field in rows]
-        if rendered:
-            foreign_groups.append((glabel, rendered))
+        label = SPEC_LABELS.get(key, key.replace("_", " "))
+        keyed_rows[key] = (label, sourced_value(field, key))
+        for href in collect_spec_source_urls(field):
+            remember_source(href)
 
     extra_rows = []
     for row in extra.get("specs") or []:
@@ -1578,9 +1670,11 @@ def page_html(cat: Catalog, vid: str) -> str:
         value = esc(row.get("value"))
         if row.get("note"):
             value += f' <span class="text-body-secondary">({esc(row.get("note"))})</span>'
-        if safe_url(row.get("source_url")):
-            value += " " + link(row.get("source_url"), "source")
+        value += source_badge(row.get("source_url"))
         extra_rows.append((label, value))
+        remember_source(row.get("source_url"))
+
+    spec_groups = SF.assemble_display_groups(keyed_rows, extra_rows, SPEC_LABELS)
 
     history = []
     for event in extra.get("timeline") or []:
@@ -1710,22 +1804,7 @@ def page_html(cat: Catalog, vid: str) -> str:
         legacy=legacy,
     )
 
-    spec_block = ""
-    if spec_rows or extra_rows or foreign_groups:
-        spec_block = '<h2 class="h4 mt-5 mb-3">Sourced specifications</h2><div class="row g-4 rv-sourced-specs">'
-        if spec_rows:
-            spec_block += '<div class="col-12"><dl class="row mb-0">' + dl_rows(spec_rows) + "</dl></div>"
-        for glabel, rows in foreign_groups:
-            spec_block += (
-                '<div class="col-12"><h3 class="h5">'
-                + esc(glabel)
-                + '</h3><dl class="row mb-0">'
-                + dl_rows(rows)
-                + "</dl></div>"
-            )
-        if extra_rows:
-            spec_block += '<div class="col-12"><h3 class="h5">More specifications</h3><dl class="row mb-0">' + dl_rows(extra_rows) + "</dl></div>"
-        spec_block += "</div>"
+    spec_block = sourced_specs_html(spec_groups, source_urls)
     underway_block = underway_section_html(cat, vid)
     if underway_block:
         spec_block = (spec_block + "\n" if spec_block else "") + underway_block
@@ -1991,6 +2070,7 @@ def self_test() -> int:
             fails.append(name)
         print(("ok " if cond else "FAIL ") + name)
 
+    check_case("every spec label key is in a display group", set(SPEC_LABELS) <= SF.display_grouped_keys())
     check_case("escape", esc('A & B <script>"\'') == "A &amp; B &lt;script&gt;&quot;&#39;")
     check_case("fold dash", "\u2013" not in fold_dashes("1997\u20132023") and fold_dashes("1997\u20132023") == "1997-2023")
     check_case("drop javascript", safe_url("javascript:alert(1)") == "")
@@ -2211,6 +2291,64 @@ def self_test() -> int:
         and "Other published figures" in atlantis_html
         and "Laboratories: 3,517 sq. ft." in atlantis_html,
     )
+    atl_specs = atlantis_html.split('id="sourced-specs"', 1)[-1].split('id="eq-underway"', 1)[0]
+    check_case(
+        "atlantis sourced specs are grouped cards",
+        'data-spec-group="dimensions"' in atl_specs
+        and 'data-spec-group="labs"' in atl_specs
+        and 'id="spec-g-dimensions"' in atl_specs
+        and ">Dimensions<" in atl_specs
+        and ">Laboratories<" in atl_specs
+        and ">Berths and crew counts<" in atl_specs
+        and 'id="sourced-specs-h"' in atlantis_html
+        and atl_specs.count("<section class=\"card") >= 4,
+    )
+    check_case(
+        "atlantis empty spec groups stay hidden",
+        'data-spec-group="helideck"' not in atl_specs
+        and 'data-spec-group="winches"' not in atl_specs
+        and ">Helideck<" not in atl_specs,
+    )
+    check_case(
+        "atlantis sourced specs keep provenance",
+        'class="small rv-spec-src"' in atl_specs
+        and "whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications" in atl_specs
+        and 'id="sourced-specs-sources"' in atl_specs
+        and "rv-spec-sources" in atl_specs
+        and atl_specs.count(">source</a>") >= 1,
+    )
+    packard_html = page_html(cat, "MV-0246")
+    pack_specs = packard_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in packard_html else ""
+    check_case(
+        "sparse sourced specs still render",
+        "Scientists (maximum complement)" in pack_specs
+        and 'data-spec-group="accommodation"' in pack_specs
+        and ">Berths and crew counts<" in pack_specs,
+    )
+    mirai_html = page_html(cat, "MV-0201")
+    mirai_specs = mirai_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in mirai_html else ""
+    check_case(
+        "international extra specs land in named groups",
+        "210.0 m" in mirai_specs
+        and 'data-spec-group="dimensions"' in mirai_specs
+        and 'data-spec-group="tonnage"' in mirai_specs
+        and 'data-spec-group="identity"' in mirai_specs
+        and "Yokosuka" in mirai_specs,
+    )
+
+    def sourced_dt_count(html: str) -> int:
+        if "rv-sourced-specs" not in html:
+            return 0
+        chunk = html.split("rv-sourced-specs", 1)[-1]
+        if 'id="eq-underway"' in chunk:
+            chunk = chunk.split('id="eq-underway"', 1)[0]
+        if 'id="sourced-specs-sources"' in chunk:
+            chunk = chunk.split('id="sourced-specs-sources"', 1)[0]
+        return chunk.count("<dt ")
+
+    check_case("atlantis spec row count", sourced_dt_count(atlantis_html) == 58)
+    check_case("packard spec row count", sourced_dt_count(packard_html) == 1)
+    check_case("mirai spec row count", sourced_dt_count(mirai_html) == 5)
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)
     check_case(
