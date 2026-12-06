@@ -218,6 +218,285 @@ def group_filled(spec_fields: dict, catalog: dict | None = None) -> list:
     return out
 
 
+# Display groups for the sourced-specifications section. Names follow the Core
+# profile accordion where they fit, then the foreign catalog groups, then a
+# leftover More specifications bucket for extra rows that do not match.
+DISPLAY_GROUPS = [
+    {
+        "id": "identity",
+        "label": "Identity and registry",
+        "keys": [
+            "hull_number",
+            "call_sign",
+            "builder",
+            "designer",
+            "launched",
+            "delivered",
+            "commissioned",
+            "hull_description",
+            "ship_type",
+            "class_society",
+            "class_notation",
+            "official_registry_number",
+        ],
+    },
+    {
+        "id": "dimensions",
+        "label": "Dimensions",
+        "keys": [
+            "loa_m",
+            "lwl_m",
+            "length_m",
+            "beam_m",
+            "draft_amidships_m",
+            "draft_max_m",
+            "draft_m",
+            "hull_depth_m",
+            "depth_to_main_deck_m",
+            "freeboard_m",
+            "side_rail_m",
+        ],
+    },
+    {
+        "id": "tonnage",
+        "label": "Tonnage",
+        "keys": [
+            "gross_tonnage_itc",
+            "displacement_t",
+            "displacement_tons",
+            "max_science_load_t",
+        ],
+    },
+    {
+        "id": "speed",
+        "label": "Speed and endurance",
+        "keys": [
+            "speed_cruise_kn",
+            "speed_max_kn",
+            "speed_emergency_kn",
+            "speed_kn",
+            "range_km",
+            "endurance_days",
+            "endurance_limited_by",
+            "fuel_capacity_l",
+            "fuel_consumption_l_per_day",
+        ],
+    },
+    {
+        "id": "propulsion",
+        "label": "Hull, propulsion and dynamic positioning",
+        "keys": [
+            "bow_thruster_type",
+            "bow_thruster_hp",
+            "propulsion_type",
+            "propulsion_hp",
+            "urn_below_ices_209",
+            "ice_class",
+            "ice_class_system",
+            "dp_class",
+            "dp_imo_class",
+            "dp_notation",
+        ],
+    },
+    {
+        "id": "acoustics",
+        "label": "Acoustics",
+        "keys": ["noise_standard"],
+    },
+    {
+        "id": "accommodation",
+        "label": "Berths and crew counts",
+        "keys": [
+            "science_berths",
+            "science_marine_tech_berths",
+            "crew_berths",
+            "crew_count",
+            "mobility_impaired",
+            "berthing_van",
+            "total_berths",
+            "scientists_max",
+            "officers_commissioned",
+            "officers_licensed_deck",
+            "engineers_licensed",
+            "engineers_unlicensed",
+            "complement_deck",
+            "complement_survey",
+            "complement_stewards",
+            "complement_electronic_technicians",
+            "complement_medical_officer",
+            "staterooms_single",
+            "staterooms_double",
+            "staterooms_other",
+            "persons_on_board_max",
+        ],
+    },
+    {
+        "id": "labs",
+        "label": "Laboratories",
+        "keys": [
+            "lab_main_m2",
+            "lab_wet_m2",
+            "lab_additional_m2",
+            "lab_library_m2",
+            "lab_temperature_controlled_m2",
+            "lab_space_m2",
+            "science_storage_m2",
+            "hazmat_storage_m2",
+            "hazmat_storage_m3",
+        ],
+    },
+    {
+        "id": "decks",
+        "label": "Working decks",
+        "keys": [
+            "aft_deck_m2",
+            "work_deck_m2",
+            "ctd_staging_hangar_m2",
+            "van_locations_20ft",
+            "stern_ramp",
+            "removable_bulwarks",
+        ],
+    },
+    {
+        "id": "science_support",
+        "label": "Science support",
+        "keys": [
+            "has_moon_pool",
+            "moon_pool_length_m",
+            "moon_pool_width_m",
+            "supports_rov",
+            "supports_auv",
+            "supports_hov",
+            "capability_tags",
+        ],
+    },
+    {
+        "id": "lifting_gear",
+        "label": "Lifting gear",
+        "keys": ["lifting_gear"],
+    },
+    {
+        "id": "winches",
+        "label": "Winches",
+        "keys": ["winches"],
+    },
+    {
+        "id": "tanks",
+        "label": "Tanks and power",
+        "keys": ["fuel_capacity_m3", "fresh_water_capacity_m3", "installed_power_kw"],
+    },
+    {
+        "id": "helideck",
+        "label": "Helideck",
+        "keys": ["has_helideck", "helideck_d_value_m", "helicopter_hangar_capacity"],
+    },
+    {
+        "id": "operating_area",
+        "label": "Operating area",
+        "keys": ["area_of_operations", "home_port", "normal_operating_area"],
+    },
+]
+MORE_GROUP = {"id": "more", "label": "More specifications", "keys": []}
+
+EXTRA_GROUP_RULES = (
+    (re.compile(r"laborator", re.I), "labs"),
+    (
+        re.compile(
+            r"accommodation|complement|science berth|science party|\bberths\b|"
+            r"scientists \(maximum",
+            re.I,
+        ),
+        "accommodation",
+    ),
+    (
+        re.compile(
+            r"propulsion|main engine|\bengine\b|thruster|ice class|icebreak|"
+            r"dynamic positioning|hull type|\bnoise\b",
+            re.I,
+        ),
+        "propulsion",
+    ),
+    (re.compile(r"speed|range|endurance|sea days|voyage|fuel|cruis", re.I), "speed"),
+    (re.compile(r"gross tonnage|displacement|uscg tonnage|maximum load", re.I), "tonnage"),
+    (re.compile(r"length|beam|draft|draught|hull length", re.I), "dimensions"),
+    (re.compile(r"homeport|operating area|port of registry", re.I), "operating_area"),
+    (
+        re.compile(
+            r"built|builder|launch|deliver|commission|keel|completed|design|"
+            r"pennant|type of ship|hull designation|unols class|\bclass\b|"
+            r"place of build|acquisition|donation|original owner|\bowner\b|"
+            r"\boperator\b|manager|managed|service window|mnf service|"
+            r"stri use|\bservice\b|name in the directory|\bhull\b",
+            re.I,
+        ),
+        "identity",
+    ),
+)
+
+
+def display_grouped_keys() -> set:
+    keys = set()
+    for group in DISPLAY_GROUPS:
+        keys.update(group["keys"])
+    return keys
+
+
+def extra_group_id(label: str, labels: dict | None = None) -> str:
+    """Map an extra-spec label onto a display group. Unknown labels go to more."""
+    text = "" if label is None else str(label).strip()
+    if not text:
+        return MORE_GROUP["id"]
+    folded = text.casefold()
+    labels = labels or {}
+    for group in DISPLAY_GROUPS:
+        for key in group["keys"]:
+            flabel = labels.get(key)
+            if flabel and str(flabel).casefold() == folded:
+                return group["id"]
+    for pattern, gid in EXTRA_GROUP_RULES:
+        if pattern.search(text):
+            return gid
+    return MORE_GROUP["id"]
+
+
+def assemble_display_groups(keyed_rows: dict, extra_rows: list, labels: dict | None = None) -> list:
+    """Build filled display groups. Empty groups are omitted.
+
+    keyed_rows maps a spec key to (label, html). extra_rows is a list of
+    (label, html) from vessel_extra specs. Neither list is filtered here:
+    callers decide what is visible. Leftover keyed rows and unmatched extra
+    rows land in More specifications so nothing is dropped.
+    """
+    used_keys = set()
+    extra_used = set()
+    out = []
+    for group in DISPLAY_GROUPS:
+        rows = []
+        for key in group["keys"]:
+            if key in keyed_rows:
+                rows.append(keyed_rows[key])
+                used_keys.add(key)
+        for i, item in enumerate(extra_rows):
+            if i in extra_used:
+                continue
+            label = item[0] if item else ""
+            if extra_group_id(label, labels) == group["id"]:
+                rows.append(item)
+                extra_used.add(i)
+        if rows:
+            out.append((group["id"], group["label"], rows))
+    leftover = []
+    for key, item in keyed_rows.items():
+        if key not in used_keys:
+            leftover.append(item)
+    for i, item in enumerate(extra_rows):
+        if i not in extra_used:
+            leftover.append(item)
+    if leftover:
+        out.append((MORE_GROUP["id"], MORE_GROUP["label"], leftover))
+    return out
+
+
 def self_test() -> int:
     checks = []
 
@@ -230,6 +509,47 @@ def self_test() -> int:
     ok("catalog has 24 new fields", len(keys) == 24, len(keys))
     grouped = grouped_keys(cat)
     ok("every field is in a group", set(keys) == grouped, sorted(set(keys) ^ grouped))
+    display_keys = display_grouped_keys()
+    ok("every catalog field is in a display group", set(keys) <= display_keys, sorted(set(keys) - display_keys))
+    display_ids = [g["id"] for g in DISPLAY_GROUPS]
+    ok("display group ids unique", len(display_ids) == len(set(display_ids)), display_ids)
+    flat = []
+    for group in DISPLAY_GROUPS:
+        ok(group["id"] + " has a label", bool(group["label"]) and "\u2013" not in group["label"] and "\u2014" not in group["label"])
+        for key in group["keys"]:
+            flat.append(key)
+    ok("display group keys unique", len(flat) == len(set(flat)), [k for k in flat if flat.count(k) > 1])
+    extra_labels = []
+    extra_path = ROOT / "data/vessel_extra.json"
+    if extra_path.exists():
+        extra_doc = json.loads(extra_path.read_text(encoding="utf-8"))
+        seen = set()
+        for rec in (extra_doc.get("vessels") or {}).values():
+            for row in rec.get("specs") or []:
+                if isinstance(row, dict) and row.get("label"):
+                    lab = str(row["label"])
+                    if lab not in seen:
+                        seen.add(lab)
+                        extra_labels.append(lab)
+    cat_labels = labels(cat)
+    known_gids = {g["id"] for g in DISPLAY_GROUPS} | {MORE_GROUP["id"]}
+    mapped = [extra_group_id(lab, cat_labels) for lab in extra_labels]
+    ok(
+        "extra labels map to a known group",
+        extra_labels and all(gid in known_gids for gid in mapped),
+        len(extra_labels),
+    )
+    ok(
+        "assemble omits empty groups",
+        assemble_display_groups({}, []) == []
+        and assemble_display_groups({"loa_m": ("Length overall", "1 m")}, [])[0][0] == "dimensions",
+    )
+    leftover = assemble_display_groups({"unknown_key": ("Mystery", "x")}, [("Cost", "1")])
+    ok(
+        "unknown keyed rows and extras land in more",
+        leftover == [(MORE_GROUP["id"], MORE_GROUP["label"], [("Mystery", "x"), ("Cost", "1")])],
+        leftover,
+    )
     blob = CATALOG_PATH.read_text(encoding="utf-8")
     ok("catalog has no em or en dash", "\u2014" not in blob and "\u2013" not in blob)
     ok("unknown is JSON null", "JSON null" in (cat.get("unknown") or ""))
