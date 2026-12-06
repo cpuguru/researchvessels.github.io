@@ -14,7 +14,21 @@ const {ev,nav,shot,ok,viewport}=t;
 const DASH=/\u2013|\u2014/;
 const specJs=fs.readFileSync(path.join(__ROOT,'assets/specform.js'),'utf8');
 const catalog=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/schema/vessel_spec_fields.json'),'utf8'));
-const schemaKeys=Object.keys(catalog.fields);
+const sample=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/schema/vessel_specs_sample.json'),'utf8'));
+const overlay=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/sources/specs_curated.json'),'utf8'));
+const formFields={};
+for(const key of Object.keys(sample.fields)){
+  formFields[key]=catalog.fields[key]||{type:'text'};
+}
+const formCatalog={fields:formFields,enums:catalog.enums};
+const schemaKeys=Object.keys(formFields);
+const flagged=[];
+for(const [vid,rec] of Object.entries(overlay.vessels||{})){
+  for(const [key,entry] of Object.entries(rec.fields||{})){
+    if(entry&&entry.needs_operator_confirmation)flagged.push({vid,key,name:rec.name||vid,entry});
+  }
+}
+const flaggedKeys=[...new Set(flagged.map(f=>f.key))];
 const vesselHtml=fs.readFileSync(path.join(__ROOT,'vessel.html'),'utf8');
 const operatorsHtml=fs.readFileSync(path.join(__ROOT,'operators.html'),'utf8');
 const genHtml=fs.readFileSync(path.join(__ROOT,'vessels/MV-0112.html'),'utf8');
@@ -24,8 +38,12 @@ ok('specform.js has no innerHTML and no em or en dash',!/innerHTML/.test(specJs)
 ok('specform.js pins pdf-lib 1.17.1 with sha384 SRI',
   specJs.includes('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js')
   &&specJs.includes('sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI')
-  &&specJs.includes("FORM_VERSION='rv-spec-1'")
+  &&specJs.includes("FORM_VERSION='rv-spec-2'")
   &&specJs.includes('ships@oceandata.org'));
+ok('overlay has 54 flagged fields and every flagged key is on the form',
+  flagged.length===54&&flaggedKeys.every(k=>Object.prototype.hasOwnProperty.call(formFields,k)),
+  {n:flagged.length,keys:flaggedKeys,missing:flaggedKeys.filter(k=>!formFields[k])});
+ok('form field list is the union of sample spec keys (101)',schemaKeys.length===101,schemaKeys.length);
 ok('specform.js reads needs_operator_confirmation and names confirm boxes key__confirmed',
   specJs.includes('needs_operator_confirmation')
   &&specJs.includes("key+'__confirmed'")
@@ -135,22 +153,22 @@ await shot('specform_btn_atlantis_dark.png',false);
 await ev(intercept());
 await ev(`document.getElementById('rv-specform-download').click()`);
 let parsed=null;
-for(let i=0;i<40;i++){
+for(let i=0;i<80;i++){
   const ready=await ev(`!!window.__specPdf`);
   if(ready){parsed=await ev(PARSE);break}
   await sleep(250);
 }
-ok('Atlantis interactive PDF generated',parsed&&parsed.bytes>1000&&parsed.pages>=2,parsed&&{pages:parsed.pages,n:parsed.n,bytes:parsed.bytes});
-const cov=parsed?schemaCoverage(parsed,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
-ok('Atlantis PDF has every schema field with the right AcroForm type',cov.missing.length===0&&cov.wrong.length===0,cov);
+ok('Atlantis interactive PDF generated',parsed&&parsed.bytes>1000&&parsed.pages>=12,parsed&&{pages:parsed.pages,n:parsed.n,bytes:parsed.bytes});
+const cov=parsed?schemaCoverage(parsed,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+ok('Atlantis PDF has every published spec field with the right AcroForm type',cov.missing.length===0&&cov.wrong.length===0,cov);
 ok('Atlantis PDF has hidden or read-only vessel_id, form_version, generated_at, and prefill metadata',cov.hasMeta,cov);
 
 const atlMap=parsed?byName(parsed):{};
 const expected=await ev(`(()=>{
   const fields=RV_SPECS.specsFor('MV-0112')||{};
-  return RV_SPECFORM.normalizeFields(fields,RV_VESSEL_SPEC_FIELDS);
+  return RV_SPECFORM.normalizeFields(fields,RV_SPECFORM.formCatalog());
 })()`);
-ok('Atlantis prefill extract is available from the same merge as the page',expected&&expected.supports_rov===true,expected);
+ok('Atlantis prefill extract is available from the same merge as the page',expected&&expected.supports_rov===true&&expected.loa_m===83.515,expected);
 if(expected){
   ok('Atlantis supports_rov dropdown is prefilled yes',atlMap['supports_rov']&&(atlMap['supports_rov'].selected||[]).includes('yes'),atlMap['supports_rov']);
   ok('Atlantis official_registry_number matches site data',
@@ -162,15 +180,17 @@ if(expected){
   const tags=Array.isArray(expected.capability_tags)?expected.capability_tags:[];
   const tagOk=tags.every(tag=>atlMap['capability_tags.'+tag]&&atlMap['capability_tags.'+tag].checked===true);
   ok('Atlantis capability tag checkboxes match site data',tagOk,{tags,rov:atlMap['capability_tags.rov_support'],hov:atlMap['capability_tags.hov_support']});
-  ok('Atlantis form_version is rv-spec-1 and vessel_id is MV-0112',
-    atlMap.form_version&&atlMap.form_version.text==='rv-spec-1'&&atlMap.vessel_id&&atlMap.vessel_id.text==='MV-0112',
+  ok('Atlantis form_version is rv-spec-2 and vessel_id is MV-0112',
+    atlMap.form_version&&atlMap.form_version.text==='rv-spec-2'&&atlMap.vessel_id&&atlMap.vessel_id.text==='MV-0112',
     {ver:atlMap.form_version,id:atlMap.vessel_id});
-  ok('Atlantis prefill_count matches the number of filled schema fields',
+  ok('Atlantis prefill_count matches the number of filled spec fields',
     atlMap.prefill_count&&atlMap.prefill_count.text===String(Object.keys(expected).length),
     {count:atlMap.prefill_count&&atlMap.prefill_count.text,n:Object.keys(expected).length});
-  ok('Atlantis Stage 1 catalog fields have no confirm checkboxes',
-    !(parsed.fields||[]).some(f=>/__confirmed$/.test(f.name)),
-    (parsed.fields||[]).filter(f=>/__confirmed$/.test(f.name)).map(f=>f.name));
+  const atlFlagKeys=flagged.filter(f=>f.vid==='MV-0112').map(f=>f.key);
+  const atlConfirmOk=atlFlagKeys.every(key=>atlMap[key+'__confirmed']&&atlMap[key+'__confirmed'].type==='checkbox'&&atlMap[key+'__confirmed'].checked===false);
+  ok('Atlantis flagged overlay fields have unchecked __confirmed checkboxes',
+    atlConfirmOk&&atlFlagKeys.length===3,
+    {keys:atlFlagKeys,boxes:atlFlagKeys.map(k=>atlMap[k+'__confirmed'])});
   const cmap=await ev(`(()=>{
     if(!window.RV_SPECFORM||!window.RV_SPECS_CURATED)return null;
     const fields=RV_SPECS.specsFor('MV-0112')||{};
@@ -184,6 +204,34 @@ if(expected){
     &&/unols\.org/.test(String(cmap.lab_space_m2.alternates[0].source||''))
     &&cmap.gross_tonnage_itc&&cmap.speed_kn,
     cmap);
+  const flagScan=await ev(`(()=>{
+    const C=window.RV_SPECS_CURATED||{vessels:{}};
+    const missing=[],noAlt=[],unknown=[];
+    const form=RV_SPECFORM.formCatalog();
+    Object.keys(C.vessels||{}).forEach(id=>{
+      const overlay=(C.vessels[id].fields)||{};
+      const fields=(window.RV_SPECS&&RV_SPECS.specsFor(id))||{};
+      const map=RV_SPECFORM.confirmationMap(fields,overlay,{});
+      Object.keys(overlay).forEach(key=>{
+        const entry=overlay[key];
+        if(!entry||!entry.needs_operator_confirmation)return;
+        if(!form.fields[key])unknown.push(id+'.'+key);
+        if(!map[key]||map[key].needs!==true)missing.push(id+'.'+key);
+        if(!(map[key]&&map[key].alternates&&map[key].alternates.length))noAlt.push(id+'.'+key);
+      });
+    });
+    const rows=Object.keys((window.RV_VESSEL_SPECS&&RV_VESSEL_SPECS.vessels)||{}).map(id=>{
+      const n=Object.keys(RV_SPECFORM.normalizeFields((RV_SPECS.specsFor(id)||{}),form)).length;
+      return {id,n,name:((RV_VESSEL_SPECS.vessels[id]||{}).name)||id};
+    }).sort((a,b)=>b.n-a.n);
+    return {missing,noAlt,unknown,max:rows[0]||null,median:(rows[Math.floor(rows.length/2)]||null),n:rows.length};
+  })()`);
+  ok('every overlay flagged field maps to a form field with alternates',
+    flagScan&&flagScan.missing.length===0&&flagScan.noAlt.length===0&&flagScan.unknown.length===0,
+    flagScan);
+  ok('typical and max filled spec field counts are available',
+    flagScan&&flagScan.n>0&&flagScan.max&&flagScan.max.id==='MV-0112'&&flagScan.max.n>=50&&flagScan.median&&flagScan.median.n>=1,
+    flagScan);
 }
 
 const b64=parsed?await ev(`(async()=>{
@@ -208,8 +256,11 @@ if(b64){
   if(atlText.skipped){
     ok('PDF text extract is optional when pypdfium2 is not installed',true,{skipped:true});
   }else{
-    ok('Atlantis PDF does not print Sources differ on Stage 1 catalog fields',
-      atlText.ok&&!atlText.text.includes('Sources differ, please confirm or correct'),
+    ok('Atlantis PDF prints Sources differ and overlay alternate values',
+      atlText.ok
+      &&atlText.text.includes('Sources differ, please confirm or correct')
+      &&atlText.text.includes('361.39')
+      &&atlText.text.includes('Confirm this field'),
       {ok:atlText.ok,has:atlText.text.includes('Sources differ, please confirm or correct')});
   }
 }
@@ -221,17 +272,18 @@ const sparseBtn=await ev(`!!document.getElementById('rv-specform-download')`);
 ok('sparse vessel page has the download button',sparseBtn);
 await ev(`document.getElementById('rv-specform-download').click()`);
 let sparse=null;
-for(let i=0;i<40;i++){
+for(let i=0;i<80;i++){
   const ready=await ev(`!!window.__specPdf`);
   if(ready){sparse=await ev(PARSE);break}
   await sleep(250);
 }
-const sparseCov=sparse?schemaCoverage(sparse,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+const sparseCov=sparse?schemaCoverage(sparse,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
 const sparseMap=sparse?byName(sparse):{};
-ok('sparse PDF still contains every schema field',sparse&&sparseCov.missing.length===0&&sparseCov.wrong.length===0,sparseCov);
-ok('sparse PDF vessel_id is MV-0071 and most schema values are empty',
+ok('sparse PDF still contains every published spec field',sparse&&sparseCov.missing.length===0&&sparseCov.wrong.length===0,sparseCov);
+ok('sparse PDF vessel_id is MV-0071 and most spec values are empty',
   sparseMap.vessel_id&&sparseMap.vessel_id.text==='MV-0071'
-  &&sparseMap.form_version&&sparseMap.form_version.text==='rv-spec-1'
+  &&sparseMap.form_version&&sparseMap.form_version.text==='rv-spec-2'
+  &&sparseMap.loa_m&&!sparseMap.loa_m.text
   &&(!sparseMap.supports_rov||!(sparseMap.supports_rov.selected||[]).length)
   &&(!sparseMap.official_registry_number||!sparseMap.official_registry_number.text),
   {id:sparseMap.vessel_id,count:sparseMap.prefill_count});
@@ -246,19 +298,23 @@ ok('operators page offers a blank fillable spec form',
 await ev(intercept());
 await ev(`document.getElementById('rv-specform-blank').click()`);
 let blank=null;
-for(let i=0;i<40;i++){
+for(let i=0;i<80;i++){
   const ready=await ev(`!!window.__specPdf`);
   if(ready){blank=await ev(PARSE);break}
   await sleep(250);
 }
-const blankCov=blank?schemaCoverage(blank,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+const blankCov=blank?schemaCoverage(blank,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
 const blankMap=blank?byName(blank):{};
-ok('blank PDF contains every schema field and an empty vessel_id',
+ok('blank PDF contains every published spec field and an empty vessel_id',
   blank&&blankCov.missing.length===0&&blankCov.wrong.length===0
   &&blankMap.vessel_id&&!blankMap.vessel_id.text
-  &&blankMap.form_version&&blankMap.form_version.text==='rv-spec-1'
-  &&blankMap.prefill_count&&blankMap.prefill_count.text==='0',
+  &&blankMap.form_version&&blankMap.form_version.text==='rv-spec-2'
+  &&blankMap.prefill_count&&blankMap.prefill_count.text==='0'
+  &&blankMap.loa_m&&blankMap.home_port&&blankMap.supports_rov,
   {missing:blankCov.missing.slice(0,8),id:blankMap.vessel_id,count:blankMap.prefill_count});
+ok('blank PDF has no __confirmed checkboxes',
+  blank&&!(blank.fields||[]).some(f=>/__confirmed$/.test(f.name)),
+  (blank&&blank.fields||[]).filter(f=>/__confirmed$/.test(f.name)).map(f=>f.name));
 ok('blank PDF vessel name field is present as a text field',
   blankMap.vessel_name&&blankMap.vessel_name.type==='text',blankMap.vessel_name);
 
@@ -271,21 +327,23 @@ const genBtn=await ev(`(()=>{
   return {ok:!!b,json:parsedJson,inj:document.querySelectorAll('#rv-specform-prefill img, #rv-specform-prefill script').length};
 })()`);
 ok('generated Atlantis page exposes prefill JSON as text, not HTML',
-  genBtn&&genBtn.ok&&genBtn.json&&genBtn.json.vessel_id==='MV-0112'&&genBtn.json.fields&&genBtn.json.fields.supports_rov===true&&genBtn.inj===0,genBtn);
+  genBtn&&genBtn.ok&&genBtn.json&&genBtn.json.vessel_id==='MV-0112'&&genBtn.json.fields&&genBtn.json.fields.supports_rov===true&&genBtn.json.fields.loa_m===83.515&&genBtn.inj===0,genBtn);
 await ev(intercept());
 await ev(`document.getElementById('rv-specform-download').click()`);
 let genParsed=null;
-for(let i=0;i<40;i++){
+for(let i=0;i<80;i++){
   const ready=await ev(`!!window.__specPdf`);
   if(ready){genParsed=await ev(PARSE);break}
   await sleep(250);
 }
 const genMap=genParsed?byName(genParsed):{};
-const genCov=genParsed?schemaCoverage(genParsed,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
-ok('generated Atlantis PDF has every schema field and matching prefill',
+const genCov=genParsed?schemaCoverage(genParsed,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+ok('generated Atlantis PDF has every published spec field and matching prefill',
   genParsed&&genCov.missing.length===0&&genMap.vessel_id&&genMap.vessel_id.text==='MV-0112'
-  &&genMap.supports_rov&&(genMap.supports_rov.selected||[]).includes('yes'),
-  {missing:genCov.missing.slice(0,8),rov:genMap.supports_rov});
+  &&genMap.supports_rov&&(genMap.supports_rov.selected||[]).includes('yes')
+  &&genMap.loa_m&&genMap.loa_m.text==='83.515'
+  &&genMap['lab_space_m2__confirmed']&&genMap['lab_space_m2__confirmed'].type==='checkbox',
+  {missing:genCov.missing.slice(0,8),rov:genMap.supports_rov,loa:genMap.loa_m});
 ok('generated Atlantis prefill JSON exports needs_operator_confirmation as confirm plus alternates',
   genBtn&&genBtn.json&&genBtn.json.confirm
   &&genBtn.json.confirm.lab_space_m2&&genBtn.json.confirm.lab_space_m2.needs===true
@@ -317,6 +375,17 @@ const fixture=await ev(`(async()=>{
         value:true,
         needs_operator_confirmation:true,
         alternates:[{value:false,unit:'',source:'https://example.org/other'}]
+      },
+      loa_m:{
+        value:83.515,
+        unit:'m',
+        needs_operator_confirmation:true,
+        alternates:[{value:80,unit:'m',source:'https://example.org/loa'}]
+      },
+      home_port:{
+        value:'Woods Hole',
+        needs_operator_confirmation:true,
+        alternates:[{value:'Ketchikan',source_url:'https://example.org/port'}]
       }
     }
   });
@@ -329,16 +398,20 @@ if(fixture&&fixture.ok){
   fixtureParsed=await ev(PARSE);
 }
 const fixtureMap=fixtureParsed?byName(fixtureParsed):{};
-const fixtureCov=fixtureParsed?schemaCoverage(fixtureParsed,catalog):{missing:schemaKeys,wrong:[],hasMeta:false};
-ok('fixture PDF still contains every schema field',fixtureParsed&&fixtureCov.missing.length===0&&fixtureCov.wrong.length===0,fixtureCov);
-ok('fixture PDF has fuel_capacity_m3__confirmed and supports_rov__confirmed checkboxes unchecked',
+const fixtureCov=fixtureParsed?schemaCoverage(fixtureParsed,formCatalog):{missing:schemaKeys,wrong:[],hasMeta:false};
+ok('fixture PDF still contains every published spec field',fixtureParsed&&fixtureCov.missing.length===0&&fixtureCov.wrong.length===0,fixtureCov);
+ok('fixture PDF has fuel_capacity_m3__confirmed, supports_rov__confirmed, loa_m__confirmed, and home_port__confirmed checkboxes unchecked',
   fixtureMap['fuel_capacity_m3__confirmed']&&fixtureMap['fuel_capacity_m3__confirmed'].type==='checkbox'&&fixtureMap['fuel_capacity_m3__confirmed'].checked===false
-  &&fixtureMap['supports_rov__confirmed']&&fixtureMap['supports_rov__confirmed'].type==='checkbox'&&fixtureMap['supports_rov__confirmed'].checked===false,
-  {fuel:fixtureMap['fuel_capacity_m3__confirmed'],rov:fixtureMap['supports_rov__confirmed']});
+  &&fixtureMap['supports_rov__confirmed']&&fixtureMap['supports_rov__confirmed'].type==='checkbox'&&fixtureMap['supports_rov__confirmed'].checked===false
+  &&fixtureMap['loa_m__confirmed']&&fixtureMap['loa_m__confirmed'].type==='checkbox'&&fixtureMap['loa_m__confirmed'].checked===false
+  &&fixtureMap['home_port__confirmed']&&fixtureMap['home_port__confirmed'].type==='checkbox'&&fixtureMap['home_port__confirmed'].checked===false,
+  {fuel:fixtureMap['fuel_capacity_m3__confirmed'],rov:fixtureMap['supports_rov__confirmed'],loa:fixtureMap['loa_m__confirmed'],port:fixtureMap['home_port__confirmed']});
 ok('fixture PDF prefills the disputed values',
   fixtureMap.fuel_capacity_m3&&fixtureMap.fuel_capacity_m3.text==='7.57'
-  &&fixtureMap.supports_rov&&(fixtureMap.supports_rov.selected||[]).includes('yes'),
-  {fuel:fixtureMap.fuel_capacity_m3,rov:fixtureMap.supports_rov});
+  &&fixtureMap.supports_rov&&(fixtureMap.supports_rov.selected||[]).includes('yes')
+  &&fixtureMap.loa_m&&fixtureMap.loa_m.text==='83.515'
+  &&fixtureMap.home_port&&fixtureMap.home_port.text==='Woods Hole',
+  {fuel:fixtureMap.fuel_capacity_m3,rov:fixtureMap.supports_rov,loa:fixtureMap.loa_m,port:fixtureMap.home_port});
 const fixtureB64=fixtureParsed?await ev(`(async()=>{
   const buf=await window.__specPdf.arrayBuffer();
   const bytes=new Uint8Array(buf);
@@ -364,6 +437,36 @@ if(fixtureB64){
       {ok:fxText.ok,hasMsg:fxText.text.includes('Sources differ, please confirm or correct'),has416:fxText.text.includes('416 m3')});
   }
 }
+
+const flagSweep=await ev(`(async()=>{
+  if(!window.RV_SPECFORM)return {ok:false};
+  const keys=${JSON.stringify(flaggedKeys)};
+  const fields={};
+  keys.forEach(key=>{
+    fields[key]={
+      value:1,
+      needs_operator_confirmation:true,
+      alternates:[{value:2,unit:'x',source_url:'https://example.org/alt-'+key}]
+    };
+  });
+  const out=await RV_SPECFORM.buildPdf({
+    vessel_id:'DEMO-FLAGS',
+    vessel_name:'Flag Sweep',
+    blank:false,
+    nameEditable:false,
+    fields
+  });
+  window.__specPdf=new Blob([out.bytes],{type:'application/pdf'});
+  return {ok:true,n:keys.length,version:out.version,bytes:out.bytes.length};
+})()`);
+ok('flag-sweep PDF built for every unique overlay flagged key',flagSweep&&flagSweep.ok&&flagSweep.n===flaggedKeys.length,flagSweep);
+let sweepParsed=null;
+if(flagSweep&&flagSweep.ok)sweepParsed=await ev(PARSE);
+const sweepMap=sweepParsed?byName(sweepParsed):{};
+const sweepMissing=flaggedKeys.filter(key=>!(sweepMap[key+'__confirmed']&&sweepMap[key+'__confirmed'].type==='checkbox'));
+ok('every unique flagged overlay key has a __confirmed checkbox on the form',
+  sweepParsed&&sweepMissing.length===0&&flaggedKeys.length===19,
+  {missing:sweepMissing,n:flaggedKeys.length,keys:flaggedKeys});
 
 const errors=t.T.errors.filter(e=>!/source map|sourcemap/i.test(String(e)));
 ok('no console errors while generating spec forms',errors.length===0,errors.slice(0,5));
