@@ -1,0 +1,868 @@
+{
+ "schema": "rv-schedule-unmatched/1",
+ "note": "Assets that did not uniquely match a directory ship, platform, or van. asset.id is null on those entries. Do not guess.",
+ "unmatched": [
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "RV Marcus G. Langseth",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "RV Rachel Carson",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "Rachel Carson",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "Oceanographer",
+   "reason": "no unique directory name",
+   "programme": "noaa"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "Pisces",
+   "reason": "no unique directory name",
+   "programme": "noaa"
+  },
+  {
+   "source": "wcvp",
+   "asset_type": "van",
+   "name_as_published": "NSF-GP",
+   "reason": "no unique van id"
+  }
+ ],
+ "merged": [
+  {
+   "kept": "r2r:HX291",
+   "merged": "r2r:HX290"
+  },
+  {
+   "kept": "r2r:HX266",
+   "merged": "r2r:HX265"
+  },
+  {
+   "kept": "r2r:HX251",
+   "merged": "r2r:HX250"
+  },
+  {
+   "kept": "r2r:HX236",
+   "merged": "r2r:HX235"
+  },
+  {
+   "kept": "r2r:AE2608",
+   "merged": "mfp:unols:3987"
+  },
+  {
+   "kept": "r2r:AE2608",
+   "merged": "mfp:unols:5428"
+  },
+  {
+   "kept": "r2r:AE2608",
+   "merged": "mfp:unols:5433"
+  },
+  {
+   "kept": "r2r:AE2606",
+   "merged": "mfp:unols:4258"
+  },
+  {
+   "kept": "r2r:AE2606",
+   "merged": "mfp:unols:5461"
+  },
+  {
+   "kept": "r2r:AE2322",
+   "merged": "r2r:AE2321"
+  },
+  {
+   "kept": "r2r:AE2118",
+   "merged": "r2r:AE2117"
+  },
+  {
+   "kept": "r2r:AE2022",
+   "merged": "r2r:AE2021"
+  },
+  {
+   "kept": "r2r:AE2003",
+   "merged": "r2r:AE2002"
+  },
+  {
+   "kept": "r2r:AE1720",
+   "merged": "r2r:AE1719"
+  },
+  {
+   "kept": "r2r:AE1507",
+   "merged": "r2r:AE1506"
+  },
+  {
+   "kept": "r2r:AE1233",
+   "merged": "r2r:AE1232"
+  },
+  {
+   "kept": "r2r:AE1123",
+   "merged": "r2r:AE1122"
+  },
+  {
+   "kept": "r2r:AE1020",
+   "merged": "r2r:AE1019"
+  },
+  {
+   "kept": "r2r:AE0817",
+   "merged": "r2r:AE0816"
+  },
+  {
+   "kept": "r2r:AE0814",
+   "merged": "r2r:AE0813"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:1962"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:7563"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:5431"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:5432"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:5448"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:6027"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:6028"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:Transit Cruise"
+  },
+  {
+   "kept": "mfp:unols:6221",
+   "merged": "mfp:unols:7111"
+  },
+  {
+   "kept": "mfp:unols:6221",
+   "merged": "mfp:unols:7120"
+  },
+  {
+   "kept": "mfp:unols:6221",
+   "merged": "mfp:unols:7121"
+  },
+  {
+   "kept": "mfp:unols:6221",
+   "merged": "mfp:unols:6778"
+  },
+  {
+   "kept": "mfp:unols:4261",
+   "merged": "mfp:unols:7603"
+  },
+  {
+   "kept": "mfp:unols:4261",
+   "merged": "mfp:unols:5451"
+  },
+  {
+   "kept": "mfp:unols:4261",
+   "merged": "mfp:unols:5453"
+  },
+  {
+   "kept": "mfp:unols:4261",
+   "merged": "mfp:unols:4762"
+  },
+  {
+   "kept": "mfp:unols:7122",
+   "merged": "mfp:unols:4765"
+  },
+  {
+   "kept": "mfp:unols:7123",
+   "merged": "mfp:unols:7145"
+  },
+  {
+   "kept": "mfp:unols:7124",
+   "merged": "mfp:unols:7125"
+  },
+  {
+   "kept": "mfp:unols:7124",
+   "merged": "mfp:unols:7146"
+  },
+  {
+   "kept": "mfp:unols:7124",
+   "merged": "mfp:unols:7147"
+  },
+  {
+   "kept": "mfp:unols:7124",
+   "merged": "mfp:unols:7148"
+  },
+  {
+   "kept": "mfp:unols:7126",
+   "merged": "mfp:unols:7149"
+  },
+  {
+   "kept": "mfp:unols:7126",
+   "merged": "mfp:unols:7150"
+  },
+  {
+   "kept": "mfp:unols:7126",
+   "merged": "mfp:unols:7151"
+  },
+  {
+   "kept": "mfp:unols:5426",
+   "merged": "mfp:unols:5455"
+  },
+  {
+   "kept": "mfp:unols:5443",
+   "merged": "mfp:unols:2026-11-28"
+  },
+  {
+   "kept": "mfp:unols:5443",
+   "merged": "mfp:unols:2026-11-26"
+  },
+  {
+   "kept": "mfp:unols:5443",
+   "merged": "mfp:unols:2026-11-18"
+  },
+  {
+   "kept": "r2r:AT53-02",
+   "merged": "mfp:unols:1717"
+  },
+  {
+   "kept": "r2r:AT53-02",
+   "merged": "mfp:unols:5691"
+  },
+  {
+   "kept": "r2r:AT53-02",
+   "merged": "mfp:unols:6933"
+  },
+  {
+   "kept": "r2r:AT53-02",
+   "merged": "mfp:unols:5979"
+  },
+  {
+   "kept": "r2r:AT53-01",
+   "merged": "mfp:unols:5227"
+  },
+  {
+   "kept": "r2r:AT52",
+   "merged": "mfp:unols:6398"
+  },
+  {
+   "kept": "r2r:AT52",
+   "merged": "mfp:unols:5302"
+  },
+  {
+   "kept": "r2r:AT50-47",
+   "merged": "mfp:unols:6099"
+  },
+  {
+   "kept": "r2r:AT50-44",
+   "merged": "mfp:unols:4433"
+  },
+  {
+   "kept": "r2r:AT50-44",
+   "merged": "mfp:unols:1443"
+  },
+  {
+   "kept": "r2r:AT50-43",
+   "merged": "mfp:unols:4770"
+  },
+  {
+   "kept": "r2r:AT50-38",
+   "merged": "mfp:unols:2847"
+  },
+  {
+   "kept": "r2r:AT50-36",
+   "merged": "mfp:unols:2974"
+  },
+  {
+   "kept": "r2r:AT50-36",
+   "merged": "mfp:unols:2770"
+  },
+  {
+   "kept": "r2r:AT50-36",
+   "merged": "mfp:unols:3569"
+  },
+  {
+   "kept": "r2r:AT50-36",
+   "merged": "mfp:unols:731"
+  },
+  {
+   "kept": "r2r:AT50-33",
+   "merged": "mfp:unols:2052"
+  },
+  {
+   "kept": "r2r:AT50-24",
+   "merged": "mfp:unols:1396"
+  },
+  {
+   "kept": "r2r:AT50-09BC",
+   "merged": "r2r:AT50-09A"
+  },
+  {
+   "kept": "r2r:AT50-08B",
+   "merged": "r2r:AT50-08A"
+  },
+  {
+   "kept": "r2r:AT48-02",
+   "merged": "r2r:AT48-01"
+  },
+  {
+   "kept": "r2r:AT44-02",
+   "merged": "r2r:AT44-01"
+  },
+  {
+   "kept": "r2r:AT43-03",
+   "merged": "r2r:AT43-02"
+  },
+  {
+   "kept": "r2r:AT18-04",
+   "merged": "r2r:AT18-03"
+  },
+  {
+   "kept": "r2r:AT15-14",
+   "merged": "r2r:AT15-13"
+  },
+  {
+   "kept": "mfp:unols:7505",
+   "merged": "mfp:unols:7461"
+  },
+  {
+   "kept": "mfp:unols:7505",
+   "merged": "mfp:unols:750"
+  },
+  {
+   "kept": "mfp:unols:7505",
+   "merged": "mfp:unols:7665"
+  },
+  {
+   "kept": "mfp:unols:7505",
+   "merged": "mfp:unols:2027-03-06"
+  },
+  {
+   "kept": "mfp:unols:7705",
+   "merged": "mfp:unols:Out of Service"
+  },
+  {
+   "kept": "r2r:BH22-17",
+   "merged": "r2r:BH22-16"
+  },
+  {
+   "kept": "r2r:BH19-16",
+   "merged": "r2r:BH19-15"
+  },
+  {
+   "kept": "r2r:BH19-05",
+   "merged": "r2r:BH19-04"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:5701"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:6544"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:6475"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:6542"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7632"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7634"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7636"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7638"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7613"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7615"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7617"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7619"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7622"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7625"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:6477"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-07-25"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-07-27"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-09-04"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-09-25"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-09-30"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:2026-10-12"
+  },
+  {
+   "kept": "r2r:CB1062",
+   "merged": "r2r:CB1061"
+  },
+  {
+   "kept": "r2r:CB1046",
+   "merged": "r2r:CB1045"
+  },
+  {
+   "kept": "r2r:CB948",
+   "merged": "r2r:CB947"
+  },
+  {
+   "kept": "r2r:ELT11",
+   "merged": "r2r:ELT12"
+  },
+  {
+   "kept": "r2r:EN726",
+   "merged": "r2r:EN725"
+  },
+  {
+   "kept": "r2r:EN597",
+   "merged": "r2r:EN596"
+  },
+  {
+   "kept": "r2r:EN552",
+   "merged": "r2r:EN551"
+  },
+  {
+   "kept": "r2r:FK200408",
+   "merged": "r2r:FK200308"
+  },
+  {
+   "kept": "r2r:FK140420",
+   "merged": "r2r:FK140418"
+  },
+  {
+   "kept": "r2r:WS26166",
+   "merged": "mfp:unols:6665"
+  },
+  {
+   "kept": "r2r:WS26166",
+   "merged": "mfp:unols:5651"
+  },
+  {
+   "kept": "r2r:WS26081",
+   "merged": "mfp:unols:1215"
+  },
+  {
+   "kept": "r2r:WS26081",
+   "merged": "mfp:unols:1216"
+  },
+  {
+   "kept": "r2r:WS26081",
+   "merged": "mfp:unols:5746"
+  },
+  {
+   "kept": "r2r:WS24272",
+   "merged": "r2r:WS24273"
+  },
+  {
+   "kept": "r2r:WS23283",
+   "merged": "r2r:WS23281"
+  },
+  {
+   "kept": "r2r:WS17336",
+   "merged": "r2r:WS17317"
+  },
+  {
+   "kept": "r2r:WS1303",
+   "merged": "r2r:WS1302"
+  },
+  {
+   "kept": "mfp:unols:7568",
+   "merged": "mfp:unols:7018"
+  },
+  {
+   "kept": "mfp:unols:7568",
+   "merged": "mfp:unols:6999"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:6616"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:5744"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:2026-10-25"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:2026-10-02"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:2026-10-05"
+  },
+  {
+   "kept": "mfp:unols:5652",
+   "merged": "mfp:unols:2026-10-07"
+  },
+  {
+   "kept": "mfp:unols:5653",
+   "merged": "mfp:unols:6998"
+  },
+  {
+   "kept": "mfp:unols:5653",
+   "merged": "mfp:unols:2027-02-08"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-28"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-14"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-26"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-05"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-12"
+  },
+  {
+   "kept": "mfp:unols:5743",
+   "merged": "mfp:unols:2026-09-19"
+  },
+  {
+   "kept": "mfp:unols:5748",
+   "merged": "mfp:unols:2026-07-15"
+  },
+  {
+   "kept": "mfp:unols:5748",
+   "merged": "mfp:unols:2026-07-24"
+  },
+  {
+   "kept": "mfp:unols:5748",
+   "merged": "mfp:unols:2026-07-13"
+  },
+  {
+   "kept": "r2r:HLY2501",
+   "merged": "r2r:HLY25TC"
+  },
+  {
+   "kept": "r2r:HLY2501",
+   "merged": "r2r:HLY25TB"
+  },
+  {
+   "kept": "r2r:HLY2403",
+   "merged": "r2r:HLY2402"
+  },
+  {
+   "kept": "r2r:HLY1901",
+   "merged": "r2r:HLY19TB"
+  },
+  {
+   "kept": "r2r:HLY12TC",
+   "merged": "r2r:HLY1202"
+  },
+  {
+   "kept": "r2r:HLY1102",
+   "merged": "r2r:HLY11TD"
+  },
+  {
+   "kept": "r2r:HLY0904",
+   "merged": "r2r:HLY09TD"
+  },
+  {
+   "kept": "r2r:HLY08TI",
+   "merged": "r2r:HLY0806"
+  },
+  {
+   "kept": "r2r:HLY06TH",
+   "merged": "r2r:HLY0602"
+  },
+  {
+   "kept": "r2r:HLY05TD",
+   "merged": "r2r:HLY0502"
+  },
+  {
+   "kept": "r2r:HLY04TG",
+   "merged": "r2r:HLY0405"
+  },
+  {
+   "kept": "r2r:HLY04TB",
+   "merged": "r2r:HLY0402"
+  },
+  {
+   "kept": "r2r:HRS2610",
+   "merged": "mfp:unols:3589"
+  },
+  {
+   "kept": "r2r:HRS2610",
+   "merged": "mfp:unols:6263"
+  },
+  {
+   "kept": "r2r:HRS2610",
+   "merged": "mfp:unols:6531"
+  },
+  {
+   "kept": "r2r:HRS2610",
+   "merged": "mfp:unols:2026-09-01"
+  },
+  {
+   "kept": "r2r:HRS2506",
+   "merged": "mfp:unols:3434"
+  },
+  {
+   "kept": "r2r:HRS2404",
+   "merged": "r2r:HRS2403"
+  },
+  {
+   "kept": "r2r:HRS2104",
+   "merged": "r2r:HRS2103"
+  },
+  {
+   "kept": "r2r:HRS100808BW",
+   "merged": "r2r:HRS100809AT"
+  },
+  {
+   "kept": "r2r:HRS081111AW",
+   "merged": "r2r:HRS081106RS"
+  },
+  {
+   "kept": "r2r:HRS081001EH",
+   "merged": "r2r:HRS080920RS"
+  },
+  {
+   "kept": "r2r:HRS060904GL",
+   "merged": "r2r:HRS060902EN"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:6242"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:6243"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:6533"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:2026-10-23"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:2027-01-04"
+  },
+  {
+   "kept": "mfp:unols:6636",
+   "merged": "mfp:unols:2026-11-12"
+  },
+  {
+   "kept": "r2r:KOK1806",
+   "merged": "r2r:KOK1805"
+  },
+  {
+   "kept": "r2r:KOK1512",
+   "merged": "r2r:KOK1511"
+  },
+  {
+   "kept": "r2r:KOK0211",
+   "merged": "r2r:KOK0210"
+  },
+  {
+   "kept": "r2r:KM2611",
+   "merged": "mfp:unols:6387"
+  },
+  {
+   "kept": "r2r:KM2609",
+   "merged": "mfp:unols:7234"
+  },
+  {
+   "kept": "r2r:KM2607",
+   "merged": "mfp:unols:5405"
+  },
+  {
+   "kept": "r2r:KM2605",
+   "merged": "mfp:unols:5404"
+  },
+  {
+   "kept": "r2r:KM2604",
+   "merged": "mfp:unols:5403"
+  },
+  {
+   "kept": "r2r:KM2512",
+   "merged": "mfp:unols:5400"
+  },
+  {
+   "kept": "r2r:KM2502",
+   "merged": "mfp:unols:4228"
+  },
+  {
+   "kept": "r2r:KM2322",
+   "merged": "mfp:unols:515"
+  },
+  {
+   "kept": "r2r:KM2204",
+   "merged": "r2r:KM2203"
+  },
+  {
+   "kept": "r2r:KM2107",
+   "merged": "r2r:KM2106"
+  },
+  {
+   "kept": "r2r:KM1713",
+   "merged": "r2r:KM1712"
+  },
+  {
+   "kept": "r2r:KM1423",
+   "merged": "r2r:KM1422"
+  },
+  {
+   "kept": "r2r:KM1413",
+   "merged": "r2r:KM1412"
+  },
+  {
+   "kept": "r2r:KM1404",
+   "merged": "r2r:KM1403"
+  },
+  {
+   "kept": "r2r:KM1122",
+   "merged": "r2r:KM1121"
+  },
+  {
+   "kept": "r2r:KM1107",
+   "merged": "r2r:KM1106"
+  },
+  {
+   "kept": "r2r:KM0905",
+   "merged": "r2r:KM0904"
+  },
+  {
+   "kept": "r2r:KM0810",
+   "merged": "r2r:KM0809"
+  },
+  {
+   "kept": "r2r:KM0807",
+   "merged": "r2r:KM0806"
+  },
+  {
+   "kept": "r2r:KM0710",
+   "merged": "r2r:KM0709"
+  },
+  {
+   "kept": "r2r:KM0634",
+   "merged": "r2r:KM0635"
+  },
+  {
+   "kept": "r2r:KM0604",
+   "merged": "r2r:KM0603"
+  },
+  {
+   "kept": "r2r:KM0602",
+   "merged": "r2r:KM0601"
+  },
+  {
+   "kept": "r2r:KM0402",
+   "merged": "r2r:KM0401"
+  },
+  {
+   "kept": "r2r:KM0325",
+   "merged": "r2r:KM0324"
+  },
+  {
+   "kept": "r2r:KM0319",
+   "merged": "r2r:KM0318"
+  },
+  {
+   "kept": "r2r:KM0317",
+   "merged": "r2r:KM0316"
+  },
+  {
+   "kept": "r2r:KM0208",
+   "merged": "r2r:KM0207"
+  }
+ ],
+ "todos": [
+  {
+   "source": "ecvp",
+   "todo": "East Coast Van Pool Schedule CY PDFs are Gantt charts; text extraction is not reliable. No entries were invented. Revisit when a structured source exists.",
+   "pdfs": [
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY.pdf",
+     "etag": null,
+     "last_modified": null,
+     "sha256": "e55803af0565fafbf5d3607ad973bf936759631d13bc7635c24d650f0f7380a9",
+     "bytes": 155035,
+     "retrieved": "2026-12-06T20:18:25Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:08:14",
+     "pdf_creationdate": "2026-06-17T10:08:14"
+    }
+   ]
+  }
+ ]
+}

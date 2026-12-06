@@ -1,0 +1,311 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1956",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:V0903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-04-16",
+   "end": "1956-04-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V0903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12690",
+     "raw": "Natal, Brazil"
+    },
+    "arrive": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.546669,
+    24.35828,
+    -57.903186,
+    32.32472
+   ],
+   "r2r_cruise_id": "V0903",
+   "project": "10.7284/905894",
+   "chief_scientist": "Hamilton, Gordon"
+  },
+  {
+   "id": "r2r:V0904",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-04-23",
+   "end": "1956-04-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V0904",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -73.841667,
+    35.91,
+    -69.464996,
+    40.435
+   ],
+   "r2r_cruise_id": "V0904",
+   "project": "10.7284/905895",
+   "chief_scientist": "Hamilton, Gordon"
+  },
+  {
+   "id": "r2r:V1001",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-06-02",
+   "end": "1956-06-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1001",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "38130",
+     "raw": "Funchal, Portugal"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.66333,
+    31.67667,
+    -30.748177,
+    33.33
+   ],
+   "r2r_cruise_id": "V1001",
+   "project": "10.7284/905896",
+   "chief_scientist": "Nafe, Jack"
+  },
+  {
+   "id": "r2r:V1013",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-09-12",
+   "end": "1956-09-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1013",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38170",
+     "raw": "Las Palmas, Spain"
+    },
+    "arrive": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "via": []
+   },
+   "bbox": [
+    -72.96333,
+    22.985,
+    -45.45166,
+    39.47833
+   ],
+   "r2r_cruise_id": "V1013",
+   "project": "10.7284/905897",
+   "chief_scientist": "Heezen, Bruce"
+  },
+  {
+   "id": "r2r:V1101",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-11-06",
+   "end": "1956-11-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1101",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "6390",
+     "raw": "Lunenburg, Canada"
+    },
+    "via": []
+   },
+   "bbox": [
+    -72.705,
+    36.51333,
+    -67.52666,
+    39.68167
+   ],
+   "r2r_cruise_id": "V1101",
+   "project": "10.7284/905898",
+   "chief_scientist": "Luskin, Bernard"
+  },
+  {
+   "id": "r2r:V1201",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-12-14",
+   "end": "1956-12-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1201",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7640",
+     "raw": "New York, New York"
+    },
+    "arrive": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "via": []
+   },
+   "bbox": [
+    -72.29666,
+    32.31667,
+    -64.5,
+    38.93333
+   ],
+   "r2r_cruise_id": "V1201",
+   "project": "10.7284/905899",
+   "chief_scientist": "Davidson, Margaret"
+  },
+  {
+   "id": "r2r:V1202",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1190",
+    "name_as_published": "Vema"
+   },
+   "start": "1956-12-19",
+   "end": "1957-01-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/V1202",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "9940",
+     "raw": "St. George's, Bermuda"
+    },
+    "arrive": {
+     "id": "12730",
+     "raw": "Recife, Brazil"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.69665,
+    11.18833,
+    -36.01999,
+    32.33333
+   ],
+   "r2r_cruise_id": "V1202",
+   "project": "10.7284/905900",
+   "chief_scientist": "Davidson, Margaret"
+  }
+ ]
+}

@@ -72,6 +72,7 @@ const PAGES=[
  ['data-standards.html',1400],
  ['ship-time.html',1400],
  ['vans.html',1400],
+ ['schedule.html',1800],
  ['vehicle_condition_form.html',1800],
  ['404.html',600],
 ];

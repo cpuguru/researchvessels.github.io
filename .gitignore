@@ -30,3 +30,5 @@ _backup*/
 tests/out/
 node_modules/
 *.log
+__pycache__/
+data/sources/schedules/cache/

@@ -1,0 +1,1286 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1993",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:GLOR04MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-01-10",
+   "end": "1993-02-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR04MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR04MV",
+   "title": "GLORIA Expedition, Leg 4",
+   "project": "10.7284/904493",
+   "chief_scientist": "Sandwell, David"
+  },
+  {
+   "id": "r2r:NBP9301",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-02-04",
+   "end": "1993-03-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9301",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.9061,
+    -66.7391,
+    -46.7382,
+    -52.3527
+   ],
+   "r2r_cruise_id": "NBP9301",
+   "title": "Marine Heat Flow Around West Antarctica",
+   "project": "10.7284/905389",
+   "chief_scientist": "Lawver, Lawrence"
+  },
+  {
+   "id": "r2r:GLOR05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-02-08",
+   "end": "1993-03-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR05MV",
+   "title": "GLORIA Expedition, Leg 5",
+   "project": "10.7284/904494",
+   "chief_scientist": "Hey, Richard"
+  },
+  {
+   "id": "r2r:HOT-045",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "Thomas G. Thompson"
+   },
+   "start": "1993-02-15",
+   "end": "1993-02-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-045",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-045",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 45",
+   "project": "10.7284/907014",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:GLOR06MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-03-22",
+   "end": "1993-04-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR06MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR06MV",
+   "title": "GLORIA Expedition, Leg 6",
+   "project": "10.7284/904495",
+   "chief_scientist": "Naar, David"
+  },
+  {
+   "id": "r2r:NBP9302",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-03-25",
+   "end": "1993-05-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9302",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -76.8432,
+    -68.9892,
+    -58.3333,
+    -52.3533
+   ],
+   "r2r_cruise_id": "NBP9302",
+   "title": "Long-Term Ecological Research (LTER) on the Antarctic Marine Ecosystem",
+   "project": "10.7284/905390",
+   "chief_scientist": "Ross, Robin"
+  },
+  {
+   "id": "r2r:HOT-046",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1134",
+    "name_as_published": "Wecoma"
+   },
+   "start": "1993-04-12",
+   "end": "1993-04-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-046",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-046",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 46",
+   "project": "10.7284/907015",
+   "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "r2r:MW9304",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1993-04-21",
+   "end": "1993-05-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/MW9304",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "53230",
+     "raw": "Lae, Papua New Guinea"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "bbox": [
+    144.58648,
+    -11.23502,
+    154.71832,
+    13.45415
+   ],
+   "r2r_cruise_id": "MW9304",
+   "title": "Propagating Rifts and Spreading Centers into Continents: The Woodlark Basin",
+   "project": "10.7284/902038",
+   "chief_scientist": "Taylor, Brian"
+  },
+  {
+   "id": "r2r:GLOR07MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-05-09",
+   "end": "1993-05-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR07MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR07MV",
+   "title": "GLORIA Expedition, Leg 7",
+   "project": "10.7284/904496",
+   "chief_scientist": "Naar, David"
+  },
+  {
+   "id": "r2r:EW9301",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-05-16",
+   "end": "1993-05-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9301",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "8580",
+     "raw": "Jacksonville, Florida"
+    },
+    "arrive": {
+     "id": "7360",
+     "raw": "Woods Hole, Massachusetts"
+    },
+    "via": []
+   },
+   "bbox": [
+    -81.3919,
+    30.3988,
+    -70.6605,
+    41.524
+   ],
+   "r2r_cruise_id": "EW9301",
+   "title": "Transit",
+   "project": "10.7284/901428",
+   "chief_scientist": "Hayes, Dennis"
+  },
+  {
+   "id": "r2r:HOT-047",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0695",
+    "name_as_published": "New Horizon"
+   },
+   "start": "1993-05-18",
+   "end": "1993-05-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-047",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-047",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 47",
+   "project": "10.7284/907016",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:NBP9303",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-05-19",
+   "end": "1993-06-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9303",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.9063,
+    -55.4166,
+    -35.3083,
+    -52.353
+   ],
+   "r2r_cruise_id": "NBP9303",
+   "title": "Seabirds Feeding on Krill",
+   "project": "10.7284/905391",
+   "chief_scientist": "Veit, Richard"
+  },
+  {
+   "id": "r2r:EW9302",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-05-27",
+   "end": "1993-06-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9302",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7360",
+     "raw": "Woods Hole, Massachusetts"
+    },
+    "arrive": {
+     "id": "100",
+     "raw": "Reykjavik, Iceland"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.6729,
+    41.4089,
+    -17.8586,
+    64.1901
+   ],
+   "r2r_cruise_id": "EW9302",
+   "title": "ODP Site Survey Rockall Plateau and East Flank of Reykjanes Ridge",
+   "project": "10.7284/901429",
+   "chief_scientist": "Oppo, Delia"
+  },
+  {
+   "id": "r2r:GLOR08MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-05-31",
+   "end": "1993-07-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR08MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Easter Island, Chile"
+    },
+    "arrive": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR08MV",
+   "title": "GLORIA Expedition, Leg 8",
+   "project": "10.7284/904497",
+   "chief_scientist": "Sinton, John"
+  },
+  {
+   "id": "r2r:EW9303",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-06-26",
+   "end": "1993-07-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9303",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "100",
+     "raw": "Reykjavik, Iceland"
+    },
+    "arrive": {
+     "id": "7360",
+     "raw": "Woods Hole, Massachusetts"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.6741,
+    40.135,
+    -21.9259,
+    64.8286
+   ],
+   "r2r_cruise_id": "EW9303",
+   "title": "The Climatic Record of the North Atlantic",
+   "project": "10.7284/901430",
+   "chief_scientist": "Bond, Gerard"
+  },
+  {
+   "id": "r2r:NBP9304",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-07-02",
+   "end": "1993-08-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9304",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "NBP9304",
+   "title": "Transit",
+   "project": "10.7284/905392"
+  },
+  {
+   "id": "r2r:GLOR09MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-07-05",
+   "end": "1993-08-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/GLOR09MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "GLOR09MV",
+   "title": "GLORIA Expedition, Leg 9",
+   "project": "10.7284/904498",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:EW9304",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-08-01",
+   "end": "1993-08-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9304",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "7360",
+     "raw": "Woods Hole, Massachusetts"
+    },
+    "arrive": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.8996,
+    13.106,
+    -59.6326,
+    41.5242
+   ],
+   "r2r_cruise_id": "EW9304",
+   "title": "Transit",
+   "project": "10.7284/901431"
+  },
+  {
+   "id": "r2r:NBP9305",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-08-10",
+   "end": "1993-09-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9305",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -110.149,
+    -70.5769,
+    -57.2666,
+    -52.353
+   ],
+   "r2r_cruise_id": "NBP9305",
+   "title": "Sea Ice Physics-Structural Characteristics, Development and Synthetic Aperture Radar Signature in the Pacific Sector of the Southern Ocean",
+   "project": "10.7284/905393",
+   "chief_scientist": "Jeffries, Martin"
+  },
+  {
+   "id": "r2r:EW9305",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-08-11",
+   "end": "1993-09-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9305",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "arrive": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "via": []
+   },
+   "bbox": [
+    -59.6505,
+    -23.0739,
+    -34.4065,
+    13.113
+   ],
+   "r2r_cruise_id": "EW9305",
+   "title": "Mapping a Cross-Section through Oceanic Lithosphere Exposed by Vertical Tectonics at the Vema Fracture Zone",
+   "project": "10.7284/901432",
+   "chief_scientist": "Kastens, Kim"
+  },
+  {
+   "id": "r2r:REM-02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-09-07",
+   "end": "1993-10-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/REM-02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16850",
+     "raw": "Astoria, Oregon"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "REM-02MV",
+   "title": "REM Expedition, Leg 2",
+   "project": "10.7284/904543",
+   "chief_scientist": "Webb, David"
+  },
+  {
+   "id": "r2r:HOT-049",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1993-09-13",
+   "end": "1993-09-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-049",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-049",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 49",
+   "project": "10.7284/907018",
+   "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "r2r:EW9306",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-09-23",
+   "end": "1993-10-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9306",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "arrive": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "via": []
+   },
+   "bbox": [
+    -43.2159,
+    -23.1262,
+    -28.0044,
+    -17.4089
+   ],
+   "r2r_cruise_id": "EW9306",
+   "title": "Deep Western Boundary Current Measurements in the Brazil Basin",
+   "project": "10.7284/901433",
+   "chief_scientist": "Weatherly, Georges"
+  },
+  {
+   "id": "r2r:EW9307",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-10-06",
+   "end": "1993-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9307",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    -43.1937,
+    -36.1277,
+    18.4409,
+    -22.8896
+   ],
+   "r2r_cruise_id": "EW9307",
+   "title": "WOCE: Moored Measurements on the Rio Grande Rise for the Deep Basin Experiment",
+   "project": "10.7284/901439",
+   "chief_scientist": "Worrilow, Scott"
+  },
+  {
+   "id": "r2r:NBP9306",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-10-10",
+   "end": "1993-11-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9306",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "NBP9306",
+   "title": "Effects of UV Radiation on Phytoplankton Photosynthesis in the Antarctic Marginal Ice Zone",
+   "project": "10.7284/905394",
+   "chief_scientist": "Neale, Patrick"
+  },
+  {
+   "id": "r2r:EW9308",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-10-24",
+   "end": "1993-11-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9308",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    2.86625,
+    -37.6018,
+    18.4426,
+    -29.7784
+   ],
+   "r2r_cruise_id": "EW9308",
+   "title": "BEnguela Sources and Transports (BEST), Leg 3",
+   "project": "10.7284/901440",
+   "chief_scientist": "Garzoli, Silvia"
+  },
+  {
+   "id": "r2r:HOT-050",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1993-10-27",
+   "end": "1993-11-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-050",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-050",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 50",
+   "project": "10.7284/907019",
+   "chief_scientist": "Tupas, Luis"
+  },
+  {
+   "id": "r2r:WEST00MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-11-17",
+   "end": "1993-11-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/WEST00MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "WEST00MV",
+   "title": "WESTWARD Expedition, Leg 0",
+   "project": "10.7284/901797",
+   "chief_scientist": "Althouse, Thomas"
+  },
+  {
+   "id": "r2r:EW9309",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0611",
+    "name_as_published": "Maurice Ewing"
+   },
+   "start": "1993-11-20",
+   "end": "1993-12-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/EW9309",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "13120",
+     "raw": "Montevideo, Uruguay"
+    },
+    "via": []
+   },
+   "bbox": [
+    -56.1418,
+    -52.4723,
+    18.439,
+    -33.8629
+   ],
+   "r2r_cruise_id": "EW9309",
+   "title": "Rock Dredging and Geochemistry of the Mid-Atlantic Ridge from 41 S to 51 S",
+   "project": "10.7284/901441",
+   "chief_scientist": "Schilling, Jean-Guy"
+  },
+  {
+   "id": "r2r:WEST01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1993-11-23",
+   "end": "1993-12-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/WEST01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "55840",
+     "raw": "Papeete, French Polynesia"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "WEST01MV",
+   "title": "WESTWARD Expedition, Leg 1",
+   "project": "10.7284/904578",
+   "chief_scientist": "Urabe, Tetsuro"
+  },
+  {
+   "id": "r2r:NBP9307",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "Nathaniel B. Palmer"
+   },
+   "start": "1993-12-04",
+   "end": "1994-01-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/NBP9307",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "gov.usap",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "63130",
+     "raw": "McMurdo Station, Antarctica"
+    },
+    "via": []
+   },
+   "bbox": [
+    -179.9996,
+    -77.97074,
+    179.9996,
+    -52.35578
+   ],
+   "r2r_cruise_id": "NBP9307",
+   "title": "High Resolution Seismic Stratigraphy of the Ross Sea",
+   "project": "10.7284/905395",
+   "chief_scientist": "Bartek, Louis"
+  }
+ ]
+}

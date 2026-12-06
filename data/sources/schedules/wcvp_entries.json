@@ -1,0 +1,2577 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "source": "wcvp",
+ "retrieved": "2026-12-06T20:18:52Z",
+ "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+ "note": "West Coast Van Pool public iCal. DESCRIPTION is discarded. DTEND date values are exclusive. No reuse terms are stated.",
+ "page": "https://marineops.oregonstate.edu/west-coast-van-pool",
+ "counts": {
+  "vevents": 74,
+  "entries": 74,
+  "unmatched": 1
+ },
+ "unmatched": [
+  {
+   "source": "wcvp",
+   "asset_type": "van",
+   "name_as_published": "NSF-GP",
+   "reason": "no unique van id"
+  }
+ ],
+ "entries": [
+  {
+   "id": "wcvp:17pql04lt09jvh4l8dkleser20",
+   "entry_kind": "van_storage",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2025-03-09",
+   "end": "2025-06-13",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R-5: Remains on Thompson"
+  },
+  {
+   "id": "wcvp:4s6bck8itufu527q9hrvhv3an1",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-1",
+    "name_as_published": "C-1"
+   },
+   "start": "2025-10-27",
+   "end": "2025-11-20",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "HNL"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "HNL"
+    },
+    "via": []
+   },
+   "title": "C-1: Kilo Moana, K. Mizell, HNL-HNL",
+   "pi": "K. Mizell",
+   "ship_id": "MV-0524"
+  },
+  {
+   "id": "wcvp:1taqmp7ihtjrrmadegbpthi9td",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2026-04-23",
+   "end": "2026-06-06",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-3: Kilo Moana, Raven, SAN-SAN",
+   "pi": "Raven",
+   "ship_id": "MV-0524"
+  },
+  {
+   "id": "wcvp:11i3l5ndcosp2ln4irgitctfp3",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-4",
+    "name_as_published": "R-4"
+   },
+   "start": "2025-07-12",
+   "end": "2025-07-31",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-4: Sally Ride, K. Vogel, SAN-SAN",
+   "pi": "K. Vogel",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:1jk282d02nmsii9ikk231i15i5",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2025-01-01",
+   "end": "2025-03-08",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Guam"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Guam"
+    },
+    "via": []
+   },
+   "title": "R-5: Thompson, C. Lee, Guam",
+   "pi": "C. Lee"
+  },
+  {
+   "id": "wcvp:0km427qgpsmlarggdu62n4pu4b",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2025-06-14",
+   "end": "2025-08-07",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": "49770",
+     "raw": "Phuket"
+    },
+    "arrive": {
+     "id": "49770",
+     "raw": "Phuket"
+    },
+    "via": []
+   },
+   "title": "R-5: Thompson, A. Bourbonnais, Phuket-Phuket",
+   "pi": "A. Bourbonnais"
+  },
+  {
+   "id": "wcvp:0mh9dg83ser9mms70obspaip9g",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-4",
+    "name_as_published": "R-4"
+   },
+   "start": "2026-07-18",
+   "end": "2026-08-19",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SFO"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "HNL"
+    },
+    "via": []
+   },
+   "title": "R-4: Sikuliaq, Qin (Matthias), SFO-HNL",
+   "pi": "Qin (Matthias)",
+   "ship_id": "MV-0988"
+  },
+  {
+   "id": "wcvp:2cr56n54irj82b8300dime0qf9",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2025-03-14",
+   "end": "2025-04-22",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "ONP"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "ONP"
+    },
+    "via": []
+   },
+   "title": "R-3: Shimada, K. Vogel, ONP-ONP",
+   "pi": "K. Vogel"
+  },
+  {
+   "id": "wcvp:2ljm1vbm644oa8cdcifl648us9",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2021-11-05",
+   "end": "2021-11-07",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Ship R-3 - ONP to SEA"
+  },
+  {
+   "id": "wcvp:2hosg96jfv1a7umbgkpl3so3v3",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2021-08-18",
+   "end": "2021-08-19",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "GP-1 & CAL-1 Transport to Seattle"
+  },
+  {
+   "id": "wcvp:36qfuk4r9d4t3vplmd6ldnqqde",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R3"
+   },
+   "start": "2021-03-12",
+   "end": "2021-03-12",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R3 picked up in San Diego"
+  },
+  {
+   "id": "wcvp:47ukug4v9c9pf2aprpseai8fli",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2026-03-31",
+   "end": "2026-04-24",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-5: Shimada, J. Adams (Vogel), SAN-SAN",
+   "pi": "J. Adams (Vogel)"
+  },
+  {
+   "id": "wcvp:ii5i6ss7kboee4bubqm5qdvt0o",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Oceanus, Npt-Npt, Benoit Bird"
+   },
+   "start": "20120723T233000Z",
+   "end": "20120811T003000Z",
+   "precision": "datetime",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Oceanus, Npt-Npt, Benoit Bird",
+   "pi": "Npt-Npt, Benoit Bird",
+   "ship_id": "MV-0741"
+  },
+  {
+   "id": "wcvp:3i5eg9c9hhecdhj9hqmqp3jesk",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2013-10-05",
+   "end": "2013-12-23",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP Van: T. Thompson"
+  },
+  {
+   "id": "wcvp:2j6hl5nbunibetlf16ip2v4bvp",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-2",
+    "name_as_published": "GP-2"
+   },
+   "start": "2025-07-12",
+   "end": "2025-07-31",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "GP-2: Sally Ride, K. Vogel, SAN-SAN",
+   "pi": "K. Vogel",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:6evfkt2jkb6sidfh6r0mrnj84s",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2021-12-28",
+   "end": "2021-12-31",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Ship R-3 - SAN to ONP"
+  },
+  {
+   "id": "wcvp:1rnjbp7t828n4592sm7tssi7q9",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Vans to Toledo"
+   },
+   "start": "2021-04-05",
+   "end": "2021-04-05",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Vans to Toledo"
+  },
+  {
+   "id": "wcvp:u6sqc750ccie2bm9n0gh49poc0",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Transport: NSF-GP van: NEW HORIZON"
+   },
+   "start": "2014-06-18",
+   "end": "2014-06-20",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Transport: NSF-GP van: NEW HORIZON"
+  },
+  {
+   "id": "wcvp:1rvckc19nm6kt53ulmujv2tqr2",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2017-11-28",
+   "end": "2017-12-01",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Transport: GP-1 van SanD-Newport"
+  },
+  {
+   "id": "wcvp:56aml98jsg94852ckettm2062r",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Rad Officer visit"
+   },
+   "start": "20210317T203000Z",
+   "end": "20210317T210000Z",
+   "precision": "datetime",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Rad Officer visit"
+  },
+  {
+   "id": "wcvp:6tdv4hrrllia0n5n7s6ui3991s",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2014-06-21",
+   "end": "2014-11-30",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "NEW HORIZON"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "multiple cruises"
+    },
+    "via": []
+   },
+   "title": "NSF-GP van: NEW HORIZON-multiple cruises"
+  },
+  {
+   "id": "wcvp:1p4cp8dd5sad85t89qnvl6va4a",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-1",
+    "name_as_published": "C-1"
+   },
+   "start": "2021-11-09",
+   "end": "2022-01-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "SR: Altabet C-1"
+  },
+  {
+   "id": "wcvp:9f9q5eb6ksubasjs0tvvv2bn8k",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-07-28",
+   "end": "2015-08-03",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: Transport: Npt-Seattle"
+  },
+  {
+   "id": "wcvp:hdq4kosm09ghocqpeedecnd99k",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-08-03",
+   "end": "2015-09-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: Barge:Seattle-Nome, AK",
+   "pi": "AK"
+  },
+  {
+   "id": "wcvp:5buce2ppbap3j3tscec1v2ades",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-1",
+    "name_as_published": "C-1"
+   },
+   "start": "2021-11-05",
+   "end": "2021-11-08",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Ship C-1 - ONP to SAN"
+  },
+  {
+   "id": "wcvp:3qju68r215omo51rkjo744p0g8",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-2",
+    "name_as_published": "C-2"
+   },
+   "start": "2025-07-14",
+   "end": "2025-09-04",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "C-2: Langseth, Seim/Marchetti, SAN-SAN",
+   "pi": "Seim/Marchetti"
+  },
+  {
+   "id": "wcvp:5tg3lgib4i2hbqsrgjgahrk9bi",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "General Purpose 1: R/V Sally Ride"
+   },
+   "start": "2020-06-23",
+   "end": "2020-07-29",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "General Purpose 1: R/V Sally Ride"
+  },
+  {
+   "id": "wcvp:3ttg09lv7qit8gll9tsm61ogdr",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2021-11-08",
+   "end": "2021-12-27",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "TGT: V. Armbrust R-3"
+  },
+  {
+   "id": "wcvp:2v24pi2pvso4eo7hd69vd38jsc",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2025-05-07",
+   "end": "2025-08-01",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": "7360",
+     "raw": "Woods Hole"
+    },
+    "arrive": {
+     "id": "100",
+     "raw": "Reykjavik"
+    },
+    "via": []
+   },
+   "title": "GP-1: Revelle, M. Shettig, Woods Hole - Reykjavik",
+   "pi": "M. Shettig"
+  },
+  {
+   "id": "wcvp:45jfq5pv5u7le13c67ufjnf9ca",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-2",
+    "name_as_published": "GP-2"
+   },
+   "start": "2025-08-01",
+   "end": "2025-11-06",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "GP-2: Remains in SAN"
+  },
+  {
+   "id": "wcvp:64gml2mn9amr3dnt28c0tviboq",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Dana Toledo Shipyard"
+   },
+   "start": "20210315T210000Z",
+   "end": "20210315T213000Z",
+   "precision": "datetime",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Dana Toledo Shipyard"
+  },
+  {
+   "id": "wcvp:09v3lmrgointbrch2nfuolumhj",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2021-08-23",
+   "end": "2021-08-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R-5 Transport from SAN-ONP"
+  },
+  {
+   "id": "wcvp:55h4tbafkq3najke0ob9h41u2s",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Transit: NSF GP Van: T.Thompson"
+   },
+   "start": "20131002T210000Z",
+   "end": "20131005T150000Z",
+   "precision": "datetime",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Transit: NSF GP Van: T.Thompson"
+  },
+  {
+   "id": "wcvp:5p8p98bvbu1kko1dl6dh2datk9",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-1",
+    "name_as_published": "C-1"
+   },
+   "start": "2021-06-14",
+   "end": "2021-06-14",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "C-1 returns"
+  },
+  {
+   "id": "wcvp:5j1qj2rdc9dijvdq3rvunrtfa7",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Hammerquirst onsite to work on Cold VAN"
+   },
+   "start": "2021-08-26",
+   "end": "2021-08-26",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Hammerquirst onsite to work on Cold VAN"
+  },
+  {
+   "id": "wcvp:rhvqc00faeb3od95i0hr1vuohc",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-06-18",
+   "end": "2015-07-03",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: SPROUL-Coale - June 15-Jul 3 -SD-SD"
+  },
+  {
+   "id": "wcvp:4uiqt36anjerdeo0siut73rb2m",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-4",
+    "name_as_published": "R-4"
+   },
+   "start": "2025-08-01",
+   "end": "2025-08-17",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R-4: Transit on Sally Ride to ONP"
+  },
+  {
+   "id": "wcvp:5n3df2so76gl08v66vrt4fntoc",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Tritium Lab SWAB tests"
+   },
+   "start": "2021-04-20",
+   "end": "2021-04-20",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Tritium Lab SWAB tests"
+  },
+  {
+   "id": "wcvp:14qks5v4dn56htn0rfiofq0qli",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-2",
+    "name_as_published": "GP-2"
+   },
+   "start": "2025-11-07",
+   "end": "2025-11-19",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "GP-2: Sally Ride, K. Vogel, SAN-SAN",
+   "pi": "K. Vogel",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:3nc05t3mepdcs7c8hrri5vpi7q",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-4",
+    "name_as_published": "R-4"
+   },
+   "start": "2025-06-12",
+   "end": "2025-07-11",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-4: Langseth, K. Popendorf, SAN-SAN",
+   "pi": "K. Popendorf"
+  },
+  {
+   "id": "wcvp:li2790tib1h8oofp4h06rk4vkg",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-07-25",
+   "end": "2015-07-28",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP:Transport-RUSH-SD-Npt or Seattle"
+  },
+  {
+   "id": "wcvp:hl2v2qhjhnia4u2o4709u3qpo0",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP1"
+   },
+   "start": "2016-10-25",
+   "end": "2016-10-28",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NF:GP van:GP1: Transit:Npt-SanD"
+  },
+  {
+   "id": "wcvp:2567hd5ghtvljlbgst5e7rvevc",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Pickup Metal Shelf"
+   },
+   "start": "20210305T213000Z",
+   "end": "20210306T000000Z",
+   "precision": "datetime",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Pickup Metal Shelf"
+  },
+  {
+   "id": "wcvp:6vpvoc8kv0uqlmoe1vesudb04b",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "General Purpose 1: San Diego"
+   },
+   "start": "2020-07-30",
+   "end": "2020-09-29",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "General Purpose 1: San Diego"
+  },
+  {
+   "id": "wcvp:6klgt7lt6hic3v5akff0qst6fu",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2021-10-26",
+   "end": "2021-11-15",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "SR2112: D. Schuller R-5 & MST"
+  },
+  {
+   "id": "wcvp:5bcav8q2qbn4ntago5rqo1nc7h",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2025-10-03",
+   "end": "2025-11-19",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-5: Atlantis, F. Morrison, SAN-SAN",
+   "pi": "F. Morrison",
+   "ship_id": "MV-0112"
+  },
+  {
+   "id": "wcvp:2sl17k7ct3j80kif8n05g88bck",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2026-06-23",
+   "end": "2026-07-16",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SFO"
+    },
+    "via": []
+   },
+   "title": "R-3: Shimada, Vogel (Adams), SAN-SFO",
+   "pi": "Vogel (Adams)"
+  },
+  {
+   "id": "wcvp:tcr2b2kv5dlk00n8a31jigd9t0",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2017-07-17",
+   "end": "2017-07-17",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "GP-1:van transport to San Diego"
+  },
+  {
+   "id": "wcvp:2ppkndo1aolcan9tpc0hfaipai",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-2",
+    "name_as_published": "C-2"
+   },
+   "start": "2025-04-07",
+   "end": "2025-04-24",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SFO"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SFO"
+    },
+    "via": []
+   },
+   "title": "C-2: Sally Ride, Dekas, SFO-SFO",
+   "pi": "Dekas",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:24mjkum8ktavbrn0aufeir8sg6",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2025-01-01",
+   "end": "2025-01-30",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-3: Sally Ride, K. Vogel, SAN-SAN",
+   "pi": "K. Vogel",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:b68fab4danlrtkamv9fp3v617c",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2017-11-24",
+   "end": "2017-11-24",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "GP-1: van transit to Npt from SanD"
+  },
+  {
+   "id": "wcvp:5uomvg06q8vd4oguvv70etutmr",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-2",
+    "name_as_published": "C-2"
+   },
+   "start": "2025-06-12",
+   "end": "2025-07-11",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "C-2: Langseth, K. Popendorf, SAN-SAN",
+   "pi": "K. Popendorf"
+  },
+  {
+   "id": "wcvp:tdlmo98sqdohbfenqgemso4fdc",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "GP van, Reimers-OCEANUS"
+   },
+   "start": "2013-07-07",
+   "end": "2013-07-17",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Reimers"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "OCEANUS"
+    },
+    "via": []
+   },
+   "title": "GP van, Reimers-OCEANUS"
+  },
+  {
+   "id": "wcvp:7vaqlb7oj6rq7k9pgenefapaef",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R3"
+   },
+   "start": "2021-03-15",
+   "end": "2021-03-15",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R3 arrival"
+  },
+  {
+   "id": "wcvp:1gg4l9fhoqcl0umq81qih49lfj",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-2",
+    "name_as_published": "GP-2"
+   },
+   "start": "2026-04-03",
+   "end": "2026-07-14",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": "8500",
+     "raw": "Charleston"
+    },
+    "via": []
+   },
+   "title": "GP-2: Langseth, Gayatan, SAN-Charleston",
+   "pi": "Gayatan"
+  },
+  {
+   "id": "wcvp:hkc0lq80is4m7o7ejmcfjum45c",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-09-26",
+   "end": "2015-11-23",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: SIKULIAQ:Nome-Seattle"
+  },
+  {
+   "id": "wcvp:79pgep07h4hl3drr607lt6uh60",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2021-10-25",
+   "end": "2021-10-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "EC R-3 Arriving @ Ship Ops"
+  },
+  {
+   "id": "wcvp:7gk7crr7de64u8rk06fmn71rpd",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "General Purpose 1: R/V Sally Ride"
+   },
+   "start": "2020-09-30",
+   "end": "2020-10-18",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "General Purpose 1: R/V Sally Ride"
+  },
+  {
+   "id": "wcvp:13n0tm3t6vrf9m37dj7k92vsu8",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2016-10-29",
+   "end": "2016-11-28",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: GP1 : Sally Ride: SanD-SanD"
+  },
+  {
+   "id": "wcvp:epso3dd9sm2mtv2qntcsj6n4lk",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-07-06",
+   "end": "2015-07-07",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: Transport: SPROUL-SD to OCEANUS-SD"
+  },
+  {
+   "id": "wcvp:76bjomkf8jqoeh0j3m6cgmjku8",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-07-08",
+   "end": "2015-07-24",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: OCEANUS-July 8-24 SD-SD"
+  },
+  {
+   "id": "wcvp:4s3kntdvci69am7l0lskjudmk8",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-11-24",
+   "end": "2015-11-30",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP:Truck Transport: Alameda CA-OR"
+  },
+  {
+   "id": "wcvp:2vtejqojfnae76av2fiobr69ha",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2021-08-05",
+   "end": "2021-08-10",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R-5 & GP-1 Van Transport SAN - ONP"
+  },
+  {
+   "id": "wcvp:5v8bseipp0ilcu8sv5skh0tbv4",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2021-10-21",
+   "end": "2021-10-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Ship R-5 & MST - ONP to SAN"
+  },
+  {
+   "id": "wcvp:4qb3pb0avjvnkfsbfveh1ui8ru",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "PerkinElmer Service"
+   },
+   "start": "2021-06-21",
+   "end": "2021-06-21",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "PerkinElmer Service"
+  },
+  {
+   "id": "wcvp:grpe9f1en668ojgm3pjsvi9s14",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Transport: NSF-GP van: NewHorizon: SD to Npt"
+   },
+   "start": "2014-12-02",
+   "end": "2014-12-04",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Transport: NSF-GP van: NewHorizon: SD to Npt"
+  },
+  {
+   "id": "wcvp:ecvt274phnb91h0kbmf1rc8s74",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "NSF-GP"
+   },
+   "start": "2015-06-15",
+   "end": "2015-06-17",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "NSF-GP: Transport: Newport, OR - SanDiego, CA",
+   "pi": "OR - SanDiego, CA"
+  },
+  {
+   "id": "wcvp:1388ncs79tqeobuhqll67cgqpj",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP1"
+   },
+   "start": "2021-06-25",
+   "end": "2021-06-25",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "GP1 & R3 to SALLY RIDE"
+  },
+  {
+   "id": "wcvp:40v3q4rsgmm6bio62gjlievhgq",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "r-3",
+    "name_as_published": "R-3"
+   },
+   "start": "2025-11-07",
+   "end": "2026-01-31",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "via": []
+   },
+   "title": "R-3: Sally Ride, K. Vogel, SAN-SAN",
+   "pi": "K. Vogel",
+   "ship_id": "MV-0913"
+  },
+  {
+   "id": "wcvp:95472qer2p70i51ngrh22d0388",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Transport: NSF-GP van: T.Thompson"
+   },
+   "start": "2013-12-24",
+   "end": "2014-06-06",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "Transport: NSF-GP van: T.Thompson"
+  },
+  {
+   "id": "wcvp:ub22sgejc7odjbf4cbou1ub8ac",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": null,
+    "name_as_published": "Oceanus, Npt-Npt, Reimers"
+   },
+   "start": "2012-10-04",
+   "end": "2012-10-13",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Reimers"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Reimers"
+    },
+    "via": []
+   },
+   "title": "Oceanus, Npt-Npt, Reimers",
+   "pi": "Npt-Npt",
+   "ship_id": "MV-0741"
+  },
+  {
+   "id": "wcvp:2kftqbuius0kgqq30rc3dsbm9v",
+   "entry_kind": "van_transport",
+   "asset": {
+    "type": "van",
+    "id": "r-5",
+    "name_as_published": "R-5"
+   },
+   "start": "2021-07-06",
+   "end": "2021-07-06",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": null
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "R-5 Transport to San Diego"
+  },
+  {
+   "id": "wcvp:5kffast4k9m54gac81agef0qft",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "gp-1",
+    "name_as_published": "GP-1"
+   },
+   "start": "2026-04-03",
+   "end": "2026-07-14",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "SAN"
+    },
+    "arrive": {
+     "id": "8500",
+     "raw": "Charleston"
+    },
+    "via": []
+   },
+   "title": "GP-1: Langseth, Gayatan, SAN-Charleston",
+   "pi": "Gayatan"
+  },
+  {
+   "id": "wcvp:26q32fcgpdesu5gvv3mqq61f16",
+   "entry_kind": "deployment",
+   "asset": {
+    "type": "van",
+    "id": "c-1",
+    "name_as_published": "C-1"
+   },
+   "start": "2025-06-14",
+   "end": "2025-08-07",
+   "precision": "date",
+   "tz": "America/Los_Angeles",
+   "source": {
+    "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
+    "type": "wcvp",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "ical"
+   },
+   "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": "49770",
+     "raw": "Phuket"
+    },
+    "arrive": {
+     "id": "49770",
+     "raw": "Phuket"
+    },
+    "via": []
+   },
+   "title": "C-1: Thompson, A. Bourbonnais, Phuket-Phuket",
+   "pi": "A. Bourbonnais"
+  }
+ ]
+}

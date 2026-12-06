@@ -993,6 +993,10 @@ class Catalog:
             self.underway = uw_doc.get("vessels") or {}
             self.underway_labels = uw_doc.get("labels") or {}
         self.adcp = (load_json(adcp_path).get("vessels") or {}) if adcp_path.exists() else {}
+        self.schedules = {}
+        sched_path = ROOT / "data" / "schedules.json"
+        if sched_path.exists():
+            self.schedules = (load_json(sched_path).get("ships") or {})
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1008,6 +1012,8 @@ class Catalog:
         }
         if vid in self.underway:
             data["underway"] = self.underway.get(vid)
+        if vid in self.schedules:
+            data["schedule_preview"] = self.schedules.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1023,6 +1029,44 @@ def badge(status: str) -> str:
         f'<span class="badge {STATUS_CLASS[status]}" data-status="{esc(status)}" '
         f'title="{esc(STATUS_HELP[status])}">{esc(status)}</span>'
     )
+
+
+def schedule_section_html(cat: Catalog, vid: str) -> str:
+    preview = cat.schedules.get(vid) or {"n": 0, "next": [], "recent": []}
+    href = "/schedule.html?ship=" + quote(vid)
+    parts = [
+        '<section class="card mt-4 rv-anchor" id="schedule" aria-labelledby="schedule-h"><div class="card-body">',
+        '<h2 id="schedule-h" class="h5 card-title">Schedule</h2>',
+    ]
+    n = preview.get("n") or 0
+    if n:
+        parts.append('<p class="small text-body-secondary">' + esc(str(n)) + " compiled entries.</p>")
+        for label, key in (("Next", "next"), ("Recent", "recent")):
+            rows = preview.get(key) or []
+            if not rows:
+                continue
+            parts.append('<h3 class="h6 mt-3">' + esc(label) + "</h3><ul class=\"list-unstyled mb-2\">")
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                title = esc(row.get("title") or row.get("entry_kind") or "entry")
+                start = esc(row.get("start") or "")
+                end = esc(row.get("end") or "")
+                status = esc(row.get("status") or "")
+                bits = '<span class="text-nowrap">' + start + "</span>"
+                if end:
+                    bits += ' to <span class="text-nowrap">' + end + "</span>"
+                bits += " · " + title
+                if status:
+                    bits += " · " + status
+                parts.append("<li>" + bits + "</li>")
+            parts.append("</ul>")
+    else:
+        parts.append('<p class="small text-body-secondary">No compiled schedule entries for this ship yet.</p>')
+    parts.append(
+        '<p class="mb-0"><a href="' + esc(href) + '">All compiled schedule entries for this ship</a></p></div></section>'
+    )
+    return "".join(parts)
 
 
 def dl_rows(rows: list) -> str:
@@ -1703,6 +1747,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     source_block = ""
     if sources:
         source_block = '<p class="small text-body-secondary mt-3 mb-0">Sources: ' + " · ".join(sources) + "</p>"
+    schedule_block = schedule_section_html(cat, vid)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -1746,8 +1791,10 @@ def page_html(cat: Catalog, vid: str) -> str:
    <li><a class="dropdown-item" href="/vans.html">Lab vans</a></li>
   </ul></li>
   <li class="nav-item"><a class="nav-link" href="/map.html">Map/Tracks</a></li>
+  <li class="nav-item"><a class="nav-link" href="/schedule.html">Schedules</a></li>
   <li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" id="navScientists" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="navScientistsMenu">For scientists</button><ul class="dropdown-menu dropdown-menu-dark" id="navScientistsMenu" aria-labelledby="navScientists">
    <li><a class="dropdown-item" href="/ship-time.html">Get ship time</a></li>
+   <li><a class="dropdown-item" href="/schedule.html">Cruise schedules</a></li>
    <li><a class="dropdown-item" href="/equipment-search.html">Equipment search</a></li>
    <li><a class="dropdown-item" href="/manuals.html">Manuals</a></li>
   </ul></li>
@@ -1783,6 +1830,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields.{src_html}</p>
  </div></section></div>
 </div>
+{schedule_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -1801,6 +1849,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <div class="col-12 small"><a class="link-light" href="/manuals.html">Manuals and calibration</a></div>
  <div class="col-12 small"><a class="link-light" href="/data-standards.html">Data standards and tools</a></div>
  <div class="col-12 small"><a class="link-light" href="/ship-time.html">How to get ship time</a></div>
+ <div class="col-12 small"><a class="link-light" href="/schedule.html">Schedules</a></div>
  <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="/about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses).</div>
 </div></footer>
 {BEACON}</body>
@@ -1952,6 +2001,14 @@ def self_test() -> int:
     check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
     check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong)
     check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
+    check_case(
+        "schedule section always present",
+        'id="schedule"' in armstrong
+        and "/schedule.html?ship=MV-0690" in armstrong
+        and 'href="/map.html">Map/Tracks</a>' in armstrong
+        and armstrong.split("Map/Tracks", 1)[-1].split("For scientists", 1)[0].count('href="/schedule.html">Schedules</a>') == 1
+        and "Cruise schedules" in armstrong.split('id="navScientistsMenu"', 1)[-1].split("</ul>", 1)[0],
+    )
     theme_i = armstrong.find('src="/assets/theme.js"')
     boot_i = armstrong.find("bootstrap@5.3.9/dist/css/bootstrap.min.css")
     check_case("armstrong theme pre-paint", theme_i != -1 and boot_i != -1 and theme_i < boot_i and 'src="/assets/app.js"' in armstrong)

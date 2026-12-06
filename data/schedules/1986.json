@@ -1,0 +1,1029 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1986",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:PPTU04WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-01-01",
+   "end": "1986-01-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU04WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55680",
+     "raw": "Pago Pago, American Samoa"
+    },
+    "arrive": {
+     "id": "55590",
+     "raw": "Nuku'alofa, Tonga"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU04WT",
+   "title": "PAPATUA Expedition, Leg 4",
+   "project": "10.7284/904146",
+   "chief_scientist": "Hawkins, James"
+  },
+  {
+   "id": "r2r:ICEX03MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-01-22",
+   "end": "1986-02-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ICEX03MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ICEX03MV",
+   "title": "ICE Expedition, Leg 3",
+   "project": "10.7284/901927",
+   "chief_scientist": "Nowlin, Worth"
+  },
+  {
+   "id": "r2r:PPTU05WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-01-31",
+   "end": "1986-02-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU05WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55590",
+     "raw": "Nuku'alofa, Tonga"
+    },
+    "arrive": {
+     "id": "55060",
+     "raw": "Auckland, New Zealand"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU05WT",
+   "title": "PAPATUA Expedition, Leg 5",
+   "project": "10.7284/904147",
+   "chief_scientist": "Craig, Harmon"
+  },
+  {
+   "id": "r2r:PPTU06WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-02-16",
+   "end": "1986-03-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU06WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "55060",
+     "raw": "Auckland, New Zealand"
+    },
+    "arrive": {
+     "id": "56810",
+     "raw": "Rabaul, Papua New Guinea"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU06WT",
+   "title": "PAPATUA Expedition, Leg 6",
+   "project": "10.7284/904148",
+   "chief_scientist": "Craig, Harmon"
+  },
+  {
+   "id": "r2r:ICEX04MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-03-02",
+   "end": "1986-04-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ICEX04MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ICEX04MV",
+   "title": "ICE Expedition, Leg 4",
+   "project": "10.7284/901948",
+   "chief_scientist": "Ainley, David"
+  },
+  {
+   "id": "r2r:RC2701",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-03-14",
+   "end": "1986-03-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2701",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "50000",
+     "raw": "Singapore, Singapore"
+    },
+    "arrive": {
+     "id": "54630",
+     "raw": "Broome, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    104.71746,
+    -18.00005,
+    122.219017,
+    1.200266
+   ],
+   "r2r_cruise_id": "RC2701",
+   "project": "10.7284/905847",
+   "chief_scientist": "Diebold, John"
+  },
+  {
+   "id": "r2r:RC2702",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-03-23",
+   "end": "1986-04-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2702",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "54630",
+     "raw": "Broome, Australia"
+    },
+    "arrive": {
+     "id": "54620",
+     "raw": "Port Hedland, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    110.904418,
+    -23.65294,
+    122.223594,
+    -17.90493
+   ],
+   "r2r_cruise_id": "RC2702",
+   "project": "10.7284/905848",
+   "chief_scientist": "Mutter, John"
+  },
+  {
+   "id": "r2r:PPTU08WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-03-25",
+   "end": "1986-04-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU08WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Palau, Palau"
+    },
+    "arrive": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU08WT",
+   "title": "PAPATUA Expedition, Leg 8",
+   "project": "10.7284/904149",
+   "chief_scientist": "Yayanos, Aristides"
+  },
+  {
+   "id": "r2r:ICEX05MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-04-07",
+   "end": "1986-05-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ICEX05MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ICEX05MV",
+   "title": "ICE Expedition, Leg 5",
+   "project": "10.7284/902013",
+   "chief_scientist": "Bouchard, George"
+  },
+  {
+   "id": "r2r:RC2703",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-04-25",
+   "end": "1986-05-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2703",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "54620",
+     "raw": "Port Hedland, Australia"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    80.048324,
+    -20.30067,
+    118.594932,
+    6.109783
+   ],
+   "r2r_cruise_id": "RC2703",
+   "project": "10.7284/905849",
+   "chief_scientist": "Smith, James"
+  },
+  {
+   "id": "r2r:PPTU09WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-04-30",
+   "end": "1986-05-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU09WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56550",
+     "raw": "Apra, Guam"
+    },
+    "arrive": {
+     "id": "62380",
+     "raw": "Sasebo, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU09WT",
+   "title": "PAPATUA Expedition, Leg 9",
+   "project": "10.7284/904150",
+   "chief_scientist": "Craig, Harmon"
+  },
+  {
+   "id": "r2r:RC2704",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-05-09",
+   "end": "1986-06-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2704",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    57.310104,
+    6.602159,
+    79.852142,
+    18.87461
+   ],
+   "r2r_cruise_id": "RC2704",
+   "project": "10.7284/905850",
+   "chief_scientist": "Prell, Warren"
+  },
+  {
+   "id": "r2r:ATOM01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-05-18",
+   "end": "1986-06-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ATOM01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ATOM01MV",
+   "title": "ATOM Expedition, Leg 1",
+   "project": "10.7284/903386",
+   "chief_scientist": "Smith, Kenneth"
+  },
+  {
+   "id": "r2r:PPTU10WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-06-15",
+   "end": "1986-07-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU10WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "62380",
+     "raw": "Sasebo, Japan"
+    },
+    "arrive": {
+     "id": "62380",
+     "raw": "Sasebo, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU10WT",
+   "title": "PAPATUA Expedition, Leg 10",
+   "project": "10.7284/904151",
+   "chief_scientist": "Milliman, John"
+  },
+  {
+   "id": "r2r:RC2705",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-06-20",
+   "end": "1986-07-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2705",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    78.758918,
+    2.999819,
+    91.262039,
+    8.006548
+   ],
+   "r2r_cruise_id": "RC2705",
+   "project": "10.7284/905851",
+   "chief_scientist": "Curray, Joseph"
+  },
+  {
+   "id": "r2r:PELE02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-07-08",
+   "end": "1986-07-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PELE02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56090",
+     "raw": "Hilo, Hawaii"
+    },
+    "arrive": {
+     "id": "56090",
+     "raw": "Hilo, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PELE02MV",
+   "title": "PELE Expedition, Leg 2",
+   "project": "10.7284/904508",
+   "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "r2r:RC2706",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-07-08",
+   "end": "1986-07-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2706",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "via": []
+   },
+   "bbox": [
+    78.963943,
+    -5.534388,
+    81.446311,
+    6.974873
+   ],
+   "r2r_cruise_id": "RC2706",
+   "project": "10.7284/905852",
+   "chief_scientist": "Weissel, Jeffrey"
+  },
+  {
+   "id": "r2r:PPTU11WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1986-07-23",
+   "end": "1986-08-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/PPTU11WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "62380",
+     "raw": "Sasebo, Japan"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "PPTU11WT",
+   "title": "PAPATUA Expedition, Leg 11",
+   "project": "10.7284/904186",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:RC2707",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-08-03",
+   "end": "1986-08-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2707",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "49240",
+     "raw": "Colombo, Sri Lanka"
+    },
+    "arrive": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "via": []
+   },
+   "bbox": [
+    78.790985,
+    -32.05419,
+    115.745254,
+    6.970224
+   ],
+   "r2r_cruise_id": "RC2707",
+   "project": "10.7284/905853",
+   "chief_scientist": "Sclater, John"
+  },
+  {
+   "id": "r2r:RC2708",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-08-30",
+   "end": "1986-09-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2708",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "54520",
+     "raw": "Fremantle, Australia"
+    },
+    "arrive": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "via": []
+   },
+   "bbox": [
+    57.208473,
+    -32.65161,
+    115.747329,
+    -20.13245
+   ],
+   "r2r_cruise_id": "RC2708",
+   "project": "10.7284/905854",
+   "chief_scientist": "Weissel, Jeffrey"
+  },
+  {
+   "id": "r2r:RC2709",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-10-02",
+   "end": "1986-11-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2709",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "47720",
+     "raw": "Port Louis, Mauritius"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    18.625867,
+    -35.46176,
+    57.579109,
+    -20.11603
+   ],
+   "r2r_cruise_id": "RC2709",
+   "project": "10.7284/905855",
+   "chief_scientist": "Dick, Henry"
+  },
+  {
+   "id": "r2r:STOM01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-10-16",
+   "end": "1986-11-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/STOM01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "STOM01MV",
+   "title": "SEATOMADO Expedition, Leg 1",
+   "project": "10.7284/904556",
+   "chief_scientist": "Dorman, LeRoy"
+  },
+  {
+   "id": "r2r:ATOM02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1986-11-12",
+   "end": "1986-12-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/ATOM02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "ATOM02MV",
+   "title": "ATOM Expedition, Leg 2",
+   "project": "10.7284/903401",
+   "chief_scientist": "Smith, Kenneth"
+  },
+  {
+   "id": "r2r:RC2710",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-11-14",
+   "end": "1986-11-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2710",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "bbox": [
+    3.111532,
+    -47.63341,
+    18.781066,
+    -34.0779
+   ],
+   "r2r_cruise_id": "RC2710",
+   "project": "10.7284/905856",
+   "chief_scientist": "Raymond, Carol"
+  },
+  {
+   "id": "r2r:RC2711",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1986-12-03",
+   "end": "1986-12-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2711",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "arrive": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "via": []
+   },
+   "bbox": [
+    -34.973602,
+    -33.51728,
+    17.166,
+    -22.53907
+   ],
+   "r2r_cruise_id": "RC2711",
+   "project": "10.7284/905857",
+   "chief_scientist": "Cande, Steven"
+  }
+ ]
+}

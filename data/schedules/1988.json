@@ -1,0 +1,1259 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "year": "1988",
+ "license": "CC BY 4.0",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "compilation_license": "CC BY 4.0",
+ "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
+ "entries": [
+  {
+   "id": "r2r:RC2901",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-01-07",
+   "end": "1988-02-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2901",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14500",
+     "raw": "Valparaiso, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -76.760869,
+    -53.92482,
+    -70.822628,
+    -32.95737
+   ],
+   "r2r_cruise_id": "RC2901",
+   "project": "10.7284/905868",
+   "chief_scientist": "Cande, Steven"
+  },
+  {
+   "id": "r2r:RAIT01WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-01-09",
+   "end": "1988-02-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAIT01WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAIT01WT",
+   "title": "RAITT Expedition, Leg 1",
+   "project": "10.7284/904369",
+   "chief_scientist": "Purdy, G. Michael"
+  },
+  {
+   "id": "r2r:RAIT02WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-02-11",
+   "end": "1988-03-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAIT02WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15760",
+     "raw": "Acapulco, Mexico"
+    },
+    "arrive": {
+     "id": "15770",
+     "raw": "Manzanillo, Mexico"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAIT02WT",
+   "title": "RAITT Expedition, Leg 2",
+   "project": "10.7284/904370",
+   "chief_scientist": "Batiza, Rodey"
+  },
+  {
+   "id": "r2r:RC2902",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-02-14",
+   "end": "1988-02-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2902",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "bbox": [
+    -72.683578,
+    -57.42757,
+    -64.870218,
+    -52.34429
+   ],
+   "r2r_cruise_id": "RC2902",
+   "project": "10.7284/905869",
+   "chief_scientist": "Austin, James"
+  },
+  {
+   "id": "r2r:RC2903",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-03-04",
+   "end": "1988-03-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2903",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "13760",
+     "raw": "Buenos Aires, Argentina"
+    },
+    "via": []
+   },
+   "bbox": [
+    -70.708133,
+    -53.09595,
+    -45.069223,
+    -35.16421
+   ],
+   "r2r_cruise_id": "RC2903",
+   "project": "10.7284/905870",
+   "chief_scientist": "Hunley, David"
+  },
+  {
+   "id": "r2r:RAIT03WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-03-15",
+   "end": "1988-04-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RAIT03WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "15770",
+     "raw": "Manzanillo, Mexico"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RAIT03WT",
+   "title": "RAITT Expedition, Leg 3",
+   "project": "10.7284/904371",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:RC2905",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-04-02",
+   "end": "1988-04-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2905",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12920",
+     "raw": "Rio De Janeiro, Brazil"
+    },
+    "arrive": {
+     "id": "12920",
+     "raw": "Ascension Island, United Kingdom"
+    },
+    "via": []
+   },
+   "bbox": [
+    -34.854655,
+    -13.028288,
+    -13.24502,
+    -7.952987
+   ],
+   "r2r_cruise_id": "RC2905",
+   "project": "10.7284/905872",
+   "chief_scientist": "Fleming, Henry"
+  },
+  {
+   "id": "r2r:RC2905B",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-04-29",
+   "end": "1988-05-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2905B",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Ascension Island, United Kingdom"
+    },
+    "arrive": {
+     "id": "12730",
+     "raw": "Recife, Brazil"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RC2905B",
+   "project": "10.7284/905873",
+   "chief_scientist": "Cherkis, Norman"
+  },
+  {
+   "id": "r2r:RNDB01WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-04-29",
+   "end": "1988-05-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB01WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB01WT",
+   "title": "ROUNDABOUT Expedition, Leg 1",
+   "project": "10.7284/904389",
+   "chief_scientist": "Hildebrand, John"
+  },
+  {
+   "id": "r2r:RNDB02WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-05-18",
+   "end": "1988-06-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB02WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB02WT",
+   "title": "ROUNDABOUT Expedition, Leg 2",
+   "project": "10.7284/904390",
+   "chief_scientist": "Detrick, Robert"
+  },
+  {
+   "id": "r2r:RC2906",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-05-31",
+   "end": "1988-06-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2906",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "12730",
+     "raw": "Recife, Brazil"
+    },
+    "arrive": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "via": []
+   },
+   "bbox": [
+    -59.643833,
+    -7.953682,
+    -28.165834,
+    13.10544
+   ],
+   "r2r_cruise_id": "RC2906",
+   "project": "10.7284/905874",
+   "chief_scientist": "Katz, Eli"
+  },
+  {
+   "id": "r2r:RNDB03WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-06-13",
+   "end": "1988-06-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB03WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "16300",
+     "raw": "San Francisco, California"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB03WT",
+   "title": "ROUNDABOUT Expedition, Leg 3",
+   "project": "10.7284/904391",
+   "chief_scientist": "Miller, Stephen"
+  },
+  {
+   "id": "r2r:RNDB04WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-06-24",
+   "end": "1988-07-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB04WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16300",
+     "raw": "San Francisco, California"
+    },
+    "arrive": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB04WT",
+   "title": "ROUNDABOUT Expedition, Leg 4",
+   "project": "10.7284/904392",
+   "chief_scientist": "Cowles, Timothy"
+  },
+  {
+   "id": "r2r:RC2907",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-06-27",
+   "end": "1988-07-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2907",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11690",
+     "raw": "Bridgetown, Barbados"
+    },
+    "arrive": {
+     "id": "11110",
+     "raw": "San Juan, Puerto Rico"
+    },
+    "via": []
+   },
+   "bbox": [
+    -66.125694,
+    12.21669,
+    -57.208259,
+    18.8489
+   ],
+   "r2r_cruise_id": "RC2907",
+   "project": "10.7284/905875",
+   "chief_scientist": "Westbrook, Graham"
+  },
+  {
+   "id": "r2r:RNDB05WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-07-27",
+   "end": "1988-08-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB05WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16820",
+     "raw": "Newport, Oregon"
+    },
+    "arrive": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB05WT",
+   "title": "ROUNDABOUT Expedition, Leg 5",
+   "project": "10.7284/904393",
+   "chief_scientist": "Miller, Stephen"
+  },
+  {
+   "id": "r2r:RNDB06WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-08-05",
+   "end": "1988-09-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB06WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "arrive": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB06WT",
+   "title": "ROUNDABOUT Expedition, Leg 6",
+   "project": "10.7284/904394",
+   "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "r2r:RC2908",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-08-12",
+   "end": "1988-09-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2908",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "11110",
+     "raw": "San Juan, Puerto Rico"
+    },
+    "arrive": {
+     "id": "45880",
+     "raw": "Porto Grande, Cape Verde"
+    },
+    "via": []
+   },
+   "bbox": [
+    -64.002433,
+    16.89485,
+    -25.537283,
+    25.29831
+   ],
+   "r2r_cruise_id": "RC2908",
+   "project": "10.7284/905876",
+   "chief_scientist": "Tucholke, Brian"
+  },
+  {
+   "id": "r2r:RNDB07WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-09-11",
+   "end": "1988-09-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB07WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "arrive": {
+     "id": "20400",
+     "raw": "Nome, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB07WT",
+   "title": "ROUNDABOUT Expedition, Leg 7",
+   "project": "10.7284/904395",
+   "chief_scientist": "Goering, John"
+  },
+  {
+   "id": "r2r:RC2909",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-09-15",
+   "end": "1988-10-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2909",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "45880",
+     "raw": "Porto Grande, Cape Verde"
+    },
+    "arrive": {
+     "id": "38100",
+     "raw": "Ponta Delgada, Portugal"
+    },
+    "via": []
+   },
+   "bbox": [
+    -46.584459,
+    16.81883,
+    -24.998086,
+    36.08117
+   ],
+   "r2r_cruise_id": "RC2909",
+   "project": "10.7284/905877",
+   "chief_scientist": "Schouten, Hans"
+  },
+  {
+   "id": "r2r:RNDB08WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-10-01",
+   "end": "1988-10-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB08WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20400",
+     "raw": "Nome, Alaska"
+    },
+    "arrive": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB08WT",
+   "title": "ROUNDABOUT Expedition, Leg 8",
+   "project": "10.7284/904396",
+   "chief_scientist": "Tripp, Richard"
+  },
+  {
+   "id": "r2r:RC2910",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-10-17",
+   "end": "1988-10-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2910",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38100",
+     "raw": "Ponta Delgada, Portugal"
+    },
+    "arrive": {
+     "id": "38550",
+     "raw": "Barcelona, Spain"
+    },
+    "via": []
+   },
+   "bbox": [
+    -25.666336,
+    35.90577,
+    1.815383,
+    40.71207
+   ],
+   "r2r_cruise_id": "RC2910",
+   "project": "10.7284/905878",
+   "chief_scientist": "Stennett, Joseph"
+  },
+  {
+   "id": "r2r:RNDB09WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-10-25",
+   "end": "1988-11-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB09WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "20120",
+     "raw": "Dutch Harbor, Alaska"
+    },
+    "arrive": {
+     "id": "61380",
+     "raw": "Tokyo, Japan"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB09WT",
+   "title": "ROUNDABOUT Expedition, Leg 9",
+   "project": "10.7284/904397",
+   "chief_scientist": "Miller, Stephen"
+  },
+  {
+   "id": "r2r:HYDR01MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1988-10-26",
+   "end": "1988-11-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HYDR01MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego, California"
+    },
+    "arrive": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HYDR01MV",
+   "title": "HYDROS Expedition, Leg 1",
+   "project": "10.7284/904502",
+   "chief_scientist": "Craig, Harmon"
+  },
+  {
+   "id": "r2r:HOT-001",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1988-10-29",
+   "end": "1988-11-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-001",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-001",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 1",
+   "project": "10.7284/906970",
+   "chief_scientist": "Karl, David"
+  },
+  {
+   "id": "r2r:RC2911",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-11-02",
+   "end": "1988-11-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2911",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38550",
+     "raw": "Barcelona, Spain"
+    },
+    "arrive": {
+     "id": "38290",
+     "raw": "Cadiz, Spain"
+    },
+    "via": []
+   },
+   "bbox": [
+    -6.978963,
+    35.19009,
+    4.650934,
+    41.94027
+   ],
+   "r2r_cruise_id": "RC2911",
+   "project": "10.7284/905879",
+   "chief_scientist": "Watts, Anthony"
+  },
+  {
+   "id": "r2r:RNDB10WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-11-09",
+   "end": "1988-12-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB10WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "61400",
+     "raw": "Yokosuka, Japan"
+    },
+    "arrive": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB10WT",
+   "title": "ROUNDABOUT Expedition, Leg 10",
+   "project": "10.7284/904398",
+   "chief_scientist": "Winterer, Edward"
+  },
+  {
+   "id": "r2r:HOT-002",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0051",
+    "name_as_published": "Moana Wave"
+   },
+   "start": "1988-11-30",
+   "end": "1988-12-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HOT-002",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu, Hawaii"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HOT-002",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 2",
+   "project": "10.7284/906971",
+   "chief_scientist": "Firing, Eric"
+  },
+  {
+   "id": "r2r:RC2912",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1191",
+    "name_as_published": "Robert D. Conrad"
+   },
+   "start": "1988-12-02",
+   "end": "1989-01-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RC2912",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "38290",
+     "raw": "Cadiz, Spain"
+    },
+    "arrive": {
+     "id": "38100",
+     "raw": "Ponta Delgada, Portugal"
+    },
+    "via": []
+   },
+   "bbox": [
+    -44.268177,
+    27.83447,
+    -6.567115,
+    37.72629
+   ],
+   "r2r_cruise_id": "RC2912",
+   "project": "10.7284/905880",
+   "chief_scientist": "Semp\u00e9r\u00e9, Jean-Christophe"
+  },
+  {
+   "id": "r2r:HYDR02MV",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0620",
+    "name_as_published": "Melville"
+   },
+   "start": "1988-12-07",
+   "end": "1989-01-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/HYDR02MV",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "14100",
+     "raw": "Punta Arenas, Chile"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town, South Africa"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "HYDR02MV",
+   "title": "HYDROS Expedition, Leg 2",
+   "project": "10.7284/904503",
+   "chief_scientist": "Key, Robert"
+  },
+  {
+   "id": "r2r:RNDB11WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-12-17",
+   "end": "1988-12-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB11WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "arrive": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB11WT",
+   "title": "ROUNDABOUT Expedition, Leg 11",
+   "project": "10.7284/904399",
+   "chief_scientist": "Winterer, Edward"
+  },
+  {
+   "id": "r2r:RNDB12WT",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1065",
+    "name_as_published": "Thomas Washington"
+   },
+   "start": "1988-12-31",
+   "end": "1989-01-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.rvdata.us/search/cruise/RNDB12WT",
+    "type": "r2r",
+    "doc_date": null,
+    "retrieved": "2026-12-06T20:18:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "institution_id": "scripps",
+   "scheduler_id": "org.unols",
+   "ports": {
+    "depart": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "arrive": {
+     "id": "56400",
+     "raw": "Majuro, Marshall Islands"
+    },
+    "via": []
+   },
+   "r2r_cruise_id": "RNDB12WT",
+   "title": "ROUNDABOUT Expedition, Leg 12",
+   "project": "10.7284/904400",
+   "chief_scientist": "Shipley, Thomas"
+  }
+ ]
+}
