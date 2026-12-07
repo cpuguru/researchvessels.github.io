@@ -103,6 +103,10 @@ ok('Lost records are whoi-nereus, whoi-abe and jamstec-kaiko-original',LOST.ever
 ok('hurl-pisces-iv is Dormant',byP['hurl-pisces-iv'].status==='Dormant');
 ok('other retired adds are Retired',['geomar-jago','marum-quest4000','jamstec-shinkai2000','hurl-pisces-v','hurl-rcv150','mbari-tiburon','usn-nr1','usn-sea-cliff','usn-turtle'].every(id=>byP[id].status==='Retired'));
 ok('usn-nr1 is HOV',byP['usn-nr1'].platform_class==='HOV');
+ok('usn-sea-cliff has no WHOI-NDSF operator role',!(byP['usn-sea-cliff'].affiliations||[]).some(a=>a.institution_id==='whoi-ndsf'));
+ok('usn-sea-cliff keeps USN owner, Retired status and 1998 source',byP['usn-sea-cliff'].status==='Retired'&&byP['usn-sea-cliff'].affiliations.some(a=>a.institution_id==='usn'&&a.role==='owner'&&a.source_id==='whoi-seacliff-1998')&&(byP['usn-sea-cliff'].source_ids||[]).includes('whoi-seacliff-1998'));
+ok('usn-sea-cliff notes the 1998 WHOI custody transfer without an operator role',(byP['usn-sea-cliff'].notes||[]).includes('Custody transferred to WHOI in 1998.'));
+ok('whoi-ndsf listings do not include Sea Cliff',!plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id==='whoi-ndsf')).some(p=>p.platform_id==='usn-sea-cliff'));
 ok('whoi-nereus is HROV',byP['whoi-nereus'].platform_class==='HROV');
 ok('rutgers-remus is AUV with null quantity and manufacturer',byP['rutgers-remus'].platform_class==='AUV'&&byP['rutgers-remus'].quantity==null&&byP['rutgers-remus'].manufacturer_id==null&&byP['rutgers-remus'].model==null);
 ok('rutgers-wasteshark is USV',byP['rutgers-wasteshark'].platform_class==='USV'&&byP['rutgers-wasteshark'].quantity==null&&byP['rutgers-wasteshark'].manufacturer_id==null);
