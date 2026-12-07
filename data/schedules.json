@@ -39,7 +39,7 @@
   {
    "id": "r2r",
    "file": "data/sources/schedules/r2r_entries.json",
-   "retrieved": "2026-12-06T20:18:52Z",
+   "retrieved": "2026-12-07T12:24:58Z",
    "license_note": "license not stated by R2R; source credited",
    "entries": 10305,
    "unmatched": 0,
@@ -48,7 +48,7 @@
   {
    "id": "mfp",
    "file": "data/sources/schedules/mfp_entries.json",
-   "retrieved": "2026-12-06T20:19:37Z",
+   "retrieved": "2026-12-07T12:24:46Z",
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
    "entries": 481,
    "unmatched": 5,
@@ -57,7 +57,7 @@
   {
    "id": "wcvp",
    "file": "data/sources/schedules/wcvp_entries.json",
-   "retrieved": "2026-12-06T20:18:52Z",
+   "retrieved": "2026-12-07T12:24:52Z",
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
    "entries": 74,
    "unmatched": 1,
@@ -66,7 +66,7 @@
   {
    "id": "ecvp",
    "file": "data/sources/schedules/ecvp_entries.json",
-   "retrieved": "2026-12-06T20:18:25Z",
+   "retrieved": "2026-12-07T13:20:07Z",
    "license_note": "No reuse terms are stated by the East Coast Van Pool; source credited with link.",
    "entries": 0,
    "unmatched": 0,
@@ -79,34 +79,309 @@
    "todo": "East Coast Van Pool Schedule CY PDFs are Gantt charts; text extraction is not reliable. No entries were invented. Revisit when a structured source exists.",
    "pdfs": [
     {
+     "url": "https://marops.ceoe.udel.edu/UECVP/10ftIsotope04/10ftIsotope04SchCY.pdf",
+     "etag": "8fd1aa909f25dd1:0",
+     "last_modified": "Thu, 06 Aug 2026 12:31:54 GMT",
+     "sha256": "f3bf0b48da5f58ef231de3705fcdf84d375ea240f509e98bb376f68d22f9839d",
+     "bytes": 155263,
+     "retrieved": "2026-12-07T13:20:07Z",
+     "status": 200,
+     "pdf_moddate": "2026-08-06T08:31:54",
+     "pdf_creationdate": "2026-08-06T08:31:54"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/10ftIsotope04/10ftIsotope04SchCY1.pdf",
+     "etag": "526912eb6eaadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:03:48 GMT",
+     "sha256": "5d4fbad3ca06fbea01015730d11de4c2de859e601684113c7a3df5bed000aba9",
+     "bytes": 155852,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:03:48",
+     "pdf_creationdate": "2026-03-02T13:03:48"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/14ftGeneralPurpose03/14ftGeneralPurpose03SchCY.pdf",
+     "etag": "6dcc51264fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:17:47 GMT",
+     "sha256": "f1aeb436274bdd2dbe49e12e5851a369a0fe445bccf9315c91899d3d29910d55",
+     "bytes": 173116,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:17:47",
+     "pdf_creationdate": "2026-06-17T10:17:47"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/14ftGeneralPurpose03/14ftGeneralPurpose03SchCY1.pdf",
+     "etag": "293a94fc63fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:17:10 GMT",
+     "sha256": "5ff173ca381a2fca7e1ec21c53ef9d6f67d2409c29680c2326d11537ccd77b0a",
+     "bytes": 172888,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:17:10",
+     "pdf_creationdate": "2026-06-17T10:17:10"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/AUV01/AUV01SchCY.pdf",
+     "etag": "44eb35b876aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:59:38 GMT",
+     "sha256": "9dfbc277349df22eea92888e09ae9f8c07f8a14e889220869ba94b6bf6264df4",
+     "bytes": 154340,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:59:38",
+     "pdf_creationdate": "2026-03-02T13:59:38"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/AUV01/AUV01SchCY1.pdf",
+     "etag": "4957a88676aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:58:15 GMT",
+     "sha256": "c211414359ecbac14328e5273c508c014ac9484a891eb1a93af4175350939c73",
+     "bytes": 154229,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:58:15",
+     "pdf_creationdate": "2026-03-02T13:58:15"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Cold01/Cold01SchCY.pdf",
+     "etag": "c8294b1c9f25dd1:0",
+     "last_modified": "Thu, 06 Aug 2026 12:28:39 GMT",
+     "sha256": "44d142dd219edcf0f220246cd0702e21861c5df16a3948d964da1f5d27a55ac3",
+     "bytes": 154084,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-08-06T08:28:39",
+     "pdf_creationdate": "2026-08-06T08:28:39"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Cold01/Cold01SchCY1.pdf",
+     "etag": "5b8f3fdf6cfedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 15:20:46 GMT",
+     "sha256": "37ff0cb86135deb03d91698d8bbd12486a5f95a3acee73d05eb6c91d8637d32d",
+     "bytes": 154415,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T11:20:46",
+     "pdf_creationdate": "2026-06-17T11:20:46"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Cold02/Cold02SchCY.pdf",
+     "etag": "898aae593cbddc1:0",
+     "last_modified": "Thu, 26 Mar 2026 16:19:41 GMT",
+     "sha256": "a6bd8800b1b1c967d4b54ca32f5a7d9609e2e39f5dd56d974d89c6c466848a55",
+     "bytes": 161353,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-26T12:19:41",
+     "pdf_creationdate": "2026-03-26T12:19:41"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Cold02/Cold02SchCY1.pdf",
+     "etag": "b5db47103bbddc1:0",
+     "last_modified": "Thu, 26 Mar 2026 16:10:28 GMT",
+     "sha256": "3a8820f39623f1ca450dda7484fc2863ae6775e8088c823ac758443c3d991c10",
+     "bytes": 153570,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-26T12:10:28",
+     "pdf_creationdate": "2026-03-26T12:10:28"
+    },
+    {
      "url": "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY.pdf",
-     "etag": null,
-     "last_modified": null,
+     "etag": "73c234bd62fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:08:14 GMT",
      "sha256": "e55803af0565fafbf5d3607ad973bf936759631d13bc7635c24d650f0f7380a9",
      "bytes": 155035,
-     "retrieved": "2026-12-06T20:18:25Z",
+     "retrieved": "2026-12-07T13:20:08Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:08:14",
      "pdf_creationdate": "2026-06-17T10:08:14"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Dry01/Dry01SchCY1.pdf",
+     "etag": "656dde062fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:02:58 GMT",
+     "sha256": "0a3657ba9a5bc964d08ad732ca5f7ac8f7c4f8ab52b0a70fac60059697a62bd9",
+     "bytes": 154427,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:02:58",
+     "pdf_creationdate": "2026-06-17T10:02:58"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Dry02/Dry02SchCY.pdf",
+     "etag": "76bb9c8775aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:51:07 GMT",
+     "sha256": "610b90462743a5fa1963daeaf789cdf31f332e631acd29ead9886c60f63c8623",
+     "bytes": 155416,
+     "retrieved": "2026-12-07T13:20:08Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:51:07",
+     "pdf_creationdate": "2026-03-02T13:51:07"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Dry02/Dry02SchCY1.pdf",
+     "etag": "a4c7d28e74aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:44:10 GMT",
+     "sha256": "b301273eb41b2b144847f2d64763d3db8d680e00661c7145567494eb537eb1b1",
+     "bytes": 154079,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:44:10",
+     "pdf_creationdate": "2026-03-02T13:44:10"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope01/Isotope01SchCY.pdf",
+     "etag": "e1f7cce238bddc1:0",
+     "last_modified": "Thu, 26 Mar 2026 15:54:53 GMT",
+     "sha256": "bb836cba659fb05a74f5eb15f9ea3071ad6666f9f12fc01d6f00bfe2af900790",
+     "bytes": 156381,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-26T11:54:53",
+     "pdf_creationdate": "2026-03-26T11:54:53"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope01/Isotope01SchCY1.pdf",
+     "etag": "e2652fe975aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:53:51 GMT",
+     "sha256": "15f65029da152d965c69bad55dedf0c9fe3821a0dc80f9134927500da1496607",
+     "bytes": 154120,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:53:51",
+     "pdf_creationdate": "2026-03-02T13:53:51"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope02/Isotope02SchCY.pdf",
+     "etag": "407eb1666fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:32:12 GMT",
+     "sha256": "9a03b7e45450dec9f8d42714a92f40a1b0cda6397cd79f3ce94a5096a53732f0",
+     "bytes": 171621,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:32:12",
+     "pdf_creationdate": "2026-06-17T10:32:12"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope02/Isotope02SchCY1.pdf",
+     "etag": "74acf3b865fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:29:36 GMT",
+     "sha256": "af195b5eaefb1713874c259acec59af86673ca6872a3740c510cfa3b91f770c5",
+     "bytes": 171282,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:29:36",
+     "pdf_creationdate": "2026-06-17T10:29:36"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope03/Isotope03SchCY.pdf",
+     "etag": "d92095f3abddc1:0",
+     "last_modified": "Thu, 26 Mar 2026 16:05:31 GMT",
+     "sha256": "d18a004f310cfcfba81151e98229dcb50564652a9e80d7202907933654a5e64c",
+     "bytes": 162945,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-26T12:05:31",
+     "pdf_creationdate": "2026-03-26T12:05:31"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Isotope03/Isotope03SchCY1.pdf",
+     "etag": "c6a9d7c77aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 19:02:00 GMT",
+     "sha256": "7225a13a8c1081d7a27ecf32d7d11aa2c1b157bce2993b9ec8eb7bd3e7ced7e5",
+     "bytes": 154302,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T14:02:00",
+     "pdf_creationdate": "2026-03-02T14:02:00"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Wet01/Wet01SchCY.pdf",
+     "etag": "40fc913c65fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:26:07 GMT",
+     "sha256": "1911ab2c9eee9ebf6c8f9cdce67e62820253b9dcf162d38c11aa6c41499e6fe7",
+     "bytes": 153912,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:26:07",
+     "pdf_creationdate": "2026-06-17T10:26:07"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/Wet01/Wet01SchCY1.pdf",
+     "etag": "645b565465fedc1:0",
+     "last_modified": "Wed, 17 Jun 2026 14:26:47 GMT",
+     "sha256": "27a1c209ba2ad1eaa3429a8b9ff617b2fe58f4f1a251db093220fd9c8ddf4b08",
+     "bytes": 154220,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-06-17T10:26:47",
+     "pdf_creationdate": "2026-06-17T10:26:47"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/clean01/CLEAN01SchCY.pdf",
+     "etag": "01cf4ee27bdb1:0",
+     "last_modified": "Mon, 10 Feb 2025 17:36:24 GMT",
+     "sha256": "4a6cf462ef5e414106809111d2b956beb3cec26580936fea08decd5d5a48e702",
+     "bytes": 92154,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2025-02-10T12:36:23",
+     "pdf_creationdate": "2025-02-10T12:36:23"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/clean01/CLEAN01SchCY1.pdf",
+     "etag": "02442fb9779db1:0",
+     "last_modified": "Fri, 07 Feb 2025 19:39:20 GMT",
+     "sha256": "2479d65436e0c93e4fe9b8d46d6539f5f95f330114dbf4743e862bbe4e12bc6c",
+     "bytes": 89745,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2025-02-07T14:39:18",
+     "pdf_creationdate": "2025-02-07T14:39:18"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/clean02/CLEAN02SchCY.pdf",
+     "etag": "3d168d2072aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:26:46 GMT",
+     "sha256": "a0ab91974a3c23f3b1b03c76f446926056110c0c1366b3c89c58e7b79bc09a8a",
+     "bytes": 156128,
+     "retrieved": "2026-12-07T13:20:09Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:26:46",
+     "pdf_creationdate": "2026-03-02T13:26:46"
+    },
+    {
+     "url": "https://marops.ceoe.udel.edu/UECVP/clean02/CLEAN02SchCY1.pdf",
+     "etag": "fa6b4ce670aadc1:0",
+     "last_modified": "Mon, 02 Mar 2026 18:17:59 GMT",
+     "sha256": "bb2db70cf9d62bb9761a3e478b124f887327c2204ce5f709c72f26b16abe439e",
+     "bytes": 153164,
+     "retrieved": "2026-12-07T13:20:10Z",
+     "status": 200,
+     "pdf_moddate": "2026-03-02T13:17:59",
+     "pdf_creationdate": "2026-03-02T13:17:59"
     }
    ]
   }
  ],
  "counts": {
-  "entries": 10321,
+  "entries": 10322,
   "years": 74,
   "ships": 57,
   "vans": 7,
   "unmatched": 6,
-  "merged": 539,
+  "merged": 538,
   "by_asset_type": {
    "ship": 10249,
-   "van": 72
+   "van": 73
   },
   "by_entry_kind": {
    "cruise": 9171,
    "transit": 970,
-   "deployment": 58,
+   "deployment": 59,
    "van_transport": 13,
    "van_storage": 1,
    "maintenance": 47,
@@ -114,9 +389,9 @@
    "shipyard": 18
   },
   "by_status": {
-   "completed": 10201,
-   "confirmed": 40,
-   "planned": 80
+   "completed": 10203,
+   "confirmed": 41,
+   "planned": 78
   }
  },
  "years": [
@@ -613,11 +888,11 @@
   },
   {
    "year": "2015",
-   "n": 430,
+   "n": 431,
    "file": "data/schedules/2015.json",
    "by_asset_type": {
     "ship": 423,
-    "van": 7
+    "van": 8
    }
   },
   {
@@ -1241,7 +1516,7 @@
     }
    ]
   },
-  "MV-0178": {
+  "MV-0177": {
    "n": 44,
    "years": [
     "1998",
@@ -1539,7 +1814,7 @@
      "id": "mfp:unols:2026-12-07",
      "start": "2026-12-07",
      "end": "2026-12-07",
-     "status": "planned",
+     "status": "confirmed",
      "entry_kind": "standby",
      "title": null
     },
@@ -2150,14 +2425,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-06",
-     "start": "2026-12-06",
-     "end": "2026-12-06",
-     "status": "confirmed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:2026-12-24",
      "start": "2026-12-24",
      "end": "2026-12-24",
@@ -2167,6 +2434,14 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-06",
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-11-06",
      "start": "2026-11-06",
@@ -2206,14 +2481,6 @@
      "status": "completed",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "mfp:unols:In-port Science Day",
-     "start": "2026-10-09",
-     "end": "2026-10-09",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "In-port Science Day"
     }
    ]
   },
@@ -3907,7 +4174,7 @@
      "id": "mfp:noaa:Transit",
      "start": "2026-12-07",
      "end": "2026-12-07",
-     "status": "planned",
+     "status": "confirmed",
      "entry_kind": "transit",
      "title": "Transit"
     },

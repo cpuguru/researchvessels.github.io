@@ -154,7 +154,7 @@ ok('schedule page loads Ships by default, hides empty types, and credits sources
   &&live.yearN===shipYears.length&&live.yearVal===nowYear&&live.rows>0
   &&/R2R|r2r|credited/i.test(live.sources)&&live.nav&&live.cruise
   &&live.tabs.some(t=>t.kind==='ship'&&/10,249|10249/.test(t.label.replace(/\s/g,'')))
-  &&live.tabs.some(t=>t.kind==='van'&&/\b72\b/.test(t.label)),live);
+  &&live.tabs.some(t=>t.kind==='van'&&/\b73\b/.test(t.label)),live);
 await shot('schedules_desktop.png',false);
 
 const SORT_STATE=`(()=>{
