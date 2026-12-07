@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
  "note": "Rows not applied. Needs-human-check and low-confidence rows stay here. IMO values were not changed, including Mytilus (MV-0666), which stays 1093092. Two medium rows (David Starr Jordan ICES and WOD) were not applied because the cited NERC and NCEI records name Ocean Starr, not this record. Proposal and reason are unchanged.",
- "count": 51,
+ "count": 50,
  "conflicts": [
   {
    "id": "MV-0066",
@@ -335,23 +335,6 @@
     }
    ],
    "conflict_no": 57
-  },
-  {
-   "id": "MV-0480",
-   "name": "JOIDES Resolution",
-   "field": "cs",
-   "reason": "source disagrees with the existing value",
-   "existing": "D5BC",
-   "candidates": [
-    {
-     "source": "wikidata",
-     "value": "5BMM3",
-     "name": "JOIDES Resolution",
-     "match": "imo",
-     "qid": "Q1676662"
-    }
-   ],
-   "conflict_no": 58
   },
   {
    "id": "MV-0514",

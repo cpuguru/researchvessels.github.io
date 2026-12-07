@@ -51,6 +51,21 @@ const audit=JSON.parse(auditRaw);
 ok('audit report exists',audit.schema==='rv-specs-quality-audit/2026-12'&&Array.isArray(audit.changes)&&Array.isArray(audit.flagged));
 ok('audit after counts are lower than before',(audit.after&&audit.after.unique_fields)<(audit.before&&audit.before.unique_fields));
 
+const overlayBlob=JSON.stringify(overlay);
+ok('overlay never stores CFCC typo WDH2987',!overlayBlob.includes('WDH2987'));
+ok('Cape Hatteras overlay has no call_sign cell',!(((overlay.vessels||{})['MV-0178']||{}).fields||{}).call_sign);
+ok('Point Sur overlay has no expired WDI6566',((((overlay.vessels||{})['MV-0812']||{}).fields||{}).call_sign||{}).value!=='WDI6566'&&!((((overlay.vessels||{})['MV-0812']||{}).fields||{}).call_sign));
+ok('JOIDES overlay keeps brochure call sign 5BMM3',((((overlay.vessels||{})['MV-0480']||{}).fields||{}).call_sign||{}).value==='5BMM3');
+ok('quality audit does not flag the three resolved call signs',!(audit.flagged||[]).some(r=>['MV-0178','MV-0480','MV-0812'].includes(r.vessel_id)&&r.field==='call_sign'));
+
+const vessels=JSON.parse(readFileSync(root+'data/vessels.json','utf8'));
+const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
+ok('Cape Hatteras directory uses FCC WDH2897 / 367740000',by['MV-0178'].cs==='WDH2897'&&by['MV-0178'].mmsi==='367740000'&&by['MV-0178'].cs_former==='WRZ8934'&&by['MV-0178'].mmsi_former==='366929330');
+ok('Duke/UNC Cape Hatteras row keeps WRZ8934 / 366929330',by['MV-0177'].cs==='WRZ8934'&&by['MV-0177'].mmsi==='366929330');
+ok('Point Sur directory uses FCC WDR5050 / 367720010',by['MV-0812'].cs==='WDR5050'&&by['MV-0812'].mmsi==='367720010'&&by['MV-0812'].cs_former==='WDI6566; WSC2276'&&by['MV-0812'].mmsi_former==='366974890');
+ok('JOIDES directory uses 5BMM3 with former D5BC',by['MV-0480'].cs==='5BMM3'&&by['MV-0480'].cs_former==='D5BC'&&by['MV-0480'].mmsi==='209489000');
+ok('quality module documents FCC drop reasons',/3552838/.test(qualityRaw)&&/5377607/.test(qualityRaw)&&/2026-12-06/.test(qualityRaw));
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('specs_quality_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));

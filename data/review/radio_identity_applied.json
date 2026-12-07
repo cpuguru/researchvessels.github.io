@@ -1,0 +1,87 @@
+{
+ "schema": "rv-radio-identity/2026-12",
+ "as_of": "2026-12-06",
+ "note": "Reviewed radio identities from FCC ULS license pages, the FCC ULS complete ship file l_ship.zip dated 6 Dec 2026 (https://data.fcc.gov/download/pub/uls/complete/l_ship.zip), and ITU MARS (https://mmsapp.itu.int/mmsapp/ShipStation/list). Written onto data/vessels.json. Real superseded call signs and MMSIs are on cs_former and mmsi_former. Typos are not stored as former identifiers. Overlay operator-page cells that printed a mistyped or expired sign were dropped so they cannot be shown. data/vessel_specs.json was not changed.",
+ "uls_ship_file": {
+  "url": "https://data.fcc.gov/download/pub/uls/complete/l_ship.zip",
+  "dated": "2026-12-06"
+ },
+ "itu_mars": {
+  "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list",
+  "retrieved": "2026-12-06"
+ },
+ "rows": [
+  {
+   "id": "MV-0178",
+   "name": "Cape Hatteras",
+   "field": "cs",
+   "before": "WRZ8934",
+   "after": "WDH2897",
+   "former": "WRZ8934",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=3552838",
+   "retrieved": "2026-12-06",
+   "note": "Active FCC license, licensee Cape Fear Community College, official ship number NC9072P, expires 16 Jan 2034. ITU MARS lists WDH2897 / 367740000. Overlay WDH2987 was a CFCC spec-page transposition (unrelated expired yacht license licKey=3555047) and was dropped. WRZ8934 / 366929330 is the former Duke University license (licKey=1534138, expired 2017)."
+  },
+  {
+   "id": "MV-0178",
+   "name": "Cape Hatteras",
+   "field": "mmsi",
+   "before": "366929330",
+   "after": "367740000",
+   "former": "366929330",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=3552838",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "MV-0177",
+   "name": "Cape Hatteras",
+   "field": "cs",
+   "before": "WRZ8934",
+   "after": "WRZ8934",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=1534138",
+   "retrieved": "2026-12-06",
+   "note": "Duke/UNC era record, out of service. Kept WRZ8934 / 366929330. IMO 8023541 is also on MV-0178."
+  },
+  {
+   "id": "MV-0177",
+   "name": "Cape Hatteras",
+   "field": "mmsi",
+   "before": "",
+   "after": "366929330",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=1534138",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "MV-0812",
+   "name": "Point Sur",
+   "field": "cs",
+   "before": "WSC2276",
+   "after": "WDR5050",
+   "former": "WDI6566; WSC2276",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=5377607",
+   "retrieved": "2026-12-06",
+   "note": "Active FCC license granted 30 Oct 2026, licensee Louisiana Universities Marine Consortium. ITU MARS lists WDR5050 / 367720010. Overlay WDI6566 was LUMCON license 3788886 (expired Mar 2026, canceled May 2026) and was dropped. WSC2276 / 366974890 is the former Moss Landing license (licKey=1494553, expired 2016)."
+  },
+  {
+   "id": "MV-0812",
+   "name": "Point Sur",
+   "field": "mmsi",
+   "before": "366974890",
+   "after": "367720010",
+   "former": "366974890",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=5377607",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "field": "cs",
+   "before": "D5BC",
+   "after": "5BMM3",
+   "former": "D5BC",
+   "source_url": "https://iodp.tamu.edu/labs/ship/ship_brochure.pdf",
+   "retrieved": "2026-12-06",
+   "note": "Cyprus-flag call sign after the Nov 2011 reflag. Overlay 5BMM3 from the IODP brochure is kept. D5BC was the earlier Liberia-flag sign and is stored as cs_former. No claim is made about later scrapping, renaming, or reflagging."
+  }
+ ]
+}

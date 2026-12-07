@@ -1454,7 +1454,7 @@
   "MV-0177": {
    "legacy_status": "out of service",
    "status": "Retired",
-   "status_basis": "Duke/UNC history row for the same hull as MV-0178 (Cape Fear Community College). The call sign was WRZ934, which dropped a digit. NERC C17 32KZ and R2R list WRZ8934, already on MV-0178. This id is kept so older links still resolve.",
+   "status_basis": "Duke/UNC history row for the same hull as MV-0178 (Cape Fear Community College). Call sign WRZ8934 and MMSI 366929330 are the expired Duke University license. This id is kept so older links still resolve.",
    "status_date": "2026-12-01",
    "status_source": "NERC C17 32KZ Cape Hatteras",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/32KZ/",

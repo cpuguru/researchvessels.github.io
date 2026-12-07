@@ -76,6 +76,24 @@ LABELISH = re.compile(
     re.I,
 )
 
+# Operator pages that print a mistyped or superseded call sign. Overlay cells
+# with these values are dropped on every clean (including overlay --write) so
+# they cannot return. The directory (data/vessels.json) holds the FCC / ITU
+# current sign. Retrieved 2026-12-06.
+DROP_OVERLAY_CALL_SIGNS = {
+    ("MV-0178", "WDH2987"): (
+        "CFCC spec page transposition of WDH2897. FCC ULS license 3552838 "
+        "(Cape Fear Community College, official ship NC9072P, expires 16 Jan 2034) "
+        "and ITU MARS list WDH2897 / 367740000. Retrieved 2026-12-06. "
+        "WDH2987 is an unrelated expired yacht license (licKey=3555047)."
+    ),
+    ("MV-0812", "WDI6566"): (
+        "USM page lists expired LUMCON license 3788886 (expired Mar 2026, canceled May 2026). "
+        "Current FCC ULS license 5377607 (granted 30 Oct 2026, licensee Louisiana Universities Marine Consortium) "
+        "and ITU MARS list WDR5050 / 367720010. Retrieved 2026-12-06."
+    ),
+}
+
 # Cited WHOI Atlantis page, fetched 6 December 2026. The extractor cut
 # "Thompson" to "Tho". The page names the builder; sister-ship prose is not
 # stored as the builder value.
@@ -281,6 +299,19 @@ def wrap_identity_cleanup(key: str, value, directory: dict):
     return None
 
 
+def folded_call_sign(value) -> str:
+    have = collapse(str(value or "")).upper().rstrip(".")
+    have = re.sub(r"^(IS|CALL SIGN)\s+", "", have)
+    return have.replace(" ", "")
+
+
+def overlay_call_sign_rejected(vid: str, key: str, value) -> str | None:
+    """Return the drop reason when an overlay call sign is a known registry error."""
+    if key != "call_sign":
+        return None
+    return DROP_OVERLAY_CALL_SIGNS.get((vid, folded_call_sign(value)))
+
+
 def home_port_place(value: str, published: str):
     blob = collapse(published or value or "")
     match = re.search(r"(?i)home\s*ports?\s+is\s+([A-Z][A-Za-z .'-]+,\s*[A-Z][A-Za-z .'-]+)", blob)
@@ -395,6 +426,10 @@ def find_issues(vid: str, name: str, key: str, field: dict, directory: dict, fie
     if ident:
         found.append(("identity", ident))
 
+    rejected = overlay_call_sign_rejected(vid, key, value)
+    if rejected:
+        found.append(("identity_registry", rejected))
+
     if brochure_bleed(key, field, directory):
         found.append(("brochure_bleed", key))
 
@@ -465,6 +500,7 @@ def should_drop(issues: list) -> bool:
         "cross_vessel_url",
         "brochure_bleed",
         "date_order",
+        "identity_registry",
     })
 
 
@@ -526,6 +562,13 @@ def clean_field(vid: str, name: str, key: str, field: dict, directory: dict, fie
             change["new"] = place
             change["reason"] = "Kept the place name the cited cell actually prints."
             return out, change
+
+    rejected = overlay_call_sign_rejected(vid, key, old_value)
+    if rejected:
+        change["action"] = "drop"
+        change["new"] = None
+        change["reason"] = rejected
+        return None, change
 
     ident = identity_mismatch(key, old_value, directory)
     if ident and url_for_other_ship(vid, url, name):
@@ -743,6 +786,57 @@ def self_test() -> int:
     }
     new, change = clean_field("MV-0112", "Atlantis", "call_sign", warl, {"cs": "KAQP", "imo": "9105798"}, {"call_sign": warl})
     ok("Armstrong call sign is dropped from Atlantis", new is None)
+    cfcc = {
+        "value": "WDH2987",
+        "source_url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/ship-description-and-specifications/",
+        "published_text": "Radio Call Sign | WDH2987",
+        "published": {"text": "Radio Call Sign | WDH2987"},
+        "kind": "fill_empty",
+        "as_of": "2026-12-05",
+    }
+    new, change = clean_field(
+        "MV-0178",
+        "Cape Hatteras",
+        "call_sign",
+        cfcc,
+        {"cs": "WDH2897", "mmsi": "367740000"},
+        {"call_sign": cfcc},
+    )
+    ok("CFCC typo WDH2987 is dropped from Cape Hatteras overlay", new is None and change["action"] == "drop")
+    point = {
+        "value": "WDI6566",
+        "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
+        "published_text": "CALL SIGN: WDI6566",
+        "published": {"text": "CALL SIGN: WDI6566"},
+        "kind": "fill_empty",
+        "as_of": "2026-12-05",
+    }
+    new, change = clean_field(
+        "MV-0812",
+        "Point Sur",
+        "call_sign",
+        point,
+        {"cs": "WDR5050", "mmsi": "367720010"},
+        {"call_sign": point},
+    )
+    ok("expired WDI6566 is dropped from Point Sur overlay", new is None and change["action"] == "drop")
+    joides = {
+        "value": "5BMM3",
+        "source_url": "https://iodp.tamu.edu/labs/ship/ship_brochure.pdf",
+        "published_text": "Call Sign: 5BMM3",
+        "published": {"text": "Call Sign: 5BMM3"},
+        "kind": "fill_empty",
+        "as_of": "2026-12-05",
+    }
+    new, change = clean_field(
+        "MV-0480",
+        "JOIDES Resolution",
+        "call_sign",
+        joides,
+        {"cs": "5BMM3", "cs_former": "D5BC"},
+        {"call_sign": joides},
+    )
+    ok("JOIDES overlay keeps 5BMM3 when the directory matches", new is not None and new["value"] == "5BMM3" and change["action"] == "keep")
 
     overlay = {
         "schema": "rv-specs-curated/2026-12",

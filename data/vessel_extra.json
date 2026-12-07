@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -10269,7 +10269,7 @@
     }
    ],
    "status_note": {
-    "text": "Call sign corrected from WRZ934 to WRZ8934. IMO 8023541, MMSI 366929330 and ICES 32KZ stay on MV-0178 so the current Cape Fear record keeps the identifiers.",
+    "text": "Retired Duke/UNC row for the same hull as MV-0178. Call sign WRZ8934 and MMSI 366929330 are the expired Duke University FCC license (licKey=1534138, expired 2017). The current Cape Fear Community College record is MV-0178.",
     "sources": [
      {
       "title": "NERC C17 32KZ Cape Hatteras",
@@ -10278,6 +10278,10 @@
      {
       "title": "R2R vessel page: Cape Hatteras",
       "url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras"
+     },
+     {
+      "title": "FCC ULS expired Duke University ship license WRZ8934",
+      "url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=1534138"
      }
     ]
    }
