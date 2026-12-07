@@ -46,6 +46,7 @@ run guide_test timeout 60 node tests/guide_test.mjs
 run vcf_picker_test BASE=$B timeout 180 node tests/vcf_picker_test.mjs
 run platform_stage_a_test timeout 60 node tests/platform_stage_a_test.mjs
 run platform_stage_1_test timeout 60 node tests/platform_stage_1_test.mjs
+run platform_stage_2_test timeout 60 node tests/platform_stage_2_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
 run r2r_device_type_test timeout 60 node tests/r2r_device_type_test.mjs

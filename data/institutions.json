@@ -171,7 +171,7 @@
     "MV-0741",
     "MV-1073"
    ],
-   "platform_count_direct": 10
+   "platform_count_direct": 14
   },
   {
    "institution_id": "whoi-ndsf",
@@ -511,7 +511,7 @@
     "MV-0821",
     "MV-0824"
    ],
-   "platform_count_direct": 3
+   "platform_count_direct": 4
   },
   {
    "institution_id": "geomar-st",
@@ -569,7 +569,7 @@
    "note": null,
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 3
+   "platform_count_direct": 5
   },
   {
    "institution_id": "imr",
@@ -769,7 +769,6 @@
    "vessel_ids": [
     "MV-0201",
     "MV-0391",
-    "MV-0430",
     "MV-0459",
     "MV-0496",
     "MV-0498",
@@ -783,7 +782,7 @@
     "MV-1168",
     "MV-1183"
    ],
-   "platform_count_direct": 5
+   "platform_count_direct": 7
   },
   {
    "institution_id": "jamstec-mare3",
@@ -1990,7 +1989,6 @@
     "ror-nme"
    ],
    "vessel_ids": [
-    "MV-0430",
     "MV-0496",
     "MV-0498",
     "MV-0502",
@@ -2099,7 +2097,7 @@
     "MV-0312",
     "MV-0311"
    ],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "oceanx",
@@ -2150,7 +2148,7 @@
    "vessel_ids": [
     "MV-0680"
    ],
-   "platform_count_direct": 0
+   "platform_count_direct": 3
   },
   {
    "institution_id": "cousteau",
@@ -2245,7 +2243,7 @@
    "note": "Operates R/V Rachel Carson and R/V Western Flyer (vessel records, if present, link by vessel_operator_match).",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 9
   },
   {
    "institution_id": "gfoe",
@@ -2283,7 +2281,7 @@
    "note": "Builds and operates ROPOS per its own specification page.",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "uh-manoa",

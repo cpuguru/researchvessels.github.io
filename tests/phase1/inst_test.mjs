@@ -84,7 +84,8 @@ for(const pid of IDS){
   const d=await ev(`({dn:(()=>{const q=RV_PLATFORMS.platforms.find(x=>x.platform_id===${JSON.stringify(pid)});return q?RVP.displayName(q):null})(),h1:document.querySelector('h1')?.textContent,title:document.title,draft:document.body.innerText.includes('Draft \\u2013 unverified; corrections welcome at ships@oceandata.org'),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),src:document.querySelectorAll('#src-h ~ ol li, section[aria-labelledby=src-h] li').length,imgs:document.querySelectorAll('main img').length,scripts:document.querySelectorAll('main script').length,instLinks:document.querySelectorAll('main a[href^="institution.html?id="]').length})`);
   const a=await ev(AUDIT);
   const p=data.platforms.find(x=>x.platform_id===pid);
-  const pass=errors.length===0&&net.length===0&&d.draft&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&d.src>0&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav.includes('Ships')&&d.nav.includes('Platforms')&&d.secs.includes('Identity')&&(p.affiliations||[]).length>0&&d.instLinks>0;
+  const sparse=!(p.source_ids||[]).length||!(p.affiliations||[]).length;
+  const pass=errors.length===0&&net.length===0&&d.draft&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&(sparse||d.src>0)&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav.includes('Ships')&&d.nav.includes('Platforms')&&d.secs.includes('Identity')&&(sparse||((p.affiliations||[]).length>0&&d.instLinks>0));
   ok('detail '+pid,pass,{errors,net,h1:d.h1,secs:d.secs.length,src:d.src,bad:a.bad,ext:a.ext});
   if(['ud_134','whoi-alvin','rutgers-ru29','navy-orca-xluuv','marum-quest5000','argo-array'].includes(pid)){await shot('platform_'+pid+'_desktop.png');}
 }
@@ -214,8 +215,9 @@ ok('combined country=GB + class=glider',JSON.stringify(uniq(c1.ids))===JSON.stri
 await ev(`document.getElementById('reset').click()`);await sleep(150);
 // grouping: on by default; off is written as group=none
 c1=await cur();
-const expRoots=new Set(data.platforms.flatMap(p=>(p.affiliations||[]).map(a=>root(a.institution_id))));
-const expRows=data.platforms.reduce((n,p)=>n+new Set((p.affiliations||[]).map(a=>root(a.institution_id))).size,0);
+const rootsOf=p=>{const s=new Set((p.affiliations||[]).map(a=>root(a.institution_id)).filter(Boolean));if(!s.size)s.add('');return s};
+const expRoots=new Set(data.platforms.flatMap(p=>[...rootsOf(p)]));
+const expRows=data.platforms.reduce((n,p)=>n+rootsOf(p).size,0);
 ok('Group by institution is on by default: one header per top-level institution, platforms listed under each root, no group param in the URL',JSON.stringify(c1.groups.slice().sort())===JSON.stringify([...expRoots].sort())&&c1.ids.length===expRows&&c1.grouped&&!/group=/.test(c1.url),{groups:c1.groups.length,rows:c1.ids.length,expRows,url:c1.url});
 const alvinUnder=await ev(`(()=>{let g=null,o=[];for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group'))g=t.dataset.inst;else if(t.dataset.id==='whoi-alvin')o.push(g)}return o})()`);
 ok('Alvin appears under both WHOI and U.S. Navy groups',alvinUnder.sort().join()==='usn,whoi',alvinUnder);
@@ -235,7 +237,7 @@ ok('URL ?inst=whoi&group=1 prefilters and groups',c1.ids.length>=expInst('whoi')
 await shot('platforms_inst_whoi_grouped.png');
 await nav('platforms.html?inst=ud-rdl',2500);c1=await cur();ok('URL ?inst=ud-rdl -> 21 UD RDL records',new Set(c1.ids).size===21&&c1.grouped);
 await shot('platforms_inst_ud_rdl.png');
-await nav('platforms.html?country=JP',2500);c1=await cur();ok('URL ?country=JP -> JAMSTEC records',new Set(c1.ids).size===5&&uniq(c1.ids).every(x=>x.startsWith('jamstec')),c1.ids);
+await nav('platforms.html?country=JP',2500);c1=await cur();ok('URL ?country=JP -> JAMSTEC records',uniq(c1.ids).length===data.platforms.filter(p=>(p.countries||[]).includes('JP')).length&&uniq(c1.ids).every(x=>x.startsWith('jamstec')),c1.ids);
 for(const hv of ['%3Cscript%3Ealert(1)%3C/script%3E','__proto__','constructor','whoi%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E','WHOI','../x','toString','nope']){
   await nav('platforms.html?inst='+hv+'&country='+hv+'&group=%3Cb%3E',2200);
   const r=await ev(`({inst:document.getElementById('inst').value,co:document.getElementById('country').value,g:document.getElementById('group').checked,ids:[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))],inj:document.querySelectorAll('main img, main script:not(:last-child), main [onerror]').length,url:location.search})`);

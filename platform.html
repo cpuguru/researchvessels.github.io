@@ -74,8 +74,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* key structured specs: rated depth, optional observed max, one or more labelled endurance figures. Comments and evidence are plain text. */
  const noteParts=(o)=>{if(!o)return '';return [o.comment,o.evidence?'“'+o.evidence+'”':null,o.as_of?'as of '+o.as_of:null].filter(Boolean).join(' — ')};
  const keyRows=[];
- if(p.depth_rating_m&&p.depth_rating_m.value!=null){const d=p.depth_rating_m;
-  keyRows.push(['Depth rating'+(d.kind==='rated'?' (rated)':''),P.fmtValue(d.value,'m'),d.basis,noteParts(d),d.source_id]);
+ if(p.depth_rating_m){const d=p.depth_rating_m;
+  if(d.value!=null)keyRows.push(['Depth rating'+(d.kind==='rated'?' (rated)':(d.kind==='observed_max'?' (observed)':'')),P.fmtValue(d.value,'m'),d.basis,noteParts(d),d.source_id]);
   if(d.observed_max&&d.observed_max.value!=null){const o=d.observed_max;
    keyRows.push(['Observed maximum depth',P.fmtValue(o.value,o.unit||'m'),o.basis,noteParts(o),o.source_id]);}}
  if(p.endurance){const e=p.endurance,figs=(Array.isArray(e.figures)&&e.figures.length)?e.figures:((e.value!=null||e.text)?[e]:[]);

@@ -46,7 +46,7 @@ s=await ev(`(()=>{const V=RV.vessels();return {left:V.filter(v=>${JSON.stringify
  leg:RV_PLATFORMS.platforms.filter(p=>p.vessel_id).map(p=>p.platform_id+':'+p.vessel_id+':'+(p.legacy_ids||[]).join('/')),
  inst:(RV_INSTITUTIONS.institutions||[]).filter(i=>(i.vessel_ids||[]).some(x=>${JSON.stringify(Object.keys(MERGED))}.includes(x))).map(i=>i.institution_id)}})()`);
 ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===vesselRecords(SITE).listed&&s.al.join()===Object.values(MERGED).join(),s);
-ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length===7&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x)),s.leg);
+ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length>=7&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x))&&Object.keys(MERGED).every(mv=>s.leg.some(x=>x.includes(':'+mv))),s.leg);
 ok('2 no institution still lists a merged vessel ID',s.inst.length===0,s.inst);
 await nav('platform.html?id=whoi-alvin',2500);
 ok('2 Alvin platform page shows the merged vessel entry row and former ID',await ev(`(()=>{const x=document.querySelector('main').innerText;return /Merged vessel entry/.test(x)&&x.includes('MV-0054')})()`));

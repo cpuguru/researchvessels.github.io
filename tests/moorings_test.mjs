@@ -18,9 +18,9 @@ const URL_OK=u=>typeof u==='string'&&/^https:\/\/[^\s<>"]+$/.test(u);
 await viewport(1280,900,false);
 
 /* ---- data: class, records, status ---- */
-ok('platforms.json: schema 0.5-draft, "mooring" in vehicle_classes, 99 platforms, exactly seven mooring records (the seven new ids)',
- PD.schema_version==='0.5-draft'&&PD.vehicle_classes.includes('mooring')&&PL.length===99&&JSON.stringify(PL.filter(p=>p.platform_class==='mooring').map(p=>p.platform_id).sort())===JSON.stringify(IDS.slice().sort()),PL.length);
-ok('the 92 earlier platform records have no part_of and none of them is a mooring',PL.filter(p=>!IDS.includes(p.platform_id)).length===92&&PL.filter(p=>!IDS.includes(p.platform_id)).every(p=>p.part_of===undefined&&p.platform_class!=='mooring'));
+ok('platforms.json: schema 0.5-draft, "mooring" in vehicle_classes, exactly seven mooring records (the seven ids)',
+ PD.schema_version==='0.5-draft'&&PD.vehicle_classes.includes('mooring')&&PL.filter(p=>p.platform_class==='mooring').length===7&&JSON.stringify(PL.filter(p=>p.platform_class==='mooring').map(p=>p.platform_id).sort())===JSON.stringify(IDS.slice().sort()),PL.length);
+ok('non-mooring records have no part_of and none of them is a mooring',PL.filter(p=>!IDS.includes(p.platform_id)).every(p=>p.part_of===undefined&&p.platform_class!=='mooring'));
 ok('SOTS, SOFS and SAZ47 are Active; the EAC, ITF, Mertz Polynya and Totten Polynya arrays are Retired; every status has a basis and a date',
  ['imos-sots','imos-sots-sofs','imos-sots-saz47'].every(i=>B[i].status==='Active')&&RET.every(i=>B[i].status==='Retired')&&IDS.every(i=>B[i].status_basis&&/^\d{4}(-\d{2}(-\d{2})?)?$/.test(B[i].status_date)),IDS.map(i=>B[i].status+' '+B[i].status_date));
 ok('retirement dates: EAC 2022-07 (last recovery), ITF 2015-10, Mertz and Totten 2015-01; EAC basis names the 2022 vs 2023 source conflict',
@@ -74,7 +74,7 @@ ok('deployment "data" arrays are empty: only links to catalogs, no copied datase
 /* ---- pages ---- */
 await nav('platforms.html',3000);
 let s=await ev(`(()=>{const P=RVP;return {classes:P.CLASSES.map(c=>c[0]),name:P.CLASS_NAME.mooring,vc:RV.VEHICLE_CLASSES,lab:RV.VEHICLE_CLASS_LABELS.mooring,n:P.data().platforms.length,opts:[...document.querySelectorAll('#cls option')].map(o=>o.value),lead:document.querySelector('.lead')?.innerText||''}})()`);
-ok('the class list, class names, vehicle classes and the class filter all know "mooring"',s.classes.includes('mooring')&&/Mooring/.test(s.name)&&s.vc.includes('mooring')&&s.lab==='Mooring'&&s.opts.includes('mooring')&&s.n===99,s);
+ok('the class list, class names, vehicle classes and the class filter all know "mooring"',s.classes.includes('mooring')&&/Mooring/.test(s.name)&&s.vc.includes('mooring')&&s.lab==='Mooring'&&s.opts.includes('mooring')&&s.n===PL.length,s);
 ok('platforms.html lead mentions deep-water moorings',/deep-water moorings/.test(s.lead),s.lead);
 await nav('platforms.html?class=mooring&autonomy=all',3000);
 s=await ev(`(()=>({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),grouped:document.getElementById('group')?.checked,count:document.getElementById('count').textContent,badge:[...document.querySelectorAll('#rows tr[data-id] .badge')].filter(b=>b.textContent==='mooring').length,part:[...document.querySelectorAll('#rows [data-part-of]')].map(e=>e.dataset.partOf),a:${AUDIT}}))()`);
