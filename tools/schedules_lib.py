@@ -360,7 +360,7 @@ def fetch_url(url: str, timeout: int = 180, extra_headers: dict | None = None):
             raise
     etag = hdrs.get("etag")
     last_modified = hdrs.get("last-modified")
-    return {
+    row = {
         "url": url,
         "status": status,
         "body": body,
@@ -371,6 +371,8 @@ def fetch_url(url: str, timeout: int = 180, extra_headers: dict | None = None):
         "bytes": len(body),
         "retrieved": now_iso(),
     }
+    row.update(pdf_dates(body or b""))
+    return row
 
 
 def _fetch_sni(url: str, ip: str, timeout: int, headers: dict):

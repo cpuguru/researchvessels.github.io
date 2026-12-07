@@ -11,6 +11,9 @@ const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
 ok('guide.html exists and titles How to use this site',/<title>How to use this site · ResearchVessels\.org<\/title>/.test(html)&&/<h1 class="mb-2">How to use this site<\/h1>/.test(html));
+ok('intro states the one-place premise and links About for history',
+  html.includes('This site is one place that brings together research vessel information from scattered sources around the world, continuing the OCEANIC approach used for the WOCE Data and Information Unit and for GOSIC.')
+  &&/<a href="about\.html">About<\/a>/.test(html));
 ok('page has no em dash or en dash',!DASH.test(html));
 ok('page does not write data with innerHTML',!/innerHTML/.test(html));
 ok('page does not use the For Dummies phrase',!/For Dummies/.test(html));
@@ -41,7 +44,24 @@ ok('schedules section describes kind tabs, ?kind= deep links, Host ship, and ove
   &&html.includes('Host ship')
   &&html.includes('Not listed')
   &&/Overlapping van rows are expected/.test(html)
-  &&html.includes('Each tab remembers its own Year, Free text, and sort'));
+  &&html.includes('Each tab remembers its own Year, Free text, and sort')
+  &&html.includes('East Coast Van Pool PDFs are named as sources'));
+ok('vessels section mentions sourced specifications grouped into cards',
+  html.includes('sourced specifications grouped into cards'));
+ok('platforms section mentions column-header sort within groups, URL sort, and historical statuses',
+  html.includes('Click a column heading to sort')
+  &&html.includes('rows sort inside each institution group')
+  &&html.includes('Sort is kept in the URL')
+  &&html.includes('about 145 records')
+  &&html.includes('retired, lost, and dormant')
+  &&html.includes('Statuses include Active, Unknown, Probable, Dormant, Unconfirmed, Under Construction, Retired, and Lost')
+  &&html.includes('institution affiliations with roles')
+  &&html.includes('seafloor drills'));
+ok('lab vans section mentions named laboratory containers from other programs',
+  html.includes('named laboratory containers from other programs'));
+ok('resources section mentions uncrewed vehicle programmes and catalogs with AUVSI',
+  html.includes('Uncrewed platforms: vehicle programmes and catalogs')
+  &&html.includes('AUVSI'));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
