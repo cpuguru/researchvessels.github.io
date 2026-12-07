@@ -171,7 +171,7 @@
     "MV-0741",
     "MV-1073"
    ],
-   "platform_count_direct": 14
+   "platform_count_direct": 16
   },
   {
    "institution_id": "whoi-ndsf",
@@ -191,7 +191,7 @@
     "ndsf-about"
    ],
    "vessel_ids": [],
-   "platform_count_direct": 4
+   "platform_count_direct": 5
   },
   {
    "institution_id": "whoi-aope",
@@ -273,7 +273,7 @@
     "MV-0081",
     "MV-0172"
    ],
-   "platform_count_direct": 6
+   "platform_count_direct": 9
   },
   {
    "institution_id": "rutgers-dmcs",
@@ -533,7 +533,7 @@
     "geomar-st"
    ],
    "vessel_ids": [],
-   "platform_count_direct": 3
+   "platform_count_direct": 4
   },
   {
    "institution_id": "unibremen",
@@ -569,7 +569,7 @@
    "note": null,
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 5
+   "platform_count_direct": 6
   },
   {
    "institution_id": "imr",
@@ -775,14 +775,13 @@
     "MV-0502",
     "MV-0632",
     "MV-0678",
-    "MV-0973",
     "MV-0976",
     "MV-1050",
     "MV-1100",
     "MV-1168",
     "MV-1183"
    ],
-   "platform_count_direct": 7
+   "platform_count_direct": 9
   },
   {
    "institution_id": "jamstec-mare3",
@@ -1101,7 +1100,7 @@
     "MV-0612",
     "MV-0888"
    ],
-   "platform_count_direct": 6
+   "platform_count_direct": 9
   },
   {
    "institution_id": "navoceano",
@@ -1993,7 +1992,6 @@
     "MV-0498",
     "MV-0502",
     "MV-0678",
-    "MV-0973",
     "MV-0976",
     "MV-1100",
     "MV-1168"
@@ -2243,7 +2241,7 @@
    "note": "Operates R/V Rachel Carson and R/V Western Flyer (vessel records, if present, link by vessel_operator_match).",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 9
+   "platform_count_direct": 10
   },
   {
    "institution_id": "gfoe",
@@ -2299,7 +2297,7 @@
    "note": null,
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "hurl",
@@ -2319,7 +2317,7 @@
     "hurl-subops"
    ],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 3
   },
   {
    "institution_id": "idsse",
