@@ -57,6 +57,12 @@ ok('equipment tables and underway boxes use bg-body tokens, not bg-white',
 const platformsHtml=fs.readFileSync(path.join(__ROOT,'platforms.html'),'utf8');
 ok('platform institution group links use link-body-emphasis, not text-dark',
   /class:'link-body-emphasis'/.test(platformsHtml)&&!/class:'text-dark'/.test(platformsHtml));
+ok('platform institution group rows use table-light, not table-secondary',
+  /class:'table-light inst-group'/.test(platformsHtml)&&!/table-secondary/.test(platformsHtml));
+const styleCss=fs.readFileSync(path.join(__ROOT,'assets/style.css'),'utf8');
+ok('tbody group header cells use --bs-tertiary-bg theme tokens',
+  /tr\.inst-group > \*/.test(styleCss)&&/--bs-table-bg:var\(--bs-tertiary-bg\)/.test(styleCss)
+  &&/--bs-table-bg-type:var\(--bs-tertiary-bg\)/.test(styleCss));
 const JS_SCAN=['assets/equipment.js','assets/equipment-search.js','assets/core_profile.js','assets/app.js','assets/platforms.js','assets/resources.js','assets/adcp_cruises.js'];
 const whiteJs=JS_SCAN.filter(f=>/\bbg-white\b|\bbg-light\b/.test(fs.readFileSync(path.join(__ROOT,f),'utf8')));
 ok('hand-authored JS does not use bg-white or bg-light on generated markup',whiteJs.length===0,whiteJs);
@@ -253,6 +259,39 @@ ok('static Unconfirmed badge stays readable in light mode',
 await ev(`document.querySelector('[data-status="Unconfirmed"]')&&document.querySelector('[data-status="Unconfirmed"]').scrollIntoView({block:'center'})`);
 await sleep(200);
 await shot('theme_vessel_badges_light.png',false);
+await ev(`RVTheme.set('dark')`);
+
+const GROUP=`(()=>{
+  const parse=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);return m?[+m[1],+m[2],+m[3]]:null};
+  const lum=rgb=>{const p=rgb.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*p[0]+0.7152*p[1]+0.0722*p[2]};
+  const ratio=(a,b)=>{const L1=lum(a),L2=lum(b);return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05)};
+  const blend=(fg,bg,a)=>{if(a==null||a>=1)return fg;return fg.map((v,i)=>Math.round(v*a+bg[i]*(1-a)))};
+  const parseA=c=>{const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?/);return m?{rgb:[+m[1],+m[2],+m[3]],a:m[4]==null?1:+m[4]}:null};
+  const sample=el=>{if(!el)return null;const cs=getComputedStyle(el);const th=el.closest('th,td')||el;const thCs=getComputedStyle(th);const body=parse(getComputedStyle(document.body).backgroundColor);const bgP=parse(thCs.backgroundColor);const use=bgP&&bgP[0]+bgP[1]+bgP[2]>0?bgP:body;const fgA=parseA(cs.color);const fg=fgA&&use?blend(fgA.rgb,use,fgA.a):null;return {text:(el.innerText||'').slice(0,60),cls:String((el.closest('tr')||el).className||''),fg:cs.color,bg:thCs.backgroundColor,r:fg&&use?ratio(fg,use):null};};
+  const row=document.querySelector('#rows tr.inst-group');
+  const th=row&&row.querySelector('th');
+  const name=th&&th.querySelector('a, .link-body-emphasis');
+  const count=th&&[...th.querySelectorAll('span')].find(s=>/platform/.test(s.textContent||''));
+  return {theme:document.documentElement.getAttribute('data-bs-theme'),n:document.querySelectorAll('#rows tr.inst-group').length,row:sample(th),name:sample(name),count:sample(count)};
+})()`;
+
+await nav('platforms.html',2500);
+await t.waitEv(`(()=>{const n=document.querySelectorAll('#rows tr.inst-group').length;if(n<1)throw new Error('groups');return n})()`);
+const groupDark=await ev(GROUP);
+ok('platform institution group headers are not a light fill in dark mode',
+  groupDark&&groupDark.theme==='dark'&&groupDark.n>=1&&groupDark.row&&!/table-secondary/.test(groupDark.row.cls||'')&&/table-light/.test(groupDark.row.cls||'')&&groupDark.row.r>=4.5,groupDark);
+ok('platform institution group name and count meet WCAG AA in dark mode',
+  groupDark&&groupDark.name&&groupDark.name.r>=4.5&&groupDark.count&&groupDark.count.r>=4.5,groupDark);
+await ev(`document.querySelector('#rows tr.inst-group')&&document.querySelector('#rows tr.inst-group').scrollIntoView({block:'start'})`);
+await sleep(200);
+await shot('theme_platforms_groups_dark.png',false);
+
+await ev(`RVTheme.set('light')`);
+await sleep(200);
+const groupLight=await ev(GROUP);
+ok('platform institution group name and count meet WCAG AA in light mode',
+  groupLight&&groupLight.theme==='light'&&groupLight.name&&groupLight.name.r>=4.5&&groupLight.count&&groupLight.count.r>=4.5,groupLight);
+await shot('theme_platforms_groups_light.png',false);
 await ev(`RVTheme.set('dark')`);
 
 await nav('vessels/MV-0112.html',2000);
