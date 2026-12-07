@@ -11937,7 +11937,10 @@
   "MV-0495": "jamstec-kaiko",
   "MV-1110": "mbari-ventana",
   "MV-0896": "cssf-ropos",
-  "MV-0430": "jamstec-hyper-dolphin"
+  "MV-0430": "jamstec-hyper-dolphin",
+  "MV-1069": "mbari-tiburon",
+  "MV-0973": "jamstec-shinkai2000",
+  "MV-0878": "hurl-rcv150"
  },
  "platform_alias_notes": {
   "MV-0054": "Same submersible: HOV Alvin (WHOI / NDSF). The platform record is the canonical one. Old links to vessel.html?id=MV-0054 open the platform page.",
@@ -11949,6 +11952,9 @@
   "MV-0495": "Maps to the existing jamstec-kaiko record (Mk-IV, 2013), not to the lost original vehicle. Old links to vessel.html?id=MV-0495 open the platform page.",
   "MV-1110": "Maps to the Stage 2 mbari-ventana record. Old links to vessel.html?id=MV-1110 open the platform page.",
   "MV-0896": "Maps to the Stage 2 cssf-ropos record. Old links to vessel.html?id=MV-0896 open the platform page.",
-  "MV-0430": "Maps to the Stage 2 jamstec-hyper-dolphin record. Old links to vessel.html?id=MV-0430 open the platform page."
+  "MV-0430": "Maps to the Stage 2 jamstec-hyper-dolphin record. Old links to vessel.html?id=MV-0430 open the platform page.",
+  "MV-1069": "Maps to the Stage 3 mbari-tiburon record. Old links to vessel.html?id=MV-1069 open the platform page.",
+  "MV-0973": "Maps to the Stage 3 jamstec-shinkai2000 record. Old links to vessel.html?id=MV-0973 open the platform page.",
+  "MV-0878": "Maps to the Stage 3 hurl-rcv150 record. Old links to vessel.html?id=MV-0878 open the platform page."
  }
 }

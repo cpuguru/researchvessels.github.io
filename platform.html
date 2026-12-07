@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    kids.push(sec('ac-h','Access',dl([['National facility',RVP.triState(ac.national_facility)],['Contracted service',RVP.triState(ac.contracted_service)],['Program',ac.program],
      ['How to request',(ah.text||ahu)?[ah.text||'',ahu?h('div',null,h('a',{href:ahu},ahu)):null]:null],
      ['Check',ac.verified?h('span',{class:'badge text-bg-success'},'verified'+(ac.date?' '+ac.date:'')):h('span',{class:'badge text-bg-warning'},'unverified'+(ac.date?' (checked '+ac.date+')':''))],['Note',ac.note]]),cite(ac.source_id)))}
- if(ln&&(ln.replaces||ln.replaced_by||ln.note)){const lk=x=>{if(!x)return null;const o=P.validId(x)?P.find(x):null;return o?h('a',{href:P.detailHref(x)},P.displayName(o)):String(x)};
+ if(ln&&(ln.replaces||ln.replaced_by||ln.note)){const lk=x=>{const one=v=>{if(v==null||v==='')return null;if(Array.isArray(v)){const parts=v.map(one).filter(Boolean);if(!parts.length)return null;const wrap=h('span');parts.forEach((n,i)=>{if(i)wrap.append(', ');wrap.append(n)});return wrap}const s=String(v);const o=(P.validId(s)?P.find(s):null)||D.platforms.find(r=>r.name===s||r.display_name===s);return o?h('a',{href:P.detailHref(o.platform_id)},P.displayName(o)):s};return one(x)};
    kids.push(sec('ln-h','Lineage',dl([['Replaces',lk(ln.replaces)],['Replaced by',lk(ln.replaced_by)],['Note',ln.note]])))}
  /* status */
  kids.push(sec('st-h','Status',h('p',{class:'mb-1'},P.statusBadge(p.status),' ',p.status_date?'as of '+p.status_date:''),h('p',{class:'mb-0 text-body-secondary'},p.status_basis||'No basis recorded.')));
@@ -142,6 +142,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  (p.source_ids||[]).forEach(s=>{if(own(sources,s)&&!cited.includes(s))cited.push(s)});
  const ol=h('ol',{class:'small mb-0'});
  cited.forEach((sid,i)=>{const s=sources[sid];ol.append(h('li',{id:'src-'+(i+1)},h('a',{href:s.url},s.title||s.url),' \u2013 '+[s.publisher,s.published].filter(Boolean).join(', ')+(s.accessed?' (accessed '+s.accessed+')':'')))});
+ (p.extra_urls||[]).forEach(u=>{const href=RV.safeUrl(u);if(href)ol.append(h('li',null,h('a',{href},u)))});
  kids.push(sec('src-h','Sources',ol));
  kids.push(back());
  el.replaceChildren(...kids);

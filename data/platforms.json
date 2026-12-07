@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
  "generated": "2026-12-07",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md.",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -22537,6 +22537,1398 @@
     "url": "https://researchvessels.org/ship_details.html?shipID=768",
     "src": "ResearchVessels.org"
    }
+  },
+  {
+   "platform_id": "whoi-nereus",
+   "name": "Nereus",
+   "display_name": "Nereus",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Lost",
+   "status_date": "2014-05-10",
+   "status_basis": "Lost at sea 10 May 2014 at 9,990 m in the Kermadec Trench on dive 76; debris pointed to implosion (WHOI news release).",
+   "specs": [
+    {
+     "label": "Depth reached when lost",
+     "value": 9990,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-nereus-lost",
+     "comment": "Observed, not a rating. Do not enter as depth_rating_m.",
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-nereus-lost"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-nereus-lost",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "No depth rating entered",
+     "Build year not captured"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Hybrid ROV/AUV: typically ship-piloted, with a documented autonomous mode. Recorded as remotely operated, the usual working mode.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "extra_urls": [
+    "https://archives.whoi.edu/nereus/main/nereus.html"
+   ]
+  },
+  {
+   "platform_id": "whoi-abe",
+   "name": "ABE (Autonomous Benthic Explorer)",
+   "display_name": "ABE (Autonomous Benthic Explorer)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Lost",
+   "status_date": "2010-03-05",
+   "status_basis": "Lost on 5 March 2010 off Chile at the start of its 222nd research dive; implosion suspected (WHOI news release and Oceanus feature).",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-abe-lost",
+    "whoi-abe-rip"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-abe-lost",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": {
+    "replaces": [],
+    "replaced_by": [
+     "whoi-sentry"
+    ],
+    "note": "Existing whoi-sentry record already lists ABE under lineage.replaces."
+   },
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "No depth rating, dimensions or build year captured. WHOI release text names implosion at 3,000 m only as a pressure example, not a rating."
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "extra_urls": [
+    "https://archives.whoi.edu/ABE/main/ABE.html"
+   ]
+  },
+  {
+   "platform_id": "geomar-jago",
+   "name": "JAGO",
+   "display_name": "JAGO",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2021",
+   "status_basis": "GEOMAR: 'Germany's only manned research submersible was in service at GEOMAR from 2006 to 2021.' Only the year is stated.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 3.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 2.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 2.5,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 3000,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": 2,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": "1 pilot and 1 observer.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Life support",
+     "value": 96,
+     "unit": "man-hours",
+     "basis": "operator_published",
+     "source_id": "geomar-jago-spec",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "geomar-jago-spec"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "geomar-st",
+     "role": "operator",
+     "source_id": "geomar-jago-spec",
+     "note": null
+    }
+   ],
+   "commissioned": 2006,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Builder not stated"
+    ]
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 400,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "geomar-jago-spec",
+    "comment": "Operating depth",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "marum-quest4000",
+   "name": "MARUM-QUEST 4000",
+   "display_name": "MARUM-QUEST 4000",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": "Schilling Robotics",
+   "manufacturer_id": "schilling-robotics",
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2024",
+   "status_basis": "MARUM: 'MARUM-QUEST 4000 (2003 - 2024)'; schedule page: 'QUEST 4000 has retired in 2024. It was transferred to Deutsches Meeresmuseum, Stralsund, for public display (2026/27).'",
+   "specs": [
+    {
+     "label": "Scientific dives",
+     "value": 490,
+     "unit": "dives",
+     "basis": "operator_published",
+     "source_id": "marum-quest4000",
+     "comment": "Between 2003 and 2024, over 40 expeditions.",
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Transport",
+     "value": "4 x 20 ft ISO container",
+     "unit": null,
+     "basis": "operator_published",
+     "source_id": "marum-quest4000",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Gross weight",
+     "value": 45,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "marum-quest4000",
+     "comment": "Listed under General Data on the page (system gross weight, as stated).",
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "marum-quest4000",
+    "marum-schedule"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "marum",
+     "role": "operator",
+     "source_id": "marum-quest4000",
+     "note": null
+    }
+   ],
+   "commissioned": 2003,
+   "lineage": {
+    "replaces": [],
+    "replaced_by": [
+     "marum-quest5000"
+    ],
+    "note": "Existing marum-quest5000 record already lists QUEST 4000 under lineage.replaces."
+   },
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "First deployment: expedition M58-3, June 2003 (page text)"
+    ]
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "marum-quest4000",
+    "comment": "'water depths down to 4000 meter'",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page",
+   "manufacturer_note": "MARUM: 'originally developed as a commercial robotic vehicle by Schilling Robotics, Davis, USA'; adapted at MARUM for science."
+  },
+  {
+   "platform_id": "jamstec-shinkai2000",
+   "name": "SHINKAI 2000",
+   "display_name": "SHINKAI 2000",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2004-03",
+   "status_basis": "JAMSTEC MARE3 page: 'Built 1981 (retired March 2004)'.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 9.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Beam",
+     "value": 3.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 2.9,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 24,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": "'Approx. 24 tons'",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": 3.0,
+     "unit": "kn",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": "maximum",
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Normal dive duration",
+     "value": 7,
+     "unit": "h",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "endurance",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "The vessel directory used to list this as MV-0973. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "jamstec-mare3-vehicles"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "jamstec",
+     "role": "operator",
+     "source_id": "jamstec-mare3-vehicles",
+     "note": null
+    }
+   ],
+   "commissioned": 1981,
+   "lineage": {
+    "replaces": [],
+    "replaced_by": [],
+    "note": "Existing jamstec-shinkai6500 record already lists SHINKAI 2000 (retired) under lineage.replaces."
+   },
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-0973",
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Builder not stated"
+    ]
+   },
+   "countries": [
+    "JP"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "jamstec-mare3-vehicles",
+    "comment": "'Maximum operating depth 2,000 m'",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-0973",
+    "researchvessels.org shipID 727"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-0973",
+    "name": "Shinkai 2000 (DSV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": "JAMSTEC",
+    "operator": "Nippon Marine Enterprises, Ltd.",
+    "country": "Japan",
+    "rvorg": "727",
+    "url": "https://researchvessels.org/ship_details.html?shipID=727",
+    "src": "ResearchVessels.org"
+   }
+  },
+  {
+   "platform_id": "hurl-pisces-iv",
+   "name": "Pisces IV",
+   "display_name": "Pisces IV",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Dormant",
+   "status_date": "2026-10-20",
+   "status_basis": "UH news (20 Oct 2026): Pisces V donated to Bishop Museum; Pisces IV remains in storage. HURL: submersible operations suspended until further notice after the support ship was decommissioned in 2018. No source calls Pisces IV retired, so Dormant, not Retired.",
+   "specs": [
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "hurl-subops",
+     "comment": "'three-person, battery-powered, one-atmosphere submersibles'",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "hurl-subops",
+    "uh-pisces-v-bishop"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "hurl",
+     "role": "operator",
+     "source_id": "hurl-subops",
+     "note": null
+    },
+    {
+     "institution_id": "uh-manoa",
+     "role": "owner",
+     "source_id": "hurl-subops",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Owner affiliation to UH is implied by HURL being a UH unit; confirm before entering",
+     "Build year not captured"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "hurl-subops",
+    "comment": "'maximum operating depth of 2000 m (6,280 ft)', stated for Pisces IV and V",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "hurl-pisces-v",
+   "name": "Pisces V",
+   "display_name": "Pisces V",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2026-10-20",
+   "status_basis": "UH Manoa SOEST news dated 20 Oct 2026: donated to the Bishop Museum after years in storage with no federal funding prospect.",
+   "specs": [
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "hurl-subops",
+     "comment": null,
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "hurl-subops",
+    "uh-pisces-v-bishop"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "hurl",
+     "role": "operator",
+     "source_id": "hurl-subops",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "UH acquired Pisces V in 1985 (SOEST news item); build year not stated"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "hurl-subops",
+    "comment": "'maximum operating depth of 2000 m (6,280 ft)'. The SOEST news item says 'up to 6,500 feet' (about 1,980 m).",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "hurl-rcv150",
+   "name": "RCV-150",
+   "display_name": "RCV-150",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2011",
+   "status_basis": "HURL: 'operated by HURL between 1998 and 2011'. Only years are stated.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "The vessel directory used to list this as MV-0878. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "hurl-rov"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "hurl",
+     "role": "operator",
+     "source_id": "hurl-rov",
+     "note": null
+    }
+   ],
+   "commissioned": 1998,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-0878",
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Manufacturer not named on the page read"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 914,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "hurl-rov",
+    "comment": "3,000 ft as stated on the HURL page",
+    "kind": "rated",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-0878",
+    "researchvessels.org shipID 723"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-0878",
+    "name": "RCV-150 (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": null,
+    "operator": "Hawai'i Undersea Research Laboratory (HURL)",
+    "country": "United States",
+    "rvorg": "723",
+    "url": "https://researchvessels.org/ship_details.html?shipID=723",
+    "src": "ResearchVessels.org"
+   }
+  },
+  {
+   "platform_id": "mbari-tiburon",
+   "name": "ROV Tiburon",
+   "display_name": "ROV Tiburon",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2008",
+   "status_basis": "MBARI legacy page title '(1996-2008)': developed at MBARI, completed 1996; 'In 2008, ROV Tiburon was replaced by a newer, more powerful ROV, the Doc Ricketts'.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "The vessel directory used to list this as MV-1069. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "mbari-tiburon-legacy"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "developer",
+     "source_id": "mbari-tiburon-legacy",
+     "note": null
+    },
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-tiburon-legacy",
+     "note": null
+    }
+   ],
+   "commissioned": 1996,
+   "lineage": {
+    "replaces": [],
+    "replaced_by": [
+     "mbari-doc-ricketts"
+    ],
+    "note": null
+   },
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-1069",
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Depth rating not stated on the legacy page (a search excerpt said 4,000 m; not entered)",
+     "Vessel directory MV-1069; page says it worked from R/V Western Flyer"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-1069",
+    "researchvessels.org shipID 718"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-1069",
+    "name": "Tiburon (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": "Monterey Bay Aquarium Research Institute (MBARI)",
+    "operator": "Monterey Bay Aquarium Research Institute (MBARI)",
+    "country": "United States",
+    "rvorg": "718",
+    "url": "https://researchvessels.org/ship_details.html?shipID=718",
+    "src": "ResearchVessels.org"
+   }
+  },
+  {
+   "platform_id": "jamstec-kaiko-original",
+   "name": "KAIKO (original vehicle, 10,000 m class)",
+   "display_name": "KAIKO (original vehicle, 10,000 m class)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Lost",
+   "status_date": "2003-05-29",
+   "status_basis": "Failure Knowledge Database (Japan Science and Technology Agency): on 29 May 2003, after an Nankai Trough survey, the KAIKOU, 'a 10,000m class deep sea ROV owned by JAMSTEC', drifted away when the secondary cable severed and was never found.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "jst-fkd-kaiko"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "jamstec",
+     "role": "owner",
+     "source_id": "jst-fkd-kaiko",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Source is a government failure database, not a JAMSTEC page; no JAMSTEC page for the loss was read",
+     "Existing jamstec-kaiko is the 2013 Mk-IV vehicle; consider only adding lineage text to it instead of a new record"
+    ]
+   },
+   "countries": [
+    "JP"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "usn-nr1",
+   "name": "NR-1",
+   "display_name": "NR-1",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "2008-11-21",
+   "status_basis": "DVIDS caption for a U.S. Navy photo dated 2008-11-21: inactivation ceremony at Submarine Base New London; 'NR-1 is being retired after almost 40 years of service'.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "dvids-nr1-inactivation"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "usn",
+     "role": "owner",
+     "source_id": "dvids-nr1-inactivation",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Navy",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Only a photo caption was read directly; Navy history and NAVSEA pages return HTTP 403 to curl",
+     "Class is a nuclear-powered research submarine, not an HOV in the registry sense; class choice needs Doug"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "usn-sea-cliff",
+   "name": "Sea Cliff",
+   "display_name": "Sea Cliff",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "1998",
+   "status_basis": "WHOI release dated 31 July 1998: the Navy transferred custody of Sea Cliff to WHOI; 'Sea Cliff ... and Turtle ... have both been decommissioned and retired from service.' No exact retirement date stated.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-seacliff-1998"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "usn",
+     "role": "owner",
+     "source_id": "whoi-seacliff-1998",
+     "note": null
+    },
+    {
+     "institution_id": "whoi-ndsf",
+     "role": "operator",
+     "source_id": "whoi-seacliff-1998",
+     "note": "Custody transferred to WHOI in 1998."
+    }
+   ],
+   "commissioned": 1968,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Navy",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Release says built in 1968 and capable of 20,000 ft; later use at WHOI not researched"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "usn-turtle",
+   "name": "Turtle",
+   "display_name": "Turtle",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Retired",
+   "status_date": "1998",
+   "status_basis": "Same WHOI release (31 July 1998): decommissioned and retired from service; built 1968; 10,000-foot capability.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-seacliff-1998"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "usn",
+     "role": "owner",
+     "source_id": "whoi-seacliff-1998",
+     "note": null
+    }
+   ],
+   "commissioned": 1968,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Navy",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "No exact date; 'by July 1998'"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "rutgers-remus",
+   "name": "REMUS AUV",
+   "display_name": "REMUS AUV",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": "class record",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "RUCOOL Ocean Robotics page (checked 2026-12-06): 'Remote Environmental Monitoring Units have been used in the coastal ocean off NJ since 2004', propeller driven, side scan sonar. Count, model and manufacturer not stated. No dated use confirmed.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "rucool-robotics"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "rutgers",
+     "role": "operator",
+     "source_id": "rucool-robotics",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Rutgers",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Count, model and manufacturer not stated on the page"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "rutgers-wasteshark",
+   "name": "WasteShark",
+   "display_name": "WasteShark",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "USV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "RUCOOL Ocean Robotics page (checked 2026-12-06): 'Our Masters of Operational Oceanography students work with the WasteShark to clean up floatable waste'; added a temperature and salinity instrument. Maker not stated. No dated use confirmed.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "rucool-robotics"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "rutgers",
+     "role": "operator",
+     "source_id": "rucool-robotics",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Rutgers",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Maker, model and count not stated on the page"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Uncrewed surface vehicle: typically supervised from shore or a support ship.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "rutgers-yuco",
+   "name": "Yuco",
+   "display_name": "Yuco",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "RUCOOL Ocean Robotics page (checked 2026-12-06): 'small, lightweight propeller driven vehicle', swims a few hours, side scan sonar, used for seafloor and river floor mapping. Class stored as AUV from the page wording that it swims with side scan sonar. Maker not stated. No dated use confirmed.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "rucool-robotics"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "rutgers",
+     "role": "operator",
+     "source_id": "rucool-robotics",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "Rutgers",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Grok Bot (research pass 2)",
+    "gaps": [
+     "Maker, model and count not stated; page does not name the class"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
   }
  ],
  "status_labels": {

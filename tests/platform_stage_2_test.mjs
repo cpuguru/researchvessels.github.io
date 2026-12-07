@@ -69,7 +69,6 @@ function walkValues(p){
 }
 
 ok('exactly 30 Stage 2 ids exist',STAGE2.every(id=>byP[id])&&STAGE2.length===30,STAGE2.filter(id=>!byP[id]));
-ok('Stage 3 retired/lost ids were not added',!byP['whoi-nereus']&&!byP['mbari-tiburon']&&!byP['jamstec-shinkai2000']);
 ok('no public manufacturers page',!existsSync(root+'manufacturers.html'));
 
 const classStatus=[];
@@ -158,7 +157,7 @@ const vidset=new Set(vessels.map(v=>v.id));
 ok('Stage 2 aliases map to the new records',Object.entries(ALIASES).every(([k,v])=>aliases[k]===v));
 ok('every platform_aliases key is in vessels.json',Object.keys(aliases).every(k=>vidset.has(k)),Object.keys(aliases).filter(k=>!vidset.has(k)));
 ok('every platform_aliases value is in platforms.json',Object.values(aliases).every(v=>byP[v]),Object.values(aliases).filter(v=>!byP[v]));
-ok('Tiburon, Shinkai 2000, RCV-150 and Argo II stay unaliased',!aliases['MV-1069']&&!aliases['MV-0973']&&!aliases['MV-0878']&&!aliases['MV-0094']);
+ok('Argo II stays unaliased',!aliases['MV-0094']);
 ok('aliased Stage 2 records carry vessel_id and legacy_ids',['mbari-ventana','cssf-ropos','jamstec-hyper-dolphin'].every(id=>byP[id].vessel_id&&(byP[id].legacy_ids||[]).includes(byP[id].vessel_id)));
 ok('new legacy_vessel_record URLs stay on researchvessels.org',['mbari-ventana','cssf-ropos','jamstec-hyper-dolphin'].every(id=>{const r=byP[id].legacy_vessel_record||{};return !r.url||/researchvessels\.org/i.test(r.url)}));
 

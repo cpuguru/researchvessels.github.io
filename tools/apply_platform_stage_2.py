@@ -1287,10 +1287,6 @@ def validate(plat: dict, inst: dict, mfr: dict, extra: dict, vessels: list) -> l
             errors.append(f"expected platform_aliases[{k}]={v}, got {aliases.get(k)!r}")
     if aliases.get("MV-0094"):
         errors.append("MV-0094 (Argo II) should stay unaliased")
-    if aliases.get("MV-1069"):
-        errors.append("MV-1069 (Tiburon) should stay unaliased until Stage 3")
-    if "whoi-nereus" in pids or "mbari-tiburon" in pids:
-        errors.append("Stage 3 retired/lost ids were added")
     return errors
 
 
