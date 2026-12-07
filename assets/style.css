@@ -33,10 +33,13 @@
 .ais-field{max-width:100%;min-width:0}
 #ais-year,#ais-vessel-year,#ais-span-year{width:8.5rem;max-width:100%}
 #ais-ship{display:block;width:min(16rem,100%);max-width:100%}
-#cm-ship,#cm-cruise{display:block;width:100%;max-width:100%}
+#cm-ship,#cm-cruise,#cm-d0,#cm-d1{display:block;width:100%;max-width:100%}
 #cm-card{border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius);background:var(--bs-body-bg);color:var(--bs-body-color);padding:.75rem}
 #cm-card .rv-cm-badge{font-weight:600}
 #cm-card .rv-cm-outage{border:1px solid var(--bs-border-color);background:var(--bs-tertiary-bg);color:var(--bs-body-color);border-radius:var(--bs-border-radius);padding:.5rem .65rem}
+#cm-win{max-height:min(52vh,28rem);overflow:auto;border-top:1px solid var(--bs-border-color);padding-top:.5rem}
+#cm-win details.cm-win-ship{border-bottom:1px solid var(--bs-border-color);padding:.35rem 0}
+#cm-win summary{cursor:pointer}
 #time-panel .form-range{max-width:100%}
 #time-speed,#cruise-speed{width:auto;max-width:100%}
 .rv-play-mark{width:14px;height:14px;border-radius:50%;background:var(--bs-primary);border:2px solid var(--bs-body-bg);box-shadow:0 0 0 1px var(--bs-border-color);pointer-events:none}
