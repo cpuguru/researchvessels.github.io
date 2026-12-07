@@ -5,7 +5,7 @@
  "extracted": "2026-12-05",
  "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review. 2026-12-06 quality pass: dropped truncated sentences, other-ship URL bleed, brochure year mix-ups, and endurance days stored as crew or scientist counts. Rewrote a value only when the same cited URL already prints the replacement.",
  "counts": {
-  "fill_empty": 192,
+  "fill_empty": 190,
   "no_spec_row": 100,
   "new_field": 47,
   "confirms": 214,
@@ -1518,23 +1518,6 @@
      "as_of_basis": "retrieval_date",
      "basis": "retrieval_date",
      "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "6526b83509b0e5e7f63fd0ca1224b5d1f0e546c76ba9319c7f7c34c5648eedb5"
-    },
-    "call_sign": {
-     "value": "WDH2987",
-     "unit": null,
-     "source_url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/ship-description-and-specifications/",
-     "published_text": "Radio Call Sign | WDH2987",
-     "published": {
-      "text": "Radio Call Sign | WDH2987",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "6526b83509b0e5e7f63fd0ca1224b5d1f0e546c76ba9319c7f7c34c5648eedb5"
     },
@@ -7100,23 +7083,6 @@
      "published": {
       "text": "GROSS TONNAGE: 298 tons",
       "number": 298,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "0b4f0184a0915309457a33b513974d1a5322a046307031a30512b67ac09780b3"
-    },
-    "call_sign": {
-     "value": "WDI6566",
-     "unit": null,
-     "source_url": "https://www.usm.edu/vessels/rv-point-sur.php",
-     "published_text": "CALL SIGN: WDI6566",
-     "published": {
-      "text": "CALL SIGN: WDI6566",
-      "number": null,
       "unit": null
      },
      "as_of": "2026-12-05",

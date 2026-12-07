@@ -40,6 +40,14 @@
   {
    "vessel_id": "MV-0900",
    "field": "propulsion_type"
+  },
+  {
+   "vessel_id": "MV-0178",
+   "field": "call_sign"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "call_sign"
   }
  ]
 }

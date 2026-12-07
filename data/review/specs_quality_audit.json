@@ -1,6 +1,6 @@
 {
  "schema": "rv-specs-quality-audit/2026-12",
- "note": "Sourced-spec text quality. Overlay rows the cleaner dropped or rewrote, plus items left for the owner. data/vessel_specs.json was not changed.",
+ "note": "Sourced-spec text quality. Overlay rows the cleaner dropped or rewrote, plus items left for the owner. data/vessel_specs.json was not changed. 2026-12-06 radio-identity review dropped overlay call signs WDH2987 (MV-0178) and WDI6566 (MV-0812); JOIDES 5BMM3 now matches the directory.",
  "before": {
   "issue_rows": 84,
   "unique_fields": 69,
@@ -15,11 +15,9 @@
   }
  },
  "after": {
-  "issue_rows": 3,
-  "unique_fields": 3,
-  "counts": {
-   "identity": 3
-  }
+  "issue_rows": 0,
+  "unique_fields": 0,
+  "counts": {}
  },
  "changes": [
   {
@@ -914,33 +912,19 @@
    "issues": [
     "wrong_field:days_stored_as_count"
    ]
-  }
- ],
- "flagged": [
+  },
   {
    "vessel_id": "MV-0178",
    "name": "Cape Hatteras",
    "field": "call_sign",
    "old": "WDH2987",
-   "new": "WDH2987",
+   "new": null,
    "source": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/ship-description-and-specifications/",
-   "action": "flag",
-   "reason": "call_sign WDH2987 != directory WRZ8934",
+   "action": "drop",
+   "reason": "CFCC spec page transposition of WDH2897. FCC ULS license 3552838 (Cape Fear Community College, official ship NC9072P, expires 16 Jan 2034) and ITU MARS list WDH2897 / 367740000. Retrieved 2026-12-06. WDH2987 is an unrelated expired yacht license (licKey=3555047).",
    "issues": [
-    "identity:call_sign WDH2987 != directory WRZ8934"
-   ]
-  },
-  {
-   "vessel_id": "MV-0480",
-   "name": "JOIDES Resolution",
-   "field": "call_sign",
-   "old": "5BMM3",
-   "new": "5BMM3",
-   "source": "https://iodp.tamu.edu/labs/ship/ship_brochure.pdf",
-   "action": "flag",
-   "reason": "call_sign 5BMM3 != directory D5BC",
-   "issues": [
-    "identity:call_sign 5BMM3 != directory D5BC"
+    "identity:call_sign WDH2987 != directory WDH2897",
+    "identity_registry:CFCC spec page transposition of WDH2897. FCC ULS license 3552838 (Cape Fear Community College, official ship NC9072P, expires 16 Jan 2034) and ITU MARS list WDH2897 / 367740000. Retrieved 2026-12-06. WDH2987 is an unrelated expired yacht license (licKey=3555047)."
    ]
   },
   {
@@ -948,13 +932,15 @@
    "name": "Point Sur",
    "field": "call_sign",
    "old": "WDI6566",
-   "new": "WDI6566",
+   "new": null,
    "source": "https://www.usm.edu/vessels/rv-point-sur.php",
-   "action": "flag",
-   "reason": "call_sign WDI6566 != directory WSC2276",
+   "action": "drop",
+   "reason": "USM page lists expired LUMCON license 3788886 (expired Mar 2026, canceled May 2026). Current FCC ULS license 5377607 (granted 30 Oct 2026, licensee Louisiana Universities Marine Consortium) and ITU MARS list WDR5050 / 367720010. Retrieved 2026-12-06.",
    "issues": [
-    "identity:call_sign WDI6566 != directory WSC2276"
+    "identity:call_sign WDI6566 != directory WDR5050",
+    "identity_registry:USM page lists expired LUMCON license 3788886 (expired Mar 2026, canceled May 2026). Current FCC ULS license 5377607 (granted 30 Oct 2026, licensee Louisiana Universities Marine Consortium) and ITU MARS list WDR5050 / 367720010. Retrieved 2026-12-06."
    ]
   }
- ]
+ ],
+ "flagged": []
 }
