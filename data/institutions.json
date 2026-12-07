@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.2-draft",
  "generated": "2026-12-07",
- "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set.",
+ "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set. 2026-12-07 leftovers from PR #100 Stage B: added hmrg (parent uh-manoa).",
  "types": [
   "center",
   "college",
@@ -2318,6 +2318,28 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 3
+  },
+  {
+   "institution_id": "hmrg",
+   "name": "Hawaii Mapping Research Group",
+   "short_name": "HMRG",
+   "parent_id": "uh-manoa",
+   "type": "lab",
+   "country": "US",
+   "url": "https://www.soest.hawaii.edu/soestwp/research/org/labs/hawaii-mapping-research-group/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "SOEST research group at UH Manoa. Distinct from HURL. ROR v2 query for this name returned no record (2026-12-07). UH Marine Center lists HMRG among past research groups; the SOEST towed-sonar page still says HMRG currently maintains IMI120, MR1 and IMI30.",
+   "source_ids": [
+    "soest-hmrg",
+    "soest-towed-sonar",
+    "uhmc-groups"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
   },
   {
    "institution_id": "idsse",
