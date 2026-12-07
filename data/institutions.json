@@ -1393,7 +1393,7 @@
     "MV-0492",
     "MV-1048"
    ],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "utokyo",
@@ -2337,7 +2337,7 @@
    "note": "Sanya, Hainan. Page URLs for Shenhaiyongshi and Fendouzhe are in pass 1 section 2.12; Doug approved IDSSE pages as sources.",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 2
   },
   {
    "institution_id": "ndsc",
@@ -2355,7 +2355,7 @@
    "note": "Operator of Jiaolong. No ROR found. COMRA https://ror.org/04b6jkz71 is related but no source states the relationship, so no parent_id.",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 1
   },
   {
    "institution_id": "niot",
@@ -2373,7 +2373,7 @@
    "note": "Developed ROSUB 6000 and is designing MATSYA-6000.",
    "source_ids": [],
    "vessel_ids": [],
-   "platform_count_direct": 0
+   "platform_count_direct": 2
   },
   {
    "institution_id": "uib",

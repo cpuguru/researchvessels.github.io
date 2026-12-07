@@ -64,7 +64,7 @@ ok('renderers no longer read the dropped fields',![platformsHtml,platformHtml,ve
 ok('VCF and list pages use affiliation labels',/operatorLabel/.test(vcf)&&/ownerLabel/.test(vcf)&&/operatorLabel/.test(vesselsHtml));
 
 ok('Saildrone institution covers noaa-saildrone owner text',byI.saildrone&&byI.saildrone.name==='Saildrone Inc.'&&byI.saildrone.ror_id==null&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='saildrone'&&a.role==='owner')&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='saildrone'&&a.role==='operator')&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='noaa'&&a.role==='funder'));
-const STAGE2_SPARSE=new Set(['niwa-dtis','ndsc-jiaolong','idsse-shenhaiyongshi','idsse-fendouzhe','niot-rosub6000','niot-matsya6000','imr-aglantha']);
+const STAGE2_SPARSE=new Set(['imr-aglantha']);
 ok('every affiliation institution_id resolves; pre-Stage-2 records still have at least one affiliation',plat.platforms.every(p=>(p.affiliations||[]).every(a=>byI[a.institution_id]))&&plat.platforms.filter(p=>!STAGE2_SPARSE.has(p.platform_id)).every(p=>(p.affiliations||[]).length>0));
 ok('platform_count_direct matches direct affiliation counts',inst.institutions.every(i=>i.platform_count_direct===plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id===i.institution_id)).length));
 

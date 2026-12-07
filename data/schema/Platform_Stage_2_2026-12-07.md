@@ -6,11 +6,11 @@ This note is documentation for review; it is not a site page.
 
 ## 1. Status vocabulary
 
-Spec status **Listed** is not a platform status (Stage A replaced it with **Unknown**). Owner override: use only the existing vocabulary. Adds that the spec labelled Listed are stored as Unknown, with a basis that the operator page was checked on 2026-12-06 and no dated use was confirmed. **Probable** and **Under Construction** are stored as given. **Lost** is unused in this stage.
+Spec status **Listed** is not a platform status (Stage A replaced it with **Unknown**). Owner override: use only the existing vocabulary. Adds that the spec labelled Listed are stored as Unknown, with a basis that the operator page was checked on 2026-12-06. Dated use noted in pass 1 (for example dive counts) is kept in `status_basis` but does not change the stored status. **Probable** and **Under Construction** are stored as given. **Lost** is unused in this stage.
 
 ## 2. Records
 
-Exactly the 30 ids in `adds[]`. Field values come from that spec and `adds[].notes`. The pass 1 report `batch1_candidates_2026-12-06.md` is not in the repo; values that lived only in that file were left out.
+Exactly the 30 ids in `adds[]`. Field values come from that spec, `adds[].notes`, and pass 1 section 2 text for those items. Only values from URLs marked [direct] on an operator or maker page are stored. Search-excerpt-only URLs, [secondary] figures, and "values not copied" datasheets are not used as spec sources.
 
 `platform_class` follow the spec, including AUV for Benthic Rover (no crawler class) and ROV for Argus (OET's term). MeBo70 and MeBo200 use class `drill`.
 
@@ -22,13 +22,15 @@ Those three MV ids are dropped from institution `vessel_ids`. `legacy_vessel_rec
 
 ## 4. Sources
 
-New operator-page sources are added with accessed 2026-12-06. Existing Stage 1 sources (`whoi-deepseachallenger`, `whoi-seasoar`, `geomar-anton-luise-spec`, `marum-mebo200`, `jamstec-mare3-vehicles`, `mbari-news-ventana`, `ise-ventana`, `mbari-tiburon-legacy`) are reused, not duplicated.
+Operator-page sources are added with accessed 2026-12-06. Existing Stage 1 sources (`whoi-deepseachallenger`, `whoi-seasoar`, `geomar-anton-luise-spec`, `marum-mebo200`, `jamstec-mare3-vehicles`, `mbari-news-ventana`, `ise-ventana`, `mbari-tiburon-legacy`) are reused, not duplicated.
 
-Five spec `primary_url` values were placeholders pointing at the missing pass 1 file (NIWA DTIS, NDSC Jiaolong, IDSSE Shenhaiyongshi and Fendouzhe, NIOT ROSUB 6000). Those records are identity-only: no sourced depth, mass, or affiliation was stored, because a value without a `source_id` is not allowed.
+Pass 1 placeholder URLs for NIWA DTIS, NDSC Jiaolong, IDSSE Shenhaiyongshi and Fendouzhe, and NIOT ROSUB 6000 are replaced by the [direct] operator pages. Jiaolong observed maximum 7,062 m is sourced to `https://www.ndsc.org.cn/News/Details/d2e3de15-331b-47b4-8fc6-e540d26f38d5` with `kind: observed_max` and no rated depth. Fendouzhe stores 11,000 m as the operating depth; 10,909 m is a comment only.
+
+NDSC is recorded as operator of Jiaolong. COMRA is not recorded as owner. No ROR is added for NDSC.
 
 ## 5. Renderer
 
-`platform.html` now lists `depth_rating_m.observed_max` even when the rated `value` is null, so an observed-only depth can show. `assets/platforms.js` COUNTRY includes NZ.
+`platform.html` lists `depth_rating_m.observed_max` even when the rated `value` is null, so an observed-only depth can show. `assets/platforms.js` COUNTRY includes NZ.
 
 ## 6. Validator
 

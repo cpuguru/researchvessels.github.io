@@ -86,6 +86,62 @@ ok('oet-argus is ROV',byP['oet-argus'].platform_class==='ROV');
 ok('marum-mebo70 and mebo200 are drill',byP['marum-mebo70'].platform_class==='drill'&&byP['marum-mebo200'].platform_class==='drill');
 ok('niot-matsya6000 is Under Construction',byP['niot-matsya6000'].status==='Under Construction');
 ok('ndsc-jiaolong has no rated depth',!byP['ndsc-jiaolong'].depth_rating_m||byP['ndsc-jiaolong'].depth_rating_m.value==null);
+ok('ndsc-jiaolong observed max is 7062 m from the NDSC page',(()=>{const d=byP['ndsc-jiaolong'].depth_rating_m||{};const o=d.observed_max||{};return o.value===7062&&o.kind==='observed_max'&&o.source_id==='ndsc-jiaolong'&&plat.sources['ndsc-jiaolong']&&/d2e3de15-331b-47b4-8fc6-e540d26f38d5/.test(plat.sources['ndsc-jiaolong'].url)})());
+ok('idsse-fendouzhe rated 11000 m and 10909 m stays in a comment',(()=>{const d=byP['idsse-fendouzhe'].depth_rating_m||{};const spec=(byP['idsse-fendouzhe'].specs||[]).find(s=>s.canon==='depth_rating');const re=/10,?909/;return d.value===11000&&re.test(d.comment||'')&&!(d.observed_max&&d.observed_max.value)&&spec&&spec.value===11000&&re.test(spec.comment||'')})());
+ok('idsse-shenhaiyongshi operating depth 4500 m',(byP['idsse-shenhaiyongshi'].depth_rating_m||{}).value===4500);
+ok('niwa-dtis has esnz developer and operator and no depth rating',byP['niwa-dtis'].affiliations.some(a=>a.institution_id==='esnz'&&a.role==='developer')&&byP['niwa-dtis'].affiliations.some(a=>a.institution_id==='esnz'&&a.role==='operator')&&!byP['niwa-dtis'].depth_rating_m);
+ok('niot-rosub6000 is 6000 m with niot developer',(byP['niot-rosub6000'].depth_rating_m||{}).value===6000&&byP['niot-rosub6000'].affiliations.some(a=>a.institution_id==='niot'&&a.role==='developer'));
+ok('niot-matsya6000 has niot developer and no sphere diameter',byP['niot-matsya6000'].affiliations.some(a=>a.institution_id==='niot'&&a.role==='developer')&&!(byP['niot-matsya6000'].specs||[]).some(s=>/sphere|diameter/i.test(s.label||'')&&s.value!=null));
+ok('mbari-ventana owner and operator are MBARI',byP['mbari-ventana'].affiliations.some(a=>a.institution_id==='mbari'&&a.role==='owner')&&byP['mbari-ventana'].affiliations.some(a=>a.institution_id==='mbari'&&a.role==='operator'));
+ok('oet-argus depth is 6000 m and commissioned 2000',(byP['oet-argus'].depth_rating_m||{}).value===6000&&byP['oet-argus'].commissioned===2000);
+ok('soi-subastian width is 2.2 m from the current page',(()=>{const w=(byP['soi-subastian'].specs||[]).find(s=>s.canon==='beam');return w&&w.value===2.2&&/1\.8/.test(w.comment||'')})());
+ok('no COMRA owner and no invented NDSC ROR',!JSON.stringify(byP['ndsc-jiaolong']).includes('COMRA')&&!JSON.stringify(byP['ndsc-jiaolong']).includes('04b6jkz71')&&byI.ndsc.ror_id==null);
+
+const DIRECT=[
+  'https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/',
+  'https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/deep-see/',
+  'https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/stingray-2/',
+  'https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/seasoar/',
+  'https://www.mbari.org/technology/rov-ventana/',
+  'https://www.mbari.org/news/mbaris-remotely-operated-vehicle-ventana-completes-4500-deep-sea-dives/',
+  'https://ise.bc.ca/ventana-completes-2700-dives-monterey-bay-aquarium/',
+  'https://www.mbari.org/technology/rov-doc-ricketts/',
+  'https://www.mbari.org/technology/minirov/',
+  'https://www.mbari.org/technology/seafloor-mapping-auv/',
+  'https://www.mbari.org/technology/i2map/',
+  'https://www.mbari.org/technology/gulper/',
+  'https://www.mbari.org/technology/long-range-auv-lrauv/',
+  'https://www.mbari.org/technology/mola-auv/',
+  'https://www.mbari.org/technology/benthic-rover/',
+  'https://nautiluslive.org/tech/rov-hercules',
+  'https://nautiluslive.org/tech/rov-argus',
+  'https://nautiluslive.org/tech/rov-little-hercules',
+  'https://schmidtocean.org/technology/robotic-platforms/4500-m-remotely-operated-vehicle-rov/',
+  'https://schmidtocean.org/one-step-closer-seafloor-new-underwater-robotic-vehicle-tested-guam/',
+  'https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise/spezifikation-/-logistik',
+  'https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise',
+  'https://iquarobotics.com/wp-content/uploads/2026/03/Datasheet-GIRONA-500-LR.pdf',
+  'https://www.marum.de/en/MARUM-MeBo70-drill-rig.html',
+  'https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo70.html',
+  'https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200.html',
+  'https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200/MARUM-MeBo200-System-description.html',
+  'https://www.jamstec.go.jp/mare3/e/ships/deep_sea/index.html',
+  'https://www.hi.no/resources/publikasjoner/toktrapporter/2004/nr.20_cruise-report_mar-eco_leg2_g.o.sars.pdf',
+  'https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/english/specs/equipment/ROV.html',
+  'https://www.ofeg.org/np4/62.html',
+  'https://niwa.co.nz/coasts/other-research-instruments/dtis-deep-towed-imaging-system',
+  'https://www.ndsc.org.cn/News/Details/d2e3de15-331b-47b4-8fc6-e540d26f38d5',
+  'https://www.ndsc.org.cn/News/Details/94bf9063-a988-49d6-895a-80625efb3f65',
+  'https://english.idsse.cas.cn/pf/uv/202412/t20241219_895484.html',
+  'https://english.idsse.cas.cn/research/dset/ddt/scientific_instruments/',
+  'https://niot.res.in/niot_deepseatech_en.php',
+  'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2104039&lang=1&reg=3',
+  'https://www.isro.gov.in/ISRO_EN/Samudrayaan_Project.html',
+  'https://ropos.com/index.php/ropos-rov/ropos-specifications',
+];
+const srcUrls=new Set(Object.values(plat.sources).map(s=>s.url));
+ok('every pass 1 [direct] URL is a source',DIRECT.every(u=>srcUrls.has(u)),DIRECT.filter(u=>!srcUrls.has(u)));
+ok('placeholder pass 1 URLs were replaced',!JSON.stringify(plat.sources).includes('pass 1 item')&&!JSON.stringify(STAGE2.map(id=>byP[id])).includes('(NIWA page URL'));
 
 const srcHits=STAGE2.flatMap(id=>walkValues(byP[id]));
 ok('every stored Stage 2 value has a source_id that exists',srcHits.length===0,srcHits.slice(0,12));
