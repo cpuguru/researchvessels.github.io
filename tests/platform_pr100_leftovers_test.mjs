@@ -38,8 +38,8 @@ ok('HMRG institution exists under UH Manoa, not HURL',byI.hmrg&&byI.hmrg.parent_
 ok('DSL-120A operator is HMRG with a transfer source',dsl&&dsl.affiliations.some(a=>a.institution_id==='hmrg'&&a.role==='operator'&&a.source_id==='whoi-dsl120a-page')&&plat.sources['whoi-dsl120a-page']&&/towed-vehicles\/dsl-120a/.test(plat.sources['whoi-dsl120a-page'].url));
 ok('DSL-120A WHOI is developer not operator',dsl&&dsl.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='developer'&&a.source_id==='unols-dessc-dsl120a')&&!dsl.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='operator')&&!dsl.affiliations.some(a=>a.institution_id==='hurl'));
 ok('DSL-120A status stays Unknown',dsl&&dsl.status==='Unknown');
-ok('DSL-120A has no IMI120 alias',dsl&&!(dsl.aliases||[]).some(a=>/IMI-?120/i.test(a)));
-ok('DESSC and SOEST sources are https',['unols-dessc-dsl120a','soest-hmrg','soest-towed-sonar','uhmc-groups'].every(sid=>plat.sources[sid]&&/^https:\/\//.test(plat.sources[sid].url)));
+ok('DSL-120A alias IMI120 cites STRS and SOEST',dsl&&(dsl.aliases||[]).includes('IMI120')&&(dsl.source_ids||[]).includes('unols-strs-imi120')&&(dsl.source_ids||[]).includes('soest-towed-sonar')&&plat.sources['unols-strs-imi120']&&/formerly DSL 120A/.test(plat.sources['unols-strs-imi120'].title||'')&&/retired|offline|shut/.test(plat.sources['unols-strs-imi120'].note||'')&&/^https:\/\//.test(plat.sources['unols-strs-imi120'].url)&&/IMI120/.test(plat.sources['soest-towed-sonar'].note||''));
+ok('DESSC and SOEST sources are https',['unols-dessc-dsl120a','soest-hmrg','soest-towed-sonar','uhmc-groups','unols-strs-imi120'].every(sid=>plat.sources[sid]&&/^https:\/\//.test(plat.sources[sid].url)));
 
 const dv=byP['whoi-deep-venture'];
 const w=(dv.specs||[]).find(s=>s.canon==='width');
@@ -47,6 +47,8 @@ const h=(dv.specs||[]).find(s=>s.canon==='height');
 const len=(dv.specs||[]).find(s=>s.canon==='length');
 ok('Deep Venture length width and height are blank with conflict comments',len&&len.value==null&&w&&w.value==null&&h&&h.value==null&&/60 in/.test(w.comment)&&/56 in/.test(h.comment)&&w.source_id&&h.source_id);
 ok('Deep Venture status stays Unknown and cites both WHOI June 2026 pages',dv.status==='Unknown'&&/tested/.test(dv.status_basis)&&(dv.source_ids||[]).includes('whoi-alvin-recertified')&&plat.sources['whoi-alvin-recertified']&&/alvin-recertified/.test(plat.sources['whoi-alvin-recertified'].url)&&(dv.source_ids||[]).includes('whoi-deepventure-launch'));
+ok('Deep Venture has WHOI developer and operator',dv.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='developer')&&dv.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='operator'&&(a.source_id==='whoi-deepventure-launch'||a.source_id==='whoi-alvin-recertified')));
+ok('DSL-120A collection stays WHOI',dsl.collection==='WHOI');
 
 ok('every affiliation institution_id on the two records resolves', [dsl,dv].every(p=>(p.affiliations||[]).every(a=>byI[a.institution_id]&&a.source_id&&plat.sources[a.source_id])));
 ok('platform_count_direct matches direct affiliation counts',inst.institutions.every(i=>i.platform_count_direct===plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id===i.institution_id)).length));

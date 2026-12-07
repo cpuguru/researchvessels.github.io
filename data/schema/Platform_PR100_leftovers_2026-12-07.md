@@ -12,7 +12,9 @@ Public sources only. No operator contact. Ambiguous values were left unchanged a
 
 - Institution `hmrg` (Hawaii Mapping Research Group), parent `uh-manoa`, type lab. Reuses Stage 1 `uh-manoa`. Does not use `hurl` (different lab). No ROR id (v2 query 2026-12-07 returned none).
 - Affiliations: HMRG operator (`whoi-dsl120a-page`); WHOI developer (`unols-dessc-dsl120a`) with a former-operator note. Registry `RVP.ROLES` has no former-operator value (same pattern as Sea Cliff notes).
-- Status stays **Unknown**. Transfer is sourced; later in-service/retired language is mixed.
+- Status stays **Unknown** (Doug). Transfer is sourced; later in-service/retired language is mixed.
+- Alias **IMI120** (Doug: same vehicle as DSL-120A). UNOLS STRS listed `IMI120 (HMRG - formerly DSL 120A)`; live STRS is retired (checked 2026-12-07). SOEST towed-sonar page still lists IMI120 among HMRG systems.
+- `collection` stays `"WHOI"`. It is shown as Collection on the platform page, not as the operator. Operator comes from affiliations (`RVP.operatorLabel`).
 
 Sources:
 
@@ -20,6 +22,7 @@ Sources:
 - https://www.unols.org/sites/default/files/200705desap27.pdf : "Following the successful cruise, control of the 120A was transferred from DSL to HMRG."
 - https://www.soest.hawaii.edu/soestwp/tech/watercraft/towed-sonar-systems/ : "HMRG currently maintains and operates three towed bathymetric sidescan sonar systems (MR1, IMI120, IMI30)"
 - https://www.soest.hawaii.edu/UHMC/Groups-Projects.php : "past research groups like ... Hawaii Mapping Research Group (HMRG)" and "HMRG was a SOEST research group"
+- UNOLS STRS (offline) https://strs.unols.org/public/diu_ancil_fac_view.aspx?fac_id=100003 : "IMI120 (HMRG - formerly DSL 120A)"
 
 ## 2. Deep Venture width and height (`whoi-deep-venture`)
 
@@ -38,11 +41,13 @@ Call: the vehicle-page inch column matches 1.0 m and 1.3 m, so width/height are 
 
 **Before:** Unknown; Stage A did not treat the June 2026 dive as dated use.
 
-**After:** still **Unknown**. A dated June 2026 event is now cited, but WHOI pages disagree on operational dive versus test.
+**After:** still **Unknown** (Doug). A dated June 2026 event is cited, but WHOI pages disagree on operational dive versus test.
+
+WHOI is both **developer** (existing vehicle page) and **operator** (Doug), citing the 20 Nov 2026 launch release and the 1 Jul 2026 recertification release.
 
 Quotes:
 
 - Launch release: "This capability was demonstrated during a June 2026 expedition near Bermuda when it operated in conjunction with the human-occupied vehicle (HOV) Alvin. Before an Alvin dive, Deep Venture descended approximately 6,000 meters ... and collected high-resolution imagery of the seafloor"
 - Recertification 1 July 2026 https://www.whoi.edu/press-room/news-release/alvin-recertified/ : "During the same expedition, engineering and ship teams also tested a small autonomous underwater vehicle (AUV) known as Deep Venture"
 
-Apply with `python3 tools/apply_platform_pr100_leftovers.py`. `--validate` checks source_ids, HMRG parent, blank dimensions, and Unknown statuses.
+Apply with `python3 tools/apply_platform_pr100_leftovers.py`. `--validate` checks source_ids, HMRG parent, IMI120 alias, WHOI operator+developer on Deep Venture, blank dimensions, and Unknown statuses.

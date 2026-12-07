@@ -106,7 +106,17 @@ def sources_add() -> list:
             "source_type": "official",
             "published": None,
             "accessed": ACCESSED,
-            "note": "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. Does not name DSL-120A.",
+            "note": "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. Used with the UNOLS STRS listing as evidence that IMI120 is the same vehicle as DSL-120A.",
+        },
+        {
+            "source_id": "unols-strs-imi120",
+            "title": "UNOLS STRS: IMI120 (HMRG - formerly DSL 120A)",
+            "url": "https://strs.unols.org/public/diu_ancil_fac_view.aspx?fac_id=100003",
+            "publisher": "UNOLS Ship Time Request System",
+            "source_type": "register",
+            "published": None,
+            "accessed": ACCESSED,
+            "note": "Listed the ancillary facility as IMI120 (HMRG - formerly DSL 120A). Live STRS is retired (checked 2026-12-07); the listing text is kept from that STRS record. Doug confirmed IMI120 is the same vehicle as DSL-120A.",
         },
         {
             "source_id": "uhmc-groups",
@@ -172,16 +182,23 @@ def apply_dsl(p: dict) -> None:
         "SOEST pages still list HMRG towed systems including IMI120; the UH Marine Center lists HMRG among past groups. "
         "Those pages do not give a dated DSL-120A dive, so status stays Unknown."
     )
-    notes = p.setdefault("notes", [])
+    aliases = p.setdefault("aliases", [])
+    if "IMI120" not in aliases:
+        aliases.append("IMI120")
+    drop_notes = {
+        "SOEST towed-sonar page says HMRG currently maintains IMI120; it does not name DSL-120A. Live UNOLS STRS is shut down, so the IMI120 (formerly DSL 120A) listing was not stored as an alias.",
+    }
+    notes = [n for n in (p.get("notes") or []) if n not in drop_notes]
     extra_notes = [
         "WHOI page: the DSL-120A vehicle was successfully transitioned from NDSF/WHOI to the Hawaii Mapping Research Group (HMRG) in May 2007.",
         "UNOLS DESSC 2007 packet: after the March 2007 Atlantis cruise, control of the 120A was transferred from DSL to HMRG and the system was shipped to its new home port of Hawaii.",
         "Registry roles have no former-operator value. WHOI is kept as developer with a note; HMRG is the operator affiliation after 2007. HURL is a different UH lab and is not this operator.",
-        "SOEST towed-sonar page says HMRG currently maintains IMI120; it does not name DSL-120A. Live UNOLS STRS is shut down, so the IMI120 (formerly DSL 120A) listing was not stored as an alias.",
+        "Alias IMI120: UNOLS STRS listed IMI120 (HMRG - formerly DSL 120A). Live STRS is retired (checked 2026-12-07). SOEST towed-sonar page still lists IMI120 among HMRG systems. Doug confirmed IMI120 is the same vehicle.",
     ]
     for n in extra_notes:
         if n not in notes:
             notes.append(n)
+    p["notes"] = notes
     p["affiliations"] = [
         {
             "institution_id": "hmrg",
@@ -204,17 +221,22 @@ def apply_dsl(p: dict) -> None:
         "soest-hmrg",
         "soest-towed-sonar",
         "uhmc-groups",
+        "unols-strs-imi120",
     ]:
         ensure_source_id(p, sid)
     prov = p.setdefault("provenance", {})
     prov["last_verified"] = ACCESSED
-    gaps = prov.setdefault("gaps", [])
+    gaps = [
+        g
+        for g in (prov.get("gaps") or [])
+        if "Whether IMI120 is this same vehicle" not in g
+    ]
     for g in [
-        "Whether IMI120 is this same vehicle: SOEST names IMI120 as an HMRG towed system; live UNOLS STRS is shut down so the formerly DSL 120A label was not applied",
         "Whether HMRG still operates: SOEST towed-sonar page is present tense; UH Marine Center lists HMRG among past groups",
     ]:
         if g not in gaps:
             gaps.append(g)
+    prov["gaps"] = gaps
 
 
 def apply_deep_venture(p: dict) -> None:
@@ -250,6 +272,21 @@ def apply_deep_venture(p: dict) -> None:
             notes.append(n)
     for sid in ["whoi-deepventure", "whoi-deepventure-launch", "whoi-alvin-recertified"]:
         ensure_source_id(p, sid)
+    affs = p.setdefault("affiliations", [])
+    if not any(a.get("institution_id") == "whoi" and a.get("role") == "operator" for a in affs):
+        affs.append({
+            "institution_id": "whoi",
+            "role": "operator",
+            "source_id": "whoi-deepventure-launch",
+            "note": "WHOI 20 Nov 2026 launch release and 1 Jul 2026 Alvin recertification release describe WHOI teams deploying Deep Venture (companion dive / test on the June 2026 Bermuda expedition).",
+        })
+    if not any(a.get("institution_id") == "whoi" and a.get("role") == "developer" for a in affs):
+        affs.append({
+            "institution_id": "whoi",
+            "role": "developer",
+            "source_id": "whoi-deepventure",
+            "note": None,
+        })
     p.setdefault("provenance", {})["last_verified"] = ACCESSED
 
 
@@ -272,6 +309,17 @@ def patch_sitemap(inst_ids: list[str]) -> None:
 def apply(plat: dict, inst: dict) -> dict:
     for src in sources_add():
         add_source(plat, src)
+    sonar = plat["sources"].get("soest-towed-sonar")
+    if sonar is not None:
+        sonar["note"] = (
+            "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. "
+            "Used with the UNOLS STRS listing as evidence that IMI120 is the same vehicle as DSL-120A."
+        )
+    strs = plat["sources"].get("unols-strs-imi120")
+    if strs is not None:
+        for src in sources_add():
+            if src["source_id"] == "unols-strs-imi120":
+                strs.update(src)
     launch = plat["sources"].get("whoi-deepventure-launch")
     if launch is not None:
         launch["note"] = (
@@ -351,8 +399,10 @@ def validate(plat: dict, inst: dict) -> list:
         errors.append("dsl must not use HURL")
     if dsl.get("status") != "Unknown":
         errors.append("dsl status must stay Unknown")
-    if "IMI120" in (dsl.get("aliases") or []) or "IMI-120" in (dsl.get("aliases") or []):
-        errors.append("dsl must not store IMI120 alias without a live public page")
+    if "IMI120" not in (dsl.get("aliases") or []):
+        errors.append("dsl missing IMI120 alias")
+    if "unols-strs-imi120" not in (dsl.get("source_ids") or []):
+        errors.append("dsl missing unols-strs-imi120")
     for a in dsl.get("affiliations") or []:
         if not a.get("source_id") or a["source_id"] not in plat["sources"]:
             errors.append(f"dsl affiliation {a.get('institution_id')} missing source")
@@ -366,6 +416,11 @@ def validate(plat: dict, inst: dict) -> list:
             errors.append(f"deep venture {canon} missing source_id")
     if dv.get("status") != "Unknown":
         errors.append("deep venture status must stay Unknown")
+    dv_roles = {(a.get("institution_id"), a.get("role")) for a in dv.get("affiliations") or []}
+    if ("whoi", "developer") not in dv_roles:
+        errors.append("deep venture missing whoi developer")
+    if ("whoi", "operator") not in dv_roles:
+        errors.append("deep venture missing whoi operator")
     if "whoi-alvin-recertified" not in (dv.get("source_ids") or []):
         errors.append("deep venture missing alvin recertification source")
     for sid in [s["source_id"] for s in sources_add()]:

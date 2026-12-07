@@ -2800,7 +2800,7 @@
    "source_type": "official",
    "published": null,
    "accessed": "2026-12-07",
-   "note": "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. Does not name DSL-120A."
+   "note": "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. Used with the UNOLS STRS listing as evidence that IMI120 is the same vehicle as DSL-120A."
   },
   "uhmc-groups": {
    "source_id": "uhmc-groups",
@@ -2821,6 +2821,16 @@
    "published": "2026-07-01",
    "accessed": "2026-12-07",
    "note": "Same June 2026 Bermuda expedition as the Deep Venture launch release. Describes Deep Venture as tested by engineering and ship teams, not as an operational science dive."
+  },
+  "unols-strs-imi120": {
+   "source_id": "unols-strs-imi120",
+   "title": "UNOLS STRS: IMI120 (HMRG - formerly DSL 120A)",
+   "url": "https://strs.unols.org/public/diu_ancil_fac_view.aspx?fac_id=100003",
+   "publisher": "UNOLS Ship Time Request System",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "Listed the ancillary facility as IMI120 (HMRG - formerly DSL 120A). Live STRS is retired (checked 2026-12-07); the listing text is kept from that STRS record. Doug confirmed IMI120 is the same vehicle as DSL-120A."
   }
  },
  "platforms": [
@@ -8338,6 +8348,12 @@
      "role": "developer",
      "source_id": "whoi-deepventure",
      "note": null
+    },
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-deepventure-launch",
+     "note": "WHOI 20 Nov 2026 launch release and 1 Jul 2026 Alvin recertification release describe WHOI teams deploying Deep Venture (companion dive / test on the June 2026 Bermuda expedition)."
     }
    ],
    "commissioned": null,
@@ -8576,7 +8592,8 @@
    "name": "DSL-120A sonar",
    "display_name": "DSL-120A sonar",
    "aliases": [
-    "DSL-120A (ROV)"
+    "DSL-120A (ROV)",
+    "IMI120"
    ],
    "distinct_from": [],
    "platform_class": "towed",
@@ -8672,7 +8689,7 @@
     "WHOI page: the DSL-120A vehicle was successfully transitioned from NDSF/WHOI to the Hawaii Mapping Research Group (HMRG) in May 2007.",
     "UNOLS DESSC 2007 packet: after the March 2007 Atlantis cruise, control of the 120A was transferred from DSL to HMRG and the system was shipped to its new home port of Hawaii.",
     "Registry roles have no former-operator value. WHOI is kept as developer with a note; HMRG is the operator affiliation after 2007. HURL is a different UH lab and is not this operator.",
-    "SOEST towed-sonar page says HMRG currently maintains IMI120; it does not name DSL-120A. Live UNOLS STRS is shut down, so the IMI120 (formerly DSL 120A) listing was not stored as an alias."
+    "Alias IMI120: UNOLS STRS listed IMI120 (HMRG - formerly DSL 120A). Live STRS is retired (checked 2026-12-07). SOEST towed-sonar page still lists IMI120 among HMRG systems. Doug confirmed IMI120 is the same vehicle."
    ],
    "source_ids": [
     "whoi-dsl120a-spec",
@@ -8681,7 +8698,8 @@
     "unols-dessc-dsl120a",
     "soest-hmrg",
     "soest-towed-sonar",
-    "uhmc-groups"
+    "uhmc-groups",
+    "unols-strs-imi120"
    ],
    "affiliations": [
     {
@@ -8709,7 +8727,6 @@
     "last_verified": "2026-12-07",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": [
-     "Whether IMI120 is this same vehicle: SOEST names IMI120 as an HMRG towed system; live UNOLS STRS is shut down so the formerly DSL 120A label was not applied",
      "Whether HMRG still operates: SOEST towed-sonar page is present tense; UH Marine Center lists HMRG among past groups"
     ]
    },
