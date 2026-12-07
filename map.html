@@ -102,11 +102,17 @@
 </div></div>
 </div>
 <div class="card mb-2" id="cm-panel" aria-labelledby="cm-h"><div class="card-body py-2">
- <h2 class="h6 mb-2" id="cm-h">Ships and cruises in this time window</h2>
- <p class="small text-body-secondary mb-2" id="cm-win-help">Lists every ship in the 2021-2025 worldwide AIS set with day lines in this window, and every compiled cruise for those ships that overlaps the window. Match badges come from the cruise-match proof of concept.</p>
- <div class="row g-2 mb-2">
-  <div class="col-6"><label class="form-label fw-semibold small mb-1" for="cm-d0">Window start</label><input class="form-control form-control-sm" type="date" id="cm-d0" min="2021-08-09" max="2025-04-17" value="2021-08-09" aria-describedby="cm-win-help"></div>
-  <div class="col-6"><label class="form-label fw-semibold small mb-1" for="cm-d1">Window end</label><input class="form-control form-control-sm" type="date" id="cm-d1" min="2021-08-09" max="2025-04-17" value="2025-04-17" aria-describedby="cm-win-help"></div>
+ <h2 class="h6 mb-2" id="cm-h">Ships and cruises in this year</h2>
+ <p class="small text-body-secondary mb-2" id="cm-win-help">Lists every ship in the 2021-2025 worldwide AIS set with day lines in the selected year, and every compiled cruise for those ships that overlaps that year. 2021 starts 9 Aug and 2025 ends 17 Apr. Match badges come from the cruise-match proof of concept.</p>
+ <div class="mb-2"><label class="form-label fw-semibold small mb-1" for="cm-year">Year</label>
+  <select class="form-select form-select-sm" id="cm-year" aria-describedby="cm-win-help">
+   <option value="" selected>All years</option>
+   <option value="2021">2021 (from 9 Aug)</option>
+   <option value="2022">2022</option>
+   <option value="2023">2023</option>
+   <option value="2024">2024</option>
+   <option value="2025">2025 (to 17 Apr)</option>
+  </select>
  </div>
  <p class="small mb-2" id="cm-win-totals" aria-live="polite"></p>
  <div class="mb-2"><button type="button" class="btn btn-outline-secondary btn-sm" id="cm-csv">Download list (CSV)</button></div>
@@ -115,7 +121,7 @@
  <button type="button" class="btn btn-outline-secondary btn-sm" id="cm-clear" aria-label="Clear cruise match">Clear</button>
  <p class="small text-body-secondary mb-0 mt-2" id="cm-status" aria-live="polite"></p>
  <div class="mt-2" id="cm-card" hidden></div>
- <div class="mt-3" id="cm-win" aria-label="Ships with worldwide AIS day lines in this window"></div>
+ <div class="mt-3" id="cm-win" aria-label="Ships with worldwide AIS day lines in this year"></div>
 </div></div>
 </div>
 </div>
@@ -205,13 +211,56 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const TW_D0='2021-08-09',TW_D1='2025-04-17';
  const TW_CSV=['ship_id','ship_name','ais_days','cruise_id','start','end','ports','level','data_url'];
- const twYearsNeeded=(d0,d1)=>{
-  const a=isoDay(d0),b=isoDay(d1);
-  if(!a||!b)return [];
+ const TW_YEARS=['2021','2022','2023','2024','2025'];
+ const twParseYear=raw=>{
+  const s=String(raw==null?'':raw).trim();
+  if(!s||/^(all|\*|any)$/i.test(s))return '';
+  return TW_YEARS.indexOf(s)>=0?s:'';
+ };
+ const twYearSpan=year=>{
+  const y=twParseYear(year);
+  if(!y)return [TW_D0,TW_D1];
+  if(y==='2021')return [TW_D0,'2021-12-31'];
+  if(y==='2025')return ['2025-01-01',TW_D1];
+  return [y+'-01-01',y+'-12-31'];
+ };
+ const twInYear=(start,end,year)=>{
+  const sp=twYearSpan(year);
+  return datesOverlap(start,end,sp[0],sp[1]);
+ };
+ const twYearsNeeded=year=>{
+  const sp=twYearSpan(year),a=sp[0],b=sp[1];
   const y0=Math.min(+a.slice(0,4),+b.slice(0,4)),y1=Math.max(+a.slice(0,4),+b.slice(0,4));
   const out=[];
   for(let y=y0-1;y<=y1;y++)if(y>=1954&&y<=2027)out.push(y);
   return out;
+ };
+ const twPointInBbox=(p,b)=>Array.isArray(p)&&typeof p[0]==='number'&&typeof p[1]==='number'&&p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
+ const twFeatureHitsBbox=(f,box)=>{
+  if(!Array.isArray(box)||box.length<4)return true;
+  const g=f&&f.geometry;if(!g)return false;
+  if(g.type==='Point')return twPointInBbox(g.coordinates,box);
+  if(g.type==='MultiPoint'||g.type==='LineString')return (g.coordinates||[]).some(p=>twPointInBbox(p,box));
+  if(g.type==='MultiLineString')return (g.coordinates||[]).some(l=>Array.isArray(l)&&l.some(p=>twPointInBbox(p,box)));
+  return false;
+ };
+ const twCompose=(features,opt)=>{
+  const o=opt||{};
+  const year=twParseYear(o.year);
+  const box=Array.isArray(o.bbox)&&o.bbox.length>=4?o.bbox:null;
+  const cruise=o.cruise&&typeof o.cruise==='object'?o.cruise:null;
+  const vid=cruise?cruise.vid:(o.vid||'');
+  return (features||[]).filter(f=>{
+   const pr=(f&&f.properties)||{};
+   if(cruise){
+    if(pr.vid!==cruise.vid)return false;
+    return datesOverlap(pr.start,pr.end,cruise.start,cruise.end);
+   }
+   if(vid&&pr.vid!==vid)return false;
+   if(!twInYear(pr.start,pr.end,year))return false;
+   if(box&&!twFeatureHitsBbox(f,box))return false;
+   return true;
+  });
  };
  const twCruiseId=row=>{
   if(!row||typeof row!=='object')return '';
@@ -248,7 +297,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const twCsvForbidden=k=>/^(lat|lon|latitude|longitude|mmsi|time|timestamp|coord|coords|coordinates|geometry)$/i.test(String(k||''));
  /* /cruise-match-helpers */
  const CM={sel:null,cruises:[],ships:[],note:'',aisIds:null,loaded:false,busy:false,fitted:false,paint:null};
- const TW={d0:TW_D0,d1:TW_D1,vid:'',rows:[],years:{},busy:false,timer:null,fromDates:false,gen:0};
+ const TW={year:'',d0:TW_D0,d1:TW_D1,vid:'',rows:[],years:{},busy:false,timer:null,fromDates:false,gen:0};
  const spanMonths=(dates,year)=>{
   const hit=DATE_SPAN.exec(String(dates||''));
   if(hit){
@@ -311,7 +360,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const wantTimeSpeed=parseSpeed(RV.qs('tspd'),TIME_SPEEDS,2);
  const wantCruise=parseCruiseKey(RV.qs('pc'));
  const wantCruiseMatch=parseCruiseId(RV.qs('cruise'));
- const wantD0=isoDay(RV.qs('d0')),wantD1=isoDay(RV.qs('d1'));
+ const wantYear=twParseYear(RV.qs('year'));
  const wantCruisePlay=flagOn(RV.qs('cplay'));
  const wantCruiseSpeed=parseSpeed(RV.qs('cspd'),CRUISE_SPEEDS,60);
  const wantCruiseIndex=parsePointIndex(RV.qs('pi'));
@@ -332,7 +381,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('hidden.bs.collapse',bump);
  }
  const boxgj=b=>({type:'FeatureCollection',features:b?[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]]]}}]:[]});
- function refresh(){if(map&&map.getSource('box'))map.getSource('box').setData(boxgj(bbox));if(bbox){areaHead();trkResults();aisResults();depResults()}}
+ function refresh(){if(map&&map.getSource('box'))map.getSource('box').setData(boxgj(bbox));if(WW&&WW.on&&WW.ready)wwTimeFilter();if(bbox){areaHead();trkResults();aisResults();depResults()}}
  /* Area header (DOM/text only). The ship list comes from the imported cruise tracks (trkResults) and the
     optional uncrewed layer (depResults); there are no position dots on this page any more. */
  function areaHead(){
@@ -643,10 +692,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(TW.vid)parts.push(['==',['get','vid'],TW.vid]);
   parts.push(['<=',['get','m0'],TIME.t1]);
   parts.push(['>=',['get','m1'],TIME.t0]);
-  if(TW.d0&&TW.d1){
-   parts.push(['<=',['slice',['get','start'],0,10],TW.d1]);
-   parts.push(['>=',['slice',['get','end'],0,10],TW.d0]);
-  }
+  const sp=twYearSpan(TW.year);
+  parts.push(['<=',['slice',['get','start'],0,10],sp[1]]);
+  parts.push(['>=',['slice',['get','end'],0,10],sp[0]]);
   return parts;
  }
  function cruiseFlatten(f){
@@ -1073,8 +1121,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(PLAY.speed!==60)u.set('cspd',String(PLAY.speed));
   }
   if(CM.sel)u.set('cruise',CM.sel.id);
-  if(TW.d0&&TW.d0!==TW_D0)u.set('d0',TW.d0);
-  if(TW.d1&&TW.d1!==TW_D1)u.set('d1',TW.d1);
+  if(TW.year)u.set('year',TW.year);
   if(map){
    try{
     const c=map.getCenter(),z=map.getZoom();
@@ -1089,39 +1136,39 @@ document.addEventListener('DOMContentLoaded',()=>{
    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
   }catch(err){}
  }
- window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:knownVessel($('ais-ship').value),want:knownVessel($('ais-ship').value)||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing,cruise:CM.sel?CM.sel.id:''}};
- window.__rvMapParse={parseBbox,parseLayers:raw=>[...parseLayers(raw)],knownVessel,parseLon,parseLat,parseZoom,parseYear,parseMonth,parseSpeed,parsePointIndex,parseCruiseKey,parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twYearsNeeded,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,fmtMonth,LAYER_NAMES,TIME_SPEEDS,CRUISE_SPEEDS,SCHEDULE_LON_MAX:340};
+ window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:knownVessel($('ais-ship').value),want:knownVessel($('ais-ship').value)||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing,cruise:CM.sel?CM.sel.id:'',year:TW.year||''}};
+ window.__rvMapParse={parseBbox,parseLayers:raw=>[...parseLayers(raw)],knownVessel,parseLon,parseLat,parseZoom,parseYear,parseMonth,parseSpeed,parsePointIndex,parseCruiseKey,parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,TW_YEARS,fmtMonth,LAYER_NAMES,TIME_SPEEDS,CRUISE_SPEEDS,SCHEDULE_LON_MAX:340};
  window.__rvTime={TIME,PLAY,ym,ymLabel,fmtMonth,parseMonth,spanMonths,isoMonths,monthsOverlap,featureSpan,featureOverlaps,timeBounds,timeClampWindow,timeWindowText,cruiseFlatten,cruisePrefix,cruisePointAt,startCruise:cruiseStart,filterCruises:(feats,t0,t1,y0,y1)=>(feats||[]).filter(f=>{const y=yOf(f),okY=y==null||((y0==null||y>=y0)&&(y1==null||y<=y1));return okY&&featureOverlaps(f.properties,t0,t1)})};
- function wwShown(){
-  const y=$('ais-year').value,id=$('ais-ship').value;
-  return WW.features.filter(f=>{
+ function wwList(){
+  const y=$('ais-year')&&$('ais-year').value,id=$('ais-ship')&&$('ais-ship').value;
+  const vid=CM.sel?CM.sel.vid:(TW.vid||(aisVidOk(id)?id:''));
+  return twCompose(WW.features||[],{
+   year:CM.sel?'':TW.year,
+   bbox:CM.sel?null:bbox,
+   vid,
+   cruise:CM.sel||null
+  }).filter(f=>{
+   if(CM.sel)return true;
    const pr=f.properties||{};
-   if(CM.sel){
-    if(pr.vid!==CM.sel.vid)return false;
-    return datesOverlap(pr.start,pr.end,CM.sel.start,CM.sel.end);
-   }
    if(y&&pr.year!==y)return false;
-   if(aisVidOk(id)&&pr.vid!==id)return false;
-   if(TW.vid&&pr.vid!==TW.vid)return false;
    if(!featureOverlaps(pr,TIME.t0,TIME.t1))return false;
-   if(TW.d0&&TW.d1&&!datesOverlap(pr.start,pr.end,TW.d0,TW.d1))return false;
    return true;
   });
  }
+ function wwShown(){return wwList()}
  function wwTimeFilter(){
   if(!map||!WW.on||!WW.ready||!map.getSource('aisg'))return;
-  if(!WW.posted){map.getSource('aisg').setData({type:'FeatureCollection',features:WW.features});WW.posted=true}
-  const base=wwFilterExpr();
-  ['aisg','aisg-hit'].forEach(l=>{if(map.getLayer(l))map.setFilter(l,base)});
-  if(map.getLayer('aisg-pt')){
-   const pt=['all',['any',['==',['get','kind'],'stay'],['==',['get','kind'],'fix']]].concat(base.slice(1));
-   map.setFilter('aisg-pt',pt);
-  }
-  const list=wwShown();
-  const vis=list.length?'visible':'none';
-  ['aisg','aisg-hit','aisg-pt'].forEach(l=>{if(map.getLayer(l))map.setLayoutProperty(l,'visibility',vis)});
-  const y=$('ais-year').value,ships=new Set(list.map(f=>f.properties&&f.properties.vid).filter(aisVidOk)),label=y||'All years';
-  wwStatus(list.length?(label+': '+ships.size+' vessels, '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
+  const list=wwList();
+  map.getSource('aisg').setData({type:'FeatureCollection',features:list});
+  WW.posted=true;
+  ['aisg','aisg-hit'].forEach(l=>{if(map.getLayer(l))map.setFilter(l,null)});
+  if(map.getLayer('aisg-pt'))map.setFilter('aisg-pt',['any',['==',['get','kind'],'stay'],['==',['get','kind'],'fix']]);
+  ['aisg','aisg-hit','aisg-pt'].forEach(l=>{if(map.getLayer(l))map.setLayoutProperty(l,'visibility','visible')});
+  const yAis=$('ais-year')&&$('ais-year').value;
+  const label=TW.year||yAis||'All years';
+  const ships=new Set(list.map(f=>f.properties&&f.properties.vid).filter(aisVidOk));
+  const area=bbox?' in this area':'';
+  wwStatus(list.length?(label+area+': '+ships.size+' vessel'+(ships.size===1?'':'s')+', '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+area+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
   window.__wwFeatures=list;
  }
  function wwBounds(list){
@@ -1147,12 +1194,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!WW.on){wwStatus('Off. Turn this on to load AIS position data for 2021 to 2025. Nothing is loaded until then.');return}
   if(!WW.ready)return;
   stampWw();
-  const y=$('ais-year').value,list=wwShown();
   wwTimeFilter();
-  const ships=new Set(list.map(f=>f.properties&&f.properties.vid).filter(aisVidOk));
-  const label=y||'All years';
-  wwStatus(list.length?(label+': '+ships.size+' vessels, '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
-  window.__wwFeatures=list;
+  const list=wwShown();
   twDebounce(twRefresh,200);
   if(!map||!list.length||bbox||viewFromUrl||WW.fitted||CM.sel)return;
   const bb=wwBounds(list);
@@ -1333,6 +1376,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  function cmSelect(cruise,fromUrl){
   if(!cruise){cmClear(fromUrl);return}
   CM.sel=cruise;CM.fitted=false;
+  if(!twInYear(cruise.start,cruise.end,TW.year)){
+   const y0=String(cruise.start||'').slice(0,4),y1=String(cruise.end||'').slice(0,4);
+   TW.year=(y0===y1&&TW_YEARS.indexOf(y0)>=0)?y0:'';
+   const pair=twYearSpan(TW.year);
+   TW.d0=pair[0];TW.d1=pair[1];
+   if($('cm-year'))$('cm-year').value=TW.year;
+  }
   if($('cm-ship').value!==cruise.vid){$('cm-ship').value=cruise.vid;cmFillCruises()}
   $('cm-cruise').value=cruise.id;
   const lines=cmDayLines(cruise);
@@ -1387,27 +1437,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   clearTimeout(TW.timer);
   TW.timer=setTimeout(fn,ms==null?300:ms);
  }
- function twReadDates(){
-  const a=isoDay($('cm-d0')&&$('cm-d0').value)||TW_D0;
-  const b=isoDay($('cm-d1')&&$('cm-d1').value)||TW_D1;
-  let d0=a,d1=b;if(d0>d1){const t=d0;d0=d1;d1=t}
-  if(d0<TW_D0)d0=TW_D0;if(d1>TW_D1)d1=TW_D1;if(d0>d1)d0=d1;
-  return [d0,d1];
+ function twReadYear(){
+  return twParseYear($('cm-year')&&$('cm-year').value);
  }
- function twApplyDates(fromUrl){
-  const pair=twReadDates();
-  TW.d0=pair[0];TW.d1=pair[1];
-  if($('cm-d0'))$('cm-d0').value=TW.d0;
-  if($('cm-d1'))$('cm-d1').value=TW.d1;
+ function twSyncTimeFromYear(){
+  if(!TW.year){TIME.t0=TIME.lo;TIME.t1=TIME.hi;return}
   const m0=parseMonth(TW.d0.slice(0,7)),m1=parseMonth(TW.d1.slice(0,7));
-  if(m0!=null&&m1!=null){
-   TW.fromDates=true;
-   const w=timeClampWindow(m0,m1);
-   TIME.t0=w[0];TIME.t1=w[1];
-   timeApply(false);
-   TW.fromDates=false;
-  }
-  if(!fromUrl)writeUrl();
+  if(m0==null||m1==null)return;
+  const w=timeClampWindow(m0,m1);
+  TIME.t0=w[0];TIME.t1=w[1];
+ }
+ function twApplyYear(fromUrl){
+  TW.year=twReadYear();
+  const pair=twYearSpan(TW.year);
+  TW.d0=pair[0];TW.d1=pair[1];
+  if($('cm-year'))$('cm-year').value=TW.year;
+  const syncTime=!fromUrl||(wantTime0==null&&wantTime1==null);
+  TW.fromDates=true;
+  if(syncTime){twSyncTimeFromYear();timeSetInputs()}
+  if(fromUrl){
+   if(WW.on&&WW.ready)wwTimeFilter();
+  }else timeApply(false);
+  TW.fromDates=false;
   twRefresh();
  }
  function twAisDays(vid){
@@ -1416,7 +1467,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   WW.features.forEach(f=>{
    const pr=f.properties||{};
    if(pr.vid!==vid||pr.kind!=='track')return;
-   if(!datesOverlap(pr.start,pr.end,TW.d0,TW.d1))return;
+   if(!twInYear(pr.start,pr.end,TW.year))return;
+   if(bbox&&!twFeatureHitsBbox(f,bbox))return;
    const day=isoDay(pr.start);if(day)days.add(day);
   });
   return days.size;
@@ -1427,7 +1479,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   WW.features.forEach(f=>{
    const pr=f.properties||{},g=f.geometry||{};
    if(pr.kind!=='track'||g.type!=='MultiLineString'||!aisVidOk(pr.vid))return;
-   if(!datesOverlap(pr.start,pr.end,TW.d0,TW.d1))return;
+   if(!twInYear(pr.start,pr.end,TW.year))return;
+   if(bbox&&!twFeatureHitsBbox(f,bbox))return;
    const vid=String(pr.vid);
    hits.set(vid,(hits.get(vid)||0)+1);
   });
@@ -1451,7 +1504,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  async function twLoadYears(){
   if(!RV.aisFetchOk())return;
-  const years=twYearsNeeded(TW.d0,TW.d1);
+  const years=twYearsNeeded(TW.year);
   const missing=years.filter(y=>!Object.prototype.hasOwnProperty.call(TW.years,String(y)));
   if(!missing.length)return;
   await Promise.all(missing.map(async y=>{
@@ -1469,9 +1522,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function twEntries(){
   const out=[],seen=new Set();
-  twYearsNeeded(TW.d0,TW.d1).forEach(y=>{
+  twYearsNeeded(TW.year).forEach(y=>{
    (TW.years[String(y)]||[]).forEach(c=>{
-    if(!datesOverlap(c.start,c.end,TW.d0,TW.d1))return;
+    if(!twInYear(c.start,c.end,TW.year))return;
     const k=c.vid+'|'+c.id+'|'+c.start+'|'+c.end;
     if(seen.has(k))return;seen.add(k);out.push(c);
    });
@@ -1513,7 +1566,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const a=document.createElement('a');
   const href=URL.createObjectURL(blob);
   a.setAttribute('href',href);
-  a.setAttribute('download','ships-cruises-'+TW.d0+'-to-'+TW.d1+'.csv');
+  a.setAttribute('download',TW.year?'ships-cruises-'+TW.year+'.csv':'ships-cruises-all-years.csv');
   a.rel='noopener';
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(href),1000);
@@ -1546,7 +1599,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   det.dataset.filled='1';
   const box=document.createElement('ul');box.className='list-unstyled small mb-2 ms-1';
   if(!ship.cruises.length){
-   const li=document.createElement('li');li.className='text-body-secondary';li.textContent='No compiled cruises in this window.';box.append(li);
+   const li=document.createElement('li');li.className='text-body-secondary';li.textContent='No compiled cruises in this year.';box.append(li);
   }else{
    ship.cruises.forEach(c=>{
     const li=document.createElement('li');li.className='mb-2';
@@ -1588,7 +1641,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  async function twRefresh(){
   const my=++TW.gen;
-  const pair=twReadDates();TW.d0=pair[0];TW.d1=pair[1];
+  const pair=twYearSpan(TW.year);TW.d0=pair[0];TW.d1=pair[1];
   if(!WW.ready){
    const tot=$('cm-win-totals');if(tot)tot.textContent='Worldwide AIS is still loading.';
    return;
@@ -1632,7 +1685,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(hit)cmSelect(hit);else{CM.sel=null;cmCard(null);cmPaint(false);drawScheduleBbox(null);if(WW.on&&WW.ready)wwTimeFilter();writeUrl()}
  });
  $('cm-clear').addEventListener('click',()=>cmClear(false));
- ['cm-d0','cm-d1'].forEach(id=>$(id).addEventListener('change',()=>twDebounce(()=>twApplyDates(false),300)));
+ if($('cm-year'))$('cm-year').addEventListener('change',()=>twApplyYear(false));
  $('cm-csv').addEventListener('click',twDownload);
  if(map)map.on('load',()=>{
   map.addSource('aisg',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0});
@@ -1743,9 +1796,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('time-speed').value=String(wantTimeSpeed);
  $('cruise-speed').value=String(wantCruiseSpeed);
  timeSyncBounds(true);
- if(wantD0)$('cm-d0').value=wantD0;
- if(wantD1)$('cm-d1').value=wantD1;
- twApplyDates(true);
+ if(wantYear&&$('cm-year'))$('cm-year').value=wantYear;
+ twApplyYear(true);
  if(wantTimePlay&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
   TIME.speed=wantTimeSpeed;timePlay();
  }

@@ -54,9 +54,9 @@ const unmatched=[...ships].filter(id=>!manIds.has(id));
 ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===0&&ships.size>0,unmatched.slice(0,8));
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded'));
+ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear'));
 let H=null;
-try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twYearsNeeded,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1};')()}catch(err){H={__err:String(err&&err.message||err)}}
+try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,TW_YEARS};')()}catch(err){H={__err:String(err&&err.message||err)}}
 ok('deep-link parser accepts cruise ids and drops hostile values',
   H&&!H.__err
   &&H.parseCruiseId('TN440')==='TN440'
@@ -67,7 +67,10 @@ ok('deep-link parser accepts cruise ids and drops hostile values',
   &&H.parseCruiseId('javascript:alert(1)')===''
   &&H.parseCruiseId('MV-0423:HRS2510')===''
   &&H.parseCruiseId('')===''
-  &&/RV\.qs\('cruise'\)/.test(mapHtml),
+  &&/RV\.qs\('cruise'\)/.test(mapHtml)
+  &&/RV\.qs\('year'\)/.test(mapHtml)
+  &&!/RV\.qs\('d0'\)/.test(mapHtml)
+  &&!/RV\.qs\('d1'\)/.test(mapHtml),
   H&&H.__err?H:null);
 ok('date overlap is inclusive on YYYY-MM-DD',
   H&&H.datesOverlap('2022-01-01T00:00Z','2022-01-10T12:00Z','2022-01-10','2022-01-20')
@@ -121,26 +124,35 @@ ok('new cruise-match markup and helpers do not use innerHTML',
   &&/replaceChildren/.test(helperToEnd));
 ok('new cruise-match text has no em dash or en dash',
   !DASH.test(panel)&&!DASH.test(helperToEnd)&&!DASH.test(method)
-  &&!DASH.test(guide.slice(guide.indexOf('Ships and cruises in this time window')))
+  &&!DASH.test(guide.slice(guide.indexOf('Ships and cruises in this year')))
   &&!DASH.test(about.slice(about.indexOf('data/cruise_index.json'),about.indexOf('data/cruise_index.json')+800)));
 ok('Worldwide AIS layer is on by default with no cruise selected',
   /id="aisg-on"[^>]*\bchecked\b/.test(mapHtml)
   &&/wantAisg=true/.test(mapHtml)
   &&/id="cm-ship"[^>]*>\s*<option value="">Choose a ship<\/option>/.test(mapHtml)
   &&/CM=\{sel:null/.test(mapHtml));
-ok('cruise match panel has accessible labels, date inputs, and a Clear button',
+ok('cruise match panel has accessible labels, a Year select, and a Clear button',
   /<label[^>]+for="cm-ship">Ship<\/label>/.test(mapHtml)
   &&/<label[^>]+for="cm-cruise">Cruise<\/label>/.test(mapHtml)
-  &&/<label[^>]+for="cm-d0">Window start<\/label>/.test(mapHtml)
-  &&/<label[^>]+for="cm-d1">Window end<\/label>/.test(mapHtml)
-  &&/<input[^>]*type="date"[^>]*id="cm-d0"/.test(mapHtml)
-  &&/<input[^>]*type="date"[^>]*id="cm-d1"/.test(mapHtml)
+  &&/<label[^>]+for="cm-year">Year<\/label>/.test(mapHtml)
+  &&/<select[^>]*id="cm-year"/.test(mapHtml)
+  &&/<option value="" selected>All years<\/option>/.test(mapHtml)
+  &&/<option value="2021">2021 \(from 9 Aug\)<\/option>/.test(mapHtml)
+  &&/<option value="2022">2022<\/option>/.test(mapHtml)
+  &&/<option value="2023">2023<\/option>/.test(mapHtml)
+  &&/<option value="2024">2024<\/option>/.test(mapHtml)
+  &&/<option value="2025">2025 \(to 17 Apr\)<\/option>/.test(mapHtml)
+  &&!/id="cm-d0"/.test(mapHtml)
+  &&!/id="cm-d1"/.test(mapHtml)
+  &&!/<input[^>]*type="date"/.test(panel)
   &&/id="cm-clear"[^>]*aria-label="Clear cruise match"/.test(mapHtml)
-  &&/Ships and cruises in this time window/.test(mapHtml)
-  &&/id="cm-csv"/.test(mapHtml));
+  &&/Ships and cruises in this year/.test(mapHtml)
+  &&/id="cm-csv"/.test(mapHtml)
+  &&/ships-cruises-all-years\.csv/.test(mapHtml)
+  &&/ships-cruises-'\+TW\.year\+'/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
-ok('guide map section mentions the time-window list and the ?cruise= deep link',
-  /Ships and cruises in this time window/.test(guide)&&guide.includes('?cruise=')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)'));
+ok('guide map section mentions the year list, ?year=, and the ?cruise= deep link',
+  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')
@@ -176,14 +188,24 @@ ok('other right-column tools are hidden for the proof of concept and stay in the
 const r2rSample={id:'r2r:TN440',r2r_cruise_id:'TN440',source:{type:'r2r',url:'https://www.rvdata.us/search/cruise/TN440'},ports:{depart:{raw:'San Diego'},arrive:{raw:'San Diego'}}};
 const wcvpSample={id:'wcvp:abc',source:{type:'wcvp',url:'https://marineops.oregonstate.edu/west-coast-van-pool'}};
 const mfpSample={id:'mfp:noaa:1',source:{type:'mfp',url:'https://www.mfp.us/programme/gridtimeline'}};
-ok('window overlap is inclusive and year shards include the previous year',
+ok('year overlap is inclusive and year shards include the previous year',
   H&&!H.__err
   &&H.datesOverlap('2022-03-01','2022-03-10','2022-03-10','2022-03-20')
   &&!H.datesOverlap('2022-03-01','2022-03-09','2022-03-10','2022-03-20')
   &&H.TW_D0==='2021-08-09'&&H.TW_D1==='2025-04-17'
-  &&JSON.stringify(H.twYearsNeeded('2022-03-01','2022-03-31'))==='[2021,2022]'
-  &&H.twYearsNeeded('2021-08-09','2025-04-17').indexOf(2020)>=0
-  &&H.twYearsNeeded('2021-08-09','2025-04-17').indexOf(2025)>=0);
+  &&JSON.stringify(H.TW_YEARS)==='["2021","2022","2023","2024","2025"]'
+  &&H.twParseYear('2022')==='2022'
+  &&H.twParseYear('all')===''
+  &&H.twParseYear('2019')===''
+  &&H.twParseYear('2022-01-01')===''
+  &&JSON.stringify(H.twYearSpan('2021'))==='["2021-08-09","2021-12-31"]'
+  &&JSON.stringify(H.twYearSpan('2025'))==='["2025-01-01","2025-04-17"]'
+  &&H.twInYear('2021-08-09','2021-08-09','2021')
+  &&!H.twInYear('2021-08-08','2021-08-08','2021')
+  &&H.twInYear('2021-12-15','2022-01-10','2022')
+  &&JSON.stringify(H.twYearsNeeded('2022'))==='[2021,2022]'
+  &&H.twYearsNeeded('').indexOf(2020)>=0
+  &&H.twYearsNeeded('').indexOf(2025)>=0);
 ok('schedule data links use stored R2R repository URLs and never invent other hosts',
   H&&H.twDataUrl(r2rSample)==='https://www.rvdata.us/search/cruise/TN440'
   &&H.twDataUrl(wcvpSample)===''
@@ -204,6 +226,35 @@ ok('CSV header is ids, dates, ports, level, and link only, with no coordinate, t
   &&/Download list \(CSV\)/.test(panel)
   &&/twCsvText/.test(helperToEnd)
   &&!/innerHTML/.test(helperToEnd));
+
+const mab=[-76,36,-72,40];
+const feat=(vid,day,coords)=>({type:'Feature',properties:{vid,kind:'track',start:day,end:day},geometry:{type:'MultiLineString',coordinates:[coords]}});
+const feats=[
+  feat('MV-0001','2022-03-01',[[-74,38],[-73.5,38.2]]),
+  feat('MV-0001','2024-06-01',[[-74,38],[-73.5,38.2]]),
+  feat('MV-0002','2022-06-01',[[-90,25],[-89,25]]),
+  feat('MV-0003','2021-08-10',[[-75,37],[-74.5,37.2]])
+];
+const featIds=list=>(list||[]).map(f=>f.properties.vid+'@'+f.properties.start).sort().join(',');
+const regionThenAll=H&&H.twCompose?H.twCompose(feats,{year:'',bbox:mab}):[];
+const regionThenYear=H&&H.twCompose?H.twCompose(feats,{year:'2022',bbox:mab}):[];
+const yearThenNone=H&&H.twCompose?H.twCompose(feats,{year:'2022'}):[];
+const yearThenRegion=H&&H.twCompose?H.twCompose(feats,{year:'2022',bbox:mab}):[];
+const backToAll=H&&H.twCompose?H.twCompose(feats,{year:'all',bbox:mab}):[];
+ok('region and year compose in either order and All years restores the region set',
+  H&&!H.__err&&typeof H.twCompose==='function'
+  &&featIds(regionThenAll)==='MV-0001@2022-03-01,MV-0001@2024-06-01,MV-0003@2021-08-10'
+  &&featIds(regionThenYear)==='MV-0001@2022-03-01'
+  &&featIds(yearThenNone)==='MV-0001@2022-03-01,MV-0002@2022-06-01'
+  &&featIds(yearThenRegion)==='MV-0001@2022-03-01'
+  &&featIds(backToAll)==='MV-0001@2022-03-01,MV-0001@2024-06-01,MV-0003@2021-08-10'
+  &&featIds(H.twCompose(feats,{year:'2024',bbox:mab,cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}))==='MV-0002@2022-06-01'
+  &&/function wwList\(\)/.test(mapHtml)
+  &&/twCompose\(WW\.features/.test(mapHtml)
+  &&/function refresh\(\)\{[^}]*wwTimeFilter\(\)/.test(mapHtml)
+  &&/setLayoutProperty\(l,'visibility','visible'\)/.test(mapHtml)
+  &&!/list\.length\?'visible':'none'/.test(mapHtml),
+  {regionThenAll:featIds(regionThenAll),regionThenYear:featIds(regionThenYear),yearThenNone:featIds(yearThenNone),yearThenRegion:featIds(yearThenRegion),backToAll:featIds(backToAll),err:H&&H.__err});
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
