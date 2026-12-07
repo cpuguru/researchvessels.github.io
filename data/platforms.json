@@ -2107,7 +2107,7 @@
    "source_type": "official",
    "published": "2026-11-20",
    "accessed": "2026-12-07",
-   "note": "Gives Deep Venture dimensions 72 in L x 60 in W x 56 in H. Those figures disagree with the WHOI vehicle page, so length was not taken from either page."
+   "note": "Gives Deep Venture dimensions 72 in L x 60 in W x 56 in H. Those figures disagree with the WHOI vehicle page, so length, width and height were not taken from either page."
   },
   "ror-onr": {
    "source_id": "ror-onr",
@@ -2771,6 +2771,56 @@
    "source_type": "operator_page",
    "published": null,
    "accessed": "2026-12-06"
+  },
+  "unols-dessc-dsl120a": {
+   "source_id": "unols-dessc-dsl120a",
+   "title": "DESSC appendix: HMRG and DSL-120A (UNOLS, May 2007 packet)",
+   "url": "https://www.unols.org/sites/default/files/200705desap27.pdf",
+   "publisher": "UNOLS Deep Submergence Science Committee",
+   "source_type": "report",
+   "published": "2007-05",
+   "accessed": "2026-12-07",
+   "note": "PDF in the May 2007 DESSC packet. Records the 2007 transfer of DSL-120A from WHOI DSL to HMRG after the March 2007 Atlantis cruise."
+  },
+  "soest-hmrg": {
+   "source_id": "soest-hmrg",
+   "title": "Hawaii Mapping Research Group (SOEST)",
+   "url": "https://www.soest.hawaii.edu/soestwp/research/org/labs/hawaii-mapping-research-group/",
+   "publisher": "SOEST, University of Hawaii at Manoa",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "SOEST lab page for HMRG. Present-tense description of mapping services. No ROR record under this name (API query 2026-12-07)."
+  },
+  "soest-towed-sonar": {
+   "source_id": "soest-towed-sonar",
+   "title": "SOEST: Towed sonar systems",
+   "url": "https://www.soest.hawaii.edu/soestwp/tech/watercraft/towed-sonar-systems/",
+   "publisher": "SOEST, University of Hawaii at Manoa",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "States that HMRG currently maintains and operates MR1, IMI120 and IMI30. Does not name DSL-120A."
+  },
+  "uhmc-groups": {
+   "source_id": "uhmc-groups",
+   "title": "SOEST research groups and data (UH Marine Center)",
+   "url": "https://www.soest.hawaii.edu/UHMC/Groups-Projects.php",
+   "publisher": "UH Marine Center, SOEST",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "Lists HMRG with past research groups and says HMRG was a SOEST research group."
+  },
+  "whoi-alvin-recertified": {
+   "source_id": "whoi-alvin-recertified",
+   "title": "WHOI: Alvin certified to return to service",
+   "url": "https://www.whoi.edu/press-room/news-release/alvin-recertified/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "official",
+   "published": "2026-07-01",
+   "accessed": "2026-12-07",
+   "note": "Same June 2026 Bermuda expedition as the Deep Venture launch release. Describes Deep Venture as tested by engineering and ship teams, not as an operational science dive."
   }
  },
  "platforms": [
@@ -8216,8 +8266,8 @@
    "contacts": [],
    "home_site": null,
    "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_date": "2026-12-07",
+   "status_basis": "No dated operational use confirmed. WHOI 20 Nov 2026 launch release describes a June 2026 Bermuda companion dive with Alvin (about 6000 m, seafloor imagery). The 1 July 2026 Alvin recertification release describes Deep Venture as tested on that same expedition. Because WHOI pages disagree on operational dive versus test, status stays Unknown.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8248,20 +8298,20 @@
     },
     {
      "label": "Width",
-     "value": 1.0,
+     "value": null,
      "unit": "m",
      "basis": "operator_published",
      "source_id": "whoi-deepventure",
-     "comment": "From the WHOI vehicle-page metric figures. The 20 Nov 2026 press release lists 60 in width; that figure was not applied.",
+     "comment": "Left blank. WHOI vehicle page prints 8m x 1.0m x 1.3m (70.9 x 39 x 51 inches); 39 in matches 1.0 m, so the vehicle-page width is internally consistent. WHOI press release 20 Nov 2026 gives 60 in width. The two WHOI figures disagree, and unlike length there is no internal typo, so no width is shown.",
      "canon": "width"
     },
     {
      "label": "Height",
-     "value": 1.3,
+     "value": null,
      "unit": "m",
      "basis": "operator_published",
      "source_id": "whoi-deepventure",
-     "comment": "From the WHOI vehicle-page metric figures. The 20 Nov 2026 press release lists 56 in height; that figure was not applied.",
+     "comment": "Left blank. WHOI vehicle page prints 8m x 1.0m x 1.3m (70.9 x 39 x 51 inches); 51 in matches 1.3 m, so the vehicle-page height is internally consistent. WHOI press release 20 Nov 2026 gives 56 in height. The two WHOI figures disagree, and unlike length there is no internal typo, so no height is shown.",
      "canon": "height"
     }
    ],
@@ -8273,11 +8323,14 @@
    "notes": [
     "Developed by WHOI with NASA JPL.",
     "WHOI's Orpheus page now serves the Deep Venture page; whether Deep Venture succeeds Orpheus is not stated.",
-    "Length is not shown: WHOI vehicle page and WHOI 20 Nov 2026 press release disagree (typo 8 m vs 70.9 in on the vehicle page; press release 72 in)."
+    "Length is not shown: WHOI vehicle page and WHOI 20 Nov 2026 press release disagree (typo 8 m vs 70.9 in on the vehicle page; press release 72 in).",
+    "Width and height are not shown: WHOI vehicle page 1.0 m x 1.3 m (39 x 51 in) versus WHOI 20 Nov 2026 press release 60 in x 56 in. Same length-precedent as PR #100.",
+    "June 2026 Bermuda use is documented but not applied as Active: launch release frames an Alvin companion dive; Alvin recertification release frames a test by engineering and ship teams."
    ],
    "source_ids": [
     "whoi-deepventure",
-    "whoi-deepventure-launch"
+    "whoi-deepventure-launch",
+    "whoi-alvin-recertified"
    ],
    "affiliations": [
     {
@@ -8296,7 +8349,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-07",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -8540,8 +8593,8 @@
    "contacts": [],
    "home_site": null,
    "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_date": "2026-12-07",
+   "status_basis": "No dated use confirmed after the May 2007 transfer to HMRG. WHOI: the vehicle was successfully transitioned from NDSF/WHOI to HMRG in May 2007. SOEST pages still list HMRG towed systems including IMI120; the UH Marine Center lists HMRG among past groups. Those pages do not give a dated DSL-120A dive, so status stays Unknown.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8615,19 +8668,33 @@
    "photos": [],
    "notes": [
     "Merged 2026-11-27: the vessel directory entry MV-0280 (\"DSL-120A (ROV)\") was the same vehicle. This platform record is canonical; MV-0280 is kept as an alias and its old links open this page.",
-    "WHOI describes DSL-120A as a deep-towed sidescan sonar (tethered fiber-optic cable, two side-scan sonars), not an ROV. Closest registry class: towed."
+    "WHOI describes DSL-120A as a deep-towed sidescan sonar (tethered fiber-optic cable, two side-scan sonars), not an ROV. Closest registry class: towed.",
+    "WHOI page: the DSL-120A vehicle was successfully transitioned from NDSF/WHOI to the Hawaii Mapping Research Group (HMRG) in May 2007.",
+    "UNOLS DESSC 2007 packet: after the March 2007 Atlantis cruise, control of the 120A was transferred from DSL to HMRG and the system was shipped to its new home port of Hawaii.",
+    "Registry roles have no former-operator value. WHOI is kept as developer with a note; HMRG is the operator affiliation after 2007. HURL is a different UH lab and is not this operator.",
+    "SOEST towed-sonar page says HMRG currently maintains IMI120; it does not name DSL-120A. Live UNOLS STRS is shut down, so the IMI120 (formerly DSL 120A) listing was not stored as an alias."
    ],
    "source_ids": [
     "whoi-dsl120a-spec",
     "whoi-towed",
-    "whoi-dsl120a-page"
+    "whoi-dsl120a-page",
+    "unols-dessc-dsl120a",
+    "soest-hmrg",
+    "soest-towed-sonar",
+    "uhmc-groups"
    ],
    "affiliations": [
     {
-     "institution_id": "whoi",
+     "institution_id": "hmrg",
      "role": "operator",
-     "source_id": "whoi-dsl120a-spec",
-     "note": null
+     "source_id": "whoi-dsl120a-page",
+     "note": "WHOI: transitioned from NDSF/WHOI to HMRG in May 2007. DESSC 2007: HMRG took prime responsibility and became the home port."
+    },
+    {
+     "institution_id": "whoi",
+     "role": "developer",
+     "source_id": "unols-dessc-dsl120a",
+     "note": "Former NDSF/WHOI operator until May 2007. DESSC 2007: WHOI DSL and HMRG collaborated on designing and fabricating mapping systems. Schema has no former-operator role."
     }
    ],
    "commissioned": null,
@@ -8639,9 +8706,12 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-07",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "gaps": []
+    "gaps": [
+     "Whether IMI120 is this same vehicle: SOEST names IMI120 as an HMRG towed system; live UNOLS STRS is shut down so the formerly DSL 120A label was not applied",
+     "Whether HMRG still operates: SOEST towed-sonar page is present tense; UH Marine Center lists HMRG among past groups"
+    ]
    },
    "countries": [
     "US"

@@ -48,6 +48,7 @@ run platform_stage_a_test timeout 60 node tests/platform_stage_a_test.mjs
 run platform_stage_1_test timeout 60 node tests/platform_stage_1_test.mjs
 run platform_stage_2_test timeout 60 node tests/platform_stage_2_test.mjs
 run platform_stage_3_test timeout 60 node tests/platform_stage_3_test.mjs
+run platform_pr100_leftovers_test timeout 60 node tests/platform_pr100_leftovers_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
 run r2r_device_type_test timeout 60 node tests/r2r_device_type_test.mjs
