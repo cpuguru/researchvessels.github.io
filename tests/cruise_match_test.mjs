@@ -54,9 +54,9 @@ const unmatched=[...ships].filter(id=>!manIds.has(id));
 ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===0&&ships.size>0,unmatched.slice(0,8));
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox'));
+ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded'));
 let H=null;
-try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel};')()}catch(err){H={__err:String(err&&err.message||err)}}
+try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twYearsNeeded,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1};')()}catch(err){H={__err:String(err&&err.message||err)}}
 ok('deep-link parser accepts cruise ids and drops hostile values',
   H&&!H.__err
   &&H.parseCruiseId('TN440')==='TN440'
@@ -121,21 +121,26 @@ ok('new cruise-match markup and helpers do not use innerHTML',
   &&/replaceChildren/.test(helperToEnd));
 ok('new cruise-match text has no em dash or en dash',
   !DASH.test(panel)&&!DASH.test(helperToEnd)&&!DASH.test(method)
-  &&!DASH.test(guide.slice(guide.indexOf('Cruise matches (proof of concept)')))
+  &&!DASH.test(guide.slice(guide.indexOf('Ships and cruises in this time window')))
   &&!DASH.test(about.slice(about.indexOf('data/cruise_index.json'),about.indexOf('data/cruise_index.json')+800)));
 ok('Worldwide AIS layer is on by default with no cruise selected',
   /id="aisg-on"[^>]*\bchecked\b/.test(mapHtml)
   &&/wantAisg=true/.test(mapHtml)
   &&/id="cm-ship"[^>]*>\s*<option value="">Choose a ship<\/option>/.test(mapHtml)
   &&/CM=\{sel:null/.test(mapHtml));
-ok('cruise match panel has accessible labels and a Clear button',
+ok('cruise match panel has accessible labels, date inputs, and a Clear button',
   /<label[^>]+for="cm-ship">Ship<\/label>/.test(mapHtml)
   &&/<label[^>]+for="cm-cruise">Cruise<\/label>/.test(mapHtml)
+  &&/<label[^>]+for="cm-d0">Window start<\/label>/.test(mapHtml)
+  &&/<label[^>]+for="cm-d1">Window end<\/label>/.test(mapHtml)
+  &&/<input[^>]*type="date"[^>]*id="cm-d0"/.test(mapHtml)
+  &&/<input[^>]*type="date"[^>]*id="cm-d1"/.test(mapHtml)
   &&/id="cm-clear"[^>]*aria-label="Clear cruise match"/.test(mapHtml)
-  &&/Cruise matches \(proof of concept\)/.test(mapHtml));
+  &&/Ships and cruises in this time window/.test(mapHtml)
+  &&/id="cm-csv"/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
-ok('guide map section mentions cruise matches and the ?cruise= deep link',
-  /Cruise matches \(proof of concept\)/.test(guide)&&guide.includes('?cruise=')&&guide.includes('the 2021-2025 worldwide AIS set'));
+ok('guide map section mentions the time-window list and the ?cruise= deep link',
+  /Ships and cruises in this time window/.test(guide)&&guide.includes('?cruise=')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')
@@ -152,6 +157,53 @@ ok('Clear restores saved worldwide AIS paint instead of a hard-coded color or wi
   &&/getPaintProperty\('aisg-pt','circle-color'\)/.test(helperToEnd)
   &&!/#1d4ed8/.test(helperToEnd)
   &&!/setPaintProperty\('aisg','line-width',1\.6\)/.test(helperToEnd));
+
+const hidStart=mapHtml.indexOf('data-hidden-for-poc');
+const hid=hidStart>=0?mapHtml.slice(hidStart,mapHtml.indexOf('id="cm-panel"')):'';
+ok('other right-column tools are hidden for the proof of concept and stay in the DOM',
+  /data-hidden-for-poc/.test(mapHtml)
+  &&/class="d-none" data-hidden-for-poc/.test(mapHtml)
+  &&/Restore by removing class="d-none"/.test(mapHtml)
+  &&hid.includes('id="time-panel"')
+  &&hid.includes('id="ais-panel"')
+  &&hid.includes('id="trk-panel"')
+  &&hid.includes('id="dep-panel"')
+  &&hid.includes('id="draw"')
+  &&!hid.includes('id="cm-panel"')
+  &&mapHtml.indexOf('data-hidden-for-poc')<mapHtml.indexOf('id="cm-panel"')
+  &&mapHtml.indexOf('id="cm-panel"')>mapHtml.indexOf('</div>',mapHtml.indexOf('data-hidden-for-poc')));
+
+const r2rSample={id:'r2r:TN440',r2r_cruise_id:'TN440',source:{type:'r2r',url:'https://www.rvdata.us/search/cruise/TN440'},ports:{depart:{raw:'San Diego'},arrive:{raw:'San Diego'}}};
+const wcvpSample={id:'wcvp:abc',source:{type:'wcvp',url:'https://marineops.oregonstate.edu/west-coast-van-pool'}};
+const mfpSample={id:'mfp:noaa:1',source:{type:'mfp',url:'https://www.mfp.us/programme/gridtimeline'}};
+ok('window overlap is inclusive and year shards include the previous year',
+  H&&!H.__err
+  &&H.datesOverlap('2022-03-01','2022-03-10','2022-03-10','2022-03-20')
+  &&!H.datesOverlap('2022-03-01','2022-03-09','2022-03-10','2022-03-20')
+  &&H.TW_D0==='2021-08-09'&&H.TW_D1==='2025-04-17'
+  &&JSON.stringify(H.twYearsNeeded('2022-03-01','2022-03-31'))==='[2021,2022]'
+  &&H.twYearsNeeded('2021-08-09','2025-04-17').indexOf(2020)>=0
+  &&H.twYearsNeeded('2021-08-09','2025-04-17').indexOf(2025)>=0);
+ok('schedule data links use stored R2R repository URLs and never invent other hosts',
+  H&&H.twDataUrl(r2rSample)==='https://www.rvdata.us/search/cruise/TN440'
+  &&H.twDataUrl(wcvpSample)===''
+  &&H.twDataUrl(mfpSample)===''
+  &&H.twDataUrl({source:{type:'r2r',url:'javascript:alert(1)'}})===''
+  &&H.twCruiseId(r2rSample)==='TN440'
+  &&H.twPorts(r2rSample)==='San Diego'
+  &&H.twMatchLevel({level:'A',strict:true})==='strict A'
+  &&H.twMatchLevel({level:'B'})==='B'
+  &&H.twMatchLevel(null)==='not matched');
+const csvHead=H&&H.twCsvHeader?H.twCsvHeader():'';
+const csvKeys=H&&H.TW_CSV?H.TW_CSV:[];
+ok('CSV header is ids, dates, ports, level, and link only, with no coordinate, time, or MMSI columns',
+  csvHead==='ship_id,ship_name,ais_days,cruise_id,start,end,ports,level,data_url'
+  &&csvKeys.length===9
+  &&csvKeys.every(k=>!H.twCsvForbidden(k))
+  &&['lat','lon','mmsi','time','timestamp','coordinates'].every(k=>H.twCsvForbidden(k))
+  &&/Download list \(CSV\)/.test(panel)
+  &&/twCsvText/.test(helperToEnd)
+  &&!/innerHTML/.test(helperToEnd));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
