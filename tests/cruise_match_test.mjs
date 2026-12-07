@@ -1,0 +1,159 @@
+// Cruise-match proof of concept: index schema, map.html guards, deep-link parser. No browser.
+import {readFileSync, readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const DASH=/\u2013|\u2014/;
+const checks=[];
+const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
+
+const idx=JSON.parse(readFileSync(path.join(root,'data/cruise_index.json'),'utf8'));
+const mapHtml=readFileSync(path.join(root,'map.html'),'utf8');
+const about=readFileSync(path.join(root,'about.html'),'utf8');
+const guide=readFileSync(path.join(root,'guide.html'),'utf8');
+const app=readFileSync(path.join(root,'assets/app.js'),'utf8');
+const man=JSON.parse(readFileSync(path.join(root,'data/ais_tracks/manifest.json'),'utf8'));
+const method='Matched automatically by comparing the scheduled dates and ports with vessel position reports. Position sources: the 2021-2025 worldwide AIS set (hourly, 2021-08-09 to 2025-04-17) and US coastal AIS (Marine Cadastre, public domain). A means positions cover the cruise window, show the ship underway, and show departure and arrival near the scheduled ports. B means part of that is confirmed. A match is evidence that the ship was probably on this cruise, not proof that any data were collected. Positions are shown only as simplified lines. Raw positions are not redistributed.';
+
+ok('cruise index has a meta block with the method note and the 2021-08-09 to 2025-04-17 period',
+  idx.meta&&idx.meta.method_note===method
+  &&idx.meta.period&&idx.meta.period.start==='2021-08-09'&&idx.meta.period.end==='2025-04-17');
+
+const cruises=Array.isArray(idx.cruises)?idx.cruises:[];
+const ids=new Set();
+const levels={A:0,B:0,other:0};
+const forbidden=[];
+const geoRe=/^(lat|lon|latitude|longitude|mmsi|time|timestamp|coord|coords|coordinates|geometry)$/i;
+function walk(v,p){
+  if(v&&typeof v==='object'){
+    if(Array.isArray(v)){v.forEach((x,i)=>walk(x,p+'['+i+']'));return}
+    Object.keys(v).forEach(k=>{
+      if(geoRe.test(k))forbidden.push(p+'.'+k);
+      walk(v[k],p+'.'+k);
+    });
+  }
+}
+walk(idx,'index');
+let dup=0;
+for(const c of cruises){
+  if(ids.has(c.id))dup++;
+  ids.add(c.id);
+  if(c.level==='A')levels.A++;
+  else if(c.level==='B')levels.B++;
+  else levels.other++;
+}
+ok('index has 928 cruises, unique ids, and levels A 522 / B 406 only',
+  cruises.length===928&&ids.size===928&&dup===0&&levels.A===522&&levels.B===406&&levels.other===0,
+  {n:cruises.length,unique:ids.size,dup,levels});
+ok('index has no lat, lon, time, or MMSI fields',forbidden.length===0,forbidden.slice(0,8));
+
+const manIds=new Set(Object.keys(man.by_vessel_id||{}));
+const ships=new Set(cruises.map(c=>c.rvorg_vessel_id));
+const unmatched=[...ships].filter(id=>!manIds.has(id));
+ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===0&&ships.size>0,unmatched.slice(0,8));
+
+const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
+ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox'));
+let H=null;
+try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel};')()}catch(err){H={__err:String(err&&err.message||err)}}
+ok('deep-link parser accepts cruise ids and drops hostile values',
+  H&&!H.__err
+  &&H.parseCruiseId('TN440')==='TN440'
+  &&H.parseCruiseId('HLY2202')==='HLY2202'
+  &&H.parseCruiseId('AE2115')==='AE2115'
+  &&H.parseCruiseId(' map.html?cruise=x ')===''
+  &&H.parseCruiseId('<img src=x>')===''
+  &&H.parseCruiseId('javascript:alert(1)')===''
+  &&H.parseCruiseId('MV-0423:HRS2510')===''
+  &&H.parseCruiseId('')===''
+  &&/RV\.qs\('cruise'\)/.test(mapHtml),
+  H&&H.__err?H:null);
+ok('date overlap is inclusive on YYYY-MM-DD',
+  H&&H.datesOverlap('2022-01-01T00:00Z','2022-01-10T12:00Z','2022-01-10','2022-01-20')
+  &&H.datesOverlap('2022-01-10','2022-01-20','2022-01-01','2022-01-10')
+  &&!H.datesOverlap('2022-01-01','2022-01-09','2022-01-10','2022-01-20')
+  &&H.cmSourceLabel('worldwide+coastal')==='both'
+  &&H.cmSourceLabel('worldwide')==='worldwide'
+  &&H.cmSourceLabel('coastal')==='coastal');
+
+const wide=[];
+const world=[];
+const byId=new Map();
+for(const name of readdirSync(path.join(root,'data/schedules'))){
+  if(!name.endsWith('.json'))continue;
+  const j=JSON.parse(readFileSync(path.join(root,'data/schedules',name),'utf8'));
+  for(const e of j.entries||[]){
+    const b=e.bbox;
+    if(!Array.isArray(b)||b.length<4)continue;
+    const span=H.scheduleLonSpan(b);
+    const cid=e.r2r_cruise_id||e.id;
+    if(span>=340){
+      wide.push({id:cid,span,bbox:b});
+      byId.set(cid,{span,bbox:b});
+    }
+    if(span>=359)world.push(cid);
+  }
+}
+ok('schedule JSON has 142 cruise ids whose longitude box spans the whole world, including HLY2202, NBP1501, and NA166',
+  new Set(world).size===142
+  &&['HLY2202','NBP1501','NA166'].every(id=>byId.has(id)&&byId.get(id).span>=340),
+  {world:new Set(world).size,wide:wide.length});
+ok('bbox guard skips schedule boxes spanning 340 deg lon and keeps a regional box',
+  H&&H.usableScheduleBbox(byId.get('HLY2202').bbox)===null
+  &&H.usableScheduleBbox(byId.get('NBP1501').bbox)===null
+  &&H.usableScheduleBbox(byId.get('NA166').bbox)===null
+  &&H.usableScheduleBbox([-76,36,-72,40])
+  &&JSON.stringify(H.usableScheduleBbox([-76,36,-72,40]))==='[-76,36,-72,40]'
+  &&H.usableScheduleBbox([-180,-90,180,90])===null
+  &&/span>=340/.test(mapHtml)
+  &&/function fitScheduleBbox/.test(mapHtml)
+  &&/function drawScheduleBbox/.test(mapHtml)
+  &&/usableScheduleBbox\(box\)/.test(mapHtml)
+  &&/SCHEDULE_LON_MAX:340/.test(mapHtml));
+
+const panelStart=mapHtml.indexOf('id="cm-panel"');
+const panel=panelStart>=0?mapHtml.slice(panelStart,mapHtml.indexOf('id="map-about-btn"')):'';
+const helperToEnd=mapHtml.slice(mapHtml.indexOf('/* cruise-match-helpers */'),mapHtml.indexOf('window.__rvCruiseMatch'));
+ok('new cruise-match markup and helpers do not use innerHTML',
+  panel.length>200&&!/innerHTML/.test(panel)&&!/innerHTML/.test(helperToEnd)
+  &&/textContent/.test(helperToEnd)&&/createElement/.test(helperToEnd)
+  &&/replaceChildren/.test(helperToEnd));
+ok('new cruise-match text has no em dash or en dash',
+  !DASH.test(panel)&&!DASH.test(helperToEnd)&&!DASH.test(method)
+  &&!DASH.test(guide.slice(guide.indexOf('Cruise matches (proof of concept)')))
+  &&!DASH.test(about.slice(about.indexOf('data/cruise_index.json'),about.indexOf('data/cruise_index.json')+800)));
+ok('Worldwide AIS layer is on by default with no cruise selected',
+  /id="aisg-on"[^>]*\bchecked\b/.test(mapHtml)
+  &&/wantAisg=true/.test(mapHtml)
+  &&/id="cm-ship"[^>]*>\s*<option value="">Choose a ship<\/option>/.test(mapHtml)
+  &&/CM=\{sel:null/.test(mapHtml));
+ok('cruise match panel has accessible labels and a Clear button',
+  /<label[^>]+for="cm-ship">Ship<\/label>/.test(mapHtml)
+  &&/<label[^>]+for="cm-cruise">Cruise<\/label>/.test(mapHtml)
+  &&/id="cm-clear"[^>]*aria-label="Clear cruise match"/.test(mapHtml)
+  &&/Cruise matches \(proof of concept\)/.test(mapHtml));
+ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
+ok('guide map section mentions cruise matches and the ?cruise= deep link',
+  /Cruise matches \(proof of concept\)/.test(guide)&&guide.includes('?cruise=')&&guide.includes('the 2021-2025 worldwide AIS set'));
+ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
+  about.includes('data/cruise_index.json')
+  &&about.includes('Marine Cadastre')
+  &&about.includes(method)
+  &&about.includes('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management,'));
+ok('new copy uses the 2021-2025 worldwide AIS set',
+  /the 2021-2025 worldwide AIS set/.test(method)
+  &&guide.includes('the 2021-2025 worldwide AIS set')
+  &&about.includes('the 2021-2025 worldwide AIS set'));
+ok('Clear restores saved worldwide AIS paint instead of a hard-coded color or width',
+  /function cmSavePaint/.test(helperToEnd)
+  &&/getPaintProperty\('aisg','line-color'\)/.test(helperToEnd)
+  &&/getPaintProperty\('aisg','line-width'\)/.test(helperToEnd)
+  &&/getPaintProperty\('aisg-pt','circle-color'\)/.test(helperToEnd)
+  &&!/#1d4ed8/.test(helperToEnd)
+  &&!/setPaintProperty\('aisg','line-width',1\.6\)/.test(helperToEnd));
+
+const fails=checks.filter(c=>!c.pass);
+console.log(JSON.stringify(fails,null,1));
+console.log('cruise_match_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
+process.exit(fails.length?1:0);

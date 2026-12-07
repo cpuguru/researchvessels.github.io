@@ -98,6 +98,14 @@
  <p class="small text-body-secondary mb-0 mt-1" id="ais-attr"></p>
  <p class="small text-body-secondary mb-0" id="aisg-attr">Source: AIS position data.</p>
 </div></div>
+<div class="card mb-2" id="cm-panel" aria-labelledby="cm-h"><div class="card-body py-2">
+ <h2 class="h6 mb-2" id="cm-h">Cruise matches (proof of concept)</h2>
+ <div class="mb-2"><label class="form-label fw-semibold small mb-1" for="cm-ship">Ship</label><select class="form-select form-select-sm" id="cm-ship"><option value="">Choose a ship</option></select></div>
+ <div class="mb-2"><label class="form-label fw-semibold small mb-1" for="cm-cruise">Cruise</label><select class="form-select form-select-sm" id="cm-cruise"><option value="">Choose a ship first</option></select></div>
+ <button type="button" class="btn btn-outline-secondary btn-sm" id="cm-clear" aria-label="Clear cruise match">Clear</button>
+ <p class="small text-body-secondary mb-0 mt-2" id="cm-status" aria-live="polite"></p>
+ <div class="mt-2" id="cm-card" hidden></div>
+</div></div>
 </div>
 </div>
 </div>
@@ -150,6 +158,42 @@ document.addEventListener('DOMContentLoaded',()=>{
   const vid=knownVessel(m[1]);
   return vid?{vid,cid:m[2]}:null;
  };
+ /* cruise-match-helpers */
+ const parseCruiseId=raw=>{
+  const s=String(raw==null?'':raw).trim();
+  return /^[A-Za-z0-9._-]{1,40}$/.test(s)?s:'';
+ };
+ const isoDay=raw=>{
+  const m=/^(\d{4}-\d{2}-\d{2})/.exec(String(raw==null?'':raw).trim());
+  return m?m[1]:'';
+ };
+ const datesOverlap=(a0,a1,b0,b1)=>{
+  const A0=isoDay(a0),A1=isoDay(a1),B0=isoDay(b0),B1=isoDay(b1);
+  if(!A0||!A1||!B0||!B1)return false;
+  return A0<=B1&&A1>=B0;
+ };
+ const scheduleLonSpan=box=>{
+  if(!Array.isArray(box)||box.length<4)return Infinity;
+  const w=Number(box[0]),e=Number(box[2]);
+  if(!isFinite(w)||!isFinite(e))return Infinity;
+  return Math.abs(e-w);
+ };
+ const usableScheduleBbox=box=>{
+  const span=scheduleLonSpan(box);
+  if(!isFinite(span)||span>=340)return null;
+  const w=Number(box[0]),s=Number(box[1]),e=Number(box[2]),n=Number(box[3]);
+  if(!isFinite(s)||!isFinite(n))return null;
+  return [w,s,e,n];
+ };
+ const cmSourceLabel=s=>{
+  const v=String(s||'');
+  if(v==='worldwide+coastal'||v==='both')return 'both';
+  if(v==='coastal')return 'coastal';
+  if(v==='worldwide')return 'worldwide';
+  return '';
+ };
+ /* /cruise-match-helpers */
+ const CM={sel:null,cruises:[],ships:[],note:'',aisIds:null,loaded:false,busy:false,fitted:false,paint:null};
  const spanMonths=(dates,year)=>{
   const hit=DATE_SPAN.exec(String(dates||''));
   if(hit){
@@ -211,6 +255,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const wantTimePlay=flagOn(RV.qs('tplay'));
  const wantTimeSpeed=parseSpeed(RV.qs('tspd'),TIME_SPEEDS,2);
  const wantCruise=parseCruiseKey(RV.qs('pc'));
+ const wantCruiseMatch=parseCruiseId(RV.qs('cruise'));
  const wantCruisePlay=flagOn(RV.qs('cplay'));
  const wantCruiseSpeed=parseSpeed(RV.qs('cspd'),CRUISE_SPEEDS,60);
  const wantCruiseIndex=parsePointIndex(RV.qs('pi'));
@@ -529,6 +574,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function wwFilterExpr(){
   const parts=['all'];
+  if(CM.sel){
+   parts.push(['==',['get','vid'],CM.sel.vid]);
+   parts.push(['<=',['slice',['get','start'],0,10],CM.sel.end]);
+   parts.push(['>=',['slice',['get','end'],0,10],CM.sel.start]);
+   return parts;
+  }
   const y=$('ais-year').value,id=$('ais-ship').value;
   if(y)parts.push(['==',['get','year'],y]);
   if(aisVidOk(id))parts.push(['==',['get','vid'],id]);
@@ -959,6 +1010,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(PLAY.playing)u.set('cplay','on');
    if(PLAY.speed!==60)u.set('cspd',String(PLAY.speed));
   }
+  if(CM.sel)u.set('cruise',CM.sel.id);
   if(map){
    try{
     const c=map.getCenter(),z=map.getZoom();
@@ -973,13 +1025,17 @@ document.addEventListener('DOMContentLoaded',()=>{
    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
   }catch(err){}
  }
- window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:knownVessel($('ais-ship').value),want:knownVessel($('ais-ship').value)||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing}};
- window.__rvMapParse={parseBbox,parseLayers:raw=>[...parseLayers(raw)],knownVessel,parseLon,parseLat,parseZoom,parseYear,parseMonth,parseSpeed,parsePointIndex,parseCruiseKey,fmtMonth,LAYER_NAMES,TIME_SPEEDS,CRUISE_SPEEDS};
+ window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:knownVessel($('ais-ship').value),want:knownVessel($('ais-ship').value)||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing,cruise:CM.sel?CM.sel.id:''}};
+ window.__rvMapParse={parseBbox,parseLayers:raw=>[...parseLayers(raw)],knownVessel,parseLon,parseLat,parseZoom,parseYear,parseMonth,parseSpeed,parsePointIndex,parseCruiseKey,parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,fmtMonth,LAYER_NAMES,TIME_SPEEDS,CRUISE_SPEEDS,SCHEDULE_LON_MAX:340};
  window.__rvTime={TIME,PLAY,ym,ymLabel,fmtMonth,parseMonth,spanMonths,isoMonths,monthsOverlap,featureSpan,featureOverlaps,timeBounds,timeClampWindow,timeWindowText,cruiseFlatten,cruisePrefix,cruisePointAt,startCruise:cruiseStart,filterCruises:(feats,t0,t1,y0,y1)=>(feats||[]).filter(f=>{const y=yOf(f),okY=y==null||((y0==null||y>=y0)&&(y1==null||y<=y1));return okY&&featureOverlaps(f.properties,t0,t1)})};
  function wwShown(){
   const y=$('ais-year').value,id=$('ais-ship').value;
   return WW.features.filter(f=>{
    const pr=f.properties||{};
+   if(CM.sel){
+    if(pr.vid!==CM.sel.vid)return false;
+    return datesOverlap(pr.start,pr.end,CM.sel.start,CM.sel.end);
+   }
    if(y&&pr.year!==y)return false;
    if(aisVidOk(id)&&pr.vid!==id)return false;
    if(!featureOverlaps(pr,TIME.t0,TIME.t1))return false;
@@ -1031,7 +1087,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const label=y||'All years';
   wwStatus(list.length?(label+': '+ships.size+' vessels, '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
   window.__wwFeatures=list;
-  if(!map||!list.length||bbox||viewFromUrl||WW.fitted)return;
+  if(!map||!list.length||bbox||viewFromUrl||WW.fitted||CM.sel)return;
   const bb=wwBounds(list);
   if(!bb)return;
   const span=bb[1][0]-bb[0][0];
@@ -1064,21 +1120,228 @@ document.addEventListener('DOMContentLoaded',()=>{
    WW.ready=true;
    fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null);
    wwApply();
+   if(CM.sel)cmRefresh();
   }catch(err){
    if(my!==WW.gen||signal.aborted||(err&&err.name==='AbortError'))return;
    wwStatus('Worldwide AIS positions could not be loaded.');
   }
  }
+ function scheduleBoxGj(box){return boxgj(usableScheduleBbox(box))}
+ function fitScheduleBbox(box,opt){
+  const b=usableScheduleBbox(box);
+  if(!b||!map)return false;
+  try{map.fitBounds([[b[0],b[1]],[b[2],b[3]]],opt||{padding:40,maxZoom:8,duration:500});return true}catch(err){return false}
+ }
+ function drawScheduleBbox(box){
+  if(!map||!map.getSource('cm-box'))return false;
+  const b=usableScheduleBbox(box);
+  map.getSource('cm-box').setData(boxgj(b));
+  return !!b;
+ }
+ function cmTxt(v,n){return v==null?'':String(v).replace(/[\u0000-\u001f]/g,' ').slice(0,n||200)}
+ function cmClean(row){
+  if(!row||typeof row!=='object')return null;
+  const id=parseCruiseId(row.id),vid=knownVessel(row.rvorg_vessel_id);
+  if(!id||!vid)return null;
+  const start=isoDay(row.start),end=isoDay(row.end);
+  if(!start||!end)return null;
+  const level=row.level==='A'||row.level==='B'?row.level:'';
+  if(!level)return null;
+  const src=cmSourceLabel(row.source);
+  if(!src)return null;
+  const r2r=RV.safeUrl(String(row.r2r_url||''));
+  return {
+   id,vid,ship:cmTxt(row.ship,80),start,end,level,strict:row.strict===true,
+   ports:cmTxt(row.ports_confirmed,32),source:src,feed_outage:row.feed_outage===true,
+   underway:Number.isFinite(+row.underway_days_min)?Math.max(0,Math.round(+row.underway_days_min)):null,
+   reception:Number.isFinite(+row.reception_pct)?Math.max(0,Math.min(100,Math.round(+row.reception_pct))):null,
+   r2r:/^https:\/\//.test(r2r)?r2r:''
+  };
+ }
+ function cmThemeColor(){
+  const cs=getComputedStyle(document.documentElement);
+  return (cs.getPropertyValue('--rv-cruise-match')||cs.getPropertyValue('--rv-accent')||'').trim();
+ }
+ function cmSavePaint(){
+  if(CM.paint||!map||!map.getLayer('aisg'))return;
+  CM.paint={
+   lineColor:map.getPaintProperty('aisg','line-color'),
+   lineWidth:map.getPaintProperty('aisg','line-width'),
+   ptColor:map.getLayer('aisg-pt')?map.getPaintProperty('aisg-pt','circle-color'):null
+  };
+ }
+ function cmPaint(on){
+  if(!map||!map.getLayer('aisg'))return;
+  cmSavePaint();
+  const accent=cmThemeColor();
+  if(on&&accent){
+   map.setPaintProperty('aisg','line-color',accent);
+   map.setPaintProperty('aisg','line-width',2.8);
+   if(map.getLayer('aisg-pt'))map.setPaintProperty('aisg-pt','circle-color',accent);
+   return;
+  }
+  if(!CM.paint)return;
+  map.setPaintProperty('aisg','line-color',CM.paint.lineColor);
+  map.setPaintProperty('aisg','line-width',CM.paint.lineWidth);
+  if(map.getLayer('aisg-pt')&&CM.paint.ptColor!=null)map.setPaintProperty('aisg-pt','circle-color',CM.paint.ptColor);
+ }
+ function cmDayLines(cruise){
+  if(!cruise||!WW.ready)return [];
+  return WW.features.filter(f=>{
+   const pr=f.properties||{},g=f.geometry||{};
+   if(pr.vid!==cruise.vid||pr.kind!=='track'||g.type!=='MultiLineString')return false;
+   return datesOverlap(pr.start,pr.end,cruise.start,cruise.end);
+  });
+ }
+ function cmFit(list){
+  if(!map||!list||!list.length||viewFromUrl)return;
+  const bb=wwBounds(list);
+  if(!bb)return;
+  if((bb[1][0]-bb[0][0])>=340)return;
+  try{map.fitBounds(bb,{padding:48,maxZoom:8,duration:500})}catch(err){}
+ }
+ function cmFillShips(){
+  const sel=$('cm-ship'),prev=sel.value|| (CM.sel&&CM.sel.vid)||'';
+  sel.replaceChildren();
+  const blank=document.createElement('option');blank.value='';blank.textContent='Choose a ship';sel.append(blank);
+  CM.ships.forEach(([id,name])=>{
+   const o=document.createElement('option');o.value=id;o.textContent=name;sel.append(o);
+  });
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  cmFillCruises();
+ }
+ function cmFillCruises(){
+  const ship=$('cm-ship').value,sel=$('cm-cruise'),prev=sel.value||(CM.sel&&CM.sel.id)||'';
+  sel.replaceChildren();
+  const blank=document.createElement('option');blank.value='';blank.textContent=ship?'Choose a cruise':'Choose a ship first';sel.append(blank);
+  const rows=ship?CM.cruises.filter(c=>c.vid===ship).slice().sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:a.id.localeCompare(b.id,'en')):[];
+  rows.forEach(c=>{
+   const o=document.createElement('option');o.value=c.id;
+   o.textContent=c.id+' '+c.start+' to '+c.end+' (level '+c.level+')';
+   sel.append(o);
+  });
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  else sel.value='';
+ }
+ function cmCard(cruise,nLines){
+  const box=$('cm-card');box.replaceChildren();
+  if(!cruise){box.hidden=true;return}
+  const badge=document.createElement('span');
+  badge.className='badge rv-cm-badge '+(cruise.level==='A'?'bg-success-subtle text-success-emphasis':'bg-secondary-subtle text-secondary-emphasis');
+  badge.textContent=cruise.level==='A'?(cruise.strict?'A: AIS consistent with cruise (higher confidence)':'A: AIS consistent with cruise'):'B: partly confirmed';
+  box.append(badge);
+  const add=(cls,t)=>{const p=document.createElement('p');p.className=cls;p.textContent=t;box.append(p)};
+  add('small mb-1 mt-2','Ports confirmed: '+(cruise.ports||'none'));
+  add('small mb-1','Source: '+cruise.source);
+  if(cruise.underway!=null)add('small mb-1','at least '+cruise.underway+' days underway (hourly fixes)');
+  if(cruise.reception!=null)add('small mb-1','AIS reception in window '+cruise.reception+'%');
+  if(cruise.feed_outage){
+   const w=document.createElement('p');w.className='small rv-cm-outage mb-2';
+   w.textContent='AIS feed had a known gap during this cruise; a missing or partial match is not evidence against it';
+   box.append(w);
+  }
+  if(nLines===0)add('small mb-2','No overlapping worldwide day lines for these dates (coastal-only match).');
+  if(cruise.r2r){
+   const p=document.createElement('p');p.className='small mb-1';
+   const a=document.createElement('a');a.setAttribute('href',cruise.r2r);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');a.textContent='R2R cruise page';
+   p.append(a);box.append(p);
+  }
+  if(CM.note)add('small text-body-secondary mb-0',CM.note);
+  box.hidden=false;
+ }
+ function cmClear(keepUrl){
+  CM.sel=null;CM.fitted=false;
+  $('cm-ship').value='';cmFillCruises();
+  $('cm-card').replaceChildren();$('cm-card').hidden=true;
+  $('cm-status').textContent=CM.loaded?(CM.cruises.length+' matched cruises.'):'';
+  cmPaint(false);drawScheduleBbox(null);
+  if(WW.on&&WW.ready)wwTimeFilter();
+  if(!keepUrl)writeUrl();
+ }
+ function cmSelect(cruise,fromUrl){
+  if(!cruise){cmClear(fromUrl);return}
+  CM.sel=cruise;CM.fitted=false;
+  if($('cm-ship').value!==cruise.vid){$('cm-ship').value=cruise.vid;cmFillCruises()}
+  $('cm-cruise').value=cruise.id;
+  const lines=cmDayLines(cruise);
+  cmCard(cruise,WW.ready?lines.length:null);
+  if(!WW.ready)$('cm-status').textContent='Worldwide AIS is still loading.';
+  else $('cm-status').textContent=lines.length?('Highlighted '+lines.length+' worldwide day line'+(lines.length===1?'':'s')+'.'):'No overlapping worldwide day lines.';
+  cmPaint(true);
+  if(WW.on&&WW.ready)wwTimeFilter();
+  if(WW.ready&&lines.length){cmFit(lines);CM.fitted=true}
+  writeUrl();
+ }
+ function cmRefresh(){
+  if(!CM.sel)return;
+  const cruise=CM.cruises.find(c=>c.id===CM.sel.id)||CM.sel;
+  const lines=cmDayLines(cruise);
+  cmCard(cruise,WW.ready?lines.length:null);
+  if(WW.ready)$('cm-status').textContent=lines.length?('Highlighted '+lines.length+' worldwide day line'+(lines.length===1?'':'s')+'.'):'No overlapping worldwide day lines.';
+  cmPaint(true);
+  if(WW.on&&WW.ready)wwTimeFilter();
+  if(WW.ready&&lines.length&&!CM.fitted){cmFit(lines);CM.fitted=true}
+ }
+ async function cmLoad(){
+  if(CM.loaded||CM.busy)return;
+  if(!RV.aisFetchOk()){$('cm-status').textContent='Cruise matches need this page to be opened through a web server.';return}
+  CM.busy=true;$('cm-status').textContent='Loading cruise matches\u2026';
+  try{
+   const [res,man]=await Promise.all([fetch('data/cruise_index.json',{credentials:'same-origin'}),RV.loadAisgManifest()]);
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const raw=await res.json();
+   CM.note=cmTxt(raw&&raw.meta&&raw.meta.method_note,1200);
+   const aisIds=new Set(man&&man.vessels?Object.keys(man.vessels):[]);
+   CM.aisIds=aisIds;
+   const cruises=[];
+   (Array.isArray(raw&&raw.cruises)?raw.cruises:[]).forEach(row=>{const c=cmClean(row);if(c&&aisIds.has(c.vid))cruises.push(c)});
+   CM.cruises=cruises;
+   const ships=new Map();
+   cruises.forEach(c=>{if(!ships.has(c.vid))ships.set(c.vid,c.ship||c.vid)});
+   CM.ships=[...ships.entries()].sort((a,b)=>a[1].localeCompare(b[1],'en'));
+   CM.loaded=true;
+   cmFillShips();
+   $('cm-status').textContent=cruises.length+' matched cruises.';
+   if(wantCruiseMatch){
+    const hit=cruises.find(c=>c.id===wantCruiseMatch);
+    if(hit)cmSelect(hit,true);
+    else $('cm-status').textContent='Cruise '+wantCruiseMatch+' is not in the match index.';
+   }
+  }catch(err){$('cm-status').textContent='Cruise matches could not be loaded.';}
+  finally{CM.busy=false}
+ }
+ window.__rvCruiseMatch=CM;
+ window.__rvScheduleBbox={usableScheduleBbox,scheduleLonSpan,scheduleBoxGj,fitScheduleBbox,drawScheduleBbox,SCHEDULE_LON_MAX:340};
  $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync();fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null);timeSyncBounds(false);writeUrl()});
  $('ais-year').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=true;$('ais-on').checked=true;aisSync();timeSyncBounds(false);wwApply();writeUrl()});
  $('ais-ship').addEventListener('change',()=>{applyAisShip();wwApply();if(bbox)aisResults();writeUrl()});
  $('aisg-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;WW.on=$('aisg-on').checked;WW.posted=false;wwSync();timeSyncBounds(false);writeUrl()});
+ $('cm-ship').addEventListener('change',()=>{
+  CM.sel=null;
+  cmFillCruises();
+  $('cm-cruise').value='';
+  cmCard(null);
+  cmPaint(false);
+  drawScheduleBbox(null);
+  if(WW.on&&WW.ready)wwTimeFilter();
+  writeUrl();
+ });
+ $('cm-cruise').addEventListener('change',()=>{
+  const id=parseCruiseId($('cm-cruise').value);
+  const hit=id?CM.cruises.find(c=>c.id===id&&c.vid===$('cm-ship').value):null;
+  if(hit)cmSelect(hit);else{CM.sel=null;cmCard(null);cmPaint(false);drawScheduleBbox(null);if(WW.on&&WW.ready)wwTimeFilter();writeUrl()}
+ });
+ $('cm-clear').addEventListener('click',()=>cmClear(false));
  if(map)map.on('load',()=>{
   map.addSource('aisg',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0});
   map.addSource('ais',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0.5});
   map.addSource('ais-pt',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addSource('cm-box',{type:'geojson',data:boxgj(null)});
   /* Worldwide lines sit under the red U.S. waters lines so both stay visible. Deployments, when on, stay on top. */
   const before=map.getLayer('da')?'da':undefined;
+  const cmFill=cmThemeColor();
+  map.addLayer({id:'cm-box',type:'fill',source:'cm-box',paint:{'fill-color':cmFill||'transparent','fill-opacity':0.08}},before);
+  map.addLayer({id:'cm-box-line',type:'line',source:'cm-box',paint:{'line-color':cmFill||'transparent','line-width':2,'line-opacity':0.8}},before);
   map.addLayer({id:'aisg',type:'line',source:'aisg',layout:{visibility:'none','line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':1.6,'line-opacity':0.85}},before);
   map.addLayer({id:'aisg-hit',type:'line',source:'aisg',layout:{visibility:'none'},paint:{'line-color':'#000','line-width':10,'line-opacity':0}},before);
   map.addLayer({id:'aisg-pt',type:'circle',source:'aisg',filter:['any',['==',['get','kind'],'stay'],['==',['get','kind'],'fix']],layout:{visibility:'none'},paint:{'circle-radius':3.5,'circle-color':'#1d4ed8','circle-opacity':0.95,'circle-stroke-color':'#ffffff','circle-stroke-width':0.7}},before);
@@ -1132,6 +1395,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   ['aisg-hit','aisg-pt'].forEach(l=>{map.on('click',l,wwPopup);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
   if(AIS.pack&&AIS.on)aisDraw();
   if(WW.ready&&WW.on)wwApply();
+  if(CM.sel)cmRefresh();
  });
  if(!RV.aisFetchOk()){
   $('ais-controls').hidden=true;
@@ -1149,6 +1413,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('ais-panel').dataset.on=AIS.on?'1':'0';$('ais-panel').dataset.year=$('ais-year').value||'all';$('ais-panel').dataset.vessels='0';
   aisSync();wwSync();
  }
+ cmFillShips();
+ cmLoad();
  if(bbox){areaHead();trkResults();aisResults();depResults();if(map)map.on('load',()=>{if(!viewFromUrl)map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:40,duration:0});refresh()})}
  const applyUrlView=()=>{
   if(!map||!viewFromUrl)return;

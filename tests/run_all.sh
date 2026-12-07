@@ -43,6 +43,7 @@ run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
 run theme_test BASE=$B timeout 600 node tests/theme_test.mjs
 run ship_time_test timeout 60 node tests/ship_time_test.mjs
 run guide_test timeout 60 node tests/guide_test.mjs
+run cruise_match_test timeout 60 node tests/cruise_match_test.mjs
 run vcf_picker_test BASE=$B timeout 180 node tests/vcf_picker_test.mjs
 run platform_stage_a_test timeout 60 node tests/platform_stage_a_test.mjs
 run platform_stage_1_test timeout 60 node tests/platform_stage_1_test.mjs
