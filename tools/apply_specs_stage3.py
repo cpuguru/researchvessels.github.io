@@ -764,6 +764,10 @@ def main() -> int:
         "with needs_operator_confirmation and an alternates list are for the "
         "operator data-entry form; discrepancies wait on operator review."
     )
+    import specs_quality as SQ  # noqa: WPS433
+
+    overlay, _changes, _flagged = SQ.clean_overlay(overlay)
+    counts = recount(overlay)
     excluded_doc = update_excluded(overlay)
     SC.write_overlay(overlay, excluded_doc)
     SC.dump_json(

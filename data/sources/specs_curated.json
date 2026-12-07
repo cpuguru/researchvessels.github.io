@@ -3,11 +3,11 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "extracted": "2026-12-05",
- "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review.",
+ "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review. 2026-12-06 quality pass: dropped truncated sentences, other-ship URL bleed, brochure year mix-ups, and endurance days stored as crew or scientist counts. Rewrote a value only when the same cited URL already prints the replacement.",
  "counts": {
-  "fill_empty": 237,
-  "no_spec_row": 107,
-  "new_field": 59,
+  "fill_empty": 192,
+  "no_spec_row": 100,
+  "new_field": 47,
   "confirms": 214,
   "replace": 33
  },
@@ -167,23 +167,6 @@
      "kind": "no_spec_row",
      "confidence": "high",
      "source_sha256": "370973428eda836987de8d4b4550026ff453ee05e20b1bc3580740f36ce1e460"
-    },
-    "home_port": {
-     "value": "in St",
-     "unit": null,
-     "source_url": "https://marinelab.fsu.edu/media/5746/fsucml-rv-apalachee-cruise-planning-manual_rev-aug-2023.pdf",
-     "published_text": "home port in St",
-     "published": {
-      "text": "home port in St",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "370973428eda836987de8d4b4550026ff453ee05e20b1bc3580740f36ce1e460"
     }
    }
   },
@@ -259,29 +242,12 @@
      "source_sha256": "785846d681dce864973162a9867a0b5f6745fe03d7886a1776f4ed8179d75f91"
     },
     "call_sign": {
-     "value": "is WDC9417.",
+     "value": "WDC9417",
      "unit": null,
      "source_url": "https://bios.asu.edu/sites/default/files/imported-bios/cruise_manual.pdf",
      "published_text": "call sign is WDC9417.",
      "published": {
       "text": "call sign is WDC9417.",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "785846d681dce864973162a9867a0b5f6745fe03d7886a1776f4ed8179d75f91"
-    },
-    "home_port": {
-     "value": "in support of a given scientific",
-     "unit": null,
-     "source_url": "https://bios.asu.edu/sites/default/files/imported-bios/cruise_manual.pdf",
-     "published_text": "home port in support of a given scientific",
-     "published": {
-      "text": "home port in support of a given scientific",
       "number": null,
       "unit": null
      },
@@ -429,64 +395,13 @@
      "confidence": "high",
      "source_sha256": "5ea2df20fda7ccb02952727105430322e6c631faa6e6124cefe3ed52013797f8"
     },
-    "installed_power_kw": {
-     "value": 4176,
-     "unit": "kW",
-     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
-     "published_text": "Installed power: | 4176 kW (total)",
-     "published": {
-      "text": "Installed power: | 4176 kW (total)",
-      "number": 4176,
-      "unit": "kW"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "116c7c5b49fd505e3bf360bbccf071ec7b8e57c656239f16dbb7c5887f885139"
-    },
-    "call_sign": {
-     "value": "WARL",
-     "unit": null,
-     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
-     "published_text": "Call Sign: WARL",
-     "published": {
-      "text": "Call Sign: WARL",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "116c7c5b49fd505e3bf360bbccf071ec7b8e57c656239f16dbb7c5887f885139"
-    },
-    "official_registry_number": {
-     "value": "9688946",
-     "unit": null,
-     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-neil-armstrong/ships-neil-armstrong-specifications/",
-     "published_text": "IMO Number : 9688946",
-     "published": {
-      "text": "IMO Number : 9688946",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "116c7c5b49fd505e3bf360bbccf071ec7b8e57c656239f16dbb7c5887f885139"
-    },
     "builder": {
-     "value": "Halter Marine of Pascagoula, Mississippi. Her sister ships are R/V Thomas G. Tho",
+     "value": "Halter Marine of Pascagoula, Mississippi",
      "unit": null,
      "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
-     "published_text": "built by Halter Marine of Pascagoula, Mississippi. Her sister ships are R/V Thomas G. Tho",
+     "published_text": "designed and built by Halter Marine of Pascagoula, Mississippi",
      "published": {
-      "text": "built by Halter Marine of Pascagoula, Mississippi. Her sister ships are R/V Thomas G. Tho",
+      "text": "designed and built by Halter Marine of Pascagoula, Mississippi",
       "number": null,
       "unit": null
      },
@@ -496,108 +411,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "bc999872d6a6e06b4a38f13444858d25cfc22a30878800846668b79e82b8c1ae"
-    },
-    "scientists_max": {
-     "value": 60,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "scientists \nand to support research expeditions lasting up to 60 days",
-     "published": {
-      "text": "scientists \nand to support research expeditions lasting up to 60 days",
-      "number": 60,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "designer": {
-     "value": "engineers at WHOI, the",
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "designed \nby engineers at WHOI, the",
-     "published": {
-      "text": "designed \nby engineers at WHOI, the",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "launched": {
-     "value": 2004,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "Launched in 2004",
-     "published": {
-      "text": "Launched in 2004",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "commissioned": {
-     "value": 1964,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "commissioned in 1964",
-     "published": {
-      "text": "commissioned in 1964",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "crew_count": {
-     "value": 275,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2026/09/RVAtlantis-fact-sheet.pdf",
-     "published_text": "crew, makes Atlantis extremely productive, with a utilization rate that \nroutinely exceeds 275 days",
-     "published": {
-      "text": "crew, makes Atlantis extremely productive, with a utilization rate that \nroutinely exceeds 275 days",
-      "number": 275,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "916dd5acd610bdb190a0c9640dbcbbff4465e3b0b2305c04183adf3f21a10c38"
-    },
-    "fuel_capacity_m3": {
-     "value": 7.57,
-     "unit": "m3",
-     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-tioga/tioga-specifications/",
-     "published_text": "Fuel Capacity: 2,000 gallons",
-     "published": {
-      "text": "Fuel Capacity: 2,000 gallons",
-      "number": 2000,
-      "unit": "gal"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "medium",
-     "source_sha256": "a32a176b407961f54599155bad3a4979fbc2d48c93e62c878e230b73339fbe7c"
     },
     "loa_m": {
      "value": 83.515,
@@ -975,23 +788,6 @@
      "basis": "retrieval_date",
      "kind": "no_spec_row",
      "confidence": "medium",
-     "source_sha256": "414b1d5b64d2bfd7dc7f84397743e47791eb9eb2cf898357f7d9cdc4e68b01a2"
-    },
-    "crew_count": {
-     "value": 2,
-     "unit": null,
-     "source_url": "https://stellwagen.noaa.gov/about/vessels.html",
-     "published_text": "Crew : 2 \n Day",
-     "published": {
-      "text": "Crew : 2 \n Day",
-      "number": 2,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
      "source_sha256": "414b1d5b64d2bfd7dc7f84397743e47791eb9eb2cf898357f7d9cdc4e68b01a2"
     }
    }
@@ -1810,23 +1606,6 @@
      "confidence": "high",
      "source_sha256": "d514df44626054dd66fc0dd992bf4baa3b414cc2ecd8895200a6ce60168087d6"
     },
-    "home_port": {
-     "value": "on Pivers Island in",
-     "unit": null,
-     "source_url": "https://cfcc.edu/marine-technology/wp-content/uploads/sites/103/2019/10/CHCruiseManualDraft.pdf",
-     "published_text": "home port on Pivers Island in",
-     "published": {
-      "text": "home port on Pivers Island in",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "d514df44626054dd66fc0dd992bf4baa3b414cc2ecd8895200a6ce60168087d6"
-    },
     "propulsion_type": {
      "value": "plant and all its auxiliary machinery and equipment. In addition to the main",
      "unit": null,
@@ -1948,45 +1727,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "180b28bdeee9b500055ba44665bee9100d06031f923b100b0ac5f5512eef6a79"
-    },
-    "home_port": {
-     "value": "from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-     "unit": null,
-     "source_url": "https://sea.edu/explore/sea-ships/",
-     "published_text": "homeport from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-     "published": {
-      "text": "homeport from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "180b28bdeee9b500055ba44665bee9100d06031f923b100b0ac5f5512eef6a79"
-    }
-   }
-  },
-  "MV-0246": {
-   "name": "David Packard",
-   "fields": {
-    "scientists_max": {
-     "value": 10,
-     "unit": null,
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-david-packard/",
-     "published_text": "scientists for voyages lasting up to 10 days",
-     "published": {
-      "text": "scientists for voyages lasting up to 10 days",
-      "number": 10,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "44d9f7d26aa46a59c11920e26499161d46a193022f3ffc8d81a3a05bd8469f3c"
     }
    }
   },
@@ -2044,23 +1784,6 @@
      "confidence": "medium",
      "source_sha256": "0c0736b917282c484057c95e8b69821bbef717e02384ff520b5bfd9f09d90ed3"
     },
-    "designer": {
-     "value": "Timothy Graul Marine Design and built at Eastern Shipbuilding Group in Panama Ci",
-     "unit": null,
-     "source_url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/index.html",
-     "published_text": "Designed by Timothy Graul Marine Design and built at Eastern Shipbuilding Group in Panama Ci",
-     "published": {
-      "text": "Designed by Timothy Graul Marine Design and built at Eastern Shipbuilding Group in Panama Ci",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "0c0736b917282c484057c95e8b69821bbef717e02384ff520b5bfd9f09d90ed3"
-    },
     "has_moon_pool": {
      "value": true,
      "unit": null,
@@ -2078,23 +1801,6 @@
      "confidence": "high",
      "source_sha256": "0c0736b917282c484057c95e8b69821bbef717e02384ff520b5bfd9f09d90ed3"
     },
-    "builder": {
-     "value": "the Eastern Shipbuilding Group in Panama City, Florida, and delivered on Jan. 31",
-     "unit": null,
-     "source_url": "https://news.miami.edu/rosenstiel/stories/2025/02/rv-f-g-walton-smith-celebrates-25-years-of-ocean-research-and-education.html",
-     "published_text": "Built by the Eastern Shipbuilding Group in Panama City, Florida, and delivered on Jan. 31",
-     "published": {
-      "text": "Built by the Eastern Shipbuilding Group in Panama City, Florida, and delivered on Jan. 31",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "73023a96d0cf035829c6e47421eca8b9e3b390d317fae9c9efb4e78d93d0362e"
-    },
     "delivered": {
      "value": 2000,
      "unit": null,
@@ -2111,23 +1817,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "73023a96d0cf035829c6e47421eca8b9e3b390d317fae9c9efb4e78d93d0362e"
-    },
-    "launched": {
-     "value": 2003,
-     "unit": null,
-     "source_url": "https://www.earth.miami.edu/index.html",
-     "published_text": "Launched in 2003",
-     "published": {
-      "text": "Launched in 2003",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "d107a3f3a76c28aba41c350c0d20e66a562eb2f55a2d88a5bbe3cc63b941f755"
     }
    }
   },
@@ -2571,57 +2260,6 @@
      "confidence": "high",
      "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
     },
-    "speed_cruise_kn": {
-     "value": 8.5,
-     "unit": "kn",
-     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
-     "published_text": "Cruising Speed | 8.5 knots",
-     "published": {
-      "text": "Cruising Speed | 8.5 knots",
-      "number": 8.5,
-      "unit": "kn"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "4ff07f08ecf2ebf91a57a102e86de7aef3cee49fca6c11543db048b330b47a3c"
-    },
-    "ice_class": {
-     "value": "C, Polar Ship Certificate (Pending)",
-     "unit": null,
-     "source_url": "https://schmidtocean.org/falkortoo_specifications/",
-     "published_text": "Ice Class-C, Polar Ship Certificate (Pending)",
-     "published": {
-      "text": "Ice Class-C, Polar Ship Certificate (Pending)",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "4ff07f08ecf2ebf91a57a102e86de7aef3cee49fca6c11543db048b330b47a3c"
-    },
-    "designer": {
-     "value": "s, Performers and Musicians to Celebrate the Ocean",
-     "unit": null,
-     "source_url": "https://schmidtocean.org/about/for-media/",
-     "published_text": "Designers, Performers and Musicians to Celebrate the Ocean",
-     "published": {
-      "text": "Designers, Performers and Musicians to Celebrate the Ocean",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "871692a9c7631918430f2389afab5337290d848f0b7e607a1da6c6af5244b3f8"
-    },
     "loa_m": {
      "value": 82.9,
      "unit": "m",
@@ -2754,193 +2392,6 @@
   "MV-0312": {
    "name": "Falkor (too)",
    "fields": {
-    "freeboard_m": {
-     "value": 2.28,
-     "unit": "m",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "Freeboard | 2.28 meters",
-     "published": {
-      "text": "Freeboard | 2.28 meters",
-      "number": 2.28,
-      "unit": "m"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "gross_tonnage_itc": {
-     "value": 2024,
-     "unit": null,
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "International Gross Tonnage | 2,024 GRT",
-     "published": {
-      "text": "International Gross Tonnage | 2,024 GRT",
-      "number": 2024,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "fuel_capacity_m3": {
-     "value": 398,
-     "unit": "m3",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "Fuel Capacity | 105,150 US gals / 398 m3 / 330 MT",
-     "published": {
-      "text": "Fuel Capacity | 105,150 US gals / 398 m3 / 330 MT",
-      "number": 398,
-      "unit": "m3"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "range_km": {
-     "value": 14816,
-     "unit": "km",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "Range at 10 kts | 8,000 nautical miles (estimated)",
-     "published": {
-      "text": "Range at 10 kts | 8,000 nautical miles (estimated)",
-      "number": 8000,
-      "unit": "nm"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "medium",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "endurance_days": {
-     "value": 36,
-     "unit": "day",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "Endurance with 44 personnel aboard | 36 days",
-     "published": {
-      "text": "Endurance with 44 personnel aboard | 36 days",
-      "number": 36,
-      "unit": "day"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "science_berths": {
-     "value": 17,
-     "unit": null,
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "17 berths maximum. However, the total available number of berths available for the science party is dependent upon technical staffing required to operated ROVs, AUVs, workboats and 24-hour over-the-side operations (which can be up to eight additional personnel), Coastal State observers, and other cruise dependent personnel.",
-     "published": {
-      "text": "17 berths maximum. However, the total available number of berths available for the science party is dependent upon technical staffing required to operated ROVs, AUVs, workboats and 24-hour over-the-side operations (which can be up to eight additional personnel), Coastal State observers, and other cruise dependent personnel.",
-      "number": 17,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "persons_on_board_max": {
-     "value": 44,
-     "unit": "person",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "Endurance with 44 personnel aboard | 36 days",
-     "published": {
-      "text": "Endurance with 44 personnel aboard | 36 days",
-      "number": 44,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "bow_thruster_hp": {
-     "value": 536,
-     "unit": "hp",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "(1) Tunnel Thruster, 536 hp / 340 kW",
-     "published": {
-      "text": "(1) Tunnel Thruster, 536 hp / 340 kW",
-      "number": 536,
-      "unit": "hp"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "bow_thruster_type": {
-     "value": "Tunnel Thruster",
-     "unit": null,
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "(1) Tunnel Thruster, 536 hp / 340 kW",
-     "published": {
-      "text": "(1) Tunnel Thruster, 536 hp / 340 kW",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "installed_power_kw": {
-     "value": 2941,
-     "unit": "kW",
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "(2) main engines MWM TBD 5108 rated each at 2,941 kW @ 750 RPM, (2) main generators MTU 16V2000 rated each at 720 kW, (1) science generator MAN D2842 LE301 rated at 500 kW, (1) harbor / emergency generator MAN D2840 LE201 rated at 400 kW, (1) 50 Hz to 60 Hz converter Atlas for 100 kVA to provide 480 VAC 60 Hz, (1) 50 Hz to 60 Hz converter Atlas for 25 kVA to provide clean power",
-     "published": {
-      "text": "(2) main engines MWM TBD 5108 rated each at 2,941 kW @ 750 RPM, (2) main generators MTU 16V2000 rated each at 720 kW, (1) science generator MAN D2842 LE301 rated at 500 kW, (1) harbor / emergency generator MAN D2840 LE201 rated at 400 kW, (1) 50 Hz to 60 Hz converter Atlas for 100 kVA to provide 480 VAC 60 Hz, (1) 50 Hz to 60 Hz converter Atlas for 25 kVA to provide clean power",
-      "number": 2941,
-      "unit": "kW"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
-    "supports_rov": {
-     "value": true,
-     "unit": null,
-     "source_url": "https://schmidtocean.org/rv-falkor/ship-specifications/",
-     "published_text": "ROV following mode for launch, deploy and following for distances up to 150 meters",
-     "published": {
-      "text": "ROV following mode for launch, deploy and following for distances up to 150 meters",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "40670f0935565b5009aaea5ff0d9cfa636209f04ef278499b7279530430eebc8"
-    },
     "speed_cruise_kn": {
      "value": 8.5,
      "unit": "kn",
@@ -2974,23 +2425,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "4ff07f08ecf2ebf91a57a102e86de7aef3cee49fca6c11543db048b330b47a3c"
-    },
-    "designer": {
-     "value": "s, Performers and Musicians to Celebrate the Ocean",
-     "unit": null,
-     "source_url": "https://schmidtocean.org/about/for-media/",
-     "published_text": "Designers, Performers and Musicians to Celebrate the Ocean",
-     "published": {
-      "text": "Designers, Performers and Musicians to Celebrate the Ocean",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "871692a9c7631918430f2389afab5337290d848f0b7e607a1da6c6af5244b3f8"
     },
     "supports_auv": {
      "value": true,
@@ -3296,23 +2730,6 @@
      "confidence": "high",
      "source_sha256": "8d404cf15793fda625fe8ba5bb90b36bf35ce48c1ac4fe581756b4484359f398"
     },
-    "builder": {
-     "value": "VT Halter Marine Inc. in Pascagoula, Mississippi. The ship was commissioned on J",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler",
-     "published_text": "built by VT Halter Marine Inc. in Pascagoula, Mississippi. The ship was commissioned on J",
-     "published": {
-      "text": "built by VT Halter Marine Inc. in Pascagoula, Mississippi. The ship was commissioned on J",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "8d404cf15793fda625fe8ba5bb90b36bf35ce48c1ac4fe581756b4484359f398"
-    },
     "commissioned": {
      "value": 2012,
      "unit": null,
@@ -3565,23 +2982,6 @@
      "confidence": "high",
      "source_sha256": "6e30bdcf258e8efdc6bfe52c2585847fca175af69e05181d6585669b4895b7fa"
     },
-    "builder": {
-     "value": "VT Halter Marine Inc. in Moss Point, Mississippi. The ship was commissioned on A",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
-     "published_text": "built by VT Halter Marine Inc. in Moss Point, Mississippi. The ship was commissioned on A",
-     "published": {
-      "text": "built by VT Halter Marine Inc. in Moss Point, Mississippi. The ship was commissioned on A",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "6e30bdcf258e8efdc6bfe52c2585847fca175af69e05181d6585669b4895b7fa"
-    },
     "commissioned": {
      "value": 1998,
      "unit": null,
@@ -3714,23 +3114,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "d1bf2eb618b510bd7130b558d2bc3cb5f000ce9dd702f90974043e6798b6c26c"
-    },
-    "home_port": {
-     "value": "in Seattle for further inspection and repairs.",
-     "unit": null,
-     "source_url": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/29ba5aa",
-     "published_text": "homeport in Seattle for further inspection and repairs.",
-     "published": {
-      "text": "homeport in Seattle for further inspection and repairs.",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "d8a176ccf92db8e695afe12e75c9666caa676ae4271fe2285c84d93cd9ecdb6a"
     },
     "commissioned": {
      "value": 2000,
@@ -4288,23 +3671,6 @@
      "confidence": "medium",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
-    "scientists_max": {
-     "value": 14,
-     "unit": null,
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "scientists and has a fuel endurance of approximately 14 days",
-     "published": {
-      "text": "scientists and has a fuel endurance of approximately 14 days",
-      "number": 14,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
     "delivered": {
      "value": 2014,
      "unit": null,
@@ -4742,23 +4108,6 @@
      "confidence": "high",
      "source_sha256": "4fc81353fc32104224987668e62ee68be9446876890e5c69c389cb022757da5c"
     },
-    "home_port": {
-     "value": ", the ship is accessed via a gangway on the main deck so this is, in effect, the",
-     "unit": null,
-     "source_url": "https://www.soest.hawaii.edu/UHMC/KiloMoana.php",
-     "published_text": "homeport, the ship is accessed via a gangway on the main deck so this is, in effect, the",
-     "published": {
-      "text": "homeport, the ship is accessed via a gangway on the main deck so this is, in effect, the",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "4fc81353fc32104224987668e62ee68be9446876890e5c69c389cb022757da5c"
-    },
     "has_moon_pool": {
      "value": true,
      "unit": null,
@@ -4932,23 +4281,6 @@
   "MV-0527": {
    "name": "Knorr",
    "fields": {
-    "builder": {
-     "value": "Defoe Shipbuilding Corporation in Bay City, Michigan, the 245-foot Knorr was lau",
-     "unit": null,
-     "source_url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
-     "published_text": "Built by Defoe Shipbuilding Corporation in Bay City, Michigan, the 245-foot Knorr was lau",
-     "published": {
-      "text": "Built by Defoe Shipbuilding Corporation in Bay City, Michigan, the 245-foot Knorr was lau",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "e70bcf66a3775f28b01b94685cab90c20af15cb43db2bae2cf4abe2acc25a7bc"
-    },
     "launched": {
      "value": 1968,
      "unit": null,
@@ -5243,23 +4575,6 @@
      "basis": "retrieval_date",
      "kind": "fill_empty",
      "confidence": "medium",
-     "source_sha256": "d1b5ef2946180daf6d216f10ebad565d8bc08ba45096af0f3faf15e9febd7326"
-    },
-    "scientists_max": {
-     "value": 75,
-     "unit": null,
-     "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
-     "published_text": "researchers and\nstaff for missions lasting up to 75 days",
-     "published": {
-      "text": "researchers and\nstaff for missions lasting up to 75 days",
-      "number": 75,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
      "source_sha256": "d1b5ef2946180daf6d216f10ebad565d8bc08ba45096af0f3faf15e9febd7326"
     },
     "propulsion_type": {
@@ -5642,23 +4957,6 @@
      "confidence": "high",
      "source_sha256": "703ab3f86edf68ef2ca32ce57d5eb2c5f66150966398374ffe2215988bee26de"
     },
-    "builder": {
-     "value": "McDermott Inc. in Amelia, Louisiana. The ship was commissioned on May 10, 2004 a",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
-     "published_text": "built by McDermott Inc. in Amelia, Louisiana. The ship was commissioned on May 10, 2004 a",
-     "published": {
-      "text": "built by McDermott Inc. in Amelia, Louisiana. The ship was commissioned on May 10, 2004 a",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "703ab3f86edf68ef2ca32ce57d5eb2c5f66150966398374ffe2215988bee26de"
-    },
     "commissioned": {
      "value": 2004,
      "unit": null,
@@ -5878,7 +5176,7 @@
      "source_sha256": "0a23d2fc639f6029054ae1c0504e6d13446a6b91e30232a883e28c48a68bee4d"
     },
     "home_port": {
-     "value": "is Seattle, Washington, and it is under the control of the U.S",
+     "value": "Seattle, Washington",
      "unit": null,
      "source_url": "https://www.nsf.gov/od/opp/ail/usap-ships-boats",
      "published_text": "home port is Seattle, Washington, and it is under the control of the U.S",
@@ -6191,91 +5489,6 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "116c7c5b49fd505e3bf360bbccf071ec7b8e57c656239f16dbb7c5887f885139"
-    },
-    "scientists_max": {
-     "value": 60,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "scientists \nand to support research expeditions lasting up to 60 days",
-     "published": {
-      "text": "scientists \nand to support research expeditions lasting up to 60 days",
-      "number": 60,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "designer": {
-     "value": "engineers at WHOI, the",
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "designed \nby engineers at WHOI, the",
-     "published": {
-      "text": "designed \nby engineers at WHOI, the",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "launched": {
-     "value": 2004,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "Launched in 2004",
-     "published": {
-      "text": "Launched in 2004",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "commissioned": {
-     "value": 1964,
-     "unit": null,
-     "source_url": "https://www.whoi.edu/wp-content/uploads/2023/03/Vessels-and-Vehicles-Brochure-2023.pdf",
-     "published_text": "commissioned in 1964",
-     "published": {
-      "text": "commissioned in 1964",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "308d66679b2f0b2fdd2842885bf37a036457bbfe294b276a709dc9cb26e44e16"
-    },
-    "fuel_capacity_m3": {
-     "value": 7.57,
-     "unit": "m3",
-     "source_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-tioga/tioga-specifications/",
-     "published_text": "Fuel Capacity: 2,000 gallons",
-     "published": {
-      "text": "Fuel Capacity: 2,000 gallons",
-      "number": 2000,
-      "unit": "gal"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "medium",
-     "source_sha256": "a32a176b407961f54599155bad3a4979fbc2d48c93e62c878e230b73339fbe7c"
     },
     "loa_m": {
      "value": 72.542,
@@ -6820,23 +6033,6 @@
      "as_of_basis": "retrieval_date",
      "basis": "retrieval_date",
      "kind": "confirms",
-     "confidence": "high",
-     "source_sha256": "79dfc8b5c65d9229ec79634d600eff1e459d1176be34015c33f1debc7b4c2486"
-    },
-    "builder": {
-     "value": "Ingalls Shipyard in Pascagoula, Mississippi. The ship was commissioned on March",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
-     "published_text": "built by Ingalls Shipyard in Pascagoula, Mississippi. The ship was commissioned on March",
-     "published": {
-      "text": "built by Ingalls Shipyard in Pascagoula, Mississippi. The ship was commissioned on March",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "79dfc8b5c65d9229ec79634d600eff1e459d1176be34015c33f1debc7b4c2486"
     },
@@ -7814,23 +7010,6 @@
      "confidence": "high",
      "source_sha256": "0fde7325d9825ebc9655f1e961ff101ab9a1c2056fa664405926120fbc8035c0"
     },
-    "builder": {
-     "value": "VT Halter Marine at Moss Point, Mississippi. The ship was commissioned on Novemb",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
-     "published_text": "built by VT Halter Marine at Moss Point, Mississippi. The ship was commissioned on Novemb",
-     "published": {
-      "text": "built by VT Halter Marine at Moss Point, Mississippi. The ship was commissioned on Novemb",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "0fde7325d9825ebc9655f1e961ff101ab9a1c2056fa664405926120fbc8035c0"
-    },
     "commissioned": {
      "value": 2009,
      "unit": null,
@@ -8109,23 +7288,6 @@
      "kind": "new_field",
      "confidence": "high",
      "source_sha256": "89e86f1e78bfd2c4e72c3bf0ae5388432063fa998219bce74fbcbc1f6b9619d6"
-    },
-    "designer": {
-     "value": "s (JMS Naval",
-     "unit": null,
-     "source_url": "https://lumcon.edu/wp-content/uploads/documents/LUMCON-FY2025-Annual-Report.pdf",
-     "published_text": "designers (JMS Naval",
-     "published": {
-      "text": "designers (JMS Naval",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "c637c4689e39bd3ab82ddd0cfcbd871ddb61a12cbefb6a2fb33217f2213e358e"
     },
     "launched": {
      "value": 2025,
@@ -8554,108 +7716,6 @@
   "MV-0874": {
    "name": "Rachel Carson",
    "fields": {
-    "beam_m": {
-     "value": 10.4,
-     "unit": "m",
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "Beam | 10.4m",
-     "published": {
-      "text": "Beam | 10.4m",
-      "number": 10.4,
-      "unit": "m"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
-    "draft_m": {
-     "value": 2.7,
-     "unit": "m",
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "Draft | 2.7m",
-     "published": {
-      "text": "Draft | 2.7m",
-      "number": 2.7,
-      "unit": "m"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
-    "fuel_capacity_m3": {
-     "value": 189.27,
-     "unit": "m3",
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "Fuel Capacity | (50,000 gal",
-     "published": {
-      "text": "Fuel Capacity | (50,000 gal",
-      "number": 50000,
-      "unit": "gal"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "medium",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
-    "bow_thruster_hp": {
-     "value": 384,
-     "unit": "hp",
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "Bow Thruster | 384HP",
-     "published": {
-      "text": "Bow Thruster | 384HP",
-      "number": 384,
-      "unit": "hp"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
-    "call_sign": {
-     "value": "WDF9370",
-     "unit": null,
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "Call Sign | WDF9370",
-     "published": {
-      "text": "Call Sign | WDF9370",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
-    "supports_auv": {
-     "value": true,
-     "unit": null,
-     "source_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
-     "published_text": "AUV deployments, offshore instrument deployments, and diving tasks. When switching",
-     "published": {
-      "text": "AUV deployments, offshore instrument deployments, and diving tasks. When switching",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "high",
-     "source_sha256": "8a558dfac561fce8acca498d1fe95e5289e4875aba0c13cb9f5774ac1b661d43"
-    },
     "loa_m": {
      "value": 21.946,
      "unit": "m",
@@ -9455,23 +8515,6 @@
      "kind": "fill_empty",
      "confidence": "high",
      "source_sha256": "180b28bdeee9b500055ba44665bee9100d06031f923b100b0ac5f5512eef6a79"
-    },
-    "home_port": {
-     "value": "from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-     "unit": null,
-     "source_url": "https://sea.edu/explore/sea-ships/",
-     "published_text": "homeport from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-     "published": {
-      "text": "homeport from Boston to Woods Hole, along with the SEA headquarters in 1982.",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "180b28bdeee9b500055ba44665bee9100d06031f923b100b0ac5f5512eef6a79"
     }
    }
   },
@@ -9649,7 +8692,7 @@
      "source_sha256": "8dfad8c64a302a8429a712bca4bf7bcd2e0eef3382b774db573ac184349d3cda"
     },
     "call_sign": {
-     "value": "WSQ 2674",
+     "value": "WSQ2674",
      "unit": null,
      "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "call sign: | WSQ 2674",
@@ -10353,40 +9396,6 @@
      "confidence": "medium",
      "source_sha256": "c300e5ff2450cb924d54279b494d0ec6a021ff9e3e83d7a386a0b4fb5c30ea35"
     },
-    "home_port": {
-     "value": "load/unload charge rate is",
-     "unit": null,
-     "source_url": "https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningManual_v4.0_FINAL.pdf",
-     "published_text": "home port load/unload charge rate is",
-     "published": {
-      "text": "home port load/unload charge rate is",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "c300e5ff2450cb924d54279b494d0ec6a021ff9e3e83d7a386a0b4fb5c30ea35"
-    },
-    "launched": {
-     "value": 2015,
-     "unit": null,
-     "source_url": "https://www.skio.uga.edu/about/campus-partners/",
-     "published_text": "launched in fall 2015",
-     "published": {
-      "text": "launched in fall 2015",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "04890a973d9584461ea21f95f00e1d713abc7cce174dcc32317ebc68582bc7b6"
-    },
     "loa_m": {
      "value": 31.699,
      "unit": "m",
@@ -10489,23 +9498,6 @@
      "as_of_basis": "retrieval_date",
      "basis": "retrieval_date",
      "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "0dacb9bd5fee681eb548b5fe3cf0c3d8fb76cda88562fcf7223a970d7a35db9d"
-    },
-    "class_notation": {
-     "value": "Societies (IACS) Polar class 5 (PC 5) standard. As such Sikuliaq can provide yea",
-     "unit": null,
-     "source_url": "https://ops.sikuliaq.alaska.edu/cruise-planning/vessel-specifications-and-equipment",
-     "published_text": "Classification Societies (IACS) Polar class 5 (PC 5) standard. As such Sikuliaq can provide yea",
-     "published": {
-      "text": "Classification Societies (IACS) Polar class 5 (PC 5) standard. As such Sikuliaq can provide yea",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
      "confidence": "high",
      "source_sha256": "0dacb9bd5fee681eb548b5fe3cf0c3d8fb76cda88562fcf7223a970d7a35db9d"
     },
@@ -10741,23 +9733,6 @@
      "basis": "retrieval_date",
      "kind": "no_spec_row",
      "confidence": "medium",
-     "source_sha256": "733c8fb43341b484e1a0167613b2221be24dbc75268f7cd825414e66c3b7577b"
-    },
-    "builder": {
-     "value": "the Christy Corporation of Sturgeon Bay, Wisconsin and delivered",
-     "unit": null,
-     "source_url": "https://www.nmc.edu/maritime/about/facilities-vessels.html",
-     "published_text": "built by the Christy Corporation of Sturgeon Bay, Wisconsin and delivered",
-     "published": {
-      "text": "built by the Christy Corporation of Sturgeon Bay, Wisconsin and delivered",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
      "source_sha256": "733c8fb43341b484e1a0167613b2221be24dbc75268f7cd825414e66c3b7577b"
     },
     "delivered": {
@@ -11000,23 +9975,6 @@
      "as_of_basis": "retrieval_date",
      "basis": "retrieval_date",
      "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "b76815ab7f00f1c0ec7d535e34c0412af6acac475fe7e83aec317d7ba8c6e0e4"
-    },
-    "official_registry_number": {
-     "value": "S222",
-     "unit": null,
-     "source_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
-     "published_text": "Hull Number: S222",
-     "published": {
-      "text": "Hull Number: S222",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
      "confidence": "high",
      "source_sha256": "b76815ab7f00f1c0ec7d535e34c0412af6acac475fe7e83aec317d7ba8c6e0e4"
     },
@@ -11511,23 +10469,6 @@
      "confidence": "medium",
      "source_sha256": "e275b5a5e21300dd3822e1a32d5f744ae60049905538dc3a7907e68e66d7c638"
     },
-    "scientists_max": {
-     "value": 40,
-     "unit": null,
-     "source_url": "https://www.scmi.net/r-v-yellowfin-specifications/",
-     "published_text": "Scientist Capacity | 40 day",
-     "published": {
-      "text": "Scientist Capacity | 40 day",
-      "number": 40,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "e275b5a5e21300dd3822e1a32d5f744ae60049905538dc3a7907e68e66d7c638"
-    },
     "call_sign": {
      "value": "WCW2778",
      "unit": null,
@@ -11544,23 +10485,6 @@
      "kind": "no_spec_row",
      "confidence": "high",
      "source_sha256": "e275b5a5e21300dd3822e1a32d5f744ae60049905538dc3a7907e68e66d7c638"
-    },
-    "hull_depth_m": {
-     "value": 25,
-     "unit": "m",
-     "source_url": "https://www.scmi.net/r-v-yellowfin-scientific-equipment-water-quality/",
-     "published_text": "depth, salinity, pH and dissolved oxygen. This can be used up to 25 meters",
-     "published": {
-      "text": "depth, salinity, pH and dissolved oxygen. This can be used up to 25 meters",
-      "number": 25,
-      "unit": "m"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "1ab6ea64da783034119b47a8f54bff2d511cd73d3989dc2600aa8571022bd737"
     }
    }
   },
@@ -11633,23 +10557,6 @@
      "basis": "retrieval_date",
      "kind": "no_spec_row",
      "confidence": "medium",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
-    "scientists_max": {
-     "value": 14,
-     "unit": null,
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "scientists and has a fuel endurance of approximately 14 days",
-     "published": {
-      "text": "scientists and has a fuel endurance of approximately 14 days",
-      "number": 14,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
     "builder": {

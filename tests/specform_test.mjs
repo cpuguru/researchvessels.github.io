@@ -237,7 +237,7 @@ if(expected){
     flagScan&&flagScan.missing.length===0&&flagScan.noAlt.length===0&&flagScan.unknown.length===0,
     flagScan);
   ok('typical and max filled spec field counts are available',
-    flagScan&&flagScan.n>0&&flagScan.max&&flagScan.max.id==='MV-0112'&&flagScan.max.n>=50&&flagScan.median&&flagScan.median.n>=1,
+    flagScan&&flagScan.n>0&&flagScan.max&&flagScan.max.id==='MV-0112'&&flagScan.max.n>=49&&flagScan.median&&flagScan.median.n>=1,
     flagScan);
 }
 

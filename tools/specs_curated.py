@@ -726,7 +726,6 @@ def main(argv=None) -> int:
         if csv_path is None or excluded_path is None or not csv_path.exists() or not excluded_path.exists():
             raise SystemExit("approved CSV and excluded CSV are required for --write")
         doc, skipped, excluded_doc = build_overlay(csv_path, excluded_path)
-        write_overlay(doc, excluded_doc)
         skip_path = ROOT / "data/review/specs_curated_skipped.json"
         dump_json(
             skip_path,
@@ -736,6 +735,10 @@ def main(argv=None) -> int:
                 "rows": skipped,
             },
         )
+        import specs_quality as SQ  # noqa: WPS433
+
+        doc, _changes, _flagged = SQ.clean_overlay(doc)
+        write_overlay(doc, excluded_doc)
         print("wrote", JSON_PATH)
         print("applied", json.dumps(doc.get("counts")))
         print("skipped", len(skipped))

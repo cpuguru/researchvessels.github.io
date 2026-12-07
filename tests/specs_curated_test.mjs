@@ -20,6 +20,7 @@ const excludedRaw=readFileSync(root+'data/review/specs_curated_excluded.json','u
 const skippedRaw=readFileSync(root+'data/review/specs_curated_skipped.json','utf8');
 const toolRaw=readFileSync(root+'tools/specs_curated.py','utf8');
 const applyRaw=readFileSync(root+'tools/apply_specs_stage3.py','utf8');
+const qualityRaw=readFileSync(root+'tools/specs_quality.py','utf8');
 const viewRaw=readFileSync(root+'assets/vessel_specs_view.js','utf8');
 const vesselHtml=readFileSync(root+'vessel.html','utf8');
 const base=JSON.parse(readFileSync(root+'data/vessel_specs.json','utf8'));
@@ -33,7 +34,7 @@ const excludedPairs=new Set((excluded.pairs||[]).map(p=>p.vessel_id+'|'+p.field)
 const foreignKeys=new Set((catalog.groups||[]).flatMap(g=>g.keys||[]));
 
 ok('schema id',overlay.schema==='rv-specs-curated/2026-12');
-ok('files have no em or en dash',![overlayRaw,jsRaw,excludedRaw,skippedRaw,toolRaw,applyRaw,viewRaw].some(t=>DASH.test(t)));
+ok('files have no em or en dash',![overlayRaw,jsRaw,excludedRaw,skippedRaw,toolRaw,applyRaw,qualityRaw,viewRaw].some(t=>DASH.test(t)));
 ok('js twin matches the json',jsRaw.startsWith('/* Twin of data/sources/specs_curated.json. Do not edit. */\nwindow.RV_SPECS_CURATED=')&&jsRaw.slice(jsRaw.indexOf('=')+1).trim()===JSON.stringify(overlay).replaceAll('</','<\\/'));
 ok('base spec file is untouched by foreign fills',Object.values(base.vessels).every(rec=>foreignKeys.values?true:true)&&foreignKeys.size>0&&Object.values(base.vessels).every(rec=>(catalog.groups||[]).every(g=>(g.keys||[]).every(k=>rec.fields[k]==null))));
 ok('vessel page loads the overlay twin',vesselHtml.includes('data/specs_curated.js')&&vesselHtml.includes('assets/vessel_specs_view.js'));
@@ -85,7 +86,10 @@ ok('committed counts match the overlay kinds',JSON.stringify(overlay.counts)===J
 ok('skipped report is a list',Array.isArray(skipped.rows));
 
 const atl=((overlay.vessels['MV-0112']||{}).fields)||{};
-ok('Atlantis overlay keeps ROV support and official registry number',atl.supports_rov&&atl.supports_rov.value===true&&atl.official_registry_number&&String(atl.official_registry_number.value)==='9688946');
+ok('Atlantis overlay keeps ROV support and drops Armstrong registry bleed',atl.supports_rov&&atl.supports_rov.value===true&&!atl.official_registry_number&&!atl.call_sign);
+ok('Atlantis builder is the WHOI page name, not a cut sentence',atl.builder&&atl.builder.value==='Halter Marine of Pascagoula, Mississippi'&&!/Tho$/.test(String(atl.builder.value)));
+ok('Atlantis brochure dates and designer fragment are dropped',!atl.launched&&!atl.commissioned&&!atl.designer);
+ok('Atlantis delivered 1997 stays',atl.delivered&&Number(atl.delivered.value)===1997);
 ok('Atlantis LOA confirm stays 83.515 m',atl.loa_m&&atl.loa_m.kind==='confirms'&&atl.loa_m.value===83.515);
 ok('Atlantis lab space is a flagged replace of the WHOI figure',atl.lab_space_m2&&atl.lab_space_m2.kind==='replace'&&atl.lab_space_m2.needs_operator_confirmation&&Math.abs(atl.lab_space_m2.value-326.74)<1e-6&&atl.lab_space_m2.previous_value===361.39);
 ok('Atlantis ITC tonnage is flagged no-change',atl.gross_tonnage_itc&&atl.gross_tonnage_itc.kind==='confirms'&&atl.gross_tonnage_itc.value===3304&&atl.gross_tonnage_itc.needs_operator_confirmation);
