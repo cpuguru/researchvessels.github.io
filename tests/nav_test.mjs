@@ -9,7 +9,7 @@ const {ev,nav,shot,ok,viewport,send}=t;
 const TOP_LABELS=['Home','Ships','Map/Tracks','Schedules','For scientists','For technicians','For operators','About'];
 const TOP_HREFS=['index.html',null,'map.html','schedule.html',null,null,null,null];
 const GROUPS={
-  navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Manufacturers','manufacturers.html'],['Lab vans','vans.html']]},
+  navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Cruise schedules','schedule.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navOperators:{menu:'navOperatorsMenu',items:[['Operator portal','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
@@ -77,7 +77,6 @@ const PAGES=[
   ['uncrewed.html','Ships','Uncrewed',2500],
   ['institutions.html','Ships','Institutions',2500],
   ['institution.html?id=whoi','Ships','Institutions',2500],
-  ['manufacturers.html','Ships','Manufacturers',2500],
   ['fleet.html','Ships','Fleet',2500],
   ['vans.html','Ships','Lab vans',2500],
   ['schedule.html','Schedules','Cruise schedules',2500],

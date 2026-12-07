@@ -3,7 +3,7 @@
   /* Top-level items and dropdowns. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
      Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, TECHNICIANS, OPERATORS, and ABOUT. Technician pages are also listed in the other menus they already belong to. */
-  const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['manufacturers.html','Manufacturers'],['vans.html','Lab vans']];
+  const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['schedule.html','Cruise schedules'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const OPERATORS=[['operators.html','Operator portal'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];

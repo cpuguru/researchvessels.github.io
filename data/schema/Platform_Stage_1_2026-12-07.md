@@ -25,7 +25,7 @@ The seven UG2 starter rows keep their original fields. New fields (`country`, `a
 
 The existing id `teledyne` is kept (not renamed to teledyne-webb-research). Name is now "Teledyne Webb Research", with `parent_id` `teledyne-marine`. Hydroid `parent_id` is `hii`, sourced from the HII 2020-03-26 acquisition release. Teledyne Gavia and Teledyne Oceanscience also sit under Teledyne Marine. Kongsberg, OceanServer to L3Harris, and Schilling to TechnipFMC are not collapsed beyond the spec sources.
 
-`manufacturers.html` is a simple list grouped by manufacturer, linked from the Ships menu after Institutions. Home stays first in the nav.
+There is no public manufacturers list page in this stage. Maker names still render on `platform.html` (linked to the official URL when `manufacturers.json` has one). Home stays first in the nav.
 
 ## 4. Institutions
 

@@ -816,20 +816,6 @@ def validate(plat: dict, inst: dict, mfr: dict, extra: dict, vessels: list) -> l
 
 def patch_sitemap(inst_ids: list[str]) -> None:
     text = SITEMAP_PATH.read_text(encoding="utf-8")
-    if "manufacturers.html" not in text:
-        needle = "  <url><loc>https://researchvessels.org/institutions.html</loc><lastmod>2026-11-27</lastmod></url>\n"
-        insert = (
-            needle
-            + "  <url><loc>https://researchvessels.org/manufacturers.html</loc><lastmod>2026-12-07</lastmod></url>\n"
-        )
-        if needle in text:
-            text = text.replace(needle, insert, 1)
-        else:
-            text = text.replace(
-                "</urlset>",
-                "  <url><loc>https://researchvessels.org/manufacturers.html</loc><lastmod>2026-12-07</lastmod></url>\n</urlset>",
-                1,
-            )
     block = ""
     for iid in inst_ids:
         loc = f"institution.html?id={iid}"

@@ -67,7 +67,6 @@ const PAGES=[
  ['platform.html?id=whoi-alvin',2000],
  ['institutions.html',1600],
  ['institution.html?id=ud',1600],
- ['manufacturers.html',1600],
  ['uncrewed.html',1800],
  ['equipment-search.html',1400],
  ['manuals.html',1400],

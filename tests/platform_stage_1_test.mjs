@@ -1,5 +1,5 @@
 // Stage 1 platform registry groundwork: drill class, Lost status, manufacturer_id, aliases, sources.
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 
@@ -24,7 +24,6 @@ const app=readFileSync(root+'assets/app.js','utf8');
 const rvp=readFileSync(root+'assets/platforms.js','utf8');
 const platformHtml=readFileSync(root+'platform.html','utf8');
 const platformsHtml=readFileSync(root+'platforms.html','utf8');
-const mfrHtml=readFileSync(root+'manufacturers.html','utf8');
 const about=readFileSync(root+'about.html','utf8');
 const schema=readFileSync(root+'data/schema/Platform_Stage_1_2026-12-07.md','utf8');
 const apply=readFileSync(root+'tools/apply_platform_stage_1.py','utf8');
@@ -85,8 +84,8 @@ ok('six rutgers-ru records have manufacturer_id teledyne',['rutgers-ru29','rutge
 ok('no Stage 2 platform ids were added',!byP['mbari-ventana']&&!byP['cssf-ropos']&&!byP['whoi-nereus']&&plat.platforms.length===99);
 
 ok('platform page uses manufacturerOf, not innerHTML with data',/manufacturerOf/.test(platformHtml)&&!/innerHTML/.test(platformHtml)&&/manufacturerOf/.test(rvp));
-ok('manufacturers.html groups with RV.h and has no innerHTML with data',/findMfr/.test(mfrHtml)&&/mfrData/.test(mfrHtml)&&!/innerHTML/.test(mfrHtml)&&/RV\.h/.test(mfrHtml));
-ok('Ships nav lists Manufacturers after Institutions; Home stays first',/const SHIPS=\[\['vessels\.html','Vessels'\].*\['institutions\.html','Institutions'\],\['manufacturers\.html','Manufacturers'/.test(app)&&/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
+ok('manufacturers.html is not a public page',!existsSync(root+'manufacturers.html')&&!/manufacturers\.html/.test(app)&&!/manufacturers\.html/.test(platformsHtml));
+ok('Ships nav has no Manufacturers entry; Home stays first',/const SHIPS=\[\['vessels\.html','Vessels'\].*\['institutions\.html','Institutions'\],\['vans\.html','Lab vans'\]\]/.test(app)&&!/manufacturers\.html/.test(app)&&/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 
 const pTwin=parseAssign(platJs,'RV_PLATFORMS');
 const iTwin=parseAssign(instJs,'RV_INSTITUTIONS');
@@ -102,10 +101,10 @@ const val=spawnSync('python3',[root+'tools/apply_platform_stage_1.py','--validat
 ok('apply --validate exits 0',val.status===0,val.stdout.slice(0,400)+val.stderr.slice(0,200));
 
 const sm=readFileSync(root+'sitemap.xml','utf8');
-ok('sitemap lists manufacturers.html and the new institutions',sm.includes('manufacturers.html')&&['mbari','gfoe','cssf','uh-manoa','hurl','idsse','ndsc','niot','uib'].every(id=>sm.includes('institution.html?id='+id+'<')));
+ok('sitemap lists the new institutions and not manufacturers.html',!sm.includes('manufacturers.html')&&['mbari','gfoe','cssf','uh-manoa','hurl','idsse','ndsc','niot','uib'].every(id=>sm.includes('institution.html?id='+id+'<')));
 
-ok('new Stage 1 files have no em or en dash',[schema,apply,self,mfrHtml].every(t=>typeof t==='string'&&!DASH.test(t)));
-ok('new Stage 1 docs and apply script omit vendor names the owner asked to leave out',![schema,apply,mfrHtml].some(t=>/Spire|VesselConnect/i.test(t)));
+ok('new Stage 1 files have no em or en dash',[schema,apply,self].every(t=>typeof t==='string'&&!DASH.test(t)));
+ok('new Stage 1 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/Spire|VesselConnect/i.test(t)));
 
 ok('platform_count_direct matches direct affiliation counts',inst.institutions.every(i=>i.platform_count_direct===plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id===i.institution_id)).length));
 ok('every affiliation institution_id resolves',plat.platforms.every(p=>(p.affiliations||[]).every(a=>byI[a.institution_id])));
