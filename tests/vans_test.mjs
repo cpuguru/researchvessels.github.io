@@ -52,7 +52,18 @@ function vansParity(root, html){
   'other-noc|Clean chemistry laboratory containers':'noc-clean-chemistry','other-noc|Radionuclide laboratory containers':'noc-radionuclide','other-noc|Refrigerated containers':'noc-refrigerated',
   'other-ifremer|Banc MSCL':'ifremer-banc-mscl','other-ifremer|Conteneur Isotope':'ifremer-conteneur-isotope',
   'other-eso|Laboratory Container 1':'eso-laboratory-container-1','other-eso|Laboratory Container 2':'eso-laboratory-container-2','other-eso|Laboratory Container 3':'eso-laboratory-container-3',
-  'other-usap|Rad Van #2':'usap-rad-van-2','other-usap|Rad Van #4':'usap-rad-van-4','other-usap|Trace Metal Clean van #7':'usap-tmc-van-7'
+  'other-usap|Rad Van #2':'usap-rad-van-2','other-usap|Rad Van #4':'usap-rad-van-4','other-usap|Trace Metal Clean van #7':'usap-tmc-van-7',
+  'other-jamstec|Container with cold room':'kaimei-container-with-cold-room','other-jamstec|Freezer container':'kaimei-freezer-container','other-jamstec|Refrigerated container':'kaimei-refrigerated-container','other-jamstec|Refrigerated container for experiments':'kaimei-refrigerated-container-for-experiments','other-jamstec|GPS meteorological sonde balloon container':'kaimei-gps-meteorological-sonde-balloon-container','other-jamstec|ISOvan container':'kaimei-isovan-container','other-jamstec|Physical property (MSCL) container':'kaimei-physical-property-mscl-container','other-jamstec|Physical property container':'kaimei-physical-property-container','other-jamstec|Core splitting container':'kaimei-core-splitting-container','other-jamstec|Chemical analysis container':'kaimei-chemical-analysis-container',
+  'other-jamstec|Clean Laboratory Container':'shinsei-maru-clean-laboratory-container','other-jamstec|GPS Meteorological Sonde Balloon Launch Equipment Container':'shinsei-maru-gps-meteorological-sonde-balloon-launch-equipment-container','other-jamstec|Radio Isotope Container Laboratory (RI Lab)':'shinsei-maru-radio-isotope-container-laboratory-ri-lab',
+  'other-jamstec|Container Laboratory':'yokosuka-container-laboratory',
+  'other-jamstec|Isovan container':'mirai-isovan-container','other-jamstec|Radiosonde launch container':'mirai-radiosonde-launch-container',
+  'other-amundsen|Electronic Container':'amundsen-electronic-container','other-amundsen|Mooring Container':'amundsen-mooring-container','other-amundsen|Portable Aft Wet Lab (PAWL)':'amundsen-pawl','other-amundsen|RadVan':'amundsen-radvan','other-amundsen|PILMS':'amundsen-pilms','other-amundsen|MetOcean Container':'amundsen-metocean-container',
+  'other-nuyina|General laboratory':'nuyina-general-laboratory','other-nuyina|Temperature controlled laboratory':'nuyina-temperature-controlled-laboratory','other-nuyina|Analytical laboratory for the use of hydrogen':'nuyina-analytical-laboratory-for-the-use-of-hydrogen','other-nuyina|Aquaria':'nuyina-aquaria','other-nuyina|Aquaria mechanical equipment':'nuyina-aquaria-mechanical-equipment',
+  'other-bas|Radionuclide lab container':'bas-radionuclide-lab-container','other-bas|Clean chemistry lab container':'bas-clean-chemistry-lab-container','other-bas|Experimental aquarium lab container':'bas-experimental-aquarium-lab-container','other-bas|Multi-sensor core logging lab container':'bas-multi-sensor-core-logging-lab-container',
+  'other-finmari|Laboratory container':'finmari-laboratory-container','other-finmari|Sampling container':'finmari-sampling-container',
+  'other-kiost|Clean Room Container':'kiost-isabu-clean-room-container',
+  'other-merian|Isotopen Container (14C-Container)':'merian-isotopen-container',
+  'other-meopar|Containerized chemistry laboratory':'meopar-containerized-chemistry-laboratory','other-meopar|Containerized biological laboratory':'meopar-containerized-biological-laboratory'
  };
  const jsonPath=root+'data/vans.json';
  const jsPath=root+'data/vans.js';
@@ -94,7 +105,12 @@ function vansParity(root, html){
   ['intro','<h1','<nav'],['general','id="general"','id="wet"'],['wet','id="wet"','id="isotope"'],['isotope','id="isotope"','id="cold"'],
   ['cold','id="cold"','id="clean"'],['clean','id="clean"','id="auv"'],['auv','id="auv"','id="other"'],['other','id="other"','id="other-csiro"'],
   ['other-csiro','id="other-csiro"','id="other-noc"'],['other-noc','id="other-noc"','id="other-ifremer"'],['other-ifremer','id="other-ifremer"','id="other-eso"'],
-  ['other-eso','id="other-eso"','id="other-usap"'],['other-usap','id="other-usap"','id="other-link"'],['other-link','id="other-link"','id="other-noaa"'],
+  ['other-eso','id="other-eso"','id="other-usap"'],['other-usap','id="other-usap"','id="other-jamstec"'],
+  ['other-jamstec','id="other-jamstec"','id="other-amundsen"'],['other-amundsen','id="other-amundsen"','id="other-nuyina"'],
+  ['other-nuyina','id="other-nuyina"','id="other-bas"'],['other-bas','id="other-bas"','id="other-finmari"'],
+  ['other-finmari','id="other-finmari"','id="other-kiost"'],['other-kiost','id="other-kiost"','id="other-merian"'],
+  ['other-merian','id="other-merian"','id="other-nioz"'],['other-nioz','id="other-nioz"','id="other-meopar"'],
+  ['other-meopar','id="other-meopar"','id="other-link"'],['other-link','id="other-link"','id="other-noaa"'],
   ['other-noaa','id="other-noaa"','id="scheduling"'],['scheduling','id="scheduling"','</main>']
  ];
  const sections=MARKS.map(([id,from,to])=>{
@@ -119,7 +135,18 @@ function vansParity(root, html){
   ['Container laboratories named in the 2023/24 roadmap','other-noc','class'],
   ['Ifremer / Genavir containers','other-ifremer','type'],
   ['ESO laboratory containers at MARUM','other-eso','type'],
-  ['USAP portable laboratory van sheets updated 2024-04-22','other-usap','type']
+  ['USAP portable laboratory van sheets updated 2024-04-22','other-usap','type'],
+  ['Kaimei containers named in the Oct. 2026 user guide','other-jamstec','type'],
+  ['Shinsei Maru portable containers named in the Oct. 2026 user guide','other-jamstec','type'],
+  ['Yokosuka Container Laboratory named in the October 2026 user handbook','other-jamstec','type'],
+  ['Mirai containers named in the January 2025 Japanese user guide','other-jamstec','type'],
+  ['CCGS Amundsen scientific containers named in the Jan. 2024 ship plans','other-amundsen','type'],
+  ['RSV Nuyina science modules named on the containerised science page','other-nuyina','type'],
+  ['RRS Sir David Attenborough lab container types named on the labs and workshops page','other-bas','type'],
+  ['FINMARI marine containers named in the 26 November 2024 gear gallery','other-finmari','type'],
+  ['R/V Isabu clean room container named on the KIOST vessel page','other-kiost','type'],
+  ['RV Maria S. Merian isotope container named in the June 2026 handbook','other-merian','type'],
+  ['MEOPAR MORI laboratory units named in the 27 July 2023 news report','other-meopar','type']
  ];
  ok('vans.json and vans.js hold identical data', JSON.stringify(fromJs)===JSON.stringify(data));
  ok('vans json, js, and schema have no em or en dash', !DASH.test(raw)&&!DASH.test(jsRaw)&&!DASH.test(schema));
@@ -153,12 +180,16 @@ function vansParity(root, html){
    }else if(rec.count!==Number(row.tds[1].text)||rec.type_local!==row.name) mismatches.push('class '+key);
   }
  }
- ok('every table row matches a record and every displayed length, power, weight, pool, and type cell', mismatches.length===0&&seen.length===Object.keys(SLUG).length&&data.vans.length===34&&data.classes.length===3, mismatches);
+ ok('every table row matches a record and every displayed length, power, weight, pool, and type cell', mismatches.length===0&&seen.length===Object.keys(SLUG).length&&data.vans.length===71&&data.classes.length===3, mismatches);
  ok('slugs are the stable ids', data.vans.concat(data.classes).every(v=>v.id===SLUG[v.section+'|'+v.name])&&new Set(seen).size===seen.length);
  const linkSec=sections.find(s=>s.id==='other-link');
  const noaaSec=sections.find(s=>s.id==='other-noaa');
- ok('Germany and Ireland stay link-only records', data.references.length===2&&data.references[0].kind==='reference'&&data.references[0].source_url===linkSec.links[0].href&&data.references[0].notes_public===linkSec.paragraphs[0]&&data.references[0].source_date==='2026-09-08'&&data.references[1].source_url===linkSec.links[1].href&&data.references[1].contact_email==='infrastructures@marine.ie'&&data.references[1].notes_public===linkSec.paragraphs[1]);
- ok('NOAA note keeps the paragraph and its four links', data.notes.length===1&&data.notes[0].kind==='note'&&data.notes[0].notes_public===noaaSec.paragraphs[0]&&JSON.stringify(data.notes[0].links)===JSON.stringify(noaaSec.links)&&/no shared van pool/.test(data.notes[0].notes_public)&&/shoreside clean lab/.test(data.notes[0].notes_public));
+ ok('related-pages records match every related-pages paragraph', data.references.length===linkSec.paragraphs.length&&data.references.length===10&&data.references.every((r,i)=>r.kind==='reference'&&r.notes_public===linkSec.paragraphs[i])&&data.references[0].source_url===linkSec.links[0].href&&data.references[0].source_date==='2026-09-08'&&data.references[1].source_url===linkSec.links[1].href&&data.references[1].contact_email==='infrastructures@marine.ie');
+ const noaa=data.notes.find(n=>n.id==='noaa');
+ const nioz=data.notes.find(n=>n.id==='nioz');
+ const niozSec=sections.find(s=>s.id==='other-nioz');
+ ok('NOAA note keeps the paragraph and its four links', data.notes.length===2&&noaa&&noaa.kind==='note'&&noaa.notes_public===noaaSec.paragraphs[0]&&JSON.stringify(noaa.links)===JSON.stringify(noaaSec.links)&&/no shared van pool/.test(noaa.notes_public)&&/shoreside clean lab/.test(noaa.notes_public));
+ ok('NIOZ note states the request route and that no counts or specs are published', nioz&&nioz.kind==='note'&&nioz.access_model==='contact_for_list'&&nioz.notes_public===niozSec.paragraphs[0]&&JSON.stringify(nioz.links)===JSON.stringify(niozSec.links)&&/coordinatorNMF@nioz.nl/.test(nioz.notes_public)&&/No container names, counts, sizes, or specs are published/.test(nioz.notes_public));
  ok('NOC refrigerated row stays unlabeled and untyped', data.classes.find(c=>c.id==='noc-refrigerated').displayed_type===''&&data.classes.find(c=>c.id==='noc-refrigerated').type===null&&data.classes.every(c=>c.length_ft===null&&c.power_text===null&&c.tare_weight_lb===null));
  const records=data.vans.concat(data.classes,data.references,data.notes);
  const typeBad=records.filter(r=>r.type!=null&&!TYPES.has(r.type)).map(r=>r.id+':'+r.type);
@@ -230,7 +261,17 @@ const usapWeights=[...other.matchAll(/<th scope="row"><a href="https:\/\/www\.us
 ok('USAP weight cells are blank',usapWeights.length===3&&usapWeights.every(w=>w===''),usapWeights);
 ok('Germany and Ireland are links without container counts',/grossgeraeteplanung\.pdf/.test(other)&&/not a laboratory container catalogue, so no container counts or specs/.test(other)&&/national-equipment-pool/.test(other)&&/does not mention laboratory containers/.test(other)&&/infrastructures@marine\.ie/.test(other));
 ok('NOAA note says there is no shared pool and Brown can carry nine 20 ft vans',/NOAA has no shared van pool/.test(other)&&/up to nine 20 ft vans/.test(other)&&/web\.archive\.org\/web\/20040808194803/.test(other)&&/shoreside clean lab/.test(other)&&!/CalNex|PEIRCE/.test(html));
-ok('excluded inventories are not listed',!/Pelagia|NIOZ|thermo-stable|office\/seismic|naqbase/.test(html));
+ok('excluded inventories are not listed',!/Pelagia|thermo-stable|office\/seismic|naqbase|Falkor|Dana|Belgica|Laura Bassi|OceanX|Agulhas/.test(html));
+ok('JAMSTEC names Kaimei, Shinsei Maru, Yokosuka, and Mirai with stated access limits',/id="other-jamstec"/.test(other)&&/19 20 ft containers/.test(other)&&/Internal, JAMSTEC staff/.test(other)&&/Shared use by researchers from Japanese institutions/.test(other)&&/Mirai user guide<\/a> is in Japanese/.test(other)&&/アイソバンコンテナ/.test(other)&&/Hakuho Maru user guide/.test(other)&&!/Chikyu/.test(other.split('id="other-jamstec"')[1].split('id="other-amundsen"')[0]));
+ok('Amundsen lists six plans-PDF containers and quotes the CCG count separately',/id="other-amundsen"/.test(other)&&/9\.92 m2/.test(other)&&/Portable Aft Wet Lab \(PAWL\)/.test(other)&&/carries 5 scientific container labs/.test(other)&&/accessed 6 Dec 2026/.test(other));
+ok('Nuyina page date 4 April 2022 and six 20-foot modules',/page dated 4 April 2022/.test(other)&&/six bespoke 20-foot shipping containers/.test(other)&&/24 serviced positions/.test(other)&&/does not say whether the modules are available to outside users/.test(other));
+ok('BAS quotes both container-count statements as printed',/has 29 container positions and can accommodate up to 17 containers at once/.test(other)&&/space for at least 10 scientific containers - standard 20ft ISO containers/.test(other));
+ok('FINMARI prints metric specs and does not claim outside borrowing',/6,1x2,4x2,9 m, weight 5 ton/.test(other)&&/These sources do not say whether outside users can borrow/.test(other));
+ok('KIOST Isabu clean room keeps 20ft or High cube wording',/Clean Room Container : standard 20ft or High cube 20ft container/.test(other)&&/id="other-kiost"/.test(other));
+ok('Merian isotope container is 20 ft with the 2021 officer rule',/Isotopen Container \(14C-Container\)/.test(other)&&/Since early 2021 two trained radiation safety officers/.test(other)&&/Stand: Juni 2026/.test(other));
+ok('NIOZ states the pool and request route with no published inventory',/id="other-nioz"/.test(other)&&/coordinatorNMF@nioz.nl/.test(other)&&/No container names, counts, sizes, or specs are published/.test(other)&&/up to 17 container laboratories/.test(other));
+ok('MEOPAR MORI is marked as a July 2023 news report with no current access route',/id="other-meopar"/.test(other)&&/27 July 2023/.test(other)&&/No current access route was found/.test(other)&&/three MORI units \(containerized laboratories and meeting rooms\)/.test(other));
+ok('related pages list Celtic Explorer, Oden, Kronprins Haakon, Tangaroa, CSIC, IOW, AWI, and GEOMAR ROV containers',/7 x 20ft containerized labs/.test(other)&&/About 16 \(20" containers\), 10 m2 each/.test(other)&&/3 container laboratories/.test(other)&&/three six metre container laboratories/.test(other)&&/contenedores laboratorio/.test(other)&&/still returned 404 on recheck/.test(other)&&/Elisabeth Mann Borgese/.test(other)&&/200 special containers/.test(other)&&/ROV support containers, not laboratory vans/.test(other));
 
 await viewport(1280,900,false);
 await nav('vans.html',2000);
