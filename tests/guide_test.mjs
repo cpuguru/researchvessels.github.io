@@ -11,6 +11,9 @@ const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
 ok('guide.html exists and titles How to use this site',/<title>How to use this site · ResearchVessels\.org<\/title>/.test(html)&&/<h1 class="mb-2">How to use this site<\/h1>/.test(html));
+ok('intro states the one-place premise and links About for history',
+  html.includes('This site is one place that brings together research vessel information from scattered sources around the world, continuing the OCEANIC approach used for the WOCE Data and Information Unit and for GOSIC.')
+  &&/<a href="about\.html">About<\/a>/.test(html));
 ok('page has no em dash or en dash',!DASH.test(html));
 ok('page does not write data with innerHTML',!/innerHTML/.test(html));
 ok('page does not use the For Dummies phrase',!/For Dummies/.test(html));
