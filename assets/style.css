@@ -1,5 +1,5 @@
 /* Small overrides on top of Bootstrap 5.3.9 (loaded from jsDelivr). Brand colors, hero, map heights, and a few custom widgets only. */
-:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--rv-kicker:#0c7a68;--bs-link-color:#0b5fa5;--bs-link-hover-color:#083f6e;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110;--bs-code-color:#b01f68}
+:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--rv-kicker:#0c7a68;--rv-cruise-match:var(--rv-accent);--bs-link-color:#0b5fa5;--bs-link-hover-color:#083f6e;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110;--bs-code-color:#b01f68}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .btn-primary{--bs-btn-bg:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#083f6e;--bs-btn-hover-border-color:#083f6e;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e;--bs-btn-disabled-bg:#0b5fa5;--bs-btn-disabled-border-color:#0b5fa5}
 .btn-outline-primary{--bs-btn-color:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#0b5fa5;--bs-btn-hover-border-color:#0b5fa5;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e}
@@ -33,6 +33,10 @@
 .ais-field{max-width:100%;min-width:0}
 #ais-year,#ais-vessel-year,#ais-span-year{width:8.5rem;max-width:100%}
 #ais-ship{display:block;width:min(16rem,100%);max-width:100%}
+#cm-ship,#cm-cruise{display:block;width:100%;max-width:100%}
+#cm-card{border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius);background:var(--bs-body-bg);color:var(--bs-body-color);padding:.75rem}
+#cm-card .rv-cm-badge{font-weight:600}
+#cm-card .rv-cm-outage{border:1px solid var(--bs-border-color);background:var(--bs-tertiary-bg);color:var(--bs-body-color);border-radius:var(--bs-border-radius);padding:.5rem .65rem}
 #time-panel .form-range{max-width:100%}
 #time-speed,#cruise-speed{width:auto;max-width:100%}
 .rv-play-mark{width:14px;height:14px;border-radius:50%;background:var(--bs-primary);border:2px solid var(--bs-body-bg);box-shadow:0 0 0 1px var(--bs-border-color);pointer-events:none}
