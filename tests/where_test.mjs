@@ -33,6 +33,10 @@ const FOLD=`(()=>{
     resTop:rr&&rr.top, resW:rr&&rr.width,
     canvas:!!canvas, cw:canvas&&canvas.clientWidth, ch:canvas&&canvas.clientHeight,
     draw:!!document.getElementById('draw'), tm0:!!document.getElementById('tm0'),
+    drawShown:!!(document.getElementById('draw')&&document.getElementById('draw').offsetParent),
+    drawInTools:!!(tools&&document.getElementById('draw')&&tools.contains(document.getElementById('draw'))),
+    drawHiddenWrap:!!(document.querySelector('[data-hidden-for-poc]')&&document.getElementById('draw')&&document.querySelector('[data-hidden-for-poc]').contains(document.getElementById('draw'))),
+    year:document.getElementById('cm-year')&&document.getElementById('cm-year').value,
     res:!!resEl
   };
 })()`;
@@ -47,6 +51,47 @@ async function waitTracks(sess,path,ms=30000){
     if(allRec(s))return s;
     if(!reloaded&&/imported cruise tracks drawn|could not be loaded/.test(s.st)){
       reloaded=true;await sess.nav(path,1500);continue}
+    await sleep(400);
+  }
+  return s;
+}
+const YST=`(()=>{
+  const tw=window.__rvTimeWindow;
+  const y=document.getElementById('cm-year');
+  const tot=document.getElementById('cm-win-totals');
+  const list=window.__wwFeatures||[];
+  const share=window.__rvMapShare?window.__rvMapShare():null;
+  const q=share&&new URL(share.href).searchParams;
+  const map=window.__rvMap;
+  const vids=[...new Set(list.map(f=>f.properties&&f.properties.vid).filter(Boolean))].sort();
+  const open=document.querySelector('#cm-win details.cm-win-ship[open]');
+  return {
+    year:y&&y.value,
+    tw:tw&&tw.year,
+    tot:tot&&tot.innerText,
+    n:list.length,
+    ships:tw&&Array.isArray(tw.rows)?tw.rows.length:0,
+    bbox:share&&share.bbox,
+    csv:tw&&tw.year?'ships-cruises-'+tw.year+'.csv':'ships-cruises-all-years.csv',
+    st:document.getElementById('aisg-status')&&document.getElementById('aisg-status').innerText,
+    ship:document.getElementById('cm-ship')&&document.getElementById('cm-ship').value,
+    cruise:document.getElementById('cm-cruise')&&document.getElementById('cm-cruise').value,
+    qYear:q&&q.get('year'),
+    qShip:q&&q.get('ship'),
+    qCruise:q&&q.get('cruise'),
+    vids,
+    cm:list.filter(f=>f.properties&&f.properties.cm===1).length,
+    open:open&&open.getAttribute('data-vid'),
+    visHi:map&&map.getLayer&&map.getLayer('aisg-hi')&&map.getLayoutProperty('aisg-hi','visibility'),
+    op:map&&map.getLayer&&map.getLayer('aisg')&&map.getPaintProperty('aisg','line-opacity'),
+    presets:[...document.querySelectorAll('#results [data-bbox]')].map(b=>b.getAttribute('data-bbox'))
+  };
+})()`;
+async function waitYearList(sess,ms=60000){
+  const t0=Date.now();let s=null;
+  while(Date.now()-t0<ms){
+    s=await sess.ev(YST);
+    if(s&&s.n>50&&s.ships>0&&/\d+ ship/.test(s.tot||''))return s;
     await sleep(400);
   }
   return s;
@@ -71,7 +116,7 @@ ok('map.html This area / Results panel follows the map container, not the side t
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
 ok('map.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
-  &&/All years is the default\. Imported cruise tracks stay off until you turn them on\./.test(mapHtml)
+  &&/Year defaults to 2024\. All years remains an option\. Imported cruise tracks stay off until you turn them on\./.test(mapHtml)
   &&/Cruise tracks, not positions\./.test(mapHtml)
   &&/map\.resize\(\)/.test(mapHtml)
   &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
@@ -98,6 +143,33 @@ ok('map.html: cruise tracks are off by default and nothing is drawn',s.on===fals
 ok('map.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
 ok('map.html: Results text does not claim a PostGIS backend',!/PostGIS|ST_Intersects/.test(s.res)&&!(await ev(`/PostGIS|ST_Intersects/.test(document.querySelector('main').innerText)`)));
 ok('map.html: Copy link button is present',await ev(`(()=>{const b=document.getElementById('copy-link');return !!b&&b.tagName==='BUTTON'&&b.type==='button'&&b.textContent==='Copy link'})()`));
+const yearDraw=await ev(`(()=>{
+  const y=document.getElementById('cm-year');
+  const draw=document.getElementById('draw');
+  const clear=document.getElementById('clear');
+  const copy=document.getElementById('copy-link');
+  const hid=document.querySelector('[data-hidden-for-poc]');
+  const tools=document.querySelector('.rv-map-tools');
+  const all=y&&[...y.options].find(o=>o.value==='');
+  return {
+    year:y&&y.value,
+    all:!!(all&&all.textContent==='All years'),
+    draw:draw&&draw.textContent,
+    drawShown:!!(draw&&draw.offsetParent),
+    clearShown:!!(clear&&clear.offsetParent),
+    copyShown:!!(copy&&copy.offsetParent),
+    inTools:!!(tools&&draw&&tools.contains(draw)&&clear&&tools.contains(clear)&&copy&&tools.contains(copy)),
+    inHid:!!(hid&&draw&&hid.contains(draw)),
+    timeShown:!!(document.getElementById('time-panel')&&document.getElementById('time-panel').offsetParent),
+    want:window.__rvMapParse&&window.__rvMapParse.twWantYear(null)
+  };
+})()`);
+ok('Year defaults to 2024 with All years listed, and Draw/Clear/Copy are visible in the right-hand column',
+  yearDraw&&yearDraw.year==='2024'&&yearDraw.all&&yearDraw.draw==='Draw an area'
+  &&yearDraw.drawShown&&yearDraw.clearShown&&yearDraw.copyShown
+  &&yearDraw.inTools&&yearDraw.inHid===false&&yearDraw.timeShown===false
+  &&yearDraw.want==='2024',
+  yearDraw);
 ok('map.html: time slider and playback controls are labelled and keyboard-ready',
   await ev(`(()=>{
     const a=document.getElementById('tm0'),b=document.getElementById('tm1'),p=document.getElementById('time-play'),s=document.getElementById('time-speed');
@@ -117,6 +189,8 @@ ok('map.html at 1280x800: map is fully in the first viewport, before About this 
   fold1280&&fold1280.top>=0&&fold1280.bottom<=fold1280.vh&&fold1280.y===0
   &&fold1280.before&&fold1280.toolsAfter&&fold1280.canvas
   &&fold1280.draw&&fold1280.tm0&&fold1280.res
+  &&fold1280.drawShown&&fold1280.drawInTools&&fold1280.drawHiddenWrap===false
+  &&fold1280.year==='2024'
   &&fold1280.cw>100&&Math.abs(fold1280.cw-fold1280.width)<4,
   fold1280);
 ok('map.html at 1280x800: This area / Results sits below the map at map-column width',
@@ -245,14 +319,14 @@ ok('turning tracks off writes ?tracks=off',!s.on&&s.n===0&&/tracks=off/.test(s.u
 await nav('map.html?layer=tracks',2000);s=await waitTracks(t,'map.html?layer=tracks');
 ok('old ?layer=tracks links still show tracks',s.on&&s.n>0,s.st);
 // area + years
-await nav('map.html?tracks=on&bbox=-76,36,-72,40',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40');
+await nav('map.html?tracks=on&bbox=-76,36,-72,40&year=all',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&year=all');
 const ncei=await ev(`[...document.querySelectorAll('#trk-results a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.href)).map(a=>a.getAttribute('href'))`);
-ok('Mid-Atlantic box lists ships whose tracks cross it, with year ranges and NCEI search links',/Imported cruise tracks crossing this area/.test(s.res)&&/Hugh R\. Sharp · \d+ cruises \(\d{4}-\d{4}\)/.test(s.res)&&ncei.length>=1&&ncei.every(h=>/^https:\/\/www\.ncei\.noaa\.gov\/access\/search\/data-search\/all\?text=/.test(h)),{res:s.res.slice(0,400),ncei:ncei.slice(0,2)});
+ok('Mid-Atlantic box lists ships whose tracks cross it, with year ranges and NCEI search links',/Imported cruise tracks crossing this area/.test(s.res)&&/Hugh R\. Sharp · \d+ cruises \(\d{4}(?:-\d{4})?\)/.test(s.res)&&ncei.length>=1&&ncei.every(h=>/^https:\/\/www\.ncei\.noaa\.gov\/access\/search\/data-search\/all\?text=/.test(h)),{res:s.res.slice(0,400),ncei:ncei.slice(0,2)});
 await shot('map_midatlantic_1280.png',false);
 await ev(`document.querySelector('[data-bbox="-98,18,-80,31"]').click()`);await sleep(2500);s=await ev(ST);
 ok('Gulf of Mexico preset (replaces German Bight) lists all three tracked ships',/Hugh R\. Sharp · \d+ cruises/.test(s.res)&&/Atlantis · \d+ cruises/.test(s.res)&&/Okeanos Explorer · \d+ cruises/.test(s.res)&&!(await ev(`!!document.querySelector('[data-bbox="5,53.5,9,56"]')`)),s.res.slice(0,400));
 await shot('map_gulf_of_mexico_1280.png',false);
-await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025');
+await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all');
 const exp=await ev(`(()=>{let n=0;for(const id of RV.trackIds()){const fc=RV.tracksFor(id);if(fc)n+=fc.features.filter(f=>f.properties.year>=2024&&f.properties.year<=2025).length}return n})()`);
 ok('?y0=2024&y1=2025 filters drawn tracks to those years ('+s.n+' = '+exp+')',s.y0==='2024'&&s.y1==='2025'&&s.n===exp&&/2024 to 2025/.test(s.res),{n:s.n,exp,res:s.res.slice(0,200)});
 await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off',2000);
@@ -282,8 +356,8 @@ ok('area search with tracks off explains that tracks are off',/Cruise tracks are
 await nav('map.html?layer=uncrewed',8000);s=await ev(ST);
 ok('?layer=uncrewed still turns on the uncrewed layer (cruise tracks stay off)',s.dep&&s.on===false&&!/^Off/.test(s.depSt),{dep:s.dep,on:s.on,depSt:s.depSt.slice(0,120)});
 // shareable URL round-trip: bbox, years, layers, vessel, and camera
-await nav('map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5',2000);
-s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5');
+await nav('map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all',2000);
+s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all');
 const round=await ev(`(()=>{
   const m=window.__rvMap,c=m&&m.getCenter&&m.getCenter();
   const share=window.__rvMapShare?window.__rvMapShare():null;
@@ -378,10 +452,11 @@ const hostileTime=await ev(`(()=>{
   };
 })()`);
 ok('hostile time and playback params are ignored or clamped',
-  hostileTime&&hostileTime.m===null&&hostileTime.m1===null&&hostileTime.spd===2
+  hostileTime&&hostileTime.spd===2
   &&hostileTime.pc===null&&hostileTime.pi===null
   &&hostileTime.playing==='0'&&!hostileTime.cruise&&hostileTime.hidden===true
-  &&hostileTime.speed==='2'&&hostileTime.full===true,
+  &&hostileTime.speed==='2'&&hostileTime.full===false
+  &&hostileTime.t0==='2024-01'&&hostileTime.t1==='2024-12',
   hostileTime);
 await nav('map.html?layers=bogus,evil&vessel=MV-9999&bbox=nope&y0=abc&lat=999&lon=200&z=-4&ais=%3Cimg%3E',2500);
 const hostileUrl=await ev(`(()=>{
@@ -423,6 +498,177 @@ ok('tracks.html redirect turns cruise tracks on',s&&s.on&&s.n>0,s&&{on:s.on,n:s.
 // vessel pages keep their Sailwx positions (not part of this change)
 await nav('vessel.html?id=MV-0423',5000);
 ok('vessel pages still load positions.js (Sailwx stays there)',await ev(`[...document.querySelectorAll('script[src]')].some(s=>/positions\\.js/.test(s.src))`));
+await nav('map.html',2000);
+let ydef=await waitYearList(t);
+ok('default Year is 2024, CSV is ships-cruises-2024.csv, and worldwide tracks are in 2024',
+  ydef&&ydef.year==='2024'&&ydef.tw==='2024'&&ydef.csv==='ships-cruises-2024.csv'&&ydef.n>50&&ydef.ships>0&&/2024/.test(ydef.st||''),
+  ydef);
+await ev(`(()=>{
+  const rows=(window.__rvTimeWindow&&window.__rvTimeWindow.rows)||[];
+  const hit=rows.find(r=>r.cruises&&r.cruises.some(c=>c.level==='A'||c.level==='strict A'||c.level==='B'))||rows.find(r=>r.cruises&&r.cruises.length>0);
+  const d=hit&&document.querySelector('#cm-win details.cm-win-ship[data-vid="'+hit.vid+'"]');
+  if(d)d.open=true;
+  return hit?hit.vid:'';
+})()`);
+let shipOnly=null;
+for(let i=0;i<40;i++){
+  shipOnly=await ev(YST);
+  if(shipOnly&&shipOnly.ship&&shipOnly.vids&&shipOnly.vids.length===1&&shipOnly.vids[0]===shipOnly.ship&&shipOnly.open===shipOnly.ship&&shipOnly.qShip===shipOnly.ship&&!shipOnly.cruise)break;
+  await sleep(300);
+}
+ok('selecting a ship hides other ships and keeps Year 2024',
+  shipOnly&&shipOnly.year==='2024'&&shipOnly.vids&&shipOnly.vids.length===1&&shipOnly.vids[0]===shipOnly.ship
+  &&shipOnly.open===shipOnly.ship&&shipOnly.qShip===shipOnly.ship&&!shipOnly.cruise&&shipOnly.cm===0
+  &&shipOnly.visHi==='none',
+  shipOnly);
+await ev(`(()=>{
+  const det=document.querySelector('#cm-win details.cm-win-ship[open]');
+  if(!det)return '';
+  const rows=((window.__rvTimeWindow&&window.__rvTimeWindow.rows)||[]).find(r=>r.vid===det.getAttribute('data-vid'));
+  const c=rows&&(rows.cruises.find(x=>x.level==='A'||x.level==='strict A'||x.level==='B')||rows.cruises[0]);
+  if(!c)return '';
+  const b=[...det.querySelectorAll('button[aria-label^="Select cruise "]')].find(x=>x.textContent===c.id);
+  if(b)b.click();
+  return c.id;
+})()`);
+let shipCruise=null;
+for(let i=0;i<40;i++){
+  shipCruise=await ev(YST);
+  if(shipCruise&&shipCruise.cruise&&shipCruise.vids&&shipCruise.vids.length===1&&shipCruise.cm>0&&shipCruise.visHi==='visible')break;
+  await sleep(300);
+}
+ok('selecting a cruise highlights its day lines, fades the rest of that ship, and keeps other ships hidden',
+  shipCruise&&shipCruise.ship===shipOnly.ship&&shipCruise.cruise&&shipCruise.qCruise===shipCruise.cruise
+  &&shipCruise.vids&&shipCruise.vids.length===1&&shipCruise.vids[0]===shipCruise.ship
+  &&shipCruise.cm>0&&shipCruise.visHi==='visible'&&shipCruise.op===0.25,
+  shipCruise);
+await ev(`(()=>{const s=document.getElementById('cm-cruise');s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+let shipBack=null;
+for(let i=0;i<30;i++){
+  shipBack=await ev(YST);
+  if(shipBack&&shipBack.ship===shipOnly.ship&&!shipBack.cruise&&shipBack.cm===0&&shipBack.vids&&shipBack.vids.length===1&&shipBack.visHi==='none')break;
+  await sleep(300);
+}
+ok('clearing the cruise returns to the ship-only view',
+  shipBack&&shipBack.ship===shipOnly.ship&&!shipBack.cruise&&shipBack.cm===0&&shipBack.vids.length===1&&shipBack.visHi==='none'&&shipBack.op!==0.25,
+  shipBack);
+await ev(`document.getElementById('cm-clear').click()`);
+let shipCleared=null;
+for(let i=0;i<30;i++){
+  shipCleared=await ev(YST);
+  if(shipCleared&&!shipCleared.ship&&!shipCleared.cruise&&shipCleared.vids&&shipCleared.vids.length>1)break;
+  await sleep(300);
+}
+ok('clearing the ship restores all ships in the year',
+  shipCleared&&!shipCleared.ship&&!shipCleared.cruise&&shipCleared.vids.length>1&&shipCleared.year==='2024',
+  shipCleared);
+await ev(`(()=>{const b=document.createElement('button');b.setAttribute('data-bbox','-80,30,-60,50');document.body.append(b);b.click();b.remove()})()`);
+let drawn=null;
+for(let i=0;i<40;i++){
+  drawn=await ev(YST);
+  if(drawn&&drawn.bbox&&drawn.bbox.join&&drawn.bbox.join(',')==='-80,30,-60,50'&&drawn.n>0&&drawn.n<ydef.n&&drawn.ships>0&&drawn.ships<=ydef.ships)break;
+  await sleep(300);
+}
+ok('a drawn box filters tracks and the ships list while Year stays 2024',
+  drawn&&drawn.year==='2024'&&drawn.bbox&&drawn.bbox.join(',')==='-80,30,-60,50'
+  &&drawn.n>0&&drawn.n<ydef.n&&drawn.ships>0&&/ in this area/.test(drawn.st||'')
+  &&drawn.presets.includes('-76,36,-72,40'),
+  {drawn,base:ydef&&{n:ydef.n,ships:ydef.ships}});
+await ev(`(()=>{const s=document.getElementById('cm-year');s.value='2022';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+let y2022=null;
+for(let i=0;i<40;i++){
+  y2022=await ev(YST);
+  if(y2022&&y2022.year==='2022'&&y2022.tw==='2022'&&y2022.bbox&&y2022.bbox.join(',')==='-80,30,-60,50'&&y2022.n>0)break;
+  await sleep(400);
+}
+ok('draw then Year 2022 keeps the box and still shows tracks',
+  y2022&&y2022.year==='2022'&&y2022.tw==='2022'&&y2022.csv==='ships-cruises-2022.csv'
+  &&y2022.bbox&&y2022.bbox.join(',')==='-80,30,-60,50'&&y2022.n>0&&/2022/.test(y2022.st||''),
+  y2022);
+await ev(`document.getElementById('clear').click()`);
+let cleared=null;
+for(let i=0;i<30;i++){
+  cleared=await ev(YST);
+  if(cleared&&cleared.year==='2022'&&!cleared.bbox&&cleared.n>y2022.n)break;
+  await sleep(300);
+}
+ok('Clear drops the region filter, keeps Year 2022, and restores presets',
+  cleared&&cleared.year==='2022'&&!cleared.bbox&&cleared.n>y2022.n
+  &&cleared.presets.includes('-76,36,-72,40')&&cleared.presets.includes('-98,18,-80,31'),
+  cleared);
+await ev(`document.querySelector('[data-bbox="-76,36,-72,40"]').click()`);
+let preset=null;
+for(let i=0;i<30;i++){
+  preset=await ev(YST);
+  if(preset&&preset.bbox&&preset.bbox.join(',')==='-76,36,-72,40'&&preset.year==='2022'&&preset.n>0)break;
+  await sleep(300);
+}
+ok('a preset after Clear sets that bbox with the current year',
+  preset&&preset.year==='2022'&&preset.bbox&&preset.bbox.join(',')==='-76,36,-72,40'&&preset.n>0,
+  preset);
+await ev(`(()=>{const b=document.createElement('button');b.setAttribute('data-bbox','-80,30,-60,50');document.body.append(b);b.click();b.remove()})()`);
+let replaced=null;
+for(let i=0;i<30;i++){
+  replaced=await ev(YST);
+  if(replaced&&replaced.bbox&&replaced.bbox.join(',')==='-80,30,-60,50')break;
+  await sleep(300);
+}
+ok('a drawn box replaces the preset bbox',
+  replaced&&replaced.year==='2022'&&replaced.bbox&&replaced.bbox.join(',')==='-80,30,-60,50',
+  replaced);
+await nav('map.html?year=2022',2000);
+let yUrl=await waitYearList(t);
+ok('?year=2022 overrides the 2024 default',
+  yUrl&&yUrl.year==='2022'&&yUrl.tw==='2022'&&yUrl.csv==='ships-cruises-2022.csv'&&yUrl.n>50,
+  yUrl);
+await ev(`(()=>{const b=document.createElement('button');b.setAttribute('data-bbox','-80,30,-60,50');document.body.append(b);b.click();b.remove()})()`);
+let yearThenDraw=null;
+for(let i=0;i<40;i++){
+  yearThenDraw=await ev(YST);
+  if(yearThenDraw&&yearThenDraw.year==='2022'&&yearThenDraw.bbox&&yearThenDraw.bbox.join(',')==='-80,30,-60,50'&&yearThenDraw.n>0&&yearThenDraw.n<yUrl.n)break;
+  await sleep(400);
+}
+ok('Year then draw still filters tracks to that year and box',
+  yearThenDraw&&yearThenDraw.year==='2022'&&yearThenDraw.bbox&&yearThenDraw.bbox.join(',')==='-80,30,-60,50'&&yearThenDraw.n>0,
+  yearThenDraw);
+await nav('map.html?year=all',2000);
+let yAll=await waitYearList(t);
+ok('?year=all selects All years and names the CSV ships-cruises-all-years.csv',
+  yAll&&yAll.year===''&&yAll.tw===''&&yAll.csv==='ships-cruises-all-years.csv'&&yAll.n>50,
+  yAll);
+await nav('map.html?cruise=HLY2202',2000);
+let cruiseY=null;
+for(let i=0;i<80;i++){
+  cruiseY=await ev(YST);
+  if(cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.vids&&cruiseY.vids.length===1&&cruiseY.vids[0]==='MV-0398'&&cruiseY.visHi==='visible'&&cruiseY.cm>0)break;
+  await sleep(400);
+}
+ok('?cruise=HLY2202 switches Year to 2022 so the cruise is not hidden',
+  cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.ship==='MV-0398'&&cruiseY.qShip==='MV-0398'&&cruiseY.qCruise==='HLY2202'
+  &&cruiseY.vids&&cruiseY.vids.length===1&&cruiseY.vids[0]==='MV-0398'&&cruiseY.visHi==='visible'&&cruiseY.op===0.25,
+  cruiseY);
+await nav('map.html?ship=MV-0423',2000);
+let shipUrl=null;
+for(let i=0;i<60;i++){
+  shipUrl=await ev(YST);
+  if(shipUrl&&shipUrl.ship==='MV-0423'&&shipUrl.vids&&shipUrl.vids.length===1&&shipUrl.vids[0]==='MV-0423'&&shipUrl.open==='MV-0423')break;
+  await sleep(400);
+}
+ok('?ship=MV-0423 selects that ship and hides other tracks',
+  shipUrl&&shipUrl.ship==='MV-0423'&&shipUrl.year==='2024'&&!shipUrl.cruise
+  &&shipUrl.vids&&shipUrl.vids.length===1&&shipUrl.vids[0]==='MV-0423'&&shipUrl.open==='MV-0423'&&shipUrl.qShip==='MV-0423',
+  shipUrl);
+await nav('map.html?cruise=TN440',2000);
+let cruise24=null;
+for(let i=0;i<80;i++){
+  cruise24=await ev(YST);
+  if(cruise24&&cruise24.cruise==='TN440'&&cruise24.vids&&cruise24.vids.length===1&&cruise24.vids[0]==='MV-1063'&&cruise24.visHi==='visible')break;
+  await sleep(400);
+}
+ok('?cruise=TN440 stays visible under the 2024 default',
+  cruise24&&cruise24.cruise==='TN440'&&cruise24.year==='2024'&&cruise24.ship==='MV-1063'
+  &&cruise24.vids&&cruise24.vids.length===1&&cruise24.vids[0]==='MV-1063'&&cruise24.visHi==='visible',
+  cruise24);
 // 375px
 await viewport(375,812,true);
 await nav('map.html',2000);
@@ -432,6 +678,8 @@ ok('map.html at 375 width: map top is in the first viewport, before About this d
   fold375&&fold375.top>=0&&fold375.top<fold375.vh&&fold375.y===0
   &&fold375.before&&fold375.toolsAfter&&fold375.canvas
   &&fold375.draw&&fold375.tm0&&fold375.res
+  &&fold375.drawShown&&fold375.drawInTools&&fold375.drawHiddenWrap===false
+  &&fold375.year==='2024'
   &&fold375.cw>100&&Math.abs(fold375.cw-fold375.width)<4,
   fold375);
 ok('map.html at 375 width: This area / Results sits below the map, not in the tools column',

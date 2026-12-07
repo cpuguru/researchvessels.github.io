@@ -55,9 +55,9 @@ const unmatched=[...ships].filter(id=>!manIds.has(id));
 ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===0&&ships.size>0,unmatched.slice(0,8));
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear'));
+ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear')&&helperBlock.includes('twCruiseHit'));
 let H=null;
-try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,TW_YEARS};')()}catch(err){H={__err:String(err&&err.message||err)}}
+try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twWantYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCruiseHit,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')()}catch(err){H={__err:String(err&&err.message||err)}}
 ok('deep-link parser accepts cruise ids and drops hostile values',
   H&&!H.__err
   &&H.parseCruiseId('TN440')==='TN440'
@@ -69,6 +69,7 @@ ok('deep-link parser accepts cruise ids and drops hostile values',
   &&H.parseCruiseId('MV-0423:HRS2510')===''
   &&H.parseCruiseId('')===''
   &&/RV\.qs\('cruise'\)/.test(mapHtml)
+  &&/RV\.qs\('ship'\)/.test(mapHtml)
   &&/RV\.qs\('year'\)/.test(mapHtml)
   &&!/RV\.qs\('d0'\)/.test(mapHtml)
   &&!/RV\.qs\('d1'\)/.test(mapHtml),
@@ -137,11 +138,12 @@ ok('cruise match panel has accessible labels, a Year select, and a Clear button'
   &&/<label[^>]+for="cm-cruise">Cruise<\/label>/.test(mapHtml)
   &&/<label[^>]+for="cm-year">Year<\/label>/.test(mapHtml)
   &&/<select[^>]*id="cm-year"/.test(mapHtml)
-  &&/<option value="" selected>All years<\/option>/.test(mapHtml)
+  &&/<option value="">All years<\/option>/.test(mapHtml)
+  &&!/<option value="" selected>/.test(mapHtml)
   &&/<option value="2021">2021 \(from 9 Aug\)<\/option>/.test(mapHtml)
   &&/<option value="2022">2022<\/option>/.test(mapHtml)
   &&/<option value="2023">2023<\/option>/.test(mapHtml)
-  &&/<option value="2024">2024<\/option>/.test(mapHtml)
+  &&/<option value="2024" selected>2024<\/option>/.test(mapHtml)
   &&/<option value="2025">2025 \(to 17 Apr\)<\/option>/.test(mapHtml)
   &&!/id="cm-d0"/.test(mapHtml)
   &&!/id="cm-d1"/.test(mapHtml)
@@ -152,8 +154,8 @@ ok('cruise match panel has accessible labels, a Year select, and a Clear button'
   &&/ships-cruises-all-years\.csv/.test(mapHtml)
   &&/ships-cruises-'\+TW\.year\+'/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
-ok('guide map section mentions the year list, ?year=, and the ?cruise= deep link',
-  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)'));
+ok('guide map section mentions the year list, 2024 default, drawn box, ?year=, ?ship=, and the ?cruise= deep link',
+  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Draw an area, Clear area, and Copy link')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')
@@ -167,9 +169,13 @@ ok('Clear restores saved worldwide AIS paint instead of a hard-coded color or wi
   /function cmSavePaint/.test(helperToEnd)
   &&/getPaintProperty\('aisg','line-color'\)/.test(helperToEnd)
   &&/getPaintProperty\('aisg','line-width'\)/.test(helperToEnd)
+  &&/getPaintProperty\('aisg','line-opacity'\)/.test(helperToEnd)
   &&/getPaintProperty\('aisg-pt','circle-color'\)/.test(helperToEnd)
+  &&/id:'aisg-hi'/.test(mapHtml)
+  &&/cmThemeColor\(\)/.test(helperToEnd)
   &&!/#1d4ed8/.test(helperToEnd)
-  &&!/setPaintProperty\('aisg','line-width',1\.6\)/.test(helperToEnd));
+  &&!/setPaintProperty\('aisg','line-width',1\.6\)/.test(helperToEnd)
+  &&!/setPaintProperty\('aisg-hi','line-color','#/.test(mapHtml));
 
 const hidStart=mapHtml.indexOf('data-hidden-for-poc');
 const hid=hidStart>=0?mapHtml.slice(hidStart,mapHtml.indexOf('id="cm-panel"')):'';
@@ -181,8 +187,14 @@ ok('other right-column tools are hidden for the proof of concept and stay in the
   &&hid.includes('id="ais-panel"')
   &&hid.includes('id="trk-panel"')
   &&hid.includes('id="dep-panel"')
-  &&hid.includes('id="draw"')
+  &&hid.includes('id="y0"')
+  &&!hid.includes('id="draw"')
+  &&!hid.includes('id="copy-link"')
+  &&!hid.includes('id="cm-bbox-tools"')
   &&!hid.includes('id="cm-panel"')
+  &&mapHtml.indexOf('id="cm-bbox-tools"')>mapHtml.indexOf('class="rv-map-tools"')
+  &&mapHtml.indexOf('id="cm-bbox-tools"')<mapHtml.indexOf('data-hidden-for-poc')
+  &&mapHtml.indexOf('id="draw"')<mapHtml.indexOf('data-hidden-for-poc')
   &&mapHtml.indexOf('data-hidden-for-poc')<mapHtml.indexOf('id="cm-panel"')
   &&mapHtml.indexOf('id="cm-panel"')>mapHtml.indexOf('</div>',mapHtml.indexOf('data-hidden-for-poc')));
 const toolsRule=(styleCss.match(/@media\(min-width:992px\)\{[\s\S]*?\}/)||[])[0]||'';
@@ -209,6 +221,15 @@ ok('year overlap is inclusive and year shards include the previous year',
   &&H.twParseYear('all')===''
   &&H.twParseYear('2019')===''
   &&H.twParseYear('2022-01-01')===''
+  &&H.TW_YEAR_DEFAULT==='2024'
+  &&H.twWantYear(null)==='2024'
+  &&H.twWantYear('')==='2024'
+  &&H.twWantYear('all')===''
+  &&H.twWantYear('2022')==='2022'
+  &&H.twWantYear('2019')===''
+  &&/twWantYear\(RV\.qs\('year'\)\)/.test(mapHtml)
+  &&/\$\('cm-year'\)\.value=wantYear/.test(mapHtml)
+  &&!/if\(wantYear&&\$\('cm-year'\)\)/.test(mapHtml)
   &&JSON.stringify(H.twYearSpan('2021'))==='["2021-08-09","2021-12-31"]'
   &&JSON.stringify(H.twYearSpan('2025'))==='["2025-01-01","2025-04-17"]'
   &&H.twInYear('2021-08-09','2021-08-09','2021')
@@ -239,12 +260,17 @@ ok('CSV header is ids, dates, ports, level, and link only, with no coordinate, t
   &&!/innerHTML/.test(helperToEnd));
 
 const mab=[-76,36,-72,40];
+const drawn=[-70,40,-68,42];
+const gulf=[-98,18,-80,31];
 const feat=(vid,day,coords)=>({type:'Feature',properties:{vid,kind:'track',start:day,end:day},geometry:{type:'MultiLineString',coordinates:[coords]}});
 const feats=[
   feat('MV-0001','2022-03-01',[[-74,38],[-73.5,38.2]]),
   feat('MV-0001','2024-06-01',[[-74,38],[-73.5,38.2]]),
   feat('MV-0002','2022-06-01',[[-90,25],[-89,25]]),
-  feat('MV-0003','2021-08-10',[[-75,37],[-74.5,37.2]])
+  feat('MV-0003','2021-08-10',[[-75,37],[-74.5,37.2]]),
+  feat('MV-0004','2024-03-01',[[-69,41],[-69.2,41.1]]),
+  feat('MV-0004','2022-03-01',[[-69,41],[-69.2,41.1]]),
+  feat('MV-0005','2024-03-01',[[-90,25],[-89,25]])
 ];
 const featIds=list=>(list||[]).map(f=>f.properties.vid+'@'+f.properties.start).sort().join(',');
 const regionThenAll=H&&H.twCompose?H.twCompose(feats,{year:'',bbox:mab}):[];
@@ -256,16 +282,63 @@ ok('region and year compose in either order and All years restores the region se
   H&&!H.__err&&typeof H.twCompose==='function'
   &&featIds(regionThenAll)==='MV-0001@2022-03-01,MV-0001@2024-06-01,MV-0003@2021-08-10'
   &&featIds(regionThenYear)==='MV-0001@2022-03-01'
-  &&featIds(yearThenNone)==='MV-0001@2022-03-01,MV-0002@2022-06-01'
+  &&featIds(yearThenNone)==='MV-0001@2022-03-01,MV-0002@2022-06-01,MV-0004@2022-03-01'
   &&featIds(yearThenRegion)==='MV-0001@2022-03-01'
   &&featIds(backToAll)==='MV-0001@2022-03-01,MV-0001@2024-06-01,MV-0003@2021-08-10'
-  &&featIds(H.twCompose(feats,{year:'2024',bbox:mab,cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}))==='MV-0002@2022-06-01'
+  &&featIds(H.twCompose(feats,{year:'2024',bbox:mab,cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}))===''
   &&/function wwList\(\)/.test(mapHtml)
   &&/twCompose\(WW\.features/.test(mapHtml)
-  &&/function refresh\(\)\{[^}]*wwTimeFilter\(\)/.test(mapHtml)
+  &&/function refresh\(\)\{[\s\S]*?wwTimeFilter\(\)/.test(mapHtml)
+  &&/wwTimeFilter\(\);if\(bbox\)\{areaHead\(\);trkResults\(\);aisResults\(\);depResults\(\)\}twDebounce\(twRefresh,200\)\}/.test(mapHtml)
   &&/setLayoutProperty\(l,'visibility','visible'\)/.test(mapHtml)
   &&!/list\.length\?'visible':'none'/.test(mapHtml),
   {regionThenAll:featIds(regionThenAll),regionThenYear:featIds(regionThenYear),yearThenNone:featIds(yearThenNone),yearThenRegion:featIds(yearThenRegion),backToAll:featIds(backToAll),err:H&&H.__err});
+const drawThenYear=H&&H.twCompose?H.twCompose(feats,{year:'2024',bbox:drawn}):[];
+const yearThenDraw=H&&H.twCompose?H.twCompose(feats,{year:'2022',bbox:drawn}):[];
+const drawThenClear=H&&H.twCompose?H.twCompose(feats,{year:'2024',bbox:null}):[];
+const drawThenPreset=H&&H.twCompose?H.twCompose(feats,{year:'2024',bbox:gulf}):[];
+const presetThenDraw=H&&H.twCompose?H.twCompose(feats,{year:'2024',bbox:drawn}):[];
+ok('drawn box composes with year like a preset; Clear drops the box; a preset replaces the drawn box',
+  featIds(drawThenYear)==='MV-0004@2024-03-01'
+  &&featIds(yearThenDraw)==='MV-0004@2022-03-01'
+  &&featIds(drawThenClear)==='MV-0001@2024-06-01,MV-0004@2024-03-01,MV-0005@2024-03-01'
+  &&featIds(drawThenPreset)==='MV-0005@2024-03-01'
+  &&featIds(presetThenDraw)==='MV-0004@2024-03-01'
+  &&featIds(H.twCompose(feats,{year:'2024'}))===featIds(drawThenClear)
+  &&/id="cm-bbox-tools"/.test(mapHtml)
+  &&/id="draw"/.test(mapHtml)&&/id="clear"/.test(mapHtml)&&/id="copy-link"/.test(mapHtml)
+  &&/function fillRegionPresets/.test(mapHtml)
+  &&/bbox:bbox/.test(mapHtml)
+  &&!/bbox:CM\.sel\?null:bbox/.test(mapHtml)
+  &&/if\(bbox&&!twFeatureHitsBbox\(f,bbox\)\)return/.test(mapHtml),
+  {drawThenYear:featIds(drawThenYear),yearThenDraw:featIds(yearThenDraw),drawThenClear:featIds(drawThenClear),drawThenPreset:featIds(drawThenPreset)});
+const shipOnly=H&&H.twCompose?H.twCompose(feats,{year:'2024',vid:'MV-0001'}):[];
+const shipBox=H&&H.twCompose?H.twCompose(feats,{year:'2024',bbox:mab,vid:'MV-0001'}):[];
+const shipYear=H&&H.twCompose?H.twCompose(feats,{year:'2022',vid:'MV-0001'}):[];
+const shipCruise=H&&H.twCompose?H.twCompose(feats,{year:'2022',vid:'MV-0001',cruise:{vid:'MV-0001',start:'2022-03-01',end:'2022-03-01'}}):[];
+const cruiseWrongYear=H&&H.twCompose?H.twCompose(feats,{year:'2024',vid:'MV-0002',cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}):[];
+const cruiseWrongBox=H&&H.twCompose?H.twCompose(feats,{year:'2022',bbox:mab,vid:'MV-0002',cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}):[];
+const cruiseComposed=H&&H.twCompose?H.twCompose(feats,{year:'2022',bbox:gulf,vid:'MV-0002',cruise:{vid:'MV-0002',start:'2022-06-01',end:'2022-06-01'}}):[];
+const shipRest=H&&H.twCompose?H.twCompose(feats,{year:'2022',vid:'MV-0001'}):[];
+ok('ship-only and ship+cruise compose with year and region via twCompose',
+  featIds(shipOnly)==='MV-0001@2024-06-01'
+  &&featIds(shipBox)==='MV-0001@2024-06-01'
+  &&featIds(shipYear)==='MV-0001@2022-03-01'
+  &&featIds(shipCruise)==='MV-0001@2022-03-01'
+  &&featIds(cruiseWrongYear)===''
+  &&featIds(cruiseWrongBox)===''
+  &&featIds(cruiseComposed)==='MV-0002@2022-06-01'
+  &&featIds(shipRest)==='MV-0001@2022-03-01'
+  &&H.twCruiseHit({vid:'MV-0001',start:'2022-03-01',end:'2022-03-01'},{vid:'MV-0001',start:'2022-03-01',end:'2022-03-01'})
+  &&!H.twCruiseHit({vid:'MV-0001',start:'2024-06-01',end:'2024-06-01'},{vid:'MV-0001',start:'2022-03-01',end:'2022-03-01'})
+  &&!H.twCruiseHit({vid:'MV-0002',start:'2022-03-01',end:'2022-03-01'},{vid:'MV-0001',start:'2022-03-01',end:'2022-03-01'})
+  &&/function twTagCruise/.test(mapHtml)
+  &&/function twExpandShip/.test(mapHtml)
+  &&/function wwVid\(\)/.test(mapHtml)
+  &&/u\.set\('ship',TW\.vid\)/.test(mapHtml)
+  &&/RV\.qs\('ship'\)/.test(mapHtml)
+  &&/twSyncTimeFromYear\(\)/.test(mapHtml.slice(mapHtml.indexOf('function cmSelect'),mapHtml.indexOf('function cmRefresh'))),
+  {shipOnly:featIds(shipOnly),shipCruise:featIds(shipCruise),cruiseComposed:featIds(cruiseComposed)});
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
