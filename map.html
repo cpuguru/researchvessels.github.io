@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   return '';
  };
  /* /cruise-match-helpers */
- const CM={sel:null,cruises:[],ships:[],note:'',aisIds:null,loaded:false,busy:false,fitted:false};
+ const CM={sel:null,cruises:[],ships:[],note:'',aisIds:null,loaded:false,busy:false,fitted:false,paint:null};
  const spanMonths=(dates,year)=>{
   const hit=DATE_SPAN.exec(String(dates||''));
   if(hit){
@@ -1162,18 +1162,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   const cs=getComputedStyle(document.documentElement);
   return (cs.getPropertyValue('--rv-cruise-match')||cs.getPropertyValue('--rv-accent')||'').trim();
  }
+ function cmSavePaint(){
+  if(CM.paint||!map||!map.getLayer('aisg'))return;
+  CM.paint={
+   lineColor:map.getPaintProperty('aisg','line-color'),
+   lineWidth:map.getPaintProperty('aisg','line-width'),
+   ptColor:map.getLayer('aisg-pt')?map.getPaintProperty('aisg-pt','circle-color'):null
+  };
+ }
  function cmPaint(on){
   if(!map||!map.getLayer('aisg'))return;
+  cmSavePaint();
   const accent=cmThemeColor();
   if(on&&accent){
    map.setPaintProperty('aisg','line-color',accent);
    map.setPaintProperty('aisg','line-width',2.8);
    if(map.getLayer('aisg-pt'))map.setPaintProperty('aisg-pt','circle-color',accent);
-  }else{
-   map.setPaintProperty('aisg','line-color','#1d4ed8');
-   map.setPaintProperty('aisg','line-width',1.6);
-   if(map.getLayer('aisg-pt'))map.setPaintProperty('aisg-pt','circle-color','#1d4ed8');
+   return;
   }
+  if(!CM.paint)return;
+  map.setPaintProperty('aisg','line-color',CM.paint.lineColor);
+  map.setPaintProperty('aisg','line-width',CM.paint.lineWidth);
+  if(map.getLayer('aisg-pt')&&CM.paint.ptColor!=null)map.setPaintProperty('aisg-pt','circle-color',CM.paint.ptColor);
  }
  function cmDayLines(cruise){
   if(!cruise||!WW.ready)return [];

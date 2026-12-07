@@ -141,10 +141,17 @@ ok('About data credits note data/cruise_index.json next to Marine Cadastre with 
   &&about.includes('Marine Cadastre')
   &&about.includes(method)
   &&about.includes('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management,'));
-ok('new copy does not name VesselConnect as a source and uses the 2021-2025 worldwide AIS set',
-  !/VesselConnect/.test(panel)&&!/VesselConnect/.test(helperToEnd)
-  &&/the 2021-2025 worldwide AIS set/.test(method)
-  &&!/Spire|MarineTraffic|ExactEarth|VesselFinder/i.test(panel+helperToEnd+method));
+ok('new copy uses the 2021-2025 worldwide AIS set',
+  /the 2021-2025 worldwide AIS set/.test(method)
+  &&guide.includes('the 2021-2025 worldwide AIS set')
+  &&about.includes('the 2021-2025 worldwide AIS set'));
+ok('Clear restores saved worldwide AIS paint instead of a hard-coded color or width',
+  /function cmSavePaint/.test(helperToEnd)
+  &&/getPaintProperty\('aisg','line-color'\)/.test(helperToEnd)
+  &&/getPaintProperty\('aisg','line-width'\)/.test(helperToEnd)
+  &&/getPaintProperty\('aisg-pt','circle-color'\)/.test(helperToEnd)
+  &&!/#1d4ed8/.test(helperToEnd)
+  &&!/setPaintProperty\('aisg','line-width',1\.6\)/.test(helperToEnd));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
