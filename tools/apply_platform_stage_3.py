@@ -311,6 +311,8 @@ def apply_body(rec: dict, body: dict) -> dict:
         }
     rec["status_date"] = body.get("status_date") if body.get("status_date") is not None else rec["status_date"]
     rec["status_basis"] = body.get("status_basis")
+    if "notes" in body:
+        rec["notes"] = list(body.get("notes") or [])
     return rec
 
 
@@ -666,9 +668,9 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
         "status_basis": "WHOI release dated 31 July 1998: the Navy transferred custody of Sea Cliff to WHOI; 'Sea Cliff ... and Turtle ... have both been decommissioned and retired from service.' No exact retirement date stated.",
         "affiliations": [
             {"institution_id": "usn", "role": "owner", "source_id": "whoi-seacliff-1998", "note": None},
-            {"institution_id": "whoi-ndsf", "role": "operator", "source_id": "whoi-seacliff-1998", "note": "Custody transferred to WHOI in 1998."},
         ],
         "commissioned": "1968",
+        "notes": ["Custody transferred to WHOI in 1998."],
         "source_ids": ["whoi-seacliff-1998"],
         "provenance": {
             "record_status": "draft",

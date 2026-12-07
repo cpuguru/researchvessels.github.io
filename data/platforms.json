@@ -23627,7 +23627,9 @@
    "deployments": [],
    "data_endpoints": [],
    "photos": [],
-   "notes": [],
+   "notes": [
+    "Custody transferred to WHOI in 1998."
+   ],
    "source_ids": [
     "whoi-seacliff-1998"
    ],
@@ -23637,12 +23639,6 @@
      "role": "owner",
      "source_id": "whoi-seacliff-1998",
      "note": null
-    },
-    {
-     "institution_id": "whoi-ndsf",
-     "role": "operator",
-     "source_id": "whoi-seacliff-1998",
-     "note": "Custody transferred to WHOI in 1998."
     }
    ],
    "commissioned": 1968,
