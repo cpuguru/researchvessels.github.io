@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   return c||(sk==='name'?String(a.id||'').localeCompare(String(b.id||'')):byName(a,b))};
  const fn=v=>Array.isArray(v.former_names)?v.former_names.map(String):[];
  const vhay=v=>[v.name,...fn(v),v.cs,v.cs_former,v.imo,v.mmsi,v.mmsi_former,typeof v.ices==="string"?v.ices:null,...(Array.isArray(v.ices_former)?v.ices_former:[]),v.owner,v.operator,v.homeport,...RV.hullKeys(v),...RV.nameVariants(v)].filter(x=>x!=null).map(x=>String(x).toLowerCase());
- const phay=p=>[p.name,p.display_name,p.model,p.manufacturer,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+ const phay=p=>[p.name,p.display_name,p.model,p.manufacturer,(RVP.manufacturerOf(p)||{}).name,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
    ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])]))].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  function draw(){
   const q=$('q').value.trim().toLowerCase(),c=$('country').value,t=$('type').value,s=$('status').value,z=$('size').value,a=$('aisonly').checked,rb=$('rebuiltonly').checked;
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('td',null,h('a',{href:P.detailHref(p.platform_id),class:'fw-semibold'},P.displayName(p)),p.platform_id?h('div',{class:'small text-body-secondary font-monospace'},p.platform_id):null),
      h('td',null,P.classBadge(p.platform_class)),
      h('td',null,RV.autonomyBadge(p.autonomy)),
-     h('td',{class:'d-none d-md-table-cell'},p.model||'',p.manufacturer?h('div',{class:'small text-body-secondary'},p.manufacturer):null),
+     h('td',{class:'d-none d-md-table-cell'},p.model||'',RVP.manufacturerOf(p)?h('div',{class:'small text-body-secondary'},RVP.manufacturerOf(p).name):null),
      h('td',{class:'d-none d-lg-table-cell text-nowrap'},P.depthOf(p)||h('span',{class:'text-body-secondary'},'\u2014')),
      h('td',{class:'d-none d-md-table-cell small'},P.operatorLabel(p)||P.ownerLabel(p)||'')));
   });

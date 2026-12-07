@@ -790,9 +790,9 @@
   const AUTONOMY_GROUP=Object.freeze({'crewed':'crewed','minimally crewed':'crewed','remotely operated':'uncrewed','supervised autonomous':'uncrewed','fully autonomous':'uncrewed','unknown':'unknown'});
   const AUTONOMY_TOGGLES=Object.freeze(['all','crewed','uncrewed']);
   const AUTONOMY_LABELS=Object.freeze({'crewed':'Crewed \u2014 a person is on board during operations','minimally crewed':'Minimally crewed \u2014 a small caretaker crew, with most of the work automated','remotely operated':'Remotely operated \u2014 piloted from a support ship or from shore','supervised autonomous':'Supervised autonomous \u2014 follows a programme and is monitored from shore or a ship','fully autonomous':'Fully autonomous \u2014 operates on a pre-set cycle without real-time piloting','unknown':'Unknown \u2014 not enough public information to classify'});
-  const VEHICLE_CLASSES=Object.freeze(['USV','AUV','glider','ROV','HROV','HOV','towed','profiling float','UAV','UGV','HFR','mooring','ship']);
+  const VEHICLE_CLASSES=Object.freeze(['USV','AUV','glider','ROV','HROV','HOV','towed','profiling float','UAV','UGV','HFR','mooring','drill','ship']);
   const statusBadge=s=>{const k=normStatus(s);return h('span',{class:'badge '+STATUS_CLASS[k],title:STATUS_HELP[k],'data-status':k},STATUS_TEXT[k],k==='Unconfirmed'?h('span',{class:'visually-hidden'},' (unverified)'):null)};
-  const VEHICLE_CLASS_LABELS=Object.freeze({USV:'USV',AUV:'AUV',glider:'Glider',ROV:'ROV',HROV:'HROV',HOV:'HOV',towed:'Towed','profiling float':'Profiling float',UAV:'UAV',UGV:'UGV',HFR:'HF radar',mooring:'Mooring',ship:'Ship'});
+  const VEHICLE_CLASS_LABELS=Object.freeze({USV:'USV',AUV:'AUV',glider:'Glider',ROV:'ROV',HROV:'HROV',HOV:'HOV',towed:'Towed','profiling float':'Profiling float',UAV:'UAV',UGV:'UGV',HFR:'HF radar',mooring:'Mooring',drill:'Seafloor drill',ship:'Ship'});
   const validAutonomyToggle=s=>AUTONOMY_TOGGLES.includes(s);
   const validVehicleClass=s=>VEHICLE_CLASSES.includes(s);
   const autonomyOf=r=>{const a=r&&r.autonomy;return typeof a==='string'&&AUTONOMY_LEVELS.includes(a)?a:'unknown'};

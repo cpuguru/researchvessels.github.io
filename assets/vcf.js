@@ -179,12 +179,16 @@ function isDirty(){return dirty}
 function withFill(fn){filling=true;try{fn()}finally{filling=false;dirty=false}}
 function vehicleClasses(){return window.RVP.CLASSES.filter(c=>c[0]!=='mooring')}
 function makerExtra(p){
- const n=String(p&&p.manufacturer||'').toLowerCase();if(!n)return [];
+ const rec=window.RVP&&RVP.manufacturerOf?RVP.manufacturerOf(p):null;
+ const n=String((rec&&rec.name)||(p&&p.manufacturer)||'').toLowerCase();
  const mf=(((window.RV_MANUFACTURERS||{}).manufacturers)||[]);
- return mf.filter(m=>{
+ const hit=mf.filter(m=>{
   const a=String(m.name||'').toLowerCase(),b=String(m.ug2_display_name||'').toLowerCase(),id=String(m.manufacturer_id||'').toLowerCase();
+  if(p&&p.manufacturer_id&&m.manufacturer_id===p.manufacturer_id)return true;
+  if(!n)return false;
   return n.includes(a)||a.includes(n)||(b&&(n.includes(b)||b.includes(n)))||(id&&n.includes(id));
- }).flatMap(m=>[m.name,m.ug2_display_name,m.manufacturer_id]);
+ });
+ return hit.flatMap(m=>[m.name,m.ug2_display_name,m.manufacturer_id]);
 }
 function hay(p){
  const P=window.RVP;
@@ -219,7 +223,7 @@ function applyPlatform(p,note){
  const cls=(P.CLASSES.find(c=>c[0]===p.platform_class)||[])[0];setv('vclass',cls);
  setv('autonomy',p.autonomy);
  setv('operator',P.operatorLabel(p));setv('owner',P.ownerLabel(p));setv('base',p.home_site);
- setv('maker',p.manufacturer);setv('model',p.model);setv('serial',p.serial_number);setv('year',p.commissioned);
+ setv('maker',(P.manufacturerOf(p)||{}).name||p.manufacturer);setv('model',p.model);setv('serial',p.serial_number);setv('year',p.commissioned);
  const d=P.depthOf&&P.depthOf(p);if(d)setv('ph_depth',d);
  const tb=$('vcf-sensors');
  tb.replaceChildren();

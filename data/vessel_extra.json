@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -9207,9 +9207,9 @@
     },
     {
      "name": "Marcus G. Langseth",
-    "years": "from the 2004 rename",
-    "flag": "United States",
-    "operator": "Columbia University"
+     "years": "from the 2004 rename",
+     "flag": "United States",
+     "operator": "Columbia University"
     }
    ],
    "name_history_source": "https://ulstein.com/references/yno-226-western-legend"
@@ -11933,7 +11933,8 @@
   "MV-1092": "whoi-sentry",
   "MV-0280": "whoi-dsl120a",
   "MV-0974": "jamstec-shinkai6500",
-  "MV-1099": "jamstec-urashima8000"
+  "MV-1099": "jamstec-urashima8000",
+  "MV-0495": "jamstec-kaiko"
  },
  "platform_alias_notes": {
   "MV-0054": "Same submersible: HOV Alvin (WHOI / NDSF). The platform record is the canonical one. Old links to vessel.html?id=MV-0054 open the platform page.",
@@ -11941,6 +11942,7 @@
   "MV-1092": "Same vehicle: AUV Sentry (WHOI / NDSF). The old vessel entry mislabelled it \"UAV Sentry\". Old links to vessel.html?id=MV-1092 open the platform page.",
   "MV-0280": "Same system: DSL-120A towed sonar (WHOI). The old vessel entry called it an ROV. Old links to vessel.html?id=MV-0280 open the platform page.",
   "MV-0974": "Same submersible: SHINKAI 6500 (JAMSTEC). Old links to vessel.html?id=MV-0974 open the platform page.",
-  "MV-1099": "Same vehicle: URASHIMA (JAMSTEC), upgraded to an 8,000 m rating in the 2022 project. Old links to vessel.html?id=MV-1099 open the platform page."
+  "MV-1099": "Same vehicle: URASHIMA (JAMSTEC), upgraded to an 8,000 m rating in the 2022 project. Old links to vessel.html?id=MV-1099 open the platform page.",
+  "MV-0495": "Maps to the existing jamstec-kaiko record (Mk-IV, 2013), not to the lost original vehicle. Old links to vessel.html?id=MV-0495 open the platform page."
  }
 }
