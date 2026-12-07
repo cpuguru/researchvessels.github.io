@@ -256,10 +256,41 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
   background-color:var(--bs-secondary-bg)!important;
 }
 [data-bs-theme=dark] .text-dark{color:var(--bs-body-color)!important}
-[data-bs-theme=dark] .table-light{
+[data-bs-theme=dark] .table-light,
+[data-bs-theme=dark] .table-secondary{
   --bs-table-bg:var(--bs-secondary-bg);--bs-table-color:var(--bs-body-color);--bs-table-border-color:var(--bs-border-color);
   --bs-table-striped-bg:var(--bs-tertiary-bg);--bs-table-hover-bg:var(--bs-tertiary-bg);
   color:var(--bs-body-color);background-color:var(--bs-secondary-bg);
+}
+/* Grouped tbody section headers (platforms by institution, equipment by category,
+   schedule month rows). Bootstrap table-secondary / table-light keep a light gray
+   fill, so dark-theme body text (link-body-emphasis, text-body-secondary) fails WCAG AA.
+   Cells also pick up table-striped --bs-table-bg-type, so tokens are set on the cell. */
+.table > tbody > tr.table-light > *,
+.table > tbody > tr.table-secondary > *,
+.table > tbody > tr.inst-group > *,
+.table > tbody > tr > th.table-light,
+.table > tbody > tr > th.table-secondary{
+  --bs-table-color:var(--bs-body-color);
+  --bs-table-bg:var(--bs-tertiary-bg);
+  --bs-table-striped-bg:var(--bs-tertiary-bg);
+  --bs-table-hover-bg:var(--bs-tertiary-bg);
+  --bs-table-border-color:var(--bs-border-color);
+  color:var(--bs-body-color);
+  background-color:var(--bs-tertiary-bg);
+}
+.table.table-striped > tbody > tr.table-light > *,
+.table.table-striped > tbody > tr.table-secondary > *,
+.table.table-striped > tbody > tr.inst-group > *,
+.table.table-striped > tbody > tr > th.table-light,
+.table.table-striped > tbody > tr > th.table-secondary,
+.table.table-hover > tbody > tr.table-light:hover > *,
+.table.table-hover > tbody > tr.table-secondary:hover > *,
+.table.table-hover > tbody > tr.inst-group:hover > *{
+  --bs-table-color-type:var(--bs-body-color);
+  --bs-table-bg-type:var(--bs-tertiary-bg);
+  --bs-table-bg-state:var(--bs-tertiary-bg);
+  box-shadow:inset 0 0 0 9999px var(--bs-tertiary-bg);
 }
 .maplibregl-popup-content{background:var(--bs-body-bg);color:var(--bs-body-color)}
 .maplibregl-popup-content a{color:var(--bs-link-color)}
