@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
  "generated": "2026-12-07",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md.",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -1091,8 +1091,8 @@
    "publisher": "Naval Sea Systems Command",
    "source_type": "news",
    "published": "2023-02-03",
-   "accessed": "2026-11-26",
-   "note": "Read from the search index."
+   "accessed": "2026-12-06",
+   "note": "Read from the search index. Browser check 2026-12-06: 'the MK 18 Mod 2 UUV program began production in 2012 through competitively awarded contracts with Hydroid, Inc. in Pocasset, Massachusetts (now owned by Huntington Ingalls Industries (HII)).'"
   },
   "navsea-knifefish-2019": {
    "source_id": "navsea-knifefish-2019",
@@ -1100,8 +1100,8 @@
    "url": "https://www.navsea.navy.mil/Media/News/Article/1944024/us-navys-knifefish-uuv-program-achieves-milestone-c/",
    "publisher": "Naval Sea Systems Command",
    "source_type": "news",
-   "published": "2019",
-   "accessed": "2026-11-26",
+   "published": "2019-08-26",
+   "accessed": "2026-12-06",
    "note": "Read from the search index."
   },
   "crs-r45757": {
@@ -2127,6 +2127,342 @@
    "source_type": "operator",
    "published": null,
    "accessed": "2026-12-07"
+  },
+  "whoi-nereus-lost": {
+   "source_id": "whoi-nereus-lost",
+   "title": "Nereus lost at sea (WHOI news release)",
+   "url": "https://www.whoi.edu/press-room/news-release/nereus-lost/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-abe-lost": {
+   "source_id": "whoi-abe-lost",
+   "title": "Pioneering deep-sea robot lost at sea (WHOI news release)",
+   "url": "https://www.whoi.edu/press-room/news-release/pioneering-deep-sea-robot-lost-at-sea/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-abe-rip": {
+   "source_id": "whoi-abe-rip",
+   "title": "R.I.P. A.B.E. (Oceanus feature)",
+   "url": "https://www.whoi.edu/oceanus/feature/rip-abe/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-seacliff-1998": {
+   "source_id": "whoi-seacliff-1998",
+   "title": "U.S. Navy Gives Woods Hole Oceanographic Institution Deep Diving Submarine",
+   "url": "https://www.whoi.edu/press-room/news-release/u-s-navy-gives-woods-hole-oceanographic-institution-deep-diving-submarine/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": "1998-07-31",
+   "accessed": "2026-12-06"
+  },
+  "geomar-jago-spec": {
+   "source_id": "geomar-jago-spec",
+   "title": "HOV JAGO specifications and logistics",
+   "url": "https://www.geomar.de/en/st/jago/specifications-logistics",
+   "publisher": "GEOMAR",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "marum-quest4000": {
+   "source_id": "marum-quest4000",
+   "title": "ROV MARUM-QUEST 4000 (2003 - 2024)",
+   "url": "https://www.marum.de/en/ROV-MARUM-QUEST-4000.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "marum-schedule": {
+   "source_id": "marum-schedule",
+   "title": "MARUM expedition schedule (QUEST 4000 retired 2024 note)",
+   "url": "https://www.marum.de/en/Schedule.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "jamstec-mare3-vehicles": {
+   "source_id": "jamstec-mare3-vehicles",
+   "title": "JAMSTEC MARE3 deep sea vehicles overview",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/deep_sea/index.html",
+   "publisher": "JAMSTEC",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "hurl-subops": {
+   "source_id": "hurl-subops",
+   "title": "HURL submersible operations (Pisces IV and V)",
+   "url": "https://www.soest.hawaii.edu/HURL/subops.php",
+   "publisher": "Hawaii Undersea Research Laboratory, UH Manoa",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "hurl-rov": {
+   "source_id": "hurl-rov",
+   "title": "HURL RCV-150 ROV",
+   "url": "https://www.soest.hawaii.edu/HURL/rov.php",
+   "publisher": "Hawaii Undersea Research Laboratory, UH Manoa",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "uh-pisces-v-bishop": {
+   "source_id": "uh-pisces-v-bishop",
+   "title": "Pisces V at Bishop Museum (SOEST news)",
+   "url": "https://www.soest.hawaii.edu/soestwp/announce/news/pisces-v-at-bishop-museum/",
+   "publisher": "SOEST, UH Manoa",
+   "source_type": "operator_page",
+   "published": "2026-10-20",
+   "accessed": "2026-12-06"
+  },
+  "mbari-tiburon-legacy": {
+   "source_id": "mbari-tiburon-legacy",
+   "title": "ROV Tiburon (1996-2008), MBARI legacy page",
+   "url": "https://www3.mbari.org/expeditions/vessels_vehicles/tiburon_legacy.html",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "jst-fkd-kaiko": {
+   "source_id": "jst-fkd-kaiko",
+   "title": "Loss of the deep sea ROV KAIKOU (Failure Knowledge Database)",
+   "url": "https://www.shippai.org/fkd/en/cfen/CA1000625.html",
+   "publisher": "Japan Science and Technology Agency, Failure Knowledge Database",
+   "source_type": "official_database",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "dvids-nr1-inactivation": {
+   "source_id": "dvids-nr1-inactivation",
+   "title": "Submarine's Inactivation Ceremony (NR-1), DVIDS image caption",
+   "url": "https://www.dvidshub.net/image/131885/submarines-inactivation-ceremony",
+   "publisher": "DVIDS (U.S. Department of Defense)",
+   "source_type": "official_media",
+   "published": "2008-11-21",
+   "accessed": "2026-12-06"
+  },
+  "ifr-nautile-detail": {
+   "source_id": "ifr-nautile-detail",
+   "title": "Nautile, caracteristiques detaillees (Flotte oceanographique francaise)",
+   "url": "https://www.flotteoceanographique.fr/Nos-moyens/Navires-engins-et-equipements-mobiles/Systemes-sous-marins/Nautile/Caracteristiques-detaillees",
+   "publisher": "Ifremer / Flotte oceanographique francaise",
+   "source_type": "operator_page",
+   "published": "2020-09-08",
+   "accessed": "2026-12-06"
+  },
+  "ifr-victor-detail": {
+   "source_id": "ifr-victor-detail",
+   "title": "Victor 6000, caracteristiques detaillees",
+   "url": "https://www.flotteoceanographique.fr/Nos-moyens/Navires-engins-et-equipements-mobiles/Systemes-sous-marins/Victor-6000/Caracteristiques-detaillees",
+   "publisher": "Ifremer / Flotte oceanographique francaise",
+   "source_type": "operator_page",
+   "published": "2020-09-08",
+   "accessed": "2026-12-06"
+  },
+  "ifr-ariane-detail": {
+   "source_id": "ifr-ariane-detail",
+   "title": "Ariane, caracteristiques detaillees",
+   "url": "https://www.flotteoceanographique.fr/Nos-moyens/Navires-engins-et-equipements-mobiles/Systemes-sous-marins/Ariane/Caracteristiques-detaillees",
+   "publisher": "Ifremer / Flotte oceanographique francaise",
+   "source_type": "operator_page",
+   "published": "2025-04-03",
+   "accessed": "2026-12-06"
+  },
+  "ifr-ulyx-detail": {
+   "source_id": "ifr-ulyx-detail",
+   "title": "UlyX, caracteristiques detaillees",
+   "url": "https://www.flotteoceanographique.fr/Nos-moyens/Navires-engins-et-equipements-mobiles/Systemes-sous-marins/UlyX/Caracteristiques-detaillees",
+   "publisher": "Ifremer / Flotte oceanographique francaise",
+   "source_type": "operator_page",
+   "published": "2025-10-23",
+   "accessed": "2026-12-06"
+  },
+  "ifr-asterx-detail": {
+   "source_id": "ifr-asterx-detail",
+   "title": "AsterX et IdefX, caracteristiques detaillees",
+   "url": "https://www.flotteoceanographique.fr/Nos-moyens/Navires-engins-et-equipements-mobiles/Systemes-sous-marins/AsterX-et-IdefX/Caracteristiques-detaillees",
+   "publisher": "Ifremer / Flotte oceanographique francaise",
+   "source_type": "operator_page",
+   "published": "2020-09-08",
+   "accessed": "2026-12-06"
+  },
+  "rucool-robotics": {
+   "source_id": "rucool-robotics",
+   "title": "Ocean Robotics (RUCOOL)",
+   "url": "https://rucool.marine.rutgers.edu/integrated-ocean-technology/ocean-robotics/",
+   "publisher": "Rutgers Center for Ocean Observing Leadership",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "rucool-gliders-page": {
+   "source_id": "rucool-gliders-page",
+   "title": "Underwater Gliders (RUCOOL)",
+   "url": "https://rucool.marine.rutgers.edu/data/underwater-gliders/",
+   "publisher": "Rutgers Center for Ocean Observing Leadership",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "hii-hydroid-acq": {
+   "source_id": "hii-hydroid-acq",
+   "title": "Huntington Ingalls Industries closes the acquisition of Hydroid Inc.",
+   "url": "https://www.hii.com/news/huntington-ingalls-industries-closes-the-acquisition-of-hydroid-inc",
+   "publisher": "HII",
+   "source_type": "manufacturer_page",
+   "published": "2020-03-26",
+   "accessed": "2026-12-06"
+  },
+  "hii-unmanned": {
+   "source_id": "hii-unmanned",
+   "title": "HII Unmanned Systems (REMUS UUVs)",
+   "url": "https://www.hii.com/capabilities/unmanned-systems",
+   "publisher": "HII",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "tm-webb": {
+   "source_id": "tm-webb",
+   "title": "Teledyne Webb Research (Teledyne Marine brand page)",
+   "url": "https://www.teledynemarine.com/brands/webb-research",
+   "publisher": "Teledyne Marine",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "tm-gavia": {
+   "source_id": "tm-gavia",
+   "title": "Teledyne Gavia AUV (Teledyne Marine brand page)",
+   "url": "https://www.teledynemarine.com/brands/gavia",
+   "publisher": "Teledyne Marine",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "tm-oceanscience": {
+   "source_id": "tm-oceanscience",
+   "title": "Teledyne Oceanscience (Teledyne Marine brand page)",
+   "url": "https://www.teledynemarine.com/brands/oceanscience",
+   "publisher": "Teledyne Marine",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-news-ventana": {
+   "source_id": "mbari-news-ventana",
+   "title": "MBARI's ROV Ventana completes 4,500 deep-sea dives",
+   "url": "https://www.mbari.org/news/mbaris-remotely-operated-vehicle-ventana-completes-4500-deep-sea-dives/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "ise-ventana": {
+   "source_id": "ise-ventana",
+   "title": "Ventana completes 2,700 dives (ISE)",
+   "url": "https://ise.bc.ca/ventana-completes-2700-dives-monterey-bay-aquarium/",
+   "publisher": "International Submarine Engineering",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "geomar-anton-luise-spec": {
+   "source_id": "geomar-anton-luise-spec",
+   "title": "AUV Anton and Luise, specification and logistics",
+   "url": "https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise/spezifikation-/-logistik",
+   "publisher": "GEOMAR",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-deepseachallenger": {
+   "source_id": "whoi-deepseachallenger",
+   "title": "DEEPSEA CHALLENGER (WHOI)",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-seasoar": {
+   "source_id": "whoi-seasoar",
+   "title": "SeaSoar (WHOI)",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/seasoar/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "marum-mebo200": {
+   "source_id": "marum-mebo200",
+   "title": "MARUM-MeBo200 sea floor drill rig",
+   "url": "https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "gfoe-dd-seirios": {
+   "source_id": "gfoe-dd-seirios",
+   "title": "Deep Discoverer and Seirios (GFOE)",
+   "url": "https://engineeringfordiscovery.org/technology/deep-discoverer-seirios/",
+   "publisher": "Global Foundation for Ocean Exploration",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-jason-ndsf": {
+   "source_id": "whoi-jason-ndsf",
+   "title": "ROV Jason (NDSF)",
+   "url": "https://ndsf.whoi.edu/jason/",
+   "publisher": "National Deep Submergence Facility, WHOI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "ror-uib": {
+   "source_id": "ror-uib",
+   "title": "ROR registry: University of Bergen",
+   "url": "https://ror.org/03zga2b32",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "ROR v2 03zga2b32 is University of Bergen (education, funder), domains uib.no, Bergen, NO."
+  },
+  "ror-soi": {
+   "source_id": "ror-soi",
+   "title": "ROR registry: Schmidt Ocean Institute",
+   "url": "https://ror.org/02bkxyz57",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-12-06",
+   "note": "ROR looked up 2026-12-06 (facility, Palo Alto, US)."
+  },
+  "ror-oet": {
+   "source_id": "ror-oet",
+   "title": "ROR registry: Ocean Exploration Trust",
+   "url": "https://ror.org/00rnnfh78",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-12-06",
+   "note": "ROR looked up 2026-12-06 (nonprofit, US)."
   }
  },
  "platforms": [
@@ -2140,6 +2476,7 @@
    "model": "Slocum G2",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": "0476",
    "quantity": 1,
    "quantity_note": null,
@@ -2575,6 +2912,7 @@
    "model": "Slocum G3S",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": "1208",
    "quantity": 1,
    "quantity_note": null,
@@ -2858,6 +3196,7 @@
    "model": "Slocum G2",
    "model_note": "2015 dataset metadata says G2; an unverified summary says earlier (2011-12) datasets were G1.",
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": "0134",
    "quantity": 1,
    "quantity_note": null,
@@ -3349,6 +3688,8 @@
    "model": "Slocum",
    "model_note": "Slocum generation is not stated in the sources.",
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
+   "manufacturer_basis": "maker_page_product_name",
    "serial_number": "0275",
    "quantity": 1,
    "quantity_note": null,
@@ -3569,7 +3910,8 @@
    "platform_class": "AUV",
    "model": "Gavia",
    "model_note": null,
-   "manufacturer": "Teledyne Gavia (Teledyne Marine)",
+   "manufacturer": "Teledyne Gavia",
+   "manufacturer_id": "teledyne-gavia",
    "serial_number": null,
    "quantity": 2,
    "quantity_note": "Two in 2015; current count unknown.",
@@ -3771,7 +4113,8 @@
    "platform_class": "AUV",
    "model": "REMUS 600",
    "model_note": null,
-   "manufacturer": "Kongsberg (Hydroid)",
+   "manufacturer": "Hydroid",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -3939,7 +4282,8 @@
    "platform_class": "AUV",
    "model": "REMUS 100",
    "model_note": null,
-   "manufacturer": "Kongsberg (Hydroid)",
+   "manufacturer": "Hydroid",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": 2,
    "quantity_note": "At least two; UD wrote \"REMUS 100s\" in 2015.",
@@ -4129,6 +4473,7 @@
    "model": "Iver3",
    "model_note": null,
    "manufacturer": "L3Harris",
+   "manufacturer_id": "l3harris",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4251,6 +4596,7 @@
    "model": "EcoMapper",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -4328,9 +4674,10 @@
     "ud_275"
    ],
    "platform_class": "ROV",
-   "model": "OTIS (custom-built)",
-   "model_note": null,
-   "manufacturer": "Built by Tim Taylor and Christine Dennison (Tiburon Subsea founders); donor",
+   "model": "OTIS",
+   "model_note": "Built by Tim Taylor and Christine Dennison (Tiburon Subsea founders); donor",
+   "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4467,6 +4814,7 @@
    "model": "Outland 1000",
    "model_note": null,
    "manufacturer": "Outland Technology",
+   "manufacturer_id": "outland-technology",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4624,7 +4972,8 @@
    "platform_class": "USV",
    "model": "Z-Boat",
    "model_note": null,
-   "manufacturer": "Teledyne",
+   "manufacturer": "Teledyne Oceanscience",
+   "manufacturer_id": "teledyne-oceanscience",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4710,6 +5059,7 @@
    "model": "SONAR E.M.I.L.Y.",
    "model_note": null,
    "manufacturer": "Hydronalix",
+   "manufacturer_id": "hydronalix",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4839,6 +5189,7 @@
    "model": "EchoBoat 160",
    "model_note": null,
    "manufacturer": "Seafloor Systems",
+   "manufacturer_id": "seafloor-systems",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -4965,6 +5316,7 @@
    "model": "EchoBoat 240",
    "model_note": null,
    "manufacturer": "Seafloor Systems",
+   "manufacturer_id": "seafloor-systems",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -5075,6 +5427,7 @@
    "model": "Scout autonomous kayak",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 3,
    "quantity_note": null,
@@ -5148,6 +5501,7 @@
    "model": "Phantom 2",
    "model_note": null,
    "manufacturer": "DJI",
+   "manufacturer_id": "dji",
    "serial_number": null,
    "quantity": 3,
    "quantity_note": "Three newly acquired in 2015.",
@@ -5273,6 +5627,7 @@
    "model": "Phantom 3",
    "model_note": null,
    "manufacturer": "DJI",
+   "manufacturer_id": "dji",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -5346,6 +5701,7 @@
    "model": "eBee",
    "model_note": null,
    "manufacturer": "senseFly",
+   "manufacturer_id": "sensefly",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -5419,6 +5775,7 @@
    "model": null,
    "model_note": "Model not stated in the source.",
    "manufacturer": "Wingtra",
+   "manufacturer_id": "wingtra",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": "At least one.",
@@ -5502,6 +5859,7 @@
    "model": "Vision 60",
    "model_note": null,
    "manufacturer": "Ghost Robotics",
+   "manufacturer_id": "ghost-robotics",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -5609,6 +5967,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -5926,6 +6285,7 @@
    "model": null,
    "model_note": "Two-body system: ROV Jason with the Medea depressor/camera vehicle, or Jason alone in single-body mode.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -6106,7 +6466,8 @@
    "source_ids": [
     "ndsf-jason",
     "ndsf-jason-spec",
-    "ndsf-about"
+    "ndsf-about",
+    "whoi-jason-ndsf"
    ],
    "affiliations": [
     {
@@ -6124,8 +6485,8 @@
     {
      "institution_id": "whoi-dsl",
      "role": "developer",
-     "source_id": "ndsf-jason",
-     "note": null
+     "source_id": "whoi-jason-ndsf",
+     "note": "designed and built by WHOI's Deep Submergence Laboratory and funded by the National Science Foundation"
     },
     {
      "institution_id": "nsf",
@@ -6267,6 +6628,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -6637,6 +6999,7 @@
    "model": "SV3 Block II",
    "model_note": null,
    "manufacturer": "Liquid Robotics",
+   "manufacturer_id": "liquid-robotics",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -6783,6 +7146,7 @@
    "model": "REMUS 100",
    "model_note": null,
    "manufacturer": "Hydroid (now HII)",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
@@ -6906,6 +7270,7 @@
    "model": "REMUS 600",
    "model_note": null,
    "manufacturer": "Hydroid (now HII)",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
@@ -7027,6 +7392,7 @@
    "model": "REMUS 6000",
    "model_note": null,
    "manufacturer": "Hydroid (now HII)",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
@@ -7120,6 +7486,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -7317,6 +7684,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -7530,6 +7898,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -7647,6 +8016,7 @@
    "model": "Spray",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -7785,6 +8155,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -7851,6 +8222,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -8003,6 +8375,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -8117,6 +8490,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": "CODAR Ocean Sensors",
+   "manufacturer_id": "codar-ocean-sensors",
    "serial_number": null,
    "quantity": 24,
    "quantity_note": "24 individual radars, including multi-static networks in the New York Bight and Palmer Deep, Antarctica.",
@@ -8191,6 +8565,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 4,
    "quantity_note": null,
@@ -8255,6 +8630,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -8272,7 +8648,7 @@
      "value": 6000,
      "unit": "m",
      "basis": "operator_published",
-     "source_id": "fof-nautile",
+     "source_id": "ifr-nautile-detail",
      "comment": null,
      "canon": "depth_rating"
     },
@@ -8282,16 +8658,16 @@
      "unit": "people",
      "basis": "operator_published",
      "source_id": "fof-nautile",
-     "comment": null,
+     "comment": "pilot, navigator and passenger",
      "canon": "crew"
     },
     {
      "label": "Endurance",
-     "value": 8,
+     "value": null,
      "unit": "h",
      "basis": "operator_published",
-     "source_id": "fof-nautile",
-     "comment": "Up to 8 h, of which 6 h working on the bottom.",
+     "source_id": "ifr-nautile-detail",
+     "comment": "Not shown. Detail page (ifr-nautile-detail): maximum dive duration 11 h; working time on the bottom at 6000 m 6 h. Overview page (fof-nautile): a dive can last up to 8 h including 6 h on the bottom. The two Ifremer pages disagree, so no endurance value is shown.",
      "canon": "endurance",
      "original_label": "Dive duration"
     },
@@ -8300,7 +8676,7 @@
      "value": 19,
      "unit": "t",
      "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
+     "source_id": "ifr-nautile-detail",
      "comment": null,
      "canon": "mass_in_air"
     },
@@ -8309,7 +8685,7 @@
      "value": 8,
      "unit": "m",
      "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
+     "source_id": "ifr-nautile-detail",
      "comment": null,
      "canon": "length"
     },
@@ -8318,8 +8694,8 @@
      "value": 1.7,
      "unit": "kn",
      "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
-     "comment": null,
+     "source_id": "ifr-nautile-detail",
+     "comment": "Maximum travel speed; descent and ascent 0.8 kn.",
      "canon": "speed"
     },
     {
@@ -8339,6 +8715,51 @@
      "source_id": "fof-nautile",
      "comment": null,
      "canon": "support_ship_requirement"
+    },
+    {
+     "label": "Beam",
+     "value": 3.8,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-nautile-detail",
+     "comment": null,
+     "canon": "beam"
+    },
+    {
+     "label": "Height",
+     "value": 2.7,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-nautile-detail",
+     "comment": null,
+     "canon": "height"
+    },
+    {
+     "label": "Range",
+     "value": 10,
+     "unit": "km",
+     "basis": "operator_published",
+     "source_id": "ifr-nautile-detail",
+     "comment": null,
+     "canon": null
+    },
+    {
+     "label": "Payload",
+     "value": 200,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "ifr-nautile-detail",
+     "comment": "scientific equipment capacity; 600 litres volume",
+     "canon": "payload"
+    },
+    {
+     "label": "Personnel sphere inner diameter",
+     "value": 2.1,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-nautile-detail",
+     "comment": "titanium alloy, 3 viewports",
+     "canon": null
     }
    ],
    "sensors": [
@@ -8437,7 +8858,8 @@
    "source_ids": [
     "fof-nautile",
     "onisep-ifr-table",
-    "fof-systems"
+    "fof-systems",
+    "ifr-nautile-detail"
    ],
    "affiliations": [
     {
@@ -8534,6 +8956,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -8550,8 +8973,8 @@
      "label": "Depth rating",
      "value": 6000,
      "unit": "m",
-     "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
      "comment": null,
      "canon": "depth_rating"
     },
@@ -8559,8 +8982,8 @@
      "label": "Mass in air",
      "value": 4.6,
      "unit": "t",
-     "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
      "comment": null,
      "canon": "mass_in_air"
     },
@@ -8568,8 +8991,8 @@
      "label": "Speed",
      "value": 1,
      "unit": "kn",
-     "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
      "comment": null,
      "canon": "speed"
     },
@@ -8599,6 +9022,33 @@
      "source_id": "onisep-ifr-table",
      "comment": null,
      "canon": "manipulators"
+    },
+    {
+     "label": "Length",
+     "value": 3.07,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
+     "comment": null,
+     "canon": "length"
+    },
+    {
+     "label": "Width",
+     "value": 2.14,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
+     "comment": null,
+     "canon": "beam"
+    },
+    {
+     "label": "Height",
+     "value": 2.77,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-victor-detail",
+     "comment": null,
+     "canon": "height"
     }
    ],
    "sensors": [
@@ -8707,7 +9157,8 @@
    "source_ids": [
     "fof-victor",
     "onisep-ifr-table",
-    "fof-systems"
+    "fof-systems",
+    "ifr-victor-detail"
    ],
    "affiliations": [
     {
@@ -8768,9 +9219,10 @@
    "depth_rating_m": {
     "value": 6000,
     "unit": "m",
-    "basis": "secondary_published",
-    "source_id": "onisep-ifr-table",
-    "comment": null
+    "basis": "operator_published",
+    "source_id": "ifr-victor-detail",
+    "kind": "rated",
+    "comment": "'Profondeur d'intervention : 6000 m' (was secondary_published from the ONISEP table)"
    },
    "endurance": {
     "value": null,
@@ -8822,6 +9274,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -8840,7 +9293,7 @@
      "unit": "m",
      "basis": "operator_published",
      "source_id": "fof-ariane",
-     "comment": null,
+     "comment": "'Immersion : 2500 m'; working range 60 to 2,500 m",
      "canon": "depth_rating"
     },
     {
@@ -8893,6 +9346,24 @@
      "source_id": "onisep-ifr-table",
      "comment": null,
      "canon": "manipulators"
+    },
+    {
+     "label": "Operational team",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "ifr-ariane-detail",
+     "comment": null,
+     "canon": null
+    },
+    {
+     "label": "Tether",
+     "value": "Optical fibre; 2,500 m link on L'Europe and offshore vessels, up to 400 m on Cotes de la Manche",
+     "unit": null,
+     "basis": "operator_published",
+     "source_id": "ifr-ariane-detail",
+     "comment": null,
+     "canon": null
     }
    ],
    "sensors": [],
@@ -8903,7 +9374,8 @@
    "notes": [],
    "source_ids": [
     "fof-ariane",
-    "onisep-ifr-table"
+    "onisep-ifr-table",
+    "ifr-ariane-detail"
    ],
    "affiliations": [
     {
@@ -8980,6 +9452,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -9016,7 +9489,7 @@
      "unit": "km²",
      "basis": "operator_published",
      "source_id": "fof-ulyx",
-     "comment": "Per dive, route mode.",
+     "comment": "Per dive, route mode. overview page: more than 80 km and up to 20 km2 per dive",
      "canon": "mapping_coverage"
     },
     {
@@ -9030,14 +9503,11 @@
     },
     {
      "label": "Speed",
-     "value": [
-      0,
-      4
-     ],
-     "unit": "kn",
-     "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
-     "comment": null,
+     "value": "1.5 m/s in route mode; 0.3 to 0.5 m/s in inspection mode",
+     "unit": null,
+     "basis": "operator_published",
+     "source_id": "ifr-ulyx-detail",
+     "comment": "Detail page gives m/s, not knots. Replaces the previous [0, 4] kn figure, which was not on the Ifremer pages read.",
      "canon": "speed"
     },
     {
@@ -9052,14 +9522,41 @@
     {
      "label": "Endurance",
      "value": [
-      24,
-      48
+      16,
+      21
      ],
      "unit": "h",
-     "basis": "secondary_published",
-     "source_id": "onisep-ifr-table",
-     "comment": "Ifremer/FOF factsheet (via ONISEP Pass'Océan table): 24–48 hours depending on equipment.",
+     "basis": "operator_published",
+     "source_id": "ifr-ulyx-detail",
+     "comment": "16 to 21 h on the bottom in real conditions depending on embarked equipment, relief and working depth. Replaces the previous [24, 48] h figure, which was not on the Ifremer pages read.",
      "canon": "endurance"
+    },
+    {
+     "label": "Length",
+     "value": 4.5,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-ulyx-detail",
+     "comment": null,
+     "canon": "length"
+    },
+    {
+     "label": "Width",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-ulyx-detail",
+     "comment": null,
+     "canon": "beam"
+    },
+    {
+     "label": "Height",
+     "value": 0.8,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ifr-ulyx-detail",
+     "comment": null,
+     "canon": "height"
     }
    ],
    "sensors": [
@@ -9091,7 +9588,8 @@
    "notes": [],
    "source_ids": [
     "fof-ulyx",
-    "onisep-ifr-table"
+    "onisep-ifr-table",
+    "ifr-ulyx-detail"
    ],
    "affiliations": [
     {
@@ -9204,6 +9702,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 2,
    "quantity_note": "Two vehicles of one design.",
@@ -9258,7 +9757,7 @@
      "unit": "m",
      "basis": "secondary_published",
      "source_id": "onisep-ifr-table",
-     "comment": null,
+     "comment": "existing value 0.7 m; page says 0,71 m",
      "canon": "diameter"
     },
     {
@@ -9270,7 +9769,7 @@
      "unit": "kn",
      "basis": "secondary_published",
      "source_id": "onisep-ifr-table",
-     "comment": null,
+     "comment": "optimal 3 kn",
      "canon": "speed"
     },
     {
@@ -9279,7 +9778,7 @@
      "unit": "h",
      "basis": "secondary_published",
      "source_id": "onisep-ifr-table",
-     "comment": null,
+     "comment": "Li-ion 50 V / 16 kWh, maximum 16 h",
      "canon": "endurance"
     },
     {
@@ -9351,7 +9850,8 @@
    "notes": [],
    "source_ids": [
     "fof-asterx",
-    "onisep-ifr-table"
+    "onisep-ifr-table",
+    "ifr-asterx-detail"
    ],
    "affiliations": [
     {
@@ -9428,6 +9928,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Fleet size not stated on the pages read.",
@@ -9563,6 +10064,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -9672,6 +10174,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -9774,6 +10277,7 @@
    "model": null,
    "model_note": "Not neutrally buoyant; depth controlled by the fibre-optic cable from the ship.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -9868,6 +10372,7 @@
    "model": "Slocum, Seaglider; Wave Glider USVs",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -9933,6 +10438,7 @@
    "model": "Seaglider",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 7,
    "quantity_note": null,
@@ -10082,6 +10588,7 @@
    "model": "Gavia Offshore Surveyor",
    "model_note": null,
    "manufacturer": "Teledyne Gavia",
+   "manufacturer_id": "teledyne-gavia",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -10193,6 +10700,8 @@
    "model": "REMUS",
    "model_note": null,
    "manufacturer": "Hydroid (now HII)",
+   "manufacturer_id": "hydroid",
+   "manufacturer_basis": "maker_page_product_name",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -10352,6 +10861,7 @@
    "model": "ULTRA",
    "model_note": null,
    "manufacturer": "Windracers",
+   "manufacturer_id": "windracers",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -10503,6 +11013,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -10747,7 +11258,8 @@
     "comment": null
    },
    "endurance": null,
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "manufacturer_id": "schilling-robotics"
   },
   {
    "platform_id": "geomar-phoca",
@@ -10902,7 +11414,9 @@
     "comment": null
    },
    "endurance": null,
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "manufacturer_id": "sub-atlantic",
+   "manufacturer_basis": "operator_page"
   },
   {
    "platform_id": "geomar-abyss",
@@ -10914,6 +11428,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -11209,7 +11724,8 @@
     "comment": "From the vehicle name; the page does not restate it."
    },
    "endurance": null,
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "manufacturer_id": "schilling-robotics"
   },
   {
    "platform_id": "marum-squid",
@@ -11221,6 +11737,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -11581,7 +12098,8 @@
     "comment": null,
     "text": null
    },
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "manufacturer_id": "ise"
   },
   {
    "platform_id": "imr-frigg",
@@ -11593,6 +12111,7 @@
    "model": "Slocum G3 (shallow pump)",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -11732,6 +12251,7 @@
    "model": "Seaglider",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -11796,6 +12316,7 @@
    "model": null,
    "model_note": "In-house kayak drone; follows a set course, cannot see obstacles (IMR).",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -11878,6 +12399,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -12045,7 +12567,8 @@
    "platform_class": "glider",
    "model": "Slocum",
    "model_note": null,
-   "manufacturer": "Webb Research (Teledyne)",
+   "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -12286,8 +12809,9 @@
    "distinct_from": [],
    "platform_class": "glider",
    "model": "Seaglider",
-   "model_note": null,
-   "manufacturer": "University of Washington (design)",
+   "model_note": "University of Washington (design)",
+   "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -12470,6 +12994,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 3,
    "quantity_note": null,
@@ -12611,6 +13136,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -12859,6 +13385,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13026,7 +13553,7 @@
    "lineage": null,
    "access": null,
    "support_vessels": [],
-   "vessel_id": null,
+   "vessel_id": "MV-0495",
    "data_completeness": "detailed",
    "collection": "International",
    "provenance": {
@@ -13059,7 +13586,22 @@
     "evidence": "Normal dive duration 8 hours",
     "as_of": "2026-11-27"
    },
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-0495",
+    "researchvessels.org shipID 724"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-0495",
+    "name": "Kaiko (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": null,
+    "operator": null,
+    "country": "Japan",
+    "rvorg": "724",
+    "url": "https://researchvessels.org/ship_details.html?shipID=724",
+    "src": "ResearchVessels.org"
+   }
   },
   {
    "platform_id": "jamstec-urashima8000",
@@ -13074,6 +13616,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13299,6 +13842,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13428,6 +13972,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13569,6 +14114,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13714,7 +14260,8 @@
    ],
    "source_ids": [
     "noaa-d2",
-    "noaa-rov-factsheet"
+    "noaa-rov-factsheet",
+    "gfoe-dd-seirios"
    ],
    "affiliations": [
     {
@@ -13728,6 +14275,12 @@
      "role": "operator",
      "source_id": "noaa-d2",
      "note": null
+    },
+    {
+     "institution_id": "gfoe",
+     "role": "developer",
+     "source_id": "gfoe-dd-seirios",
+     "note": "'designed, built, and operated by the GFOE team'"
     }
    ],
    "commissioned": 2013,
@@ -13781,6 +14334,7 @@
    "model": null,
    "model_note": "Camera/light sled tethered to the ship and to Deep Discoverer.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -13877,7 +14431,8 @@
    "notes": [],
    "source_ids": [
     "noaa-seirios",
-    "noaa-rov-factsheet"
+    "noaa-rov-factsheet",
+    "gfoe-dd-seirios"
    ],
    "affiliations": [
     {
@@ -13891,6 +14446,12 @@
      "role": "operator",
      "source_id": "noaa-d2",
      "note": null
+    },
+    {
+     "institution_id": "gfoe",
+     "role": "developer",
+     "source_id": "gfoe-dd-seirios",
+     "note": "'designed, built, and operated by the GFOE team'"
     }
    ],
    "commissioned": 2011,
@@ -13944,6 +14505,7 @@
    "model": "DriX",
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 2,
    "quantity_note": null,
@@ -14037,6 +14599,8 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
+   "manufacturer_basis": "maker_page_product_name",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -14127,6 +14691,7 @@
    "model": "Saildrone Explorer / Voyager / Surveyor",
    "model_note": null,
    "manufacturer": "Saildrone Inc.",
+   "manufacturer_id": "saildrone",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -14217,9 +14782,10 @@
    "aliases": [],
    "distinct_from": [],
    "platform_class": "glider",
-   "model": "Seaglider",
+   "model": null,
    "model_note": null,
-   "manufacturer": "University of Washington (design)",
+   "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Six to nine missions per season.",
@@ -14369,6 +14935,7 @@
    "model": "REMUS 600",
    "model_note": null,
    "manufacturer": "Hydroid",
+   "manufacturer_id": "hydroid",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -14433,6 +15000,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -14509,7 +15077,8 @@
    "platform_class": "glider",
    "model": "Slocum",
    "model_note": null,
-   "manufacturer": "Teledyne",
+   "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "\"Over 130\" (Navy, 2022); \"over 210 delivered since 2009\" (Teledyne, 2023). 91 NAVOCEANO glider IDs in the IOOS DAC (2026-11-26).",
@@ -14589,7 +15158,9 @@
    "platform_class": "AUV",
    "model": null,
    "model_note": "Adapted from a commercial vehicle (REMUS 100 class per secondary sources).",
-   "manufacturer": "Hydroid (now HII)",
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "manufacturer_note": "maker not stated in checked official sources",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -14708,6 +15279,8 @@
    "model": null,
    "model_note": null,
    "manufacturer": "Hydroid (now HII)",
+   "manufacturer_id": "hydroid",
+   "manufacturer_basis": "operator_page",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "More than 90 delivered (NAVSEA, 2023).",
@@ -14825,6 +15398,8 @@
    "model": null,
    "model_note": null,
    "manufacturer": "General Dynamics Mission Systems",
+   "manufacturer_id": "general-dynamics-mission-systems",
+   "manufacturer_basis": "operator_page",
    "serial_number": null,
    "quantity": null,
    "quantity_note": "Initial award: five systems (10 UUVs) per GD/NAVSEA reporting.",
@@ -14889,7 +15464,9 @@
    "platform_class": "AUV",
    "model": null,
    "model_note": null,
-   "manufacturer": "Boeing (with HII)",
+   "manufacturer": "Boeing",
+   "manufacturer_id": "boeing",
+   "manufacturer_note": "CRS: Boeing has partnered with the Technical Solutions division of Huntington Ingalls Industries (HII) to build Orca XLUUVs.",
    "serial_number": null,
    "quantity": null,
    "quantity_note": null,
@@ -14964,6 +15541,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -15028,6 +15606,7 @@
    "model": null,
    "model_note": "Deformable fish-fin propulsion for low-speed manoeuvring and station keeping.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -15090,6 +15669,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -15329,6 +15909,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -15587,6 +16168,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -15835,6 +16417,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -16093,6 +16676,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -16341,6 +16925,7 @@
    "model": "Slocum",
    "model_note": null,
    "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
@@ -16604,6 +17189,7 @@
    "model": null,
    "model_note": "Fleet of several official models, not a single hull. Core models listed by the Argo Program (float types page): ARVOR (NKE Instrumentation, with Ifremer; predecessor PROVOR), APEX (Teledyne Webb Research), SOLO-II (Scripps Institution of Oceanography; predecessor SOLO), S2A (MRV Systems, licensed SOLO-II), and NAVIS (Sea-Bird). Smaller numbers of NOVA, NEMO and HM2000. Deep Argo uses Deep SOLO and Deep APEX, designed to 6,000 m with an SBE-61 CTD. Missions: Core, Deep, BGC and Polar.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 4454,
    "quantity_note": "4,454 operational Argo floats in the OceanOPS platform API on 2026-11-26, using status OPERATIONAL and network name Argo. The same total was returned by a second query later that day. This is the operational array, not the all-time total. OceanOPS listed 3,317 Core, 217 Deep and 985 BGC operational floats the same day; a float can belong to more than one mission network, so those figures do not add up to 4,454. The official program status page says only “close to 4000 active floats” (undated); the dated OceanOPS count is the one used here.",
@@ -16837,6 +17423,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 2,
    "quantity_note": "Two deep-water moorings are described as the observatory today: the Southern Ocean Flux Station (SOFS) and the Subantarctic Zone (SAZ) sediment-trap mooring (IMOS news, 21 May 2026; CSIRO MNF SOTS page). An earlier surface biogeochemistry mooring, Pulse, is not counted here.",
@@ -16986,6 +17573,7 @@
    "model": null,
    "model_note": "Surface mooring with a large instrumented float, a subsurface instrument line and an anchor of stacked train wheels weighing about 3,000 kg (IMOS news, 21 May 2026). Each deployment is numbered; the May 2026 voyage planned SOFS-15.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": "One station on site at a time; replaced about once a year.",
@@ -17259,6 +17847,7 @@
    "model": null,
    "model_note": "Deep-ocean mooring with funnel-shaped sediment traps. Deployment SAZ47-14 (2011–12) is described as about 3,745 m tall, with sub-surface floats 855 m below the surface and samples taken at 1,000 m, 2,000 m and 3,500 m (CSIRO MNF annual report 2011–12). AODN says each mooring typically has 2–3 traps between 800 m and 3,800 m.",
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 1,
    "quantity_note": "One mooring on site at a time; deployments are numbered (the May 2026 voyage planned SAZ-28 and recovery of SAZ-27).",
@@ -17471,6 +18060,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 6,
    "quantity_note": "Six moorings in the 2015–2022 design, from the continental slope (about 500 m) to abyssal water (about 4,800 m) off Brisbane at about 27°S. The 2012–2013 design had seven (Scientific Data, 2024). The North Stradbroke Island reference station is a separate IMOS site.",
@@ -17711,6 +18301,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 4,
    "quantity_note": "Four tall moorings across Ombai Strait and Timor Passage, deployed May 2011 to October 2015 (AGU abstract). The roster was not itemised on the pages used; AODN-linked records exist at least for the Timor Sill and Ombai moorings.",
@@ -17850,6 +18441,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": 3,
    "quantity_note": "Three moorings (Polynya1, Polynya2, Polynya3), deployed 22–23 January 2011 off the Adelie Land Coast, Antarctica.",
@@ -17988,6 +18580,7 @@
    "model": null,
    "model_note": null,
    "manufacturer": null,
+   "manufacturer_id": null,
    "serial_number": null,
    "quantity": null,
    "quantity_note": "The data.gov.au Totten3 record calls its mooring one of three off the Adelie Land Coast; the count and names of all three were not itemised on the pages used.",
@@ -18117,7 +18710,8 @@
   "Dormant": "Data trail stopped; no use found for several years",
   "Unconfirmed": "Not yet verified: a legacy record, only old evidence, or no evidence of use",
   "Under Construction": "Being built or fitted out; not yet delivered or in service",
-  "Retired": "Reported retired, lost, replaced or out of service, or its program ended"
+  "Retired": "Reported retired, replaced or out of service, or its program ended",
+  "Lost": "Reported lost at sea and not recovered"
  },
  "affiliation_roles": {
   "owner": "Owner",
@@ -18201,6 +18795,7 @@
   "UGV",
   "HFR",
   "mooring",
+  "drill",
   "ship"
  ],
  "support_roles": {
@@ -18210,5 +18805,11 @@
   "any suitable ship": "Any suitable ship (generic requirement, no ship named)"
  },
  "access_fields_note": "access.national_facility: true when the source describes a nationally funded facility; null when not stated. access.contracted_service: true when the vehicle is a commercial service bought by the user or the agency. access.access_how.text/url: how to ask for time or data, copied from the source. access.verified: the source page was fetched and the claim found on it on access.date.",
- "status_note": "One vocabulary for ships and platforms (2026-11-27). \"Unknown\" was renamed \"Unconfirmed\". Ship statuses live in data/vessel_status.json."
+ "status_note": "Platform status vocabulary (Stage 1, 2026-12-07): Active, Unknown, Probable, Dormant, Unconfirmed, Under Construction, Retired, Lost. Lost is platforms only; ships that were lost still map to Retired. Dormant was already in the set. Ship statuses live in data/vessel_status.json.",
+ "manufacturer_basis_labels": {
+  "operator_page": "Named as the maker on an operator page",
+  "maker_page": "Named on the maker's own page",
+  "own_source": "Named in a source already on the record",
+  "maker_page_product_name": "The maker's own page lists the same model name"
+ }
 }

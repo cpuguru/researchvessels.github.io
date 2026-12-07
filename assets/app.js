@@ -3,7 +3,7 @@
   /* Top-level items and dropdowns. Built only from these constant lists (no data or URL values), so the navbar is XSS-safe.
      The collapse toggler and each dropdown use Bootstrap 5.3's delegated data-bs-* API, so inserting them at DOMContentLoaded is fine.
      Home is both the brand link and the first top-level item. TOP mixes link pairs and dropdown groups whose items come from SHIPS, SCIENTISTS, TECHNICIANS, OPERATORS, and ABOUT. Technician pages are also listed in the other menus they already belong to. */
-  const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
+  const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['manufacturers.html','Manufacturers'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['schedule.html','Cruise schedules'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const OPERATORS=[['operators.html','Operator portal'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
@@ -790,9 +790,9 @@
   const AUTONOMY_GROUP=Object.freeze({'crewed':'crewed','minimally crewed':'crewed','remotely operated':'uncrewed','supervised autonomous':'uncrewed','fully autonomous':'uncrewed','unknown':'unknown'});
   const AUTONOMY_TOGGLES=Object.freeze(['all','crewed','uncrewed']);
   const AUTONOMY_LABELS=Object.freeze({'crewed':'Crewed \u2014 a person is on board during operations','minimally crewed':'Minimally crewed \u2014 a small caretaker crew, with most of the work automated','remotely operated':'Remotely operated \u2014 piloted from a support ship or from shore','supervised autonomous':'Supervised autonomous \u2014 follows a programme and is monitored from shore or a ship','fully autonomous':'Fully autonomous \u2014 operates on a pre-set cycle without real-time piloting','unknown':'Unknown \u2014 not enough public information to classify'});
-  const VEHICLE_CLASSES=Object.freeze(['USV','AUV','glider','ROV','HROV','HOV','towed','profiling float','UAV','UGV','HFR','mooring','ship']);
+  const VEHICLE_CLASSES=Object.freeze(['USV','AUV','glider','ROV','HROV','HOV','towed','profiling float','UAV','UGV','HFR','mooring','drill','ship']);
   const statusBadge=s=>{const k=normStatus(s);return h('span',{class:'badge '+STATUS_CLASS[k],title:STATUS_HELP[k],'data-status':k},STATUS_TEXT[k],k==='Unconfirmed'?h('span',{class:'visually-hidden'},' (unverified)'):null)};
-  const VEHICLE_CLASS_LABELS=Object.freeze({USV:'USV',AUV:'AUV',glider:'Glider',ROV:'ROV',HROV:'HROV',HOV:'HOV',towed:'Towed','profiling float':'Profiling float',UAV:'UAV',UGV:'UGV',HFR:'HF radar',mooring:'Mooring',ship:'Ship'});
+  const VEHICLE_CLASS_LABELS=Object.freeze({USV:'USV',AUV:'AUV',glider:'Glider',ROV:'ROV',HROV:'HROV',HOV:'HOV',towed:'Towed','profiling float':'Profiling float',UAV:'UAV',UGV:'UGV',HFR:'HF radar',mooring:'Mooring',drill:'Seafloor drill',ship:'Ship'});
   const validAutonomyToggle=s=>AUTONOMY_TOGGLES.includes(s);
   const validVehicleClass=s=>VEHICLE_CLASSES.includes(s);
   const autonomyOf=r=>{const a=r&&r.autonomy;return typeof a==='string'&&AUTONOMY_LEVELS.includes(a)?a:'unknown'};

@@ -40,14 +40,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  (p.distinct_from||[]).forEach(did=>{const o=P.find(did);if(!o)return;
   kids.push(h('div',{class:'alert alert-info py-2',role:'note'},h('strong',null,'Not the same vehicle as '),h('a',{href:P.detailHref(did)},P.displayName(o)),' ('+(o.platform_class||'')+'). They share only a nickname; keep the two records apart.'))});
  /* identity */
- const mf=(window.RV_MANUFACTURERS&&RV_MANUFACTURERS.manufacturers)||[];
- const mfMatch=p.manufacturer?mf.find(m=>String(m.name).toLowerCase().startsWith(String(p.manufacturer).toLowerCase().split(' (')[0])):null;
+ const maker=P.manufacturerOf(p);
  const ids=p.external_ids||{},idLabels={wmo_id:'WMO ID',ices_c17:'ICES platform code (C17)',imos_platform_code:'IMOS platform code'};
  kids.push(sec('id-h','Identity',dl([
    ['Class',(P.CLASS_NAME[p.platform_class]||p.platform_class)],
    ['Autonomy',[RV.autonomyBadge(p.autonomy),p.autonomy_basis?h('div',{class:'small text-body-secondary mt-1'},p.autonomy_basis):null]],
    ['Model',p.model?[p.model,p.model_note?h('div',{class:'small text-body-secondary'},p.model_note):null]:(p.model_note||null)],
-   ['Maker',p.manufacturer?[p.manufacturer,mfMatch&&mfMatch.url?[' ',h('a',{href:mfMatch.url,class:'small'},'(maker site)')]:null]:null],
+   ['Maker',maker?[maker.name,maker.url?[' ',h('a',{href:maker.url,class:'small'},'(maker site)')]:null,p.manufacturer_note?h('div',{class:'small text-body-secondary'},p.manufacturer_note):null]:null],
    ['Serial number',p.serial_number],
    ['Quantity',p.quantity!=null?[String(p.quantity),p.quantity_note?h('span',{class:'small text-body-secondary ms-1'},p.quantity_note):null]:null],
    ['Identifiers',Object.keys(ids).filter(k=>ids[k]!=null).map(k=>h('div',null,(own(idLabels,k)?idLabels[k]:k)+': ',h('code',null,String(ids[k]))))],

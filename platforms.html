@@ -49,7 +49,7 @@
  <li><strong>Two vehicles are called OTIS.</strong> The OTIS glider (ud_275) dates from 2012; the OTIS ROV was donated to UD in 2025. They are separate records.</li>
  <li><strong>Specs show their basis:</strong> unit metadata from a data service, a figure the operator published (often class-level), a register entry, a project report, or a secondary copy of operator figures. Manufacturer brochure values are not used.</li>
  <li><strong>Crewed / Uncrewed</strong> spans this list and the vessel directory. Crewed includes minimally crewed ships; uncrewed covers remotely operated, supervised autonomous and fully autonomous platforms. Unknown autonomy appears only under All. Matching vessels for the same toggle, class and search are listed below the table.</li>
- <li>The ship records are in the <a href="vessels.html">vessel directory</a>. Six deep-sea vehicles that used to be listed in both places (Alvin, Jason, Sentry, DSL-120A, SHINKAI 6500 and URASHIMA) are now one record each, here; their old vessel IDs still open the platform page.</li>
+ <li>The ship records are in the <a href="vessels.html">vessel directory</a>. Seven deep-sea vehicles that used to be listed in both places (Alvin, Jason, Sentry, DSL-120A, SHINKAI 6500, URASHIMA and KAIKO) are now one record each, here; their old vessel IDs still open the platform page.</li>
  <li><strong>Names</strong>: each platform shows a readable name (for example a glider's model, serial number and owner) with its registry ID underneath in small type. The list is sorted by name; you can sort by status or class instead.</li>
  <li>Data: <a href="data/platforms.json">data/platforms.json</a> and <a href="data/institutions.json">data/institutions.json</a> (CC BY 4.0, credit "Data compiled by Doug White / researchvessels.org" and the source shown on each record).</li>
 </ul></section>
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(qs.get('q'))$('q').value=qs.get('q').slice(0,80);
  if(RV.validAutonomyToggle(qs.get('autonomy'))){const a=document.getElementById('autonomy-'+qs.get('autonomy'));if(a)a.checked=true}
  if(qs.get('class')==='ship')$('cls').value='ship';
- const hay=p=>[P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+ const hay=p=>[P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,(P.manufacturerOf(p)||{}).name,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
    ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])]))].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  const opCell=p=>{const ops=P.operatorsOf(p),seen=new Set(),out=[];
    ops.forEach(a=>{if(seen.has(a.institution_id))return;seen.add(a.institution_id);const i=P.findInst(a.institution_id),r=P.instRoot(a.institution_id);
@@ -100,7 +100,8 @@ document.addEventListener('DOMContentLoaded',()=>{
      p.platform_id?h('div',{class:'small text-body-secondary font-monospace rv-raw-id'},p.platform_id):null,
      p.aliases&&p.aliases.length?h('div',{class:'small text-body-secondary'},'also: '+p.aliases.slice(0,3).join(', ')):null,
      P.partOf(p)?h('div',{class:'small text-body-secondary','data-part-of':P.partOf(p).platform_id},'part of ',h('a',{href:P.detailHref(P.partOf(p).platform_id)},P.displayName(P.partOf(p)))):null);
-   const mm=h('td',{class:'d-none d-md-table-cell'},p.model||'',p.manufacturer?h('div',{class:'small text-body-secondary'},p.manufacturer):null);
+   const maker=P.manufacturerOf(p);
+   const mm=h('td',{class:'d-none d-md-table-cell'},p.model||'',maker?h('div',{class:'small text-body-secondary'},maker.name):null);
    const st=h('td',null,P.statusBadge(p.status),p.status_date?h('div',{class:'small text-body-secondary'},'as of '+p.status_date):null);
    const dp=P.depthOf(p),ld=P.lastDate(p);
    return h('tr',{'data-id':p.platform_id},nameCell,h('td',null,P.classBadge(p.platform_class),p.quantity!=null&&p.quantity>1?h('div',{class:'small text-body-secondary'},'\u00d7'+p.quantity):null),h('td',null,RV.autonomyBadge(p.autonomy)),mm,st,

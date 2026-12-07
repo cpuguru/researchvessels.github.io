@@ -8,19 +8,19 @@
   const validId=s=>typeof s==='string'&&ID_RE.test(s);
   const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
   const D=()=>window.RV_PLATFORMS||{platforms:[],sources:{},spec_basis_labels:{},excluded:[]};
-  const CLASSES=[['glider','Glider'],['AUV','AUV'],['ROV','ROV'],['HROV','Hybrid ROV/AUV'],['HOV','HOV (crewed)'],['towed','Towed'],['USV','USV'],['UAV','UAV'],['UGV','UGV'],['HFR','HF radar'],['profiling float','Profiling float'],['mooring','Mooring']];
-  const CLASS_NAME={glider:'Underwater glider',AUV:'Autonomous underwater vehicle',ROV:'Remotely operated vehicle',HROV:'Hybrid remotely operated / autonomous vehicle',HOV:'Human-occupied vehicle (crewed submersible)',towed:'Towed vehicle or sled',USV:'Uncrewed surface vehicle',UAV:'Uncrewed aerial vehicle',UGV:'Uncrewed ground vehicle',HFR:'HF radar (shore-based network)', 'profiling float':'Profiling float (Argo-style)',mooring:'Mooring (fixed, moored observatory or array)'};
+  const CLASSES=[['glider','Glider'],['AUV','AUV'],['ROV','ROV'],['HROV','Hybrid ROV/AUV'],['HOV','HOV (crewed)'],['towed','Towed'],['drill','Seafloor drill'],['USV','USV'],['UAV','UAV'],['UGV','UGV'],['HFR','HF radar'],['profiling float','Profiling float'],['mooring','Mooring']];
+  const CLASS_NAME={glider:'Underwater glider',AUV:'Autonomous underwater vehicle',ROV:'Remotely operated vehicle',HROV:'Hybrid remotely operated / autonomous vehicle',HOV:'Human-occupied vehicle (crewed submersible)',towed:'Towed vehicle or sled',drill:'Seafloor drill rig',USV:'Uncrewed surface vehicle',UAV:'Uncrewed aerial vehicle',UGV:'Uncrewed ground vehicle',HFR:'HF radar (shore-based network)', 'profiling float':'Profiling float (Argo-style)',mooring:'Mooring (fixed, moored observatory or array)'};
   /* Platform status vocabulary. Ships keep Listed in assets/app.js (RV.STATUS_LEVELS).
      Platforms with no dated use confirmed show Unknown, not Listed.
      Do not send platform status through RV.normStatus: that maps Unknown to Unconfirmed for ships. */
-  const STATUSES=Object.freeze(['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired']);
-  const STATUS_HELP=Object.freeze({Active:'Used or published within about 12 months of the last check',Unknown:'No dated use confirmed',Probable:'Seen in use 2021-2025, nothing newer found',Dormant:'Data trail stopped; no use found for several years',Unconfirmed:'Not yet verified: a legacy record, only old evidence, or no evidence of use','Under Construction':'Being built or fitted out; not yet delivered or in service',Retired:'Reported retired, lost, replaced or out of service, or its program ended'});
-  const STATUS_CLASS=Object.freeze({Active:'text-bg-success',Unknown:'bg-body-secondary text-body border',Probable:'text-bg-warning',Dormant:'text-bg-secondary',Unconfirmed:'bg-body text-body border rv-unverified','Under Construction':'text-bg-primary',Retired:'text-bg-dark'});
-  const normStatus=s=>{const t=s==null?'':String(s).trim();if(t==='Listed')return 'Unknown';if(STATUSES.includes(t))return t;const l=t.toLowerCase();if(l==='active')return 'Active';if(l==='out of service'||l==='retired'||l==='scrapped'||l==='lost')return 'Retired';if(l==='under construction'||l==='in construction'||l==='building')return 'Under Construction';return 'Unknown'};
+  const STATUSES=Object.freeze(['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired','Lost']);
+  const STATUS_HELP=Object.freeze({Active:'Used or published within about 12 months of the last check',Unknown:'No dated use confirmed',Probable:'Seen in use 2021-2025, nothing newer found',Dormant:'Data trail stopped; no use found for several years',Unconfirmed:'Not yet verified: a legacy record, only old evidence, or no evidence of use','Under Construction':'Being built or fitted out; not yet delivered or in service',Retired:'Reported retired, replaced or out of service, or its program ended',Lost:'Reported lost at sea and not recovered'});
+  const STATUS_CLASS=Object.freeze({Active:'text-bg-success',Unknown:'bg-body-secondary text-body border',Probable:'text-bg-warning',Dormant:'text-bg-secondary',Unconfirmed:'bg-body text-body border rv-unverified','Under Construction':'text-bg-primary',Retired:'text-bg-dark',Lost:'bg-dark-subtle text-dark-emphasis border'});
+  const normStatus=s=>{const t=s==null?'':String(s).trim();if(t==='Listed')return 'Unknown';if(STATUSES.includes(t))return t;const l=t.toLowerCase();if(l==='active')return 'Active';if(l==='lost')return 'Lost';if(l==='out of service'||l==='retired'||l==='scrapped')return 'Retired';if(l==='under construction'||l==='in construction'||l==='building')return 'Under Construction';return 'Unknown'};
   const OWNERSHIP={owned:'Owned',donated:'Donated',unclear:'Unclear',unknown:'Not stated',partner_hosted:'Partner-hosted',loaned:'Loaned',demo:'Demo',contracted:'Contracted service'};
   const ROLES={owner:'Owner',operator:'Operator',developer:'Developer / builder',host:'Host facility',funder:'Funder'};
   const COMPLETENESS={detailed:'Detailed public specs',partial:'Partial public specs',limited:'Limited public information'};
-  const COUNTRY={US:'United States',FR:'France',GB:'United Kingdom',DE:'Germany',NO:'Norway',AU:'Australia',JP:'Japan'};
+  const COUNTRY={US:'United States',FR:'France',GB:'United Kingdom',DE:'Germany',NO:'Norway',AU:'Australia',JP:'Japan',CN:'China',CA:'Canada',IN:'India'};
   const countryName=c=>own(COUNTRY,c)?COUNTRY[c]:String(c||'');
   /* institutions (data/institutions.js -> window.RV_INSTITUTIONS). parent_id nests groups inside institutions. */
   const ID=()=>window.RV_INSTITUTIONS||{institutions:[]};
@@ -39,6 +39,18 @@
   const roleLabels=(p,role)=>{const seen=new Set(),out=[];affs(p).filter(a=>a.role===role).forEach(a=>{if(seen.has(a.institution_id))return;seen.add(a.institution_id);const i=findInst(a.institution_id);if(i)out.push(instLabel(i))});return out.join(', ')};
   const ownerLabel=p=>roleLabels(p,'owner');
   const operatorLabel=p=>{const seen=new Set(),out=[];operatorsOf(p).forEach(a=>{if(seen.has(a.institution_id))return;seen.add(a.institution_id);const i=findInst(a.institution_id);if(i)out.push(instLabel(i))});return out.join(', ')};
+  /* manufacturers (data/manufacturers.js -> window.RV_MANUFACTURERS). manufacturer_id wins for the link;
+     free-text manufacturer is still shown until every non-null id is confirmed. */
+  const MF=()=>window.RV_MANUFACTURERS||{manufacturers:[]};
+  let _mm=null;const mfrMap=()=>{if(!_mm){_mm=Object.create(null);(MF().manufacturers||[]).forEach(m=>{if(m&&validId(m.manufacturer_id))_mm[m.manufacturer_id]=m})}return _mm};
+  const findMfr=id=>{if(!validId(id))return null;return mfrMap()[id]||null};
+  const manufacturerOf=p=>{
+    if(!p)return null;
+    const rec=p.manufacturer_id?findMfr(p.manufacturer_id):null;
+    const name=p.manufacturer?String(p.manufacturer):(rec&&rec.name?String(rec.name):'');
+    if(!name&&!rec)return null;
+    return {id:rec?rec.manufacturer_id:null,name:name||(rec&&rec.name)||'',url:rec&&rec.url?rec.url:null,note:p.manufacturer_note||null,rec:rec||null};
+  };
     const h=(...a)=>RV.h(...a);
   const byId=()=>{const m=Object.create(null);D().platforms.forEach(p=>{m[p.platform_id]=p});return m};
   const find=id=>{if(!validId(id))return null;const m=byId();return m[id]||null};
@@ -115,5 +127,5 @@
   const triState=v=>v===true?'Yes':v===false?'No':'Not stated';
   const VCF_HREF=id=>'vehicle_condition_form.html'+(id?'?platform='+encodeURIComponent(String(id)):'');
   window.RVP={partOf,componentsOf,displayName,ownerShort,ownerLabel,operatorLabel,sortPlatforms,SORTS,roleLabel,supportList,vehiclesFor,accessOf,triState,VCF_HREF,own,data:D,CLASSES,CLASS_NAME,STATUSES,STATUS_HELP,STATUS_CLASS,normStatus,OWNERSHIP,ROLES,COMPLETENESS,COUNTRY,countryName,validId,find,detailHref,classBadge,statusBadge,fmtValue,basisLabel,depthKindLabel,enduranceKindLabel,depthOf,enduranceOf,surveySpeedOf,autonomyBadge,lastDate,mailLink,draftNotice,DRAFT_TEXT,
-    instData:ID,instMap,findInst,instChildren,instDesc,instRoot,instChain,instHref,instLabel,affs,platInsts,operatorsOf};
+    instData:ID,instMap,findInst,instChildren,instDesc,instRoot,instChain,instHref,instLabel,affs,platInsts,operatorsOf,mfrData:MF,mfrMap,findMfr,manufacturerOf};
 })();

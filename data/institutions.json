@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.2-draft",
  "generated": "2026-12-07",
- "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added.",
+ "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set.",
  "types": [
   "center",
   "college",
@@ -2080,9 +2080,9 @@
    "short_name": "SOI",
    "parent_id": null,
    "type": "research_institute",
-   "country": null,
+   "country": "US",
    "url": "https://schmidtocean.org/",
-   "ror_id": null,
+   "ror_id": "https://ror.org/02bkxyz57",
    "contact_url": null,
    "aliases": [
     "Schmidt Ocean Institute"
@@ -2092,7 +2092,9 @@
    ],
    "status": "active",
    "note": "Owns and operates R/V Falkor (too) and offers ship time at no cost to scientists. SOI says it operates only this one research vessel. The original R/V Falkor (MV-0311) was donated on 14 March 2022 to Italy's Consiglio Nazionale delle Ricerche (CNR), which renamed it Gaia Blu (MV-0345). That hull is not an SOI ship after the donation. No ROR id was recorded.",
-   "source_ids": [],
+   "source_ids": [
+    "ror-soi"
+   ],
    "vessel_ids": [
     "MV-0312",
     "MV-0311"
@@ -2131,7 +2133,7 @@
    "type": "research_institute",
    "country": "US",
    "url": "https://nautiluslive.org/",
-   "ror_id": null,
+   "ror_id": "https://ror.org/00rnnfh78",
    "contact_url": null,
    "aliases": [
     "Ocean Exploration Trust",
@@ -2142,7 +2144,9 @@
    ],
    "status": "active",
    "note": "U.S. 501(c)(3) founded in 2007 by Robert Ballard. Owns and operates E/V Nautilus (MV-0680). Leeway Marine has been the vessel manager since December 2024 and is not the owner or operator. No ROR id was recorded.",
-   "source_ids": [],
+   "source_ids": [
+    "ror-oet"
+   ],
    "vessel_ids": [
     "MV-0680"
    ],
@@ -2222,6 +2226,176 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 1
+  },
+  {
+   "institution_id": "mbari",
+   "name": "Monterey Bay Aquarium Research Institute",
+   "short_name": "MBARI",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "US",
+   "url": "https://www.mbari.org/",
+   "ror_id": "https://ror.org/02nb3aq72",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [
+    "Monterey Bay Aquarium Research Institute"
+   ],
+   "status": null,
+   "note": "Operates R/V Rachel Carson and R/V Western Flyer (vessel records, if present, link by vessel_operator_match).",
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "gfoe",
+   "name": "Global Foundation for Ocean Exploration",
+   "short_name": "GFOE",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "US",
+   "url": "https://engineeringfordiscovery.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "GFOE page: Deep Discoverer and Seirios 'were designed, built, and operated by the GFOE team'. Add as developer affiliation on noaa-deep-discoverer and noaa-seirios (existing records). No ROR found.",
+   "source_ids": [
+    "gfoe-dd-seirios"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 2
+  },
+  {
+   "institution_id": "cssf",
+   "name": "Canadian Scientific Submersible Facility",
+   "short_name": "CSSF",
+   "parent_id": null,
+   "type": "national_facility",
+   "country": "CA",
+   "url": "https://ropos.com/",
+   "ror_id": "https://ror.org/01bg6x409",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Builds and operates ROPOS per its own specification page.",
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "uh-manoa",
+   "name": "University of Hawaii at Manoa",
+   "short_name": "UH Manoa",
+   "parent_id": null,
+   "type": "university",
+   "country": "US",
+   "url": "https://manoa.hawaii.edu/",
+   "ror_id": "https://ror.org/01wspgy28",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": null,
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "hurl",
+   "name": "Hawaii Undersea Research Laboratory",
+   "short_name": "HURL",
+   "parent_id": "uh-manoa",
+   "type": "lab",
+   "country": "US",
+   "url": "https://www.soest.hawaii.edu/HURL/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operated Pisces IV, Pisces V and RCV-150. Submersible operations suspended after the support ship was decommissioned in 2018.",
+   "source_ids": [
+    "hurl-subops"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "idsse",
+   "name": "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences",
+   "short_name": "IDSSE",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "CN",
+   "url": null,
+   "ror_id": "https://ror.org/050spgz68",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Sanya, Hainan. Page URLs for Shenhaiyongshi and Fendouzhe are in pass 1 section 2.12; Doug approved IDSSE pages as sources.",
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "ndsc",
+   "name": "National Deep Sea Center (China)",
+   "short_name": "NDSC",
+   "parent_id": null,
+   "type": "national_facility",
+   "country": "CN",
+   "url": null,
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operator of Jiaolong. No ROR found. COMRA https://ror.org/04b6jkz71 is related but no source states the relationship, so no parent_id.",
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "niot",
+   "name": "National Institute of Ocean Technology",
+   "short_name": "NIOT",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "IN",
+   "url": null,
+   "ror_id": "https://ror.org/03maknm89",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Developed ROSUB 6000 and is designing MATSYA-6000.",
+   "source_ids": [],
+   "vessel_ids": [],
+   "platform_count_direct": 0
+  },
+  {
+   "institution_id": "uib",
+   "name": "University of Bergen",
+   "short_name": "UiB",
+   "parent_id": null,
+   "type": "university",
+   "country": "NO",
+   "url": "https://www.uib.no/en",
+   "ror_id": "https://ror.org/03zga2b32",
+   "contact_url": null,
+   "aliases": [],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Archived G.O. Sars page states Aglantha was built and delivered to UiB in 1998. ROR looked up 2026-12-07: https://ror.org/03zga2b32 (education, funder, uib.no, Bergen, NO).",
+   "source_ids": [
+    "ror-uib"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 0
   }
  ]
 }

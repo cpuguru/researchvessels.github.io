@@ -9,7 +9,7 @@ const SITE=__ROOT;
 const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
-const MERGED={'MV-0054':'whoi-alvin','MV-0462':'whoi-jason','MV-1092':'whoi-sentry','MV-0280':'whoi-dsl120a','MV-0974':'jamstec-shinkai6500','MV-1099':'jamstec-urashima8000'};
+const MERGED={'MV-0054':'whoi-alvin','MV-0462':'whoi-jason','MV-1092':'whoi-sentry','MV-0280':'whoi-dsl120a','MV-0974':'jamstec-shinkai6500','MV-1099':'jamstec-urashima8000','MV-0495':'jamstec-kaiko'};
 const SIX=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired']; // seven since 2026-11-28 (Under Construction)
 await viewport(1280,900,false);
 
@@ -31,7 +31,7 @@ await nav('vessels.html?status=active',2500);
 ok('1 old ?status=active links map to "current"',await ev(`document.getElementById('status').value`)==='current');
 await nav('platforms.html?status=Unknown',3000);
 s=await ev(`({sel:document.getElementById('status').value,opts:[...document.getElementById('status').options].map(o=>o.value),unknown:[...document.querySelectorAll('#rows [data-status]')].filter(b=>/unknown/i.test(b.textContent)).length,rows:document.querySelectorAll('#rows tr').length,pst:[...new Set(RV_PLATFORMS.platforms.map(p=>p.status))]})`);
-ok('1 platforms: ?status=Unknown selects Unknown; Listed is not a platform status',s.sel==='Unknown'&&s.unknown>0&&s.rows>0&&s.pst.includes('Unknown')&&!s.pst.includes('Listed')&&s.pst.every(x=>['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired'].includes(x)),s);
+ok('1 platforms: ?status=Unknown selects Unknown; Listed is not a platform status',s.sel==='Unknown'&&s.unknown>0&&s.rows>0&&s.pst.includes('Unknown')&&!s.pst.includes('Listed')&&s.pst.every(x=>['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired','Lost'].includes(x)),s);
 ok('1 platforms status filter uses Unknown, not Listed',s.opts.includes('Unknown')&&!s.opts.includes('Listed')&&s.opts.includes('Active')&&s.opts.includes('Unconfirmed'),s.opts);
 
 /* ---------- item 2: merged duplicates ---------- */
@@ -46,7 +46,7 @@ s=await ev(`(()=>{const V=RV.vessels();return {left:V.filter(v=>${JSON.stringify
  leg:RV_PLATFORMS.platforms.filter(p=>p.vessel_id).map(p=>p.platform_id+':'+p.vessel_id+':'+(p.legacy_ids||[]).join('/')),
  inst:(RV_INSTITUTIONS.institutions||[]).filter(i=>(i.vessel_ids||[]).some(x=>${JSON.stringify(Object.keys(MERGED))}.includes(x))).map(i=>i.institution_id)}})()`);
 ok('2 merged MV IDs leave the vessel list ('+s.n+' vessels) and resolve via RV.platformAlias',s.left.length===0&&s.n===vesselRecords(SITE).listed&&s.al.join()===Object.values(MERGED).join(),s);
-ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length===6&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x)),s.leg);
+ok('2 canonical platform records carry vessel_id and legacy_ids',s.leg.length===7&&s.leg.every(x=>/:MV-\d{4}:MV-\d{4}/.test(x)),s.leg);
 ok('2 no institution still lists a merged vessel ID',s.inst.length===0,s.inst);
 await nav('platform.html?id=whoi-alvin',2500);
 ok('2 Alvin platform page shows the merged vessel entry row and former ID',await ev(`(()=>{const x=document.querySelector('main').innerText;return /Merged vessel entry/.test(x)&&x.includes('MV-0054')})()`));
@@ -118,7 +118,7 @@ s=await ev(`(()=>{const platRows=[...document.querySelectorAll('#rows tr[data-id
 ok('6 ud_476 displays as "Slocum G2 #476 (UD)" with the raw ID smaller underneath',s.ud&&s.ud.name==='Slocum G2 #476 (UD)'&&/ud_476/.test(s.ud.raw)&&parseFloat(s.ud.rawSize)<parseFloat(s.ud.nameSize),s.ud);
 ok('6 Group by institution is on by default; groups and names are alphabetical, not UD-first, and no raw IDs as names',s.grouped&&s.groupNames.length>0&&s.groupsSorted&&s.withinSorted&&s.sort==='name'&&!s.firstUD&&s.rawNames===0&&!/group=/.test(s.url),s);
 await nav('platforms.html?sort=status',3000);
-s=await ev(`(()=>{const L=['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
+s=await ev(`(()=>{const L=['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired','Lost'];
  let st=[], mono=true, n=0;
  const flush=()=>{if(!st.every((x,i)=>i===0||st[i-1]<=x))mono=false;n+=st.length;st=[]};
  for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group')){if(st.length)flush()}else{const b=t.querySelector('[data-status]');if(b)st.push(L.indexOf(b.getAttribute('data-status')))}}
