@@ -10,6 +10,7 @@ const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
 const idx=JSON.parse(readFileSync(path.join(root,'data/cruise_index.json'),'utf8'));
 const mapHtml=readFileSync(path.join(root,'map.html'),'utf8');
+const styleCss=readFileSync(path.join(root,'assets/style.css'),'utf8');
 const about=readFileSync(path.join(root,'about.html'),'utf8');
 const guide=readFileSync(path.join(root,'guide.html'),'utf8');
 const app=readFileSync(path.join(root,'assets/app.js'),'utf8');
@@ -184,6 +185,16 @@ ok('other right-column tools are hidden for the proof of concept and stay in the
   &&!hid.includes('id="cm-panel"')
   &&mapHtml.indexOf('data-hidden-for-poc')<mapHtml.indexOf('id="cm-panel"')
   &&mapHtml.indexOf('id="cm-panel"')>mapHtml.indexOf('</div>',mapHtml.indexOf('data-hidden-for-poc')));
+const toolsRule=(styleCss.match(/@media\(min-width:992px\)\{[\s\S]*?\}/)||[])[0]||'';
+ok('right-hand map tools column is not height-matched to the map and the ships list has no inner max-height',
+  /class="rv-map-tools"/.test(mapHtml)
+  &&!/\.rv-map-tools\{[^}]*max-height/.test(styleCss)
+  &&!/\.rv-map-tools\{[^}]*overflow:\s*auto/.test(styleCss)
+  &&!/#cm-win\{[^}]*max-height/.test(styleCss)
+  &&!/#cm-win\{[^}]*overflow:\s*auto/.test(styleCss)
+  &&/#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 17rem\),640px\)\}/.test(toolsRule)
+  &&!/innerHTML/.test(styleCss),
+  {toolsRule});
 
 const r2rSample={id:'r2r:TN440',r2r_cruise_id:'TN440',source:{type:'r2r',url:'https://www.rvdata.us/search/cruise/TN440'},ports:{depart:{raw:'San Diego'},arrive:{raw:'San Diego'}}};
 const wcvpSample={id:'wcvp:abc',source:{type:'wcvp',url:'https://marineops.oregonstate.edu/west-coast-van-pool'}};

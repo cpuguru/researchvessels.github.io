@@ -18,12 +18,11 @@
 .rv-scroll{max-height:70vh;overflow:auto}
 .rv-scroll thead th{position:sticky;top:0;z-index:1}
 
-/* Maps: responsive heights. On the Where were ships page the map sits under the title, so height leaves room for nav plus intro. */
+/* Maps: responsive heights. On the Where were ships page the map sits under the title, so height leaves room for nav plus intro. The right-hand tools column is not height-matched to the map; it grows with its content and the page scrolls. */
 #map{height:clamp(260px,48vh,640px);border-radius:var(--bs-border-radius-lg);border:1px solid var(--bs-border-color)}
 #map.rv-map-sm{height:clamp(260px,45vh,480px)}
 @media(min-width:992px){
  #map:not(.rv-map-sm){height:clamp(360px,calc(100vh - 17rem),640px)}
- .rv-map-tools{max-height:clamp(360px,calc(100vh - 17rem),640px);overflow:auto}
 }
 .legend span{display:inline-flex;align-items:center;gap:.35rem;margin-right:1rem;font-size:.85rem}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -37,7 +36,7 @@
 #cm-card{border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius);background:var(--bs-body-bg);color:var(--bs-body-color);padding:.75rem}
 #cm-card .rv-cm-badge{font-weight:600}
 #cm-card .rv-cm-outage{border:1px solid var(--bs-border-color);background:var(--bs-tertiary-bg);color:var(--bs-body-color);border-radius:var(--bs-border-radius);padding:.5rem .65rem}
-#cm-win{max-height:min(52vh,28rem);overflow:auto;border-top:1px solid var(--bs-border-color);padding-top:.5rem}
+#cm-win{border-top:1px solid var(--bs-border-color);padding-top:.5rem}
 #cm-win details.cm-win-ship{border-bottom:1px solid var(--bs-border-color);padding:.35rem 0}
 #cm-win summary{cursor:pointer}
 #time-panel .form-range{max-width:100%}
