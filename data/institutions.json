@@ -2,8 +2,8 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.2-draft",
- "generated": "2026-11-28",
- "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match.",
+ "generated": "2026-12-07",
+ "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added.",
  "types": [
   "center",
   "college",
@@ -1150,14 +1150,15 @@
    "type": "funder",
    "country": "US",
    "url": "https://www.onr.navy.mil/",
-   "ror_id": null,
+   "ror_id": "https://ror.org/00rk2pe57",
    "contact_url": null,
    "aliases": [],
    "vessel_operator_match": [],
    "status": null,
-   "note": "ROR lists two ONR records (01awap711, 00rk2pe57); not chosen yet. Funder role only in this registry (e.g. NDSF sponsor; UD glider tests).",
+   "note": "ROR v2 00rk2pe57 is the Office of Naval Research, Arlington VA, US (https://www.onr.navy.mil/, established 1946). Candidate 01awap711 is ONR Global in London and was not used. Funder role only in this registry (e.g. NDSF sponsor; UD glider tests).",
    "source_ids": [
-    "ndsf-about"
+    "ndsf-about",
+    "ror-onr"
    ],
    "vessel_ids": [],
    "platform_count_direct": 0
@@ -2197,6 +2198,30 @@
     "MV-1052"
    ],
    "platform_count_direct": 0
+  },
+  {
+   "institution_id": "saildrone",
+   "name": "Saildrone Inc.",
+   "short_name": "Saildrone",
+   "parent_id": null,
+   "type": "facility",
+   "country": "US",
+   "url": "https://www.saildrone.com/",
+   "ror_id": null,
+   "contact_url": "https://www.saildrone.com/contact",
+   "aliases": [
+    "Saildrone"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Commercial uncrewed surface vehicle company. NOAA buys data and services; the vehicles are not NOAA-owned. No ROR record was found under the name Saildrone.",
+   "source_ids": [
+    "saildrone-home",
+    "saildrone-contact",
+    "omao-uxsoc-2024"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
   }
  ]
 }

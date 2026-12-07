@@ -98,7 +98,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   return c||(sk==='name'?String(a.id||'').localeCompare(String(b.id||'')):byName(a,b))};
  const fn=v=>Array.isArray(v.former_names)?v.former_names.map(String):[];
  const vhay=v=>[v.name,...fn(v),v.cs,v.cs_former,v.imo,v.mmsi,v.mmsi_former,typeof v.ices==="string"?v.ices:null,...(Array.isArray(v.ices_former)?v.ices_former:[]),v.owner,v.operator,v.homeport,...RV.hullKeys(v),...RV.nameVariants(v)].filter(x=>x!=null).map(x=>String(x).toLowerCase());
- const phay=p=>[p.name,p.display_name,p.model,p.manufacturer,p.serial_number,p.owner_org,p.operator_org,p.operating_unit,...(p.aliases||[]),...Object.values(p.external_ids||{})].filter(x=>x!=null).map(x=>String(x).toLowerCase());
+ const phay=p=>[p.name,p.display_name,p.model,p.manufacturer,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+   ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])]))].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  function draw(){
   const q=$('q').value.trim().toLowerCase(),c=$('country').value,t=$('type').value,s=$('status').value,z=$('size').value,a=$('aisonly').checked,rb=$('rebuiltonly').checked;
   const tog=autVal(),vc=$('vclass').value;
@@ -128,7 +129,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('td',null,RV.autonomyBadge(p.autonomy)),
      h('td',{class:'d-none d-md-table-cell'},p.model||'',p.manufacturer?h('div',{class:'small text-body-secondary'},p.manufacturer):null),
      h('td',{class:'d-none d-lg-table-cell text-nowrap'},P.depthOf(p)||h('span',{class:'text-body-secondary'},'\u2014')),
-     h('td',{class:'d-none d-md-table-cell small'},p.operator_org||p.owner_org||'')));
+     h('td',{class:'d-none d-md-table-cell small'},P.operatorLabel(p)||P.ownerLabel(p)||'')));
   });
   pb.hidden=pr.length===0;
   $('plat-count').textContent=pr.length?pr.length+' platform'+(pr.length===1?'':'s')+' also match.':'';

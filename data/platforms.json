@@ -2,8 +2,8 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
- "generated": "2026-11-28",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported.",
+ "generated": "2026-12-07",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -2078,6 +2078,55 @@
    "source_type": "register",
    "published": null,
    "accessed": "2026-11-28"
+  },
+  "whoi-sentry-page": {
+   "source_id": "whoi-sentry-page",
+   "title": "WHOI: AUV Sentry",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "WHOI page: autonomous underwater vehicle (AUV) Sentry."
+  },
+  "whoi-dsl120a-page": {
+   "source_id": "whoi-dsl120a-page",
+   "title": "WHOI: DSL-120A towed vehicle",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/dsl-120a/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "WHOI page: deep-towed sidescan sonar on a tethered fiber-optic cable."
+  },
+  "whoi-deepventure-launch": {
+   "source_id": "whoi-deepventure-launch",
+   "title": "WHOI: Deep Venture launch news release",
+   "url": "https://www.whoi.edu/press-room/news-release/deepventure-launch/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "official",
+   "published": "2026-11-20",
+   "accessed": "2026-12-07",
+   "note": "Gives Deep Venture dimensions 72 in L x 60 in W x 56 in H. Those figures disagree with the WHOI vehicle page, so length was not taken from either page."
+  },
+  "ror-onr": {
+   "source_id": "ror-onr",
+   "title": "ROR registry: Office of Naval Research",
+   "url": "https://ror.org/00rk2pe57",
+   "publisher": "Research Organization Registry",
+   "source_type": "register",
+   "published": null,
+   "accessed": "2026-12-07",
+   "note": "ROR v2 00rk2pe57 is Office of Naval Research, Arlington VA, US, https://www.onr.navy.mil/. Candidate 01awap711 is ONR Global in London and was not used."
+  },
+  "saildrone-home": {
+   "source_id": "saildrone-home",
+   "title": "Saildrone Inc.",
+   "url": "https://www.saildrone.com/",
+   "publisher": "Saildrone Inc.",
+   "source_type": "operator",
+   "published": null,
+   "accessed": "2026-12-07"
   }
  },
  "platforms": [
@@ -2097,11 +2146,8 @@
    "external_ids": {
     "wmo_id": "4801927"
    },
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Owner listed as University of Delaware in the Rutgers/ERDDAP fleet metadata.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Oliver lab (UD CEOE)",
    "contacts": [
     {
      "name": "Matt Oliver",
@@ -2456,7 +2502,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "High for identity, sensors and depth rating (unit metadata); medium for status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -2536,11 +2581,8 @@
    "external_ids": {
     "wmo_id": "8901096"
    },
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Instrument owner listed as University of Delaware in the unit metadata.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Oliver lab (UD CEOE)",
    "contacts": [
     {
      "name": "Matt Oliver",
@@ -2736,7 +2778,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "High for identity, sensors and depth rating (unit metadata).",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -2824,11 +2865,8 @@
     "wmo_id": "7801503",
     "ices_c17": "33X9"
    },
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Operated by UD (Oliver); formal ownership not stated in the sources.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Oliver lab (UD CEOE)",
    "contacts": [
     {
      "name": "Matt Oliver",
@@ -3241,7 +3279,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "High for identity and the Blue Hen alias; medium for model (G1 vs G2) and status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -3318,11 +3355,8 @@
    "external_ids": {
     "ices_c17": "33K7"
    },
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Operated by UD (Oliver); formal ownership not stated in the sources.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Oliver lab (UD CEOE)",
    "contacts": [
     {
      "name": "Matt Oliver",
@@ -3470,7 +3504,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "High that ud_275 is the OTIS glider (two independent registers); low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -3541,11 +3574,8 @@
    "quantity": 2,
    "quantity_note": "Two in 2015; current count unknown.",
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed in UD's own fleet description (c.2015); not confirmed owned today.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [
     {
      "name": "Art Trembanis",
@@ -3671,7 +3701,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for the 2015 specs; low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -3747,11 +3776,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed in UD's own fleet description (c.2015); not confirmed owned today.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Moline lab (UD)",
    "contacts": [
     {
      "name": "Mark Moline",
@@ -3843,7 +3869,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for the 2015 specs; low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -3919,11 +3944,8 @@
    "quantity": 2,
    "quantity_note": "At least two; UD wrote \"REMUS 100s\" in 2015.",
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed in UD's own fleet description (c.2015); not confirmed owned today.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Moline lab (UD)",
    "contacts": [
     {
      "name": "Mark Moline",
@@ -4036,7 +4058,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for the 2015 specs; low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4112,11 +4133,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Called the \"University of Delaware Iver3 AUV\" in the NOAA report.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Probable",
@@ -4170,7 +4188,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium: one unit-specific report, now five years old.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4238,11 +4255,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "May be a visiting partner's vehicle. Maker not stated in the source.",
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -4262,7 +4276,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Low.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4322,11 +4335,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "donated",
    "ownership_note": "Donated to UD in 2025 (UDaily 2025-12-10).",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [
     {
      "name": "Art Trembanis",
@@ -4401,7 +4411,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium: one official story.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4462,11 +4471,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed in UD's own fleet description (c.2015); not confirmed owned today.",
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -4558,7 +4564,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for the 2015 specs; low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4624,11 +4629,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -4659,7 +4661,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Low.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4713,11 +4714,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed among UD equipment in the NOAA report.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Probable",
@@ -4770,7 +4768,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium: one report.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4846,11 +4843,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unclear",
    "ownership_note": "Used by UD, but whether UD owns it or borrows it from Seafloor Systems is unclear: UDaily (2021) calls it \"the company's EchoBoat\".",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Probable",
@@ -4905,7 +4899,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for use; low for ownership.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -4976,11 +4969,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unclear",
    "ownership_note": "Used by UD, but whether UD owns it or borrows it from Seafloor Systems is unclear: UDaily (2021) calls it \"the company's EchoBoat\".",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Probable",
@@ -5025,7 +5015,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for use; low for ownership.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5090,11 +5079,8 @@
    "quantity": 3,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "Maker not stated in the source.",
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -5112,7 +5098,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Low.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5167,11 +5152,8 @@
    "quantity": 3,
    "quantity_note": "Three newly acquired in 2015.",
    "external_ids": {},
-   "owner_org": "University of Delaware",
    "ownership_type": "owned",
    "ownership_note": "Listed in UD's own fleet description (c.2015).",
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -5231,7 +5213,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium for 2015 specs; low for current status.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5296,11 +5277,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -5318,7 +5296,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Low.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5373,11 +5350,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "University of Delaware",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Lewes, Delaware (UD Robotic Discovery Laboratories)",
    "status": "Unconfirmed",
@@ -5395,7 +5369,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Low.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5450,11 +5423,8 @@
    "quantity": 1,
    "quantity_note": "At least one.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "Used by the Trembanis lab; ownership not stated.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [
     {
      "name": "Art Trembanis",
@@ -5481,7 +5451,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium: one story.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5537,11 +5506,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "Used by the Trembanis lab; ownership not stated.",
-   "operator_org": "University of Delaware",
-   "operating_unit": "Trembanis lab (UD CEOE)",
    "contacts": [
     {
      "name": "Art Trembanis",
@@ -5592,7 +5558,6 @@
    ],
    "provenance": {
     "record_status": "draft",
-    "confidence": "Medium.",
     "last_verified": "2026-11-25",
     "verified_by": "Desk research from public web sources only; no UD confirmation",
     "gaps": [
@@ -5648,16 +5613,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": "Navy ownership per WHOI news release (search-index summary); WHOI operates it for the NDSF.",
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "National Deep Submergence Facility",
    "contacts": [],
    "home_site": "Woods Hole, Massachusetts",
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record. NDSF says the 2020-2022 overhaul made Alvin ready for 6,500 m.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record. NDSF says the 2020-2022 overhaul made Alvin ready for 6,500 m.",
    "specs": [
     {
      "label": "Depth rating",
@@ -5906,7 +5868,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -5969,16 +5930,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "National Deep Submergence Facility",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -6255,7 +6213,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -6314,11 +6271,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "National Deep Submergence Facility",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -6549,13 +6503,15 @@
    "data_endpoints": [],
    "photos": [],
    "notes": [
-    "Merged 2026-11-27: the vessel directory entry MV-1092 (\"UAV Sentry\") was the same vehicle. This platform record is canonical; MV-1092 is kept as an alias and its old links open this page."
+    "Merged 2026-11-27: the vessel directory entry MV-1092 (\"UAV Sentry\") was the same vehicle. This platform record is canonical; MV-1092 is kept as an alias and its old links open this page.",
+    "WHOI NDSF and WHOI vehicle pages describe Sentry as an autonomous underwater vehicle (AUV), not a UAV. The old vessel directory name UAV Sentry is kept as an alias."
    ],
    "source_ids": [
     "ndsf-sentry",
     "ndsf-sentry-spec",
     "ndsf-sentry-sys",
-    "whoi-auvs"
+    "whoi-auvs",
+    "whoi-sentry-page"
    ],
    "affiliations": [
     {
@@ -6634,7 +6590,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -6686,16 +6641,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "National Deep Submergence Facility",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Speed",
@@ -6799,7 +6751,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -6836,14 +6787,11 @@
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "Oceanographic Systems Laboratory",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "Model described on WHOI's REMUS page and the OSL lab site; WHOI does not publish a per-unit inventory.",
    "specs": [
@@ -6930,7 +6878,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -6963,14 +6910,11 @@
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "Oceanographic Systems Laboratory",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "Model described on WHOI's REMUS page and the OSL lab site; WHOI does not publish a per-unit inventory.",
    "specs": [
@@ -7048,7 +6992,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -7088,14 +7031,11 @@
    "quantity": null,
    "quantity_note": "Number of WHOI-held units not published.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": "Oceanographic Systems Laboratory",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "Model described on WHOI's REMUS page and the OSL lab site; WHOI does not publish a per-unit inventory.",
    "specs": [
@@ -7149,7 +7089,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -7185,16 +7124,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Endurance",
@@ -7341,7 +7277,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -7386,16 +7321,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -7568,7 +7500,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -7603,16 +7534,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -7634,11 +7562,11 @@
     },
     {
      "label": "Length",
-     "value": 1.8,
+     "value": null,
      "unit": "m",
      "basis": "operator_published",
      "source_id": "whoi-deepventure",
-     "comment": "Page says \"8m x 1.0m x 1.3m (70.9 x 39 x 51 inches)\"; 70.9 in is 1.8 m, so \"8m\" looks like a typo. Flag for WHOI.",
+     "comment": "Left blank. WHOI vehicle page prints 8 m x 1.0 m x 1.3 m (70.9 x 39 x 51 inches); 70.9 in is 1.8 m, so 8 m is a typo. WHOI press release 20 Nov 2026 gives 72 in length. The two WHOI figures disagree, so no length is shown.",
      "canon": "length"
     },
     {
@@ -7647,7 +7575,7 @@
      "unit": "m",
      "basis": "operator_published",
      "source_id": "whoi-deepventure",
-     "comment": null,
+     "comment": "From the WHOI vehicle-page metric figures. The 20 Nov 2026 press release lists 60 in width; that figure was not applied.",
      "canon": "width"
     },
     {
@@ -7656,7 +7584,7 @@
      "unit": "m",
      "basis": "operator_published",
      "source_id": "whoi-deepventure",
-     "comment": null,
+     "comment": "From the WHOI vehicle-page metric figures. The 20 Nov 2026 press release lists 56 in height; that figure was not applied.",
      "canon": "height"
     }
    ],
@@ -7667,10 +7595,12 @@
    "photos": [],
    "notes": [
     "Developed by WHOI with NASA JPL.",
-    "WHOI's Orpheus page now serves the Deep Venture page; whether Deep Venture succeeds Orpheus is not stated."
+    "WHOI's Orpheus page now serves the Deep Venture page; whether Deep Venture succeeds Orpheus is not stated.",
+    "Length is not shown: WHOI vehicle page and WHOI 20 Nov 2026 press release disagree (typo 8 m vs 70.9 in on the vehicle page; press release 72 in)."
    ],
    "source_ids": [
-    "whoi-deepventure"
+    "whoi-deepventure",
+    "whoi-deepventure-launch"
    ],
    "affiliations": [
     {
@@ -7691,7 +7621,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [],
@@ -7722,14 +7651,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "Described on WHOI pages; no unit list or dated deployments checked.",
    "specs": [
@@ -7824,7 +7750,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -7864,14 +7789,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "WHOI describes Slocum gliders but publishes no WHOI unit list on the page read.",
    "specs": [],
@@ -7905,7 +7827,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -7934,16 +7855,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8016,11 +7934,13 @@
    "data_endpoints": [],
    "photos": [],
    "notes": [
-    "Merged 2026-11-27: the vessel directory entry MV-0280 (\"DSL-120A (ROV)\") was the same vehicle. This platform record is canonical; MV-0280 is kept as an alias and its old links open this page."
+    "Merged 2026-11-27: the vessel directory entry MV-0280 (\"DSL-120A (ROV)\") was the same vehicle. This platform record is canonical; MV-0280 is kept as an alias and its old links open this page.",
+    "WHOI describes DSL-120A as a deep-towed sidescan sonar (tethered fiber-optic cable, two side-scan sonars), not an ROV. Closest registry class: towed."
    ],
    "source_ids": [
     "whoi-dsl120a-spec",
-    "whoi-towed"
+    "whoi-towed",
+    "whoi-dsl120a-page"
    ],
    "affiliations": [
     {
@@ -8041,7 +7961,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -8088,16 +8007,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Woods Hole Oceanographic Institution",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Wet weight at 2,500 m",
@@ -8179,7 +8095,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -8206,11 +8121,8 @@
    "quantity": 24,
    "quantity_note": "24 individual radars, including multi-static networks in the New York Bight and Palmer Deep, Antarctica.",
    "external_ids": {},
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -8257,7 +8169,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -8284,11 +8195,8 @@
    "quantity": 4,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -8325,7 +8233,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -8352,16 +8259,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Ifremer",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Ifremer / Genavir",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8595,7 +8499,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -8635,16 +8538,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Ifremer",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Ifremer / Genavir",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8857,7 +8757,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -8927,16 +8826,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Ifremer",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Ifremer / Genavir",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -9046,7 +8942,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9089,14 +8984,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Ifremer",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Ifremer / Genavir",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "Ifremer: commissioned into the French Oceanographic Fleet in 2024; first dive 2022.",
    "specs": [
@@ -9271,7 +9163,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9317,16 +9208,13 @@
    "quantity": 2,
    "quantity_note": "Two vehicles of one design.",
    "external_ids": {},
-   "owner_org": "Ifremer",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Ifremer / Genavir",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -9502,7 +9390,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9545,11 +9432,8 @@
    "quantity": null,
    "quantity_note": "Fleet size not stated on the pages read.",
    "external_ids": {},
-   "owner_org": "National Oceanography Centre",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "National Oceanography Centre",
-   "operating_unit": "NOC MARS",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -9639,7 +9523,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9684,14 +9567,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "National Oceanography Centre",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "National Oceanography Centre",
-   "operating_unit": "NOC MARS",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOC reports harbour acceptance tests in Loch Ness and a DY200 Whittard Canyon survey; dates not fully read.",
    "specs": [
@@ -9764,7 +9644,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9797,14 +9676,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "National Oceanography Centre",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "National Oceanography Centre",
-   "operating_unit": "NOC MARS",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOC: \"over 500 dives\"; listed as the UK flagship science ROV.",
    "specs": [
@@ -9870,7 +9746,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -9903,14 +9778,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "National Oceanography Centre",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "National Oceanography Centre",
-   "operating_unit": "NOC MARS",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOC: \"over 100 dives in its first four years\".",
    "specs": [
@@ -9968,7 +9840,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10001,14 +9872,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "National Oceanography Centre",
-   "operating_unit": "NOC MARS",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOC gliders page describes current use; unit counts not on the page read.",
    "specs": [],
@@ -10043,7 +9911,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -10070,14 +9937,11 @@
    "quantity": 7,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Scottish Association for Marine Science",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "Scottish Association for Marine Science",
-   "operating_unit": "Scottish Marine Robotics Facility",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "SAMS robotics page offers access to \"our own seven Seagliders\".",
    "specs": [
@@ -10183,7 +10047,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10223,14 +10086,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "SAMS hosts Freya \"on behalf of the Marine Autonomous and Robotics community\"; owner not stated.",
-   "operator_org": null,
-   "operating_unit": "Scottish Marine Robotics Facility",
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "SAMS robotics page; acquired early 2015.",
    "specs": [
@@ -10303,7 +10163,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10338,14 +10197,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Scottish Association for Marine Science",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "SAMS robotics page; first REMUS bought 2009.",
    "specs": [
@@ -10461,7 +10317,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10501,11 +10356,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unclear",
    "ownership_note": "BAS \"helped to deploy\" the aircraft with Windracers and partners.",
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Rothera Research Station, Antarctica",
    "status": "Probable",
@@ -10629,7 +10481,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10656,14 +10507,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "BAS marine-robotics page for RRS Sir David Attenborough lists the capability; no unit list.",
    "specs": [],
@@ -10697,7 +10545,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -10724,16 +10571,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "GEOMAR",
    "ownership_type": "unknown",
    "ownership_note": "Procured through the Schleswig-Holstein Fund.",
-   "operator_org": "GEOMAR",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -10887,7 +10731,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -10920,16 +10763,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "GEOMAR",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "GEOMAR",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -11046,7 +10886,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11079,16 +10918,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "GEOMAR",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "GEOMAR",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -11177,7 +11013,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11217,11 +11052,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "Acquired with the University of Bremen's Center for Deep-Sea Research building; operated by MARUM.",
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -11361,7 +11193,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11394,16 +11225,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -11551,7 +11379,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11584,16 +11411,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -11734,7 +11558,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11774,11 +11597,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Institute of Marine Research",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Probable",
@@ -11884,7 +11704,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -11917,11 +11736,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Probable",
@@ -11958,7 +11774,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -11985,11 +11800,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Institute of Marine Research",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -12044,7 +11856,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -12071,11 +11882,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -12210,7 +12018,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -12243,14 +12050,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "ANFOG fleet page (undated).",
    "specs": [
@@ -12446,7 +12250,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -12489,14 +12292,11 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "ANFOG fleet page (undated).",
    "specs": [
@@ -12639,7 +12439,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -12675,11 +12474,8 @@
    "quantity": 3,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Probable",
@@ -12775,7 +12571,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -12820,16 +12615,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "JAMSTEC",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "JAMSTEC",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -13015,7 +12807,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -13072,16 +12863,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "JAMSTEC",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "JAMSTEC",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -13245,7 +13033,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -13291,11 +13078,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "JAMSTEC",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "JAMSTEC",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -13465,7 +13249,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -13520,16 +13303,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "JAMSTEC",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "JAMSTEC",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -13620,7 +13400,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -13653,16 +13432,13 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "JAMSTEC",
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": "JAMSTEC",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
-   "status_basis": "Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -13753,7 +13529,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -13798,14 +13573,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "NOAA Ocean Exploration",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "NOAA Ocean Exploration Cooperative Institute",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOAA page updated 2026-05-22; over 400 dives with Seirios (fact sheet).",
    "specs": [
@@ -13981,7 +13753,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -14014,14 +13785,11 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "NOAA Ocean Exploration",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "NOAA Ocean Exploration Cooperative Institute",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NOAA page updated 2026-04-08.",
    "specs": [
@@ -14148,7 +13916,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -14181,11 +13948,8 @@
    "quantity": 2,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "NOAA OMAO Uncrewed Systems Operations Center",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -14251,7 +14015,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14278,11 +14041,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "NOAA OMAO Uncrewed Systems Operations Center",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Probable",
@@ -14339,7 +14099,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -14372,11 +14131,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "Saildrone Inc.",
    "ownership_type": "contracted",
    "ownership_note": "NOAA buys data and services; vehicles are not NOAA-owned.",
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -14395,14 +14151,28 @@
    "notes": [],
    "source_ids": [
     "omao-uxsoc-2024",
-    "omao-ums-manual"
+    "omao-ums-manual",
+    "saildrone-home",
+    "saildrone-contact"
    ],
    "affiliations": [
     {
      "institution_id": "noaa",
+     "role": "funder",
+     "source_id": "omao-uxsoc-2024",
+     "note": "NOAA buys data and services; Saildrone Inc. owns and operates the vehicles."
+    },
+    {
+     "institution_id": "saildrone",
+     "role": "owner",
+     "source_id": "saildrone-contact",
+     "note": "Saildrone Inc. owns and operates the vehicles; NOAA buys data."
+    },
+    {
+     "institution_id": "saildrone",
      "role": "operator",
      "source_id": "omao-uxsoc-2024",
-     "note": "Contracted data service; Saildrone Inc. owns and operates the vehicles."
+     "note": "Saildrone Inc. operates the vehicles under NOAA data-buy contracts."
     }
    ],
    "commissioned": null,
@@ -14428,7 +14198,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14455,11 +14224,8 @@
    "quantity": null,
    "quantity_note": "Six to nine missions per season.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -14568,7 +14334,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -14608,11 +14373,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Retired",
@@ -14649,7 +14411,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14676,11 +14437,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -14728,7 +14486,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14757,11 +14514,8 @@
    "quantity": null,
    "quantity_note": "\"Over 130\" (Navy, 2022); \"over 210 delivered since 2009\" (Teledyne, 2023). 91 NAVOCEANO glider IDs in the IOOS DAC (2026-11-26).",
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Naval Oceanographic Office",
-   "operating_unit": null,
    "contacts": [],
    "home_site": "Stennis Space Center, Mississippi",
    "status": "Active",
@@ -14812,7 +14566,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14841,11 +14594,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -14924,7 +14674,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -14963,14 +14712,11 @@
    "quantity": null,
    "quantity_note": "More than 90 delivered (NAVSEA, 2023).",
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
-   "status": "Listed",
+   "status": "Unknown",
    "status_date": "2026-11-26",
    "status_basis": "NAVSEA, Feb 2023: production complete, more than 90 delivered; Viperfish is the planned successor.",
    "specs": [
@@ -15050,7 +14796,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -15084,11 +14829,8 @@
    "quantity": null,
    "quantity_note": "Initial award: five systems (10 UUVs) per GD/NAVSEA reporting.",
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -15126,7 +14868,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -15153,11 +14894,8 @@
    "quantity": null,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": "U.S. Navy",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -15204,7 +14942,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -15231,11 +14968,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -15272,7 +15006,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [
@@ -15299,11 +15032,8 @@
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": null,
-   "operator_org": null,
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Unconfirmed",
@@ -15340,7 +15070,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "low",
     "gaps": []
    },
    "countries": [],
@@ -15367,11 +15096,8 @@
    "external_ids": {
     "wmo_id": "4802960"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -15575,7 +15301,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -15610,11 +15335,8 @@
    "external_ids": {
     "wmo_id": "8901068"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -15837,7 +15559,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -15872,11 +15593,8 @@
    "external_ids": {
     "wmo_id": "8901042"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -16089,7 +15807,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -16124,11 +15841,8 @@
    "external_ids": {
     "wmo_id": "4802944"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -16351,7 +16065,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -16386,11 +16099,8 @@
    "external_ids": {
     "wmo_id": "4801946"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -16603,7 +16313,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -16638,11 +16347,8 @@
    "external_ids": {
     "wmo_id": "4802971"
    },
-   "owner_org": "Rutgers University",
    "ownership_type": "owned",
    "ownership_note": null,
-   "operator_org": "Rutgers University",
-   "operating_unit": "RU COOL",
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -16865,7 +16571,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "confidence": "medium",
     "gaps": []
    },
    "countries": [
@@ -16903,11 +16608,8 @@
    "quantity": 4454,
    "quantity_note": "4,454 operational Argo floats in the OceanOPS platform API on 2026-11-26, using status OPERATIONAL and network name Argo. The same total was returned by a second query later that day. This is the operational array, not the all-time total. OceanOPS listed 3,317 Core, 217 Deep and 985 BGC operational floats the same day; a float can belong to more than one mission network, so those figures do not add up to 4,454. The official program status page says only “close to 4000 active floats” (undated); the dated OceanOPS count is the one used here.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "Floats are owned by the national programmes that deploy them, not by a single international body. This record describes the coordinated array, not one owner.",
-   "operator_org": "National Argo programmes, coordinated by the Argo Steering Team",
-   "operating_unit": null,
    "contacts": [],
    "home_site": null,
    "status": "Active",
@@ -17045,7 +16747,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-26",
     "verified_by": "Compiled from official Argo, OceanOPS, ADMT, Ifremer, AOML and Euro-Argo pages on 2026-11-26; not checked by the program.",
-    "confidence": "medium",
     "gaps": [
      "No single-owner record: national programmes own the floats.",
      "Fleet size is the operational OceanOPS count, which changes daily.",
@@ -17140,11 +16841,8 @@
    "quantity": 2,
    "quantity_note": "Two deep-water moorings are described as the observatory today: the Southern Ocean Flux Station (SOFS) and the Subantarctic Zone (SAZ) sediment-trap mooring (IMOS news, 21 May 2026; CSIRO MNF SOTS page). An earlier surface biogeochemistry mooring, Pulse, is not counted here.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "IMOS is a collaboration of institutions; no single owner is named on the pages used. The observatory is described as operated through a partnership of IMOS, CSIRO, the Bureau of Meteorology and the Australian Antarctic Program Partnership.",
-   "operator_org": "CSIRO and the Bureau of Meteorology (IMOS Southern Ocean Time Series)",
-   "operating_unit": "IMOS Deep Water Moorings facility (SOTS sub-facility)",
    "contacts": [
     {
      "name": "Elizabeth Shadwick",
@@ -17201,7 +16899,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "Site position is given as 140°E, 141°E or 142°E on different IMOS pages, always near 47°S; no single official coordinate was adopted.",
      "IN2026_V03 outcomes (what was actually deployed in May 2026) were not yet posted when the page was read.",
@@ -17295,11 +16992,8 @@
    "external_ids": {
     "imos_platform_code": "SOFS"
    },
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated; see the parent SOTS record.",
-   "operator_org": "CSIRO and the Bureau of Meteorology (IMOS Air Sea Flux Station sub-facility)",
-   "operating_unit": "IMOS Southern Ocean Flux Station",
    "contacts": [],
    "home_site": "Subantarctic Zone southwest of Tasmania; first deployed at about 46.7°S, 142°E (AODN platform record)",
    "status": "Active",
@@ -17482,7 +17176,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "Deployments 2013–2015 and 2015–2026 are not itemised on the pages used.",
      "Sensor makers and models were not listed on the pages used.",
@@ -17572,11 +17265,8 @@
    "external_ids": {
     "imos_platform_code": "SAZOTS"
    },
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated; see the parent SOTS record.",
-   "operator_org": "CSIRO and the Bureau of Meteorology (IMOS Southern Ocean Time Series)",
-   "operating_unit": "IMOS SOTS sediment-trap mooring",
    "contacts": [],
    "home_site": "Subantarctic Zone southwest of Tasmania, near 47°S (AODN: at around 140°E; the SOTS sub-facility record says near 142°E)",
    "status": "Active",
@@ -17683,7 +17373,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "First deployment year differs by source (1997 or 1998).",
      "Trap depths vary by deployment; only one deployment’s figures are recorded.",
@@ -17786,11 +17475,8 @@
    "quantity": 6,
    "quantity_note": "Six moorings in the 2015–2022 design, from the continental slope (about 500 m) to abyssal water (about 4,800 m) off Brisbane at about 27°S. The 2012–2013 design had seven (Scientific Data, 2024). The North Stradbroke Island reference station is a separate IMOS site.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated on the pages used.",
-   "operator_org": "CSIRO (IMOS Deep Water Arrays)",
-   "operating_unit": "IMOS Deep Water Arrays sub-facility",
    "contacts": [
     {
      "name": "Bea Pena-Molino",
@@ -17950,7 +17636,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "End year differs by source (2022 or 2023).",
      "The IMOS page dates for the 2018–2019 deployment overlap the previous one by a month (Nov 2016–May 2018 then Apr 2018–Sept 2019)."
@@ -18030,11 +17715,8 @@
    "quantity": 4,
    "quantity_note": "Four tall moorings across Ombai Strait and Timor Passage, deployed May 2011 to October 2015 (AGU abstract). The roster was not itemised on the pages used; AODN-linked records exist at least for the Timor Sill and Ombai moorings.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated on the pages used.",
-   "operator_org": "CSIRO (IMOS Deep Water Arrays)",
-   "operating_unit": "IMOS Deep Water Arrays sub-facility",
    "contacts": [
     {
      "name": "Bea Pena-Molino",
@@ -18104,7 +17786,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "Which four moorings made up the array is not itemised on the pages used.",
      "The AGU/Ocean Sciences abstract is a secondary source for the May 2011 start."
@@ -18173,11 +17854,8 @@
    "quantity": 3,
    "quantity_note": "Three moorings (Polynya1, Polynya2, Polynya3), deployed 22–23 January 2011 off the Adelie Land Coast, Antarctica.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated on the pages used.",
-   "operator_org": "CSIRO (IMOS Deep Water Arrays)",
-   "operating_unit": "IMOS Deep Water Arrays sub-facility",
    "contacts": [
     {
      "name": "Bea Pena-Molino",
@@ -18247,7 +17925,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "Polynya3 recovery status unclear (2023 record says still in place under pack ice).",
      "The IMOS page treats Mertz and Totten as one program with one end year (2015)."
@@ -18315,11 +17992,8 @@
    "quantity": null,
    "quantity_note": "The data.gov.au Totten3 record calls its mooring one of three off the Adelie Land Coast; the count and names of all three were not itemised on the pages used.",
    "external_ids": {},
-   "owner_org": null,
    "ownership_type": "unknown",
    "ownership_note": "No owner stated on the pages used.",
-   "operator_org": "CSIRO (IMOS Deep Water Arrays)",
-   "operating_unit": "IMOS Deep Water Arrays sub-facility",
    "contacts": [
     {
      "name": "Bea Pena-Molino",
@@ -18386,7 +18060,6 @@
     "record_status": "draft",
     "last_verified": "2026-11-28",
     "verified_by": "Compiled from the IMOS, CSIRO and AODN pages listed under Sources on 2026-11-28; not checked by the operator.",
-    "confidence": "medium",
     "gaps": [
      "Mooring count and names beyond Totten3 are not itemised on the pages used.",
      "Deployment date given as February 2014 (Polynya1 record) and as 5 March 2014 (Totten3 record)."
@@ -18439,7 +18112,7 @@
  ],
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
-  "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
+  "Unknown": "No dated use confirmed",
   "Probable": "Seen in use 2021-2025, nothing newer found",
   "Dormant": "Data trail stopped; no use found for several years",
   "Unconfirmed": "Not yet verified: a legacy record, only old evidence, or no evidence of use",

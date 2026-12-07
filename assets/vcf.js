@@ -188,7 +188,7 @@ function makerExtra(p){
 }
 function hay(p){
  const P=window.RVP;
- return [P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,p.owner_org,p.operator_org,p.operating_unit,p.platform_class,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+ return [P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,p.platform_class,...(p.aliases||[]),...Object.values(p.external_ids||{}),
   ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])])),
   ...makerExtra(p)].filter(x=>x!=null).map(x=>String(x).toLowerCase());
 }
@@ -218,7 +218,7 @@ function applyPlatform(p,note){
  setv('vname',p.display_name||p.name);
  const cls=(P.CLASSES.find(c=>c[0]===p.platform_class)||[])[0];setv('vclass',cls);
  setv('autonomy',p.autonomy);
- setv('operator',p.operator_org);setv('owner',p.owner_org);setv('base',p.home_site);
+ setv('operator',P.operatorLabel(p));setv('owner',P.ownerLabel(p));setv('base',p.home_site);
  setv('maker',p.manufacturer);setv('model',p.model);setv('serial',p.serial_number);setv('year',p.commissioned);
  const d=P.depthOf&&P.depthOf(p);if(d)setv('ph_depth',d);
  const tb=$('vcf-sensors');
@@ -333,7 +333,7 @@ function pickerEl(setNote){
    const id='vcf-opt-'+p.platform_id;
    const li=h('li',{id,class:'list-group-item list-group-item-action',role:'option','aria-selected':i===0?'true':'false','data-id':p.platform_id});
    li.append(h('span',{class:'fw-semibold d-block'},P.displayName(p)));
-   const sub=[p.platform_class,p.manufacturer||p.model,p.operator_org].filter(Boolean).map(x=>clean(x,80)).join(' · ');
+   const sub=[p.platform_class,p.manufacturer||p.model,P.operatorLabel(p)].filter(Boolean).map(x=>clean(x,80)).join(' · ');
    if(sub)li.append(h('span',{class:'small text-body-secondary d-block'},sub));
    li.addEventListener('mousedown',e=>{e.preventDefault();selectPlat(p)});
    list.append(li);
