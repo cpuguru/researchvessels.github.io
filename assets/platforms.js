@@ -74,10 +74,6 @@
     const stripped=d!==String(p.display_name||p.name||'').trim();
     if(stripped&&p.model){return d+' \u00b7 '+[String(p.model),ser].filter(Boolean).join(' ')+(sh?' ('+sh+')':'')}
     return d};
-  const SORTS={name:'Name (A\u2013Z)',status:'Status',class:'Class'};
-  const byName=(a,b)=>displayName(a).localeCompare(displayName(b),'en',{numeric:true,sensitivity:'base'});
-  const sortPlatforms=(list,key)=>{const L=list.slice();if(key==='status')L.sort((a,b)=>STATUSES.indexOf(normStatus(a.status))-STATUSES.indexOf(normStatus(b.status))||byName(a,b));
-    else if(key==='class')L.sort((a,b)=>String(a.platform_class||'').localeCompare(String(b.platform_class||''))||byName(a,b));else L.sort(byName);return L};
   const fmtNum=n=>typeof n==='number'?n.toLocaleString(undefined,{maximumFractionDigits:4}):String(n);
   function fmtValue(v,unit){
     if(v==null||v==='')return null;
@@ -106,6 +102,39 @@
   function surveySpeedOf(p){const s=p.survey_speed_kn;if(!s)return null;if(s.value!=null)return fmtValue(s.value,'kn');return s.text||null}
   const AUTONOMY=RV.AUTONOMY_LEVELS,autonomyBadge=a=>RV.autonomyBadge(a);
   function lastDate(p){const ds=(p.deployments||[]).map(d=>d.end||d.start).filter(Boolean).sort();return ds.length?ds[ds.length-1]:null}
+  const empty=v=>v==null||String(v).trim()==='';
+  const txt=(a,b,d)=>{const ea=empty(a),eb=empty(b);if(ea&&eb)return 0;if(ea)return 1;if(eb)return -1;return String(a).localeCompare(String(b),'en',{sensitivity:'base',numeric:true})*d};
+  const num=(a,b,d)=>{const na=Number(a),nb=Number(b),ea=a==null||a===''||!Number.isFinite(na),eb=b==null||b===''||!Number.isFinite(nb);if(ea&&eb)return 0;if(ea)return 1;if(eb)return -1;return (na-nb)*d};
+  const depthNum=p=>{
+    const n=v=>{
+      if(v==null||v==='')return null;
+      if(Array.isArray(v)){const xs=v.map(Number).filter(Number.isFinite);return xs.length?Math.max(...xs):null}
+      const x=Number(v);return Number.isFinite(x)?x:null;
+    };
+    const d=p&&p.depth_rating_m;
+    if(d&&d.value!=null){const x=n(d.value);if(x!=null)return x}
+    const s=(p.specs||[]).find(x=>(x.canon==='depth_rating'||x.label==='Depth rating')&&x.value!=null);
+    return s?n(s.value):null;
+  };
+  const SORTS={name:'Name (A\u2013Z)',class:'Class',autonomy:'Autonomy',model:'Model / maker',status:'Status',depth:'Depth rating',evidence:'Latest evidence',operator:'Operator / group'};
+  const byName=(a,b)=>txt(displayName(a),displayName(b),1)||String(a.platform_id||'').localeCompare(String(b.platform_id||''));
+  const sortPlatforms=(list,key,dir)=>{
+    const d=dir==null||dir>=0?1:-1;
+    const L=list.slice();
+    L.sort((a,b)=>{
+      let c=0;
+      if(key==='status')c=num(STATUSES.indexOf(normStatus(a.status)),STATUSES.indexOf(normStatus(b.status)),d);
+      else if(key==='class')c=txt(a.platform_class,b.platform_class,d);
+      else if(key==='autonomy')c=txt(a.autonomy,b.autonomy,d);
+      else if(key==='model')c=txt(a.model,b.model,d)||txt(a.manufacturer,b.manufacturer,d);
+      else if(key==='depth')c=num(depthNum(a),depthNum(b),d);
+      else if(key==='evidence')c=txt(lastDate(a),lastDate(b),d);
+      else if(key==='operator')c=txt(operatorLabel(a),operatorLabel(b),d);
+      else c=txt(displayName(a),displayName(b),d);
+      return c||(key==='name'?String(a.platform_id||'').localeCompare(String(b.platform_id||'')):byName(a,b));
+    });
+    return L;
+  };
   const DRAFT_TEXT='Draft \u2013 unverified; corrections welcome at ';
   function mailLink(subject,text){
     const a=document.createElement('a');
