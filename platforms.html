@@ -74,7 +74,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* initial filters come from the address; only whitelisted values are accepted */
  const qs=new URLSearchParams(location.search),okC=P.CLASSES.map(c=>c[0]);
  if(okC.includes(qs.get('class')))$('cls').value=qs.get('class');
- if(P.STATUSES.includes(qs.get('status')))$('status').value=qs.get('status');else if(qs.get('status')==='Unknown')$('status').value='Unconfirmed';
+ const st0=qs.get('status')==='Listed'?'Unknown':qs.get('status');
+ if(P.STATUSES.includes(st0))$('status').value=st0;
  if(Object.prototype.hasOwnProperty.call(P.SORTS,qs.get('sort')))$('sort').value=qs.get('sort');
  if(okInst.has(qs.get('inst')))$('inst').value=qs.get('inst');
  if(countries.includes(qs.get('country')))$('country').value=qs.get('country');
@@ -83,14 +84,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(qs.get('q'))$('q').value=qs.get('q').slice(0,80);
  if(RV.validAutonomyToggle(qs.get('autonomy'))){const a=document.getElementById('autonomy-'+qs.get('autonomy'));if(a)a.checked=true}
  if(qs.get('class')==='ship')$('cls').value='ship';
- const hay=p=>[P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,p.owner_org,p.operator_org,p.operating_unit,...(p.aliases||[]),...Object.values(p.external_ids||{}),
+ const hay=p=>[P.displayName(p),p.platform_id,...(p.legacy_ids||[]),p.name,p.display_name,p.model,p.manufacturer,p.serial_number,...(p.aliases||[]),...Object.values(p.external_ids||{}),
    ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])]))].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  const opCell=p=>{const ops=P.operatorsOf(p),seen=new Set(),out=[];
    ops.forEach(a=>{if(seen.has(a.institution_id))return;seen.add(a.institution_id);const i=P.findInst(a.institution_id),r=P.instRoot(a.institution_id);
      out.push(h('div',null,h('a',{href:P.instHref(i.institution_id)},P.instLabel(i)),r&&r.institution_id!==i.institution_id?h('span',{class:'text-body-secondary'},' \u00b7 '+P.instLabel(r)):null))});
    const ow=P.affs(p).filter(a=>a.role==='owner'&&!seen.has(a.institution_id));
    ow.forEach(a=>{const i=P.findInst(a.institution_id);out.push(h('div',{class:'text-body-secondary'},'owner: ',h('a',{href:P.instHref(i.institution_id)},P.instLabel(i))))});
-   if(!out.length)out.push(h('span',{class:'text-body-secondary'},p.owner_org||'not stated'));
+   if(!out.length)out.push(h('span',{class:'text-body-secondary'},'not stated'));
    if(p.ownership_type==='donated'||p.ownership_type==='contracted')out.push(h('div',{class:'text-body-secondary'},P.OWNERSHIP[p.ownership_type].toLowerCase()));
    if(p.data_completeness==='limited')out.push(h('span',{class:'badge text-bg-light border text-dark',title:P.COMPLETENESS.limited},'limited info'));
    return h('td',{class:'d-none d-md-table-cell small'},out)};
@@ -111,7 +112,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function draw(){
   const q=$('q').value.trim().toLowerCase(),c=$('cls').value,s=$('status').value,inst=$('inst').value,co=$('country').value,grp=$('group').checked,tog=autVal();
   const so=$('sort').value||'name';
-  const r=P.sortPlatforms(L,so).filter(p=>(!q||hay(p).some(x=>x.includes(q)))&&(!c||p.platform_class===c)&&(!s||RV.normStatus(p.status)===s)&&(!inst||P.platInsts(p).has(inst))&&(!co||(p.countries||[]).includes(co))&&RV.matchesAutonomyToggle(p,tog));
+  const r=P.sortPlatforms(L,so).filter(p=>(!q||hay(p).some(x=>x.includes(q)))&&(!c||p.platform_class===c)&&(!s||P.normStatus(p.status)===s)&&(!inst||P.platInsts(p).has(inst))&&(!co||(p.countries||[]).includes(co))&&RV.matchesAutonomyToggle(p,tog));
   const tb=$('rows');tb.replaceChildren();
   if(grp){
    const groups=new Map();

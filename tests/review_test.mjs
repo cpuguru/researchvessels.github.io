@@ -31,8 +31,8 @@ await nav('vessels.html?status=active',2500);
 ok('1 old ?status=active links map to "current"',await ev(`document.getElementById('status').value`)==='current');
 await nav('platforms.html?status=Unknown',3000);
 s=await ev(`({sel:document.getElementById('status').value,opts:[...document.getElementById('status').options].map(o=>o.value),unknown:[...document.querySelectorAll('#rows [data-status]')].filter(b=>/unknown/i.test(b.textContent)).length,rows:document.querySelectorAll('#rows tr').length,pst:[...new Set(RV_PLATFORMS.platforms.map(p=>p.status))]})`);
-ok('1 platforms: ?status=Unknown maps to Unconfirmed; no "Unknown" badges or data left',s.sel==='Unconfirmed'&&s.unknown===0&&s.rows>0&&!s.pst.includes('Unknown')&&s.pst.every(x=>SIX.includes(x)),s);
-ok('1 platforms status filter uses the same vocabulary',SIX.filter(x=>x!=='Retired').every(x=>s.opts.includes(x)),s.opts);
+ok('1 platforms: ?status=Unknown selects Unknown; Listed is not a platform status',s.sel==='Unknown'&&s.unknown>0&&s.rows>0&&s.pst.includes('Unknown')&&!s.pst.includes('Listed')&&s.pst.every(x=>['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired'].includes(x)),s);
+ok('1 platforms status filter uses Unknown, not Listed',s.opts.includes('Unknown')&&!s.opts.includes('Listed')&&s.opts.includes('Active')&&s.opts.includes('Unconfirmed'),s.opts);
 
 /* ---------- item 2: merged duplicates ---------- */
 for(const [mv,pid] of Object.entries(MERGED)){
@@ -65,7 +65,7 @@ s=await waitEv(t,`(()=>{const sec=document.getElementById('eq-public');if(!sec)t
  targetsOk:[...document.querySelectorAll('#rv-pagemenu a')].every(a=>!!document.querySelector(a.getAttribute('href')))}})()`);
 ok('3 Atlantis: one equipment table with a Source column',s.tables===1&&s.heads.some(h=>/Source/.test(h))&&s.oldR2R===0,s);
 ok('3 R2R-sourced rows are credited, linked to rvdata.us',s.r2rRows>0&&s.credit&&/R2R/.test(s.credit.t)&&s.credit.links.some(h=>/rvdata\.us/.test(h))&&s.r2rLinks.every(h=>/^https:\/\/www\.rvdata\.us\//.test(h)),s);
-ok('3 sticky in-page menu: Specs, Equipment, Vehicles, Cruises, Map, AIS, Update, all targets exist',!s.menuHidden&&s.sticky==='sticky'&&s.menu.map(m=>m[0]).join()==='Specs,Equipment,Vehicles,Cruises,Map,AIS,Update'&&s.targetsOk,s.menu);
+ok('3 sticky in-page menu: Specs, Schedule, Equipment, Vehicles, Cruises, Map, AIS, Update, all targets exist',!s.menuHidden&&s.sticky==='sticky'&&s.menu.map(m=>m[0]).join()==='Specs,Schedule,Equipment,Vehicles,Cruises,Map,AIS,Update'&&s.targetsOk,s.menu);
 await ev(`document.querySelector('#rv-pagemenu a[href="#update"]').click()`);await sleep(1600);
 ok('3 menu link scrolls Update into view below the sticky bars',await ev(`(()=>{const r=document.getElementById('update').getBoundingClientRect();return r.top>=50&&r.top<400})()`));
 await nav('vessel.html?id=MV-0001',3500);
@@ -118,7 +118,7 @@ s=await ev(`(()=>{const platRows=[...document.querySelectorAll('#rows tr[data-id
 ok('6 ud_476 displays as "Slocum G2 #476 (UD)" with the raw ID smaller underneath',s.ud&&s.ud.name==='Slocum G2 #476 (UD)'&&/ud_476/.test(s.ud.raw)&&parseFloat(s.ud.rawSize)<parseFloat(s.ud.nameSize),s.ud);
 ok('6 Group by institution is on by default; groups and names are alphabetical, not UD-first, and no raw IDs as names',s.grouped&&s.groupNames.length>0&&s.groupsSorted&&s.withinSorted&&s.sort==='name'&&!s.firstUD&&s.rawNames===0&&!/group=/.test(s.url),s);
 await nav('platforms.html?sort=status',3000);
-s=await ev(`(()=>{const L=['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
+s=await ev(`(()=>{const L=['Active','Unknown','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
  let st=[], mono=true, n=0;
  const flush=()=>{if(!st.every((x,i)=>i===0||st[i-1]<=x))mono=false;n+=st.length;st=[]};
  for(const t of document.querySelectorAll('#rows tr')){if(t.classList.contains('inst-group')){if(st.length)flush()}else{const b=t.querySelector('[data-status]');if(b)st.push(L.indexOf(b.getAttribute('data-status')))}}
