@@ -20,7 +20,7 @@
   const OWNERSHIP={owned:'Owned',donated:'Donated',unclear:'Unclear',unknown:'Not stated',partner_hosted:'Partner-hosted',loaned:'Loaned',demo:'Demo',contracted:'Contracted service'};
   const ROLES={owner:'Owner',operator:'Operator',developer:'Developer / builder',host:'Host facility',funder:'Funder'};
   const COMPLETENESS={detailed:'Detailed public specs',partial:'Partial public specs',limited:'Limited public information'};
-  const COUNTRY={US:'United States',FR:'France',GB:'United Kingdom',DE:'Germany',NO:'Norway',AU:'Australia',JP:'Japan',CN:'China',CA:'Canada',IN:'India'};
+  const COUNTRY={US:'United States',FR:'France',GB:'United Kingdom',DE:'Germany',NO:'Norway',AU:'Australia',NZ:'New Zealand',JP:'Japan',CN:'China',CA:'Canada',IN:'India'};
   const countryName=c=>own(COUNTRY,c)?COUNTRY[c]:String(c||'');
   /* institutions (data/institutions.js -> window.RV_INSTITUTIONS). parent_id nests groups inside institutions. */
   const ID=()=>window.RV_INSTITUTIONS||{institutions:[]};

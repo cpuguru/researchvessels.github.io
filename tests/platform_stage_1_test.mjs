@@ -56,7 +56,7 @@ const aliases=extra.platform_aliases||{};
 const vidset=new Set(vessels.map(v=>v.id));
 ok('every platform_aliases key is in vessels.json',Object.keys(aliases).every(k=>vidset.has(k)),Object.keys(aliases).filter(k=>!vidset.has(k)));
 ok('every platform_aliases value is in platforms.json',Object.values(aliases).every(v=>byP[v]),Object.values(aliases).filter(v=>!byP[v]));
-ok('MV-0495 aliases to jamstec-kaiko only among the new keys',aliases['MV-0495']==='jamstec-kaiko'&&!aliases['MV-1110']&&!aliases['MV-1069']&&!aliases['MV-0896']&&!aliases['MV-0094']);
+ok('MV-0495 still aliases to jamstec-kaiko; Tiburon and Argo II stay unaliased',aliases['MV-0495']==='jamstec-kaiko'&&!aliases['MV-1069']&&!aliases['MV-0094']);
 ok('jamstec-kaiko carries vessel_id MV-0495',byP['jamstec-kaiko'].vessel_id==='MV-0495'&&(byP['jamstec-kaiko'].legacy_ids||[]).includes('MV-0495'));
 ok('Kaiko legacy record has no VesselConnect URL',!/vesselconnect/i.test(JSON.stringify(byP['jamstec-kaiko'].legacy_vessel_record||{})));
 
@@ -81,7 +81,7 @@ ok('anfog-seaglider manufacturer_id is null and design note is in model_note',by
 ok('maker-page basis on ud_275, sams-remus, noaa-uxsoc-kelpie',['ud_275','sams-remus','noaa-uxsoc-kelpie'].every(id=>byP[id].manufacturer_basis==='maker_page_product_name'&&byP[id].manufacturer_id));
 ok('GFOE developer affiliation on Deep Discoverer and Seirios',byP['noaa-deep-discoverer'].affiliations.some(a=>a.institution_id==='gfoe'&&a.role==='developer')&&byP['noaa-seirios'].affiliations.some(a=>a.institution_id==='gfoe'&&a.role==='developer'));
 ok('six rutgers-ru records have manufacturer_id teledyne',['rutgers-ru29','rutgers-ru43','rutgers-ru40','rutgers-ru33','rutgers-ru30','rutgers-ru34'].every(id=>byP[id]&&byP[id].manufacturer_id==='teledyne'));
-ok('no Stage 2 platform ids were added',!byP['mbari-ventana']&&!byP['cssf-ropos']&&!byP['whoi-nereus']&&plat.platforms.length===99);
+ok('Stage 3 retired/lost ids were not added in Stage 1 groundwork',!byP['whoi-nereus']&&!byP['mbari-tiburon']);
 
 ok('platform page uses manufacturerOf, not innerHTML with data',/manufacturerOf/.test(platformHtml)&&!/innerHTML/.test(platformHtml)&&/manufacturerOf/.test(rvp));
 ok('manufacturers.html is not a public page',!existsSync(root+'manufacturers.html')&&!/manufacturers\.html/.test(app)&&!/manufacturers\.html/.test(platformsHtml));

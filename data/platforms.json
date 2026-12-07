@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
  "generated": "2026-12-07",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md.",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -2463,6 +2463,314 @@
    "published": null,
    "accessed": "2026-12-06",
    "note": "ROR looked up 2026-12-06 (nonprofit, US)."
+  },
+  "whoi-deep-see": {
+   "source_id": "whoi-deep-see",
+   "title": "Deep-See (WHOI)",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/deep-see/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "whoi-stingray": {
+   "source_id": "whoi-stingray",
+   "title": "Stingray sled with ISIIS (WHOI)",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/stingray-2/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-ventana": {
+   "source_id": "mbari-ventana",
+   "title": "ROV Ventana (MBARI)",
+   "url": "https://www.mbari.org/technology/rov-ventana/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-doc-ricketts": {
+   "source_id": "mbari-doc-ricketts",
+   "title": "ROV Doc Ricketts (MBARI)",
+   "url": "https://www.mbari.org/technology/rov-doc-ricketts/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-minirov": {
+   "source_id": "mbari-minirov",
+   "title": "MiniROV (MBARI)",
+   "url": "https://www.mbari.org/technology/minirov/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-mapping-auv": {
+   "source_id": "mbari-mapping-auv",
+   "title": "Seafloor Mapping AUV (MBARI)",
+   "url": "https://www.mbari.org/technology/seafloor-mapping-auv/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-i2map": {
+   "source_id": "mbari-i2map",
+   "title": "i2MAP (MBARI)",
+   "url": "https://www.mbari.org/technology/i2map/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-gulper": {
+   "source_id": "mbari-gulper",
+   "title": "Gulper (MBARI)",
+   "url": "https://www.mbari.org/technology/gulper/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-lrauv": {
+   "source_id": "mbari-lrauv",
+   "title": "Long-range AUV (LRAUV), Tethys class (MBARI)",
+   "url": "https://www.mbari.org/technology/long-range-auv-lrauv/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-mola-auv": {
+   "source_id": "mbari-mola-auv",
+   "title": "MOLA AUV (MBARI)",
+   "url": "https://www.mbari.org/technology/mola-auv/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "mbari-benthic-rover": {
+   "source_id": "mbari-benthic-rover",
+   "title": "Benthic Rover (MBARI)",
+   "url": "https://www.mbari.org/technology/benthic-rover/",
+   "publisher": "MBARI",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "oet-hercules": {
+   "source_id": "oet-hercules",
+   "title": "ROV Hercules (Ocean Exploration Trust)",
+   "url": "https://nautiluslive.org/tech/rov-hercules",
+   "publisher": "Ocean Exploration Trust",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "oet-argus": {
+   "source_id": "oet-argus",
+   "title": "ROV Argus (Ocean Exploration Trust)",
+   "url": "https://nautiluslive.org/tech/rov-argus",
+   "publisher": "Ocean Exploration Trust",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "oet-little-hercules": {
+   "source_id": "oet-little-hercules",
+   "title": "ROV Little Hercules (Ocean Exploration Trust)",
+   "url": "https://nautiluslive.org/tech/rov-little-hercules",
+   "publisher": "Ocean Exploration Trust",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "soi-subastian": {
+   "source_id": "soi-subastian",
+   "title": "ROV SuBastian (Schmidt Ocean Institute)",
+   "url": "https://schmidtocean.org/technology/robotic-platforms/4500-m-remotely-operated-vehicle-rov/",
+   "publisher": "Schmidt Ocean Institute",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "marum-mebo70": {
+   "source_id": "marum-mebo70",
+   "title": "MARUM-MeBo70 drill rig",
+   "url": "https://www.marum.de/en/MARUM-MeBo70-drill-rig.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "uib-gosars-archive": {
+   "source_id": "uib-gosars-archive",
+   "title": "G.O. Sars / Aglantha (University of Bergen, National Library of Norway archive)",
+   "url": "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/en",
+   "publisher": "University of Bergen / National Library of Norway",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "pib-matsya6000": {
+   "source_id": "pib-matsya6000",
+   "title": "MATSYA-6000 (Press Information Bureau, Government of India)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2104039&lang=1&reg=3",
+   "publisher": "Press Information Bureau, Government of India",
+   "source_type": "official",
+   "published": "2025-02-17",
+   "accessed": "2026-12-06"
+  },
+  "cssf-ropos-spec": {
+   "source_id": "cssf-ropos-spec",
+   "title": "ROPOS specifications (CSSF)",
+   "url": "https://ropos.com/index.php/ropos-rov/ropos-specifications",
+   "publisher": "Canadian Scientific Submersible Facility",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "soi-subastian-guam": {
+   "source_id": "soi-subastian-guam",
+   "title": "One step closer to the seafloor: new underwater robotic vehicle tested off Guam",
+   "url": "https://schmidtocean.org/one-step-closer-seafloor-new-underwater-robotic-vehicle-tested-guam/",
+   "publisher": "Schmidt Ocean Institute",
+   "source_type": "operator_page",
+   "published": "2016-08-23",
+   "accessed": "2026-12-06"
+  },
+  "marum-mebo70-seafloor": {
+   "source_id": "marum-mebo70-seafloor",
+   "title": "Sea-floor drill rig MARUM-MeBo70",
+   "url": "https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo70.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "marum-mebo200-system": {
+   "source_id": "marum-mebo200-system",
+   "title": "MARUM-MeBo200 system description",
+   "url": "https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200/MARUM-MeBo200-System-description.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "geomar-anton-luise-overview": {
+   "source_id": "geomar-anton-luise-overview",
+   "title": "AUV Anton and Luise (GEOMAR)",
+   "url": "https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise",
+   "publisher": "GEOMAR",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "iqua-girona500-datasheet": {
+   "source_id": "iqua-girona500-datasheet",
+   "title": "Girona 500 datasheet (IQUA Robotics)",
+   "url": "https://iquarobotics.com/wp-content/uploads/2026/03/Datasheet-GIRONA-500-LR.pdf",
+   "publisher": "IQUA Robotics",
+   "source_type": "manufacturer_page",
+   "published": null,
+   "accessed": "2026-12-06",
+   "note": "Opened 2026-12-06; values were not copied from this datasheet."
+  },
+  "uib-gosars-rov": {
+   "source_id": "uib-gosars-rov",
+   "title": "G.O. Sars ROV Aglantha equipment page (University of Bergen archive)",
+   "url": "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/english/specs/equipment/ROV.html",
+   "publisher": "University of Bergen / National Library of Norway",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "imr-mareco-2004": {
+   "source_id": "imr-mareco-2004",
+   "title": "MAR-ECO 2004 cruise report, Table 3.1 (IMR)",
+   "url": "https://www.hi.no/resources/publikasjoner/toktrapporter/2004/nr.20_cruise-report_mar-eco_leg2_g.o.sars.pdf",
+   "publisher": "Institute of Marine Research",
+   "source_type": "report",
+   "published": "2004",
+   "accessed": "2026-12-06"
+  },
+  "ofeg-aglantha": {
+   "source_id": "ofeg-aglantha",
+   "title": "Aglantha ROV (OFEG)",
+   "url": "https://www.ofeg.org/np4/62.html",
+   "publisher": "OFEG",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "isro-samudrayaan": {
+   "source_id": "isro-samudrayaan",
+   "title": "Samudrayaan Project (ISRO)",
+   "url": "https://www.isro.gov.in/ISRO_EN/Samudrayaan_Project.html",
+   "publisher": "ISRO",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "niwa-dtis": {
+   "source_id": "niwa-dtis",
+   "title": "DTIS Deep Towed Imaging System (NIWA)",
+   "url": "https://niwa.co.nz/coasts/other-research-instruments/dtis-deep-towed-imaging-system",
+   "publisher": "NIWA / Earth Sciences New Zealand",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "ndsc-jiaolong": {
+   "source_id": "ndsc-jiaolong",
+   "title": "Jiaolong maximum dive depth (NDSC)",
+   "url": "https://www.ndsc.org.cn/News/Details/d2e3de15-331b-47b4-8fc6-e540d26f38d5",
+   "publisher": "National Deep Sea Center (China)",
+   "source_type": "operator_page",
+   "published": "2018-12-10",
+   "accessed": "2026-12-06"
+  },
+  "ndsc-jiaolong-alt": {
+   "source_id": "ndsc-jiaolong-alt",
+   "title": "Jiaolong (NDSC news, not read in full)",
+   "url": "https://www.ndsc.org.cn/News/Details/94bf9063-a988-49d6-895a-80625efb3f65",
+   "publisher": "National Deep Sea Center (China)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06",
+   "note": "Pass 1: not read in full. No values taken from this URL."
+  },
+  "idsse-hov-2024": {
+   "source_id": "idsse-hov-2024",
+   "title": "IDSSE human-occupied vehicles (English)",
+   "url": "https://english.idsse.cas.cn/pf/uv/202412/t20241219_895484.html",
+   "publisher": "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "idsse-instruments": {
+   "source_id": "idsse-instruments",
+   "title": "IDSSE scientific instruments (combined spec table)",
+   "url": "https://english.idsse.cas.cn/research/dset/ddt/scientific_instruments/",
+   "publisher": "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
+  },
+  "niot-deepseatech": {
+   "source_id": "niot-deepseatech",
+   "title": "NIOT deep sea technologies (ROSUB 6000)",
+   "url": "https://niot.res.in/niot_deepseatech_en.php",
+   "publisher": "National Institute of Ocean Technology",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-06"
   }
  },
  "platforms": [
@@ -18701,6 +19009,3534 @@
    "endurance": null,
    "survey_speed_kn": null,
    "part_of": null
+  },
+  {
+   "platform_id": "whoi-deepsea-challenger",
+   "name": "DEEPSEA CHALLENGER",
+   "display_name": "DEEPSEA CHALLENGER",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": "Acheron Project Pty Ltd",
+   "manufacturer_id": "acheron-project",
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 7.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-deepseachallenger",
+     "comment": "Page: 24 ft (7.3 m).",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": 1,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "whoi-deepseachallenger",
+     "comment": "One person.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Personnel sphere inner diameter",
+     "value": 1.09,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-deepseachallenger",
+     "comment": "Page: 43 in (109 cm) diameter, steel, 2.5 in thick, tested to 16,500 psi (1,138 bar).",
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Page says capable of reaching full-ocean depth. No rated depth number is stated; 10908 m and 11000 m were not entered.",
+    "Piloted by James Cameron to Challenger Deep on 26 March 2012."
+   ],
+   "source_ids": [
+    "whoi-deepseachallenger"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "owner",
+     "source_id": "whoi-deepseachallenger",
+     "note": "Transferred to WHOI March 2013"
+    },
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-deepseachallenger",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "whoi-deep-see",
+   "name": "Deep-See",
+   "display_name": "Deep-See",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "towed",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 1000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-deep-see",
+     "comment": "Depth capability.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 4.87,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-deep-see",
+     "comment": "Page: 4.87 m (16 ft).",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-deep-see",
+     "comment": "Page: 1.2 m (4 ft).",
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 1134,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "whoi-deep-see",
+     "comment": "Page: 1,134 kg (2,500 lb).",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-deep-see"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "developer",
+     "source_id": "whoi-deep-see",
+     "note": "in house"
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Towed vehicle or sled, controlled from the towing ship.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 1000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "whoi-deep-see",
+    "kind": "rated",
+    "comment": "Depth capability.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": {
+    "value": 23,
+    "unit": "h",
+    "kind": "dive_duration",
+    "basis": "operator_published",
+    "source_id": "whoi-deep-see",
+    "comment": "Usually about 23 hours at 1 m/s.",
+    "text": null,
+    "as_of": "2026-12-06"
+   },
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "whoi-stingray-isiis",
+   "name": "Stingray sled with ISIIS",
+   "display_name": "Stingray sled with ISIIS",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "towed",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 1000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-stingray",
+     "comment": "Page: 3,280 ft (1,000 m).",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 2.28,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-stingray",
+     "comment": "Page: 7.5 ft (2.28 m).",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.22,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-stingray",
+     "comment": "Page: 4 ft (1.22 m).",
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Source prints '500 lbs (2.26 kg)'; weight not entered because the printed conversion is inconsistent."
+   ],
+   "source_ids": [
+    "whoi-stingray"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-stingray",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Towed vehicle or sled, controlled from the towing ship.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 1000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "whoi-stingray",
+    "kind": "rated",
+    "comment": "Page: 3,280 ft (1,000 m).",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "whoi-seasoar",
+   "name": "SeaSoar",
+   "display_name": "SeaSoar",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "towed",
+   "model": null,
+   "model_note": null,
+   "manufacturer": "Chelsea Instruments Ltd.",
+   "manufacturer_id": "chelsea-instruments",
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 400,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "whoi-seasoar",
+     "comment": "Page: undulates from the surface to about 400 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "whoi-seasoar"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "whoi",
+     "role": "operator",
+     "source_id": "whoi-seasoar",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "WHOI",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Towed vehicle or sled, controlled from the towing ship.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 400,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "whoi-seasoar",
+    "kind": "rated",
+    "comment": "Page: undulates from the surface to about 400 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": {
+    "value": 8,
+    "unit": "kn",
+    "basis": "operator_published",
+    "source_id": "whoi-seasoar",
+    "comment": "Towed at about 8 knots.",
+    "text": null,
+    "as_of": "2026-12-06"
+   },
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "mbari-ventana",
+   "name": "ROV Ventana",
+   "display_name": "ROV Ventana",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": "International Submarine Engineering Ltd.",
+   "manufacturer_id": "ise",
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "4,500 dives as of October 2023. MBARI vehicle pages current on 2026-12-06. Spec status Listed is stored as Unknown.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 1850,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "ise-ventana",
+     "comment": "Manufacturer-stated design depth (rated); ISE names the vehicle HYSUB 40/1850. MBARI news also states 1,800 m operating depth.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 10,
+     "unit": "ft",
+     "basis": "operator_published",
+     "source_id": "mbari-ventana",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": "5 ft 6 in",
+     "unit": null,
+     "basis": "operator_published",
+     "source_id": "mbari-ventana",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": "7 ft 3 in",
+     "unit": null,
+     "basis": "operator_published",
+     "source_id": "mbari-ventana",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 2567,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "mbari-ventana",
+     "comment": "Core vehicle dry weight 2,567 kg (5,660 lb).",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Umbilical 2,300 m on the MBARI spec page (not stored as a vehicle spec).",
+    "First test dives September 1988; MBARI retrospective says first dive 25 August 1988. Commissioned year stored as 1988.",
+    "The vessel directory used to list this as MV-1110. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "mbari-ventana",
+    "mbari-news-ventana",
+    "ise-ventana"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "owner",
+     "source_id": "mbari-ventana",
+     "note": null
+    },
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-ventana",
+     "note": null
+    }
+   ],
+   "commissioned": 1988,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-1110",
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 1850,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "ise-ventana",
+    "kind": "rated",
+    "comment": "Manufacturer-stated design depth (rated); ISE names the vehicle HYSUB 40/1850. MBARI news also states 1,800 m operating depth.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page",
+   "legacy_ids": [
+    "MV-1110",
+    "researchvessels.org shipID 717"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-1110",
+    "name": "Ventana (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": "Monterey Bay Aquarium Research Institute (MBARI)",
+    "operator": "Monterey Bay Aquarium Research Institute (MBARI)",
+    "country": "United States",
+    "rvorg": "717",
+    "url": null,
+    "src": "ResearchVessels.org"
+   }
+  },
+  {
+   "platform_id": "mbari-doc-ricketts",
+   "name": "ROV Doc Ricketts",
+   "display_name": "ROV Doc Ricketts",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 4000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": null,
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 12,
+     "unit": "ft",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 6,
+     "unit": "ft",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 7,
+     "unit": "ft",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 10500,
+     "unit": "lb",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 275,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "mbari-doc-ricketts",
+     "comment": "Science payload in water.",
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "mbari-doc-ricketts",
+    "mbari-tiburon-legacy"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-doc-ricketts",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": {
+    "replaces": [
+     "ROV Tiburon (1996-2008)"
+    ],
+    "replaced_by": [],
+    "note": "MBARI: Doc Ricketts replaces Tiburon (1996-2008). Tiburon is Stage 3."
+   },
+   "access": null,
+   "support_vessels": [
+    {
+     "vessel_id": null,
+     "name": "R/V Western Flyer",
+     "role": "usual ship",
+     "source_id": "mbari-doc-ricketts",
+     "date": "2026-12-06",
+     "evidence_period": null,
+     "evidence": null,
+     "verified": false,
+     "note": "Host named on the MBARI Doc Ricketts page. vessel_id not set: three Western Flyer rows exist in the vessel directory."
+    }
+   ],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "mbari-doc-ricketts",
+    "kind": "rated",
+    "comment": null,
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-minirov",
+   "name": "MiniROV",
+   "display_name": "MiniROV",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 1500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-minirov",
+     "comment": "Surface to 1,500 m (4,921 ft).",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "mbari-minirov"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-minirov",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 1500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "mbari-minirov",
+    "kind": "rated",
+    "comment": "Surface to 1,500 m (4,921 ft).",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-mapping-auv",
+   "name": "Seafloor Mapping AUV (Dorado class)",
+   "display_name": "Seafloor Mapping AUV (Dorado class)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 2,
+   "quantity_note": "class record",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 6000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": null,
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 5.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": "Page: 5.3 m (17.3 ft).",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Diameter",
+     "value": 0.53,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 680,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": 1.5,
+     "unit": "m/s",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": "Page: 1.5 m/s (3 kn).",
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Range",
+     "value": 95,
+     "unit": "km",
+     "basis": "operator_published",
+     "source_id": "mbari-mapping-auv",
+     "comment": "Maximum range.",
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "First vehicle christened D. Allan B."
+   ],
+   "source_ids": [
+    "mbari-mapping-auv"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "developer",
+     "source_id": "mbari-mapping-auv",
+     "note": "designed and built by MBARI"
+    },
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-mapping-auv",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [
+    {
+     "vessel_id": null,
+     "name": "R/V Rachel Carson",
+     "role": "usual ship",
+     "source_id": "mbari-mapping-auv",
+     "date": "2026-12-06",
+     "evidence_period": null,
+     "evidence": null,
+     "verified": false,
+     "note": "Ship ops most often from R/V Rachel Carson. vessel_id not set: two Rachel Carson rows exist in the vessel directory."
+    }
+   ],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 6000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "mbari-mapping-auv",
+    "kind": "rated",
+    "comment": null,
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-i2map",
+   "name": "i2MAP",
+   "display_name": "i2MAP",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": "MBARI index tags it Dorado Class.",
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 1500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-i2map",
+     "comment": "Maximum operating depth. Transects 25 to 1,000 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 19.5,
+     "unit": "ft",
+     "basis": "operator_published",
+     "source_id": "mbari-i2map",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 1350,
+     "unit": "lb",
+     "basis": "operator_published",
+     "source_id": "mbari-i2map",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Upgraded 2018 with bioacoustics. Page leaves one mass field blank (xxxx); that blank field was not stored."
+   ],
+   "source_ids": [
+    "mbari-i2map"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-i2map",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 1500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "mbari-i2map",
+    "kind": "rated",
+    "comment": "Maximum operating depth. Transects 25 to 1,000 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-gulper",
+   "name": "Gulper",
+   "display_name": "Gulper",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": "MBARI index tags it Dorado Class.",
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "mbari-gulper"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-gulper",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-lrauv",
+   "name": "Long-range AUV (LRAUV), Tethys class",
+   "display_name": "Long-range AUV (LRAUV), Tethys class",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": "class record",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Range",
+     "value": 2000,
+     "unit": "km",
+     "basis": "operator_published",
+     "source_id": "mbari-lrauv",
+     "comment": "Projected range more than 2,000 kilometers at one meter per second with primary batteries.",
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": [
+      0.5,
+      1.0
+     ],
+     "unit": "m/s",
+     "basis": "operator_published",
+     "source_id": "mbari-lrauv",
+     "comment": null,
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "mbari-lrauv"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "developer",
+     "source_id": "mbari-lrauv",
+     "note": "MBARI engineers began development in 2007"
+    },
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-lrauv",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-mola-auv",
+   "name": "MOLA AUV",
+   "display_name": "MOLA AUV",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 0.72,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "mbari-mola-auv",
+     "comment": "Page: 28 in (72 cm).",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 30,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "mbari-mola-auv",
+     "comment": "Page: 66 lb (30 kg).",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "MBARI says it plans to open-source the platform."
+   ],
+   "source_ids": [
+    "mbari-mola-auv"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-mola-auv",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "mbari-benthic-rover",
+   "name": "Benthic Rover",
+   "display_name": "Benthic Rover",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Mass in water",
+     "value": 45,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "mbari-benthic-rover",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "891 m is an observed deployment depth only, not a published rating.",
+    "Page: weighs more than a ton in air (no numeric air mass entered)."
+   ],
+   "source_ids": [
+    "mbari-benthic-rover"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "mbari",
+     "role": "operator",
+     "source_id": "mbari-benthic-rover",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": null,
+    "unit": "m",
+    "basis": null,
+    "source_id": "mbari-benthic-rover",
+    "kind": null,
+    "comment": "No rated depth. Observed maximum is stored in observed_max.",
+    "observed_max": {
+     "value": 891,
+     "unit": "m",
+     "kind": "observed_max",
+     "basis": "operator_published",
+     "source_id": "mbari-benthic-rover",
+     "comment": "Observed deployment depth at the MARS site; not a published rating.",
+     "as_of": "2026-12-06"
+    }
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "oet-hercules",
+   "name": "ROV Hercules",
+   "display_name": "ROV Hercules",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Probable",
+   "status_date": "2026-12-06",
+   "status_basis": "Used in the 2025 field season per the annual report; no 2026 use checked. Spec status Probable.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 4000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": "Depth capability 4,000 m (13,123 ft).",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 3.9,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.9,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 2.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 2500,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": "OET At-a-Glance value 2,500 kg. A 2,450 kg figure also appears; not entered as a second value.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 113,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "oet-hercules",
+     "comment": "Up to 113 kg.",
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "oet-hercules"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "oet",
+     "role": "operator",
+     "source_id": "oet-hercules",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "oet-hercules",
+    "kind": "rated",
+    "comment": "Depth capability 4,000 m (13,123 ft).",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "oet-argus",
+   "name": "ROV Argus",
+   "display_name": "ROV Argus",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Probable",
+   "status_date": "2026-12-06",
+   "status_basis": "Spec status Probable. Operator pages checked 2026-12-06; dated use was not independently confirmed for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 6000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": "Depth capability 6,000 m; currently limited to 4,000 m when working with Hercules.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 3.8,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 1.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 2100,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in water",
+     "value": 1360,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "oet-argus",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Cable 7,000 m vs 4,200 m conflict; neither entered as a spec.",
+    "First launched in 2000."
+   ],
+   "source_ids": [
+    "oet-argus"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "oet",
+     "role": "operator",
+     "source_id": "oet-argus",
+     "note": null
+    }
+   ],
+   "commissioned": 2000,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 6000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "oet-argus",
+    "kind": "rated",
+    "comment": "Depth capability 6,000 m; currently limited to 4,000 m when working with Hercules.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "oet-little-hercules",
+   "name": "ROV Little Hercules",
+   "display_name": "ROV Little Hercules",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Probable",
+   "status_date": "2026-12-06",
+   "status_basis": "Spec status Probable. Operator pages checked 2026-12-06; dated use was not independently confirmed for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 6000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-little-hercules",
+     "comment": "After 2019 refit.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-little-hercules",
+     "comment": "Width and height agree on the OET page and the 2025 annual report.",
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "oet-little-hercules",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Originally built in 2000 and extensively refurbished and upgraded to 6,000 m capability in 2019.",
+    "Length 1.4 m vs 2.16 m conflict; length not entered."
+   ],
+   "source_ids": [
+    "oet-little-hercules"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "oet",
+     "role": "operator",
+     "source_id": "oet-little-hercules",
+     "note": null
+    }
+   ],
+   "commissioned": 2000,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 6000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "oet-little-hercules",
+    "kind": "rated",
+    "comment": "After 2019 refit.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "soi-subastian",
+   "name": "ROV SuBastian",
+   "display_name": "ROV SuBastian",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 4500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": null,
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 2.7,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": "Current spec page.",
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 2.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": "Current spec page 2.2 m. A 2016 spec PDF lists 1.8 m; that PDF was a search excerpt only and is not used as the stored value.",
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 1.8,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": "Current spec page.",
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 3200,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 200,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": null,
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": 3,
+     "unit": "kn",
+     "basis": "operator_published",
+     "source_id": "soi-subastian",
+     "comment": "Top speed.",
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "SOI press release 23 August 2016: first submersible vehicle SOI designed and built. Sea trials off Guam summer 2016.",
+    "Schilling Titan 4 manipulators, SubAtlantic thrusters and Sonardyne navigation named in a 2016 PDF are components only; that PDF was a search excerpt only."
+   ],
+   "source_ids": [
+    "soi-subastian",
+    "soi-subastian-guam"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "soi",
+     "role": "developer",
+     "source_id": "soi-subastian",
+     "note": "in house"
+    }
+   ],
+   "commissioned": 2016,
+   "lineage": null,
+   "access": {
+    "national_facility": null,
+    "contracted_service": null,
+    "program": "Schmidt Ocean Institute cruise proposal program",
+    "access_how": {
+     "text": "Access is through SOI's cruise proposal program.",
+     "url": "https://schmidtocean.org/technology/robotic-platforms/4500-m-remotely-operated-vehicle-rov/"
+    },
+    "source_id": "soi-subastian",
+    "verified": false,
+    "date": "2026-12-06",
+    "note": null
+   },
+   "support_vessels": [
+    {
+     "vessel_id": "MV-0312",
+     "name": "R/V Falkor (too)",
+     "role": "usual ship",
+     "source_id": "soi-subastian",
+     "date": "2026-12-06",
+     "evidence_period": null,
+     "evidence": null,
+     "verified": false,
+     "note": null
+    }
+   ],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "soi-subastian",
+    "kind": "rated",
+    "comment": null,
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "geomar-anton-luise",
+   "name": "AUV Anton and Luise",
+   "display_name": "AUV Anton and Luise",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": "Girona 500",
+   "model_note": null,
+   "manufacturer": "IQUA Robotics",
+   "manufacturer_id": "iqua-robotics",
+   "serial_number": null,
+   "quantity": 2,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-anton-luise-spec",
+     "comment": "GEOMAR: depth 5 to 500 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-anton-luise-spec",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "geomar-anton-luise-spec",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 200,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "geomar-anton-luise-spec",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": [
+      0.0,
+      1.0
+     ],
+     "unit": "m/s",
+     "basis": "operator_published",
+     "source_id": "geomar-anton-luise-spec",
+     "comment": null,
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "GEOMAR says the group received two more AUVs in 2017. The page title also names Kalle, which was not found described; Kalle is not stored as a third unit.",
+    "IQUA Robotics Girona 500 datasheet was opened; values were not copied from it."
+   ],
+   "source_ids": [
+    "geomar-anton-luise-spec",
+    "geomar-anton-luise-overview",
+    "iqua-girona500-datasheet"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "geomar",
+     "role": "operator",
+     "source_id": "geomar-anton-luise-spec",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "geomar-anton-luise-spec",
+    "kind": "rated",
+    "comment": "GEOMAR: depth 5 to 500 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": {
+    "value": 7,
+    "unit": "h",
+    "kind": "dive_duration",
+    "basis": "operator_published",
+    "source_id": "geomar-anton-luise-spec",
+    "comment": "Up to 7 h with camera.",
+    "text": null,
+    "as_of": "2026-12-06"
+   },
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "marum-mebo70",
+   "name": "MARUM-MeBo70",
+   "display_name": "MARUM-MeBo70",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "drill",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 2000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "marum-mebo70",
+     "comment": "Maximum operation depth.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 10,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "marum-mebo70",
+     "comment": "About 10 t.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in water",
+     "value": 7,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "marum-mebo70",
+     "comment": "About 7 t.",
+     "canon": null,
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "marum-mebo70",
+    "marum-mebo70-seafloor"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "marum",
+     "role": "developer",
+     "source_id": "marum-mebo70",
+     "note": "Designed by MARUM in close cooperation with several companies (unnamed)"
+    },
+    {
+     "institution_id": "marum",
+     "role": "operator",
+     "source_id": "marum-mebo70",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "unknown",
+   "autonomy_basis": "Autonomy not stated on the sourced operator pages.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "marum-mebo70",
+    "kind": "rated",
+    "comment": "Maximum operation depth.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_note": "several companies unnamed"
+  },
+  {
+   "platform_id": "marum-mebo200",
+   "name": "MARUM-MeBo200",
+   "display_name": "MARUM-MeBo200",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "drill",
+   "model": null,
+   "model_note": null,
+   "manufacturer": "Bauer Maschinen GmbH",
+   "manufacturer_id": "bauer-maschinen",
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 2700,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "marum-mebo200",
+     "comment": "Water depth up to 2,700 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 110,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "marum-mebo200",
+     "comment": "System gross weight 110 t.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": [
+      9,
+      10
+     ],
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "marum-mebo200",
+     "comment": "System crew 9 to 10.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Core drilling to 200 m below seafloor (150 mbsf with full magazines).",
+    "Tested October 2014 from RV Sonne. Since 2016 it is successfully in operation."
+   ],
+   "source_ids": [
+    "marum-mebo200",
+    "marum-mebo200-system"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "marum",
+     "role": "developer",
+     "source_id": "marum-mebo200",
+     "note": "Developed by MARUM together with Bauer Maschinen GmbH"
+    },
+    {
+     "institution_id": "marum",
+     "role": "operator",
+     "source_id": "marum-mebo200",
+     "note": null
+    }
+   ],
+   "commissioned": 2016,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "unknown",
+   "autonomy_basis": "Autonomy not stated on the sourced operator pages.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2700,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "marum-mebo200",
+    "kind": "rated",
+    "comment": "Water depth up to 2,700 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page",
+   "manufacturer_note": "co-developer with MARUM"
+  },
+  {
+   "platform_id": "jamstec-hyper-dolphin",
+   "name": "Hyper-Dolphin",
+   "display_name": "Hyper-Dolphin",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 4500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": "Maximum operating depth.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 3.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 2.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 2.6,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 4.3,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "The vessel directory used to list this as MV-0430. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "jamstec-mare3-vehicles"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "jamstec",
+     "role": "owner",
+     "source_id": "jamstec-mare3-vehicles",
+     "note": null
+    }
+   ],
+   "commissioned": 2000,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-0430",
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "JP"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "jamstec-mare3-vehicles",
+    "kind": "rated",
+    "comment": "Maximum operating depth.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-0430",
+    "researchvessels.org shipID 726"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-0430",
+    "name": "Hyper-Dolphin (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": "JAMSTEC",
+    "operator": "Nippon Marine Enterprises, Ltd.",
+    "country": "Japan",
+    "rvorg": "726",
+    "url": null,
+    "src": "ResearchVessels.org"
+   }
+  },
+  {
+   "platform_id": "jamstec-deep-tow",
+   "name": "Deep Tow (Deep Ocean Floor Survey System)",
+   "display_name": "Deep Tow (Deep Ocean Floor Survey System)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "towed",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 6000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 3.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 1.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 1.2,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "jamstec-mare3-vehicles",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "jamstec-mare3-vehicles"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "jamstec",
+     "role": "owner",
+     "source_id": "jamstec-mare3-vehicles",
+     "note": null
+    }
+   ],
+   "commissioned": 2015,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "JP"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Towed vehicle or sled, controlled from the towing ship.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 6000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "jamstec-mare3-vehicles",
+    "kind": "rated",
+    "comment": null,
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": {
+    "value": 1.5,
+    "unit": "kn",
+    "basis": "operator_published",
+    "source_id": "jamstec-mare3-vehicles",
+    "comment": "Towing speed up to about 1.5 kn.",
+    "text": null,
+    "as_of": "2026-12-06"
+   }
+  },
+  {
+   "platform_id": "imr-aglantha",
+   "name": "ROV Aglantha",
+   "display_name": "ROV Aglantha",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": "Argus Abyss ROV",
+   "model_note": "Named by OFEG. No manufacturer entered.",
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 2000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "imr-mareco-2004",
+     "comment": "IMR cruise report: 2,000 msw. UiB archive: can be used down to 2000 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 800,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "imr-mareco-2004",
+     "comment": "IMR cruise report ca. 800 kg; UiB archive weighs 800 kg.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 150,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "imr-mareco-2004",
+     "comment": null,
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": 3,
+     "unit": "kn",
+     "basis": "operator_published",
+     "source_id": "imr-mareco-2004",
+     "comment": "3 kn forward; 2 kn lateral and vertical.",
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "uib-gosars-rov",
+    "imr-mareco-2004",
+    "ofeg-aglantha",
+    "uib-gosars-archive"
+   ],
+   "affiliations": [],
+   "commissioned": 1998,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [
+    {
+     "vessel_id": "MV-0344",
+     "name": "RV G.O. Sars",
+     "role": "usual ship",
+     "source_id": "uib-gosars-rov",
+     "date": "2026-12-06",
+     "evidence_period": null,
+     "evidence": null,
+     "verified": false,
+     "note": null
+    }
+   ],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "NO"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 2000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "imr-mareco-2004",
+    "kind": "rated",
+    "comment": "IMR cruise report: 2,000 msw. UiB archive: can be used down to 2000 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "niwa-dtis",
+   "name": "Deep Towed Imaging System (DTIS)",
+   "display_name": "Deep Towed Imaging System (DTIS)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "towed",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "NIWA page undated for current use. Spec status Listed is stored as Unknown.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [],
+   "source_ids": [
+    "niwa-dtis"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "esnz",
+     "role": "developer",
+     "source_id": "niwa-dtis",
+     "note": "designed and built by NIWA staff"
+    },
+    {
+     "institution_id": "esnz",
+     "role": "operator",
+     "source_id": "niwa-dtis",
+     "note": "NIWA using its DTIS since 2006"
+    }
+   ],
+   "commissioned": 2006,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [
+    {
+     "vessel_id": "MV-1048",
+     "name": "R.V. Tangaroa",
+     "role": "usual ship",
+     "source_id": "niwa-dtis",
+     "date": "2026-12-06",
+     "evidence_period": null,
+     "evidence": null,
+     "verified": false,
+     "note": "Usually towed from R.V. Tangaroa."
+    }
+   ],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "NZ"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Towed vehicle or sled, controlled from the towing ship.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "ndsc-jiaolong",
+   "name": "Jiaolong",
+   "display_name": "Jiaolong",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "2018 article; no current status page found. Spec status Listed is stored as Unknown.",
+   "specs": [],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Designed and system-integrated by China itself (NDSC page). No manufacturer_id.",
+    "NDSC has no ROR in this registry."
+   ],
+   "source_ids": [
+    "ndsc-jiaolong",
+    "ndsc-jiaolong-alt"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "ndsc",
+     "role": "operator",
+     "source_id": "ndsc-jiaolong",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "CN"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": null,
+    "unit": "m",
+    "basis": null,
+    "source_id": "ndsc-jiaolong",
+    "kind": null,
+    "comment": "No rated depth. Observed maximum is stored in observed_max.",
+    "observed_max": {
+     "value": 7062,
+     "unit": "m",
+     "kind": "observed_max",
+     "basis": "operator_published",
+     "source_id": "ndsc-jiaolong",
+     "comment": "NDSC page: current maximum dive depth 7,062 m. No rated depth. A 7,000 m design depth in other sources was not used.",
+     "as_of": "2026-12-06"
+    }
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "idsse-shenhaiyongshi",
+   "name": "Shenhaiyongshi",
+   "display_name": "Shenhaiyongshi",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "778 dives by 13 December 2024; no 2026 use checked. Listed is the safer label. Spec status Listed is stored as Unknown.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 4500,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Operating depth.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 9.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 3.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 4.0,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 20,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Gross weight 20 t.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Personnel sphere inner diameter",
+     "value": 2.1,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "3 passengers.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 220,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Science basket payload.",
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Speed",
+     "value": 1.0,
+     "unit": "kn",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Forward speed 1.0 kn (max 2.5).",
+     "canon": "speed",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Sea trial completed October 2017, delivered to IDSSE November 2017. 778 dives by 13 December 2024.",
+    "Builder not named."
+   ],
+   "source_ids": [
+    "idsse-hov-2024",
+    "idsse-instruments"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "idsse",
+     "role": "owner",
+     "source_id": "idsse-hov-2024",
+     "note": "Delivered to IDSSE November 2017"
+    },
+    {
+     "institution_id": "idsse",
+     "role": "operator",
+     "source_id": "idsse-hov-2024",
+     "note": null
+    }
+   ],
+   "commissioned": 2017,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "CN"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 4500,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "idsse-instruments",
+    "kind": "rated",
+    "comment": "Operating depth.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": {
+    "value": [
+     8,
+     10
+    ],
+    "unit": "h",
+    "kind": "dive_duration",
+    "basis": "operator_published",
+    "source_id": "idsse-instruments",
+    "comment": "Routine dive 8 to 10 h. Emergency 72 h is not entered as the routine figure.",
+    "text": null,
+    "as_of": "2026-12-06"
+   },
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "idsse-fendouzhe",
+   "name": "Fendouzhe",
+   "display_name": "Fendouzhe",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "In service March 2021. 336 dives by 13 December 2024. Spec status Listed is stored as Unknown.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 11000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Operating depth 11,000 m. 10,909 m reached in November 2020 sea trials is an observed value, not a rating.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 10.3,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 3.2,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 4.4,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 36,
+     "unit": "t",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Personnel sphere inner diameter",
+     "value": 1.8,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": null,
+     "canon": null,
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "3 passengers.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 220,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "idsse-instruments",
+     "comment": "Basket figure shared in the table.",
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Came into service in March 2021. 336 dives by 13 December 2024.",
+    "10,909 m in November 2020 sea trials is observed, not a rating.",
+    "Builder not named."
+   ],
+   "source_ids": [
+    "idsse-hov-2024",
+    "idsse-instruments"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "idsse",
+     "role": "operator",
+     "source_id": "idsse-hov-2024",
+     "note": null
+    }
+   ],
+   "commissioned": 2021,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "CN"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 11000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "idsse-instruments",
+    "kind": "rated",
+    "comment": "Operating depth 11,000 m. 10,909 m reached in November 2020 sea trials is an observed value, not a rating.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": {
+    "value": [
+     6,
+     15
+    ],
+    "unit": "h",
+    "kind": "dive_duration",
+    "basis": "operator_published",
+    "source_id": "idsse-instruments",
+    "comment": "Routine dive 6 to 15 h.",
+    "text": null,
+    "as_of": "2026-12-06"
+   },
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "niot-rosub6000",
+   "name": "ROSUB 6000",
+   "display_name": "ROSUB 6000",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated recent use found. Spec status Listed is stored as Unknown.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 6000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "niot-deepseatech",
+     "comment": "6,000 m depth rated work-class ROV. Tested to 5,289 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Developed by NIOT. Used at Krishna-Godavari gas hydrate site, SONNE hydrothermal field, Central Indian Ocean Basin nodule site, and in the 2016 search for AN32 at 3,400 m."
+   ],
+   "source_ids": [
+    "niot-deepseatech"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "niot",
+     "role": "developer",
+     "source_id": "niot-deepseatech",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "IN"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 6000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "niot-deepseatech",
+    "kind": "rated",
+    "comment": "6,000 m depth rated work-class ROV. Tested to 5,289 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "niot-matsya6000",
+   "name": "MATSYA-6000",
+   "display_name": "MATSYA-6000",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "HOV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Under Construction",
+   "status_date": "2026-12-06",
+   "status_basis": "Being built or fitted out; not yet delivered or in service. PIB press release checked 2026-12-06.",
+   "specs": [
+    {
+     "label": "Crew",
+     "value": 3,
+     "unit": "people",
+     "basis": "operator_published",
+     "source_id": "pib-matsya6000",
+     "comment": "3-person submersible per PIB.",
+     "canon": "crew",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "PIB 17 February 2025: wet testing completed; 500 m depth demonstration planned by end of 2025. Whether that dive happened by December 2026 is not confirmed.",
+    "PIB states 2.1 m hull; ISRO states titanium sphere 2,260 mm diameter. Neither diameter is stored."
+   ],
+   "source_ids": [
+    "pib-matsya6000",
+    "isro-samudrayaan"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "niot",
+     "role": "developer",
+     "source_id": "pib-matsya6000",
+     "note": "NIOT designing the 3-person submersible"
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "IN"
+   ],
+   "autonomy": "crewed",
+   "autonomy_basis": "Human-occupied vehicle: a person is on board during the dive.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "cssf-ropos",
+   "name": "ROPOS",
+   "display_name": "ROPOS",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "ROV",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-06",
+   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "specs": [
+    {
+     "label": "Depth rating",
+     "value": 5000,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": "Capable of operating at depths of up to 5,000 m.",
+     "canon": "depth_rating",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Length",
+     "value": 3.05,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": null,
+     "canon": "length",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Width",
+     "value": 1.64,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": null,
+     "canon": "beam",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Height",
+     "value": 2.17,
+     "unit": "m",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": null,
+     "canon": "height",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Mass in air",
+     "value": 3393,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": "Neutrally buoyant in water.",
+     "canon": "mass_in_air",
+     "as_of": "2026-12-06"
+    },
+    {
+     "label": "Payload",
+     "value": 130,
+     "unit": "kg",
+     "basis": "operator_published",
+     "source_id": "cssf-ropos-spec",
+     "comment": "In water.",
+     "canon": "payload",
+     "as_of": "2026-12-06"
+    }
+   ],
+   "sensors": [],
+   "applications": [],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Sub-Atlantic thrusters and Schilling Titan 4 manipulators are components only (not the builder).",
+    "40 hp science/work class ROV.",
+    "The vessel directory used to list this as MV-0896. That entry was merged into this record; old links open this page."
+   ],
+   "source_ids": [
+    "cssf-ropos-spec"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "cssf",
+     "role": "developer",
+     "source_id": "cssf-ropos-spec",
+     "note": "built and is operated by the Canadian Scientific Submersible Facility"
+    },
+    {
+     "institution_id": "cssf",
+     "role": "operator",
+     "source_id": "cssf-ropos-spec",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": "MV-0896",
+   "data_completeness": "partial",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-06",
+    "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
+    "gaps": []
+   },
+   "countries": [
+    "CA"
+   ],
+   "autonomy": "remotely operated",
+   "autonomy_basis": "Remotely operated vehicle, piloted from a support ship or from shore.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 5000,
+    "unit": "m",
+    "basis": "operator_published",
+    "source_id": "cssf-ropos-spec",
+    "kind": "rated",
+    "comment": "Capable of operating at depths of up to 5,000 m.",
+    "as_of": "2026-12-06"
+   },
+   "endurance": null,
+   "survey_speed_kn": null,
+   "legacy_ids": [
+    "MV-0896",
+    "researchvessels.org shipID 768"
+   ],
+   "legacy_vessel_record": {
+    "id": "MV-0896",
+    "name": "Ropos (ROV)",
+    "type": "Submersible/ROV/AUV",
+    "owner": null,
+    "operator": "Canadian Scientific Submersible Facility",
+    "country": "Canada",
+    "rvorg": "768",
+    "url": "https://researchvessels.org/ship_details.html?shipID=768",
+    "src": "ResearchVessels.org"
+   }
   }
  ],
  "status_labels": {
