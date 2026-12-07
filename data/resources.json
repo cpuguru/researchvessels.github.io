@@ -589,6 +589,17 @@
           }
         },
         {
+          "title": "AUVSI (Association for Uncrewed Vehicle Systems International)",
+          "url": "https://www.auvsi.org/",
+          "region": "Global",
+          "desc": "Home site of the international association for uncrewed aircraft, ground, and maritime systems",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-12-07"
+          }
+        },
+        {
           "title": "AUVSI Uncrewed Systems and Robotics Database (USRD)",
           "url": "https://www.auvsi.org/advocacy/research-reports/uncrewed-systems-and-robotics-database/",
           "region": "Global",
