@@ -751,6 +751,28 @@
    "record_status": "draft",
    "last_verified": "2026-12-06",
    "note": "MARUM names Bauer Maschinen as co-developer of MeBo200 (builder role is co-developer, so use manufacturer_id on MeBo200 with manufacturer_note 'co-developer with MARUM')."
+  },
+  {
+   "manufacturer_id": "schmidt-ocean-institute",
+   "name": "Schmidt Ocean Institute",
+   "aliases": [
+    "SOI"
+   ],
+   "country": "US",
+   "url": "https://schmidtocean.org/",
+   "ror_id": null,
+   "wikidata_id": null,
+   "parent_id": null,
+   "parent_note": null,
+   "categories": [
+    "ROV"
+   ],
+   "source_ids": [
+    "soi-subastian-guam"
+   ],
+   "record_status": "draft",
+   "last_verified": "2026-12-08",
+   "note": "SOI 23 August 2016 press release: first submersible vehicle SOI designed and built. In-house builder of SuBastian, not a commercial vehicle maker."
   }
  ]
 }
