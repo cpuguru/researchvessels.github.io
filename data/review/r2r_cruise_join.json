@@ -19,7 +19,7 @@
     "legacy_ships": 188,
     "ambiguous_legacy_rows": 2561,
     "ambiguous_r2r_cruises": 1210,
-    "cruise_id_text_not_linked": 6,
+    "cruise_id_text_not_linked": 7,
     "endpoint_only": 9,
     "url_problems": 0,
     "r2r_cruises_with_no_candidate": 4250,
@@ -46816,6 +46816,21 @@
         163,
         164
       ],
+      "reason": "this cruise id is in the text of more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0789",
+      "r2r_vessel": "Pelican",
+      "r2r_id": "WHG",
+      "rows": [
+        760,
+        769,
+        782,
+        798,
+        814,
+        824
+      ],
+      "overlapping_rows": [],
       "reason": "this cruise id is in the text of more than one legacy cruise"
     }
   ],

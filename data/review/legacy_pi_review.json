@@ -1,0 +1,1448 @@
+{
+ "as_of": "2026-12-08",
+ "script": "tools/fill_legacy_pi.py",
+ "source": "Legacy researchvessels.org database (shipsdb.mdb, ship_sched PI)",
+ "note": "Empty chief_scientist cells filled from ship_sched PI only when the cruise matched one PI. Existing values were not overwritten. Punctuation variants of the same name count as one PI.",
+ "counts": {
+  "filled": 15872,
+  "conflicts": 34,
+  "ambiguous": 2296,
+  "empty_no_pi": 5238,
+  "already_same": 1772,
+  "no_ship": 2,
+  "skipped_person": 0
+ },
+ "fill_decades": {
+  "1990": 5435,
+  "2000": 7769,
+  "2010": 2668
+ },
+ "conflict_decades": {
+  "1990": 31,
+  "2000": 3
+ },
+ "conflicts": [
+  {
+   "vessel_id": "MV-1065",
+   "row": 19,
+   "start": "1992-06-19",
+   "end": "1992-06-23",
+   "legacy_pis": [
+    "Speiss, F"
+   ],
+   "existing": "Spiess F",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 102,
+   "start": "1995-02-25",
+   "end": "1995-03-01",
+   "legacy_pis": [
+    "Speiss, F"
+   ],
+   "existing": "Spiess F",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "row": 25,
+   "start": "1993-08-04",
+   "end": "1993-08-11",
+   "legacy_pis": [
+    "Gettrust"
+   ],
+   "existing": "GETTRUST J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "row": 65,
+   "start": "1996-05-18",
+   "end": "1996-06-20",
+   "legacy_pis": [
+    "Cutter, G/Sautter, L"
+   ],
+   "existing": "CUTTER,G.",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "row": 156,
+   "start": "2000-10-21",
+   "end": "2000-10-27",
+   "legacy_pis": [
+    "Burdette, J./NAWC"
+   ],
+   "existing": "Burdette J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "row": 157,
+   "start": "2000-10-27",
+   "end": "2000-10-29",
+   "legacy_pis": [
+    "Burdette, J./NAWC"
+   ],
+   "existing": "Burdette J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0611",
+   "row": 12,
+   "start": "1992-04-29",
+   "end": "1992-05-10",
+   "legacy_pis": [
+    "McNutt"
+   ],
+   "existing": "McNUTT M",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0113",
+   "row": 10,
+   "start": "1991-03-06",
+   "end": "1991-03-23",
+   "legacy_pis": [
+    "Jannash H/Lutz R"
+   ],
+   "existing": "JANNASCH H",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0113",
+   "row": 23,
+   "start": "1991-06-20",
+   "end": "1991-06-30",
+   "legacy_pis": [
+    "Levin/Supsal"
+   ],
+   "existing": "LEVIN L",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0113",
+   "row": 26,
+   "start": "1991-07-09",
+   "end": "1991-07-31",
+   "legacy_pis": [
+    "Delaney J/Schultz A"
+   ],
+   "existing": "DELANEY J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0113",
+   "row": 34,
+   "start": "1991-09-10",
+   "end": "1991-09-27",
+   "legacy_pis": [
+    "Delaney J/Becker K/Schultz A/Gallotta"
+   ],
+   "existing": "DELANEY J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0113",
+   "row": 50,
+   "start": "1993-03-19",
+   "end": "1993-04-06",
+   "legacy_pis": [
+    "Karson"
+   ],
+   "existing": "KARSON J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "row": 105,
+   "start": "1997-06-04",
+   "end": "1997-06-09",
+   "legacy_pis": [
+    "DeWitt, C"
+   ],
+   "existing": "DE WITT C",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "row": 119,
+   "start": "1997-09-06",
+   "end": "1997-09-19",
+   "legacy_pis": [
+    "Sherr, R"
+   ],
+   "existing": "SHERR E",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "row": 16,
+   "start": "1991-07-29",
+   "end": "1991-08-12",
+   "legacy_pis": [
+    "Caron D, Olson R"
+   ],
+   "existing": "CARON D",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "row": 20,
+   "start": "1991-10-01",
+   "end": "1991-10-12",
+   "legacy_pis": [
+    "Zafiriou O, Ledwell J"
+   ],
+   "existing": "ZAFIRIOU O",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "row": 43,
+   "start": "1993-03-11",
+   "end": "1993-03-24",
+   "legacy_pis": [
+    "Zafirou, O"
+   ],
+   "existing": "ZAFIRIOU O",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "row": 48,
+   "start": "1993-05-18",
+   "end": "1993-06-17",
+   "legacy_pis": [
+    "Luyten"
+   ],
+   "existing": "LUYTEN J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "row": 344,
+   "start": "2006-08-30",
+   "end": "2006-09-05",
+   "legacy_pis": [
+    "Lynch, J./Frisk, G."
+   ],
+   "existing": "Frisk G",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0384",
+   "row": 20,
+   "start": "1992-10-24",
+   "end": "1992-10-27",
+   "legacy_pis": [
+    "Dawes"
+   ],
+   "existing": "MARCO IS",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0643",
+   "row": 171,
+   "start": "1997-09-10",
+   "end": "1997-10-01",
+   "legacy_pis": [
+    "McCorkle/Jahnke"
+   ],
+   "existing": "McCORKLE D",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0643",
+   "row": 174,
+   "start": "1997-10-17",
+   "end": "1997-11-26",
+   "legacy_pis": [
+    "Fairanks, R"
+   ],
+   "existing": "FAIRBANKS R",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0179",
+   "row": 3,
+   "start": "1991-01-18",
+   "end": "1991-01-20",
+   "legacy_pis": [
+    "Flagg"
+   ],
+   "existing": "SWADE N",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0179",
+   "row": 13,
+   "start": "1991-02-23",
+   "end": "1991-02-25",
+   "legacy_pis": [
+    "Flagg"
+   ],
+   "existing": "SWADE N",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0179",
+   "row": 22,
+   "start": "1991-04-08",
+   "end": "1991-04-12",
+   "legacy_pis": [
+    "Flagg"
+   ],
+   "existing": "SWADE N",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "row": 36,
+   "start": "1991-11-19",
+   "end": "1991-11-21",
+   "legacy_pis": [
+    "Pliskaln, C"
+   ],
+   "existing": "PILSKALN C",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "row": 43,
+   "start": "1992-02-27",
+   "end": "1992-03-02",
+   "legacy_pis": [
+    "Van Peters"
+   ],
+   "existing": "VAN PETERS W",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "row": 67,
+   "start": "1992-09-01",
+   "end": "1992-09-03",
+   "legacy_pis": [
+    "Tsuju, F"
+   ],
+   "existing": "TSUJI F",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "row": 87,
+   "start": "1993-11-15",
+   "end": "1993-11-23",
+   "legacy_pis": [
+    "Smith, K"
+   ],
+   "existing": "Stevenson J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "row": 288,
+   "start": "1998-02-21",
+   "end": "1998-02-23",
+   "legacy_pis": [
+    "Sta Barbara 02"
+   ],
+   "existing": "Bernhard J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0151",
+   "row": 151,
+   "start": "1997-12-02",
+   "end": "1997-12-05",
+   "legacy_pis": [
+    "Wiegert"
+   ],
+   "existing": "WIEGERT R",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0580",
+   "row": 61,
+   "start": "1997-06-17",
+   "end": "1997-06-19",
+   "legacy_pis": [
+    "CULBERTSON"
+   ],
+   "existing": "MONTAGNA P",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-0580",
+   "row": 106,
+   "start": "1998-08-14",
+   "end": "1998-08-21",
+   "legacy_pis": [
+    "Culbertson"
+   ],
+   "existing": "CULBERTSON J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  },
+  {
+   "vessel_id": "MV-1063",
+   "row": 45,
+   "start": "1993-11-29",
+   "end": "1993-12-17",
+   "legacy_pis": [
+    "Learned, J/Nowell, A"
+   ],
+   "existing": "Learned J",
+   "reason": "existing chief disagrees with ship_sched PI"
+  }
+ ],
+ "ambiguous_sample": [
+  {
+   "vessel_id": "MV-0695",
+   "row": 201,
+   "start": "1998-09-07",
+   "end": "1998-09-09",
+   "legacy_pis": [
+    "O'Sullivan",
+    "O'sullivan, J"
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 202,
+   "start": "1998-09-07",
+   "end": "1998-09-09",
+   "legacy_pis": [
+    "O'Sullivan",
+    "O'sullivan, J"
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 243,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 244,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 245,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 246,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 247,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 248,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 249,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 250,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 251,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 252,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 253,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 254,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 255,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 256,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 257,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 258,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 259,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 260,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 261,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 262,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 263,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 264,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 265,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 266,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 267,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 268,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 269,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 270,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 271,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 272,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 273,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 274,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 275,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 276,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 277,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 278,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 279,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 282,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 285,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 286,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 287,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 288,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 289,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 290,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 291,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 292,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 293,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "row": 294,
+   "start": "2000-01-01",
+   "end": "2000-12-31",
+   "legacy_pis": [
+    "Babcock, J.",
+    "Chadwell, D.",
+    "Collins, C.",
+    "Constable, S.",
+    "D'Spain, G.",
+    "Frank, T.",
+    "Jaffe, J.",
+    "Keeling, R.",
+    "Ohman, M.",
+    "Smith, K.",
+    "Taylor, P.",
+    "Zumberge, M."
+   ],
+   "reason": "more than one PI on the matching ship_sched rows"
+  }
+ ],
+ "ambiguous_count": 2296,
+ "no_ship": [
+  {
+   "vessel_id": "MV-0499",
+   "row": 0,
+   "start": "2000-09-21",
+   "end": "2000-11-01"
+  },
+  {
+   "vessel_id": "MV-0499",
+   "row": 1,
+   "start": "2001-10-10",
+   "end": "2001-10-24"
+  }
+ ],
+ "skipped_person": []
+}

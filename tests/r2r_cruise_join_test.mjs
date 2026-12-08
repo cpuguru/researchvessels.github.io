@@ -65,7 +65,7 @@ ok('source credits R2R and adds no cruise rows',
   &&review.counts.linked_by_cruise_id===0&&review.counts.linked_by_dates===3146
   &&review.counts.linked_exact_dates===2405&&review.counts.linked_partial_overlap===741
   &&review.counts.ambiguous_legacy_rows===2561&&review.counts.ambiguous_r2r_cruises===1210
-  &&review.counts.cruise_id_text_not_linked===6&&review.counts.endpoint_only===9
+  &&review.counts.cruise_id_text_not_linked===7&&review.counts.endpoint_only===9
   &&review.counts.kept_unmatched_ships===7&&review.counts.stage1_ships===45
   &&review.counts.ships_without_legacy_cruises===14
   &&/Rolling Deck to Repository \(R2R\)/.test(cruises.source)

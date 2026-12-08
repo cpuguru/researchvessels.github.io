@@ -53,6 +53,8 @@ REPORT_JSON = ROOT / "data" / "sources" / "unols_wayback" / "merge_report.json"
 SOURCE_README = ROOT / "data" / "sources" / "unols_wayback" / "README.md"
 REVIEW_CSV = ROOT / "data" / "review" / "unols_unmatched_1991_2007.csv"
 REVIEW_README = ROOT / "data" / "review" / "README.md"
+ADDED_ROWS_JSON = ROOT / "data" / "sources" / "legacy_ship_sched" / "added_rows.json"
+PI_FILLS_JSON = ROOT / "data" / "sources" / "legacy_ship_sched" / "pi_fills.json"
 
 JS_HEADER = (
     "/* Generated from data/cruises.json so pages work when opened from disk (file://). */\n"
@@ -1032,6 +1034,44 @@ Recovered rows: {report['recovered_rows']}. Matched to one legacy cruise: {repor
 """
 
 
+def load_added_pairs() -> set[tuple[str, int]]:
+    if not ADDED_ROWS_JSON.is_file():
+        return set()
+    doc = json.loads(ADDED_ROWS_JSON.read_text(encoding="utf-8"))
+    pairs = set()
+    for item in doc.get("added") or []:
+        vid = item.get("vessel_id")
+        row = item.get("row")
+        if isinstance(vid, str) and isinstance(row, int):
+            pairs.add((vid, row))
+    return pairs
+
+
+def load_pi_fills() -> dict[tuple[str, int], str]:
+    if not PI_FILLS_JSON.is_file():
+        return {}
+    doc = json.loads(PI_FILLS_JSON.read_text(encoding="utf-8"))
+    fills = {}
+    for item in doc.get("fills") or []:
+        vid = item.get("vessel_id")
+        row = item.get("row")
+        chief = item.get("chief_scientist")
+        if isinstance(vid, str) and isinstance(row, int) and isinstance(chief, str) and chief.strip():
+            fills[(vid, row)] = chief
+    return fills
+
+
+def core_cruises(cruises: dict, added: set[tuple[str, int]]) -> dict:
+    if not added:
+        return cruises
+    out = {}
+    for vid, rows in cruises.items():
+        kept = [row for i, row in enumerate(rows) if (vid, i) not in added]
+        if kept:
+            out[vid] = kept
+    return out
+
+
 def check() -> None:
     errors = []
 
@@ -1049,7 +1089,10 @@ def check() -> None:
         raise SystemExit(f"could not read digest or provenance: {exc}") from exc
 
     fields = cruises_obj.get("fields")
-    cruises = cruises_obj.get("cruises")
+    cruises_all = cruises_obj.get("cruises")
+    added_pairs = load_added_pairs()
+    pi_fills = load_pi_fills()
+    cruises = core_cruises(cruises_all if isinstance(cruises_all, dict) else {}, added_pairs)
     base_fields = ORIGINAL_FIELDS + [CHIEF_FIELD]
     if fields != base_fields and fields != base_fields + JOIN_FIELDS:
         fail(f"fields are {fields}")
@@ -1064,7 +1107,8 @@ def check() -> None:
     if digest.get("row_count") != EXPECTED_ROWS:
         fail("digest row_count does not match the expected legacy count")
     index_of = {name: i for i, name in enumerate(fields or [])}
-    for vid, rows in cruises.items():
+    source_all = cruises_all if isinstance(cruises_all, dict) else {}
+    for vid, rows in source_all.items():
         if not isinstance(rows, list):
             fail(f"{vid} cruises are not a list")
             continue
@@ -1146,6 +1190,7 @@ def check() -> None:
             if not note.startswith("UNOLS archived schedule via Wayback"):
                 fail(f"provenance note for {item.get('vessel_id')} row {item.get('row')} is missing the source label")
         seen_chiefs = 0
+        extra_chiefs = 0
         for vid, rows in cruises.items():
             for i, row in enumerate(rows):
                 chief = row[index_of[CHIEF_FIELD]]
@@ -1154,9 +1199,13 @@ def check() -> None:
                         fail(f"{vid} row {i} provenance claims a chief scientist but the cell is empty")
                     continue
                 seen_chiefs += 1
-                if chief_from_prov.get((vid, i)) != chief:
-                    fail(f"{vid} row {i} chief scientist {chief!r} has no matching provenance entry")
-        if seen_chiefs != len(chief_from_prov):
+                if chief_from_prov.get((vid, i)) == chief:
+                    continue
+                if pi_fills.get((vid, i)) == chief:
+                    extra_chiefs += 1
+                    continue
+                fail(f"{vid} row {i} chief scientist {chief!r} has no matching provenance entry")
+        if seen_chiefs != len(chief_from_prov) + extra_chiefs:
             fail("provenance chief count does not match cruises.json")
 
     js_text = CRUISES_JS.read_text(encoding="utf-8")
