@@ -10,7 +10,7 @@
   }
  ],
  "issue_140_international_count_claimed": 19,
- "international_same_name_group_count": 20,
+ "international_same_name_group_count": 23,
  "known_same_name_groups": [
   {
    "key": "aldebaran",
@@ -52,6 +52,44 @@
     "NATO",
     "United States",
     "Italy"
+   ]
+  },
+  {
+   "key": "ammiraglio magnaghi",
+   "ids": [
+    "MV-1263",
+    "MV-1457"
+   ],
+   "names": [
+    "Ammiraglio Magnaghi",
+    "Ammiraglio Magnaghi"
+   ],
+   "imos": [
+    "8642751",
+    null
+   ],
+   "countries": [
+    "Italy",
+    "Italy"
+   ]
+  },
+  {
+   "key": "aurora",
+   "ids": [
+    "MV-1248",
+    "MV-1380"
+   ],
+   "names": [
+    "Aurora",
+    "Aurora"
+   ],
+   "imos": [
+    "9681596",
+    "5280875"
+   ],
+   "countries": [
+    "Denmark",
+    "Norway"
    ]
   },
   {
@@ -128,6 +166,25 @@
    "countries": [
     "United Kingdom",
     "United Kingdom"
+   ]
+  },
+  {
+   "key": "fugro mercator",
+   "ids": [
+    "MV-1317",
+    "MV-1419"
+   ],
+   "names": [
+    "Fugro Mercator",
+    "Fugro Mercator"
+   ],
+   "imos": [
+    "9299977",
+    "6825191"
+   ],
+   "countries": [
+    "Bahamas",
+    "Bahamas"
    ]
   },
   {
@@ -607,6 +664,25 @@
    "countries": [
     "United Kingdom",
     "Croatia"
+   ]
+  },
+  {
+   "key": "wakatake maru",
+   "ids": [
+    "MV-1266",
+    "MV-1374"
+   ],
+   "names": [
+    "WAKATAKE MARU",
+    "WAKATAKE MARU"
+   ],
+   "imos": [
+    "9799472",
+    "9152428"
+   ],
+   "countries": [
+    "Japan",
+    "Japan"
    ]
   },
   {

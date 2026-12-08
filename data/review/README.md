@@ -30,6 +30,10 @@ Stage B (owner decisions 5 December 2026) promotes accepted rows to `data/underw
 
 `id_crosswalk_applied.json` is the reviewed high and medium confidence rows that were written into `data/vessels.json`. `id_crosswalk_conflicts.json` is what remains: low confidence rows, rows marked needs human check, and the IMO rows, which were not changed. `id_crosswalk_duplicates.json` lists Arne Tiselius (MV-0099 and MV-0100) and Muikku (MV-0657 and MV-0658). Those records were not merged.
 
+## ICES SHIPC, 8 December 2026
+
+`ices_shipc_applied.json` is the exact-match identifier fills and the class 31 ships added from the 2026-12-08 ICES SHIPC dump (`tools/apply_ices_shipc.py`). `ices_shipc_held.md` is what was not applied: ambiguous matches, class 31 without IMO, class 34 and 3D, keyword hints, deprecated entries, named collisions, and platform-name hits. Historic class 31 hulls with a valid IMO were added on purpose so scientists can match published data to the ship that collected it. The 2026-12-04 `id_sources.json` snapshot was not rewritten.
+
 ## Provenance
 
 These rows come from UNOLS ship-schedule PDFs for 1991 through 2007. The year index pages on unols.org are behind an Access Denied wall (confirmed 1 December 2026). The PDFs were recovered from Wayback Machine captures of those year pages, using the `id_` capture URL, and from the public PDF URL when unols.org still returned the file. Nothing here was taken from a logged-in session.

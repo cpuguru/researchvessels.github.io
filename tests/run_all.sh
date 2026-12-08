@@ -88,6 +88,7 @@ run a11y_test BASE=$B timeout 600 node tests/a11y_test.mjs
 run r2r_batch_test BASE=$B timeout 600 node tests/r2r_batch_test.mjs
 run id_crosswalk_test BASE=$B timeout 600 node tests/id_crosswalk_test.mjs
 run imo_collision_test timeout 60 node tests/imo_collision_test.mjs
+run ices_shipc_test BASE=$B timeout 180 node tests/ices_shipc_test.mjs
 run core_europe_test BASE=$B timeout 600 node tests/core_europe_test.mjs
 run europe_phase1b_test BASE=$B timeout 600 node tests/europe_phase1b_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs

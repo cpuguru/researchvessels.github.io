@@ -1,10 +1,10 @@
 {
  "schema": "rv-vessel-specs-coverage/2026-12",
  "extracted": "2026-12-04",
- "directory_ships": 1260,
+ "directory_ships": 1479,
  "with_any_spec": 60,
  "histogram_fields_filled": {
-  "0": 1200,
+  "0": 1419,
   "2": 1,
   "3": 14,
   "4": 2,
@@ -168,7 +168,7 @@
    "reason": "Joined MV-0051 Alpha Crucis by imo, but the names do not share a word, so the dimensions were not copied."
   }
  ],
- "not_covered_count": 1139,
+ "not_covered_count": 1358,
  "not_covered": [
   {
    "id": "MV-0001",
@@ -8141,6 +8141,1539 @@
    "name": "Discovery",
    "country": "United Kingdom",
    "operator": "National Oceanography Centre (NOC)",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1204",
+   "name": "EMS",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1205",
+   "name": "CORIOLIS",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1206",
+   "name": "OELAND",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1207",
+   "name": "Ludwig Prandtl",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1208",
+   "name": "Meerkatze",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1209",
+   "name": "Strelasund",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1210",
+   "name": "SCHARHOERN",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1211",
+   "name": "ARKONA",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1212",
+   "name": "UTHOERN",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1213",
+   "name": "Beaufort",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1214",
+   "name": "Victor Angelescu",
+   "country": "Argentina",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1215",
+   "name": "BELGICA",
+   "country": "Belgium",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1216",
+   "name": "Pierre Petit",
+   "country": "Belgium",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1217",
+   "name": "Scheldewacht II",
+   "country": "Belgium",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1218",
+   "name": "Veremans",
+   "country": "Belgium",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1219",
+   "name": "CRUZEIRO DO SUL",
+   "country": "Brazil",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1220",
+   "name": "STRAIT EXPLORER",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1221",
+   "name": "GEORGE R. PEARKES",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1222",
+   "name": "DOMINION VICTORY",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1223",
+   "name": "NULIAJUK",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1224",
+   "name": "SIR JOHN FRANKLIN",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1225",
+   "name": "John Cabot",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1226",
+   "name": "Leim",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1227",
+   "name": "SIR WILFRID LAURIER",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1228",
+   "name": "MARTHA L. BLACK",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1229",
+   "name": "M. PERLEY",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1230",
+   "name": "CAPT JACQUES CARTIER",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1231",
+   "name": "PIERRE RADISSON",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1232",
+   "name": "NAMAO",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1233",
+   "name": "VLADYKOV",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1234",
+   "name": "Cabo de Hornos",
+   "country": "Chile",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1235",
+   "name": "OCEAN RESEARCHER I",
+   "country": "Taiwan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1236",
+   "name": "LEGEND",
+   "country": "Taiwan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1237",
+   "name": "GISANG 1",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1238",
+   "name": "HAE YANG 2000",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1239",
+   "name": "ISABU",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1240",
+   "name": "Tamgu 5",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1241",
+   "name": "Tamgu 8",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1242",
+   "name": "Sif",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1243",
+   "name": "Frigg",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1244",
+   "name": "JHC Miljoe",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1245",
+   "name": "TARAJOQ",
+   "country": "Greenland",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1246",
+   "name": "Reykjanes",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1247",
+   "name": "Salling",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1248",
+   "name": "Aurora",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1250",
+   "name": "WESTWARD WIND",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1251",
+   "name": "NORSEMAN",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1252",
+   "name": "BLAKE",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1253",
+   "name": "SEA SCOUT",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1254",
+   "name": "PACIFIC STORM",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1255",
+   "name": "GARDOUR",
+   "country": "France",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1256",
+   "name": "ALFRED MERLIN",
+   "country": "France",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1257",
+   "name": "SAGAR MANJUSHA",
+   "country": "India",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1258",
+   "name": "Sindhu Sadhana",
+   "country": "India",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1259",
+   "name": "GEOMARIN III",
+   "country": "Indonesia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1260",
+   "name": "SAMUDERA",
+   "country": "Indonesia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1261",
+   "name": "KEARY",
+   "country": "Ireland",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1262",
+   "name": "ONDINE JULE",
+   "country": "Ireland",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1263",
+   "name": "Ammiraglio Magnaghi",
+   "country": "Italy",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1264",
+   "name": "Minerva Uno",
+   "country": "Italy",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1265",
+   "name": "SALVATORE LO BIANCO",
+   "country": "Italy",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1266",
+   "name": "WAKATAKE MARU",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1267",
+   "name": "YUSHIN MARU NO.3",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1268",
+   "name": "Geo Atlantic",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1269",
+   "name": "Gunnerus",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1270",
+   "name": "Helmer Hanssen",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1271",
+   "name": "STRIL EXPLORER",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1272",
+   "name": "Nordsyssel",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1273",
+   "name": "Rig Supporter",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1274",
+   "name": "SEAZIP FIX",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1275",
+   "name": "OCTANS",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1276",
+   "name": "ESPERANZA",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1277",
+   "name": "ASTERIAS",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1278",
+   "name": "Patriot",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1279",
+   "name": "L'ESPOIR",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1280",
+   "name": "Braveheart Spirit",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1281",
+   "name": "ARCTIC SUNRISE",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1282",
+   "name": "JOSE OLAYA BALANDRA",
+   "country": "Peru",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1283",
+   "name": "LUIS FLORES PORTUGAL",
+   "country": "Peru",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1284",
+   "name": "HORYZONT II",
+   "country": "Poland",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1285",
+   "name": "Kommandor Iona",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1286",
+   "name": "Plymouth Quest",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1287",
+   "name": "EGS Pioneer",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1288",
+   "name": "HAI YANG SI HAO",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1289",
+   "name": "XIANG YANG HONG 06",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1290",
+   "name": "Jia Geng",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1291",
+   "name": "Bin Hai 511",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1292",
+   "name": "DONG FANG HONG 3",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1293",
+   "name": "SHI YAN 6",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1294",
+   "name": "DA YANG HAO",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1295",
+   "name": "KE XUE",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1296",
+   "name": "Ke Xue Yi Hao",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1297",
+   "name": "KE XUE SAN HAO",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1298",
+   "name": "SHI YAN 1",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1299",
+   "name": "HAIYANG DIZHI LIUHAO",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1300",
+   "name": "XIANG YANG HONG 18",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1301",
+   "name": "XIANG YANG HONG 03",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1302",
+   "name": "SHI YAN 3",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1303",
+   "name": "XIANG YANG HONG 01",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1304",
+   "name": "DAYANG YIHAO",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1305",
+   "name": "ICEBEAM",
+   "country": "Sweden",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1306",
+   "name": "SCANDICA",
+   "country": "Sweden",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1307",
+   "name": "Triad",
+   "country": "Sweden",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1308",
+   "name": "HANNIBAL",
+   "country": "Tunisia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1309",
+   "name": "BILIM-2",
+   "country": "Turkey",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1310",
+   "name": "ATNA",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1311",
+   "name": "S. A. Agulhas II",
+   "country": "South Africa",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1312",
+   "name": "ELLEN KHUZWAYO",
+   "country": "South Africa",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1313",
+   "name": "M. S. BENYAHIA",
+   "country": "Algeria",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1314",
+   "name": "Alif Hajiyev",
+   "country": "Azerbaijan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1315",
+   "name": "GILAVAR",
+   "country": "Azerbaijan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1316",
+   "name": "SANCO ATLANTIC",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1317",
+   "name": "Fugro Mercator",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1318",
+   "name": "Fugro Pioneer",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1319",
+   "name": "SW COOK",
+   "country": "Cyprus",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1320",
+   "name": "SALME",
+   "country": "Estonia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1321",
+   "name": "Sir David Attenborough",
+   "country": "Falkland Islands (the) [Malvinas]",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1322",
+   "name": "POLARFRONT",
+   "country": "Faroe Islands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1323",
+   "name": "Fugro Helmert",
+   "country": "Gibraltar",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1324",
+   "name": "PANGAEA OCEAN EXPLORER",
+   "country": "Jamaica",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1325",
+   "name": "Madog",
+   "country": "Saint Kitts and Nevis",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1326",
+   "name": "Mintis",
+   "country": "Lithuania",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1327",
+   "name": "VEJUNAS",
+   "country": "Lithuania",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1328",
+   "name": "Vetra",
+   "country": "Lithuania",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1329",
+   "name": "Geo Ocean IV",
+   "country": "Luxembourg",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1330",
+   "name": "GEO OCEAN V",
+   "country": "Luxembourg",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1331",
+   "name": "MARKAB",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1332",
+   "name": "Situla",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1333",
+   "name": "BREAKER",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1334",
+   "name": "GULF PROVIDER",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1335",
+   "name": "GECO TRITON",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1336",
+   "name": "WESTERN PATRIOT",
+   "country": "Panama",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1337",
+   "name": "WESTERN VENTURER",
+   "country": "Papua New Guinea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1338",
+   "name": "Akademik Nemchinov",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1339",
+   "name": "Akvanavt",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1340",
+   "name": "Akademik Lazarev",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1341",
+   "name": "AKADEMIK TRYOSHNIKOV",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1342",
+   "name": "VILNYUS",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1343",
+   "name": "JAKOV SMIRNITSKIY",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1344",
+   "name": "Mezen",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1345",
+   "name": "PROFESSOR SHTOKMAN",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1346",
+   "name": "Professor Polshkov",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1347",
+   "name": "AKADEMIK FERSMAN",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1348",
+   "name": "Vladimir Parshin",
+   "country": "Ukraine",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1349",
+   "name": "IGNAT PAVLYUCHENKOV",
+   "country": "Ukraine",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1350",
+   "name": "OCEAN STALWART",
+   "country": "Vanuatu",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1351",
+   "name": "HAITHABU",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1352",
+   "name": "Prospekta",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1353",
+   "name": "VICTOR HENSEN",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1354",
+   "name": "Walther Herwig II",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1355",
+   "name": "ERNST HAECKEL",
+   "country": "Germany",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1356",
+   "name": "Recteur Dubuisson",
+   "country": "France",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1357",
+   "name": "Paster Pype",
+   "country": "Belgium",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1358",
+   "name": "BRANDAL",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1359",
+   "name": "DAWSON",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1360",
+   "name": "LADY HAMMOND",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1361",
+   "name": "LAYMORE",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1362",
+   "name": "MAXWELL",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1363",
+   "name": "G. B. REED",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1364",
+   "name": "Ocean Researcher V",
+   "country": "Taiwan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1365",
+   "name": "Tamgu 1",
+   "country": "South Korea",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1366",
+   "name": "JENS CHRISTIAN SVABO",
+   "country": "Denmark",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1367",
+   "name": "CAPE FLATTERY",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1368",
+   "name": "OCEAN VERITAS",
+   "country": "United States",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1369",
+   "name": "LA PERLE",
+   "country": "France",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1370",
+   "name": "BANNOCK",
+   "country": "Italy",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1371",
+   "name": "GENYO MARU",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1372",
+   "name": "BOSEI MARU NO. 2",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1373",
+   "name": "HAKUREI MARU NO.2",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1374",
+   "name": "WAKATAKE MARU",
+   "country": "Japan",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1375",
+   "name": "SARSEN",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1376",
+   "name": "OSCAR SUND",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1377",
+   "name": "Polar Circle",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1378",
+   "name": "POLARBJOERN",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1379",
+   "name": "PEDER RONNESTAD",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1380",
+   "name": "Aurora",
+   "country": "Norway",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1381",
+   "name": "AORAKI",
+   "country": "New Zealand",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1382",
+   "name": "RAPUHIA",
+   "country": "New Zealand",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1383",
+   "name": "TRIDENS 1",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1384",
+   "name": "TYRO",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1385",
+   "name": "WILLEM BEUKELSZ",
+   "country": "Netherlands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1386",
+   "name": "HYDROMET",
+   "country": "Poland",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1387",
+   "name": "STARELLA",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1388",
+   "name": "CORELLA",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1389",
+   "name": "EDWARD FORBES",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1390",
+   "name": "GARDLINE ENDURER",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1391",
+   "name": "FALKLANDS PROTECTOR",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1392",
+   "name": "JOHN BISCOE",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1393",
+   "name": "JOHN MURRAY",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1394",
+   "name": "PETREL",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1395",
+   "name": "Sperus",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1396",
+   "name": "SIR WILLIAM HARDY",
+   "country": "United Kingdom",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1397",
+   "name": "DONG FANG HONG",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1398",
+   "name": "XIANG YANG HONG 10",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1399",
+   "name": "Ke Xue Er Hao",
+   "country": "China",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1400",
+   "name": "ANTARKTIKA",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1401",
+   "name": "KARTESH",
+   "country": "Russia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1402",
+   "name": "AKADEMIK BERG",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1403",
+   "name": "AKADEMIK A. KOVALEVSKIY",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1404",
+   "name": "SKIF",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1405",
+   "name": "PROFESSOR KOLESNIKOV",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1406",
+   "name": "ERNST KRENKEL",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1407",
+   "name": "DMITRY MENDELEYEV",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1408",
+   "name": "MUSSON",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1409",
+   "name": "BALTIJAS ZVAIGZNE",
+   "country": "Latvia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1410",
+   "name": "NAUKA",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1411",
+   "name": "METAN",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1412",
+   "name": "Passat",
+   "country": "Ukraine",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1413",
+   "name": "U.M. SHOKALSKIY",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1414",
+   "name": "VIKTOR BUGAYEV",
+   "country": "Ukraine",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1415",
+   "name": "PROFESSOR VIZE",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1416",
+   "name": "LEONID MOROZOV",
+   "country": "USSR",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1417",
+   "name": "Yakov Gakkel",
+   "country": "Ukraine",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1418",
+   "name": "POLARCUS ALIMA",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1419",
+   "name": "Fugro Mercator",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1420",
+   "name": "KOMMANDOR JACK",
+   "country": "Bahamas",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1421",
+   "name": "Lone Ranger",
+   "country": "Cayman Islands",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1422",
+   "name": "BALTIJAS PETNIEKS",
+   "country": "Latvia",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1423",
+   "name": "Sea Searcher",
+   "country": "Panama",
+   "operator": null,
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   }
  ]

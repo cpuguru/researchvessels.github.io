@@ -1551,6 +1551,12 @@ def page_html(cat: Catalog, vid: str) -> str:
     if ices:
         href = "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/"
         ices_html = link(href, ices)
+    former_ices = vessel.get("ices_former") if isinstance(vessel.get("ices_former"), list) else []
+    ices_former_html = ", ".join(
+        link("https://vocab.nerc.ac.uk/collection/C17/current/" + code + "/", code)
+        for code in former_ices
+        if re.fullmatch(r"[0-9A-Z]{4}", str(code or ""))
+    )
     wod = str(vessel.get("wod") or "")
     wod_html = ""
     if re.fullmatch(r"[1-9][0-9]{0,5}", wod):
@@ -1635,6 +1641,7 @@ def page_html(cat: Catalog, vid: str) -> str:
         ("Call sign", esc(vessel.get("cs")) if vessel.get("cs") else ""),
         ("Former call sign", esc(vessel.get("cs_former")) if isinstance(vessel.get("cs_former"), str) and vessel.get("cs_former") else ""),
         ("ICES platform code", ices_html),
+        ("Former ICES platform code", ices_former_html),
         ("WOD platform code", wod_html),
         ("Hull number", esc(vessel.get("hull")) if vessel.get("hull") else ""),
         ("Also written", esc(also) if also else ""),

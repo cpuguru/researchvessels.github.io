@@ -1,0 +1,2610 @@
+{
+ "as_of": "2026-12-08",
+ "source": "ICES SHIPC",
+ "guid": "7f9a91e1-fb57-464a-8eb0-697e4b0235b5",
+ "fetched": "2026-12-08T17:45Z to 17:55Z",
+ "note": "Step 1 fills empty ices, imo and cs on exact matches. Step 2 adds class 31 ships with a valid IMO and no registry IMO collision. Same-IMO SHIPC pairs are one hull: extra codes go on ices_former.",
+ "counts": {
+  "ices_fills": 17,
+  "imo_fills": 9,
+  "cs_fills": 3,
+  "cs_former_fills": 1,
+  "ices_former_fills": 31,
+  "new_ships": 220,
+  "new_historic": 73,
+  "new_listed": 147,
+  "new_id_first": "MV-1204",
+  "new_id_last": "MV-1423",
+  "shipc_class31_imo_rows": 239,
+  "unique_imos": 220
+ },
+ "ices_fills": [
+  {
+   "id": "MV-0003",
+   "name": "Aade",
+   "ices": "06AE",
+   "from": "AADE"
+  },
+  {
+   "id": "MV-1146",
+   "name": "Wilfred Templeman (CCGS)",
+   "ices": "181C",
+   "from": "WILFRED TEMPLEMAN"
+  },
+  {
+   "id": "MV-0171",
+   "name": "Calanus II (CCGS)",
+   "ices": "18CN",
+   "from": "CALANUS II"
+  },
+  {
+   "id": "MV-0335",
+   "name": "Frederick G. Creed (CCGS)",
+   "ices": "18FC",
+   "from": "FREDERICK G. CREED"
+  },
+  {
+   "id": "MV-0610",
+   "name": "Matthew (CCGS)",
+   "ices": "18MH",
+   "from": "MATTHEW"
+  },
+  {
+   "id": "MV-0686",
+   "name": "Navicula (CCGS)",
+   "ices": "18NA",
+   "from": "NAVICULA"
+  },
+  {
+   "id": "MV-0042",
+   "name": "Alfred Needler (CCGS)",
+   "ices": "18NE",
+   "from": "ALFRED NEEDLER"
+  },
+  {
+   "id": "MV-0781",
+   "name": "Parizeau (CCGS)",
+   "ices": "18PZ",
+   "from": "PARIZEAU"
+  },
+  {
+   "id": "MV-1124",
+   "name": "W. E. Ricker (CCGS)",
+   "ices": "18RK",
+   "from": "W. E. RICKER"
+  },
+  {
+   "id": "MV-1054",
+   "name": "Teleost (CCGS)",
+   "ices": "18TL",
+   "from": "TELEOST"
+  },
+  {
+   "id": "MV-0286",
+   "name": "Eeva",
+   "ices": "29EV",
+   "from": "Eeva"
+  },
+  {
+   "id": "MV-0666",
+   "name": "Mytilus",
+   "ices": "29MY",
+   "from": "Mytilus"
+  },
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "ices": "33WW",
+   "from": "Ferrel"
+  },
+  {
+   "id": "MV-0247",
+   "name": "David Starr Jordan",
+   "ices": "31JD",
+   "from": "DAVID STARR JORDAN"
+  },
+  {
+   "id": "MV-0246",
+   "name": "David Packard",
+   "ices": "39JD",
+   "from": "DAVID PACKARD"
+  },
+  {
+   "id": "MV-0492",
+   "name": "Kaharoa II",
+   "ices": "61KK",
+   "from": "KAHAROA II"
+  },
+  {
+   "id": "MV-0939",
+   "name": "Sea vigil",
+   "ices": "74S9",
+   "from": "SEA VIGIL"
+  }
+ ],
+ "imo_fills": [
+  {
+   "id": "MV-1146",
+   "name": "Wilfred Templeman (CCGS)",
+   "imo": "7907099"
+  },
+  {
+   "id": "MV-0171",
+   "name": "Calanus II (CCGS)",
+   "imo": "9046978"
+  },
+  {
+   "id": "MV-0335",
+   "name": "Frederick G. Creed (CCGS)",
+   "imo": "8944496"
+  },
+  {
+   "id": "MV-0610",
+   "name": "Matthew (CCGS)",
+   "imo": "8806010"
+  },
+  {
+   "id": "MV-0042",
+   "name": "Alfred Needler (CCGS)",
+   "imo": "7907104"
+  },
+  {
+   "id": "MV-0781",
+   "name": "Parizeau (CCGS)",
+   "imo": "6711728"
+  },
+  {
+   "id": "MV-1124",
+   "name": "W. E. Ricker (CCGS)",
+   "imo": "7809364"
+  },
+  {
+   "id": "MV-1054",
+   "name": "Teleost (CCGS)",
+   "imo": "8714346"
+  },
+  {
+   "id": "MV-0338",
+   "name": "Fuji Maru",
+   "imo": "8717025"
+  }
+ ],
+ "cs_fills": [
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "cs": "WDD2305"
+  },
+  {
+   "id": "MV-0338",
+   "name": "Fuji Maru",
+   "cs": "JHOK"
+  },
+  {
+   "id": "MV-0492",
+   "name": "Kaharoa II",
+   "cs": "ZMNW"
+  }
+ ],
+ "cs_former_fills": [
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "cs_former": "WTEZ"
+  }
+ ],
+ "ices_former_fills": [
+  {
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese",
+   "ices_former": "06SC"
+  },
+  {
+   "id": "MV-0056",
+   "name": "Amundsen (CCGS)",
+   "ices_former": "18SZ"
+  },
+  {
+   "id": "MV-0335",
+   "name": "Frederick G. Creed (CCGS)",
+   "ices_former": "18FH"
+  },
+  {
+   "id": "MV-0610",
+   "name": "Matthew (CCGS)",
+   "ices_former": "18M3"
+  },
+  {
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "ices_former": "18OK"
+  },
+  {
+   "id": "MV-0381",
+   "name": "Gunnar Thorson",
+   "ices_former": "26GT"
+  },
+  {
+   "id": "MV-0318",
+   "name": "Ferrel",
+   "ices_former": "318L"
+  },
+  {
+   "id": "MV-0695",
+   "name": "New Horizon",
+   "ices_former": "39C2"
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "ices_former": "3360"
+  },
+  {
+   "id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "ices_former": "33EL"
+  },
+  {
+   "id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "ices_former": "33S2"
+  },
+  {
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "ices_former": "74WJ"
+  },
+  {
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "ices_former": "310D"
+  },
+  {
+   "id": "MV-0615",
+   "name": "McArthur II",
+   "ices_former": "MHTO"
+  },
+  {
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "ices_former": "33L6"
+  },
+  {
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "ices_former": "33KM"
+  },
+  {
+   "id": "MV-0668",
+   "name": "Nadir",
+   "ices_former": "MHGZ"
+  },
+  {
+   "id": "MV-1052",
+   "name": "Tara",
+   "ices_former": "35HI"
+  },
+  {
+   "id": "MV-0632",
+   "name": "Mirai",
+   "ices_former": "49MX"
+  },
+  {
+   "id": "MV-0632",
+   "name": "Mirai",
+   "ices_former": "49UD"
+  },
+  {
+   "id": "MV-0480",
+   "name": "JOIDES Resolution",
+   "ices_former": "54SD"
+  },
+  {
+   "id": "MV-0538",
+   "name": "Kristine Bonnevie",
+   "ices_former": "58D4"
+  },
+  {
+   "id": "MV-0638",
+   "name": "Mitra",
+   "ices_former": "PA7Y"
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "ices_former": "68UJ"
+  },
+  {
+   "id": "MV-0582",
+   "name": "Lough Foyle",
+   "ices_former": "74GG"
+  },
+  {
+   "id": "MV-0729",
+   "name": "OCEAN RESEARCHER",
+   "ices_former": "74AB"
+  },
+  {
+   "id": "MV-0994",
+   "name": "Skagerak",
+   "ices_former": "06HF"
+  },
+  {
+   "id": "MV-1109",
+   "name": "Vejas",
+   "ices_former": "90LV"
+  },
+  {
+   "id": "MV-1196",
+   "name": "OceanXplorer",
+   "ices_former": "MLUR"
+  },
+  {
+   "id": "MV-0841",
+   "name": "Professor Bogorov",
+   "ices_former": "9073"
+  },
+  {
+   "id": "MV-0855",
+   "name": "Professor Vodyanitskiy",
+   "ices_former": "90V2"
+  }
+ ],
+ "held_step1": [
+  {
+   "id": "MV-0337",
+   "ices": "06G2",
+   "name": "Fugro Gauss",
+   "shipc_name": "Gauss",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0839",
+   "ices": "06PK",
+   "name": "Professor A. Penck",
+   "shipc_name": "PROFESSOR ALBRECHT PENCK",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-1103",
+   "ices": "06UN",
+   "name": "Uthorn",
+   "shipc_name": "UTHOERN",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0839",
+   "ices": "07PE",
+   "name": "Professor A. Penck",
+   "shipc_name": "PROFESSOR ALBRECHT PENCK",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0155",
+   "ices": "11BE",
+   "name": "Borys Aleksandrov",
+   "shipc_name": "BELGICA",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0231",
+   "ices": "18OL",
+   "name": "Coriollis II",
+   "shipc_name": "Coriolis II",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-1042",
+   "ices": "26OI",
+   "name": "Søløven",
+   "shipc_name": "Soloven",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0563",
+   "ices": "314J",
+   "name": "Lee",
+   "shipc_name": "SAMUEL P. LEE",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0247",
+   "ices": "32I1",
+   "name": "David Starr Jordan",
+   "shipc_name": "OCEAN STARR",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-1149",
+   "ices": "33WO",
+   "name": "Wolstad",
+   "shipc_name": "WOLDSTAD",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0714",
+   "ices": "35CY",
+   "name": "Nour",
+   "shipc_name": "CRYOS",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-1068",
+   "ices": "46TO",
+   "name": "Thórunn Thórðardóttir",
+   "shipc_name": "THORUNN THORDARDOTTIR",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0304",
+   "ices": "48AZ",
+   "name": "Explora",
+   "shipc_name": "OGS EXPLORA",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0242",
+   "ices": "48DP",
+   "name": "Dallaporta",
+   "shipc_name": "G. DALLAPORTA",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0563",
+   "ices": "572N",
+   "name": "Lee",
+   "shipc_name": "ANTARES",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0390",
+   "ices": "58AA",
+   "name": "Hakon Mosby",
+   "shipc_name": "HAAKON MOSBY",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0814",
+   "ices": "58DI",
+   "name": "Polar Duke",
+   "shipc_name": "Duke",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0717",
+   "ices": "68GC",
+   "name": "NRP \"Almirante Gago Coutinho\"",
+   "shipc_name": "ALMIRANTE GAGO COUTINHO",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0706",
+   "ices": "74JC",
+   "name": "Noosfera",
+   "shipc_name": "JAMES CLARK ROSS",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0834",
+   "ices": "74M6",
+   "name": "Princess Royal",
+   "shipc_name": "The Princess Royal",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-1153",
+   "ices": "76X9",
+   "name": "Xiang Yang Hong No. 14",
+   "shipc_name": "XIANG YANG HONG 14",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0708",
+   "ices": "77FK",
+   "name": "Northern Franklin",
+   "shipc_name": "Franklin",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0006",
+   "ices": "90LA",
+   "name": "Academik M. A. Lavrentiev",
+   "shipc_name": "AKADEMIK M.A. LAVRENTIEV",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0843",
+   "ices": "90ZH",
+   "name": "Professor Kaganovsky",
+   "shipc_name": "PROFESSOR KAGANOVSKIY",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0021",
+   "ices": "RUAG",
+   "name": "Akademik Golitsyn",
+   "shipc_name": "Akademik Golitsin",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0006",
+   "ices": "RUAV",
+   "name": "Academik M. A. Lavrentiev",
+   "shipc_name": "Akademik M. A. Lavrentiev",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0843",
+   "ices": "RUPJ",
+   "name": "Professor Kaganovsky",
+   "shipc_name": "Professor Kaganovskiy",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0020",
+   "ices": "RUQL",
+   "name": "Akademik Fedorov",
+   "shipc_name": "AKADEMIK FYODOROV",
+   "why": "name does not match; listed for review"
+  },
+  {
+   "id": "MV-0563",
+   "ices": "314J",
+   "name": "Lee",
+   "shipc_name": "SAMUEL P. LEE",
+   "why": "named collision or name mismatch; not applied",
+   "diffs": ""
+  },
+  {
+   "id": "MV-0772",
+   "ices": "31M7",
+   "name": "Oyarvide",
+   "shipc_name": "MT. MITCHELL",
+   "why": "named collision or name mismatch; not applied",
+   "diffs": "call sign WTEG vs registry CWBH"
+  },
+  {
+   "id": "MV-0247",
+   "ices": "32I1",
+   "name": "David Starr Jordan",
+   "shipc_name": "OCEAN STARR",
+   "why": "named collision or name mismatch; not applied",
+   "diffs": "call sign WDG2073 vs registry WTDK"
+  },
+  {
+   "id": "MV-0563",
+   "ices": "572N",
+   "name": "Lee",
+   "shipc_name": "ANTARES",
+   "why": "named collision or name mismatch; not applied",
+   "diffs": ""
+  },
+  {
+   "id": "MV-0708",
+   "ices": "77FK",
+   "name": "Northern Franklin",
+   "shipc_name": "Franklin",
+   "why": "named collision or name mismatch; not applied",
+   "diffs": "call sign SEIN vs registry OZIH2"
+  }
+ ],
+ "new_ships": [
+  {
+   "id": "MV-1204",
+   "name": "EMS",
+   "imo": "8137574",
+   "ices": "06EM",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1934-"
+  },
+  {
+   "id": "MV-1205",
+   "name": "CORIOLIS",
+   "imo": "1029144",
+   "ices": "06FT",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2024-"
+  },
+  {
+   "id": "MV-1206",
+   "name": "OELAND",
+   "imo": "8324610",
+   "ices": "06LD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1985-"
+  },
+  {
+   "id": "MV-1207",
+   "name": "Ludwig Prandtl",
+   "imo": "8332320",
+   "ices": "06LO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1983-"
+  },
+  {
+   "id": "MV-1208",
+   "name": "Meerkatze",
+   "imo": "9421245",
+   "ices": "06N4",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1209",
+   "name": "Strelasund",
+   "imo": "9246956",
+   "ices": "06NR",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2003-"
+  },
+  {
+   "id": "MV-1210",
+   "name": "SCHARHOERN",
+   "imo": "7349455",
+   "ices": "06Q1",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1982-"
+  },
+  {
+   "id": "MV-1211",
+   "name": "ARKONA",
+   "imo": "9285811",
+   "ices": "06R7",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2004-"
+  },
+  {
+   "id": "MV-1212",
+   "name": "UTHOERN",
+   "imo": "9920710",
+   "ices": "06UC",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2023-"
+  },
+  {
+   "id": "MV-1213",
+   "name": "Beaufort",
+   "imo": "8895097",
+   "ices": "06WO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1214",
+   "name": "Victor Angelescu",
+   "imo": "9798820",
+   "ices": "08D8",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2017-"
+  },
+  {
+   "id": "MV-1215",
+   "name": "BELGICA",
+   "imo": "9871294",
+   "ices": "11BU",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2021-"
+  },
+  {
+   "id": "MV-1216",
+   "name": "Pierre Petit",
+   "imo": "1086752",
+   "ices": "11PP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1217",
+   "name": "Scheldewacht II",
+   "imo": "8006153",
+   "ices": "11SW",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1981-"
+  },
+  {
+   "id": "MV-1218",
+   "name": "Veremans",
+   "imo": "9013787",
+   "ices": "11VR",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1998-"
+  },
+  {
+   "id": "MV-1219",
+   "name": "CRUZEIRO DO SUL",
+   "imo": "8600246",
+   "ices": "14CS",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2008-"
+  },
+  {
+   "id": "MV-1220",
+   "name": "STRAIT EXPLORER",
+   "imo": "8023096",
+   "ices": "18D9",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1221",
+   "name": "GEORGE R. PEARKES",
+   "imo": "8320444",
+   "ices": "18GP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1986-"
+  },
+  {
+   "id": "MV-1222",
+   "name": "DOMINION VICTORY",
+   "imo": "6522713",
+   "ices": "18HK",
+   "historic": false,
+   "merged_codes": [
+    "18HH"
+   ],
+   "service_years": "1991-2004"
+  },
+  {
+   "id": "MV-1223",
+   "name": "NULIAJUK",
+   "imo": "9627277",
+   "ices": "18JH",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1224",
+   "name": "SIR JOHN FRANKLIN",
+   "imo": "9781839",
+   "ices": "18KD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1225",
+   "name": "John Cabot",
+   "imo": "9781853",
+   "ices": "18KF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2020-"
+  },
+  {
+   "id": "MV-1226",
+   "name": "Leim",
+   "imo": "9656163",
+   "ices": "18LO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2013-"
+  },
+  {
+   "id": "MV-1227",
+   "name": "SIR WILFRID LAURIER",
+   "imo": "8320456",
+   "ices": "18LU",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1986-"
+  },
+  {
+   "id": "MV-1228",
+   "name": "MARTHA L. BLACK",
+   "imo": "8320432",
+   "ices": "18MF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1985-"
+  },
+  {
+   "id": "MV-1229",
+   "name": "M. PERLEY",
+   "imo": "9656151",
+   "ices": "18MU",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1230",
+   "name": "CAPT JACQUES CARTIER",
+   "imo": "9781841",
+   "ices": "18QL",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1231",
+   "name": "PIERRE RADISSON",
+   "imo": "7510834",
+   "ices": "18RD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1978-"
+  },
+  {
+   "id": "MV-1232",
+   "name": "NAMAO",
+   "imo": "8624759",
+   "ices": "18U3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2005-"
+  },
+  {
+   "id": "MV-1233",
+   "name": "VLADYKOV",
+   "imo": "9656149",
+   "ices": "18VD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1234",
+   "name": "Cabo de Hornos",
+   "imo": "9495351",
+   "ices": "20NP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2013-"
+  },
+  {
+   "id": "MV-1235",
+   "name": "OCEAN RESEARCHER I",
+   "imo": "8316895",
+   "ices": "21OR",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1984-"
+  },
+  {
+   "id": "MV-1236",
+   "name": "LEGEND",
+   "imo": "9804100",
+   "ices": "21WD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2018-"
+  },
+  {
+   "id": "MV-1237",
+   "name": "GISANG 1",
+   "imo": "9588550",
+   "ices": "248K",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1238",
+   "name": "HAE YANG 2000",
+   "imo": "9126857",
+   "ices": "24GZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1995-"
+  },
+  {
+   "id": "MV-1239",
+   "name": "ISABU",
+   "imo": "9751042",
+   "ices": "24KX",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2016-"
+  },
+  {
+   "id": "MV-1240",
+   "name": "Tamgu 5",
+   "imo": "9063823",
+   "ices": "24T5",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2001-"
+  },
+  {
+   "id": "MV-1241",
+   "name": "Tamgu 8",
+   "imo": "9126821",
+   "ices": "24T8",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1995-"
+  },
+  {
+   "id": "MV-1242",
+   "name": "Sif",
+   "imo": "9638317",
+   "ices": "26DF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2021-"
+  },
+  {
+   "id": "MV-1243",
+   "name": "Frigg",
+   "imo": "9638305",
+   "ices": "26EF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2021-"
+  },
+  {
+   "id": "MV-1244",
+   "name": "JHC Miljoe",
+   "imo": "7303293",
+   "ices": "26JL",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1973-"
+  },
+  {
+   "id": "MV-1245",
+   "name": "TARAJOQ",
+   "imo": "9881225",
+   "ices": "26OO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2021-"
+  },
+  {
+   "id": "MV-1246",
+   "name": "Reykjanes",
+   "imo": "7392311",
+   "ices": "26RK",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1982-"
+  },
+  {
+   "id": "MV-1247",
+   "name": "Salling",
+   "imo": "7431571",
+   "ices": "26SB",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1983-"
+  },
+  {
+   "id": "MV-1248",
+   "name": "Aurora",
+   "imo": "9681596",
+   "ices": "26UO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1249",
+   "name": "Angeles Alvarino",
+   "imo": "9524645",
+   "ices": "29AJ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1250",
+   "name": "WESTWARD WIND",
+   "imo": "7743467",
+   "ices": "32OO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1978-"
+  },
+  {
+   "id": "MV-1251",
+   "name": "NORSEMAN",
+   "imo": "7942001",
+   "ices": "32T0",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2005-"
+  },
+  {
+   "id": "MV-1252",
+   "name": "BLAKE",
+   "imo": "9772694",
+   "ices": "335F",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1253",
+   "name": "SEA SCOUT",
+   "imo": "9601120",
+   "ices": "33J5",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1254",
+   "name": "PACIFIC STORM",
+   "imo": "7942685",
+   "ices": "33JV",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2001-"
+  },
+  {
+   "id": "MV-1255",
+   "name": "GARDOUR",
+   "imo": "7392842",
+   "ices": "35GA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1975-"
+  },
+  {
+   "id": "MV-1256",
+   "name": "ALFRED MERLIN",
+   "imo": "9908188",
+   "ices": "35OL",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2022-"
+  },
+  {
+   "id": "MV-1257",
+   "name": "SAGAR MANJUSHA",
+   "imo": "9342920",
+   "ices": "411S",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2006-"
+  },
+  {
+   "id": "MV-1258",
+   "name": "Sindhu Sadhana",
+   "imo": "9608855",
+   "ices": "41AZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2013-"
+  },
+  {
+   "id": "MV-1259",
+   "name": "GEOMARIN III",
+   "imo": "9499565",
+   "ices": "422S",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2008-"
+  },
+  {
+   "id": "MV-1260",
+   "name": "SAMUDERA",
+   "imo": "5309059",
+   "ices": "42SA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1952-"
+  },
+  {
+   "id": "MV-1261",
+   "name": "KEARY",
+   "imo": "9516210",
+   "ices": "45KY",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1262",
+   "name": "ONDINE JULE",
+   "imo": "9811139",
+   "ices": "45O3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2022-"
+  },
+  {
+   "id": "MV-1263",
+   "name": "Ammiraglio Magnaghi",
+   "imo": "8642751",
+   "ices": "48AA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1975-"
+  },
+  {
+   "id": "MV-1264",
+   "name": "Minerva Uno",
+   "imo": "9262077",
+   "ices": "48QL",
+   "historic": false,
+   "merged_codes": [
+    "48UN"
+   ],
+   "service_years": "2003-2010"
+  },
+  {
+   "id": "MV-1265",
+   "name": "SALVATORE LO BIANCO",
+   "imo": "6727973",
+   "ices": "48SB",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1976-"
+  },
+  {
+   "id": "MV-1266",
+   "name": "WAKATAKE MARU",
+   "imo": "9799472",
+   "ices": "4976",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2017-"
+  },
+  {
+   "id": "MV-1267",
+   "name": "YUSHIN MARU NO.3",
+   "imo": "9414096",
+   "ices": "49P3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2007-"
+  },
+  {
+   "id": "MV-1268",
+   "name": "Geo Atlantic",
+   "imo": "9190298",
+   "ices": "58GB",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2006-"
+  },
+  {
+   "id": "MV-1269",
+   "name": "Gunnerus",
+   "imo": "9371361",
+   "ices": "58GU",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2006-"
+  },
+  {
+   "id": "MV-1270",
+   "name": "Helmer Hanssen",
+   "imo": "8716655",
+   "ices": "58HJ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1271",
+   "name": "STRIL EXPLORER",
+   "imo": "9484845",
+   "ices": "58MZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1272",
+   "name": "Nordsyssel",
+   "imo": "8118994",
+   "ices": "58NM",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2002-"
+  },
+  {
+   "id": "MV-1273",
+   "name": "Rig Supporter",
+   "imo": "8028515",
+   "ices": "58RG",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2001-"
+  },
+  {
+   "id": "MV-1274",
+   "name": "SEAZIP FIX",
+   "imo": "8019409",
+   "ices": "6454",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2018-"
+  },
+  {
+   "id": "MV-1275",
+   "name": "OCTANS",
+   "imo": "7013898",
+   "ices": "64CD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1977-"
+  },
+  {
+   "id": "MV-1276",
+   "name": "ESPERANZA",
+   "imo": "8404599",
+   "ices": "64EZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2002-"
+  },
+  {
+   "id": "MV-1277",
+   "name": "ASTERIAS",
+   "imo": "8943545",
+   "ices": "64GO",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1998-"
+  },
+  {
+   "id": "MV-1278",
+   "name": "Patriot",
+   "imo": "9845245",
+   "ices": "64KP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2017-"
+  },
+  {
+   "id": "MV-1279",
+   "name": "L'ESPOIR",
+   "imo": "7024550",
+   "ices": "64LE",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1993-"
+  },
+  {
+   "id": "MV-1280",
+   "name": "Braveheart Spirit",
+   "imo": "9507049",
+   "ices": "64RL",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2022-"
+  },
+  {
+   "id": "MV-1281",
+   "name": "ARCTIC SUNRISE",
+   "imo": "7382902",
+   "ices": "64RW",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1995-"
+  },
+  {
+   "id": "MV-1282",
+   "name": "JOSE OLAYA BALANDRA",
+   "imo": "9174543",
+   "ices": "65GT",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1998-"
+  },
+  {
+   "id": "MV-1283",
+   "name": "LUIS FLORES PORTUGAL",
+   "imo": "9193537",
+   "ices": "65PD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1284",
+   "name": "HORYZONT II",
+   "imo": "9231925",
+   "ices": "67JK",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2000-"
+  },
+  {
+   "id": "MV-1285",
+   "name": "Kommandor Iona",
+   "imo": "8401999",
+   "ices": "74PK",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1286",
+   "name": "Plymouth Quest",
+   "imo": "9224178",
+   "ices": "74PQ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2004-"
+  },
+  {
+   "id": "MV-1287",
+   "name": "EGS Pioneer",
+   "imo": "7382926",
+   "ices": "74Y3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1288",
+   "name": "HAI YANG SI HAO",
+   "imo": "8620399",
+   "ices": "762I",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1980-"
+  },
+  {
+   "id": "MV-1289",
+   "name": "XIANG YANG HONG 06",
+   "imo": "8875011",
+   "ices": "7636",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1290",
+   "name": "Jia Geng",
+   "imo": "9776640",
+   "ices": "7672",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2017-"
+  },
+  {
+   "id": "MV-1291",
+   "name": "Bin Hai 511",
+   "imo": "7800277",
+   "ices": "76BA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1978-"
+  },
+  {
+   "id": "MV-1292",
+   "name": "DONG FANG HONG 3",
+   "imo": "9801110",
+   "ices": "76GJ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1293",
+   "name": "SHI YAN 6",
+   "imo": "9904247",
+   "ices": "76HC",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2020-"
+  },
+  {
+   "id": "MV-1294",
+   "name": "DA YANG HAO",
+   "imo": "9861342",
+   "ices": "76IV",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1295",
+   "name": "KE XUE",
+   "imo": "9643788",
+   "ices": "76K5",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1296",
+   "name": "Ke Xue Yi Hao",
+   "imo": "8427034",
+   "ices": "76SC",
+   "historic": false,
+   "merged_codes": [
+    "76KE"
+   ],
+   "service_years": "1980-"
+  },
+  {
+   "id": "MV-1297",
+   "name": "KE XUE SAN HAO",
+   "imo": "9391892",
+   "ices": "76KX",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2006-"
+  },
+  {
+   "id": "MV-1298",
+   "name": "SHI YAN 1",
+   "imo": "9405758",
+   "ices": "76MK",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1299",
+   "name": "HAIYANG DIZHI LIUHAO",
+   "imo": "9549126",
+   "ices": "76NR",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1300",
+   "name": "XIANG YANG HONG 18",
+   "imo": "9769506",
+   "ices": "76OB",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2015-"
+  },
+  {
+   "id": "MV-1301",
+   "name": "XIANG YANG HONG 03",
+   "imo": "9779680",
+   "ices": "76T3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2016-"
+  },
+  {
+   "id": "MV-1302",
+   "name": "SHI YAN 3",
+   "imo": "8427046",
+   "ices": "76WJ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1981-"
+  },
+  {
+   "id": "MV-1303",
+   "name": "XIANG YANG HONG 01",
+   "imo": "9779692",
+   "ices": "76WM",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2016-"
+  },
+  {
+   "id": "MV-1304",
+   "name": "DAYANG YIHAO",
+   "imo": "8226961",
+   "ices": "76YT",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1995-"
+  },
+  {
+   "id": "MV-1305",
+   "name": "ICEBEAM",
+   "imo": "7638416",
+   "ices": "77MM",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1306",
+   "name": "SCANDICA",
+   "imo": "8129383",
+   "ices": "77SA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1983-"
+  },
+  {
+   "id": "MV-1307",
+   "name": "Triad",
+   "imo": "7105146",
+   "ices": "77TI",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1976-"
+  },
+  {
+   "id": "MV-1308",
+   "name": "HANNIBAL",
+   "imo": "9195030",
+   "ices": "88HB",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1998-"
+  },
+  {
+   "id": "MV-1309",
+   "name": "BILIM-2",
+   "imo": "7729667",
+   "ices": "89B2",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2005-"
+  },
+  {
+   "id": "MV-1310",
+   "name": "ATNA",
+   "imo": "6851530",
+   "ices": "90IQ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1973-"
+  },
+  {
+   "id": "MV-1311",
+   "name": "S. A. Agulhas II",
+   "imo": "9577135",
+   "ices": "91AH",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1312",
+   "name": "ELLEN KHUZWAYO",
+   "imo": "9369021",
+   "ices": "91Y3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2007-"
+  },
+  {
+   "id": "MV-1313",
+   "name": "M. S. BENYAHIA",
+   "imo": "8211083",
+   "ices": "ALBE",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1988-"
+  },
+  {
+   "id": "MV-1314",
+   "name": "Alif Hajiyev",
+   "imo": "8422462",
+   "ices": "AZAH",
+   "historic": false,
+   "merged_codes": [
+    "90RQ"
+   ],
+   "service_years": "1987-1992"
+  },
+  {
+   "id": "MV-1315",
+   "name": "GILAVAR",
+   "imo": "8008539",
+   "ices": "AZGV",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1999-"
+  },
+  {
+   "id": "MV-1316",
+   "name": "SANCO ATLANTIC",
+   "imo": "8610667",
+   "ices": "BHDW",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2017-"
+  },
+  {
+   "id": "MV-1317",
+   "name": "Fugro Mercator",
+   "imo": "9299977",
+   "ices": "BHVP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2018-"
+  },
+  {
+   "id": "MV-1318",
+   "name": "Fugro Pioneer",
+   "imo": "9701645",
+   "ices": "BHVZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1319",
+   "name": "SW COOK",
+   "imo": "9488554",
+   "ices": "CYBF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1320",
+   "name": "SALME",
+   "imo": "7431337",
+   "ices": "ESSA",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1999-"
+  },
+  {
+   "id": "MV-1321",
+   "name": "Sir David Attenborough",
+   "imo": "9798222",
+   "ices": "FKAD",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2020-"
+  },
+  {
+   "id": "MV-1322",
+   "name": "POLARFRONT",
+   "imo": "7608708",
+   "ices": "FOPF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2010-"
+  },
+  {
+   "id": "MV-1323",
+   "name": "Fugro Helmert",
+   "imo": "9662978",
+   "ices": "GI23",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2013-"
+  },
+  {
+   "id": "MV-1324",
+   "name": "PANGAEA OCEAN EXPLORER",
+   "imo": "8980282",
+   "ices": "JAMX",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1325",
+   "name": "Madog",
+   "imo": "6615467",
+   "ices": "KNO4",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2009-"
+  },
+  {
+   "id": "MV-1326",
+   "name": "Mintis",
+   "imo": "9713636",
+   "ices": "LTSY",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2014-"
+  },
+  {
+   "id": "MV-1327",
+   "name": "VEJUNAS",
+   "imo": "9640346",
+   "ices": "LTVJ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1328",
+   "name": "Vetra",
+   "imo": "7730111",
+   "ices": "LTXR",
+   "historic": false,
+   "merged_codes": [
+    "90SQ"
+   ],
+   "service_years": "1977-1992"
+  },
+  {
+   "id": "MV-1329",
+   "name": "Geo Ocean IV",
+   "imo": "8704858",
+   "ices": "LURM",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1330",
+   "name": "GEO OCEAN V",
+   "imo": "9668544",
+   "ices": "LUTS",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2021-"
+  },
+  {
+   "id": "MV-1331",
+   "name": "MARKAB",
+   "imo": "7424724",
+   "ices": "PA0T",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2004-"
+  },
+  {
+   "id": "MV-1332",
+   "name": "Situla",
+   "imo": "9246188",
+   "ices": "PA3U",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2019-"
+  },
+  {
+   "id": "MV-1333",
+   "name": "BREAKER",
+   "imo": "4644878",
+   "ices": "PAFC",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1956-"
+  },
+  {
+   "id": "MV-1334",
+   "name": "GULF PROVIDER",
+   "imo": "7827017",
+   "ices": "PAGP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1999-"
+  },
+  {
+   "id": "MV-1335",
+   "name": "GECO TRITON",
+   "imo": "7202554",
+   "ices": "PAGT",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1970-"
+  },
+  {
+   "id": "MV-1336",
+   "name": "WESTERN PATRIOT",
+   "imo": "9050448",
+   "ices": "PAWP",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1993-"
+  },
+  {
+   "id": "MV-1337",
+   "name": "WESTERN VENTURER",
+   "imo": "8501971",
+   "ices": "PGPL",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1991-"
+  },
+  {
+   "id": "MV-1338",
+   "name": "Akademik Nemchinov",
+   "imo": "8409032",
+   "ices": "RUAC",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1994-"
+  },
+  {
+   "id": "MV-1339",
+   "name": "Akvanavt",
+   "imo": "7640500",
+   "ices": "RUAT",
+   "historic": false,
+   "merged_codes": [
+    "90KC"
+   ],
+   "service_years": "1977-1991"
+  },
+  {
+   "id": "MV-1340",
+   "name": "Akademik Lazarev",
+   "imo": "8408985",
+   "ices": "RUAZ",
+   "historic": false,
+   "merged_codes": [
+    "90LJ"
+   ],
+   "service_years": "1987-1992"
+  },
+  {
+   "id": "MV-1341",
+   "name": "AKADEMIK TRYOSHNIKOV",
+   "imo": "9548536",
+   "ices": "RUB3",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2012-"
+  },
+  {
+   "id": "MV-1342",
+   "name": "VILNYUS",
+   "imo": "8227056",
+   "ices": "RUFH",
+   "historic": false,
+   "merged_codes": [
+    "90VY"
+   ],
+   "service_years": "1984-1991"
+  },
+  {
+   "id": "MV-1343",
+   "name": "JAKOV SMIRNITSKIY",
+   "imo": "7423299",
+   "ices": "RUJS",
+   "historic": false,
+   "merged_codes": [
+    "90JS"
+   ],
+   "service_years": "1977-1991"
+  },
+  {
+   "id": "MV-1344",
+   "name": "Mezen",
+   "imo": "7384584",
+   "ices": "RUMZ",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2003-"
+  },
+  {
+   "id": "MV-1345",
+   "name": "PROFESSOR SHTOKMAN",
+   "imo": "7703027",
+   "ices": "RUPS",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "1992-"
+  },
+  {
+   "id": "MV-1346",
+   "name": "Professor Polshkov",
+   "imo": "8119015",
+   "ices": "RURD",
+   "historic": false,
+   "merged_codes": [
+    "90RD"
+   ],
+   "service_years": "1984-1992"
+  },
+  {
+   "id": "MV-1347",
+   "name": "AKADEMIK FERSMAN",
+   "imo": "8313958",
+   "ices": "RUZ8",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2006-"
+  },
+  {
+   "id": "MV-1348",
+   "name": "Vladimir Parshin",
+   "imo": "8606587",
+   "ices": "UR2B",
+   "historic": false,
+   "merged_codes": [
+    "902B"
+   ],
+   "service_years": "1989-1992"
+  },
+  {
+   "id": "MV-1349",
+   "name": "IGNAT PAVLYUCHENKOV",
+   "imo": "8607074",
+   "ices": "URGP",
+   "historic": false,
+   "merged_codes": [
+    "RUGP",
+    "90GP"
+   ],
+   "service_years": "1987-1993"
+  },
+  {
+   "id": "MV-1350",
+   "name": "OCEAN STALWART",
+   "imo": "8835516",
+   "ices": "VUWF",
+   "historic": false,
+   "merged_codes": [],
+   "service_years": "2011-"
+  },
+  {
+   "id": "MV-1351",
+   "name": "HAITHABU",
+   "imo": "8862686",
+   "ices": "06HT",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1982-2014"
+  },
+  {
+   "id": "MV-1352",
+   "name": "Prospekta",
+   "imo": "7016981",
+   "ices": "06PD",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1970-1994"
+  },
+  {
+   "id": "MV-1353",
+   "name": "VICTOR HENSEN",
+   "imo": "7360655",
+   "ices": "06VI",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1975-2001"
+  },
+  {
+   "id": "MV-1354",
+   "name": "Walther Herwig II",
+   "imo": "7211438",
+   "ices": "06W2",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1972-1994"
+  },
+  {
+   "id": "MV-1355",
+   "name": "ERNST HAECKEL",
+   "imo": "5423817",
+   "ices": "07EH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1963-1982"
+  },
+  {
+   "id": "MV-1356",
+   "name": "Recteur Dubuisson",
+   "imo": "7224382",
+   "ices": "35RG",
+   "historic": true,
+   "merged_codes": [
+    "11AA"
+   ],
+   "service_years": "1981-2004"
+  },
+  {
+   "id": "MV-1357",
+   "name": "Paster Pype",
+   "imo": "5271434",
+   "ices": "11PA",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1949-2011"
+  },
+  {
+   "id": "MV-1358",
+   "name": "BRANDAL",
+   "imo": "6510760",
+   "ices": "18BR",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1965-1995"
+  },
+  {
+   "id": "MV-1359",
+   "name": "DAWSON",
+   "imo": "6726802",
+   "ices": "18DA",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1967-1991"
+  },
+  {
+   "id": "MV-1360",
+   "name": "LADY HAMMOND",
+   "imo": "7214844",
+   "ices": "18LH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1978-1992"
+  },
+  {
+   "id": "MV-1361",
+   "name": "LAYMORE",
+   "imo": "8137005",
+   "ices": "18LY",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1966-1976"
+  },
+  {
+   "id": "MV-1362",
+   "name": "MAXWELL",
+   "imo": "5230040",
+   "ices": "18MX",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1962-1990"
+  },
+  {
+   "id": "MV-1363",
+   "name": "G. B. REED",
+   "imo": "5404342",
+   "ices": "18RB",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1963-1988"
+  },
+  {
+   "id": "MV-1364",
+   "name": "Ocean Researcher V",
+   "imo": "9614098",
+   "ices": "21OC",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2012-2014"
+  },
+  {
+   "id": "MV-1365",
+   "name": "Tamgu 1",
+   "imo": "9167875",
+   "ices": "24RN",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2007-2009"
+  },
+  {
+   "id": "MV-1366",
+   "name": "JENS CHRISTIAN SVABO",
+   "imo": "5381148",
+   "ices": "26SA",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1966-2001"
+  },
+  {
+   "id": "MV-1367",
+   "name": "CAPE FLATTERY",
+   "imo": "8990964",
+   "ices": "32UO",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1992-2012"
+  },
+  {
+   "id": "MV-1368",
+   "name": "OCEAN VERITAS",
+   "imo": "7366805",
+   "ices": "33WV",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1974-2011"
+  },
+  {
+   "id": "MV-1369",
+   "name": "LA PERLE",
+   "imo": "7052349",
+   "ices": "35LH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1971-1984"
+  },
+  {
+   "id": "MV-1370",
+   "name": "BANNOCK",
+   "imo": "6401438",
+   "ices": "48B1",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1966-1991"
+  },
+  {
+   "id": "MV-1371",
+   "name": "GENYO MARU",
+   "imo": "9013309",
+   "ices": "494O",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1991-2010"
+  },
+  {
+   "id": "MV-1372",
+   "name": "BOSEI MARU NO. 2",
+   "imo": "5195862",
+   "ices": "49EW",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1978-1994"
+  },
+  {
+   "id": "MV-1373",
+   "name": "HAKUREI MARU NO.2",
+   "imo": "7804780",
+   "ices": "49NW",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1980-2012"
+  },
+  {
+   "id": "MV-1374",
+   "name": "WAKATAKE MARU",
+   "imo": "9152428",
+   "ices": "49VY",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1997-2017"
+  },
+  {
+   "id": "MV-1375",
+   "name": "SARSEN",
+   "imo": "7018379",
+   "ices": "58GT",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2003-2003"
+  },
+  {
+   "id": "MV-1376",
+   "name": "OSCAR SUND",
+   "imo": "8609412",
+   "ices": "58O2",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1993-2006"
+  },
+  {
+   "id": "MV-1377",
+   "name": "Polar Circle",
+   "imo": "7414119",
+   "ices": "58PC",
+   "historic": true,
+   "merged_codes": [
+    "58PG"
+   ],
+   "service_years": "1976-1988"
+  },
+  {
+   "id": "MV-1378",
+   "name": "POLARBJOERN",
+   "imo": "9233997",
+   "ices": "58PO",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2001-2011"
+  },
+  {
+   "id": "MV-1379",
+   "name": "PEDER RONNESTAD",
+   "imo": "5272684",
+   "ices": "58PR",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1951-1978"
+  },
+  {
+   "id": "MV-1380",
+   "name": "Aurora",
+   "imo": "5280875",
+   "ices": "58UA",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1986-1992"
+  },
+  {
+   "id": "MV-1381",
+   "name": "AORAKI",
+   "imo": "8709951",
+   "ices": "61AO",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1994-2005"
+  },
+  {
+   "id": "MV-1382",
+   "name": "RAPUHIA",
+   "imo": "6407573",
+   "ices": "61RA",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1985-1992"
+  },
+  {
+   "id": "MV-1383",
+   "name": "TRIDENS 1",
+   "imo": "6812833",
+   "ices": "64T1",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1991-2013"
+  },
+  {
+   "id": "MV-1384",
+   "name": "TYRO",
+   "imo": "6718427",
+   "ices": "64TR",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1977-1994"
+  },
+  {
+   "id": "MV-1385",
+   "name": "WILLEM BEUKELSZ",
+   "imo": "5389932",
+   "ices": "64WB",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1956-1976"
+  },
+  {
+   "id": "MV-1386",
+   "name": "HYDROMET",
+   "imo": "5331492",
+   "ices": "67HY",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1970-1995"
+  },
+  {
+   "id": "MV-1387",
+   "name": "STARELLA",
+   "imo": "6422573",
+   "ices": "74AW",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1979-1989"
+  },
+  {
+   "id": "MV-1388",
+   "name": "CORELLA",
+   "imo": "6607393",
+   "ices": "74CX",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1967-1982"
+  },
+  {
+   "id": "MV-1389",
+   "name": "EDWARD FORBES",
+   "imo": "5422253",
+   "ices": "74EF",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1972-1979"
+  },
+  {
+   "id": "MV-1390",
+   "name": "GARDLINE ENDURER",
+   "imo": "5372513",
+   "ices": "74FK",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1976-1982"
+  },
+  {
+   "id": "MV-1391",
+   "name": "FALKLANDS PROTECTOR",
+   "imo": "6814790",
+   "ices": "74FP",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1990-1993"
+  },
+  {
+   "id": "MV-1392",
+   "name": "JOHN BISCOE",
+   "imo": "5173321",
+   "ices": "74JB",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1956-1992"
+  },
+  {
+   "id": "MV-1393",
+   "name": "JOHN MURRAY",
+   "imo": "5428439",
+   "ices": "74MJ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1967-1981"
+  },
+  {
+   "id": "MV-1394",
+   "name": "PETREL",
+   "imo": "9268629",
+   "ices": "74QY",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2016-2022"
+  },
+  {
+   "id": "MV-1395",
+   "name": "Sperus",
+   "imo": "5149813",
+   "ices": "74TJ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1974-1983"
+  },
+  {
+   "id": "MV-1396",
+   "name": "SIR WILLIAM HARDY",
+   "imo": "5329786",
+   "ices": "74WH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1955-1977"
+  },
+  {
+   "id": "MV-1397",
+   "name": "DONG FANG HONG",
+   "imo": "8226844",
+   "ices": "7611",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1965-2010"
+  },
+  {
+   "id": "MV-1398",
+   "name": "XIANG YANG HONG 10",
+   "imo": "8424991",
+   "ices": "76X8",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1979-2002"
+  },
+  {
+   "id": "MV-1399",
+   "name": "Ke Xue Er Hao",
+   "imo": "8426793",
+   "ices": "76XJ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1981-2012"
+  },
+  {
+   "id": "MV-1400",
+   "name": "ANTARKTIKA",
+   "imo": "6851736",
+   "ices": "901Y",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1957-1962"
+  },
+  {
+   "id": "MV-1401",
+   "name": "KARTESH",
+   "imo": "7427051",
+   "ices": "907O",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1992-2011"
+  },
+  {
+   "id": "MV-1402",
+   "name": "AKADEMIK BERG",
+   "imo": "6404155",
+   "ices": "90AJ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1963-1991"
+  },
+  {
+   "id": "MV-1403",
+   "name": "AKADEMIK A. KOVALEVSKIY",
+   "imo": "6850366",
+   "ices": "90AK",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1956-1992"
+  },
+  {
+   "id": "MV-1404",
+   "name": "SKIF",
+   "imo": "7044976",
+   "ices": "90C4",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1969-1989"
+  },
+  {
+   "id": "MV-1405",
+   "name": "PROFESSOR KOLESNIKOV",
+   "imo": "6726084",
+   "ices": "90CK",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1982-1992"
+  },
+  {
+   "id": "MV-1406",
+   "name": "ERNST KRENKEL",
+   "imo": "7205685",
+   "ices": "90KE",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1972-1999"
+  },
+  {
+   "id": "MV-1407",
+   "name": "DMITRY MENDELEYEV",
+   "imo": "6806896",
+   "ices": "90MD",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1968-1995"
+  },
+  {
+   "id": "MV-1408",
+   "name": "MUSSON",
+   "imo": "6904155",
+   "ices": "90MU",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1969-1992"
+  },
+  {
+   "id": "MV-1409",
+   "name": "BALTIJAS ZVAIGZNE",
+   "imo": "7642807",
+   "ices": "LABZ",
+   "historic": true,
+   "merged_codes": [
+    "90MX"
+   ],
+   "service_years": "1977-1994"
+  },
+  {
+   "id": "MV-1410",
+   "name": "NAUKA",
+   "imo": "6701280",
+   "ices": "90NH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1966-1989"
+  },
+  {
+   "id": "MV-1411",
+   "name": "METAN",
+   "imo": "8934738",
+   "ices": "90NW",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1969-1992"
+  },
+  {
+   "id": "MV-1412",
+   "name": "Passat",
+   "imo": "6904167",
+   "ices": "URPT",
+   "historic": true,
+   "merged_codes": [
+    "90PT"
+   ],
+   "service_years": "1968-2008"
+  },
+  {
+   "id": "MV-1413",
+   "name": "U.M. SHOKALSKIY",
+   "imo": "5396600",
+   "ices": "90SH",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1959-1980"
+  },
+  {
+   "id": "MV-1414",
+   "name": "VIKTOR BUGAYEV",
+   "imo": "7048427",
+   "ices": "URVC",
+   "historic": true,
+   "merged_codes": [
+    "90VC"
+   ],
+   "service_years": "1976-2001"
+  },
+  {
+   "id": "MV-1415",
+   "name": "PROFESSOR VIZE",
+   "imo": "6707674",
+   "ices": "90VZ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1967-1992"
+  },
+  {
+   "id": "MV-1416",
+   "name": "LEONID MOROZOV",
+   "imo": "8133645",
+   "ices": "90W0",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1982-1992"
+  },
+  {
+   "id": "MV-1417",
+   "name": "Yakov Gakkel",
+   "imo": "7611315",
+   "ices": "URYG",
+   "historic": true,
+   "merged_codes": [
+    "90YG"
+   ],
+   "service_years": "1976-2007"
+  },
+  {
+   "id": "MV-1418",
+   "name": "POLARCUS ALIMA",
+   "imo": "9538139",
+   "ices": "BHEY",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2011-2021"
+  },
+  {
+   "id": "MV-1419",
+   "name": "Fugro Mercator",
+   "imo": "6825191",
+   "ices": "BHFM",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2004-2011"
+  },
+  {
+   "id": "MV-1420",
+   "name": "KOMMANDOR JACK",
+   "imo": "5380376",
+   "ices": "BHGO",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1999-2013"
+  },
+  {
+   "id": "MV-1421",
+   "name": "Lone Ranger",
+   "imo": "7232729",
+   "ices": "CILR",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "2009-2012"
+  },
+  {
+   "id": "MV-1422",
+   "name": "BALTIJAS PETNIEKS",
+   "imo": "8228610",
+   "ices": "LAIZ",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1992-1993"
+  },
+  {
+   "id": "MV-1423",
+   "name": "Sea Searcher",
+   "imo": "8211904",
+   "ices": "PASS",
+   "historic": true,
+   "merged_codes": [],
+   "service_years": "1983-1988"
+  }
+ ]
+}
