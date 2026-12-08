@@ -2597,7 +2597,7 @@
    "publisher": "Schmidt Ocean Institute",
    "source_type": "operator_page",
    "published": null,
-   "accessed": "2026-12-06"
+   "accessed": "2026-12-08"
   },
   "marum-mebo70": {
    "source_id": "marum-mebo70",
@@ -2642,7 +2642,8 @@
    "publisher": "Schmidt Ocean Institute",
    "source_type": "operator_page",
    "published": "2016-08-23",
-   "accessed": "2026-12-06"
+   "accessed": "2026-12-08",
+   "note": "SOI press release. First submersible vehicle SOI designed and built. Sea trials off Guam, summer 2016."
   },
   "marum-mebo70-seafloor": {
    "source_id": "marum-mebo70-seafloor",
@@ -2831,6 +2832,26 @@
    "published": null,
    "accessed": "2026-12-07",
    "note": "Listed the ancillary facility as IMI120 (HMRG - formerly DSL 120A). Live STRS is retired (checked 2026-12-07); the listing text is kept from that STRS record. Doug confirmed IMI120 is the same vehicle as DSL-120A."
+  },
+  "soi-subastian-antarctica": {
+   "source_id": "soi-subastian-antarctica",
+   "title": "Schmidt Ocean Institute Completes First Expedition To Antarctica",
+   "url": "https://schmidtocean.org/schmidt-ocean-institute-first-expedition-to-antarctica/",
+   "publisher": "Schmidt Ocean Institute",
+   "source_type": "operator_page",
+   "published": "2025-02-21",
+   "accessed": "2026-12-08",
+   "note": "SOI press release. Eight ROV SuBastian dives; calls SuBastian the institute's remotely operated vehicle. Expedition ended in early January 2025."
+  },
+  "soi-subastian-doldrums-2026": {
+   "source_id": "soi-subastian-doldrums-2026",
+   "title": "The Doldrums Fracture Zone is Anything but Dull",
+   "url": "https://schmidtocean.org/the-doldrums-fracture-zone-is-anything-but-dull/",
+   "publisher": "Schmidt Ocean Institute",
+   "source_type": "operator_page",
+   "published": "2026-07-07",
+   "accessed": "2026-12-08",
+   "note": "SOI press release. Doldrums expedition last dive used ROV SuBastian from R/V Falkor (too)."
   }
  },
  "platforms": [
@@ -20867,24 +20888,26 @@
    "platform_id": "soi-subastian",
    "name": "ROV SuBastian",
    "display_name": "ROV SuBastian",
-   "aliases": [],
+   "aliases": [
+    "SuBastian"
+   ],
    "distinct_from": [],
    "platform_class": "ROV",
    "model": null,
    "model_note": null,
-   "manufacturer": null,
-   "manufacturer_id": null,
+   "manufacturer": "Schmidt Ocean Institute",
+   "manufacturer_id": "schmidt-ocean-institute",
    "serial_number": null,
    "quantity": 1,
    "quantity_note": null,
    "external_ids": {},
-   "ownership_type": "unknown",
-   "ownership_note": null,
+   "ownership_type": "owned",
+   "ownership_note": "SOI 21 February 2025 press release calls SuBastian the institute's remotely operated vehicle (ROV). The 23 August 2016 press release calls it its new ROV and the first submersible vehicle SOI designed and built.",
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-07-07",
+   "status_basis": "SOI press release dated 7 July 2026: the Doldrums Fracture Zone expedition's last dive used ROV SuBastian. An earlier SOI press release dated 21 February 2025 reports eight SuBastian dives on the first Antarctica expedition, which ended in early January 2025.",
    "specs": [
     {
      "label": "Depth rating",
@@ -20894,7 +20917,7 @@
      "source_id": "soi-subastian",
      "comment": null,
      "canon": "depth_rating",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Length",
@@ -20904,7 +20927,7 @@
      "source_id": "soi-subastian",
      "comment": "Current spec page.",
      "canon": "length",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Width",
@@ -20914,7 +20937,7 @@
      "source_id": "soi-subastian",
      "comment": "Current spec page 2.2 m. A 2016 spec PDF lists 1.8 m; that PDF was a search excerpt only and is not used as the stored value.",
      "canon": "beam",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Height",
@@ -20924,7 +20947,7 @@
      "source_id": "soi-subastian",
      "comment": "Current spec page.",
      "canon": "height",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Mass in air",
@@ -20934,7 +20957,7 @@
      "source_id": "soi-subastian",
      "comment": null,
      "canon": "mass_in_air",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Payload",
@@ -20944,7 +20967,7 @@
      "source_id": "soi-subastian",
      "comment": null,
      "canon": "payload",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     },
     {
      "label": "Speed",
@@ -20954,11 +20977,176 @@
      "source_id": "soi-subastian",
      "comment": "Top speed.",
      "canon": "speed",
-     "as_of": "2026-12-06"
+     "as_of": "2026-12-08"
     }
    ],
-   "sensors": [],
-   "applications": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "CTD Sensor",
+     "maker": "Seabird",
+     "model": "FastCAT SBE49",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Standard Science Sensors: CTD Sensor - Seabird FastCAT SBE49",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Oxygen Sensor",
+     "maker": "Aanderaa",
+     "model": "3841 O2 Optode",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Standard Science Sensors: Oxygen Sensor - Aanderaa 3841 O2 Optode",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "other",
+     "name": "Temperature probe",
+     "maker": null,
+     "model": "PT100",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "High-temperature probe up to 600 C; no closer sensor_kinds term.",
+     "source_id": "soi-subastian",
+     "evidence": "Standard Science Sensors: Temperature probe - PT100 up to 600 C",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "video",
+     "name": "Situational Video",
+     "maker": "SOI",
+     "model": "Z71",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "4K. Spec page lists this as situational video.",
+     "source_id": "soi-subastian",
+     "evidence": "Camera Systems: Situational Video - SOI Z71, 4K",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "video",
+     "name": "Science Camera",
+     "maker": "SULIS Subsea",
+     "model": "Z70",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "4K.",
+     "source_id": "soi-subastian",
+     "evidence": "Camera Systems: Science Camera - SULIS Subsea Z70, 4K",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "video",
+     "name": "HD Cameras (4)",
+     "maker": "DSPL",
+     "model": "FlexLink HD Multi SeaCam",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Camera Systems: HD Cameras (4) - DSPL FlexLink HD Multi SeaCam",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "scanning sonar",
+     "name": "Scanning sonar",
+     "maker": "Tritech",
+     "model": "Super SeaKing DST",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Sonar Systems: Tritech - Super SeaKing DST",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "forward-looking sonar",
+     "name": "Imaging sonar",
+     "maker": "Teledyne Marine",
+     "model": "Blueview M900",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Sonar Systems: Teledyne Marine - Blueview M900",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "multibeam",
+     "name": "Multibeam sonar",
+     "maker": "Kongsberg",
+     "model": "M3 Multibeam Sonar",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Sonar Systems: Kongsberg M3 Multibeam Sonar",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "gyrocompass",
+     "name": "Inertial Measurement Unit (IMU)",
+     "maker": "Sonardyne",
+     "model": "Lodestar",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Listed as IMU; mapped to gyrocompass.",
+     "source_id": "soi-subastian",
+     "evidence": "Core Navigation Systems: Inertial Measurement Unit (IMU) - Sonardyne Lodestar",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "INS",
+     "name": "Inertial Navigation System (INS)",
+     "maker": "Sonardyne",
+     "model": "SPRINT",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Core Navigation Systems: Inertial Navigation System (INS) - Sonardyne SPRINT",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "USBL",
+     "name": "USBL transponder",
+     "maker": "Sonardyne",
+     "model": "WMT",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Core Navigation Systems: Ultra-Short Baseline (USBL) Transponder - Sonardyne WMT",
+     "as_of": "2026-12-08"
+    },
+    {
+     "kind": "DVL",
+     "name": "Doppler Velocity Log (DVL)",
+     "maker": "Sonardyne",
+     "model": "Syrinx",
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "soi-subastian",
+     "evidence": "Core Navigation Systems: Doppler Velocity Log (DVL) - Sonardyne Syrinx",
+     "as_of": "2026-12-08"
+    }
+   ],
+   "applications": [
+    "Deployment and recovery of equipment",
+    "Physical sample collection and recovery",
+    "Reconnaissance operations",
+    "Seafloor mapping",
+    "Seawater characterization including chemical and thermal data collection",
+    "Telepresence operations / virtual participation",
+    "Visually immersive remote operations with ultra-high definition (UHD) pan-zoom-tilt (PZT) camera for scientific video acquisition"
+   ],
    "deployments": [],
    "data_endpoints": [],
    "photos": [],
@@ -20968,13 +21156,27 @@
    ],
    "source_ids": [
     "soi-subastian",
-    "soi-subastian-guam"
+    "soi-subastian-guam",
+    "soi-subastian-antarctica",
+    "soi-subastian-doldrums-2026"
    ],
    "affiliations": [
     {
      "institution_id": "soi",
-     "role": "developer",
+     "role": "owner",
+     "source_id": "soi-subastian-antarctica",
+     "note": "the institute's remotely operated vehicle (ROV)"
+    },
+    {
+     "institution_id": "soi",
+     "role": "operator",
      "source_id": "soi-subastian",
+     "note": "SOI robotic research program; used on R/V Falkor (too)"
+    },
+    {
+     "institution_id": "soi",
+     "role": "developer",
+     "source_id": "soi-subastian-guam",
      "note": "in house"
     }
    ],
@@ -20999,11 +21201,11 @@
      "name": "R/V Falkor (too)",
      "role": "usual ship",
      "source_id": "soi-subastian",
-     "date": "2026-12-06",
-     "evidence_period": null,
-     "evidence": null,
-     "verified": false,
-     "note": "Unverified: no evidence snippet was stored. Source soi-subastian is the Schmidt Ocean Institute ROV page (accessed 2026-12-06). The usual-ship link to R/V Falkor (too) (MV-0312) was compiled in Stage 2; quoted wording naming this hull was not recorded. The vessel directory lists Falkor (too) as SOI's only current research vessel. A Resources entry for the 2026 Falkor (too) expedition programme names ROV SuBastian among tools. R2R cruise titles for Falkor (MV-0311) include ROV SuBastian trials. No dated cruise for this pairing was checked."
+     "date": "2026-12-08",
+     "evidence_period": "2026-05/2026-07",
+     "evidence": "SOI spec page: research capabilities for use on R/V Falkor (too). SOI 7 July 2026 press release: SuBastian dives from Falkor (too) on the Doldrums expedition.",
+     "verified": true,
+     "note": null
     }
    ],
    "vessel_id": null,
@@ -21011,9 +21213,15 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-08",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
-    "gaps": []
+    "gaps": [
+     "No home site named on the SOI spec page or the press releases read",
+     "No public platform identifier on SOI or R2R pages",
+     "No data endpoint URL on the SOI spec page",
+     "SOI pages show photos but do not state a reuse licence; photos not stored",
+     "Sampling systems (Niskin bottles, suction sampler, push cores, bioboxes) are listed on the spec page and are not stored as sensors"
+    ]
    },
    "countries": [
     "US"
@@ -21028,10 +21236,12 @@
     "source_id": "soi-subastian",
     "kind": "rated",
     "comment": null,
-    "as_of": "2026-12-06"
+    "as_of": "2026-12-08"
    },
    "endurance": null,
-   "survey_speed_kn": null
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page",
+   "manufacturer_note": "Designed and built in house. SOI 23 August 2016 press release: first submersible vehicle SOI designed and built."
   },
   {
    "platform_id": "geomar-anton-luise",

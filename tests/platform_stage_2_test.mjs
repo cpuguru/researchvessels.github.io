@@ -23,6 +23,7 @@ const rvp=readFileSync(root+'assets/platforms.js','utf8');
 const platformHtml=readFileSync(root+'platform.html','utf8');
 const schema=readFileSync(root+'data/schema/Platform_Stage_2_2026-12-07.md','utf8');
 const apply=readFileSync(root+'tools/apply_platform_stage_2.py','utf8');
+const applySub=readFileSync(root+'tools/apply_platform_subastian.py','utf8');
 const self=readFileSync(fileURLToPath(import.meta.url),'utf8');
 
 const STAGE2=[
@@ -94,6 +95,10 @@ ok('niot-matsya6000 has niot developer and no sphere diameter',byP['niot-matsya6
 ok('mbari-ventana owner and operator are MBARI',byP['mbari-ventana'].affiliations.some(a=>a.institution_id==='mbari'&&a.role==='owner')&&byP['mbari-ventana'].affiliations.some(a=>a.institution_id==='mbari'&&a.role==='operator'));
 ok('oet-argus depth is 6000 m and commissioned 2000',(byP['oet-argus'].depth_rating_m||{}).value===6000&&byP['oet-argus'].commissioned===2000);
 ok('soi-subastian width is 2.2 m from the current page',(()=>{const w=(byP['soi-subastian'].specs||[]).find(s=>s.canon==='beam');return w&&w.value===2.2&&/1\.8/.test(w.comment||'')})());
+ok('soi-subastian status is Active from a 2026 SOI dive',(()=>{const p=byP['soi-subastian'];return p.status==='Active'&&p.status_date==='2026-07-07'&&/Doldrums/.test(p.status_basis||'')&&plat.sources['soi-subastian-doldrums-2026']&&/the-doldrums-fracture-zone-is-anything-but-dull/.test(plat.sources['soi-subastian-doldrums-2026'].url)})());
+ok('soi-subastian is owned and operated by SOI and built in house',(()=>{const p=byP['soi-subastian'];const roles=(p.affiliations||[]).filter(a=>a.institution_id==='soi').map(a=>a.role).sort();return p.ownership_type==='owned'&&p.manufacturer_id==='schmidt-ocean-institute'&&p.manufacturer==='Schmidt Ocean Institute'&&byM['schmidt-ocean-institute']&&roles.join(',')==='developer,operator,owner'})());
+ok('soi-subastian sensors and applications come from the SOI spec page',(()=>{const p=byP['soi-subastian'];const ctd=(p.sensors||[]).find(s=>s.kind==='CTD');return ctd&&ctd.model==='FastCAT SBE49'&&ctd.source_id==='soi-subastian'&&(p.applications||[]).includes('Seafloor mapping')&&(p.photos||[]).length===0&&(p.provenance.gaps||[]).some(g=>/photos/i.test(g))})());
+ok('soi-subastian is not a vessel directory record',!vessels.some(v=>/subastian/i.test(v.name||'')||/subastian/i.test(JSON.stringify(v.former_names||[]))));
 ok('no COMRA owner and no invented NDSC ROR',!JSON.stringify(byP['ndsc-jiaolong']).includes('COMRA')&&!JSON.stringify(byP['ndsc-jiaolong']).includes('04b6jkz71')&&byI.ndsc.ror_id==null);
 
 const DIRECT=[
@@ -179,6 +184,10 @@ const eTwin=parseAssign(extraJs,'RV_EXTRA');
 ok('platforms.js twin matches platforms.json',JSON.stringify(pTwin)===JSON.stringify(plat));
 ok('institutions.js twin matches institutions.json',JSON.stringify(iTwin)===JSON.stringify(inst));
 ok('vessel_extra.js twin matches vessel_extra.json',JSON.stringify(eTwin)===JSON.stringify(extra));
+ok('manufacturers.js twin matches manufacturers.json',JSON.stringify(parseAssign(readFileSync(root+'data/manufacturers.js','utf8'),'RV_MANUFACTURERS'))===JSON.stringify(mfr));
+
+const subVal=spawnSync('python3',[root+'tools/apply_platform_subastian.py','--validate'],{encoding:'utf8'});
+ok('subastian apply --validate exits 0',subVal.status===0,subVal.stdout.slice(0,400)+subVal.stderr.slice(0,200));
 
 ok('platform_count_direct matches direct affiliation counts',inst.institutions.every(i=>i.platform_count_direct===plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id===i.institution_id)).length));
 ok('every affiliation institution_id resolves',plat.platforms.every(p=>(p.affiliations||[]).every(a=>byI[a.institution_id])));
@@ -186,7 +195,7 @@ ok('every affiliation institution_id resolves',plat.platforms.every(p=>(p.affili
 const val=spawnSync('python3',[root+'tools/apply_platform_stage_2.py','--validate'],{encoding:'utf8'});
 ok('apply --validate exits 0',val.status===0,val.stdout.slice(0,400)+val.stderr.slice(0,200));
 
-ok('new Stage 2 files have no em or en dash',[schema,apply,self].every(t=>typeof t==='string'&&!DASH.test(t)));
+ok('new Stage 2 files have no em or en dash',[schema,apply,self,applySub].every(t=>typeof t==='string'&&!DASH.test(t)));
 ok('new Stage 2 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/Spire|VesselConnect/i.test(t)));
 
 const dashHits=[];
