@@ -1686,49 +1686,49 @@
   },
   "MV-0201": {
    "vessel_id": "MV-0201",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html",
+   "source": "JAMSTEC (Chikyu page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-0496": {
    "vessel_id": "MV-0496",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaimei.html",
+   "source": "JAMSTEC (Kaimei page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-1168": {
    "vessel_id": "MV-1168",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/yokosuka.html",
+   "source": "JAMSTEC (Yokosuka page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-0391": {
    "vessel_id": "MV-0391",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/hakuhomaru.html",
+   "source": "JAMSTEC (Hakuho Maru page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-0976": {
    "vessel_id": "MV-0976",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinseimaru.html",
+   "source": "JAMSTEC (Shinsei Maru page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-0632": {
    "vessel_id": "MV-0632",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html",
+   "source": "JAMSTEC (Mirai page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
@@ -1742,17 +1742,17 @@
   },
   "MV-0678": {
    "vessel_id": "MV-0678",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html",
+   "source": "JAMSTEC (Natsushima page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
   "MV-0502": {
    "vessel_id": "MV-0502",
-   "institution_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
-   "source": "JAMSTEC (research vessel list)",
-   "checked": "2026-11-28",
+   "institution_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html",
+   "source": "JAMSTEC (Kaiyo page)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
