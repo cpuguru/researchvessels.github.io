@@ -4,6 +4,8 @@
 
 `vesselconnect_existing_apply.json` is the replacement of VesselConnect record URLs with operator pages already in the repo (verified HTTP 200, vessel named on the page). Records without a verified operator URL have the VesselConnect URL omitted. Rebuild years that had only an aggregator citation keep the year and are listed. After these replacements, 194 pages would print the same Website URL twice without the generator equality check.
 
+`vesselconnect_researched_apply.json` is 15 operator pages found outside the stored overlays (NIOZ, Ifremer/FOF, WHOI, JAMSTEC), each checked live on 8 December 2026.
+
 `schedule_unmatched.json` is the compiled-schedule review from `tools/build_schedules.py` (6 December 2026). It lists source names that did not uniquely match a directory ship, platform, or van. Those entries keep `asset.id` null. Do not guess. Cross-source overlap notes are in `merged`. East Coast Van Pool PDFs are listed as a TODO with no invented rows.
 
 `unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.

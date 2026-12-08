@@ -1,0 +1,129 @@
+{
+ "phase": "researched",
+ "verification": "HTTP GET 2026-12-08, status 200, vessel named on the page or a dedicated operator path",
+ "applied": [
+  {
+   "id": "MV-0009",
+   "name": "Adriaen Coenen",
+   "old_url": null,
+   "new_url": "https://www.nioz.nl/en/facilities/research-vessels/rv-adriaen-coenen"
+  },
+  {
+   "id": "MV-0054",
+   "name": "Alvin (DSV)",
+   "old_url": null,
+   "new_url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/"
+  },
+  {
+   "id": "MV-0062",
+   "name": "Anna Weber-van Bosse",
+   "old_url": null,
+   "new_url": "https://www.nioz.nl/en/facilities/research-vessels/rv-anna-weber-van-bosse"
+  },
+  {
+   "id": "MV-0280",
+   "name": "DSL-120A",
+   "old_url": null,
+   "new_url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/dsl-120a/"
+  },
+  {
+   "id": "MV-0462",
+   "name": "Jason II/ Medea (ROV)",
+   "old_url": null,
+   "new_url": "https://ndsf.whoi.edu/jason/"
+  },
+  {
+   "id": "MV-0544",
+   "name": "L'Atalante",
+   "old_url": null,
+   "new_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Deep-sea-vessels/L-Atalante"
+  },
+  {
+   "id": "MV-0788",
+   "name": "Pelagia",
+   "old_url": null,
+   "new_url": "https://www.nioz.nl/en/facilities/research-vessels"
+  },
+  {
+   "id": "MV-0826",
+   "name": "Pourquoi pas?",
+   "old_url": null,
+   "new_url": "https://www.ifremer.fr/en/french-oceanographic-fleet"
+  },
+  {
+   "id": "MV-0974",
+   "name": "Shinkai 6500 (DSV)",
+   "old_url": null,
+   "new_url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinkai6500.html"
+  },
+  {
+   "id": "MV-1060",
+   "name": "Thalassa",
+   "old_url": null,
+   "new_url": "https://www.ifremer.fr/en/french-oceanographic-fleet"
+  },
+  {
+   "id": "MV-1073",
+   "name": "Tioga",
+   "old_url": null,
+   "new_url": "https://www.whoi.edu/what-we-do/explore/ships/ships-tioga/"
+  },
+  {
+   "id": "MV-1092",
+   "name": "Sentry",
+   "old_url": null,
+   "new_url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/"
+  },
+  {
+   "id": "MV-1099",
+   "name": "Urashima (AUV)",
+   "old_url": null,
+   "new_url": "https://www.jamstec.go.jp/e/about/equipment/ships/urashima.html"
+  },
+  {
+   "id": "MV-1148",
+   "name": "Wim Wolff",
+   "old_url": null,
+   "new_url": "https://www.nioz.nl/en/facilities/research-vessels/rv-wim-wolff"
+  },
+  {
+   "id": "MV-0605",
+   "name": "Marion Dufresne",
+   "old_url": null,
+   "new_url": "https://www.ifremer.fr/en/french-oceanographic-fleet"
+  }
+ ],
+ "platforms": [
+  {
+   "platform": "whoi-alvin",
+   "id": "MV-0054",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/"
+  },
+  {
+   "platform": "whoi-jason",
+   "id": "MV-0462",
+   "url": "https://ndsf.whoi.edu/jason/"
+  },
+  {
+   "platform": "whoi-sentry",
+   "id": "MV-1092",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/"
+  },
+  {
+   "platform": "whoi-dsl120a",
+   "id": "MV-0280",
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/dsl-120a/"
+  },
+  {
+   "platform": "jamstec-shinkai6500",
+   "id": "MV-0974",
+   "url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinkai6500.html"
+  },
+  {
+   "platform": "jamstec-urashima8000",
+   "id": "MV-1099",
+   "url": "https://www.jamstec.go.jp/e/about/equipment/ships/urashima.html"
+  }
+ ],
+ "n": 15
+}
