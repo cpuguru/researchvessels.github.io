@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -5236,22 +5236,44 @@
      "label": "IMO number",
      "value": "9165920",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+    },
+    {
+     "label": "Former MMSI",
+     "value": "431899000",
+     "source_url": "https://www.wikidata.org/wiki/Q11263537",
+     "note": "Historical radio identity of the JAMSTEC hull (IMO 9165920, call sign JRZH). NERC/ICES 4978 and NPFC vessel 1912 now assign 431899000 to the 2023 Fisheries Agency Kaiyo Maru (MV-1184). ITU MARS (checked 2026-12-08) has no station for JRZH or 431899000. Not stored as the current MMSI."
     }
    ],
    "status_note": {
-    "text": "JAMSTEC lists this ship among its retired research vessels (retired February 2022). The legacy MMSI 431899000 is kept as \"former\": NERC/ICES 4978 assigns it to the 2023 Kaiyo Maru.",
+    "text": "JAMSTEC stopped operations on 1 February 2022. The MMSI 431899000 is kept as former: NERC/ICES 4978 and the NPFC vessel record assign it to the 2023 Kaiyo Maru (MV-1184). ITU MARS (checked 2026-12-08) has no station for JRZH or 431899000.",
     "sources": [
+     {
+      "title": "JAMSTEC: Kairei operations stopped (1 February 2022)",
+      "url": "https://www.jamstec.go.jp/j/about/press_release/20220202/"
+     },
      {
       "title": "JAMSTEC: research vessels (retired list)",
       "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
      },
      {
-      "title": "NERC/ICES 49ZR",
-      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZR/"
+      "title": "NERC/ICES 4978 (Kaiyo Maru, 2023)",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+     },
+     {
+      "title": "NPFC: KAIYO-MARU (vessel 1912)",
+      "url": "https://www.npfc.int/vessels/1912"
+     },
+     {
+      "title": "ITU MARS ship station list",
+      "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
      }
     ]
    },
    "sources": [
+    {
+     "title": "JAMSTEC: Kairei operations stopped (1 February 2022)",
+     "url": "https://www.jamstec.go.jp/j/about/press_release/20220202/"
+    },
     {
      "title": "JAMSTEC: research vessels (retired list)",
      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
@@ -5263,6 +5285,18 @@
     {
      "title": "NERC/ICES 4978 (Kaiyo Maru, 2023)",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
+    },
+    {
+     "title": "NPFC: KAIYO-MARU (vessel 1912)",
+     "url": "https://www.npfc.int/vessels/1912"
+    },
+    {
+     "title": "Wikidata Q11263537 (Kairei, IMO 9165920)",
+     "url": "https://www.wikidata.org/wiki/Q11263537"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
     }
    ]
   },
@@ -6180,7 +6214,7 @@
      "label": "MMSI",
      "value": "431899000",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/",
-     "note": "The legacy registry gave this MMSI to Kairei (MV-0498); NERC/ICES assigns it to this ship"
+     "note": "Current radio identity of the 2023 Fisheries Agency hull (IMO 9928671, call sign 7KMX, 87.55 m). NPFC vessel 1912 lists the same MMSI. Kairei (MV-0498) keeps 431899000 as former. ITU MARS (checked 2026-12-08) has no station for 7KMX or 431899000 yet."
     },
     {
      "label": "Call sign",
@@ -6294,8 +6328,20 @@
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/4978/"
     },
     {
+     "title": "NPFC: KAIYO-MARU (vessel 1912)",
+     "url": "https://www.npfc.int/vessels/1912"
+    },
+    {
+     "title": "WCPFC Record of Fishing Vessels: KAIYO MARU (VID 12319)",
+     "url": "https://vessels.wcpfc.int/vessel/12319"
+    },
+    {
      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
     }
    ],
    "status_note": {
@@ -11923,6 +11969,45 @@
     {
      "title": "FPMF Alcyone entry",
      "url": "https://www.patrimoine-maritime-fluvial.org/navires/alcyone/"
+    }
+   ]
+  },
+  "MV-0726": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9267388",
+     "source_url": "https://gardline.com/media/uxpdptdj/oceangeograph_vesselsheet.pdf",
+     "note": "Gardline Ocean Geograph vessel sheet (call sign 3FXF3, MMSI 372145000). The 2023 Gardline spec sheet prints the same IMO. Wikidata Q67676971 lists 9267388 for the hull formerly named Geograph."
+    },
+    {
+     "label": "Call sign",
+     "value": "3FXF3",
+     "source_url": "https://mmsapp.itu.int/mmsapp/ShipStation/list",
+     "note": "ITU MARS (checked 2026-12-08): OCEAN GEOGRAPH, 3FXF3, MMSI 372145000, Panama, last update 30/07/2021. Matches the Gardline vessel sheet."
+    },
+    {
+     "label": "MMSI",
+     "value": "372145000",
+     "source_url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Gardline: Ocean Geograph vessel sheet",
+     "url": "https://gardline.com/media/uxpdptdj/oceangeograph_vesselsheet.pdf"
+    },
+    {
+     "title": "Gardline: Ocean Geograph spec sheet 2023",
+     "url": "https://gardline.com/media/zdxbkuzr/ocean_geograph_spec_sheet_2023.pdf"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
+    },
+    {
+     "title": "Wikidata Q67676971 (Geograph, IMO 9267388)",
+     "url": "https://www.wikidata.org/wiki/Q67676971"
     }
    ]
   }

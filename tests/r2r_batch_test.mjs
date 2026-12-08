@@ -38,8 +38,9 @@ ok('Rachel Carson (UW) gained IMO 9261463 and ICES 33IY; call sign WDJ7333 was n
 ok('MBARI Rachel Carson was not given the UW ship identifiers',B['MV-0873'].imo==='8983210'&&B['MV-0873'].cs==='WDF9370'&&B['MV-0873'].mmsi==='338415000');
 ok('Alpha Crucis keeps 64.0 m and its Brazilian MMSI; former name Moana Wave was filled because that field was empty',
  B['MV-0051'].len===64&&B['MV-0051'].mmsi==='710000435'&&B['MV-0051'].former_names.join()==='Moana Wave'&&!B['MV-0051'].owner);
-ok('Ocean Geograph IMO is the 7-digit Gardline number; the eight unconfirmed bad IMOs are blank',
- B['MV-0726'].imo==='9267388'&&['MV-0207','MV-0264','MV-0341','MV-0466','MV-0698','MV-0754','MV-1133','MV-1156'].every(i=>!B[i].imo));
+ok('Ocean Geograph IMO is the 7-digit Gardline number 9267388',B['MV-0726'].imo==='9267388',B['MV-0726'].imo);
+ok('seven unconfirmed bad IMOs stay blank; Onnuri 9011583 is left as stored for owner review',
+ ['MV-0207','MV-0264','MV-0341','MV-0466','MV-0698','MV-1133','MV-1156'].every(i=>!B[i].imo),['MV-0754'].map(i=>B[i].imo));
 ok('Hokko Maru MMSI comes from the AIS index; Kairei was not given Kaiyo Maru\'s MMSI',B['MV-0414'].mmsi==='431800050'&&!B['MV-0498'].mmsi);
 ok('Moana Wave MV-0642 is 64.0 m; Thuwal II has no built year and is Under Construction; Phantom 300 is an ROV',
  B['MV-0642'].len===64&&!B['MV-1067'].built&&ST['MV-1067'].status==='Under Construction'&&B['MV-0795'].vehicle_class==='ROV'&&B['MV-0795'].autonomy==='remotely operated');

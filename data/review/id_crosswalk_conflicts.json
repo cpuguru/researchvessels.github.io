@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
  "note": "Rows not applied. Needs-human-check and low-confidence rows stay here. IMO values were not changed, including Mytilus (MV-0666), which stays 1093092. Two medium rows (David Starr Jordan ICES and WOD) were not applied because the cited NERC and NCEI records name Ocean Starr, not this record. Proposal and reason are unchanged.",
- "count": 50,
+ "count": 51,
  "conflicts": [
   {
    "id": "MV-0066",
@@ -959,6 +959,25 @@
     }
    ],
    "conflict_no": 156
+  },
+  {
+   "id": "MV-0498",
+   "name": "Kairei",
+   "field": "mmsi",
+   "reason": "source disagrees with the existing value",
+   "existing": "",
+   "candidates": [
+    {
+     "source": "wikidata",
+     "value": "431899000",
+     "name": "Kairei",
+     "match": "imo",
+     "qid": "Q11263537"
+    }
+   ],
+   "conflict_no": 157,
+   "stored_after_review": "",
+   "verification": "Not applied as the current MMSI. 431899000 belongs to the 2023 Fisheries Agency Kaiyo Maru (MV-1184, IMO 9928671, call sign 7KMX) per NERC/ICES 4978 and NPFC vessel 1912. Kairei (retired 1 February 2022, IMO 9165920, call sign JRZH) keeps 431899000 on mmsi_former. Wikidata Q11263537 is stale. ITU MARS checked 2026-12-08 has no station for JRZH, 7KMX, or 431899000. Do not refill from Wikidata."
   }
  ]
 }
