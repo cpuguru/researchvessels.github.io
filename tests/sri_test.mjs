@@ -93,8 +93,8 @@ for(const f of assetJsFiles(path.join(root,'assets'))){
 ok('assets that inject a CDN file also pin sha384 integrity',jsMiss.length===0,jsMiss);
 ok('at least Bootstrap and MapLibre are in the pinned set',
   [...expected.keys()].some(u=>u.includes('bootstrap@5.3.9'))
-  &&[...expected.keys()].some(u=>u.includes('maplibre-gl@4.7.1'))
   &&[...expected.keys()].some(u=>u.includes('maplibre-gl@5.24.1'))
+  &&![...expected.keys()].some(u=>u.includes('maplibre-gl@4.7.1'))
   &&[...expected.keys()].some(u=>u.includes('pdf-lib@1.17.1')),
   [...expected.keys()]);
 
