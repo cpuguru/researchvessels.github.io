@@ -1,10 +1,10 @@
 {
  "schema": "rv-vessel-specs-coverage/2026-12",
  "extracted": "2026-12-04",
- "directory_ships": 1200,
+ "directory_ships": 1199,
  "with_any_spec": 60,
  "histogram_fields_filled": {
-  "0": 1140,
+  "0": 1139,
   "2": 1,
   "3": 14,
   "4": 2,
@@ -168,7 +168,7 @@
    "reason": "Joined MV-0051 Alpha Crucis by imo, but the names do not share a word, so the dimensions were not copied."
   }
  ],
- "not_covered_count": 1140,
+ "not_covered_count": 1139,
  "not_covered": [
   {
    "id": "MV-0001",
@@ -5929,13 +5929,6 @@
    "name": "R/V 41367",
    "country": null,
    "operator": null,
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-0869",
-   "name": "R/V Cosmo",
-   "country": "United States",
-   "operator": "GMSO (Greenwater Marine Sciences Offshore)",
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {

@@ -1380,10 +1380,16 @@
   },
   "MV-0168": {
    "legacy_status": null,
-   "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Enchanted Expeditions names M/Y Cachalote Explorer as a yacht it owns and represents (checked 2026-12-08). No dated research use was re-checked, so status stays Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "Enchanted Expeditions owner page",
+   "status_url": "https://www.enchantedexpeditions.com/galapagos-island-cruise/cachalote-explorer-galapagos/",
+   "schedule": {
+    "kind": "operator",
+    "label": "owner page",
+    "url": "https://www.enchantedexpeditions.com/galapagos-island-cruise/cachalote-explorer-galapagos/"
+   }
   },
   "MV-0169": {
    "legacy_status": "active",
@@ -1724,8 +1730,8 @@
   "MV-0211": {
    "legacy_status": null,
    "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
+   "status_basis": "Only listed on a charter broker fleet page; owner and operator not verified.",
+   "status_date": "2026-12-08",
    "status_source": null
   },
   "MV-0212": {
@@ -1933,14 +1939,14 @@
   "MV-0235": {
    "legacy_status": "active",
    "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
-   "status_url": "https://gmsoresearchvessels.com/fleet/",
+   "status_basis": "Greenwater Foundation's Our Work page names R/V Cosmo as a vessel it owns, a 2013 Bruce Roberts 52 chartered for marine research (checked 2026-12-08). No dated cruise was re-checked, so status stays Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "Greenwater Foundation owner page",
+   "status_url": "https://www.greenwaterfoundation.org/our-work",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://gmsoresearchvessels.com/fleet/"
+    "label": "owner page",
+    "url": "https://www.greenwaterfoundation.org/our-work"
    }
   },
   "MV-0236": {
@@ -4531,8 +4537,8 @@
   "MV-0546": {
    "legacy_status": null,
    "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
+   "status_basis": "Only listed on a charter broker fleet page; owner and operator not verified.",
+   "status_date": "2026-12-08",
    "status_source": null
   },
   "MV-0547": {
@@ -4877,10 +4883,16 @@
   },
   "MV-0589": {
    "legacy_status": null,
-   "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Youth Marine Foundation names the MV Doolin-Rogers on its vessels page, and the Doolin-Rogers Charters about page says the M/V Doolin Rogers is owned and operated by Youth Marine Foundation (checked 2026-12-08). No dated research use was re-checked, so status stays Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "Youth Marine Foundation owner page",
+   "status_url": "https://www.tacomaymf.org/vessels-tacomaymf",
+   "schedule": {
+    "kind": "operator",
+    "label": "owner page",
+    "url": "https://www.tacomaymf.org/vessels-tacomaymf"
+   }
   },
   "MV-0590": {
    "legacy_status": "active",
@@ -7175,23 +7187,22 @@
   },
   "MV-0868": {
    "legacy_status": null,
-   "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
-   "status_source": null
-  },
-  "MV-0869": {
-   "legacy_status": null,
-   "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Pricus Marine names R/V 41367 on its fleet and vessel pages as a vessel it owns and operates (checked 2026-12-08). No dated research use was re-checked, so status stays Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "Pricus Marine owner page",
+   "status_url": "https://pricusmarine.com/r-v-41367/",
+   "schedule": {
+    "kind": "operator",
+    "label": "owner page",
+    "url": "https://pricusmarine.com/r-v-41367/"
+   }
   },
   "MV-0870": {
    "legacy_status": null,
    "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
+   "status_basis": "Only listed on a charter broker fleet page; owner and operator not verified.",
+   "status_date": "2026-12-08",
    "status_source": null
   },
   "MV-0871": {
@@ -7209,10 +7220,16 @@
   },
   "MV-0872": {
    "legacy_status": null,
-   "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "Alaska Pelagic Research Vessels publishes an operator page for R/V Steadfast (checked 2026-12-08). No dated research use was re-checked, so status stays Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "Alaska Pelagic Research Vessels operator page",
+   "status_url": "https://alaskapelagic.com/steadfast/",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://alaskapelagic.com/steadfast/"
+   }
   },
   "MV-0873": {
    "legacy_status": "active",
@@ -7510,8 +7527,8 @@
   "MV-0903": {
    "legacy_status": null,
    "status": "Unconfirmed",
-   "status_basis": "No status recorded and not yet verified.",
-   "status_date": null,
+   "status_basis": "Only listed on a charter broker fleet page; owner and operator not verified.",
+   "status_date": "2026-12-08",
    "status_source": null
   },
   "MV-0904": {

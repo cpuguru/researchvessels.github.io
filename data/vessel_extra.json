@@ -7,13 +7,15 @@
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
   "MV-0653": "MV-0655",
-  "MV-0654": "MV-0655"
+  "MV-0654": "MV-0655",
+  "MV-0869": "MV-0235"
  },
  "alias_notes": {
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
   "MV-0802": "Merged 2026-11-28: duplicate of MV-0803, NOAA Ship Pisces (R226). Same call sign WTDL, length 63.7 m, 15 science berths and Wikipedia page; NOAA SCSShore lists Pisces with IMO 9349071 and MMSI 369970145, the IMO from MV-0802 and the MMSI from MV-0803.",
   "MV-0653": "Merged 2026-11-30: same KMFRI ship as MV-0655 (RV Mtafiti, ex-Zeeleeuw). This row had the name and operator and no separate identifier.",
-  "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB. On 2026-12-04 the reviewed identifier pass set the call sign on MV-0655 to 5ZZI and kept ORBB as cs_former."
+  "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB. On 2026-12-04 the reviewed identifier pass set the call sign on MV-0655 to 5ZZI and kept ORBB as cs_former.",
+  "MV-0869": "Merged 2026-12-08: duplicate of MV-0235 Cosmo. The GMSO fleet page lists one R/V Cosmo (17.3 m, 62 GT, flag USA). The Greenwater Foundation owner page names R/V Cosmo, a 2013 Bruce Roberts 52 steel/aluminum trawler yacht. Gross tonnage 62 matches on both rows. The alias homeport TBD, Panama, United States was not copied. Length 17.3 m from the GMSO fleet page is stored as an extra spec; the canonical length 17.0 m is unchanged."
  },
  "vessels": {
   "MV-0013": {
@@ -454,6 +456,32 @@
     {
      "title": "ERVO engine-replacement presentation",
      "url": "https://www.ervo-group.eu/np4/%7B$clientServletPath%7D/?fileName=Aodhan_Fitzgerald_RV_Celtic_Voyager_engi.pdf&newsId=39"
+    }
+   ]
+  },
+  "MV-0235": {
+   "specs": [
+    {
+     "label": "Length, GMSO fleet page",
+     "value": "17.3 m",
+     "source_url": "https://gmsoresearchvessels.com/fleet/",
+     "note": "Directory length is 17.0 m; this is the other published figure."
+    },
+    {
+     "label": "Berths, GMSO fleet page",
+     "value": "3 overnight/6 daytrip",
+     "source_url": "https://gmsoresearchvessels.com/fleet/",
+     "note": "Directory berths is 4; this is the other published figure."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Greenwater Foundation: Our Work",
+     "url": "https://www.greenwaterfoundation.org/our-work"
+    },
+    {
+     "title": "GMSO research vessel fleet page",
+     "url": "https://gmsoresearchvessels.com/fleet/"
     }
    ]
   },

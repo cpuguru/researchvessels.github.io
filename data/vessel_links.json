@@ -244,6 +244,14 @@
    "http_status": 200,
    "note": "vessel name found on page"
   },
+  "MV-0168": {
+   "vessel_id": "MV-0168",
+   "institution_url": "https://www.enchantedexpeditions.com/galapagos-island-cruise/cachalote-explorer-galapagos/",
+   "source": "manual: Enchanted Expeditions owner page (found by web search 2026-12-08)",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
   "MV-0173": {
    "vessel_id": "MV-0173",
    "institution_url": "https://www.southampton.ac.uk/discoveroceanography/rv_callista/index.page#:~:text=Callista%2C%20she%20is%20a%20purpose%20built%20fully,sails%20with%20around%2025%2D28%20adults%20on%20board.",
@@ -326,9 +334,9 @@
   },
   "MV-0235": {
    "vessel_id": "MV-0235",
-   "institution_url": "https://gmsoresearchvessels.com/fleet/",
-   "source": "VesselConnect url_ship (operator-supplied ship page)",
-   "checked": "2026-11-18",
+   "institution_url": "https://www.greenwaterfoundation.org/our-work",
+   "source": "manual: Greenwater Foundation owner page (found by web search 2026-12-08)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
@@ -820,6 +828,14 @@
    "http_status": 200,
    "note": "vessel name found on page"
   },
+  "MV-0589": {
+   "vessel_id": "MV-0589",
+   "institution_url": "https://www.tacomaymf.org/vessels-tacomaymf",
+   "source": "manual: Youth Marine Foundation vessels page (found by web search 2026-12-08)",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
   "MV-0590": {
    "vessel_id": "MV-0590",
    "institution_url": "https://spmc.wwu.edu/research-vessels",
@@ -1220,11 +1236,27 @@
    "http_status": 200,
    "note": "vessel name found on page"
   },
+  "MV-0868": {
+   "vessel_id": "MV-0868",
+   "institution_url": "https://pricusmarine.com/r-v-41367/",
+   "source": "manual: Pricus Marine owner page (found by web search 2026-12-08)",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
   "MV-0871": {
    "vessel_id": "MV-0871",
    "institution_url": "https://www.gu.se/en/skagerak",
    "source": "operator-supplied ship page",
    "checked": "2026-11-18",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-0872": {
+   "vessel_id": "MV-0872",
+   "institution_url": "https://alaskapelagic.com/steadfast/",
+   "source": "manual: Alaska Pelagic Research Vessels operator page (found by web search 2026-12-08)",
+   "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
   },
