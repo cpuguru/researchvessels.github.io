@@ -39,23 +39,54 @@
   </div></nav>
   <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submission forms and accounts are coming soon; operators can update specs now with the <a class="alert-link" href="operators.html#specform-op-body">fillable PDF form</a>.</div>`;
 
-  const footer=`<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
-  <div class="row gy-2 align-items-center">
-   <div class="col-12"><p class="small mb-2" id="rv-beta-note">Beta, feedback welcome: <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p></div>
-   <div class="col-12 col-md-6 rv-ft-anchor-k4"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></div>
-   <div class="col-12 small"><a class="link-light" href="manuals.html">Manuals and calibration</a></div>
-   <div class="col-12 small"><a class="link-light" href="data-standards.html">Data standards and tools</a></div>
-   <div class="col-12 small"><a class="link-light" href="ship-time.html">How to get ship time</a></div>
-   <div class="col-12 small"><a class="link-light" href="schedule.html">Schedules</a></div>
-   <div class="col-12 col-md-6 text-md-end small">&copy; 2026 Doug White / ResearchVessels.org &middot; Photo: R/V Hugh R. Sharp</div>
-   <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.</div>
-  </div></div></footer>`;
+  /* Shared footer: constant labels only, built with createElement (no innerHTML, no data).
+     Cite this points at about.html#license, where the existing suggested citation already lives. */
+  const FT_MAIL='ships@oceandata.org';
+  const FT_SITE=Object.freeze([
+    ['about.html','About'],
+    ['about.html#license','License'],
+    ['about.html#license','Cite this'],
+    ['mailto:ships@oceandata.org','Contact']
+  ]);
+  const FT_MORE=Object.freeze([
+    ['manuals.html','Manuals and calibration'],
+    ['data-standards.html','Data standards and tools'],
+    ['ship-time.html','How to get ship time'],
+    ['schedule.html','Schedules']
+  ]);
   /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at eight. */
   const THEME_OPTS=Object.freeze([['light','Light'],['dark','Dark'],['auto','Auto']]);
   const themeNode=(tag,attrs)=>{
     const el=document.createElement(tag);
     Object.entries(attrs||{}).forEach(([k,v])=>{if(v==null||v===false)return;if(k==='class')el.className=String(v);else el.setAttribute(k,v===true?'':String(v))});
     return el;
+  };
+  const ftNode=(tag,attrs,...kids)=>{
+    const el=themeNode(tag,attrs);
+    kids.flat(Infinity).forEach(c=>{if(c==null||c===false||c==='')return;el.append(c instanceof Node?c:document.createTextNode(String(c)))});
+    return el;
+  };
+  const ftLink=(href,label)=>{
+    const a=ftNode('a',{class:'link-light',href},label);
+    if(/^https?:\/\//i.test(href)){a.setAttribute('target','_blank');a.setAttribute('rel','noopener')}
+    return a;
+  };
+  const mountFooter=()=>{
+    if(document.querySelector('body > footer'))return;
+    const row=ftNode('div',{class:'row gy-2 align-items-center'});
+    row.append(ftNode('div',{class:'col-12'},ftNode('p',{class:'small mb-2',id:'rv-beta-note'},'Beta, feedback welcome: ',ftLink('mailto:'+FT_MAIL,FT_MAIL),'.')));
+    const site=ftNode('ul',{class:'list-inline mb-0 rv-ft-links'});
+    FT_SITE.forEach(([href,label])=>site.append(ftNode('li',{class:'list-inline-item'},ftLink(href,label))));
+    row.append(ftNode('div',{class:'col-12'},ftNode('nav',{'aria-label':'About, license, citation, and contact'},site)));
+    const contact=ftNode('div',{class:'col-12 col-md-6 rv-ft-anchor-k4'});
+    contact.append(ftNode('strong',{class:'text-white'},'Contact:'),' ',ftLink('mailto:'+FT_MAIL,FT_MAIL));
+    row.append(contact);
+    row.append(ftNode('div',{class:'col-12 col-md-6 text-md-end small'},'\u00a9 2026 Doug White / ResearchVessels.org \u00b7 Photo: R/V Hugh R. Sharp'));
+    const more=ftNode('ul',{class:'list-inline mb-0 rv-ft-links'});
+    FT_MORE.forEach(([href,label])=>more.append(ftNode('li',{class:'list-inline-item'},ftLink(href,label))));
+    row.append(ftNode('div',{class:'col-12 small'},ftNode('nav',{'aria-label':'Manuals, data standards, ship time, and schedules'},more)));
+    row.append(ftNode('div',{class:'col-12 small'},'An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. ',ftLink('about.html#license','Data license: CC BY 4.0'),' (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.'));
+    document.body.append(ftNode('footer',{class:'bg-dark text-white-50 py-4 mt-auto'},ftNode('div',{class:'container'},row)));
   };
   const syncThemeNav=()=>{
     if(!window.RVTheme)return;
@@ -93,7 +124,7 @@
     /* Pages that already ship a navbar keep it; only add chrome when #mainNav is missing. */
     if(!document.getElementById('mainNav')){
       document.body.insertAdjacentHTML('afterbegin',header);
-      document.body.insertAdjacentHTML('beforeend',footer);
+      mountFooter();
     }
     mountThemeNav();
   });

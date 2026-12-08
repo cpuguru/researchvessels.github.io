@@ -112,6 +112,16 @@ const links=await ev(AUDIT);
 ok('about page external links use target=_blank and rel=noopener, and owned domains stay in this tab',links&&links.ext>0&&links.ext===links.extOk&&links.intBad===0,links);
 const mail=await ev(`document.querySelector('footer a[href="mailto:ships@oceandata.org"]')&&document.querySelector('a.visually-hidden-focusable[href="#content"]')&&document.querySelector('main#content')&&document.documentElement.lang`);
 ok('about page has the skip link, a main landmark, lang, and ships@oceandata.org',mail==='en',mail);
+const ft=await ev(`(()=>{
+  const f=document.querySelector('footer');
+  if(!f)return {none:true};
+  const as=[...f.querySelectorAll('a')].map(a=>({t:a.textContent.trim(),h:a.getAttribute('href'),tg:a.getAttribute('target')||'',rel:a.getAttribute('rel')||''}));
+  const nav=f.querySelector('nav');
+  const extBad=as.filter(a=>/^https?:/.test(a.h||'')&&(a.tg!=='_blank'||!/\\bnoopener\\b/.test(a.rel)));
+  const want=[['About','about.html'],['License','about.html#license'],['Cite this','about.html#license'],['Contact','mailto:ships@oceandata.org']];
+  return {as,label:nav&&nav.getAttribute('aria-label'),mail:[...f.querySelectorAll('a[href="mailto:ships@oceandata.org"]')].length,extBad:extBad.length,want:want.every(([t,h])=>as.some(a=>a.t===t&&a.h===h)),more:['manuals.html','data-standards.html','ship-time.html','schedule.html'].every(h=>as.some(a=>a.h===h))};
+})()`);
+ok('shared footer has About, License, Cite this, contact, and the existing resource links',ft&&!ft.none&&ft.want&&ft.more&&ft.mail>=1&&ft.extBad===0&&ft.label,ft);
 
 await nav('vehicle_condition_form.html',1500);
 const ac=await ev(`({insp:document.getElementById('f-inspector')&&document.getElementById('f-inspector').getAttribute('autocomplete'),so:document.getElementById('f-so_name')&&document.getElementById('f-so_name').getAttribute('autocomplete')})`);
