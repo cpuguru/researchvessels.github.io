@@ -383,7 +383,7 @@
   };
   /* R2R cruise tracks (data/tracks_<id>.js sets window.RV_TRACKS[id]). Untrusted: rebuilt into a fresh
      FeatureCollection. Only LineString/MultiLineString geometry with finite, in-range numeric lon/lat is kept;
-     properties are coerced to plain strings (year to a 4-digit integer or null). Returns null when absent. */
+     properties are coerced to plain strings (year to a 4-digit integer or null; doi is a short string). Returns null when absent. */
   const tracksFor=id=>{
     const T=window.RV_TRACKS;if(!T||typeof T!=='object'||!Object.prototype.hasOwnProperty.call(T,id))return null;
     const src=T[id];if(!src||!Array.isArray(src.features))return null;
@@ -398,7 +398,7 @@
       const cid=str(pr.cruise_id);if(!parts.length||!cid||seen.has(cid))continue;seen.add(cid);
       const yr=Number.isInteger(pr.year)&&pr.year>1900&&pr.year<2200?pr.year:(/^\d{4}$/.test(str(pr.year))?+str(pr.year):null);
       feats.push({type:'Feature',id:feats.length,geometry:{type:'MultiLineString',coordinates:parts},
-        properties:{cruise_id:cid,year:yr,dates:str(pr.dates),type:str(pr.type),chief_scientist:str(pr.chief_scientist),route:str(pr.route),url:safeUrl(str(pr.url))}});
+        properties:{cruise_id:cid,year:yr,dates:str(pr.dates),type:str(pr.type),chief_scientist:str(pr.chief_scientist),route:str(pr.route),url:safeUrl(str(pr.url)),doi:str(pr.doi)}});
     }
     return {type:'FeatureCollection',features:feats};
   };

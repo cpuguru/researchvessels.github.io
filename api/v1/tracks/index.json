@@ -1,7 +1,7 @@
 {
  "schema": "rv-api/1",
  "version": "1",
- "generated": "2026-12-07T00:00:00Z",
+ "generated": "2026-12-08T00:00:00Z",
  "license": "CC BY 4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Data compiled by Doug White / researchvessels.org",
@@ -205,12 +205,129 @@
    "title": "Imported cruise navigation",
    "format": "geojson",
    "copied": true,
-   "count": 4,
+   "count": 40,
    "tracks": [
+    {
+     "vessel_id": "MV-0051",
+     "href": "/api/v1/tracks/MV-0051.geojson",
+     "source": "/data/tracks_MV-0051.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0052",
+     "href": "/api/v1/tracks/MV-0052.geojson",
+     "source": "/data/tracks_MV-0052.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0110",
+     "href": "/api/v1/tracks/MV-0110.geojson",
+     "source": "/data/tracks_MV-0110.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
     {
      "vessel_id": "MV-0112",
      "href": "/api/v1/tracks/MV-0112.geojson",
      "source": "/data/tracks_MV-0112.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0152",
+     "href": "/api/v1/tracks/MV-0152.geojson",
+     "source": "/data/tracks_MV-0152.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0178",
+     "href": "/api/v1/tracks/MV-0178.geojson",
+     "source": "/data/tracks_MV-0178.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0215",
+     "href": "/api/v1/tracks/MV-0215.geojson",
+     "source": "/data/tracks_MV-0215.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0233",
+     "href": "/api/v1/tracks/MV-0233.geojson",
+     "source": "/data/tracks_MV-0233.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0295",
+     "href": "/api/v1/tracks/MV-0295.geojson",
+     "source": "/data/tracks_MV-0295.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0309",
+     "href": "/api/v1/tracks/MV-0309.geojson",
+     "source": "/data/tracks_MV-0309.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0311",
+     "href": "/api/v1/tracks/MV-0311.geojson",
+     "source": "/data/tracks_MV-0311.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0312",
+     "href": "/api/v1/tracks/MV-0312.geojson",
+     "source": "/data/tracks_MV-0312.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0324",
+     "href": "/api/v1/tracks/MV-0324.geojson",
+     "source": "/data/tracks_MV-0324.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0398",
+     "href": "/api/v1/tracks/MV-0398.geojson",
+     "source": "/data/tracks_MV-0398.js",
      "format": "geojson",
      "copied": true,
      "label": "R2R cruise navigation (CC0)",
@@ -226,6 +343,114 @@
      "track_source": "r2r"
     },
     {
+     "vessel_id": "MV-0497",
+     "href": "/api/v1/tracks/MV-0497.geojson",
+     "source": "/data/tracks_MV-0497.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0524",
+     "href": "/api/v1/tracks/MV-0524.geojson",
+     "source": "/data/tracks_MV-0524.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0527",
+     "href": "/api/v1/tracks/MV-0527.geojson",
+     "source": "/data/tracks_MV-0527.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0560",
+     "href": "/api/v1/tracks/MV-0560.geojson",
+     "source": "/data/tracks_MV-0560.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0600",
+     "href": "/api/v1/tracks/MV-0600.geojson",
+     "source": "/data/tracks_MV-0600.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0611",
+     "href": "/api/v1/tracks/MV-0611.geojson",
+     "source": "/data/tracks_MV-0611.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0620",
+     "href": "/api/v1/tracks/MV-0620.geojson",
+     "source": "/data/tracks_MV-0620.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0677",
+     "href": "/api/v1/tracks/MV-0677.geojson",
+     "source": "/data/tracks_MV-0677.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0680",
+     "href": "/api/v1/tracks/MV-0680.geojson",
+     "source": "/data/tracks_MV-0680.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0690",
+     "href": "/api/v1/tracks/MV-0690.geojson",
+     "source": "/data/tracks_MV-0690.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0695",
+     "href": "/api/v1/tracks/MV-0695.geojson",
+     "source": "/data/tracks_MV-0695.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0741",
+     "href": "/api/v1/tracks/MV-0741.geojson",
+     "source": "/data/tracks_MV-0741.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
      "vessel_id": "MV-0751",
      "href": "/api/v1/tracks/MV-0751.geojson",
      "source": "/data/tracks_MV-0751.js",
@@ -235,9 +460,108 @@
      "track_source": "ncei"
     },
     {
+     "vessel_id": "MV-0789",
+     "href": "/api/v1/tracks/MV-0789.geojson",
+     "source": "/data/tracks_MV-0789.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0812",
+     "href": "/api/v1/tracks/MV-0812.geojson",
+     "source": "/data/tracks_MV-0812.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0874",
+     "href": "/api/v1/tracks/MV-0874.geojson",
+     "source": "/data/tracks_MV-0874.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0889",
+     "href": "/api/v1/tracks/MV-0889.geojson",
+     "source": "/data/tracks_MV-0889.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0890",
+     "href": "/api/v1/tracks/MV-0890.geojson",
+     "source": "/data/tracks_MV-0890.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0893",
+     "href": "/api/v1/tracks/MV-0893.geojson",
+     "source": "/data/tracks_MV-0893.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
      "vessel_id": "MV-0894",
      "href": "/api/v1/tracks/MV-0894.geojson",
      "source": "/data/tracks_MV-0894.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0913",
+     "href": "/api/v1/tracks/MV-0913.geojson",
+     "source": "/data/tracks_MV-0913.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0923",
+     "href": "/api/v1/tracks/MV-0923.geojson",
+     "source": "/data/tracks_MV-0923.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0988",
+     "href": "/api/v1/tracks/MV-0988.geojson",
+     "source": "/data/tracks_MV-0988.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-1063",
+     "href": "/api/v1/tracks/MV-1063.geojson",
+     "source": "/data/tracks_MV-1063.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-1134",
+     "href": "/api/v1/tracks/MV-1134.geojson",
+     "source": "/data/tracks_MV-1134.js",
      "format": "geojson",
      "copied": true,
      "label": "R2R cruise navigation (CC0)",

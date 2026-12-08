@@ -44,7 +44,7 @@ await viewport(1280,800,false);
 // Wait until every ship in the track index is in the recent-cruise list. A fixed sleep is not
 // enough: the first map.html load races MapLibre and can drop one of the large track files.
 const allRec=s=>/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec);
-async function waitTracks(sess,path,ms=30000){
+async function waitTracks(sess,path,ms=180000){
   const t0=Date.now();let s=null,reloaded=false;
   while(Date.now()-t0<ms){
     s=await sess.ev(ST);
@@ -265,7 +265,7 @@ ok('map.html: most recent imported cruise per tracked ship listed, labelled as n
 const pop=await ev(`(()=>{
   const fc=RV.tracksFor('MV-0423');const sample=fc&&fc.features[0];if(!sample||!window.__rvTrackPopup)return {missing:true};
   const p=sample.properties;
-  const box=window.__rvTrackPopup({vid:'MV-0423',cid:p.cruise_id,year:p.year,dates:p.dates,route:p.route,type:p.type,cs:p.chief_scientist,src:'r2r',label:'R2R cruise navigation (CC0)'});
+  const box=window.__rvTrackPopup({vid:'MV-0423',cid:p.cruise_id,year:p.year,dates:p.dates,route:p.route,type:p.type,cs:p.chief_scientist,doi:p.doi,src:'r2r',label:'R2R cruise navigation (CC0)'});
   const ncei=window.__rvTrackPopup({vid:'MV-0751',cid:'EX0801',year:2008,dates:'2008-09-08 to 2008-09-22',route:'Seattle, Washington to Seattle, Washington',src:'ncei',url:'https://www.ngdc.noaa.gov/ships/okeanos_explorer/EX0801_mb.html',label:'NCEI / NOAA Ocean Exploration ship navigation (public domain)'});
   const hostile=window.__rvTrackPopup({vid:'MV-0423',cid:'HRS9999<img src=x onerror=window.__pwn=1>',dates:'<b>x</b>',url:'javascript:alert(1)',src:'r2r'});
   const empty=window.__rvTrackPopup({vid:'MV-0423',src:'ncei'});
@@ -281,6 +281,7 @@ ok('cruise-track popup shows stored fields only, with vessel and R2R links',
   pop&&/Hugh R\. Sharp/.test(pop.text||'')&&/Cruise HRS/.test(pop.text||'')&&/Route:/.test(pop.text||'')&&/Source: R2R/.test(pop.text||'')
   &&pop.links.some(l=>l.h==='/vessels/MV-0423.html'&&!l.target)
   &&pop.links.some(l=>/^https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+$/.test(l.h)&&l.target==='_blank'&&l.rel==='noopener'&&/^R2R cruise page/.test(l.t))
+  &&pop.links.some(l=>/^https:\/\/doi\.org\/10\.\d{4,9}\//.test(l.h)&&l.target==='_blank'&&l.rel==='noopener'&&l.t==='DOI')
   &&!pop.img,{text:(pop&&pop.text||'').slice(0,240),links:pop&&pop.links});
 ok('cruise-track popup has Play this cruise and the honest timing note',
   pop&&/Play this cruise/.test(pop.text||'')&&/Playback follows track order; timing is not to scale/.test(pop.text||'')
@@ -312,7 +313,7 @@ ok('Copy link writes a URL with the current layer state',
   copied&&copied.label==='Copied'&&copied.tracks==='on'&&/tracks/.test(copied.layers||'')&&String(copied.path||'').endsWith('map.html'),
   copied);
 const recLinks=await ev(`[...document.querySelectorAll('#trk-recent a')].map(a=>a.textContent+'|'+a.getAttribute('href')+'|'+(a.target||'')+'|'+(a.rel||''))`);
-ok('recent-cruise links: vessel pages same tab, R2R cruise pages new tab noopener',recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.slice(l.indexOf('|')))).length===4&&recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l)).length===3,recLinks); // 4 tracked ships since 2026-11-28 (Ronald H. Brown added; 3 from R2R). UHDAS badges share the cruise-page URL and are counted by their own label.
+ok('recent-cruise links: vessel pages same tab, R2R cruise pages new tab noopener',recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.slice(l.indexOf('|')))).length===40&&recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l)).length===39,recLinks); // 40 tracked ships (39 R2R, 1 NCEI Okeanos). UHDAS badges share the cruise-page URL and are counted by their own label.
 ok('map.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&&/^\d{4}$/.test(s.y1)&&+s.y0<=+s.y1,s);
 await ev(`document.getElementById('trk-on').click()`);await sleep(800);s=await ev(ST);
 ok('turning tracks off writes ?tracks=off',!s.on&&s.n===0&&/tracks=off/.test(s.u),s.u);
