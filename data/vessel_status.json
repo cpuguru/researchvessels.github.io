@@ -10113,12 +10113,7 @@
    "status_basis": "EurOcean RV Infobase lists Buise as operating (fetched 2026-12-08, page last update 08.07.2014) and NERC C17 06BS is a current research-vessel code with call sign DLKF and commissioned 1998. NLWKN is the owner and operator on the EurOcean page. No dated 2026 cruise was checked, so the overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "EurOcean RV Infobase; NERC C17 06BS",
-   "status_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520"
-   }
+   "status_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520"
   },
   "MV-1426": {
    "legacy_status": "active",
@@ -10126,12 +10121,7 @@
    "status_basis": "NLWKN publishes Burchana as its Norderney coastal research ship. EurOcean lists it operating at 32 m. Wikidata Q83643364 gives IMO 9186247 (check digit valid) and service entry 1998. NERC C17 06BU exists but is deprecated, so no ICES code is stored. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NLWKN press page; Wikidata Q83643364; EurOcean RV Infobase",
-   "status_url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html"
-   }
+   "status_url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html"
   },
   "MV-1427": {
    "legacy_status": "active",
@@ -10139,12 +10129,7 @@
    "status_basis": "AWI's Mya II page presents the ship as the current Wadden Sea and Helgoland coastal research vessel, commissioned in August 2013. NERC C17 06M6 matches call sign DBLC, length 21.7 m, built 2013-07-16, commissioned 2013-08-10. Overlay is Listed; no 2026 cruise date was checked.",
    "status_date": "2026-12-08",
    "status_source": "AWI Mya II page; NERC C17 06M6",
-   "status_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
-   }
+   "status_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
   },
   "MV-1428": {
    "legacy_status": "active",
@@ -10152,12 +10137,7 @@
    "status_basis": "EurOcean RV Infobase lists Sudfall as an operating German local/coastal vessel of 19 m (fetched 2026-12-08, page last update in the operating list). NERC C17 06SF is a current research-vessel code and names Kiel University West Coast Research and Technical Centre. Overlay is Listed. Directory name uses the German umlaut; Sudfall and Suedfall are search variants.",
    "status_date": "2026-12-08",
    "status_source": "EurOcean RV Infobase; NERC C17 06SF",
-   "status_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4561",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4561"
-   }
+   "status_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4561"
   },
   "MV-1429": {
    "legacy_status": "out of service",
@@ -10208,8 +10188,8 @@
    "status_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    "label": "Ifremer FOF current calendar",
+    "url": "https://calendrier.flotteoceanographique.fr/"
    }
   },
   "MV-1435": {
@@ -10218,12 +10198,7 @@
    "status_basis": "NERC C17 74JD is a current research-vessel code for Actinia, GRP catamaran, length 11 m, built 2009, commissioned 2010-03-25, call sign 2CWU4, operated by University Marine Biological Station, Millport as a replacement for RV Aplysia. EurOcean lists it operating at 10.85 m. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 74JD; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
   },
   "MV-1436": {
    "legacy_status": "active",
@@ -10231,12 +10206,7 @@
    "status_basis": "NERC C17 74MQ is a current research-vessel code for Marisa, Liverpool University coastal research vessel, length 14 m, built and commissioned 2009. EurOcean lists it operating at 14.00 m. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 74MQ; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
   },
   "MV-1437": {
    "legacy_status": "active",
@@ -10244,12 +10214,7 @@
    "status_basis": "NERC C17 74M3 is a current research-vessel code for MBA Sepia, GRP coastal day boat, length 15.4 m, built and commissioned 2004, call sign MENE6. EurOcean lists MBA Sepia operating at 15.40 m. It is a different hull from Sepia MV-0958 (built 1967, 12 m). Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 74M3; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
   },
   "MV-1438": {
    "legacy_status": "active",
@@ -10257,12 +10222,7 @@
    "status_basis": "NERC C17 74T2 is a current research-vessel code for Temora, GRP catamaran used for fixed-station sampling and inshore work by Marine Scotland, purchased in 2003, call sign MCFU4. EurOcean lists it operating at 10.00 m. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 74T2; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
   },
   "MV-1439": {
    "legacy_status": "active",
@@ -10270,12 +10230,7 @@
    "status_basis": "NERC C17 74IQ is a current research-vessel code for Sir John Murray, SEPA survey vessel, length 24 m, built 2004, commissioned 2004-10, call sign MFPZ6, replacing Endrick II. EurOcean lists it operating at 24.00 m. It is a different hull from JOHN MURRAY MV-1393 in open PR #142 (IMO 5428439, built 1963, ICES 74MJ). Deprecated ICES 74S8 is not stored. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 74IQ; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
   },
   "MV-1440": {
    "legacy_status": "active",
@@ -10283,12 +10238,7 @@
    "status_basis": "NERC C17 29LP is a current research-vessel code for BIO Las Palmas, Spanish Navy polar scientific vessel, pennant A52, built 1978, length 41.2 m. EurOcean lists it operating. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 29LP; EurOcean RV Infobase",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
-   }
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
   },
   "MV-1441": {
    "legacy_status": "out of service",
@@ -10305,6 +10255,350 @@
    "status_date": "1916",
    "status_source": "NERC C17 11BG",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+  },
+  "MV-1443": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 26D3 lists Dana (1937) as a research vessel decommissioned 1980. Built in Frederikshavn, named MS DANA and used as research vessel from 1937-77. Sold in 1980 and renamed DANA RESEARCHER. Sold and renamed ESVAGT DANA in 1984. Sold in 2000 and ren",
+   "status_date": "1980",
+   "status_source": "NERC C17 26D3",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+  },
+  "MV-1444": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26DP is a current research-vessel code for Daphne, length 18 m, call sign OU5271. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26DP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+  },
+  "MV-1445": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26DV is a current research-vessel code for Dhiva, length 14.36 m, built 2009, call sign OX2377. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26DV",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+  },
+  "MV-1446": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26HF is a current research-vessel code for Havfisken II, length 17.24 m, built 2015, call sign OWRB. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26HF",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+  },
+  "MV-1447": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26HI is a current research-vessel code for Havfisken, length 13 m, built 1962, call sign XP2175. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26HI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+  },
+  "MV-1448": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26MP is a current research-vessel code for Maritina, length 10.68 m, call sign XPB8492. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26MP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+  },
+  "MV-1449": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 26MV lists Marsvinet as a research vessel decommissioned 2011. Supervision of Storstroem County waters - physical/chemical conditions, benthic fauna, vegetation, fish, phytoplankton and zooplankton, algae, dredging and monitoring of flow meter",
+   "status_date": "2011",
+   "status_source": "NERC C17 26MV",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+  },
+  "MV-1450": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26UV is a current research-vessel code for Musling, length 12.3 m, built 1989, call sign OU2990. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26UV",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+  },
+  "MV-1451": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 26VS is a current research-vessel code for Limgrim, length 12.9 m, built 1986, call sign OU3180. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 26VS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+  },
+  "MV-1452": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 ESQT is a current research-vessel code for Aurelie, length 15 m, built 2014. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 ESQT",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+  },
+  "MV-1453": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 34A2 lists Aranda (1953) as a research vessel decommissioned 1989. The vessel was first used both for winter transportation in the Finnish archipelago and for marine research in summertime. From late 70:ties only for marine research. Renovation in",
+   "status_date": "1989",
+   "status_source": "NERC C17 34A2",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+  },
+  "MV-1454": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 36AO is a current research-vessel code for Alcyon, length 14.4 m, built 2009, call sign SVA2400. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 36AO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+  },
+  "MV-1455": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 36MG lists Megalochari as a research vessel decommissioned 2013-06-21. Data collected for Cyprus Oceanography Center, Cyprus in period 2011-2012 during the MEDITS expedition in cooperation with AP Marine research company in Cyprus.",
+   "status_date": "2013-06-21",
+   "status_source": "NERC C17 36MG",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+  },
+  "MV-1456": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 46MJ lists Maria Julia as a research vessel decommissioned 1967-08-30. Coast guard/research vessel: tonnage 138: registry number 151. Used as fishing vessel from decommissioning until 1975. Presently being restored to original state.",
+   "status_date": "1967-08-30",
+   "status_source": "NERC C17 46MJ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+  },
+  "MV-1457": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 48AM lists Ammiraglio Magnaghi as a research vessel decommissioned 1943. Royal Hydrographic Ship operating under the Regia Nave Ammiraglio Magnaghi, a unit under the Royal Hydrographic Institute. Refitted for war in 1938, captured (DE) in 1943, sunk in ",
+   "status_date": "1943",
+   "status_source": "NERC C17 48AM",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+  },
+  "MV-1458": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 48CF is a current research-vessel code for Coopernaut Franca, call sign IPGP. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 48CF",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/"
+  },
+  "MV-1459": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 48PS is a current research-vessel code for Poseidon, length 18.0 m, call sign IQOV. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 48PS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+  },
+  "MV-1460": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 48VG is a current research-vessel code for Vega, length 15.9 m. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 48VG",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/"
+  },
+  "MV-1461": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 64BE lists Blommendal as a research vessel decommissioned 1999-12-31. Used for core sampling by Royal Belgian Institute of Natural Sciences, Geological Survey of Belgium (GSB)and Royal Netherlands Navy, Hydrographic Service between 1983 and 1997. Bui",
+   "status_date": "1999-12-31",
+   "status_source": "NERC C17 64BE",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+  },
+  "MV-1462": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 64J8 is a current research-vessel code for Harder, length 18 m, built 1990, call sign PBFU. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 64J8",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+  },
+  "MV-1463": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 64MW lists Max Weber as a research vessel decommissioned 1963-01-01. Surface vessel",
+   "status_date": "1963-01-01",
+   "status_source": "NERC C17 64MW",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+  },
+  "MV-1464": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 586S is a current research-vessel code for Anda, length 11.15 m, built 2013, call sign LF5473. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 586S",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+  },
+  "MV-1465": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 587C is a current research-vessel code for Lomvi, length 11.15 m, built 2014, call sign LF5485. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 587C",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+  },
+  "MV-1466": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58AB lists Polar Queen as a research vessel decommissioned 1994-03-24. WOD code 5294. Data from 1984 held at NOAA.",
+   "status_date": "1994-03-24",
+   "status_source": "NERC C17 58AB",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+  },
+  "MV-1467": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58C7 lists Sjoefalk as a research vessel decommissioned 2014. Survey boat of the Norwegian Hydrographic Service",
+   "status_date": "2014",
+   "status_source": "NERC C17 58C7",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+  },
+  "MV-1468": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58FN lists Fridtjof Nansen (1955) as a research vessel decommissioned 1991. University of Bergen 1955-1991",
+   "status_date": "1991",
+   "status_source": "NERC C17 58FN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+  },
+  "MV-1469": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58GN lists H. H. Gran as a research vessel decommissioned 1998. Owner was Norwegian Institute of Water Research (NIVA). Sold in 1998 and new name \"Plimsoll 4\". New name 2001-03-30 \"Vikavaag\"",
+   "status_date": "1998",
+   "status_source": "NERC C17 58GN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+  },
+  "MV-1470": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58HH lists Helland Hansen as a research vessel decommissioned 1976. WOD 5347. Built at Westermoen Båtbyggeri Mandal. The ship wrecked 10 September 1976.",
+   "status_date": "1976",
+   "status_source": "NERC C17 58HH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+  },
+  "MV-1471": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 58S1 lists H.U. Sverdrup (1960) as a research vessel decommissioned 1989. Military research vessel",
+   "status_date": "1989",
+   "status_source": "NERC C17 58S1",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+  },
+  "MV-1472": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 58MU is a current research-vessel code for Munin, length 11 m, call sign LK6243. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 58MU",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/"
+  },
+  "MV-1473": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 58XV is a current research-vessel code for Havelle, length 11.15 m, built 2014, call sign LF5486. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 58XV",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+  },
+  "MV-1474": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 674I is a current research-vessel code for Hydrograf 27, length 10.97 m, built 1988, call sign SPS2169. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 674I",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+  },
+  "MV-1475": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 67VT is a current research-vessel code for Hydrograf-7, length 17.8 m, built 1960, call sign SNRL. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 67VT",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+  },
+  "MV-1476": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 68CA lists Almeida Carvalho as a research vessel decommissioned 2001. Hydrographic institute research vessel operated by the Portuguese navy.",
+   "status_date": "2001",
+   "status_source": "NERC C17 68CA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+  },
+  "MV-1477": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 77ES is a current research-vessel code for Esox, call sign SFC4566. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 77ES",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/"
+  },
+  "MV-1478": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 77IC is a current research-vessel code for Alice, built 2000, call sign SFC6960. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 77IC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+  },
+  "MV-1479": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 77MA lists Mimer as a research vessel decommissioned 2011. Vessel used by the Swedish University of Agricultural Sciences in 2011",
+   "status_date": "2011",
+   "status_source": "NERC C17 77MA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+  },
+  "MV-1480": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 77SC lists Svanic as a research vessel decommissioned 1993. Gothenburg University research vessel",
+   "status_date": "1993",
+   "status_source": "NERC C17 77SC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+  },
+  "MV-1481": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 77SL is a current research-vessel code for Sabella, length 16.35 m, built 1968, call sign SDRJ. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 77SL",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+  },
+  "MV-1482": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 77SN is a current research-vessel code for Sensor, call sign SDGC. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 77SN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/"
+  },
+  "MV-1483": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 15L1 is a current research-vessel code for LEM-1, length 10 m, built 2009. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 15L1",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+  },
+  "MV-1484": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 LTKP is a current research-vessel code for Kaperis, length 20.76 m, built 1990, call sign LYOS. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 LTKP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+  },
+  "MV-1485": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 89YA is a current research-vessel code for Surat Arastirma 1, length 28.4 m, built 1984, call sign TC7089. No dated 2026 cruise was checked, so the overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 89YA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
   }
  }
 }

@@ -2219,6 +2219,350 @@
    "checked": "2026-12-08",
    "http_status": 200,
    "note": "vessel name found on page"
+  },
+  "MV-1443": {
+   "vessel_id": "MV-1443",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/",
+   "source": "NERC C17 26D3",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1444": {
+   "vessel_id": "MV-1444",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/",
+   "source": "NERC C17 26DP",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1445": {
+   "vessel_id": "MV-1445",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/",
+   "source": "NERC C17 26DV",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1446": {
+   "vessel_id": "MV-1446",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/",
+   "source": "NERC C17 26HF",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1447": {
+   "vessel_id": "MV-1447",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/",
+   "source": "NERC C17 26HI",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1448": {
+   "vessel_id": "MV-1448",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/",
+   "source": "NERC C17 26MP",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1449": {
+   "vessel_id": "MV-1449",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/",
+   "source": "NERC C17 26MV",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1450": {
+   "vessel_id": "MV-1450",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/",
+   "source": "NERC C17 26UV",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1451": {
+   "vessel_id": "MV-1451",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/",
+   "source": "NERC C17 26VS",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1452": {
+   "vessel_id": "MV-1452",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/",
+   "source": "NERC C17 ESQT",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1453": {
+   "vessel_id": "MV-1453",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/",
+   "source": "NERC C17 34A2",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1454": {
+   "vessel_id": "MV-1454",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/",
+   "source": "NERC C17 36AO",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1455": {
+   "vessel_id": "MV-1455",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/",
+   "source": "NERC C17 36MG",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1456": {
+   "vessel_id": "MV-1456",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/",
+   "source": "NERC C17 46MJ",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1457": {
+   "vessel_id": "MV-1457",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/",
+   "source": "NERC C17 48AM",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1458": {
+   "vessel_id": "MV-1458",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/",
+   "source": "NERC C17 48CF",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1459": {
+   "vessel_id": "MV-1459",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/",
+   "source": "NERC C17 48PS",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1460": {
+   "vessel_id": "MV-1460",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/",
+   "source": "NERC C17 48VG",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1461": {
+   "vessel_id": "MV-1461",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/",
+   "source": "NERC C17 64BE",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1462": {
+   "vessel_id": "MV-1462",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/",
+   "source": "NERC C17 64J8",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1463": {
+   "vessel_id": "MV-1463",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/",
+   "source": "NERC C17 64MW",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1464": {
+   "vessel_id": "MV-1464",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/",
+   "source": "NERC C17 586S",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1465": {
+   "vessel_id": "MV-1465",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/",
+   "source": "NERC C17 587C",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1466": {
+   "vessel_id": "MV-1466",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/",
+   "source": "NERC C17 58AB",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1467": {
+   "vessel_id": "MV-1467",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/",
+   "source": "NERC C17 58C7",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1468": {
+   "vessel_id": "MV-1468",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/",
+   "source": "NERC C17 58FN",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1469": {
+   "vessel_id": "MV-1469",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/",
+   "source": "NERC C17 58GN",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1470": {
+   "vessel_id": "MV-1470",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/",
+   "source": "NERC C17 58HH",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1471": {
+   "vessel_id": "MV-1471",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/",
+   "source": "NERC C17 58S1",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1472": {
+   "vessel_id": "MV-1472",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/",
+   "source": "NERC C17 58MU",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1473": {
+   "vessel_id": "MV-1473",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/",
+   "source": "NERC C17 58XV",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1474": {
+   "vessel_id": "MV-1474",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/",
+   "source": "NERC C17 674I",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1475": {
+   "vessel_id": "MV-1475",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/",
+   "source": "NERC C17 67VT",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1476": {
+   "vessel_id": "MV-1476",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/",
+   "source": "NERC C17 68CA",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1477": {
+   "vessel_id": "MV-1477",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/",
+   "source": "NERC C17 77ES",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1478": {
+   "vessel_id": "MV-1478",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/",
+   "source": "NERC C17 77IC",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1479": {
+   "vessel_id": "MV-1479",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/",
+   "source": "NERC C17 77MA",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1480": {
+   "vessel_id": "MV-1480",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/",
+   "source": "NERC C17 77SC",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1481": {
+   "vessel_id": "MV-1481",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/",
+   "source": "NERC C17 77SL",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1482": {
+   "vessel_id": "MV-1482",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/",
+   "source": "NERC C17 77SN",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1483": {
+   "vessel_id": "MV-1483",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/",
+   "source": "NERC C17 15L1",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1484": {
+   "vessel_id": "MV-1484",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/",
+   "source": "NERC C17 LTKP",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
+  },
+  "MV-1485": {
+   "vessel_id": "MV-1485",
+   "institution_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/",
+   "source": "NERC C17 89YA",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "ICES research-vessel code page"
   }
  }
 }

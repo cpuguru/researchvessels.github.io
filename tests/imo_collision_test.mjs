@@ -166,6 +166,26 @@ ok('IMO 9524645 is owned by MV-0060 only; Phase 1A does not add PR #142 MV-1249'
   &&!newImos.includes('9524645')
   &&(phase.skips_pr142_pr143_or_same_hull||[]).some(s=>s.id==='MV-1249'&&/alias of MV-0060/.test(s.reason)&&/owned by MV-0060/.test(s.reason)));
 
+const phase1b=J('data/review/europe_phase1b.json');
+const new1b=phase1b.new_ids||[];
+ok('Phase 1B review file is dated 2026-12-08 and has no em or en dash',
+  phase1b.as_of==='2026-12-08'&&phase1b.schema==='rv-europe-phase1b/2026-12'
+  &&phase1b.new_id_first==='MV-1443'&&phase1b.new_id_last==='MV-1485'
+  &&!DASH.test(read('data/review/europe_phase1b.json'))
+  &&!DASH.test(read('tests/europe_phase1b_test.mjs')));
+ok('Phase 1B ids are MV-1443 to MV-1485 in order and present',
+  new1b.length===43&&new1b[0]==='MV-1443'&&new1b[42]==='MV-1485'
+  &&new1b.every((id,i)=>id==='MV-'+(1443+i).toString().padStart(4,'0'))
+  &&new1b.every(id=>by[id]));
+const newImos1b=new1b.map(id=>by[id].imo).filter(Boolean);
+ok('new Phase 1B IMOs are unique, valid, and not in the #142 reserved IMO set or Phase 1A IMOs',
+  (phase1b.reserved_imos_pr142||[]).length>=200
+  &&newImos1b.length===2&&new Set(newImos1b).size===2
+  &&newImos1b.every(imoOk)
+  &&!newImos1b.some(imo=>(phase1b.reserved_imos_pr142||[]).includes(imo))
+  &&!newImos1b.some(imo=>newImos.includes(imo))
+  &&by['MV-1443'].imo==='5085897'&&by['MV-1453'].imo==='6604121');
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
