@@ -210,13 +210,13 @@ ok('a failed track fetch is retried, then clipped and tagged with the vessel id'
 await nav('map.html',1500);
 let mapIdle=null;
 for(let i=0;i<50;i++){
-  mapIdle=await ev(`(()=>{const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais_tracks/')>=0);const years=[...document.getElementById('ais-year').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,label:document.getElementById('aisg-h').textContent,years,first:years[0],firstLabel:document.getElementById('ais-year').options[0]&&document.getElementById('ais-year').options[0].textContent,reqs:reqs.length,attr:document.getElementById('aisg-attr').textContent,coast:document.getElementById('ais-on').checked,trk:document.getElementById('trk-on').checked,st:document.getElementById('aisg-status').textContent}})()`);
-  if(mapIdle&&mapIdle.on&&mapIdle.coast&&mapIdle.reqs>0&&/2024:/.test(mapIdle.st||''))break;
+  mapIdle=await ev(`(()=>{const reqs=performance.getEntriesByType('resource').map(r=>r.name);const years=[...document.getElementById('ais-year').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,label:document.getElementById('aisg-h').textContent,years,first:years[0],firstLabel:document.getElementById('ais-year').options[0]&&document.getElementById('ais-year').options[0].textContent,reqs:reqs.filter(n=>n.indexOf('/data/ais_tracks/')>=0).length,overview:reqs.some(n=>n.includes('/data/ais/all_years.json')),attr:document.getElementById('aisg-attr').textContent,coast:document.getElementById('ais-on').checked,trk:document.getElementById('trk-on').checked,st:document.getElementById('aisg-status').textContent}})()`);
+  if(mapIdle&&mapIdle.on&&mapIdle.coast&&mapIdle.reqs>0&&/2024:/.test(mapIdle.st||'')&&mapIdle.overview===false)break;
   await sleep(400);
 }
-ok('the fleet map loads Worldwide AIS and US waters on open, with All years first on the US waters year picker',mapIdle&&mapIdle.on===true&&mapIdle.coast===true&&mapIdle.trk===false&&mapIdle.reqs>0&&mapIdle.label==='Worldwide AIS, 2021 to 2025'&&mapIdle.first===''&&mapIdle.firstLabel==='All years'&&['2021','2022','2023','2024','2025'].every(y=>mapIdle.years.includes(y))&&mapIdle.attr==='Source: AIS position data.'&&/2024:/.test(mapIdle.st||''),mapIdle);
+ok('the fleet map loads Worldwide AIS on open without fetching all_years.json, with All years first on the hidden US waters year picker',mapIdle&&mapIdle.on===true&&mapIdle.coast===true&&mapIdle.trk===false&&mapIdle.reqs>0&&mapIdle.overview===false&&mapIdle.label==='Worldwide AIS, 2021 to 2025'&&mapIdle.first===''&&mapIdle.firstLabel==='All years'&&['2021','2022','2023','2024','2025'].every(y=>mapIdle.years.includes(y))&&mapIdle.attr==='Source: AIS position data.'&&/2024:/.test(mapIdle.st||''),mapIdle);
 
-await ev(`(()=>{const s=document.getElementById('ais-year');s.value='2022';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+await ev(`(()=>{const w=document.querySelector('[data-hidden-for-poc]');if(w)w.classList.remove('d-none');const s=document.getElementById('ais-year');s.value='2022';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
 let coast=null;
 for(let i=0;i<80;i++){
   coast=await ev(`({on:document.getElementById('ais-on').checked,y:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,st:document.getElementById('ais-status').textContent})`);

@@ -924,10 +924,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* Tracks stay off until the switch or a tracks/layer URL asks for them. */
  $('trk-on').checked=TRK.on;trkDraw();
 
- /* ---------- AIS positions (US waters) and worldwide AIS position data. Both are on when the page
-    opens. Year defaults to All years. A specific year still loads that U.S. waters year in full
+ /* ---------- AIS positions (US waters) and worldwide AIS position data. Both switches default on.
+    Year defaults to All years. A specific year still loads that U.S. waters year in full
     (RV.aisYearFeatures) and filters the worldwide tracks. All years uses RV.aisAllYearsFeatures,
-    one simplified file, so the first view does not fetch every vessel file. ---------- */
+    one simplified file. While #ais-panel is inside [data-hidden-for-poc].d-none, aisSync does not
+    fetch U.S. waters files. Removing that class (or the wrapper) restores the fetch on the next
+    load. Worldwide AIS still loads. ---------- */
  const AIS={on:wantAis,year:'',pack:null,cache:{},index:null,ctrl:null,gen:0,fitted:false,want:''};
  const WW={on:wantAisg,features:[],ids:[],ctrl:null,gen:0,ready:false,posted:false,fitted:false};
  /* ?ais=2025 still picks that year. ?ais=all, ?ais=*, ?ais=any, or no ais parameter means All years. ?ais=off turns the layer off. */
@@ -997,6 +999,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function aisResults(){
   const old=document.getElementById('ais-results');if(old)old.remove();if(!bbox)return;
+  if(aisPanelHidden())return;
   const d=document.createElement('div');d.id='ais-results';d.className='border-top pt-2 mt-3';
   const h3=document.createElement('h3');h3.className='h6';h3.textContent='AIS positions in this area';d.append(h3);
   const p=document.createElement('p');p.className='small mb-1';
@@ -1097,11 +1100,18 @@ document.addEventListener('DOMContentLoaded',()=>{
    aisStatus('AIS positions for all years could not be loaded.');
   }finally{if(my===AIS.gen)$('ais-panel').removeAttribute('aria-busy')}
  }
+ function aisPanelHidden(){
+  const p=$('ais-panel');
+  if(!p)return true;
+  const wrap=p.closest('[data-hidden-for-poc]');
+  return !!(wrap&&wrap.classList.contains('d-none'));
+ }
  function aisSync(){
   const y=$('ais-year').value;
   const key=y||'all';
   $('ais-on').checked=AIS.on;
   if(!AIS.on){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisDraw();return}
+  if(aisPanelHidden()){aisDraw();return}
   if(AIS.cache[key]){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisRemember(key,AIS.cache[key]);fillAisShips(AIS.pack.rows);aisDraw();return}
   if(!y)loadAisAll();
   else loadAisYear(y);
