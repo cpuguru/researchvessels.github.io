@@ -573,11 +573,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    TRK.ships.push({id,n:fc.features.length,label:t.label});
    const src=t.source==='ncei'?'ncei':'r2r';
    fc.features.forEach(f=>{
-    const pr={vid:id,cid:f.properties.cruise_id,year:f.properties.year==null?'':String(f.properties.year),dates:f.properties.dates||'',type:f.properties.type||'',cs:f.properties.chief_scientist||'',route:f.properties.route||'',url:f.properties.url||'',src,label:t.label||''};
+    const pr={vid:id,cid:f.properties.cruise_id,year:f.properties.year==null?'':String(f.properties.year),dates:f.properties.dates||'',type:f.properties.type||'',cs:f.properties.chief_scientist||'',route:f.properties.route||'',url:f.properties.url||'',doi:f.properties.doi||'',src,label:t.label||''};
     stampSpan(pr,spanMonths(pr.dates,pr.year));
     feats.push({type:'Feature',id:fid++,geometry:f.geometry,properties:pr});
    })}
-  TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();timeSyncBounds(true);trkDraw();tryStartUrlCruise();
+  TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();timeSyncBounds(true);trkDraw();if(bbox)refresh();tryStartUrlCruise();
  }
  /* Years come from the imported tracks (whole years; a track with no year is kept for any range). */
  const yOf=f=>/^\d{4}$/.test(String(f.properties.year))?+f.properties.year:null;
@@ -918,10 +918,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(pr.cs)kids.push(RV.h('div',{},'Chief scientist: '+String(pr.cs)));
   const srcLabel=pr.label?String(pr.label):(src==='ncei'?'NCEI / NOAA Ocean Exploration':'R2R');
   if(srcLabel)kids.push(RV.h('div',{class:'text-body-secondary'},'Source: '+srcLabel));
+  const r2rKids=[];
   if(src==='r2r'&&/^[A-Za-z0-9_-]{1,40}$/.test(cid)){
    const href=RV.safeUrl(R2R_CRUISE+encodeURIComponent(cid));
-   if(href)kids.push(RV.h('div',{},RV.h('a',{href,rel:'noopener',target:'_blank'},'R2R cruise page')));
+   if(href)r2rKids.push(RV.h('a',{href,rel:'noopener',target:'_blank'},'R2R cruise page'));
   }
+  const doiHref=RV.doiHref(pr.doi);
+  if(doiHref){
+   if(r2rKids.length)r2rKids.push(' · ');
+   r2rKids.push(RV.h('a',{href:doiHref,rel:'noopener',target:'_blank'},'DOI'));
+  }
+  if(r2rKids.length)kids.push(RV.h('div',{},r2rKids));
   const nceiHref=src==='ncei'?RV.safeUrl(String(pr.url||'')):'';
   if(nceiHref)kids.push(RV.h('div',{},RV.h('a',{href:nceiHref,rel:'noopener',target:'_blank'},'NCEI page')));
   if(vid&&cid){

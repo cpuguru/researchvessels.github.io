@@ -16,19 +16,17 @@ const SKIP_TOP=new Set([
   'ship_details.html','ship_info.html','thank-you.html','tracks.html','vessel_form.html'
 ]);
 const DATASETS=['vessel-registry','platforms','schedules','cruise-lines','tracks'];
+const trackIndex=JSON.parse(readFileSync(path.join(root,'data/track_index.json'),'utf8'));
+const trackFiles=['/data/track_index.json'].concat(
+  Object.keys(trackIndex.tracks||{}).sort().map(id=>'/'+(trackIndex.tracks[id].file||'')),
+  ['/data/expeditions_MV-0751.js']
+);
 const FILES={
   'vessel-registry':['/data/vessels.json'],
   platforms:['/data/platforms.json'],
   schedules:['/data/schedules.json'],
   'cruise-lines':['/data/cruise_lines.json'],
-  tracks:[
-    '/data/track_index.json',
-    '/data/tracks_MV-0112.js',
-    '/data/tracks_MV-0423.js',
-    '/data/tracks_MV-0751.js',
-    '/data/tracks_MV-0894.js',
-    '/data/expeditions_MV-0751.js'
-  ]
+  tracks:trackFiles
 };
 
 function htmlFiles(dir, out=[]){

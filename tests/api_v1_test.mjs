@@ -110,7 +110,7 @@ ok('AIS track files are not duplicated under api/v1/tracks/',
 const trackIndex=JSON.parse(readText('data/track_index.json'));
 const cruiseIds=Object.keys(trackIndex.tracks||{}).sort();
 ok('imported cruise tracks are GeoJSON copies of the public JS twins',
-  cruiseLayer&&cruiseLayer.copied===true&&cruiseLayer.count===cruiseIds.length&&cruiseIds.length===4
+  cruiseLayer&&cruiseLayer.copied===true&&cruiseLayer.count===cruiseIds.length&&cruiseIds.length===40
   &&cruiseIds.every(id=>{
     const href=path.join(root,'api/v1/tracks',id+'.geojson');
     const js=readText(trackIndex.tracks[id].file);

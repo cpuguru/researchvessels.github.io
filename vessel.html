@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   o.n++;o.yt.push({y,t:typ});if(y&&/^\d{4}$/.test(y)){if(!o.y0||y<o.y0)o.y0=y;if(y>o.y1)o.y1=y}
  }));
  const HOME=RV.resolveHome(v,R2P);
- /* Cruise tracks: per-ship file, loaded only on that ship's page (file:// cannot fetch(), so a script tag sets window.RV_TRACKS).
-    R2R track files need the ship's R2R record; NCEI track files (NOAA ships) come with their own expedition list. */
+ /* Cruise tracks: per-ship file from the track index, loaded only on that ship's page (file:// cannot fetch(), so a script tag sets window.RV_TRACKS).
+    NCEI track files (NOAA ships) come with their own expedition list. R2R tracks load from the index even when this ship has no r2r.js catalog row. */
  /* Which ships have track files: data/track_index.js (RV.trackIndex). Everyone else gets the "No track data yet" state. */
  const TI=RV.trackIndex(id),TMETA=TI?{file:TI.file,src:TI.source,list:TI.list,label:TI.label}:null;
- const trackSrc=TMETA?TMETA.src:'',trackFile=TMETA&&(trackSrc!=='r2r'||R2)?TMETA.file:null;
+ const trackSrc=TMETA?TMETA.src:'',trackFile=TMETA?TMETA.file:null;
  const loadScript=(src,done)=>new Promise(res=>{if(!src)return res(null);const s=document.createElement('script');s.src=src;s.addEventListener('load',()=>res(done()));s.addEventListener('error',()=>res(null));document.head.append(s)});
  const tracksReady=loadScript(trackFile,()=>RV.tracksFor(id));
  const expReady=loadScript(trackFile&&TMETA.list,()=>RV.expeditionsFor(id));
@@ -518,10 +518,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   allBtn.addEventListener('click',()=>{TK.select(null);fit(visible())});
   const popupFor=(f,more)=>{const p=f.properties;
    const r2rU=RV.r2rCruiseHref(p.cruise_id);
-   const hasExt=trackSrc==='ncei'?!!p.url:!!r2rU;
+   const doiU=RV.doiHref(p.doi);
+   const hasExt=trackSrc==='ncei'?!!p.url:!!(r2rU||doiU);
+   const r2rBits=r2rU?[h('a',{href:r2rU,rel:'noopener'},'R2R cruise page'),doiU?[' · ',h('a',{href:doiU,rel:'noopener'},'DOI')]:null]:h('span',{class:'text-body-secondary'},'no R2R page');
    const el=h('div',{class:'small'},h('strong',{},p.cruise_id),p.year!=null?h('span',{class:'text-body-secondary'},' (',String(p.year),')'):null,h('br'),p.dates,
    p.route?[h('br'),p.route]:null,h('br'),trackSrc==='ncei'?'Chief scientist (NCEI): ':'Chief scientist: ',p.chief_scientist||'not listed',more?[h('br'),h('span',{class:'text-body-secondary'},'+',String(more),' more track',more===1?'':'s',' at this spot')]:null,
-   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):((u=>u?h('a',{href:u,rel:'noopener'},'R2R cruise page'):h('span',{class:'text-body-secondary'},'no R2R page'))(r2rU))));
+   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):r2rBits));
    if(hasExt&&window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(p.cruise_id);if(ad){el.append(ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')el.append(RV_ADCP_CRUISE.citation())}}
    return el};
   map.on('click','tracks-hit',ev=>{
