@@ -547,6 +547,17 @@ def page_html(rows: list[dict]) -> str:
 <title>Data freshness · ResearchVessels.org</title>
 <link rel="canonical" href="{PAGE_URL}">
 <meta name="description" content="When each ResearchVessels.org dataset was compiled, what it covers, and the dates stored in the data files.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Data freshness · ResearchVessels.org">
+<meta property="og:description" content="When each ResearchVessels.org dataset was compiled, what it covers, and the dates stored in the data files.">
+<meta property="og:url" content="{PAGE_URL}">
+<meta property="og:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
+<meta property="og:site_name" content="ResearchVessels.org">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data freshness · ResearchVessels.org">
+<meta name="twitter:description" content="When each ResearchVessels.org dataset was compiled, what it covers, and the dates stored in the data files.">
+<meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="{BOOT_CSS}" integrity="{BOOT_CSS_SRI}" crossorigin="anonymous">
