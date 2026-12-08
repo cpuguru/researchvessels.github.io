@@ -24,6 +24,15 @@
   X-Frame-Options: ALLOWALL
   Content-Security-Policy: frame-ancestors *
 
+# Static public API. GitHub Pages ignores this file.
+# Repeat the site security headers: a more specific path replaces /*, it does not merge.
+/api/v1/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Access-Control-Allow-Origin: *
+
 # Unlisted video page. Not linked from the nav, footer, or sitemap.
 # Repeat the site security headers: a more specific path replaces /*, it does not merge.
 /video/*

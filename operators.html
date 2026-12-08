@@ -158,15 +158,26 @@
 
 <h2 class="h4 mt-5 mb-3">Your data, back to you</h2>
 <div class="row g-4">
-<div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Proposed API (read is public; write needs an operator key)</h3>
-<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><caption class="visually-hidden">Proposed API endpoints</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
+<div class="col-12"><div class="card"><div class="card-body"><h3 class="h5 card-title">Public data API</h3>
+<p class="small">A static, read-only copy of public registry files. Hosted on GitHub Pages with the rest of the site. No server, no query filters, and no API key. Files under <code>/api/v1/</code> are generated from <code>data/</code> so they stay in sync. Catalog: <a href="api/v1/index.json">api/v1/index.json</a>. Notes: <a href="api/v1/README.md">api/v1/README.md</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Credit: Data compiled by Doug White / researchvessels.org. See <a href="about.html#license">License and data credits</a>.</p>
+<h4 class="h6 mt-3">Live now (static files)</h4>
+<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-3"><caption class="visually-hidden">Live static API files</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
+<tr><td><code>GET /api/v1/index.json</code></td><td>Catalog, version, generated time, and license</td></tr>
+<tr><td><code>GET /api/v1/vessels.json</code></td><td>Public vessel registry (same as data/vessels.json)</td></tr>
+<tr><td><code>GET /api/v1/platforms.json</code></td><td>Public platform registry (same as data/platforms.json)</td></tr>
+<tr><td><code>GET /api/v1/cruise_lines.geojson</code></td><td>Simplified matched cruise lines</td></tr>
+<tr><td><code>GET /api/v1/tracks/index.json</code></td><td>Public track layers, including the 2021-2025 worldwide AIS set</td></tr>
+</tbody></table></div>
+<h4 class="h6">Still planned (not static files)</h4>
+<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><caption class="visually-hidden">Planned API endpoints</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
 <tr><td><code>GET /api/v1/vessels?operator=…</code></td><td>Your fleet (JSON, CSV, or GeoJSON)</td></tr>
 <tr><td><code>GET /api/v1/vessels/{id}</code></td><td>One vessel with dated owner, operator, homeport, and flag history</td></tr>
 <tr><td><code>GET /api/v1/vessels/{id}/cruises?from=&amp;to=</code></td><td>Schedule (also as iCal)</td></tr>
 <tr><td><code>GET /api/v1/vessels/{id}/track?from=&amp;to=&amp;res=10m|raw</code></td><td>Track points or lines (GeoJSON)</td></tr>
 <tr><td><code>GET /api/v1/search/area?bbox=&amp;from=&amp;to=</code></td><td>Ships and cruises in an area</td></tr>
 <tr><td><code>POST /api/v1/changes</code></td><td>Submit a change set (reviewed before publishing)</td></tr>
-</tbody></table></div><p class="small text-body-secondary mb-0">Documented with OpenAPI. Bulk snapshots are published yearly with a DOI under CC BY 4.0 (proposed).</p></div></div></div>
+</tbody></table></div>
+<p class="small text-body-secondary mb-0">The planned items need a server or Worker: operator filters, per-vessel history, iCal, bbox search, POST changes, OpenAPI, yearly DOI snapshots, and a private operator key. None of that is live. The static files above are CC BY 4.0.</p></div></div></div>
 <!-- embed.js is not in this build. To re-enable the sample, restore this card:
 <div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Embed a live ship card</h3>
 <pre class="rv-code" id="snip"></pre><p class="small text-body-secondary">Preview (rendered from this prototype's data):</p><div id="wprev"></div></div></div></div>

@@ -27,6 +27,7 @@ python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pa
 python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_freshness.py --check || { echo "data freshness check failed"; exit 1; }
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
+python3 tools/build_api_v1.py --self-test && python3 tools/build_api_v1.py --check || { echo "api v1 check failed"; exit 1; }
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
 python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
@@ -49,6 +50,7 @@ run data_freshness_test timeout 60 node tests/data_freshness_test.mjs
 run home_fallback_test timeout 60 node tests/home_fallback_test.mjs
 run cruise_match_test timeout 60 node tests/cruise_match_test.mjs
 run cruise_lines_test timeout 60 node tests/cruise_lines_test.mjs
+run api_v1_test timeout 60 node tests/api_v1_test.mjs
 run vcf_picker_test BASE=$B timeout 180 node tests/vcf_picker_test.mjs
 run platform_stage_a_test timeout 60 node tests/platform_stage_a_test.mjs
 run platform_stage_1_test timeout 60 node tests/platform_stage_1_test.mjs
