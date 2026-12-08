@@ -786,7 +786,19 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
         "date": ACCESSED,
         "note": None,
     }
-    p["support_vessels"] = [support_vessel("R/V Falkor (too)", "soi-subastian", vessel_id="MV-0312")]
+    p["support_vessels"] = [support_vessel(
+        "R/V Falkor (too)", "soi-subastian", vessel_id="MV-0312",
+        note=(
+            "Unverified: no evidence snippet was stored. Source soi-subastian is the "
+            "Schmidt Ocean Institute ROV page (accessed 2026-12-06). The usual-ship "
+            "link to R/V Falkor (too) (MV-0312) was compiled in Stage 2; quoted wording "
+            "naming this hull was not recorded. The vessel directory lists Falkor (too) "
+            "as SOI's only current research vessel. A Resources entry for the 2026 "
+            "Falkor (too) expedition programme names ROV SuBastian among tools. R2R "
+            "cruise titles for Falkor (MV-0311) include ROV SuBastian trials. No dated "
+            "cruise for this pairing was checked."
+        ),
+    )]
     p["notes"] = [
         "SOI press release 23 August 2016: first submersible vehicle SOI designed and built. Sea trials off Guam summer 2016.",
         "Schilling Titan 4 manipulators, SubAtlantic thrusters and Sonardyne navigation named in a 2016 PDF are components only; that PDF was a search excerpt only.",
@@ -924,7 +936,20 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
         spec("Payload", 150, "kg", "imr-mareco-2004", "payload"),
         spec("Speed", 3, "kn", "imr-mareco-2004", "speed", "3 kn forward; 2 kn lateral and vertical."),
     ]
-    p["support_vessels"] = [support_vessel("RV G.O. Sars", "uib-gosars-rov", vessel_id="MV-0344")]
+    p["support_vessels"] = [support_vessel(
+        "RV G.O. Sars", "uib-gosars-rov", vessel_id="MV-0344",
+        note=(
+            "Unverified: no evidence snippet was stored. Source uib-gosars-rov is an "
+            "archived University of Bergen G.O. Sars ROV equipment page (accessed "
+            "2026-12-06). The IMR MAR-ECO 2004 cruise report (source imr-mareco-2004) "
+            "is a G.O. Sars PDF. The usual-ship link to RV G.O. Sars (MV-0344) was "
+            "compiled in Stage 2. Owner and operator affiliations were left unset "
+            "pending confirmation. MV-0344 is Unconfirmed in the vessel directory. "
+            "Legacy ship_info also names Aglantha on G. O. Sars, Jan Mayen, Hakon "
+            "Mosby, and Hans Brattstrom, so exclusive use from G.O. Sars is not "
+            "confirmed."
+        ),
+    )]
     skipped.append({"platform_id": "imr-aglantha", "what": "owner uib and operator imr affiliations", "why": "spec: need Doug confirmation; pass 1: owner likely UiB and operator IMR, needs confirmation"})
     skipped.append({"platform_id": "imr-aglantha", "what": "length", "why": "2.4 m vs 200 cm without skid conflict"})
     skipped.append({"platform_id": "imr-aglantha", "what": "manufacturer", "why": "spec: no manufacturer; Argus Abyss is a model name"})
