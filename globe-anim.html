@@ -22,13 +22,16 @@
 <div id="anim-root">
 <h1 class="mb-2">Research vessel movements</h1>
 <p class="lead text-body-secondary">Full-page view of the daily research vessel globe. The same globe is on the home page. This page is not in the main navigation.</p>
-<p id="anim-status" class="small" role="status">Loading AIS position data.</p>
+<p id="anim-status" class="small" role="status" aria-live="polite">Loading AIS position data.</p>
 <div class="rv-anim-stage mb-3">
  <div id="anim-globe" class="rv-globe" role="region" aria-label="Globe of daily research vessel positions. Drag to spin. Ship names are labelled on the globe and listed below."></div>
  <div id="anim-fallback" class="rv-anim-fallback" hidden>
   <p class="mb-0" data-anim-msg>The interactive globe cannot be shown in this browser. The ship list below still names the vessels.</p>
  </div>
- <noscript><p class="rv-anim-noscript small">The animated globe needs JavaScript. Each ship page lists its tracks.</p></noscript>
+ <noscript>
+  <style>#anim-status,#anim-date{display:none!important}</style>
+  <p class="rv-anim-noscript small">The animated globe needs JavaScript. Each ship page lists its tracks.</p>
+ </noscript>
 </div>
 <fieldset class="mb-3">
  <legend class="h2 fs-5">Playback</legend>
@@ -57,8 +60,15 @@
 </fieldset>
 <p id="anim-caption">AIS position data.</p>
 <p id="anim-sources" class="small text-body-secondary">Basemap: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Ocean depths: imagery reproduced from the <a href="https://www.gebco.net/" target="_blank" rel="noopener">GEBCO_2026 Grid, GEBCO Compilation Group (2026)</a>; not for navigation. <a href="about.html#license">Data license</a>.</p>
+<div id="anim-ships-block" hidden>
 <h2 class="h3 mt-4" id="anim-ships-h">Ships</h2>
 <div id="anim-legend" aria-labelledby="anim-ships-h"></div>
 </div>
+</div>
 </main>
+<noscript>
+<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
+ <p class="small mb-0"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+</div></footer>
+</noscript>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>

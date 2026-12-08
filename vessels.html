@@ -10,6 +10,9 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Vessel directory</h1><p class="lead text-body-secondary">Search the master list of research vessels and the non-ship platform registry together. Filter by crewed or uncrewed, vehicle class, name (including former names), call sign, IMO, MMSI, owner, operator, or homeport.</p>
+<noscript>
+<p>The searchable table needs JavaScript. Each vessel has a static page under vessels/, for example <a href="vessels/MV-0423.html">Hugh R. Sharp</a>. The full list of vessel page URLs is in <a href="sitemap.xml">sitemap.xml</a>. Download the registry as <a href="data/vessels.json">data/vessels.json</a>.</p>
+</noscript>
 <form class="row g-2 align-items-end mb-3" role="search" onsubmit="return false">
  <div class="col-12 col-lg-3"><label class="form-label fw-semibold small mb-1" for="q">Search</label><input class="form-control" id="q" type="search" maxlength="80" placeholder="e.g. Sharp, WTEP, NOAA, Alvin, Slocum"></div>
  <div class="col-12 col-sm-6 col-lg-3">
@@ -52,6 +55,11 @@
 <p class="small text-body-secondary mt-3"><strong>Status</strong> uses one vocabulary for ships and platforms: <span id="st-legend"></span> Most ships come from the legacy registry and stay <em>Unconfirmed</em> until a current source is checked. Ships still being built are <em>Under Construction</em> and are left out of the default in-service view; see <a href="about.html#governance">how verification works</a>.</p>
 <p class="small text-body-secondary">Crewed includes minimally crewed ships. Uncrewed covers remotely operated, supervised autonomous and fully autonomous platforms. Records whose autonomy is unknown appear only when the toggle is All. Data: <a href="data/vessels.json">data/vessels.json</a> and <a href="data/platforms.json">data/platforms.json</a>. Where a homeport matches the World Port Index (Pub. 150), the WPI number and UN/LOCODE are shown under the name. Ports not in the WPI, including Lewes, Delaware, have no WPI number.</p>
 </main>
+<noscript>
+<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
+ <p class="small mb-0"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+</div></footer>
+</noscript>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
  const V=RV.vessels(),P=window.RVP,L=(P&&P.data().platforms)||[],$=id=>document.getElementById(id),h=RV.h;

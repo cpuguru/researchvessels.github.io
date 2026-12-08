@@ -1,0 +1,89 @@
+// No-JS fallbacks: baked home counts, noscript notes, loading timeouts, footer.
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const DASH=/\u2013|\u2014/;
+const checks=[];
+const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
+const read=rel=>readFileSync(root+rel,'utf8');
+
+const pySelf=spawnSync('python3',[root+'tools/build_home.py','--self-test'],{encoding:'utf8'});
+ok('home stats builder self-test passes',pySelf.status===0,{status:pySelf.status,out:(pySelf.stdout||'').slice(-400),err:(pySelf.stderr||'').slice(-300)});
+const pyCheck=spawnSync('python3',[root+'tools/build_home.py','--check'],{encoding:'utf8'});
+ok('home stats builder --check passes',pyCheck.status===0,{status:pyCheck.status,out:(pyCheck.stdout||'').slice(-200),err:(pyCheck.stderr||'').slice(-200)});
+
+const index=read('index.html');
+const vessels=read('vessels.html');
+const map=read('map.html');
+const vessel=read('vessel.html');
+const globe=read('globe-anim.html');
+const globeJs=read('assets/globe-anim.js');
+const app=read('assets/app.js');
+const gen=read('tools/build_home.py');
+
+ok('home bakes registry counts as real text',
+  /id="stat-vessels"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
+  &&/id="stat-platforms"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
+  &&/id="stat-countries"/.test(index)&&/id="stat-cruises"/.test(index)&&/id="stat-ais"/.test(index)
+  &&/<!-- rv-home-stats -->/.test(index));
+ok('home bakes a last-updated date',
+  /id="home-updated-date"/.test(index)&&/datetime="\d{4}-\d{2}-\d{2}"/.test(index)&&/Last updated <time id="home-updated-date"/.test(index));
+ok('home JS updates counts with textContent, not innerHTML',
+  /el\.textContent=RV\.fmt\(n\)/.test(index)&&!/getElementById\('stats'\)\.innerHTML/.test(index)&&!/innerHTML/.test(index));
+ok('Upcoming events and Ships shown stay hidden until they have content',
+  /id="home-events-sec"[^>]*\bhidden\b/.test(index)&&/id="anim-ships"[^>]*\bhidden\b/.test(index)
+  &&/id="anim-ships-block"[^>]*\bhidden\b/.test(globe)
+  &&/if\(eventsSec\)eventsSec\.hidden=!nEv/.test(index)
+  &&/if\(det\)det\.hidden=false/.test(globeJs)&&/anim-ships-block/.test(globeJs));
+ok('loading areas have aria-live and a timeout',
+  /id="anim-status"[^>]*aria-live="polite"/.test(index)
+  &&/data-anim-msg aria-live="polite"/.test(index)
+  &&/id="anim-status"[^>]*aria-live="polite"/.test(globe)
+  &&/id="v-loading"[^>]*aria-live="polite"/.test(vessel)
+  &&/id="aisg-status"[^>]*aria-live="polite"/.test(map)
+  &&/const LOAD_MS=30000/.test(globeJs)&&/ctrl\.abort\(\)/.test(globeJs)
+  &&/did not finish loading/.test(vessel)
+  &&/setTimeout\(\(\)=>\{if\(my!==WW\.gen\|\|WW\.ready\)return/.test(map));
+ok('vessels.html noscript links to static vessel pages and the data download',
+  /<noscript>/.test(vessels)&&vessels.includes('href="vessels/MV-0423.html"')
+  &&vessels.includes('Hugh R. Sharp')&&vessels.includes('href="data/vessels.json"')
+  &&vessels.includes('href="sitemap.xml"'));
+ok('map.html and vessel.html noscript notes point at static pages and downloads',
+  map.includes('The map needs JavaScript')&&map.includes('href="vessels/MV-0423.html"')
+  &&map.includes('href="data/vessels.json"')&&map.includes('href="data/cruises.json"')
+  &&vessel.includes('This interactive page needs JavaScript')&&vessel.includes('href="vessels/MV-0423.html"')
+  &&vessel.includes('href="data/vessels.json"'));
+ok('JS-built pages have a small noscript footer',
+  [index,vessels,map,vessel,globe].every(h=>/<noscript>\s*<footer class="bg-dark text-white-50 py-4 mt-auto">/.test(h)
+    &&h.includes('mailto:ships@oceandata.org')&&h.includes('Contact:')));
+ok('app.js still builds the footer in JS',
+  /rv-beta-note/.test(app)&&app.includes('ships@oceandata.org')
+  &&(/const footer=`<footer/.test(app)||/mountFooter/.test(app)));
+ok('Home stays first in the nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
+ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
+  const chunks=[gen,
+    (index.match(/<noscript>[\s\S]*?<\/noscript>/g)||[]).join('\n'),
+    (vessels.match(/<noscript>[\s\S]*?<\/noscript>/g)||[]).join('\n'),
+    (map.match(/The map needs JavaScript[\s\S]{0,400}/)||[''])[0],
+    (vessel.match(/This interactive page needs JavaScript[\s\S]{0,400}/)||[''])[0],
+    (index.match(/Last updated[\s\S]{0,200}/)||[''])[0],
+    'LOAD_MS Daily positions could not be loaded.'];
+  return chunks.every(t=>!DASH.test(t)&&!/spire|vesselconnect/i.test(t));
+})());
+ok('external links that set target=_blank also set rel=noopener',(()=>{
+  const bad=[];
+  for(const [name,html] of [['index',index],['vessels',vessels],['map',map],['vessel',vessel],['globe',globe]]){
+    const tags=html.match(/<a\b[^>]*>/g)||[];
+    for(const t of tags){
+      if(/target="_blank"/.test(t)&&!/\brel="noopener"/.test(t))bad.push(name+' '+t);
+    }
+  }
+  return bad.length===0;
+})());
+
+const fails=checks.filter(c=>!c.pass);
+console.log(JSON.stringify(fails,null,1));
+console.log('home_fallback_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
+process.exit(fails.length?1:0);

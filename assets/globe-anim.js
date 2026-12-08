@@ -14,6 +14,7 @@
   'use strict';
   const FILE='data/ais_tracks/daily.json';
   const SOURCE='AIS position data';
+  const LOAD_MS=30000;
   const SCALE=10000;
   const HOLD_MIN=720;
   /* Trailing track length, and the gap that starts a new piece. */
@@ -447,8 +448,9 @@
       s.integrity=ML_JS_SRI;
       s.crossOrigin='anonymous';
       s.async=false;
-      s.onload=()=>window.maplibregl&&maplibregl.Map?resolve():reject(new Error('maplibre'));
-      s.onerror=()=>reject(new Error('maplibre'));
+      const t=setTimeout(()=>reject(new Error('maplibre')),LOAD_MS);
+      s.onload=()=>{clearTimeout(t);window.maplibregl&&maplibregl.Map?resolve():reject(new Error('maplibre'))};
+      s.onerror=()=>{clearTimeout(t);reject(new Error('maplibre'))};
       document.head.appendChild(s);
     });
     return ensureMapLibre.p;
@@ -590,6 +592,9 @@
         const det=legendEl.closest('details');
         const sum=det&&det.querySelector('summary');
         if(sum)sum.textContent='Ships shown ('+items.length+')';
+        if(det)det.hidden=false;
+        const block=document.getElementById('anim-ships-block');
+        if(block)block.hidden=false;
       }
       if(btn)btn.disabled=false;
       if(speedEl)speedEl.disabled=false;
@@ -696,25 +701,40 @@
       map.on('error',()=>{});
     }
 
+    function loadFailed(){
+      setStatus('AIS position data could not be loaded. Reload the page to try again.');
+      if(dateEl&&dateEl.textContent==='Loading')dateEl.textContent='Daily positions did not load.';
+      const m=fallback&&fallback.querySelector('[data-anim-msg]');
+      if(m)m.textContent='Daily positions could not be loaded.';
+      setBtn();
+    }
     async function load(){
       if(!window.RV||!RV.aisFetchOk()){
         setStatus('Open this page from a web server to load AIS position data.');
+        if(dateEl&&dateEl.textContent==='Loading')dateEl.textContent='Daily positions did not load.';
         setBtn();
         return;
       }
       setStatus('Loading AIS position data.');
+      const ctrl=new AbortController();
+      const failT=setTimeout(()=>ctrl.abort(),LOAD_MS);
       let last;
-      for(let attempt=0;attempt<3;attempt++){
-        try{
-          const res=await fetch(FILE,{credentials:'same-origin'});
-          if(res.ok){last=await res.json();break}
-          last=new Error('HTTP '+res.status);
-          if(res.status===404)break;
-        }catch(err){last=err}
-        if(attempt<2)await new Promise(r=>setTimeout(r,250*(attempt+1)));
-      }
+      try{
+        for(let attempt=0;attempt<3;attempt++){
+          try{
+            const res=await fetch(FILE,{credentials:'same-origin',signal:ctrl.signal});
+            if(res.ok){last=await res.json();break}
+            last=new Error('HTTP '+res.status);
+            if(res.status===404)break;
+          }catch(err){
+            last=err;
+            if(err&&err.name==='AbortError')break;
+          }
+          if(attempt<2)await new Promise(r=>setTimeout(r,250*(attempt+1)));
+        }
+      }finally{clearTimeout(failT)}
       const parsed=parse(last&&last.schema?last:null);
-      if(!parsed){setStatus('AIS position data could not be loaded. Reload the page to try again.');setBtn();return}
+      if(!parsed){loadFailed();return}
       applyModel(parsed);
     }
 
