@@ -61,6 +61,16 @@ ok('Deep Venture length is blank with the WHOI conflict cited',dvLen&&dvLen.valu
 const dropped=plat.platforms.filter(p=>'owner_org' in p||'operator_org' in p||'operating_unit' in p||(p.provenance&&'confidence' in p.provenance));
 ok('owner_org, operator_org, operating_unit and provenance.confidence are gone',dropped.length===0,dropped.slice(0,5).map(p=>p.platform_id));
 ok('renderers no longer read the dropped fields',![platformsHtml,platformHtml,vesselsHtml,vcf,rvp].some(t=>/owner_org|operator_org|operating_unit/.test(t))&&!/Confidence/.test(platformHtml));
+ok('WMO IDs on platform pages link to the OceanOPS inspect URL',
+  /InspectPtfModule\?ref=/.test(rvp)
+  &&/oceanOpsHref/.test(rvp)
+  &&/oceanOpsHref/.test(platformHtml)
+  &&/k==='wmo_id'/.test(platformHtml)
+  &&!/innerHTML/.test(platformHtml));
+ok('OceanOPS helper rejects hostile WMO values',
+  /WMO_RE=\/\^\[A-Za-z0-9\]\[A-Za-z0-9\._-\]\{0,31\}\$\//.test(rvp)
+  &&/encodeURIComponent/.test(rvp)
+  &&/RV\.safeUrl/.test(rvp));
 ok('VCF and list pages use affiliation labels',/operatorLabel/.test(vcf)&&/ownerLabel/.test(vcf)&&/operatorLabel/.test(vesselsHtml));
 
 ok('Saildrone institution covers noaa-saildrone owner text',byI.saildrone&&byI.saildrone.name==='Saildrone Inc.'&&byI.saildrone.ror_id==null&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='saildrone'&&a.role==='owner')&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='saildrone'&&a.role==='operator')&&byP['noaa-saildrone'].affiliations.some(a=>a.institution_id==='noaa'&&a.role==='funder'));
@@ -77,6 +87,12 @@ const sentryV=vessels.find(v=>v.id==='MV-1092');
 const dslV=vessels.find(v=>v.id==='MV-0280');
 ok('hidden vessel MV-1092 is Sentry / AUV with former UAV Sentry',sentryV&&sentryV.name==='Sentry'&&sentryV.vehicle_class==='AUV'&&(sentryV.former_names||[]).includes('UAV Sentry'));
 ok('hidden vessel MV-0280 is DSL-120A / towed with former ROV name',dslV&&dslV.name==='DSL-120A'&&dslV.vehicle_class==='towed'&&(dslV.former_names||[]).includes('DSL-120A (ROV)'));
+const gaveshani=vessels.find(v=>v.id==='MV-0350');
+ok('Gaveshani operator is the institute name without markdown asterisks',
+  gaveshani&&gaveshani.operator==='National institute of Oceanography'
+  &&!/\*\*/.test(gaveshani.operator||'')
+  &&gaveshani.operator.indexOf('Not longer')<0
+  &&gaveshani.operator.indexOf('No longer')<0);
 
 const cov=spawnSync('python3',[root+'tools/apply_platform_stage_a.py','--check-only'],{encoding:'utf8'});
 ok('coverage check exits 0 after the fields were dropped',cov.status===0,cov.stdout.slice(0,400)+cov.stderr.slice(0,200));

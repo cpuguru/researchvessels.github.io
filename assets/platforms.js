@@ -155,6 +155,15 @@
   const accessOf=p=>{const a=p&&p.access;return a&&typeof a==='object'?a:null};
   const triState=v=>v===true?'Yes':v===false?'No':'Not stated';
   const VCF_HREF=id=>'vehicle_condition_form.html'+(id?'?platform='+encodeURIComponent(String(id)):'');
-  window.RVP={partOf,componentsOf,displayName,ownerShort,ownerLabel,operatorLabel,sortPlatforms,SORTS,roleLabel,supportList,vehiclesFor,accessOf,triState,VCF_HREF,own,data:D,CLASSES,CLASS_NAME,STATUSES,STATUS_HELP,STATUS_CLASS,normStatus,OWNERSHIP,ROLES,COMPLETENESS,COUNTRY,countryName,validId,find,detailHref,classBadge,statusBadge,fmtValue,basisLabel,depthKindLabel,enduranceKindLabel,depthOf,enduranceOf,surveySpeedOf,autonomyBadge,lastDate,mailLink,draftNotice,DRAFT_TEXT,
+  /* OceanOPS inspect page: for floats the platform ref is the WMO number; gliders keep a parent ref equal to the WMO.
+     Documented API shortcut is /api/1/data/platform/ref/[REF]; the human page is InspectPtfModule?ref=. */
+  const WMO_RE=/^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$/;
+  const oceanOpsHref=wmo=>{
+    const s=String(wmo==null?'':wmo).trim();
+    if(!WMO_RE.test(s))return '';
+    const href='https://www.ocean-ops.org/board/wa/InspectPtfModule?ref='+encodeURIComponent(s);
+    return (window.RV&&RV.safeUrl)?RV.safeUrl(href):href;
+  };
+  window.RVP={partOf,componentsOf,displayName,ownerShort,ownerLabel,operatorLabel,sortPlatforms,SORTS,roleLabel,supportList,vehiclesFor,accessOf,triState,VCF_HREF,oceanOpsHref,own,data:D,CLASSES,CLASS_NAME,STATUSES,STATUS_HELP,STATUS_CLASS,normStatus,OWNERSHIP,ROLES,COMPLETENESS,COUNTRY,countryName,validId,find,detailHref,classBadge,statusBadge,fmtValue,basisLabel,depthKindLabel,enduranceKindLabel,depthOf,enduranceOf,surveySpeedOf,autonomyBadge,lastDate,mailLink,draftNotice,DRAFT_TEXT,
     instData:ID,instMap,findInst,instChildren,instDesc,instRoot,instChain,instHref,instLabel,affs,platInsts,operatorsOf,mfrData:MF,mfrMap,findMfr,manufacturerOf};
 })();

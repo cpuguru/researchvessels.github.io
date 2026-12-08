@@ -49,7 +49,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    ['Maker',maker?[maker.name,maker.url?[' ',h('a',{href:maker.url,class:'small'},'(maker site)')]:null,p.manufacturer_note?h('div',{class:'small text-body-secondary'},p.manufacturer_note):null]:null],
    ['Serial number',p.serial_number],
    ['Quantity',p.quantity!=null?[String(p.quantity),p.quantity_note?h('span',{class:'small text-body-secondary ms-1'},p.quantity_note):null]:null],
-   ['Identifiers',Object.keys(ids).filter(k=>ids[k]!=null).map(k=>h('div',null,(own(idLabels,k)?idLabels[k]:k)+': ',h('code',null,String(ids[k]))))],
+   ['Identifiers',Object.keys(ids).filter(k=>ids[k]!=null).map(k=>{
+     const val=String(ids[k]),lab=(own(idLabels,k)?idLabels[k]:k)+': ';
+     if(k==='wmo_id'){const href=P.oceanOpsHref(val);return h('div',null,lab,href?h('a',{href,rel:'noopener'},val):h('code',null,val))}
+     return h('div',null,lab,h('code',null,val));
+   })],
    ['Owner',[P.ownerLabel(p)||null,h('span',{class:'badge text-bg-light border text-dark'+(P.ownerLabel(p)?' ms-1':'')},own(P.OWNERSHIP,p.ownership_type)?P.OWNERSHIP[p.ownership_type]:'Not stated')]],
    ['Ownership note',p.ownership_note],
    ['Institutions',P.affs(p).length?h('ul',{class:'list-unstyled mb-0'},P.affs(p).map(a=>{const i=P.findInst(a.institution_id),ch=P.instChain(a.institution_id);
