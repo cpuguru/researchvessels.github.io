@@ -42,6 +42,8 @@ META_PATH = ROOT / "data" / "vessel_pages_meta.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 SITE = "https://researchvessels.org"
 DATASET_ID = SITE + "/#vessel-registry"
+OG_IMAGE = SITE + "/assets/hero-sharp.jpg"
+SITE_NAME = "ResearchVessels.org"
 TODAY = date.today().isoformat()
 
 INTERNAL_DOMAINS = (
@@ -569,6 +571,22 @@ def content_hash(payload: dict) -> str:
 def json_ld(obj: dict) -> str:
     raw = json.dumps(obj, ensure_ascii=False, indent=2)
     return raw.replace("<", "\\u003c").replace("\u2013", "-").replace("\u2014", "-")
+
+
+def social_meta(title: str, description: str, url: str) -> str:
+    """Open Graph and Twitter card tags. Image is the site photo of R/V Hugh R. Sharp."""
+    return (
+        f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:title" content="{esc(title)}">\n'
+        f'<meta property="og:description" content="{esc(description)}">\n'
+        f'<meta property="og:url" content="{esc(url)}">\n'
+        f'<meta property="og:image" content="{esc(OG_IMAGE)}">\n'
+        f'<meta property="og:site_name" content="{esc(SITE_NAME)}">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{esc(title)}">\n'
+        f'<meta name="twitter:description" content="{esc(description)}">\n'
+        f'<meta name="twitter:image" content="{esc(OG_IMAGE)}">'
+    )
 
 
 def json_number(value):
@@ -1816,10 +1834,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <title>{esc(name)} · ResearchVessels.org</title>
 <link rel="canonical" href="{esc(canonical)}">
 <meta name="description" content="{esc(description)}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{esc(name)} · ResearchVessels.org">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{esc(canonical)}">
+{social_meta(name + " · ResearchVessels.org", description, canonical)}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
@@ -2061,6 +2076,17 @@ def self_test() -> int:
     check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
     check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong)
     check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
+    check_case(
+        "armstrong social meta",
+        'property="og:image"' in armstrong
+        and OG_IMAGE in armstrong
+        and 'property="og:site_name"' in armstrong
+        and "ResearchVessels.org" in armstrong
+        and 'name="twitter:card"' in armstrong
+        and "summary_large_image" in armstrong
+        and 'property="og:type"' in armstrong
+        and armstrong.count('property="og:title"') == 1,
+    )
     check_case(
         "schedule section always present",
         'id="schedule"' in armstrong
