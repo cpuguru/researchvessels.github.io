@@ -1505,37 +1505,6 @@
    "as_of": "2026-12-03",
    "notes": "Historical warehouse holdings. CSIRO processed these in various formats. Processing software is not confirmed, so this record is not labeled UHDAS and has no processing system. Marlin has no separate URL in this pass."
   },
-  "MV-0263": {
-   "vessel_id": "MV-0263",
-   "vessel": "Discovery",
-   "fleet": "United Kingdom",
-   "adcp_models": [],
-   "uhdas": "yes",
-   "uhdas_on_uh_list": "yes",
-   "adcp_acquisition": "UHDAS",
-   "adcp_processing": "CODAS",
-   "adcp_data_portals": [
-    {
-     "name": "BODC currents",
-     "url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
-     "what": "processed current data"
-    },
-    {
-     "name": "JASADCP",
-     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
-     "what": "historical holdings"
-    }
-   ],
-   "source_url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
-   "source_name": "BODC currents",
-   "source_urls": [
-    "https://www.bodc.ac.uk/data/bodc_database/currents/",
-    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
-    "https://uhslc.soest.hawaii.edu/sadcp/"
-   ],
-   "as_of": "2026-12-03",
-   "notes": "UHDAS and CODAS. On the UH installation list (2019). Some historical Discovery cruises are in JASADCP."
-  },
   "MV-0458": {
    "vessel_id": "MV-0458",
    "vessel": "James Cook",
@@ -1849,6 +1818,37 @@
    ],
    "as_of": "2026-12-03",
    "notes": "VmDas acquisition. Processing is JAMSTEC DMO products. CODAS applies only when a science group reprocesses a cruise. Some cruises are in JASADCP."
+  },
+  "MV-1424": {
+   "vessel_id": "MV-1424",
+   "vessel": "Discovery",
+   "fleet": "United Kingdom",
+   "adcp_models": [],
+   "uhdas": "yes",
+   "uhdas_on_uh_list": "yes",
+   "adcp_acquisition": "UHDAS",
+   "adcp_processing": "CODAS",
+   "adcp_data_portals": [
+    {
+     "name": "BODC currents",
+     "url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+     "what": "processed current data"
+    },
+    {
+     "name": "JASADCP",
+     "url": "https://uhslc.soest.hawaii.edu/sadcp/",
+     "what": "historical holdings"
+    }
+   ],
+   "source_url": "https://www.bodc.ac.uk/data/bodc_database/currents/",
+   "source_name": "BODC currents",
+   "source_urls": [
+    "https://www.bodc.ac.uk/data/bodc_database/currents/",
+    "https://currents.soest.hawaii.edu/uhdas_fromships_static.html",
+    "https://uhslc.soest.hawaii.edu/sadcp/"
+   ],
+   "as_of": "2026-12-03",
+   "notes": "UHDAS and CODAS. On the UH installation list (2019). Some historical Discovery cruises are in JASADCP. UHDAS on the 2019 UH list is the 2013 hull (IMO 9588029, MV-1424). Some historical Discovery cruises in JASADCP may be the 1962 hull."
   }
  }
 }

@@ -12010,6 +12010,241 @@
      "url": "https://www.wikidata.org/wiki/Q67676971"
     }
    ]
+  },
+  "MV-0045": {
+   "status_note": {
+    "text": "Alis left the French oceanographic fleet in 2023. The Ifremer FOF 2022-2023 annual report says Antea replaced Alis, which was decommissioned at the start of 2023. The FOF fleet renewal plan lists Alis in service from 1987 to 2023.",
+    "sources": [
+     {
+      "title": "Ifremer FOF annual report 2022-2023",
+      "url": "https://www.ifremer.fr/sites/default/files/2024-09/02-web-ra-fof-22-23.pdf"
+     },
+     {
+      "title": "FOF fleet renewal plan",
+      "url": "https://www.flotteoceanographique.fr/en/content/download/169064/file/Plan%20Renouvellement%20FOF.pdf"
+     },
+     {
+      "title": "NERC C17 35AY Alis",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35AY/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Ifremer FOF annual report 2022-2023",
+     "url": "https://www.ifremer.fr/sites/default/files/2024-09/02-web-ra-fof-22-23.pdf"
+    },
+    {
+     "title": "FOF fleet renewal plan",
+     "url": "https://www.flotteoceanographique.fr/en/content/download/169064/file/Plan%20Renouvellement%20FOF.pdf"
+    },
+    {
+     "title": "NERC C17 35AY Alis",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/35AY/"
+    }
+   ]
+  },
+  "MV-0060": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9524645",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "EASE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "225431000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "29AJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
+    },
+    {
+     "label": "Wikidata",
+     "value": "Q18221158",
+     "source_url": "https://www.wikidata.org/wiki/Q18221158"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 29AJ Angeles Alvarino",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
+    },
+    {
+     "title": "Wikidata Q18221158",
+     "url": "https://www.wikidata.org/wiki/Q18221158"
+    }
+   ]
+  },
+  "MV-0263": {
+   "status_note": {
+    "text": "The 1962 RRS Discovery (IMO 5090660, ICES 74E3, call sign GLNE) was decommissioned on 2012-12-18. NERC says she was replaced by a new vessel of the same name. That later hull is MV-1424 (IMO 9588029), not this record. Legacy cruises on this id from 1997 to 2005 belong to the 1962 hull.",
+    "sources": [
+     {
+      "title": "NERC C17 74E3 Discovery",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+     },
+     {
+      "title": "National Oceanography Centre, RRS Discovery ship history",
+      "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/history"
+     }
+    ]
+   },
+   "name_history": [
+    {
+     "name": "Discovery",
+     "years": "1962-2012",
+     "flag": "United Kingdom",
+     "operator": "Natural Environment Research Council"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1424",
+     "text": "Replaced in the NERC fleet by a different hull (not the same ship)",
+     "note": "The 2013 RRS Discovery is IMO 9588029 (MV-1424)."
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "5090660",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+    },
+    {
+     "label": "Call sign",
+     "value": "GLNE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74E3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 74E3 Discovery",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
+    },
+    {
+     "title": "National Oceanography Centre, RRS Discovery ship history",
+     "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/history"
+    }
+   ]
+  },
+  "MV-1424": {
+   "status_note": {
+    "text": "The 2013 RRS Discovery (IMO 9588029, ICES 74EQ, call sign 2FGX5) replaced the 1962 hull of the same name. NERC commissioned it on 2013-10-10. It is a different hull from MV-0263.",
+    "sources": [
+     {
+      "title": "NERC C17 74EQ Discovery",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+     },
+     {
+      "title": "National Oceanography Centre, RRS Discovery",
+      "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery"
+     }
+    ]
+   },
+   "name_history": [
+    {
+     "name": "Discovery",
+     "years": "2013-",
+     "flag": "United Kingdom",
+     "operator": "National Oceanography Centre (NOC)"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/",
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0263",
+     "text": "Replaced a different hull of the same name (not the same ship)",
+     "note": "The 1962 RRS Discovery is IMO 5090660 (MV-0263)."
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9588029",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "2FGX5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74EQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "235091165",
+     "source_url": "https://www.wikidata.org/wiki/Q16973837",
+     "note": "Wikidata P587; also listed by CCAMLR for RRS Discovery."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "99.7 m",
+     "source_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/specs-and-technical"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "5954",
+     "source_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/specs-and-technical"
+    },
+    {
+     "label": "Date built",
+     "value": "2013",
+     "source_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/specs-and-technical"
+    },
+    {
+     "label": "Builder",
+     "value": "Freire Shipyard, Vigo, Spain",
+     "source_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/specs-and-technical"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2013-10-10",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 74EQ Discovery",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74EQ/"
+    },
+    {
+     "title": "National Oceanography Centre, RRS Discovery specifications",
+     "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/specs-and-technical"
+    },
+    {
+     "title": "National Oceanography Centre, RRS Discovery",
+     "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery"
+    },
+    {
+     "title": "Wikidata Q16973837",
+     "url": "https://www.wikidata.org/wiki/Q16973837"
+    },
+    {
+     "title": "CCAMLR RRS Discovery",
+     "url": "https://fmc.ccamlr.org/en/node/100372"
+    }
+   ]
   }
  },
  "platform_aliases": {

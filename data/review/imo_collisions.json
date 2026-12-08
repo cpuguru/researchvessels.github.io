@@ -1,0 +1,651 @@
+{
+ "schema": "rv-imo-collisions/2026-12",
+ "as_of": "2026-12-08",
+ "note": "Duplicate IMO is an error unless extra.relations text contains Same hull, or the pair is listed in id_crosswalk_duplicates.json. Same-name groups with different or missing IMOs are a warn list; they fail only when a group is not in known_same_name_groups. Issue 140 cited 19 groups outside the US and Japan; this file stores the live computed set.",
+ "imo_check_digit_exceptions": [
+  {
+   "id": "MV-0890",
+   "imo": "8128747",
+   "reason": "Scripps publishes this number; the check digit does not match."
+  }
+ ],
+ "issue_140_international_count_claimed": 19,
+ "international_same_name_group_count": 21,
+ "known_same_name_groups": [
+  {
+   "key": "aldebaran",
+   "ids": [
+    "MV-0039",
+    "MV-0040"
+   ],
+   "names": [
+    "Aldebaran",
+    "ALDEBARAN"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "Mexico",
+    "Germany"
+   ]
+  },
+  {
+   "key": "alliance",
+   "ids": [
+    "MV-0047",
+    "MV-0048",
+    "MV-0049"
+   ],
+   "names": [
+    "Alliance",
+    "Alliance",
+    "Alliance"
+   ],
+   "imos": [
+    null,
+    null,
+    "8833752"
+   ],
+   "countries": [
+    "NATO",
+    "United States",
+    "Italy"
+   ]
+  },
+  {
+   "key": "challenger",
+   "ids": [
+    "MV-0196",
+    "MV-0197"
+   ],
+   "names": [
+    "Challenger",
+    "Challenger"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "key": "clupea",
+   "ids": [
+    "MV-0216",
+    "MV-0217"
+   ],
+   "names": [
+    "Clupea",
+    "Clupea"
+   ],
+   "imos": [
+    "6825842",
+    "9573359"
+   ],
+   "countries": [
+    "United Kingdom",
+    "Germany"
+   ]
+  },
+  {
+   "key": "cosmo",
+   "ids": [
+    "MV-0235",
+    "MV-0869"
+   ],
+   "names": [
+    "Cosmo",
+    "R/V Cosmo"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "Panama",
+    "United States"
+   ]
+  },
+  {
+   "key": "discoverer",
+   "ids": [
+    "MV-0262",
+    "MV-1181"
+   ],
+   "names": [
+    "Discoverer",
+    "Discoverer"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "discovery",
+   "ids": [
+    "MV-0263",
+    "MV-1424"
+   ],
+   "names": [
+    "Discovery",
+    "Discovery"
+   ],
+   "imos": [
+    "5090660",
+    "9588029"
+   ],
+   "countries": [
+    "United Kingdom",
+    "United Kingdom"
+   ]
+  },
+  {
+   "key": "gulf challenger",
+   "ids": [
+    "MV-0377",
+    "MV-0378"
+   ],
+   "names": [
+    "Gulf Challenger",
+    "Gulf Challenger"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "gyre",
+   "ids": [
+    "MV-0384",
+    "MV-0385"
+   ],
+   "names": [
+    "Gyre",
+    "Gyre"
+   ],
+   "imos": [
+    null,
+    "7318999"
+   ],
+   "countries": [
+    "United States",
+    "Vanuatu"
+   ]
+  },
+  {
+   "key": "humboldt",
+   "ids": [
+    "MV-0424",
+    "MV-0425"
+   ],
+   "names": [
+    "Humboldt",
+    "Humboldt"
+   ],
+   "imos": [
+    null,
+    "7607376"
+   ],
+   "countries": [
+    "Germany",
+    "Peru"
+   ]
+  },
+  {
+   "key": "hydrograf",
+   "ids": [
+    "MV-0427",
+    "MV-0428"
+   ],
+   "names": [
+    "Hydrograf",
+    "Hydrograf"
+   ],
+   "imos": [
+    "6724440",
+    "8416841"
+   ],
+   "countries": [
+    "Germany",
+    "Norway"
+   ]
+  },
+  {
+   "key": "james cook",
+   "ids": [
+    "MV-0457",
+    "MV-0458"
+   ],
+   "names": [
+    "James Cook",
+    "James Cook"
+   ],
+   "imos": [
+    null,
+    "9338242"
+   ],
+   "countries": [
+    "New Zealand",
+    "United Kingdom"
+   ]
+  },
+  {
+   "key": "lake guardian",
+   "ids": [
+    "MV-0553",
+    "MV-0554"
+   ],
+   "names": [
+    "Lake Guardian",
+    "Lake Guardian"
+   ],
+   "imos": [
+    null,
+    "8030609"
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "leonardo",
+   "ids": [
+    "MV-0566",
+    "MV-0567"
+   ],
+   "names": [
+    "Leonardo",
+    "Leonardo"
+   ],
+   "imos": [
+    null,
+    "9251303"
+   ],
+   "countries": [
+    "NATO",
+    "Italy"
+   ]
+  },
+  {
+   "key": "moana wave",
+   "ids": [
+    "MV-0642",
+    "MV-0643"
+   ],
+   "names": [
+    "Moana Wave",
+    "Moana Wave"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "navicula",
+   "ids": [
+    "MV-0684",
+    "MV-0685"
+   ],
+   "names": [
+    "Navicula",
+    "Navicula"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "Netherlands",
+    "Croatia"
+   ]
+  },
+  {
+   "key": "ocean surveyor",
+   "ids": [
+    "MV-0732",
+    "MV-0733"
+   ],
+   "names": [
+    "Ocean Surveyor",
+    "Ocean Surveyor"
+   ],
+   "imos": [
+    null,
+    "8316819"
+   ],
+   "countries": [
+    "Bermuda",
+    "Sweden"
+   ]
+  },
+  {
+   "key": "oceanographer",
+   "ids": [
+    "MV-0740",
+    "MV-1180"
+   ],
+   "names": [
+    "Oceanographer",
+    "Oceanographer"
+   ],
+   "imos": [
+    "9928281",
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "odon de buen",
+   "ids": [
+    "MV-0745",
+    "MV-0749"
+   ],
+   "names": [
+    "Odon de Buen",
+    "Odón de Buen"
+   ],
+   "imos": [
+    "9962914",
+    null
+   ],
+   "countries": [
+    "Spain",
+    "Spain"
+   ]
+  },
+  {
+   "key": "pisces",
+   "ids": [
+    "MV-0801",
+    "MV-0803"
+   ],
+   "names": [
+    "Pisces",
+    "Pisces"
+   ],
+   "imos": [
+    null,
+    "9349071"
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "polar star",
+   "ids": [
+    "MV-0818",
+    "MV-0819"
+   ],
+   "names": [
+    "Polar Star",
+    "Polar Star"
+   ],
+   "imos": [
+    null,
+    "7367471"
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "poseidon",
+   "ids": [
+    "MV-0824",
+    "MV-0825"
+   ],
+   "names": [
+    "Poseidon",
+    "Poseidon"
+   ],
+   "imos": [
+    "7427518",
+    "9040596"
+   ],
+   "countries": [
+    "Germany",
+    "United States"
+   ]
+  },
+  {
+   "key": "professor multanovskiy",
+   "ids": [
+    "MV-0850",
+    "MV-0851"
+   ],
+   "names": [
+    "Professor Multanovskiy",
+    "PROFESSOR MULTANOVSKIY"
+   ],
+   "imos": [
+    null,
+    "8010362"
+   ],
+   "countries": [
+    "Russia",
+    "Russia"
+   ]
+  },
+  {
+   "key": "rachel carson",
+   "ids": [
+    "MV-0873",
+    "MV-0874"
+   ],
+   "names": [
+    "Rachel Carson",
+    "Rachel Carson"
+   ],
+   "imos": [
+    "8983210",
+    "9261463"
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "ryofu maru",
+   "ids": [
+    "MV-0901",
+    "MV-0902"
+   ],
+   "names": [
+    "Ryofu Maru",
+    "Ryofu Maru"
+   ],
+   "imos": [
+    "9100322",
+    "9978793"
+   ],
+   "countries": [
+    "Japan",
+    "Japan"
+   ]
+  },
+  {
+   "key": "sea explorer",
+   "ids": [
+    "MV-0933",
+    "MV-0934"
+   ],
+   "names": [
+    "Sea Explorer",
+    "Sea Explorer"
+   ],
+   "imos": [
+    "7504249",
+    null
+   ],
+   "countries": [
+    "Bahamas",
+    "San Marino"
+   ]
+  },
+  {
+   "key": "seminole",
+   "ids": [
+    "MV-0951",
+    "MV-0952"
+   ],
+   "names": [
+    "Seminole",
+    "Seminole"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "sentry",
+   "ids": [
+    "MV-0956",
+    "MV-1092"
+   ],
+   "names": [
+    "Sentry",
+    "Sentry"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "United States",
+    "United States"
+   ]
+  },
+  {
+   "key": "skagerak",
+   "ids": [
+    "MV-0871",
+    "MV-0994"
+   ],
+   "names": [
+    "R/V Skagerak",
+    "Skagerak"
+   ],
+   "imos": [
+    "9776963",
+    "7642170"
+   ],
+   "countries": [
+    "Sweden",
+    "Sweden"
+   ]
+  },
+  {
+   "key": "sonne",
+   "ids": [
+    "MV-1003",
+    "MV-1004"
+   ],
+   "names": [
+    "Sonne",
+    "Sonne"
+   ],
+   "imos": [
+    "6909777",
+    "9633927"
+   ],
+   "countries": [
+    "Germany",
+    "Germany"
+   ]
+  },
+  {
+   "key": "stern",
+   "ids": [
+    "MV-1018",
+    "MV-1019"
+   ],
+   "names": [
+    "Stern",
+    "Stern"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "Netherlands",
+    "Netherlands"
+   ]
+  },
+  {
+   "key": "triton",
+   "ids": [
+    "MV-1087",
+    "MV-1088"
+   ],
+   "names": [
+    "Triton",
+    "Triton"
+   ],
+   "imos": [
+    "4906551",
+    null
+   ],
+   "countries": [
+    "United Kingdom",
+    "Croatia"
+   ]
+  },
+  {
+   "key": "western flyer",
+   "ids": [
+    "MV-1137",
+    "MV-1138",
+    "MV-1139"
+   ],
+   "names": [
+    "Western Flyer",
+    "Western Flyer",
+    "Western Flyer"
+   ],
+   "imos": [
+    null,
+    null,
+    "8990902"
+   ],
+   "countries": [
+    "United States",
+    "United States",
+    "United States"
+   ]
+  }
+ ]
+}

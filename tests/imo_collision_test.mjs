@@ -1,0 +1,126 @@
+// IMO collision checks: duplicate IMO, check digit, same-name warn list. No browser.
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const checks=[];
+const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
+const DASH=/\u2014|\u2013/;
+const read=rel=>readFileSync(root+rel,'utf8');
+const J=rel=>JSON.parse(read(rel));
+
+const vessels=J('data/vessels.json');
+const extra=J('data/vessel_extra.json');
+const dupes=J('data/review/id_crosswalk_duplicates.json');
+const coll=J('data/review/imo_collisions.json');
+const cleanup=J('data/review/phase0_imo_cleanup.json');
+const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
+const ev=extra.vessels||{};
+
+ok('review files dated 2026-12-08 and have no em or en dash',
+  coll.as_of==='2026-12-08'&&cleanup.as_of==='2026-12-08'&&coll.schema==='rv-imo-collisions/2026-12'
+  &&!DASH.test(read('data/review/imo_collisions.json'))&&!DASH.test(read('data/review/phase0_imo_cleanup.json'))
+  &&!DASH.test(read('tests/imo_collision_test.mjs')));
+
+const imoOk=s=>{
+  if(!/^[0-9]{7}$/.test(String(s||'')))return false;
+  const w=[7,6,5,4,3,2];
+  return [...String(s)].slice(0,6).reduce((a,d,i)=>a+Number(d)*w[i],0)%10===Number(s[6]);
+};
+const exceptions=new Set((coll.imo_check_digit_exceptions||[]).map(r=>r.id+':'+r.imo));
+const badDigit=vessels.filter(v=>v.imo&&!imoOk(v.imo)&&!exceptions.has(v.id+':'+v.imo));
+ok('every IMO has 7 digits and a valid check digit, except the listed Sproul exception',
+  badDigit.length===0&&exceptions.has('MV-0890:8128747')&&by['MV-0890'].imo==='8128747'&&!imoOk('8128747'),
+  badDigit.map(v=>v.id+':'+v.imo));
+
+const sameHull=new Map();
+for(const [id,rec] of Object.entries(ev)){
+  for(const rel of rec.relations||[]){
+    const text=String(rel.text||'')+' '+String(rel.note||'');
+    if(!/same hull/i.test(text)||!rel.id)continue;
+    const a=id<rel.id?id:rel.id, b=id<rel.id?rel.id:id;
+    sameHull.set(a+','+b, true);
+  }
+}
+const listedDup=new Set();
+for(const p of dupes.pairs||[]){
+  const ids=(p.records||[]).map(r=>r.id).filter(Boolean).sort();
+  if(ids.length===2)listedDup.add(ids.join(','));
+}
+const byImo=new Map();
+for(const v of vessels){
+  if(!v.imo)continue;
+  if(!byImo.has(v.imo))byImo.set(v.imo,[]);
+  byImo.get(v.imo).push(v);
+}
+const unlinked=[];
+for(const [imo,recs] of byImo){
+  if(recs.length<2)continue;
+  const ids=recs.map(r=>r.id).sort();
+  for(let i=0;i<ids.length;i++){
+    for(let j=i+1;j<ids.length;j++){
+      const key=ids[i]+','+ids[j];
+      if(!sameHull.has(key)&&!listedDup.has(key))unlinked.push({imo,ids:[ids[i],ids[j]]});
+    }
+  }
+}
+ok('duplicate IMO is allowed only for Same hull relations or id_crosswalk_duplicates pairs',
+  unlinked.length===0, unlinked);
+ok('the four renamed hulls still share one IMO and a Same hull link',
+  by['MV-0311'].imo==='7928677'&&by['MV-0345'].imo==='7928677'&&sameHull.has('MV-0311,MV-0345')
+  &&by['MV-1003'].imo==='6909777'&&by['MV-0121'].imo==='6909777'&&sameHull.has('MV-0121,MV-1003')
+  &&by['MV-0651'].imo==='6710932'&&by['MV-0772'].imo==='6710932'&&sameHull.has('MV-0651,MV-0772')
+  &&by['MV-0302'].imo==='9114256'&&by['MV-0559'].imo==='9114256'&&sameHull.has('MV-0302,MV-0559'));
+ok('Cape Hatteras duplicate IMO is the Same hull current-record pair',
+  by['MV-0177'].imo==='8023541'&&by['MV-0178'].imo==='8023541'&&sameHull.has('MV-0177,MV-0178'));
+ok('Arne Tiselius and Muikku stay in the unlinked-duplicates review file',
+  listedDup.has('MV-0099,MV-0100')&&listedDup.has('MV-0657,MV-0658'));
+
+function normName(n){
+  return String(n||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+    .replace(/^(r\/?v|rrs|noaa ship|ccgs|b\/o|rv|uscg|uscgc)\s+/,'')
+    .replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+}
+const groups=new Map();
+for(const v of vessels){
+  const key=normName(v.name);
+  if(!key)continue;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(v);
+}
+const live=[];
+for(const [key,recs] of [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
+  if(recs.length<2)continue;
+  const imos=recs.map(r=>r.imo?String(r.imo):'');
+  const nonempty=new Set(imos.filter(Boolean));
+  if(nonempty.size===1&&imos.every(x=>x===imos[0]))continue;
+  live.push({key,ids:recs.map(r=>r.id),imos:recs.map(r=>r.imo||null)});
+}
+const known=coll.known_same_name_groups||[];
+const knownKeys=new Set(known.map(g=>g.key+'|'+g.ids.join(',')));
+const liveKeys=new Set(live.map(g=>g.key+'|'+g.ids.join(',')));
+const unexpected=live.filter(g=>!knownKeys.has(g.key+'|'+g.ids.join(',')));
+const missing=known.filter(g=>!liveKeys.has(g.key+'|'+g.ids.join(',')));
+console.log('same-name different-or-missing IMO warn list ('+live.length+' groups):');
+for(const g of live) console.log('  '+g.key+' '+g.ids.join(',')+' imos='+(g.imos.map(x=>x||'-').join(',')));
+ok('same-name different-IMO groups match the known warn list (not a failure list)',
+  unexpected.length===0&&missing.length===0,
+  {unexpected,missing,live:live.length,known:known.length,intl_claimed:coll.issue_140_international_count_claimed,intl_live:coll.international_same_name_group_count});
+
+ok('Discovery 1962 is out of service on IMO 5090660 and the 2013 hull is MV-1424',
+  by['MV-0263'].status==='out of service'&&by['MV-0263'].imo==='5090660'&&by['MV-0263'].cs==='GLNE'&&by['MV-0263'].ices==='74E3'
+  &&by['MV-1424']&&by['MV-1424'].status==='active'&&by['MV-1424'].imo==='9588029'&&by['MV-1424'].cs==='2FGX5'&&by['MV-1424'].ices==='74EQ'
+  &&cleanup.new_id.id==='MV-1424'&&!/same hull/i.test(JSON.stringify(ev['MV-0263'].relations))
+  &&!/same hull/i.test(JSON.stringify(ev['MV-1424'].relations)));
+ok('Alis is out of service and the Ifremer 2023 source is stored',
+  by['MV-0045'].status==='out of service'&&/Ifremer/.test(JSON.stringify(ev['MV-0045'])));
+ok('MV-0060 is Angeles Alvarino with the old spelling as a name variant',
+  by['MV-0060'].name==='Ángeles Alvariño'&&(by['MV-0060'].name_variants||[]).includes('Angeles Anvarino')
+  &&by['MV-0060'].imo==='9524645'&&by['MV-0060'].cs==='EASE'&&by['MV-0060'].ices==='29AJ');
+ok('new Discovery id is after the ICES PR 142 range MV-1204 to MV-1423',
+  cleanup.new_id.id==='MV-1424'&&Number(by['MV-1424'].id.split('-')[1])>1423);
+
+const fails=checks.filter(c=>!c.pass);
+console.log(JSON.stringify(fails,null,1));
+console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
+process.exit(fails.length?1:0);

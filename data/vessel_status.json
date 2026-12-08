@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu. 2026-12-04: Healy (MV-0398) stays Listed as a Coast Guard cutter scheduled through UNOLS and not an Academic Research Fleet ship. Point Sur (MV-0812) stays Listed, owned by the University of Southern Mississippi and operated by LUMCON, and is no longer tagged as current UNOLS. Langseth (MV-0600) stays Listed, owned and operated by Lamont-Doherty Earth Observatory. Knorr (MV-0527) set to Retired after the end-of-2014 UNOLS decommission and the 14 March 2016 WHOI caption of the sale to Mexico and the rename to Rio Tecolutla.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu. 2026-12-04: Healy (MV-0398) stays Listed as a Coast Guard cutter scheduled through UNOLS and not an Academic Research Fleet ship. Point Sur (MV-0812) stays Listed, owned by the University of Southern Mississippi and operated by LUMCON, and is no longer tagged as current UNOLS. Langseth (MV-0600) stays Listed, owned and operated by Lamont-Doherty Earth Observatory. Knorr (MV-0527) set to Retired after the end-of-2014 UNOLS decommission and the 14 March 2016 WHOI caption of the sale to Mexico and the rename to Rio Tecolutla. 2026-12-08: Phase 0 IMO cleanup (issue 140). Discovery 1962 (MV-0263) set to Retired; the 2013 hull is MV-1424 (id after the ICES PR 142 range MV-1204 to MV-1423). Alis (MV-0045) Retired in 2023. MV-0060 name corrected to Angeles Alvarino with accents and identifiers from NERC 29AJ.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -348,10 +348,11 @@
   },
   "MV-0045": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Retired",
+   "status_basis": "Ifremer FOF annual report 2022-2023: Antea replaced Alis, which was decommissioned at the start of 2023. FOF fleet renewal plan: Alis in the fleet 1987-2023.",
+   "status_date": "2026-12-08",
+   "status_source": "Ifremer FOF 2022-2023 annual report; FOF fleet renewal plan",
+   "status_url": "https://www.ifremer.fr/sites/default/files/2024-09/02-web-ra-fof-22-23.pdf"
   },
   "MV-0046": {
    "legacy_status": "active",
@@ -469,10 +470,11 @@
   },
   "MV-0060": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 29AJ lists Angeles Alvarino (native name Ángeles Alvariño) as a Spanish research vessel, IMO 9524645, call sign EASE, ICES 29AJ, commissioned 2012. No 2026 cruise date checked, so Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 29AJ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/29AJ/"
   },
   "MV-0061": {
    "legacy_status": "active",
@@ -2163,16 +2165,11 @@
   },
   "MV-0263": {
    "legacy_status": "active",
-   "status": "Listed",
-   "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-18); no dated use checked.",
-   "status_date": "2026-11-18",
-   "status_source": "VesselConnect url_ship (operator-supplied ship page)",
-   "status_url": "https://noc.ac.uk/facilities/ships/rrs-discovery",
-   "schedule": {
-    "kind": "operator",
-    "label": "operator page",
-    "url": "https://noc.ac.uk/facilities/ships/rrs-discovery"
-   }
+   "status": "Retired",
+   "status_basis": "NERC C17 74E3: NERC research vessel Discovery, IMO 5090660, call sign GLNE, decommissioned 2012-12-18. Replaced by a new vessel of the same name (MV-1424, IMO 9588029, ICES 74EQ).",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 74E3",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74E3/"
   },
   "MV-0264": {
    "legacy_status": "active",
@@ -10079,6 +10076,19 @@
    "status_date": "2026-12-03",
    "status_source": "The Cousteau Society Alcyone page; Fondation du Patrimoine Maritime et Fluvial",
    "status_url": "https://www.cousteau.org/know/vessels/alcyone/"
+  },
+  "MV-1424": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 74EQ commissioned 2013-10-10. The National Oceanography Centre page for RRS Discovery (built 2013, Freire) is live. No 2026 cruise date checked, so Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 74EQ; National Oceanography Centre",
+   "status_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery",
+   "schedule": {
+    "kind": "operator",
+    "label": "operator page",
+    "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery"
+   }
   }
  }
 }
