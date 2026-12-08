@@ -55,9 +55,21 @@ export async function start({port,base,shots,ud}={}){
   else if(m.method==='Network.responseReceived'){const r=m.params.response;if(r.status>=400&&!/cloudflareinsights\.com/.test(r.url))T.net.push(r.status+' '+r.url)}
   else if(m.method==='Network.loadingFailed'&&!m.params.canceled){const url=T.reqUrls.get(m.params.requestId)||'';if(!/cloudflareinsights\.com/.test(url))T.net.push('FAILED '+m.params.errorText+' '+(m.params.type||''))}
   else if(m.method==='Page.javascriptDialogOpening'){T.dialogs.push(m.params.message);send('Page.handleJavaScriptDialog',{accept:true})}};
- const send=(method,params={})=>new Promise(r=>{const i=++id;pend.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});
+ const send=(method,params={})=>new Promise(r=>{const i=++id;pend.set(i,r);try{ws.send(JSON.stringify({id:i,method,params}))}catch(err){pend.delete(i);r({error:{message:String(err)}})}});
  await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Log.enable');
- const ev=async e=>{const r=(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result;if(r.exceptionDetails)return {__err:r.exceptionDetails.exception?.description||r.exceptionDetails.text};return r.result.value};
+ /* CDP can reply with error and no result when the page is flooded (phase2_xss click grid). Retry, then return {__err} instead of throwing. */
+ const ev=async e=>{
+  let last=null;
+  for(let attempt=0;attempt<4;attempt++){
+   const msg=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});
+   last=msg;
+   const r=msg&&msg.result;
+   if(msg&&msg.error||!r){await sleep(40*(attempt+1));continue}
+   if(r.exceptionDetails)return {__err:r.exceptionDetails.exception?.description||r.exceptionDetails.text};
+   return r.result?r.result.value:undefined;
+  }
+  return {__err:(last&&last.error&&last.error.message)||'cdp evaluate failed'};
+ };
  const nav=async(p,wait=1500)=>{T.errors=[];T.net=[];T.dialogs=[];await send('Page.navigate',{url:base+p});await sleep(wait)};
  const shot=async(name,full=true)=>{if(!shots)return;fs.mkdirSync(shots,{recursive:true});const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:full});fs.writeFileSync(shots+name,Buffer.from(r.result.data,'base64'))};
  const viewport=async(w,h,mobile)=>send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:!!mobile});

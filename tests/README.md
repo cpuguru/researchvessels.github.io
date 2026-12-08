@@ -98,4 +98,4 @@ Its hostile-data checks also need `XBASE` (a server for the injected copy). `SIT
 
 ## Known noise on a sandboxed machine
 
-Map tiles come from tiles.openfreemap.org, and the gliders layer calls the IOOS Glider DAC. Without a reliable network these produce "Failed to fetch" or WebGL errors in the map checks. The click-grid popup check in `phase2_xss.mjs` is timing-dependent. Re-run before treating these as real failures.
+Map tiles come from tiles.openfreemap.org, and the gliders layer calls the IOOS Glider DAC. Without a reliable network these produce "Failed to fetch" or WebGL errors in the map checks. The click-grid popup check in `phase2_xss.mjs` is timing-dependent. `lib.mjs` retries `Runtime.evaluate` when Chrome replies without a result, so a dropped CDP frame does not abort the suite. Re-run before treating a failed popup-hit check as a product bug.

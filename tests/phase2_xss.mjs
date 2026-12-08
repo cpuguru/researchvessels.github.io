@@ -40,12 +40,21 @@ for(const mode of ['block','live']){
  await hook(mode);await t.viewport(1280,900,false);await nav('map.html?layer=uncrewed'+WORLD,7000);
  const m=await ev(`({st:document.getElementById('dep-status').innerText,g:document.getElementById('dep-panel').dataset.gliders,a:document.getElementById('dep-panel').dataset.argo,pwn:window.__pwn||null,inj:document.querySelectorAll('#dep-panel img,#dep-panel script,#results img,#results script').length,res:document.getElementById('dep-results')?.innerText||''})`);
  ok('hostile '+mode+' map data: only valid positions drawn, no markup executed ('+m.g+' gliders, '+m.a+' Argo)',!m.pwn&&m.inj===0&&+m.g>=1&&+m.a>=1,m);
- // click a grid of points over the map to open a popup on a hostile feature
+ // click rendered uncrewed points, then a grid, to open a popup on a hostile feature
  let popup=null;
- await ev(`document.getElementById('map').scrollIntoView({block:'start'})`);await sleep(500);
- const rc=await ev(`(()=>{const r=document.getElementById('map').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}})()`);
- for(let y=Math.round(rc.y)+10;y<rc.y+rc.h-10&&!popup;y+=9){for(let x=Math.round(rc.x)+10;x<rc.x+rc.w-10;x+=9){await send('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
-  const p=await ev(`(()=>{const e=document.querySelector('.maplibregl-popup-content');if(!e)return null;const t=e.innerText;if(/^(Glider|Argo float) /.test(t))return t;document.querySelector('.maplibregl-popup-close-button')?.click();return null})()`);if(p){popup=p;break}}}
+ await ev(`document.getElementById('map').scrollIntoView({block:'start'})`);
+ const readPopup=async()=>{const p=await ev(`(()=>{const e=document.querySelector('.maplibregl-popup-content');if(!e)return null;const t=e.innerText;if(/^(Glider|Argo float) /.test(t))return t;document.querySelector('.maplibregl-popup-close-button')?.click();return null})()`);return (typeof p==='string'&&p)?p:null};
+ const clickAt=async(x,y)=>{await send('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});return readPopup()};
+ for(let attempt=0;attempt<3&&!popup;attempt++){
+  await sleep(800+attempt*1200);
+  const pts=await ev(`(()=>{const map=window.__rvMap;if(!map||!map.project||!map.getCanvas)return [];const layers=['dg','da'].filter(l=>map.getLayer&&map.getLayer(l));if(!layers.length)return [];const feats=map.queryRenderedFeatures({layers});const r=map.getCanvas().getBoundingClientRect();const out=[],seen={};
+   for(const f of feats){const g=f.geometry;if(!g||g.type!=='Point'||!Array.isArray(g.coordinates))continue;const p=map.project(g.coordinates);const x=r.left+p.x,y=r.top+p.y,k=Math.round(x)+','+Math.round(y);if(seen[k])continue;seen[k]=1;out.push({x,y});if(out.length>=40)break}return out})()`);
+  if(Array.isArray(pts)){for(const pt of pts){popup=await clickAt(pt.x,pt.y);if(popup)break}}
+ }
+ if(!popup){
+  const rc=await ev(`(()=>{const r=document.getElementById('map').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}})()`);
+  if(rc&&rc.w>10&&rc.h>10){for(let y=Math.round(rc.y)+10;y<rc.y+rc.h-10&&!popup;y+=9){for(let x=Math.round(rc.x)+10;x<rc.x+rc.w-10&&!popup;x+=9){popup=await clickAt(x,y)}}}
+ }
  const pe=await ev(`({img:document.querySelectorAll('.maplibregl-popup img, .maplibregl-popup script, .maplibregl-popup [onerror]').length,pwn:window.__pwn||null,links:[...document.querySelectorAll('.maplibregl-popup a')].map(a=>a.getAttribute('href')+' '+a.target+' '+a.rel)})`);
  ok('hostile '+mode+' map popup (if a feature was hit) shows text only',!pe.pwn&&pe.img===0&&T.dialogs.length===0&&pe.links.every(l=>/^https:\/\/(gliders\.ioos\.us|fleetmonitoring\.euro-argo\.eu)\/[^ ]* _blank noopener$/.test(l)),{popup:popup&&popup.slice(0,200),pe});
  ok('popup was reached by the click grid ('+mode+')',!!popup,popup);
