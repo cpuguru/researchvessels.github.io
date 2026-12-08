@@ -36,7 +36,15 @@ ok('page sets the note with textContent',/std-note'\)\.textContent/.test(html));
 ok('page title is Data standards and tools',/<title>Data standards and tools · ResearchVessels\.org<\/title>/.test(html));
 ok('sitemap lists data-standards.html',sm.includes('https://researchvessels.org/data-standards.html'));
 ok('about menu links data-standards.html',/\['data-standards\.html','Data standards'\]/.test(app));
-ok('footer links data-standards.html',/href="data-standards\.html">Data standards and tools/.test(app));
+ok('footer links data-standards.html',/\['data-standards\.html','Data standards and tools'\]/.test(app));
+ok('footer site links include About, License, Cite this, and ships@oceandata.org',
+  /\['about\.html','About'\]/.test(app)
+  &&/\['about\.html#license','License'\]/.test(app)
+  &&/\['about\.html#license','Cite this'\]/.test(app)
+  &&/FT_MAIL='ships@oceandata\.org'/.test(app)
+  &&/mailto:ships@oceandata\.org/.test(app));
+ok('footer is built with createElement, not innerHTML',
+  /const mountFooter=/.test(app)&&/document\.createTextNode/.test(app)&&!/insertAdjacentHTML\('beforeend'/.test(app));
 ok('resources page links data-standards.html',/href="data-standards\.html">Data standards and tools/.test(resources));
 
 function checkLink(where,i){
