@@ -1,5 +1,5 @@
 /* Small overrides on top of Bootstrap 5.3.9 (loaded from jsDelivr). Brand colors, hero, map heights, and a few custom widgets only. */
-:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--rv-kicker:#0c7a68;--rv-cruise-match:var(--rv-accent);--bs-link-color:#0b5fa5;--bs-link-hover-color:#083f6e;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110;--bs-code-color:#b01f68}
+:root{--rv-ink:#0f1e2e;--rv-brand:#0b5fa5;--rv-brand-dk:#083f6e;--rv-accent:#0f9d8a;--rv-kicker:#0c7a68;--rv-cruise-match:var(--rv-accent);--rv-cruise-a:var(--rv-accent);--rv-cruise-b:var(--rv-brand);--bs-link-color:#0b5fa5;--bs-link-hover-color:#083f6e;--bs-link-color-rgb:11,95,165;--bs-link-hover-color-rgb:8,63,110;--bs-code-color:#b01f68}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .btn-primary{--bs-btn-bg:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#083f6e;--bs-btn-hover-border-color:#083f6e;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e;--bs-btn-disabled-bg:#0b5fa5;--bs-btn-disabled-border-color:#0b5fa5}
 .btn-outline-primary{--bs-btn-color:#0b5fa5;--bs-btn-border-color:#0b5fa5;--bs-btn-hover-bg:#0b5fa5;--bs-btn-hover-border-color:#0b5fa5;--bs-btn-active-bg:#083f6e;--bs-btn-active-border-color:#083f6e}
@@ -234,6 +234,8 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 [data-bs-theme=dark]{
   --rv-kicker:#3dcdb8;
   --rv-brand-dk:#8ec5ee;
+  --rv-cruise-a:var(--rv-kicker);
+  --rv-cruise-b:var(--rv-brand-dk);
   --bs-link-color:#7ec2f5;
   --bs-link-hover-color:#b5dbf8;
   --bs-link-color-rgb:126,194,245;
