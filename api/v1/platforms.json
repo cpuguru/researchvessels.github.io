@@ -6655,7 +6655,8 @@
     "operator": "Woods Hole Oceanographic Institution (WHOI)",
     "country": "United States",
     "rvorg": "739",
-    "src": "ResearchVessels.org"
+    "src": "ResearchVessels.org",
+    "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/"
    }
   },
   {
@@ -7000,7 +7001,8 @@
     "operator": "Woods Hole Oceanographic Institution (WHOI)",
     "country": "United States",
     "rvorg": "740",
-    "src": "ResearchVessels.org"
+    "src": "ResearchVessels.org",
+    "url": "https://ndsf.whoi.edu/jason/"
    }
   },
   {
@@ -7371,7 +7373,8 @@
     "name": "UAV Sentry",
     "type": "Vessel",
     "operator": "Woods Hole Oceanographic Institution (WHOI)",
-    "country": "United States"
+    "country": "United States",
+    "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/"
    }
   },
   {
@@ -8773,7 +8776,8 @@
     "operator": "Woods Hole Oceanographic Institution (WHOI)",
     "country": "United States",
     "rvorg": "742",
-    "src": "ResearchVessels.org"
+    "src": "ResearchVessels.org",
+    "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/towed-vehicles/dsl-120a/"
    }
   },
   {
@@ -13780,7 +13784,8 @@
     "operator": "JAMSTEC",
     "country": "Japan",
     "rvorg": "725",
-    "src": "ResearchVessels.org"
+    "src": "ResearchVessels.org",
+    "url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinkai6500.html"
    }
   },
   {
@@ -14238,7 +14243,8 @@
     "operator": "JAMSTEC",
     "country": "Japan",
     "rvorg": "730",
-    "src": "ResearchVessels.org"
+    "src": "ResearchVessels.org",
+    "url": "https://www.jamstec.go.jp/e/about/equipment/ships/urashima.html"
    }
   },
   {
