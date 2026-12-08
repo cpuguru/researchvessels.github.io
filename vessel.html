@@ -216,6 +216,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   items.filter(x=>x[2]).forEach(([id,label])=>ul.append(h('li',{class:'nav-item'},h('a',{class:'nav-link py-1 px-2',href:'#'+target(id),'data-menu':label.toLowerCase()},label))));
   nav.replaceChildren(ul);nav.hidden=!ul.children.length;
  }
+ const pageNav=document.getElementById('rv-pagemenu');
+ if(pageNav)pageNav.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||!pageNav.contains(a))return;
+  const hash=a.getAttribute('href')||'';if(hash.charAt(0)!=='#')return;
+  const id=hash.slice(1);if(!id)return;
+  const el=document.getElementById(id);if(!el)return;
+  e.preventDefault();
+  try{history.replaceState(null,'','#'+id)}catch(err){}
+  el.scrollIntoView({block:'start'});
+ });
  if(hasMap&&window.maplibregl)drawMap();
  setupAis();
  setupAisSpan();
@@ -550,7 +560,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    /* Sailwx-only vessel with no homeport: world view until the user turns positions on. */
    mapOpts.center=[-30,30];mapOpts.zoom=1.6;
   }
-  const map=new maplibregl.Map(mapOpts);
+  const map=RV.bindMap(new maplibregl.Map(mapOpts));
   window.__vesselMap=map;
   const tools=document.getElementById('maptools');
   const yearOf=p=>{const y=String(p[3]||'').slice(0,4);return /^\d{4}$/.test(y)?+y:null};
@@ -712,7 +722,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   setMeta(latest);
   yearSel.addEventListener('change',()=>loadYear(yearSel.value));
   if(window.maplibregl){
-   map=new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[-98,38],zoom:2.2,attributionControl:true});
+   map=RV.bindMap(new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[-98,38],zoom:2.2,attributionControl:true}));
    map.on('load',()=>{
     map.addSource('ais',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0.5});
     map.addSource('ais-pt',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -827,7 +837,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    buildMenu();
    return;
   }
-  map=new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[0,20],zoom:1.4,attributionControl:true,renderWorldCopies:false});
+  map=RV.bindMap(new maplibregl.Map({container:mapEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[0,20],zoom:1.4,attributionControl:true,renderWorldCopies:false}));
   window.__aisgMap=map;
   map.on('load',()=>{
    map.addSource('aisg',{type:'geojson',data:{type:'FeatureCollection',features},tolerance:0});

@@ -687,18 +687,28 @@
         map=new maplibregl.Map({container:globeEl,style:'https://tiles.openfreemap.org/styles/positron',center:[lon,lat],zoom:fitZoom(globeEl),
           minZoom:0,maxZoom:8,attributionControl:{compact:true},cooperativeGestures:true,dragRotate:true,pitchWithRotate:false});
       }catch(e){showFallback('The interactive globe could not start in this browser.');return}
+      if(window.RV&&RV.bindMap)RV.bindMap(map);
       api.map=map;
       let styled=false;
       const failT=setTimeout(()=>{if(!styled)showFallback('The globe map style did not load.')},20000);
+      let globeTries=0;
+      const ensureGlobe=()=>{
+        try{
+          const p=map.getProjection&&map.getProjection();
+          const t=p&&(p.type||p);
+          if(t==='globe')return;
+          if(map.setProjection)map.setProjection({type:'globe'});
+        }catch(e){}
+        if(globeTries++<8&&map.once)map.once('idle',ensureGlobe);
+      };
       const onStyle=()=>{
         if(styled)return;styled=true;clearTimeout(failT);
-        try{if(map.setProjection)map.setProjection({type:'globe'});if(map.jumpTo)map.jumpTo({center:[lon,lat],zoom:fitZoom(globeEl)})}catch(e){}
+        try{ensureGlobe();if(map.jumpTo)map.jumpTo({center:[lon,lat],zoom:fitZoom(globeEl)})}catch(e){}
         try{addBathymetry(map)}catch(e){}
         prepareShipIcon().then(()=>{if(!mapReady)setupLayers();else if(model){addShipIcons(map,model.vessels);draw(dayFloat)}});
       };
       map.on('style.load',onStyle);
       map.on('load',onStyle);
-      map.on('error',()=>{});
     }
 
     function loadFailed(){

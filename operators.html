@@ -212,7 +212,7 @@ and render a preview into #wprev.
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const pick=document.getElementById('pick'),V=RV.vessels().slice().sort((a,b)=>a.name.localeCompare(b.name)),B=RV.byId();
+ const pick=document.getElementById('pick'),V=RV.vessels().slice().sort((a,b)=>String(a.name||a.id||'').localeCompare(String(b.name||b.id||''),'en')),B=RV.byId();
  const demo=window.RV_CORE_DEMO;
  pick.replaceChildren();
  if(demo&&demo.vessel&&demo.vessel.id){
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const dl=document.createElement('datalist');
   dl.id='rv-specform-vessel-list';
   const byLabel={};
-  const listedVessels=V.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const listedVessels=V.slice().sort((a,b)=>String(a.name||a.id||'').localeCompare(String(b.name||b.id||''),'en'));
   listedVessels.forEach(v=>{
    if(!v||!v.id)return;
    const name=String(v.name||v.id);

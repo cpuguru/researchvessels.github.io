@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(startLon!=null&&startLat!=null)viewFromUrl=true;
  let bbox=parseBbox(RV.qs('bbox'));
  if(!window.maplibregl){$('map').textContent='';const p=document.createElement('p');p.className='p-3';p.textContent='The map library could not load (no internet?). Area search still works from the presets.';$('map').append(p)}
- const map=window.maplibregl?new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[startLon!=null?startLon:-30,startLat!=null?startLat:30],zoom:startZoom!=null?startZoom:1.6,renderWorldCopies:false}):null;
+ const map=window.maplibregl?RV.bindMap(new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[startLon!=null?startLon:-30,startLat!=null?startLat:30],zoom:startZoom!=null?startZoom:1.6,renderWorldCopies:false})):null;
  if(map){
   window.__rvMap=map;
   const mapEl=$('map');

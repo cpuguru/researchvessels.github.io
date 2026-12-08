@@ -14,12 +14,14 @@ for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/vers
 const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
 const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let id=0;const pend=new Map();let errors=[],net=[];const reqUrls=new Map();
-/* Same localhost Cloudflare Web Analytics noise filter as tests/lib.mjs. The beacon allows http://127.0.0.1 without a port. */
+/* Same localhost Cloudflare Web Analytics and navigation-abort noise filter as tests/lib.mjs. The beacon allows http://127.0.0.1 without a port. */
 const analyticsNoise=text=>/cloudflareinsights\.com/.test(text)&&/CORS policy|ERR_FAILED|Failed to load resource/.test(text);
+const navAbortNoise=text=>/AbortError|The user aborted a request|NS_BINDING_ABORTED/i.test(String(text||''));
+const ignoreNoise=text=>analyticsNoise(text)||navAbortNoise(text);
 ws.onmessage=ev=>{const m=JSON.parse(ev.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);return}
- if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text);
- else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning')){const text='console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' ');if(!analyticsNoise(text))errors.push(text)}
- else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text)){const text='log: '+m.params.entry.text+' '+(m.params.entry.url||'');if(!analyticsNoise(text))errors.push(text)}
+ if(m.method==='Runtime.exceptionThrown'){const text=m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text;if(!ignoreNoise(text))errors.push(text)}
+ else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning')){const text='console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' ');if(!ignoreNoise(text))errors.push(text)}
+ else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text)){const text='log: '+m.params.entry.text+' '+(m.params.entry.url||'');if(!ignoreNoise(text))errors.push(text)}
  else if(m.method==='Network.requestWillBeSent')reqUrls.set(m.params.requestId,m.params.request.url);
  else if(m.method==='Network.responseReceived'){const r=m.params.response;if(r.status>=400&&!/cloudflareinsights\.com/.test(r.url))net.push(r.status+' '+r.url)}
  else if(m.method==='Network.loadingFailed'&&!m.params.canceled){const url=reqUrls.get(m.params.requestId)||'';if(!/cloudflareinsights\.com/.test(url))net.push('FAILED '+m.params.errorText+' '+(m.params.type||''))}};
@@ -123,7 +125,9 @@ ok('ud_orris deployment links to Tips Up (MV-1178)',lv.some(a=>a.href==='/vessel
 await nav('platform.html?id=ud_275',1800);
 ok('ud_275 status is Dormant, basis cites 2013-09-30',await ev(`({st:[...document.querySelectorAll('.badge')].map(b=>b.textContent),t:document.body.innerText})`).then(d=>d.st.includes('Dormant')&&/2013-09-30/.test(d.t)));
 await nav('platforms.html?status=Dormant',2000);
-ok('Dormant filter lists ud_134 and ud_275',(await ev(`[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].sort()`)).join()==='ud_134,ud_275');
+const dormantWant=data.platforms.filter(p=>p.status==='Dormant').map(p=>p.platform_id).sort();
+const dormantGot=await ev(`[...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(t=>t.dataset.id))].sort()`);
+ok('Dormant filter lists ud_134 and ud_275',Array.isArray(dormantGot)&&dormantGot.join()===dormantWant.join()&&dormantGot.includes('ud_134')&&dormantGot.includes('ud_275'),{got:dormantGot,want:dormantWant});
 
 // new vessel directory records
 for(const [vid,name,draftRe] of [
@@ -151,7 +155,7 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
   const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #mainNav a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
-  ok('nav on '+pg,n.includes('Home|index.html')&&n.includes('Ships|')&&n.includes('Map/Tracks|map.html')&&n.includes('Schedules|schedule.html')&&n.includes('Cruise schedules|schedule.html')&&n.includes('For scientists|')&&n.includes('For technicians|')&&n.includes('For operators|')&&n.includes('Operator portal|operators.html')&&n.includes('Submit or correct a vessel|operators.html#submit')&&n.includes('Uncrewed Vehicle Condition Form|vehicle_condition_form.html')&&n.includes('About|')&&n.includes('About|about.html')&&n.includes('How to use this site|guide.html')&&n.includes('Vessels|vessels.html')&&n.includes('Fleet|fleet.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&!n.includes('Manufacturers|manufacturers.html')&&n.includes('Equipment search|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.includes('Lab vans|vans.html')&&n.includes('Get ship time|ship-time.html')&&n.includes('FAQ|faq.html')&&n.includes('Resources|resources.html')&&n.length===31,{n:n.length,items:n,errors:errors.slice(0,2)});
+  ok('nav on '+pg,Array.isArray(n)&&n[0]==='Home|index.html'&&n.includes('Home|index.html')&&n.includes('Ships|')&&n.includes('Map/Tracks|map.html')&&n.includes('Schedules|schedule.html')&&n.includes('Cruise schedules|schedule.html')&&n.includes('For scientists|')&&n.includes('For technicians|')&&n.includes('For operators|')&&n.includes('Operator portal|operators.html')&&n.includes('Submit or correct a vessel|operators.html#submit')&&n.includes('Uncrewed Vehicle Condition Form|vehicle_condition_form.html')&&n.includes('About|')&&n.includes('About|about.html')&&n.includes('How to use this site|guide.html')&&n.includes('Vessels|vessels.html')&&n.includes('Fleet|fleet.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&!n.includes('Manufacturers|manufacturers.html')&&n.includes('Equipment search|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.includes('Lab vans|vans.html')&&n.includes('Get ship time|ship-time.html')&&n.includes('FAQ|faq.html')&&n.includes('Resources|resources.html')&&n.includes('Data freshness|data-freshness.html')&&n.length===32,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);

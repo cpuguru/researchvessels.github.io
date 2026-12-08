@@ -66,8 +66,9 @@ s=await waitEv(t,`(()=>{const sec=document.getElementById('eq-public');if(!sec)t
 ok('3 Atlantis: one equipment table with a Source column',s.tables===1&&s.heads.some(h=>/Source/.test(h))&&s.oldR2R===0,s);
 ok('3 R2R-sourced rows are credited, linked to rvdata.us',s.r2rRows>0&&s.credit&&/R2R/.test(s.credit.t)&&s.credit.links.some(h=>/rvdata\.us/.test(h))&&s.r2rLinks.every(h=>/^https:\/\/www\.rvdata\.us\//.test(h)),s);
 ok('3 sticky in-page menu: Specs, Schedule, Equipment, Vehicles, Cruises, Map, AIS, Update, all targets exist',!s.menuHidden&&s.sticky==='sticky'&&s.menu.map(m=>m[0]).join()==='Specs,Schedule,Equipment,Vehicles,Cruises,Map,AIS,Update'&&s.targetsOk,s.menu);
-await ev(`document.querySelector('#rv-pagemenu a[href="#update"]').click()`);await sleep(1600);
-ok('3 menu link scrolls Update into view below the sticky bars',await ev(`(()=>{const r=document.getElementById('update').getBoundingClientRect();return r.top>=50&&r.top<400})()`));
+await ev(`document.querySelector('#rv-pagemenu a[href="#update"]').click()`);
+s=await waitEv(t,`(()=>{const el=document.getElementById('update');if(!el)throw new Error('update missing');const r=el.getBoundingClientRect();if(!(r.top>=50&&r.top<400))throw new Error('not in view '+r.top);return {top:r.top}})()`,{timeout:8000});
+ok('3 menu link scrolls Update into view below the sticky bars',!(s&&s.__err)&&s.top>=50&&s.top<400,s);
 await nav('vessel.html?id=MV-0001',3500);
 s=await ev(`({menu:[...document.querySelectorAll('#rv-pagemenu a')].map(a=>a.textContent),vx:!!document.querySelector('#vx-uncrewed:not([hidden])')&&document.getElementById('vx-uncrewed').children.length>0,items:document.getElementById('eq-public')?.getAttribute('data-items')})`);
 ok('3 menu hides entries for absent sections (MV-0001: no Vehicles, no Equipment entry when the list is empty)',!s.menu.includes('Vehicles')&&(s.items!=='0'||!s.menu.includes('Equipment'))&&s.menu.includes('Specs')&&s.menu.includes('Update'),s);
