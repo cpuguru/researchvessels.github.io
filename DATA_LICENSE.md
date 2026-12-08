@@ -52,12 +52,9 @@ vessel database, which was exported around 2007 for the
 vessel directory. The historical cruise schedules and vessel list also
 draw on the original researchvessels.org database and on public sources
 including GMSO, Wikipedia/Wikidata, and Sailwx.info (Hal Mueller). The
-ResearchVessels.org database was exported to GMSO and became the basis
-for [VesselConnect](https://vessels.greenwaterfoundation.org/)
-(Greenwater Foundation). VesselConnect and the POGO/EurOcean directory
-are related resources. Some rebuild years in `data/rebuilds.json` are
-cited from VesselConnect year_refit records; those pages keep that
-source note.
+ResearchVessels.org database was exported to GMSO and later became the
+basis for a Greenwater Foundation vessel directory. The POGO/EurOcean
+directory remains a related public resource.
 
 ## File-level fields
 

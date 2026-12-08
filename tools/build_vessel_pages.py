@@ -319,7 +319,7 @@ def ext_attrs(url: str) -> str:
 
 
 def link(url: str, label: str) -> str:
-    href = safe_url(url)
+    href = public_url(url)
     if not href:
         return esc(label)
     return f'<a href="{esc(href)}"{ext_attrs(href)}>{esc(label)}</a>'
@@ -685,37 +685,56 @@ def rebuilt_shown(rebuild: dict, vessel: dict):
 
 
 def is_vc_url(url: str) -> bool:
-    href = (url or "").strip().lower()
-    return href.startswith("https://vesselconnect.org/") or href.startswith("http://vesselconnect.org/")
+    href = (url or "").strip()
+    if not href:
+        return False
+    try:
+        host = (urlsplit(href).hostname or "").lower()
+    except ValueError:
+        return "vesselconnect.org" in href.lower()
+    return host == "vesselconnect.org" or host.endswith(".vesselconnect.org")
+
+
+def is_vc_text(text: str) -> bool:
+    return "vesselconnect" in str(text or "").lower()
+
+
+def public_url(url: str) -> str:
+    href = safe_url(url)
+    if not href or is_vc_url(href):
+        return ""
+    return href
+
+
+def urls_equal(a: str, b: str) -> bool:
+    left, right = (a or "").strip(), (b or "").strip()
+    if not left or not right:
+        return False
+    if left == right:
+        return True
+    try:
+        x, y = urlsplit(left), urlsplit(right)
+    except ValueError:
+        return False
+
+    def norm(parts):
+        host = (parts.hostname or "").lower()
+        path = (parts.path or "/").rstrip("/") or "/"
+        return (parts.scheme.lower(), host, path.lower(), parts.query)
+
+    return norm(x) == norm(y)
 
 
 def status_source_label(name: str) -> str:
     text = str(name or "")
-    if text == "VesselConnect url_ship (operator-supplied ship page)":
+    if is_vc_text(text):
         return "operator-supplied ship page"
     return text
 
 
-def vc_only_displayed(cat: "Catalog", vid: str) -> bool:
-    """True when a value shown on the page is cited only from VesselConnect."""
-    rebuild = cat.rebuilds.get(vid) or {}
-    if is_vc_url(str(rebuild.get("rebuilt_source_url") or "")):
-        return True
-    extra = cat.extra.get(vid) or {}
-    for row in extra.get("identifiers") or []:
-        if not isinstance(row, dict):
-            continue
-        if str(row.get("label") or "") == "VesselConnect ID":
-            continue
-        if is_vc_url(str(row.get("source_url") or "")):
-            return True
-    return False
-
-
-def sources_line(vessel: dict, keep_vc: bool) -> str:
+def sources_line(vessel: dict) -> str:
     parts = [part.strip() for part in str(vessel.get("src") or "").split(";") if part.strip()]
-    if not keep_vc:
-        parts = [part for part in parts if part != "VesselConnect"]
+    parts = [part for part in parts if part != "VesselConnect" and not is_vc_text(part)]
     return "; ".join(parts)
 
 
@@ -881,7 +900,7 @@ def page_json_ld(
         same.append(r2r)
     if wiki:
         same.append(wiki)
-    if inst and "vesselconnect.org" not in inst.lower():
+    if inst and not is_vc_url(inst):
         same.append(inst)
     same_out = []
     for url in same:
@@ -1126,7 +1145,7 @@ def operator_confirm_html(field: dict) -> str:
 
 
 def source_badge(url: str) -> str:
-    href = safe_url(url)
+    href = public_url(url)
     if not href:
         return ""
     return (
@@ -1514,16 +1533,17 @@ def page_html(cat: Catalog, vid: str) -> str:
     else:
         gt_html = ""
 
-    web = safe_url(vessel.get("url"))
-    inst = safe_url(link_row.get("institution_url"))
+    web = public_url(vessel.get("url"))
+    inst = public_url(link_row.get("institution_url"))
     is_legacy = web.startswith("https://researchvessels.org/") or web.startswith("http://researchvessels.org/")
-    is_vc = is_vc_url(web)
+    if is_legacy:
+        web = ""
     web_html = ""
     if inst:
         web_html = link(inst, short_url(inst))
-        if web and not is_legacy and not is_vc:
+        if web and not urls_equal(web, inst):
             web_html += f'<br><span class="small">{link(web, short_url(web))}</span>'
-    elif web and not is_legacy and not is_vc:
+    elif web:
         web_html = link(web, short_url(web))
 
     ices = vessel.get("ices") if re.fullmatch(r"[0-9A-Z]{4}", str(vessel.get("ices") or "")) else ""
@@ -1595,7 +1615,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     if rebuilt_value:
         note = str(rebuild.get("rebuilt_note") or "")
         rebuild_html = esc(rebuilt_value + ((" (" + note + ")") if note else ""))
-        src = safe_url(rebuild.get("rebuilt_source_url"))
+        src = public_url(rebuild.get("rebuilt_source_url"))
         if src:
             rebuild_html += " " + link(src, "source")
 
@@ -1634,8 +1654,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     ]
     filled = sum(1 for key in TIER2 if vessel.get(key) not in (None, ""))
     complete = round(100 * filled / len(TIER2))
-    keep_vc = vc_only_displayed(cat, vid)
-    src_shown = sources_line(vessel, keep_vc)
+    src_shown = sources_line(vessel)
     src_html = f" Sources: {esc(src_shown)}." if src_shown else ""
 
     keyed_rows = {}
@@ -1643,7 +1662,7 @@ def page_html(cat: Catalog, vid: str) -> str:
     source_seen = set()
 
     def remember_source(raw):
-        href = safe_url(raw)
+        href = public_url(raw)
         if href and href not in source_seen:
             source_seen.add(href)
             source_urls.append(href)
@@ -1733,8 +1752,10 @@ def page_html(cat: Catalog, vid: str) -> str:
 
     sources = []
     for src in extra.get("sources") or []:
-        if isinstance(src, dict) and src.get("title"):
-            sources.append(link(src.get("url"), src.get("title")) if safe_url(src.get("url")) else esc(src.get("title")))
+        if not isinstance(src, dict) or not src.get("title") or is_vc_text(src.get("title")):
+            continue
+        href = public_url(src.get("url"))
+        sources.append(link(href, src.get("title")) if href else esc(src.get("title")))
 
     note_html = ""
     status_note = extra.get("status_note") if isinstance(extra.get("status_note"), dict) else None
@@ -1742,8 +1763,10 @@ def page_html(cat: Catalog, vid: str) -> str:
         note_html = '<div class="alert alert-secondary small" role="note">' + esc(status_note.get("text"))
         cited = []
         for src in status_note.get("sources") or []:
-            if isinstance(src, dict) and src.get("title"):
-                cited.append(link(src.get("url"), src.get("title")) if safe_url(src.get("url")) else esc(src.get("title")))
+            if not isinstance(src, dict) or not src.get("title") or is_vc_text(src.get("title")):
+                continue
+            href = public_url(src.get("url"))
+            cited.append(link(href, src.get("title")) if href else esc(src.get("title")))
         if cited:
             note_html += " Sources: " + "; ".join(cited) + "."
         note_html += "</div>"
@@ -2226,9 +2249,10 @@ def self_test() -> int:
     )
     slover_html = page_html(cat, "MV-0315")
     check_case(
-        "slover vc-only rebuild keeps source",
-        "vesselconnect.org/vessels/1211" in slover_html
-        and "Sources: VesselConnect;" in slover_html
+        "slover rebuild year omits vesselconnect",
+        ">2024 (refit; scope not stated)<" in slover_html
+        and "vesselconnect.org" not in slover_html
+        and "VesselConnect" not in slover_html
         and "Also on" not in slover_html,
     )
     western_html = page_html(cat, "MV-1138")
@@ -2237,6 +2261,21 @@ def self_test() -> int:
         "Sources: VesselConnect" not in western_html
         and "vesselconnect.org" not in western_html
         and ">Website<" not in western_html,
+    )
+    falkor_html = page_html(cat, "MV-0312")
+    falkor_web = re.search(r"<dt[^>]*>Website</dt><dd[^>]*>(.*?)</dd>", falkor_html)
+    falkor_web_html = falkor_web.group(1) if falkor_web else ""
+    check_case(
+        "falkor too website is a single operator link",
+        falkor_web
+        and falkor_web_html.count("<a ") == 1
+        and "schmidtocean.org/falkortoo_specifications" in falkor_web_html
+        and "<br>" not in falkor_web_html
+        and "vesselconnect.org" not in falkor_html
+        and urls_equal(
+            "https://schmidtocean.org/falkortoo_specifications/",
+            "https://schmidtocean.org/falkortoo_specifications",
+        ),
     )
     check_case("atlantis json ld dashes", "\u2013" not in atl_blob and "\u2014" not in atl_blob)
     check_case(

@@ -1,0 +1,72 @@
+{
+ "as_of": "2026-12-08",
+ "base": "94aac7e0 (main after PR 144 Falkor too)",
+ "skip": [
+  {"id": "MV-0312", "reason": "PR #144 Falkor (too), already on main"},
+  {"id": "MV-0235", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0869", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0868", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0168", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0211", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0546", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0589", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0870", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0872", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"},
+  {"id": "MV-0903", "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"}
+ ],
+ "audit_csv": "data/review/vesselconnect_audit.csv",
+ "audit_rows": 1607,
+ "data_files_before_replacement": {
+  "data/vessels.json": {"url_field": 557, "src_field": 558, "note": "counts include skip-list Cosmo MV-0235; MV-0312 no longer has VesselConnect after PR 144"},
+  "data/vessel_links.json": 202,
+  "data/vessel_status.json": 189,
+  "data/rebuilds.json": 79,
+  "data/vessel_extra.json": 10,
+  "data/platforms.json": 12,
+  "data/resources.json": 0
+ },
+ "code_refs": [
+  {
+   "file": "tools/build_vessel_pages.py",
+   "user_facing": true,
+   "change": "Never emit vesselconnect.org hrefs or VesselConnect source labels. Skip a secondary Website line when vessels.json url equals vessel_links institution_url."
+  },
+  {
+   "file": "vessel.html",
+   "user_facing": true,
+   "change": "Same Website equality rule. Drop Related VesselConnect. Always strip VesselConnect from Sources. Skip VesselConnect ID identifier rows and aggregator source links."
+  },
+  {
+   "file": "ship-time.html",
+   "user_facing": true,
+   "change": "Removed the marketplace card and nav entry. UNOLS is first of 13 cards."
+  },
+  {
+   "file": "data/resources.json",
+   "user_facing": true,
+   "change": "Removed the VesselConnect listing from Fleet registries and directories."
+  },
+  {
+   "file": "about.html",
+   "user_facing": true,
+   "change": "History still notes a later Greenwater Foundation directory. No live VesselConnect link and no related-resource credit."
+  },
+  {
+   "file": "DATA_LICENSE.md",
+   "user_facing": true,
+   "change": "Dropped the year_refit source-note sentence and the VesselConnect related-resource credit."
+  },
+  {
+   "file": "assets/core_profile.js",
+   "user_facing": true,
+   "change": "urlAlso already skipped VesselConnect; now also skips a second URL that equals the institution page."
+  },
+  {
+   "file": "docs/proposals/*",
+   "user_facing": false,
+   "change": "Historical proposal text left as written."
+  }
+ ],
+ "duplicate_website_before_url_replacement": 9,
+ "duplicate_website_note": "On main after PR 144, nine static pages had vessels.json url equal to vessel_links institution_url, including MV-0312 Falkor (too). The generator now prints one Website link. After operator-URL replacements, every replaced record that copies the vessel_links URL would have duplicated without this fix; count is recorded in the data PR review file."
+}

@@ -85,23 +85,23 @@ document.addEventListener('DOMContentLoaded',()=>{
  const wdHref=qid?'https://www.wikidata.org/wiki/'+qid:'';
  const rowHtml=(k,html)=>html?`<dt class="col-5 col-sm-4 fw-normal text-body-secondary">${e(k)}</dt><dd class="col-7 col-sm-8 mb-1 text-break">${html}</dd>`:'';
  const web=RV.safeUrl(v.url),wp=RV.safeUrl(v.wikipedia),inst=RV.safeUrl(v.institution_url),shortUrl=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')+(x.pathname==='/'?'':x.pathname)}catch(err){return String(u)}};
- const isVC=/^https?:\/\/vesselconnect\.org\//i.test(web),isLegacy=/^https:\/\/researchvessels\.org\//i.test(web);
- /* VesselConnect ID is the record's vc field only. No ID is inferred from a URL. */
- const vcRaw=v.vc==null?'':String(v.vc).trim(),vcId=/^[0-9]{1,8}$/.test(vcRaw)?vcRaw:'',vcHref=vcId?RV.safeUrl('https://vessels.greenwaterfoundation.org/vessels/'+vcId):'';
- /* Website: the operating institution's own page when verified (data/vessel_links.js). VesselConnect and legacy researchvessels.org URLs are not shown as website links. */
- const webHtml=inst?`<a href="${e(inst)}"${RV.extAttrs(inst)}>${e(shortUrl(inst).slice(0,60))}</a>${web&&!isLegacy&&!isVC?`<br><span class="small"><a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a></span>`:''}`
-   :(web&&!isLegacy&&!isVC?`<a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a>`:'');
+ const urlsEq=(a,b)=>{try{const n=u=>{const x=new URL(u);const p=(x.pathname||'/').replace(/\/+$/,'')||'/';return (x.protocol+'//'+x.hostname.toLowerCase()+p+(x.search||'')).toLowerCase()};return n(a)===n(b)}catch(err){return String(a)===String(b)}};
+ const isVC=/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(web),isLegacy=/^https:\/\/researchvessels\.org\//i.test(web);
+ /* Website: the operating institution's own page when verified (data/vessel_links.js). Aggregator URLs, legacy researchvessels.org URLs, and a second copy of the same URL are not shown. */
+ const showSecondary=web&&!isLegacy&&!isVC&&(!inst||!urlsEq(web,inst));
+ const webHtml=inst?`<a href="${e(inst)}"${RV.extAttrs(inst)}>${e(shortUrl(inst).slice(0,60))}</a>${showSecondary?`<br><span class="small"><a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a></span>`:''}`
+   :(showSecondary?`<a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a>`:'');
  const rbSrc=RV.safeUrl(v.rebuilt_source_url);
- const rebuiltHtml=v.rebuilt_year?`${e(RV.rebuiltText(v))}${rbSrc?` <a class="small" href="${e(rbSrc)}"${RV.extAttrs(rbSrc)} title="${e(v.rebuilt_source)}">source</a>`:''}`:'<span class="text-body-secondary">not recorded</span>';
- const extraIds=X&&Array.isArray(X.identifiers)?X.identifiers:[];
- const keepVcSrc=/^https?:\/\/vesselconnect\.org\//i.test(String(v.rebuilt_source_url||''))||extraIds.some(row=>row&&row.label!=='VesselConnect ID'&&/^https?:\/\/vesselconnect\.org\//i.test(String(row.source_url||'')));
- const srcParts=String(v.src||'').split(';').map(s=>s.trim()).filter(Boolean);
- const srcShown=(keepVcSrc?srcParts:srcParts.filter(s=>s!=='VesselConnect')).join('; ');
+ const rbHref=rbSrc&&!/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(rbSrc)?rbSrc:'';
+ const rbTitle=v.rebuilt_source&&!/vesselconnect/i.test(String(v.rebuilt_source))?v.rebuilt_source:'';
+ const rebuiltHtml=v.rebuilt_year?`${e(RV.rebuiltText(v))}${rbHref?` <a class="small" href="${e(rbHref)}"${RV.extAttrs(rbHref)}${rbTitle?` title="${e(rbTitle)}"`:''}>source</a>`:''}`:'<span class="text-body-secondary">not recorded</span>';
+ const srcParts=String(v.src||'').split(';').map(s=>s.trim()).filter(s=>s&&s!=='VesselConnect'&&!/vesselconnect/i.test(s));
+ const srcShown=srcParts.join('; ');
  const srcHtml=srcShown?' Sources: '+e(srcShown)+'.':'';
  const homeCap=HOME?RV.wpiCaption(HOME):RV.wpiCaption(RV.wpiForHome(id));
  const homeWpiName=HOME&&HOME.wpi_name?HOME.wpi_name:((RV.wpiForHome(id)||{}).name||'');
  const homeExtra=homeCap?(homeWpiName&&v.homeport&&!String(v.homeport).toLowerCase().includes(String(homeWpiName).toLowerCase())?e(homeWpiName)+' · ':'')+e(homeCap):(HOME&&HOME.supplement?'Project supplement (not in the World Port Index)':'');
- const stLabel=v.status_source==='VesselConnect url_ship (operator-supplied ship page)'?'operator-supplied ship page':(v.status_source||'');
+ const stLabel=/vesselconnect/i.test(String(v.status_source||''))?'operator-supplied ship page':(v.status_source||'');
  const stSrc=v.status_url?`<a href="${e(v.status_url)}"${RV.extAttrs(v.status_url)}>${e(stLabel||'source')}</a>`:e(stLabel);
  const statusHtml=`${RV.statusPill(v)} <span class="small">${e(v.status_basis)}</span>${v.status_date?` <span class="small text-body-secondary">Checked ${e(v.status_date)}.</span>`:''}${stSrc?` <span class="small text-body-secondary">Source: ${stSrc}.</span>`:''}${RV.normStatus(v.status)==='Unconfirmed'?' <span class="small text-body-secondary">Shown as unverified, not as active.</span>':''}`;
  const sch=v.schedule,schedHtml=sch&&sch.url?`<a href="${e(sch.url)}"${RV.extAttrs(sch.url)} data-schedule="${sch.kind==='unols'?'unols':'operator'}">see ${sch.kind==='unols'?'UNOLS vessel schedules':'operator page'}</a>${sch.kind==='unols'?` <span class="small text-body-secondary">${v.unols_class?`(U.S. Academic Research Fleet, UNOLS class ${e(v.unols_class)}; current schedules are in Marine Facilities Planning, which replaced the retired UNOLS STRS)`:'(Scheduled through UNOLS Marine Facilities Planning. Not an Academic Research Fleet ship.)'}</span>`:''}`:'';
@@ -141,8 +141,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     <pre class="rv-code">&lt;div data-rv-vessel="{id}"&gt;&lt;/div&gt;
     &lt;script src="https://researchvessels.org/embed.js" async&gt;&lt;/script&gt;</pre>
  */
- /* Related: VesselConnect. Built with the DOM helper (text nodes only). Shown only when vc is a numeric ID. */
- if(vcHref){const dl=document.getElementById('specs-dl');if(dl){const a=h('a',{href:vcHref,rel:'noopener'},'VesselConnect');const dt=h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},'Related:');const dd=h('dd',{class:'col-7 col-sm-8 mb-1'},a);const webDt=[...dl.querySelectorAll('dt')].find(x=>x.textContent==='Website');if(webDt&&webDt.nextElementSibling)webDt.nextElementSibling.after(dt,dd);else dl.append(dt,dd)}}
  if(cr.length){const cell=v=>v==null?'':v;const draw=()=>{const y=document.getElementById('yr').value;document.getElementById('crows').replaceChildren(...cr.filter(c=>!y||String(c.start).startsWith(y)).slice().reverse().map(c=>{const ncei=RV.nceiHref(v.name,c.start,c.end||c.start);const r2r=c.r2r_id?RV.r2rCruiseHref(c.r2r_id):'';const links=[];if(ncei)links.push(h('a',{href:ncei,rel:'noopener'},'NCEI'));if(r2r)links.push(ncei?' ':'',h('a',{href:r2r,rel:'noopener'},'R2R'));return h('tr',{},h('td',{class:'text-nowrap'},cell(c.start)),h('td',{class:'text-nowrap'},cell(c.end)),h('td',{},cell(c.from),c.to?[' → ',c.to]:null),h('td',{},cell(c.area),c.detail?[h('br'),h('span',{class:'small text-body-secondary'},c.detail)]:null),h('td',{},cell(c.discipline)),h('td',{},cell(c.agency)),h('td',{},cell(c.chief_scientist)),h('td',{},cell(c.project)),h('td',{},links))}))};document.getElementById('yr').addEventListener('input',draw);draw()}
  (function renderSchedule(){
   const host=document.getElementById('rv-schedule');
@@ -302,16 +300,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   /* More details: status note, identifiers, specs, equipment, history, sources. */
   if(!X)return;
   const more=document.getElementById('vx-more'),kids=[];
-  const link=(u,t)=>{const s=RV.safeUrl(u);return s?h('a',{href:s,rel:'noopener'},t):null};
+  const link=(u,t)=>{if(/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(String(u||'')))return null;const s=RV.safeUrl(u);return s?h('a',{href:s,rel:'noopener'},t):null};
+  const publicSrc=s=>s&&!/vesselconnect/i.test(String(s.title||''))&&!/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(String(s.url||''));
   const SN=X.status_note;
-  if(SN&&SN.text)kids.push(h('div',{class:'alert alert-secondary small','role':'note'},h('strong',{},'Status and recent history: '),str(SN.text),arr(SN.sources).length?[' Sources: ',arr(SN.sources).map((s,i)=>[i?'; ':'',link(s.url,str(s.title))||str(s.title)])]:null));
+  if(SN&&SN.text)kids.push(h('div',{class:'alert alert-secondary small','role':'note'},h('strong',{},'Status and recent history: '),str(SN.text),arr(SN.sources).filter(publicSrc).length?[' Sources: ',arr(SN.sources).filter(publicSrc).map((s,i)=>[i?'; ':'',link(s.url,str(s.title))||str(s.title)])]:null));
   const dl=list=>{const d=h('dl',{class:'row mb-0 small'});arr(list).forEach(x=>{if(!x||!x.label)return;const src=link(x.source_url,'source');d.append(h('dt',{class:'col-5 fw-normal text-body-secondary'},str(x.label)),h('dd',{class:'col-7 mb-1'},str(x.value),x.note?h('span',{class:'text-body-secondary'},' (',str(x.note),')'):null,src?[' ',h('span',{class:'small'},src)]:null))});return d};
   const cards=[];
   if(arr(X.identifiers).length||arr(X.specs).length){
    const grouped={},order=[];
    const add=(gid,label,item)=>{if(!grouped[gid]){grouped[gid]={label,items:[]};order.push(gid)}grouped[gid].items.push(item)};
    const gLabel=id=>{if(id==='more')return 'More specifications';const g=(window.RV_SPECS&&RV_SPECS.DISPLAY_GROUPS||[]).find(x=>x.id===id);return g&&g.label?g.label:'More specifications'};
-   arr(X.identifiers).forEach(x=>{if(x&&x.label)add('identity','Identity and registry',x)});
+   arr(X.identifiers).forEach(x=>{if(x&&x.label&&!/^VesselConnect ID$/i.test(String(x.label)))add('identity','Identity and registry',x)});
    arr(X.specs).forEach(x=>{if(!x||!x.label)return;const gid=(window.RV_SPECS&&typeof RV_SPECS.extraGroupId==='function')?RV_SPECS.extraGroupId(x.label):'more';add(gid,gLabel(gid),x)});
    order.forEach(gid=>cards.push(h('div',{class:'col-12 col-lg-6'},h('section',{class:'card h-100','data-spec-group':gid},h('div',{class:'card-header py-2 bg-body-tertiary'},h('h3',{class:'h6 mb-0'},grouped[gid].label)),h('div',{class:'card-body py-2'},dl(grouped[gid].items))))));
   }
@@ -321,7 +320,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(cards.length)kids.push(h('div',{class:'row g-4'},cards));
   if(arr(X.timeline).length){const tb=h('tbody');arr(X.timeline).forEach(t=>{if(!t)return;tb.append(h('tr',{},h('td',{class:'text-nowrap'},str(t.date)),h('td',{},str(t.event)),h('td',{},link(t.source_url,'source'))))});
    kids.push(h('h3',{class:'h5 mt-4'},'History'),h('div',{class:'table-responsive'},h('table',{class:'table table-sm small bg-body border mb-0'},h('caption',{class:'visually-hidden'},'Vessel history'),h('thead',{class:'table-light'},h('tr',{},h('th',{scope:'col'},'Date'),h('th',{scope:'col'},'Event'),h('th',{scope:'col'},'Source'))),tb)))}
-  if(arr(X.sources).length)kids.push(h('p',{class:'small text-body-secondary mt-2 mb-0'},'Sources: ',arr(X.sources).map((s,i)=>[i?' · ':'',link(s.url,str(s.title))||str(s.title)])));
+  if(arr(X.sources).filter(publicSrc).length)kids.push(h('p',{class:'small text-body-secondary mt-2 mb-0'},'Sources: ',arr(X.sources).filter(publicSrc).map((s,i)=>[i?' · ':'',link(s.url,str(s.title))||str(s.title)])));
   if(kids.length)more.append(h('h2',{class:'h4 mt-5 mb-3'},'Vessel details'),...kids);
  }
  /* ---------- Launch and recovery + Vehicles supported (phase 2). Text via DOM builder only; URLs via RV.safeUrl. ---------- */
