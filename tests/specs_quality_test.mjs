@@ -64,6 +64,7 @@ ok('Cape Hatteras directory uses FCC WDH2897 / 367740000',by['MV-0178'].cs==='WD
 ok('Duke/UNC Cape Hatteras row keeps WRZ8934 / 366929330',by['MV-0177'].cs==='WRZ8934'&&by['MV-0177'].mmsi==='366929330');
 ok('Point Sur directory uses FCC WDR5050 / 367720010',by['MV-0812'].cs==='WDR5050'&&by['MV-0812'].mmsi==='367720010'&&by['MV-0812'].cs_former==='WDI6566; WSC2276'&&by['MV-0812'].mmsi_former==='366974890');
 ok('JOIDES directory uses 5BMM3 with former D5BC',by['MV-0480'].cs==='5BMM3'&&by['MV-0480'].cs_former==='D5BC'&&by['MV-0480'].mmsi==='209489000');
+ok('Walton Smith directory uses FCC WDL9255 / 367020910',by['MV-0309'].cs==='WDL9255'&&by['MV-0309'].cs_former==='WCZ6292'&&by['MV-0309'].mmsi==='367020910'&&by['MV-0309'].imo==='8964501');
 ok('quality module documents FCC drop reasons',/3552838/.test(qualityRaw)&&/5377607/.test(qualityRaw)&&/2026-12-06/.test(qualityRaw));
 
 const fails=checks.filter(c=>!c.pass);
