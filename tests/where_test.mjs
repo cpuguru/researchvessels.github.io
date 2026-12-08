@@ -116,7 +116,7 @@ ok('map.html This area / Results panel follows the map container, not the side t
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
 ok('map.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
-  &&/Year defaults to 2024\. All years remains an option\. Imported cruise tracks stay off until you turn them on\./.test(mapHtml)
+  &&/Year defaults to 2024\. All years remains an option\. Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined\./.test(mapHtml)
   &&/Cruise tracks, not positions\./.test(mapHtml)
   &&/map\.resize\(\)/.test(mapHtml)
   &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
