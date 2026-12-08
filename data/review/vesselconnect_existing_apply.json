@@ -1,0 +1,8492 @@
+{
+ "phase": "existing",
+ "replaced_url_n": 207,
+ "dropped_url_n": 349,
+ "src_dropped_n": 557,
+ "src_only_vc_n": 182,
+ "needs_operator_link_n": 304,
+ "rebuilds_vc_only_n": 40,
+ "extra_vc_only_n": 6,
+ "duplicate_website_n": 194,
+ "skipped_untouched": [
+  {
+   "id": "MV-0168",
+   "name": "Cachalote Explorer",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0211",
+   "name": "Cirrus",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0235",
+   "name": "Cosmo",
+   "url": "https://vesselconnect.org/vessels/1180",
+   "src": "VesselConnect",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0312",
+   "name": "Falkor (too)",
+   "url": "https://schmidtocean.org/falkortoo_specifications/",
+   "src": "R2R; Schmidt Ocean Institute",
+   "reason": "PR #144 Falkor (too), already on main"
+  },
+  {
+   "id": "MV-0546",
+   "name": "L'Oceanite",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0589",
+   "name": "M/V Doolin Rogers",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0868",
+   "name": "R/V 41367",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0869",
+   "name": "R/V Cosmo",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0870",
+   "name": "R/V Dolphin",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0872",
+   "name": "R/V Steadfast",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  },
+  {
+   "id": "MV-0903",
+   "name": "SA Agulhus",
+   "url": "https://gmsoresearchvessels.com/fleet/",
+   "src": "GMSO",
+   "reason": "handled elsewhere (GMSO Cosmo dedup and GMSO-only ships)"
+  }
+ ],
+ "replaced_url": [
+  {
+   "id": "MV-0004",
+   "name": "Abate Molina",
+   "new_url": "https://www.ifop.cl/en/operaciones-marinas-dom/abate-molina/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0034",
+   "name": "Alabama Discovery",
+   "new_url": "https://www.disl.edu/about/vessels/#rv-alabama-discovery",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0046",
+   "name": "Alkor",
+   "new_url": "https://www.geomar.de/en/alkor",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0059",
+   "name": "ANGARI",
+   "new_url": "https://angari.org/research-vessel-angari/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0063",
+   "name": "Annika Marie",
+   "new_url": "https://sites.google.com/site/rvannikamarie",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0074",
+   "name": "Apalachee",
+   "new_url": "https://marinelab.fsu.edu/marine-ops/apalachee/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0082",
+   "name": "Aranda",
+   "new_url": "https://www.syke.fi/en/services/research-vessel-aranda",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0090",
+   "name": "Arctic Hunter",
+   "new_url": "https://os-energy.de/flotte/arctic-hunter/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0091",
+   "name": "Arctic Ocean",
+   "new_url": "https://os-energy.de/flotte/arctic-ocean/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0092",
+   "name": "ARCTICUS",
+   "new_url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-arcticus",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0093",
+   "name": "Argo",
+   "new_url": "https://dec.ny.gov/things-to-do/freshwater-fishing/fisheries-management-research/lake-erie",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0100",
+   "name": "Arne Tiselius",
+   "new_url": "https://os-energy.de/flotte/arne-tiselius/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0103",
+   "name": "Arquipelago",
+   "new_url": "https://okeanos.uac.pt/ship-1#:~:text=r,o&text=Arquipelago%20represents%20a%20Research%20Vessel,by%20IMAR%20%E2%80%93%20Instituto%20do%20Mar.",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0108",
+   "name": "Atair (IV)",
+   "new_url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "new_url": "https://bios.asu.edu/research/facilities/atlantic-explorer",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0112",
+   "name": "Atlantis",
+   "new_url": "https://www.whoi.edu/what-we-do/explore/ships/",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0116",
+   "name": "Auk",
+   "new_url": "https://stellwagen.noaa.gov/about/vessels.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "new_url": "https://www.conicet.gov.ar/our-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0123",
+   "name": "Baltica",
+   "new_url": "https://mir.gdynia.pl/rv-baltica/?lang=en",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0138",
+   "name": "Bell M. Shimada",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0146",
+   "name": "Biolab",
+   "new_url": "https://ohioseagrant.osu.edu/research/facilities",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0148",
+   "name": "Bios Dva",
+   "new_url": "https://galijula.izor.hr/brod-bios-dva/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0152",
+   "name": "Blue Heron",
+   "new_url": "https://scse.d.umn.edu/large-lakes-observatory/vessels-facilities/blue-heron",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0157",
+   "name": "Botnica",
+   "new_url": "https://www.umu.se/en/umea-marine-sciences-centre/infrastructure-and-services/rv-botnica/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0158",
+   "name": "Bowditch",
+   "new_url": "https://www.bigelow.org/services/facilities-and-vessels/rv-bowditch/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0173",
+   "name": "Callista",
+   "new_url": "https://www.southampton.ac.uk/discoveroceanography/rv_callista/index.page#:~:text=Callista%2C%20she%20is%20a%20purpose%20built%20fully,sails%20with%20around%2025%2D28%20adults%20on%20board.",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0178",
+   "name": "Cape Hatteras",
+   "new_url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0181",
+   "name": "Capella",
+   "new_url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0189",
+   "name": "CEFAS Endeavour",
+   "new_url": "https://www.cefas.co.uk/about-us/facilities/rv-cefas-endeavour/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "new_url": "https://www.qikiqtaalukfisheries.ca/fleet/moses-appaqaq/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0201",
+   "name": "Chikyu",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0219",
+   "name": "COASTAL EXPLORER",
+   "new_url": "https://www.coastal.edu/science/boatoperations/vesselinformation/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0226",
+   "name": "Connecticut",
+   "new_url": "https://marinesciences.uconn.edu/mstc/vesselops/rvct/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0229",
+   "name": "Coral Sea",
+   "new_url": "https://www.humboldt.edu/marine-lab/rv-coral-sea",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0230",
+   "name": "Coregonus",
+   "new_url": "https://dnr.wisconsin.gov/topic/Fishing/lakemichigan/Coregonus.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0244",
+   "name": "Dana",
+   "new_url": "https://www.aqua.dtu.dk/english/facilities/research-vessel-dana-iv",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0246",
+   "name": "David Packard",
+   "new_url": "https://www.mbari.org/our-work/ships/r-v-david-packard/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0253",
+   "name": "Defender",
+   "new_url": "https://www.globalseas.com/vessels/defender/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0258",
+   "name": "Deneb",
+   "new_url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0259",
+   "name": "Derek M. Baylis",
+   "new_url": "https://www.opexplorers.org/our-vessel",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0269",
+   "name": "DOKUZ EYLÜL 3",
+   "new_url": "https://imst.deu.edu.tr/en/research-vessels/dokuz-eylul3/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0270",
+   "name": "DOKUZ EYLÜL 4",
+   "new_url": "https://imst.deu.edu.tr/en/research-vessels/dokuz-eylul4/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0275",
+   "name": "Doris",
+   "new_url": "https://www.gu.se/en/tjarno/study-and-work/ships#accordion=3ccc3af1-3df1-4ffd-a272-9629eee24f5d",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0278",
+   "name": "Dr. Fridtjof Nansen",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0281",
+   "name": "E.O. Wilson",
+   "new_url": "https://www.disl.edu/about/vessels/#rv-alabama-discovery",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0289",
+   "name": "El Puma",
+   "new_url": "https://buques.cic.unam.mx/en/about-us/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0291",
+   "name": "Electra af Askö",
+   "new_url": "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvelectraafask%C3%B6",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0304",
+   "name": "Explora",
+   "new_url": "https://www.ogs.it/en/rv-ogs-explora",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "new_url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/index.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0310",
+   "name": "Fairweather",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0315",
+   "name": "Fay Slover",
+   "new_url": "https://www.odu.edu/oes/vessels/slover",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0316",
+   "name": "Ferdinand R. Hassler",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0327",
+   "name": "Fortuna Bluebird",
+   "new_url": "https://os-energy.de/flotte/fortuna-bluebird/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0328",
+   "name": "Fortuna Crane",
+   "new_url": "https://os-energy.de/flotte/fortuna-crane/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0330",
+   "name": "Fortuna Puffin",
+   "new_url": "https://os-energy.de/flotte/fortuna-puffin/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0343",
+   "name": "G. M. Dannevig",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0344",
+   "name": "G. O. Sars",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "new_url": "https://www.cnr.it/en/gaia-blu-research-vessel",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0359",
+   "name": "Geomari",
+   "new_url": "https://itameri.fi/en/research-and-methods/organisations-and-research-institutions/aranda-and-geomari/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0364",
+   "name": "Gilbert R. Mason",
+   "new_url": "https://www.usm.edu/vessels/index.php",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0368",
+   "name": "Gloria Michelle",
+   "new_url": "https://www.fisheries.noaa.gov/new-england-mid-atlantic/about-us/r-v-gloria-michelle",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0374",
+   "name": "GS-3",
+   "new_url": "https://ohioseagrant.osu.edu/research/facilities",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0386",
+   "name": "H.U. Sverdrup II",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0387",
+   "name": "Hack Noyes",
+   "new_url": "https://dnr.wisconsin.gov/topic/Fishing/lakesuperior/HackNoyes",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0391",
+   "name": "Hakuho Maru",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0394",
+   "name": "Hans Brattstrom",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0401",
+   "name": "Heincke",
+   "new_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-heincke.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0403",
+   "name": "Henry B. Bigelow",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0410",
+   "name": "Hidra",
+   "new_url": "https://www.hhi.hr/en/about-us/survey-vessels-and-equipment/sv-hidra",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0413",
+   "name": "Hogarth",
+   "new_url": "https://www.fio.usf.edu/research-vessels/r-v-hogarth/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0420",
+   "name": "Horizon Geodrill",
+   "new_url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=2",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "new_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0427",
+   "name": "Hydrograf",
+   "new_url": "https://os-energy.de/flotte/hydrograf/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0428",
+   "name": "Hydrograf",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0431",
+   "name": "Ikatere",
+   "new_url": "https://niwa.co.nz/vessels/rv-ikatere",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0437",
+   "name": "Investigator",
+   "new_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0438",
+   "name": "Ira C",
+   "new_url": "https://dmc.umaine.edu/facilities/research-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0453",
+   "name": "Jago",
+   "new_url": "https://www.geomar.de/en/st/jago/overview",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0458",
+   "name": "James Cook",
+   "new_url": "https://noc.ac.uk/facilities/ships/rrs-james-cook",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0459",
+   "name": "JAMSTEC/ Deep Tow (4 KC/ 6 KC/ 4 KS)",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0466",
+   "name": "Jim Franks",
+   "new_url": "https://www.usm.edu/vessels/rv-franks.php",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0470",
+   "name": "Johan Hjort",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0476",
+   "name": "John P. Tully (CCGS)",
+   "new_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/offshore-fisheries-science-vessels.html",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0486",
+   "name": "Justo Sierra",
+   "new_url": "https://buques.cic.unam.mx/en/about-us/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0490",
+   "name": "Kagoshima Maru",
+   "new_url": "https://www.fish.kagoshima-u.ac.jp/tvs/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0491",
+   "name": "Kaharoa",
+   "new_url": "https://www.boatingnz.co.nz/2025/04/rv-kaharoa-the-end-of-an-era-for-niwas-little-ship-that-can/",
+   "origin": "vessel_status.status_url"
+  },
+  {
+   "id": "MV-0492",
+   "name": "Kaharoa II",
+   "new_url": "https://niwa.co.nz/vessels/kaharoa-ii",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0493",
+   "name": "Kaho",
+   "new_url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-kaho",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0496",
+   "name": "Kaimei",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0512",
+   "name": "Katy",
+   "new_url": "https://marinescience.utexas.edu/research/facilities#vessels",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0515",
+   "name": "KBV 181",
+   "new_url": "https://www.umu.se/en/umea-marine-sciences-centre/infrastructure-and-services/kbv-181/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0519",
+   "name": "Ken Barbor",
+   "new_url": "https://www.usm.edu/vessels/rv-ken-barbor.php",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0524",
+   "name": "Kilo Moana",
+   "new_url": "https://www.soest.hawaii.edu/SOEST_News/PressReleases/KMblessing.htm",
+   "origin": "vessel_extra.timeline"
+  },
+  {
+   "id": "MV-0525",
+   "name": "Kittiwake",
+   "new_url": "https://fhl.uw.edu/facilities-resources/boating-and-diving/r-v-kittiwake-fhl-research-vessel-2020/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0526",
+   "name": "Kiyi",
+   "new_url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-kiyi",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0532",
+   "name": "Komet (2)",
+   "new_url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "new_url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=2",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0554",
+   "name": "Lake Guardian",
+   "new_url": "https://www.epa.gov/great-lakes-monitoring/lake-guardian",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "new_url": "https://www.ogs.it/en/research-vessel-laura-bassi",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0561",
+   "name": "Laurentian",
+   "new_url": "https://canamglass.org/ships/62",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0564",
+   "name": "Leeway Odyssey",
+   "new_url": "https://leewaymarine.ca/vessels/leeway-odyssey",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0565",
+   "name": "Leeway Striker",
+   "new_url": "https://leewaymarine.ca/vessels/leeway-striker",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0576",
+   "name": "Littorina",
+   "new_url": "https://www.geomar.de/en/centre/research-infrastructure/geomar-research-vessels/littorina",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0583",
+   "name": "Lovely martha",
+   "new_url": "https://www.lovelymartha.com",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0590",
+   "name": "Magister",
+   "new_url": "https://spmc.wwu.edu/research-vessels",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0595",
+   "name": "Malizia Explorer",
+   "new_url": "https://www.malizia-explorer.com/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0597",
+   "name": "Manta",
+   "new_url": "https://flowergarden.noaa.gov/about/rvmanta.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "new_url": "https://www.cancilleria.gob.ar/en/mar-argentino-new-fisheries-and-oceanographic-research-vessel",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0599",
+   "name": "Marcelle Melosira",
+   "new_url": "https://www.uvm.edu/rsenr/rubensteinlab/research-vessel-marcelle-melosira-and-other-boats",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0616",
+   "name": "Mediterranean Explorer",
+   "new_url": "https://www.ecoocean.org/en/sea-research/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0617",
+   "name": "Megalopa",
+   "new_url": "https://naturalsciences.uoregon.edu/OIMB/research/boats",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0622",
+   "name": "Meteor",
+   "new_url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-meteor",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0623",
+   "name": "METEOR IV",
+   "new_url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-meteor-iv",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0627",
+   "name": "Mike Reigle",
+   "new_url": "https://www.aquariumofthebay.org/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0632",
+   "name": "Mirai",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0635",
+   "name": "Miss Molly",
+   "new_url": "https://mollysboats.com/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "new_url": "https://www.kmfri.go.ke",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0660",
+   "name": "Muskie",
+   "new_url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-muskie",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0669",
+   "name": "Naftilos",
+   "new_url": "https://archipelago.gr/the-research-boat-naftilos/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0670",
+   "name": "Nagasaki Maru",
+   "new_url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0673",
+   "name": "Nancy Foster",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0680",
+   "name": "E/V Nautilus",
+   "new_url": "https://nautiluslive.org/tech/ev-nautilus",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0689",
+   "name": "Neeskay",
+   "new_url": "https://uwm.edu/freshwater/research/fleet-and-facilities/fleet-research-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0690",
+   "name": "Neil Armstrong",
+   "new_url": "https://www.whoi.edu/what-we-do/explore/ships/",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0694",
+   "name": "Nereus",
+   "new_url": "https://www.gu.se/en/tjarno/study-and-work/ships",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "new_url": "https://northern-survey.com/en/ship/mv-franklin/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0709",
+   "name": "Northern Karoline",
+   "new_url": "https://northern-survey.com/en/ship/mv-karoline/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "new_url": "https://northern-survey.com/en/ship/northern-maria/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0711",
+   "name": "Northern Victoria",
+   "new_url": "https://northern-survey.com/en/ship/northern-victoria/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0713",
+   "name": "Noruega",
+   "new_url": "https://www.ipma.pt/en/navios/noruega/index.jsp#:~:text=This%20vessel%20has%20laboratories%20of%20hydrography%2C%20biology%2C,bottom%20trawling%20and%20pelagic%20trawling.%20State:%20Operational.",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0716",
+   "name": "Novus",
+   "new_url": "https://leewaymarine.ca/vessels/rv-novus",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0721",
+   "name": "Nucella",
+   "new_url": "https://dmc.umaine.edu/facilities/research-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0730",
+   "name": "Ocean Resolution",
+   "new_url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=3",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0733",
+   "name": "Ocean Surveyor",
+   "new_url": "https://www.sgu.se/en/products/sgus-research-vessels/facts-about-ocean-surveyor/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "new_url": "https://psgllc.com/vessels/ocean-rover-2/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0740",
+   "name": "Oceanographer",
+   "new_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Oceanographer",
+   "origin": "vessel_extra.identifiers"
+  },
+  {
+   "id": "MV-0751",
+   "name": "Okeanos Explorer",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0754",
+   "name": "Onnuri",
+   "new_url": "https://www.kiost.ac.kr/eng/sub02_05_02.do",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0763",
+   "name": "Oscar Dyson",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0764",
+   "name": "Oscar Elton Sette",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0766",
+   "name": "Oshoro Maru",
+   "new_url": "https://www2.fish.hokudai.ac.jp/ships/en/oshoro-maru/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "new_url": "https://www.globalseas.com/vessels/mt-mitchell/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0778",
+   "name": "Palmetto",
+   "new_url": "https://www.dnr.sc.gov/marine/mrri/vessels/palmetto.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0780",
+   "name": "Paragon",
+   "new_url": "https://www.mbari.org/our-work/ships/r-v-paragon/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0782",
+   "name": "Parke Snavely",
+   "new_url": "https://www.usgs.gov/centers/pcmsc/science/pcmsc-research-vessel-parke-snavely",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0795",
+   "name": "Phantom 300",
+   "new_url": "https://uncw.edu/research/major-programs/undersea-vehicles/equipment",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0803",
+   "name": "Pisces",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/pisces",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0810",
+   "name": "Pluteus",
+   "new_url": "https://naturalsciences.uoregon.edu/OIMB/research/boats",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0822",
+   "name": "Polarstern",
+   "new_url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-polarstern",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0832",
+   "name": "Prince Madog",
+   "new_url": "https://www.bangor.ac.uk/sos/the-rv-prince-madog",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0835",
+   "name": "Prinsesse Ingrid Alexandra",
+   "new_url": "https://www.hi.no/en/hi/cruises-and-field-work/imrs-research-vessels-department",
+   "origin": "fleet_page"
+  },
+  {
+   "id": "MV-0858",
+   "name": "Puerto Deseado",
+   "new_url": "https://www.conicet.gov.ar/our-vessels/#:~:text=From%202009%2C%20the%20Puerto%20Deseado%20Oceanographic%20Vessel,from%20all%20over%20the%20country%20have%20participated.",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0859",
+   "name": "Pugettia",
+   "new_url": "https://naturalsciences.uoregon.edu/OIMB/research/boats",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0871",
+   "name": "R/V Skagerak",
+   "new_url": "https://www.gu.se/en/skagerak",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0873",
+   "name": "Rachel Carson",
+   "new_url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "new_url": "https://www.ocean.washington.edu/story/RV_Rachel_Carson",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0882",
+   "name": "Reuben Lasker",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0890",
+   "name": "Robert Gordon Sproul",
+   "new_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
+   "origin": "vessel_extra.identifiers"
+  },
+  {
+   "id": "MV-0891",
+   "name": "Robert Gray",
+   "new_url": "https://www.voyagersclub.org/about/ship",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0893",
+   "name": "Roger Revelle",
+   "new_url": "https://scripps.ucsd.edu/ships/revelle",
+   "origin": "vessel_extra.timeline"
+  },
+  {
+   "id": "MV-0894",
+   "name": "Ronald H. Brown",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0900",
+   "name": "Russell Davis Light",
+   "new_url": "https://apl.uw.edu/about/vessels.php",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0906",
+   "name": "Sagar Kanya",
+   "new_url": "https://ncpor.res.in/pages/view/248/167-orv-sagar-kanya",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0910",
+   "name": "Sagar Sampada",
+   "new_url": "https://www.cmlre.gov.in/research-vessel/forv-sagar-sampada/about-sampada",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0913",
+   "name": "Sally Ride",
+   "new_url": "https://scripps.ucsd.edu/ships/sally-ride",
+   "origin": "vessel_extra.timeline"
+  },
+  {
+   "id": "MV-0923",
+   "name": "Savannah",
+   "new_url": "https://www.skio.uga.edu/marine-ops-2/rv-savannah-2/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0942",
+   "name": "Seafoam",
+   "new_url": "https://www.rvseafoam.com/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0943",
+   "name": "Seahawk",
+   "new_url": "https://uncw.edu/research/centers/marine-science/facilities/vessels/rv-seahawk",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0958",
+   "name": "Sepia",
+   "new_url": "https://www.mba.ac.uk/our-facilities/research-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0959",
+   "name": "Seth Green",
+   "new_url": "https://extapps.dec.ny.gov/docs/fish_marine_pdf/sethgreen.pdf",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0965",
+   "name": "Shearwater",
+   "new_url": "https://channelislands.noaa.gov/research/vessels.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0966",
+   "name": "Sheila B.",
+   "new_url": "https://mlml.sjsu.edu/marineops/rv-sheila-b/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0968",
+   "name": "Shenu",
+   "new_url": "https://www.conicet.gov.ar/our-vessels/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-0976",
+   "name": "Shinsei Maru",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1001",
+   "name": "Soliton",
+   "new_url": "https://www.mtu.edu/greatlakes/shared-facilities/marine/soliton/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1004",
+   "name": "Sonne",
+   "new_url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-sonne",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1007",
+   "name": "Soyo Maru",
+   "new_url": "https://www.fra.go.jp/home/about/ship/soyo.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1011",
+   "name": "State of Michigan",
+   "new_url": "https://www.nmc.edu/maritime/about/facilities-vessels.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1022",
+   "name": "Storm Petrel",
+   "new_url": "https://olympiccoast.noaa.gov/science/assets/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1025",
+   "name": "Sturgeon",
+   "new_url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-sturgeon",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1036",
+   "name": "Svea",
+   "new_url": "https://www.slu.se/research-vessel",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1042",
+   "name": "Søløven",
+   "new_url": "https://os-energy.de/flotte/soloven/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1048",
+   "name": "Tangaroa",
+   "new_url": "https://niwa.co.nz/vessels/rv-tangaroa",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1052",
+   "name": "Tara",
+   "new_url": "https://fondationtaraocean.org/en/schooner/tara-schooner/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1063",
+   "name": "Thomas G. Thompson",
+   "new_url": "https://www.ocean.washington.edu/story/RV%20Thomas%20G%20Thompson",
+   "origin": "vessel_extra.timeline"
+  },
+  {
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "new_url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1067",
+   "name": "Thuwal II",
+   "new_url": "https://freireshipyard.com/en/buque/oceanographic-offshore-eng/rv-thuwal-ii-en/",
+   "origin": "vessel_status.status_url"
+  },
+  {
+   "id": "MV-1070",
+   "name": "Tidewater",
+   "new_url": "https://www.vims.edu/research/marine_ops/vessel_ops/vessel_gallery/rv_tidewater/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1071",
+   "name": "Tiglax",
+   "new_url": "https://www.fws.gov/Tiglax",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1075",
+   "name": "Titan Endeavour",
+   "new_url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=3",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1077",
+   "name": "Tom Crean",
+   "new_url": "https://www.marine.ie/site-area/infrastructure-facilities/research-vessels/tom-crean",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1079",
+   "name": "Tommy Munro",
+   "new_url": "https://www.usm.edu/vessels/rv-tommy-munro.php",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1089",
+   "name": "Trygve Braarud",
+   "new_url": "https://www.mn.uio.no/ibv/english/research/infrastructure/facilities/life-science/research-stations-vessels/research-vessels/index.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1093",
+   "name": "Ukpik",
+   "new_url": "https://rvukpik.com/r%2Fv-ukpik",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1102",
+   "name": "Ushio maru",
+   "new_url": "https://www2.fish.hokudai.ac.jp/ships/en/ushio-maru/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1117",
+   "name": "Virginia",
+   "new_url": "https://www.vims.edu/research/marine_ops/vessel_ops/vessel_gallery/rv_virginia/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1133",
+   "name": "Weatherbird II",
+   "new_url": "https://www.fio.usf.edu/research-vessels/r-v-weatherbird-ii/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1135",
+   "name": "Wega",
+   "new_url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1139",
+   "name": "Western Flyer",
+   "new_url": "https://www.fio.usf.edu/research-vessels/r-v-western-flyer/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1142",
+   "name": "Whale Song",
+   "new_url": "https://www.cwr.org.au/about-us/2-4-r-v-whale-song.html",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1147",
+   "name": "William Scandling",
+   "new_url": "https://www.hws.edu/centers/finger-lakes-institute/william-scandling.aspx",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1165",
+   "name": "Yellowfin",
+   "new_url": "https://www.scmi.net/r-v-yellowfin/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1168",
+   "name": "Yokosuka",
+   "new_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1169",
+   "name": "Yoldia",
+   "new_url": "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvyoldia",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1172",
+   "name": "Zephyr",
+   "new_url": "https://zephyrnw.com/",
+   "origin": "vessel_links.institution_url"
+  },
+  {
+   "id": "MV-1175",
+   "name": "Zoea",
+   "new_url": "https://spmc.wwu.edu/research-vessels",
+   "origin": "vessel_links.institution_url"
+  }
+ ],
+ "dropped_url": [
+  {
+   "id": "MV-0003",
+   "name": "Aade"
+  },
+  {
+   "id": "MV-0006",
+   "name": "Academik M. A. Lavrentiev"
+  },
+  {
+   "id": "MV-0007",
+   "name": "Acadiana"
+  },
+  {
+   "id": "MV-0009",
+   "name": "Adriaen Coenen"
+  },
+  {
+   "id": "MV-0010",
+   "name": "Aegaeo"
+  },
+  {
+   "id": "MV-0011",
+   "name": "Africana"
+  },
+  {
+   "id": "MV-0012",
+   "name": "Agassiz"
+  },
+  {
+   "id": "MV-0016",
+   "name": "Akademik"
+  },
+  {
+   "id": "MV-0017",
+   "name": "Akademik A. Karpinsky"
+  },
+  {
+   "id": "MV-0019",
+   "name": "Akademik Boris Petrov"
+  },
+  {
+   "id": "MV-0020",
+   "name": "Akademik Fedorov"
+  },
+  {
+   "id": "MV-0021",
+   "name": "Akademik Golitsyn"
+  },
+  {
+   "id": "MV-0025",
+   "name": "Akademik Mstislav Keldysh"
+  },
+  {
+   "id": "MV-0026",
+   "name": "Akademik Nikolaj Strakhov"
+  },
+  {
+   "id": "MV-0027",
+   "name": "Akademik Oparin"
+  },
+  {
+   "id": "MV-0028",
+   "name": "Akademik Sergey Vavilov"
+  },
+  {
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY"
+  },
+  {
+   "id": "MV-0036",
+   "name": "Alba Na Mara"
+  },
+  {
+   "id": "MV-0038",
+   "name": "Albert Lucas"
+  },
+  {
+   "id": "MV-0040",
+   "name": "ALDEBARAN"
+  },
+  {
+   "id": "MV-0041",
+   "name": "Alemdar II"
+  },
+  {
+   "id": "MV-0043",
+   "name": "Algoa"
+  },
+  {
+   "id": "MV-0048",
+   "name": "Alliance"
+  },
+  {
+   "id": "MV-0049",
+   "name": "Alliance"
+  },
+  {
+   "id": "MV-0051",
+   "name": "Alpha Crucis"
+  },
+  {
+   "id": "MV-0054",
+   "name": "Alvin (DSV)"
+  },
+  {
+   "id": "MV-0056",
+   "name": "Amundsen (CCGS)"
+  },
+  {
+   "id": "MV-0061",
+   "name": "Anita Conti"
+  },
+  {
+   "id": "MV-0062",
+   "name": "Anna Weber-van Bosse"
+  },
+  {
+   "id": "MV-0066",
+   "name": "Antea"
+  },
+  {
+   "id": "MV-0067",
+   "name": "Antedon II"
+  },
+  {
+   "id": "MV-0070",
+   "name": "Anuanua Moana"
+  },
+  {
+   "id": "MV-0072",
+   "name": "Aomori Maru"
+  },
+  {
+   "id": "MV-0079",
+   "name": "Aquarius (Submersible)"
+  },
+  {
+   "id": "MV-0081",
+   "name": "Arabella"
+  },
+  {
+   "id": "MV-0083",
+   "name": "Araon"
+  },
+  {
+   "id": "MV-0088",
+   "name": "Arca"
+  },
+  {
+   "id": "MV-0089",
+   "name": "Arcadia"
+  },
+  {
+   "id": "MV-0094",
+   "name": "Argo II (ROV)"
+  },
+  {
+   "id": "MV-0097",
+   "name": "Argus"
+  },
+  {
+   "id": "MV-0101",
+   "name": "Arni Fridriksson"
+  },
+  {
+   "id": "MV-0106",
+   "name": "Astrea"
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida"
+  },
+  {
+   "id": "MV-0114",
+   "name": "Atlantniro"
+  },
+  {
+   "id": "MV-0115",
+   "name": "Atyimba"
+  },
+  {
+   "id": "MV-0119",
+   "name": "Aurora Dubai"
+  },
+  {
+   "id": "MV-0120",
+   "name": "Aurora Magnetica"
+  },
+  {
+   "id": "MV-0122",
+   "name": "Bajau"
+  },
+  {
+   "id": "MV-0128",
+   "name": "Baruna Jaya III"
+  },
+  {
+   "id": "MV-0130",
+   "name": "Baruna Jaya VIII"
+  },
+  {
+   "id": "MV-0134",
+   "name": "Beagle (ROV)"
+  },
+  {
+   "id": "MV-0135",
+   "name": "Beautemps-Beaupré"
+  },
+  {
+   "id": "MV-0136",
+   "name": "Behr Paima"
+  },
+  {
+   "id": "MV-0137",
+   "name": "Bei Dou"
+  },
+  {
+   "id": "MV-0139",
+   "name": "Bellows"
+  },
+  {
+   "id": "MV-0144",
+   "name": "Bill Conway"
+  },
+  {
+   "id": "MV-0150",
+   "name": "Bjorn Foyn"
+  },
+  {
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov"
+  },
+  {
+   "id": "MV-0156",
+   "name": "Bosei Maru"
+  },
+  {
+   "id": "MV-0162",
+   "name": "Brooks McCall"
+  },
+  {
+   "id": "MV-0164",
+   "name": "Bruce C. Heezen (USNS)"
+  },
+  {
+   "id": "MV-0172",
+   "name": "Caleta"
+  },
+  {
+   "id": "MV-0175",
+   "name": "Cape Fear"
+  },
+  {
+   "id": "MV-0176",
+   "name": "Cape Ferguson"
+  },
+  {
+   "id": "MV-0186",
+   "name": "Capricorn"
+  },
+  {
+   "id": "MV-0188",
+   "name": "Caribou Isle (CCGS)"
+  },
+  {
+   "id": "MV-0190",
+   "name": "Celtic Explorer"
+  },
+  {
+   "id": "MV-0195",
+   "name": "Cesme"
+  },
+  {
+   "id": "MV-0198",
+   "name": "Channel Cat"
+  },
+  {
+   "id": "MV-0200",
+   "name": "Chiba Maru"
+  },
+  {
+   "id": "MV-0203",
+   "name": "Chishio Maru"
+  },
+  {
+   "id": "MV-0205",
+   "name": "Chokai Maru"
+  },
+  {
+   "id": "MV-0207",
+   "name": "Chulabhorn"
+  },
+  {
+   "id": "MV-0217",
+   "name": "Clupea"
+  },
+  {
+   "id": "MV-0220",
+   "name": "Coastal Guardian"
+  },
+  {
+   "id": "MV-0227",
+   "name": "Conner Murphy"
+  },
+  {
+   "id": "MV-0228",
+   "name": "Coral Reef II"
+  },
+  {
+   "id": "MV-0231",
+   "name": "Coriollis II"
+  },
+  {
+   "id": "MV-0233",
+   "name": "Corwith Cramer"
+  },
+  {
+   "id": "MV-0234",
+   "name": "Corystes"
+  },
+  {
+   "id": "MV-0236",
+   "name": "Cove Isle (CCGS)"
+  },
+  {
+   "id": "MV-0237",
+   "name": "Cubuklu"
+  },
+  {
+   "id": "MV-0240",
+   "name": "Côtes de la Manche"
+  },
+  {
+   "id": "MV-0241",
+   "name": "D. J. Angus"
+  },
+  {
+   "id": "MV-0242",
+   "name": "Dallaporta"
+  },
+  {
+   "id": "MV-0249",
+   "name": "DayDream"
+  },
+  {
+   "id": "MV-0252",
+   "name": "Deepworker (DOV)"
+  },
+  {
+   "id": "MV-0256",
+   "name": "Delta"
+  },
+  {
+   "id": "MV-0261",
+   "name": "Diplodus"
+  },
+  {
+   "id": "MV-0262",
+   "name": "Discoverer"
+  },
+  {
+   "id": "MV-0264",
+   "name": "DISCOVERY II"
+  },
+  {
+   "id": "MV-0267",
+   "name": "Dohrn"
+  },
+  {
+   "id": "MV-0268",
+   "name": "Doktor Lubecki"
+  },
+  {
+   "id": "MV-0272",
+   "name": "Donald W. Pritchard"
+  },
+  {
+   "id": "MV-0274",
+   "name": "Dong Fang Hong 2"
+  },
+  {
+   "id": "MV-0280",
+   "name": "DSL-120A"
+  },
+  {
+   "id": "MV-0283",
+   "name": "Eardo 2"
+  },
+  {
+   "id": "MV-0290",
+   "name": "Elakha"
+  },
+  {
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese"
+  },
+  {
+   "id": "MV-0294",
+   "name": "Emma Bardán"
+  },
+  {
+   "id": "MV-0305",
+   "name": "Explorer"
+  },
+  {
+   "id": "MV-0323",
+   "name": "FlatHolm"
+  },
+  {
+   "id": "MV-0329",
+   "name": "Fortuna Kingfisher"
+  },
+  {
+   "id": "MV-0331",
+   "name": "Fortuna Robin"
+  },
+  {
+   "id": "MV-0333",
+   "name": "Francisco de Paula Navarro"
+  },
+  {
+   "id": "MV-0337",
+   "name": "Fugro Gauss"
+  },
+  {
+   "id": "MV-0339",
+   "name": "Fukushima Maru"
+  },
+  {
+   "id": "MV-0341",
+   "name": "Fulmar"
+  },
+  {
+   "id": "MV-0342",
+   "name": "Furetto"
+  },
+  {
+   "id": "MV-0348",
+   "name": "Garcia Imoca"
+  },
+  {
+   "id": "MV-0349",
+   "name": "García del Cid"
+  },
+  {
+   "id": "MV-0352",
+   "name": "Gelendzhik"
+  },
+  {
+   "id": "MV-0355",
+   "name": "Geofizik"
+  },
+  {
+   "id": "MV-0357",
+   "name": "Geolog Dmitriy Nalivkin"
+  },
+  {
+   "id": "MV-0360",
+   "name": "Georgia Bulldog"
+  },
+  {
+   "id": "MV-0362",
+   "name": "Gibraltar III"
+  },
+  {
+   "id": "MV-0367",
+   "name": "Glomar Worker"
+  },
+  {
+   "id": "MV-0370",
+   "name": "Grandon"
+  },
+  {
+   "id": "MV-0373",
+   "name": "GS-1"
+  },
+  {
+   "id": "MV-0378",
+   "name": "Gulf Challenger"
+  },
+  {
+   "id": "MV-0379",
+   "name": "Gulf Surveyor"
+  },
+  {
+   "id": "MV-0385",
+   "name": "Gyre"
+  },
+  {
+   "id": "MV-0389",
+   "name": "Haida"
+  },
+  {
+   "id": "MV-0392",
+   "name": "Hakusan Maru"
+  },
+  {
+   "id": "MV-0398",
+   "name": "Healy"
+  },
+  {
+   "id": "MV-0404",
+   "name": "Henry M. Stommel"
+  },
+  {
+   "id": "MV-0405",
+   "name": "Henson (USNS)"
+  },
+  {
+   "id": "MV-0408",
+   "name": "Hespérides"
+  },
+  {
+   "id": "MV-0414",
+   "name": "Hokko Maru"
+  },
+  {
+   "id": "MV-0416",
+   "name": "Hokusho Maru"
+  },
+  {
+   "id": "MV-0418",
+   "name": "HORIZON GEOBAY"
+  },
+  {
+   "id": "MV-0419",
+   "name": "Horizon Geodiscovery"
+  },
+  {
+   "id": "MV-0421",
+   "name": "Horizon Prospector"
+  },
+  {
+   "id": "MV-0425",
+   "name": "Humboldt"
+  },
+  {
+   "id": "MV-0430",
+   "name": "Hyper-Dolphin (ROV)"
+  },
+  {
+   "id": "MV-0433",
+   "name": "Imor"
+  },
+  {
+   "id": "MV-0435",
+   "name": "Inland Seas"
+  },
+  {
+   "id": "MV-0436",
+   "name": "Inquisitor"
+  },
+  {
+   "id": "MV-0446",
+   "name": "Ivan Kruzenshtern"
+  },
+  {
+   "id": "MV-0451",
+   "name": "J.H. Martin"
+  },
+  {
+   "id": "MV-0452",
+   "name": "Jack Robertson"
+  },
+  {
+   "id": "MV-0454",
+   "name": "Jakup Sverri"
+  },
+  {
+   "id": "MV-0462",
+   "name": "Jason II/ Medea (ROV)"
+  },
+  {
+   "id": "MV-0463",
+   "name": "Jaywun"
+  },
+  {
+   "id": "MV-0464",
+   "name": "Ji Di"
+  },
+  {
+   "id": "MV-0469",
+   "name": "Joe Ferguson"
+  },
+  {
+   "id": "MV-0472",
+   "name": "John B. Heiser"
+  },
+  {
+   "id": "MV-0473",
+   "name": "John M. Kingsbury"
+  },
+  {
+   "id": "MV-0488",
+   "name": "K. Piri Reis"
+  },
+  {
+   "id": "MV-0508",
+   "name": "Kapitan Demidov"
+  },
+  {
+   "id": "MV-0509",
+   "name": "Kapitan Dranitsyn"
+  },
+  {
+   "id": "MV-0513",
+   "name": "Kaunana"
+  },
+  {
+   "id": "MV-0517",
+   "name": "Keifu Maru"
+  },
+  {
+   "id": "MV-0520",
+   "name": "Ken Higgs"
+  },
+  {
+   "id": "MV-0528",
+   "name": "Kofu Maru"
+  },
+  {
+   "id": "MV-0531",
+   "name": "Komandor"
+  },
+  {
+   "id": "MV-0533",
+   "name": "Kommandor"
+  },
+  {
+   "id": "MV-0535",
+   "name": "Koshiji Maru"
+  },
+  {
+   "id": "MV-0536",
+   "name": "Koyo Maru"
+  },
+  {
+   "id": "MV-0538",
+   "name": "Kristine Bonnevie"
+  },
+  {
+   "id": "MV-0539",
+   "name": "Kronprins Haakon"
+  },
+  {
+   "id": "MV-0540",
+   "name": "KTU Denar I"
+  },
+  {
+   "id": "MV-0543",
+   "name": "L'Astrolabe"
+  },
+  {
+   "id": "MV-0544",
+   "name": "L'Atalante"
+  },
+  {
+   "id": "MV-0545",
+   "name": "L'Europe"
+  },
+  {
+   "id": "MV-0548",
+   "name": "La Curieuse"
+  },
+  {
+   "id": "MV-0549",
+   "name": "Lady K"
+  },
+  {
+   "id": "MV-0555",
+   "name": "Lamas"
+  },
+  {
+   "id": "MV-0562",
+   "name": "Le Suroit"
+  },
+  {
+   "id": "MV-0567",
+   "name": "Leonardo"
+  },
+  {
+   "id": "MV-0571",
+   "name": "Limitless"
+  },
+  {
+   "id": "MV-0572",
+   "name": "Limnos (CCGS)"
+  },
+  {
+   "id": "MV-0584",
+   "name": "Luctor"
+  },
+  {
+   "id": "MV-0588",
+   "name": "Lura"
+  },
+  {
+   "id": "MV-0600",
+   "name": "Marcus G Langseth"
+  },
+  {
+   "id": "MV-0601",
+   "name": "Mare Nigrum"
+  },
+  {
+   "id": "MV-0602",
+   "name": "Maria S. Merian"
+  },
+  {
+   "id": "MV-0603",
+   "name": "Marie Tharp"
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo"
+  },
+  {
+   "id": "MV-0605",
+   "name": "Marion Dufresne"
+  },
+  {
+   "id": "MV-0607",
+   "name": "Mary Sears"
+  },
+  {
+   "id": "MV-0618",
+   "name": "Meiyo"
+  },
+  {
+   "id": "MV-0625",
+   "name": "Miguel Oliver"
+  },
+  {
+   "id": "MV-0633",
+   "name": "Mirgorod"
+  },
+  {
+   "id": "MV-0634",
+   "name": "Miss Emma Mccall"
+  },
+  {
+   "id": "MV-0639",
+   "name": "Miyagimaru"
+  },
+  {
+   "id": "MV-0640",
+   "name": "Miyazaki Maru"
+  },
+  {
+   "id": "MV-0644",
+   "name": "Mogami Maru"
+  },
+  {
+   "id": "MV-0645",
+   "name": "Mojave (ROV)"
+  },
+  {
+   "id": "MV-0646",
+   "name": "Mokarran"
+  },
+  {
+   "id": "MV-0647",
+   "name": "Monitor VI"
+  },
+  {
+   "id": "MV-0658",
+   "name": "Muikku"
+  },
+  {
+   "id": "MV-0662",
+   "name": "Mussel Point"
+  },
+  {
+   "id": "MV-0666",
+   "name": "Mytilus"
+  },
+  {
+   "id": "MV-0667",
+   "name": "Naalak Nappaaluk"
+  },
+  {
+   "id": "MV-0674",
+   "name": "Narragansett Dawn"
+  },
+  {
+   "id": "MV-0677",
+   "name": "Nathaniel B. Palmer"
+  },
+  {
+   "id": "MV-0679",
+   "name": "Nautilus"
+  },
+  {
+   "id": "MV-0688",
+   "name": "Nawigator XXI"
+  },
+  {
+   "id": "MV-0691",
+   "name": "Neomysis"
+  },
+  {
+   "id": "MV-0693",
+   "name": "Nereis II"
+  },
+  {
+   "id": "MV-0698",
+   "name": "Nicolay Matusevitch"
+  },
+  {
+   "id": "MV-0699",
+   "name": "Nikolai Kononov"
+  },
+  {
+   "id": "MV-0702",
+   "name": "No Limit"
+  },
+  {
+   "id": "MV-0703",
+   "name": "No Limitation"
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera"
+  },
+  {
+   "id": "MV-0707",
+   "name": "Norseman II"
+  },
+  {
+   "id": "MV-0714",
+   "name": "Nour"
+  },
+  {
+   "id": "MV-0717",
+   "name": "NRP \"Almirante Gago Coutinho\""
+  },
+  {
+   "id": "MV-0719",
+   "name": "NRP \"D. Carlos I\""
+  },
+  {
+   "id": "MV-0720",
+   "name": "NRP Auriga"
+  },
+  {
+   "id": "MV-0724",
+   "name": "Ocean Dynasty"
+  },
+  {
+   "id": "MV-0725",
+   "name": "Ocean Endeavour"
+  },
+  {
+   "id": "MV-0726",
+   "name": "Ocean Geograph"
+  },
+  {
+   "id": "MV-0727",
+   "name": "Ocean Observer"
+  },
+  {
+   "id": "MV-0728",
+   "name": "Ocean Reliance"
+  },
+  {
+   "id": "MV-0729",
+   "name": "OCEAN RESEARCHER"
+  },
+  {
+   "id": "MV-0735",
+   "name": "Ocean Vantage"
+  },
+  {
+   "id": "MV-0737",
+   "name": "Oceania"
+  },
+  {
+   "id": "MV-0738",
+   "name": "Oceanograf"
+  },
+  {
+   "id": "MV-0744",
+   "name": "Oden"
+  },
+  {
+   "id": "MV-0745",
+   "name": "Odon de Buen"
+  },
+  {
+   "id": "MV-0753",
+   "name": "OMS Falcon"
+  },
+  {
+   "id": "MV-0756",
+   "name": "Ontario Explorer"
+  },
+  {
+   "id": "MV-0760",
+   "name": "Oregon II"
+  },
+  {
+   "id": "MV-0761",
+   "name": "Orion (Ecuador)"
+  },
+  {
+   "id": "MV-0768",
+   "name": "Outer Limit"
+  },
+  {
+   "id": "MV-0771",
+   "name": "Oyama Maru"
+  },
+  {
+   "id": "MV-0775",
+   "name": "Pacific Crest"
+  },
+  {
+   "id": "MV-0777",
+   "name": "Palagruza"
+  },
+  {
+   "id": "MV-0783",
+   "name": "Pathfinder (USNS)"
+  },
+  {
+   "id": "MV-0784",
+   "name": "PAVEL GORDIENKO"
+  },
+  {
+   "id": "MV-0788",
+   "name": "Pelagia"
+  },
+  {
+   "id": "MV-0789",
+   "name": "Pelican"
+  },
+  {
+   "id": "MV-0793",
+   "name": "Persévérance"
+  },
+  {
+   "id": "MV-0798",
+   "name": "Philia"
+  },
+  {
+   "id": "MV-0806",
+   "name": "Pitheas"
+  },
+  {
+   "id": "MV-0807",
+   "name": "Planet"
+  },
+  {
+   "id": "MV-0808",
+   "name": "Planula IV"
+  },
+  {
+   "id": "MV-0812",
+   "name": "Point Sur"
+  },
+  {
+   "id": "MV-0819",
+   "name": "Polar Star"
+  },
+  {
+   "id": "MV-0821",
+   "name": "Polarfuchs"
+  },
+  {
+   "id": "MV-0825",
+   "name": "Poseidon"
+  },
+  {
+   "id": "MV-0826",
+   "name": "Pourquoi pas?"
+  },
+  {
+   "id": "MV-0829",
+   "name": "Pricus"
+  },
+  {
+   "id": "MV-0834",
+   "name": "Princess Royal"
+  },
+  {
+   "id": "MV-0839",
+   "name": "Professor A. Penck"
+  },
+  {
+   "id": "MV-0841",
+   "name": "Professor Bogorov"
+  },
+  {
+   "id": "MV-0842",
+   "name": "Professor Gagarinsky"
+  },
+  {
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky"
+  },
+  {
+   "id": "MV-0844",
+   "name": "PROFESSOR KHROMOV"
+  },
+  {
+   "id": "MV-0845",
+   "name": "Professor Kizivetter"
+  },
+  {
+   "id": "MV-0846",
+   "name": "Professor Kurentsov"
+  },
+  {
+   "id": "MV-0847",
+   "name": "Professor Levanidov"
+  },
+  {
+   "id": "MV-0848",
+   "name": "Professor Logachev"
+  },
+  {
+   "id": "MV-0851",
+   "name": "PROFESSOR MULTANOVSKIY"
+  },
+  {
+   "id": "MV-0855",
+   "name": "Professor Vodyanitskiy"
+  },
+  {
+   "id": "MV-0857",
+   "name": "Proteus"
+  },
+  {
+   "id": "MV-0864",
+   "name": "Pátzcuaro"
+  },
+  {
+   "id": "MV-0876",
+   "name": "Rainier"
+  },
+  {
+   "id": "MV-0877",
+   "name": "Ramon Margalef"
+  },
+  {
+   "id": "MV-0881",
+   "name": "Retriever"
+  },
+  {
+   "id": "MV-0884",
+   "name": "Richardson Point"
+  },
+  {
+   "id": "MV-0888",
+   "name": "Robert Ballard (due 2026)"
+  },
+  {
+   "id": "MV-0889",
+   "name": "Robert C Seamans"
+  },
+  {
+   "id": "MV-0895",
+   "name": "ROPOS (Remotely Operated Platform for Ocean Sciences) ROV"
+  },
+  {
+   "id": "MV-0902",
+   "name": "Ryofu Maru"
+  },
+  {
+   "id": "MV-0907",
+   "name": "Sagar Nidhi"
+  },
+  {
+   "id": "MV-0912",
+   "name": "Sagitta III"
+  },
+  {
+   "id": "MV-0914",
+   "name": "Sam Rothberg"
+  },
+  {
+   "id": "MV-0916",
+   "name": "Sanna"
+  },
+  {
+   "id": "MV-0919",
+   "name": "Sarmiento de Gamboa"
+  },
+  {
+   "id": "MV-0920",
+   "name": "Satsumaseiun Maru"
+  },
+  {
+   "id": "MV-0924",
+   "name": "Sayulita"
+  },
+  {
+   "id": "MV-0925",
+   "name": "Schall"
+  },
+  {
+   "id": "MV-0926",
+   "name": "Schollevaar"
+  },
+  {
+   "id": "MV-0928",
+   "name": "Scotia"
+  },
+  {
+   "id": "MV-0929",
+   "name": "Scott"
+  },
+  {
+   "id": "MV-0930",
+   "name": "Sculpin"
+  },
+  {
+   "id": "MV-0934",
+   "name": "Sea Explorer"
+  },
+  {
+   "id": "MV-0938",
+   "name": "Sea Trident"
+  },
+  {
+   "id": "MV-0941",
+   "name": "Seafdec"
+  },
+  {
+   "id": "MV-0944",
+   "name": "Searcher"
+  },
+  {
+   "id": "MV-0946",
+   "name": "Seawolf"
+  },
+  {
+   "id": "MV-0953",
+   "name": "Senckenberg"
+  },
+  {
+   "id": "MV-0957",
+   "name": "Seol Mara"
+  },
+  {
+   "id": "MV-0963",
+   "name": "Shana Rae"
+  },
+  {
+   "id": "MV-0969",
+   "name": "Shi Yan No. 2"
+  },
+  {
+   "id": "MV-0974",
+   "name": "Shinkai 6500 (DSV)"
+  },
+  {
+   "id": "MV-0977",
+   "name": "Shinyo Maru"
+  },
+  {
+   "id": "MV-0978",
+   "name": "Shirase"
+  },
+  {
+   "id": "MV-0980",
+   "name": "Shonan Maru"
+  },
+  {
+   "id": "MV-0981",
+   "name": "Shonan Maru 2"
+  },
+  {
+   "id": "MV-0982",
+   "name": "Shoyo"
+  },
+  {
+   "id": "MV-0983",
+   "name": "Shoyo Maru"
+  },
+  {
+   "id": "MV-0986",
+   "name": "Shunyo Maru"
+  },
+  {
+   "id": "MV-0988",
+   "name": "Sikuliaq"
+  },
+  {
+   "id": "MV-0990",
+   "name": "Simon Stevin"
+  },
+  {
+   "id": "MV-0997",
+   "name": "SOCIB"
+  },
+  {
+   "id": "MV-0999",
+   "name": "Solander"
+  },
+  {
+   "id": "MV-1000",
+   "name": "Solea"
+  },
+  {
+   "id": "MV-1002",
+   "name": "Song of the Whale"
+  },
+  {
+   "id": "MV-1008",
+   "name": "Spencer F. Baird"
+  },
+  {
+   "id": "MV-1012",
+   "name": "Steaua de Mare 1"
+  },
+  {
+   "id": "MV-1021",
+   "name": "Storm"
+  },
+  {
+   "id": "MV-1037",
+   "name": "Sverdrupson"
+  },
+  {
+   "id": "MV-1038",
+   "name": "Sweetwater"
+  },
+  {
+   "id": "MV-1040",
+   "name": "Syoyo Maru"
+  },
+  {
+   "id": "MV-1041",
+   "name": "Sépia II"
+  },
+  {
+   "id": "MV-1043",
+   "name": "Taani"
+  },
+  {
+   "id": "MV-1045",
+   "name": "Taka Maru"
+  },
+  {
+   "id": "MV-1046",
+   "name": "Takuyo"
+  },
+  {
+   "id": "MV-1054",
+   "name": "Teleost (CCGS)"
+  },
+  {
+   "id": "MV-1055",
+   "name": "Telina"
+  },
+  {
+   "id": "MV-1056",
+   "name": "Ten'yo"
+  },
+  {
+   "id": "MV-1059",
+   "name": "Tethys II"
+  },
+  {
+   "id": "MV-1060",
+   "name": "Thalassa"
+  },
+  {
+   "id": "MV-1061",
+   "name": "Thalia"
+  },
+  {
+   "id": "MV-1066",
+   "name": "Thuwal"
+  },
+  {
+   "id": "MV-1068",
+   "name": "Thórunn Thórðardóttir"
+  },
+  {
+   "id": "MV-1072",
+   "name": "Tinro"
+  },
+  {
+   "id": "MV-1073",
+   "name": "Tioga"
+  },
+  {
+   "id": "MV-1074",
+   "name": "Titan Discovery"
+  },
+  {
+   "id": "MV-1082",
+   "name": "Tosa Kaien-Maru"
+  },
+  {
+   "id": "MV-1086",
+   "name": "Tridens"
+  },
+  {
+   "id": "MV-1090",
+   "name": "Tubitak Marmara"
+  },
+  {
+   "id": "MV-1092",
+   "name": "Sentry"
+  },
+  {
+   "id": "MV-1095",
+   "name": "Umitaka Maru"
+  },
+  {
+   "id": "MV-1099",
+   "name": "Urashima (AUV)"
+  },
+  {
+   "id": "MV-1107",
+   "name": "Vector (CCGS)"
+  },
+  {
+   "id": "MV-1110",
+   "name": "Ventana (ROV)"
+  },
+  {
+   "id": "MV-1120",
+   "name": "Vizconde de Eza"
+  },
+  {
+   "id": "MV-1125",
+   "name": "W. G. Jackson"
+  },
+  {
+   "id": "MV-1126",
+   "name": "Wadtoren De Richel"
+  },
+  {
+   "id": "MV-1128",
+   "name": "Wakataka Maru"
+  },
+  {
+   "id": "MV-1130",
+   "name": "Walther Herwig III"
+  },
+  {
+   "id": "MV-1138",
+   "name": "Western Flyer"
+  },
+  {
+   "id": "MV-1140",
+   "name": "Western Shore"
+  },
+  {
+   "id": "MV-1148",
+   "name": "Wim Wolff"
+  },
+  {
+   "id": "MV-1149",
+   "name": "Wolstad"
+  },
+  {
+   "id": "MV-1152",
+   "name": "Xiang Yang Hong No. 10"
+  },
+  {
+   "id": "MV-1153",
+   "name": "Xiang Yang Hong No. 14"
+  },
+  {
+   "id": "MV-1156",
+   "name": "Xiang Yang Hong No. 7"
+  },
+  {
+   "id": "MV-1158",
+   "name": "Xiang Yang Hong No. 9"
+  },
+  {
+   "id": "MV-1166",
+   "name": "Yersin"
+  },
+  {
+   "id": "MV-1167",
+   "name": "Yoko Maru"
+  },
+  {
+   "id": "MV-1170",
+   "name": "Yuzhmorgeologiya"
+  },
+  {
+   "id": "MV-1174",
+   "name": "Zirfaea"
+  },
+  {
+   "id": "MV-1176",
+   "name": "Águas Vivas"
+  }
+ ],
+ "src_only_vc_kept_values": [
+  {
+   "id": "MV-0009",
+   "name": "Adriaen Coenen",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0034",
+   "name": "Alabama Discovery",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0036",
+   "name": "Alba Na Mara",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0038",
+   "name": "Albert Lucas",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0040",
+   "name": "ALDEBARAN",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0041",
+   "name": "Alemdar II",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0048",
+   "name": "Alliance",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0049",
+   "name": "Alliance",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0059",
+   "name": "ANGARI",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0061",
+   "name": "Anita Conti",
+   "fields": [
+    "name",
+    "imo",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0062",
+   "name": "Anna Weber-van Bosse",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0066",
+   "name": "Antea",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0083",
+   "name": "Araon",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0089",
+   "name": "Arcadia",
+   "fields": [
+    "name",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0090",
+   "name": "Arctic Hunter",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0091",
+   "name": "Arctic Ocean",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0092",
+   "name": "ARCTICUS",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0100",
+   "name": "Arne Tiselius",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0108",
+   "name": "Atair (IV)",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0116",
+   "name": "Auk",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0134",
+   "name": "Beagle (ROV)",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "gt",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0148",
+   "name": "Bios Dva",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0157",
+   "name": "Botnica",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0158",
+   "name": "Bowditch",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0162",
+   "name": "Brooks McCall",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0217",
+   "name": "Clupea",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0219",
+   "name": "COASTAL EXPLORER",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0228",
+   "name": "Coral Reef II",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0230",
+   "name": "Coregonus",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0246",
+   "name": "David Packard",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0249",
+   "name": "DayDream",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0253",
+   "name": "Defender",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0261",
+   "name": "Diplodus",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0264",
+   "name": "DISCOVERY II",
+   "fields": [
+    "name",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0267",
+   "name": "Dohrn",
+   "fields": [
+    "name",
+    "len",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0269",
+   "name": "DOKUZ EYLÜL 3",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0270",
+   "name": "DOKUZ EYLÜL 4",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0275",
+   "name": "Doris",
+   "fields": [
+    "name",
+    "mmsi",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0278",
+   "name": "Dr. Fridtjof Nansen",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0281",
+   "name": "E.O. Wilson",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0283",
+   "name": "Eardo 2",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0291",
+   "name": "Electra af Askö",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0294",
+   "name": "Emma Bardán",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0327",
+   "name": "Fortuna Bluebird",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0328",
+   "name": "Fortuna Crane",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0329",
+   "name": "Fortuna Kingfisher",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0330",
+   "name": "Fortuna Puffin",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0331",
+   "name": "Fortuna Robin",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0341",
+   "name": "Fulmar",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0362",
+   "name": "Gibraltar III",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0364",
+   "name": "Gilbert R. Mason",
+   "fields": [
+    "name",
+    "imo",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0367",
+   "name": "Glomar Worker",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0368",
+   "name": "Gloria Michelle",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0378",
+   "name": "Gulf Challenger",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0379",
+   "name": "Gulf Surveyor",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0385",
+   "name": "Gyre",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0386",
+   "name": "H.U. Sverdrup II",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0389",
+   "name": "Haida",
+   "fields": [
+    "name",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0413",
+   "name": "Hogarth",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0418",
+   "name": "HORIZON GEOBAY",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0419",
+   "name": "Horizon Geodiscovery",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0420",
+   "name": "Horizon Geodrill",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0421",
+   "name": "Horizon Prospector",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0427",
+   "name": "Hydrograf",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0428",
+   "name": "Hydrograf",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0452",
+   "name": "Jack Robertson",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0453",
+   "name": "Jago",
+   "fields": [
+    "name",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0454",
+   "name": "Jakup Sverri",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0458",
+   "name": "James Cook",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0463",
+   "name": "Jaywun",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0466",
+   "name": "Jim Franks",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0469",
+   "name": "Joe Ferguson",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0508",
+   "name": "Kapitan Demidov",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0513",
+   "name": "Kaunana",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0515",
+   "name": "KBV 181",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0519",
+   "name": "Ken Barbor",
+   "fields": [
+    "name",
+    "mmsi",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0520",
+   "name": "Ken Higgs",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0525",
+   "name": "Kittiwake",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0533",
+   "name": "Kommandor",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0539",
+   "name": "Kronprins Haakon",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0549",
+   "name": "Lady K",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0554",
+   "name": "Lake Guardian",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0565",
+   "name": "Leeway Striker",
+   "fields": [
+    "name",
+    "mmsi",
+    "len",
+    "berths",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0567",
+   "name": "Leonardo",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0571",
+   "name": "Limitless",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0583",
+   "name": "Lovely martha",
+   "fields": [
+    "name",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0590",
+   "name": "Magister",
+   "fields": [
+    "name",
+    "mmsi",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0595",
+   "name": "Malizia Explorer",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0597",
+   "name": "Manta",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0599",
+   "name": "Marcelle Melosira",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0603",
+   "name": "Marie Tharp",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0607",
+   "name": "Mary Sears",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0617",
+   "name": "Megalopa",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0623",
+   "name": "METEOR IV",
+   "fields": [
+    "name",
+    "imo",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0625",
+   "name": "Miguel Oliver",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0627",
+   "name": "Mike Reigle",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0634",
+   "name": "Miss Emma Mccall",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0635",
+   "name": "Miss Molly",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0645",
+   "name": "Mojave (ROV)",
+   "fields": [
+    "name",
+    "len",
+    "gt",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0646",
+   "name": "Mokarran",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0658",
+   "name": "Muikku",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0674",
+   "name": "Narragansett Dawn",
+   "fields": [
+    "name",
+    "imo",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0679",
+   "name": "Nautilus",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0691",
+   "name": "Neomysis",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0702",
+   "name": "No Limit",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0703",
+   "name": "No Limitation",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0709",
+   "name": "Northern Karoline",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0711",
+   "name": "Northern Victoria",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0716",
+   "name": "Novus",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0724",
+   "name": "Ocean Dynasty",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0727",
+   "name": "Ocean Observer",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0728",
+   "name": "Ocean Reliance",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0730",
+   "name": "Ocean Resolution",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0733",
+   "name": "Ocean Surveyor",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0735",
+   "name": "Ocean Vantage",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0738",
+   "name": "Oceanograf",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0745",
+   "name": "Odon de Buen",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0756",
+   "name": "Ontario Explorer",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0768",
+   "name": "Outer Limit",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0775",
+   "name": "Pacific Crest",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0780",
+   "name": "Paragon",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "gt",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0784",
+   "name": "PAVEL GORDIENKO",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0793",
+   "name": "Persévérance",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0807",
+   "name": "Planet",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0808",
+   "name": "Planula IV",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0819",
+   "name": "Polar Star",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0834",
+   "name": "Princess Royal",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0835",
+   "name": "Prinsesse Ingrid Alexandra",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0851",
+   "name": "PROFESSOR MULTANOVSKIY",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0857",
+   "name": "Proteus",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0864",
+   "name": "Pátzcuaro",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0871",
+   "name": "R/V Skagerak",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0873",
+   "name": "Rachel Carson",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0877",
+   "name": "Ramon Margalef",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0888",
+   "name": "Robert Ballard (due 2026)",
+   "fields": [
+    "name",
+    "imo",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0895",
+   "name": "ROPOS (Remotely Operated Platform for Ocean Sciences) ROV",
+   "fields": [
+    "name",
+    "len",
+    "gt",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0900",
+   "name": "Russell Davis Light",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0912",
+   "name": "Sagitta III",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0914",
+   "name": "Sam Rothberg",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0916",
+   "name": "Sanna",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0924",
+   "name": "Sayulita",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0942",
+   "name": "Seafoam",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0965",
+   "name": "Shearwater",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0968",
+   "name": "Shenu",
+   "fields": [
+    "name",
+    "mmsi",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-0997",
+   "name": "SOCIB",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1001",
+   "name": "Soliton",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1004",
+   "name": "Sonne",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1008",
+   "name": "Spencer F. Baird",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1021",
+   "name": "Storm",
+   "fields": [
+    "name",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1022",
+   "name": "Storm Petrel",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1036",
+   "name": "Svea",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "gt",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1037",
+   "name": "Sverdrupson",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1038",
+   "name": "Sweetwater",
+   "fields": [
+    "name",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1042",
+   "name": "Søløven",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1043",
+   "name": "Taani",
+   "fields": [
+    "name",
+    "imo",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1066",
+   "name": "Thuwal",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1068",
+   "name": "Thórunn Thórðardóttir",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1070",
+   "name": "Tidewater",
+   "fields": [
+    "name",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1074",
+   "name": "Titan Discovery",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1075",
+   "name": "Titan Endeavour",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1090",
+   "name": "Tubitak Marmara",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "gt",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1092",
+   "name": "Sentry",
+   "fields": [
+    "name",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1093",
+   "name": "Ukpik",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1117",
+   "name": "Virginia",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "berths",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1126",
+   "name": "Wadtoren De Richel",
+   "fields": [
+    "name",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1138",
+   "name": "Western Flyer",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "gt",
+    "operator",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1139",
+   "name": "Western Flyer",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "berths",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1148",
+   "name": "Wim Wolff",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1166",
+   "name": "Yersin",
+   "fields": [
+    "name",
+    "imo",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1169",
+   "name": "Yoldia",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "built",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  },
+  {
+   "id": "MV-1175",
+   "name": "Zoea",
+   "fields": [
+    "name",
+    "mmsi",
+    "cs",
+    "len",
+    "operator",
+    "owner",
+    "homeport"
+   ],
+   "src_was": "VesselConnect"
+  }
+ ],
+ "needs_operator_link": [
+  {
+   "id": "MV-0003",
+   "name": "Aade",
+   "operator": "Alfred Wegener Institute (AWI)",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0006",
+   "name": "Academik M. A. Lavrentiev",
+   "operator": "Russian Academy of Sciences",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0009",
+   "name": "Adriaen Coenen",
+   "operator": "NIOZ (Royal Netherlands Institute for Sea Research)",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0010",
+   "name": "Aegaeo",
+   "operator": "Hellanic Centre For Marine Research",
+   "country": "Greece"
+  },
+  {
+   "id": "MV-0011",
+   "name": "Africana",
+   "operator": "Marine and Coastal Management",
+   "country": "South Africa"
+  },
+  {
+   "id": "MV-0012",
+   "name": "Agassiz",
+   "operator": "Michigan Technological University",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0016",
+   "name": "Akademik",
+   "operator": "Institute of Oceanology",
+   "country": "Bulgaria"
+  },
+  {
+   "id": "MV-0017",
+   "name": "Akademik A. Karpinsky",
+   "operator": "P.P. Shirshov Institute of Oceanology",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0019",
+   "name": "Akademik Boris Petrov",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0020",
+   "name": "Akademik Fedorov",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0021",
+   "name": "Akademik Golitsyn",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0025",
+   "name": "Akademik Mstislav Keldysh",
+   "operator": "Russian Academy of Sciences",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0026",
+   "name": "Akademik Nikolaj Strakhov",
+   "operator": "Geological Institute",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0027",
+   "name": "Akademik Oparin",
+   "operator": "Russian Academy of Sciences",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0028",
+   "name": "Akademik Sergey Vavilov",
+   "operator": "P.P. Shirshov Institute of Oceanology",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY",
+   "operator": "Far Eastern Regional Hydrometeorological Institute (FERHRI)",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0038",
+   "name": "Albert Lucas",
+   "operator": "INSU’s technical division",
+   "country": "France"
+  },
+  {
+   "id": "MV-0040",
+   "name": "ALDEBARAN",
+   "operator": "German Outdoor Foundation",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0041",
+   "name": "Alemdar II",
+   "operator": "Institute of Marine Sciences and Management",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0043",
+   "name": "Algoa",
+   "operator": "African Marine Solutions Group",
+   "country": "South Africa"
+  },
+  {
+   "id": "MV-0048",
+   "name": "Alliance",
+   "operator": "Inland Seas Education Association",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0051",
+   "name": "Alpha Crucis",
+   "operator": "University of São Paulo",
+   "country": "Brazil"
+  },
+  {
+   "id": "MV-0054",
+   "name": "Alvin (DSV)",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0056",
+   "name": "Amundsen (CCGS)",
+   "operator": "Amundsen Science",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0061",
+   "name": "Anita Conti",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0062",
+   "name": "Anna Weber-van Bosse",
+   "operator": "NIOZ (Royal Netherlands Institute for Sea Research)",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0066",
+   "name": "Antea",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0067",
+   "name": "Antedon II",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0070",
+   "name": "Anuanua Moana",
+   "operator": null,
+   "country": "Cook Islands"
+  },
+  {
+   "id": "MV-0072",
+   "name": "Aomori Maru",
+   "operator": "Hachinobe Fisheries High School",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0079",
+   "name": "Aquarius (Submersible)",
+   "operator": "Nuytco Research Ltd.",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0081",
+   "name": "Arabella",
+   "operator": "Rutgers Univ",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0083",
+   "name": "Araon",
+   "operator": "Korea Polar Research Institute",
+   "country": "South Korea"
+  },
+  {
+   "id": "MV-0088",
+   "name": "Arca",
+   "operator": "Netherlands Ministry of Transport, Public Works and Water Management, North Sea Directorate",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0089",
+   "name": "Arcadia",
+   "operator": null,
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0094",
+   "name": "Argo II (ROV)",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0097",
+   "name": "Argus",
+   "operator": "Meetinformatiedienst Zeeland",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0101",
+   "name": "Arni Fridriksson",
+   "operator": "Marine & Freshwater Research Institute",
+   "country": "Iceland"
+  },
+  {
+   "id": "MV-0106",
+   "name": "Astrea",
+   "operator": "ICRAM",
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "operator": "Zaprybpromrazvedka",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0114",
+   "name": "Atlantniro",
+   "operator": "Zaprybpromrazvedka",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0115",
+   "name": "Atyimba",
+   "operator": "Coast & Geodetic Survey Dept.",
+   "country": "Philippines"
+  },
+  {
+   "id": "MV-0120",
+   "name": "Aurora Magnetica",
+   "operator": "Aurora Magnetica ltd",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0128",
+   "name": "Baruna Jaya III",
+   "operator": "UPT BARUNA JAYA - BPPT",
+   "country": "Indonesia"
+  },
+  {
+   "id": "MV-0130",
+   "name": "Baruna Jaya VIII",
+   "operator": "Oceanography-Lembaga Ilmu Pengetahuan Indonesia",
+   "country": "Indonesia"
+  },
+  {
+   "id": "MV-0134",
+   "name": "Beagle (ROV)",
+   "operator": "Marine Applied Research & Exploration (MARE)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0135",
+   "name": "Beautemps-Beaupré",
+   "operator": "French Naval Hydrographic & Oceanographic Service",
+   "country": "France"
+  },
+  {
+   "id": "MV-0136",
+   "name": "Behr Paima",
+   "operator": "Ministry of Communications, Ports and Shipping",
+   "country": "Pakistan"
+  },
+  {
+   "id": "MV-0137",
+   "name": "Bei Dou",
+   "operator": "Yellow Sea Fisheries Research Institute",
+   "country": "China"
+  },
+  {
+   "id": "MV-0144",
+   "name": "Bill Conway",
+   "operator": "Univ of South Hampton",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0150",
+   "name": "Bjorn Foyn",
+   "operator": "University of Oslo",
+   "country": "Norway"
+  },
+  {
+   "id": "MV-0155",
+   "name": "Borys Aleksandrov",
+   "operator": "Ukrainian Research Center for Marine Ecology",
+   "country": "Ukraine"
+  },
+  {
+   "id": "MV-0162",
+   "name": "Brooks McCall",
+   "operator": "TDI-Brooks International",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0164",
+   "name": "Bruce C. Heezen (USNS)",
+   "operator": "Military Sealift Command",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0172",
+   "name": "Caleta",
+   "operator": "Rutgers Univ",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0175",
+   "name": "Cape Fear",
+   "operator": "UNC WILMINGTON",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0186",
+   "name": "Capricorn",
+   "operator": "University of Carolina - Chapel Hill",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0188",
+   "name": "Caribou Isle (CCGS)",
+   "operator": "Canadian Coast Guard",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0190",
+   "name": "Celtic Explorer",
+   "operator": "Marine Institute",
+   "country": "Ireland"
+  },
+  {
+   "id": "MV-0195",
+   "name": "Cesme",
+   "operator": "Department of the Hydrography, Oceanography and Navigation",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0198",
+   "name": "Channel Cat",
+   "operator": "Michigan Dept. of Natural Resources",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0200",
+   "name": "Chiba Maru",
+   "operator": "Ahio Harada",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0203",
+   "name": "Chishio Maru",
+   "operator": "Chiba-Ken Kyoiku Iinkai",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0205",
+   "name": "Chokai Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0207",
+   "name": "Chulabhorn",
+   "operator": "Exploratory Fisheries Division (EFD)",
+   "country": "Thailand"
+  },
+  {
+   "id": "MV-0217",
+   "name": "Clupea",
+   "operator": "Thuenen",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0220",
+   "name": "Coastal Guardian",
+   "operator": "Shearwater Marine Services",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0228",
+   "name": "Coral Reef II",
+   "operator": "Shed Aquarium",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0231",
+   "name": "Coriollis II",
+   "operator": "REFORMAR",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0234",
+   "name": "Corystes",
+   "operator": "AFBI",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0236",
+   "name": "Cove Isle (CCGS)",
+   "operator": "Canadian Coast Guard Base Parry Sound",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0237",
+   "name": "Cubuklu",
+   "operator": "Department of the Hydrography, Oceanography and Navigation",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0240",
+   "name": "Côtes de la Manche",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0241",
+   "name": "D. J. Angus",
+   "operator": "Robert B. Annis Water Resources Institute",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0242",
+   "name": "Dallaporta",
+   "operator": "ISMAR-CNR Sezione Pesca Marittima",
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0249",
+   "name": "DayDream",
+   "operator": "Marine Science And Nautical Training Academy",
+   "country": "British Virgin Islands"
+  },
+  {
+   "id": "MV-0252",
+   "name": "Deepworker (DOV)",
+   "operator": "Nuytco Research Ltd.",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0256",
+   "name": "Delta",
+   "operator": "Meetinformatiedienst Zeeland",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0261",
+   "name": "Diplodus",
+   "operator": "IPMA",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-0262",
+   "name": "Discoverer",
+   "operator": "NOAA",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0264",
+   "name": "DISCOVERY II",
+   "operator": "The International SeaKeepers Society",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0267",
+   "name": "Dohrn",
+   "operator": null,
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0268",
+   "name": "Doktor Lubecki",
+   "operator": "Maritime Institute",
+   "country": "Poland"
+  },
+  {
+   "id": "MV-0272",
+   "name": "Donald W. Pritchard",
+   "operator": "SoMAS",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0274",
+   "name": "Dong Fang Hong 2",
+   "operator": "OUC",
+   "country": "China"
+  },
+  {
+   "id": "MV-0280",
+   "name": "DSL-120A",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0283",
+   "name": "Eardo 2",
+   "operator": "Korea Institute of Ocean Science and Technology (KIOST)",
+   "country": "South Korea"
+  },
+  {
+   "id": "MV-0290",
+   "name": "Elakha",
+   "operator": "Oregon State University",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0292",
+   "name": "Elisabeth Mann Borgese",
+   "operator": "IOW",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0294",
+   "name": "Emma Bardán",
+   "operator": null,
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0305",
+   "name": "Explorer",
+   "operator": "Mines and Geosciences Bureau",
+   "country": "Philippines"
+  },
+  {
+   "id": "MV-0323",
+   "name": "FlatHolm",
+   "operator": "Coastline Surveys Ltd",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0329",
+   "name": "Fortuna Kingfisher",
+   "operator": null,
+   "country": "Denmark"
+  },
+  {
+   "id": "MV-0331",
+   "name": "Fortuna Robin",
+   "operator": null,
+   "country": "Denmark"
+  },
+  {
+   "id": "MV-0333",
+   "name": "Francisco de Paula Navarro",
+   "operator": "Instituto Español de Oceanografia (IOE)",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0337",
+   "name": "Fugro Gauss",
+   "operator": "FURGO",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0339",
+   "name": "Fukushima Maru",
+   "operator": "Onohama Fisheries High School",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0341",
+   "name": "Fulmar",
+   "operator": "Monterey Bay National Marine Sanctuary",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0342",
+   "name": "Furetto",
+   "operator": "IAMC-CNR, section of Istituto Sperimentale Talassografico, Consiglio Nazionale delle Ricerche (CNR)",
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0349",
+   "name": "García del Cid",
+   "operator": "The Marine Technology Unit (UTM)",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0352",
+   "name": "Gelendzhik",
+   "operator": "Survey Vessel Managers",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0355",
+   "name": "Geofizik",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0357",
+   "name": "Geolog Dmitriy Nalivkin",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0360",
+   "name": "Georgia Bulldog",
+   "operator": "University of Georgia",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0362",
+   "name": "Gibraltar III",
+   "operator": "Ohio State University Stone Laboratory",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0367",
+   "name": "Glomar Worker",
+   "operator": null,
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0370",
+   "name": "Grandon",
+   "operator": "Ohio Department of Natural Resources",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0373",
+   "name": "GS-1",
+   "operator": "Division of Geological Survey",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0378",
+   "name": "Gulf Challenger",
+   "operator": "UNH, School of Marine Science and Ocean Eng",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0379",
+   "name": "Gulf Surveyor",
+   "operator": "University of New Hampshire",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0385",
+   "name": "Gyre",
+   "operator": "TDI-Brooks International",
+   "country": "Vanuatu"
+  },
+  {
+   "id": "MV-0389",
+   "name": "Haida",
+   "operator": "Ocean Univ of China",
+   "country": "China"
+  },
+  {
+   "id": "MV-0392",
+   "name": "Hakusan Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0404",
+   "name": "Henry M. Stommel",
+   "operator": "Bermuda Biological Station for Research",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0405",
+   "name": "Henson (USNS)",
+   "operator": "Military Sealift Command",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0408",
+   "name": "Hespérides",
+   "operator": "The Marine Technology Unit (UTM) of the CSIC",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0416",
+   "name": "Hokusho Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0418",
+   "name": "HORIZON GEOBAY",
+   "operator": "Horizon Survey Company",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0419",
+   "name": "Horizon Geodiscovery",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0421",
+   "name": "Horizon Prospector",
+   "operator": null,
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0425",
+   "name": "Humboldt",
+   "operator": "Instituto del Mar del Peru (IMARPE)",
+   "country": "Peru"
+  },
+  {
+   "id": "MV-0430",
+   "name": "Hyper-Dolphin (ROV)",
+   "operator": "Nippon Marine Enterprises, Ltd.",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0433",
+   "name": "Imor",
+   "operator": "Maritime Institute, Gdansk",
+   "country": "Poland"
+  },
+  {
+   "id": "MV-0435",
+   "name": "Inland Seas",
+   "operator": "Inland Seas Education Association",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0436",
+   "name": "Inquisitor",
+   "operator": "Marine Institute",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0446",
+   "name": "Ivan Kruzenshtern",
+   "operator": "Dept. of Navigation and Oceanography (HDNO)",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0451",
+   "name": "J.H. Martin",
+   "operator": "Moss Landing Marine Laboratories",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0452",
+   "name": "Jack Robertson",
+   "operator": "Applied Physics Lab",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0454",
+   "name": "Jakup Sverri",
+   "operator": "Faroe Marine Research Institute",
+   "country": "Faroe Islands"
+  },
+  {
+   "id": "MV-0462",
+   "name": "Jason II/ Medea (ROV)",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0463",
+   "name": "Jaywun",
+   "operator": null,
+   "country": "United Arab Emirates"
+  },
+  {
+   "id": "MV-0464",
+   "name": "Ji Di",
+   "operator": "State Oceanic Administration North Sea Branch",
+   "country": "China"
+  },
+  {
+   "id": "MV-0469",
+   "name": "Joe Ferguson",
+   "operator": "NOAA",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0472",
+   "name": "John B. Heiser",
+   "operator": "Shoals Marine Laboratory",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0473",
+   "name": "John M. Kingsbury",
+   "operator": "Shoals Marine Lab",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0488",
+   "name": "K. Piri Reis",
+   "operator": "Institute of marine Sciences and Technology (IMST)",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0508",
+   "name": "Kapitan Demidov",
+   "operator": null,
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0509",
+   "name": "Kapitan Dranitsyn",
+   "operator": "Murmansk Shipping Company",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0513",
+   "name": "Kaunana",
+   "operator": "University of Hawaii",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0520",
+   "name": "Ken Higgs",
+   "operator": "Toronto and Region Conservation Authority",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0528",
+   "name": "Kofu Maru",
+   "operator": "Hakodate Marine Observatory",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0531",
+   "name": "Komandor",
+   "operator": "Turnif",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0533",
+   "name": "Kommandor",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0535",
+   "name": "Koshiji Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0538",
+   "name": "Kristine Bonnevie",
+   "operator": "Institute of Marine Research (IMR)",
+   "country": "Norway"
+  },
+  {
+   "id": "MV-0539",
+   "name": "Kronprins Haakon",
+   "operator": "Norwegian Polar Institute",
+   "country": "Norway"
+  },
+  {
+   "id": "MV-0540",
+   "name": "KTU Denar I",
+   "operator": "Karadeniz Technical University (KTU)",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0543",
+   "name": "L'Astrolabe",
+   "operator": "French Southern & Antarctic Lands (AAF) and IPEV",
+   "country": "France"
+  },
+  {
+   "id": "MV-0544",
+   "name": "L'Atalante",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0545",
+   "name": "L'Europe",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0548",
+   "name": "La Curieuse",
+   "operator": "Institut  Polaire  Français (IPEV)",
+   "country": "France"
+  },
+  {
+   "id": "MV-0549",
+   "name": "Lady K",
+   "operator": "Private",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0555",
+   "name": "Lamas",
+   "operator": "METU",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-0562",
+   "name": "Le Suroit",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0567",
+   "name": "Leonardo",
+   "operator": "NATO",
+   "country": "Italy"
+  },
+  {
+   "id": "MV-0571",
+   "name": "Limitless",
+   "operator": null,
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0572",
+   "name": "Limnos (CCGS)",
+   "operator": "CCGS",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0584",
+   "name": "Luctor",
+   "operator": "Netherlands Institute of Ecology",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0588",
+   "name": "Lura",
+   "operator": "Instituto Español de Oceanografia (IOE)",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0601",
+   "name": "Mare Nigrum",
+   "operator": "GeoEcoMar Institute",
+   "country": "Romania"
+  },
+  {
+   "id": "MV-0602",
+   "name": "Maria S. Merian",
+   "operator": "IOW",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0603",
+   "name": "Marie Tharp",
+   "operator": "Military Sealift Command",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0604",
+   "name": "Mario Ruivo",
+   "operator": "IPMA",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-0605",
+   "name": "Marion Dufresne",
+   "operator": "Compagnie Générale Maritime (CGM)",
+   "country": "France"
+  },
+  {
+   "id": "MV-0607",
+   "name": "Mary Sears",
+   "operator": "Military Sealift Command",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0625",
+   "name": "Miguel Oliver",
+   "operator": "MAPA",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0633",
+   "name": "Mirgorod",
+   "operator": null,
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0634",
+   "name": "Miss Emma Mccall",
+   "operator": "TDI-Brooks International",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0639",
+   "name": "Miyagimaru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0640",
+   "name": "Miyazaki Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0644",
+   "name": "Mogami Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0645",
+   "name": "Mojave (ROV)",
+   "operator": "Marine Applied Research & Exploration (MARE)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0646",
+   "name": "Mokarran",
+   "operator": "Innoceana",
+   "country": "Costa Rica"
+  },
+  {
+   "id": "MV-0647",
+   "name": "Monitor VI",
+   "operator": "Ontario MOE",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0658",
+   "name": "Muikku",
+   "operator": "Univ of Eastern Finland, Large Lakes Research Unit",
+   "country": "Finland"
+  },
+  {
+   "id": "MV-0662",
+   "name": "Mussel Point",
+   "operator": "UCDAVIS/Bodega Marine Laboratory",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0666",
+   "name": "Mytilus",
+   "operator": "CSIC",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0667",
+   "name": "Naalak Nappaaluk",
+   "operator": "Bedford Institute of Oceanography (BIO)",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0674",
+   "name": "Narragansett Dawn",
+   "operator": null,
+   "country": "United States"
+  },
+  {
+   "id": "MV-0677",
+   "name": "Nathaniel B. Palmer",
+   "operator": "Antarctic Support Contract (ASC)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0679",
+   "name": "Nautilus",
+   "operator": "TBI Brooks International",
+   "country": "Vanuatu"
+  },
+  {
+   "id": "MV-0688",
+   "name": "Nawigator XXI",
+   "operator": "Maritime University of Szczecin",
+   "country": "Poland"
+  },
+  {
+   "id": "MV-0691",
+   "name": "Neomysis",
+   "operator": "INSU (CNRS)",
+   "country": "France"
+  },
+  {
+   "id": "MV-0693",
+   "name": "Nereis II",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0698",
+   "name": "Nicolay Matusevitch",
+   "operator": null,
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0699",
+   "name": "Nikolai Kononov",
+   "operator": null,
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0702",
+   "name": "No Limit",
+   "operator": "OFFSHORE UNLIMITED",
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0703",
+   "name": "No Limitation",
+   "operator": "OFFSHORE UNLIMITED",
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0706",
+   "name": "Noosfera",
+   "operator": "National Antarctic Scientific Center of Ukraine",
+   "country": "Ukraine"
+  },
+  {
+   "id": "MV-0707",
+   "name": "Norseman II",
+   "operator": "Support Vessels of Alaska (SVA)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0714",
+   "name": "Nour",
+   "operator": "Marine Biological Research Center",
+   "country": "Libya"
+  },
+  {
+   "id": "MV-0717",
+   "name": "NRP \"Almirante Gago Coutinho\"",
+   "operator": "Instituto Hidrográfico",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-0719",
+   "name": "NRP \"D. Carlos I\"",
+   "operator": "Instituto Hidrográfico",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-0720",
+   "name": "NRP Auriga",
+   "operator": "NRP “Auriga” – Base Naval de Lisboa",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-0724",
+   "name": "Ocean Dynasty",
+   "operator": "OFFSHORE UNLIMITED PTY LTD",
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0725",
+   "name": "Ocean Endeavour",
+   "operator": "Gardline",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0726",
+   "name": "Ocean Geograph",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0727",
+   "name": "Ocean Observer",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0728",
+   "name": "Ocean Reliance",
+   "operator": "Garline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0729",
+   "name": "OCEAN RESEARCHER",
+   "operator": "Gardline",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0735",
+   "name": "Ocean Vantage",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0737",
+   "name": "Oceania",
+   "operator": "Institute of Oceanology of the Polish Academy of Sciences (IO-PAS)",
+   "country": "Poland"
+  },
+  {
+   "id": "MV-0738",
+   "name": "Oceanograf",
+   "operator": null,
+   "country": "Poland"
+  },
+  {
+   "id": "MV-0744",
+   "name": "Oden",
+   "operator": "Swedish Maritime Administration",
+   "country": "Sweden"
+  },
+  {
+   "id": "MV-0745",
+   "name": "Odon de Buen",
+   "operator": "CSIC",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0756",
+   "name": "Ontario Explorer",
+   "operator": "Lake Ontario Management Unit",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0761",
+   "name": "Orion (Ecuador)",
+   "operator": "Inocar",
+   "country": "Ecuador"
+  },
+  {
+   "id": "MV-0768",
+   "name": "Outer Limit",
+   "operator": "OFFSHORE UNLIMITED",
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0771",
+   "name": "Oyama Maru",
+   "operator": null,
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0775",
+   "name": "Pacific Crest",
+   "operator": "OFFSHORE UNLIMITED",
+   "country": "Australia"
+  },
+  {
+   "id": "MV-0777",
+   "name": "Palagruza",
+   "operator": "Hydrographic Institute of the Republic of Croatia",
+   "country": "Croatia"
+  },
+  {
+   "id": "MV-0783",
+   "name": "Pathfinder (USNS)",
+   "operator": "US Navy",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0784",
+   "name": "PAVEL GORDIENKO",
+   "operator": "Far Eastern Regional Hydrometeorological Institute (FERHRI)",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0788",
+   "name": "Pelagia",
+   "operator": "NIOZ- Royal Netherlans Institute for Sea Research",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0793",
+   "name": "Persévérance",
+   "operator": null,
+   "country": "France"
+  },
+  {
+   "id": "MV-0798",
+   "name": "Philia",
+   "operator": "H.C.M.R Marine Department",
+   "country": "Greece"
+  },
+  {
+   "id": "MV-0806",
+   "name": "Pitheas",
+   "operator": "Hellenic Navy Hydrographic Service",
+   "country": "Greece"
+  },
+  {
+   "id": "MV-0807",
+   "name": "Planet",
+   "operator": "NATO",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0808",
+   "name": "Planula IV",
+   "operator": "CNRS-INSU",
+   "country": "France"
+  },
+  {
+   "id": "MV-0819",
+   "name": "Polar Star",
+   "operator": "USCG",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0821",
+   "name": "Polarfuchs",
+   "operator": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0826",
+   "name": "Pourquoi pas?",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-0834",
+   "name": "Princess Royal",
+   "operator": "School of Natural and Environmental Sciences\nBlyth Marine Station",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0839",
+   "name": "Professor A. Penck",
+   "operator": "IOW",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0841",
+   "name": "Professor Bogorov",
+   "operator": "Russian Academy of Sciences",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0842",
+   "name": "Professor Gagarinsky",
+   "operator": "Russian Academy of Sciences",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0843",
+   "name": "Professor Kaganovsky",
+   "operator": "Pacific Dept. of Perspective Scientific Fisheries Research-Turnif",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0844",
+   "name": "PROFESSOR KHROMOV",
+   "operator": "Far Eastern Regional Hydrometeorological Institute (FERHRI)",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0845",
+   "name": "Professor Kizivetter",
+   "operator": "Turnif",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0846",
+   "name": "Professor Kurentsov",
+   "operator": "SCS Shipping Consulting & Service GmbH",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0847",
+   "name": "Professor Levanidov",
+   "operator": "Turnif",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0848",
+   "name": "Professor Logachev",
+   "operator": "Polar Marine Geosurvey Expedition",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0851",
+   "name": "PROFESSOR MULTANOVSKIY",
+   "operator": "Far Eastern Regional Hydrometeorological Institute (FERHRI)",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0855",
+   "name": "Professor Vodyanitskiy",
+   "operator": "Institute of Biology of the Southern Seas",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-0857",
+   "name": "Proteus",
+   "operator": "TDI-Brooks International",
+   "country": "Vanuatu"
+  },
+  {
+   "id": "MV-0864",
+   "name": "Pátzcuaro",
+   "operator": null,
+   "country": "Mexico"
+  },
+  {
+   "id": "MV-0877",
+   "name": "Ramon Margalef",
+   "operator": "Instituto Español de Oceanografia (IOE)",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0881",
+   "name": "Retriever",
+   "operator": "MCRV",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0888",
+   "name": "Robert Ballard (due 2026)",
+   "operator": "Military Sealift Command",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0895",
+   "name": "ROPOS (Remotely Operated Platform for Ocean Sciences) ROV",
+   "operator": "ROPOS Team",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-0907",
+   "name": "Sagar Nidhi",
+   "operator": "National Institute of Ocean Technology",
+   "country": "India"
+  },
+  {
+   "id": "MV-0912",
+   "name": "Sagitta III",
+   "operator": "INSU (CNRS)",
+   "country": "France"
+  },
+  {
+   "id": "MV-0914",
+   "name": "Sam Rothberg",
+   "operator": "The Interuniversity Institute for Marine Sciences in Eilat",
+   "country": "Israel"
+  },
+  {
+   "id": "MV-0916",
+   "name": "Sanna",
+   "operator": "Greenland Institute of Natural Resources",
+   "country": "Greenland"
+  },
+  {
+   "id": "MV-0919",
+   "name": "Sarmiento de Gamboa",
+   "operator": "CSIC",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-0920",
+   "name": "Satsumaseiun Maru",
+   "operator": "Kagoshima Fisheries High School",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0924",
+   "name": "Sayulita",
+   "operator": "Armada de la República Mexicana",
+   "country": "Mexico"
+  },
+  {
+   "id": "MV-0925",
+   "name": "Schall",
+   "operator": "STN Atlas Electronic",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0926",
+   "name": "Schollevaar",
+   "operator": "Ministry of Agriculture, Nature and Food Quality",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-0930",
+   "name": "Sculpin",
+   "operator": "Illinois Natural History Survey",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0934",
+   "name": "Sea Explorer",
+   "operator": "Galactiva Ltd",
+   "country": "San Marino"
+  },
+  {
+   "id": "MV-0938",
+   "name": "Sea Trident",
+   "operator": "Gardline",
+   "country": "Panama"
+  },
+  {
+   "id": "MV-0941",
+   "name": "Seafdec",
+   "operator": "SEAFDEC/TD",
+   "country": "Thailand"
+  },
+  {
+   "id": "MV-0946",
+   "name": "Seawolf",
+   "operator": "School of Marine and Atmospheric Sciences",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0953",
+   "name": "Senckenberg",
+   "operator": "Forschungsinstitut Senckenberg",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-0957",
+   "name": "Seol Mara",
+   "operator": "Scottish Association for Marine Science",
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-0963",
+   "name": "Shana Rae",
+   "operator": "Monterey Canyon Research Vessels, Inc.",
+   "country": "United States"
+  },
+  {
+   "id": "MV-0969",
+   "name": "Shi Yan No. 2",
+   "operator": null,
+   "country": "China"
+  },
+  {
+   "id": "MV-0974",
+   "name": "Shinkai 6500 (DSV)",
+   "operator": "JAMSTEC",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0980",
+   "name": "Shonan Maru",
+   "operator": "Misaki Fisheries High School",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0981",
+   "name": "Shonan Maru 2",
+   "operator": "Okinawa Prefecture",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0983",
+   "name": "Shoyo Maru",
+   "operator": "Fisheries Agency",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-0990",
+   "name": "Simon Stevin",
+   "operator": "Flanders Marine Insitute – VLIZ",
+   "country": "Belgium"
+  },
+  {
+   "id": "MV-0997",
+   "name": "SOCIB",
+   "operator": "ICTS SOCIB – Balearic Islands Coastal Observing",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-1000",
+   "name": "Solea",
+   "operator": "Thunen",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-1008",
+   "name": "Spencer F. Baird",
+   "operator": "U.S. Fish and Wildlife Service",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1012",
+   "name": "Steaua de Mare 1",
+   "operator": "National Institute for Marine Research and Development \"Grigore Antipa\" (NIMRD)",
+   "country": "Romania"
+  },
+  {
+   "id": "MV-1021",
+   "name": "Storm",
+   "operator": "Great Lakes Environmental Research Lab (GLERL)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1037",
+   "name": "Sverdrupson",
+   "operator": null,
+   "country": "Norway"
+  },
+  {
+   "id": "MV-1038",
+   "name": "Sweetwater",
+   "operator": "Andrew LaManna",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1040",
+   "name": "Syoyo Maru",
+   "operator": "Fisheries Agency",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-1041",
+   "name": "Sépia II",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-1043",
+   "name": "Taani",
+   "operator": "Oregon State University",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1054",
+   "name": "Teleost (CCGS)",
+   "operator": "Canadian Coast Guard",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-1055",
+   "name": "Telina",
+   "operator": "Instituto Português de Investigação das Pescas e do Mar - IPIMAR",
+   "country": "Portugal"
+  },
+  {
+   "id": "MV-1059",
+   "name": "Tethys II",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-1060",
+   "name": "Thalassa",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-1061",
+   "name": "Thalia",
+   "operator": "Ifremer / Genavir",
+   "country": "France"
+  },
+  {
+   "id": "MV-1066",
+   "name": "Thuwal",
+   "operator": "KAUST",
+   "country": "Saudi Arabia"
+  },
+  {
+   "id": "MV-1068",
+   "name": "Thórunn Thórðardóttir",
+   "operator": "MFRI",
+   "country": "Iceland"
+  },
+  {
+   "id": "MV-1072",
+   "name": "Tinro",
+   "operator": "Turnif",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-1073",
+   "name": "Tioga",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1074",
+   "name": "Titan Discovery",
+   "operator": null,
+   "country": "United Kingdom"
+  },
+  {
+   "id": "MV-1082",
+   "name": "Tosa Kaien-Maru",
+   "operator": "Kochi Ken Kyoikuiinkai",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-1086",
+   "name": "Tridens",
+   "operator": "Dutch Ministry of Infrastructure and Water Management.",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-1090",
+   "name": "Tubitak Marmara",
+   "operator": "TUBITAK MARMARA RESEARCH CENTER",
+   "country": "Turkey"
+  },
+  {
+   "id": "MV-1092",
+   "name": "Sentry",
+   "operator": "Woods Hole Oceanographic Institution (WHOI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1099",
+   "name": "Urashima (AUV)",
+   "operator": "JAMSTEC",
+   "country": "Japan"
+  },
+  {
+   "id": "MV-1107",
+   "name": "Vector (CCGS)",
+   "operator": "CCGS",
+   "country": "Canada"
+  },
+  {
+   "id": "MV-1110",
+   "name": "Ventana (ROV)",
+   "operator": "Monterey Bay Aquarium Research Institute (MBARI)",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1120",
+   "name": "Vizconde de Eza",
+   "operator": "General Secretariat of Fisheries",
+   "country": "Spain"
+  },
+  {
+   "id": "MV-1125",
+   "name": "W. G. Jackson",
+   "operator": "GVSU Annis Water Resources Institute",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1126",
+   "name": "Wadtoren De Richel",
+   "operator": "NIOZ (Royal Netherlands Institute for Sea Research)",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-1130",
+   "name": "Walther Herwig III",
+   "operator": "Thunen",
+   "country": "Germany"
+  },
+  {
+   "id": "MV-1138",
+   "name": "Western Flyer",
+   "operator": "Western Flyer Foundation",
+   "country": "United States"
+  },
+  {
+   "id": "MV-1148",
+   "name": "Wim Wolff",
+   "operator": "NIOZ (Royal Netherlands Institute for Sea Research)",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-1152",
+   "name": "Xiang Yang Hong No. 10",
+   "operator": "East China Sea Branch S.O.A.",
+   "country": "China"
+  },
+  {
+   "id": "MV-1153",
+   "name": "Xiang Yang Hong No. 14",
+   "operator": "South China Sea Branch S.O.A.",
+   "country": "China"
+  },
+  {
+   "id": "MV-1156",
+   "name": "Xiang Yang Hong No. 7",
+   "operator": "North China Sea Branch S.O.A.",
+   "country": "China"
+  },
+  {
+   "id": "MV-1158",
+   "name": "Xiang Yang Hong No. 9",
+   "operator": "North China Sea Branch S.O.A.",
+   "country": "China"
+  },
+  {
+   "id": "MV-1166",
+   "name": "Yersin",
+   "operator": null,
+   "country": "Monaco"
+  },
+  {
+   "id": "MV-1170",
+   "name": "Yuzhmorgeologiya",
+   "operator": "Survey Vessel Managers",
+   "country": "Russia"
+  },
+  {
+   "id": "MV-1174",
+   "name": "Zirfaea",
+   "operator": "North Sea Directorate of Rijkswaterstaat",
+   "country": "Netherlands"
+  },
+  {
+   "id": "MV-1176",
+   "name": "Águas Vivas",
+   "operator": "Department of Oceanography and Fisheries of the University of the Azores (DOP/UAç)",
+   "country": "Portugal"
+  }
+ ],
+ "rebuilds_vc_only": [
+  {
+   "id": "MV-0893",
+   "year": 2020,
+   "note": "midlife refit",
+   "source_was": "ONR presentation to UNOLS Council, May 2023; matches VesselConnect year_refit 2020",
+   "url_was": "https://www.unols.org/sites/default/files/2023-05/202305cnc_apiii.pdf"
+  },
+  {
+   "id": "MV-1071",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/26"
+  },
+  {
+   "id": "MV-0017",
+   "year": 2014,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/30"
+  },
+  {
+   "id": "MV-0025",
+   "year": 1987,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/31"
+  },
+  {
+   "id": "MV-0082",
+   "year": 2018,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/61"
+  },
+  {
+   "id": "MV-1086",
+   "year": 2014,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/101"
+  },
+  {
+   "id": "MV-0007",
+   "year": 2017,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/171"
+  },
+  {
+   "id": "MV-0772",
+   "year": 2003,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/250"
+  },
+  {
+   "id": "MV-1073",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/696"
+  },
+  {
+   "id": "MV-1142",
+   "year": 2010,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1002"
+  },
+  {
+   "id": "MV-0857",
+   "year": 2014,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1040"
+  },
+  {
+   "id": "MV-1036",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1047"
+  },
+  {
+   "id": "MV-0519",
+   "year": 2021,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1072"
+  },
+  {
+   "id": "MV-0564",
+   "year": 2006,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1094"
+  },
+  {
+   "id": "MV-0735",
+   "year": 2016,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1098"
+  },
+  {
+   "id": "MV-0728",
+   "year": 2012,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1099"
+  },
+  {
+   "id": "MV-0730",
+   "year": 2020,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1100"
+  },
+  {
+   "id": "MV-0727",
+   "year": 2007,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1101"
+  },
+  {
+   "id": "MV-0533",
+   "year": 2018,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1102"
+  },
+  {
+   "id": "MV-0419",
+   "year": 2021,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1103"
+  },
+  {
+   "id": "MV-0729",
+   "year": 2007,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1104"
+  },
+  {
+   "id": "MV-0726",
+   "year": 2025,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1105"
+  },
+  {
+   "id": "MV-0418",
+   "year": 1999,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1106"
+  },
+  {
+   "id": "MV-0534",
+   "year": 2022,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1107"
+  },
+  {
+   "id": "MV-0420",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1108"
+  },
+  {
+   "id": "MV-0515",
+   "year": 2021,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1115"
+  },
+  {
+   "id": "MV-0040",
+   "year": 2011,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1153"
+  },
+  {
+   "id": "MV-0059",
+   "year": 2016,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1161"
+  },
+  {
+   "id": "MV-0891",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1175"
+  },
+  {
+   "id": "MV-0070",
+   "year": 2022,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1182"
+  },
+  {
+   "id": "MV-0134",
+   "year": 2026,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1206"
+  },
+  {
+   "id": "MV-0934",
+   "year": 2025,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1209"
+  },
+  {
+   "id": "MV-0707",
+   "year": 2007,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1210"
+  },
+  {
+   "id": "MV-0315",
+   "year": 2024,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1211"
+  },
+  {
+   "id": "MV-0646",
+   "year": 2007,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1224"
+  },
+  {
+   "id": "MV-0871",
+   "year": 2026,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1225"
+  },
+  {
+   "id": "MV-0264",
+   "year": 2022,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1226"
+  },
+  {
+   "id": "MV-0249",
+   "year": 2023,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1231"
+  },
+  {
+   "id": "MV-0914",
+   "year": 2026,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1232"
+  },
+  {
+   "id": "MV-0583",
+   "year": 2010,
+   "note": "refit; scope not stated",
+   "source_was": "VesselConnect year_refit (operator-supplied)",
+   "url_was": "https://vesselconnect.org/vessels/1255"
+  }
+ ],
+ "extra_vc_only": [
+  {
+   "id": "MV-0191",
+   "field": "identifier:VesselConnect ID",
+   "value": "319",
+   "action": "dropped identifier row"
+  },
+  {
+   "id": "MV-1077",
+   "field": "identifier:VesselConnect ID",
+   "value": "1187",
+   "action": "dropped identifier row"
+  },
+  {
+   "id": "MV-0751",
+   "field": "identifier:VesselConnect ID",
+   "value": "991",
+   "action": "dropped identifier row"
+  },
+  {
+   "id": "MV-0894",
+   "field": "identifier:VesselConnect ID",
+   "value": "221",
+   "action": "dropped identifier row"
+  },
+  {
+   "id": "MV-1048",
+   "field": "specs.value",
+   "value": "2,291 (NIWA); the directory had 2,282 from VesselConnect",
+   "action": "rewrote text",
+   "after": "2,291 (NIWA)"
+  },
+  {
+   "id": "MV-0492",
+   "field": "identifier:IMO number",
+   "value": "9968372",
+   "action": "kept value, dropped source_url"
+  }
+ ],
+ "duplicate_website_after_replacements": [
+  {
+   "id": "MV-0004",
+   "name": "Abate Molina",
+   "url": "https://www.ifop.cl/en/operaciones-marinas-dom/abate-molina/"
+  },
+  {
+   "id": "MV-0034",
+   "name": "Alabama Discovery",
+   "url": "https://www.disl.edu/about/vessels/#rv-alabama-discovery"
+  },
+  {
+   "id": "MV-0046",
+   "name": "Alkor",
+   "url": "https://www.geomar.de/en/alkor"
+  },
+  {
+   "id": "MV-0059",
+   "name": "ANGARI",
+   "url": "https://angari.org/research-vessel-angari/"
+  },
+  {
+   "id": "MV-0063",
+   "name": "Annika Marie",
+   "url": "https://sites.google.com/site/rvannikamarie"
+  },
+  {
+   "id": "MV-0074",
+   "name": "Apalachee",
+   "url": "https://marinelab.fsu.edu/marine-ops/apalachee/"
+  },
+  {
+   "id": "MV-0082",
+   "name": "Aranda",
+   "url": "https://www.syke.fi/en/services/research-vessel-aranda"
+  },
+  {
+   "id": "MV-0090",
+   "name": "Arctic Hunter",
+   "url": "https://os-energy.de/flotte/arctic-hunter/"
+  },
+  {
+   "id": "MV-0091",
+   "name": "Arctic Ocean",
+   "url": "https://os-energy.de/flotte/arctic-ocean/"
+  },
+  {
+   "id": "MV-0092",
+   "name": "ARCTICUS",
+   "url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-arcticus"
+  },
+  {
+   "id": "MV-0093",
+   "name": "Argo",
+   "url": "https://dec.ny.gov/things-to-do/freshwater-fishing/fisheries-management-research/lake-erie"
+  },
+  {
+   "id": "MV-0100",
+   "name": "Arne Tiselius",
+   "url": "https://os-energy.de/flotte/arne-tiselius/"
+  },
+  {
+   "id": "MV-0103",
+   "name": "Arquipelago",
+   "url": "https://okeanos.uac.pt/ship-1#:~:text=r,o&text=Arquipelago%20represents%20a%20Research%20Vessel,by%20IMAR%20%E2%80%93%20Instituto%20do%20Mar."
+  },
+  {
+   "id": "MV-0110",
+   "name": "Atlantic Explorer",
+   "url": "https://bios.asu.edu/research/facilities/atlantic-explorer"
+  },
+  {
+   "id": "MV-0116",
+   "name": "Auk",
+   "url": "https://stellwagen.noaa.gov/about/vessels.html"
+  },
+  {
+   "id": "MV-0121",
+   "name": "Austral",
+   "url": "https://www.conicet.gov.ar/our-vessels/"
+  },
+  {
+   "id": "MV-0123",
+   "name": "Baltica",
+   "url": "https://mir.gdynia.pl/rv-baltica/?lang=en"
+  },
+  {
+   "id": "MV-0138",
+   "name": "Bell M. Shimada",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/bell-m-shimada"
+  },
+  {
+   "id": "MV-0146",
+   "name": "Biolab",
+   "url": "https://ohioseagrant.osu.edu/research/facilities"
+  },
+  {
+   "id": "MV-0148",
+   "name": "Bios Dva",
+   "url": "https://galijula.izor.hr/brod-bios-dva/"
+  },
+  {
+   "id": "MV-0152",
+   "name": "Blue Heron",
+   "url": "https://scse.d.umn.edu/large-lakes-observatory/vessels-facilities/blue-heron"
+  },
+  {
+   "id": "MV-0157",
+   "name": "Botnica",
+   "url": "https://www.umu.se/en/umea-marine-sciences-centre/infrastructure-and-services/rv-botnica/"
+  },
+  {
+   "id": "MV-0158",
+   "name": "Bowditch",
+   "url": "https://www.bigelow.org/services/facilities-and-vessels/rv-bowditch/"
+  },
+  {
+   "id": "MV-0173",
+   "name": "Callista",
+   "url": "https://www.southampton.ac.uk/discoveroceanography/rv_callista/index.page#:~:text=Callista%2C%20she%20is%20a%20purpose%20built%20fully,sails%20with%20around%2025%2D28%20adults%20on%20board."
+  },
+  {
+   "id": "MV-0178",
+   "name": "Cape Hatteras",
+   "url": "https://cfcc.edu/marine-technology/r-v-cape-hatteras/"
+  },
+  {
+   "id": "MV-0181",
+   "name": "Capella",
+   "url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html"
+  },
+  {
+   "id": "MV-0189",
+   "name": "CEFAS Endeavour",
+   "url": "https://www.cefas.co.uk/about-us/facilities/rv-cefas-endeavour/"
+  },
+  {
+   "id": "MV-0191",
+   "name": "Moses Appaqaq",
+   "url": "https://www.qikiqtaalukfisheries.ca/fleet/moses-appaqaq/"
+  },
+  {
+   "id": "MV-0201",
+   "name": "Chikyu",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-0219",
+   "name": "COASTAL EXPLORER",
+   "url": "https://www.coastal.edu/science/boatoperations/vesselinformation/"
+  },
+  {
+   "id": "MV-0226",
+   "name": "Connecticut",
+   "url": "https://marinesciences.uconn.edu/mstc/vesselops/rvct/"
+  },
+  {
+   "id": "MV-0229",
+   "name": "Coral Sea",
+   "url": "https://www.humboldt.edu/marine-lab/rv-coral-sea"
+  },
+  {
+   "id": "MV-0230",
+   "name": "Coregonus",
+   "url": "https://dnr.wisconsin.gov/topic/Fishing/lakemichigan/Coregonus.html"
+  },
+  {
+   "id": "MV-0244",
+   "name": "Dana",
+   "url": "https://www.aqua.dtu.dk/english/facilities/research-vessel-dana-iv"
+  },
+  {
+   "id": "MV-0246",
+   "name": "David Packard",
+   "url": "https://www.mbari.org/our-work/ships/r-v-david-packard/"
+  },
+  {
+   "id": "MV-0253",
+   "name": "Defender",
+   "url": "https://www.globalseas.com/vessels/defender/"
+  },
+  {
+   "id": "MV-0258",
+   "name": "Deneb",
+   "url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html"
+  },
+  {
+   "id": "MV-0259",
+   "name": "Derek M. Baylis",
+   "url": "https://www.opexplorers.org/our-vessel"
+  },
+  {
+   "id": "MV-0263",
+   "name": "Discovery",
+   "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/history"
+  },
+  {
+   "id": "MV-1424",
+   "name": "Discovery",
+   "url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery"
+  },
+  {
+   "id": "MV-0269",
+   "name": "DOKUZ EYLÜL 3",
+   "url": "https://imst.deu.edu.tr/en/research-vessels/dokuz-eylul3/"
+  },
+  {
+   "id": "MV-0270",
+   "name": "DOKUZ EYLÜL 4",
+   "url": "https://imst.deu.edu.tr/en/research-vessels/dokuz-eylul4/"
+  },
+  {
+   "id": "MV-0275",
+   "name": "Doris",
+   "url": "https://www.gu.se/en/tjarno/study-and-work/ships#accordion=3ccc3af1-3df1-4ffd-a272-9629eee24f5d"
+  },
+  {
+   "id": "MV-0281",
+   "name": "E.O. Wilson",
+   "url": "https://www.disl.edu/about/vessels/#rv-alabama-discovery"
+  },
+  {
+   "id": "MV-0289",
+   "name": "El Puma",
+   "url": "https://buques.cic.unam.mx/en/about-us/"
+  },
+  {
+   "id": "MV-0291",
+   "name": "Electra af Askö",
+   "url": "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvelectraafask%C3%B6"
+  },
+  {
+   "id": "MV-0304",
+   "name": "Explora",
+   "url": "https://www.ogs.it/en/rv-ogs-explora"
+  },
+  {
+   "id": "MV-0309",
+   "name": "F.G. Walton Smith",
+   "url": "https://www.earth.miami.edu/about-us/administration/marine-operations/f-g-walton-smith-vessel/index.html"
+  },
+  {
+   "id": "MV-0310",
+   "name": "Fairweather",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/fairweather"
+  },
+  {
+   "id": "MV-0312",
+   "name": "Falkor (too)",
+   "url": "https://schmidtocean.org/falkortoo_specifications/"
+  },
+  {
+   "id": "MV-0315",
+   "name": "Fay Slover",
+   "url": "https://www.odu.edu/oes/vessels/slover"
+  },
+  {
+   "id": "MV-0316",
+   "name": "Ferdinand R. Hassler",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/ferdinand-r-hassler"
+  },
+  {
+   "id": "MV-0327",
+   "name": "Fortuna Bluebird",
+   "url": "https://os-energy.de/flotte/fortuna-bluebird/"
+  },
+  {
+   "id": "MV-0328",
+   "name": "Fortuna Crane",
+   "url": "https://os-energy.de/flotte/fortuna-crane/"
+  },
+  {
+   "id": "MV-0330",
+   "name": "Fortuna Puffin",
+   "url": "https://os-energy.de/flotte/fortuna-puffin/"
+  },
+  {
+   "id": "MV-0345",
+   "name": "Gaia Blu",
+   "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+  },
+  {
+   "id": "MV-0359",
+   "name": "Geomari",
+   "url": "https://itameri.fi/en/research-and-methods/organisations-and-research-institutions/aranda-and-geomari/"
+  },
+  {
+   "id": "MV-0364",
+   "name": "Gilbert R. Mason",
+   "url": "https://www.usm.edu/vessels/index.php"
+  },
+  {
+   "id": "MV-0368",
+   "name": "Gloria Michelle",
+   "url": "https://www.fisheries.noaa.gov/new-england-mid-atlantic/about-us/r-v-gloria-michelle"
+  },
+  {
+   "id": "MV-0369",
+   "name": "Gordon Gunter",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/gordon-gunter"
+  },
+  {
+   "id": "MV-0374",
+   "name": "GS-3",
+   "url": "https://ohioseagrant.osu.edu/research/facilities"
+  },
+  {
+   "id": "MV-0387",
+   "name": "Hack Noyes",
+   "url": "https://dnr.wisconsin.gov/topic/Fishing/lakesuperior/HackNoyes"
+  },
+  {
+   "id": "MV-0391",
+   "name": "Hakuho Maru",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-0401",
+   "name": "Heincke",
+   "url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-heincke.html"
+  },
+  {
+   "id": "MV-0403",
+   "name": "Henry B. Bigelow",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/henry-b-bigelow"
+  },
+  {
+   "id": "MV-0410",
+   "name": "Hidra",
+   "url": "https://www.hhi.hr/en/about-us/survey-vessels-and-equipment/sv-hidra"
+  },
+  {
+   "id": "MV-0413",
+   "name": "Hogarth",
+   "url": "https://www.fio.usf.edu/research-vessels/r-v-hogarth/"
+  },
+  {
+   "id": "MV-0420",
+   "name": "Horizon Geodrill",
+   "url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=2"
+  },
+  {
+   "id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/"
+  },
+  {
+   "id": "MV-0427",
+   "name": "Hydrograf",
+   "url": "https://os-energy.de/flotte/hydrograf/"
+  },
+  {
+   "id": "MV-0431",
+   "name": "Ikatere",
+   "url": "https://niwa.co.nz/vessels/rv-ikatere"
+  },
+  {
+   "id": "MV-0437",
+   "name": "Investigator",
+   "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator"
+  },
+  {
+   "id": "MV-0438",
+   "name": "Ira C",
+   "url": "https://dmc.umaine.edu/facilities/research-vessels/"
+  },
+  {
+   "id": "MV-0453",
+   "name": "Jago",
+   "url": "https://www.geomar.de/en/st/jago/overview"
+  },
+  {
+   "id": "MV-0458",
+   "name": "James Cook",
+   "url": "https://noc.ac.uk/facilities/ships/rrs-james-cook"
+  },
+  {
+   "id": "MV-0466",
+   "name": "Jim Franks",
+   "url": "https://www.usm.edu/vessels/rv-franks.php"
+  },
+  {
+   "id": "MV-0486",
+   "name": "Justo Sierra",
+   "url": "https://buques.cic.unam.mx/en/about-us/"
+  },
+  {
+   "id": "MV-0490",
+   "name": "Kagoshima Maru",
+   "url": "https://www.fish.kagoshima-u.ac.jp/tvs/"
+  },
+  {
+   "id": "MV-0492",
+   "name": "Kaharoa II",
+   "url": "https://niwa.co.nz/vessels/kaharoa-ii"
+  },
+  {
+   "id": "MV-0493",
+   "name": "Kaho",
+   "url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-kaho"
+  },
+  {
+   "id": "MV-0496",
+   "name": "Kaimei",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-0512",
+   "name": "Katy",
+   "url": "https://marinescience.utexas.edu/research/facilities#vessels"
+  },
+  {
+   "id": "MV-0515",
+   "name": "KBV 181",
+   "url": "https://www.umu.se/en/umea-marine-sciences-centre/infrastructure-and-services/kbv-181/"
+  },
+  {
+   "id": "MV-0519",
+   "name": "Ken Barbor",
+   "url": "https://www.usm.edu/vessels/rv-ken-barbor.php"
+  },
+  {
+   "id": "MV-0525",
+   "name": "Kittiwake",
+   "url": "https://fhl.uw.edu/facilities-resources/boating-and-diving/r-v-kittiwake-fhl-research-vessel-2020/"
+  },
+  {
+   "id": "MV-0526",
+   "name": "Kiyi",
+   "url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-kiyi"
+  },
+  {
+   "id": "MV-0534",
+   "name": "Kommandor Susan",
+   "url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=2"
+  },
+  {
+   "id": "MV-0554",
+   "name": "Lake Guardian",
+   "url": "https://www.epa.gov/great-lakes-monitoring/lake-guardian"
+  },
+  {
+   "id": "MV-0559",
+   "name": "Laura Bassi",
+   "url": "https://www.ogs.it/en/research-vessel-laura-bassi"
+  },
+  {
+   "id": "MV-0561",
+   "name": "Laurentian",
+   "url": "https://canamglass.org/ships/62"
+  },
+  {
+   "id": "MV-0564",
+   "name": "Leeway Odyssey",
+   "url": "https://leewaymarine.ca/vessels/leeway-odyssey"
+  },
+  {
+   "id": "MV-0565",
+   "name": "Leeway Striker",
+   "url": "https://leewaymarine.ca/vessels/leeway-striker"
+  },
+  {
+   "id": "MV-0576",
+   "name": "Littorina",
+   "url": "https://www.geomar.de/en/centre/research-infrastructure/geomar-research-vessels/littorina"
+  },
+  {
+   "id": "MV-0583",
+   "name": "Lovely martha",
+   "url": "https://www.lovelymartha.com"
+  },
+  {
+   "id": "MV-0590",
+   "name": "Magister",
+   "url": "https://spmc.wwu.edu/research-vessels"
+  },
+  {
+   "id": "MV-0595",
+   "name": "Malizia Explorer",
+   "url": "https://www.malizia-explorer.com/"
+  },
+  {
+   "id": "MV-0597",
+   "name": "Manta",
+   "url": "https://flowergarden.noaa.gov/about/rvmanta.html"
+  },
+  {
+   "id": "MV-0598",
+   "name": "Mar Argentino",
+   "url": "https://www.cancilleria.gob.ar/en/mar-argentino-new-fisheries-and-oceanographic-research-vessel"
+  },
+  {
+   "id": "MV-0599",
+   "name": "Marcelle Melosira",
+   "url": "https://www.uvm.edu/rsenr/rubensteinlab/research-vessel-marcelle-melosira-and-other-boats"
+  },
+  {
+   "id": "MV-0616",
+   "name": "Mediterranean Explorer",
+   "url": "https://www.ecoocean.org/en/sea-research/"
+  },
+  {
+   "id": "MV-0617",
+   "name": "Megalopa",
+   "url": "https://naturalsciences.uoregon.edu/OIMB/research/boats"
+  },
+  {
+   "id": "MV-0622",
+   "name": "Meteor",
+   "url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-meteor"
+  },
+  {
+   "id": "MV-0623",
+   "name": "METEOR IV",
+   "url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-meteor-iv"
+  },
+  {
+   "id": "MV-0627",
+   "name": "Mike Reigle",
+   "url": "https://www.aquariumofthebay.org/"
+  },
+  {
+   "id": "MV-0632",
+   "name": "Mirai",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-0635",
+   "name": "Miss Molly",
+   "url": "https://mollysboats.com/"
+  },
+  {
+   "id": "MV-0655",
+   "name": "Mtafiti",
+   "url": "https://www.kmfri.go.ke"
+  },
+  {
+   "id": "MV-0660",
+   "name": "Muskie",
+   "url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-muskie"
+  },
+  {
+   "id": "MV-0669",
+   "name": "Naftilos",
+   "url": "https://archipelago.gr/the-research-boat-naftilos/"
+  },
+  {
+   "id": "MV-0670",
+   "name": "Nagasaki Maru",
+   "url": "https://www.fish.nagasaki-u.ac.jp/relation/ngsk-ship"
+  },
+  {
+   "id": "MV-0673",
+   "name": "Nancy Foster",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/nancy-foster"
+  },
+  {
+   "id": "MV-0680",
+   "name": "E/V Nautilus",
+   "url": "https://nautiluslive.org/tech/ev-nautilus"
+  },
+  {
+   "id": "MV-0689",
+   "name": "Neeskay",
+   "url": "https://uwm.edu/freshwater/research/fleet-and-facilities/fleet-research-vessels/"
+  },
+  {
+   "id": "MV-0694",
+   "name": "Nereus",
+   "url": "https://www.gu.se/en/tjarno/study-and-work/ships"
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "url": "https://northern-survey.com/en/ship/mv-franklin/"
+  },
+  {
+   "id": "MV-0709",
+   "name": "Northern Karoline",
+   "url": "https://northern-survey.com/en/ship/mv-karoline/"
+  },
+  {
+   "id": "MV-0710",
+   "name": "Northern Maria",
+   "url": "https://northern-survey.com/en/ship/northern-maria/"
+  },
+  {
+   "id": "MV-0711",
+   "name": "Northern Victoria",
+   "url": "https://northern-survey.com/en/ship/northern-victoria/"
+  },
+  {
+   "id": "MV-0713",
+   "name": "Noruega",
+   "url": "https://www.ipma.pt/en/navios/noruega/index.jsp#:~:text=This%20vessel%20has%20laboratories%20of%20hydrography%2C%20biology%2C,bottom%20trawling%20and%20pelagic%20trawling.%20State:%20Operational."
+  },
+  {
+   "id": "MV-0716",
+   "name": "Novus",
+   "url": "https://leewaymarine.ca/vessels/rv-novus"
+  },
+  {
+   "id": "MV-0721",
+   "name": "Nucella",
+   "url": "https://dmc.umaine.edu/facilities/research-vessels/"
+  },
+  {
+   "id": "MV-0730",
+   "name": "Ocean Resolution",
+   "url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=3"
+  },
+  {
+   "id": "MV-0733",
+   "name": "Ocean Surveyor",
+   "url": "https://www.sgu.se/en/products/sgus-research-vessels/facts-about-ocean-surveyor/"
+  },
+  {
+   "id": "MV-0734",
+   "name": "Ocean Titan",
+   "url": "https://psgllc.com/vessels/ocean-rover-2/"
+  },
+  {
+   "id": "MV-0751",
+   "name": "Okeanos Explorer",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer"
+  },
+  {
+   "id": "MV-0754",
+   "name": "Onnuri",
+   "url": "https://www.kiost.ac.kr/eng/sub02_05_02.do"
+  },
+  {
+   "id": "MV-0763",
+   "name": "Oscar Dyson",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-dyson"
+  },
+  {
+   "id": "MV-0764",
+   "name": "Oscar Elton Sette",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/oscar-elton-sette"
+  },
+  {
+   "id": "MV-0766",
+   "name": "Oshoro Maru",
+   "url": "https://www2.fish.hokudai.ac.jp/ships/en/oshoro-maru/"
+  },
+  {
+   "id": "MV-0772",
+   "name": "Oyarvide",
+   "url": "https://www.globalseas.com/vessels/mt-mitchell/"
+  },
+  {
+   "id": "MV-0778",
+   "name": "Palmetto",
+   "url": "https://www.dnr.sc.gov/marine/mrri/vessels/palmetto.html"
+  },
+  {
+   "id": "MV-0780",
+   "name": "Paragon",
+   "url": "https://www.mbari.org/our-work/ships/r-v-paragon/"
+  },
+  {
+   "id": "MV-0782",
+   "name": "Parke Snavely",
+   "url": "https://www.usgs.gov/centers/pcmsc/science/pcmsc-research-vessel-parke-snavely"
+  },
+  {
+   "id": "MV-0795",
+   "name": "Phantom 300",
+   "url": "https://uncw.edu/research/major-programs/undersea-vehicles/equipment"
+  },
+  {
+   "id": "MV-0803",
+   "name": "Pisces",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/pisces"
+  },
+  {
+   "id": "MV-0810",
+   "name": "Pluteus",
+   "url": "https://naturalsciences.uoregon.edu/OIMB/research/boats"
+  },
+  {
+   "id": "MV-0822",
+   "name": "Polarstern",
+   "url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-polarstern"
+  },
+  {
+   "id": "MV-0832",
+   "name": "Prince Madog",
+   "url": "https://www.bangor.ac.uk/sos/the-rv-prince-madog"
+  },
+  {
+   "id": "MV-0858",
+   "name": "Puerto Deseado",
+   "url": "https://www.conicet.gov.ar/our-vessels/#:~:text=From%202009%2C%20the%20Puerto%20Deseado%20Oceanographic%20Vessel,from%20all%20over%20the%20country%20have%20participated."
+  },
+  {
+   "id": "MV-0859",
+   "name": "Pugettia",
+   "url": "https://naturalsciences.uoregon.edu/OIMB/research/boats"
+  },
+  {
+   "id": "MV-0871",
+   "name": "R/V Skagerak",
+   "url": "https://www.gu.se/en/skagerak"
+  },
+  {
+   "id": "MV-0873",
+   "name": "Rachel Carson",
+   "url": "https://www.mbari.org/our-work/ships/r-v-rachel-carson/"
+  },
+  {
+   "id": "MV-0874",
+   "name": "Rachel Carson",
+   "url": "https://www.ocean.washington.edu/story/RV_Rachel_Carson"
+  },
+  {
+   "id": "MV-0882",
+   "name": "Reuben Lasker",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/reuben-lasker"
+  },
+  {
+   "id": "MV-0891",
+   "name": "Robert Gray",
+   "url": "https://www.voyagersclub.org/about/ship"
+  },
+  {
+   "id": "MV-0894",
+   "name": "Ronald H. Brown",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/ronald-h-brown"
+  },
+  {
+   "id": "MV-0900",
+   "name": "Russell Davis Light",
+   "url": "https://apl.uw.edu/about/vessels.php"
+  },
+  {
+   "id": "MV-0906",
+   "name": "Sagar Kanya",
+   "url": "https://ncpor.res.in/pages/view/248/167-orv-sagar-kanya"
+  },
+  {
+   "id": "MV-0910",
+   "name": "Sagar Sampada",
+   "url": "https://www.cmlre.gov.in/research-vessel/forv-sagar-sampada/about-sampada"
+  },
+  {
+   "id": "MV-0923",
+   "name": "Savannah",
+   "url": "https://www.skio.uga.edu/marine-ops-2/rv-savannah-2/"
+  },
+  {
+   "id": "MV-0942",
+   "name": "Seafoam",
+   "url": "https://www.rvseafoam.com/"
+  },
+  {
+   "id": "MV-0943",
+   "name": "Seahawk",
+   "url": "https://uncw.edu/research/centers/marine-science/facilities/vessels/rv-seahawk"
+  },
+  {
+   "id": "MV-0958",
+   "name": "Sepia",
+   "url": "https://www.mba.ac.uk/our-facilities/research-vessels/"
+  },
+  {
+   "id": "MV-0959",
+   "name": "Seth Green",
+   "url": "https://extapps.dec.ny.gov/docs/fish_marine_pdf/sethgreen.pdf"
+  },
+  {
+   "id": "MV-0965",
+   "name": "Shearwater",
+   "url": "https://channelislands.noaa.gov/research/vessels.html"
+  },
+  {
+   "id": "MV-0966",
+   "name": "Sheila B.",
+   "url": "https://mlml.sjsu.edu/marineops/rv-sheila-b/"
+  },
+  {
+   "id": "MV-0968",
+   "name": "Shenu",
+   "url": "https://www.conicet.gov.ar/our-vessels/"
+  },
+  {
+   "id": "MV-0976",
+   "name": "Shinsei Maru",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-1001",
+   "name": "Soliton",
+   "url": "https://www.mtu.edu/greatlakes/shared-facilities/marine/soliton/"
+  },
+  {
+   "id": "MV-1004",
+   "name": "Sonne",
+   "url": "https://www.geomar.de/en/research-vessels/german-research-vessels/rv-sonne"
+  },
+  {
+   "id": "MV-1007",
+   "name": "Soyo Maru",
+   "url": "https://www.fra.go.jp/home/about/ship/soyo.html"
+  },
+  {
+   "id": "MV-1011",
+   "name": "State of Michigan",
+   "url": "https://www.nmc.edu/maritime/about/facilities-vessels.html"
+  },
+  {
+   "id": "MV-1022",
+   "name": "Storm Petrel",
+   "url": "https://olympiccoast.noaa.gov/science/assets/"
+  },
+  {
+   "id": "MV-1025",
+   "name": "Sturgeon",
+   "url": "https://www.usgs.gov/centers/great-lakes-science-center/research-vessel-sturgeon"
+  },
+  {
+   "id": "MV-1036",
+   "name": "Svea",
+   "url": "https://www.slu.se/research-vessel"
+  },
+  {
+   "id": "MV-1042",
+   "name": "Søløven",
+   "url": "https://os-energy.de/flotte/soloven/"
+  },
+  {
+   "id": "MV-1048",
+   "name": "Tangaroa",
+   "url": "https://niwa.co.nz/vessels/rv-tangaroa"
+  },
+  {
+   "id": "MV-1052",
+   "name": "Tara",
+   "url": "https://fondationtaraocean.org/en/schooner/tara-schooner/"
+  },
+  {
+   "id": "MV-1064",
+   "name": "Thomas Jefferson",
+   "url": "https://www.omao.noaa.gov/marine-operations/ships/thomas-jefferson"
+  },
+  {
+   "id": "MV-1070",
+   "name": "Tidewater",
+   "url": "https://www.vims.edu/research/marine_ops/vessel_ops/vessel_gallery/rv_tidewater/"
+  },
+  {
+   "id": "MV-1071",
+   "name": "Tiglax",
+   "url": "https://www.fws.gov/Tiglax"
+  },
+  {
+   "id": "MV-1075",
+   "name": "Titan Endeavour",
+   "url": "https://gardline.com/about-us/fleet-equipment?view=grid&fo=false&iv=false&sbid=&sb=&sd=a&sbm=&sq=&sbd=&of=0&p=3"
+  },
+  {
+   "id": "MV-1077",
+   "name": "Tom Crean",
+   "url": "https://www.marine.ie/site-area/infrastructure-facilities/research-vessels/tom-crean"
+  },
+  {
+   "id": "MV-1079",
+   "name": "Tommy Munro",
+   "url": "https://www.usm.edu/vessels/rv-tommy-munro.php"
+  },
+  {
+   "id": "MV-1089",
+   "name": "Trygve Braarud",
+   "url": "https://www.mn.uio.no/ibv/english/research/infrastructure/facilities/life-science/research-stations-vessels/research-vessels/index.html"
+  },
+  {
+   "id": "MV-1093",
+   "name": "Ukpik",
+   "url": "https://rvukpik.com/r%2Fv-ukpik"
+  },
+  {
+   "id": "MV-1102",
+   "name": "Ushio maru",
+   "url": "https://www2.fish.hokudai.ac.jp/ships/en/ushio-maru/"
+  },
+  {
+   "id": "MV-1117",
+   "name": "Virginia",
+   "url": "https://www.vims.edu/research/marine_ops/vessel_ops/vessel_gallery/rv_virginia/"
+  },
+  {
+   "id": "MV-1133",
+   "name": "Weatherbird II",
+   "url": "https://www.fio.usf.edu/research-vessels/r-v-weatherbird-ii/"
+  },
+  {
+   "id": "MV-1135",
+   "name": "Wega",
+   "url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/bsh-schiffe_node.html"
+  },
+  {
+   "id": "MV-1139",
+   "name": "Western Flyer",
+   "url": "https://www.fio.usf.edu/research-vessels/r-v-western-flyer/"
+  },
+  {
+   "id": "MV-1142",
+   "name": "Whale Song",
+   "url": "https://www.cwr.org.au/about-us/2-4-r-v-whale-song.html"
+  },
+  {
+   "id": "MV-1147",
+   "name": "William Scandling",
+   "url": "https://www.hws.edu/centers/finger-lakes-institute/william-scandling.aspx"
+  },
+  {
+   "id": "MV-1165",
+   "name": "Yellowfin",
+   "url": "https://www.scmi.net/r-v-yellowfin/"
+  },
+  {
+   "id": "MV-1168",
+   "name": "Yokosuka",
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+  },
+  {
+   "id": "MV-1169",
+   "name": "Yoldia",
+   "url": "https://www.su.se/stockholm-university-baltic-sea-centre/infrastructure/research-vessels?open-collapse-boxes=ccbd-bookingandpricing,contact,ccbd-rvyoldia"
+  },
+  {
+   "id": "MV-1172",
+   "name": "Zephyr",
+   "url": "https://zephyrnw.com/"
+  },
+  {
+   "id": "MV-1175",
+   "name": "Zoea",
+   "url": "https://spmc.wwu.edu/research-vessels"
+  },
+  {
+   "id": "MV-1183",
+   "name": "Mirai II",
+   "url": "https://www.jamstec.go.jp/parv/e/overview/"
+  },
+  {
+   "id": "MV-1184",
+   "name": "Kaiyo Maru (2023)",
+   "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
+  },
+  {
+   "id": "MV-1185",
+   "name": "Heiyo",
+   "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+  },
+  {
+   "id": "MV-1186",
+   "name": "Koyo",
+   "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
+  },
+  {
+   "id": "MV-1187",
+   "name": "Kotaka Maru",
+   "url": "https://www.fra.go.jp/home/about/ship/kotaka.html"
+  },
+  {
+   "id": "MV-1188",
+   "name": "Toyoshio Maru",
+   "url": "https://www.hiroshima-u.ac.jp/en/gsbs/about/facilities/toyoshiomaru"
+  }
+ ]
+}

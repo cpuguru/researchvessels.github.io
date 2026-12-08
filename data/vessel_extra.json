@@ -213,11 +213,6 @@
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45CV/"
     },
     {
-     "label": "VesselConnect ID",
-     "value": "319",
-     "source_url": "https://vesselconnect.org/vessels/319"
-    },
-    {
      "label": "Merged record",
      "value": "MV-0192",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45CV/"
@@ -765,11 +760,6 @@
      "label": "ICES platform code",
      "value": "45TC",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45TC/"
-    },
-    {
-     "label": "VesselConnect ID",
-     "value": "1187",
-     "source_url": "https://vesselconnect.org/vessels/1187"
     },
     {
      "label": "Wikidata",
@@ -1355,11 +1345,6 @@
      "label": "NOAA ship code",
      "value": "EX (cruise IDs EX####)",
      "source_url": "https://scsshore.noaa.gov/FSDB/ShipStats?shipName=Okeanos+Explorer"
-    },
-    {
-     "label": "VesselConnect ID",
-     "value": "991",
-     "source_url": "https://vesselconnect.org/vessels/991"
     },
     {
      "label": "R2R vessel",
@@ -3078,11 +3063,6 @@
      "label": "R2R vessel",
      "value": "Ron Brown (40 cruises, 2008–2015; 25 with navigation)",
      "source_url": "https://www.rvdata.us/search/vessel/Ron%20Brown"
-    },
-    {
-     "label": "VesselConnect ID",
-     "value": "221",
-     "source_url": "https://vesselconnect.org/vessels/221"
     }
    ],
    "specs": [
@@ -4444,7 +4424,7 @@
     },
     {
      "label": "Gross tonnage",
-     "value": "2,291 (NIWA); the directory had 2,282 from VesselConnect",
+     "value": "2,291 (NIWA)",
      "source_url": "https://niwa.co.nz/vessels/rv-tangaroa"
     },
     {
@@ -4529,8 +4509,7 @@
    "identifiers": [
     {
      "label": "IMO number",
-     "value": "9968372",
-     "source_url": "https://vesselconnect.org/vessels/1113"
+     "value": "9968372"
     }
    ],
    "specs": [
