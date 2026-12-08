@@ -89,7 +89,7 @@ ok('hidden vessel MV-1092 is Sentry / AUV with former UAV Sentry',sentryV&&sentr
 ok('hidden vessel MV-0280 is DSL-120A / towed with former ROV name',dslV&&dslV.name==='DSL-120A'&&dslV.vehicle_class==='towed'&&(dslV.former_names||[]).includes('DSL-120A (ROV)'));
 const gaveshani=vessels.find(v=>v.id==='MV-0350');
 ok('Gaveshani operator is the institute name without markdown asterisks',
-  gaveshani&&gaveshani.operator==='National institute of Oceanography'
+  gaveshani&&gaveshani.operator==='National Institute of Oceanography'
   &&!/\*\*/.test(gaveshani.operator||'')
   &&gaveshani.operator.indexOf('Not longer')<0
   &&gaveshani.operator.indexOf('No longer')<0);
