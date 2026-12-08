@@ -240,7 +240,33 @@ for(let i=0;i<20;i++){
   await sleep(200);
 }
 ok('turning off U.S. waters AIS hides that layer before the worldwide popup click',aisOff&&aisOff.on===false&&aisOff.vis==='none',aisOff);
-const mapPop=await ev(`(()=>{const map=window.__rvMap;document.querySelectorAll('.maplibregl-popup').forEach(el=>el.remove());const feats=map.queryRenderedFeatures({layers:['aisg-hit','aisg-pt']});const f=feats.find(x=>x.geometry);if(!f)return {none:true,n:feats.length};const c=f.geometry.type==='Point'?f.geometry.coordinates:(f.geometry.coordinates[0]||f.geometry.coordinates);const px=map.project(c);const canvas=map.getCanvas();const r=canvas.getBoundingClientRect();canvas.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+px.x,clientY:r.top+px.y}));const el=document.querySelector('.maplibregl-popup-content');return {text:el?el.innerText:null,imgs:document.querySelectorAll('.maplibregl-popup img, .maplibregl-popup script').length}})()`);
+const mapPop=await ev(`(()=>{
+  const map=window.__rvMap;const P=window.__rvMapParse;
+  document.querySelectorAll('.maplibregl-popup').forEach(el=>el.remove());
+  const order=(P&&P.LINE_CLICK_ORDER)||['cruise-lines-hit','cruise-lines','aisg-hit','aisg-pt'];
+  const layers=order.filter(l=>map.getLayer(l)&&map.getLayoutProperty(l,'visibility')!=='none');
+  const coord=g=>{
+    if(!g)return null;
+    if(g.type==='Point')return g.coordinates;
+    if(g.type==='LineString')return g.coordinates&&g.coordinates[0];
+    if(g.type==='MultiLineString')return g.coordinates&&g.coordinates[0]&&g.coordinates[0][0];
+    return Array.isArray(g.coordinates)&&typeof g.coordinates[0]==='number'?g.coordinates:null;
+  };
+  const feats=map.queryRenderedFeatures({layers:['aisg-hit','aisg-pt']});
+  let hit=null;
+  for(const f of feats){
+    const c=coord(f.geometry);if(!c||typeof c[0]!=='number')continue;
+    const px=map.project(c);
+    const at=map.queryRenderedFeatures(px,{layers});
+    const pick=P&&P.pickLineClick?P.pickLineClick(at,order):(at&&at[0]);
+    const id=pick&&pick.layer&&pick.layer.id;
+    if(id==='aisg-hit'||id==='aisg-pt'){hit=px;break}
+  }
+  if(!hit)return {none:true,n:feats.length};
+  map.fire('click',{point:hit,lngLat:map.unproject(hit)});
+  const el=document.querySelector('.maplibregl-popup-content');
+  return {text:el?el.innerText:null,imgs:document.querySelectorAll('.maplibregl-popup img, .maplibregl-popup script').length};
+})()`);
 ok('a worldwide track popup names the ship and the UTC dates as text',mapPop&&/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z/.test(mapPop.text||'')&&/AIS position data/.test(mapPop.text||'')&&mapPop.imgs===0&&mapPop.text.length>12,mapPop);
 await ev(`document.getElementById('ais-on').click()`);
 await sleep(800);
