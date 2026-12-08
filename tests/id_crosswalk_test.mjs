@@ -49,7 +49,7 @@ ok('sources file is dated 2026-12-04 and names each field source',
 ok('fill counts moved off the old wiki field',
   sources.counts.before.wiki===229&&sources.counts.before.ices===101&&sources.counts.after.wiki===0&&sources.counts.after.wikipedia===112&&sources.counts.after.wikidata===410&&sources.counts.after.ices===393&&sources.counts.after.wod===285&&sources.counts.after.imo===460&&sources.counts.after.mmsi===550&&sources.counts.after.cs===654);
 ok('review file keeps the rows that were not applied, including both candidates',
-  review.as_of==='2026-12-04'&&review.count===review.conflicts.length&&review.count===50
+  review.as_of==='2026-12-04'&&review.count===review.conflicts.length&&review.count===51
   &&review.conflicts.some(c=>c.id==='MV-0247'&&c.field==='ices'&&c.candidates.length===2&&c.candidates.some(x=>x.value==='32I1')&&c.candidates.some(x=>x.value==='31JD')&&/Ocean Starr/.test(c.verification||''))
   &&review.conflicts.some(c=>c.id==='MV-0666'&&c.field==='imo'&&c.existing==='1093092'));
 ok('Africana call sign transposition is corrected and the typo is not stored as a former call sign',
