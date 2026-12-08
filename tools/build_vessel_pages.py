@@ -577,6 +577,7 @@ def social_meta(title: str, description: str, url: str) -> str:
     """Open Graph and Twitter card tags. Image is the site photo of R/V Hugh R. Sharp."""
     return (
         f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:locale" content="en">\n'
         f'<meta property="og:title" content="{esc(title)}">\n'
         f'<meta property="og:description" content="{esc(description)}">\n'
         f'<meta property="og:url" content="{esc(url)}">\n'
@@ -905,6 +906,7 @@ def page_json_ld(
     vehicle["additionalType"] = additional_type(vessel)
     vehicle["url"] = canonical
     vehicle["mainEntityOfPage"] = canonical
+    vehicle["inLanguage"] = "en"
     vehicle["description"] = description
     if vessel.get("cs"):
         vehicle["callSign"] = str(vessel.get("cs"))
@@ -932,6 +934,7 @@ def page_json_ld(
         "@id": canonical,
         "url": canonical,
         "name": name + " · ResearchVessels.org",
+        "inLanguage": "en",
         "isPartOf": {"@id": DATASET_ID},
         "mainEntity": {"@id": vehicle_id},
         "breadcrumb": {"@id": breadcrumb_id},
@@ -1950,6 +1953,7 @@ def stub_html(cat: Catalog, vid: str) -> str:
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="{STUB_CSP}">
 <title>This page has moved · ResearchVessels.org</title>
+<meta property="og:locale" content="en">
 <link rel="canonical" href="{esc(canonical)}">
 <script src="/assets/legacy-redirect.js" data-target="{esc(target)}"></script>
 <noscript><meta http-equiv="refresh" content="0;url={esc(target)}"></noscript>
@@ -2170,6 +2174,14 @@ def self_test() -> int:
         and "Vehicle" in atl_types
         and "BreadcrumbList" in atl_types
         and "WebPage" in atl_types,
+    )
+    atl_page = ld_node(atlantis, "WebPage") or {}
+    check_case(
+        "atlantis english locale",
+        'lang="en"' in atlantis_html
+        and 'property="og:locale" content="en"' in atlantis_html
+        and atl_v.get("inLanguage") == "en"
+        and atl_page.get("inLanguage") == "en",
     )
     check_case(
         "atlantis identifiers",

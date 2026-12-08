@@ -1,6 +1,5 @@
 /* UI strings for the operator equipment editor and the public equipment section.
-   English only for now. To add a language, copy this file to strings.<lang>.js with the same keys
-   and load it after this one; missing keys fall back to English. {name} placeholders are filled as plain text. */
+   English is the site language. {name} placeholders are filled as plain text. */
 window.RV_STRINGS=Object.assign(window.RV_STRINGS||{},{
  'eq.public.title':'On-board equipment',
  'eq.public.intro':'Scientific equipment, handling gear, labs and systems, maintained by the operator. Each category shows when it was last updated; each item shows its source.',
