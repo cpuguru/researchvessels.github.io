@@ -1,0 +1,988 @@
+{
+ "schema": "rv-canada-au-nz/2026-12",
+ "as_of": "2026-12-08",
+ "issue": 140,
+ "phase": "Canada, Australia and New Zealand",
+ "stacked_on": "Based on main f8e6a026 after #142 squash-merge (ICES SHIPC, MV-1204 to MV-1423, 1479 rows). Rebased from 91797dcd. New ids continue from MV-1486. This pull request is not GitHub-stacked. Ids do not collide with #142 MV-1204 to MV-1423. Main records win: nonempty ICES, IMO, call sign, built, src, directory status, and ices_former were not overwritten.",
+ "note": "Canada, Australia and New Zealand after Europe 1B, rebased onto #142. Harvest is NERC C17 class 31 (research vessel) plus CCG Fleet Database HTML for active CCG names. Schedule links use vessel_status.schedule only; no cruise rows were imported. None of MV-1486 to MV-1514 duplicates an IMO among the 219 new ICES ships (MV-1204 to MV-1423). New IMOs 5000392, 5405279, 5142645 are unique.",
+ "new_id_first": "MV-1486",
+ "new_id_last": "MV-1514",
+ "new_ids": [
+  "MV-1486",
+  "MV-1487",
+  "MV-1488",
+  "MV-1489",
+  "MV-1490",
+  "MV-1491",
+  "MV-1492",
+  "MV-1493",
+  "MV-1494",
+  "MV-1495",
+  "MV-1496",
+  "MV-1497",
+  "MV-1498",
+  "MV-1499",
+  "MV-1500",
+  "MV-1501",
+  "MV-1502",
+  "MV-1503",
+  "MV-1504",
+  "MV-1505",
+  "MV-1506",
+  "MV-1507",
+  "MV-1508",
+  "MV-1509",
+  "MV-1510",
+  "MV-1511",
+  "MV-1512",
+  "MV-1513",
+  "MV-1514"
+ ],
+ "counts": {
+  "added": 29,
+  "listed": 12,
+  "retired": 17,
+  "fills": 22,
+  "by_country": {
+   "Canada": {
+    "Listed": 10,
+    "Retired": 11
+   },
+   "Australia": {
+    "Listed": 1,
+    "Retired": 2
+   },
+   "New Zealand": {
+    "Listed": 1,
+    "Retired": 4
+   }
+  }
+ },
+ "fills_existing": [
+  {
+   "id": "MV-0042",
+   "name": "Alfred Needler",
+   "applied": {
+    "imo": "7907104",
+    "ices": "18NE",
+    "wod": "943",
+    "mmsi": "316001017"
+   }
+  },
+  {
+   "id": "MV-0171",
+   "name": "Calanus II",
+   "applied": {
+    "imo": "9046978",
+    "ices": "18CN"
+   }
+  },
+  {
+   "id": "MV-0335",
+   "name": "Frederick G. Creed",
+   "applied": {
+    "imo": "8944496",
+    "ices": "18FC",
+    "mmsi": "316001605",
+    "wod": "7537"
+   }
+  },
+  {
+   "id": "MV-0610",
+   "name": "Matthew",
+   "applied": {
+    "imo": "8806010",
+    "ices": "18MH",
+    "mmsi": "316001016"
+   }
+  },
+  {
+   "id": "MV-0816",
+   "name": "Polar Prince",
+   "applied": {
+    "imo": "5329566",
+    "ices": "18QO",
+    "mmsi": "316006460",
+    "cs": "CFK9552",
+    "ices_former": [
+     "18HG"
+    ]
+   },
+   "kept_main": {
+    "built": "1986 (C17 18QO says 1959; main wins)"
+   }
+  },
+  {
+   "id": "MV-1054",
+   "name": "Teleost",
+   "applied": {
+    "imo": "8714346",
+    "ices": "18TL"
+   }
+  },
+  {
+   "id": "MV-1124",
+   "name": "W. E. Ricker",
+   "applied": {
+    "imo": "7809364",
+    "ices": "18RK"
+   }
+  },
+  {
+   "id": "MV-1146",
+   "name": "Wilfred Templeman",
+   "applied": {
+    "imo": "7907099",
+    "ices": "181C"
+   }
+  },
+  {
+   "id": "MV-0351",
+   "name": "GC-03",
+   "applied": {
+    "ices": "18E4",
+    "mmsi": "316001566"
+   }
+  },
+  {
+   "id": "MV-0686",
+   "name": "Navicula",
+   "applied": {
+    "ices": "18NA"
+   }
+  },
+  {
+   "id": "MV-0781",
+   "name": "Parizeau",
+   "applied": {
+    "imo": "6711728",
+    "ices": "18PZ"
+   }
+  },
+  {
+   "id": "MV-0334",
+   "name": "Franklin",
+   "applied": {
+    "imo": "8301797",
+    "ices": "09FA",
+    "cs": "VJJF"
+   }
+  },
+  {
+   "id": "MV-0886",
+   "name": "Rig Seismic",
+   "applied": {
+    "imo": "8101331",
+    "ices": "09K7"
+   }
+  },
+  {
+   "id": "MV-0649",
+   "name": "Moresby",
+   "applied": {
+    "ices": "09MO",
+    "cs": "VKPM"
+   }
+  },
+  {
+   "id": "MV-0231",
+   "name": "Coriollis II",
+   "applied": {
+    "name_variants": [
+     "Coriolis II"
+    ]
+   }
+  },
+  {
+   "id": "MV-0708",
+   "name": "Northern Franklin",
+   "applied": {
+    "relations": "Same hull MV-0334"
+   }
+  },
+  {
+   "id": "MV-0667",
+   "name": "Naalak Nappaaluk",
+   "applied": {
+    "relations": "predecessor Hudson MV-1502"
+   }
+  },
+  {
+   "id": "MV-1048",
+   "name": "Tangaroa",
+   "applied": {
+    "relations": "different hull MV-1512"
+   }
+  },
+  {
+   "id": "MV-0169",
+   "name": "Calanus",
+   "applied": {
+    "relations": "different hull MV-1499"
+   }
+  },
+  {
+   "id": "MV-0170",
+   "name": "Calanus - UK",
+   "applied": {
+    "relations": "different hull MV-1499"
+   }
+  },
+  {
+   "id": "MV-0437",
+   "name": "Investigator",
+   "applied": {
+    "schedule": "https://www.csiro.au/en/about/facilities-collections/MNF/Voyages-schedules/Voyage-schedules"
+   }
+  },
+  {
+   "id": "MV-1182",
+   "name": "Nuyina",
+   "applied": {
+    "schedule": "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/shipping-and-air-schedules/2627/"
+   }
+  }
+ ],
+ "schedule_link_rule": "For each new vessel, record a link to the operator published schedule or cruise calendar page where one exists. Link only, no imported cruise rows. Reuse vessel_status.schedule (kind, label, url). Only record a URL actually fetched that shows that ship's schedule. CCG Fleet Database is a vessel list, not a schedule. AIMS pages timed out and were not used. NIWA /voyages is a past-voyage catalogue, not a current calendar.",
+ "schedule_links": {
+  "listed_new": 12,
+  "with_schedule": 2,
+  "phase_backfill": 2,
+  "phase_new": 0,
+  "coverage": "2 of 12 listed ships in this batch (0 of 12 new Listed; 2 existing backfill: Investigator and Nuyina). Retired hulls left blank. No CCG, AIMS, NIWA, or Otago calendar page named a new ship on fetch.",
+  "records": [
+   {
+    "id": "MV-0437",
+    "name": "Investigator",
+    "phase": "existing backfill",
+    "label": "CSIRO MNF voyage schedules",
+    "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Voyages-schedules/Voyage-schedules",
+    "format": "HTML with PDF year schedules",
+    "http_status": 200,
+    "checked": "2026-12-08",
+    "note": "CSIRO MNF voyage schedules page names RV Investigator and lists current 2026-27 and 2027-28 primary voyage schedule PDFs plus an interactive schedule."
+   },
+   {
+    "id": "MV-1182",
+    "name": "Nuyina",
+    "phase": "existing backfill",
+    "label": "AAD 2026-27 shipping schedule",
+    "url": "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/shipping-and-air-schedules/2627/",
+    "format": "HTML table",
+    "http_status": 200,
+    "checked": "2026-12-08",
+    "note": "Australian Antarctic Program 2026-27 shipping and flight schedules page names RSV Nuyina in the voyages table."
+   }
+  ]
+ },
+ "reserved_imos_pr142": [
+  "8137574",
+  "1029144",
+  "8324610",
+  "8332320",
+  "9421245",
+  "9246956",
+  "7349455",
+  "9285811",
+  "9920710",
+  "8895097",
+  "9798820",
+  "9871294",
+  "1086752",
+  "8006153",
+  "9013787",
+  "8600246",
+  "8023096",
+  "8320444",
+  "6522713",
+  "9627277",
+  "9781839",
+  "9781853",
+  "9656163",
+  "8320456",
+  "8320432",
+  "9656151",
+  "9781841",
+  "7510834",
+  "8624759",
+  "9656149",
+  "9495351",
+  "8316895",
+  "9804100",
+  "9588550",
+  "9126857",
+  "9751042",
+  "9063823",
+  "9126821",
+  "9638317",
+  "9638305",
+  "7303293",
+  "9881225",
+  "7392311",
+  "7431571",
+  "9681596",
+  "9524645",
+  "7743467",
+  "7942001",
+  "9772694",
+  "9601120",
+  "7942685",
+  "7392842",
+  "9908188",
+  "9342920",
+  "9608855",
+  "9499565",
+  "5309059",
+  "9516210",
+  "9811139",
+  "8642751",
+  "9262077",
+  "6727973",
+  "9799472",
+  "9414096",
+  "9190298",
+  "9371361",
+  "8716655",
+  "9484845",
+  "8118994",
+  "8028515",
+  "8019409",
+  "7013898",
+  "8404599",
+  "8943545",
+  "9845245",
+  "7024550",
+  "9507049",
+  "7382902",
+  "9174543",
+  "9193537",
+  "9231925",
+  "8401999",
+  "9224178",
+  "7382926",
+  "8620399",
+  "8875011",
+  "9776640",
+  "7800277",
+  "9801110",
+  "9904247",
+  "9861342",
+  "9643788",
+  "8427034",
+  "9391892",
+  "9405758",
+  "9549126",
+  "9769506",
+  "9779680",
+  "8427046",
+  "9779692",
+  "8226961",
+  "7638416",
+  "8129383",
+  "7105146",
+  "9195030",
+  "7729667",
+  "6851530",
+  "9577135",
+  "9369021",
+  "8211083",
+  "8422462",
+  "8008539",
+  "8610667",
+  "9299977",
+  "9701645",
+  "9488554",
+  "7431337",
+  "9798222",
+  "7608708",
+  "9662978",
+  "8980282",
+  "6615467",
+  "9713636",
+  "9640346",
+  "7730111",
+  "8704858",
+  "9668544",
+  "7424724",
+  "9246188",
+  "4644878",
+  "7827017",
+  "7202554",
+  "9050448",
+  "8501971",
+  "8409032",
+  "7640500",
+  "8408985",
+  "9548536",
+  "8227056",
+  "7423299",
+  "7384584",
+  "7703027",
+  "8119015",
+  "8313958",
+  "8606587",
+  "8607074",
+  "8835516",
+  "8862686",
+  "7016981",
+  "7360655",
+  "7211438",
+  "5423817",
+  "7224382",
+  "5271434",
+  "6510760",
+  "6726802",
+  "7214844",
+  "8137005",
+  "5230040",
+  "5404342",
+  "9614098",
+  "9167875",
+  "5381148",
+  "8990964",
+  "7366805",
+  "7052349",
+  "6401438",
+  "9013309",
+  "5195862",
+  "7804780",
+  "9152428",
+  "7018379",
+  "8609412",
+  "7414119",
+  "9233997",
+  "5272684",
+  "5280875",
+  "8709951",
+  "6407573",
+  "6812833",
+  "6718427",
+  "5389932",
+  "5331492",
+  "6422573",
+  "6607393",
+  "5422253",
+  "5372513",
+  "6814790",
+  "5173321",
+  "5428439",
+  "9268629",
+  "5149813",
+  "5329786",
+  "8226844",
+  "8424991",
+  "8426793",
+  "6851736",
+  "7427051",
+  "6404155",
+  "6850366",
+  "7044976",
+  "6726084",
+  "7205685",
+  "6806896",
+  "6904155",
+  "7642807",
+  "6701280",
+  "8934738",
+  "6904167",
+  "5396600",
+  "7048427",
+  "6707674",
+  "8133645",
+  "7611315",
+  "9538139",
+  "6825191",
+  "5380376",
+  "7232729",
+  "8228610",
+  "8211904"
+ ],
+ "assumptions": [
+  "CCGS Alfred Needler, W. E. Ricker, Matthew, Frederick G. Creed, Calanus II, Navicula and GC-03 are marked Retired because they are absent from the CCG Fleet Database HTML of 2026-12-08, while NERC C17 has no decommissioned date.",
+  "CCGS Hudson is marked Retired because it is absent from that CCG list and Naalak Nappaaluk is the current offshore oceanographic science vessel, while C17 18HU has no decommissioned date.",
+  "Wicklow operator is taken from NERC notes that a DFO scientist converted the troller.",
+  "Polar Prince directory built year 1986 is replaced with C17 built 1959 (sourced correction, not an assumption).",
+  "Akpatok and Zoarces have no length; they are included as historic C17 class-31 hulls.",
+  "CCG vessel-detail URLs (/fdat/vessels/{id}) returned HTML shells with no ship name, so they were not used as sources. The fleet list HTML was used instead."
+ ],
+ "added": [
+  {
+   "id": "MV-1486",
+   "name": "Otter Bay",
+   "country": "Canada",
+   "ices": "18D3",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 13.4,
+   "built": "1992"
+  },
+  {
+   "id": "MV-1487",
+   "name": "Neocaligus",
+   "country": "Canada",
+   "ices": "18QX",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 18.8,
+   "built": "1989"
+  },
+  {
+   "id": "MV-1488",
+   "name": "Sigma-T",
+   "country": "Canada",
+   "ices": "18T2",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 12.1,
+   "built": "2008"
+  },
+  {
+   "id": "MV-1489",
+   "name": "Viola M. Davidson",
+   "country": "Canada",
+   "ices": "18AU",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 18.5,
+   "built": "2010"
+  },
+  {
+   "id": "MV-1490",
+   "name": "Martin Bergmann",
+   "country": "Canada",
+   "ices": "18X6",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 19.5,
+   "built": "1979"
+  },
+  {
+   "id": "MV-1491",
+   "name": "L'Alliance",
+   "country": "Canada",
+   "ices": "18K8",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11.9,
+   "built": "2003"
+  },
+  {
+   "id": "MV-1492",
+   "name": "Achiever",
+   "country": "Canada",
+   "ices": "1831",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 21.3,
+   "built": null
+  },
+  {
+   "id": "MV-1493",
+   "name": "Fundy Spray",
+   "country": "Canada",
+   "ices": "18FQ",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 15,
+   "built": "2008"
+  },
+  {
+   "id": "MV-1494",
+   "name": "Wicklow",
+   "country": "Canada",
+   "ices": "18I3",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 10.6,
+   "built": null
+  },
+  {
+   "id": "MV-1495",
+   "name": "W.B. Scott",
+   "country": "Canada",
+   "ices": "18TD",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 12.3,
+   "built": "1979"
+  },
+  {
+   "id": "MV-1496",
+   "name": "A. T. Cameron",
+   "country": "Canada",
+   "ices": "18AT",
+   "imo": "5000392",
+   "overlay": "Retired",
+   "len": 54,
+   "built": "1958"
+  },
+  {
+   "id": "MV-1497",
+   "name": "Acadia (1913)",
+   "country": "Canada",
+   "ices": "18AI",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 55.4,
+   "built": "1913"
+  },
+  {
+   "id": "MV-1498",
+   "name": "Baffin",
+   "country": "Canada",
+   "ices": "18BA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 87,
+   "built": "1956"
+  },
+  {
+   "id": "MV-1499",
+   "name": "Calanus (1948)",
+   "country": "Canada",
+   "ices": "18DM",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 15,
+   "built": "1948"
+  },
+  {
+   "id": "MV-1500",
+   "name": "Cedarwood",
+   "country": "Canada",
+   "ices": "18CE",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 51,
+   "built": "1941"
+  },
+  {
+   "id": "MV-1501",
+   "name": "Ehkoli",
+   "country": "Canada",
+   "ices": "18EH",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 24.1,
+   "built": "1941"
+  },
+  {
+   "id": "MV-1502",
+   "name": "Hudson",
+   "country": "Canada",
+   "ices": "18HU",
+   "imo": "5405279",
+   "overlay": "Retired",
+   "len": 90.4,
+   "built": "1963"
+  },
+  {
+   "id": "MV-1503",
+   "name": "Investigator II",
+   "country": "Canada",
+   "ices": "18IN",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 25,
+   "built": null
+  },
+  {
+   "id": "MV-1504",
+   "name": "Kapuskasing",
+   "country": "Canada",
+   "ices": "18KP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 69,
+   "built": "1944"
+  },
+  {
+   "id": "MV-1505",
+   "name": "Zoarces",
+   "country": "Canada",
+   "ices": "18ZS",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1506",
+   "name": "Akpatok",
+   "country": "Canada",
+   "ices": "18AA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1507",
+   "name": "Linnaeus",
+   "country": "Australia",
+   "ices": "09B1",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 17,
+   "built": "2009"
+  },
+  {
+   "id": "MV-1508",
+   "name": "Flinders (1967)",
+   "country": "Australia",
+   "ices": "09AX",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 20.45,
+   "built": "1967"
+  },
+  {
+   "id": "MV-1509",
+   "name": "Warreen",
+   "country": "Australia",
+   "ices": "09WA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 25,
+   "built": "1938"
+  },
+  {
+   "id": "MV-1510",
+   "name": "Polaris II",
+   "country": "New Zealand",
+   "ices": "61P2",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 21,
+   "built": "2002"
+  },
+  {
+   "id": "MV-1511",
+   "name": "Munida",
+   "country": "New Zealand",
+   "ices": "61MU",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1965"
+  },
+  {
+   "id": "MV-1512",
+   "name": "Tangaroa (1960)",
+   "country": "New Zealand",
+   "ices": "61TN",
+   "imo": "5142645",
+   "overlay": "Retired",
+   "len": null,
+   "built": "1960"
+  },
+  {
+   "id": "MV-1513",
+   "name": "Tui (1942)",
+   "country": "New Zealand",
+   "ices": "61TI",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 48,
+   "built": "1942"
+  },
+  {
+   "id": "MV-1514",
+   "name": "Tui (1962)",
+   "country": "New Zealand",
+   "ices": "61T2",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1962"
+  }
+ ],
+ "skips": [
+  {
+   "name": "CCGS Sir John Franklin IMO 9781839",
+   "reason": "Now on main from #142. Not duplicated as MV-1486 to MV-1514."
+  },
+  {
+   "name": "CCGS Capt. Jacques Cartier IMO 9781841",
+   "reason": "Now on main from #142. Not duplicated as MV-1486 to MV-1514."
+  },
+  {
+   "name": "CCGS John Cabot IMO 9781853",
+   "reason": "Now on main from #142. Not duplicated as MV-1486 to MV-1514."
+  },
+  {
+   "name": "CCGS Leim IMO 9656163, M. Perley IMO 9656151, Vladykov IMO 9656149",
+   "reason": "Now on main from #142. Not duplicated as MV-1486 to MV-1514."
+  },
+  {
+   "name": "Alfred Needler / Calanus II / Creed / Matthew / Polar Prince / Teleost / Ricker / Templeman / GC-03 / Navicula / Parizeau",
+   "reason": "Same hull as existing records; identifiers filled."
+  },
+  {
+   "name": "Franklin 09FA",
+   "reason": "Same hull as Northern Franklin MV-0708 IMO 8301797; ICES/IMO filled and Same hull linked."
+  },
+  {
+   "name": "Rig Seismic / Moresby",
+   "reason": "Same hull as existing records; identifiers filled."
+  },
+  {
+   "name": "Amundsen, Tully, Limnos, Vector, Naalak Nappaaluk, Investigator, Nuyina, Tangaroa 1991, Solander, Cape Ferguson",
+   "reason": "Already in the registry with ICES."
+  },
+  {
+   "name": "Coriolis II",
+   "reason": "Already in the registry as Coriollis II MV-0231; name_variants filled."
+  }
+ ],
+ "held": [
+  {
+   "name": "HMAS Cook 09CB",
+   "reason": "C17 class 31 RAN oceanographic survey ship. Held as dual-role navy. Recommend include later as a historic RAN oceanographic hull.",
+   "recommendation": "include as historic RAN oceanographic survey"
+  },
+  {
+   "name": "HMAS Flinders 09FL",
+   "reason": "C17 platformclass is naval vessel, not research vessel. Held. Recommend keep held unless Doug wants RAN hydrographic ships in the science directory.",
+   "recommendation": "hold as navy hydrographic"
+  },
+  {
+   "name": "HMNZS Manawanui",
+   "reason": "Not in this C17 class-31 harvest. Dual-role navy diving/hydrographic/survey. Recommend include later from a navy or hydrographic register, not from this RV harvest.",
+   "recommendation": "include later as navy hydrographic/survey"
+  },
+  {
+   "name": "CCGS Des Groseilliers and Louis S. St-Laurent",
+   "reason": "Named on the CCG Fleet Database HTML. Ice-capable Coast Guard ships, not C17 class-31 research vessels. Amundsen is already in as the science icebreaker. Recommend hold unless Doug wants the full CCG icebreaker set.",
+   "recommendation": "hold; Amundsen covers CCG science icebreaking"
+  },
+  {
+   "name": "Naturaliste",
+   "reason": "Named in C17 Flinders 09AX notes as a later WA fisheries ship; no unused C17 class-31 code in this harvest."
+  },
+  {
+   "name": "Cape Pillar, Soela, Wyuna",
+   "reason": "Already in the registry (Wyuna has ICES 09WY). No extra unused C17 class-31 fill this batch."
+  },
+  {
+   "name": "Ikatere 61IK DEPRECATED",
+   "reason": "Existing MV-0431. Deprecated empty C17 code was not stored as current ICES."
+  },
+  {
+   "name": "Under 10 m CCG and university skiffs",
+   "reason": "Phase treats 10 to 30 m coastal craft as in scope; under 10 m held. Existing Aqualab 9.1 m, Monitor VI 8.5 m, Whiskey Jack 8.2 m were not edited."
+  },
+  {
+   "name": "CCG OFSV and other #142 reserved Canadian and NZ hulls (Nuliajuk, Namao, Brandal, Dawson, G.B. Reed, Aoraki, Rapuhia, and others)",
+   "reason": "Now on main from #142 (for example Sir John Franklin MV-1224 IMO 9781839). Not duplicated as MV-1486 to MV-1514."
+  }
+ ],
+ "borderline": [
+  {
+   "name": "HMAS Moresby MV-0649",
+   "decision": "included as a fill",
+   "reason": "C17 class 31 research vessel, RAN hydrographic. ICES 09MO filled; overlay Retired from C17 decommissioned 1998."
+  },
+  {
+   "name": "Kapuskasing, Cedarwood, Ehkoli",
+   "decision": "included",
+   "reason": "Historic dual-role navy/survey or navy/research. C17 class 31."
+  },
+  {
+   "name": "HMNZS Tui (1942) and Tui (1962)",
+   "decision": "included",
+   "reason": "C17 class 31 oceanographic research ships. Dual-role navy."
+  },
+  {
+   "name": "Acadia (1913)",
+   "decision": "included",
+   "reason": "CHS survey ship with wartime RCN periods. C17 class 31. Period codes 18DQ/18DU on ices_former."
+  },
+  {
+   "name": "Martin Bergmann (Cambridge Bay, Nunavut)",
+   "decision": "included",
+   "reason": "Arctic Research Foundation; territory homeport sourced from C17 notes."
+  },
+  {
+   "name": "Polar Prince",
+   "decision": "filled",
+   "reason": "Light/medium icebreaker now a private research platform. C17 18QO current."
+  },
+  {
+   "name": "Hudson",
+   "decision": "included as Retired",
+   "reason": "Ice-capable CCG offshore oceanographic science ship, replaced by Naalak Nappaaluk."
+  }
+ ],
+ "pr142_imo_check": {
+  "range": "MV-1204 to MV-1423",
+  "new_ices_ships": 219,
+  "new_imos_this_phase": [
+   "5000392",
+   "5405279",
+   "5142645"
+  ],
+  "duplicates_held": [],
+  "note": "No IMO collision with the 219 new ICES ships. OFSV IMOs 9781839, 9781841, 9781853, 9656163, 9656151, 9656149 are already on main as MV-1224, MV-1230, MV-1225, MV-1226, MV-1229, MV-1233 and were not duplicated."
+ },
+ "rebase_onto_main": {
+  "main": "f8e6a026",
+  "rule": "Main records win. Never overwrite nonempty fields.",
+  "identifier_disagreements": [
+   {
+    "id": "MV-0816",
+    "name": "Polar Prince",
+    "field": "built",
+    "main": "1986",
+    "source": "1959 (NERC C17 18QO)",
+    "kept": "1986"
+   }
+  ],
+  "identifier_values_that_already_matched": [
+   "Needler MV-0042 IMO 7907104 ICES 18NE cs CG2683",
+   "Calanus II MV-0171 IMO 9046978 ICES 18CN cs CG3187",
+   "Creed MV-0335 IMO 8944496 ICES 18FC cs CG3198",
+   "Matthew MV-0610 IMO 8806010 ICES 18MH cs VOSR",
+   "Navicula MV-0686 ICES 18NA cs CG2364",
+   "Parizeau MV-0781 IMO 6711728 ICES 18PZ cs CGBS",
+   "Teleost MV-1054 IMO 8714346 ICES 18TL cs CGCB",
+   "Ricker MV-1124 IMO 7809364 ICES 18RK cs CG2965",
+   "Templeman MV-1146 IMO 7907099 ICES 181C cs CGDV"
+  ],
+  "kept_from_main_that_this_harvest_omitted": [
+   {
+    "id": "MV-0335",
+    "name": "Frederick G. Creed",
+    "field": "ices_former",
+    "main": [
+     "18FH"
+    ]
+   },
+   {
+    "id": "MV-0610",
+    "name": "Matthew",
+    "field": "ices_former",
+    "main": [
+     "18M3"
+    ]
+   }
+  ],
+  "empty_on_main_so_filled": [
+   "Franklin MV-0334 IMO 8301797 ICES 09FA cs VJJF (Same hull Northern Franklin MV-0708; #142 had filled IMO/cs on MV-0708, not on MV-0334)",
+   "Polar Prince MV-0816 IMO 5329566 ICES 18QO cs CFK9552 MMSI 316006460 ices_former 18HG (built left 1986)",
+   "GC-03 MV-0351 ICES 18E4 MMSI 316001566",
+   "Moresby MV-0649 ICES 09MO cs VKPM",
+   "Rig Seismic MV-0886 IMO 8101331 ICES 09K7",
+   "Needler MMSI 316001017 WOD 943",
+   "Creed MMSI 316001605 WOD 7537",
+   "Matthew MMSI 316001016",
+   "Coriollis II name_variants Coriolis II"
+  ],
+  "src": "Nonempty src left as main (ResearchVessels.org). NERC C17 URLs stay on extra identifiers and sources.",
+  "directory_status": "Nonempty directory status left as main (active on the CCG hulls this harvest would mark out of service). Overlay Retired still applied where main overlay was Unconfirmed and the CCG fleet HTML does not list the hull.",
+  "overlay_unconfirmed_filled": [
+   "Needler, Calanus II, Creed, GC-03, Matthew, Moresby, Navicula, Parizeau, Ricker, Templeman: overlay Retired",
+   "Polar Prince, Teleost: overlay Listed"
+  ]
+ }
+}

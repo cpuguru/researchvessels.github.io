@@ -22,7 +22,7 @@ ok('Phase 1B review: ids MV-1443 to MV-1485, based on main after #145, EurOcean 
   &&/based on main/i.test(PHASE.stacked_on)&&/PR #145/.test(PHASE.stacked_on)&&!/stacked on PR/i.test(PHASE.stacked_on)
   &&/EurOcean publishes no stated licence/.test(PHASE.eurocean_licence)
   &&PHASE.counts.added===43&&!NEW.some(id=>B[id]&&B[id].country==='Russia')
-  &&!B['MV-1486']);
+  &&!NEW.includes('MV-1486'));
 
 ok('vessel file includes the 43 new ids and they do not collide with #142 or Phase 1A',
   VES.length===vesselRecords(__ROOT).raw&&NEW.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===VES.length

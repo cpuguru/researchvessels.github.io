@@ -31,11 +31,11 @@ const icesN=vessels.filter(v=>v.ices).length;
 const formerN=vessels.filter(v=>v.ices_former).length;
 
 ok('vessels.js matches vessels.json',JSON.stringify(fromJs)===JSON.stringify(vessels));
-ok('directory is 1479 with MV-1204 through MV-1423 in the array except alias MV-1249',
-  vessels.length===1479&&newShips.length===219&&newShips[0].id==='MV-1204'&&newShips[newShips.length-1].id==='MV-1423'
+ok('directory includes MV-1204 through MV-1423 except alias MV-1249',
+  vessels.length>=1479&&newShips.length===219&&newShips[0].id==='MV-1204'&&newShips[newShips.length-1].id==='MV-1423'
   &&!by['MV-1249']&&new Set(vessels.map(v=>v.id)).size===vessels.length
   &&newShips.every(v=>v.id!=='MV-1249'));
-ok('ICES and ices_former counts after the SHIPC pass',icesN===698&&formerN===62);
+ok('ICES and ices_former counts after the SHIPC pass are at least the #142 totals',icesN>=698&&formerN>=62,{icesN,formerN});
 ok('MV-1249 is an alias of MV-0060 and is not a live directory, map, or api/v1 ship',
   extra.aliases&&extra.aliases['MV-1249']==='MV-0060'
   &&typeof extra.alias_notes['MV-1249']==='string'&&extra.alias_notes['MV-1249'].includes('alias')

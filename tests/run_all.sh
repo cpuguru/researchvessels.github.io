@@ -91,6 +91,7 @@ run imo_collision_test timeout 60 node tests/imo_collision_test.mjs
 run ices_shipc_test BASE=$B timeout 180 node tests/ices_shipc_test.mjs
 run core_europe_test BASE=$B timeout 600 node tests/core_europe_test.mjs
 run europe_phase1b_test BASE=$B timeout 600 node tests/europe_phase1b_test.mjs
+run canada_au_nz_test BASE=$B timeout 600 node tests/canada_au_nz_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
 run r2r_cruises_test timeout 120 node tests/r2r_cruises_test.mjs

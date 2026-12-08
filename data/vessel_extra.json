@@ -4135,6 +4135,12 @@
      "id": "MV-1005",
      "text": "Replaced",
      "note": "the MNF vessel 2003–2013 (CSIRO MNF history)"
+    },
+    {
+     "rel": "related",
+     "id": "MV-1503",
+     "text": "A different hull from the Canadian Investigator II,",
+     "note": "Investigator II 18IN"
     }
    ],
    "sources": [
@@ -4261,6 +4267,12 @@
      "id": "MV-1005",
      "text": "Replaced by",
      "note": "Southern Surveyor became the MNF vessel in 2003 (CSIRO MNF history)"
+    },
+    {
+     "rel": "related",
+     "id": "MV-0708",
+     "text": "Same hull as Northern Franklin after the sale to Tiger Marine Systems.",
+     "note": "IMO 8301797"
     }
    ],
    "sources": [
@@ -4567,6 +4579,12 @@
      "id": "MV-0457",
      "text": "Replaced",
      "note": "fisheries research vessel 1969–1991 (Wikipedia: \"RV Tangaroa\")"
+    },
+    {
+     "rel": "related",
+     "id": "MV-1512",
+     "text": "A different hull from the earlier New Zealand Tangaroa,",
+     "note": "Tangaroa (1960) 61TN"
     }
    ],
    "sources": [
@@ -18057,6 +18075,33 @@
      "label": "Former ICES platform code",
      "value": "18FH",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FH/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG3198",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FC/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001605",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FC/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "7537",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FC/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "20.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FC/"
+    },
+    {
+     "label": "Built",
+     "value": "1988",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FC/"
     }
    ]
   },
@@ -19464,6 +19509,23 @@
      "label": "IMO",
      "value": "7907099",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/181C/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGDV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/181C/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "50.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/181C/"
+    },
+    {
+     "label": "Built",
+     "value": "1982",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/181C/"
     }
    ]
   },
@@ -20578,6 +20640,38 @@
      "label": "IMO",
      "value": "7907104",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG2683",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001017",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "943",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "50.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    },
+    {
+     "label": "Built",
+     "value": "1982",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Stern trawler with fish holds converted to laboratory space. DFO research platform.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NE/"
     }
    ]
   },
@@ -20958,6 +21052,28 @@
      "label": "Former ICES platform code",
      "value": "18M3",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18M3/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VOSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MH/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001016",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "50 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MH/"
+    },
+    {
+     "label": "Built",
+     "value": "1990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MH/"
     }
    ]
   },
@@ -21152,6 +21268,28 @@
     {
      "label": "IMO",
      "value": "8714346",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TL/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGCB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TL/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "63 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TL/"
+    },
+    {
+     "label": "Built",
+     "value": "1988",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TL/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Ice-reinforced factory freeze trawler converted to a fisheries research platform in 1994. Former name Atlantic Champion.",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TL/"
     }
    ]
@@ -22166,6 +22304,23 @@
     {
      "label": "IMO",
      "value": "9046978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG3187",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "19.92 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CN/"
+    },
+    {
+     "label": "Built",
+     "value": "1991",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CN/"
     }
    ]
@@ -23969,6 +24124,23 @@
     {
      "label": "ICES platform code",
      "value": "18NA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG2364",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Small Canadian Coast Guard fisheries research vessel.",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18NA/"
     }
    ]
@@ -26370,6 +26542,23 @@
     {
      "label": "IMO",
      "value": "6711728",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PZ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGBS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PZ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "57.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PZ/"
+    },
+    {
+     "label": "Built",
+     "value": "1967",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PZ/"
     }
    ]
@@ -29588,6 +29777,1363 @@
      "label": "IMO",
      "value": "7809364",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RK/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG2965",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RK/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "58 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RK/"
+    },
+    {
+     "label": "Built",
+     "value": "1978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RK/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Offshore fishery science vessel. Former name Callistratus.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RK/"
+    }
+   ]
+  },
+  "MV-1486": {
+   "sources": [
+    {
+     "title": "NERC C17 18D3 Otter Bay",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    },
+    {
+     "title": "Canadian Coast Guard Fleet Database",
+     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18D3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG3262",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001290",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "13.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    },
+    {
+     "label": "Built",
+     "value": "1992",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "CCG mid-shore science vessel with a multibeam echo sounder. Used on the West Coast, near coastal.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D3/"
+    }
+   ]
+  },
+  "MV-1487": {
+   "sources": [
+    {
+     "title": "NERC C17 18QX Neocaligus",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    },
+    {
+     "title": "Canadian Coast Guard Fleet Database",
+     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18QX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CFG7677",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001759",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    },
+    {
+     "label": "Built",
+     "value": "1989",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "CCG aluminium nearshore fishery research vessel ported near the Institute of Ocean Sciences (Sidney, BC).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QX/"
+    }
+   ]
+  },
+  "MV-1488": {
+   "sources": [
+    {
+     "title": "NERC C17 18T2 Sigma-T",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    },
+    {
+     "title": "Canadian Coast Guard Fleet Database",
+     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18T2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316012656",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    },
+    {
+     "label": "Built",
+     "value": "2008",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "A small, shallow draught CCG vessel used primarily for science research.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18T2/"
+    }
+   ]
+  },
+  "MV-1489": {
+   "sources": [
+    {
+     "title": "NERC C17 18AU Viola M. Davidson",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18AU/"
+    },
+    {
+     "title": "Canadian Coast Guard Fleet Database",
+     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18AU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AU/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGEC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AU/"
+    },
+    {
+     "label": "Built",
+     "value": "2010",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AU/"
+    }
+   ]
+  },
+  "MV-1490": {
+   "sources": [
+    {
+     "title": "NERC C17 18X6 Martin Bergmann",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18X6",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316002098",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "19.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    },
+    {
+     "label": "Built",
+     "value": "1979",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built as a trawler, purchased by the Arctic Research Foundation. Ported in Cambridge Bay, Nunavut.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+    }
+   ]
+  },
+  "MV-1491": {
+   "sources": [
+    {
+     "title": "NERC C17 18K8 L'Alliance",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18K8",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316013618",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    },
+    {
+     "label": "Built",
+     "value": "2003",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in Vancouver. Acoustic echosounder. Parks Canada, in collaboration with Fisheries and Oceans, samples the mouth of the Saguenay River.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+    }
+   ]
+  },
+  "MV-1492": {
+   "sources": [
+    {
+     "title": "NERC C17 1831 Achiever",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "1831",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316009063",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Dedicated research vessel belonging to the Raincoast Conservation Foundation.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+    }
+   ]
+  },
+  "MV-1493": {
+   "sources": [
+    {
+     "title": "NERC C17 18FQ Fundy Spray",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18FQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+    },
+    {
+     "label": "Built",
+     "value": "2008",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "50-foot converted offshore lobster boat, operated by HMSC.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+    }
+   ]
+  },
+  "MV-1494": {
+   "sources": [
+    {
+     "title": "NERC C17 18I3 Wicklow",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18I3/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18I3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18I3/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "10.6 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18I3/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Troller converted to research vessel by a Fisheries and Oceans Canada scientist. Used for coastal ocean monitoring.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18I3/"
+    }
+   ]
+  },
+  "MV-1495": {
+   "sources": [
+    {
+     "title": "NERC C17 18TD W.B. Scott",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18TD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316006111",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    },
+    {
+     "label": "Built",
+     "value": "1979",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Fishing vessel of the Huntsman Marine Centre (St. Andrews, NB), used for oceanographic and biological investigations. Former name Windy Bird II.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+    }
+   ]
+  },
+  "MV-1496": {
+   "sources": [
+    {
+     "title": "NERC C17 18AT A. T. Cameron",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18AT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    },
+    {
+     "label": "IMO number",
+     "value": "5000392",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGBD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "798",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "54 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    },
+    {
+     "label": "Built",
+     "value": "1958",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Steel side trawler built for fisheries research on Canada's Atlantic coast.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+    }
+   ]
+  },
+  "MV-1497": {
+   "sources": [
+    {
+     "title": "NERC C17 18AI Acadia (1913)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18AI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGCB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "787",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "18DQ, 18DU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "55.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    },
+    {
+     "label": "Built",
+     "value": "1913",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Canadian Hydrographic Service survey ship. Period codes 18DQ and 18DU are the same hull. Recommissioned in the Royal Canadian Navy in both world wars.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+    }
+   ]
+  },
+  "MV-1498": {
+   "sources": [
+    {
+     "title": "NERC C17 18BA Baffin",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18BA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGCL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "87 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    },
+    {
+     "label": "Built",
+     "value": "1956",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Lloyd's Ice Class I hydrographic survey ship for Arctic waters. Built by Canadian Vickers.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+    }
+   ]
+  },
+  "MV-1499": {
+   "sources": [
+    {
+     "title": "NERC C17 18DM Calanus (1948)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18DM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10808",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    },
+    {
+     "label": "Built",
+     "value": "1948",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Used from 1949 to 1962 for expeditions in the Eastern Canadian Arctic, including Hudson Bay. A different hull from the US and UK ships named Calanus.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0169",
+     "text": "A different hull from the US ship named Calanus,",
+     "note": "Calanus MV-0169"
+    },
+    {
+     "rel": "related",
+     "id": "MV-0170",
+     "text": "A different hull from the UK ship named Calanus,",
+     "note": "Calanus - UK MV-0170"
+    }
+   ]
+  },
+  "MV-1500": {
+   "sources": [
+    {
+     "title": "NERC C17 18CE Cedarwood",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18CE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "51 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+    },
+    {
+     "label": "Built",
+     "value": "1941",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Wooden sailing ship later used for hydrographic survey. Former name General Schmidlin (RCASC). Dual-role navy then survey; included because NERC C17 classifies it as a research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+    }
+   ]
+  },
+  "MV-1501": {
+   "sources": [
+    {
+     "title": "NERC C17 18EH Ehkoli",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18EH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+    },
+    {
+     "label": "Built",
+     "value": "1941",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Wooden-hull seiner. Royal Canadian Navy Fisherman's Reserve in 1941-1945, later a fisheries research vessel. Dual-role navy then research; included because NERC C17 classifies it as a research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+    }
+   ]
+  },
+  "MV-1502": {
+   "sources": [
+    {
+     "title": "NERC C17 18HU Hudson",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18HU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    },
+    {
+     "label": "IMO number",
+     "value": "5405279",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGDG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316024000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "90.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    },
+    {
+     "label": "Built",
+     "value": "1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Offshore oceanographic science vessel. Replaced by CCGS Naalak Nappaaluk. Not named on the CCG Fleet Database HTML fetched 2026-12-08.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HU/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0667",
+     "text": "Replaced by CCGS Naalak Nappaaluk, a different hull,",
+     "note": "Naalak Nappaaluk 18QK"
+    }
+   ]
+  },
+  "MV-1503": {
+   "sources": [
+    {
+     "title": "NERC C17 18IN Investigator II",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18IN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18IN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18IN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "25 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18IN/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Wooden hull. Commissioned 1946. A different hull from RV Investigator (Australia).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18IN/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0437",
+     "text": "A different hull from the Australian RV Investigator,",
+     "note": "Investigator MV-0437"
+    }
+   ]
+  },
+  "MV-1504": {
+   "sources": [
+    {
+     "title": "NERC C17 18KP Kapuskasing",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18KP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "69 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+    },
+    {
+     "label": "Built",
+     "value": "1944",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Former Algerine-class minesweeper recommissioned as a hydrographic survey ship and loaned to the Canadian Hydrographic Service in 1949. Dual-role navy then survey; included because NERC C17 classifies it as a research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+    }
+   ]
+  },
+  "MV-1505": {
+   "sources": [
+    {
+     "title": "NERC C17 18ZS Zoarces",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18ZS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18ZS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18ZS/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "7404",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18ZS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Sampling for the Atlantic Biological Station from 1935 to 1939, in the Bay of Fundy, Scotian Shelf, and Southern Gulf of St. Lawrence. Enlisted in the Royal Canadian Navy.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18ZS/"
+    }
+   ]
+  },
+  "MV-1506": {
+   "sources": [
+    {
+     "title": "NERC C17 18AA Akpatok",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18AA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18AA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AA/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "779",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Used by the Grande-Riviere marine biology station in 1966 for dives and algal sampling in the Gulf of St. Lawrence, and by the Bedford Institute of Oceanography. No length or IMO is stated.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AA/"
+    }
+   ]
+  },
+  "MV-1507": {
+   "sources": [
+    {
+     "title": "NERC C17 09B1 Linnaeus",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09B1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VHW6005",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10952",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "17 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Small CSIRO research vessel collecting underway bulk SST from trips within 200 km of Hillarys Boat Harbour, WA. IMOS SOOP Sea Surface Temperature platform.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+    }
+   ]
+  },
+  "MV-1508": {
+   "sources": [
+    {
+     "title": "NERC C17 09AX Flinders (1967)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09AX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "20.45 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+    },
+    {
+     "label": "Built",
+     "value": "1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Operated by the Western Australia Department of Fisheries as a mid-water trawler. Launched 10 November 1967 at North Fremantle. A different hull from HMAS Flinders, which is held as a naval hydrographic ship.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+    }
+   ]
+  },
+  "MV-1509": {
+   "sources": [
+    {
+     "title": "NERC C17 09WA Warreen",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09WA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "25 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+    },
+    {
+     "label": "Built",
+     "value": "1938",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "FRV Warreen operated as a CSIRO fisheries research vessel from 1938 to 1942 and from 1946 to 1952.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+    }
+   ]
+  },
+  "MV-1510": {
+   "sources": [
+    {
+     "title": "NERC C17 61P2 Polaris II",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61P2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+    },
+    {
+     "label": "Built",
+     "value": "2002",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Provides service of the Munida Time Series Station (marine surface CO2). Not treated as a hull successor of RV Munida.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+    }
+   ]
+  },
+  "MV-1511": {
+   "sources": [
+    {
+     "title": "NERC C17 61MU Munida",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61MU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61MU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61MU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1965",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61MU/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "University of Otago Marine Sciences Department research vessel from 1965 to 2006. No length is stated.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61MU/"
+    }
+   ]
+  },
+  "MV-1512": {
+   "sources": [
+    {
+     "title": "NERC C17 61TN Tangaroa (1960)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61TN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    },
+    {
+     "label": "IMO number",
+     "value": "5142645",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "ZMKL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1960",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built as Harald Horn, renamed Wellington Explorer, then Tangaroa. A different hull from NIWA RV Tangaroa (1991, IMO 9011571).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1048",
+     "text": "A different hull from the later NIWA RV Tangaroa,",
+     "note": "Tangaroa MV-1048 61TG"
+    }
+   ]
+  },
+  "MV-1513": {
+   "sources": [
+    {
+     "title": "NERC C17 61TI Tui (1942)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61TI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "48 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+    },
+    {
+     "label": "Built",
+     "value": "1942",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built as a trawler, converted to a Bird Class minesweeper, and in 1956 reclassified as an oceanographic research ship. Dual-role navy oceanographic; included because NERC C17 classifies it as a research vessel. Different hull from Tui (1962).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1514",
+     "text": "A different hull from the later HMNZS Tui,",
+     "note": "Tui (1962) 61T2"
+    }
+   ]
+  },
+  "MV-1514": {
+   "sources": [
+    {
+     "title": "NERC C17 61T2 Tui (1962)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "61T2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+    },
+    {
+     "label": "Call sign",
+     "value": "ZMSQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1962",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Former USNS Charles H. Davis (T-AGOR-5). Dual-role navy oceanographic; included because NERC C17 classifies it as a research vessel. Different hull from Tui (1942).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1513",
+     "text": "A different hull from the earlier HMNZS Tui,",
+     "note": "Tui (1942) 61TI"
+    }
+   ]
+  },
+  "MV-0169": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1499",
+     "text": "A different hull from the Canadian Calanus of 1948,",
+     "note": "Calanus (1948) 18DM"
+    }
+   ]
+  },
+  "MV-0170": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1499",
+     "text": "A different hull from the Canadian Calanus of 1948,",
+     "note": "Calanus (1948) 18DM"
+    }
+   ]
+  },
+  "MV-0231": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18OL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8818570",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGDN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Directory name Coriollis II. NERC preferred name Coriolis II.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 18OL Coriolis II",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18OL/"
+    }
+   ]
+  },
+  "MV-0351": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18E4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CG2600",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316001566",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    },
+    {
+     "label": "Built",
+     "value": "1970",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Canadian Coast Guard channel survey and sounding vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 18E4 G.C. 03",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18E4/"
+    }
+   ]
+  },
+  "MV-0649": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09MO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VKPM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "95.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    },
+    {
+     "label": "Built",
+     "value": "1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "HMAS Moresby, RAN hydrographic survey ship. Sold in 1999 and renamed MV Patricia Anne Hotung.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 09MO Moresby",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
+    }
+   ]
+  },
+  "MV-0667": {
+   "sources": [
+    {
+     "title": "NERC C17 18QK Naalak Nappaaluk",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QK/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1502",
+     "text": "Replaced CCGS Hudson, a different hull,",
+     "note": "Hudson 18HU"
+    }
+   ]
+  },
+  "MV-0708": {
+   "sources": [
+    {
+     "title": "NERC C17 09FA Franklin",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09FA/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0334",
+     "text": "Same hull as CSIRO ORV Franklin after the sale to Tiger Marine Systems.",
+     "note": "IMO 8301797"
+    }
+   ]
+  },
+  "MV-0816": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18QO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "IMO number",
+     "value": "5329566",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CFK9552",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "MMSI",
+     "value": "316006460",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "18HG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "69.07 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "Built",
+     "value": "1959",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built as Sir Humphrey Gilbert, then Gilbert I, then Polar Prince. Light/medium icebreaker used as a research platform.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 18QO Polar Prince",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
+    }
+   ]
+  },
+  "MV-0886": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "09K7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8101331",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "72.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    },
+    {
+     "label": "Built",
+     "value": "1982",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Became Svitzer Meridian in 1999, then Fugro Meridian in 2004.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 09K7 Rig Seismic",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
     }
    ]
   }
