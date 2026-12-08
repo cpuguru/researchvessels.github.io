@@ -12,6 +12,10 @@
 <main id="content" class="container pt-3 pb-4 flex-grow-1">
 <h1 class="mb-2">Where were ships?</h1>
 <p class="lead text-body-secondary mb-3">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens.</p>
+<noscript>
+<style>#aisg-status{display:none}</style>
+<p>The map needs JavaScript. Static vessel pages are under vessels/, for example <a href="vessels/MV-0423.html">Hugh R. Sharp</a>. Downloads: <a href="data/vessels.json">data/vessels.json</a> and <a href="data/cruises.json">data/cruises.json</a>.</p>
+</noscript>
 <div class="row g-3 align-items-start">
 <div class="col-12 col-lg-8">
 <div id="map" role="region" aria-label="Map of AIS positions in U.S. waters and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
@@ -1262,6 +1266,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   WW.ctrl=new AbortController();
   const signal=WW.ctrl.signal;
   wwStatus('Loading worldwide AIS positions…');
+  const failT=setTimeout(()=>{if(my!==WW.gen||WW.ready)return;if(WW.ctrl)WW.ctrl.abort();wwStatus('Worldwide AIS positions could not be loaded.')},60000);
   try{
    let last=0;
    const pack=await RV.aisgLoadAll({signal,onProgress:(done,n)=>{
@@ -1279,7 +1284,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }catch(err){
    if(my!==WW.gen||signal.aborted||(err&&err.name==='AbortError'))return;
    wwStatus('Worldwide AIS positions could not be loaded.');
-  }
+  }finally{clearTimeout(failT)}
  }
  function scheduleBoxGj(box){return boxgj(usableScheduleBbox(box))}
  function fitScheduleBbox(box,opt){
@@ -1968,6 +1973,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('ais-panel').setAttribute('aria-label','AIS positions, US waters');
   $('ais-file').hidden=false;
   $('ais-file').textContent='AIS tracks need this page to be opened through a web server. This copy was opened as a local file, so the year picker is hidden. Cruise tracks above still work.';
+  wwStatus('AIS tracks need this page to be opened through a web server.');
  }else{
   const qy=RV.qs('ais'),qv=knownVessel(RV.qs('vessel'))||knownVessel(RV.qs('ais_vessel'));
   if(aisYearOk(qy))$('ais-year').value=qy;
@@ -2026,4 +2032,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   else fallback();
  });
 });
-</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
+</script>
+<noscript>
+<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
+ <p class="small mb-0"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+</div></footer>
+</noscript>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>

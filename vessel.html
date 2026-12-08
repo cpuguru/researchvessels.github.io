@@ -10,7 +10,18 @@
 <script src="data/equipment/archive_links.js"></script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<main id="content" class="container py-4 flex-grow-1"><div id="v"><p>Loading…</p></div></main>
+<main id="content" class="container py-4 flex-grow-1"><div id="v"><p id="v-loading" aria-live="polite">Loading...</p>
+<noscript>
+<style>#v-loading{display:none}</style>
+<p>This interactive page needs JavaScript. Open the static vessel pages under vessels/, for example <a href="vessels/MV-0423.html">Hugh R. Sharp</a>, or download <a href="data/vessels.json">data/vessels.json</a>.</p>
+</noscript>
+</div></main>
+<script>
+setTimeout(function(){
+ var el=document.getElementById('v-loading');
+ if(el&&el.isConnected) el.textContent='This page did not finish loading. Open the static vessel pages under vessels/ or download data/vessels.json.';
+},30000);
+</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -832,4 +843,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 
 });
-</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
+</script>
+<noscript>
+<footer class="bg-dark text-white-50 py-4 mt-auto"><div class="container">
+ <p class="small mb-0"><strong class="text-white">Contact:</strong> <a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+</div></footer>
+</noscript>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
