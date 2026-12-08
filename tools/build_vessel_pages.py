@@ -2072,6 +2072,11 @@ def self_test() -> int:
     theme_i = armstrong.find('src="/assets/theme.js"')
     boot_i = armstrong.find("bootstrap@5.3.9/dist/css/bootstrap.min.css")
     check_case("armstrong theme pre-paint", theme_i != -1 and boot_i != -1 and theme_i < boot_i and 'src="/assets/app.js"' in armstrong)
+    check_case(
+        "armstrong bootstrap sri",
+        f'href="{BOOT_CSS}" integrity="{BOOT_CSS_SRI}" crossorigin="anonymous"' in armstrong
+        and f'src="{BOOT_JS}" integrity="{BOOT_JS_SRI}" crossorigin="anonymous"' in armstrong,
+    )
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
     check_case(
         "beta banner",

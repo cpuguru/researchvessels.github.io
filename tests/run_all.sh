@@ -73,6 +73,7 @@ run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
 run schedules_test BASE=$B timeout 240 node tests/schedules_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs
+run sri_test BASE=$B timeout 600 node tests/sri_test.mjs
 run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.mjs
 run core_profile_demo_test BASE=$B timeout 600 node tests/core_profile_demo_test.mjs
 run core_profile_report_test timeout 120 node tests/core_profile_report_test.mjs
