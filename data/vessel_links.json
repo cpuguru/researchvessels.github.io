@@ -2179,6 +2179,46 @@
    "checked": "2026-12-08",
    "http_status": 200,
    "note": "2013 hull (IMO 9588029); previous link on MV-0263 pointed at this page"
+  },
+  "MV-1425": {
+   "vessel_id": "MV-1425",
+   "institution_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520",
+   "source": "EurOcean RV Infobase",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1426": {
+   "vessel_id": "MV-1426",
+   "institution_url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html",
+   "source": "NLWKN press page",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1427": {
+   "vessel_id": "MV-1427",
+   "institution_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html",
+   "source": "AWI operator page",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1428": {
+   "vessel_id": "MV-1428",
+   "institution_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4561",
+   "source": "EurOcean RV Infobase",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
+  },
+  "MV-1434": {
+   "vessel_id": "MV-1434",
+   "institution_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics",
+   "source": "Ifremer FOF operator page",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "vessel name found on page"
   }
  }
 }

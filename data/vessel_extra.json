@@ -169,10 +169,10 @@
     },
     {
      "rel": "predecessor",
-     "id": null,
+     "id": "MV-1441",
      "name": "Lough Beltra",
      "text": "Replaced",
-     "note": "21 m converted trawler, Marine Institute 1978–1997; not in the registry"
+     "note": "21 m converted trawler, Marine Institute 1978 to 1997"
     }
    ],
    "status_note": {
@@ -12532,6 +12532,1249 @@
      "url": "https://fmc.ccamlr.org/en/node/100372"
     }
    ]
+  },
+  "MV-0046": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1429",
+     "text": "Earlier GEOMAR Alkor, a different hull,",
+     "note": "1966 to 1990, ICES 06A5"
+    }
+   ]
+  },
+  "MV-0075": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1435",
+     "text": "Replaced at Millport by a different hull,",
+     "note": "Actinia MV-1435, 2009"
+    }
+   ]
+  },
+  "MV-0107": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1430",
+     "text": "Earlier BSH Atair, a different hull,",
+     "note": "1962 to 1987, ICES 06A8"
+    }
+   ]
+  },
+  "MV-0108": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0107",
+     "text": "Previous BSH Atair, a different hull,",
+     "note": "Atair MV-0107, IMO 8521426, 1987 to 2021"
+    },
+    {
+     "rel": "predecessor",
+     "id": "MV-1430",
+     "text": "BSH Atair hull of 1962, a different hull,",
+     "note": "ICES 06A8"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 067I Atair 2020",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/067I/"
+    },
+    {
+     "title": "Wikidata Q61913956 (CC0)",
+     "url": "https://www.wikidata.org/wiki/Q61913956"
+    },
+    {
+     "title": "BSH: VWFS Atair",
+     "url": "https://www.bsh.de/DE/Das_BSH/BSH-Schiffe/Atair/atair_node.html"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9835496",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/067I/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "067I",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/067I/"
+    }
+   ]
+  },
+  "MV-0155": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1442",
+     "text": "Earlier Belgian research Belgica, a different hull,",
+     "note": "1884 barque, ICES 11BG"
+    }
+   ]
+  },
+  "MV-0337": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1432",
+     "text": "Earlier German hydrographic Gauss, a different hull,",
+     "note": "1949 to 1979, ICES 06G1"
+    }
+   ]
+  },
+  "MV-0532": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1431",
+     "text": "Earlier BSH Komet, a different hull,",
+     "note": "1969 to 2000, IMO 6908709, ICES 06K2"
+    }
+   ]
+  },
+  "MV-0622": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1433",
+     "text": "Earlier German research Meteor, a different hull,",
+     "note": "1915 to 1946, ICES 06ME"
+    }
+   ]
+  },
+  "MV-0623": {
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1433",
+     "text": "1915 Meteor, a different hull from Meteor IV,",
+     "note": "ICES 06ME"
+    }
+   ]
+  },
+  "MV-0664": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1427",
+     "text": "Replaced in the AWI coastal fleet by a different hull,",
+     "note": "Mya II, 2013"
+    }
+   ]
+  },
+  "MV-0958": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1437",
+     "text": "Replaced at the MBA by a different hull,",
+     "note": "MBA Sepia MV-1437, 2004"
+    }
+   ]
+  },
+  "MV-1425": {
+   "sources": [
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Buise",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520"
+    },
+    {
+     "title": "NERC C17 06BS",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06BS/"
+    },
+    {
+     "title": "NCEI platform list 06BS BUISE",
+     "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "DLKF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06BS/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06BS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06BS/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "227",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06BS/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1998",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06BS/"
+    },
+    {
+     "label": "Operator",
+     "value": "NLWKN",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4520"
+    }
+   ]
+  },
+  "MV-1426": {
+   "sources": [
+    {
+     "title": "NLWKN: Forschungsschiff Burchana",
+     "url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html"
+    },
+    {
+     "title": "Wikidata Q83643364 (CC0)",
+     "url": "https://www.wikidata.org/wiki/Q83643364"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Burchana",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5312"
+    },
+    {
+     "title": "NCEI platform list 06BU BURCHANA",
+     "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9186247",
+     "source_url": "https://www.wikidata.org/wiki/Q83643364",
+     "note": "Wikidata P458. Check digit valid. NERC 06BU is deprecated so that ICES code is not stored."
+    },
+    {
+     "label": "WOD platform code",
+     "value": "229",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "32.0 m",
+     "source_url": "https://www.wikidata.org/wiki/Q83643364"
+    },
+    {
+     "label": "EurOcean length",
+     "value": "32.00 m",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5312"
+    },
+    {
+     "label": "Shipyard Diedrich length",
+     "value": "30.00 m",
+     "source_url": "https://www.schiffswerft-diedrich.de/forschungsschiff-burchana-12/"
+    },
+    {
+     "label": "Built",
+     "value": "1998",
+     "source_url": "https://www.wikidata.org/wiki/Q83643364"
+    },
+    {
+     "label": "Home port",
+     "value": "Norderney",
+     "source_url": "https://www.wikidata.org/wiki/Q83643364"
+    }
+   ],
+   "status_note": {
+    "text": "NLWKN coastal research ship based at Norderney. NERC C17 code 06BU is deprecated; the IMO is from Wikidata, not from that deprecated code. Diedrich shipyard pages quote length 30.00 m; EurOcean and Wikidata quote 32 m. The directory uses 32.0 m from Wikidata and EurOcean.",
+    "sources": [
+     {
+      "title": "NLWKN press page",
+      "url": "https://www.nlwkn.niedersachsen.de/startseite/aktuelles/presse_und_offentlichkeitsarbeit/pressemitteilungen/nlwkn-forschungsschiff-burchana-geht-dollart-schlick-naeher-auf-den-grund-168401.html"
+     },
+     {
+      "title": "Wikidata Q83643364",
+      "url": "https://www.wikidata.org/wiki/Q83643364"
+     },
+     {
+      "title": "EurOcean RV Infobase (no stated licence)",
+      "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5312"
+     }
+    ]
+   }
+  },
+  "MV-1427": {
+   "sources": [
+    {
+     "title": "AWI: Research Vessel Mya II",
+     "url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    },
+    {
+     "title": "NERC C17 06M6",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "title": "AWI Bat-Portal Mya II",
+     "url": "https://apps3.awi.de/eBathy/vessel_info2.php?ves_id=26"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "DBLC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "label": "MMSI",
+     "value": "211609560",
+     "source_url": "https://apps3.awi.de/eBathy/vessel_info2.php?ves_id=26",
+     "note": "AWI Bat-Portal. NERC 06M6 does not list an MMSI."
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06M6",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10597",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21.7 m",
+     "source_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    },
+    {
+     "label": "Beam",
+     "value": "6.26 m",
+     "source_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    },
+    {
+     "label": "Built",
+     "value": "2013-07-16",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2013-08-10",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "label": "Home port",
+     "value": "List",
+     "source_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    },
+    {
+     "label": "Shipyard",
+     "value": "Fassmer GmbH and Co. KG, Germany",
+     "source_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0664",
+     "text": "Replaced AWI's earlier Mya, a different hull,",
+     "note": "Mya MV-0664, built 1978, 17.5 m"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2013-07-16",
+     "event": "Built (NERC 06M6).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06M6/"
+    },
+    {
+     "date": "2013-08",
+     "event": "Commissioned by AWI for Wadden Sea and Helgoland work.",
+     "source_url": "https://www.awi.de/en/fleet-stations/research-vessel-and-cutter/research-vessel-mya-ii.html"
+    }
+   ]
+  },
+  "MV-1428": {
+   "sources": [
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Sudfall",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4561"
+    },
+    {
+     "title": "NERC C17 06SF",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06SF/"
+    },
+    {
+     "title": "NCEI platform list 06SF SUDFALL",
+     "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "06SF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06SF/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "361",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "19 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06SF/"
+    },
+    {
+     "label": "Operator",
+     "value": "Kiel University West Coast Research and Technical Centre",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06SF/"
+    }
+   ]
+  },
+  "MV-1429": {
+   "sources": [
+    {
+     "title": "NERC C17 06A5 Alkor 1966",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    },
+    {
+     "title": "NERC C17 06A6 Alkor 1990",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A6/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "DBIG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06A5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Commissioned",
+     "value": "1966-03-02",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1990-04-19",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0046",
+     "text": "Replaced in the GEOMAR fleet by a different hull,",
+     "note": "Alkor MV-0046, IMO 8905880, ICES 06A6"
+    }
+   ],
+   "status_note": {
+    "text": "First GEOMAR/IfM Kiel Alkor hull. Decommissioned 1990-04-19. The 1990 Alkor is MV-0046. Not the same hull. NCEI row 06A5 is labelled THORWALDSEN, so no WOD code is stored from that list.",
+    "sources": [
+     {
+      "title": "NERC C17 06A5",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+     }
+    ]
+   },
+   "timeline": [
+    {
+     "date": "1966-03-02",
+     "event": "Commissioned (NERC 06A5).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    },
+    {
+     "date": "1990-04-19",
+     "event": "Decommissioned. The 1990 Alkor (MV-0046) was commissioned 1990-05-02.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A5/"
+    }
+   ]
+  },
+  "MV-1430": {
+   "sources": [
+    {
+     "title": "NERC C17 06A8 Atair 1962",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+    },
+    {
+     "title": "NERC C17 06A7 Atair 1987",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A7/"
+    },
+    {
+     "title": "NERC C17 067I Atair 2020",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/067I/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "DBBA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06A8",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Commissioned",
+     "value": "1962-05-04",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1987-04-29",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0107",
+     "text": "Replaced in the BSH fleet by a different hull,",
+     "note": "Atair MV-0107, IMO 8521426, 1987 to 2021"
+    },
+    {
+     "rel": "successor",
+     "id": "MV-0108",
+     "text": "Later BSH Atair, a different hull again,",
+     "note": "Atair (IV) MV-0108, IMO 9835496"
+    }
+   ],
+   "status_note": {
+    "text": "BSH Atair hull of 1962 to 1987. Separate from the 1987 hull (MV-0107, NERC says that hull became ARCTIC under the Netherlands flag in 2021) and from the 2020 Atair (IV) MV-0108.",
+    "sources": [
+     {
+      "title": "NERC C17 06A8",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A8/"
+     },
+     {
+      "title": "NERC C17 06A7",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A7/"
+     }
+    ]
+   }
+  },
+  "MV-1431": {
+   "sources": [
+    {
+     "title": "NERC C17 06K2 Komet 1969",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "title": "NERC C17 06K3 Komet 1998",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06K3/"
+    },
+    {
+     "title": "Wikidata Q1779896 (CC0)",
+     "url": "https://www.wikidata.org/wiki/Q1779896"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6908709",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "label": "Call sign",
+     "value": "DBBG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06K2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "319",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "67.6 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1969-08-26",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "2000-01-01",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0532",
+     "text": "Replaced in the BSH fleet by a different hull,",
+     "note": "Komet (2) MV-0532, IMO 9162978, ICES 06K3"
+    }
+   ],
+   "status_note": {
+    "text": "BSH survey and research Komet of 1969 to 2000. Not the 1998 Komet (2) MV-0532. Wikidata Q1779896 also carries this IMO. A later MMSI on Wikidata uses a Cayman Islands MID and is not stored, because NERC says the hull was renamed after BSH service and that MMSI is not a German-service identity.",
+    "sources": [
+     {
+      "title": "NERC C17 06K2",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06K2/"
+     },
+     {
+      "title": "Wikidata Q1779896",
+      "url": "https://www.wikidata.org/wiki/Q1779896"
+     }
+    ]
+   }
+  },
+  "MV-1432": {
+   "sources": [
+    {
+     "title": "NERC C17 06G1 Gauss 1949",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    },
+    {
+     "title": "NERC C17 06G2 Gauss 1980 / Fugro Gauss",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06G2/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "DBFB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "06G1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "57 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1949-06-12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1979-12-20",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0337",
+     "text": "Replaced in the German hydrographic fleet by a different hull,",
+     "note": "1980 Gauss, later Fugro Gauss MV-0337, IMO 7824883"
+    }
+   ],
+   "status_note": {
+    "text": "German Hydrographic Institute Gauss of 1949 to 1979. Not the same hull as Fugro Gauss MV-0337 (built 1980, IMO 7824883).",
+    "sources": [
+     {
+      "title": "NERC C17 06G1",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06G1/"
+     }
+    ]
+   }
+  },
+  "MV-1433": {
+   "sources": [
+    {
+     "title": "NERC C17 06ME Meteor 1915",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    },
+    {
+     "title": "NERC C17 06M3 Meteor 1986",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06M3/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "06ME",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "330",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "67 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    },
+    {
+     "label": "Built",
+     "value": "1915-01-18",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1924-11-15",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1946-11-15",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0622",
+     "text": "Later German research Meteor, a different hull,",
+     "note": "Meteor MV-0622, IMO 8411279, 1986"
+    },
+    {
+     "rel": "successor",
+     "id": "MV-0623",
+     "text": "Planned successor Meteor IV, a different hull,",
+     "note": "METEOR IV MV-0623, IMO 9982457"
+    }
+   ],
+   "status_note": {
+    "text": "1915 Meteor of the Deutsche Atlantik Expedition. NERC says it went to the Soviet Navy as Ekvator in 1946. Not the 1964 Meteor (IMO 6407573, held because PR #142 adds that hull as Rapuhia) and not the 1986 Meteor MV-0622.",
+    "sources": [
+     {
+      "title": "NERC C17 06ME",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/06ME/"
+     }
+    ]
+   }
+  },
+  "MV-1434": {
+   "sources": [
+    {
+     "title": "Ifremer FOF: Haliotis characteristics",
+     "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "title": "NERC C17 35HL",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/35HL/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Haliotis",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4700"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "FGF5958",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "MMSI",
+     "value": "227735650",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "35HL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35HL/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "9488",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "10.16 m",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "Beam",
+     "value": "2.70 m",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "6.28 RT",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "Built",
+     "value": "2007",
+     "source_url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+    },
+    {
+     "label": "EurOcean length",
+     "value": "10.00 m",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4700"
+    }
+   ],
+   "status_note": {
+    "text": "Ifremer coastal hydrographic catamaran. No IMO is published by Ifremer or by NERC 35HL, so none is stored. EurOcean length is 10.00 m; the directory uses the operator figure 10.16 m.",
+    "sources": [
+     {
+      "title": "Ifremer FOF characteristics",
+      "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Coastal-vessels/Haliotis/Detailed-characteristics/Characteristics"
+     },
+     {
+      "title": "NERC C17 35HL",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35HL/"
+     }
+    ]
+   }
+  },
+  "MV-1435": {
+   "sources": [
+    {
+     "title": "NERC C17 74JD",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Actinia",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4841"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "2CWU4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74JD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10223",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    },
+    {
+     "label": "EurOcean length",
+     "value": "10.85 m",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4841"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2010-03-25",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JD/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0075",
+     "text": "Replaced RV Aplysia, a different hull,",
+     "note": "Aplysia MV-0075, built 1977"
+    }
+   ]
+  },
+  "MV-1436": {
+   "sources": [
+    {
+     "title": "NERC C17 74MQ",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Marisa",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5326"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "74MQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "10403",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "14 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MQ/"
+    }
+   ]
+  },
+  "MV-1437": {
+   "sources": [
+    {
+     "title": "NERC C17 74M3 MBA Sepia",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) MBA Sepia",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4023"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "MENE6",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74M3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "9115",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
+    },
+    {
+     "label": "Built",
+     "value": "2004",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74M3/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0958",
+     "text": "Earlier MBA Sepia, a different hull,",
+     "note": "Sepia MV-0958, built 1967, 12 m"
+    }
+   ]
+  },
+  "MV-1438": {
+   "sources": [
+    {
+     "title": "NERC C17 74T2",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Temora",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5382"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "MCFU4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74T2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "10.00 m",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5382"
+    },
+    {
+     "label": "Purchased",
+     "value": "2003",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74T2/"
+    }
+   ]
+  },
+  "MV-1439": {
+   "sources": [
+    {
+     "title": "NERC C17 74IQ",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Sir John Murray",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=5540"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "MFPZ6",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "74IQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/",
+     "note": "Deprecated duplicate 74S8 is not stored."
+    },
+    {
+     "label": "WOD platform code",
+     "value": "9716",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+    },
+    {
+     "label": "Built",
+     "value": "2004",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2004-10",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+    }
+   ],
+   "status_note": {
+    "text": "SEPA coastal survey vessel of 2004. Not the 1963 NERC ship John Murray (IMO 5428439), which open PR #142 adds as MV-1393. NERC notes MMSI 235019532 in free text; that value is not in the structured MMSI field, so it is not stored.",
+    "sources": [
+     {
+      "title": "NERC C17 74IQ",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/74IQ/"
+     }
+    ]
+   }
+  },
+  "MV-1440": {
+   "sources": [
+    {
+     "title": "NERC C17 29LP",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+    },
+    {
+     "title": "EurOcean RV Infobase (no stated licence) Las Palmas",
+     "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4020"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "29LP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+    },
+    {
+     "label": "Pennant",
+     "value": "A52",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "9401",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "41.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+    },
+    {
+     "label": "EurOcean length",
+     "value": "37.20 m",
+     "source_url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4020"
+    },
+    {
+     "label": "Built",
+     "value": "1978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+    }
+   ],
+   "status_note": {
+    "text": "Spanish Navy polar research ship. Directory length is 41.2 m from NERC 29LP. EurOcean lists 37.20 m. No IMO is published on 29LP, so none is stored.",
+    "sources": [
+     {
+      "title": "NERC C17 29LP",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/29LP/"
+     },
+     {
+      "title": "EurOcean RV Infobase (no stated licence)",
+      "url": "https://rvinfobase.eurocean.org/spec/vessel.jsp?id=4020"
+     }
+    ]
+   }
+  },
+  "MV-1441": {
+   "sources": [
+    {
+     "title": "NERC C17 45LB",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "title": "Geological Survey Ireland: Retirement of the RV Celtic Voyager",
+     "url": "https://www.gsi.ie/en-ie/events-and-news/news/Pages/Retirement-of-the-RV-Celtic-Voyager.aspx"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "EIFG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "45LB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "4443",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "label": "Built",
+     "value": "1973",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "label": "Commissioned as research vessel",
+     "value": "1978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1997",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0191",
+     "text": "Replaced in Ireland's national research fleet by",
+     "note": "Celtic Voyager, now Moses Appaqaq MV-0191"
+    }
+   ],
+   "status_note": {
+    "text": "Converted stern trawler. Ireland's national research vessel until 1997. Replaced by Celtic Voyager, which is already in the registry as Moses Appaqaq MV-0191 after the 2023 sale to Canada. Not a new Celtic Voyager record.",
+    "sources": [
+     {
+      "title": "NERC C17 45LB",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/45LB/"
+     }
+    ]
+   }
+  },
+  "MV-1442": {
+   "sources": [
+    {
+     "title": "NERC C17 11BG Belgica 1884",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    },
+    {
+     "title": "NERC C17 11BE Belgica 1984 / Borys Aleksandrov",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BE/"
+    },
+    {
+     "title": "NERC C17 11BU Belgica 2020",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "11BG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "8679",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "36 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    },
+    {
+     "label": "Built",
+     "value": "1884",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    },
+    {
+     "label": "Commissioned as Belgica",
+     "value": "1896",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1916",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0155",
+     "text": "Later Belgian research Belgica, a different hull,",
+     "note": "A962 Belgica 1984 to 2021, now Borys Aleksandrov MV-0155, IMO 8222563"
+    }
+   ],
+   "status_note": {
+    "text": "Polar research barque of the 1897 to 1899 Belgian Antarctic Expedition. Not the 1984 A962 hull (already in the registry as Borys Aleksandrov MV-0155) and not the 2020 Belgica (open PR #142 MV-1215). Those later hulls are linked as different hulls, not Same hull.",
+    "sources": [
+     {
+      "title": "NERC C17 11BG",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BG/"
+     }
+    ]
+   }
   }
  },
  "platform_aliases": {
