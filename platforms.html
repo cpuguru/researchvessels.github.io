@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const keys=[...groups.keys()].sort((a,b)=>(a?P.findInst(a).name:'~').localeCompare(b?P.findInst(b).name:'~'));
    keys.forEach(k=>{const i=k?P.findInst(k):null,ps=groups.get(k);
      tb.append(h('tr',{class:'table-light inst-group','data-inst':k},h('th',{scope:'colgroup',colspan:'8',class:'py-2'},
-       i?h('a',{href:P.instHref(k),class:'link-body-emphasis'},i.name):'No institution recorded',i&&i.country?h('span',{class:'badge text-bg-light border text-dark ms-2'},P.countryName(i.country)):null,
+       i?h('a',{href:P.instHref(k),class:'link-body-emphasis'},i.name):h('span',{class:'link-body-emphasis'},'No institution recorded'),i&&i.country?h('span',{class:'badge text-bg-light border text-dark ms-2'},P.countryName(i.country)):null,
        h('span',{class:'small fw-normal text-body-secondary ms-2'},ps.length+' platform'+(ps.length===1?'':'s')))));
      ps.forEach(p=>tb.append(rowOf(p)))});
   } else r.forEach(p=>tb.append(rowOf(p)));
