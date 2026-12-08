@@ -371,7 +371,7 @@
  "counts": {
   "entries": 10322,
   "years": 74,
-  "ships": 57,
+  "ships": 58,
   "vans": 7,
   "unmatched": 6,
   "merged": 538,
@@ -1929,7 +1929,7 @@
    "recent": []
   },
   "MV-0311": {
-   "n": 138,
+   "n": 101,
    "years": [
     "2012",
     "2013",
@@ -1940,7 +1940,63 @@
     "2018",
     "2019",
     "2020",
-    "2021",
+    "2021"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "r2r:FK210922",
+     "start": "2021-10-02",
+     "end": "2021-11-10",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Interdisciplinary Investigation of the Pesacdero Basin"
+    },
+    {
+     "id": "r2r:FK210812",
+     "start": "2021-08-12",
+     "end": "2021-08-21",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Designing the Future 2"
+    },
+    {
+     "id": "r2r:FK210726",
+     "start": "2021-07-26",
+     "end": "2021-08-06",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Biodiverse Borderlands"
+    },
+    {
+     "id": "r2r:FK210712",
+     "start": "2021-07-10",
+     "end": "2021-07-21",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Repositioning Transit"
+    },
+    {
+     "id": "r2r:FK210605",
+     "start": "2021-06-05",
+     "end": "2021-07-08",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Discovering Deep-sea Corals of the Phoenix Islands 2"
+    },
+    {
+     "id": "r2r:FK210501",
+     "start": "2021-05-01",
+     "end": "2021-05-21",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit"
+    }
+   ]
+  },
+  "MV-0312": {
+   "n": 37,
+   "years": [
     "2023",
     "2024",
     "2025",
