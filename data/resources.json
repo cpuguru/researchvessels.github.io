@@ -1058,6 +1058,17 @@
           }
         },
         {
+          "title": "VesselConnect",
+          "url": "https://vesselconnect.org/",
+          "region": "Global",
+          "desc": "Research-vessel marketplace and directory with vessel specs (length, beam, draft, crew, scientists, speed, endurance, ice class, operating area, MMSI, call sign),…",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-11-19"
+          }
+        },
+        {
           "title": "GMSO Research Vessels Fleet",
           "url": "https://gmsoresearchvessels.com/fleet/",
           "region": "Global",
