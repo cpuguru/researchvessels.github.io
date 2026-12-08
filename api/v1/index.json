@@ -1,0 +1,86 @@
+{
+ "schema": "rv-api/1",
+ "version": "1",
+ "generated": "2026-12-07T00:00:00Z",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "note": "Static read-only files on GitHub Pages. There is no query API and no POST. Paths under /api/v1/ are generated from data/. Large already-public GeoJSON stays at its data/ URL. Raw positions are not redistributed.",
+ "endpoints": [
+  {
+   "id": "index",
+   "href": "/api/v1/index.json",
+   "format": "json",
+   "description": "This catalog: endpoints, version, generated time, and license."
+  },
+  {
+   "id": "vessels",
+   "href": "/api/v1/vessels.json",
+   "format": "json",
+   "source": "/data/vessels.json",
+   "copied": true,
+   "count": 1199,
+   "fields": [
+    "ais",
+    "autonomy",
+    "autonomy_basis",
+    "berths",
+    "built",
+    "country",
+    "cs",
+    "cs_former",
+    "former_names",
+    "gt",
+    "homeport",
+    "hull",
+    "ices",
+    "ices_former",
+    "id",
+    "imo",
+    "len",
+    "merged_ids",
+    "mmsi",
+    "mmsi_former",
+    "name",
+    "name_variants",
+    "operator",
+    "owner",
+    "rvorg",
+    "src",
+    "status",
+    "type",
+    "url",
+    "vc",
+    "vehicle_class",
+    "wikidata",
+    "wikipedia",
+    "wod"
+   ],
+   "description": "Public vessel registry. Same records and fields as data/vessels.json (a bare JSON array, so page scripts keep working)."
+  },
+  {
+   "id": "platforms",
+   "href": "/api/v1/platforms.json",
+   "format": "json",
+   "source": "/data/platforms.json",
+   "copied": true,
+   "count": 145,
+   "description": "Public non-ship platform registry, including the vocabularies already in data/platforms.json."
+  },
+  {
+   "id": "cruise_lines",
+   "href": "/api/v1/cruise_lines.geojson",
+   "format": "geojson",
+   "source": "/data/cruise_lines.json",
+   "copied": true,
+   "count": 928,
+   "description": "Simplified matched cruise lines (level A or B). Positions are lines only. Raw positions are not redistributed."
+  },
+  {
+   "id": "tracks",
+   "href": "/api/v1/tracks/index.json",
+   "format": "json",
+   "description": "Catalog of public track layers: the 2021-2025 worldwide AIS set (simplified GeoJSON already in data/ais_tracks/) and imported cruise navigation."
+  }
+ ]
+}

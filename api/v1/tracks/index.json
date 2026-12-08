@@ -1,0 +1,249 @@
+{
+ "schema": "rv-api/1",
+ "version": "1",
+ "generated": "2026-12-07T00:00:00Z",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Data compiled by Doug White / researchvessels.org",
+ "note": "Public track layers already on the site, including the 2021-2025 worldwide AIS set (simplified GeoJSON in data/ais_tracks/, not copied here). Imported cruise navigation is converted from the site JS twins into GeoJSON. Raw positions are not redistributed.",
+ "layers": [
+  {
+   "id": "worldwide_ais_2021_2025",
+   "title": "the 2021-2025 worldwide AIS set",
+   "format": "geojson",
+   "copied": false,
+   "source_dir": "/data/ais_tracks/tracks/",
+   "manifest": "/data/ais_tracks/manifest.json",
+   "count": 26,
+   "tracks": [
+    {
+     "vessel_id": "MV-0013",
+     "href": "/data/ais_tracks/tracks/MV-0013_IMO7628136.json",
+     "source": "/data/ais_tracks/tracks/MV-0013_IMO7628136.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0110",
+     "href": "/data/ais_tracks/tracks/MV-0110_IMO8120014.json",
+     "source": "/data/ais_tracks/tracks/MV-0110_IMO8120014.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0112",
+     "href": "/data/ais_tracks/tracks/MV-0112_IMO9105798.json",
+     "source": "/data/ais_tracks/tracks/MV-0112_IMO9105798.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0152",
+     "href": "/data/ais_tracks/tracks/MV-0152_IMO8511897.json",
+     "source": "/data/ais_tracks/tracks/MV-0152_IMO8511897.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0295",
+     "href": "/data/ais_tracks/tracks/MV-0295_IMO7604300.json",
+     "source": "/data/ais_tracks/tracks/MV-0295_IMO7604300.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0309",
+     "href": "/data/ais_tracks/tracks/MV-0309_IMO8964501.json",
+     "source": "/data/ais_tracks/tracks/MV-0309_IMO8964501.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0311",
+     "href": "/data/ais_tracks/tracks/MV-0311_IMO7928677.json",
+     "source": "/data/ais_tracks/tracks/MV-0311_IMO7928677.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0312",
+     "href": "/data/ais_tracks/tracks/MV-0312_IMO9523378.json",
+     "source": "/data/ais_tracks/tracks/MV-0312_IMO9523378.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0398",
+     "href": "/data/ais_tracks/tracks/MV-0398_IMO9083380.json",
+     "source": "/data/ais_tracks/tracks/MV-0398_IMO9083380.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0423",
+     "href": "/data/ais_tracks/tracks/MV-0423_IMO9388443.json",
+     "source": "/data/ais_tracks/tracks/MV-0423_IMO9388443.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0524",
+     "href": "/data/ais_tracks/tracks/MV-0524_IMO9229037.json",
+     "source": "/data/ais_tracks/tracks/MV-0524_IMO9229037.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0554",
+     "href": "/data/ais_tracks/tracks/MV-0554_IMO8030609.json",
+     "source": "/data/ais_tracks/tracks/MV-0554_IMO8030609.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0600",
+     "href": "/data/ais_tracks/tracks/MV-0600_IMO9010137.json",
+     "source": "/data/ais_tracks/tracks/MV-0600_IMO9010137.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0690",
+     "href": "/data/ais_tracks/tracks/MV-0690_IMO9688946.json",
+     "source": "/data/ais_tracks/tracks/MV-0690_IMO9688946.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0741",
+     "href": "/data/ais_tracks/tracks/MV-0741_IMO7603617.json",
+     "source": "/data/ais_tracks/tracks/MV-0741_IMO7603617.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0751",
+     "href": "/data/ais_tracks/tracks/MV-0751_IMO8835114.json",
+     "source": "/data/ais_tracks/tracks/MV-0751_IMO8835114.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0789",
+     "href": "/data/ais_tracks/tracks/MV-0789_IMO8517009.json",
+     "source": "/data/ais_tracks/tracks/MV-0789_IMO8517009.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0819",
+     "href": "/data/ais_tracks/tracks/MV-0819_IMO7367471.json",
+     "source": "/data/ais_tracks/tracks/MV-0819_IMO7367471.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0874",
+     "href": "/data/ais_tracks/tracks/MV-0874_IMO9261463.json",
+     "source": "/data/ais_tracks/tracks/MV-0874_IMO9261463.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0890",
+     "href": "/data/ais_tracks/tracks/MV-0890_IMO8128747.json",
+     "source": "/data/ais_tracks/tracks/MV-0890_IMO8128747.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0893",
+     "href": "/data/ais_tracks/tracks/MV-0893_IMO9075228.json",
+     "source": "/data/ais_tracks/tracks/MV-0893_IMO9075228.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0894",
+     "href": "/data/ais_tracks/tracks/MV-0894_IMO9105786.json",
+     "source": "/data/ais_tracks/tracks/MV-0894_IMO9105786.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0913",
+     "href": "/data/ais_tracks/tracks/MV-0913_IMO9695171.json",
+     "source": "/data/ais_tracks/tracks/MV-0913_IMO9695171.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0923",
+     "href": "/data/ais_tracks/tracks/MV-0923_IMO8992651.json",
+     "source": "/data/ais_tracks/tracks/MV-0923_IMO8992651.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-0988",
+     "href": "/data/ais_tracks/tracks/MV-0988_IMO9578945.json",
+     "source": "/data/ais_tracks/tracks/MV-0988_IMO9578945.json",
+     "format": "geojson",
+     "copied": false
+    },
+    {
+     "vessel_id": "MV-1063",
+     "href": "/data/ais_tracks/tracks/MV-1063_IMO8814419.json",
+     "source": "/data/ais_tracks/tracks/MV-1063_IMO8814419.json",
+     "format": "geojson",
+     "copied": false
+    }
+   ]
+  },
+  {
+   "id": "cruise_navigation",
+   "title": "Imported cruise navigation",
+   "format": "geojson",
+   "copied": true,
+   "count": 4,
+   "tracks": [
+    {
+     "vessel_id": "MV-0112",
+     "href": "/api/v1/tracks/MV-0112.geojson",
+     "source": "/data/tracks_MV-0112.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0423",
+     "href": "/api/v1/tracks/MV-0423.geojson",
+     "source": "/data/tracks_MV-0423.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    },
+    {
+     "vessel_id": "MV-0751",
+     "href": "/api/v1/tracks/MV-0751.geojson",
+     "source": "/data/tracks_MV-0751.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "NCEI / NOAA Ocean Exploration ship navigation (public domain)",
+     "track_source": "ncei"
+    },
+    {
+     "vessel_id": "MV-0894",
+     "href": "/api/v1/tracks/MV-0894.geojson",
+     "source": "/data/tracks_MV-0894.js",
+     "format": "geojson",
+     "copied": true,
+     "label": "R2R cruise navigation (CC0)",
+     "track_source": "r2r"
+    }
+   ]
+  }
+ ]
+}
