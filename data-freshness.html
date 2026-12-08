@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Data freshness · ResearchVessels.org</title>
+<link rel="canonical" href="https://researchvessels.org/data-freshness.html">
+<meta name="description" content="When each ResearchVessels.org dataset was compiled, what it covers, and the dates stored in the data files.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<main id="content" class="container py-4 flex-grow-1">
+<h1 class="mb-2">Data freshness</h1>
+<p class="lead text-body-secondary">When each dataset on this site was compiled, what it covers, and the date range stored in the file.</p>
+<p>Dates and counts below are copied from fields already in the committed data files (generated, retrieved, source, note, period, year folders, and start dates). A compiled date of "Not stored in this file" means that file has no generated (or similar) field. The newest generated or retrieved date among these files is 2026-12-07. License and upstream credits: <a href="about.html#license">About</a> and <a href="DATA_LICENSE.md">DATA_LICENSE.md</a>.</p>
+<p>Cruise counts on the <a href="fleet.html">Fleet dashboards</a> come from the legacy schedule database. Start dates in <code>data/cruises.json</code> run from 1990 to 2015.</p>
+<nav aria-label="On this page" class="mb-4"><ul class="nav nav-pills gap-2 flex-wrap"><li class="nav-item"><a class="nav-link border" href="#vessels">Vessel registry</a></li><li class="nav-item"><a class="nav-link border" href="#vessel_status">Vessel status overlay</a></li><li class="nav-item"><a class="nav-link border" href="#platforms">Platforms</a></li><li class="nav-item"><a class="nav-link border" href="#institutions">Institutions</a></li><li class="nav-item"><a class="nav-link border" href="#cruises">Legacy cruises</a></li><li class="nav-item"><a class="nav-link border" href="#schedules">Compiled schedules</a></li><li class="nav-item"><a class="nav-link border" href="#matched">Matched cruises</a></li><li class="nav-item"><a class="nav-link border" href="#tracks">Cruise tracks</a></li><li class="nav-item"><a class="nav-link border" href="#ais">US-waters AIS</a></li><li class="nav-item"><a class="nav-link border" href="#ais_tracks">the 2021-2025 worldwide AIS set</a></li></ul></nav>
+<section class="card mb-3 rv-anchor" id="vessels" aria-labelledby="vessels-h">
+<div class="card-body">
+<h2 id="vessels-h" class="h5 card-title">Vessel registry</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Ship records shown in the vessel directory. 1,199 records in the committed file. About describes this as the master vessel list (2026), merged from the legacy researchvessels.org database, GMSO, and Wikipedia/Wikidata. The JSON file is a bare array, so it has no generated field. The matching data/vessels.js header states the CC BY 4.0 license.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">Not a dated time series</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">Not stored in this file</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/vessels.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="vessels.html">Vessel directory</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="vessel_status" aria-labelledby="vessel_status-h">
+<div class="card-body">
+<h2 id="vessel_status-h" class="h5 card-title">Vessel status overlay</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). 1,193 overlay entries.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">Status check dates vary by ship</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-11-28</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/vessel_status.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="vessels.html">Vessel directory</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="platforms" aria-labelledby="platforms-h">
+<div class="card-body">
+<h2 id="platforms-h" class="h5 card-title">Platforms</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. 145 platform records. Schema 0.5-draft.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">Not a dated time series</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-12-07</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/platforms.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="platforms.html">Platforms</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="institutions" aria-labelledby="institutions-h">
+<div class="card-body">
+<h2 id="institutions-h" class="h5 card-title">Institutions</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. 97 institution records. Schema 0.2-draft.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">ROR ids were looked up on ror.org on 2026-11-26 (from the file note)</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-12-07</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/institutions.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="institutions.html">Institutions</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="cruises" aria-labelledby="cruises-h">
+<div class="card-body">
+<h2 id="cruises-h" class="h5 card-title">Legacy cruises</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Legacy researchvessels.org schedule database (shipsdb.mdb, ship_sched), 1990-2015. Chief scientist names are filled for 1991-2007 only where a high-confidence UNOLS archive match was found; other PI names remain omitted. R2R cruise ids and cruise page links were added only where one existing legacy cruise matched one Rolling Deck to Repository (R2R) cruise for the same ship, by cruise id or by overlapping dates. R2R (rvdata.us) is the source of those cruise ids and links. Ambiguous overlaps were left unlinked. No new cruise rows were added. 25,214 cruise rows on 188 ships. Fleet dashboards chart these counts by year and agency.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">1990 to 2015 (start dates in the file; the source field names the same span)</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">Not stored in this file</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/cruises.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="fleet.html">Fleet dashboards</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="schedules" aria-labelledby="schedules-h">
+<div class="card-body">
+<h2 id="schedules-h" class="h5 card-title">Compiled schedules</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Compiled cruise and van schedule index. Year shards keep page weight down. R2R ingest is credited; do not treat that ingest as CC0. ais_link, visibility, and booking are documented placeholders and are not populated. equipment and aircraft filters stay empty in this ingest. 10,322 entries in the index.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">1954 to 2027 (years listed in the index)</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">Latest source retrieved field: 2026-12-07</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/schedules.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="schedule.html">Cruise schedules</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="matched" aria-labelledby="matched-h">
+<div class="card-body">
+<h2 id="matched-h" class="h5 card-title">Matched cruises</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Matched automatically by comparing the scheduled dates and ports with vessel position reports. Position sources: the 2021-2025 worldwide AIS set (hourly, 2021-08-09 to 2025-04-17) and US coastal AIS (Marine Cadastre, public domain). A means positions cover the cruise window, show the ship underway, and show departure and arrival near the scheduled ports. B means part of that is confirmed. A match is evidence that the ship was probably on this cruise, not proof that any data were collected. Positions are shown only as simplified lines. Raw positions are not redistributed. cruise_index.json lists 928 cruises. cruise_lines.json is a GeoJSON FeatureCollection with 928 features and the same cruise ids. cruise_lines.json has no generated field.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">2021-08-09 to 2025-04-17 (period in cruise_index.json meta; the AIS position window used for matching)</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-12-07</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/cruise_index.json</code>, <code>data/cruise_lines.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="map.html">Map/Tracks</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="tracks" aria-labelledby="tracks-h">
+<div class="card-body">
+<h2 id="tracks-h" class="h5 card-title">Cruise tracks</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Ships with cruise-track files in data/. Vessel pages and the map load tracks only from this list. Ships in this index: MV-0423 (R2R cruise navigation (CC0)); MV-0112 (R2R cruise navigation (CC0)); MV-0751 (NCEI / NOAA Ocean Exploration ship navigation (public domain)); MV-0894 (R2R cruise navigation (CC0)).</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">Per-file source notes. MV-0751 source field: NCEI multibeam bathymetry survey tracklines (2008-2023) and NCEI/OER ship navigation logs (2024-2025; one fix per minute); NOAA, public domain; generalized</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">track_index.json generated 2026-11-28. Per-file generated: tracks_MV-0112.js 2026-11-18; tracks_MV-0423.js 2026-11-18; tracks_MV-0751.js 2026-11-19; tracks_MV-0894.js 2026-11-28</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/track_index.json</code>, <code>data/tracks_MV-0112.js</code>, <code>data/tracks_MV-0423.js</code>, <code>data/tracks_MV-0751.js</code>, <code>data/tracks_MV-0894.js</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="map.html">Map/Tracks</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="ais" aria-labelledby="ais-h">
+<div class="card-body">
+<h2 id="ais-h" class="h5 card-title">US-waters AIS</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Marine Cadastre AIS (BOEM/NOAA, public domain), 1-minute points thinned for display: Douglas-Peucker 0.5 nm underway, about 1 point per hour when stationary. 1,575 year files for 223 vessels. AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management, <a href="https://marinecadastre.gov/" target="_blank" rel="noopener">MarineCadastre.gov</a>. The full 1-minute archive is not hosted here. data/ais/all_years.json is a further simplified display copy (Douglas-Peucker 0.05 degrees) used when the map year is All years.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">2015 to 2025 (year folders in the index). Position timestamps in the index run 2015-01-01 to 2025-12-31.</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-11-30</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/ais/index.json</code>, <code>data/ais/all_years.json</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="map.html">Map/Tracks</a></dd>
+</dl>
+</div></section>
+<section class="card mb-3 rv-anchor" id="ais_tracks" aria-labelledby="ais_tracks-h">
+<div class="card-body">
+<h2 id="ais_tracks-h" class="h5 card-title">the 2021-2025 worldwide AIS set</h2>
+<dl class="row mb-0">
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">Simplified vessel tracks in data/ais_tracks/. Source field: AIS position data. Roughly hourly last-known positions; not a continuous 1-minute record. 26 vessels in the manifest.</dd>
+<dt class="col-sm-3">Date range</dt><dd class="col-sm-9">2021-08-09 to 2025-04-17 (feed_coverage first_hour to last_hour in the manifest)</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">2026-12-02</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9"><code>data/ais_tracks/manifest.json</code>, <code>data/ais_tracks/README.md</code></dd>
+<dt class="col-sm-3">Shown on</dt><dd class="col-sm-9"><a href="map.html">Map/Tracks</a></dd>
+</dl>
+</div></section>
+</main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
