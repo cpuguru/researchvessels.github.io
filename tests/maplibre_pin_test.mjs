@@ -19,7 +19,7 @@ const SKIP=new Set(['.git','node_modules','archive','data','tests','video']);
 
 const t=await start({base:BASE,shots:SHOTS});
 const {ev,nav,ok,viewport,send}=t;
-const clean=()=>t.T.errors.filter(e=>!/Failed to load resource|net::|ERR_|Failed to fetch|maplibre|WebGL|GL_|gpu|tile/i.test(e));
+const clean=()=>t.T.errors.filter(e=>!/Failed to load resource|net::|ERR_|Failed to fetch|maplibre|WebGL|GL_|gpu|tile|AbortError|aborted a request/i.test(e));
 const pages=[];
 
 function walk(dir,out){
@@ -202,15 +202,27 @@ const globeReady=await waitFor(async()=>{
   try{if(map&&map.getLayer('anim-ships'))ships=map.queryRenderedFeatures({layers:['anim-ships']}).length}catch(e){}
   try{if(map&&map.getLayer('anim-trails'))lines=map.queryRenderedFeatures({layers:['anim-trails']}).length}catch(e){}
   try{proj=map&&map.getProjection&&map.getProjection()}catch(e){}
+  const projType=proj&&(proj.type||proj);
   return {ver:window.maplibregl&&maplibregl.version,src:tag&&tag.getAttribute('src'),sri:tag&&tag.getAttribute('integrity'),
-   model:!!(a&&a.model),srcReady:!!(map&&map.getSource&&map.getSource('anim-ships')),ships,lines,proj:proj&&(proj.type||proj),
-   canvas:!!(map&&map.getCanvas&&map.getCanvas()),ok:!!(a&&a.model&&map&&map.getSource&&map.getSource('anim-ships')&&map.getCanvas())}})()`);
+   model:!!(a&&a.model),srcReady:!!(map&&map.getSource&&map.getSource('anim-ships')),ships,lines,proj:projType,
+   canvas:!!(map&&map.getCanvas&&map.getCanvas()),ok:!!(a&&a.model&&map&&map.getSource&&map.getSource('anim-ships')&&map.getCanvas()&&projType==='globe')}})()`);
  return s&&!s.__err?s:null;
 },25000);
 let globePop=null;
 if(globeReady&&globeReady.ok){
  await ev(`(()=>{const A=window.RV_GLOBE_ANIM,m=window.__rvAnim.model,map=window.__rvAnim.map;const minute=A.utcMinute(m.t0,'2025-04-01T12:00Z');const day=Math.floor(minute/1440);const s=document.getElementById('anim-day');s.value=String(day);s.dispatchEvent(new Event('input',{bubbles:true}));const p=A.positionAt(m,'MV-0751',minute);window.__okeanos=p;map.jumpTo({center:p,zoom:4});return {day,p}})()`);
- await sleep(900);
+ await waitFor(async()=>{
+  const s=await ev(`(()=>{const map=window.__rvAnim&&window.__rvAnim.map;const want=window.__okeanos;if(!map||!want)return {ok:false};
+   let n=0,hit=false,loaded=false;
+   try{loaded=!!(map.loaded&&map.loaded())}catch(e){}
+   try{
+    const feats=map.queryRenderedFeatures({layers:['anim-ships','anim-hit']});
+    n=feats.length;
+    hit=feats.some(x=>x.geometry&&x.geometry.type==='Point'&&Math.abs(x.geometry.coordinates[0]-want[0])<0.05&&Math.abs(x.geometry.coordinates[1]-want[1])<0.05);
+   }catch(e){}
+   return {ok:loaded&&hit,n,hit,loaded}})()`);
+  return s&&!s.__err?s:null;
+ },8000,250);
  for(let i=0;i<8;i++){
   globePop=await ev(`(()=>{const map=window.__rvAnim.map;const want=window.__okeanos;document.querySelectorAll('.maplibregl-popup').forEach(el=>el.remove());
    const feats=map.queryRenderedFeatures({layers:['anim-ships','anim-hit']});
@@ -239,9 +251,10 @@ const homeReady=await waitFor(async()=>{
   let ships=0,proj=null;
   try{if(map&&map.getLayer('anim-ships'))ships=map.queryRenderedFeatures({layers:['anim-ships']}).length}catch(e){}
   try{proj=map&&map.getProjection&&map.getProjection()}catch(e){}
+  const projType=proj&&(proj.type||proj);
   return {ver:window.maplibregl&&maplibregl.version,src:tag&&tag.getAttribute('src'),sri:tag&&tag.getAttribute('integrity'),cross:tag&&tag.crossOrigin,
-   srcReady:!!(map&&map.getSource&&map.getSource('anim-ships')),ships,proj:proj&&(proj.type||proj),
-   canvas:!!(map&&map.getCanvas&&map.getCanvas()),ok:!!(map&&map.getSource&&map.getSource('anim-ships')&&map.getCanvas())}})()`);
+   srcReady:!!(map&&map.getSource&&map.getSource('anim-ships')),ships,proj:projType,
+   canvas:!!(map&&map.getCanvas&&map.getCanvas()),ok:!!(map&&map.getSource&&map.getSource('anim-ships')&&map.getCanvas()&&projType==='globe')}})()`);
  return s&&!s.__err?s:null;
 },25000);
 const homeErr=clean();

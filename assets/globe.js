@@ -158,10 +158,16 @@
       map=new maplibregl.Map({container:el,style:'https://tiles.openfreemap.org/styles/positron',center:[LON,LAT],zoom:fitZoom(el),
         minZoom:0,maxZoom:8,attributionControl:{compact:true},cooperativeGestures:true,dragRotate:false,pitchWithRotate:false});
     }catch(e){showFallback(root,'The interactive globe could not start in this browser.');return null}
+    if(window.RV&&RV.bindMap)RV.bindMap(map);
     let loaded=false;
     const failT=setTimeout(()=>{if(!loaded)showFallback(root,'The globe map style did not load. The full track map is on each ship page.')},20000);
-    /* Globe is set once the style is in; re-centre afterwards because the flat-map constraints can nudge the initial centre. */
-    if(map.on)map.on('style.load',()=>{try{if(map.setProjection)map.setProjection({type:'globe'});if(map.jumpTo)map.jumpTo({center:[LON,LAT],zoom:fitZoom(el)})}catch(e){}});
+    /* Globe is set once the style is in; re-centre afterwards because the flat-map constraints can nudge the initial centre. Retry on idle because 5.x can still report mercator until the first idle. */
+    let globeTries=0;
+    const ensureGlobe=()=>{
+      try{const p=map.getProjection&&map.getProjection();const t=p&&(p.type||p);if(t==='globe')return;if(map.setProjection)map.setProjection({type:'globe'})}catch(e){}
+      if(globeTries++<8&&map.once)map.once('idle',ensureGlobe);
+    };
+    if(map.on)map.on('style.load',()=>{try{ensureGlobe();if(map.jumpTo)map.jumpTo({center:[LON,LAT],zoom:fitZoom(el)})}catch(e){}});
     /* Ocean depth shading: local GEBCO_2026 shaded-relief tiles (z0-4) under the light OpenFreeMap "positron"
        vector style. The water fill is made a thin white wash so the bathymetry shows through but stays light;
        labels and boundaries stay on top. Lightened/desaturated so the coloured tracks stand out. */

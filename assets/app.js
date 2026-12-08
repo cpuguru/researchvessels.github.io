@@ -837,6 +837,24 @@
     const cls=g==='crewed'?'text-bg-primary':g==='uncrewed'?'text-bg-info':'text-bg-secondary';
     return h('span',{class:'badge '+cls,title:own(AUTONOMY_LABELS,lvl)?AUTONOMY_LABELS[lvl]:lvl},lvl);
   };
+  /* MapLibre's default error listener console.errors every aborted tile. Leaving a map
+     page (or calling map.remove) aborts in-flight tiles, and those messages then show up
+     as console errors on the next page. Replace that listener, ignore abort/cancel, and
+     remove the map on pagehide. */
+  const mapAbortNoise=msg=>/abort|cancel|networkerror/i.test(String(msg||''));
+  function bindMap(map){
+    if(!map||typeof map.on!=='function')return map;
+    try{if(typeof map.off==='function')map.off('error')}catch(e){}
+    map.on('error',e=>{
+      const err=e&&e.error;
+      const msg=(err&&(err.message||err.statusText||err.description))||(e&&e.message)||'';
+      if(mapAbortNoise(msg))return;
+      if(typeof console!=='undefined'&&console.error)console.error(err||e);
+    });
+    const drop=()=>{try{if(map.remove)map.remove()}catch(x){}};
+    window.addEventListener('pagehide',drop);
+    return map;
+  }
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
 })();

@@ -44,13 +44,16 @@ export async function start({port,base,shots,ud}={}){
  const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
  const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
  let id=0;const pend=new Map();const T={errors:[],net:[],dialogs:[],handlers:[],reqUrls:new Map()};
- /* Cloudflare Web Analytics sends a page view to cloudflareinsights.com. From 127.0.0.1:<port> that call is rejected by CORS (the beacon allows http://127.0.0.1 without a port). Ignore that transport noise so page tests still see real failures. */
+ /* Cloudflare Web Analytics sends a page view to cloudflareinsights.com. From 127.0.0.1:<port> that call is rejected by CORS (the beacon allows http://127.0.0.1 without a port). Ignore that transport noise so page tests still see real failures.
+    MapLibre also console.errors AbortError when navigation cancels in-flight tiles; that is the previous page, not the page under test. */
  const analyticsNoise=text=>/cloudflareinsights\.com/.test(text)&&/CORS policy|ERR_FAILED|Failed to load resource/.test(text);
+ const navAbortNoise=text=>/AbortError|The user aborted a request|NS_BINDING_ABORTED/i.test(String(text||''));
+ const ignoreNoise=text=>analyticsNoise(text)||navAbortNoise(text);
  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);return}
   for(const h of T.handlers)h(m);
-  if(m.method==='Runtime.exceptionThrown')T.errors.push(m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text);
-  else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning')){const text='console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' ');if(!analyticsNoise(text))T.errors.push(text)}
-  else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text)){const text='log: '+m.params.entry.text+' '+(m.params.entry.url||'');if(!analyticsNoise(text))T.errors.push(text)}
+  if(m.method==='Runtime.exceptionThrown'){const text=m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text;if(!ignoreNoise(text))T.errors.push(text)}
+  else if(m.method==='Runtime.consoleAPICalled'&&(m.params.type==='error'||m.params.type==='warning')){const text='console.'+m.params.type+': '+m.params.args.map(a=>a.value??a.description).join(' ');if(!ignoreNoise(text))T.errors.push(text)}
+  else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/frame-ancestors/.test(m.params.entry.text)){const text='log: '+m.params.entry.text+' '+(m.params.entry.url||'');if(!ignoreNoise(text))T.errors.push(text)}
   else if(m.method==='Network.requestWillBeSent')T.reqUrls.set(m.params.requestId,m.params.request.url);
   else if(m.method==='Network.responseReceived'){const r=m.params.response;if(r.status>=400&&!/cloudflareinsights\.com/.test(r.url))T.net.push(r.status+' '+r.url)}
   else if(m.method==='Network.loadingFailed'&&!m.params.canceled){const url=T.reqUrls.get(m.params.requestId)||'';if(!/cloudflareinsights\.com/.test(url))T.net.push('FAILED '+m.params.errorText+' '+(m.params.type||''))}

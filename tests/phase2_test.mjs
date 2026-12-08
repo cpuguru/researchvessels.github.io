@@ -1,6 +1,6 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 import fs from 'node:fs';
-import { start, sleep, AUDIT } from './lib.mjs';
+import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const SITE=__ROOT;
 const BASE=process.env.BASE||'http://127.0.0.1:8821/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
@@ -99,8 +99,12 @@ va=await ev(`({lr:document.querySelector('[data-section="launch-recovery"]')?.in
 ok('Bellows vessel page shows USV launch and recovery support from the GMSO fleet page',/USV/i.test(va.lr)&&T.errors.length===0,va);
 await nav('vessel.html?id=MV-0423',3000);
 ok('a vessel with no vehicle links shows neither new section',await ev(`!document.querySelector('[data-section="launch-recovery"]')&&!document.querySelector('[data-section="vehicles-supported"]')`)&&T.errors.length===0);
-await nav('operators.html',1500);
-ok('operators.html links to the Uncrewed Vehicle Condition Form',await ev(`(()=>{const a=document.querySelector('main a[href="vehicle_condition_form.html"]');return a&&/Uncrewed Vehicle Condition Form/.test(a.textContent)})()`)&&T.errors.length===0);
+await nav('operators.html',800);
+const opReady=await waitEv(t,`(()=>{if(!/\\/operators\\.html$/.test(location.pathname))throw new Error('not operators '+location.pathname);
+ const a=document.querySelector('main a[href="vehicle_condition_form.html"]');
+ if(!a||!/Uncrewed Vehicle Condition Form/.test(a.textContent||''))throw new Error('vcf link missing');
+ return {href:a.getAttribute('href'),text:a.textContent}})()`,{timeout:10000});
+ok('operators.html links to the Uncrewed Vehicle Condition Form',!(opReady&&opReady.__err)&&T.errors.length===0,{op:opReady,e:T.errors.slice(0,12),net:T.net.slice(0,6)});
 
 // ================= Resources =================
 await nav('resources.html#grp-uncrewed-ocean-mapping',2500);
