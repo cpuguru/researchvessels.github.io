@@ -1,0 +1,92 @@
+{
+ "schema": "rv-phase0-imo-cleanup/2026-12",
+ "as_of": "2026-12-08",
+ "issue": 140,
+ "note": "Phase 0 accuracy fixes only. No bulk extraction. EurOcean was not used. New Discovery id is MV-1424 because open ICES PR 142 reserved MV-1204 through MV-1423.",
+ "new_id": {
+  "id": "MV-1424",
+  "name": "Discovery",
+  "imo": "9588029",
+  "reason": "Next free id after MV-1423. PR 142 allocates MV-1204 to MV-1423 to 220 new ICES class 31 ships (MV-1204 is EMS, IMO 8137574)."
+ },
+ "shared_imo_pairs": [
+  {
+   "imo": "7928677",
+   "decision": "same hull renamed",
+   "records": [
+    "MV-0311",
+    "MV-0345"
+   ],
+   "names": [
+    "Falkor",
+    "Gaia Blu"
+   ],
+   "action": "already linked in vessel_extra with Same hull relations and name history; no edit this pass",
+   "sources": [
+    "https://schmidtocean.org/schmidt-ocean-institute-donates-research-vessel-to-the-national-research-council-cnr/",
+    "https://vocab.nerc.ac.uk/collection/C17/current/06SE/"
+   ]
+  },
+  {
+   "imo": "6909777",
+   "decision": "same hull renamed",
+   "records": [
+    "MV-1003",
+    "MV-0121"
+   ],
+   "names": [
+    "Sonne",
+    "Austral"
+   ],
+   "action": "already linked; no edit this pass",
+   "sources": [
+    "https://vocab.nerc.ac.uk/collection/C17/current/06BE/",
+    "https://vocab.nerc.ac.uk/collection/C17/current/082G/"
+   ]
+  },
+  {
+   "imo": "6710932",
+   "decision": "same hull renamed",
+   "records": [
+    "MV-0651",
+    "MV-0772"
+   ],
+   "names": [
+    "Mt Mitchell",
+    "Oyarvide"
+   ],
+   "action": "already linked; no edit this pass",
+   "sources": [
+    "https://vocab.nerc.ac.uk/collection/C17/current/33MI/"
+   ]
+  },
+  {
+   "imo": "9114256",
+   "decision": "same hull renamed",
+   "records": [
+    "MV-0302",
+    "MV-0559"
+   ],
+   "names": [
+    "Ernest Shackleton",
+    "Laura Bassi"
+   ],
+   "action": "already linked; no edit this pass",
+   "sources": [
+    "https://vocab.nerc.ac.uk/collection/C17/current/74EE/",
+    "https://vocab.nerc.ac.uk/collection/C17/current/487A/"
+   ]
+  }
+ ],
+ "discovery_split": {
+  "historic": "MV-0263",
+  "current": "MV-1424",
+  "reason": "MV-0263 held IMO 5090660, ICES 74E3, call sign GLNE, built 1962, and 1997-2005 cruises (1962 hull) but was marked active with the current NOC page and UHDAS 2019 (2013 hull)."
+ },
+ "pr142_overlap": {
+  "discovery_2013_imo_9588029": "not present in PR 142",
+  "shared_imo_pairs": "unchanged in PR 142",
+  "alis": "unchanged in PR 142",
+  "alvarino": "PR 142 adds MV-1249 Angeles Alvarino IMO 9524645 ICES 29AJ as a new ship and leaves MV-0060 Angeles Anvarino in place. This PR corrects MV-0060 in place. MV-1249 should be dropped or aliased to MV-0060 if PR 142 merges."
+ }
+}

@@ -90,7 +90,7 @@ ok('adcp.json matches adcp.js and only lists real vessel ids',
   &&adcp.vessels['MV-0632'].adcp_processing==='other'&&adcp.vessels['MV-0632'].adcp_processing_by==='JAMSTEC DMO'
   &&adcp.vessels['MV-0056'].adcp_acquisition==='VmDas'&&adcp.vessels['MV-0056'].adcp_processing==='CODAS'
   &&adcp.vessels['MV-0334'].adcp_acquisition==='unknown'&&adcp.vessels['MV-0334'].adcp_processing==='unknown'
-  &&adcp.vessels['MV-1005'].adcp_processing==='unknown'&&adcp.vessels['MV-0263'].uhdas_on_uh_list==='yes'
+  &&adcp.vessels['MV-1005'].adcp_processing==='unknown'&&adcp.vessels['MV-1424'].uhdas_on_uh_list==='yes'
   &&adcp.vessels['MV-0458'].adcp_acquisition==='UHDAS'&&/VmDas/.test(adcp.vessels['MV-0458'].notes)
   &&adcp.vessels['MV-1003'].vessel==='Sonne'&&!adcp.vessels['MV-1004'],
   {n:Object.keys(adcp.vessels).length,bad,problems,phase1:phase1.size,hist});

@@ -374,11 +374,11 @@
   },
   "MV-0263": {
    "vessel_id": "MV-0263",
-   "institution_url": "https://noc.ac.uk/facilities/ships/rrs-discovery",
-   "source": "VesselConnect url_ship (operator-supplied ship page)",
-   "checked": "2026-11-18",
+   "institution_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery/history",
+   "source": "National Oceanography Centre, RRS Discovery ship history",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": "vessel name found on page"
+   "note": "historic 1962 hull; the current NOC Discovery page is the 2013 ship (MV-1424)"
   },
   "MV-0269": {
    "vessel_id": "MV-0269",
@@ -2139,6 +2139,14 @@
    "checked": "2026-12-03",
    "http_status": 200,
    "note": "Gaia Blu named on the page"
+  },
+  "MV-1424": {
+   "vessel_id": "MV-1424",
+   "institution_url": "https://www.noc.ac.uk/our-work/ships-and-expeditions/rrs-discovery",
+   "source": "National Oceanography Centre, RRS Discovery",
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "2013 hull (IMO 9588029); previous link on MV-0263 pointed at this page"
   }
  }
 }
