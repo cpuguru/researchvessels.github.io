@@ -1,0 +1,1005 @@
+{
+ "schema": "rv-europe-phase1b/2026-12",
+ "as_of": "2026-12-08",
+ "issue": 140,
+ "phase": "1B rest of Europe",
+  "stacked_on": "Based on main. New ids continue from MV-1443 after Phase 1A MV-1442 on PR #145. This pull request is not GitHub-stacked. After #145 merges, rebase onto main. Ids do not collide with open PR #142 MV-1204 to MV-1423.",
+ "note": "Rest of Europe after Phase 1A. EurOcean RV Infobase data is reused with attribution. EurOcean publishes no stated licence. Open PR #142 was not edited. Russia is a later phase. VesselConnect, MarineTraffic, Kpler and Spire were not used. Schedule links use vessel_status.schedule only; no cruise rows were imported.",
+ "new_id_first": "MV-1443",
+ "new_id_last": "MV-1485",
+ "new_ids": [
+  "MV-1443",
+  "MV-1444",
+  "MV-1445",
+  "MV-1446",
+  "MV-1447",
+  "MV-1448",
+  "MV-1449",
+  "MV-1450",
+  "MV-1451",
+  "MV-1452",
+  "MV-1453",
+  "MV-1454",
+  "MV-1455",
+  "MV-1456",
+  "MV-1457",
+  "MV-1458",
+  "MV-1459",
+  "MV-1460",
+  "MV-1461",
+  "MV-1462",
+  "MV-1463",
+  "MV-1464",
+  "MV-1465",
+  "MV-1466",
+  "MV-1467",
+  "MV-1468",
+  "MV-1469",
+  "MV-1470",
+  "MV-1471",
+  "MV-1472",
+  "MV-1473",
+  "MV-1474",
+  "MV-1475",
+  "MV-1476",
+  "MV-1477",
+  "MV-1478",
+  "MV-1479",
+  "MV-1480",
+  "MV-1481",
+  "MV-1482",
+  "MV-1483",
+  "MV-1484",
+  "MV-1485"
+ ],
+ "counts": {
+  "added": 43,
+  "listed": 26,
+  "retired": 17,
+  "fills": 6,
+  "by_country": {
+   "Denmark": {
+    "Listed": 7,
+    "Retired": 2
+   },
+   "Estonia": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Finland": {
+    "Listed": 0,
+    "Retired": 1
+   },
+   "Greece": {
+    "Listed": 1,
+    "Retired": 1
+   },
+   "Iceland": {
+    "Listed": 0,
+    "Retired": 1
+   },
+   "Italy": {
+    "Listed": 3,
+    "Retired": 1
+   },
+   "Netherlands": {
+    "Listed": 1,
+    "Retired": 2
+   },
+   "Norway": {
+    "Listed": 4,
+    "Retired": 6
+   },
+   "Poland": {
+    "Listed": 2,
+    "Retired": 0
+   },
+   "Portugal": {
+    "Listed": 0,
+    "Retired": 1
+   },
+   "Sweden": {
+    "Listed": 4,
+    "Retired": 2
+   },
+   "Bulgaria": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Lithuania": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Turkey": {
+    "Listed": 1,
+    "Retired": 0
+   }
+  }
+ },
+ "fills_existing": [
+  {
+   "id": "MV-0069",
+   "name": "Antonija",
+   "applied": {
+    "ices": "LAAN",
+    "cs": "YL2025",
+    "name_variants": [
+     "Antonia"
+    ],
+    "former_names": [
+     "Antonia"
+    ]
+   }
+  },
+  {
+   "id": "MV-0514",
+   "name": "KBV 005",
+   "applied": {
+    "ices": "77K5"
+   }
+  },
+  {
+   "id": "MV-1012",
+   "name": "Steaua de Mare 1",
+   "applied": {
+    "ices": "7301"
+   }
+  },
+  {
+   "id": "MV-1094",
+   "name": "Umberto d´Ancora",
+   "applied": {
+    "ices": "48UD",
+    "cs": "IVEP",
+    "name_variants": [
+     "Umberto D'Ancona"
+    ]
+   }
+  },
+  {
+   "id": "MV-0555",
+   "name": "Lamas",
+   "applied": {
+    "ices": "89LM",
+    "name_variants": [
+     "Lamas-1"
+    ]
+   }
+  },
+  {
+   "id": "MV-0395",
+   "name": "Harry Borthen I",
+   "applied": {
+    "ices": "585Z",
+    "ices_former": [
+     "58HN"
+    ],
+    "former_names": [
+     "Harry Borthen",
+     "Hjelmen"
+    ]
+   }
+  }
+ ],
+ "eurocean_licence": "EurOcean publishes no stated licence. Facts from rvinfobase.eurocean.org are used with attribution on each record that uses them.",
+ "schedule_link_rule": "For each new vessel, record a link to the operator published schedule or cruise calendar page where one exists. Link only, no imported cruise rows. Reuse vessel_status.schedule (kind, label, url) as already rendered on vessel pages. Only record a URL actually fetched that shows that ship's schedule (ship name on the page, or a fleet-wide schedule page clearly covering it). Note the format here. Leave blank where none exists. Phase 1A ships MV-1425 to MV-1442 are backfilled in this PR, not in #145.",
+ "schedule_links": {
+  "listed_1a": 11,
+  "listed_1b": 26,
+  "with_schedule": 1,
+  "phase_1a_backfill": 1,
+  "phase_1b": 0,
+  "coverage": "1 of 37 listed ships (1 of 11 Phase 1A backfill, 0 of 26 Phase 1B). Retired hulls left blank.",
+  "records": [
+   {
+    "id": "MV-1434",
+    "name": "Haliotis",
+    "phase": "1A backfill",
+    "label": "Ifremer FOF current calendar",
+    "url": "https://calendrier.flotteoceanographique.fr/",
+    "format": "HTML table",
+    "http_status": 200,
+    "checked": "2026-12-08",
+    "note": "Ifremer FOF current fleet calendar names Haliotis as a ship row with 2026 campaign blocks. PDF export also at https://export.flotteoceanographique.fr/campagnes/calendrier.pdf. Wrapper page https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers/Calendrier-en-cours embeds this calendar."
+   }
+  ]
+ },
+ "reserved_imos_pr142": [
+  "8137574",
+  "1029144",
+  "8324610",
+  "8332320",
+  "9421245",
+  "9246956",
+  "7349455",
+  "9285811",
+  "9920710",
+  "8895097",
+  "9798820",
+  "9871294",
+  "1086752",
+  "8006153",
+  "9013787",
+  "8600246",
+  "8023096",
+  "8320444",
+  "6522713",
+  "9627277",
+  "9781839",
+  "9781853",
+  "9656163",
+  "8320456",
+  "8320432",
+  "9656151",
+  "9781841",
+  "7510834",
+  "8624759",
+  "9656149",
+  "9495351",
+  "8316895",
+  "9804100",
+  "9588550",
+  "9126857",
+  "9751042",
+  "9063823",
+  "9126821",
+  "9638317",
+  "9638305",
+  "7303293",
+  "9881225",
+  "7392311",
+  "7431571",
+  "9681596",
+  "9524645",
+  "7743467",
+  "7942001",
+  "9772694",
+  "9601120",
+  "7942685",
+  "7392842",
+  "9908188",
+  "9342920",
+  "9608855",
+  "9499565",
+  "5309059",
+  "9516210",
+  "9811139",
+  "8642751",
+  "9262077",
+  "6727973",
+  "9799472",
+  "9414096",
+  "9190298",
+  "9371361",
+  "8716655",
+  "9484845",
+  "8118994",
+  "8028515",
+  "8019409",
+  "7013898",
+  "8404599",
+  "8943545",
+  "9845245",
+  "7024550",
+  "9507049",
+  "7382902",
+  "9174543",
+  "9193537",
+  "9231925",
+  "8401999",
+  "9224178",
+  "7382926",
+  "8620399",
+  "8875011",
+  "9776640",
+  "7800277",
+  "9801110",
+  "9904247",
+  "9861342",
+  "9643788",
+  "8427034",
+  "9391892",
+  "9405758",
+  "9549126",
+  "9769506",
+  "9779680",
+  "8427046",
+  "9779692",
+  "8226961",
+  "7638416",
+  "8129383",
+  "7105146",
+  "9195030",
+  "7729667",
+  "6851530",
+  "9577135",
+  "9369021",
+  "8211083",
+  "8422462",
+  "8008539",
+  "8610667",
+  "9299977",
+  "9701645",
+  "9488554",
+  "7431337",
+  "9798222",
+  "7608708",
+  "9662978",
+  "8980282",
+  "6615467",
+  "9713636",
+  "9640346",
+  "7730111",
+  "8704858",
+  "9668544",
+  "7424724",
+  "9246188",
+  "4644878",
+  "7827017",
+  "7202554",
+  "9050448",
+  "8501971",
+  "8409032",
+  "7640500",
+  "8408985",
+  "9548536",
+  "8227056",
+  "7423299",
+  "7384584",
+  "7703027",
+  "8119015",
+  "8313958",
+  "8606587",
+  "8607074",
+  "8835516",
+  "8862686",
+  "7016981",
+  "7360655",
+  "7211438",
+  "5423817",
+  "7224382",
+  "5271434",
+  "6510760",
+  "6726802",
+  "7214844",
+  "8137005",
+  "5230040",
+  "5404342",
+  "9614098",
+  "9167875",
+  "5381148",
+  "8990964",
+  "7366805",
+  "7052349",
+  "6401438",
+  "9013309",
+  "5195862",
+  "7804780",
+  "9152428",
+  "7018379",
+  "8609412",
+  "7414119",
+  "9233997",
+  "5272684",
+  "5280875",
+  "8709951",
+  "6407573",
+  "6812833",
+  "6718427",
+  "5389932",
+  "5331492",
+  "6422573",
+  "6607393",
+  "5422253",
+  "5372513",
+  "6814790",
+  "5173321",
+  "5428439",
+  "9268629",
+  "5149813",
+  "5329786",
+  "8226844",
+  "8424991",
+  "8426793",
+  "6851736",
+  "7427051",
+  "6404155",
+  "6850366",
+  "7044976",
+  "6726084",
+  "7205685",
+  "6806896",
+  "6904155",
+  "7642807",
+  "6701280",
+  "8934738",
+  "6904167",
+  "5396600",
+  "7048427",
+  "6707674",
+  "8133645",
+  "7611315",
+  "9538139",
+  "6825191",
+  "5380376",
+  "7232729",
+  "8228610",
+  "8211904"
+ ],
+ "added": [
+  {
+   "id": "MV-1443",
+   "name": "Dana (1937)",
+   "country": "Denmark",
+   "ices": "26D3",
+   "imo": "5085897",
+   "overlay": "Retired",
+   "len": 53.24,
+   "built": "1937"
+  },
+  {
+   "id": "MV-1444",
+   "name": "Daphne",
+   "country": "Denmark",
+   "ices": "26DP",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 18,
+   "built": null
+  },
+  {
+   "id": "MV-1445",
+   "name": "Dhiva",
+   "country": "Denmark",
+   "ices": "26DV",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 14.36,
+   "built": "2009"
+  },
+  {
+   "id": "MV-1446",
+   "name": "Havfisken II",
+   "country": "Denmark",
+   "ices": "26HF",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 17.24,
+   "built": "2015"
+  },
+  {
+   "id": "MV-1447",
+   "name": "Havfisken",
+   "country": "Denmark",
+   "ices": "26HI",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 13,
+   "built": "1962"
+  },
+  {
+   "id": "MV-1448",
+   "name": "Maritina",
+   "country": "Denmark",
+   "ices": "26MP",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 10.68,
+   "built": null
+  },
+  {
+   "id": "MV-1449",
+   "name": "Marsvinet",
+   "country": "Denmark",
+   "ices": "26MV",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 12.3,
+   "built": "1988"
+  },
+  {
+   "id": "MV-1450",
+   "name": "Musling",
+   "country": "Denmark",
+   "ices": "26UV",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 12.3,
+   "built": "1989"
+  },
+  {
+   "id": "MV-1451",
+   "name": "Limgrim",
+   "country": "Denmark",
+   "ices": "26VS",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 12.9,
+   "built": "1986"
+  },
+  {
+   "id": "MV-1452",
+   "name": "Aurelie",
+   "country": "Estonia",
+   "ices": "ESQT",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 15,
+   "built": "2014"
+  },
+  {
+   "id": "MV-1453",
+   "name": "Aranda (1953)",
+   "country": "Finland",
+   "ices": "34A2",
+   "imo": "6604121",
+   "overlay": "Retired",
+   "len": 52,
+   "built": "1953"
+  },
+  {
+   "id": "MV-1454",
+   "name": "Alcyon",
+   "country": "Greece",
+   "ices": "36AO",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 14.4,
+   "built": "2009"
+  },
+  {
+   "id": "MV-1455",
+   "name": "Megalochari",
+   "country": "Greece",
+   "ices": "36MG",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 33,
+   "built": "2005"
+  },
+  {
+   "id": "MV-1456",
+   "name": "Maria Julia",
+   "country": "Iceland",
+   "ices": "46MJ",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 27.84,
+   "built": "1950"
+  },
+  {
+   "id": "MV-1457",
+   "name": "Ammiraglio Magnaghi",
+   "country": "Italy",
+   "ices": "48AM",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 83.2,
+   "built": "1914"
+  },
+  {
+   "id": "MV-1458",
+   "name": "Coopernaut Franca",
+   "country": "Italy",
+   "ices": "48CF",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1459",
+   "name": "Poseidon",
+   "country": "Italy",
+   "ices": "48PS",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 18.0,
+   "built": null
+  },
+  {
+   "id": "MV-1460",
+   "name": "Vega",
+   "country": "Italy",
+   "ices": "48VG",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 15.9,
+   "built": null
+  },
+  {
+   "id": "MV-1461",
+   "name": "Blommendal",
+   "country": "Netherlands",
+   "ices": "64BE",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 59,
+   "built": "1973"
+  },
+  {
+   "id": "MV-1462",
+   "name": "Harder",
+   "country": "Netherlands",
+   "ices": "64J8",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 18,
+   "built": "1990"
+  },
+  {
+   "id": "MV-1463",
+   "name": "Max Weber",
+   "country": "Netherlands",
+   "ices": "64MW",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 13,
+   "built": null
+  },
+  {
+   "id": "MV-1464",
+   "name": "Anda",
+   "country": "Norway",
+   "ices": "586S",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11.15,
+   "built": "2013"
+  },
+  {
+   "id": "MV-1465",
+   "name": "Lomvi",
+   "country": "Norway",
+   "ices": "587C",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11.15,
+   "built": "2014"
+  },
+  {
+   "id": "MV-1466",
+   "name": "Polar Queen",
+   "country": "Norway",
+   "ices": "58AB",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 70,
+   "built": "1981"
+  },
+  {
+   "id": "MV-1467",
+   "name": "Sjoefalk",
+   "country": "Norway",
+   "ices": "58C7",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 11.28,
+   "built": "2003"
+  },
+  {
+   "id": "MV-1468",
+   "name": "Fridtjof Nansen (1955)",
+   "country": "Norway",
+   "ices": "58FN",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 19.2,
+   "built": "1955"
+  },
+  {
+   "id": "MV-1469",
+   "name": "H. H. Gran",
+   "country": "Norway",
+   "ices": "58GN",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 13.9,
+   "built": "1963"
+  },
+  {
+   "id": "MV-1470",
+   "name": "Helland Hansen",
+   "country": "Norway",
+   "ices": "58HH",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 40.7,
+   "built": "1957"
+  },
+  {
+   "id": "MV-1471",
+   "name": "H.U. Sverdrup (1960)",
+   "country": "Norway",
+   "ices": "58S1",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1960"
+  },
+  {
+   "id": "MV-1472",
+   "name": "Munin",
+   "country": "Norway",
+   "ices": "58MU",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11,
+   "built": null
+  },
+  {
+   "id": "MV-1473",
+   "name": "Havelle",
+   "country": "Norway",
+   "ices": "58XV",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11.15,
+   "built": "2014"
+  },
+  {
+   "id": "MV-1474",
+   "name": "Hydrograf 27",
+   "country": "Poland",
+   "ices": "674I",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 10.97,
+   "built": "1988"
+  },
+  {
+   "id": "MV-1475",
+   "name": "Hydrograf-7",
+   "country": "Poland",
+   "ices": "67VT",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 17.8,
+   "built": "1960"
+  },
+  {
+   "id": "MV-1476",
+   "name": "Almeida Carvalho",
+   "country": "Portugal",
+   "ices": "68CA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1969"
+  },
+  {
+   "id": "MV-1477",
+   "name": "Esox",
+   "country": "Sweden",
+   "ices": "77ES",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1478",
+   "name": "Alice",
+   "country": "Sweden",
+   "ices": "77IC",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": "2000"
+  },
+  {
+   "id": "MV-1479",
+   "name": "Mimer",
+   "country": "Sweden",
+   "ices": "77MA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 27,
+   "built": "1997"
+  },
+  {
+   "id": "MV-1480",
+   "name": "Svanic",
+   "country": "Sweden",
+   "ices": "77SC",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1481",
+   "name": "Sabella",
+   "country": "Sweden",
+   "ices": "77SL",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 16.35,
+   "built": "1968"
+  },
+  {
+   "id": "MV-1482",
+   "name": "Sensor",
+   "country": "Sweden",
+   "ices": "77SN",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1483",
+   "name": "LEM-1",
+   "country": "Bulgaria",
+   "ices": "15L1",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 10,
+   "built": "2009"
+  },
+  {
+   "id": "MV-1484",
+   "name": "Kaperis",
+   "country": "Lithuania",
+   "ices": "LTKP",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 20.76,
+   "built": "1990"
+  },
+  {
+   "id": "MV-1485",
+   "name": "Surat Arastirma 1",
+   "country": "Turkey",
+   "ices": "89YA",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 28.4,
+   "built": "1984"
+  }
+ ],
+ "skips": [
+  {
+   "name": "Alk",
+   "reason": "Held in Phase 1A: EurOcean NL vs NERC 18NA / Navicula."
+  },
+  {
+   "name": "Viking Explorer",
+   "reason": "Held in Phase 1A: EurOcean list only."
+  },
+  {
+   "name": "Helmer Hansen / Helmer Hanssen",
+   "reason": "Open PR #142 MV-1269. Not added."
+  },
+  {
+   "name": "Gunnerus",
+   "reason": "Open PR #142. Not added."
+  },
+  {
+   "name": "Koca Piri Reis",
+   "reason": "Already in registry as K. Piri Reis MV-0488."
+  },
+  {
+   "name": "G. Dallaporta / CRV Leonardo / NRV Alliance / OGS-Explora",
+   "reason": "Already in registry (Dallaporta, Leonardo, Alliance, Explora/Laura Bassi)."
+  },
+  {
+   "name": "Pytheas",
+   "reason": "Already in registry as Pitheas MV-0806."
+  },
+  {
+   "name": "Tellina",
+   "reason": "Already in registry as Telina MV-1055."
+  },
+  {
+   "name": "Pamiut",
+   "reason": "Greenland Institute ship; Greenland country scope held."
+  },
+  {
+   "name": "Sanna",
+   "reason": "Already in registry as Greenland MV-0916."
+  },
+  {
+   "name": "Magnus Heinason IMO 7712846",
+   "reason": "Has IMO not in #142; held as likely #142 collision / Faroe vs Denmark. Registry already has Magnus Heinason MV-0591 without IMO."
+  },
+  {
+   "name": "Antonia / Antonija",
+   "reason": "Same hull as MV-0069; ICES LAAN filled on the existing record."
+  },
+  {
+   "name": "KBV005",
+   "reason": "Same hull as MV-0514 KBV 005; ICES 77K5 filled."
+  },
+  {
+   "name": "Steaua de Mare",
+   "reason": "Same hull as MV-1012 Steaua de Mare 1; ICES 7301 filled."
+  },
+  {
+   "name": "Umberto D'Ancona",
+   "reason": "Same hull as MV-1094 Umberto d'Ancora; ICES 48UD filled."
+  },
+  {
+   "name": "Lamas-1",
+   "reason": "Same hull as MV-0555 Lamas; ICES 89LM filled."
+  },
+  {
+   "name": "Harry Borthen 585Z/58HN",
+   "reason": "Same hull as MV-0395 Harry Borthen I; ICES 585Z filled, 58HN on ices_former."
+  }
+ ],
+ "held": [
+  {
+   "name": "Greenland Avataq GLV1 and Porsild GLFG",
+   "reason": "Greenland country scope held for Doug (Denmark-Europe vs later phase)."
+  },
+  {
+   "name": "Eugen Seibold 68ES",
+   "reason": "Held in Phase 1A: flag Portugal / MPI Germany."
+  },
+  {
+   "name": "Phoenicia 48PH",
+   "reason": "NERC notes length 9.92 m, under the 10 m coastal floor used for this batch."
+  },
+  {
+   "name": "Longva 58LN",
+   "reason": "NERC notes a factory trawler rebuilt for seismic exploration; identity as a research vessel is uncertain."
+  },
+  {
+   "name": "Teal Near East 89AZ and Teal Jr. 897U",
+   "reason": "NERC country Turkey; notes University of Kyrenia / Northern Cyprus. Held for flag vs operator."
+  },
+  {
+   "name": "Niisa, Penelope, Fridrik Jesson, Sjoerokk, Hugin, Sjoetroll, Bruce, Haalabben, Ugglan, Theodoxus",
+   "reason": "NERC length under 10 m. Phase 1B treats 10 to 30 m coastal craft as in scope; under 10 m held."
+  },
+  {
+   "name": "Oscar Sund, Dr. Lubecki 67GD, Littorina 67LT",
+   "reason": "NERC name only (no length, built, notes or IMO)."
+  },
+  {
+   "name": "Israel (Etziona, Mediterranean Explorer, Sam Rothberg, Shikmona)",
+   "reason": "Issue 140 other-EurOcean list includes Israel; the owner 1B country list did not. Held."
+  },
+  {
+   "name": "Faroe M/V FOX",
+   "reason": "EurOcean list only; no NERC C17 research-vessel code found."
+  },
+  {
+   "name": "Malta ISIS II, Undaunted, Wilfred",
+   "reason": "EurOcean list only; ISIS II is 8.47 m. No NERC C17 class-31 code in this harvest."
+  },
+  {
+   "name": "Estonia AluDevil, Johana, Merihag",
+   "reason": "EurOcean list only (about 10 m); no NERC C17 class-31 code."
+  },
+  {
+   "name": "Italy Cerruti, Litus, Maria Grazia, Regione Lazio 1, Santa Teresa, Tecnopesca II, Vettoria",
+   "reason": "EurOcean list; no unused NERC class-31 code after Dallaporta/Leonardo/Alliance/Explora/Sanzo skips."
+  },
+  {
+   "name": "Sweden Asterix, Larus, Limanda, Lophelia, Fyrbyggaren",
+   "reason": "EurOcean coastal list or IMO 7504213 not in #142 (held as likely collision). Fyrbyggaren IMO held."
+  },
+  {
+   "name": "Turkey Arar 2, Dokuz Eylul 1, Mesaha 1, Mesaha 2, Yakamoz",
+   "reason": "EurOcean list only or same-series as existing Arar/Dokuz Eylul records; not guessed."
+  },
+  {
+   "name": "IMOROS 2, Mestre Miguel, Puntazzo, Hydrographic launch 14",
+   "reason": "EurOcean list only; no NERC C17 class-31 code."
+  },
+  {
+   "name": "Monaco",
+   "reason": "No additional NERC class-31 research vessel beyond the three registry records."
+  },
+  {
+   "name": "Cyprus",
+   "reason": "Megalochari NERC country is Greece (added as Greece). No Cyprus-flag class-31 add."
+  },
+  {
+   "name": "IMO ships not in #142 (Neptune 7504237, Polar Bird 8403533, Dom Carlos I 8830920, KBV 001/002, Baltica 8010673, Aurelia Malta 8722109)",
+   "reason": "Valid IMO class 31 missing from #142; held so this PR does not collide with #142 review."
+  }
+ ]
+}

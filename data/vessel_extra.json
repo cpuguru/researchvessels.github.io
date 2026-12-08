@@ -13775,6 +13775,1811 @@
      }
     ]
    }
+  },
+  "MV-0069": {
+   "sources": [
+    {
+     "title": "NERC C17 LAAN Antonia",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/LAAN/"
+    }
+   ]
+  },
+  "MV-0082": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1453",
+     "text": "Replaced in the SYKE fleet by a different hull,",
+     "note": "Aranda (1953) IMO 6604121"
+    }
+   ]
+  },
+  "MV-0244": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1443",
+     "text": "Replaced in the Danish Dana series by a different hull,",
+     "note": "Dana (1937) IMO 5085897"
+    }
+   ]
+  },
+  "MV-0278": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1468",
+     "text": "Later IMR hull of a similar name, a different hull,",
+     "note": "Fridtjof Nansen (1955) 58FN"
+    }
+   ]
+  },
+  "MV-0386": {
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1471",
+     "text": "Replaced in the FFI fleet by a different hull,",
+     "note": "H.U. Sverdrup (1960) 58S1"
+    }
+   ]
+  },
+  "MV-0395": {
+   "sources": [
+    {
+     "title": "NERC C17 585Z Harry Borthen",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/585Z/"
+    }
+   ]
+  },
+  "MV-0514": {
+   "sources": [
+    {
+     "title": "NERC C17 77K5 KBV005",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77K5/"
+    }
+   ]
+  },
+  "MV-0555": {
+   "sources": [
+    {
+     "title": "NERC C17 89LM Lamas-1",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/89LM/"
+    }
+   ]
+  },
+  "MV-1012": {
+   "sources": [
+    {
+     "title": "NERC C17 7301 Steaua de Mare",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/7301/"
+    }
+   ]
+  },
+  "MV-1094": {
+   "sources": [
+    {
+     "title": "NERC C17 48UD Umberto D'Ancona",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48UD/"
+    }
+   ]
+  },
+  "MV-1443": {
+   "sources": [
+    {
+     "title": "NERC C17 26D3 Dana",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "5085897",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "26D3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OYTJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "53.24 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    },
+    {
+     "label": "Built",
+     "value": "1937",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in Frederikshavn, named MS DANA and used as research vessel from 1937-77. Sold in 1980 and renamed DANA RESEARCHER. Sold and renamed ESVAGT DANA in 1984. Sold in 2000 and renamed DANA NYBORG.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0244",
+     "text": "Earlier Danish Dana hull, a different hull,",
+     "note": "Dana MV-0244, IMO 7912680"
+    }
+   ],
+   "status_note": {
+    "text": "Built in Frederikshavn, named MS DANA and used as research vessel from 1937-77. Sold in 1980 and renamed DANA RESEARCHER. Sold and renamed ESVAGT DANA in 1984. Sold in 2000 and renamed DANA NYBORG.",
+    "sources": [
+     {
+      "title": "NERC C17 26D3 Dana",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/26D3/"
+     }
+    ]
+   }
+  },
+  "MV-1444": {
+   "sources": [
+    {
+     "title": "NERC C17 26DP Daphne",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26DP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OU5271",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Owned by Frederiksborg, Copenhagen and Roskilde counties. Tasks for AEP/NOVA 2003, regional surveillance, diver surveys (vegetation, benthic fauna and sediment studies), monitoring of dredging and acute pollution. MMSI 219002587",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DP/"
+    }
+   ]
+  },
+  "MV-1445": {
+   "sources": [
+    {
+     "title": "NERC C17 26DV Dhiva",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26DV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OX2377",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "14.36 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Home port Rungsted, MMSI 219014219, owner DHI.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DV/"
+    }
+   ]
+  },
+  "MV-1446": {
+   "sources": [
+    {
+     "title": "NERC C17 26HF Havfisken II",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26HF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OWRB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "17.24 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+    },
+    {
+     "label": "Built",
+     "value": "2015",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HF/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1447",
+     "text": "Replaced the earlier DTU Havfisken, a different hull,",
+     "note": "Havfisken 26HI"
+    }
+   ]
+  },
+  "MV-1447": {
+   "sources": [
+    {
+     "title": "NERC C17 26HI Havfisken",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26HI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    },
+    {
+     "label": "Call sign",
+     "value": "XP2175",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "13 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    },
+    {
+     "label": "Built",
+     "value": "1962",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Small DTU fisheries research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26HI/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-1446",
+     "text": "Later DTU coastal boat of the same name, a different hull,",
+     "note": "Havfisken II 26HF"
+    }
+   ]
+  },
+  "MV-1448": {
+   "sources": [
+    {
+     "title": "NERC C17 26MP Maritina",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26MP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    },
+    {
+     "label": "Call sign",
+     "value": "XPB8492",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    },
+    {
+     "label": "MMSI",
+     "value": "219000512",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "10.68 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Tonnage 6,8BT. Owned by DHI 2970 Horsholm.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MP/"
+    }
+   ]
+  },
+  "MV-1449": {
+   "sources": [
+    {
+     "title": "NERC C17 26MV Marsvinet",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26MV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OU5006",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    },
+    {
+     "label": "Built",
+     "value": "1988",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Supervision of Storstroem County waters - physical/chemical conditions, benthic fauna, vegetation, fish, phytoplankton and zooplankton, algae, dredging and monitoring of flow meters (buoys).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+    }
+   ],
+   "status_note": {
+    "text": "Supervision of Storstroem County waters - physical/chemical conditions, benthic fauna, vegetation, fish, phytoplankton and zooplankton, algae, dredging and monitoring of flow meters (buoys).",
+    "sources": [
+     {
+      "title": "NERC C17 26MV Marsvinet",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/26MV/"
+     }
+    ]
+   }
+  },
+  "MV-1450": {
+   "sources": [
+    {
+     "title": "NERC C17 26UV Musling",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26UV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OU2990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    },
+    {
+     "label": "MMSI",
+     "value": "219001609",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    },
+    {
+     "label": "Built",
+     "value": "1989",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Miljøcenter Odense,Rederifunktionen I Faaborg. Used for pollution control and sampling in the National Monitoring program NOVANA since 1998.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UV/"
+    }
+   ]
+  },
+  "MV-1451": {
+   "sources": [
+    {
+     "title": "NERC C17 26VS Limgrim",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "26VS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OU3180",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    },
+    {
+     "label": "MMSI",
+     "value": "219001654",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    },
+    {
+     "label": "Built",
+     "value": "1986",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Miljøcenter Odense,Rederifunktionen I Faaborg",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/26VS/"
+    }
+   ]
+  },
+  "MV-1452": {
+   "sources": [
+    {
+     "title": "NERC C17 ESQT Aurelie",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "ESQT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+    },
+    {
+     "label": "Built",
+     "value": "2014",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Aurelie is Estonian Marine Institute, University of Tartu new research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESQT/"
+    }
+   ]
+  },
+  "MV-1453": {
+   "sources": [
+    {
+     "title": "NERC C17 34A2 Aranda",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6604121",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "34A2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    },
+    {
+     "label": "Call sign",
+     "value": "OHLV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "52 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    },
+    {
+     "label": "Built",
+     "value": "1953",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "The vessel was first used both for winter transportation in the Finnish archipelago and for marine research in summertime. From late 70:ties only for marine research. Renovation in 1983. In summer 1989 the vessel was replaced by the third Aranda. The second Aranda (renamed to \"Ka",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0082",
+     "text": "Earlier Finnish Aranda hull, a different hull,",
+     "note": "Aranda MV-0082, IMO 8802076"
+    }
+   ],
+   "status_note": {
+    "text": "The vessel was first used both for winter transportation in the Finnish archipelago and for marine research in summertime. From late 70:ties only for marine research. Renovation in 1983. In summer 1989 the vessel was replaced by the third Aranda. The second Aranda (renamed to \"Katarina\") is nowadays used for education by the Maritime College of Kotka.",
+    "sources": [
+     {
+      "title": "NERC C17 34A2 Aranda",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/34A2/"
+     }
+    ]
+   }
+  },
+  "MV-1454": {
+   "sources": [
+    {
+     "title": "NERC C17 36AO Alcyon",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "36AO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SVA2400",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "14.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36AO/"
+    }
+   ]
+  },
+  "MV-1455": {
+   "sources": [
+    {
+     "title": "NERC C17 36MG Megalochari",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "36MG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SY6741",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "33 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    },
+    {
+     "label": "Built",
+     "value": "2005",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Data collected for Cyprus Oceanography Center, Cyprus in period 2011-2012 during the MEDITS expedition in cooperation with AP Marine research company in Cyprus.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+    }
+   ],
+   "status_note": {
+    "text": "Data collected for Cyprus Oceanography Center, Cyprus in period 2011-2012 during the MEDITS expedition in cooperation with AP Marine research company in Cyprus.",
+    "sources": [
+     {
+      "title": "NERC C17 36MG Megalochari",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/36MG/"
+     }
+    ]
+   }
+  },
+  "MV-1456": {
+   "sources": [
+    {
+     "title": "NERC C17 46MJ Maria Julia",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "46MJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "TFLB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "27.84 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    },
+    {
+     "label": "Built",
+     "value": "1950",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Coast guard/research vessel: tonnage 138: registry number 151. Used as fishing vessel from decommissioning until 1975. Presently being restored to original state.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+    }
+   ],
+   "status_note": {
+    "text": "Coast guard/research vessel: tonnage 138: registry number 151. Used as fishing vessel from decommissioning until 1975. Presently being restored to original state.",
+    "sources": [
+     {
+      "title": "NERC C17 46MJ Maria Julia",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/46MJ/"
+     }
+    ]
+   }
+  },
+  "MV-1457": {
+   "sources": [
+    {
+     "title": "NERC C17 48AM Ammiraglio Magnaghi",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "48AM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "83.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+    },
+    {
+     "label": "Built",
+     "value": "1914",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Royal Hydrographic Ship operating under the Regia Nave Ammiraglio Magnaghi, a unit under the Royal Hydrographic Institute. Refitted for war in 1938, captured (DE) in 1943, sunk in 1945, scrapped afterwards. WOD data 1923-24",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+    }
+   ],
+   "status_note": {
+    "text": "Royal Hydrographic Ship operating under the Regia Nave Ammiraglio Magnaghi, a unit under the Royal Hydrographic Institute. Refitted for war in 1938, captured (DE) in 1943, sunk in 1945, scrapped afterwards. WOD data 1923-24",
+    "sources": [
+     {
+      "title": "NERC C17 48AM Ammiraglio Magnaghi",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/48AM/"
+     }
+    ]
+   }
+  },
+  "MV-1458": {
+   "sources": [
+    {
+     "title": "NERC C17 48CF Coopernaut Franca",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "48CF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/"
+    },
+    {
+     "label": "Call sign",
+     "value": "IPGP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Built at the Rossato shipyards at Marghera in 1993 as an oceanographic survey vessel. Owned by Nautilus company.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48CF/"
+    }
+   ]
+  },
+  "MV-1459": {
+   "sources": [
+    {
+     "title": "NERC C17 48PS Poseidon",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "48PS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "IQOV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18.0 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built 1992. Length 18 m. Width 5.6m.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48PS/"
+    }
+   ]
+  },
+  "MV-1460": {
+   "sources": [
+    {
+     "title": "NERC C17 48VG Vega",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "48VG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Operated by SO.PRO.MAR.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/48VG/"
+    }
+   ]
+  },
+  "MV-1461": {
+   "sources": [
+    {
+     "title": "NERC C17 64BE Blommendal",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "64BE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "59 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+    },
+    {
+     "label": "Built",
+     "value": "1973",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Used for core sampling by Royal Belgian Institute of Natural Sciences, Geological Survey of Belgium (GSB)and Royal Netherlands Navy, Hydrographic Service between 1983 and 1997. Built as Blommendal",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+    }
+   ],
+   "status_note": {
+    "text": "Used for core sampling by Royal Belgian Institute of Natural Sciences, Geological Survey of Belgium (GSB)and Royal Netherlands Navy, Hydrographic Service between 1983 and 1997. Built as Blommendal",
+    "sources": [
+     {
+      "title": "NERC C17 64BE Blommendal",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64BE/"
+     }
+    ]
+   }
+  },
+  "MV-1462": {
+   "sources": [
+    {
+     "title": "NERC C17 64J8 Harder",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "64J8",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    },
+    {
+     "label": "Call sign",
+     "value": "PBFU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    },
+    {
+     "label": "MMSI",
+     "value": "244516000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "18 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    },
+    {
+     "label": "Built",
+     "value": "1990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64J8/"
+    }
+   ]
+  },
+  "MV-1463": {
+   "sources": [
+    {
+     "title": "NERC C17 64MW Max Weber",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "64MW",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "13 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Surface vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+    }
+   ],
+   "status_note": {
+    "text": "Surface vessel",
+    "sources": [
+     {
+      "title": "NERC C17 64MW Max Weber",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/64MW/"
+     }
+    ]
+   }
+  },
+  "MV-1464": {
+   "sources": [
+    {
+     "title": "NERC C17 586S Anda",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "586S",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LF5473",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    },
+    {
+     "label": "MMSI",
+     "value": "257553600",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11.15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    },
+    {
+     "label": "Built",
+     "value": "2013",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Survey boat of the Norwegian Hydrographic Service",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/586S/"
+    }
+   ]
+  },
+  "MV-1465": {
+   "sources": [
+    {
+     "title": "NERC C17 587C Lomvi",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "587C",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LF5485",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    },
+    {
+     "label": "MMSI",
+     "value": "257565800",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11.15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    },
+    {
+     "label": "Built",
+     "value": "2014",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Survey boat of the Norwegian Hydrographic Service. Built as Lomvi.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/587C/"
+    }
+   ]
+  },
+  "MV-1466": {
+   "sources": [
+    {
+     "title": "NERC C17 58AB Polar Queen",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58AB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LJJD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "70 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    },
+    {
+     "label": "Built",
+     "value": "1981",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "WOD code 5294. Data from 1984 held at NOAA.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+    }
+   ],
+   "status_note": {
+    "text": "WOD code 5294. Data from 1984 held at NOAA.",
+    "sources": [
+     {
+      "title": "NERC C17 58AB Polar Queen",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58AB/"
+     }
+    ]
+   }
+  },
+  "MV-1467": {
+   "sources": [
+    {
+     "title": "NERC C17 58C7 Sjoefalk",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58C7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LF4028",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    },
+    {
+     "label": "MMSI",
+     "value": "257940900",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11.28 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    },
+    {
+     "label": "Built",
+     "value": "2003",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Survey boat of the Norwegian Hydrographic Service",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+    }
+   ],
+   "status_note": {
+    "text": "Survey boat of the Norwegian Hydrographic Service",
+    "sources": [
+     {
+      "title": "NERC C17 58C7 Sjoefalk",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58C7/"
+     }
+    ]
+   }
+  },
+  "MV-1468": {
+   "sources": [
+    {
+     "title": "NERC C17 58FN Fridtjof Nansen",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58FN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LLBO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "19.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    },
+    {
+     "label": "Built",
+     "value": "1955",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "University of Bergen 1955-1991",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0278",
+     "text": "Earlier University of Bergen Fridtjof Nansen, a different hull,",
+     "note": "Dr. Fridtjof Nansen MV-0278, IMO 9762716"
+    }
+   ],
+   "status_note": {
+    "text": "University of Bergen 1955-1991",
+    "sources": [
+     {
+      "title": "NERC C17 58FN Fridtjof Nansen",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58FN/"
+     }
+    ]
+   }
+  },
+  "MV-1469": {
+   "sources": [
+    {
+     "title": "NERC C17 58GN H. H. Gran",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58GN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LM3116",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "13.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    },
+    {
+     "label": "Built",
+     "value": "1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Owner was Norwegian Institute of Water Research (NIVA). Sold in 1998 and new name \"Plimsoll 4\". New name 2001-03-30 \"Vikavaag\"",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+    }
+   ],
+   "status_note": {
+    "text": "Owner was Norwegian Institute of Water Research (NIVA). Sold in 1998 and new name \"Plimsoll 4\". New name 2001-03-30 \"Vikavaag\"",
+    "sources": [
+     {
+      "title": "NERC C17 58GN H. H. Gran",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58GN/"
+     }
+    ]
+   }
+  },
+  "MV-1470": {
+   "sources": [
+    {
+     "title": "NERC C17 58HH Helland Hansen",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58HH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    },
+    {
+     "label": "Call sign",
+     "value": "3YAI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "40.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    },
+    {
+     "label": "Built",
+     "value": "1957",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "WOD 5347. Built at Westermoen Båtbyggeri Mandal. The ship wrecked 10 September 1976.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+    }
+   ],
+   "status_note": {
+    "text": "WOD 5347. Built at Westermoen Båtbyggeri Mandal. The ship wrecked 10 September 1976.",
+    "sources": [
+     {
+      "title": "NERC C17 58HH Helland Hansen",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58HH/"
+     }
+    ]
+   }
+  },
+  "MV-1471": {
+   "sources": [
+    {
+     "title": "NERC C17 58S1 H. U. Sverdrup",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58S1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1960",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Military research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-0386",
+     "text": "Earlier H.U. Sverdrup hull, a different hull,",
+     "note": "H.U. Sverdrup II MV-0386, IMO 8921925"
+    }
+   ],
+   "status_note": {
+    "text": "Military research vessel",
+    "sources": [
+     {
+      "title": "NERC C17 58S1 H. U. Sverdrup",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/58S1/"
+     }
+    ]
+   }
+  },
+  "MV-1472": {
+   "sources": [
+    {
+     "title": "NERC C17 58MU Munin",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58MU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LK6243",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MU/"
+    }
+   ]
+  },
+  "MV-1473": {
+   "sources": [
+    {
+     "title": "NERC C17 58XV Havelle",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "58XV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LF5486",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    },
+    {
+     "label": "MMSI",
+     "value": "257566700",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11.15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    },
+    {
+     "label": "Built",
+     "value": "2014",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Survey boat of the Norwegian Hydrographic Service",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58XV/"
+    }
+   ]
+  },
+  "MV-1474": {
+   "sources": [
+    {
+     "title": "NERC C17 674I Hydrograf 27",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "674I",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SPS2169",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    },
+    {
+     "label": "MMSI",
+     "value": "261011250",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "10.97 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    },
+    {
+     "label": "Built",
+     "value": "1988",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic survey ship",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/674I/"
+    }
+   ]
+  },
+  "MV-1475": {
+   "sources": [
+    {
+     "title": "NERC C17 67VT Hydrograf-7",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "67VT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SNRL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    },
+    {
+     "label": "MMSI",
+     "value": "261010890",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "17.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    },
+    {
+     "label": "Built",
+     "value": "1960",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel owned by the Maritime Office in Gdynia. Built as Hydrograf-7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67VT/"
+    }
+   ]
+  },
+  "MV-1476": {
+   "sources": [
+    {
+     "title": "NERC C17 68CA Almeida Carvalho",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "68CA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1969",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic institute research vessel operated by the Portuguese navy.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+    }
+   ],
+   "status_note": {
+    "text": "Hydrographic institute research vessel operated by the Portuguese navy.",
+    "sources": [
+     {
+      "title": "NERC C17 68CA Almeida Carvalho",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/68CA/"
+     }
+    ]
+   }
+  },
+  "MV-1477": {
+   "sources": [
+    {
+     "title": "NERC C17 77ES Esox",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77ES",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SFC4566",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Small Stockholm University research vessel. In service as of February 2010.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77ES/"
+    }
+   ]
+  },
+  "MV-1478": {
+   "sources": [
+    {
+     "title": "NERC C17 77IC Alice",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77IC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SFC6960",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    },
+    {
+     "label": "MMSI",
+     "value": "265809780",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "2000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Research boat owned by the University of Gothenburg. Built as Alice in 2000. Active as of 2019",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77IC/"
+    }
+   ]
+  },
+  "MV-1479": {
+   "sources": [
+    {
+     "title": "NERC C17 77MA Mimer",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77MA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SIKW",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    },
+    {
+     "label": "MMSI",
+     "value": "266069000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "27 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    },
+    {
+     "label": "Built",
+     "value": "1997",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Vessel used by the Swedish University of Agricultural Sciences in 2011",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+    }
+   ],
+   "status_note": {
+    "text": "Vessel used by the Swedish University of Agricultural Sciences in 2011",
+    "sources": [
+     {
+      "title": "NERC C17 77MA Mimer",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77MA/"
+     }
+    ]
+   }
+  },
+  "MV-1480": {
+   "sources": [
+    {
+     "title": "NERC C17 77SC Svanic",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77SC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SMJU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Gothenburg University research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+    }
+   ],
+   "status_note": {
+    "text": "Gothenburg University research vessel",
+    "sources": [
+     {
+      "title": "NERC C17 77SC Svanic",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SC/"
+     }
+    ]
+   }
+  },
+  "MV-1481": {
+   "sources": [
+    {
+     "title": "NERC C17 77SL Sabella",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77SL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SDRJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "16.35 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+    },
+    {
+     "label": "Built",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SL/"
+    }
+   ]
+  },
+  "MV-1482": {
+   "sources": [
+    {
+     "title": "NERC C17 77SN Sensor",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "77SN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SDGC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Operated by Swedish Meteorological and Hydrological Institute",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SN/"
+    }
+   ]
+  },
+  "MV-1483": {
+   "sources": [
+    {
+     "title": "NERC C17 15L1 LEM-1",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "15L1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "10 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+    },
+    {
+     "label": "Built",
+     "value": "2009",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Small coastal research vessel used for coastal waters monitoring - sampling, instrument deployment, benthic biota sampling with grabs and drags, scuba divers research activities. Owned by the Laboratory for Marine Ecology Sozopol part of the IBER-BAS, Bulgaria",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/15L1/"
+    }
+   ]
+  },
+  "MV-1484": {
+   "sources": [
+    {
+     "title": "NERC C17 LTKP Kaperis",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "LTKP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LYOS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "20.76 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    },
+    {
+     "label": "Built",
+     "value": "1990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Lithuanian registration number P-300.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTKP/"
+    }
+   ]
+  },
+  "MV-1485": {
+   "sources": [
+    {
+     "title": "NERC C17 89YA Surat Arastirma 1",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "89YA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "TC7089",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    },
+    {
+     "label": "MMSI",
+     "value": "271017013",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "28.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    },
+    {
+     "label": "Built",
+     "value": "1984",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Owner Central Fisheries Research Institute of Trabzon Ministry of Food, Agriculture and Livestock, Turkey",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+    }
+   ]
   }
  },
  "platform_aliases": {
