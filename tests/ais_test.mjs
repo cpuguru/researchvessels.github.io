@@ -50,6 +50,15 @@ ok('all-years overview is one simplified file covering 2015-2025',
   &&overviewBytes>1e6&&overviewBytes<12e6&&/Douglas-Peucker/.test(overview.about||'')&&/0\.05 degrees/.test(overview.about||'')
   &&app.includes("const AIS_ALL_FILE='data/ais/all_years.json'")&&/function aisAllYearsFeatures/.test(app),
   {features:overview.features.length,bytes:overviewBytes,years:[...overviewYears]});
+const mapHtml=fs.readFileSync(path.join(__ROOT,'map.html'),'utf8');
+const hidAis=mapHtml.slice(mapHtml.indexOf('data-hidden-for-poc'),mapHtml.indexOf('id="cm-panel"'));
+ok('US-waters AIS fetch is skipped while the hidden-for-poc wrapper has d-none',
+  /function aisPanelHidden/.test(mapHtml)
+  &&/closest\('\[data-hidden-for-poc\]'\)/.test(mapHtml)
+  &&/classList.contains\('d-none'\)/.test(mapHtml)
+  &&/if\(aisPanelHidden\(\)\)\{aisDraw\(\);return\}/.test(mapHtml)
+  &&hidAis.includes('id="ais-panel"')
+  &&hidAis.includes('id="ais-on"'));
 
 const AXE=`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']}).then(res=>({n:res.violations.reduce((a,v)=>a+v.nodes.length,0),rules:res.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,sample:(v.nodes[0]&&v.nodes[0].html||'')+(v.nodes[0]&&v.nodes[0].target||[]).join(' ')}))}))`;
 async function runAxe(page,wait){
@@ -61,20 +70,34 @@ async function runAxe(page,wait){
   return (r.result&&r.result.result&&r.result.result.value)||{n:-1,err:r.result&&r.result.exceptionDetails&&r.result.exceptionDetails.text};
 }
 
+const AIS_ST=`(()=>{const y=document.getElementById('ais-year');const reqs=performance.getEntriesByType('resource').map(r=>r.name);const map=window.__rvMap;const wrap=document.querySelector('[data-hidden-for-poc]');const panel=document.getElementById('ais-panel');return {on:document.getElementById('ais-on').checked,ww:document.getElementById('aisg-on').checked,year:y.value,first:y.options[0]&&y.options[0].textContent,n:y.options.length,label:document.querySelector('label[for="ais-year"]').textContent,ship:!!document.querySelector('label[for="ais-ship"]'),attr:document.getElementById('ais-attr').innerText,file:document.getElementById('ais-file').hidden,trk:document.getElementById('trk-on').checked,dy:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,status:document.getElementById('ais-status').innerText,wwst:document.getElementById('aisg-status').innerText,overview:reqs.some(n=>n.includes('/data/ais/all_years.json')),yearFiles:reqs.filter(n=>/\\/data\\/ais\\/20\\d\\d\\//.test(n)).length,wwReqs:reqs.filter(n=>n.includes('/data/ais_tracks/tracks/')).length,cl:reqs.some(n=>n.includes('/data/cruise_lines.json')),drawn:map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0,wwDrawn:map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0,clDrawn:map&&map.getLayer('cruise-lines')?map.queryRenderedFeatures({layers:['cruise-lines']}).length:0,vis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility'),wwVis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),clVis:map&&map.getLayer('cruise-lines')&&map.getLayoutProperty('cruise-lines','visibility'),cmYear:document.getElementById('cm-year')&&document.getElementById('cm-year').value,hidden:!!(wrap&&wrap.classList.contains('d-none')&&panel&&wrap.contains(panel))}})()`;
+async function revealUsWaters(){
+  return ev(`(()=>{const w=document.querySelector('[data-hidden-for-poc]');if(w)w.classList.remove('d-none');document.getElementById('ais-year').dispatchEvent(new Event('change',{bubbles:true}));return !(w&&w.classList.contains('d-none'))})()`);
+}
+
 await viewport(1280,900,false);
 await nav('map.html',2500);
 let st=null;
 for(let i=0;i<50;i++){
-  st=await ev(`(()=>{const y=document.getElementById('ais-year');const reqs=performance.getEntriesByType('resource').map(r=>r.name);const map=window.__rvMap;return {on:document.getElementById('ais-on').checked,ww:document.getElementById('aisg-on').checked,year:y.value,first:y.options[0]&&y.options[0].textContent,n:y.options.length,label:document.querySelector('label[for="ais-year"]').textContent,ship:!!document.querySelector('label[for="ais-ship"]'),attr:document.getElementById('ais-attr').innerText,file:document.getElementById('ais-file').hidden,trk:document.getElementById('trk-on').checked,dy:document.getElementById('ais-panel').dataset.year,v:+document.getElementById('ais-panel').dataset.vessels,status:document.getElementById('ais-status').innerText,wwst:document.getElementById('aisg-status').innerText,overview:reqs.some(n=>n.includes('/data/ais/all_years.json')),yearFiles:reqs.filter(n=>/\\/data\\/ais\\/20\\d\\d\\//.test(n)).length,wwReqs:reqs.filter(n=>n.includes('/data/ais_tracks/tracks/')).length,drawn:map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0,wwDrawn:map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0,vis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility'),wwVis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility')}})()`);
-  if(st&&st.on&&st.ww&&st.v>=200&&st.drawn>0&&st.wwDrawn>0&&/All years:/.test(st.status||'')&&/2024:/.test(st.wwst||''))break;
+  st=await ev(AIS_ST);
+  if(st&&st.ww&&st.wwDrawn>0&&st.cl&&st.clDrawn>0&&/2024:/.test(st.wwst||'')&&st.overview===false)break;
   await sleep(500);
 }
-ok('map opens with AIS positions, US waters, and Worldwide AIS checked, All years drawn, and cruise tracks off',
-  st&&st.on&&st.ww&&st.trk===false&&st.year===''&&st.first==='All years'&&st.n===12&&st.dy==='all'&&st.v>=200&&st.drawn>0&&st.wwDrawn>0&&st.vis==='visible'&&st.wwVis==='visible'&&st.overview&&st.yearFiles===0&&st.wwReqs>0&&/simplified/.test(st.status||'')&&/about hourly/.test(st.wwst||''),st);
+ok('default map load does not request all_years.json while the US-waters panel is hidden',
+  st&&st.on&&st.ww&&st.trk===false&&st.year===''&&st.first==='All years'&&st.n===12&&st.dy==='all'&&st.v===0&&st.drawn===0&&st.wwDrawn>0&&st.wwVis==='visible'&&st.overview===false&&st.yearFiles===0&&st.wwReqs>0&&st.cl&&st.clDrawn>0&&st.clVis==='visible'&&st.hidden===true&&st.cmYear==='2024'&&/about hourly/.test(st.wwst||''),st);
 ok('year control is labelled and the Marine Cadastre credit is next to the layer',st&&st.label==='Year'&&st.ship&&/MarineCadastre\.gov/.test(st.attr)&&/U\.S\. waters only/.test(st.attr)&&/thinned for display/.test(st.attr),st&&st.attr);
 await ev(`document.getElementById('map').scrollIntoView({block:'center'})`);
 await sleep(600);
 await shot('ais_map_all_years.png',false);
+
+const revealed=await revealUsWaters();
+for(let i=0;i<50;i++){
+  st=await ev(AIS_ST);
+  if(st&&st.on&&st.v>=200&&st.drawn>0&&st.overview&&/All years:/.test(st.status||''))break;
+  await sleep(500);
+}
+ok('unhiding the proof-of-concept wrapper loads the US-waters All years file',
+  revealed===true&&st&&st.hidden===false&&st.overview&&st.v>=200&&st.drawn>0&&st.vis==='visible'&&/simplified/.test(st.status||''),{revealed,st});
 
 await ev(`(()=>{const s=document.getElementById('ais-year');s.value='2015';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
 let y2015=null;
@@ -110,6 +133,7 @@ const overviewHostile=await ev(`(()=>{const c=RV.aisAllYearsClean({type:'Feature
 ok('all-years cleaner drops a bad vessel id and keeps names as text',overviewHostile&&overviewHostile.lines===1&&overviewHostile.pts===2&&overviewHostile.name.includes('&lt;img')&&!overviewHostile.img&&!overviewHostile.pwn&&overviewHostile.bad===false,overviewHostile);
 
 const axeMap=await runAxe('map.html?ais=2025',1500);
+await revealUsWaters();
 /* wait until that year is actually drawn, then axe again on the live layer */
 let q2025=null;
 for(let i=0;i<40;i++){
