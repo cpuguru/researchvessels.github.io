@@ -2378,7 +2378,7 @@ def self_test() -> int:
         sourced_dt_count(packard_html) == 0 and 'id="sourced-specs"' not in packard_html,
     )
     check_case("manta spec row count", sourced_dt_count(manta_html) == 1)
-    check_case("mirai spec row count", sourced_dt_count(mirai_html) == 5)
+    check_case("mirai spec row count", sourced_dt_count(mirai_html) == 6)
     foreign = json.loads((ROOT / "data/schema/vessel_specs_foreign_sample.json").read_text(encoding="utf-8"))
     foreign_groups = SF.group_filled(foreign.get("fields") or {}, SPEC_CATALOG)
     check_case(

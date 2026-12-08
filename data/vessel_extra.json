@@ -4827,10 +4827,15 @@
      "label": "Owner / operator",
      "value": "Owned by JAMSTEC; operated by Nippon Mantle Quest",
      "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Role",
+     "value": "Deep-sea scientific drilling vessel",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html"
     }
    ],
    "status_note": {
-    "text": "Identifiers corrected 2026-11-28: the legacy record carried IMO 9250062 and call sign IYVQ, which NERC/ICES assigns to G. Dallaporta (48DP). NERC/ICES 49Y9 gives Chikyu IMO 9234044 and call sign JRAJ.",
+    "text": "Identifiers corrected 2026-11-28: the legacy record carried IMO 9250062 and call sign IYVQ, which NERC/ICES assigns to G. Dallaporta (48DP). NERC/ICES 49Y9 gives Chikyu IMO 9234044 and call sign JRAJ. A suggested IMO 9243006 was not used: it fails the IMO check digit (remainder 7, not 6). NERC/ICES 49Y9 lists IMO 9234044, which passes. NERC/ICES 49Y9 does not list an MMSI; the stored MMSI 432522000 was kept and was not found on JAMSTEC pages. JAMSTEC DARWIN did not respond (connection timed out) on 2026-12-08. NERC still names Global Ocean Development Inc. as operator (as at Mar 2007); the Cabinet Office register names Nippon Mantle Quest.",
     "sources": [
      {
       "title": "NERC/ICES 49Y9 (Chikyu)",
@@ -4843,6 +4848,10 @@
      {
       "title": "JAMSTEC: research vessels",
       "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "JAMSTEC: Chikyu",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html"
      }
     ]
    },
@@ -4862,6 +4871,18 @@
     {
      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JAMSTEC: Chikyu",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
     }
    ]
   },
@@ -4916,6 +4937,17 @@
      "label": "Owner / operator",
      "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
      "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Science berths",
+     "value": "38 (65 total: 27 crew, 38 researchers and others)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaimei.html",
+     "note": "Dedicated Kaimei page. MarE3 fleet list says 65 (36) for researchers; the dedicated page is used."
+    },
+    {
+     "label": "Role",
+     "value": "Subseafloor and wide-area seabed research vessel",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaimei.html"
     }
    ],
    "status_note": {
@@ -4932,6 +4964,10 @@
      {
       "title": "JAMSTEC: research vessels",
       "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "JAMSTEC: Kaimei",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaimei.html"
      }
     ]
    },
@@ -4951,6 +4987,14 @@
     {
      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JAMSTEC: Kaimei",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaimei.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
     }
    ]
   },
@@ -5003,6 +5047,16 @@
      "label": "Owner / operator",
      "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
      "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Role",
+     "value": "Support ship for Shinkai 6500",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/yokosuka.html"
+    },
+    {
+     "label": "Science berths",
+     "value": "15 (60 total: 45 crew, 15 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/yokosuka.html"
     }
    ],
    "sources": [
@@ -5013,6 +5067,26 @@
     {
      "title": "JAMSTEC: research vessels",
      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "JAMSTEC: Yokosuka",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/yokosuka.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "NERC/ICES 49YP (Yokosuka)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49YP/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "supports",
+     "id": "MV-0974",
+     "text": "Support ship for",
+     "note": "JAMSTEC: Yokosuka launches and recovers Shinkai 6500"
     }
    ]
   },
@@ -5065,10 +5139,15 @@
      "label": "Owner / operator",
      "value": "JAMSTEC (academic research vessel)",
      "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Science berths",
+     "value": "35 (89 total: 54 crew, 35 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/hakuhomaru.html"
     }
    ],
    "status_note": {
-    "text": "The legacy owner text (\"Independent Administrative Institution, Japan Agency for Marine-Earth (formerly known as JAMSTEC)\") was a garbled copy of the agency name and is now JAMSTEC. The Cabinet Office register lists Hakuho Maru as an academic research vessel owned and operated by JAMSTEC.",
+    "text": "The legacy owner text (\"Independent Administrative Institution, Japan Agency for Marine-Earth (formerly known as JAMSTEC)\") was a garbled copy of the agency name and is now JAMSTEC. The Cabinet Office register lists Hakuho Maru as an academic research vessel owned and operated by JAMSTEC. This record is the 1989 hull (IMO 8714700, ICES 49HH). No separate 1967 Hakuho Maru record is in this registry.",
     "sources": [
      {
       "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
@@ -5077,6 +5156,10 @@
      {
       "title": "JAMSTEC: research vessels",
       "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+     },
+     {
+      "title": "JAMSTEC: Hakuho Maru",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/hakuhomaru.html"
      }
     ]
    },
@@ -5088,6 +5171,18 @@
     {
      "title": "JAMSTEC: research vessels",
      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "JAMSTEC: Hakuho Maru",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/hakuhomaru.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "NERC/ICES 49HH (Hakuho Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/"
     }
    ]
   },
@@ -5140,6 +5235,11 @@
      "label": "Owner / operator",
      "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises",
      "source_url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "label": "Science berths",
+     "value": "15 (43 total: 28 crew, 15 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinseimaru.html"
     }
    ],
    "sources": [
@@ -5150,6 +5250,18 @@
     {
      "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
      "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/ship_r8.pdf"
+    },
+    {
+     "title": "JAMSTEC: Shinsei Maru",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinseimaru.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "NERC/ICES 49PI (Shinsei Maru)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49PI/"
     }
    ]
   },
@@ -5169,7 +5281,8 @@
     {
      "label": "IMO number",
      "value": "6919423",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/"
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NZ/",
+     "note": "NERC/ICES 49NZ. Passes the IMO check digit. JAMSTEC ship pages do not publish an IMO."
     }
    ],
    "specs": [
@@ -5177,10 +5290,37 @@
      "label": "Built",
      "value": "Research vessel since 1997 (JAMSTEC); the hull began as the nuclear ship Mutsu (NERC/ICES: built 1972, renamed Mirai 2 December 1996)",
      "source_url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "label": "Length overall",
+     "value": "128.5 m",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html",
+     "note": "JAMSTEC dedicated page and MarE3 retired list. NERC/ICES 49NZ says 128.58 m."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "8,706",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html"
+    },
+    {
+     "label": "Science berths",
+     "value": "46 (80 total: 34 crew, 46 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html"
+    },
+    {
+     "label": "Owner / operator",
+     "value": "Owned by JAMSTEC; operated by Nippon Marine Enterprises from April 2016 until retirement",
+     "source_url": "https://www.nme.co.jp/company/history/",
+     "note": "NERC/ICES 49NZ still names Global Ocean Development Inc. (active as at Mar 2007). That operator note is stale."
+    },
+    {
+     "label": "Former name",
+     "value": "Mutsu (nuclear cargo ship; rebuilt as Mirai)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html"
     }
    ],
    "status_note": {
-    "text": "JAMSTEC lists Mirai among its retired research vessels (retired December 2025). The legacy record gave a 1969 build year; JAMSTEC dates the ship as built in 1997 on the hull of the former nuclear ship Mutsu, and NERC/ICES says 1972. Mirai II replaces it.",
+    "text": "JAMSTEC lists Mirai among its retired research vessels (retired December 2025). The dedicated Mirai page says Oceanographic Research Vessel MIRAI retired on December 2025. NERC/ICES 49NZ does not list an MMSI; the stored MMSI 431939000 was kept and was not found on JAMSTEC pages. JAMSTEC DARWIN (godac.jamstec.go.jp) did not respond (connection timed out) on 2026-12-08, so identifiers were not taken from DARWIN. ITU MARS is a search form; no station record was retrieved this pass. Mirai II replaces it.",
     "sources": [
      {
       "title": "JAMSTEC: research vessels (retired list)",
@@ -5193,6 +5333,14 @@
      {
       "title": "JAMSTEC: Mirai II",
       "url": "https://www.jamstec.go.jp/parv/e/overview/"
+     },
+     {
+      "title": "JAMSTEC: Mirai",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html"
+     },
+     {
+      "title": "JAMSTEC: research vessels and vehicles",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
      }
     ]
    },
@@ -5208,6 +5356,22 @@
     {
      "title": "JAMSTEC: Mirai II",
      "url": "https://www.jamstec.go.jp/parv/e/overview/"
+    },
+    {
+     "title": "JAMSTEC: Mirai",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/mirai.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "Nippon Marine Enterprises: company history",
+     "url": "https://www.nme.co.jp/company/history/"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
     }
    ],
    "relations": [
@@ -5306,7 +5470,7 @@
      "label": "ICES platform code",
      "value": "49NB",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/",
-     "note": "NERC/ICES: \"Japan Agency for marine Earth (JAMSTEC) research vessel built 1981. Active as at Mar 07, callsign 7JDU, length 67m.\""
+     "note": "NERC/ICES 49NB lists call sign 7JDU and built 1981. It does not list an IMO or MMSI."
     },
     {
      "label": "Call sign",
@@ -5315,7 +5479,7 @@
     }
    ],
    "status_note": {
-    "text": "JAMSTEC lists this ship among its retired research vessels (retired February 2016).",
+    "text": "JAMSTEC lists Natsushima among its retired research vessels (retired February 2016). The dedicated page says Research Vessel NATSUSHIMA retired on February 2016. Not an active ship. NERC/ICES 49NB does not list an IMO or MMSI; stored IMO 7819785 and MMSI 431129000 were kept and were not found on JAMSTEC pages. JAMSTEC DARWIN did not respond (connection timed out) on 2026-12-08.",
     "sources": [
      {
       "title": "JAMSTEC: research vessels (retired list)",
@@ -5324,6 +5488,14 @@
      {
       "title": "NERC/ICES 49NB",
       "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/"
+     },
+     {
+      "title": "JAMSTEC: Natsushima",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+     },
+     {
+      "title": "JAMSTEC: research vessels and vehicles",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
      }
     ]
    },
@@ -5335,6 +5507,48 @@
     {
      "title": "NERC/ICES 49NB",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49NB/"
+    },
+    {
+     "title": "JAMSTEC: Natsushima",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length overall",
+     "value": "67.3 m",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1,739",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+    },
+    {
+     "label": "Science berths",
+     "value": "18 (55 total: 37 crew, 8 Hyper-Dolphin support personnel, 18 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+    },
+    {
+     "label": "Role",
+     "value": "ROV support ship for Hyper-Dolphin; formerly the support ship for Shinkai 2000",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/natsushima.html"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "supports",
+     "id": "MV-0973",
+     "text": "Former support ship for",
+     "note": "Built as the support ship for Shinkai 2000 (retired March 2004); later modified for ROV Hyper-Dolphin"
     }
    ]
   },
@@ -5358,7 +5572,7 @@
     }
    ],
    "status_note": {
-    "text": "JAMSTEC lists Kaiyo (JAMSTEC) among its retired research vessels (retired February 2016). IMO 8223684 and call sign JRPG are from NERC/ICES 49Q2. Not the Fisheries Agency or Coast Guard ships of the same name.",
+    "text": "JAMSTEC lists Kaiyo (JAMSTEC) among its retired research vessels (retired February 2016). The dedicated page says Research Vessel KAIYO retired on February 2016. Not an active ship. Not the Japan Coast Guard survey ship Kaiyo (MV-0501) and not the Fisheries Agency Kaiyo Maru ships. IMO 8223684 and call sign JRPG are from NERC/ICES 49Q2. NERC/ICES does not list an MMSI; stored MMSI 431455000 was kept. JAMSTEC DARWIN did not respond (connection timed out) on 2026-12-08.",
     "sources": [
      {
       "title": "JAMSTEC: research vessels (retired list)",
@@ -5367,6 +5581,14 @@
      {
       "title": "NERC/ICES 49Q2 (Kaiyo)",
       "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+     },
+     {
+      "title": "JAMSTEC: Kaiyo",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html"
+     },
+     {
+      "title": "JAMSTEC: research vessels and vehicles",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
      }
     ]
    },
@@ -5378,13 +5600,50 @@
     {
      "title": "NERC/ICES 49Q2",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+    },
+    {
+     "title": "JAMSTEC: Kaiyo",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
+    },
+    {
+     "title": "ITU MARS ship station list",
+     "url": "https://mmsapp.itu.int/mmsapp/ShipStation/list"
     }
    ],
    "specs": [
     {
      "label": "Length overall",
-     "value": "61.5 m (NERC/ICES: 62 m; the legacy registry said 61.6 m)",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49Q2/"
+     "value": "61.5 m",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html",
+     "note": "JAMSTEC dedicated page and MarE3. NERC/ICES 49Q2 says 62 m."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "3,350",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html",
+     "note": "Dedicated Kaiyo page. MarE3 retired-list table says 5,747 tons, the same figure as Kaimei; that table value was not used."
+    },
+    {
+     "label": "Science berths",
+     "value": "31 (60 total: 29 crew, 31 research personnel)",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html"
+    },
+    {
+     "label": "Role",
+     "value": "Semi-submerged catamaran (SWATH) used for underwater experiments and sub-bottom surveys; New Seatopia Project vessel",
+     "source_url": "https://www.jamstec.go.jp/e/about/equipment/ships/kaiyo.html"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "distinct_from",
+     "id": "MV-0501",
+     "text": "Not the same ship as the Japan Coast Guard survey vessel",
+     "note": "JCG Kaiyo is IMO 9058737, call sign JGBF, ICES 49F5, built 1993"
     }
    ]
   },
@@ -5528,6 +5787,11 @@
      "label": "Owner / operator",
      "value": "Owned by JAMSTEC; operated by Mitsui O.S.K. Lines",
      "source_url": "https://www.mol.co.jp/en/info/article/2026/0929.html"
+    },
+    {
+     "label": "Science berths",
+     "value": "63 (97 total: 34 crew, 63 scientists/engineers)",
+     "source_url": "https://www.jamstec.go.jp/parv/e/overview/"
     }
    ],
    "timeline": [
@@ -5559,10 +5823,18 @@
     {
      "title": "MOL press release, 29 September 2026",
      "url": "https://www.mol.co.jp/en/info/article/2026/0929.html"
+    },
+    {
+     "title": "JAMSTEC: research vessels (Mirai II on the current fleet list)",
+     "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/"
+    },
+    {
+     "title": "JAMSTEC: research vessels and vehicles",
+     "url": "https://www.jamstec.go.jp/e/about/equipment/ships/"
     }
    ],
    "status_note": {
-    "text": "Under Construction. Delivery is planned for 18 December 2026; no IMO number, MMSI or call sign has been published in any source found. Replaces Mirai.",
+    "text": "Under Construction. JAMSTEC and MOL give delivery as 18 December 2026 at JMU Isogo, with trial cruises from 28 December 2026. Not yet delivered, so this record must not be treated as an operating ship. No IMO number, MMSI or call sign has been published in any source found. Replaces Mirai.",
     "sources": [
      {
       "title": "JAMSTEC press release, 29 September 2026",
@@ -7068,7 +7340,7 @@
     }
    ],
    "status_note": {
-    "text": "The operator was misspelled \"Hydropraphic and Oceanographic Department, JCG\"; it is now the Japan Coast Guard (Hydrographic and Oceanographic Department). IMO number from NERC/ICES 49F5; the registry MMSI is not listed there.",
+    "text": "The operator was misspelled \"Hydropraphic and Oceanographic Department, JCG\"; it is now the Japan Coast Guard (Hydrographic and Oceanographic Department). IMO number from NERC/ICES 49F5; the registry MMSI is not listed there. Not the retired JAMSTEC research vessel Kaiyo (MV-0502, IMO 8223684, call sign JRPG).",
     "sources": [
      {
       "title": "NERC/ICES 49F5 (Kaiyo)",
@@ -7079,7 +7351,15 @@
       "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
      }
     ]
-   }
+   },
+   "relations": [
+    {
+     "rel": "distinct_from",
+     "id": "MV-0502",
+     "text": "Not the same ship as the retired JAMSTEC research vessel",
+     "note": "JAMSTEC Kaiyo is IMO 8223684, call sign JRPG, ICES 49Q2, retired February 2016"
+    }
+   ]
   },
   "MV-1056": {
    "specs": [
