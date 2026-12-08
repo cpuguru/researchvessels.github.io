@@ -6,7 +6,10 @@
     python3 tools/build_schedules.py --self-test
 
 --check compares the files that would be written and exits 10 when they differ.
-Stdlib only. Not a CI step.
+Ship and van next/recent previews are relative to preview_as_of in the index.
+A write sets preview_as_of to today's UTC date. --check rebuilds those lists
+against the committed preview_as_of so a later calendar day is not a false
+change. Stdlib only. Not a CI step.
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 import schedules_lib as S
@@ -68,8 +72,25 @@ def load_staging(root: Path):
     return entries, unmatched, sources, todos
 
 
-def preview_for_ship(rows: list, limit: int = 6) -> dict:
-    today = S.today_utc().isoformat()
+def preview_as_of_date(value) -> date | None:
+    return S.parse_iso_date(value)
+
+
+def committed_preview_as_of(root: Path) -> date | None:
+    path = root / INDEX
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    return preview_as_of_date(doc.get("preview_as_of"))
+
+
+def preview_for_ship(rows: list, limit: int = 6, as_of: date | None = None) -> dict:
+    today = (as_of or S.today_utc()).isoformat()
     future = [r for r in rows if (r.get("start") or "") >= today]
     past = [r for r in rows if (r.get("start") or "") < today]
     future.sort(key=lambda e: (e.get("start") or "", e.get("id") or ""))
@@ -108,7 +129,8 @@ def unique_unmatched(rows: list) -> list:
     return out
 
 
-def expected_files(root: Path) -> dict:
+def expected_files(root: Path, preview_as_of: date | None = None) -> dict:
+    as_of = preview_as_of or S.today_utc()
     raw, unmatched_raw, sources, todos = load_staging(root)
     merged, notes = S.dedupe_merge(raw)
     compact = [S.compact_entry(e) for e in merged]
@@ -159,10 +181,10 @@ def expected_files(root: Path) -> dict:
         }
         year_files[year] = year_doc
     unmatched = unique_unmatched(unmatched_raw)
-    ships = {vid: preview_for_ship(rows) for vid, rows in sorted(by_ship.items())}
+    ships = {vid: preview_for_ship(rows, as_of=as_of) for vid, rows in sorted(by_ship.items())}
     vans = {}
     for vid, rows in sorted(by_van.items()):
-        preview = preview_for_ship(rows)
+        preview = preview_for_ship(rows, as_of=as_of)
         name = ""
         for entry in rows:
             asset = entry.get("asset") or {}
@@ -175,6 +197,7 @@ def expected_files(root: Path) -> dict:
         vans[vid] = preview
     index = {
         "schema": S.SCHEMA,
+        "preview_as_of": as_of.isoformat(),
         "license": COMPILATION_LICENSE,
         "attribution": COMPILATION_ATTR,
         "compilation_license": COMPILATION_LICENSE,
@@ -271,12 +294,59 @@ def check_files(root: Path, files: dict) -> int:
 
 
 def run(root: Path, check: bool) -> int:
-    files = expected_files(root)
+    as_of = committed_preview_as_of(root) if check else None
+    files = expected_files(root, preview_as_of=as_of)
     if check:
         return check_files(root, files)
     write_files(root, files)
     index = json.loads(files[str(INDEX)])
     print("schedules wrote", index["counts"]["entries"], "entries across", index["counts"]["years"], "years")
+    return 0
+
+
+def self_test() -> int:
+    rc = S.self_test()
+    if rc:
+        return rc
+    checks = []
+
+    def ok(name, pred, info=None):
+        checks.append((name, bool(pred), info))
+        print(("ok " if pred else "FAIL ") + name + ((" " + str(info)) if info and not pred else ""))
+
+    rows = [
+        {"id": "past", "start": "2026-12-01", "end": "2026-12-03", "status": "completed", "entry_kind": "cruise", "title": "Past"},
+        {"id": "edge", "start": "2026-12-07", "end": "2026-12-09", "status": "confirmed", "entry_kind": "cruise", "title": "Edge"},
+        {"id": "fut", "start": "2027-02-01T07:00:00Z", "end": "2027-02-10", "status": "planned", "entry_kind": "cruise", "title": "Future"},
+    ]
+    early = preview_for_ship(rows, as_of=date(2026, 12, 7))
+    late = preview_for_ship(rows, as_of=date(2026, 12, 8))
+    ok("start on as_of is next", [e["id"] for e in early["next"]] == ["edge", "fut"])
+    ok("start before as_of is recent", [e["id"] for e in late["next"]] == ["fut"] and late["recent"][0]["id"] == "edge")
+    ok("preview_as_of parses ISO date", preview_as_of_date("2026-12-08") == date(2026, 12, 8))
+    ok("preview_as_of rejects junk", preview_as_of_date("nope") is None)
+    root = Path(S.ROOT)
+    files_a = expected_files(root, preview_as_of=date(2026, 12, 7))
+    files_b = expected_files(root, preview_as_of=date(2026, 12, 8))
+    idx_a = json.loads(files_a[str(INDEX)])
+    idx_b = json.loads(files_b[str(INDEX)])
+    ok("index stores preview_as_of", idx_a.get("preview_as_of") == "2026-12-07" and idx_b.get("preview_as_of") == "2026-12-08")
+    drifted = [
+        aid
+        for bucket in ("ships", "vans")
+        for aid, prev in idx_a.get(bucket, {}).items()
+        if prev.get("next") != idx_b.get(bucket, {}).get(aid, {}).get("next")
+        or prev.get("recent") != idx_b.get(bucket, {}).get(aid, {}).get("recent")
+    ]
+    ok("next/recent follow preview_as_of", bool(drifted), drifted[:8])
+    year_keys = [k for k in files_a if str(k).replace("\\", "/").startswith("data/schedules/")]
+    ok("year shards ignore preview_as_of", all(files_a[k] == files_b[k] for k in year_keys) and year_keys)
+    fails = [n for n, p, _ in checks if not p]
+    if fails:
+        print("SELF-TEST FAILED: " + ", ".join(fails))
+        return S.EXIT_ERROR
+    print("self-test ok")
+    print("SELF-TEST OK")
     return 0
 
 
@@ -287,7 +357,7 @@ def main(argv=None) -> int:
     parser.add_argument("--root", default=str(S.ROOT), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.self_test:
-        return S.self_test()
+        return self_test()
     try:
         return run(Path(args.root), args.check)
     except Exception as exc:

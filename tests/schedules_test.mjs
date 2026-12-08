@@ -36,6 +36,7 @@ const sandbox={window:{}};
 vm.runInNewContext(jsRaw,sandbox,{filename:'schedules.js'});
 ok('schedules.js twin matches schedules.json',JSON.stringify(sandbox.window.RV_SCHEDULES)===JSON.stringify(index));
 ok('schema is rv-schedules/0.1-draft',index.schema==='rv-schedules/0.1-draft');
+ok('index stores preview_as_of for next/recent',/^\d{4}-\d{2}-\d{2}$/.test(index.preview_as_of||''));
 ok('index years include by_asset_type counts so the year menu does not load shards',
   index.years.length>0&&index.years.every(y=>y.year&&y.by_asset_type&&typeof y.by_asset_type==='object'));
 ok('compilation is CC BY 4.0 and R2R ingest is not called CC0',index.license==='CC BY 4.0'&&/do not treat that ingest as CC0/i.test(index.note)&&!/CC0/.test(JSON.stringify(index.sources)));

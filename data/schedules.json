@@ -1,5 +1,6 @@
 {
  "schema": "rv-schedules/0.1-draft",
+ "preview_as_of": "2026-12-08",
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "compilation_license": "CC BY 4.0",
@@ -1811,14 +1812,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-07",
-     "start": "2026-12-07",
-     "end": "2026-12-07",
-     "status": "confirmed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:5653",
      "start": "2027-02-01T07:00:00Z",
      "end": "2027-02-26T07:00:00Z",
@@ -1844,6 +1837,14 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-07",
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "status": "confirmed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-05",
      "start": "2026-12-05",
@@ -1883,14 +1884,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "CRM-DOC 2025-2028"
-    },
-    {
-     "id": "mfp:unols:5743",
-     "start": "2026-09-01T04:00:00Z",
-     "end": "2026-09-30T04:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "UMiami Student Cruises 2026 - 4 of 5"
     }
    ]
   },
@@ -4171,14 +4164,6 @@
    ],
    "next": [
     {
-     "id": "mfp:noaa:Transit",
-     "start": "2026-12-07",
-     "end": "2026-12-07",
-     "status": "confirmed",
-     "entry_kind": "transit",
-     "title": "Transit"
-    },
-    {
      "id": "mfp:noaa:1442",
      "start": "2027-03-01T00:00:00Z",
      "end": "2027-07-31T00:00:00Z",
@@ -4188,6 +4173,14 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:noaa:Transit",
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "status": "confirmed",
+     "entry_kind": "transit",
+     "title": "Transit"
+    },
     {
      "id": "r2r:RB1504",
      "start": "2015-07-14",
@@ -4224,14 +4217,6 @@
      "id": "r2r:RB1406",
      "start": "2014-11-05",
      "end": "2014-11-24",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Tropical Atmosphere Ocean (TAO) Array"
-    },
-    {
-     "id": "r2r:RB1405",
-     "start": "2014-10-06",
-     "end": "2014-11-01",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Tropical Atmosphere Ocean (TAO) Array"
