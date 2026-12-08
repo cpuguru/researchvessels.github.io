@@ -1840,6 +1840,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  window.__rvCruiseMatch=CM;
  window.__rvCruiseLines=CL;
+ window.__clPopup=clPopup;
  window.__rvTimeWindow=TW;
  window.__rvScheduleBbox={usableScheduleBbox,scheduleLonSpan,scheduleBoxGj,fitScheduleBbox,drawScheduleBbox,SCHEDULE_LON_MAX:340};
  $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync();fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null);timeSyncBounds(false);writeUrl()});
@@ -1944,7 +1945,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    new maplibregl.Popup({maxWidth:'280px'}).setLngLat(ev.lngLat).setDOMContent(box).addTo(map);
   };
   ['aisg-hit','aisg-pt'].forEach(l=>{map.on('click',l,wwPopup);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
-  ['cruise-lines','cruise-lines-hit'].forEach(l=>{map.on('click',l,clClick);map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
+  map.on('click','cruise-lines-hit',clClick);
+  ['cruise-lines','cruise-lines-hit'].forEach(l=>{map.on('mouseenter',l,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{map.getCanvas().style.cursor=''})});
   if(AIS.pack&&AIS.on)aisDraw();
   if(WW.ready&&WW.on)wwApply();
   if(CM.sel)cmRefresh();

@@ -164,7 +164,7 @@ ok('cruise line paint uses theme tokens, not hard-coded hex colors',
   &&!/#[0-9a-fA-F]{3,8}/.test(layerBlock)
   &&/line-color':'transparent'/.test(mapHtml));
 ok('hover cursor is pointer and ?cruise= still selects the cruise whose line is tagged',
-  /\['cruise-lines','cruise-lines-hit'\]\.forEach\(l=>\{map\.on\('click',l,clClick\)/.test(mapHtml)
+  /map\.on\('click','cruise-lines-hit',clClick\)/.test(mapHtml)
   &&/style\.cursor='pointer'/.test(mapHtml)
   &&/wantCruiseMatch=parseCruiseId\(RV\.qs\('cruise'\)\)/.test(mapHtml)
   &&/clTagCruise\(twCompose\(CL\.features/.test(mapHtml));
