@@ -120,6 +120,52 @@ ok('MV-0060 is Angeles Alvarino with the old spelling as a name variant',
 ok('new Discovery id is after the ICES PR 142 range MV-1204 to MV-1423',
   cleanup.new_id.id==='MV-1424'&&Number(by['MV-1424'].id.split('-')[1])>1423);
 
+const phase=J('data/review/core_europe_phase1a.json');
+ok('Phase 1A review file is dated 2026-12-08, schema rv-core-europe-phase1a/2026-12, and has no em or en dash',
+  phase.as_of==='2026-12-08'&&phase.schema==='rv-core-europe-phase1a/2026-12'
+  &&phase.new_id_first==='MV-1425'&&phase.new_id_last==='MV-1442'
+  &&!DASH.test(read('data/review/core_europe_phase1a.json'))
+  &&!DASH.test(read('tests/core_europe_test.mjs')));
+const newIds=phase.new_ids||[];
+ok('Phase 1A ids are MV-1425 to MV-1442 in order after MV-1424 on main and the #142 reserved range',
+  newIds.length===18&&newIds[0]==='MV-1425'&&newIds[17]==='MV-1442'
+  &&newIds.every((id,i)=>id==='MV-'+(1425+i).toString().padStart(4,'0'))
+  &&newIds.every(id=>by[id])
+  &&by['MV-1424']&&Number(by['MV-1424'].id.split('-')[1])===1424);
+const newImos=newIds.map(id=>by[id].imo).filter(Boolean);
+ok('new Phase 1A IMOs are unique, valid, and not in the #142 reserved IMO set or Discovery 9588029',
+  (phase.reserved_imos_pr142||[]).length>=200
+  &&newImos.length===2&&new Set(newImos).size===2
+  &&newImos.every(imoOk)
+  &&!newImos.some(imo=>(phase.reserved_imos_pr142||[]).includes(imo))
+  &&!newImos.includes('9588029')
+  &&by['MV-1426'].imo==='9186247'&&by['MV-1431'].imo==='6908709');
+ok('Atair (IV) MV-0108 fill is IMO 9835496 and ICES 067I, not a #142 id',
+  by['MV-0108'].imo==='9835496'&&imoOk('9835496')&&by['MV-0108'].ices==='067I'
+  &&!(phase.reserved_imos_pr142||[]).includes('9835496'));
+ok('same-name different-hull groups for Alkor, Atair, Komet, Meteor, Belgica, Sepia and Mya are present as separate records',
+  by['MV-0046'].name==='Alkor'&&by['MV-1429'].name==='Alkor (1966)'
+  &&/Atair/.test(by['MV-0107'].name)&&by['MV-0108'].name==='Atair (IV)'&&by['MV-1430'].name==='Atair (1962)'
+  &&/Komet/.test(by['MV-0532'].name)&&by['MV-1431'].name==='Komet (1969)'
+  &&by['MV-0622'].name==='Meteor'&&by['MV-1433'].name==='Meteor (1915)'
+  &&by['MV-1442'].name==='Belgica (1884)'&&by['MV-0155'].name==='Borys Aleksandrov'
+  &&by['MV-0958'].name==='Sepia'&&by['MV-1437'].name==='MBA Sepia'
+  &&by['MV-0664'].name==='Mya'&&by['MV-1427'].name==='Mya II');
+ok('those hull links are different-hull, not Same hull',
+  !/same hull/i.test(JSON.stringify((ev['MV-1429']||{}).relations))
+  &&!/same hull/i.test(JSON.stringify((ev['MV-1430']||{}).relations))
+  &&!/same hull/i.test(JSON.stringify((ev['MV-1431']||{}).relations))
+  &&!/same hull/i.test(JSON.stringify((ev['MV-1433']||{}).relations))
+  &&!/same hull/i.test(JSON.stringify((ev['MV-1442']||{}).relations))
+  &&(ev['MV-0046'].relations||[]).some(r=>r.id==='MV-1429')
+  &&(ev['MV-0107'].relations||[]).some(r=>r.id==='MV-1430'));
+ok('IMO 9524645 is owned by MV-0060 only; Phase 1A does not add PR #142 MV-1249',
+  by['MV-0060'].imo==='9524645'
+  &&vessels.filter(v=>v.imo==='9524645').map(v=>v.id).join()==='MV-0060'
+  &&!by['MV-1249']&&!newIds.includes('MV-1249')
+  &&!newImos.includes('9524645')
+  &&(phase.skips_pr142_pr143_or_same_hull||[]).some(s=>s.id==='MV-1249'&&/alias of MV-0060/.test(s.reason)&&/owned by MV-0060/.test(s.reason)));
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
