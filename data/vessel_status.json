@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "generated": "2026-11-28",
- "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu. 2026-12-04: Healy (MV-0398) stays Listed as a Coast Guard cutter scheduled through UNOLS and not an Academic Research Fleet ship. Point Sur (MV-0812) stays Listed, owned by the University of Southern Mississippi and operated by LUMCON, and is no longer tagged as current UNOLS. Langseth (MV-0600) stays Listed, owned and operated by Lamont-Doherty Earth Observatory. Knorr (MV-0527) set to Retired after the end-of-2014 UNOLS decommission and the 14 March 2016 WHOI caption of the sale to Mexico and the rename to Rio Tecolutla. 2026-12-08: Phase 0 IMO cleanup (issue 140). Discovery 1962 (MV-0263) set to Retired; the 2013 hull is MV-1424 (id after the ICES PR 142 range MV-1204 to MV-1423). Alis (MV-0045) Retired in 2023. MV-0060 name corrected to Angeles Alvarino with accents and identifiers from NERC 29AJ.",
+ "note": "Ship status in the shared vocabulary (Active / Listed / Probable / Dormant / Unconfirmed, plus Under Construction and Retired). Overlay on data/vessels.json so it survives regeneration; legacy_status keeps the old value. Built by tools/apply_review_data.py from R2R (vessel catalog fetched 2026-11-27 and cruise catalog), NOAA Ocean Exploration expedition pages, and data/vessel_links.json. Only positive, dated evidence moves a ship off Unconfirmed. 2026-11-28: NOAA fleet checked against NOAA OMAO ship pages and NOAA SCSShore; Oceanographer and Discoverer set to Under Construction. 2026-11-28: Australia and New Zealand fleet (P1) checked against AAD, CSIRO MNF, AIMS, NIWA/Earth Sciences New Zealand, NERC/ICES, Te Papa and Boating NZ; Nuyina added (MV-1182); Kaharoa, Aurora Australis, Southern Surveyor and James Cook set to Retired. 2026-11-28: Japan fleet (P1) checked against JAMSTEC, the Cabinet Office survey-ship register (1 April 2026), FRA, the Fisheries Agency, JMA, the Japan Coast Guard, JMSDF/NIPR, university ship pages and NERC/ICES; six ships added (MV-1183 to MV-1188); Mirai, Kairei, Natsushima, Kaiyo (JAMSTEC), Tansei Maru, Shinkai 2000, UROV 7K, Ryofu Maru (3rd), Kaiyo Maru (1991), Kofu Maru, Chofu Maru, Seifu Maru, Hokusei Maru, Keiten Maru and Fuji Maru set to Retired. 2026-11-30: Thuwal II (MV-1067) set to Under Construction from the Freire Shipyard page (launched April 2026, delivery 2027). The directory year 2027 was removed. 2026-12-01: Eltanin, Vema, Robert D. Conrad, Kaimalino and Na'Ina added (MV-1189 to MV-1193) from R2R and NERC/HOT. Moana Wave MV-0642 and MV-0643 and Duke/UNC Cape Hatteras MV-0177 marked Retired as history rows. Ka`imikai-O-Kanaloa marked Retired from the SOEST retirement notice. 2026-12-02: S.A. Agulhas (MV-0013) set to Retired (out of service, broken up at Alang on 16 April 2026). 2026-12-03: Kings Pointer (ex Liberty Star, ex UTC Liberty, MV-1194) and Freedom Star (ex UTC Freedom, MV-1195) added as current training ships. The March 2026 NDRF inventory lists both as School Ships. Status is Listed, not Retired. 2026-12-03: STRI fleet. Urraca (MV-1101, legacy shipID 70) set to Retired after leaving UNOLS service in 2008. Tethys, Stenella, Dos Mares, Benjamin, and Las Cruces added as Retired history records (MV-1199 to MV-1203). 2026-12-03: Non-government ships. Falkor (MV-0311) set to Retired after the 14 March 2022 donation to CNR and the rename to Gaia Blu (MV-0345, Listed; built year set to 1981). Falkor (too) styling corrected (MV-0312). E/V Nautilus owner, flag and home port corrected (MV-0680). Tara owner filled (MV-1052). OceanXplorer, Calypso and Alcyone added (MV-1196 to MV-1198). 2026-12-04: identifier review. Sonne (MV-1003), Ernest Shackleton (MV-0302), Mt Mitchell (MV-0651), Rude (MV-0899) and Mitra (MV-0638) set to Retired. Each renamed research hull keeps its own record: Austral, Laura Bassi, Oyarvide, Lake Explorer II and Gaia Blu. 2026-12-04: Healy (MV-0398) stays Listed as a Coast Guard cutter scheduled through UNOLS and not an Academic Research Fleet ship. Point Sur (MV-0812) stays Listed, owned by the University of Southern Mississippi and operated by LUMCON, and is no longer tagged as current UNOLS. Langseth (MV-0600) stays Listed, owned and operated by Lamont-Doherty Earth Observatory. Knorr (MV-0527) set to Retired after the end-of-2014 UNOLS decommission and the 14 March 2016 WHOI caption of the sale to Mexico and the rename to Rio Tecolutla. 2026-12-08: Phase 0 IMO cleanup (issue 140). Discovery 1962 (MV-0263) set to Retired; the 2013 hull is MV-1424 (id after the ICES PR 142 range MV-1204 to MV-1423). Alis (MV-0045) Retired in 2023. MV-0060 name corrected to Angeles Alvarino with accents and identifiers from NERC 29AJ. 2026-12-08: ICES SHIPC class 31 research vessels added (MV-1204 onward) from the 2026-12-08 vocabulary dump. Historic hulls are included so scientists can match published data to the ship that collected it. Ships with no ICES end date are Listed, not Active.",
  "status_labels": {
   "Active": "Used or published within about 12 months of the last check",
   "Listed": "Listed as current on the operator's own site or a fleet register; no dated use checked",
@@ -10599,6 +10599,1758 @@
    "status_date": "2026-12-08",
    "status_source": "NERC C17 89YA",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/89YA/"
+  },
+  "MV-1204": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06EM/"
+  },
+  "MV-1205": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06FT/"
+  },
+  "MV-1206": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06LD/"
+  },
+  "MV-1207": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06LO/"
+  },
+  "MV-1208": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06N4/"
+  },
+  "MV-1209": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06NR/"
+  },
+  "MV-1210": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06Q1/"
+  },
+  "MV-1211": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06R7/"
+  },
+  "MV-1212": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06UC/"
+  },
+  "MV-1213": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06WO/"
+  },
+  "MV-1214": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/08D8/"
+  },
+  "MV-1215": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BU/"
+  },
+  "MV-1216": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11PP/"
+  },
+  "MV-1217": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11SW/"
+  },
+  "MV-1218": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11VR/"
+  },
+  "MV-1219": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/14CS/"
+  },
+  "MV-1220": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18D9/"
+  },
+  "MV-1221": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18GP/"
+  },
+  "MV-1222": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HK/"
+  },
+  "MV-1223": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18JH/"
+  },
+  "MV-1224": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KD/"
+  },
+  "MV-1225": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KF/"
+  },
+  "MV-1226": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18LO/"
+  },
+  "MV-1227": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18LU/"
+  },
+  "MV-1228": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MF/"
+  },
+  "MV-1229": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MU/"
+  },
+  "MV-1230": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QL/"
+  },
+  "MV-1231": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RD/"
+  },
+  "MV-1232": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18U3/"
+  },
+  "MV-1233": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18VD/"
+  },
+  "MV-1234": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/20NP/"
+  },
+  "MV-1235": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/"
+  },
+  "MV-1236": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/"
+  },
+  "MV-1237": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/248K/"
+  },
+  "MV-1238": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/24GZ/"
+  },
+  "MV-1239": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/"
+  },
+  "MV-1240": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T5/"
+  },
+  "MV-1241": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T8/"
+  },
+  "MV-1242": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26DF/"
+  },
+  "MV-1243": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26EF/"
+  },
+  "MV-1244": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26JL/"
+  },
+  "MV-1245": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26OO/"
+  },
+  "MV-1246": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26RK/"
+  },
+  "MV-1247": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26SB/"
+  },
+  "MV-1248": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26UO/"
+  },
+  "MV-1250": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/32OO/"
+  },
+  "MV-1251": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/32T0/"
+  },
+  "MV-1252": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/335F/"
+  },
+  "MV-1253": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/33J5/"
+  },
+  "MV-1254": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/33JV/"
+  },
+  "MV-1255": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35GA/"
+  },
+  "MV-1256": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35OL/"
+  },
+  "MV-1257": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/411S/"
+  },
+  "MV-1258": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/41AZ/"
+  },
+  "MV-1259": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/422S/"
+  },
+  "MV-1260": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/42SA/"
+  },
+  "MV-1261": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/45KY/"
+  },
+  "MV-1262": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/45O3/"
+  },
+  "MV-1263": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48AA/"
+  },
+  "MV-1264": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48QL/"
+  },
+  "MV-1265": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48SB/"
+  },
+  "MV-1266": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/4976/"
+  },
+  "MV-1267": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49P3/"
+  },
+  "MV-1268": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GB/"
+  },
+  "MV-1269": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GU/"
+  },
+  "MV-1270": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58HJ/"
+  },
+  "MV-1271": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58MZ/"
+  },
+  "MV-1272": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58NM/"
+  },
+  "MV-1273": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58RG/"
+  },
+  "MV-1274": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/6454/"
+  },
+  "MV-1275": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64CD/"
+  },
+  "MV-1276": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64EZ/"
+  },
+  "MV-1277": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64GO/"
+  },
+  "MV-1278": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64KP/"
+  },
+  "MV-1279": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64LE/"
+  },
+  "MV-1280": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64RL/"
+  },
+  "MV-1281": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64RW/"
+  },
+  "MV-1282": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/65GT/"
+  },
+  "MV-1283": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/65PD/"
+  },
+  "MV-1284": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/67JK/"
+  },
+  "MV-1285": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74PK/"
+  },
+  "MV-1286": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74PQ/"
+  },
+  "MV-1287": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74Y3/"
+  },
+  "MV-1288": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/762I/"
+  },
+  "MV-1289": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/7636/"
+  },
+  "MV-1290": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/7672/"
+  },
+  "MV-1291": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76BA/"
+  },
+  "MV-1292": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76GJ/"
+  },
+  "MV-1293": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76HC/"
+  },
+  "MV-1294": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76IV/"
+  },
+  "MV-1295": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76K5/"
+  },
+  "MV-1296": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+  },
+  "MV-1297": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76KX/"
+  },
+  "MV-1298": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76MK/"
+  },
+  "MV-1299": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76NR/"
+  },
+  "MV-1300": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76OB/"
+  },
+  "MV-1301": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76T3/"
+  },
+  "MV-1302": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+  },
+  "MV-1303": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WM/"
+  },
+  "MV-1304": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76YT/"
+  },
+  "MV-1305": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77MM/"
+  },
+  "MV-1306": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77SA/"
+  },
+  "MV-1307": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/77TI/"
+  },
+  "MV-1308": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HB/"
+  },
+  "MV-1309": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/89B2/"
+  },
+  "MV-1310": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90IQ/"
+  },
+  "MV-1311": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/91AH/"
+  },
+  "MV-1312": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/91Y3/"
+  },
+  "MV-1313": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ALBE/"
+  },
+  "MV-1314": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/AZAH/"
+  },
+  "MV-1315": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/AZGV/"
+  },
+  "MV-1316": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHDW/"
+  },
+  "MV-1317": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHVP/"
+  },
+  "MV-1318": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHVZ/"
+  },
+  "MV-1319": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/CYBF/"
+  },
+  "MV-1320": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ESSA/"
+  },
+  "MV-1321": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/FKAD/"
+  },
+  "MV-1322": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/FOPF/"
+  },
+  "MV-1323": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/GI23/"
+  },
+  "MV-1324": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/JAMX/"
+  },
+  "MV-1325": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/KNO4/"
+  },
+  "MV-1326": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTSY/"
+  },
+  "MV-1327": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTVJ/"
+  },
+  "MV-1328": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LTXR/"
+  },
+  "MV-1329": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LURM/"
+  },
+  "MV-1330": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LUTS/"
+  },
+  "MV-1331": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PA0T/"
+  },
+  "MV-1332": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PA3U/"
+  },
+  "MV-1333": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PAFC/"
+  },
+  "MV-1334": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PAGP/"
+  },
+  "MV-1335": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone. The Commissioned or Built year is before 1985, so a missing end date is a weak signal.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PAGT/"
+  },
+  "MV-1336": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PAWP/"
+  },
+  "MV-1337": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PGPL/"
+  },
+  "MV-1338": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAC/"
+  },
+  "MV-1339": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAT/"
+  },
+  "MV-1340": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAZ/"
+  },
+  "MV-1341": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUB3/"
+  },
+  "MV-1342": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/"
+  },
+  "MV-1343": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUJS/"
+  },
+  "MV-1344": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMZ/"
+  },
+  "MV-1345": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
+  },
+  "MV-1346": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RURD/"
+  },
+  "MV-1347": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUZ8/"
+  },
+  "MV-1348": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/UR2B/"
+  },
+  "MV-1349": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/URGP/"
+  },
+  "MV-1350": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "ICES SHIPC class 31 research vessel with no Decommissioned date (fetched 2026-12-08). Listed on that vocabulary only; not marked Active from ICES listing alone.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/VUWF/"
+  },
+  "MV-1351": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2014-06-26 in the vocabulary (fetched 2026-12-08). ICES service years 1982-2014. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06HT/"
+  },
+  "MV-1352": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1994-12-31 in the vocabulary (fetched 2026-12-08). ICES service years 1970-1994. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06PD/"
+  },
+  "MV-1353": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2001 in the vocabulary (fetched 2026-12-08). ICES service years 1975-2001. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06VI/"
+  },
+  "MV-1354": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1994-01-07 in the vocabulary (fetched 2026-12-08). ICES service years 1972-1994. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/06W2/"
+  },
+  "MV-1355": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1982 in the vocabulary (fetched 2026-12-08). ICES service years 1963-1982. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/07EH/"
+  },
+  "MV-1356": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2004 in the vocabulary (fetched 2026-12-08). ICES service years 1981-2004. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35RG/"
+  },
+  "MV-1357": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011-12-31 in the vocabulary (fetched 2026-12-08). ICES service years 1949-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/11PA/"
+  },
+  "MV-1358": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1995-02 in the vocabulary (fetched 2026-12-08). ICES service years 1965-1995. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BR/"
+  },
+  "MV-1359": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1991 in the vocabulary (fetched 2026-12-08). ICES service years 1967-1991. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DA/"
+  },
+  "MV-1360": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1978-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18LH/"
+  },
+  "MV-1361": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1976-02-15 in the vocabulary (fetched 2026-12-08). ICES service years 1966-1976. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18LY/"
+  },
+  "MV-1362": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1990 in the vocabulary (fetched 2026-12-08). ICES service years 1962-1990. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18MX/"
+  },
+  "MV-1363": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1988 in the vocabulary (fetched 2026-12-08). ICES service years 1963-1988. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18RB/"
+  },
+  "MV-1364": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2014-10-10 in the vocabulary (fetched 2026-12-08). ICES service years 2012-2014. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OC/"
+  },
+  "MV-1365": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2009 in the vocabulary (fetched 2026-12-08). ICES service years 2007-2009. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/24RN/"
+  },
+  "MV-1366": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2001 in the vocabulary (fetched 2026-12-08). ICES service years 1966-2001. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/26SA/"
+  },
+  "MV-1367": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2012 in the vocabulary (fetched 2026-12-08). ICES service years 1992-2012. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/32UO/"
+  },
+  "MV-1368": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011-10-03 in the vocabulary (fetched 2026-12-08). ICES service years 1974-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/33WV/"
+  },
+  "MV-1369": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1984-12-16 in the vocabulary (fetched 2026-12-08). ICES service years 1971-1984. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35LH/"
+  },
+  "MV-1370": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1991 in the vocabulary (fetched 2026-12-08). ICES service years 1966-1991. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/48B1/"
+  },
+  "MV-1371": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2010-01-01 in the vocabulary (fetched 2026-12-08). ICES service years 1991-2010. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/494O/"
+  },
+  "MV-1372": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1994 in the vocabulary (fetched 2026-12-08). ICES service years 1978-1994. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49EW/"
+  },
+  "MV-1373": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2012-04-04 in the vocabulary (fetched 2026-12-08). ICES service years 1980-2012. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49NW/"
+  },
+  "MV-1374": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2017 in the vocabulary (fetched 2026-12-08). ICES service years 1997-2017. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49VY/"
+  },
+  "MV-1375": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2003-10 in the vocabulary (fetched 2026-12-08). ICES service years 2003-2003. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58GT/"
+  },
+  "MV-1376": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2006-11-03 in the vocabulary (fetched 2026-12-08). ICES service years 1993-2006. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58O2/"
+  },
+  "MV-1377": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1988-04 in the vocabulary (fetched 2026-12-08). ICES service years 1976-1988. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58PC/"
+  },
+  "MV-1378": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011-05-12 in the vocabulary (fetched 2026-12-08). ICES service years 2001-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58PO/"
+  },
+  "MV-1379": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1978-12-31 in the vocabulary (fetched 2026-12-08). ICES service years 1951-1978. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58PR/"
+  },
+  "MV-1380": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1986-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/58UA/"
+  },
+  "MV-1381": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2005-12 in the vocabulary (fetched 2026-12-08). ICES service years 1994-2005. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61AO/"
+  },
+  "MV-1382": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1985-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61RA/"
+  },
+  "MV-1383": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2013 in the vocabulary (fetched 2026-12-08). ICES service years 1991-2013. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64T1/"
+  },
+  "MV-1384": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1994 in the vocabulary (fetched 2026-12-08). ICES service years 1977-1994. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64TR/"
+  },
+  "MV-1385": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1976 in the vocabulary (fetched 2026-12-08). ICES service years 1956-1976. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/64WB/"
+  },
+  "MV-1386": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1995 in the vocabulary (fetched 2026-12-08). ICES service years 1970-1995. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/67HY/"
+  },
+  "MV-1387": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1989 in the vocabulary (fetched 2026-12-08). ICES service years 1979-1989. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74AW/"
+  },
+  "MV-1388": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1982-12-31 in the vocabulary (fetched 2026-12-08). ICES service years 1967-1982. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74CX/"
+  },
+  "MV-1389": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1979 in the vocabulary (fetched 2026-12-08). ICES service years 1972-1979. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74EF/"
+  },
+  "MV-1390": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1982-12-23 in the vocabulary (fetched 2026-12-08). ICES service years 1976-1982. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74FK/"
+  },
+  "MV-1391": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1993-05-03 in the vocabulary (fetched 2026-12-08). ICES service years 1990-1993. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74FP/"
+  },
+  "MV-1392": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992-10 in the vocabulary (fetched 2026-12-08). ICES service years 1956-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74JB/"
+  },
+  "MV-1393": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1981 in the vocabulary (fetched 2026-12-08). ICES service years 1967-1981. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74MJ/"
+  },
+  "MV-1394": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2022 in the vocabulary (fetched 2026-12-08). ICES service years 2016-2022. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74QY/"
+  },
+  "MV-1395": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1983 in the vocabulary (fetched 2026-12-08). ICES service years 1974-1983. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74TJ/"
+  },
+  "MV-1396": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1977 in the vocabulary (fetched 2026-12-08). ICES service years 1955-1977. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/74WH/"
+  },
+  "MV-1397": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2010 in the vocabulary (fetched 2026-12-08). ICES service years 1965-2010. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/7611/"
+  },
+  "MV-1398": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2002 in the vocabulary (fetched 2026-12-08). ICES service years 1979-2002. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76X8/"
+  },
+  "MV-1399": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2012 in the vocabulary (fetched 2026-12-08). ICES service years 1981-2012. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XJ/"
+  },
+  "MV-1400": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1962 in the vocabulary (fetched 2026-12-08). ICES service years 1957-1962. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/901Y/"
+  },
+  "MV-1401": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011-12-21 in the vocabulary (fetched 2026-12-08). ICES service years 1992-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/907O/"
+  },
+  "MV-1402": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1991 in the vocabulary (fetched 2026-12-08). ICES service years 1963-1991. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AJ/"
+  },
+  "MV-1403": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1956-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AK/"
+  },
+  "MV-1404": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1989 in the vocabulary (fetched 2026-12-08). ICES service years 1969-1989. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90C4/"
+  },
+  "MV-1405": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1982-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/"
+  },
+  "MV-1406": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1999-06-28 in the vocabulary (fetched 2026-12-08). ICES service years 1972-1999. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KE/"
+  },
+  "MV-1407": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1995 in the vocabulary (fetched 2026-12-08). ICES service years 1968-1995. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/"
+  },
+  "MV-1408": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1969-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MU/"
+  },
+  "MV-1409": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1994 in the vocabulary (fetched 2026-12-08). ICES service years 1977-1994. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LABZ/"
+  },
+  "MV-1410": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1989 in the vocabulary (fetched 2026-12-08). ICES service years 1966-1989. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NH/"
+  },
+  "MV-1411": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1969-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NW/"
+  },
+  "MV-1412": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2008 in the vocabulary (fetched 2026-12-08). ICES service years 1968-2008. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/URPT/"
+  },
+  "MV-1413": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1980 in the vocabulary (fetched 2026-12-08). ICES service years 1959-1980. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SH/"
+  },
+  "MV-1414": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2001 in the vocabulary (fetched 2026-12-08). ICES service years 1976-2001. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/URVC/"
+  },
+  "MV-1415": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1967-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VZ/"
+  },
+  "MV-1416": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1992 in the vocabulary (fetched 2026-12-08). ICES service years 1982-1992. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90W0/"
+  },
+  "MV-1417": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2007 in the vocabulary (fetched 2026-12-08). ICES service years 1976-2007. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/URYG/"
+  },
+  "MV-1418": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2021 in the vocabulary (fetched 2026-12-08). ICES service years 2011-2021. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHEY/"
+  },
+  "MV-1419": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011 in the vocabulary (fetched 2026-12-08). ICES service years 2004-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+  },
+  "MV-1420": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2013 in the vocabulary (fetched 2026-12-08). ICES service years 1999-2013. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHGO/"
+  },
+  "MV-1421": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2012 in the vocabulary (fetched 2026-12-08). ICES service years 2009-2012. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/CILR/"
+  },
+  "MV-1422": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1993 in the vocabulary (fetched 2026-12-08). ICES service years 1992-1993. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/LAIZ/"
+  },
+  "MV-1423": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 1988-03-31 in the vocabulary (fetched 2026-12-08). ICES service years 1983-1988. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-08",
+   "status_source": "ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PASS/"
   }
  }
 }
