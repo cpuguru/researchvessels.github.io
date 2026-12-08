@@ -2581,8 +2581,8 @@
    "status_url": "https://schmidtocean.org/falkortoo_specifications/",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://schmidtocean.org/falkortoo_specifications/"
+    "label": "SOI expeditions list",
+    "url": "https://schmidtocean.org/cruises/"
    }
   },
   "MV-0313": {
@@ -2851,8 +2851,8 @@
    "status_url": "https://www.cnr.it/en/gaia-blu-research-vessel",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.cnr.it/en/gaia-blu-research-vessel"
+    "label": "CNR campaign calendar",
+    "url": "https://gaiablu.cnr.it/calendario-delle-campagne/"
    }
   },
   "MV-0346": {

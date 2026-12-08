@@ -61,6 +61,12 @@ const mfp=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_entries.json'
 const wcvp=JSON.parse(readFileSync(root+'data/sources/schedules/wcvp_entries.json','utf8'));
 const ecvp=JSON.parse(readFileSync(root+'data/sources/schedules/ecvp_entries.json','utf8'));
 ok('R2R staging has cruise ids and no name-only match notes as guesses',r2r.entries.length>1000&&r2r.entries.every(e=>e.id&&e.id.startsWith('r2r:'))&&(r2r.license_note||'').includes('license not stated'));
+const fkt=r2r.entries.filter(e=>e.asset&&e.asset.name_as_published==='Falkor (too)');
+ok('Falkor (too) R2R rows are on MV-0312',fkt.length===37&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
+const fk=r2r.entries.filter(e=>e.asset&&e.asset.id==='MV-0311');
+ok('original Falkor R2R rows stay on MV-0311',fk.length===103&&fk.every(e=>e.asset.name_as_published==='Falkor'));
+ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===37);
+ok('compiled original Falkor schedule is 101 rows',index.ships['MV-0311']&&index.ships['MV-0311'].n===101);
 ok('MFP unmatched names keep asset.id null', (mfp.unmatched||[]).length>=1&&mfp.entries.filter(e=>!(e.asset&&e.asset.id)).every(e=>e.asset&&e.asset.name_as_published));
 ok('WCVP has van entries and no phone numbers',wcvp.entries.length>0&&wcvp.entries.every(e=>e.asset&&e.asset.type==='van')&&!PHONE.test(JSON.stringify(wcvp.entries)));
 ok('ECVP invents no entries and records a TODO',(ecvp.entries||[]).length===0&&/Gantt/.test(ecvp.todo||'')&&Array.isArray(ecvp.pdfs));
