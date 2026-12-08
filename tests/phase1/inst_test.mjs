@@ -96,6 +96,7 @@ ok('ud_134 shows Blue Hen alias, class badge, deployments table',u.alias.include
 await nav('platform.html?id=ud_476',1800);
 u=await ev(`({text:document.body.innerText})`);
 ok('ud_476 shows basis labels incl. class-level + serials',u.text.includes('Operator-published, class-level (not this unit)')&&u.text.includes('9537')&&u.text.includes('R/V Joanne Daiber'));
+ok('ud_476 WMO ID links to its OceanOPS inspect page',await ev(`(()=>{const a=[...document.querySelectorAll('main a')].find(x=>(x.getAttribute('href')||'')==='https://www.ocean-ops.org/board/wa/InspectPtfModule?ref=4801927');const rel=(a&&a.getAttribute('rel')||'').split(/\\s+/);return !!(a&&/4801927/.test(a.textContent)&&a.target==='_blank'&&rel.includes('noopener'))})()`));
 await nav('platform.html?id=ud-remus-600',1800);
 u=await ev(`({text:document.body.innerText})`);
 ok('REMUS 600: length left blank with the conflict explained (6.096 m only appears in that explanation)',/Left blank on purpose/.test(u.text)&&(await ev(`(()=>{const r=[...document.querySelectorAll('section[aria-labelledby=sp-h] tbody tr')].find(t=>t.cells[0].textContent==='Length');return !!r&&r.cells[1].textContent==='not published'})()`)));
