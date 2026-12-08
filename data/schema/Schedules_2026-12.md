@@ -6,6 +6,8 @@ This is a draft. Field names may still change. `ais_link`, `visibility`, and `bo
 
 `data/schedules.json` is the index (`window.RV_SCHEDULES` in `data/schedules.js`). Year shards live in `data/schedules/YYYY.json` and `data/schedules/YYYY.js` (`window.RV_SCHEDULES_Y{year}`). Staging files from each importer stay under `data/sources/schedules/`. Cheap fetch signals live in `data/sources/schedule_state.json`. Unmatched names stay in `data/review/schedule_unmatched.json`.
 
+The index stores `preview_as_of` (UTC calendar date). Ship and van `next` / `recent` lists are the first six entries on or after that date, and the first six before it. A write sets `preview_as_of` to today. `tools/build_schedules.py --check` rebuilds those lists against the committed `preview_as_of` so a later day does not count as a data change. Year shards do not depend on that date.
+
 The compilation is CC BY 4.0. Attribution: "Data compiled by Doug White / researchvessels.org". Upstream licences still apply. R2R schedule ingest is credited and is not treated as CC0.
 
 ## Asset types
@@ -68,7 +70,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 
 Every importer accepts `--check`. That mode fetches the source, compares cheap signals (ETag, Last-Modified plus byte length, SHA-256 of the raw payload, PDF CreationDate / ModDate) in `data/sources/schedule_state.json`, and if the payload changed, emits an entry-level diff: added, changed (dates, ports, status, title), removed. `--check` does not write site data or the state file.
 
-Exit codes: `0` no entry-level change, `10` changed, other nonzero is an error. `tools/check_schedules.py` runs every importer plus `tools/build_schedules.py --check`. Stdlib Python, Windows and Linux. Not a CI step and not a scheduled workflow.
+Exit codes: `0` no entry-level change, `10` changed, other nonzero is an error. `tools/check_schedules.py` runs every importer plus `tools/build_schedules.py --check`. The builder `--check` compares year shards and the index against a rebuild from staging files, using the committed `preview_as_of` for next/recent. Stdlib Python, Windows and Linux. Not a CI step and not a scheduled workflow.
 
 ## Pages
 
