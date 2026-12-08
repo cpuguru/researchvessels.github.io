@@ -14,7 +14,7 @@
 <p class="lead text-body-secondary mb-3">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens.</p>
 <div class="row g-3 align-items-start">
 <div class="col-12 col-lg-8">
-<div id="map" role="region" aria-label="Map of AIS positions in U.S. waters, worldwide AIS position data, optional imported cruise tracks, and optional uncrewed deployments. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
+<div id="map" role="region" aria-label="Map of AIS positions in U.S. waters and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
 <aside class="card rv-side mt-3" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
 <p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside>
 </div>
@@ -133,9 +133,9 @@
 <div class="mt-3">
 <button type="button" class="btn btn-outline-secondary btn-sm" id="map-about-btn" data-bs-toggle="collapse" data-bs-target="#map-about" aria-expanded="false" aria-controls="map-about">About this data</button>
 <div class="collapse mt-2" id="map-about">
-<p class="small text-body-secondary">Year defaults to 2024. All years remains an option. Imported cruise tracks stay off until you turn them on.</p>
+<p class="small text-body-secondary">Year defaults to 2024. All years remains an option. Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined.</p>
 <div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
-<p class="small text-body-secondary mb-0">Results list ships whose loaded cruise tracks or AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded. Click an imported cruise track for the cruise id, dates, and a source link when the track file has one.</p>
+<p class="small text-body-secondary mb-0">Results list ships whose AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded.</p>
 </div>
 </div>
 </main>

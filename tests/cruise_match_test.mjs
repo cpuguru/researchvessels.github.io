@@ -155,7 +155,7 @@ ok('cruise match panel has accessible labels, a Year select, and a Clear button'
   &&/ships-cruises-'\+TW\.year\+'/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 ok('guide map section mentions the year list, 2024 default, drawn box, ?year=, ?ship=, and the ?cruise= deep link',
-  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Draw an area, Clear area, and Copy link')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines'));
+  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Draw an area, Clear area, and Copy link')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines')&&guide.includes('Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')

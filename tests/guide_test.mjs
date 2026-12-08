@@ -62,6 +62,25 @@ ok('lab vans section mentions named laboratory containers from other programs',
 ok('resources section mentions uncrewed vehicle programmes and catalogs with AUVSI',
   html.includes('Uncrewed platforms: vehicle programmes and catalogs')
   &&html.includes('AUVSI'));
+const mapSec=html.slice(html.indexOf('id="map"'),html.indexOf('id="schedules"'));
+ok('map section describes the visible Year, draw tools, ships list, and deep links, not the hidden track toggles',
+  mapSec.includes('2024 is the default')
+  &&mapSec.includes('All years remains an option')
+  &&mapSec.includes('Draw an area, Clear area, and Copy link')
+  &&mapSec.includes('Ships and cruises in this year')
+  &&mapSec.includes('the 2021-2025 worldwide AIS set')
+  &&mapSec.includes('Download list (CSV)')
+  &&mapSec.includes('?ship=')
+  &&mapSec.includes('?cruise=')
+  &&mapSec.includes('?year=2022')
+  &&mapSec.includes("Where it's been")
+  &&mapSec.includes('Show track')
+  &&mapSec.includes('Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined')
+  &&mapSec.includes('map.html?tracks=on')
+  &&!/turn on Cruise tracks/.test(mapSec)
+  &&!/From year \/ To year/.test(mapSec)
+  &&!/AIS Vessel menu/.test(mapSec)
+  &&!/IOOS gliders and Argo floats/.test(mapSec));
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
