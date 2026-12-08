@@ -91,12 +91,12 @@ ok('the line file does not name a vendor and has no MMSI, IMO, or call-sign fiel
   !namesProvider(linesBuf.toString('utf8').slice(0,2000))&&extraKeys.length===0);
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html helpers include clVid, clTagCruise, and twCompose',
+ok('map.html helpers include clVid, clTagCruise, twCompose, and pickLineClick',
   helperBlock.includes('clVid')&&helperBlock.includes('clTagCruise')&&helperBlock.includes('twCompose')
-  &&helperBlock.includes('pr.vid||pr.vessel_id'));
+  &&helperBlock.includes('pr.vid||pr.vessel_id')&&helperBlock.includes('pickLineClick')&&helperBlock.includes('LINE_CLICK_ORDER'));
 let H=null;
 try{
-  H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,twParseYear,twInYear,twCompose,twCruiseHit,clVid,clTagCruise,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')();
+  H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,twParseYear,twInYear,twCompose,twCruiseHit,clVid,clTagCruise,LINE_CLICK_ORDER,pickLineClick,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')();
 }catch(err){H={__err:String(err&&err.message||err)}}
 const mab=[-76,36,-72,40];
 const gulf=[-98,18,-80,31];
@@ -163,9 +163,28 @@ ok('cruise line paint uses theme tokens, not hard-coded hex colors',
   &&!/#[0-9a-fA-F]{3,8}/.test(clBlock)
   &&!/#[0-9a-fA-F]{3,8}/.test(layerBlock)
   &&/line-color':'transparent'/.test(mapHtml));
+const feat=id=>({layer:{id},properties:{kind:id}});
+ok('pickLineClick prefers a cruise line over a day line no matter the query order',
+  H&&!H.__err
+  &&H.LINE_CLICK_ORDER[0]==='cruise-lines-hit'&&H.LINE_CLICK_ORDER[1]==='cruise-lines'
+  &&H.LINE_CLICK_ORDER.indexOf('aisg-hit')>H.LINE_CLICK_ORDER.indexOf('cruise-lines')
+  &&H.pickLineClick([feat('aisg-hit'),feat('cruise-lines-hit')],H.LINE_CLICK_ORDER).layer.id==='cruise-lines-hit'
+  &&H.pickLineClick([feat('aisg-pt'),feat('cruise-lines')],H.LINE_CLICK_ORDER).layer.id==='cruise-lines'
+  &&H.pickLineClick([feat('cruise-lines-hit'),feat('aisg-hit')],H.LINE_CLICK_ORDER).layer.id==='cruise-lines-hit'
+  &&H.pickLineClick([feat('aisg-hit')],H.LINE_CLICK_ORDER).layer.id==='aisg-hit'
+  &&H.pickLineClick([feat('aisg-pt')],H.LINE_CLICK_ORDER).layer.id==='aisg-pt'
+  &&H.pickLineClick([],H.LINE_CLICK_ORDER)==null
+  &&H.pickLineClick([feat('dg')],H.LINE_CLICK_ORDER)==null,
+  H&&H.__err?H:null);
+ok('map click uses one queryRenderedFeatures call with LINE_CLICK_ORDER instead of per-layer handlers',
+  /pickLineClick\(map\.queryRenderedFeatures\(ev\.point,\{layers\}\),LINE_CLICK_ORDER\)/.test(mapHtml)
+  &&/map\.on\('click',lineClick\)/.test(mapHtml)
+  &&!/map\.on\('click','cruise-lines-hit',clClick\)/.test(mapHtml)
+  &&!/map\.on\('click',l,wwPopup\)/.test(mapHtml)
+  &&/function clClick/.test(mapHtml)
+  &&/const lineClick=ev=>/.test(mapHtml));
 ok('hover cursor is pointer and ?cruise= still selects the cruise whose line is tagged',
-  /map\.on\('click','cruise-lines-hit',clClick\)/.test(mapHtml)
-  &&/style\.cursor='pointer'/.test(mapHtml)
+  /style\.cursor='pointer'/.test(mapHtml)
   &&/wantCruiseMatch=parseCruiseId\(RV\.qs\('cruise'\)\)/.test(mapHtml)
   &&/clTagCruise\(twCompose\(CL\.features/.test(mapHtml));
 ok('hidden proof-of-concept tools stay hidden and new copy has no em dash or en dash',
