@@ -1,5 +1,7 @@
 # Review files
 
+`vesselconnect_audit.csv` is the 8 December 2026 inventory of VesselConnect / vesselconnect.org strings in live data files. Rendering no longer shows those strings to users. Replacement of record URLs is a separate data change. Skip `MV-0312` (already on main via PR 144) and the GMSO Cosmo / GMSO-only ids handled elsewhere: `MV-0235`, `MV-0869`, `MV-0868`, `MV-0168`, `MV-0211`, `MV-0546`, `MV-0589`, `MV-0870`, `MV-0872`, `MV-0903`.
+
 `schedule_unmatched.json` is the compiled-schedule review from `tools/build_schedules.py` (6 December 2026). It lists source names that did not uniquely match a directory ship, platform, or van. Those entries keep `asset.id` null. Do not guess. Cross-source overlap notes are in `merged`. East Coast Van Pool PDFs are listed as a TODO with no invented rows.
 
 `unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.

@@ -313,7 +313,8 @@
    prefillEquipment(rec,X);
    filled.forEach(t=>{st.cards[t]=keep[t];st.loaded[t]=keep[t].map(c=>c.eqId).filter(Boolean)});
   }
-  st.urlAlso=v.url&&!isVcUrl(v.url)&&v.institution_url&&str(v.url)!==str(v.institution_url)?str(v.url):'';
+  const urlsEq=(a,b)=>{try{const n=u=>{const x=new URL(u);const p=(x.pathname||'/').replace(/\/+$/,'')||'/';return (x.protocol+'//'+x.hostname.toLowerCase()+p+(x.search||'')).toLowerCase()};return n(a)===n(b)}catch(err){return str(a)===str(b)}};
+  st.urlAlso=v.url&&!isVcUrl(v.url)&&v.institution_url&&!urlsEq(v.url,v.institution_url)?str(v.url):'';
   const contacts=rec&&Array.isArray(rec.contacts)?rec.contacts:[];
   st.contactBase=contacts.filter(c=>c&&typeof c==='object').slice(0,12).map(c=>({role:str(c.role||'marine_operations'),email:str(c.email||''),url:str(c.url||'')}));
   st.contacts=st.contactBase.map(c=>Object.assign({},c));
