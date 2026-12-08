@@ -31,6 +31,7 @@ IMPORTERS = (
     "import_schedule_mfp.py",
     "import_schedule_wcvp.py",
     "import_schedule_ecvp.py",
+    "import_schedule_mfp_intl.py",
     "build_schedules.py",
 )
 

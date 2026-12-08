@@ -1,0 +1,659 @@
+{
+ "schema": "rv-mfp-intl-phrases/1",
+ "note": "Machine translations for non-English MFP free text. method is machine and reviewed is false. Vessel names, personal names, institution names, and programme names are not translated. Place names stay as published inside the English sentence.",
+ "english_ok": [
+  "SFI Smart Ocean Karmøy - 2026",
+  "Weddell Sea MPA phase 2 - transit from Tromsø to Cape Town",
+  "East Greenland fjords’ Carbon budget - GREENCARB",
+  "Norwegian Fjords 2026",
+  "Resolving glacier carbon exports in Svalbard fjords",
+  "Alien and invasive foraminifera in the Hakefjorden 2026",
+  "BIOCORE zooplankton course"
+ ],
+ "phrases": {
+  "2026 - Opptak av lyttebøyer til sporing av vandring hos laks": {
+   "lang": "no",
+   "en": "2026 - Recovery of listening buoys for tracking salmon migration"
+  },
+  "2027 - Postsmolttråling Altafjorden": {
+   "lang": "no",
+   "en": "2027 - Post-smolt trawling in Altafjorden"
+  },
+  "2027 - Postsmolttråling Sognefjorden": {
+   "lang": "no",
+   "en": "2027 - Post-smolt trawling in Sognefjorden"
+  },
+  "2027 - Utsett av lyttebøyer telemetri laks Møre og Romsdal": {
+   "lang": "no",
+   "en": "2027 - Deployment of listening buoys for salmon telemetry, Møre og Romsdal"
+  },
+  "Akustisk tobistokt i Nordsjøen": {
+   "lang": "no",
+   "en": "Acoustic sandeel survey in the North Sea"
+  },
+  "Akustisk tobistokt i Nordsjøen - USV Sounder 1": {
+   "lang": "no",
+   "en": "Acoustic sandeel survey in the North Sea - USV Sounder 1"
+  },
+  "Akustisk tobistokt i Nordsjøen - USV Sounder 2": {
+   "lang": "no",
+   "en": "Acoustic sandeel survey in the North Sea - USV Sounder 2"
+  },
+  "Beach seine survey (Strandnotundersøkelsene)": {
+   "lang": "no",
+   "en": "Beach seine survey (the beach-seine surveys)"
+  },
+  "Bestandskartlegging av kongekrabbe i kvoteregulert område": {
+   "lang": "no",
+   "en": "Stock mapping of red king crab in the quota-regulated area"
+  },
+  "Bestandsundersøkelser av kysttorsk med garn/ruse/BRUVs/teine - Del 1, Stad-Vikna": {
+   "lang": "no",
+   "en": "Coastal cod stock surveys with gillnets, fyke nets, BRUVs and pots. Part 1, Stad-Vikna"
+  },
+  "BIO102 feltkurs": {
+   "lang": "no",
+   "en": "BIO102 field course"
+  },
+  "Bouvetøya Cruise": {
+   "lang": "no",
+   "en": "Bouvet Island cruise"
+  },
+  "Brislingtokt Vestland og Trondheimsfjorden 2026": {
+   "lang": "no",
+   "en": "Sprat survey, Vestland and Trondheimsfjorden 2026"
+  },
+  "Brislingtokt Vestland og Trondheimsfjorden 2026 - USV1": {
+   "lang": "no",
+   "en": "Sprat survey, Vestland and Trondheimsfjorden 2026 - USV1"
+  },
+  "Brislingtokt Vestland og Trondheimsfjorden 2026 USV2": {
+   "lang": "no",
+   "en": "Sprat survey, Vestland and Trondheimsfjorden 2026 USV2"
+  },
+  "Bunnøkosystempåvirkning av akvakultur og fiskeri i Kvænangen: KystNord, Marine Grunnkart, Krabbespredning, NEMO og mer": {
+   "lang": "no",
+   "en": "Effects of aquaculture and fisheries on the seabed ecosystem in Kvænangen: KystNord, Marine grunnkart, crab dispersal, NEMO, and more"
+  },
+  "DFN - EK80 Kalibrering": {
+   "lang": "no",
+   "en": "DFN - EK80 calibration"
+  },
+  "DFN - Internrevisjon": {
+   "lang": "no",
+   "en": "DFN - internal audit"
+  },
+  "DFN - Verkstedsopphold": {
+   "lang": "no",
+   "en": "DFN - yard period"
+  },
+  "Eksternrevisjon - Renewal ISM, ISPS, MLC og ISO": {
+   "lang": "no",
+   "en": "External audit - renewal of ISM, ISPS, MLC and ISO"
+  },
+  "Fjordoseanografi Troms 1 vår2027": {
+   "lang": "no",
+   "en": "Fjord oceanography, Troms 1, spring 2027"
+  },
+  "Fjordoseanografi Troms 3 (høst26)": {
+   "lang": "no",
+   "en": "Fjord oceanography, Troms 3 (autumn 2026)"
+  },
+  "Fjordoseanografi Vestland 1": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 1"
+  },
+  "Fjordoseanografi Vestland 2": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 2"
+  },
+  "Fjordoseanografi Vestland 3": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 3"
+  },
+  "Fjordoseanografi Vestland 4": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 4"
+  },
+  "Fjordoseanografi Vestland 5": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 5"
+  },
+  "Fjordoseanografi Vestland 6": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 6"
+  },
+  "Fjordoseanografi Vestland 7": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 7"
+  },
+  "Fjordoseanografi Vestland 8": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 8"
+  },
+  "Fjordoseanografi Vestland 9": {
+   "lang": "no",
+   "en": "Fjord oceanography, Vestland 9"
+  },
+  "GEOV110 tokt": {
+   "lang": "no",
+   "en": "GEOV110 survey"
+  },
+  "GEOV231 Felt- og laboratoriekurs i maringeologi": {
+   "lang": "no",
+   "en": "GEOV231 field and laboratory course in marine geology"
+  },
+  "GOS - EK80 Kalibrering": {
+   "lang": "no",
+   "en": "GOS - EK80 calibration"
+  },
+  "GOS - Internrevisjon": {
+   "lang": "no",
+   "en": "GOS - internal audit"
+  },
+  "GOS - Vedlikeholdsdager H2": {
+   "lang": "no",
+   "en": "GOS - maintenance days, H2"
+  },
+  "GOS -Vedlikehold H1": {
+   "lang": "no",
+   "en": "GOS - maintenance H1"
+  },
+  "GOS -Vedlikehold/Service": {
+   "lang": "no",
+   "en": "GOS - maintenance and service"
+  },
+  "Gytefeltkartlegging - Finnmark": {
+   "lang": "no",
+   "en": "Spawning-ground mapping, Finnmark"
+  },
+  "HB - EK60 Kalibrering": {
+   "lang": "no",
+   "en": "HB - EK60 calibration"
+  },
+  "HB - Internrevisjon": {
+   "lang": "no",
+   "en": "HB - internal audit"
+  },
+  "HB - Vedlikehold": {
+   "lang": "no",
+   "en": "HB - maintenance"
+  },
+  "HB - Vedlikehold/Admin": {
+   "lang": "no",
+   "en": "HB - maintenance and admin"
+  },
+  "HB - Verkstedsopphold": {
+   "lang": "no",
+   "en": "HB - yard period"
+  },
+  "HYG - Verksted/vedlikehold": {
+   "lang": "no",
+   "en": "HYG - yard and maintenance"
+  },
+  "Havforsuring i fjorder": {
+   "lang": "no",
+   "en": "Ocean acidification in fjords"
+  },
+  "Høy-teknologisk overvåking i de områdene åpnet for havvind utbygging": {
+   "lang": "no",
+   "en": "High-technology monitoring in the areas opened for offshore wind development"
+  },
+  "JH - Internrevisjon": {
+   "lang": "no",
+   "en": "JH - internal audit"
+  },
+  "JH - Kalibrering EK80": {
+   "lang": "no",
+   "en": "JH - EK80 calibration"
+  },
+  "JH - Vedlikehold H2": {
+   "lang": "no",
+   "en": "JH - maintenance H2"
+  },
+  "JH - Verksted": {
+   "lang": "no",
+   "en": "JH - yard"
+  },
+  "JH - Verkstedsopphold": {
+   "lang": "no",
+   "en": "JH - yard period"
+  },
+  "JH- EK80 Kalibrering": {
+   "lang": "no",
+   "en": "JH - EK80 calibration"
+  },
+  "KH - Internrevisjon": {
+   "lang": "no",
+   "en": "KH - internal audit"
+  },
+  "KH - Vedlikeholdsdag": {
+   "lang": "no",
+   "en": "KH - maintenance day"
+  },
+  "KH - Verksted": {
+   "lang": "no",
+   "en": "KH - yard"
+  },
+  "Kommunal kystkartlegging": {
+   "lang": "no",
+   "en": "Municipal coastal mapping"
+  },
+  "Kyst Nord tokt 3": {
+   "lang": "no",
+   "en": "Coast North survey 3"
+  },
+  "Mannskapsbytte": {
+   "lang": "no",
+   "en": "Crew change"
+  },
+  "Mareano Nordsjøen leg 2": {
+   "lang": "no",
+   "en": "Mareano North Sea leg 2"
+  },
+  "Mareano Norskehavet 2027": {
+   "lang": "no",
+   "en": "Mareano Norwegian Sea 2027"
+  },
+  "Marine grunnkart og overvåkning av kongekrabbe med AUV": {
+   "lang": "no",
+   "en": "Marine base maps and monitoring of red king crab with an AUV"
+  },
+  "Miljøovervåkning Skagerrak 1": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 1"
+  },
+  "Miljøovervåkning Skagerrak 2": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 2"
+  },
+  "Miljøovervåkning Skagerrak 3": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 3"
+  },
+  "Miljøovervåkning Skagerrak 4": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 4"
+  },
+  "Miljøovervåkning Skagerrak 5": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 5"
+  },
+  "Miljøovervåkning Skagerrak 6": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 6"
+  },
+  "Miljøovervåkning Skagerrak 7": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 7"
+  },
+  "Miljøovervåkning Skagerrak 8": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 8"
+  },
+  "Miljøovervåkning Skagerrak 10": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 10"
+  },
+  "Miljøovervåkning Skagerrak 11": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 11"
+  },
+  "Miljøovervåkning Skagerrak 12": {
+   "lang": "no",
+   "en": "Environmental monitoring, Skagerrak 12"
+  },
+  "Miljøovervåkning Skagerrak 9/Hydrografi strandnot 2026": {
+   "lang": "no",
+   "en": "Environmental monitoring Skagerrak 9 / beach-seine hydrography 2026"
+  },
+  "Måling Svalbard": {
+   "lang": "no",
+   "en": "Measurement, Svalbard"
+  },
+  "Måling Troms og Finnmark": {
+   "lang": "no",
+   "en": "Measurement, Troms and Finnmark"
+  },
+  "Måling Vestlandet": {
+   "lang": "no",
+   "en": "Measurement, Vestlandet"
+  },
+  "Måling Østlandet": {
+   "lang": "no",
+   "en": "Measurement, Østlandet"
+  },
+  "Måling av bunnstrøm over Mohnryggen knyttet til mulig gruvedrift på havbunn": {
+   "lang": "no",
+   "en": "Measurement of bottom current over the Mohn Ridge related to possible seabed mining"
+  },
+  "Målinger av strøm og hydrografi på Frøya- og Trænabanken": {
+   "lang": "no",
+   "en": "Measurements of current and hydrography on Frøyabanken and Trænabanken"
+  },
+  "NEMO AP1 Fullskala tokt, kalibrering av AUV og vanlig toktdatainnsamling på kongekrabbe.": {
+   "lang": "no",
+   "en": "NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab."
+  },
+  "Overvaking av fremmedstoff inkludert kopar i sediment frå fjernsona til oppdrettsanlegg i Vestland": {
+   "lang": "no",
+   "en": "Monitoring of contaminants, including copper, in sediment from the far zone of fish farms in Vestland"
+  },
+  "Overvintringstokt for norsk vårgytende sild": {
+   "lang": "no",
+   "en": "Overwintering survey of Norwegian spring-spawning herring"
+  },
+  "Overvåking av det bento-pelagiske økosystem i de områdene åpnet for havvind utbygging": {
+   "lang": "no",
+   "en": "Monitoring of the benthopelagic ecosystem in the areas opened for offshore wind development"
+  },
+  "Overvåking av klima og plankton i Nordsjøen og Skagerrak: Sommersnitt:": {
+   "lang": "no",
+   "en": "Monitoring of climate and plankton in the North Sea and Skagerrak: summer section"
+  },
+  "Overvåking av klima og plankton i Nordsjøen og Skagerrak: Vintersnitt": {
+   "lang": "no",
+   "en": "Monitoring of climate and plankton in the North Sea and Skagerrak: winter section"
+  },
+  "Overvåking av migrerende fiskebestander på tvers av nasjonale og internasjonale forvaltningsområder": {
+   "lang": "no",
+   "en": "Monitoring of migratory fish stocks across national and international management areas"
+  },
+  "Overvåkning av klima, miljø, karbonkjemi og plankton på de forlengete snittene i Norskehavet og Fugløya-Bjørnøya og utsetting/opptak av rigger og Argo bøyer": {
+   "lang": "no",
+   "en": "Monitoring of climate, environment, carbonate chemistry and plankton on the extended sections in the Norwegian Sea and at Fugløya-Bjørnøya, plus deployment and recovery of moorings and Argo floats"
+  },
+  "Overvåkning av miljø og plankton på Fugløya-Bjørnøya om våren": {
+   "lang": "no",
+   "en": "Monitoring of environment and plankton at Fugløya-Bjørnøya in spring"
+  },
+  "Overvåkning av miljø og plankton på snitt i Norskehavet i august": {
+   "lang": "no",
+   "en": "Monitoring of environment and plankton on sections in the Norwegian Sea in August"
+  },
+  "Overvåkning av miljø og plankton på snitt i Norskehavet og Barentshavet i november": {
+   "lang": "no",
+   "en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November"
+  },
+  "PIA - EK80 Kalibrering": {
+   "lang": "no",
+   "en": "PIA - EK80 calibration"
+  },
+  "PIA - Fartøyinspeksjon": {
+   "lang": "no",
+   "en": "PIA - vessel inspection"
+  },
+  "PIA - Internrevisjon": {
+   "lang": "no",
+   "en": "PIA - internal audit"
+  },
+  "PIA - Vedlikehold": {
+   "lang": "no",
+   "en": "PIA - maintenance"
+  },
+  "PIA - Vedlikehold/Admin": {
+   "lang": "no",
+   "en": "PIA - maintenance and admin"
+  },
+  "PIA - Verksted": {
+   "lang": "no",
+   "en": "PIA - yard"
+  },
+  "Rederikonferanse": {
+   "lang": "no",
+   "en": "Shipowners conference"
+  },
+  "Reketoktet i sør": {
+   "lang": "no",
+   "en": "The shrimp survey in the south"
+  },
+  "Skreitokt": {
+   "lang": "no",
+   "en": "Spawning-cod (skrei) survey"
+  },
+  "Studenter faunestikk kurs (unner BIO226)": {
+   "lang": "no",
+   "en": "Student fauna-sampling course (under BIO226)"
+  },
+  "Studere mulige effekter av flytende havvindsanlegg på marine organismer og miljø - følge opp datainnsamling Obs-FAD og Lander Hywind Tampen": {
+   "lang": "no",
+   "en": "Study possible effects of floating offshore wind farms on marine organisms and the environment. Follow-up data collection, Obs-FAD and Lander, Hywind Tampen"
+  },
+  "Sørishavstokt leg 1 - Kysttokt i Kong Håkon VII Hav": {
+   "lang": "no",
+   "en": "Southern Ocean survey leg 1. Coastal survey in the King Haakon VII Sea"
+  },
+  "Toktlederkurs": {
+   "lang": "no",
+   "en": "Cruise-leader course"
+  },
+  "Undersøkelser av forurensning i Norskehavet - deltakelse på Kystressurstokt": {
+   "lang": "no",
+   "en": "Pollution surveys in the Norwegian Sea. Participation in the coastal-resource survey"
+  },
+  "Undervisningstokt ved UiB. BIO356 - Bestandsberegning ved hjelp av akustikk og trål": {
+   "lang": "no",
+   "en": "Teaching cruise at UiB. BIO356, stock assessment using acoustics and trawl"
+  },
+  "Uttesting av to AUV i sjøen samtidig + ROV test i Sognefjorden": {
+   "lang": "no",
+   "en": "Sea trial of two AUVs at the same time, plus an ROV test in Sognefjorden"
+  },
+  "Utvikling og implementering av ny samplingmetodikk for pelagiske dypvannsarter": {
+   "lang": "no",
+   "en": "Development and use of a new sampling method for pelagic deep-water species"
+  },
+  "Vinterfiske": {
+   "lang": "no",
+   "en": "Winter fishing"
+  },
+  "Vintertoktet": {
+   "lang": "no",
+   "en": "The winter survey"
+  },
+  "Økosystem tokt Havvind sommer": {
+   "lang": "no",
+   "en": "Ecosystem survey, offshore wind, summer"
+  },
+  "Økosystemtokt Nordsjøen/Skagerrak: Overvåking av klima og plankton i Nordsjøen og Skagerrak": {
+   "lang": "no",
+   "en": "North Sea/Skagerrak ecosystem survey: monitoring of climate and plankton in the North Sea and Skagerrak"
+  },
+  "Økosystemtokt Oslofjorden 2026": {
+   "lang": "no",
+   "en": "Oslofjorden ecosystem survey 2026"
+  },
+  "Økosystemtokt Oslofjorden 2026 - Frigg": {
+   "lang": "no",
+   "en": "Oslofjorden ecosystem survey 2026, Frigg"
+  },
+  "Økosystemtokt i Norskehavet i mai": {
+   "lang": "no",
+   "en": "Ecosystem survey in the Norwegian Sea in May"
+  },
+  "Økosystemtoktet i Barentshavet": {
+   "lang": "no",
+   "en": "The ecosystem survey in the Barents Sea"
+  },
+  "Apertura BAEs + Proyectos": {
+   "lang": "es",
+   "en": "Opening of BAEs and projects"
+  },
+  "Cierre BAEs": {
+   "lang": "es",
+   "en": "Closing of BAEs"
+  },
+  "BIODIV2. Actividad 13: LIC Sistema de Cañones Submarinos Occidentales del Golfo de León (ESZZ16001)": {
+   "lang": "es",
+   "en": "BIODIV2. Activity 13: SCI western submarine canyon system of the Gulf of Lion (ESZZ16001)"
+  },
+  "BIODIV2_A3.2: LICs Sur de Almería - Seco de los Olivos (ESZZ16003)": {
+   "lang": "es",
+   "en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)"
+  },
+  "Desarrollo científico de la Estación de Investigación Jaume Ferrer (La Mola, Menorca)-MOLAMEN3": {
+   "lang": "es",
+   "en": "Scientific development of the Jaume Ferrer Research Station (La Mola, Menorca), MOLAMEN3"
+  },
+  "Impacto de las Artes Estáticas en el Bentos (IMPASTO-I)": {
+   "lang": "es",
+   "en": "Impact of static fishing gear on the benthos (IMPASTO-I)"
+  },
+  "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Alborán (ESZZ16005)": {
+   "lang": "es",
+   "en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)"
+  },
+  "Ajelehtiminen2026": {
+   "lang": "fi",
+   "en": "Drifting 2026"
+  },
+  "Hylkymatka syksy 2026": {
+   "lang": "fi",
+   "en": "Wreck trip, autumn 2026"
+  },
+  "ZuZ BACi najaar": {
+   "lang": "nl",
+   "en": "ZuZ BACi autumn"
+  },
+  "SIBES 2026 herbemonstering Griend": {
+   "lang": "nl",
+   "en": "SIBES 2026 resampling at Griend"
+  },
+  "MAV104 HT26 Det fria vattnet - provtagningsmetodik": {
+   "lang": "sv",
+   "en": "MAV104 HT26 The free water: sampling methodology"
+  },
+  "Atlanterhavet NØ": {
+   "lang": "no",
+   "en": "Northeast Atlantic"
+  },
+  "Atlanterhavet NØ, Barentshavet": {
+   "lang": "no",
+   "en": "Northeast Atlantic, Barents Sea"
+  },
+  "Atlanterhavet S": {
+   "lang": "no",
+   "en": "South Atlantic"
+  },
+  "Atlanterhavet S, Atlanterhavet NØ": {
+   "lang": "no",
+   "en": "South Atlantic, Northeast Atlantic"
+  },
+  "Barentshavet": {
+   "lang": "no",
+   "en": "Barents Sea"
+  },
+  "Indiske hav": {
+   "lang": "no",
+   "en": "Indian Ocean"
+  },
+  "Indiske hav, Atlanterhavet S": {
+   "lang": "no",
+   "en": "Indian Ocean, South Atlantic"
+  },
+  "Island/Grønland": {
+   "lang": "no",
+   "en": "Iceland/Greenland"
+  },
+  "Nordsjøen": {
+   "lang": "no",
+   "en": "North Sea"
+  },
+  "Nordsjøen, Norskehavet": {
+   "lang": "no",
+   "en": "North Sea, Norwegian Sea"
+  },
+  "Norskehavet": {
+   "lang": "no",
+   "en": "Norwegian Sea"
+  },
+  "Norskehavet, Barentshavet": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea"
+  },
+  "Norskehavet, Barentshavet, Island/Grønland": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea, Iceland/Greenland"
+  },
+  "Norskehavet, Barentshavet, Norskekysten: Nordland, Norskekysten: Troms og Finnmark": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea, Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
+  },
+  "Norskekysten": {
+   "lang": "no",
+   "en": "Norwegian coast"
+  },
+  "Norskekysten: Nordland": {
+   "lang": "no",
+   "en": "Norwegian coast: Nordland"
+  },
+  "Norskekysten: Nordland, Norskekysten: Troms og Finnmark": {
+   "lang": "no",
+   "en": "Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
+  },
+  "Norskekysten: Sør- og Østlandet": {
+   "lang": "no",
+   "en": "Norwegian coast: southern and eastern Norway"
+  },
+  "Norskekysten: Troms og Finnmark": {
+   "lang": "no",
+   "en": "Norwegian coast: Troms and Finnmark"
+  },
+  "Norskekysten: Trøndelag/Møre": {
+   "lang": "no",
+   "en": "Norwegian coast: Trøndelag/Møre"
+  },
+  "Norskekysten: Vestlandet": {
+   "lang": "no",
+   "en": "Norwegian coast: Vestlandet"
+  },
+  "Norskekysten: Vestlandet, Nordsjøen": {
+   "lang": "no",
+   "en": "Norwegian coast: Vestlandet, North Sea"
+  },
+  "Norskekysten: Vestlandet, Norskekysten: Trøndelag/Møre": {
+   "lang": "no",
+   "en": "Norwegian coast: Vestlandet, Norwegian coast: Trøndelag/Møre"
+  },
+  "Polhavet": {
+   "lang": "no",
+   "en": "Arctic Ocean"
+  },
+  "Sørishavet": {
+   "lang": "no",
+   "en": "Southern Ocean"
+  },
+  "Ukjent": {
+   "lang": "no",
+   "en": "Unknown"
+  },
+  "ANTARTIDA": {
+   "lang": "es",
+   "en": "Antarctica"
+  },
+  "Aguas españolas del golfo de Cádiz (Demarcación Sudatlántica española)": {
+   "lang": "es",
+   "en": "Spanish waters of the Gulf of Cadiz (Spanish South Atlantic demarcation)"
+  },
+  "Costa Gallega y Cantábrica": {
+   "lang": "es",
+   "en": "Galician and Cantabrian coast"
+  },
+  "Ibiza-Formentera, entre 40 y 110 m de profundidad aproximadamente.": {
+   "lang": "es",
+   "en": "Ibiza-Formentera, between about 40 and 110 m depth."
+  },
+  "Islas Canarias": {
+   "lang": "es",
+   "en": "Canary Islands"
+  },
+  "LIC sistema de Cañones de Avilés y zonas aledañas": {
+   "lang": "es",
+   "en": "SCI system of the Aviles canyons and nearby areas"
+  },
+  "Península Ibérica desde Cabo de Gata hasta Cap de Creus, entre 50 y 550 m de profundidad, aproximadamente.": {
+   "lang": "es",
+   "en": "Iberian Peninsula from Cabo de Gata to Cap de Creus, between about 50 and 550 m depth."
+  }
+ }
+}

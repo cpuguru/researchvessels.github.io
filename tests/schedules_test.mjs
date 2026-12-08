@@ -24,7 +24,7 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok diff added/.test(lib.out)&&/ok future not deleted/.test(lib.out)&&/ok cheap match/.test(lib.out)
   &&/ok mfp nested in-port dates/.test(lib.out),lib.out.slice(-800));
 
-for(const script of ['import_schedule_r2r.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','check_schedules.py','build_schedules.py']){
+for(const script of ['import_schedule_r2r.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
   ok(script+' --self-test passes',r.code===0&&/SELF-TEST OK/.test(r.out),r.out.slice(-400));
 }
@@ -100,6 +100,10 @@ ok('DATA_LICENSE does not call the R2R schedule ingest CC0',/Do not treat this i
 ok('vans.html links to the van tab and does not say calendar',/schedule\.html\?kind=van/.test(readFileSync(root+'vans.html','utf8'))&&!/calendar/i.test(readFileSync(root+'vans.html','utf8')));
 ok('vessel.html renders a Schedule section with RV.h and kind=ship',/id="rv-schedule"/.test(readFileSync(root+'vessel.html','utf8'))&&/renderSchedule/.test(readFileSync(root+'vessel.html','utf8'))
   &&/schedule\.html\?kind=ship&ship=/.test(readFileSync(root+'vessel.html','utf8')));
+ok('international shards are separate and not on the default page weight',
+  existsSync(root+'data/schedules/intl/index.json')&&existsSync(root+'data/review/schedules_intl_translations.md')
+  &&/id="sched-intl"/.test(html)&&/data\/schedules\/intl\//.test(js)&&!/src="data\/schedules\/intl/.test(html)
+  &&/RV_SCHEDULES_INTL/.test(js));
 ok('generated vessel pages link to the Ships tab',
   /schedule\.html\?kind=ship&ship=/.test(readFileSync(root+'tools/build_vessel_pages.py','utf8'))
   &&/schedule\.html\?kind=ship&amp;ship=MV-0423/.test(readFileSync(root+'vessels/MV-0423.html','utf8')));
@@ -558,6 +562,82 @@ if(noNowId){
   ok('a ship with no current-year entries defaults to the next upcoming year, else the most recent past year',
     missed&&missed.ship===noNowId&&missed.years.join()===ys.join()&&missed.yearVal===expectYear(ys)&&missed.yearVal!==nowYear,missed);
 }
+
+await nav('schedule.html',2500);
+await ev(`document.getElementById('sched-intl').click()`);
+let intlOn=null;
+for(let i=0;i<24;i++){
+  intlOn=await ev(`(()=>{
+    const text=document.getElementById('sched-list')?.innerText||'';
+    const u=new URL(location.href);
+    return {
+      checked:!!document.getElementById('sched-intl')?.checked,
+      intl:u.searchParams.get('intl'),
+      rows:document.querySelectorAll('#sched-list tbody tr').length,
+      ships:(document.querySelector('#sched-tabs button[data-kind="ship"]')?.textContent||'').replace(/\\s+/g,' ').trim(),
+      english:text.includes('English:'),
+      original:text.includes('Vedlikehold')||text.includes('Mannskapsbytte')||text.includes('Kalibrering')||text.includes('Hylkymatka'),
+      scripts:[...document.scripts].some(s=>s.src.includes('data/schedules/intl/'))
+    };
+  })()`);
+  if(intlOn&&intlOn.english&&intlOn.intl==='1')break;
+  await sleep(250);
+}
+ok('international checkbox loads intl shards and shows the original text with English',
+  intlOn&&intlOn.checked&&intlOn.intl==='1'&&intlOn.english&&intlOn.original&&intlOn.scripts
+  &&intlOn.rows>299&&/10,249/.test(intlOn.ships),intlOn);
+await ev(`document.getElementById('sched-intl').click()`);
+let intlOff=null;
+for(let i=0;i<24;i++){
+  intlOff=await ev(`(()=>{
+    const text=document.getElementById('sched-list')?.innerText||'';
+    const u=new URL(location.href);
+    return {
+      checked:!!document.getElementById('sched-intl')?.checked,
+      intl:u.searchParams.get('intl'),
+      rows:document.querySelectorAll('#sched-list tbody tr').length,
+      ships:(document.querySelector('#sched-tabs button[data-kind="ship"]')?.textContent||'').replace(/\\s+/g,' ').trim(),
+      english:text.includes('English:'),
+      crew:text.includes('Mannskapsbytte')
+    };
+  })()`);
+  if(intlOff&&!intlOff.checked&&intlOff.intl!=='1'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0)break;
+  await sleep(250);
+}
+ok('unchecking international cruises drops those rows and the intl URL flag',
+  intlOff&&!intlOff.checked&&intlOff.intl!=='1'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0&&/10,249/.test(intlOff.ships),intlOff);
+
+await nav('schedule.html?kind=ship&ship=MV-0344',3000);
+const foreign=await ev(`(()=>{
+  const text=document.getElementById('sched-list')?.innerText||'';
+  const u=new URL(location.href);
+  const ext=[...document.querySelectorAll('#sched-list a[target]')].map(a=>({t:a.target,r:a.getAttribute('rel')}));
+  return {
+    checked:!!document.getElementById('sched-intl')?.checked,
+    intl:u.searchParams.get('intl'),
+    q:document.getElementById('sched-q')?.value||'',
+    english:text.includes('English:'),
+    original:text.includes('Vedlikehold')||text.includes('overvåking')||text.includes('Kalibrering'),
+    extOk:ext.length>0&&ext.every(a=>a.t==='_blank'&&a.r==='noopener')
+  };
+})()`);
+ok('a foreign ship turns on international cruises and keeps the published title beside English',
+  foreign&&foreign.checked&&foreign.intl==='1'&&foreign.q==='G. O. Sars'&&foreign.english&&foreign.original&&foreign.extOk,foreign);
+
+await nav('schedule.html?kind=ship&ship=MV-0112',3000);
+const usShip=await ev(`(()=>{
+  const text=document.getElementById('sched-list')?.innerText||'';
+  const u=new URL(location.href);
+  return {
+    checked:!!document.getElementById('sched-intl')?.checked,
+    intl:u.searchParams.get('intl'),
+    rows:document.querySelectorAll('#sched-list tbody tr').length,
+    scripts:[...document.scripts].some(s=>s.src.includes('data/schedules/intl/')),
+    english:text.includes('English:')
+  };
+})()`);
+ok('a US ship does not load international shards',
+  usShip&&usShip.checked===false&&usShip.intl!=='1'&&!usShip.scripts&&!usShip.english&&usShip.rows>0,usShip);
 
 await viewport(375,800,true);
 await nav('schedule.html',2000);

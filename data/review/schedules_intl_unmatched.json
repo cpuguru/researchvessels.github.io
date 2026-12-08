@@ -1,0 +1,38 @@
+{
+ "schema": "rv-mfp-intl-unmatched/1",
+ "note": "Published names with no reviewed MV id. asset.id is null. No id was created.",
+ "unmatched": [
+  {
+   "source": "mfp_intl",
+   "programme": "eu",
+   "name_as_published": "USV Frigg",
+   "scheduler_id": "no.imr",
+   "asset_id": null,
+   "reason": "Not matched to platform imr-frigg. No id created."
+  },
+  {
+   "source": "mfp_intl",
+   "programme": "eu",
+   "name_as_published": "USV Frida",
+   "scheduler_id": "no.imr",
+   "asset_id": null,
+   "reason": "Not in the vessel registry. No id created."
+  },
+  {
+   "source": "mfp_intl",
+   "programme": "eu",
+   "name_as_published": "RV Dulra na Mara",
+   "scheduler_id": "ie.marine",
+   "asset_id": null,
+   "reason": "Not in the vessel registry. No id created."
+  },
+  {
+   "source": "mfp_intl",
+   "programme": "eu",
+   "name_as_published": "Dulra na Mara",
+   "scheduler_id": "ie.marine",
+   "asset_id": null,
+   "reason": "Not in the vessel registry. No id created."
+  }
+ ]
+}

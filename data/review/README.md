@@ -8,6 +8,8 @@
 
 `schedule_unmatched.json` is the compiled-schedule review from `tools/build_schedules.py` (6 December 2026). It lists source names that did not uniquely match a directory ship, platform, or van. Those entries keep `asset.id` null. Do not guess. Cross-source overlap notes are in `merged`. East Coast Van Pool PDFs are listed as a TODO with no invented rows.
 
+`schedules_intl_excluded.json` lists international MFP rows left out of the import, including a month with no day. `schedules_intl_unmatched.json` lists published ship names with no reviewed MV id. `schedules_intl_refresh.json` lists planned rows that a later snapshot dropped. Those rows stay tentative and are not cancelled. `schedules_intl_translations.md` pairs each imported non-English string with its machine English translation.
+
 `unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.
 
 `specs_conflicts.json` is where two specification sources disagree, or where a sourced length differs from `data/vessels.json` `len` by more than 0.2 m. It is produced by `tools/build_vessel_specs.py` with `data/vessel_specs.json`. Those rows are not copied into `timeline_conflicts.json`, and the directory values were not changed. `specs_coverage.json` is the fill count for the same run.

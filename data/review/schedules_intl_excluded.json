@@ -1,0 +1,18 @@
+{
+ "schema": "rv-mfp-intl-excluded/1",
+ "note": "Rows left out of the international MFP import. A month with no day is not given a day.",
+ "excluded": [
+  {
+   "reason": "placeholder",
+   "name_as_published": "Third Party Vessel",
+   "title": "ZuZ BACi najaar",
+   "source": "eu"
+  },
+  {
+   "reason": "placeholder",
+   "name_as_published": "Third Party Vessel",
+   "title": "Trials",
+   "source": "eu"
+  }
+ ]
+}
