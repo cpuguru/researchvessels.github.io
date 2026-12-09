@@ -186,6 +186,29 @@ ok('new Phase 1B IMOs are unique, valid, and not in the #142 reserved IMO set or
   &&!newImos1b.some(imo=>newImos.includes(imo))
   &&by['MV-1443'].imo==='5085897'&&by['MV-1453'].imo==='6604121');
 
+const phaseCanz=J('data/review/canada_au_nz.json');
+const newCanz=phaseCanz.new_ids||[];
+ok('Canada/AU/NZ review file is dated 2026-12-08 and has no em or en dash',
+  phaseCanz.as_of==='2026-12-08'&&phaseCanz.schema==='rv-canada-au-nz/2026-12'
+  &&phaseCanz.new_id_first==='MV-1486'&&phaseCanz.new_id_last==='MV-1514'
+  &&!DASH.test(read('data/review/canada_au_nz.json'))
+  &&!DASH.test(read('tests/canada_au_nz_test.mjs')));
+ok('Canada/AU/NZ ids are MV-1486 to MV-1514 in order and present',
+  newCanz.length===29&&newCanz[0]==='MV-1486'&&newCanz[28]==='MV-1514'
+  &&newCanz.every((id,i)=>id==='MV-'+(1486+i).toString().padStart(4,'0'))
+  &&newCanz.every(id=>by[id]));
+const newImosCanz=newCanz.map(id=>by[id].imo).filter(Boolean);
+ok('new Canada/AU/NZ IMOs are unique, valid, and not in the #142 reserved IMO set or Europe IMOs',
+  (phaseCanz.reserved_imos_pr142||[]).length>=200
+  &&newImosCanz.length===3&&new Set(newImosCanz).size===3
+  &&newImosCanz.every(imoOk)
+  &&!newImosCanz.some(imo=>(phaseCanz.reserved_imos_pr142||[]).includes(imo))
+  &&!newImosCanz.some(imo=>newImos.includes(imo)||newImos1b.includes(imo))
+  &&by['MV-1496'].imo==='5000392'&&by['MV-1502'].imo==='5405279'&&by['MV-1512'].imo==='5142645');
+ok('Franklin and Northern Franklin share IMO 8301797 with a Same hull link',
+  by['MV-0334'].imo==='8301797'&&by['MV-0708'].imo==='8301797'
+  &&sameHull.has('MV-0334,MV-0708'));
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));

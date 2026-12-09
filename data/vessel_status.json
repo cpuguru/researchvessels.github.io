@@ -326,11 +326,12 @@
    "status_source": null
   },
   "MV-0042": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18NE has no decommissioned date. CCGS Alfred Needler is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18NE; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0043": {
    "legacy_status": "active",
@@ -1406,11 +1407,12 @@
    "status_source": null
   },
   "MV-0171": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18CN has no decommissioned date. CCGS Calanus II is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18CN; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0172": {
    "legacy_status": "active",
@@ -2773,16 +2775,18 @@
   "MV-0334": {
    "legacy_status": "out of service",
    "status": "Retired",
-   "status_basis": "The legacy registry marks it out of service. Not re-checked.",
-   "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
+   "status_basis": "NERC C17 09FA lists Franklin as a CSIRO National Facility research vessel decommissioned 2002, IMO 8301797. Same hull as Northern Franklin MV-0708 after the sale to Tiger Marine Systems.",
+   "status_date": "2002",
+   "status_source": "NERC C17 09FA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09FA/"
   },
   "MV-0335": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18FC has no decommissioned date. CCGS Frederick G. Creed is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18FC; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0336": {
    "legacy_status": "active",
@@ -2903,11 +2907,12 @@
    "status_source": "ResearchVessels.org legacy database"
   },
   "MV-0351": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18E4 has no decommissioned date. CCGS GC-03 is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18E4; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0352": {
    "legacy_status": "active",
@@ -3638,8 +3643,8 @@
    "status_url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator"
+    "label": "CSIRO MNF voyage schedules",
+    "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Voyages-schedules/Voyage-schedules"
    }
   },
   "MV-0438": {
@@ -5074,11 +5079,12 @@
    "status_source": null
   },
   "MV-0610": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18MH has no decommissioned date. CCGS Matthew is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18MH; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0611": {
    "legacy_status": "active",
@@ -5403,11 +5409,12 @@
    "status_source": null
   },
   "MV-0649": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 09MO lists Moresby as a research vessel decommissioned 1998, HMAS hydrographic survey ship of the Royal Australian Navy. Dual-role navy hydrographic; filled because C17 classifies it as a research vessel.",
+   "status_date": "1998",
+   "status_source": "NERC C17 09MO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09MO/"
   },
   "MV-0650": {
    "legacy_status": "active",
@@ -5691,11 +5698,12 @@
    "status_source": null
   },
   "MV-0686": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18NA has no decommissioned date. CCGS Navicula is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18NA; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-0687": {
    "legacy_status": "active",
@@ -6505,11 +6513,12 @@
    }
   },
   "MV-0781": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18PZ lists Parizeau as a research vessel decommissioned 2001, IMO 6711728.",
+   "status_date": "2001",
+   "status_source": "NERC C17 18PZ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PZ/"
   },
   "MV-0782": {
    "legacy_status": "active",
@@ -6779,10 +6788,11 @@
   },
   "MV-0816": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 18QO is a current research-vessel code for Polar Prince, IMO 5329566, MMSI 316006460, call sign CFK9552, built 1959 as Sir Humphrey Gilbert (18HG). Overlay is Listed. Directory built year 1986 is replaced from C17.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18QO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QO/"
   },
   "MV-0817": {
    "legacy_status": "active",
@@ -7356,9 +7366,10 @@
   "MV-0886": {
    "legacy_status": "out of service",
    "status": "Retired",
-   "status_basis": "The legacy registry marks it out of service. Not re-checked.",
-   "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
+   "status_basis": "NERC C17 09K7 lists Rig Seismic as a research vessel decommissioned 1999, IMO 8101331, Australian Geological Survey Organisation.",
+   "status_date": "1999",
+   "status_source": "NERC C17 09K7",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
   },
   "MV-0887": {
    "legacy_status": "active",
@@ -8797,10 +8808,11 @@
   },
   "MV-1054": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Teleost on the active fleet list. NERC C17 18TL is a current research-vessel code, IMO 8714346, call sign CGCB. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18TL; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-1055": {
    "legacy_status": "active",
@@ -9365,11 +9377,12 @@
    "status_source": null
   },
   "MV-1124": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18RK has no decommissioned date. CCGS W. E. Ricker is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18RK; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
   },
   "MV-1125": {
    "legacy_status": "active",
@@ -9558,11 +9571,12 @@
    "status_source": "ResearchVessels.org legacy database"
   },
   "MV-1146": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 181C lists Wilfred Templeman as a research vessel decommissioned 2012, IMO 7907099.",
+   "status_date": "2012",
+   "status_source": "NERC C17 181C",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/181C/"
   },
   "MV-1147": {
    "legacy_status": "active",
@@ -9868,8 +9882,8 @@
    "status_url": "https://www.antarctica.gov.au/nuyina/",
    "schedule": {
     "kind": "operator",
-    "label": "operator page",
-    "url": "https://www.antarctica.gov.au/nuyina/"
+    "label": "AAD 2026-27 shipping schedule",
+    "url": "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/shipping-and-air-schedules/2627/"
    }
   },
   "MV-1183": {
@@ -12351,6 +12365,238 @@
    "status_date": "2026-12-08",
    "status_source": "ICES SHIPC",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PASS/"
+  },
+  "MV-1486": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Otter Bay on the active fleet list. NERC C17 18D3 is a current research-vessel code, length 13.4 m, built 1992, call sign CG3262, MMSI 316001290. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18D3; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+  },
+  "MV-1487": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Neocaligus on the active fleet list. NERC C17 18QX is a current research-vessel code, length 18.8 m, built 1989. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18QX; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+  },
+  "MV-1488": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names SIGMA T on the active fleet list. NERC C17 18T2 is a current research-vessel code, length 12.1 m, built 2008, MMSI 316012656. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18T2; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+  },
+  "MV-1489": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Viola M. Davidson on the active fleet list. NERC C17 18AU is a current research-vessel code, length 18.5 m, built 2010, call sign CGEC. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18AU; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+  },
+  "MV-1490": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 18X6 is a current research-vessel code for Martin Bergmann, length 19.5 m, built 1979, MMSI 316002098, former name Ocean Alliance, Arctic Research Foundation. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18X6",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18X6/"
+  },
+  "MV-1491": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 18K8 is a current research-vessel code for L'Alliance, length 11.9 m, built 2003, MMSI 316013618, Parks Canada. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18K8",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18K8/"
+  },
+  "MV-1492": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 1831 is a current research-vessel code for Achiever, length 21.3 m, MMSI 316009063, Raincoast Conservation Foundation. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 1831",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/1831/"
+  },
+  "MV-1493": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 18FQ is a current research-vessel code for Fundy Spray, length 15 m, commissioned 2008, operated by Huntsman Marine Science Centre. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18FQ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18FQ/"
+  },
+  "MV-1494": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 18I3 is a current research-vessel code for Wicklow, length 10.6 m, coastal monitoring. Overlay is Listed. Operator is taken from the NERC notes (DFO scientist).",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18I3",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18I3/"
+  },
+  "MV-1495": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 18TD is a current research-vessel code for W.B. Scott, length 12.3 m, built 1979, MMSI 316006111, Huntsman Marine Centre. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18TD",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TD/"
+  },
+  "MV-1496": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18AT lists A. T. Cameron as a research vessel decommissioned 1981, IMO 5000392, length 54 m, built 1958.",
+   "status_date": "1981",
+   "status_source": "NERC C17 18AT",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AT/"
+  },
+  "MV-1497": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18AI lists Acadia as a research vessel decommissioned 1969-11-28, length 55.4 m, built 1913. 18DQ and 18DU are stored as ices_former for the same hull.",
+   "status_date": "1969-11-28",
+   "status_source": "NERC C17 18AI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AI/"
+  },
+  "MV-1498": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18BA lists Baffin as a research vessel decommissioned 1990, length 87 m, built 1956, call sign CGCL.",
+   "status_date": "1990",
+   "status_source": "NERC C17 18BA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18BA/"
+  },
+  "MV-1499": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18DM lists Calanus as a research vessel decommissioned 1979, length 15 m, built 1948. Different hull from Calanus MV-0169 (US) and Calanus - UK MV-0170.",
+   "status_date": "1979",
+   "status_source": "NERC C17 18DM",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18DM/"
+  },
+  "MV-1500": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18CE lists Cedarwood as a research vessel decommissioned 1958-07-09, length 51 m, built 1941.",
+   "status_date": "1958-07-09",
+   "status_source": "NERC C17 18CE",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18CE/"
+  },
+  "MV-1501": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18EH lists Ehkoli as a research vessel decommissioned 1992, length 24.1 m, built 1941.",
+   "status_date": "1992",
+   "status_source": "NERC C17 18EH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18EH/"
+  },
+  "MV-1502": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18HU has no decommissioned date. CCGS Hudson is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. CCGS Naalak Nappaaluk (C17 18QK) is the current offshore oceanographic science vessel. Overlay is Retired.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18HU; CCG Fleet Database",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+  },
+  "MV-1503": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18IN lists Investigator II as a research vessel decommissioned 1970, length 25 m, wooden hull. Different hull from Investigator MV-0437.",
+   "status_date": "1970",
+   "status_source": "NERC C17 18IN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18IN/"
+  },
+  "MV-1504": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18KP lists Kapuskasing as a research vessel decommissioned 1972, length 69 m, built 1944. Dual-role former minesweeper; included from C17 class 31.",
+   "status_date": "1972",
+   "status_source": "NERC C17 18KP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18KP/"
+  },
+  "MV-1505": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18ZS lists Zoarces as a research vessel decommissioned 1940-06-27. No length is stated. Historic C17 class-31 hull.",
+   "status_date": "1940-06-27",
+   "status_source": "NERC C17 18ZS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18ZS/"
+  },
+  "MV-1506": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18AA is a historic research-vessel code for Akpatok with notes of 1966 sampling. No length, built year, or IMO. Overlay is Retired as a historic hull.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 18AA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18AA/"
+  },
+  "MV-1507": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 09B1 is a current research-vessel code for Linnaeus, length 17 m, commissioned 2009, call sign VHW6005, CSIRO. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 09B1",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09B1/"
+  },
+  "MV-1508": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 09AX lists Flinders as a research vessel decommissioned 2000, length 20.45 m, built 1967. Different hull from naval HMAS Flinders 09FL (held).",
+   "status_date": "2000",
+   "status_source": "NERC C17 09AX",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09AX/"
+  },
+  "MV-1509": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 09WA lists Warreen as a research vessel decommissioned 1966-03-31, length 25 m, built 1938, CSIRO fisheries research vessel.",
+   "status_date": "1966-03-31",
+   "status_source": "NERC C17 09WA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/09WA/"
+  },
+  "MV-1510": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 61P2 is a current research-vessel code for Polaris II, length 21 m, built 2002, University of Otago. Overlay is Listed.",
+   "status_date": "2026-12-08",
+   "status_source": "NERC C17 61P2",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61P2/"
+  },
+  "MV-1511": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 61MU lists Munida as a research vessel decommissioned 2006, built 1965, University of Otago.",
+   "status_date": "2006",
+   "status_source": "NERC C17 61MU",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61MU/"
+  },
+  "MV-1512": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 61TN lists Tangaroa as a research vessel decommissioned 1984, IMO 5142645, built 1960. Different hull from Tangaroa MV-1048 (IMO 9011571).",
+   "status_date": "1984",
+   "status_source": "NERC C17 61TN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TN/"
+  },
+  "MV-1513": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 61TI lists Tui as a research vessel decommissioned 1967-12-22, length 48 m, built 1942. Dual-role HMNZS oceanographic ship; included from C17 class 31.",
+   "status_date": "1967-12-22",
+   "status_source": "NERC C17 61TI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61TI/"
+  },
+  "MV-1514": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 61T2 lists Tui as a research vessel decommissioned 1997, built 1962, former USNS Charles H. Davis. Dual-role HMNZS oceanographic ship; included from C17 class 31.",
+   "status_date": "1997",
+   "status_source": "NERC C17 61T2",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
   }
  }
 }

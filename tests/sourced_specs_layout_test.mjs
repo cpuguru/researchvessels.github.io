@@ -10,8 +10,8 @@ const __OUT=process.env.RV_OUT||fileURLToPath(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
-const BEFORE_DT=2073;
-const BEFORE_SRC=2246;
+const BEFORE_DT=2892;
+const BEFORE_SRC=3065;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
