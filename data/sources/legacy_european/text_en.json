@@ -1,0 +1,6 @@
+{
+ "as_of": "2026-12-08",
+ "source": "data/sources/legacy_shipsdb/European.json.gz",
+ "note": "Optional English machine translations of non-English European free-text. Original values stay in European.json.gz. Fields named *_en sit beside the original column. translation metadata is method machine, iso639-1 source language, reviewed false.",
+ "rows": []
+}

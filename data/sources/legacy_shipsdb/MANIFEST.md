@@ -15,7 +15,7 @@
 | Table | Files | Rows exported | Rows in DB (COUNT(*)) | Columns | CSV bytes | CSV SHA-256 | JSON bytes | JSON SHA-256 |
 |---|---|---:|---:|---:|---:|---|---:|---|
 | Cruise plan FY2002 | Cruise_plan_FY2002.csv / Cruise_plan_FY2002.json | 166 | 166 | 9 | 16,650 | `89e203692f8b0a59aa3de7fb06de61705586b63b9fef27a657e265a66cc18d42` | 43,715 | `0d7116ac873626c9c30534a2d91105ba84501d47cd8d9d80a8d18503b867babc` |
-| European | European.csv / European.json | 923 | 923 | 127 | 734,952 | `023e195aaefbec2c15337e7a8b2549b39e3d9b5e29801939619c7de467d4b3ac` | 3,339,468 | `f5303d563b6ecd2a34b9110104e72f115ade9be82f65019dce4be76cb2826548` |
+| European | European.csv / European.json | 923 | 923 | 122 committed JSON (127 in the original dump) | 734,952 original CSV | `023e195aaefbec2c15337e7a8b2549b39e3d9b5e29801939619c7de467d4b3ac` original CSV | 3,209,552 committed JSON | `46ffa5998ca85771c4e076565e37afc23b4d54cc8119d276af8ee2a417bb6571` committed JSON |
 | HitLog | HitLog.csv / HitLog.json | 490 | 490 | 7 | 66,329 | `a479f95e5ead63f0f2e3daa325c5e91a8d15e920d1964e2c3d8f3498a72062fc` | 127,568 | `9f96c382be58973213ac23636352b3bd4a14374c5e45cc528e92d4a3975cc0c0` |
 | jik_sched | jik_sched.csv / jik_sched.json | 0 | 0 | 20 | 163 | `2971b3400a0c24f068aaad3812489f252c6d6caa224aec588f8bd5988b1f853e` | 2 | `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` |
 | NavyGrid | NavyGrid.csv / NavyGrid.json | 81 | 81 | 1 | 436 | `1b94825b290871186fbc6b977351f7c5d03e497e2d415e9eaab908ec0e75d83f` | 2,454 | `07ebfba0ff1429c83230ef9c3885d868e43260356aa8b08d91173fbf23a5a8cc` |
@@ -42,3 +42,5 @@
 Saved queries (views) present in the database but not exported (16): AldreteQuery, BonusQuery, Find duplicates for ships, Hal, NODC Code query sorted by Shipname, qryEurOcean, qryShawnSmith, ship_sched Query, ShipID_Query, ships Query, ships Query1, ships1 Query, Ships_new Query, Specific Ship Query sorted by Depdate, Unique Schedules, Unique Ship Specs
 
 Note: `UserInfo` contains a Password column (legacy operator logins). Its values are exported with the table but are not reproduced here.
+
+Note: the committed `European.json.gz` is not the original 127-column dump. contact_email, Contact, Phone, Fax, and Email were removed (122 columns). JSON SHA-256 above is the stripped file. The original CSV hash is kept as a record of the export. Those five columns are not in any committed file. Two Operator_Add3 cells that stored only a telephone number (Livonia, Onnuri) were cleared. Phone numbers remaining in free-text fields were replaced with `[phone removed]`.

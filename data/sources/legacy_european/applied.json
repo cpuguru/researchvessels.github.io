@@ -1,0 +1,1169 @@
+{
+ "as_of": "2026-12-08",
+ "note": "Empty registry fields filled from shipsdb.mdb European. Existing values were not changed.",
+ "src": "legacy researchvessels.org database",
+ "fills": [
+  {
+   "vessel_id": "MV-0039",
+   "field": "ices",
+   "value": "32A4",
+   "legacy_ship_id": 93,
+   "legacy_name": "Aldebaran"
+  },
+  {
+   "vessel_id": "MV-0053",
+   "field": "ices",
+   "value": "57AL",
+   "legacy_ship_id": 94,
+   "legacy_name": "Altair"
+  },
+  {
+   "vessel_id": "MV-0626",
+   "field": "ices",
+   "value": "90CO",
+   "legacy_ship_id": 125,
+   "legacy_name": "Mihail Verbitsky"
+  },
+  {
+   "vessel_id": "MV-0522",
+   "field": "ices",
+   "value": "907D",
+   "legacy_ship_id": 127,
+   "legacy_name": "Khronometr"
+  },
+  {
+   "vessel_id": "MV-0530",
+   "field": "ices",
+   "value": "90CK",
+   "legacy_ship_id": 128,
+   "legacy_name": "Kolesnikov"
+  },
+  {
+   "vessel_id": "MV-0579",
+   "field": "ices",
+   "value": "90ML",
+   "legacy_ship_id": 129,
+   "legacy_name": "Lomonosov"
+  },
+  {
+   "vessel_id": "MV-0500",
+   "field": "ices",
+   "value": "49XS",
+   "legacy_ship_id": 338,
+   "legacy_name": "Kaiun Maru"
+  },
+  {
+   "vessel_id": "MV-0963",
+   "field": "ices",
+   "value": "32R0",
+   "legacy_ship_id": 22,
+   "legacy_name": "Shana Rae"
+  },
+  {
+   "vessel_id": "MV-1016",
+   "field": "ices",
+   "value": "315D",
+   "legacy_ship_id": 23,
+   "legacy_name": "Steiguer "
+  },
+  {
+   "vessel_id": "MV-0828",
+   "field": "ices",
+   "value": "90PY",
+   "legacy_ship_id": 434,
+   "legacy_name": "Priboy"
+  },
+  {
+   "vessel_id": "MV-0831",
+   "field": "ices",
+   "value": "90PI",
+   "legacy_ship_id": 435,
+   "legacy_name": "Priliv"
+  },
+  {
+   "vessel_id": "MV-0885",
+   "field": "ices",
+   "value": "90C1",
+   "legacy_ship_id": 437,
+   "legacy_name": "Rift"
+  },
+  {
+   "vessel_id": "MV-0265",
+   "field": "ices",
+   "value": "90MD",
+   "legacy_ship_id": 419,
+   "legacy_name": "Dmitry Mendeleev"
+  },
+  {
+   "vessel_id": "MV-0633",
+   "field": "ices",
+   "value": "90YR",
+   "legacy_ship_id": 420,
+   "legacy_name": "Mirgorod"
+  },
+  {
+   "vessel_id": "MV-0486",
+   "field": "ices",
+   "value": "57AV",
+   "legacy_ship_id": 97,
+   "legacy_name": "Justo Sierra"
+  },
+  {
+   "vessel_id": "MV-0047",
+   "field": "ices",
+   "value": "06A4",
+   "legacy_ship_id": 98,
+   "legacy_name": "Alliance"
+  },
+  {
+   "vessel_id": "MV-0528",
+   "field": "ices",
+   "value": "492C",
+   "legacy_ship_id": 345,
+   "legacy_name": "Kofu Maru"
+  },
+  {
+   "vessel_id": "MV-0115",
+   "field": "ices",
+   "value": "66AM",
+   "legacy_ship_id": 143,
+   "legacy_name": "Atyimba"
+  },
+  {
+   "vessel_id": "MV-0305",
+   "field": "ices",
+   "value": "74EX",
+   "legacy_ship_id": 144,
+   "legacy_name": "Explorer"
+  },
+  {
+   "vessel_id": "MV-0880",
+   "field": "ices",
+   "value": "3175",
+   "legacy_ship_id": 145,
+   "legacy_name": "Researcher"
+  },
+  {
+   "vessel_id": "MV-0917",
+   "field": "ices",
+   "value": "68SA",
+   "legacy_ship_id": 146,
+   "legacy_name": "Sardinella"
+  },
+  {
+   "vessel_id": "MV-1167",
+   "field": "ices",
+   "value": "49YK",
+   "legacy_ship_id": 387,
+   "legacy_name": "Yoko Maru"
+  },
+  {
+   "vessel_id": "MV-0980",
+   "field": "ices",
+   "value": "499B",
+   "legacy_ship_id": 367,
+   "legacy_name": "Shonan Maru"
+  },
+  {
+   "vessel_id": "MV-0981",
+   "field": "ices",
+   "value": "299C",
+   "legacy_ship_id": 368,
+   "legacy_name": "Shonan Maru 2"
+  },
+  {
+   "vessel_id": "MV-0983",
+   "field": "ices",
+   "value": "49SY",
+   "legacy_ship_id": 370,
+   "legacy_name": "Shoyo Maru"
+  },
+  {
+   "vessel_id": "MV-0384",
+   "field": "ices",
+   "value": "32GY",
+   "legacy_ship_id": 133,
+   "legacy_name": "Gyre"
+  },
+  {
+   "vessel_id": "MV-0561",
+   "field": "ices",
+   "value": "33LA",
+   "legacy_ship_id": 134,
+   "legacy_name": "Laurentian"
+  },
+  {
+   "vessel_id": "MV-0849",
+   "field": "ices",
+   "value": "RUP5",
+   "legacy_ship_id": 417,
+   "legacy_name": "Professor Marti"
+  },
+  {
+   "vessel_id": "MV-0639",
+   "field": "ices",
+   "value": "49MY",
+   "legacy_ship_id": 349,
+   "legacy_name": "Miyagimaru"
+  },
+  {
+   "vessel_id": "MV-0850",
+   "field": "ices",
+   "value": "90CT",
+   "legacy_ship_id": 422,
+   "legacy_name": "Professor Multanovskiy"
+  },
+  {
+   "vessel_id": "MV-0998",
+   "field": "ices",
+   "value": "09SV",
+   "legacy_ship_id": 117,
+   "legacy_name": "Soela"
+  },
+  {
+   "vessel_id": "MV-0643",
+   "field": "ices",
+   "value": "32MW",
+   "legacy_ship_id": 77,
+   "legacy_name": "Moana Wave"
+  },
+  {
+   "vessel_id": "MV-1160",
+   "field": "ices",
+   "value": "491Q",
+   "legacy_ship_id": 386,
+   "legacy_name": "Yaizu"
+  },
+  {
+   "vessel_id": "MV-0180",
+   "field": "ices",
+   "value": "09CP",
+   "legacy_ship_id": 139,
+   "legacy_name": "Cape Pillar"
+  },
+  {
+   "vessel_id": "MV-0580",
+   "field": "ices",
+   "value": "32LH",
+   "legacy_ship_id": 140,
+   "legacy_name": "Longhorn"
+  },
+  {
+   "vessel_id": "MV-0799",
+   "field": "ices",
+   "value": "RUP2",
+   "legacy_ship_id": 431,
+   "legacy_name": "Pinro"
+  },
+  {
+   "vessel_id": "MV-0813",
+   "field": "ices",
+   "value": "90PK",
+   "legacy_ship_id": 433,
+   "legacy_name": "Poisk"
+  },
+  {
+   "vessel_id": "MV-0985",
+   "field": "ices",
+   "value": "49SU",
+   "legacy_ship_id": 371,
+   "legacy_name": "Shumpu Maru"
+  },
+  {
+   "vessel_id": "MV-0986",
+   "field": "ices",
+   "value": "49SC",
+   "legacy_ship_id": 372,
+   "legacy_name": "Shunyo Maru"
+  },
+  {
+   "vessel_id": "MV-0689",
+   "field": "ices",
+   "value": "32N7",
+   "legacy_ship_id": 154,
+   "legacy_name": "Neeskay"
+  },
+  {
+   "vessel_id": "MV-0755",
+   "field": "ices",
+   "value": "32ON",
+   "legacy_ship_id": 156,
+   "legacy_name": "Onrust"
+  },
+  {
+   "vessel_id": "MV-0759",
+   "field": "ices",
+   "value": "32O1",
+   "legacy_ship_id": 157,
+   "legacy_name": "Orb"
+  },
+  {
+   "vessel_id": "MV-0955",
+   "field": "ices",
+   "value": "49SF",
+   "legacy_ship_id": 362,
+   "legacy_name": "Senshu Maru"
+  },
+  {
+   "vessel_id": "MV-0975",
+   "field": "ices",
+   "value": "49E5",
+   "legacy_ship_id": 363,
+   "legacy_name": "Shinkai Maru"
+  },
+  {
+   "vessel_id": "MV-1127",
+   "field": "ices",
+   "value": "49WC",
+   "legacy_ship_id": 385,
+   "legacy_name": "Wakachiba Maru"
+  },
+  {
+   "vessel_id": "MV-0700",
+   "field": "ices",
+   "value": "90YK",
+   "legacy_ship_id": 409,
+   "legacy_name": "Nikolai Kuropatkin"
+  },
+  {
+   "vessel_id": "MV-0569",
+   "field": "ices",
+   "value": "90LH",
+   "legacy_ship_id": 411,
+   "legacy_name": "Lesozavodsk"
+  },
+  {
+   "vessel_id": "MV-0847",
+   "field": "ices",
+   "value": "90LZ",
+   "legacy_ship_id": 412,
+   "legacy_name": "Professor Levanidov"
+  },
+  {
+   "vessel_id": "MV-0818",
+   "field": "ices",
+   "value": "32PZ",
+   "legacy_ship_id": 164,
+   "legacy_name": "Polar Star"
+  },
+  {
+   "vessel_id": "MV-0449",
+   "field": "ices",
+   "value": "32UK",
+   "legacy_ship_id": 165,
+   "legacy_name": "J. W. Powell"
+  },
+  {
+   "vessel_id": "MV-0732",
+   "field": "ices",
+   "value": "77SU",
+   "legacy_ship_id": 123,
+   "legacy_name": "Ocean Surveyor"
+  },
+  {
+   "vessel_id": "MV-0862",
+   "field": "ices",
+   "value": "24P1",
+   "legacy_ship_id": 396,
+   "legacy_name": "Pusan 802"
+  },
+  {
+   "vessel_id": "MV-0863",
+   "field": "ices",
+   "value": "24AV",
+   "legacy_ship_id": 397,
+   "legacy_name": "Pusan 851"
+  },
+  {
+   "vessel_id": "MV-0024",
+   "field": "ices",
+   "value": "90AU",
+   "legacy_ship_id": 408,
+   "legacy_name": "Akademik Kurchatov"
+  },
+  {
+   "vessel_id": "MV-1007",
+   "field": "ices",
+   "value": "49SO",
+   "legacy_ship_id": 373,
+   "legacy_name": "Soyo Maru"
+  },
+  {
+   "vessel_id": "MV-1046",
+   "field": "ices",
+   "value": "49TK",
+   "legacy_ship_id": 376,
+   "legacy_name": "Takuyo"
+  },
+  {
+   "vessel_id": "MV-0285",
+   "field": "ices",
+   "value": "33EL",
+   "legacy_ship_id": 11,
+   "legacy_name": "Edwin Link"
+  },
+  {
+   "vessel_id": "MV-0084",
+   "field": "ices",
+   "value": "89AR",
+   "legacy_ship_id": 42,
+   "legacy_name": "Arar"
+  },
+  {
+   "vessel_id": "MV-0614",
+   "field": "ices",
+   "value": "31M4",
+   "legacy_ship_id": 248,
+   "legacy_name": "McArthur"
+  },
+  {
+   "vessel_id": "MV-0592",
+   "field": "ices",
+   "value": "32QM",
+   "legacy_ship_id": 249,
+   "legacy_name": "Mako"
+  },
+  {
+   "vessel_id": "MV-0424",
+   "field": "ices",
+   "value": "31HU",
+   "legacy_ship_id": 257,
+   "legacy_name": "Humboldt"
+  },
+  {
+   "vessel_id": "MV-0750",
+   "field": "ices",
+   "value": "49O3",
+   "legacy_ship_id": 354,
+   "legacy_name": "Oita Maru"
+  },
+  {
+   "vessel_id": "MV-0921",
+   "field": "ices",
+   "value": "49E7",
+   "legacy_ship_id": 359,
+   "legacy_name": "Satsunan"
+  },
+  {
+   "vessel_id": "MV-0460",
+   "field": "ices",
+   "value": "58JM",
+   "legacy_ship_id": 107,
+   "legacy_name": "Jan Mayen"
+  },
+  {
+   "vessel_id": "MV-0529",
+   "field": "ices",
+   "value": "909A",
+   "legacy_ship_id": 402,
+   "legacy_name": "Kokshaisk"
+  },
+  {
+   "vessel_id": "MV-0699",
+   "field": "ices",
+   "value": "90KV",
+   "legacy_ship_id": 404,
+   "legacy_name": "Nikolai Kononov"
+  },
+  {
+   "vessel_id": "MV-0023",
+   "field": "ices",
+   "value": "90AM",
+   "legacy_ship_id": 405,
+   "legacy_name": "Akademik Korolev"
+  },
+  {
+   "vessel_id": "MV-0169",
+   "field": "ices",
+   "value": "31CL",
+   "legacy_ship_id": 150,
+   "legacy_name": "Calanus"
+  },
+  {
+   "vessel_id": "MV-0637",
+   "field": "ices",
+   "value": "49M5",
+   "legacy_ship_id": 348,
+   "legacy_name": "Mitomaru"
+  },
+  {
+   "vessel_id": "MV-1091",
+   "field": "ices",
+   "value": "64TM",
+   "legacy_ship_id": 102,
+   "legacy_name": "Tydeman"
+  },
+  {
+   "vessel_id": "MV-0457",
+   "field": "ices",
+   "value": "61CO",
+   "legacy_ship_id": 103,
+   "legacy_name": "James Cook"
+  },
+  {
+   "vessel_id": "MV-0446",
+   "field": "ices",
+   "value": "90KU",
+   "legacy_ship_id": 407,
+   "legacy_name": "Ivan Kruzenshtern"
+  },
+  {
+   "vessel_id": "MV-0505",
+   "field": "ices",
+   "value": "49VK",
+   "legacy_ship_id": 342,
+   "legacy_name": "Kakuyo Maru"
+  },
+  {
+   "vessel_id": "MV-0762",
+   "field": "ices",
+   "value": "32O5",
+   "legacy_ship_id": 159,
+   "legacy_name": "Orion (USA - RETIRED)"
+  },
+  {
+   "vessel_id": "MV-0767",
+   "field": "ices",
+   "value": "33OS",
+   "legacy_ship_id": 160,
+   "legacy_name": "Osprey"
+  },
+  {
+   "vessel_id": "MV-0671",
+   "field": "ices",
+   "value": "90YQ",
+   "legacy_ship_id": 423,
+   "legacy_name": "Nagorsk"
+  },
+  {
+   "vessel_id": "MV-0336",
+   "field": "ices",
+   "value": "90NF",
+   "legacy_ship_id": 424,
+   "legacy_name": "Fritjof Nansen"
+  },
+  {
+   "vessel_id": "MV-0722",
+   "field": "ices",
+   "value": "90PX",
+   "legacy_ship_id": 426,
+   "legacy_name": "Obva"
+  },
+  {
+   "vessel_id": "MV-0723",
+   "field": "ices",
+   "value": "90OK",
+   "legacy_ship_id": 427,
+   "legacy_name": "Ocean"
+  },
+  {
+   "vessel_id": "MV-0065",
+   "field": "ices",
+   "value": "CUAN",
+   "legacy_ship_id": 95,
+   "legacy_name": "Antares"
+  },
+  {
+   "vessel_id": "MV-0845",
+   "field": "ices",
+   "value": "9093",
+   "legacy_ship_id": 401,
+   "legacy_name": "Professor Kizivetter"
+  },
+  {
+   "vessel_id": "MV-1165",
+   "field": "ices",
+   "value": "31YE",
+   "legacy_ship_id": 82,
+   "legacy_name": "Yellowfin"
+  },
+  {
+   "vessel_id": "MV-0001",
+   "field": "ices",
+   "value": "07AL",
+   "legacy_ship_id": 85,
+   "legacy_name": "A. Von Humboldt"
+  },
+  {
+   "vessel_id": "MV-1118",
+   "field": "ices",
+   "value": "90BC",
+   "legacy_ship_id": 18,
+   "legacy_name": "Vitebsk"
+  },
+  {
+   "vessel_id": "MV-1119",
+   "field": "ices",
+   "value": "90VT",
+   "legacy_ship_id": 19,
+   "legacy_name": "Vityaz"
+  },
+  {
+   "vessel_id": "MV-0856",
+   "field": "ices",
+   "value": "90ZB",
+   "legacy_ship_id": 21,
+   "legacy_name": "Professor Zubov"
+  },
+  {
+   "vessel_id": "MV-1137",
+   "field": "ices",
+   "value": "31WF",
+   "legacy_ship_id": 265,
+   "legacy_name": "Western Flyer"
+  },
+  {
+   "vessel_id": "MV-0143",
+   "field": "ices",
+   "value": "89BL",
+   "legacy_ship_id": 43,
+   "legacy_name": "Bilim"
+  },
+  {
+   "vessel_id": "MV-1164",
+   "field": "ices",
+   "value": "20YE",
+   "legacy_ship_id": 278,
+   "legacy_name": "Yelcho"
+  },
+  {
+   "vessel_id": "MV-0927",
+   "field": "ices",
+   "value": "76SC",
+   "legacy_ship_id": 283,
+   "legacy_name": "Science 1"
+  },
+  {
+   "vessel_id": "MV-0972",
+   "field": "ices",
+   "value": "76SJ",
+   "legacy_ship_id": 285,
+   "legacy_name": "Shijianhao"
+  },
+  {
+   "vessel_id": "MV-0970",
+   "field": "ices",
+   "value": "76WJ",
+   "legacy_ship_id": 287,
+   "legacy_name": "Shi Yan No. 3"
+  },
+  {
+   "vessel_id": "MV-0984",
+   "field": "ices",
+   "value": "76S4",
+   "legacy_ship_id": 288,
+   "legacy_name": "Shuguang No. 4"
+  },
+  {
+   "vessel_id": "MV-1155",
+   "field": "ices",
+   "value": "76XB",
+   "legacy_ship_id": 289,
+   "legacy_name": "Xiang Yang Hong No. 5"
+  },
+  {
+   "vessel_id": "MV-1156",
+   "field": "ices",
+   "value": "76X7",
+   "legacy_ship_id": 290,
+   "legacy_name": "Xiang Yang Hong No. 7"
+  },
+  {
+   "vessel_id": "MV-1157",
+   "field": "ices",
+   "value": "76X8",
+   "legacy_ship_id": 291,
+   "legacy_name": "Xiang Yang Hong No. 8"
+  },
+  {
+   "vessel_id": "MV-1158",
+   "field": "ices",
+   "value": "76AF",
+   "legacy_ship_id": 292,
+   "legacy_name": "Xiang Yang Hong No. 9"
+  },
+  {
+   "vessel_id": "MV-1152",
+   "field": "ices",
+   "value": "76X8",
+   "legacy_ship_id": 293,
+   "legacy_name": "Xiang Yang Hong No. 10"
+  },
+  {
+   "vessel_id": "MV-1154",
+   "field": "ices",
+   "value": "STAT",
+   "legacy_ship_id": 295,
+   "legacy_name": "Xiang Yang Hong No. 16"
+  },
+  {
+   "vessel_id": "MV-0238",
+   "field": "ices",
+   "value": "74UM",
+   "legacy_ship_id": 56,
+   "legacy_name": "Cumulus"
+  },
+  {
+   "vessel_id": "MV-0293",
+   "field": "ices",
+   "value": "08EM",
+   "legacy_ship_id": 62,
+   "legacy_name": "Embarcacion menor"
+  },
+  {
+   "vessel_id": "MV-0918",
+   "field": "ices",
+   "value": "91SA",
+   "legacy_ship_id": 66,
+   "legacy_name": "Sardinops"
+  },
+  {
+   "vessel_id": "MV-0833",
+   "field": "ices",
+   "value": "74PD",
+   "legacy_ship_id": 69,
+   "legacy_name": "Prince Madog (Retired)"
+  },
+  {
+   "vessel_id": "MV-1084",
+   "field": "ices",
+   "value": "URTR",
+   "legacy_ship_id": 168,
+   "legacy_name": "Trepang"
+  },
+  {
+   "vessel_id": "MV-0050",
+   "field": "ices",
+   "value": "08AI",
+   "legacy_ship_id": 178,
+   "legacy_name": "Almirante Irizar"
+  },
+  {
+   "vessel_id": "MV-0663",
+   "field": "ices",
+   "value": "42MU",
+   "legacy_ship_id": 179,
+   "legacy_name": "Mutiara"
+  },
+  {
+   "vessel_id": "MV-0033",
+   "field": "ices",
+   "value": "90VE",
+   "legacy_ship_id": 180,
+   "legacy_name": "Akademik Vernadsky"
+  },
+  {
+   "vessel_id": "MV-0102",
+   "field": "ices",
+   "value": "90LW",
+   "legacy_ship_id": 182,
+   "legacy_name": "Arnold Veimer"
+  },
+  {
+   "vessel_id": "MV-0170",
+   "field": "ices",
+   "value": "745R",
+   "legacy_ship_id": 184,
+   "legacy_name": "Calanus - UK"
+  },
+  {
+   "vessel_id": "MV-0510",
+   "field": "ices",
+   "value": "32KF",
+   "legacy_ship_id": 186,
+   "legacy_name": "Karluk"
+  },
+  {
+   "vessel_id": "MV-0836",
+   "field": "ices",
+   "value": "07PE",
+   "legacy_ship_id": 187,
+   "legacy_name": "Prof. Albrecht Penck"
+  },
+  {
+   "vessel_id": "MV-0630",
+   "field": "ices",
+   "value": "48MV",
+   "legacy_ship_id": 322,
+   "legacy_name": "Minerva"
+  },
+  {
+   "vessel_id": "MV-0072",
+   "field": "ices",
+   "value": "49AO",
+   "legacy_ship_id": 324,
+   "legacy_name": "Aomori Maru"
+  },
+  {
+   "vessel_id": "MV-0837",
+   "field": "ices",
+   "value": "90C2",
+   "legacy_ship_id": 201,
+   "legacy_name": "Prof. Sergey Dorofeev"
+  },
+  {
+   "vessel_id": "MV-0358",
+   "field": "ices",
+   "value": "90GG",
+   "legacy_ship_id": 202,
+   "legacy_name": "Geolog Fersman"
+  },
+  {
+   "vessel_id": "MV-1123",
+   "field": "ices",
+   "value": "90FC",
+   "legacy_ship_id": 203,
+   "legacy_name": "Vyacheslav Frolov"
+  },
+  {
+   "vessel_id": "MV-0354",
+   "field": "ices",
+   "value": "90CC",
+   "legacy_ship_id": 205,
+   "legacy_name": "Genichesk"
+  },
+  {
+   "vessel_id": "MV-0361",
+   "field": "ices",
+   "value": "908V",
+   "legacy_ship_id": 206,
+   "legacy_name": "Georgievsk"
+  },
+  {
+   "vessel_id": "MV-0785",
+   "field": "ices",
+   "value": "90YH",
+   "legacy_ship_id": 212,
+   "legacy_name": "Pavel Kaikov"
+  },
+  {
+   "vessel_id": "MV-0794",
+   "field": "ices",
+   "value": "32Q4",
+   "legacy_ship_id": 214,
+   "legacy_name": "Peter W. Anderson"
+  },
+  {
+   "vessel_id": "MV-0080",
+   "field": "ices",
+   "value": "32AQ",
+   "legacy_ship_id": 215,
+   "legacy_name": "Aquarius (UM)"
+  },
+  {
+   "vessel_id": "MV-0095",
+   "field": "ices",
+   "value": "33AM",
+   "legacy_ship_id": 216,
+   "legacy_name": "Argo Maine"
+  },
+  {
+   "vessel_id": "MV-0125",
+   "field": "ices",
+   "value": "314U",
+   "legacy_ship_id": 219,
+   "legacy_name": "Bartlett "
+  },
+  {
+   "vessel_id": "MV-0139",
+   "field": "ices",
+   "value": "318B",
+   "legacy_ship_id": 220,
+   "legacy_name": "Bellows"
+  },
+  {
+   "vessel_id": "MV-0206",
+   "field": "ices",
+   "value": "49C3",
+   "legacy_ship_id": 329,
+   "legacy_name": "Chosui Maru"
+  },
+  {
+   "vessel_id": "MV-1132",
+   "field": "ices",
+   "value": "320G",
+   "legacy_ship_id": 268,
+   "legacy_name": "Weatherbird"
+  },
+  {
+   "vessel_id": "MV-0151",
+   "field": "ices",
+   "value": "31BF",
+   "legacy_ship_id": 74,
+   "legacy_name": "Blue Fin (Replaced by RV Savannah)"
+  },
+  {
+   "vessel_id": "MV-0179",
+   "field": "ices",
+   "value": "32CW",
+   "legacy_ship_id": 75,
+   "legacy_name": "Cape Henlopen"
+  },
+  {
+   "vessel_id": "MV-0029",
+   "field": "ices",
+   "value": "90SC",
+   "legacy_ship_id": 440,
+   "legacy_name": "Akademik Shirshov"
+  },
+  {
+   "vessel_id": "MV-0073",
+   "field": "ices",
+   "value": "74AO",
+   "legacy_ship_id": 269,
+   "legacy_name": "Aora"
+  },
+  {
+   "vessel_id": "MV-0075",
+   "field": "ices",
+   "value": "2MXC",
+   "legacy_ship_id": 271,
+   "legacy_name": "Aplysia"
+  },
+  {
+   "vessel_id": "MV-0133",
+   "field": "ices",
+   "value": "74B2",
+   "legacy_ship_id": 272,
+   "legacy_name": "Beagle (HMS)"
+  },
+  {
+   "vessel_id": "MV-1133",
+   "field": "ices",
+   "value": "320G",
+   "legacy_ship_id": 72,
+   "legacy_name": "Weatherbird II"
+  },
+  {
+   "vessel_id": "MV-0008",
+   "field": "ices",
+   "value": "90UQ",
+   "legacy_ship_id": 192,
+   "legacy_name": "Adjaria"
+  },
+  {
+   "vessel_id": "MV-0015",
+   "field": "ices",
+   "value": "90A1",
+   "legacy_ship_id": 194,
+   "legacy_name": "Aiaks"
+  },
+  {
+   "vessel_id": "MV-0104",
+   "field": "ices",
+   "value": "90AZ",
+   "legacy_ship_id": 195,
+   "legacy_name": "Artemida"
+  },
+  {
+   "vessel_id": "MV-0182",
+   "field": "ices",
+   "value": "90CF",
+   "legacy_ship_id": 198,
+   "legacy_name": "Capitan Demidov"
+  },
+  {
+   "vessel_id": "MV-0568",
+   "field": "ices",
+   "value": "90LD",
+   "legacy_ship_id": 200,
+   "legacy_name": "Leonid Demin"
+  },
+  {
+   "vessel_id": "MV-0248",
+   "field": "ices",
+   "value": "32D2",
+   "legacy_ship_id": 225,
+   "legacy_name": "Davidson"
+  },
+  {
+   "vessel_id": "MV-0301",
+   "field": "ices",
+   "value": "32YP",
+   "legacy_ship_id": 229,
+   "legacy_name": "Erline"
+  },
+  {
+   "vessel_id": "MV-0307",
+   "field": "ices",
+   "value": "31EX",
+   "legacy_ship_id": 230,
+   "legacy_name": "Explorer U.S."
+  },
+  {
+   "vessel_id": "MV-0399",
+   "field": "ices",
+   "value": "31HK",
+   "legacy_ship_id": 242,
+   "legacy_name": "Heck"
+  },
+  {
+   "vessel_id": "MV-0225",
+   "field": "ices",
+   "value": "32IC",
+   "legacy_ship_id": 243,
+   "legacy_name": "Columbus Iselin"
+  },
+  {
+   "vessel_id": "MV-0553",
+   "field": "ices",
+   "value": "31GV",
+   "legacy_ship_id": 246,
+   "legacy_name": "Lake Guardian"
+  },
+  {
+   "vessel_id": "MV-1031",
+   "field": "ices",
+   "value": "32WP",
+   "legacy_ship_id": 24,
+   "legacy_name": "Suncoaster"
+  },
+  {
+   "vessel_id": "MV-1034",
+   "field": "ices",
+   "value": "74SV",
+   "legacy_ship_id": 25,
+   "legacy_name": "Surveyor"
+  },
+  {
+   "vessel_id": "MV-0477",
+   "field": "ices",
+   "value": "3220",
+   "legacy_ship_id": 28,
+   "legacy_name": "John V. Vickers"
+  },
+  {
+   "vessel_id": "MV-1141",
+   "field": "ices",
+   "value": "3195",
+   "legacy_ship_id": 29,
+   "legacy_name": "Westward"
+  },
+  {
+   "vessel_id": "MV-0196",
+   "field": "ices",
+   "value": "74CH",
+   "legacy_ship_id": 34,
+   "legacy_name": "Challenger"
+  },
+  {
+   "vessel_id": "MV-0456",
+   "field": "ices",
+   "value": "74JC",
+   "legacy_ship_id": 37,
+   "legacy_name": "James Clark Ross"
+  },
+  {
+   "vessel_id": "MV-0922",
+   "field": "ices",
+   "value": "905V",
+   "legacy_ship_id": 438,
+   "legacy_name": "Saulkrasty"
+  },
+  {
+   "vessel_id": "MV-0489",
+   "field": "ices",
+   "value": "90KS",
+   "legacy_ship_id": 439,
+   "legacy_name": "K. Shaytanov"
+  },
+  {
+   "vessel_id": "MV-0031",
+   "field": "ices",
+   "value": "90BQ",
+   "legacy_ship_id": 441,
+   "legacy_name": "Akademik Shokalsky"
+  },
+  {
+   "vessel_id": "MV-0852",
+   "field": "ices",
+   "value": "90P4",
+   "legacy_ship_id": 442,
+   "legacy_name": "Professor Shtockman"
+  },
+  {
+   "vessel_id": "MV-0032",
+   "field": "ices",
+   "value": "90BR",
+   "legacy_ship_id": 443,
+   "legacy_name": "Akademik Shuleikin"
+  },
+  {
+   "vessel_id": "MV-0995",
+   "field": "ices",
+   "value": "90WF",
+   "legacy_ship_id": 445,
+   "legacy_name": "Slavgorod"
+  },
+  {
+   "vessel_id": "MV-0996",
+   "field": "ices",
+   "value": "909H",
+   "legacy_ship_id": 446,
+   "legacy_name": "Smolensk"
+  },
+  {
+   "vessel_id": "MV-0853",
+   "field": "ices",
+   "value": "905G",
+   "legacy_ship_id": 447,
+   "legacy_name": "Professor Soldatov"
+  },
+  {
+   "vessel_id": "MV-1024",
+   "field": "ices",
+   "value": "902C",
+   "legacy_ship_id": 449,
+   "legacy_name": "Strelnya"
+  },
+  {
+   "vessel_id": "MV-1072",
+   "field": "ices",
+   "value": "90TN",
+   "legacy_ship_id": 452,
+   "legacy_name": "Tinro"
+  },
+  {
+   "vessel_id": "MV-0811",
+   "field": "ices",
+   "value": "328C",
+   "legacy_ship_id": 455,
+   "legacy_name": "Point Lobos"
+  },
+  {
+   "vessel_id": "MV-0961",
+   "field": "ices",
+   "value": "33LK",
+   "legacy_ship_id": 460,
+   "legacy_name": "Seward Johnson II"
+  },
+  {
+   "vessel_id": "MV-0440",
+   "field": "ices",
+   "value": "PBXD",
+   "legacy_ship_id": 584,
+   "legacy_name": "Isis"
+  },
+  {
+   "vessel_id": "MV-1018",
+   "field": "ices",
+   "value": "PBYQ",
+   "legacy_ship_id": 587,
+   "legacy_name": "Stern"
+  },
+  {
+   "vessel_id": "MV-1105",
+   "field": "ices",
+   "value": "06AZ",
+   "legacy_ship_id": 263,
+   "legacy_name": "Valdivia"
+  },
+  {
+   "vessel_id": "MV-0884",
+   "field": "ices",
+   "value": "18RI",
+   "legacy_ship_id": 505,
+   "legacy_name": "Richardson Point"
+  }
+ ]
+}

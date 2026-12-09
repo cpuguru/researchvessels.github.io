@@ -79,3 +79,7 @@ Check: 25,246 minus 32 = 25,214, equal to the repo's 25,214.
 - mdb ship_sched pi filled: 20,336 of 25,246 (80.6%).
 - repo cruises.json chief_scientist filled: 1,806.
 - Doug says the legacy PI information is public.
+
+## 5. European contact columns (not committed)
+
+The original European dump had 127 columns. The committed `European.json.gz` has 122: contact_email, Contact, Phone, Fax, and Email were removed. JSON SHA-256 in `MANIFEST.md` is the stripped file. Two Operator_Add3 cells that stored only a telephone number were cleared. Phone numbers remaining in free-text fields were replaced with `[phone removed]`. Those five columns are not in this folder or in any other committed file.

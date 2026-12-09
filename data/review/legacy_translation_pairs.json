@@ -1,0 +1,82 @@
+{
+ "as_of": "2026-12-08",
+ "script": "tools/legacy_translate.py",
+ "source": "Legacy researchvessels.org database tables used in this import",
+ "note": "Non-English free-text is kept exactly as recorded. An English machine translation is stored alongside as optional *_en fields. Vessel names, people names (PIs, chief scientists, crew), and institution names were not translated. Repeats are one pair. No table or column is rewritten in the gzipped source dump.",
+ "translation_default": {
+  "method": "machine",
+  "reviewed": false
+ },
+ "tables": [
+  "European",
+  "cruises.json",
+  "legacy_old_ship_sched.json",
+  "legacy_cruise_plan_fy2002.json"
+ ],
+ "counts": {
+  "european_rows": 923,
+  "tables_scanned": 4,
+  "free_text_values_scanned": 161893,
+  "non_english_values": 0,
+  "non_english_unique": 0,
+  "translated_unique": 0,
+  "skipped_proper_noun_unique": 8,
+  "entirely_non_english_tables": 0,
+  "entirely_non_english_columns": 0
+ },
+ "flags": {
+  "entirely_non_english_tables": [],
+  "entirely_non_english_columns": []
+ },
+ "skipped_proper_nouns": [
+  {
+   "original": "Institut Français de Recherche pour l'Exploitation de la Mer (IFREMER)",
+   "reason": "institution",
+   "table": "European",
+   "column": "Owner"
+  },
+  {
+   "original": "Institut Français de Recherche pour l'Exploitation de la Mer",
+   "reason": "institution",
+   "table": "European",
+   "column": "Operator_Add1"
+  },
+  {
+   "original": "Institut français de recherche pour l'exploitation de la mer (IFREMER)",
+   "reason": "institution",
+   "table": "European",
+   "column": "Owner"
+  },
+  {
+   "original": "Instituto del Mar del Peru (IMARPE)",
+   "reason": "institution",
+   "table": "European",
+   "column": "Operator_Name"
+  },
+  {
+   "original": "Instituto del Mar del Peru (IMARPE)",
+   "reason": "institution",
+   "table": "European",
+   "column": "Operator_Add1"
+  },
+  {
+   "original": "Institut Français de Recherche pour l'Exploitation de la Mer",
+   "reason": "institution",
+   "table": "European",
+   "column": "Owner"
+  },
+  {
+   "original": "Institut de Recherche pour le Development (IRD)",
+   "reason": "institution",
+   "table": "European",
+   "column": "Owner"
+  },
+  {
+   "original": "Van Lancker/Van Reusel",
+   "reason": "person",
+   "table": "cruises.json",
+   "column": "chief_scientist"
+  }
+ ],
+ "pairs": []
+}

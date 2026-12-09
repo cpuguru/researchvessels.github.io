@@ -22,6 +22,10 @@
 
 `legacy_import_review.json` is the shipsdb.mdb schedule import review from `tools/import_legacy_sched.py`. Five Tully rows were appended to John P. Tully MV-0476. 29 other missing `ship_sched` rows were held (Smith, Kaiyo Maru, Herwig, Sea Surveyor, undated Barnes and Oceanus). Rebased onto main after R2R Phase 1 links (#162, e490aefd). Existing cruise rows and PI fills were kept. Cell-level conflicts: 0.
 
+`legacy_european_candidates.json` is the shipsdb.mdb European review from `tools/fill_legacy_european.py`. Rebased onto main after the schedule import (#158, 78b82da9). 166 empty ICES cells were filled from `NODC_Code` on uniquely matched ships. Existing identifiers were not overwritten (202 conflicts logged, including El Austral 08AH vs European 08EA). Livonia `NODC_Code` ESLW, Lee `NODC_Code` 314J, and Professor Khromov `NODC_Code` 90CI were held. Four unmatched rows (Lavrentyev, Vantuna, Sea Surveyor, John H. Martin) stay in this file. contact_email, Contact, Phone, Fax, and Email are not in the committed European dump. Free-text phone numbers were replaced with `[phone removed]`.
+
+`legacy_translation_pairs.json` is the scan of non-English free-text in European and `data/cruises.json`. Vessel names, people names, and institution names were not translated. Originals stay as recorded.
+
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
 ## Underway sensors Stage A, 5 December 2026
