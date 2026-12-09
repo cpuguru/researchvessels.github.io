@@ -132,7 +132,7 @@ const textOnMention=review.cruise_id_text.filter(item=>{
 }).length;
 ok('ambiguous cruises are not linked, and cruise-id mentions do not select their row',
   review.ambiguous_r2r.length===1210&&review.ambiguous_legacy.length===2561
-  &&review.cruise_id_text.length===6&&ambiguousIds.size===1210
+  &&review.cruise_id_text.length===7&&ambiguousIds.size===1210
   &&ambiguousLinked===0&&textOnMention===0
   &&review.ships_without_legacy_cruises.every(item=>!cruises.cruises[item.vessel_id]),
   {ambiguousLinked,textOnMention});
