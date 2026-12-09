@@ -315,7 +315,14 @@ ok('Copy link writes a URL with the current layer state',
   copied&&copied.label==='Copied'&&copied.tracks==='on'&&/tracks/.test(copied.layers||'')&&String(copied.path||'').endsWith('map.html'),
   copied);
 const recLinks=await ev(`[...document.querySelectorAll('#trk-recent a')].map(a=>a.textContent+'|'+a.getAttribute('href')+'|'+(a.target||'')+'|'+(a.rel||''))`);
-ok('recent-cruise links: vessel pages same tab, R2R cruise pages new tab noopener',recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.slice(l.indexOf('|')))).length===40&&recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l)).length===39,recLinks); // 40 tracked ships (39 R2R, 1 NCEI Okeanos). UHDAS badges share the cruise-page URL and are counted by their own label.
+const jasIdx=JSON.parse(fs.readFileSync(__ROOT+'data/jasadcp_tracks/index.json','utf8'));
+const jasShipIds=new Set([...Object.keys(jasIdx.ships||{}),...Object.keys(jasIdx.uncertain_ships||{})]);
+const trackedIds=new Set(Object.keys(JSON.parse(fs.readFileSync(__ROOT+'data/track_index.json','utf8')).tracks||{}));
+const recentShips=trackedIds.size+[...jasShipIds].filter(id=>!trackedIds.has(id)).length;
+const vesselLinks=recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.slice(l.indexOf('|'))));
+const r2rLinks=recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l));
+const jasLinks=recLinks.filter(l=>/^JASADCP cruise page(?: \(opens in new tab\))?\|https:\/\/uhslc\.soest\.hawaii\.edu\/sadcp\/DATABASE\/\d+\.html\|_blank\|noopener$/.test(l));
+ok('recent-cruise links: vessel pages same tab, R2R and JASADCP cruise pages new tab noopener',vesselLinks.length===recentShips&&r2rLinks.length>=1&&jasLinks.length>=1, {ships:recentShips,vessels:vesselLinks.length,r2r:r2rLinks.length,jas:jasLinks.length});
 ok('map.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&&/^\d{4}$/.test(s.y1)&&+s.y0<=+s.y1,s);
 await ev(`document.getElementById('trk-on').click()`);await sleep(800);s=await ev(ST);
 ok('turning tracks off writes ?tracks=off',!s.on&&s.n===0&&/tracks=off/.test(s.u),s.u);

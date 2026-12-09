@@ -23,10 +23,24 @@ function trackYears(){
   }
   return {years:[...years].sort(),bytes,files,cruises};
 }
+function jasadcpYears(){
+  const years=new Set();
+  const dir=__ROOT+'data/jasadcp_tracks/';
+  if(!fs.existsSync(dir))return [];
+  for(const name of fs.readdirSync(dir)){
+    if(!/^(?:uncertain_)?y\d{4}\.js$/.test(name))continue;
+    const text=fs.readFileSync(dir+name,'utf8');
+    const ys=text.match(/"year"\s*:\s*(\d{4})/g)||[];
+    ys.forEach(hit=>{const m=/"year"\s*:\s*(\d{4})/.exec(hit);if(m)years.add(m[1])});
+  }
+  return [...years].sort();
+}
 const data=trackYears();
+const jasYears=jasadcpYears();
 const minY=data.years[0], maxY=data.years[data.years.length-1];
+const covered=new Set(data.years.concat(jasYears));
 const missing=[];
-for(let y=+minY;y<=+maxY;y++)if(!data.years.includes(String(y)))missing.push(String(y));
+for(let y=+minY;y<=+maxY;y++)if(!covered.has(String(y)))missing.push(String(y));
 
 const t=await start({base:BASE,shots:process.env.SHOTS||''});
 const {ev,nav,ok,send}=t;
@@ -102,6 +116,7 @@ const aisOnly=open&&open.ais?open.ais.filter(id=>!new Set(overlap||[]).has(id)):
 ok('default open turns cruise tracks on, keeps year 2024, and builds the year list from track files',
   open&&open.on&&open.year==='2024'&&open.opts[0]===''&&open.opts.includes('2024')
   &&data.years.every(y=>open.opts.includes(y))
+  &&jasYears.every(y=>open.opts.includes(y))
   &&missing.every(y=>!open.opts.includes(y))
   &&open.n>0&&open.wwOn&&open.uniq===data.files&&open.bytes>0,
   {year:open&&open.year,n:open&&open.n,reqs:open&&open.reqs,bytes:open&&open.bytes,opts:(open&&open.opts||[]).length,missing,files:data.files,trackBytes:data.bytes});
@@ -125,7 +140,8 @@ ok('2010 draws R2R tracks only and the AIS layer says it shows nothing',
   &&/outside worldwide AIS coverage/.test(y2010.wwst||'')
   &&/No AIS day lines are drawn/.test(y2010.wwst||'')
   &&y2010.badges.length>0&&y2010.badges.every(b=>b==='r2r')
-  &&!y2010.opts.includes('1986'),
+  &&jasYears.includes('1986')&&y2010.opts.includes('1986')
+  &&missing.every(y=>!y2010.opts.includes(y)),
   {year:y2010&&y2010.year,n:y2010&&y2010.n,ww:y2010&&y2010.ww,badges:[...new Set(y2010&&y2010.badges||[])],wwst:(y2010&&y2010.wwst||'').slice(0,220)});
 
 const code=t.done('R2R PRIMARY');
