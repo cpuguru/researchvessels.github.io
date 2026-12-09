@@ -71,7 +71,8 @@
       q:(p.get('q')||'').trim(),
       sort:parseSort(p.get('sort'),kind),
       dir:parseDir(p.get('dir')),
-      intl:p.get('intl')==='1'
+      /* Absent intl is the page default (on). intl=1 stays on. Any other value, including 0, is an explicit off. */
+      intl:p.has('intl')?p.get('intl')==='1':true
     };
   }
   function writeParams(next){
@@ -85,7 +86,9 @@
     if(next.q&&next.q!==name)p.set('q',next.q);
     if(next.sort&&next.sort!=='dates')p.set('sort',next.sort);
     if(next.dir==='desc')p.set('dir','desc');
+    /* Keep an explicit off in the URL so a refresh does not fall back to the default. */
     if(next.intl)p.set('intl','1');
+    else p.set('intl','0');
     const q=p.toString();
     const hash=location.hash||'';
     const href=location.pathname.split('/').pop()+(q?'?'+q:'')+hash;
@@ -555,6 +558,11 @@
     });
   }
   function applyState(state){
+    /* Tab memory does not store this page-level checkbox. Keep the current choice. */
+    if(typeof state.intl!=='boolean'){
+      const box=document.getElementById('sched-intl');
+      state.intl=!!((box&&box.checked)||foreignShip(state.ship));
+    }
     fillForm(state);
     writeParams(state);
     draw();
