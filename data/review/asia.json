@@ -1,0 +1,718 @@
+{
+ "schema": "rv-asia/2026-12",
+ "as_of": "2026-12-09",
+ "issue": 140,
+ "phase": "Asia (China last)",
+ "stacked_on": "Based on main 5acec841 after #164 squash-merge (Russia, MV-1529 to MV-1556, 1550 rows). New ids continue from MV-1557. This pull request is not GitHub-stacked. Ids do not collide with #142 MV-1204 to MV-1423. Main records win: nonempty ICES, IMO, call sign, built, src, directory status, and ices_former were not overwritten. China records are last in the new id range.",
+ "note": "Asia after Russia. Japan already had a dedicated fleet pass; this phase adds leftover unique-IMO generation hulls and holds the Kotaka Maru 49QX match the Japan pass already rejected. China is last (MV-1566). Harvest is NERC C17 class 31. Schedule links use vessel_status.schedule only. Proper nouns were not translated. MV-1249 stays an alias of MV-0060.",
+ "new_id_first": "MV-1557",
+ "new_id_last": "MV-1566",
+ "new_ids": [
+  "MV-1557",
+  "MV-1558",
+  "MV-1559",
+  "MV-1560",
+  "MV-1561",
+  "MV-1562",
+  "MV-1563",
+  "MV-1564",
+  "MV-1565",
+  "MV-1566"
+ ],
+ "counts": {
+  "added": 10,
+  "listed": 4,
+  "retired": 6,
+  "fills": 4,
+  "empty_identifier_fills": 79,
+  "by_country": {
+   "Israel": {
+    "Listed": 2,
+    "Retired": 0
+   },
+   "Japan": {
+    "Listed": 2,
+    "Retired": 5
+   },
+   "China": {
+    "Listed": 0,
+    "Retired": 1
+   }
+  }
+ },
+ "fills_existing": [
+  {
+   "id": "MV-0350",
+   "name": "Gaveshani",
+   "applied": {
+    "ices": "41GA",
+    "imo": "6400496",
+    "cs": "ATNN",
+    "wod": "4396",
+    "former_names": [
+     "Hopper Barge No.2"
+    ]
+   }
+  },
+  {
+   "id": "MV-0126",
+   "name": "Baruna Jaya I",
+   "applied": {
+    "ices": "42BJ",
+    "imo": "8420036",
+    "cs": "YEAS",
+    "mmsi": "525015310",
+    "wod": "4416",
+    "len": 60.4,
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0129",
+   "name": "Baruna Jaya IV",
+   "applied": {
+    "ices": "42BR",
+    "imo": "9065998",
+    "cs": "PLIQ",
+    "len": 60,
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0914",
+   "name": "Sam Rothberg",
+   "applied": {
+    "ices": "47LE",
+    "overlay_status": "Listed"
+   }
+  }
+ ],
+ "schedule_link_rule": "For each new vessel, record a link to the operator published schedule or cruise calendar page where one exists. Link only, no imported cruise rows. Reuse vessel_status.schedule {kind,label,url}. Only record a URL actually fetched that shows that ship's schedule. Operator home pages that do not name the ship's schedule were not attached. NERC C17 concept pages are not schedules.",
+ "schedule_links": {
+  "listed_new": 4,
+  "with_schedule": 0,
+  "phase_backfill": 0,
+  "phase_new": 0,
+  "coverage": "0 of 4 new Listed. IUI Eilat and IOLR home pages do not show Shikmona or Bat Galim voyage calendars. No fetched page named a schedule for Ushio Maru (1992) or Miyazaki Maru (2003). Retired hulls left blank.",
+  "records": [],
+  "operator_pages_fetched": [
+   {
+    "url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/",
+    "http_status": 200,
+    "note": "C17 concept page, not a schedule"
+   },
+   {
+    "url": "https://iui-eilat.huji.ac.il/",
+    "http_status": 200,
+    "note": "IUI Eilat home; does not show a Sam Rothberg or Bat Galim voyage calendar"
+   },
+   {
+    "url": "https://www.ocean.org.il/en/",
+    "http_status": 200,
+    "note": "IOLR English home; not a ship schedule"
+   },
+   {
+    "url": "https://www.nio.res.in/",
+    "http_status": 200,
+    "note": "NIO home; not a Gaveshani schedule"
+   },
+   {
+    "url": "https://www.kiost.ac.kr/eng/",
+    "http_status": 404,
+    "note": "not used"
+   },
+   {
+    "url": "https://www.tori.org.tw/",
+    "http_status": "000",
+    "note": "TLS failed; not used"
+   },
+   {
+    "url": "https://www.bppt.go.id/",
+    "http_status": "000",
+    "note": "host did not resolve"
+   }
+  ]
+ },
+ "reserved_imos_pr142": [
+  "8137574",
+  "1029144",
+  "8324610",
+  "8332320",
+  "9421245",
+  "9246956",
+  "7349455",
+  "9285811",
+  "9920710",
+  "8895097",
+  "9798820",
+  "9871294",
+  "1086752",
+  "8006153",
+  "9013787",
+  "8600246",
+  "8023096",
+  "8320444",
+  "6522713",
+  "9627277",
+  "9781839",
+  "9781853",
+  "9656163",
+  "8320456",
+  "8320432",
+  "9656151",
+  "9781841",
+  "7510834",
+  "8624759",
+  "9656149",
+  "9495351",
+  "8316895",
+  "9804100",
+  "9588550",
+  "9126857",
+  "9751042",
+  "9063823",
+  "9126821",
+  "9638317",
+  "9638305",
+  "7303293",
+  "9881225",
+  "7392311",
+  "7431571",
+  "9681596",
+  "9524645",
+  "7743467",
+  "7942001",
+  "9772694",
+  "9601120",
+  "7942685",
+  "7392842",
+  "9908188",
+  "9342920",
+  "9608855",
+  "9499565",
+  "5309059",
+  "9516210",
+  "9811139",
+  "8642751",
+  "9262077",
+  "6727973",
+  "9799472",
+  "9414096",
+  "9190298",
+  "9371361",
+  "8716655",
+  "9484845",
+  "8118994",
+  "8028515",
+  "8019409",
+  "7013898",
+  "8404599",
+  "8943545",
+  "9845245",
+  "7024550",
+  "9507049",
+  "7382902",
+  "9174543",
+  "9193537",
+  "9231925",
+  "8401999",
+  "9224178",
+  "7382926",
+  "8620399",
+  "8875011",
+  "9776640",
+  "7800277",
+  "9801110",
+  "9904247",
+  "9861342",
+  "9643788",
+  "8427034",
+  "9391892",
+  "9405758",
+  "9549126",
+  "9769506",
+  "9779680",
+  "8427046",
+  "9779692",
+  "8226961",
+  "7638416",
+  "8129383",
+  "7105146",
+  "9195030",
+  "7729667",
+  "6851530",
+  "9577135",
+  "9369021",
+  "8211083",
+  "8422462",
+  "8008539",
+  "8610667",
+  "9299977",
+  "9701645",
+  "9488554",
+  "7431337",
+  "9798222",
+  "7608708",
+  "9662978",
+  "8980282",
+  "6615467",
+  "9713636",
+  "9640346",
+  "7730111",
+  "8704858",
+  "9668544",
+  "7424724",
+  "9246188",
+  "4644878",
+  "7827017",
+  "7202554",
+  "9050448",
+  "8501971",
+  "8409032",
+  "7640500",
+  "8408985",
+  "9548536",
+  "8227056",
+  "7423299",
+  "7384584",
+  "7703027",
+  "8119015",
+  "8313958",
+  "8606587",
+  "8607074",
+  "8835516",
+  "8862686",
+  "7016981",
+  "7360655",
+  "7211438",
+  "5423817",
+  "7224382",
+  "5271434",
+  "6510760",
+  "6726802",
+  "7214844",
+  "8137005",
+  "5230040",
+  "5404342",
+  "9614098",
+  "9167875",
+  "5381148",
+  "8990964",
+  "7366805",
+  "7052349",
+  "6401438",
+  "9013309",
+  "5195862",
+  "7804780",
+  "9152428",
+  "7018379",
+  "8609412",
+  "7414119",
+  "9233997",
+  "5272684",
+  "5280875",
+  "8709951",
+  "6407573",
+  "6812833",
+  "6718427",
+  "5389932",
+  "5331492",
+  "6422573",
+  "6607393",
+  "5422253",
+  "5372513",
+  "6814790",
+  "5173321",
+  "5428439",
+  "9268629",
+  "5149813",
+  "5329786",
+  "8226844",
+  "8424991",
+  "8426793",
+  "6851736",
+  "7427051",
+  "6404155",
+  "6850366",
+  "7044976",
+  "6726084",
+  "7205685",
+  "6806896",
+  "6904155",
+  "7642807",
+  "6701280",
+  "8934738",
+  "6904167",
+  "5396600",
+  "7048427",
+  "6707674",
+  "8133645",
+  "7611315",
+  "9538139",
+  "6825191",
+  "5380376",
+  "7232729",
+  "8228610",
+  "8211904"
+ ],
+ "added": [
+  {
+   "id": "MV-1557",
+   "name": "Shikmona",
+   "country": "Israel",
+   "ices": "47SK",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 27.13,
+   "built": "1963"
+  },
+  {
+   "id": "MV-1558",
+   "name": "Bat Galim",
+   "country": "Israel",
+   "ices": "47VF",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 40,
+   "built": "1989"
+  },
+  {
+   "id": "MV-1559",
+   "name": "Kaiyo Maru (1967)",
+   "country": "Japan",
+   "ices": "493M",
+   "imo": "6723135",
+   "overlay": "Retired",
+   "len": null,
+   "built": "1967"
+  },
+  {
+   "id": "MV-1560",
+   "name": "Oshoro Maru (1983)",
+   "country": "Japan",
+   "ices": "49OS",
+   "imo": "8401365",
+   "overlay": "Retired",
+   "len": null,
+   "built": "1983"
+  },
+  {
+   "id": "MV-1561",
+   "name": "Ryofu Maru (1966)",
+   "country": "Japan",
+   "ices": "49RY",
+   "imo": "6619530",
+   "overlay": "Retired",
+   "len": 79.2,
+   "built": "1966"
+  },
+  {
+   "id": "MV-1562",
+   "name": "Ushio Maru (1992)",
+   "country": "Japan",
+   "ices": "49UJ",
+   "imo": "9054157",
+   "overlay": "Listed",
+   "len": 34.25,
+   "built": "1992"
+  },
+  {
+   "id": "MV-1563",
+   "name": "Miyazaki Maru (2003)",
+   "country": "Japan",
+   "ices": "49OZ",
+   "imo": "9293090",
+   "overlay": "Listed",
+   "len": 44,
+   "built": "2003"
+  },
+  {
+   "id": "MV-1564",
+   "name": "Shinkai Maru (1997)",
+   "country": "Japan",
+   "ices": "49S0",
+   "imo": "9157454",
+   "overlay": "Retired",
+   "len": 57,
+   "built": "1997"
+  },
+  {
+   "id": "MV-1565",
+   "name": "Shirase (1982)",
+   "country": "Japan",
+   "ices": "49ZS",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 134,
+   "built": "1982"
+  },
+  {
+   "id": "MV-1566",
+   "name": "Xiang Yang Hong 01 (1969)",
+   "country": "China",
+   "ices": "76XA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1969"
+  }
+ ],
+ "skips": [
+  {
+   "name": "Gaveshani 41GA",
+   "reason": "Same hull as existing MV-0350. Converted to an RV in 1975 (directory built year kept). IMO 6400496, ICES, call sign, WOD filled."
+  },
+  {
+   "name": "Baruna Jaya I 42BJ and Baruna Jaya IV 42BR",
+   "reason": "Same hulls as existing MV-0126 and MV-0129. Identifiers filled. Overlay Listed."
+  },
+  {
+   "name": "Sam Rothberg 47LE",
+   "reason": "Same hull as existing MV-0914. ICES filled. Directory length 15 m kept. Overlay Listed."
+  },
+  {
+   "name": "Existing Asia hulls already in the registry",
+   "reason": "Korea Araon/Isabu/Onnuri/Tamgu, Taiwan Ocean Researcher/Legend, India Sagar fleet, Indonesia Baruna Jaya III/VIII, and #142 China rows were not duplicated. Empty MMSI/length/WOD on those same-hull rows were filled from C17."
+  },
+  {
+   "name": "Japan dedicated fleet pass",
+   "reason": "Japan already had a dedicated phase. This phase only adds leftover unique-IMO generation hulls with year-suffixed names. Kotaka Maru 49QX is not filled onto MV-1187."
+  }
+ ],
+ "held": [
+  {
+   "name": "Kotaka Maru 49QX vs FRA Kotaka Maru MV-1187",
+   "reason": "The Japan fleet pass already recorded that NERC/ICES 49QX (MMSI 431700000, call sign JL6313) is a Kotaka Maru entry of the former Nansei fisheries institute and is not matched to MV-1187. Same 30 m / 1995 figures. Held; not filled; not minted as a second row.",
+   "recommendation": "leave unmatched unless FRA or Nansei records prove they are or are not the same hull."
+  },
+  {
+   "name": "Kuroshio 495X IMO 9882762 vs Kuroshio MV-0541 IMO 9860570",
+   "reason": "Two valid IMOs, same published name. C17 495X is a 2020 46 m fisheries RV. Directory MV-0541 has IMO 9860570 and call sign JD4527. Held.",
+   "recommendation": "do not copy 495X onto MV-0541; treat as a possible later hull once an operator page confirms."
+  },
+  {
+   "name": "Xiang Yang Hong 06 76X6",
+   "reason": "Empty C17 body, no IMO, notes say an RV presumably commissioned in the early 1970s, fate uncertain. Existing XIANG YANG HONG 06 MV-1289 is IMO 8875011 / 7636, built 1993. Held.",
+   "recommendation": "do not mint 76X6 and do not store it as ices_former on MV-1289."
+  },
+  {
+   "name": "Shi Yan No. 3 MV-0970 vs SHI YAN 3 MV-1302 IMO 8427046",
+   "reason": "Both about 104 m, built 1981. MV-1302 already has ICES 76WJ. Likely the same hull. Held; do not merge in this phase.",
+   "recommendation": "alias or Same hull merge of MV-0970 into MV-1302."
+  },
+  {
+   "name": "Xiang Yang Hong No. 10 MV-1152 IMO 9696199 vs XIANG YANG HONG 10 MV-1398 IMO 8424991",
+   "reason": "Two IMOs, similar names and ~156 m / 1979. C17 76X8 matches MV-1398. Held.",
+   "recommendation": "confirm whether MV-1152 is the rebuilt Yuan Wang 4 era hull or a different ship."
+  },
+  {
+   "name": "XueLong MV-1159",
+   "reason": "No C17 class 31 code with a unique IMO/ICES match. Not filled from memory.",
+   "recommendation": "wait for a sourced IMO/ICES before filling."
+  },
+  {
+   "name": "Baruna Jaya II MV-0127",
+   "reason": "No live C17 class 31 code. Not invented."
+  },
+  {
+   "name": "Heiyo 49HE, Kotaka Maru 49NX/49KX, and other thin unused Japan C17 codes",
+   "reason": "Japan already had a dedicated phase. Remaining unused codes are empty, deprecated, or same-name without a unique IMO. Held rather than guessed.",
+   "recommendation": "Japan follow-up only where a unique IMO or operator page proves a missing hull."
+  },
+  {
+   "name": "Miyazaki Maru MV-0640 and Shinkai Maru MV-0975",
+   "reason": "Existing rows do not match C17 49OZ (2003, 44 m, IMO 9293090) or 49S0 (1997, 57 m, IMO 9157454). New year-suffixed rows were added instead of overwriting."
+  }
+ ],
+ "borderline": [
+  {
+   "name": "Baruna Jaya IV 42BR",
+   "decision": "included as a fill",
+   "reason": "C17 notes specially equipped for fisheries research. Class 31. Recommend keep as Listed fill."
+  },
+  {
+   "name": "Kaiyo Maru (1967) 493M",
+   "decision": "included as Retired",
+   "reason": "C17 notes fishery patrol/research vessel, Japan Fisheries Agency. Dual-use patrol/science. Unique IMO 6723135. Recommend keep Retired."
+  },
+  {
+   "name": "Miyazaki Maru (2003) 49OZ and Shinkai Maru (1997) 49S0",
+   "decision": "included as new year-suffixed hulls",
+   "reason": "Fisheries-research class 31 with unique IMOs, different from older same-name directory rows. Recommend keep."
+  },
+  {
+   "name": "Shirase (1982) 49ZS",
+   "decision": "included as Retired",
+   "reason": "Icebreaker, no IMO, decommissioned 2008. Different generation from Shirase MV-0978 (2009). Recommend keep Retired with year suffix."
+  },
+  {
+   "name": "Bat Galim 47VF",
+   "decision": "included as Listed",
+   "reason": "40 m, built 1989, C17 commissioned 2016, MMSI 428067000, Israel. Possible dual-use. Recommend keep Listed on the live code."
+  },
+  {
+   "name": "Xiang Yang Hong 01 (1969) 76XA",
+   "decision": "included as Retired, China last",
+   "reason": "China's first marine hydrometeorological vessel in C17 notes, WOD 6151, decommissioned 1983. Different hull from 2016 XIANG YANG HONG 01. Recommend keep."
+  },
+  {
+   "name": "Japan leftover generation hulls in an Asia PR",
+   "decision": "included",
+   "reason": "Japan already had a dedicated pass. These rows are only unique-IMO (or uniquely dated icebreaker) leftovers, year-suffixed, not a second Japan harvest. Recommend keep so published WOD/ICES codes resolve."
+  }
+ ],
+ "sources": [
+  {
+   "name": "NERC Vocabulary Server collection C17",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/",
+   "licence": "no stated licence on the C17 concept pages fetched for this phase; NVS is a public vocabulary",
+   "attribution": "British Oceanographic Data Centre / NERC Vocabulary Server, ICES platform codes"
+  },
+  {
+   "name": "ICES SHIPC CodeDetail dump",
+   "url": "https://vocab.ices.dk/",
+   "licence": "no stated licence on the CodeDetail pages used in the #142 dump",
+   "attribution": "ICES ship codes"
+  }
+ ],
+ "pr142_imo_check": {
+  "range": "MV-1204 to MV-1423",
+  "new_ices_ships": 219,
+  "new_imos_this_phase": [
+   "6723135",
+   "8401365",
+   "6619530",
+   "9054157",
+   "9293090",
+   "9157454"
+  ],
+  "fill_imos_this_phase": [
+   "6400496",
+   "8420036",
+   "9065998"
+  ],
+  "note": "New IMOs are unique versus the whole registry including the 219 ICES ships. Fill IMOs were empty on main."
+ },
+ "main_wins": {
+  "main": "5acec841",
+  "rule": "Main records win. Never overwrite nonempty fields. Proper nouns were not translated.",
+  "identifier_disagreements": [
+   {
+    "id": "MV-0350",
+    "name": "Gaveshani",
+    "field": "built",
+    "main": "1975",
+    "source": "1964 (hull; converted to RV 1975)",
+    "kept": "1975"
+   },
+   {
+    "id": "MV-0350",
+    "name": "Gaveshani",
+    "field": "len",
+    "main": 68.3,
+    "source": 68.5,
+    "kept": 68.3
+   },
+   {
+    "id": "MV-0914",
+    "name": "Sam Rothberg",
+    "field": "len",
+    "main": 15.0,
+    "source": 16,
+    "kept": 15.0
+   }
+  ],
+  "empty_on_main_so_filled": [
+   "MV-0350 Gaveshani ices=41GA (C17 41GA)",
+   "MV-0350 Gaveshani imo=6400496 (C17 41GA)",
+   "MV-0350 Gaveshani cs=ATNN (C17 41GA)",
+   "MV-0350 Gaveshani wod=4396 (C17 41GA)",
+   "MV-0350 former_names Hopper Barge No.2",
+   "MV-0350 name_variants Researcher",
+   "MV-0126 Baruna Jaya I ices=42BJ (C17 42BJ)",
+   "MV-0126 Baruna Jaya I imo=8420036 (C17 42BJ)",
+   "MV-0126 Baruna Jaya I cs=YEAS (C17 42BJ)",
+   "MV-0126 Baruna Jaya I mmsi=525015310 (C17 42BJ)",
+   "MV-0126 Baruna Jaya I wod=4416 (C17 42BJ)",
+   "MV-0126 Baruna Jaya I len=60.4 (C17 42BJ)",
+   "MV-0126 Baruna Jaya I built=1989 (C17 42BJ)",
+   "MV-0126 name_variants Baruna Jaya 1",
+   "MV-0126 overlay Listed",
+   "MV-0129 Baruna Jaya IV ices=42BR (C17 42BR)",
+   "MV-0129 Baruna Jaya IV imo=9065998 (C17 42BR)",
+   "MV-0129 Baruna Jaya IV cs=PLIQ (C17 42BR)",
+   "MV-0129 Baruna Jaya IV len=60 (C17 42BR)",
+   "MV-0129 Baruna Jaya IV built=1995 (C17 42BR)",
+   "MV-0129 overlay Listed",
+   "MV-0914 Sam Rothberg ices=47LE (C17 47LE)",
+   "MV-0914 overlay Listed",
+   "MV-1237 GISANG 1 mmsi=440028000 (C17 248K)",
+   "MV-1237 GISANG 1 len=64.33 (C17 248K)",
+   "MV-1238 HAE YANG 2000 mmsi=440048000 (C17 24GZ)",
+   "MV-1238 HAE YANG 2000 len=89.21 (C17 24GZ)",
+   "MV-1239 ISABU mmsi=440393000 (C17 24KX)",
+   "MV-1239 ISABU len=100 (C17 24KX)",
+   "MV-1239 ISABU wod=11647 (C17 24KX)",
+   "MV-1240 Tamgu 5 len=39.4 (C17 24T5)",
+   "MV-1241 Tamgu 8 len=42.24 (C17 24T8)",
+   "MV-1241 Tamgu 8 wod=9908 (C17 24T8)",
+   "MV-1365 Tamgu 1 mmsi=440336000 (C17 24RN)",
+   "MV-1365 Tamgu 1 len=90.25 (C17 24RN)",
+   "MV-1235 OCEAN RESEARCHER I mmsi=416907000 (C17 21OR)",
+   "MV-1235 OCEAN RESEARCHER I len=50 (C17 21OR)",
+   "MV-1235 OCEAN RESEARCHER I wod=7667 (C17 21OR)",
+   "MV-1236 LEGEND mmsi=416250600 (C17 21WD)",
+   "MV-1236 LEGEND len=76 (C17 21WD)",
+   "MV-1236 LEGEND wod=12138 (C17 21WD)",
+   "MV-1364 Ocean Researcher V len=72.6 (C17 21OC)",
+   "MV-1364 Ocean Researcher V mmsi=416461000 (C17 21OC)",
+   "MV-1257 SAGAR MANJUSHA mmsi=419063100 (C17 411S)",
+   "MV-1257 SAGAR MANJUSHA len=59.9 (C17 411S)",
+   "MV-1258 Sindhu Sadhana mmsi=419091900 (C17 41AZ)",
+   "MV-1258 Sindhu Sadhana len=80 (C17 41AZ)",
+   "MV-1259 GEOMARIN III mmsi=525015307 (C17 422S)",
+   "MV-1259 GEOMARIN III len=61.7 (C17 422S)",
+   "MV-1260 SAMUDERA wod=4422 (C17 42SA)",
+   "MV-0130 Baruna Jaya VIII len=53 (C17 42BY)",
+   "MV-1288 HAI YANG SI HAO mmsi=412461610 (C17 762I)",
+   "MV-1289 XIANG YANG HONG 06 mmsi=413320530 (C17 7636)",
+   "MV-1289 XIANG YANG HONG 06 len=91.15 (C17 7636)",
+   "MV-1290 Jia Geng mmsi=413702290 (C17 7672)",
+   "MV-1290 Jia Geng len=78 (C17 7672)",
+   "MV-1291 Bin Hai 511 len=81 (C17 76BA)",
+   "MV-1292 DONG FANG HONG 3 mmsi=413332930 (C17 76GJ)",
+   "MV-1292 DONG FANG HONG 3 len=103.8 (C17 76GJ)",
+   "MV-1293 SHI YAN 6 mmsi=413255690 (C17 76HC)",
+   "MV-1293 SHI YAN 6 len=90.6 (C17 76HC)",
+   "MV-1294 DA YANG HAO mmsi=413212230 (C17 76IV)",
+   "MV-1294 DA YANG HAO len=98 (C17 76IV)",
+   "MV-1295 KE XUE mmsi=412330910 (C17 76K5)",
+   "MV-1295 KE XUE len=99.8 (C17 76K5)",
+   "MV-1298 SHI YAN 1 mmsi=413542000 (C17 76MK)",
+   "MV-1298 SHI YAN 1 len=60.9 (C17 76MK)",
+   "MV-1299 HAIYANG DIZHI LIUHAO mmsi=412360000 (C17 76NR)",
+   "MV-1299 HAIYANG DIZHI LIUHAO len=106 (C17 76NR)",
+   "MV-1300 XIANG YANG HONG 18 mmsi=413330290 (C17 76OB)",
+   "MV-1300 XIANG YANG HONG 18 len=86.4 (C17 76OB)",
+   "MV-1301 XIANG YANG HONG 03 mmsi=413701510 (C17 76T3)",
+   "MV-1301 XIANG YANG HONG 03 len=99.8 (C17 76T3)",
+   "MV-1302 SHI YAN 3 mmsi=412988000 (C17 76WJ)",
+   "MV-1302 SHI YAN 3 len=104.21 (C17 76WJ)",
+   "MV-1302 SHI YAN 3 wod=6149 (C17 76WJ)",
+   "MV-1303 XIANG YANG HONG 01 mmsi=413330890 (C17 76WM)",
+   "MV-1303 XIANG YANG HONG 01 len=99.8 (C17 76WM)",
+   "MV-1304 DAYANG YIHAO mmsi=412923000 (C17 76YT)",
+   "MV-1304 DAYANG YIHAO len=104.5 (C17 76YT)",
+   "MV-1397 DONG FANG HONG wod=6168 (C17 7611)",
+   "MV-1397 DONG FANG HONG len=87 (C17 7611)",
+   "MV-1398 XIANG YANG HONG 10 len=156.2 (C17 76X8)",
+   "MV-1399 Ke Xue Er Hao mmsi=412321280 (C17 76XJ)",
+   "MV-1399 Ke Xue Er Hao len=55 (C17 76XJ)"
+  ],
+  "src": "Nonempty src left as main. NERC C17 URLs stay on extra identifiers and sources.",
+  "directory_status": "Nonempty directory status left as main on fills. Overlay Listed applied where main overlay was Unconfirmed and C17 has no decommissioned date.",
+  "overlay_unconfirmed_filled": [
+   "Baruna Jaya I, Baruna Jaya IV, Sam Rothberg: overlay Listed"
+  ]
+ }
+}

@@ -1040,10 +1040,11 @@
   },
   "MV-0126": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 42BJ is a current research-vessel code for Baruna Jaya I (IMO 8420036, 60.4 m, built 1989). No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 42BJ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
   },
   "MV-0127": {
    "legacy_status": "active",
@@ -1061,10 +1062,11 @@
   },
   "MV-0129": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 42BR is a current research-vessel code for Baruna Jaya IV (IMO 9065998, 60 m, built 1995). No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 42BR",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
   },
   "MV-0130": {
    "legacy_status": "active",
@@ -7640,10 +7642,11 @@
   },
   "MV-0914": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 47LE is a current research-vessel code for Sam Rothberg, a Red Sea research catamaran of the Interuniversity Institute for Marine Sciences, Eilat. No decommissioned date. Overlay is Listed. Directory length 15 m kept over C17 16 m.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 47LE",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/47LE/"
   },
   "MV-0915": {
    "legacy_status": "active",
@@ -12941,6 +12944,86 @@
    "status_date": "2026-12-09",
    "status_source": "NERC C17 90LM",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+  },
+  "MV-1557": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 47SK is a current research-vessel code. Shikmona is 27.13 m, built 1963. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 47SK",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+  },
+  "MV-1558": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 47VF is a current research-vessel code. Bat Galim is 40 m, built 1989. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 47VF",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+  },
+  "MV-1559": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 493M class 31 research vessel. Decommissioned 1991-07 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 493M",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+  },
+  "MV-1560": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 49OS class 31 research vessel. Decommissioned 2014-07 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49OS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+  },
+  "MV-1561": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 49RY class 31 research vessel. Decommissioned 1995-05 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49RY",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+  },
+  "MV-1562": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 49UJ is a current research-vessel code. Ushio Maru (1992) is 34.25 m, built 1992. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49UJ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+  },
+  "MV-1563": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 49OZ is a current research-vessel code. Miyazaki Maru (2003) is 44 m, built 2003. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49OZ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+  },
+  "MV-1564": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 49S0 class 31 research vessel. Decommissioned 2013-03-09 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49S0",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+  },
+  "MV-1565": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 49ZS class 31 research vessel. Decommissioned 2008-07-30 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 49ZS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+  },
+  "MV-1566": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 76XA class 31 research vessel. Decommissioned 1983 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 76XA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
   }
  }
 }
