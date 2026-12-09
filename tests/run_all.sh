@@ -24,6 +24,8 @@ python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.
 python3 tools/legacy_match.py --self-test || { echo "legacy match self-test failed"; exit 1; }
 python3 tools/fill_legacy_pi.py --self-test && python3 tools/fill_legacy_pi.py --check || { echo "legacy PI fill check failed"; exit 1; }
 python3 tools/import_legacy_sched.py --self-test && python3 tools/import_legacy_sched.py --check || { echo "legacy schedule import check failed"; exit 1; }
+python3 tools/fill_legacy_european.py --self-test && python3 tools/fill_legacy_european.py --check || { echo "legacy European fill check failed"; exit 1; }
+python3 tools/legacy_translate.py --self-test && python3 tools/legacy_translate.py --check || { echo "legacy translate check failed"; exit 1; }
 python3 tools/schedules_lib.py --self-test || { echo "schedules lib self-test failed"; exit 1; }
 python3 tools/check_schedules.py --self-test || { echo "schedule check self-test failed"; exit 1; }
 python3 tools/build_schedules.py --self-test && python3 tools/build_schedules.py --check || { echo "schedules build check failed"; exit 1; }
@@ -107,6 +109,8 @@ run r2r_links_test BASE=$B timeout 180 node tests/r2r_links_test.mjs
 run r2r_cruise_join_test BASE=$B timeout 180 node tests/r2r_cruise_join_test.mjs
 run legacy_pi_backfill_test timeout 120 node tests/legacy_pi_backfill_test.mjs
 run legacy_import_sched_test timeout 120 node tests/legacy_import_sched_test.mjs
+run legacy_european_fill_test timeout 120 node tests/legacy_european_fill_test.mjs
+run legacy_translate_test timeout 120 node tests/legacy_translate_test.mjs
 run adcp_test BASE=$B timeout 600 node tests/adcp_test.mjs
 run adcp_cruises_test BASE=$B timeout 600 node tests/adcp_cruises_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs

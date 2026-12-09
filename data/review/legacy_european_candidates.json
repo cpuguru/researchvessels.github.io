@@ -1,0 +1,1764 @@
+{
+ "as_of": "2026-12-08",
+ "script": "tools/fill_legacy_european.py",
+ "source": "Legacy researchvessels.org database (shipsdb.mdb, European)",
+ "note": "Unmatched European rows with candidates side by side. No new vessel records were created. Existing registry values were not overwritten. European has no former-name column, so former_names was not filled. Length outside 3-250 m and gross tonnage outside 20-100000 were skipped. Livonia NODC_Code ESLW was held because it may be a call sign. Lee NODC_Code 314J was held because ICES SHIPC logged it as a named collision. Professor Khromov NODC_Code 90CI was held because the Russia pass left ICES empty as a named collision. contact_email, Contact, Phone, Fax, and Email were excluded from the committed European dump. Two Operator_Add3 cells that stored only a telephone number were cleared. Remaining phone numbers in free-text fields were replaced with [phone removed].",
+ "counts": {
+  "european_rows": 923,
+  "matched": 919,
+  "unmatched": 4,
+  "skipped_reserved": 0,
+  "fields_filled": 166,
+  "conflicts": 202,
+  "held_identifier_codes": 3
+ },
+ "fill_fields": {
+  "ices": 166
+ },
+ "conflict_fields": {
+  "cs": 12,
+  "ices": 45,
+  "built": 42,
+  "len": 40,
+  "gt": 63
+ },
+ "candidates": [
+  {
+   "legacy_ship_id": 410,
+   "legacy_name": "Lavrentyev",
+   "country": "Russia",
+   "built": null,
+   "call_sign": null,
+   "nodc_code": null,
+   "length": null,
+   "gt": null,
+   "method": "no_unique_match",
+   "candidates": [],
+   "recommendation": "No unique match. Academik M. A. Lavrentiev MV-0006 is a different legacy shipID (668). Do not attach."
+  },
+  {
+   "legacy_ship_id": 27,
+   "legacy_name": "Vantuna",
+   "country": "USA",
+   "built": 1961,
+   "call_sign": "WUV6093",
+   "nodc_code": "316A",
+   "length": 25.90999984741211,
+   "gt": 94.0,
+   "method": "identifier_name_mismatch",
+   "candidates": [
+    {
+     "id": "MV-0945",
+     "name": "Seawatch",
+     "country": "United States",
+     "built": "1961",
+     "service_start": 1961,
+     "service_end": null,
+     "imo": null,
+     "cs": "WUV6093",
+     "ices": null,
+     "rvorg": "83",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "recommendation": "Call sign WUV6093 is on Seawatch MV-0945 (built 1961). Names differ, so this was not attached. Review whether Vantuna was renamed Seawatch."
+  },
+  {
+   "legacy_ship_id": 456,
+   "legacy_name": "Sea Surveyor",
+   "country": "USA",
+   "built": 1974,
+   "call_sign": "HP7358",
+   "nodc_code": null,
+   "length": 36.79999923706055,
+   "gt": 246.0,
+   "method": "identifier_name_mismatch",
+   "candidates": [
+    {
+     "id": "MV-0499",
+     "name": "Kairos",
+     "country": "Panama",
+     "built": "1974",
+     "service_start": 1974,
+     "service_end": null,
+     "imo": "7360980",
+     "cs": "HP7358",
+     "ices": null,
+     "rvorg": "968",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "recommendation": "Call sign HP7358 is on Kairos MV-0499 (built 1974, length 37 m). Names differ, so this was not attached."
+  },
+  {
+   "legacy_ship_id": 711,
+   "legacy_name": "John H. Martin",
+   "country": "USA",
+   "built": 1985,
+   "call_sign": null,
+   "nodc_code": null,
+   "length": 17.100000381469727,
+   "gt": null,
+   "method": "no_unique_match",
+   "candidates": [],
+   "recommendation": "J.H. Martin MV-0451 is USA, built 1985, length 17.1 m, but its rvorg is 791 not 711. Likely the same hull; held because the legacy ids differ. Do not guess."
+  }
+ ],
+ "conflicts": [
+  {
+   "vessel_id": "MV-0789",
+   "field": "cs",
+   "existing": "WDD6114",
+   "legacy": "WSK3051",
+   "legacy_ship_id": 124,
+   "legacy_name": "Pelican"
+  },
+  {
+   "vessel_id": "MV-0490",
+   "field": "ices",
+   "existing": "492Y",
+   "legacy": "49CG",
+   "legacy_ship_id": 336,
+   "legacy_name": "Kagoshima Maru"
+  },
+  {
+   "vessel_id": "MV-0490",
+   "field": "built",
+   "existing": "2012",
+   "legacy": "1981",
+   "legacy_ship_id": 336,
+   "legacy_name": "Kagoshima Maru"
+  },
+  {
+   "vessel_id": "MV-0490",
+   "field": "len",
+   "existing": 66.9,
+   "legacy": 68.9,
+   "legacy_ship_id": 336,
+   "legacy_name": "Kagoshima Maru"
+  },
+  {
+   "vessel_id": "MV-0244",
+   "field": "ices",
+   "existing": "26D4",
+   "legacy": "26DA",
+   "legacy_ship_id": 298,
+   "legacy_name": "Dana"
+  },
+  {
+   "vessel_id": "MV-0381",
+   "field": "ices",
+   "existing": "26G2",
+   "legacy": "26GT",
+   "legacy_ship_id": 299,
+   "legacy_name": "Gunnar Thorson"
+  },
+  {
+   "vessel_id": "MV-0605",
+   "field": "ices",
+   "existing": "35MV",
+   "legacy": "35MF",
+   "legacy_ship_id": 303,
+   "legacy_name": "Marion Dufresne"
+  },
+  {
+   "vessel_id": "MV-0648",
+   "field": "ices",
+   "existing": "RUEK",
+   "legacy": "90MF",
+   "legacy_ship_id": 421,
+   "legacy_name": "Monokristall"
+  },
+  {
+   "vessel_id": "MV-0491",
+   "field": "ices",
+   "existing": "61LY",
+   "legacy": "61AD",
+   "legacy_ship_id": 465,
+   "legacy_name": "Kaharoa"
+  },
+  {
+   "vessel_id": "MV-0524",
+   "field": "built",
+   "existing": "2001",
+   "legacy": "2002",
+   "legacy_ship_id": 466,
+   "legacy_name": "Kilo Moana"
+  },
+  {
+   "vessel_id": "MV-0517",
+   "field": "ices",
+   "existing": "49UF",
+   "legacy": "49FA",
+   "legacy_ship_id": 343,
+   "legacy_name": "Keifu Maru"
+  },
+  {
+   "vessel_id": "MV-0517",
+   "field": "gt",
+   "existing": "1491",
+   "legacy": "1483",
+   "legacy_ship_id": 343,
+   "legacy_name": "Keifu Maru"
+  },
+  {
+   "vessel_id": "MV-0528",
+   "field": "built",
+   "existing": "1988",
+   "legacy": "1995",
+   "legacy_ship_id": 345,
+   "legacy_name": "Kofu Maru"
+  },
+  {
+   "vessel_id": "MV-0536",
+   "field": "ices",
+   "existing": "49LO",
+   "legacy": "49CY",
+   "legacy_ship_id": 346,
+   "legacy_name": "Koyo Maru"
+  },
+  {
+   "vessel_id": "MV-0536",
+   "field": "built",
+   "existing": "2007",
+   "legacy": "1978",
+   "legacy_ship_id": 346,
+   "legacy_name": "Koyo Maru"
+  },
+  {
+   "vessel_id": "MV-0536",
+   "field": "len",
+   "existing": 87.6,
+   "legacy": 81.4,
+   "legacy_ship_id": 346,
+   "legacy_name": "Koyo Maru"
+  },
+  {
+   "vessel_id": "MV-0536",
+   "field": "gt",
+   "existing": "2352",
+   "legacy": "1990",
+   "legacy_ship_id": 346,
+   "legacy_name": "Koyo Maru"
+  },
+  {
+   "vessel_id": "MV-1167",
+   "field": "built",
+   "existing": "2010",
+   "legacy": "1979",
+   "legacy_ship_id": 387,
+   "legacy_name": "Yoko Maru"
+  },
+  {
+   "vessel_id": "MV-1167",
+   "field": "len",
+   "existing": 58.6,
+   "legacy": 49.0,
+   "legacy_ship_id": 387,
+   "legacy_name": "Yoko Maru"
+  },
+  {
+   "vessel_id": "MV-1167",
+   "field": "gt",
+   "existing": "692",
+   "legacy": "500",
+   "legacy_ship_id": 387,
+   "legacy_name": "Yoko Maru"
+  },
+  {
+   "vessel_id": "MV-1168",
+   "field": "len",
+   "existing": 105.2,
+   "legacy": 105.0,
+   "legacy_ship_id": 388,
+   "legacy_name": "Yokosuka"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "field": "built",
+   "existing": "1976",
+   "legacy": "1975",
+   "legacy_ship_id": 78,
+   "legacy_name": "Oceanus"
+  },
+  {
+   "vessel_id": "MV-1063",
+   "field": "len",
+   "existing": 84.0,
+   "legacy": 83.5,
+   "legacy_ship_id": 80,
+   "legacy_name": "Thomas G. Thompson"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "field": "len",
+   "existing": 83.0,
+   "legacy": 83.2,
+   "legacy_ship_id": 5,
+   "legacy_name": "Roger Revelle"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "field": "built",
+   "existing": "1976",
+   "legacy": "1975",
+   "legacy_ship_id": 81,
+   "legacy_name": "Wecoma"
+  },
+  {
+   "vessel_id": "MV-0344",
+   "field": "ices",
+   "existing": "58G2",
+   "legacy": "LMEL",
+   "legacy_ship_id": 109,
+   "legacy_name": "G. O. Sars"
+  },
+  {
+   "vessel_id": "MV-0624",
+   "field": "ices",
+   "existing": "58M2",
+   "legacy": "58MS",
+   "legacy_ship_id": 110,
+   "legacy_name": "Michael Sars"
+  },
+  {
+   "vessel_id": "MV-0986",
+   "field": "built",
+   "existing": "2001",
+   "legacy": "1973",
+   "legacy_ship_id": 372,
+   "legacy_name": "Shunyo Maru"
+  },
+  {
+   "vessel_id": "MV-0986",
+   "field": "len",
+   "existing": 66.3,
+   "legacy": 47.8,
+   "legacy_ship_id": 372,
+   "legacy_name": "Shunyo Maru"
+  },
+  {
+   "vessel_id": "MV-0986",
+   "field": "gt",
+   "existing": "887",
+   "legacy": "396",
+   "legacy_ship_id": 372,
+   "legacy_name": "Shunyo Maru"
+  },
+  {
+   "vessel_id": "MV-1079",
+   "field": "built",
+   "existing": "1981",
+   "legacy": "1980",
+   "legacy_ship_id": 153,
+   "legacy_name": "Tommy Munro"
+  },
+  {
+   "vessel_id": "MV-0977",
+   "field": "ices",
+   "existing": "49JX",
+   "legacy": "49IN",
+   "legacy_ship_id": 364,
+   "legacy_name": "Shinyo Maru"
+  },
+  {
+   "vessel_id": "MV-0977",
+   "field": "built",
+   "existing": "2016",
+   "legacy": "1984",
+   "legacy_ship_id": 364,
+   "legacy_name": "Shinyo Maru"
+  },
+  {
+   "vessel_id": "MV-0977",
+   "field": "len",
+   "existing": 64.55,
+   "legacy": 60.0,
+   "legacy_ship_id": 364,
+   "legacy_name": "Shinyo Maru"
+  },
+  {
+   "vessel_id": "MV-0977",
+   "field": "gt",
+   "existing": "986",
+   "legacy": "936",
+   "legacy_ship_id": 364,
+   "legacy_name": "Shinyo Maru"
+  },
+  {
+   "vessel_id": "MV-0978",
+   "field": "ices",
+   "existing": "49ZQ",
+   "legacy": "49ZS",
+   "legacy_ship_id": 365,
+   "legacy_name": "Shirase"
+  },
+  {
+   "vessel_id": "MV-0979",
+   "field": "ices",
+   "existing": "49UW",
+   "legacy": "49FV",
+   "legacy_ship_id": 366,
+   "legacy_name": "Shirochidori"
+  },
+  {
+   "vessel_id": "MV-0979",
+   "field": "built",
+   "existing": "2000",
+   "legacy": "1987",
+   "legacy_ship_id": 366,
+   "legacy_name": "Shirochidori"
+  },
+  {
+   "vessel_id": "MV-0734",
+   "field": "ices",
+   "existing": "33V1",
+   "legacy": "33KM",
+   "legacy_ship_id": 88,
+   "legacy_name": "Ka'Imimoana"
+  },
+  {
+   "vessel_id": "MV-0734",
+   "field": "built",
+   "existing": "1989",
+   "legacy": "1988",
+   "legacy_ship_id": 88,
+   "legacy_name": "Ka'Imimoana"
+  },
+  {
+   "vessel_id": "MV-0876",
+   "field": "built",
+   "existing": "1968",
+   "legacy": "1967",
+   "legacy_ship_id": 90,
+   "legacy_name": "Rainier"
+  },
+  {
+   "vessel_id": "MV-0156",
+   "field": "built",
+   "existing": "1993",
+   "legacy": "1992",
+   "legacy_ship_id": 381,
+   "legacy_name": "Tokai Maru"
+  },
+  {
+   "vessel_id": "MV-1082",
+   "field": "built",
+   "existing": "2011",
+   "legacy": "1977",
+   "legacy_ship_id": 383,
+   "legacy_name": "Tosa Kaien-Maru"
+  },
+  {
+   "vessel_id": "MV-1082",
+   "field": "len",
+   "existing": 55.0,
+   "legacy": 50.1,
+   "legacy_ship_id": 383,
+   "legacy_name": "Tosa Kaien-Maru"
+  },
+  {
+   "vessel_id": "MV-1095",
+   "field": "built",
+   "existing": "2000",
+   "legacy": "1973",
+   "legacy_ship_id": 384,
+   "legacy_name": "Umitaka Maru"
+  },
+  {
+   "vessel_id": "MV-1095",
+   "field": "len",
+   "existing": 93.0,
+   "legacy": 79.0,
+   "legacy_ship_id": 384,
+   "legacy_name": "Umitaka Maru"
+  },
+  {
+   "vessel_id": "MV-1095",
+   "field": "gt",
+   "existing": "1886",
+   "legacy": "1828",
+   "legacy_ship_id": 384,
+   "legacy_name": "Umitaka Maru"
+  },
+  {
+   "vessel_id": "MV-0640",
+   "field": "len",
+   "existing": 36.0,
+   "legacy": 42.2,
+   "legacy_ship_id": 350,
+   "legacy_name": "Miyazaki Maru"
+  },
+  {
+   "vessel_id": "MV-0234",
+   "field": "built",
+   "existing": "2026",
+   "legacy": "1988",
+   "legacy_ship_id": 118,
+   "legacy_name": "Corystes"
+  },
+  {
+   "vessel_id": "MV-0817",
+   "field": "cs",
+   "existing": "NRUO",
+   "legacy": "WAGB11",
+   "legacy_ship_id": 163,
+   "legacy_name": "Polar Sea"
+  },
+  {
+   "vessel_id": "MV-0817",
+   "field": "len",
+   "existing": 122.0,
+   "legacy": 121.6,
+   "legacy_ship_id": 163,
+   "legacy_name": "Polar Sea"
+  },
+  {
+   "vessel_id": "MV-0502",
+   "field": "gt",
+   "existing": "3350",
+   "legacy": "3176",
+   "legacy_ship_id": 339,
+   "legacy_name": "Kaiyo (JAMSTEC)"
+  },
+  {
+   "vessel_id": "MV-1057",
+   "field": "ices",
+   "existing": "4963",
+   "legacy": "49PX",
+   "legacy_ship_id": 380,
+   "legacy_name": "Tenyo Maru"
+  },
+  {
+   "vessel_id": "MV-1057",
+   "field": "built",
+   "existing": "2017",
+   "legacy": "1983",
+   "legacy_ship_id": 380,
+   "legacy_name": "Tenyo Maru"
+  },
+  {
+   "vessel_id": "MV-1057",
+   "field": "len",
+   "existing": 64.7,
+   "legacy": 57.1,
+   "legacy_ship_id": 380,
+   "legacy_name": "Tenyo Maru"
+  },
+  {
+   "vessel_id": "MV-1057",
+   "field": "gt",
+   "existing": "995",
+   "legacy": "877",
+   "legacy_ship_id": 380,
+   "legacy_name": "Tenyo Maru"
+  },
+  {
+   "vessel_id": "MV-1007",
+   "field": "built",
+   "existing": "1994",
+   "legacy": "1970",
+   "legacy_ship_id": 373,
+   "legacy_name": "Soyo Maru"
+  },
+  {
+   "vessel_id": "MV-1007",
+   "field": "gt",
+   "existing": "892",
+   "legacy": "928",
+   "legacy_ship_id": 373,
+   "legacy_name": "Soyo Maru"
+  },
+  {
+   "vessel_id": "MV-1046",
+   "field": "gt",
+   "existing": "2400",
+   "legacy": "2600",
+   "legacy_ship_id": 376,
+   "legacy_name": "Takuyo"
+  },
+  {
+   "vessel_id": "MV-0678",
+   "field": "gt",
+   "existing": "1739",
+   "legacy": "1553",
+   "legacy_ship_id": 352,
+   "legacy_name": "Natsushima"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "field": "built",
+   "existing": "1970",
+   "legacy": "1968",
+   "legacy_ship_id": 9,
+   "legacy_name": "Knorr"
+  },
+  {
+   "vessel_id": "MV-0177",
+   "field": "cs",
+   "existing": "WRZ8934",
+   "legacy": "WRZ934",
+   "legacy_ship_id": 10,
+   "legacy_name": "Cape Hatteras"
+  },
+  {
+   "vessel_id": "MV-0285",
+   "field": "gt",
+   "existing": "288.19",
+   "legacy": "288.2",
+   "legacy_ship_id": 11,
+   "legacy_name": "Edwin Link"
+  },
+  {
+   "vessel_id": "MV-0391",
+   "field": "gt",
+   "existing": "4073",
+   "legacy": "3991",
+   "legacy_ship_id": 39,
+   "legacy_name": "Hakuho Maru"
+  },
+  {
+   "vessel_id": "MV-0651",
+   "field": "len",
+   "existing": 70.0,
+   "legacy": 231.0,
+   "legacy_ship_id": 250,
+   "legacy_name": "Mt Mitchell"
+  },
+  {
+   "vessel_id": "MV-0046",
+   "field": "ices",
+   "existing": "06A6",
+   "legacy": "06AK",
+   "legacy_ship_id": 253,
+   "legacy_name": "Alkor"
+  },
+  {
+   "vessel_id": "MV-0046",
+   "field": "len",
+   "existing": 54.6,
+   "legacy": 55.2,
+   "legacy_ship_id": 253,
+   "legacy_name": "Alkor"
+  },
+  {
+   "vessel_id": "MV-0107",
+   "field": "ices",
+   "existing": "06A7",
+   "legacy": "06A3",
+   "legacy_ship_id": 254,
+   "legacy_name": "Atair"
+  },
+  {
+   "vessel_id": "MV-0337",
+   "field": "ices",
+   "existing": "06G2",
+   "legacy": "06GA",
+   "legacy_ship_id": 255,
+   "legacy_name": "Gauss"
+  },
+  {
+   "vessel_id": "MV-0622",
+   "field": "ices",
+   "existing": "06M3",
+   "legacy": "06MT",
+   "legacy_ship_id": 258,
+   "legacy_name": "Meteor"
+  },
+  {
+   "vessel_id": "MV-0766",
+   "field": "ices",
+   "existing": "49OX",
+   "legacy": "49OS",
+   "legacy_ship_id": 355,
+   "legacy_name": "Oshoro Maru"
+  },
+  {
+   "vessel_id": "MV-0766",
+   "field": "built",
+   "existing": "2014",
+   "legacy": "1983",
+   "legacy_ship_id": 355,
+   "legacy_name": "Oshoro Maru"
+  },
+  {
+   "vessel_id": "MV-0766",
+   "field": "len",
+   "existing": 78.0,
+   "legacy": 72.8,
+   "legacy_ship_id": 355,
+   "legacy_name": "Oshoro Maru"
+  },
+  {
+   "vessel_id": "MV-0901",
+   "field": "ices",
+   "existing": "49UP",
+   "legacy": "49RY",
+   "legacy_ship_id": 357,
+   "legacy_name": "Ryofu Maru"
+  },
+  {
+   "vessel_id": "MV-0920",
+   "field": "ices",
+   "existing": "495R",
+   "legacy": "491R",
+   "legacy_ship_id": 358,
+   "legacy_name": "Satsumaseiun Maru"
+  },
+  {
+   "vessel_id": "MV-0920",
+   "field": "built",
+   "existing": "2022",
+   "legacy": "1988",
+   "legacy_ship_id": 358,
+   "legacy_name": "Satsumaseiun Maru"
+  },
+  {
+   "vessel_id": "MV-0920",
+   "field": "len",
+   "existing": 65.0,
+   "legacy": 52.0,
+   "legacy_ship_id": 358,
+   "legacy_name": "Satsumaseiun Maru"
+  },
+  {
+   "vessel_id": "MV-0949",
+   "field": "len",
+   "existing": 50.9,
+   "legacy": 51.4,
+   "legacy_ship_id": 361,
+   "legacy_name": "Seisui Maru"
+  },
+  {
+   "vessel_id": "MV-0982",
+   "field": "ices",
+   "existing": "49U7",
+   "legacy": "492S",
+   "legacy_ship_id": 481,
+   "legacy_name": "Shoyo"
+  },
+  {
+   "vessel_id": "MV-0982",
+   "field": "gt",
+   "existing": "3000",
+   "legacy": "3128",
+   "legacy_ship_id": 481,
+   "legacy_name": "Shoyo"
+  },
+  {
+   "vessel_id": "MV-0618",
+   "field": "gt",
+   "existing": "550",
+   "legacy": "621",
+   "legacy_ship_id": 347,
+   "legacy_name": "Meiyo"
+  },
+  {
+   "vessel_id": "MV-1086",
+   "field": "ices",
+   "existing": "64T2",
+   "legacy": "PBVO",
+   "legacy_ship_id": 101,
+   "legacy_name": "Tridens"
+  },
+  {
+   "vessel_id": "MV-0295",
+   "field": "built",
+   "existing": "1976",
+   "legacy": "1993",
+   "legacy_ship_id": 122,
+   "legacy_name": "Endeavor"
+  },
+  {
+   "vessel_id": "MV-1048",
+   "field": "gt",
+   "existing": "2291",
+   "legacy": "2282",
+   "legacy_ship_id": 104,
+   "legacy_name": "Tangaroa"
+  },
+  {
+   "vessel_id": "MV-0349",
+   "field": "len",
+   "existing": 37.0,
+   "legacy": 37.2,
+   "legacy_ship_id": 470,
+   "legacy_name": "Garcia del Cid"
+  },
+  {
+   "vessel_id": "MV-0313",
+   "field": "gt",
+   "existing": "24.99",
+   "legacy": "25.0",
+   "legacy_ship_id": 494,
+   "legacy_name": "Fangst"
+  },
+  {
+   "vessel_id": "MV-0501",
+   "field": "ices",
+   "existing": "49F5",
+   "legacy": "49XK",
+   "legacy_ship_id": 340,
+   "legacy_name": "Kaiyo"
+  },
+  {
+   "vessel_id": "MV-0503",
+   "field": "ices",
+   "existing": "490S",
+   "legacy": "49K6",
+   "legacy_ship_id": 341,
+   "legacy_name": "Kaiyo Maru"
+  },
+  {
+   "vessel_id": "MV-0814",
+   "field": "gt",
+   "existing": "1646.49",
+   "legacy": "1646.5",
+   "legacy_ship_id": 162,
+   "legacy_name": "Polar Duke"
+  },
+  {
+   "vessel_id": "MV-0742",
+   "field": "ices",
+   "existing": "RUP4",
+   "legacy": "90CR",
+   "legacy_ship_id": 428,
+   "legacy_name": "Ocher"
+  },
+  {
+   "vessel_id": "MV-0425",
+   "field": "ices",
+   "existing": "658O",
+   "legacy": "31HU",
+   "legacy_ship_id": 112,
+   "legacy_name": "Humboldt"
+  },
+  {
+   "vessel_id": "MV-0309",
+   "field": "cs",
+   "existing": "WDL9255",
+   "legacy": "WCZ6292",
+   "legacy_ship_id": 86,
+   "legacy_name": "Walton Smith"
+  },
+  {
+   "vessel_id": "MV-0339",
+   "field": "ices",
+   "existing": "4936",
+   "legacy": "49FK",
+   "legacy_ship_id": 331,
+   "legacy_name": "Fukushima Maru"
+  },
+  {
+   "vessel_id": "MV-0339",
+   "field": "built",
+   "existing": "2017",
+   "legacy": "1985",
+   "legacy_ship_id": 331,
+   "legacy_name": "Fukushima Maru"
+  },
+  {
+   "vessel_id": "MV-0339",
+   "field": "len",
+   "existing": 64.0,
+   "legacy": 55.5,
+   "legacy_ship_id": 331,
+   "legacy_name": "Fukushima Maru"
+  },
+  {
+   "vessel_id": "MV-0392",
+   "field": "len",
+   "existing": 100.0,
+   "legacy": 40.8,
+   "legacy_ship_id": 332,
+   "legacy_name": "Hakusan Maru"
+  },
+  {
+   "vessel_id": "MV-0414",
+   "field": "cs",
+   "existing": "JEEB",
+   "legacy": "8LRY",
+   "legacy_ship_id": 333,
+   "legacy_name": "Hokko Maru"
+  },
+  {
+   "vessel_id": "MV-0414",
+   "field": "ices",
+   "existing": "49I1",
+   "legacy": "49H5",
+   "legacy_ship_id": 333,
+   "legacy_name": "Hokko Maru"
+  },
+  {
+   "vessel_id": "MV-0414",
+   "field": "built",
+   "existing": "2004",
+   "legacy": "1976",
+   "legacy_ship_id": 333,
+   "legacy_name": "Hokko Maru"
+  },
+  {
+   "vessel_id": "MV-0414",
+   "field": "len",
+   "existing": 64.73,
+   "legacy": 49.7,
+   "legacy_ship_id": 333,
+   "legacy_name": "Hokko Maru"
+  },
+  {
+   "vessel_id": "MV-0414",
+   "field": "gt",
+   "existing": "902",
+   "legacy": "466.5",
+   "legacy_ship_id": 333,
+   "legacy_name": "Hokko Maru"
+  },
+  {
+   "vessel_id": "MV-0415",
+   "field": "ices",
+   "existing": "49YQ",
+   "legacy": "49HO",
+   "legacy_ship_id": 334,
+   "legacy_name": "Hokusei Maru"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "cs",
+   "existing": "WDR5050",
+   "legacy": "WSC2276",
+   "legacy_ship_id": 2,
+   "legacy_name": "Point Sur"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "ices",
+   "existing": "32P0",
+   "legacy": "32PO",
+   "legacy_ship_id": 2,
+   "legacy_name": "Point Sur"
+  },
+  {
+   "vessel_id": "MV-0812",
+   "field": "built",
+   "existing": "1980",
+   "legacy": "1981",
+   "legacy_ship_id": 2,
+   "legacy_name": "Point Sur"
+  },
+  {
+   "vessel_id": "MV-0667",
+   "field": "ices",
+   "existing": "18QK",
+   "legacy": "18HU",
+   "legacy_ship_id": 4,
+   "legacy_name": "Hudson (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0667",
+   "field": "built",
+   "existing": "2024",
+   "legacy": "1963",
+   "legacy_ship_id": 4,
+   "legacy_name": "Hudson (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0667",
+   "field": "len",
+   "existing": 87.9,
+   "legacy": 90.4,
+   "legacy_ship_id": 4,
+   "legacy_name": "Hudson (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0408",
+   "field": "built",
+   "existing": "1990",
+   "legacy": "1991",
+   "legacy_ship_id": 47,
+   "legacy_name": "Hesperides"
+  },
+  {
+   "vessel_id": "MV-0408",
+   "field": "len",
+   "existing": 82.0,
+   "legacy": 82.5,
+   "legacy_ship_id": 47,
+   "legacy_name": "Hesperides"
+  },
+  {
+   "vessel_id": "MV-0729",
+   "field": "ices",
+   "existing": "74OA",
+   "legacy": "74AB",
+   "legacy_ship_id": 266,
+   "legacy_name": "Charles Darwin"
+  },
+  {
+   "vessel_id": "MV-0729",
+   "field": "len",
+   "existing": 69.0,
+   "legacy": 69.4,
+   "legacy_ship_id": 266,
+   "legacy_name": "Charles Darwin"
+  },
+  {
+   "vessel_id": "MV-0464",
+   "field": "built",
+   "existing": "2024",
+   "legacy": "1971",
+   "legacy_ship_id": 282,
+   "legacy_name": "Ji Di"
+  },
+  {
+   "vessel_id": "MV-0464",
+   "field": "len",
+   "existing": 90.0,
+   "legacy": 152.4,
+   "legacy_ship_id": 282,
+   "legacy_name": "Ji Di"
+  },
+  {
+   "vessel_id": "MV-0928",
+   "field": "ices",
+   "existing": "748S",
+   "legacy": "74SC",
+   "legacy_ship_id": 58,
+   "legacy_name": "Scotia"
+  },
+  {
+   "vessel_id": "MV-0082",
+   "field": "ices",
+   "existing": "34A3",
+   "legacy": "34AR",
+   "legacy_ship_id": 61,
+   "legacy_name": "Aranda"
+  },
+  {
+   "vessel_id": "MV-0082",
+   "field": "len",
+   "existing": 66.3,
+   "legacy": 59.8,
+   "legacy_ship_id": 61,
+   "legacy_name": "Aranda"
+  },
+  {
+   "vessel_id": "MV-0082",
+   "field": "gt",
+   "existing": "1969",
+   "legacy": "1740",
+   "legacy_ship_id": 61,
+   "legacy_name": "Aranda"
+  },
+  {
+   "vessel_id": "MV-0011",
+   "field": "cs",
+   "existing": "ZUAB",
+   "legacy": "ZAUB",
+   "legacy_ship_id": 63,
+   "legacy_name": "Africana"
+  },
+  {
+   "vessel_id": "MV-0011",
+   "field": "gt",
+   "existing": "2471.11",
+   "legacy": "2471.1",
+   "legacy_ship_id": 63,
+   "legacy_name": "Africana"
+  },
+  {
+   "vessel_id": "MV-0013",
+   "field": "gt",
+   "existing": "6122",
+   "legacy": "6123.0",
+   "legacy_ship_id": 64,
+   "legacy_name": "Agulhas"
+  },
+  {
+   "vessel_id": "MV-0101",
+   "field": "ices",
+   "existing": "46AS",
+   "legacy": "46FR",
+   "legacy_ship_id": 181,
+   "legacy_name": "Arni Fridriksson"
+  },
+  {
+   "vessel_id": "MV-0101",
+   "field": "built",
+   "existing": "2003",
+   "legacy": "2000",
+   "legacy_ship_id": 181,
+   "legacy_name": "Arni Fridriksson"
+  },
+  {
+   "vessel_id": "MV-0101",
+   "field": "gt",
+   "existing": "2333",
+   "legacy": "2233",
+   "legacy_ship_id": 181,
+   "legacy_name": "Arni Fridriksson"
+  },
+  {
+   "vessel_id": "MV-0022",
+   "field": "cs",
+   "existing": "UAUN",
+   "legacy": "UKLP",
+   "legacy_ship_id": 209,
+   "legacy_name": "Akademik Ioffe"
+  },
+  {
+   "vessel_id": "MV-0022",
+   "field": "ices",
+   "existing": "RUAI",
+   "legacy": "90KD",
+   "legacy_ship_id": 209,
+   "legacy_name": "Akademik Ioffe"
+  },
+  {
+   "vessel_id": "MV-0139",
+   "field": "len",
+   "existing": 21.5,
+   "legacy": 24.7,
+   "legacy_ship_id": 220,
+   "legacy_name": "Bellows"
+  },
+  {
+   "vessel_id": "MV-0139",
+   "field": "gt",
+   "existing": "90",
+   "legacy": "89",
+   "legacy_ship_id": 220,
+   "legacy_name": "Bellows"
+  },
+  {
+   "vessel_id": "MV-0894",
+   "field": "built",
+   "existing": "1997",
+   "legacy": "1996",
+   "legacy_ship_id": 221,
+   "legacy_name": "Ronald H. Brown"
+  },
+  {
+   "vessel_id": "MV-0203",
+   "field": "built",
+   "existing": "2006",
+   "legacy": "1975",
+   "legacy_ship_id": 327,
+   "legacy_name": "Chishio Maru"
+  },
+  {
+   "vessel_id": "MV-0203",
+   "field": "len",
+   "existing": 50.0,
+   "legacy": 49.3,
+   "legacy_ship_id": 327,
+   "legacy_name": "Chishio Maru"
+  },
+  {
+   "vessel_id": "MV-0111",
+   "field": "ices",
+   "existing": "RUJB",
+   "legacy": "RUAL",
+   "legacy_ship_id": 196,
+   "legacy_name": "Atlantida"
+  },
+  {
+   "vessel_id": "MV-0310",
+   "field": "built",
+   "existing": "1968",
+   "legacy": "1967",
+   "legacy_ship_id": 231,
+   "legacy_name": "Fairweather"
+  },
+  {
+   "vessel_id": "MV-0318",
+   "field": "ices",
+   "existing": "33WW",
+   "legacy": "318L",
+   "legacy_ship_id": 232,
+   "legacy_name": "Ferrel"
+  },
+  {
+   "vessel_id": "MV-0382",
+   "field": "gt",
+   "existing": "106.31",
+   "legacy": "106.3",
+   "legacy_ship_id": 238,
+   "legacy_name": "Gwen Drez"
+  },
+  {
+   "vessel_id": "MV-0398",
+   "field": "cs",
+   "existing": "NEPP",
+   "legacy": "WAGB20",
+   "legacy_ship_id": 241,
+   "legacy_name": "Healy"
+  },
+  {
+   "vessel_id": "MV-0398",
+   "field": "ices",
+   "existing": "33HQ",
+   "legacy": "32H1",
+   "legacy_ship_id": 241,
+   "legacy_name": "Healy"
+  },
+  {
+   "vessel_id": "MV-0025",
+   "field": "ices",
+   "existing": "RUBP",
+   "legacy": "90BP",
+   "legacy_ship_id": 31,
+   "legacy_name": "Akademik Mstislav Keldysh"
+  },
+  {
+   "vessel_id": "MV-0844",
+   "field": "len",
+   "existing": 71.0,
+   "legacy": 71.6,
+   "legacy_ship_id": 32,
+   "legacy_name": "Professor Khromov"
+  },
+  {
+   "vessel_id": "MV-1060",
+   "field": "ices",
+   "existing": "35HT",
+   "legacy": "35TH",
+   "legacy_ship_id": 33,
+   "legacy_name": "Thalassa"
+  },
+  {
+   "vessel_id": "MV-1060",
+   "field": "len",
+   "existing": 73.7,
+   "legacy": 74.5,
+   "legacy_ship_id": 33,
+   "legacy_name": "Thalassa"
+  },
+  {
+   "vessel_id": "MV-0288",
+   "field": "ices",
+   "existing": "08AH",
+   "legacy": "08EA",
+   "legacy_ship_id": 36,
+   "legacy_name": "El Austral"
+  },
+  {
+   "vessel_id": "MV-0028",
+   "field": "ices",
+   "existing": "RUSG",
+   "legacy": "90AV",
+   "legacy_ship_id": 454,
+   "legacy_name": "Akademik Sergey Vavilov"
+  },
+  {
+   "vessel_id": "MV-0961",
+   "field": "gt",
+   "existing": "288.19",
+   "legacy": "288.2",
+   "legacy_ship_id": 460,
+   "legacy_name": "Seward Johnson II"
+  },
+  {
+   "vessel_id": "MV-1113",
+   "field": "gt",
+   "existing": "40.12",
+   "legacy": "40.1",
+   "legacy_ship_id": 541,
+   "legacy_name": "Vigilance"
+  },
+  {
+   "vessel_id": "MV-0631",
+   "field": "gt",
+   "existing": "165.95",
+   "legacy": "165.9",
+   "legacy_ship_id": 551,
+   "legacy_name": "Minibex"
+  },
+  {
+   "vessel_id": "MV-0632",
+   "field": "built",
+   "existing": "1997",
+   "legacy": "1969",
+   "legacy_ship_id": 567,
+   "legacy_name": "Mirai"
+  },
+  {
+   "vessel_id": "MV-0632",
+   "field": "gt",
+   "existing": "8706",
+   "legacy": "8687",
+   "legacy_ship_id": 567,
+   "legacy_name": "Mirai"
+  },
+  {
+   "vessel_id": "MV-1131",
+   "field": "gt",
+   "existing": "51.31",
+   "legacy": "51.3",
+   "legacy_ship_id": 542,
+   "legacy_name": "Water Guardian"
+  },
+  {
+   "vessel_id": "MV-0746",
+   "field": "gt",
+   "existing": "186.66",
+   "legacy": "186.7",
+   "legacy_ship_id": 504,
+   "legacy_name": "Odyssey"
+  },
+  {
+   "vessel_id": "MV-0884",
+   "field": "built",
+   "existing": "1962",
+   "legacy": "1963",
+   "legacy_ship_id": 505,
+   "legacy_name": "Richardson Point"
+  },
+  {
+   "vessel_id": "MV-0832",
+   "field": "gt",
+   "existing": "390",
+   "legacy": "350",
+   "legacy_ship_id": 507,
+   "legacy_name": "Prince Madog"
+  },
+  {
+   "vessel_id": "MV-0226",
+   "field": "len",
+   "existing": 27.0,
+   "legacy": 23.3,
+   "legacy_ship_id": 515,
+   "legacy_name": "Connecticut"
+  },
+  {
+   "vessel_id": "MV-0141",
+   "field": "gt",
+   "existing": "46.25",
+   "legacy": "46.2",
+   "legacy_ship_id": 519,
+   "legacy_name": "Bernicia"
+  },
+  {
+   "vessel_id": "MV-0543",
+   "field": "len",
+   "existing": 72.0,
+   "legacy": 65.0,
+   "legacy_ship_id": 531,
+   "legacy_name": "L'Astrolabe"
+  },
+  {
+   "vessel_id": "MV-0666",
+   "field": "built",
+   "existing": "1997",
+   "legacy": "1996",
+   "legacy_ship_id": 534,
+   "legacy_name": "Mytilus"
+  },
+  {
+   "vessel_id": "MV-0939",
+   "field": "gt",
+   "existing": "49.79",
+   "legacy": "49.8",
+   "legacy_ship_id": 537,
+   "legacy_name": "Sea vigil"
+  },
+  {
+   "vessel_id": "MV-0655",
+   "field": "cs",
+   "existing": "5ZZI",
+   "legacy": "ORBB",
+   "legacy_ship_id": 544,
+   "legacy_name": "Zeeleeuw"
+  },
+  {
+   "vessel_id": "MV-0739",
+   "field": "gt",
+   "existing": "64.12",
+   "legacy": "64.1",
+   "legacy_ship_id": 592,
+   "legacy_name": "Oceanograf 2"
+  },
+  {
+   "vessel_id": "MV-1130",
+   "field": "len",
+   "existing": 63.1,
+   "legacy": 64.5,
+   "legacy_ship_id": 598,
+   "legacy_name": "Walther Herwig III"
+  },
+  {
+   "vessel_id": "MV-0757",
+   "field": "gt",
+   "existing": "28.34",
+   "legacy": "28.3",
+   "legacy_ship_id": 686,
+   "legacy_name": "Ophelia"
+  },
+  {
+   "vessel_id": "MV-0621",
+   "field": "gt",
+   "existing": "147.71",
+   "legacy": "147.7",
+   "legacy_ship_id": 652,
+   "legacy_name": "Mestre Costeiro"
+  },
+  {
+   "vessel_id": "MV-0395",
+   "field": "gt",
+   "existing": "48.06",
+   "legacy": "48.1",
+   "legacy_ship_id": 659,
+   "legacy_name": "Harry Borthen I"
+  },
+  {
+   "vessel_id": "MV-0106",
+   "field": "gt",
+   "existing": "49.83",
+   "legacy": "49.8",
+   "legacy_ship_id": 672,
+   "legacy_name": "Astrea"
+  },
+  {
+   "vessel_id": "MV-1053",
+   "field": "gt",
+   "existing": "24.53",
+   "legacy": "24.5",
+   "legacy_ship_id": 673,
+   "legacy_name": "Tecnopesca I"
+  },
+  {
+   "vessel_id": "MV-1062",
+   "field": "gt",
+   "existing": "199.46",
+   "legacy": "199.5",
+   "legacy_ship_id": 674,
+   "legacy_name": "Thetis"
+  },
+  {
+   "vessel_id": "MV-0181",
+   "field": "built",
+   "existing": "2004",
+   "legacy": "2003",
+   "legacy_ship_id": 680,
+   "legacy_name": "Capella"
+  },
+  {
+   "vessel_id": "MV-0826",
+   "field": "len",
+   "existing": 107.6,
+   "legacy": 105.0,
+   "legacy_ship_id": 709,
+   "legacy_name": "Pourquoi pas?"
+  },
+  {
+   "vessel_id": "MV-0117",
+   "field": "gt",
+   "existing": "32.41",
+   "legacy": "32.4",
+   "legacy_ship_id": 706,
+   "legacy_name": "Aurelia"
+  },
+  {
+   "vessel_id": "MV-0480",
+   "field": "cs",
+   "existing": "5BMM3",
+   "legacy": "D5BC",
+   "legacy_ship_id": 720,
+   "legacy_name": "JOIDES Resolution "
+  },
+  {
+   "vessel_id": "MV-0480",
+   "field": "gt",
+   "existing": "8817.08",
+   "legacy": "8817.1",
+   "legacy_ship_id": 720,
+   "legacy_name": "JOIDES Resolution "
+  },
+  {
+   "vessel_id": "MV-0657",
+   "field": "built",
+   "existing": "1969",
+   "legacy": "1966",
+   "legacy_ship_id": 603,
+   "legacy_name": "Muikku"
+  },
+  {
+   "vessel_id": "MV-0201",
+   "field": "built",
+   "existing": "2005",
+   "legacy": "2002",
+   "legacy_ship_id": 608,
+   "legacy_name": "Chikyu"
+  },
+  {
+   "vessel_id": "MV-0201",
+   "field": "gt",
+   "existing": "56752",
+   "legacy": "57500",
+   "legacy_ship_id": 608,
+   "legacy_name": "Chikyu"
+  },
+  {
+   "vessel_id": "MV-0482",
+   "field": "gt",
+   "existing": "30.01",
+   "legacy": "30.0",
+   "legacy_ship_id": 610,
+   "legacy_name": "José Mª Navaz"
+  },
+  {
+   "vessel_id": "MV-0483",
+   "field": "gt",
+   "existing": "31.26",
+   "legacy": "31.3",
+   "legacy_ship_id": 611,
+   "legacy_name": "José Rioja"
+  },
+  {
+   "vessel_id": "MV-0588",
+   "field": "gt",
+   "existing": "29.58",
+   "legacy": "29.6",
+   "legacy_ship_id": 612,
+   "legacy_name": "Lura"
+  },
+  {
+   "vessel_id": "MV-0749",
+   "field": "gt",
+   "existing": "63.55",
+   "legacy": "63.5",
+   "legacy_ship_id": 613,
+   "legacy_name": "Odón de Buen"
+  },
+  {
+   "vessel_id": "MV-0067",
+   "field": "gt",
+   "existing": "40.71",
+   "legacy": "40.7",
+   "legacy_ship_id": 620,
+   "legacy_name": "Antedon II"
+  },
+  {
+   "vessel_id": "MV-1041",
+   "field": "len",
+   "existing": 12.9,
+   "legacy": 12.5,
+   "legacy_ship_id": 624,
+   "legacy_name": "Sépia II"
+  },
+  {
+   "vessel_id": "MV-0306",
+   "field": "cs",
+   "existing": "C6SE4",
+   "legacy": "ELXW5",
+   "legacy_ship_id": 638,
+   "legacy_name": "Explorer of the Seas"
+  },
+  {
+   "vessel_id": "MV-0887",
+   "field": "gt",
+   "existing": "104.44",
+   "legacy": "104.4",
+   "legacy_ship_id": 628,
+   "legacy_name": "Roagan"
+  },
+  {
+   "vessel_id": "MV-0229",
+   "field": "built",
+   "existing": "1971",
+   "legacy": "1974",
+   "legacy_ship_id": 925,
+   "legacy_name": "Coral Sea"
+  },
+  {
+   "vessel_id": "MV-0393",
+   "field": "len",
+   "existing": 27.8,
+   "legacy": 21.0,
+   "legacy_ship_id": 732,
+   "legacy_name": "Hamashio"
+  },
+  {
+   "vessel_id": "MV-0393",
+   "field": "gt",
+   "existing": "62",
+   "legacy": "27",
+   "legacy_ship_id": 732,
+   "legacy_name": "Hamashio"
+  },
+  {
+   "vessel_id": "MV-0758",
+   "field": "gt",
+   "existing": "73.98",
+   "legacy": "74.0",
+   "legacy_ship_id": 760,
+   "legacy_name": "Opilio (CCGS) "
+  },
+  {
+   "vessel_id": "MV-0964",
+   "field": "gt",
+   "existing": "29.82",
+   "legacy": "29.8",
+   "legacy_ship_id": 763,
+   "legacy_name": "Shark (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0351",
+   "field": "gt",
+   "existing": "56.64",
+   "legacy": "56.6",
+   "legacy_ship_id": 765,
+   "legacy_name": "GC-03 (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0236",
+   "field": "gt",
+   "existing": "92.05",
+   "legacy": "92.1",
+   "legacy_ship_id": 808,
+   "legacy_name": "Cove Isle (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0380",
+   "field": "gt",
+   "existing": "79.78",
+   "legacy": "79.8",
+   "legacy_ship_id": 820,
+   "legacy_name": "Gull Isle (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0572",
+   "field": "gt",
+   "existing": "459.94",
+   "legacy": "459.9",
+   "legacy_ship_id": 754,
+   "legacy_name": "Limnos (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0564",
+   "field": "len",
+   "existing": 38.0,
+   "legacy": 37.1,
+   "legacy_ship_id": 755,
+   "legacy_name": "Louis M. Lauzier (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0564",
+   "field": "gt",
+   "existing": "322.25",
+   "legacy": "322.2",
+   "legacy_ship_id": 755,
+   "legacy_name": "Louis M. Lauzier (CCGS)"
+  },
+  {
+   "vessel_id": "MV-0867",
+   "field": "gt",
+   "existing": "299.96",
+   "legacy": "300.0",
+   "legacy_ship_id": 756,
+   "legacy_name": "R. B. Young (CCGS) "
+  },
+  {
+   "vessel_id": "MV-0188",
+   "field": "gt",
+   "existing": "92.05",
+   "legacy": "92.1",
+   "legacy_ship_id": 803,
+   "legacy_name": "Caribou Isle (CCGS) "
+  },
+  {
+   "vessel_id": "MV-0159",
+   "field": "built",
+   "existing": "1995",
+   "legacy": "1996",
+   "legacy_ship_id": 882,
+   "legacy_name": "Bowditch (USNS)"
+  },
+  {
+   "vessel_id": "MV-0405",
+   "field": "built",
+   "existing": "1998",
+   "legacy": "1996",
+   "legacy_ship_id": 886,
+   "legacy_name": "Henson (USNS)"
+  },
+  {
+   "vessel_id": "MV-0810",
+   "field": "len",
+   "existing": 12.8,
+   "legacy": 13.1,
+   "legacy_ship_id": 949,
+   "legacy_name": "Pluteus"
+  },
+  {
+   "vessel_id": "MV-0315",
+   "field": "gt",
+   "existing": "52",
+   "legacy": "100",
+   "legacy_ship_id": 953,
+   "legacy_name": "Fay Slover"
+  },
+  {
+   "vessel_id": "MV-0473",
+   "field": "gt",
+   "existing": "34.49",
+   "legacy": "34.5",
+   "legacy_ship_id": 960,
+   "legacy_name": "John M. Kingsbury"
+  },
+  {
+   "vessel_id": "MV-0423",
+   "field": "gt",
+   "existing": "256",
+   "legacy": "495",
+   "legacy_ship_id": 969,
+   "legacy_name": "Hugh R. Sharp"
+  },
+  {
+   "vessel_id": "MV-0259",
+   "field": "len",
+   "existing": 19.8,
+   "legacy": 19.0,
+   "legacy_ship_id": 971,
+   "legacy_name": "Derek M. Baylis"
+  }
+ ],
+ "held_identifier_codes": [
+  {
+   "vessel_id": "MV-0577",
+   "legacy_ship_id": 301,
+   "legacy_name": "Livonia",
+   "field": "ices",
+   "value": "ESLW",
+   "reason": "ESLW may be a call sign, not an ICES platform code. Not written."
+  },
+  {
+   "vessel_id": "MV-0563",
+   "legacy_ship_id": 247,
+   "legacy_name": "Lee",
+   "field": "ices",
+   "value": "314J",
+   "reason": "ICES SHIPC held 314J as a named collision (Samuel P. Lee / Antares vs MV-0563 Lee). Existing empty ICES was kept. Not written."
+  },
+  {
+   "vessel_id": "MV-0844",
+   "legacy_ship_id": 32,
+   "legacy_name": "Professor Khromov",
+   "field": "ices",
+   "value": "90CI",
+   "reason": "Russia pass held PROFESSOR KHROMOV MV-0844 as a named collision (two valid IMOs, one call sign). Existing empty ICES was kept. Not written."
+  }
+ ],
+ "skipped_reserved": [],
+ "skipped_implausible": [
+  {
+   "reason": "length or gross tonnage outside the sanity range",
+   "examples": [
+    "Bartlett Length 6410 skipped",
+    "Super Phantom S2 Length 0.14 skipped",
+    "Polarstern Gross_Tons 17.3 skipped"
+   ]
+  }
+ ]
+}
