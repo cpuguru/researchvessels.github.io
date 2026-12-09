@@ -19,11 +19,38 @@
 .rv-scroll thead th{position:sticky;top:0;z-index:1}
 
 /* Maps: responsive heights. On the Where were ships page the map sits under the title, so height leaves room for nav plus the cruise-track intro. The right-hand tools column is not height-matched to the map; it grows with its content and the page scrolls. */
-#map{height:clamp(260px,48vh,640px);border-radius:var(--bs-border-radius-lg);border:1px solid var(--bs-border-color)}
+#map{position:relative;height:clamp(260px,48vh,640px);border-radius:var(--bs-border-radius-lg);border:1px solid var(--bs-border-color)}
 #map.rv-map-sm{height:clamp(260px,45vh,480px)}
 @media(min-width:992px){
  #map:not(.rv-map-sm){height:clamp(360px,calc(100vh - 19rem),640px)}
 }
+/* Year stepper over the map. Top center leaves the attribution corner and any corner zoom control clear. */
+.rv-map-year{
+ position:absolute;z-index:3;top:.4rem;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:.35rem;margin:0;padding:.15rem .35rem;
+ max-width:calc(100% - 5.5rem);
+ background:var(--bs-body-bg);color:var(--bs-body-color);
+ border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius-lg);
+ box-shadow:0 1px 2px color-mix(in srgb, var(--bs-body-color) 18%, transparent);
+ pointer-events:auto;
+}
+.rv-map-year-btn{
+ flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ display:inline-flex;align-items:center;justify-content:center;
+ background:var(--bs-body-bg);color:var(--bs-body-color);
+ border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius);
+}
+.rv-map-year-btn:hover:not(:disabled){background:var(--bs-secondary-bg)}
+.rv-map-year-btn:disabled{opacity:.38}
+.rv-map-year-arrow{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.rv-map-year-arrow-prev{border-right:10px solid currentColor}
+.rv-map-year-arrow-next{border-left:10px solid currentColor}
+.rv-map-year-readout{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:4.25rem;line-height:1.15;font-weight:700;text-align:center;
+}
+.rv-map-year-note{font-size:.7rem;font-weight:600;color:var(--bs-secondary-color)}
+.rv-map-year-note:empty{display:none}
 .legend span{display:inline-flex;align-items:center;gap:.35rem;margin-right:1rem;font-size:.85rem}
 /* UHDAS badges in the cruise list are real links. Give them a 24px target so they meet WCAG 2.2 target size when cruise tracks are on. */
 a.badge[data-adcp-cruise]{min-width:1.5rem;min-height:1.5rem;display:inline-flex;align-items:center;justify-content:center}

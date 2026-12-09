@@ -29,7 +29,16 @@
 </noscript>
 <div class="row g-3 align-items-start">
 <div class="col-12 col-lg-8">
-<div id="map" role="region" aria-label="Map of cruise tracks (R2R / NCEI) and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
+<div id="map" role="region" aria-label="Map of cruise tracks (R2R / NCEI) and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises.">
+ <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
+  <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
+  <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
+   <span id="map-year-value">2024</span>
+   <span id="map-year-note" class="rv-map-year-note"></span>
+  </span>
+  <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
+ </div>
+</div>
 <aside class="card rv-side mt-3" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
 <p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside>
 </div>
@@ -791,6 +800,57 @@ document.addEventListener('DOMContentLoaded',()=>{
    sel.insertBefore(o,before);
    have.add(v);
   });
+  syncMapYear();
+ }
+ /* Map year stepper. Steps the same #cm-year select, so loading stays in ensureTracks. Years come from the track year index once it has loaded, and from the select until then. Years with no file are not in that set. */
+ function mapYearChoices(){
+  const indexed=[...TRK_YEARS].filter(y=>/^\d{4}$/.test(y));
+  if(indexed.length)return indexed.sort((a,b)=>+a-+b);
+  const sel=$('cm-year');
+  if(!sel)return [];
+  return [...sel.options].map(o=>o.value).filter(v=>/^\d{4}$/.test(v)).sort((a,b)=>+a-+b);
+ }
+ function syncMapYear(){
+  const bar=$('map-year'),val=$('map-year-value'),note=$('map-year-note'),prev=$('map-year-prev'),next=$('map-year-next'),sel=$('cm-year');
+  if(!bar||!val||!prev||!next||!sel)return;
+  const years=mapYearChoices();
+  const v=sel.value||'';
+  const i=years.indexOf(v);
+  val.textContent=v||'All years';
+  if(!v){prev.disabled=!years.length;next.disabled=true}
+  else if(i<0){prev.disabled=true;next.disabled=true}
+  else{prev.disabled=i<=0;next.disabled=i>=years.length-1}
+  const loading=!!(TRK.on&&(TRK.busy||!trackYearReady(v)));
+  const fail=(TRK.failYears||[]).filter(y=>y!=='index');
+  const indexFail=!!(TRK.failYears&&TRK.failYears.indexOf('index')>=0);
+  const yearFail=!!(v&&fail.indexOf(v)>=0);
+  const hardFail=!!(TRK.on&&TRK.loaded&&!TRK.busy&&!TRK.ships.length&&(indexFail||yearFail||TRK.shownYear===(v||'')));
+  let msg='';
+  if(TRK.on&&loading)msg='Loading';
+  else if(TRK.on&&(indexFail||yearFail||hardFail))msg='Could not load';
+  if(note)note.textContent=msg;
+  if(TRK.on&&loading)bar.setAttribute('aria-busy','true');
+  else bar.removeAttribute('aria-busy');
+  bar.setAttribute('data-year',v||'all');
+ }
+ function stepMapYear(dir){
+  const sel=$('cm-year');if(!sel)return;
+  const shown=sel.value||'';
+  if(TRK.on&&TRK.busy&&!trackYearReady(shown))return;
+  const years=mapYearChoices();
+  if(!years.length)return;
+  let pick='';
+  if(!shown){if(dir<0)pick=years[years.length-1];else return}
+  else{
+   const i=years.indexOf(shown);
+   if(i<0)return;
+   const n=i+dir;
+   if(n<0||n>=years.length)return;
+   pick=years[n];
+  }
+  if(sel.value===pick)return;
+  sel.value=pick;
+  sel.dispatchEvent(new Event('change',{bubbles:true}));
  }
  function applyPendingTrackYear(){
   if(!pendingTrackYear)return;
@@ -1113,20 +1173,21 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('y0').disabled=$('y1').disabled=!(TRK.on&&ready);
   if(map&&map.getSource('trk'))map.getSource('trk').setData({type:'FeatureCollection',features:S});
   trkRecent();
-  if(!TRK.on){$('trk-panel').removeAttribute('aria-busy');if($('cm-year'))$('cm-year').removeAttribute('aria-busy');trkOff();trkResults();return}
+  if(!TRK.on){$('trk-panel').removeAttribute('aria-busy');if($('cm-year'))$('cm-year').removeAttribute('aria-busy');trkOff();trkResults();syncMapYear();return}
   if(!ready){
    if(!(TRK.busy&&(TRK.loadingYear==='*'||TRK.loadingYear===(year||''))))ensureTracks();
    trkStatus('Loading cruise tracks for '+trackLoadLabel(year)+'.');
    $('trk-panel').setAttribute('aria-busy','true');
    if($('cm-year'))$('cm-year').setAttribute('aria-busy','true');
-   trkResults();return;
+   trkResults();syncMapYear();return;
   }
   $('trk-panel').removeAttribute('aria-busy');
   if($('cm-year'))$('cm-year').removeAttribute('aria-busy');
-  if(!TRK.ships.length){trkStatus('The cruise-track files could not be loaded, so no tracks are drawn.');trkResults();return}
+  if(!TRK.ships.length){trkStatus('The cruise-track files could not be loaded, so no tracks are drawn.');trkResults();syncMapYear();return}
   const fail=(TRK.failYears||[]).filter(y=>y!=='index');
   trkStatus(S.length.toLocaleString()+' of '+TRK.fc.features.length.toLocaleString()+' imported cruise tracks drawn ('+yearLabel()+') for '+TRK.ships.map(s=>shipName(s.id)+' ('+s.n+')').join(', ')+'. Sources: R2R cruise navigation (CC0) and NCEI / NOAA Ocean Exploration (public domain).'+(TRK.jasadcp?' JASADCP shipboard ADCP tracks are included for cruises an R2R track does not already cover. NCEI says some of that data is CC0 1.0, not the whole set.':'')+' Click a track for its cruise.'+(fail.length?' Could not load tracks for '+fail.join(', ')+'.':'')+(TRK.failYears&&TRK.failYears.indexOf('index')>=0?' The track year index could not be loaded.':'')+(map?'':' The map library could not load, so only counts are shown.'));
   trkResults();
+  syncMapYear();
  }
  function trkResults(){
   const old=document.getElementById('trk-results');if(old)old.remove();if(!bbox)return;
@@ -1928,6 +1989,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }else timeApply(false);
   TW.fromDates=false;
   twRefresh();
+  syncMapYear();
  }
  function twAisDays(vid){
   if(!WW.ready||!vid)return 0;
@@ -2233,6 +2295,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  $('cm-clear').addEventListener('click',()=>cmClear(false));
  if($('cm-year'))$('cm-year').addEventListener('change',()=>twApplyYear(false));
+ if($('map-year-prev'))$('map-year-prev').addEventListener('click',()=>stepMapYear(-1));
+ if($('map-year-next'))$('map-year-next').addEventListener('click',()=>stepMapYear(1));
+ if($('map-year'))$('map-year').addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowLeft'){ev.preventDefault();stepMapYear(-1)}
+  else if(ev.key==='ArrowRight'){ev.preventDefault();stepMapYear(1)}
+ });
  $('cm-csv').addEventListener('click',twDownload);
  if(map)map.on('load',()=>{
   map.addSource('aisg',{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0});
