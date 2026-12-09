@@ -20,6 +20,8 @@
 
 `legacy_pi_review.json` is the 8 December 2026 shipsdb.mdb PI backfill review from `tools/fill_legacy_pi.py`. Empty `chief_scientist` cells were filled from `ship_sched` PI only when one PI matched the cruise. Existing UNOLS values were not overwritten. Conflicts (34) list the stored name beside the legacy PI. Year-long and other multi-PI rows stayed empty. After this fill, R2R cruise-id text matching reports one extra unmatched token (`WHG` on MV-0789) because that string now appears in a PI cell; no R2R links were added or removed.
 
+`legacy_import_review.json` is the shipsdb.mdb schedule import review from `tools/import_legacy_sched.py`. Five Tully rows were appended to John P. Tully MV-0476. 29 other missing `ship_sched` rows were held (Smith, Kaiyo Maru, Herwig, Sea Surveyor, undated Barnes and Oceanus). Rebased onto main after R2R Phase 1 links (#162, e490aefd). Existing cruise rows and PI fills were kept. Cell-level conflicts: 0.
+
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
 ## Underway sensors Stage A, 5 December 2026

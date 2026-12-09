@@ -1,0 +1,1558 @@
+{
+ "as_of": "2026-12-08",
+ "script": "tools/import_legacy_sched.py",
+ "source": "Legacy researchvessels.org database (shipsdb.mdb)",
+ "note": "Held ship_sched rows that were not copied into data/cruises.json, plus unmatched ships from old_Ship_sched and Cruise_plan_FY2002. Candidates are listed side by side. Nothing here was guessed. Rebased onto current main after R2R Phase 1 links. Existing cruise rows, PI fills, and R2R link cells were kept. Cell-level conflicts: 0.",
+ "counts": {
+  "ship_sched_rows": 25246,
+  "already_in_cruises": 25212,
+  "added": 5,
+  "held_ship_sched_groups": 6,
+  "held_ship_sched_rows": 29,
+  "conflicts": 0,
+  "old_ship_sched_rows": 3746,
+  "old_duplicate": 3019,
+  "old_older_or_alternate": 140,
+  "old_not_in_ship_sched": 510,
+  "plan_rows": 166,
+  "plan_planned": 166
+ },
+ "added": [
+  {
+   "vessel_id": "MV-0476",
+   "row": 0,
+   "schedID": 542529,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-01-13",
+   "end": "1997-01-17"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 1,
+   "schedID": 542530,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-01-13",
+   "end": "1997-01-17"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 2,
+   "schedID": 542531,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-02-03",
+   "end": "1997-02-28"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 3,
+   "schedID": 542532,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-03-02",
+   "end": "1997-03-20"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 4,
+   "schedID": 542533,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-03-20",
+   "end": "1997-03-31"
+  }
+ ],
+ "held": [
+  {
+   "legacy_ship_id": 6,
+   "legacy_name": "Smith",
+   "reason": "short name plus country plus year hits more than one ship",
+   "method": "short_name_ambiguous",
+   "match": null,
+   "candidates": [
+    {
+     "id": "MV-0309",
+     "name": "F.G. Walton Smith",
+     "country": "United States",
+     "built": "1999",
+     "service_start": 1999,
+     "service_end": null,
+     "imo": "8964501",
+     "cs": "WDL9255",
+     "ices": "33WA",
+     "rvorg": "86",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0547",
+     "name": "L. L. Smith Jr.",
+     "country": "United States",
+     "built": "1950",
+     "service_start": 1950,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "831",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "recommendation": "Likely F.G. Walton Smith MV-0309 (USA, Miami, built 1999; four of these dates already exist on that hull with RSMAS as the port). L. L. Smith Jr. MV-0547 is also USA and in service in 2000, so the rows were not attached.",
+   "rows": [
+    {
+     "schedID": 1083,
+     "start": "2000-08-22",
+     "end": "2000-08-28",
+     "from": "Miami",
+     "to": "Bahamas",
+     "area": "N W Atlantic",
+     "pi": "Millero F",
+     "agency": null
+    },
+    {
+     "schedID": 1084,
+     "start": "2000-09-08",
+     "end": "2000-09-14",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Millero F",
+     "agency": null
+    },
+    {
+     "schedID": 1085,
+     "start": "2000-06-19",
+     "end": "2000-06-30",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Zika R",
+     "agency": null
+    },
+    {
+     "schedID": 1351,
+     "start": "2000-04-04",
+     "end": "2000-04-04",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Dammann P",
+     "agency": null
+    },
+    {
+     "schedID": 1391,
+     "start": "2000-03-08",
+     "end": "2000-03-27",
+     "from": "Miami",
+     "to": "Pt Evrglds",
+     "area": "N W Atlantic",
+     "pi": "Taylor, P",
+     "agency": null
+    },
+    {
+     "schedID": 1392,
+     "start": "2000-11-01",
+     "end": "2000-11-15",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Taylor, P",
+     "agency": null
+    },
+    {
+     "schedID": 1514,
+     "start": "2000-05-15",
+     "end": "2000-05-31",
+     "from": "Miami",
+     "to": "Bahamas",
+     "area": "N W Atlantic",
+     "pi": "Jaffe, J",
+     "agency": null
+    },
+    {
+     "schedID": 1523,
+     "start": "2000-07-06",
+     "end": "2000-07-25",
+     "from": "Miami",
+     "to": "Mexico",
+     "area": "N W Atlantic",
+     "pi": "Fell, J",
+     "agency": null
+    },
+    {
+     "schedID": 1576,
+     "start": "2000-02-05",
+     "end": "2000-02-06",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Brown O",
+     "agency": null
+    },
+    {
+     "schedID": 1577,
+     "start": "2000-09-26",
+     "end": "2000-09-28",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Brown O",
+     "agency": null
+    },
+    {
+     "schedID": 1630,
+     "start": "2000-09-05",
+     "end": "2000-09-05",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Johns B",
+     "agency": null
+    },
+    {
+     "schedID": 1631,
+     "start": "2000-02-15",
+     "end": "2000-02-23",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1632,
+     "start": "2000-04-11",
+     "end": "2000-04-20",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1633,
+     "start": "2000-06-04",
+     "end": "2000-06-13",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1634,
+     "start": "2000-08-08",
+     "end": "2000-08-17",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1635,
+     "start": "2000-10-10",
+     "end": "2000-10-19",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1636,
+     "start": "2000-12-05",
+     "end": "2000-12-14",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Ortner, P",
+     "agency": null
+    },
+    {
+     "schedID": 1637,
+     "start": "2000-07-27",
+     "end": "2000-08-03",
+     "from": "Mexico",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Phinney D",
+     "agency": null
+    },
+    {
+     "schedID": 1956,
+     "start": "2000-04-08",
+     "end": "2000-04-08",
+     "from": "Miami",
+     "to": "Miami",
+     "area": "N W Atlantic",
+     "pi": "Farmer, L.",
+     "agency": null
+    }
+   ]
+  },
+  {
+   "legacy_ship_id": 76,
+   "legacy_name": "Clifford A. Barnes",
+   "reason": "no departure or arrival date",
+   "method": "rvorg",
+   "match": "MV-0215",
+   "candidates": [
+    {
+     "id": "MV-0215",
+     "name": "Clifford A. Barnes",
+     "country": "United States",
+     "built": "1966",
+     "service_start": 1966,
+     "service_end": null,
+     "imo": null,
+     "cs": "WRN5495",
+     "ices": "33CB",
+     "rvorg": "76",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "recommendation": "Do not copy into cruises.json. Clifford A. Barnes MV-0215 and Oceanus MV-0741 already hold the dated rows for these hulls.",
+   "rows": [
+    {
+     "schedID": 650525,
+     "start": null,
+     "end": null,
+     "from": "Seattle WA USA",
+     "to": "Seattle WA USA",
+     "area": "Puget Sound",
+     "pi": "Virginia Armbrust",
+     "agency": "INST"
+    },
+    {
+     "schedID": 650526,
+     "start": null,
+     "end": null,
+     "from": "Seattle WA USA",
+     "to": "Seattle WA USA",
+     "area": "Puget Sound",
+     "pi": "Virginia Armbrust",
+     "agency": "INST"
+    }
+   ]
+  },
+  {
+   "legacy_ship_id": 78,
+   "legacy_name": "Oceanus",
+   "reason": "no departure or arrival date",
+   "method": "rvorg",
+   "match": "MV-0741",
+   "candidates": [
+    {
+     "id": "MV-0741",
+     "name": "Oceanus",
+     "country": "United States",
+     "built": "1976",
+     "service_start": 1976,
+     "service_end": null,
+     "imo": "7603617",
+     "cs": "WXAQ",
+     "ices": "32OC",
+     "rvorg": "78",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "recommendation": "Do not copy into cruises.json. Clifford A. Barnes MV-0215 and Oceanus MV-0741 already hold the dated rows for these hulls.",
+   "rows": [
+    {
+     "schedID": 651140,
+     "start": null,
+     "end": null,
+     "from": null,
+     "to": null,
+     "area": null,
+     "pi": null,
+     "agency": null
+    }
+   ]
+  },
+  {
+   "legacy_ship_id": 256,
+   "legacy_name": "Herwig",
+   "reason": "short name matches a numbered series (for example III); held because an earlier hull may exist",
+   "method": "series_hull",
+   "match": null,
+   "candidates": [
+    {
+     "id": "MV-1130",
+     "name": "Walther Herwig III",
+     "country": "Germany",
+     "built": "1993",
+     "service_start": 1993,
+     "service_end": null,
+     "imo": "9048392",
+     "cs": "DBFR",
+     "ices": "06NI",
+     "rvorg": "598",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "recommendation": "Walther Herwig III MV-1130 (built 1993, ICES 06NI) is the only registry hit. old_ship_info lists Herwig with ICES 06HW, so this may be an earlier Walther Herwig hull. Held.",
+   "rows": [
+    {
+     "schedID": 2094,
+     "start": "1998-09-25",
+     "end": "1998-11-05",
+     "from": null,
+     "to": null,
+     "area": "N E Atlantic",
+     "pi": "Vobach",
+     "agency": null
+    },
+    {
+     "schedID": 2095,
+     "start": "1998-11-12",
+     "end": "1998-12-22",
+     "from": null,
+     "to": null,
+     "area": "North Sea",
+     "pi": "Dethlefsen/Thiele",
+     "agency": null
+    }
+   ]
+  },
+  {
+   "legacy_ship_id": 337,
+   "legacy_name": "Kaiyo Maru",
+   "reason": "normalized name is also a prefix of another hull name; held",
+   "method": "name_prefix_ambiguous",
+   "match": null,
+   "candidates": [
+    {
+     "id": "MV-0503",
+     "name": "Kaiyo Maru",
+     "country": "Japan",
+     "built": "1991",
+     "service_start": 1991,
+     "service_end": 2026,
+     "imo": "8920012",
+     "cs": "JNZL",
+     "ices": "490S",
+     "rvorg": "341",
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-0504",
+     "name": "Kaiyo Maru No.7",
+     "country": "Japan",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "563",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "recommendation": "Dates 2001 exclude Kaiyo Maru (2023) MV-1184 (built 2023). Remaining hulls are Kaiyo Maru MV-0503 (built 1991, Fisheries Agency) and Kaiyo Maru No.7 MV-0504 (already has 2003 cruises). Held.",
+   "rows": [
+    {
+     "schedID": 556549,
+     "start": "2001-08-01",
+     "end": "2001-09-01",
+     "from": null,
+     "to": null,
+     "area": "East China Sea",
+     "pi": null,
+     "agency": "SNFRI"
+    },
+    {
+     "schedID": 556620,
+     "start": "2001-11-01",
+     "end": "2001-12-01",
+     "from": null,
+     "to": null,
+     "area": "North Pacific Ocean",
+     "pi": null,
+     "agency": null
+    },
+    {
+     "schedID": 556621,
+     "start": "2001-10-01",
+     "end": "2001-11-01",
+     "from": null,
+     "to": null,
+     "area": "Phillipine Sea, East China Sea",
+     "pi": null,
+     "agency": null
+    }
+   ]
+  },
+  {
+   "legacy_ship_id": 456,
+   "legacy_name": "Sea Surveyor",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "match": null,
+   "candidates": [
+    {
+     "id": "MV-0937",
+     "name": "Sea Surveyor (GSL)",
+     "country": "Bahamas",
+     "built": "1979",
+     "service_start": 1979,
+     "service_end": null,
+     "imo": "7813901",
+     "cs": "C6QL6",
+     "ices": "BHSS",
+     "rvorg": "864",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "recommendation": "Two 2000-2001 rows are already in cruises.json under Kairos MV-0499 (legacy shipID 968). ship_info shares call sign HP7358 and build year 1974. The schedule row itself has no identifier and does not uniquely match.",
+   "rows": [
+    {
+     "schedID": 5635,
+     "start": "2000-09-21",
+     "end": "2000-11-01",
+     "from": "Eilat",
+     "to": "Bari",
+     "area": "Adriatic",
+     "pi": "NRO",
+     "agency": null
+    },
+    {
+     "schedID": 5636,
+     "start": "2001-10-10",
+     "end": "2001-10-24",
+     "from": "Eilat",
+     "to": "Victoria",
+     "area": "Seychelles Bank",
+     "pi": "Prof. Jonathan Erez Hebrew University",
+     "agency": null
+    }
+   ]
+  }
+ ],
+ "old_ship_sched_unmatched": [
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Akademik Sholkalski",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 11
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Arar",
+   "reason": "normalized name is also a prefix of another hull name; held",
+   "method": "name_prefix_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0084",
+     "name": "Arar",
+     "country": "Turkey",
+     "built": "1951",
+     "service_start": 1951,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "42",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0085",
+     "name": "Arar 1",
+     "country": "Turkey",
+     "built": "1995",
+     "service_start": 1995,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "650",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 7
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Atlantis",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0112",
+     "name": "Atlantis",
+     "country": "United States",
+     "built": "1997",
+     "service_start": 1997,
+     "service_end": null,
+     "imo": "9105798",
+     "cs": "KAQP",
+     "ices": "33AT",
+     "rvorg": "138",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0113",
+     "name": "Atlantis II",
+     "country": "United States",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": "5029752",
+     "cs": "KADC",
+     "ices": "31AN",
+     "rvorg": "217",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 58
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Belgica",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-1215",
+     "name": "BELGICA",
+     "country": "Belgium",
+     "built": "2020",
+     "service_start": 2020,
+     "service_end": null,
+     "imo": "9871294",
+     "cs": "ORCO",
+     "ices": "11BU",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-1442",
+     "name": "Belgica (1884)",
+     "country": "Belgium",
+     "built": "1884",
+     "service_start": 1884,
+     "service_end": 1916,
+     "imo": null,
+     "cs": null,
+     "ices": "11BG",
+     "rvorg": null,
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 103
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Blue Fin",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 145
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Cape Hatteras",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0177",
+     "name": "Cape Hatteras",
+     "country": "United States",
+     "built": "1981",
+     "service_start": 1981,
+     "service_end": 2026,
+     "imo": "8023541",
+     "cs": "WRZ8934",
+     "ices": "32KZ",
+     "rvorg": "10",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0178",
+     "name": "Cape Hatteras",
+     "country": "United States",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": "8023541",
+     "cs": "WDH2897",
+     "ices": "32KZ",
+     "rvorg": null,
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 72
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Charles Darwin",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 9
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Corystes",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0234",
+     "name": "Corystes",
+     "country": "United Kingdom",
+     "built": "2026",
+     "service_start": 2026,
+     "service_end": null,
+     "imo": "8501517",
+     "cs": "GHRU",
+     "ices": "74RY",
+     "rvorg": "118",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 47
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Flip",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 4
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Franklin",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0708",
+     "name": "Northern Franklin",
+     "country": "Denmark",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": "8301797",
+     "cs": "OZIH2",
+     "ices": null,
+     "rvorg": null,
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-1224",
+     "name": "SIR JOHN FRANKLIN",
+     "country": "Canada",
+     "built": "2017",
+     "service_start": 2017,
+     "service_end": null,
+     "imo": "9781839",
+     "cs": "VFAM",
+     "ices": "18KD",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 15
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Herwig",
+   "reason": "short name matches a numbered series (for example III); held because an earlier hull may exist",
+   "method": "series_hull",
+   "candidates": [
+    {
+     "id": "MV-1130",
+     "name": "Walther Herwig III",
+     "country": "Germany",
+     "built": "1993",
+     "service_start": 1993,
+     "service_end": null,
+     "imo": "9048392",
+     "cs": "DBFR",
+     "ices": "06NI",
+     "rvorg": "598",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 2
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Ka'imimoana",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 6
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "L Atalante",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 34
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Moana Wave",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0642",
+     "name": "Moana Wave",
+     "country": "United States",
+     "built": "1973",
+     "service_start": 1973,
+     "service_end": 2026,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "708",
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-0643",
+     "name": "Moana Wave",
+     "country": "United States",
+     "built": "1973",
+     "service_start": 1973,
+     "service_end": 2026,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "77",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 38
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Penck",
+   "reason": "short name plus country plus year hits more than one ship",
+   "method": "short_name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0836",
+     "name": "Prof. Albrecht Penck",
+     "country": "Germany",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": null,
+     "cs": "Y3CH",
+     "ices": null,
+     "rvorg": "187",
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-0839",
+     "name": "Professor A. Penck",
+     "country": "Germany",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": "5285667",
+     "cs": "Y3CH",
+     "ices": "06PK",
+     "rvorg": "259",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 7
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Polar Bird",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 27
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Polar Star",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0818",
+     "name": "Polar Star",
+     "country": "United States",
+     "built": "1976",
+     "service_start": 1976,
+     "service_end": null,
+     "imo": null,
+     "cs": "WAGB10",
+     "ices": null,
+     "rvorg": "164",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0819",
+     "name": "Polar Star",
+     "country": "United States",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": "7367471",
+     "cs": "NBTM",
+     "ices": "32PZ",
+     "rvorg": null,
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 5
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "ROV",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 12
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Seward Johnson",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0960",
+     "name": "Seward Johnson",
+     "country": "United States",
+     "built": "1984",
+     "service_start": 1984,
+     "service_end": null,
+     "imo": "8408002",
+     "cs": "WST9756",
+     "ices": "33SW",
+     "rvorg": "13",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0961",
+     "name": "Seward Johnson II",
+     "country": "United States",
+     "built": "1982",
+     "service_start": 1982,
+     "service_end": null,
+     "imo": null,
+     "cs": "WST4798",
+     "ices": null,
+     "rvorg": "460",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 124
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Smith",
+   "reason": "short name plus country plus year hits more than one ship",
+   "method": "short_name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0309",
+     "name": "F.G. Walton Smith",
+     "country": "United States",
+     "built": "1999",
+     "service_start": 1999,
+     "service_end": null,
+     "imo": "8964501",
+     "cs": "WDL9255",
+     "ices": "33WA",
+     "rvorg": "86",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0547",
+     "name": "L. L. Smith Jr.",
+     "country": "United States",
+     "built": "1950",
+     "service_start": 1950,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "831",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 19
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Walton Smith",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 40
+  },
+  {
+   "table": "old_Ship_sched",
+   "legacy_name": "Weatherbird II",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-1132",
+     "name": "Weatherbird",
+     "country": "United States",
+     "built": "1970",
+     "service_start": 1970,
+     "service_end": null,
+     "imo": null,
+     "cs": "WCX7264",
+     "ices": null,
+     "rvorg": "268",
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-1133",
+     "name": "Weatherbird II",
+     "country": "United States",
+     "built": "1982",
+     "service_start": 1982,
+     "service_end": null,
+     "imo": null,
+     "cs": "WDE9155",
+     "ices": null,
+     "rvorg": "72",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 258
+  }
+ ],
+ "cruise_plan_unmatched": [
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 9
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Asahi Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Chartered Vessel",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Chokai Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0205",
+     "name": "Chokai Maru",
+     "country": "Japan",
+     "built": "2011",
+     "service_start": 2011,
+     "service_end": null,
+     "imo": "9579999",
+     "cs": "JD3143",
+     "ices": "49J7",
+     "rvorg": "555",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Fukushima Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0339",
+     "name": "Fukushima Maru",
+     "country": "Japan",
+     "built": "2017",
+     "service_start": 2017,
+     "service_end": null,
+     "imo": "9816139",
+     "cs": "7KBD",
+     "ices": "4936",
+     "rvorg": "331",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 3
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Funakawa Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Genyo Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-1371",
+     "name": "GENYO MARU",
+     "country": "Japan",
+     "built": "1991",
+     "service_start": 1991,
+     "service_end": 2026,
+     "imo": "9013309",
+     "cs": "7KRU",
+     "ices": "494O",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Ginga Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Hokko Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0414",
+     "name": "Hokko Maru",
+     "country": "Japan",
+     "built": "2004",
+     "service_start": 2004,
+     "service_end": null,
+     "imo": "9291511",
+     "cs": "JEEB",
+     "ices": "49I1",
+     "rvorg": "333",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 3
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Hokuho Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Kagawa Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 3
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Kaiyo",
+   "reason": "normalized name plus country plus year hits more than one ship",
+   "method": "name_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0501",
+     "name": "Kaiyo",
+     "country": "Japan",
+     "built": "1993",
+     "service_start": 1993,
+     "service_end": null,
+     "imo": "9058737",
+     "cs": "JGBF",
+     "ices": "49F5",
+     "rvorg": "340",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0502",
+     "name": "Kaiyo (JAMSTEC)",
+     "country": "Japan",
+     "built": "1985",
+     "service_start": 1985,
+     "service_end": 2026,
+     "imo": "8223684",
+     "cs": "JRPG",
+     "ices": "49Q2",
+     "rvorg": "339",
+     "reserved": false,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 5
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Kaiyo Maru",
+   "reason": "normalized name is also a prefix of another hull name; held",
+   "method": "name_prefix_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0503",
+     "name": "Kaiyo Maru",
+     "country": "Japan",
+     "built": "1991",
+     "service_start": 1991,
+     "service_end": 2026,
+     "imo": "8920012",
+     "cs": "JNZL",
+     "ices": "490S",
+     "rvorg": "341",
+     "reserved": false,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-0504",
+     "name": "Kaiyo Maru No.7",
+     "country": "Japan",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "563",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 4
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Kaiyo Maru No.3",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Koyo Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0536",
+     "name": "Koyo Maru",
+     "country": "Japan",
+     "built": "2007",
+     "service_start": 2007,
+     "service_end": null,
+     "imo": "9392688",
+     "cs": "7JBZ",
+     "ices": "49LO",
+     "rvorg": "346",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-1372",
+     "name": "BOSEI MARU NO. 2",
+     "country": "Japan",
+     "built": "1958",
+     "service_start": 1958,
+     "service_end": 2026,
+     "imo": "5195862",
+     "cs": null,
+     "ices": "49EW",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Kumamoto Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Miyako",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Mizuho Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Mizunagi",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Oumi Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Patrol Vessel",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 7
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Riasu Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Satsumaseiun Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-0920",
+     "name": "Satsumaseiun Maru",
+     "country": "Japan",
+     "built": "2022",
+     "service_start": 2022,
+     "service_end": null,
+     "imo": "9931276",
+     "cs": "7KKX",
+     "ices": "495R",
+     "rvorg": "358",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 3
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Seiun Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Shin-Oita Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 2
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Shoyo",
+   "reason": "normalized name is also a prefix of another hull name; held",
+   "method": "name_prefix_ambiguous",
+   "candidates": [
+    {
+     "id": "MV-0982",
+     "name": "Shoyo",
+     "country": "Japan",
+     "built": "1998",
+     "service_start": 1998,
+     "service_end": null,
+     "imo": "9203019",
+     "cs": "JLPT",
+     "ices": "49U7",
+     "rvorg": "481",
+     "reserved": false,
+     "in_cruises": true
+    },
+    {
+     "id": "MV-0983",
+     "name": "Shoyo Maru",
+     "country": "Japan",
+     "built": null,
+     "service_start": null,
+     "service_end": null,
+     "imo": null,
+     "cs": "7JWX",
+     "ices": null,
+     "rvorg": "370",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 3
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Sirase",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Takunan",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Wakatake Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-1266",
+     "name": "WAKATAKE MARU",
+     "country": "Japan",
+     "built": "2017",
+     "service_start": 2017,
+     "service_end": null,
+     "imo": "9799472",
+     "cs": "7JXZ",
+     "ices": "4976",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    },
+    {
+     "id": "MV-1374",
+     "name": "WAKATAKE MARU",
+     "country": "Japan",
+     "built": "1997",
+     "service_start": 1997,
+     "service_end": 2026,
+     "imo": "9152428",
+     "cs": "JLOV",
+     "ices": "49VY",
+     "rvorg": null,
+     "reserved": true,
+     "in_cruises": false
+    }
+   ],
+   "row_count": 1
+  },
+  {
+   "table": "Cruise_plan_FY2002",
+   "legacy_name": "Yoko Maru",
+   "reason": "no unique match on legacy id, identifiers, or name plus country plus year",
+   "method": "no_unique_match",
+   "candidates": [
+    {
+     "id": "MV-1167",
+     "name": "Yoko Maru",
+     "country": "Japan",
+     "built": "2010",
+     "service_start": 2010,
+     "service_end": null,
+     "imo": null,
+     "cs": null,
+     "ices": null,
+     "rvorg": "387",
+     "reserved": false,
+     "in_cruises": true
+    }
+   ],
+   "row_count": 1
+  }
+ ],
+ "known_cases": {
+  "Smith": "held; two USA hulls cover 2000 (MV-0309 and MV-0547)",
+  "Tully": "unique match MV-0476 John P. Tully (CCGS)",
+  "Kaiyo Maru": "held; MV-0503 and MV-0504 remain after dropping MV-1184 on dates",
+  "Herwig": "held; numbered series Walther Herwig III, ICES 06HW vs 06NI"
+ }
+}

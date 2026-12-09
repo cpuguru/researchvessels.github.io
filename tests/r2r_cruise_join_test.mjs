@@ -59,8 +59,8 @@ ok('legacy rows are built with the DOM helper',
   /getElementById\('crows'\)\.replaceChildren/.test(html)&&!/getElementById\('crows'\)\.innerHTML/.test(html));
 ok('source credits R2R and adds no cruise rows',
   cruises.fields.slice(-2).join()==='r2r_id,r2r_url'
-  &&cruises.cruises&&Object.keys(cruises.cruises).length===188
-  &&review.counts.legacy_rows===25214&&review.counts.new_entries===0
+  &&cruises.cruises&&Object.keys(cruises.cruises).length===189
+  &&review.counts.legacy_rows===25219&&review.counts.new_entries===0
   &&review.counts.existing_entries_linked===3183&&review.counts.linked===3183
   &&review.counts.linked_by_cruise_id===0&&review.counts.linked_by_dates===3183
   &&review.counts.linked_exact_dates===2434&&review.counts.linked_partial_overlap===749
@@ -92,7 +92,7 @@ for(const [vid,list] of Object.entries(cruises.cruises)){
   }
 }
 ok('every link is one public R2R cruise page and ids are not repeated on a ship',
-  rows===25214&&linked===3183&&bad===0&&dup===0);
+  rows===25219&&linked===3183&&bad===0&&dup===0);
 
 let missing=0, offship=0;
 for(const [vid,ids] of seen){

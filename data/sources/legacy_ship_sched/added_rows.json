@@ -1,0 +1,56 @@
+{
+ "as_of": "2026-12-08",
+ "note": "Rows appended to data/cruises.json after the UNOLS 1991-2007 digest. tools/merge_unols_wayback.py --check ignores these (vessel_id, row) pairs so the original 25214-row fingerprint stays valid.",
+ "added": [
+  {
+   "vessel_id": "MV-0476",
+   "row": 0,
+   "schedID": 542529,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-01-13",
+   "end": "1997-01-17"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 1,
+   "schedID": 542530,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-01-13",
+   "end": "1997-01-17"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 2,
+   "schedID": 542531,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-02-03",
+   "end": "1997-02-28"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 3,
+   "schedID": 542532,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-03-02",
+   "end": "1997-03-20"
+  },
+  {
+   "vessel_id": "MV-0476",
+   "row": 4,
+   "schedID": 542533,
+   "legacy_ship_id": 0,
+   "legacy_name": "Tully",
+   "method": "short_name+country+year",
+   "start": "1997-03-20",
+   "end": "1997-03-31"
+  }
+ ]
+}
