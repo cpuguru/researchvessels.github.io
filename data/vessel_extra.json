@@ -6704,6 +6704,12 @@
      "id": "MV-0503",
      "text": "Replaces",
      "note": "The second Kaiyo Maru (1991–2022) was replaced by this ship in 2023 (Fisheries Agency)"
+    },
+    {
+     "rel": "related",
+     "id": "MV-1559",
+     "text": "Different hull from Kaiyo Maru (1967) MV-1559 (ICES 493M).",
+     "note": "Different hulls with the same published name. Do not merge."
     }
    ],
    "sources": [
@@ -6807,6 +6813,12 @@
      "id": "MV-1184",
      "text": "Replaced by",
      "note": "Replaced in 2023 by the third Kaiyo Maru (Fisheries Agency)"
+    },
+    {
+     "rel": "predecessor",
+     "id": "MV-1559",
+     "text": "Replaced the first Kaiyo Maru MV-1559 (IMO 6723135, ICES 493M, 1967 to 1991).",
+     "note": "Fisheries Agency timeline already names the first Kaiyo Maru, 1967 to 1991."
     }
    ],
    "timeline": [
@@ -6905,6 +6917,12 @@
      "id": "MV-0901",
      "text": "Replaces",
      "note": "Third Ryofu Maru (1995–2024)"
+    },
+    {
+     "rel": "related",
+     "id": "MV-1561",
+     "text": "Different hull from Ryofu Maru (1966) MV-1561 (ICES 49RY).",
+     "note": "Different hulls with the same published name. Do not merge."
     }
    ]
   },
@@ -6915,6 +6933,12 @@
      "id": "MV-0902",
      "text": "Replaced by",
      "note": "Fourth Ryofu Maru, 2024"
+    },
+    {
+     "rel": "predecessor",
+     "id": "MV-1561",
+     "text": "Succeeded Ryofu Maru (1966) MV-1561 (IMO 6619530, ICES 49RY, decommissioned 1995).",
+     "note": "C17 49RY decommissioned 1995-05; the 1995 hull is MV-0901."
     }
    ],
    "identifiers": [
@@ -7818,6 +7842,14 @@
      "title": "NERC/ICES 49ZQ (Shirase)",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZQ/"
     }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1565",
+     "text": "Succeeded Shirase (1982) MV-1565 (ICES 49ZS, 134 m, decommissioned 2008).",
+     "note": "C17 49ZS icebreaker decommissioned 2008-07-30."
+    }
    ]
   },
   "MV-0983": {
@@ -7874,6 +7906,14 @@
      "title": "NERC/ICES 49OX (Oshoro Maru)",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49OX/"
     }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1560",
+     "text": "Succeeded Oshoro Maru (1983) MV-1560 (IMO 8401365, ICES 49OS, decommissioned 2014).",
+     "note": "C17 49OS was operated by Hokkaido University until sold in 2014."
+    }
    ]
   },
   "MV-1102": {
@@ -7910,6 +7950,14 @@
      "label": "Built",
      "value": "2022 (third Ushio Maru)",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/495F/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1562",
+     "text": "Different hull from Ushio Maru (1992) MV-1562 (ICES 49UJ).",
+     "note": "Different hulls with the same published name. Do not merge."
     }
    ]
   },
@@ -15912,6 +15960,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7636/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413320530",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7636/"
     }
    ],
    "specs": [
@@ -15930,6 +15983,11 @@
      "value": "2012-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7636/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "91.15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7636/"
     }
    ]
   },
@@ -16500,6 +16558,11 @@
      "value": "2001-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T5/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "39.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T5/"
     }
    ]
   },
@@ -16609,6 +16672,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WM/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413330890",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WM/"
     }
    ],
    "specs": [
@@ -16627,6 +16695,19 @@
      "value": "2016-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WM/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "99.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WM/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1566",
+     "text": "Different hull from Xiang Yang Hong 01 (1969) MV-1566 (ICES 76XA).",
+     "note": "Different hulls with the same published name. Do not merge."
     }
    ]
   },
@@ -16666,6 +16747,11 @@
      "label": "Country",
      "value": "South Korea",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24GZ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "440048000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24GZ/"
     }
    ],
    "specs": [
@@ -16684,6 +16770,11 @@
      "value": "1995-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24GZ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "89.21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24GZ/"
     }
    ]
   },
@@ -16956,6 +17047,16 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412988000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "WOD",
+     "value": "6149",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
     }
    ],
    "specs": [
@@ -16974,6 +17075,11 @@
      "value": "1981-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "104.21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
     }
    ]
   },
@@ -17026,6 +17132,11 @@
      "value": "1978-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76BA/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "81 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76BA/"
     }
    ]
   },
@@ -17681,6 +17792,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76YT/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412923000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76YT/"
     }
    ],
    "specs": [
@@ -17699,6 +17815,11 @@
      "value": "1995-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76YT/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "104.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76YT/"
     }
    ]
   },
@@ -18698,6 +18819,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76GJ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413332930",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76GJ/"
     }
    ],
    "specs": [
@@ -18716,6 +18842,11 @@
      "value": "2019-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76GJ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "103.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76GJ/"
     }
    ]
   },
@@ -18864,6 +18995,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76MK/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413542000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76MK/"
     }
    ],
    "specs": [
@@ -18882,6 +19018,11 @@
      "value": "2009-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76MK/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "60.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76MK/"
     }
    ]
   },
@@ -19915,6 +20056,11 @@
      "label": "Country",
      "value": "India",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/411S/"
+    },
+    {
+     "label": "MMSI",
+     "value": "419063100",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/411S/"
     }
    ],
    "specs": [
@@ -19933,6 +20079,11 @@
      "value": "2006-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/411S/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "59.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/411S/"
     }
    ]
   },
@@ -20097,6 +20248,16 @@
      "label": "Country",
      "value": "Taiwan",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/"
+    },
+    {
+     "label": "MMSI",
+     "value": "416907000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/"
+    },
+    {
+     "label": "WOD",
+     "value": "7667",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/"
     }
    ],
    "specs": [
@@ -20115,6 +20276,11 @@
      "value": "1984-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "50 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OR/"
     }
    ]
   },
@@ -20630,6 +20796,11 @@
      "label": "Country",
      "value": "Taiwan",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OC/"
+    },
+    {
+     "label": "MMSI",
+     "value": "416461000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OC/"
     }
    ],
    "specs": [
@@ -20653,6 +20824,11 @@
      "value": "2012-2014",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OC/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "72.6 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21OC/"
     }
    ]
   },
@@ -21381,6 +21557,11 @@
      "label": "Country",
      "value": "India",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41AZ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "419091900",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41AZ/"
     }
    ],
    "specs": [
@@ -21399,6 +21580,11 @@
      "value": "2013-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41AZ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "80 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41AZ/"
     }
    ]
   },
@@ -21500,6 +21686,11 @@
      "label": "Country",
      "value": "Indonesia",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/422S/"
+    },
+    {
+     "label": "MMSI",
+     "value": "525015307",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/422S/"
     }
    ],
    "specs": [
@@ -21518,6 +21709,11 @@
      "value": "2008-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/422S/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "61.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/422S/"
     }
    ]
   },
@@ -23137,6 +23333,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XJ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412321280",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XJ/"
     }
    ],
    "specs": [
@@ -23160,6 +23361,11 @@
      "value": "1981-2012",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XJ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "55 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XJ/"
     }
    ]
   },
@@ -23198,6 +23404,11 @@
     {
      "label": "Country",
      "value": "Indonesia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42SA/"
+    },
+    {
+     "label": "WOD",
+     "value": "4422",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42SA/"
     }
    ],
@@ -23256,6 +23467,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76HC/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413255690",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76HC/"
     }
    ],
    "specs": [
@@ -23274,6 +23490,11 @@
      "value": "2020-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76HC/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "90.6 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76HC/"
     }
    ]
   },
@@ -23793,6 +24014,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/762I/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412461610",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/762I/"
     }
    ],
    "specs": [
@@ -23973,6 +24199,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7611/"
+    },
+    {
+     "label": "WOD",
+     "value": "6168",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7611/"
     }
    ],
    "specs": [
@@ -23996,6 +24227,11 @@
      "value": "1965-2010",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7611/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "87 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7611/"
     }
    ]
   },
@@ -24413,6 +24649,16 @@
      "label": "Country",
      "value": "South Korea",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/"
+    },
+    {
+     "label": "MMSI",
+     "value": "440393000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/"
+    },
+    {
+     "label": "WOD",
+     "value": "11647",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/"
     }
    ],
    "specs": [
@@ -24431,6 +24677,11 @@
      "value": "2016-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "100 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24KX/"
     }
    ]
   },
@@ -24470,6 +24721,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7672/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413702290",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7672/"
     }
    ],
    "specs": [
@@ -24488,6 +24744,11 @@
      "value": "2017-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7672/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "78 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/7672/"
     }
    ]
   },
@@ -24924,6 +25185,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76NR/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412360000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76NR/"
     }
    ],
    "specs": [
@@ -24942,6 +25208,11 @@
      "value": "2009-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76NR/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "106 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76NR/"
     }
    ]
   },
@@ -25114,6 +25385,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76IV/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413212230",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76IV/"
     }
    ],
    "specs": [
@@ -25132,6 +25408,11 @@
      "value": "2019-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76IV/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "98 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76IV/"
     }
    ]
   },
@@ -26119,6 +26400,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76T3/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413701510",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76T3/"
     }
    ],
    "specs": [
@@ -26137,6 +26423,11 @@
      "value": "2016-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76T3/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "99.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76T3/"
     }
    ]
   },
@@ -27043,6 +27334,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76K5/"
+    },
+    {
+     "label": "MMSI",
+     "value": "412330910",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76K5/"
     }
    ],
    "specs": [
@@ -27061,6 +27357,11 @@
      "value": "2012-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76K5/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "99.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76K5/"
     }
    ]
   },
@@ -27152,6 +27453,11 @@
      "label": "Country",
      "value": "South Korea",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24RN/"
+    },
+    {
+     "label": "MMSI",
+     "value": "440336000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24RN/"
     }
    ],
    "specs": [
@@ -27175,6 +27481,11 @@
      "value": "2007-2009",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24RN/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "90.25 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24RN/"
     }
    ]
   },
@@ -27294,6 +27605,11 @@
      "value": "1979-2002",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76X8/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "156.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76X8/"
     }
    ]
   },
@@ -27727,6 +28043,11 @@
      "label": "Country",
      "value": "South Korea",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/248K/"
+    },
+    {
+     "label": "MMSI",
+     "value": "440028000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/248K/"
     }
    ],
    "specs": [
@@ -27745,6 +28066,11 @@
      "value": "2011-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/248K/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "64.33 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/248K/"
     }
    ]
   },
@@ -28244,6 +28570,11 @@
      "label": "Country",
      "value": "South Korea",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T8/"
+    },
+    {
+     "label": "WOD",
+     "value": "9908",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T8/"
     }
    ],
    "specs": [
@@ -28257,6 +28588,11 @@
      "value": "1995-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T8/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "42.24 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/24T8/"
     }
    ]
   },
@@ -28871,6 +29207,11 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76OB/"
+    },
+    {
+     "label": "MMSI",
+     "value": "413330290",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76OB/"
     }
    ],
    "specs": [
@@ -28889,6 +29230,11 @@
      "value": "2015-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76OB/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "86.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76OB/"
     }
    ]
   },
@@ -29192,6 +29538,16 @@
      "label": "Country",
      "value": "Taiwan",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/"
+    },
+    {
+     "label": "MMSI",
+     "value": "416250600",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/"
+    },
+    {
+     "label": "WOD",
+     "value": "12138",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/"
     }
    ],
    "specs": [
@@ -29210,6 +29566,11 @@
      "value": "2018-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "76 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/21WD/"
     }
    ]
   },
@@ -33919,6 +34280,866 @@
      "id": "MV-1530",
      "text": "Different hull from Russian Deneb MV-1530 (IMO 8928715, ICES RUAD, SSC RAS).",
      "note": "Same published name, different IMO, ICES code, and country. Do not merge."
+    }
+   ]
+  },
+  "MV-0350": {
+   "sources": [
+    {
+     "title": "NERC C17 41GA Gaveshani",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6400496",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "ATNN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "41GA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    },
+    {
+     "label": "WOD",
+     "value": "4396",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Converted to an RV in 1975 and operated by the National Institute of Oceanography of India until its decommission.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/41GA/"
+    }
+   ]
+  },
+  "MV-0126": {
+   "sources": [
+    {
+     "title": "NERC C17 42BJ Baruna Jaya I",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "8420036",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "YEAS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "42BJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "525015310",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    },
+    {
+     "label": "WOD",
+     "value": "4416",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "60.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BJ/"
+    }
+   ]
+  },
+  "MV-0129": {
+   "sources": [
+    {
+     "title": "NERC C17 42BR Baruna Jaya IV",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9065998",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    },
+    {
+     "label": "Call sign",
+     "value": "PLIQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "42BR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "60 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Specially equipped for fisheries research.  Ordered in 1993 and built by CMN in Cherbourg, France.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BR/"
+    }
+   ]
+  },
+  "MV-0914": {
+   "sources": [
+    {
+     "title": "NERC C17 47LE Sam Rothberg",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/47LE/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "47LE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47LE/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Red Sea research catamaran owned by the Israeli Interuniversity Institute for Marine Sciences. Home port is Eilat.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47LE/"
+    }
+   ]
+  },
+  "MV-0130": {
+   "sources": [
+    {
+     "title": "NERC C17 42BY",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/42BY/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "53 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/42BY/"
+    }
+   ]
+  },
+  "MV-1557": {
+   "sources": [
+    {
+     "title": "NERC C17 47SK Shikmona",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "4XIY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "47SK",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "Country",
+     "value": "Israel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "MMSI",
+     "value": "428000117",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "27.13 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "Built",
+     "value": "1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Research vessel built in 1963. Flag: Israel, Port Registry: Haifa, Deadweight: 172 tonnes, Length: 27.13m, Beam: 6.86m, Draft: 3.66m, MMSI: 428000117",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47SK/"
+    }
+   ]
+  },
+  "MV-1558": {
+   "sources": [
+    {
+     "title": "NERC C17 47VF Bat Galim",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "4XFZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "47VF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "Country",
+     "value": "Israel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "MMSI",
+     "value": "428067000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "40 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "Built",
+     "value": "1989",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2016-06-01",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/47VF/"
+    }
+   ]
+  },
+  "MV-1559": {
+   "sources": [
+    {
+     "title": "NERC C17 493M Kaiyo Maru (1967)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6723135",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "Call sign",
+     "value": "JNVF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "493M",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "WOD",
+     "value": "10331",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1967-09",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1991-07",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Fishery patrol/research vessel operated by Japan Fisheries Agency. WOD data 1989.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/493M/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0503",
+     "text": "Replaced by Kaiyo Maru MV-0503 (IMO 8920012, ICES 490S, built 1991).",
+     "note": "Fisheries Agency timeline already names the first Kaiyo Maru, 1967 to 1991."
+    },
+    {
+     "rel": "related",
+     "id": "MV-1184",
+     "text": "Different hull from Kaiyo Maru (2023) MV-1184 (IMO 9928671, ICES 4978).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-1560": {
+   "sources": [
+    {
+     "title": "NERC C17 49OS Oshoro Maru (1983)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "8401365",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "JDVA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49OS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "MMSI",
+     "value": "431477000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1983-12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1984",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "2014-07",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Was operated by Hokkaido University until sold 2014 September 26.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OS/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0766",
+     "text": "Succeeded by Oshoro Maru MV-0766 (IMO 9699983, ICES 49OX, built 2014).",
+     "note": "C17 49OS was operated by Hokkaido University until sold in 2014."
+    }
+   ]
+  },
+  "MV-1561": {
+   "sources": [
+    {
+     "title": "NERC C17 49RY Ryofu Maru (1966)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6619530",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "Call sign",
+     "value": "JGZK",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49RY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "WOD",
+     "value": "4956",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "79.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "Built",
+     "value": "1966-08",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1966-08",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1995-05",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "WOD 4956 with data at NOAA for 1966-1995",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49RY/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0901",
+     "text": "Succeeded by Ryofu Maru MV-0901 (IMO 9100322, ICES 49UP, built 1995).",
+     "note": "C17 49RY decommissioned 1995-05; the 1995 hull is MV-0901."
+    },
+    {
+     "rel": "related",
+     "id": "MV-0902",
+     "text": "Different hull from Ryofu Maru MV-0902 (IMO 9978793, ICES 494W, built 2024).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-1562": {
+   "sources": [
+    {
+     "title": "NERC C17 49UJ Ushio Maru (1992)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9054157",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "JD2672",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49UJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "34.25 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    },
+    {
+     "label": "Built",
+     "value": "1992-03",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49UJ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1102",
+     "text": "Different hull from Ushio maru MV-1102 (IMO 9924871, ICES 495F, built 2022).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-1563": {
+   "sources": [
+    {
+     "title": "NERC C17 49OZ Miyazaki Maru (2003)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9293090",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "JM6733",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49OZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "WOD",
+     "value": "11417",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432412000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "44 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "Built",
+     "value": "2003",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2003",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Fishery research vessel. Built as MIYAZAKI MARU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49OZ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0640",
+     "text": "Different hull from Miyazaki Maru MV-0640 (call sign 7KND, built 1988, 36 m).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-0640": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1563",
+     "text": "Different hull from Miyazaki Maru (2003) MV-1563 (ICES 49OZ).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-1564": {
+   "sources": [
+    {
+     "title": "NERC C17 49S0 Shinkai Maru (1997)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "9157454",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "Call sign",
+     "value": "7LOV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49S0",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "WOD",
+     "value": "11443",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "MMSI",
+     "value": "432954000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "57 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "Built",
+     "value": "1997",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1997",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "2013-03-09",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built as SHINKAI MARU, became Kuroshio in 2013.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49S0/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0975",
+     "text": "Different hull from Shinkai Maru MV-0975 (built 1975, 100.6 m).",
+     "note": "Different hulls with the same published name. Do not merge."
+    },
+    {
+     "rel": "related",
+     "id": "MV-0541",
+     "text": "C17 notes this hull became Kuroshio in 2013. Directory Kuroshio MV-0541 has a different IMO 9860570. Do not merge.",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-0975": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1564",
+     "text": "Different hull from Shinkai Maru (1997) MV-1564 (ICES 49S0).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-0541": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1564",
+     "text": "Different hull from Shinkai Maru (1997) MV-1564 (ICES 49S0).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-1565": {
+   "sources": [
+    {
+     "title": "NERC C17 49ZS Shirase (1982)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "JSVY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49ZS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "Country",
+     "value": "Japan",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "134 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "Built",
+     "value": "1982-11-12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1982-11-12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "2008-07-30",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Icebreaker",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49ZS/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0978",
+     "text": "Succeeded by Shirase MV-0978 (ICES 49ZQ, built 2009, 138 m).",
+     "note": "C17 49ZS icebreaker decommissioned 2008-07-30."
+    }
+   ]
+  },
+  "MV-1566": {
+   "sources": [
+    {
+     "title": "NERC C17 76XA Xiang Yang Hong 01 (1969)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "76XA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "Country",
+     "value": "China",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "WOD",
+     "value": "6151",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1969",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1969",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1983",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "China's first marine hydrometeorological vessel. WOD data 1975-83.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1303",
+     "text": "Different hull from XIANG YANG HONG 01 MV-1303 (IMO 9779692, ICES 76WM, built 2016).",
+     "note": "Different hulls with the same published name. Do not merge."
     }
    ]
   }

@@ -261,6 +261,35 @@ ok('fill IMOs 8227238, 8326204 and 7826312 are unique and valid',
   &&vessels.filter(v=>v.imo==='8326204').map(v=>v.id).join()==='MV-0742'
   &&vessels.filter(v=>v.imo==='7826312').map(v=>v.id).join()==='MV-0018');
 
+const phaseAs=J('data/review/asia.json');
+const newAs=phaseAs.new_ids||[];
+ok('Asia review file is dated 2026-12-09 and has no em or en dash',
+  phaseAs.as_of==='2026-12-09'&&phaseAs.schema==='rv-asia/2026-12'
+  &&phaseAs.new_id_first==='MV-1557'&&phaseAs.new_id_last==='MV-1566'
+  &&!DASH.test(read('data/review/asia.json'))
+  &&!DASH.test(read('tests/asia_test.mjs')));
+ok('Asia ids are MV-1557 to MV-1566 in order and present, China last',
+  newAs.length===10&&newAs[0]==='MV-1557'&&newAs[9]==='MV-1566'
+  &&newAs.every((id,i)=>id==='MV-'+(1557+i).toString().padStart(4,'0'))
+  &&newAs.every(id=>by[id])
+  &&by['MV-1566'].country==='China'&&by['MV-1566'].ices==='76XA');
+const newImosAs=newAs.map(id=>by[id].imo).filter(Boolean);
+ok('new Asia IMOs are unique, valid, and not in the #142 reserved IMO set or earlier issue 140 IMOs',
+  (phaseAs.reserved_imos_pr142||[]).length>=200
+  &&newImosAs.length===6&&new Set(newImosAs).size===6
+  &&newImosAs.every(imoOk)
+  &&!newImosAs.some(imo=>(phaseAs.reserved_imos_pr142||[]).includes(imo))
+  &&!newImosAs.some(imo=>newImos.includes(imo)||newImos1b.includes(imo)||newImosCanz.includes(imo)||newImosLa.includes(imo)||newImosRu.includes(imo))
+  &&by['MV-1559'].imo==='6723135'&&by['MV-1560'].imo==='8401365'&&by['MV-1561'].imo==='6619530'
+  &&by['MV-1562'].imo==='9054157'&&by['MV-1563'].imo==='9293090'&&by['MV-1564'].imo==='9157454');
+ok('fill IMOs 6400496, 8420036 and 9065998 are unique and valid',
+  by['MV-0350'].imo==='6400496'&&imoOk('6400496')
+  &&by['MV-0126'].imo==='8420036'&&imoOk('8420036')
+  &&by['MV-0129'].imo==='9065998'&&imoOk('9065998')
+  &&vessels.filter(v=>v.imo==='6400496').map(v=>v.id).join()==='MV-0350'
+  &&vessels.filter(v=>v.imo==='8420036').map(v=>v.id).join()==='MV-0126'
+  &&vessels.filter(v=>v.imo==='9065998').map(v=>v.id).join()==='MV-0129');
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
