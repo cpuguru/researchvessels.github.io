@@ -618,11 +618,32 @@ const foreign=await ev(`(()=>{
     q:document.getElementById('sched-q')?.value||'',
     english:text.includes('English:'),
     original:text.includes('Vedlikehold')||text.includes('overvåking')||text.includes('Kalibrering'),
+    voyage:text.includes('2026-11-10')&&text.includes('2026-11-11'),
+    window:text.includes('Request window:'),
     extOk:ext.length>0&&ext.every(a=>a.t==='_blank'&&a.r==='noopener')
   };
 })()`);
 ok('a foreign ship turns on international cruises and keeps the published title beside English',
-  foreign&&foreign.checked&&foreign.intl==='1'&&foreign.q==='G. O. Sars'&&foreign.english&&foreign.original&&foreign.extOk,foreign);
+  foreign&&foreign.checked&&foreign.intl==='1'&&foreign.q==='G. O. Sars'&&foreign.english&&foreign.original&&foreign.voyage&&foreign.window&&foreign.extOk,foreign);
+
+await nav('vessels/MV-0344.html',2000);
+const foreignCard=await ev(`(()=>{
+  const sec=document.getElementById('schedule');
+  const text=sec?sec.textContent:'';
+  const href=sec?sec.querySelector('a')?.getAttribute('href')||'':'';
+  return {empty:text.includes('No compiled schedule entries'), count:/42 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
+})()`);
+ok('a static foreign ship card lists its international entries',
+  foreignCard&&!foreignCard.empty&&foreignCard.count&&foreignCard.voyage&&foreignCard.href.includes('intl=1'),foreignCard);
+await nav('vessels/MV-0112.html',2000);
+const usCard=await ev(`(()=>{
+  const sec=document.getElementById('schedule');
+  const text=sec?sec.textContent:'';
+  const href=sec?sec.querySelector('a')?.getAttribute('href')||'':'';
+  return {empty:text.includes('No compiled schedule entries'), href, rows:/compiled entries/.test(text)};
+})()`);
+ok('a static US ship card does not point at the international shard',
+  usCard&&!usCard.empty&&usCard.rows&&!usCard.href.includes('intl=1'),usCard);
 
 await nav('schedule.html?kind=ship&ship=MV-0112',3000);
 const usShip=await ev(`(()=>{

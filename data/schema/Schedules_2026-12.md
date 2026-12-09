@@ -43,7 +43,8 @@ A future entry that disappears from a source is kept with `status` `cancelled` a
 | `id` | Stable per source. `r2r:{cruise_id}`, `mfp:{programme}:{application id}`, `wcvp:{uid}` |
 | `entry_kind` | Controlled list above |
 | `asset` | `{type, id, name_as_published}` |
-| `start`, `end` | ISO date or datetime. iCal `DTEND` date values are exclusive and stored as the last included day |
+| `start`, `end` | ISO date or datetime. iCal `DTEND` date values are exclusive and stored as the last included day. International MFP rows store the nested voyage dates here |
+| `request_window` | Optional `{start, end}`. International MFP ISO application window. Absent on US rows |
 | `precision` | `date` or `datetime` |
 | `tz` | `UTC` unless a source states otherwise |
 | `source` | `{url, type, doc_date, retrieved, ingest_method}`. Optional `sha256` and `last_seen` on international rows |
@@ -79,7 +80,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 
 The shared European page is `https://mi.marinefacilitiesplanning.com/programme/gridtimeline`. The nerc, nioz, and csic programme pages repeat those rows and are not imported again. CSIRO is `https://mfp.csiro.au/programme/gridtimeline`. AIMS is `https://mfp.aims.gov.au/programme/gridtimeline`. Names match only through `data/sources/schedules/mfp_intl_aliases.json`. An unlisted name keeps `asset.id` null. No MV id is created.
 
-ISO dates win. A numeric date is day-first or month-first only when the same page contains an unambiguous value (a day over 12). Ambiguous dates are not guessed. A month with no day is excluded and written to `data/review/schedules_intl_excluded.json`. Nested cruise and in-port slash dates are used when the top-level start does not parse.
+`start` and `end` are the nested voyage dates. Actual instants are used before planned dates. The cruise block is read before the in-port block. The ISO application window is the optional `request_window` object `{start, end}` and is not stored as the voyage date. Status is computed from the voyage dates. A numeric date is day-first or month-first only when the same page contains an unambiguous value (a day over 12). Ambiguous dates are not guessed. A voyage date that is only a month, or is missing, is excluded and written to `data/review/schedules_intl_excluded.json`. No day is invented, and the request window is not used to fill that gap. The US importer still prefers its ISO start and end. US shards are separate.
 
 Entry kinds on these pages: Science, NL Science, Science@Sea, EU Science, Research, Voyage, Monitoring, FEAS, EMFAF, ORE, INFOMAR, Shiptime Funded, Barter, Charter, Trial, and Trials map to `cruise`. Passage, Transit, and Logistics map to `transit`. Alongside, Break, Crew Change, Mannskapsbytte, PR Day, and Reprovisioning map to `port_period`. Mobilisation maps to `mobilization`. Maintenance, Planned Maintenance, and ReCert map to `maintenance`. Refit maps to `shipyard`. A blank event type is imported as `cruise`. An unknown type is excluded. Third Party Ship and Third Party Vessel rows are skipped. Text that says proposed, unscheduled, or not scheduled is `tentative`, never `confirmed`.
 

@@ -417,6 +417,15 @@
     const kindLabel=entry.kind_label_en||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
     return h('td',{},name,h('div',{class:'small text-body-secondary'},kindLabel));
   }
+  function requestWindowText(entry){
+    const w=entry.request_window;
+    if(!w||typeof w!=='object')return '';
+    const a=w.start||'';
+    const b=w.end||'';
+    if(a&&b)return 'Request window: '+a+' to '+b;
+    if(a||b)return 'Request window: '+(a||b);
+    return '';
+  }
   function titleCell(entry){
     const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
     const ports=entry.ports||{};
@@ -427,6 +436,7 @@
       entry.title_en?h('div',{class:'small text-body-secondary'},'English: '+entry.title_en):null,
       route?h('div',{class:'small text-body-secondary'},route):null,
       entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en):null,
+      requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
       entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
   }
   function sourceCell(entry){

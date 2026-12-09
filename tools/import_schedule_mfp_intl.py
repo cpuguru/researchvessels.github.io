@@ -315,16 +315,18 @@ def classify_row(row: dict, source: dict, aliases: dict, phrase_doc: dict, idx: 
             "source": source["key"],
         }, unmatched, []
     locale_row = row.get("_locale")
-    dates = S.mfp_row_dates(row, locale=locale_row)
-    if not dates["start"]:
-        return None, {
-            "reason": dates["issue"] or "no_reliable_date",
+    dates = S.mfp_voyage_dates(row, locale=locale_row)
+    if dates["issue"]:
+        skipped = {
+            "reason": dates["issue"],
             "name_as_published": name,
             "title": title,
             "kind_label": kind_label,
             "source": source["key"],
-            "start_raw": row.get("o"),
-        }, unmatched, []
+        }
+        if dates.get("request_window"):
+            skipped["request_window"] = dates["request_window"]
+        return None, skipped, unmatched, []
     workflow = S.clean_text((row.get("z") or {}).get("Name") if isinstance(row.get("z"), dict) else None, 400)
     project = workflow if workflow and workflow != title else None
     area = S.clean_text(row.get("v"), 400)
@@ -400,6 +402,7 @@ def classify_row(row: dict, source: dict, aliases: dict, phrase_doc: dict, idx: 
         "status_basis": basis,
         "source_sha256": sha,
         "source_last_seen": retrieved,
+        "request_window": dates.get("request_window"),
         "ports": {"depart": depart, "arrive": arrive, "via": []},
     }
     entry = S.make_entry(
@@ -419,7 +422,10 @@ def classify_row(row: dict, source: dict, aliases: dict, phrase_doc: dict, idx: 
         status=status,
         **extra,
     )
-    entry["_recovered_nested"] = bool(dates["origin"] and str(dates["origin"]).startswith("nested"))
+    window = dates.get("request_window") or {}
+    entry["_window_differs"] = bool(
+        window.get("start") and dates.get("start") and str(window["start"])[:10] != str(dates["start"])[:10]
+    )
     entry["_blank_kind"] = kind_issue == "blank_event_type"
     entry["_operator"] = operator
     entry["_source_key"] = source["key"]
@@ -448,7 +454,10 @@ def fetch_source(spec: dict, offline: Path | None, stored: dict | None) -> dict:
         path = offline / spec["file"]
         if not path.exists():
             raise FileNotFoundError("offline MFP file missing: " + spec["file"])
-        return S.fake_fetch(path, spec["url"])
+        fetched = S.fake_fetch(path, spec["url"])
+        if stored and stored.get("sha256") == fetched.get("sha256") and stored.get("retrieved"):
+            fetched["retrieved"] = stored["retrieved"]
+        return fetched
     headers = {}
     if stored:
         if stored.get("etag"):
@@ -651,7 +660,7 @@ def summarize(entries, excluded, unmatched, used) -> dict:
     by_operator = defaultdict(int)
     by_year = defaultdict(int)
     by_scheduler = defaultdict(int)
-    recovered = 0
+    window_differs = 0
     blank_kind = 0
     matched_names = set()
     unmatched_names = set()
@@ -659,8 +668,8 @@ def summarize(entries, excluded, unmatched, used) -> dict:
         by_operator[entry.get("_operator") or "unknown"] += 1
         by_scheduler[entry.get("scheduler_id") or "none"] += 1
         by_year[S.year_of(entry)] += 1
-        if entry.get("_recovered_nested"):
-            recovered += 1
+        if entry.get("_window_differs"):
+            window_differs += 1
         if entry.get("_blank_kind"):
             blank_kind += 1
         name = (entry.get("asset") or {}).get("name_as_published")
@@ -684,7 +693,7 @@ def summarize(entries, excluded, unmatched, used) -> dict:
         "by_operator": dict(sorted(by_operator.items())),
         "by_scheduler": dict(sorted(by_scheduler.items())),
         "by_year": dict(sorted(by_year.items())),
-        "recovered_nested": recovered,
+        "window_differs": window_differs,
         "blank_event_type": blank_kind,
         "excluded": dict(sorted(excluded_reasons.items())),
         "matched_ships": sorted(n for n in matched_names if n),
@@ -794,8 +803,10 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
             "nerc-only Third Party placeholders are not in this file. "
             "Unscheduled proposal GeoJSON is not imported. "
             "Blank event types are imported as cruise. "
+            "Stored dates are the nested voyage start and end. "
+            "The ISO application window is request_window and is not used as the voyage date. "
             "A numeric date is read only when the same page proves day-first or month-first. "
-            "Month-only values are excluded. "
+            "A voyage date that is only a month, or is missing, is excluded and is not given a day. "
             "Translations are machine and reviewed is false."
         ),
         "counts": counts,
@@ -804,7 +815,7 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
     S.write_json(root / STAGING, staging)
     S.write_json(root / EXCLUDED, {
         "schema": "rv-mfp-intl-excluded/1",
-        "note": "Rows left out of the international MFP import. A month with no day is not given a day.",
+        "note": "Rows left out of the international MFP import. A voyage date that is only a month, or is missing, is not given a day. The ISO application window is not used to fill a missing voyage date.",
         "excluded": excluded,
     })
     S.write_json(root / UNMATCHED, {
@@ -889,9 +900,28 @@ def self_test() -> int:
     month["h"] = {"d": {"b": "March 2027"}}
     _e, skip_m, _u, _p = classify_row(month, source, aliases, phrases, idx, "2026-12-08T00:00:00Z", None)
     ok("month only excluded", skip_m and skip_m["reason"] == "month_only" and _e is None)
-    amb = {"M": "Science", "N": "Ambiguous", "o": "02/03/2027", "C": [{"b": {"Name": "Pelagia"}}], "_locale": None}
+    amb = {
+        "M": "Science", "N": "Ambiguous", "o": "2027-06-01",
+        "h": {"d": {"b": "02/03/2027"}, "e": {"c": "04/03/2027"}},
+        "C": [{"b": {"Name": "Pelagia"}}], "_locale": None,
+    }
     _e, skip_a, _u, _p = classify_row(amb, source, aliases, phrases, idx, "2026-12-08T00:00:00Z", None)
-    ok("ambiguous excluded", skip_a and skip_a["reason"] == "ambiguous_date")
+    ok("ambiguous excluded", skip_a and skip_a["reason"] == "ambiguous_date" and _e is None)
+    iso_only = {"M": "Science", "N": "Window only", "o": "2027-06-01", "p": "2027-06-20", "C": [{"b": {"Name": "Pelagia"}}], "_locale": "dmy"}
+    _e, skip_w, _u, _p = classify_row(iso_only, source, aliases, phrases, idx, "2026-12-08T00:00:00Z", None)
+    ok(
+        "request window alone is not imported",
+        _e is None and skip_w and skip_w["reason"] == "missing_voyage_date"
+        and skip_w["request_window"]["start"] == "2027-06-01" and "2027-06-01" not in json.dumps(_e),
+    )
+    both = dict(base, o="2027-01-01T00:00:00Z", p="2027-03-01T00:00:00Z", N="Vintertoktet")
+    ent_b, skip_b, _u, _p = classify_row(both, source, aliases, phrases, idx, "2026-12-08T00:00:00Z", None)
+    ok(
+        "voyage dates stay when a wider window exists",
+        ent_b and skip_b is None and ent_b["start"] == "2027-01-31" and ent_b["end"] == "2027-02-02"
+        and ent_b["request_window"]["start"] == "2027-01-01T00:00:00Z"
+        and ent_b["request_window"]["end"] == "2027-03-01T00:00:00Z",
+    )
     third = dict(base, C=[{"b": {"Name": "Third Party Vessel"}}], N="Placeholder")
     _e, skip_t, _u, _p = classify_row(third, source, aliases, phrases, idx, "2026-12-08T00:00:00Z", None)
     ok("third party skipped", skip_t and skip_t["reason"] == "placeholder" and _e is None)

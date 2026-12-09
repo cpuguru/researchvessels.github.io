@@ -1,77 +1,37 @@
 {
  "schema": "rv-schedules/0.1-draft",
  "source": "mfp_intl",
- "preview_as_of": "2026-12-08",
+ "preview_as_of": "2026-12-09",
  "note": "International MFP cruises. Loaded only for a foreign ship or when international cruises are turned on. US year files are separate.",
  "license": "CC BY 4.0",
  "years": [
   {
-   "year": "2023",
-   "entries": 2,
-   "by_asset_type": {
-    "ship": 2
-   }
-  },
-  {
-   "year": "2024",
-   "entries": 1,
-   "by_asset_type": {
-    "ship": 1
-   }
-  },
-  {
-   "year": "2025",
-   "entries": 6,
-   "by_asset_type": {
-    "ship": 6
-   }
-  },
-  {
    "year": "2026",
-   "entries": 410,
+   "entries": 405,
    "by_asset_type": {
-    "ship": 410
+    "ship": 405
    }
   },
   {
    "year": "2027",
-   "entries": 357,
+   "entries": 371,
    "by_asset_type": {
-    "ship": 357
+    "ship": 371
    }
   }
  ],
  "ships": {
-  "MV-0456": {
-   "n": 1,
-   "years": [
-    "2023"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "mfp:eu:james-clark-ross:0275g26ecg0c43g5dc8",
-     "start": "2023-01-20T00:00:00Z",
-     "end": "2023-02-10T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Drivers of Oceanic Change in the Amundsen Sea (DeCAdeS)"
-    }
-   ]
-  },
   "MV-1424": {
    "n": 23,
    "years": [
-    "2023",
-    "2025",
     "2026",
     "2027"
    ],
    "next": [
     {
      "id": "mfp:eu:discovery:d641g53abgc128g4db2",
-     "start": "2027-01-09T00:00:00Z",
-     "end": "2027-01-09T00:00:00Z",
+     "start": "2027-01-09",
+     "end": "2027-01-21",
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "NMEP OSE Trials - MVP SAT & MBES Trials"
@@ -85,39 +45,47 @@
      "title": "Alongside"
     },
     {
-     "id": "mfp:eu:discovery:3f68g10f3g6541g97c4",
-     "start": "2027-04-01T00:00:00Z",
-     "end": "2027-06-01T00:00:00Z",
+     "id": "mfp:eu:discovery:4521g7addgd4a3ge966",
+     "start": "2027-02-05",
+     "end": "2027-02-17",
      "status": "planned",
      "entry_kind": "transit",
-     "title": "DY Passage (Apr 27)"
+     "title": "DY Passage Canada-USA (Dec 2026)"
     },
     {
-     "id": "mfp:eu:discovery:0db8g3bb4g9fb1g0ae9",
-     "start": "2027-05-01T00:00:00Z",
-     "end": "2027-07-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "DY Passage (May 27)"
+     "id": "mfp:eu:discovery:0d98g511bgb4bag1bd8",
+     "start": "2027-03-01",
+     "end": "2027-04-04",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Managing shelf sea carbon cycles and greenhouse gas release from physical disturbance of the seafloo"
     },
     {
      "id": "mfp:eu:discovery:110bg81fcgf555g4563",
-     "start": "2027-05-01T00:00:00Z",
-     "end": "2027-05-31T00:00:00Z",
+     "start": "2027-04-01",
+     "end": "2027-04-11",
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "RAPID WEST (May 2027)"
     },
     {
-     "id": "mfp:eu:discovery:452dgd3d3g2b5fga79f",
-     "start": "2027-05-01T00:00:00Z",
-     "end": "2027-08-01T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "MISSING LINK: Addressing the overlooked role of landdetached submarine canyons in contemporary particulate transport (Recovery Cruise)"
+     "id": "mfp:eu:discovery:3f68g10f3g6541g97c4",
+     "start": "2027-04-13",
+     "end": "2027-04-20",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "DY Passage (Apr 27)"
     }
    ],
    "recent": [
+    {
+     "id": "mfp:eu:discovery:7ad5geebcgad76g1d4d",
+     "start": "2026-11-29",
+     "end": "2026-12-06",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Wide-area low-cost sustainable ocean temperature and velocity structure extraction using distributed fibre optic sensing with legacy seafloor cables"
+    },
     {
      "id": "mfp:eu:discovery:7d9bgba40g7514g2dc0",
      "start": "2026-11-14",
@@ -128,461 +96,110 @@
     },
     {
      "id": "mfp:eu:discovery:9272g9687g9fbdg0ce6",
-     "start": "2026-10-30T00:00:00Z",
-     "end": "2026-11-06T00:00:00Z",
+     "start": "2026-11-01T19:30:00Z",
+     "end": "2026-11-14T11:00:00Z",
      "status": "completed",
      "entry_kind": "transit",
      "title": "DY Passage (Nov 26)"
     },
     {
-     "id": "mfp:eu:discovery:c29eg25beg0a14g1821",
-     "start": "2026-10-01T00:00:00Z",
-     "end": "2026-11-01T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Wide-area low-cost sustainable ocean temperature and velocity structure extraction using distributed fibre optic sensing with legacy seafloor cables"
-    },
-    {
-     "id": "mfp:eu:discovery:862agb4d5gbbf7g51b9",
-     "start": "2026-09-14T00:00:00Z",
-     "end": "2026-09-18T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Alongside"
-    },
-    {
      "id": "mfp:eu:discovery:9e64g9f19gdb9agc201",
-     "start": "2026-09-12T00:00:00Z",
-     "end": "2026-09-12T00:00:00Z",
+     "start": "2026-09-23T14:00:00Z",
+     "end": "2026-10-04T19:00:00Z",
      "status": "completed",
      "entry_kind": "transit",
      "title": "DY Passage UK-Canada (Sep 2026)"
     },
     {
-     "id": "mfp:eu:discovery:19afg763fg7032g2b63",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-09-12T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "DY214a - DY Passage Glasgow-Southampton"
-    }
-   ]
-  },
-  "MV-0871": {
-   "n": 13,
-   "years": [
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "mfp:eu:skagerak:7c67g43ddg8e0agfd3f",
-     "start": "2026-11-15T00:00:00Z",
-     "end": "2026-11-20T00:00:00Z",
+     "id": "mfp:eu:discovery:34f8ga75cg35dbgcfd8",
+     "start": "2026-09-19T08:30:00Z",
+     "end": "2026-10-20T18:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "MARIX/EMBRACER cruise"
+     "title": "Managing shelf sea carbon cycles and greenhouse gas release from physical disturbance of the seafloo"
     },
     {
-     "id": "mfp:eu:skagerak:bd0eg11f4gde3agb48f",
-     "start": "2026-11-09T00:00:00Z",
-     "end": "2026-11-10T00:00:00Z",
+     "id": "mfp:eu:discovery:862agb4d5gbbf7g51b9",
+     "start": "2026-09-14T10:30:00Z",
+     "end": "2026-09-22T07:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "MAV104 HT26 Det fria vattnet - provtagningsmetodik",
-     "title_en": "MAV104 HT26 The free water: sampling methodology"
-    },
-    {
-     "id": "mfp:eu:skagerak:ba28g5229gae28g519d",
-     "start": "2026-11-04T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "course GVG320 and GVM510"
-    },
-    {
-     "id": "mfp:eu:skagerak:0e1ag814bg6c75g9cda",
-     "start": "2026-09-10",
-     "end": "2026-09-14",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Voyage"
-    },
-    {
-     "id": "mfp:eu:skagerak:7627ge40dg8d75g0112",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-12-31T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Cultural Heritage Survey with AUV"
-    },
-    {
-     "id": "mfp:eu:skagerak:7aeeg8a2bg8ab4gdb72",
-     "start": "2026-08-18",
-     "end": "2026-08-20",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Research"
-    }
-   ]
-  },
-  "MV-0060": {
-   "n": 44,
-   "years": [
-    "2025",
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:angeles-alvarino:3613g9addg73d8gdd14",
-     "start": "2027-01-22T00:00:00Z",
-     "end": "2027-03-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Albor\u00e1n (ESZZ16005)",
-     "title_en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:0e84g19b3g7394g0f93",
-     "start": "2027-01-25T00:00:00Z",
-     "end": "2027-02-15T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "RADMED0127"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:a4fbg9807gab95gd445",
-     "start": "2027-02-01T00:00:00Z",
-     "end": "2027-04-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "VULCANA"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:870dg8f7ag98afg4e3b",
-     "start": "2027-02-10",
-     "end": "2027-02-13",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:bdd3g6706gfca6g31c6",
-     "start": "2027-02-15",
-     "end": "2027-02-19",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "RADCAN 2702"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:0ae7g502cg754eg074f",
-     "start": "2027-03-04",
-     "end": "2027-03-08",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:angeles-alvarino:227bg5754g6c31gd828",
-     "start": "2026-12-03",
-     "end": "2026-12-15",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "STOCA 1226 - GUALDAB"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:c507gdd8bg6590ge298",
-     "start": "2026-11-18T00:00:00Z",
-     "end": "2027-04-15T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "BIODIV2_A3.2: LICs Sur de Almer\u00eda - Seco de los Olivos (ESZZ16003)",
-     "title_en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:8811g6dc0g687cgadaf",
-     "start": "2026-11-12",
-     "end": "2026-11-17",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:4894gda23gcc6eg1f63",
-     "start": "2026-11-12",
-     "end": "2026-11-17",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:9e77g534eg1b0ag71a5",
-     "start": "2026-11-08",
-     "end": "2026-11-11",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "ESTOC II"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:6e72g6f4bgdd41g3d5c",
-     "start": "2026-10-14",
-     "end": "2026-10-26",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "RAPROCAN 26010"
-    }
-   ]
-  },
-  "MV-0344": {
-   "n": 42,
-   "years": [
-    "2025",
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:g-o-sars:3cadg81b8g61b4gbccf",
-     "start": "2026-12-11",
-     "end": "2026-12-11",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:g-o-sars:b976gfff6gcdecg7575",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "GOS - EK80 Kalibrering",
-     "title_en": "GOS - EK80 calibration"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:117ag5e61g74d0g47a0",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-06-18T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "GOS -Vedlikehold H1",
-     "title_en": "GOS - maintenance H1"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:124dg6214g199cgde77",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-01-10T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "GOS -Vedlikehold/Service",
-     "title_en": "GOS - maintenance and service"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:4d70g93f9g058cg5ceb",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-01-12T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Overv\u00e5king av klima og plankton i Nordsj\u00f8en og Skagerrak: Vintersnitt",
-     "title_en": "Monitoring of climate and plankton in the North Sea and Skagerrak: winter section"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:730bg9d40g14ddgcbce",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-01-21T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Reketoktet i s\u00f8r",
-     "title_en": "The shrimp survey in the south"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
-     "start": "2026-11-02T00:00:00Z",
-     "end": "2026-12-06T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "CRIMAC survey"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:2269gd401gb924g1bdf",
-     "start": "2026-10-15T00:00:00Z",
-     "end": "2026-12-01T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
-     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:ffb4g74ddga988gf458",
-     "start": "2026-09-21T00:00:00Z",
-     "end": "2026-10-02T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "BIO325 Ocean Science"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:9666gd872g0810gec9d",
-     "start": "2026-09-15T00:00:00Z",
-     "end": "2026-10-14T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "GOS - Internrevisjon",
-     "title_en": "GOS - internal audit"
-    },
-    {
-     "id": "mfp:eu:g-o-sars:ffa2gbbbcg79a9gce78",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-10-31T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "DRIFT - Benthopelagic interactions between mesopelagic scattering layers and slope communities across shelf-breaks and ocean ridges."
-    },
-    {
-     "id": "mfp:eu:g-o-sars:af7agcfb1g3d61g4d02",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-10-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "M\u00e5linger av str\u00f8m og hydrografi p\u00e5 Fr\u00f8ya- og Tr\u00e6nabanken",
-     "title_en": "Measurements of current and hydrography on Fr\u00f8yabanken and Tr\u00e6nabanken"
-    }
-   ]
-  },
-  "MV-0470": {
-   "n": 34,
-   "years": [
-    "2025",
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:johan-hjort:9dd6g90bbg1955gfe2f",
-     "start": "2026-12-13",
-     "end": "2026-12-13",
-     "status": "planned",
-     "entry_kind": "port_period",
      "title": "Alongside"
+    }
+   ]
+  },
+  "MV-0190": {
+   "n": 17,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:celtic-explorer:0a29g8bd8g04a6ga2a0",
+     "start": "2027-01-10",
+     "end": "2027-01-24",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
     },
     {
-     "id": "mfp:eu:johan-hjort:4062g1140ge9ccg3880",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "planned",
+     "id": "mfp:eu:celtic-explorer:f020g371eg482ag282c",
+     "start": "2027-04-15",
+     "end": "2027-05-12",
+     "status": "confirmed",
      "entry_kind": "cruise",
-     "title": "JH- EK80 Kalibrering",
-     "title_en": "JH - EK80 calibration"
-    },
-    {
-     "id": "mfp:eu:johan-hjort:60e1gd887gd7d7g203a",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-02-08T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "JH - Verksted",
-     "title_en": "JH - yard"
-    },
-    {
-     "id": "mfp:eu:johan-hjort:faf3g2d5egbce5g67ca",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
-    },
-    {
-     "id": "mfp:eu:johan-hjort:6a58g7f8fgbcb8g1aa1",
-     "start": "2027-01-19T00:00:00Z",
-     "end": "2027-03-19T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Vintertoktet",
-     "title_en": "The winter survey"
-    },
-    {
-     "id": "mfp:eu:johan-hjort:dab8g0a48gd55dg8303",
-     "start": "2027-02-01T00:00:00Z",
-     "end": "2027-05-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Ocean Acidification at Station M in the Norwegian Sea."
+     "title": "TRIDENT"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:johan-hjort:c89dg0ccfg9dd4ge6ae",
-     "start": "2026-12-01T00:00:00Z",
-     "end": "2026-12-15T00:00:00Z",
-     "status": "confirmed",
+     "id": "mfp:eu:celtic-explorer:d731g35a3g42bege0e5",
+     "start": "2026-11-19",
+     "end": "2027-01-09",
+     "status": "planned",
      "entry_kind": "cruise",
-     "title": "Overvintringstokt for norsk v\u00e5rgytende sild",
-     "title_en": "Overwintering survey of Norwegian spring-spawning herring"
+     "title": "Barbados EEZ Mapping Survey_2026"
     },
     {
-     "id": "mfp:eu:johan-hjort:684ag6e3bg5e21g0e5b",
-     "start": "2026-10-07",
-     "end": "2026-10-07",
+     "id": "mfp:eu:celtic-explorer:ea8eg5a5bgde2ag4513",
+     "start": "2026-10-26",
+     "end": "2026-11-06",
      "status": "completed",
      "entry_kind": "port_period",
      "title": null
     },
     {
-     "id": "mfp:eu:johan-hjort:be78g81bbg38a4gaf66",
-     "start": "2026-09-28T00:00:00Z",
-     "end": "2026-10-10T00:00:00Z",
+     "id": "mfp:eu:celtic-explorer:d1c1g0559gbba9g37af",
+     "start": "2026-10-03",
+     "end": "2026-11-17",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "Varanger Stad NOR coastal cruise in autumn 2026"
+     "title": "Irish Groundfish Survey, Short name IGFS2026"
     },
     {
-     "id": "mfp:eu:johan-hjort:632fg142dgf00bg0fa7",
-     "start": "2026-09-22T00:00:00Z",
-     "end": "2026-09-24T00:00:00Z",
-     "status": "completed",
+     "id": "mfp:eu:celtic-explorer:3d6fg28f1gc42cg10d4",
+     "start": "2026-10-02",
+     "end": "2026-10-11",
+     "status": "planned",
      "entry_kind": "cruise",
-     "title": "SFI Smart Ocean Karm\u00f8y - 2026"
+     "title": "ISLA_Phase2"
     },
     {
-     "id": "mfp:eu:johan-hjort:abe6g0337g789cge01d",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-10-30T00:00:00Z",
+     "id": "mfp:eu:celtic-explorer:001dgfee2gabaeg2a0b",
+     "start": "2026-09-27",
+     "end": "2026-09-27",
      "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Fjordoseanografi Troms 3 (h\u00f8st26)",
-     "title_en": "Fjord oceanography, Troms 3 (autumn 2026)"
+     "entry_kind": "maintenance",
+     "title": null
     },
     {
-     "id": "mfp:eu:johan-hjort:67a4ga503gc954g6fce",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-09-07T00:00:00Z",
+     "id": "mfp:eu:celtic-explorer:059cgb953g5bc7g77d0",
+     "start": "2026-09-26",
+     "end": "2026-09-26",
      "status": "completed",
-     "entry_kind": "cruise",
-     "title": "NEMO AP1 Fullskala tokt, kalibrering av AUV og vanlig toktdatainnsamling p\u00e5 kongekrabbe.",
-     "title_en": "NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab."
-    }
-   ]
-  },
-  "MV-0788": {
-   "n": 1,
-   "years": [
-    "2026"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "mfp:eu:pelagia:f0d7g1584gfebcgb683",
-     "start": "2026-01-01T00:00:00Z",
-     "end": "2026-04-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "SANDCAT"
+     "entry_kind": "port_period",
+     "title": null
     }
    ]
   },
@@ -618,6 +235,14 @@
      "title": "Passage"
     },
     {
+     "id": "mfp:eu:sarmiento-de-gamboa:3402g4a42g782dg431a",
+     "start": "2027-02-19",
+     "end": "2027-03-04",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SHELIDA-5 (PID2023-148046NB-100) - RADCAN"
+    },
+    {
      "id": "mfp:eu:sarmiento-de-gamboa:799egd682ge1edgd108",
      "start": "2027-02-28",
      "end": "2027-03-04",
@@ -629,14 +254,6 @@
      "id": "mfp:eu:sarmiento-de-gamboa:10c4g4dc2gc801ge61f",
      "start": "2027-03-05",
      "end": "2027-03-05",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:eu:sarmiento-de-gamboa:c731gfa3bg4828g7208",
-     "start": "2027-03-18",
-     "end": "2027-04-16",
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Alongside"
@@ -693,904 +310,6 @@
     }
    ]
   },
-  "MV-0437": {
-   "n": 42,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:au.csiro:investigator:561fg81c1g0c21g7387",
-     "start": "2026-12-18",
-     "end": "2026-12-18",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:7efbg4180g4892g8ad4",
-     "start": "2027-01-08",
-     "end": "2027-01-09",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Trials"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:c351g433fg4b2bgc420",
-     "start": "2027-01-10",
-     "end": "2027-01-16",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Trials"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:0648g6446g9390g6202",
-     "start": "2027-01-14T13:00:00Z",
-     "end": "2027-03-15T13:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Multidisciplinary Investigations of the Southern Ocean (MISO-2): Linking physics, biogeochemistry, p"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:ffe3gf54bgbda4g89d2",
-     "start": "2027-03-21",
-     "end": "2027-03-21",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:4f08gc47cgd74cg40f9",
-     "start": "2027-03-24T13:00:00Z",
-     "end": "2027-05-14T14:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Integrated Marine Observing System (IMOS) Southern Ocean Time Series (SOTS) Strategic Partnership"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:au.csiro:investigator:88e4g8bc9g6c94ga779",
-     "start": "2026-11-30T13:00:00Z",
-     "end": "2027-02-27T13:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Characterising the newly expanded Macquarie Island Marine Park"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:d9faga811gc143g163e",
-     "start": "2026-11-06",
-     "end": "2026-11-06",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:170dg8336gbcc7gf7ba",
-     "start": "2026-09-24",
-     "end": "2026-09-24",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:f109g42bagd3cfge5f0",
-     "start": "2026-09-13",
-     "end": "2026-09-23",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:e2e1g6c10g594agc93d",
-     "start": "2026-09-13",
-     "end": "2026-09-23",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Deployment of Drifting Buoys"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:3de8gaa02g1cfagec29",
-     "start": "2026-09-08T14:00:00Z",
-     "end": "2027-05-30T14:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Next Generation of Ocean LiDAR for Australia"
-    }
-   ]
-  },
-  "MV-0062": {
-   "n": 25,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:4129g6d01gab2eg9ce5",
-     "start": "2026-12-25",
-     "end": "2027-01-01",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:07f8g671cgb75dg7cab",
-     "start": "2027-01-10T00:00:00Z",
-     "end": "2027-02-28T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Omega-3 in EBUS 2027"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:7218g617bg030bg2790",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-05-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Deep-sea prey and hunting whales 2027 - CABO VERDE"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:749fg5d67g5785g249c",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-06-15T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "NEREIDES 2"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:54ccg6b39g1231gbbe1",
-     "start": "2027-05-01T00:00:00Z",
-     "end": "2027-06-30T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "NO-REGRETS AWVB cruise Spring 2027"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:4406g7cbeg28a7g4822",
-     "start": "2027-05-07",
-     "end": "2027-05-13",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:1b96g0644g5d7fg0b3e",
-     "start": "2026-09-28",
-     "end": "2026-09-28",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:c592g8731gb889gd876",
-     "start": "2026-09-26T00:00:00Z",
-     "end": "2026-10-14T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "ROV Training Expedition"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:81f9g85d9g2b53g5ada",
-     "start": "2026-09-23T16:00:00Z",
-     "end": "2026-09-27T09:30:00Z",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:4b6bgd640ga85ag0199",
-     "start": "2026-09-23T16:00:00Z",
-     "end": "2026-09-27T09:30:00Z",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:fc14g3292g9b1cg9796",
-     "start": "2026-09-19T00:00:00Z",
-     "end": "2026-10-10T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "ROV Sea Acceptance Trials (SAT)"
-    },
-    {
-     "id": "mfp:eu:anna-weber-van-bosse:e40dg362dgb808g0e79",
-     "start": "2026-08-06T12:00:00Z",
-     "end": "2026-08-11T09:00:00Z",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    }
-   ]
-  },
-  "MV-0394": {
-   "n": 61,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:hans-brattstrom:ff3ag35b4ga7a4gb011",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-02-28T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Havforsuring i fjorder",
-     "title_en": "Ocean acidification in fjords"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:633dgc319g8616g6ce3",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:f331g7180g3276g9ce8",
-     "start": "2027-01-16",
-     "end": "2027-01-17",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:1552g8f68g7e5dgfee9",
-     "start": "2027-01-23",
-     "end": "2027-01-24",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:5b8egf250gd776gbb31",
-     "start": "2027-01-25T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Fjordoseanografi Vestland 1",
-     "title_en": "Fjord oceanography, Vestland 1"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:1c54g05a8ge1b0g294b",
-     "start": "2027-02-01",
-     "end": "2027-02-01",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": "ReCert"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:hans-brattstrom:9dbag4d6dg4eb7g6360",
-     "start": "2026-12-02",
-     "end": "2026-12-02",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:b2b4gd40dg6e5cg8228",
-     "start": "2026-11-30T00:00:00Z",
-     "end": "2026-12-07T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Collection of Appendicularia"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:bdb6g8a6cga2dfgd405",
-     "start": "2026-11-30",
-     "end": "2026-11-30",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:7efag86ceg9eeegdd26",
-     "start": "2026-11-23T00:00:00Z",
-     "end": "2026-11-27T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Fjordoseanografi Vestland 9",
-     "title_en": "Fjord oceanography, Vestland 9"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:21a7g9273g5a9fg5219",
-     "start": "2026-11-18T00:00:00Z",
-     "end": "2026-11-19T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "SFI Smart Ocean 4 - 2026"
-    },
-    {
-     "id": "mfp:eu:hans-brattstrom:ed35g8c93g66e5gd083",
-     "start": "2026-11-01T00:00:00Z",
-     "end": "2026-12-31T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Havforsuring i fjorder",
-     "title_en": "Ocean acidification in fjords"
-    }
-   ]
-  },
-  "MV-0458": {
-   "n": 15,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:james-cook:eea5g0c4cg3b28gd9dd",
-     "start": "2026-12-08",
-     "end": "2026-12-08",
-     "status": "confirmed",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:eu:james-cook:3b56g8269gb650gc842",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-03-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "JC Passage Madeira to UK (Feb 2027)"
-    },
-    {
-     "id": "mfp:eu:james-cook:8120g3e4ag7cedgbff1",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-04-30T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Mississippi Canyon and US East Coast Canyons (Mooring Recovery Cruise in 2027)"
-    },
-    {
-     "id": "mfp:eu:james-cook:cd0cg75f0g45b2g8d49",
-     "start": "2027-02-10",
-     "end": "2027-02-10",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": "Alongside"
-    },
-    {
-     "id": "mfp:eu:james-cook:4461gffb4g3062g3a39",
-     "start": "2027-04-01T00:00:00Z",
-     "end": "2027-05-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "2027 Spring Maritimes Region Atlantic Zone Monitoring Program (AZMP) Mission"
-    },
-    {
-     "id": "mfp:eu:james-cook:6d7ag0fbfg346eg0640",
-     "start": "2027-04-01T00:00:00Z",
-     "end": "2027-05-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "JC Passage (Apr 27)"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:james-cook:dbdbgcd77gf351gd3ce",
-     "start": "2026-09-15T00:00:00Z",
-     "end": "2026-10-15T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "2026 Fall Maritimes Region Atlantic Zone Monitoring Program (AZMP) and Cetacean Research Mission"
-    },
-    {
-     "id": "mfp:eu:james-cook:e814g4127g4742gdbb8",
-     "start": "2026-09-14T00:00:00Z",
-     "end": "2026-10-05T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "MARS ROV Trials"
-    },
-    {
-     "id": "mfp:eu:james-cook:f21dg2ab1g3dfag5753",
-     "start": "2026-09-09T00:00:00Z",
-     "end": "2026-09-09T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "JC Passage from refit (Sep 2026)"
-    },
-    {
-     "id": "mfp:eu:james-cook:810fgf0cfg50acgaaa5",
-     "start": "2026-08-07T00:00:00Z",
-     "end": "2026-08-07T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "JC Passage to refit (Aug 2026)"
-    },
-    {
-     "id": "mfp:eu:james-cook:e5e9gc528g0f5ag2414",
-     "start": "2026-06-15T00:00:00Z",
-     "end": "2026-08-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "NC-LTSS - 2026 - Darwin Mounds Mooring Turn-around"
-    },
-    {
-     "id": "mfp:eu:james-cook:405fg00a8g9acbgb649",
-     "start": "2026-05-26T00:00:00Z",
-     "end": "2026-09-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "shipyard",
-     "title": "JC 2026 Dry docking and refit"
-    }
-   ]
-  },
-  "MV-0190": {
-   "n": 17,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:celtic-explorer:0a29g8bd8g04a6ga2a0",
-     "start": "2027-01-10",
-     "end": "2027-01-24",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:f020g371eg482ag282c",
-     "start": "2027-04-14T23:00:00Z",
-     "end": "2027-04-30T23:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "TRIDENT"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:celtic-explorer:d1c1g0559gbba9g37af",
-     "start": "2026-10-27T00:00:00Z",
-     "end": "2026-11-01T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Irish Groundfish Survey, Short name IGFS2026"
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:ea8eg5a5bgde2ag4513",
-     "start": "2026-10-26",
-     "end": "2026-11-06",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:d731g35a3g42bege0e5",
-     "start": "2026-10-07T23:00:00Z",
-     "end": "2026-12-08T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Barbados EEZ Mapping Survey_2026"
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:001dgfee2gabaeg2a0b",
-     "start": "2026-09-27",
-     "end": "2026-09-27",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:059cgb953g5bc7g77d0",
-     "start": "2026-09-26",
-     "end": "2026-09-26",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:6254ga6efgdb65gf698",
-     "start": "2026-08-31",
-     "end": "2026-08-31",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": null
-    }
-   ]
-  },
-  "MV-0835": {
-   "n": 63,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:cc47g7ad3gf5c0g2bdf",
-     "start": "2026-12-21",
-     "end": "2026-12-22",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:2f47ga3e1g36a6gf5d6",
-     "start": "2026-12-23",
-     "end": "2026-12-23",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:d3begd94cgc0b3g10de",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "PIA - EK80 Kalibrering",
-     "title_en": "PIA - EK80 calibration"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:06begc181g1e78g93ca",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Milj\u00f8overv\u00e5kning Skagerrak 1",
-     "title_en": "Environmental monitoring, Skagerrak 1"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:9a7agf556gab84g8918",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-02-08T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "PIA - Verksted",
-     "title_en": "PIA - yard"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:382egdf36g280eg2059",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:294agf3dbg3ff6g67a3",
-     "start": "2026-12-01T00:00:00Z",
-     "end": "2026-12-21T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Milj\u00f8overv\u00e5kning Skagerrak 12",
-     "title_en": "Environmental monitoring, Skagerrak 12"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:d92dg71c5g9783gb6e3",
-     "start": "2026-11-06",
-     "end": "2026-11-06",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:3409g9930g7549g5e71",
-     "start": "2026-11-01T00:00:00Z",
-     "end": "2026-11-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Milj\u00f8overv\u00e5kning Skagerrak 11",
-     "title_en": "Environmental monitoring, Skagerrak 11"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:a57ag7220gab81g2a69",
-     "start": "2026-10-25",
-     "end": "2026-10-27",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:926eg9e66g0beag832d",
-     "start": "2026-10-13",
-     "end": "2026-10-14",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:prinsesse-ingrid-alexandra:cc18g1401g487bg0a15",
-     "start": "2026-10-01T00:00:00Z",
-     "end": "2026-12-31T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "PIA - Fart\u00f8yinspeksjon",
-     "title_en": "PIA - vessel inspection"
-    }
-   ]
-  },
-  "MV-0278": {
-   "n": 37,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:40b4g10c6gff1eg6d05",
-     "start": "2026-12-14T00:00:00Z",
-     "end": "2027-01-17T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "DFN - Verkstedsopphold",
-     "title_en": "DFN - yard period"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:8ee3g8dc3g7801g4fb3",
-     "start": "2027-01-01",
-     "end": "2027-01-01",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:1427g35c0g03ccgcbb9",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-12-30T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "DFN - EM710/EM302"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:ef6ag25ecga142g5b25",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-01-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "DFN - EK80 Kalibrering",
-     "title_en": "DFN - EK80 calibration"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:adcaga476gac37g32fb",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:04dfg3928g2a1eg39af",
-     "start": "2027-01-08",
-     "end": "2027-01-08",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:6791gbe36ge31fg9639",
-     "start": "2026-11-03T00:00:00Z",
-     "end": "2026-12-01T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "DFN - Internrevisjon",
-     "title_en": "DFN - internal audit"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:f134gcf30g10c9g3148",
-     "start": "2026-10-21",
-     "end": "2026-11-02",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:0d3cgbd20gf671gd333",
-     "start": "2026-10-21",
-     "end": "2026-10-21",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:950dge544gf53cgbd3a",
-     "start": "2026-10-03T00:00:00Z",
-     "end": "2026-10-20T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Leg 7 Ecosystem survey in Kenya2"
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:9fbeg8067g1eb7g59af",
-     "start": "2026-09-30",
-     "end": "2026-09-30",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:dr-fridtjof-nansen:e9acgc614gcf16gbd47",
-     "start": "2026-09-09T00:00:00Z",
-     "end": "2026-09-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Leg 6 Ecosystem survey in Tanzania"
-    }
-   ]
-  },
-  "MV-1077": {
-   "n": 34,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:eu:tom-crean:9b2dg5e71gf5d4g37a1",
-     "start": "2026-12-10",
-     "end": "2026-12-10",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:tom-crean:f01ag7790gd94dgcdb6",
-     "start": "2026-12-23",
-     "end": "2026-12-23",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:tom-crean:747dg41f2gb7e4g59ad",
-     "start": "2026-12-28",
-     "end": "2026-12-28",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:tom-crean:d671gcf30gb6c3g922a",
-     "start": "2027-01-01",
-     "end": "2027-01-01",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:tom-crean:8897g8a85g5e73g7c96",
-     "start": "2027-01-02",
-     "end": "2027-01-03",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:tom-crean:f248gfa21g5cdege8c3",
-     "start": "2027-01-04",
-     "end": "2027-01-04",
-     "status": "planned",
-     "entry_kind": "shipyard",
-     "title": null
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:eu:tom-crean:81d9gaf75g6b06ge173",
-     "start": "2026-12-05T00:00:00Z",
-     "end": "2026-12-14T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Trials period"
-    },
-    {
-     "id": "mfp:eu:tom-crean:0bb3g5396g3f4fgbce7",
-     "start": "2026-11-25T00:00:00Z",
-     "end": "2026-11-26T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "SMART University of Galway Undergraduate November Training Survey."
-    },
-    {
-     "id": "mfp:eu:tom-crean:6772gc799g7202g5632",
-     "start": "2026-11-15",
-     "end": "2026-11-15",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:eu:tom-crean:d77dg5d45g402ag8acd",
-     "start": "2026-11-07T00:00:00Z",
-     "end": "2026-11-17T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "SMART UCC Undergraduate Geo and Environmental Sciences Training Surveys"
-    },
-    {
-     "id": "mfp:eu:tom-crean:93a4g694dgc5d8g01db",
-     "start": "2026-11-03T00:00:00Z",
-     "end": "2026-11-22T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "UCC MSC Marine Biology Annual Request 2026-2027"
-    },
-    {
-     "id": "mfp:eu:tom-crean:df15ge662g868egf240",
-     "start": "2026-10-30T00:00:00Z",
-     "end": "2026-11-05T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "SMART GIS and Remote Sensing: INFOMAR & UCD Training Surveys"
-    }
-   ]
-  },
-  "MV-1148": {
-   "n": 16,
-   "years": [
-    "2026"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "mfp:eu:wim-wolff:d981g1d79g629dgcd39",
-     "start": "2026-10-26T00:00:00Z",
-     "end": "2026-10-30T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "SIBES 2026 herbemonstering Griend",
-     "title_en": "SIBES 2026 resampling at Griend"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:20ebga288g7b9ag1b06",
-     "start": "2026-10-01",
-     "end": "2026-10-01",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": "Maintenance"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:22bbg8fd5gb378g2162",
-     "start": "2026-09-24T06:00:00Z",
-     "end": "2026-09-24T12:30:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Trials"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:fe18gdc2cg174eg91c1",
-     "start": "2026-09-21T00:00:00Z",
-     "end": "2026-10-02T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "SIBES 2026/3"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:7e57g8b9fg90cdgf0e5",
-     "start": "2026-09-14T00:00:00Z",
-     "end": "2026-09-14T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "SIBES 2026/add on"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:d7a2g8c86gd2dega146",
-     "start": "2026-09-08",
-     "end": "2026-09-09",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    }
-   ]
-  },
   "MV-0428": {
    "n": 19,
    "years": [
@@ -1600,8 +319,8 @@
    "next": [
     {
      "id": "mfp:eu:hydrograf:8ff9gf388gca88g190a",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-01-06T00:00:00Z",
+     "start": "2027-01-04",
+     "end": "2027-01-05",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
@@ -1618,21 +337,12 @@
     },
     {
      "id": "mfp:eu:hydrograf:04e0g4b15g14eag8e20",
-     "start": "2027-01-06T00:00:00Z",
-     "end": "2027-03-24T00:00:00Z",
+     "start": "2027-01-07",
+     "end": "2027-03-02",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "M\u00e5ling Vestlandet",
      "title_en": "Measurement, Vestlandet"
-    },
-    {
-     "id": "mfp:eu:hydrograf:3202g1764g2c2ega819",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-03-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "HYG - Verksted/vedlikehold",
-     "title_en": "HYG - yard and maintenance"
     },
     {
      "id": "mfp:eu:hydrograf:4564g9d29g1983gfe08",
@@ -1642,6 +352,15 @@
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
      "title_en": "Crew change"
+    },
+    {
+     "id": "mfp:eu:hydrograf:3202g1764g2c2ega819",
+     "start": "2027-03-04",
+     "end": "2027-03-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "HYG - Verksted/vedlikehold",
+     "title_en": "HYG - yard and maintenance"
     },
     {
      "id": "mfp:eu:hydrograf:a0ffg0694g47ffgd083",
@@ -1655,8 +374,8 @@
    "recent": [
     {
      "id": "mfp:eu:hydrograf:d963g3b9ag4ae1g3a15",
-     "start": "2026-11-04T00:00:00Z",
-     "end": "2026-12-31T00:00:00Z",
+     "start": "2026-11-03",
+     "end": "2026-12-31",
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "M\u00e5ling Vestlandet",
@@ -1672,8 +391,8 @@
     },
     {
      "id": "mfp:eu:hydrograf:801dgbcf5ga2e7gc761",
-     "start": "2026-10-08T00:00:00Z",
-     "end": "2026-10-19T00:00:00Z",
+     "start": "2026-10-08",
+     "end": "2026-10-31",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "M\u00e5ling \u00d8stlandet",
@@ -1705,6 +424,118 @@
     }
    ]
   },
+  "MV-0278": {
+   "n": 37,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:8ee3g8dc3g7801g4fb3",
+     "start": "2027-01-01",
+     "end": "2027-01-01",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:adcaga476gac37g32fb",
+     "start": "2027-01-05",
+     "end": "2027-01-05",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Rederikonferanse",
+     "title_en": "Shipowners conference"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:5677g3564gadf3g703c",
+     "start": "2027-01-06",
+     "end": "2027-01-07",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Eksternrevisjon - Renewal ISM, ISPS, MLC og ISO",
+     "title_en": "External audit - renewal of ISM, ISPS, MLC and ISO"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:04dfg3928g2a1eg39af",
+     "start": "2027-01-08",
+     "end": "2027-01-08",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:1041g8e89g6f4cg07a3",
+     "start": "2027-01-21",
+     "end": "2027-01-21",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Mannskapsbytte",
+     "title_en": "Crew change"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:d307g888cgeb05g25a0",
+     "start": "2027-01-22",
+     "end": "2027-02-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Bottom Habitat survey in Discovery and/or Meteor Seamount Complex"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:40b4g10c6gff1eg6d05",
+     "start": "2026-11-05",
+     "end": "2026-12-17",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "DFN - Verkstedsopphold",
+     "title_en": "DFN - yard period"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:6791gbe36ge31fg9639",
+     "start": "2026-11-03",
+     "end": "2026-11-04",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "DFN - Internrevisjon",
+     "title_en": "DFN - internal audit"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:f134gcf30g10c9g3148",
+     "start": "2026-10-21",
+     "end": "2026-11-02",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:0d3cgbd20gf671gd333",
+     "start": "2026-10-21",
+     "end": "2026-10-21",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:950dge544gf53cgbd3a",
+     "start": "2026-10-03T05:00:00Z",
+     "end": "2026-10-19T09:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Leg 7 Ecosystem survey in Kenya2"
+    },
+    {
+     "id": "mfp:eu:dr-fridtjof-nansen:9fbeg8067g1eb7g59af",
+     "start": "2026-09-30",
+     "end": "2026-09-30",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    }
+   ]
+  },
   "MV-0745": {
    "n": 19,
    "years": [
@@ -1714,24 +545,24 @@
    "next": [
     {
      "id": "mfp:eu:odon-de-buen:8accgd772ga07bg59ad",
-     "start": "2027-01-01T00:00:00Z",
-     "end": "2027-04-30T00:00:00Z",
+     "start": "2026-12-26",
+     "end": "2027-01-21",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "FRUELA 2026 (FICARAM+)"
     },
     {
      "id": "mfp:eu:odon-de-buen:031cgf96cga51fg7c04",
-     "start": "2027-01-18T00:00:00Z",
-     "end": "2027-03-03T00:00:00Z",
+     "start": "2027-01-23",
+     "end": "2027-03-04",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "COUPLING II (PID2023-148583NB-C21, PID2023-148583NB-C22)"
     },
     {
      "id": "mfp:eu:odon-de-buen:2aefgb155g077eged93",
-     "start": "2027-02-01T00:00:00Z",
-     "end": "2028-11-30T00:00:00Z",
+     "start": "2027-02-08",
+     "end": "2027-02-27",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "GYROVAGO (PID2024-162612NB-I00)"
@@ -1810,6 +641,352 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "SHELIDA-2"
+    }
+   ]
+  },
+  "MV-0344": {
+   "n": 42,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:g-o-sars:3cadg81b8g61b4gbccf",
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
+     "start": "2026-12-12",
+     "end": "2026-12-21",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "CRIMAC survey"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:124dg6214g199cgde77",
+     "start": "2027-01-01",
+     "end": "2027-01-09",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GOS -Vedlikehold/Service",
+     "title_en": "GOS - maintenance and service"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:c3e8gae21g6c4eg9578",
+     "start": "2027-01-01",
+     "end": "2027-01-09",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Rederikonferanse",
+     "title_en": "Shipowners conference"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:b976gfff6gcdecg7575",
+     "start": "2027-01-10",
+     "end": "2027-01-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GOS - EK80 Kalibrering",
+     "title_en": "GOS - EK80 calibration"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:4d70g93f9g058cg5ceb",
+     "start": "2027-01-11",
+     "end": "2027-01-17",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Overv\u00e5king av klima og plankton i Nordsj\u00f8en og Skagerrak: Vintersnitt",
+     "title_en": "Monitoring of climate and plankton in the North Sea and Skagerrak: winter section"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:g-o-sars:2269gd401gb924g1bdf",
+     "start": "2026-12-02",
+     "end": "2026-12-10",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
+     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:7b68g8297gb5b3g17b9",
+     "start": "2026-11-12T07:00:00Z",
+     "end": "2026-11-29T14:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "H\u00f8y-teknologisk overv\u00e5king i de omr\u00e5dene \u00e5pnet for havvind utbygging",
+     "title_en": "High-technology monitoring in the areas opened for offshore wind development"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:ca87g5f68ge5a1g1bfa",
+     "start": "2026-11-10",
+     "end": "2026-11-11",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "GOS - Vedlikeholdsdager H2",
+     "title_en": "GOS - maintenance days, H2"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:6a85g93c4g6cb4g15f8",
+     "start": "2026-10-27T08:30:00Z",
+     "end": "2026-11-09T05:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Mareano Nordsj\u00f8en leg 2",
+     "title_en": "Mareano North Sea leg 2"
+    },
+    {
+     "id": "mfp:eu:g-o-sars:ffa2gbbbcg79a9gce78",
+     "start": "2026-10-12T11:00:00Z",
+     "end": "2026-10-24T18:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "DRIFT - Benthopelagic interactions between mesopelagic scattering layers and slope communities across shelf-breaks and ocean ridges."
+    },
+    {
+     "id": "mfp:eu:g-o-sars:ffb4g74ddga988gf458",
+     "start": "2026-10-01T09:30:00Z",
+     "end": "2026-10-11T16:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "BIO325 Ocean Science"
+    }
+   ]
+  },
+  "MV-0470": {
+   "n": 34,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:johan-hjort:c89dg0ccfg9dd4ge6ae",
+     "start": "2026-12-12",
+     "end": "2026-12-21",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Overvintringstokt for norsk v\u00e5rgytende sild",
+     "title_en": "Overwintering survey of Norwegian spring-spawning herring"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:9dd6g90bbg1955gfe2f",
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:60e1gd887gd7d7g203a",
+     "start": "2027-01-01",
+     "end": "2027-02-06",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "JH - Verksted",
+     "title_en": "JH - yard"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:faf3g2d5egbce5g67ca",
+     "start": "2027-01-01",
+     "end": "2027-02-06",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Rederikonferanse",
+     "title_en": "Shipowners conference"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:b224g0815g61bfg05e8",
+     "start": "2027-02-07",
+     "end": "2027-02-09",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:4062g1140ge9ccg3880",
+     "start": "2027-02-10",
+     "end": "2027-03-19",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "JH- EK80 Kalibrering",
+     "title_en": "JH - EK80 calibration"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:johan-hjort:be78g81bbg38a4gaf66",
+     "start": "2026-10-11",
+     "end": "2026-12-12",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Varanger Stad NOR coastal cruise in autumn 2026"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:34cfg50f9ga720gcd51",
+     "start": "2026-10-11",
+     "end": "2026-12-12",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Unders\u00f8kelser av forurensning i Norskehavet - deltakelse p\u00e5 Kystressurstokt",
+     "title_en": "Pollution surveys in the Norwegian Sea. Participation in the coastal-resource survey"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:3636g94f1ga2b1gfb85",
+     "start": "2026-10-08",
+     "end": "2026-10-10",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "JH - Vedlikehold H2",
+     "title_en": "JH - maintenance H2"
+    },
+    {
+     "id": "mfp:eu:johan-hjort:684ag6e3bg5e21g0e5b",
+     "start": "2026-10-07",
+     "end": "2026-10-07",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:johan-hjort:67a4ga503gc954g6fce",
+     "start": "2026-09-08T06:00:00Z",
+     "end": "2026-09-13T22:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "NEMO AP1 Fullskala tokt, kalibrering av AUV og vanlig toktdatainnsamling p\u00e5 kongekrabbe.",
+     "title_en": "NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab."
+    },
+    {
+     "id": "mfp:eu:johan-hjort:abe6g0337g789cge01d",
+     "start": "2026-09-06",
+     "end": "2026-09-10",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Fjordoseanografi Troms 3 (h\u00f8st26)",
+     "title_en": "Fjord oceanography, Troms 3 (autumn 2026)"
+    }
+   ]
+  },
+  "MV-0835": {
+   "n": 63,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:294agf3dbg3ff6g67a3",
+     "start": "2026-12-13",
+     "end": "2026-12-20",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Milj\u00f8overv\u00e5kning Skagerrak 12",
+     "title_en": "Environmental monitoring, Skagerrak 12"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:cc47g7ad3gf5c0g2bdf",
+     "start": "2026-12-21",
+     "end": "2026-12-22",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:2f47ga3e1g36a6gf5d6",
+     "start": "2026-12-23",
+     "end": "2026-12-23",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:382egdf36g280eg2059",
+     "start": "2027-01-01",
+     "end": "2027-01-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Rederikonferanse",
+     "title_en": "Shipowners conference"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:9a7agf556gab84g8918",
+     "start": "2027-01-01",
+     "end": "2027-01-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "PIA - Verksted",
+     "title_en": "PIA - yard"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:06begc181g1e78g93ca",
+     "start": "2027-01-18",
+     "end": "2027-01-22",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Milj\u00f8overv\u00e5kning Skagerrak 1",
+     "title_en": "Environmental monitoring, Skagerrak 1"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:3409g9930g7549g5e71",
+     "start": "2026-11-19T08:00:00Z",
+     "end": "2026-11-21T18:15:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Milj\u00f8overv\u00e5kning Skagerrak 11",
+     "title_en": "Environmental monitoring, Skagerrak 11"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:fe19g8790gbf63gc218",
+     "start": "2026-11-07",
+     "end": "2026-11-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "\u00d8kosystemtokt Oslofjorden 2026",
+     "title_en": "Oslofjorden ecosystem survey 2026"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:d92dg71c5g9783gb6e3",
+     "start": "2026-11-06",
+     "end": "2026-11-06",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:cc18g1401g487bg0a15",
+     "start": "2026-11-04",
+     "end": "2026-11-05",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "PIA - Fart\u00f8yinspeksjon",
+     "title_en": "PIA - vessel inspection"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:47c9g63b3gf360g1d0e",
+     "start": "2026-11-04",
+     "end": "2026-11-05",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "PIA - Vedlikehold/Admin",
+     "title_en": "PIA - maintenance and admin"
+    },
+    {
+     "id": "mfp:eu:prinsesse-ingrid-alexandra:78e1g7bc1g3781gbe8a",
+     "start": "2026-10-28",
+     "end": "2026-11-03",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Milj\u00f8overv\u00e5kning Skagerrak 10",
+     "title_en": "Environmental monitoring, Skagerrak 10"
     }
    ]
   },
@@ -1920,6 +1097,550 @@
     }
    ]
   },
+  "MV-1148": {
+   "n": 16,
+   "years": [
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "mfp:eu:wim-wolff:d981g1d79g629dgcd39",
+     "start": "2026-10-28T06:00:00Z",
+     "end": "2026-10-30T15:30:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "SIBES 2026 herbemonstering Griend",
+     "title_en": "SIBES 2026 resampling at Griend"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:20ebga288g7b9ag1b06",
+     "start": "2026-10-01",
+     "end": "2026-10-01",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "Maintenance"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:22bbg8fd5gb378g2162",
+     "start": "2026-09-24T06:00:00Z",
+     "end": "2026-09-24T12:30:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Trials"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:fe18gdc2cg174eg91c1",
+     "start": "2026-09-21",
+     "end": "2026-10-02",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "SIBES 2026/3"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:7e57g8b9fg90cdgf0e5",
+     "start": "2026-09-14",
+     "end": "2026-09-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "SIBES 2026/add on"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:d7a2g8c86gd2dega146",
+     "start": "2026-09-08",
+     "end": "2026-09-09",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    }
+   ]
+  },
+  "MV-0062": {
+   "n": 25,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:4129g6d01gab2eg9ce5",
+     "start": "2026-12-25",
+     "end": "2027-01-01",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:fc14g3292g9b1cg9796",
+     "start": "2027-01-25",
+     "end": "2027-01-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "ROV Sea Acceptance Trials (SAT)"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:c592g8731gb889gd876",
+     "start": "2027-02-04",
+     "end": "2027-02-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "ROV Training Expedition"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:07f8g671cgb75dg7cab",
+     "start": "2027-02-23",
+     "end": "2027-03-12",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Omega-3 in EBUS 2027"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:7218g617bg030bg2790",
+     "start": "2027-03-16",
+     "end": "2027-03-30",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Deep-sea prey and hunting whales 2027 - CABO VERDE"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:749fg5d67g5785g249c",
+     "start": "2027-04-03",
+     "end": "2027-04-27",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "NEREIDES 2"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:25f0g20d7g6503ge610",
+     "start": "2026-11-15",
+     "end": "2026-11-20",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "METHANE/EMBRACER"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:1b96g0644g5d7fg0b3e",
+     "start": "2026-09-28",
+     "end": "2026-09-28",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:81f9g85d9g2b53g5ada",
+     "start": "2026-09-23T16:00:00Z",
+     "end": "2026-09-27T09:30:00Z",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:4b6bgd640ga85ag0199",
+     "start": "2026-09-23T16:00:00Z",
+     "end": "2026-09-27T09:30:00Z",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:d7a5g1fb5gc267g3ac5",
+     "start": "2026-09-11T09:30:00Z",
+     "end": "2026-09-22T15:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Deep-sea prey and hunting whales 2026 + CONDOR Seamount"
+    },
+    {
+     "id": "mfp:eu:anna-weber-van-bosse:f62cg1b6agdfa4g6b1f",
+     "start": "2026-08-14T20:00:00Z",
+     "end": "2026-09-07T10:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "NanoMare 1"
+    }
+   ]
+  },
+  "MV-0871": {
+   "n": 13,
+   "years": [
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "mfp:eu:skagerak:7c67g43ddg8e0agfd3f",
+     "start": "2026-11-16",
+     "end": "2026-11-19",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MARIX/EMBRACER cruise"
+    },
+    {
+     "id": "mfp:eu:skagerak:bd0eg11f4gde3agb48f",
+     "start": "2026-11-09",
+     "end": "2026-11-10",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MAV104 HT26 Det fria vattnet - provtagningsmetodik",
+     "title_en": "MAV104 HT26 The free water: sampling methodology"
+    },
+    {
+     "id": "mfp:eu:skagerak:ba28g5229gae28g519d",
+     "start": "2026-11-04",
+     "end": "2026-11-04",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "course GVG320 and GVM510"
+    },
+    {
+     "id": "mfp:eu:skagerak:7627ge40dg8d75g0112",
+     "start": "2026-10-12T06:00:00Z",
+     "end": "2026-10-25T15:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Cultural Heritage Survey with AUV"
+    },
+    {
+     "id": "mfp:eu:skagerak:42f7g4e1eg566eg0da8",
+     "start": "2026-09-17",
+     "end": "2026-09-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MAR440 2026"
+    },
+    {
+     "id": "mfp:eu:skagerak:aa1cg9a84gb3eag0154",
+     "start": "2026-09-15",
+     "end": "2026-09-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Alien and invasive foraminifera in the Hakefjorden 2026"
+    }
+   ]
+  },
+  "MV-0458": {
+   "n": 15,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:james-cook:3b56g8269gb650gc842",
+     "start": "2027-02-02",
+     "end": "2027-02-09",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "JC Passage Madeira to UK (Feb 2027)"
+    },
+    {
+     "id": "mfp:eu:james-cook:cd0cg75f0g45b2g8d49",
+     "start": "2027-02-10",
+     "end": "2027-02-10",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:james-cook:8120g3e4ag7cedgbff1",
+     "start": "2027-02-20",
+     "end": "2027-03-25",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Mississippi Canyon and US East Coast Canyons (Mooring Recovery Cruise in 2027)"
+    },
+    {
+     "id": "mfp:eu:james-cook:6d7ag0fbfg346eg0640",
+     "start": "2027-04-10",
+     "end": "2027-04-18",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "JC Passage (Apr 27)"
+    },
+    {
+     "id": "mfp:eu:james-cook:4461gffb4g3062g3a39",
+     "start": "2027-04-24",
+     "end": "2027-05-08",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "2027 Spring Maritimes Region Atlantic Zone Monitoring Program (AZMP) Mission"
+    },
+    {
+     "id": "mfp:eu:james-cook:6659g48a3g5761g0809",
+     "start": "2027-06-04",
+     "end": "2027-06-11",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "JC Passage (Jun 27)"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:james-cook:eea5g0c4cg3b28gd9dd",
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:james-cook:e814g4127g4742gdbb8",
+     "start": "2026-10-31T17:00:00Z",
+     "end": "2026-11-25",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MARS ROV Trials"
+    },
+    {
+     "id": "mfp:eu:james-cook:dbdbgcd77gf351gd3ce",
+     "start": "2026-10-08T17:00:00Z",
+     "end": "2026-10-28T11:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "2026 Fall Maritimes Region Atlantic Zone Monitoring Program (AZMP) and Cetacean Research Mission"
+    },
+    {
+     "id": "mfp:eu:james-cook:f21dg2ab1g3dfag5753",
+     "start": "2026-09-12T17:00:00Z",
+     "end": "2026-09-13T14:30:00Z",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "JC Passage from refit (Sep 2026)"
+    },
+    {
+     "id": "mfp:eu:james-cook:e5e9gc528g0f5ag2414",
+     "start": "2026-08-20T07:00:00Z",
+     "end": "2026-09-09T07:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "NC-LTSS - 2026 - Darwin Mounds Mooring Turn-around"
+    },
+    {
+     "id": "mfp:eu:james-cook:237ag8db8gca5agb4a8",
+     "start": "2026-08-20T07:00:00Z",
+     "end": "2026-09-09T07:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Ellett Array Moorings and Iceland to Scotland CTD section 2026"
+    }
+   ]
+  },
+  "MV-0437": {
+   "n": 42,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:au.csiro:investigator:561fg81c1g0c21g7387",
+     "start": "2026-12-18",
+     "end": "2026-12-18",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:7efbg4180g4892g8ad4",
+     "start": "2027-01-08",
+     "end": "2027-01-09",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Trials"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:c351g433fg4b2bgc420",
+     "start": "2027-01-10",
+     "end": "2027-01-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Trials"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:0648g6446g9390g6202",
+     "start": "2027-01-22",
+     "end": "2027-03-20",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Multidisciplinary Investigations of the Southern Ocean (MISO-2): Linking physics, biogeochemistry, p"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:ffe3gf54bgbda4g89d2",
+     "start": "2027-03-21",
+     "end": "2027-03-21",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:2992gb2d1g116egc061",
+     "start": "2027-03-26",
+     "end": "2027-05-02",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "eDNA-based biodiversity survey of Macquarie Island Marine Park"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:au.csiro:investigator:14e6g65d3g81f5gb40d",
+     "start": "2026-11-11",
+     "end": "2026-12-11",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "The Pacific Ocean physical, biogeochemical and biological environmental diversity: Tropics to Pole e"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:d9faga811gc143g163e",
+     "start": "2026-11-06",
+     "end": "2026-11-06",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:5472gf4b1g1e0dg6c96",
+     "start": "2026-09-26",
+     "end": "2026-11-05",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "The Pacific Ocean physical, biogeochemical and biological environmental diversity: Tropics to Pole e"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:170dg8336gbcc7gf7ba",
+     "start": "2026-09-24",
+     "end": "2026-09-24",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:f109g42bagd3cfge5f0",
+     "start": "2026-09-13",
+     "end": "2026-09-23",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:e2e1g6c10g594agc93d",
+     "start": "2026-09-13",
+     "end": "2026-09-23",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Deployment of Drifting Buoys"
+    }
+   ]
+  },
+  "MV-1077": {
+   "n": 34,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:tom-crean:9b2dg5e71gf5d4g37a1",
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:tom-crean:f01ag7790gd94dgcdb6",
+     "start": "2026-12-23",
+     "end": "2026-12-23",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:tom-crean:747dg41f2gb7e4g59ad",
+     "start": "2026-12-28",
+     "end": "2026-12-28",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:tom-crean:d671gcf30gb6c3g922a",
+     "start": "2027-01-01",
+     "end": "2027-01-01",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:tom-crean:8897g8a85g5e73g7c96",
+     "start": "2027-01-02",
+     "end": "2027-01-03",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:tom-crean:f248gfa21g5cdege8c3",
+     "start": "2027-01-04",
+     "end": "2027-01-04",
+     "status": "planned",
+     "entry_kind": "shipyard",
+     "title": null
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:tom-crean:81d9gaf75g6b06ge173",
+     "start": "2026-12-06",
+     "end": "2026-12-14",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Trials period"
+    },
+    {
+     "id": "mfp:eu:tom-crean:5f85g53a9g9cacgcdd5",
+     "start": "2026-11-26",
+     "end": "2026-12-04",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "INFOMAR_4"
+    },
+    {
+     "id": "mfp:eu:tom-crean:d77dg5d45g402ag8acd",
+     "start": "2026-11-19",
+     "end": "2026-11-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SMART UCC Undergraduate Geo and Environmental Sciences Training Surveys"
+    },
+    {
+     "id": "mfp:eu:tom-crean:93a4g694dgc5d8g01db",
+     "start": "2026-11-17",
+     "end": "2026-11-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "UCC MSC Marine Biology Annual Request 2026-2027"
+    },
+    {
+     "id": "mfp:eu:tom-crean:6772gc799g7202g5632",
+     "start": "2026-11-15",
+     "end": "2026-11-15",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:tom-crean:254fgeb50gd817g95aa",
+     "start": "2026-11-11",
+     "end": "2026-11-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SMART University of Galway Undergraduate November Training Survey."
+    }
+   ]
+  },
   "MV-0539": {
    "n": 33,
    "years": [
@@ -1928,24 +1649,6 @@
    ],
    "next": [
     {
-     "id": "mfp:eu:kronprins-haakon:70ceg63e1gf43fg4e39",
-     "start": "2027-01-02T00:00:00Z",
-     "end": "2027-01-30T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "KH - Internrevisjon",
-     "title_en": "KH - internal audit"
-    },
-    {
-     "id": "mfp:eu:kronprins-haakon:61d1g4762g94a1g2497",
-     "start": "2027-01-04T00:00:00Z",
-     "end": "2027-01-26T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "S\u00f8rishavstokt leg 1 - Kysttokt i Kong H\u00e5kon VII Hav",
-     "title_en": "Southern Ocean survey leg 1. Coastal survey in the King Haakon VII Sea"
-    },
-    {
      "id": "mfp:eu:kronprins-haakon:2505g28d3g0cf5gd9b8",
      "start": "2027-01-05",
      "end": "2027-01-05",
@@ -1953,6 +1656,15 @@
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
      "title_en": "Crew change"
+    },
+    {
+     "id": "mfp:eu:kronprins-haakon:61d1g4762g94a1g2497",
+     "start": "2027-01-06",
+     "end": "2027-02-23",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "S\u00f8rishavstokt leg 1 - Kysttokt i Kong H\u00e5kon VII Hav",
+     "title_en": "Southern Ocean survey leg 1. Coastal survey in the King Haakon VII Sea"
     },
     {
      "id": "mfp:eu:kronprins-haakon:a195g6ee3gff16g2560",
@@ -1973,12 +1685,20 @@
     },
     {
      "id": "mfp:eu:kronprins-haakon:4c07g96a2gb8f6gf93c",
-     "start": "2027-02-26T00:00:00Z",
-     "end": "2027-02-28T00:00:00Z",
+     "start": "2027-02-26",
+     "end": "2027-03-21",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Bouvet\u00f8ya Cruise",
      "title_en": "Bouvet Island cruise"
+    },
+    {
+     "id": "mfp:eu:kronprins-haakon:bfdbgbda8g014cg1377",
+     "start": "2027-03-22",
+     "end": "2027-03-22",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
     }
    ],
    "recent": [
@@ -1992,11 +1712,20 @@
     },
     {
      "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
-     "start": "2026-11-23T00:00:00Z",
-     "end": "2026-12-02T00:00:00Z",
-     "status": "completed",
+     "start": "2026-12-02",
+     "end": "2027-01-04",
+     "status": "confirmed",
      "entry_kind": "cruise",
      "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town"
+    },
+    {
+     "id": "mfp:eu:kronprins-haakon:c97dgc0dcg9a76ge8e5",
+     "start": "2026-11-14",
+     "end": "2026-12-01",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "KH - Verksted",
+     "title_en": "KH - yard"
     },
     {
      "id": "mfp:eu:kronprins-haakon:3120ga389g7317g2328",
@@ -2021,14 +1750,115 @@
      "status": "completed",
      "entry_kind": "transit",
      "title": "Passage"
+    }
+   ]
+  },
+  "MV-0060": {
+   "n": 44,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:angeles-alvarino:3613g9addg73d8gdd14",
+     "start": "2027-01-23",
+     "end": "2027-01-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Albor\u00e1n (ESZZ16005)",
+     "title_en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)"
     },
     {
-     "id": "mfp:eu:kronprins-haakon:d0b2gf7a3g5476g3c0f",
-     "start": "2026-11-02",
-     "end": "2026-11-02",
+     "id": "mfp:eu:angeles-alvarino:c507gdd8bg6590ge298",
+     "start": "2027-01-31",
+     "end": "2027-02-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "BIODIV2_A3.2: LICs Sur de Almer\u00eda - Seco de los Olivos (ESZZ16003)",
+     "title_en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:0e84g19b3g7394g0f93",
+     "start": "2027-02-01",
+     "end": "2027-02-23",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "RADMED0127"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:a4fbg9807gab95gd445",
+     "start": "2027-02-02",
+     "end": "2027-02-14",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "VULCANA"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:870dg8f7ag98afg4e3b",
+     "start": "2027-02-10",
+     "end": "2027-02-13",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:bdd3g6706gfca6g31c6",
+     "start": "2027-02-15",
+     "end": "2027-02-19",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "RADCAN 2702"
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:eu:angeles-alvarino:227bg5754g6c31gd828",
+     "start": "2026-12-03",
+     "end": "2026-12-15",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "STOCA 1226 - GUALDAB"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:8811g6dc0g687cgadaf",
+     "start": "2026-11-12",
+     "end": "2026-11-17",
      "status": "completed",
-     "entry_kind": "port_period",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:4894gda23gcc6eg1f63",
+     "start": "2026-11-12",
+     "end": "2026-11-17",
+     "status": "completed",
+     "entry_kind": "cruise",
      "title": null
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:9e77g534eg1b0ag71a5",
+     "start": "2026-11-08",
+     "end": "2026-11-11",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "ESTOC II"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:6e72g6f4bgdd41g3d5c",
+     "start": "2026-10-14",
+     "end": "2026-10-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "RAPROCAN 26010"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:82f6g9848g1ae3g132d",
+     "start": "2026-10-10",
+     "end": "2026-10-14",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ]
   },
@@ -2043,7 +1873,7 @@
      "id": "mfp:eu:mytilus:525ege615g7d49g1106",
      "start": "2026-12-09",
      "end": "2026-12-09",
-     "status": "planned",
+     "status": "confirmed",
      "entry_kind": "cruise",
      "title": "RADIAL VIGO"
     },
@@ -2156,8 +1986,8 @@
     },
     {
      "id": "mfp:eu:francisco-de-paula-navarro:d128ge920g68d3g0acc",
-     "start": "2027-01-12T00:00:00Z",
-     "end": "2027-01-28T00:00:00Z",
+     "start": "2027-01-11",
+     "end": "2027-01-29",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "BIODIV2_A52D"
@@ -2248,7 +2078,7 @@
      "id": "mfp:eu:lura:1facgf0b9g4603g144f",
      "start": "2026-12-09",
      "end": "2026-12-09",
-     "status": "planned",
+     "status": "confirmed",
      "entry_kind": "cruise",
      "title": "RADCOR"
     },
@@ -2328,105 +2158,6 @@
     }
    ]
   },
-  "MV-0176": {
-   "n": 25,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:au.aims:cape-ferguson:13e8gc502ged9bg7141",
-     "start": "2027-01-04",
-     "end": "2027-01-26",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:f895ge9fdg8d28ga148",
-     "start": "2027-01-05T00:00:00Z",
-     "end": "2027-02-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "LTMP 4 South"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:f38egddd8gc267g8126",
-     "start": "2027-01-19T00:00:00Z",
-     "end": "2027-02-12T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Deployed corals monitoring- Keppels + Cap Bunkers"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:9f39gd2c9g4580ged12",
-     "start": "2027-01-28",
-     "end": "2027-02-14",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:a4eag3d3bga5d7g2e25",
-     "start": "2027-02-02T00:00:00Z",
-     "end": "2027-03-01T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "MMP Fitzroy River to Fitzroy Island"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:21efg522ag12d8g82a0",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-03-20T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Deployed corals monitoring- Cairns/ Port Douglas Region"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:au.aims:cape-ferguson:4be1g6569g57b3ga05c",
-     "start": "2026-10-20T00:00:00Z",
-     "end": "2026-12-20T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Sea Sim Coral Spawning Collection - mid shelf rfs"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:ee59gbb63ge611gda57",
-     "start": "2026-09-21T00:00:00Z",
-     "end": "2026-10-25T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "###POSSIBLE#### Testing new technologies to survey Microplastics"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:fac8g6c9bgbd0agebd5",
-     "start": "2026-09-01T00:00:00Z",
-     "end": "2026-10-14T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "MMP Fitzroy River to Fitzroy Is."
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:15a6g932dge644g1ef8",
-     "start": "2026-07-20T00:00:00Z",
-     "end": "2026-12-10T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "LTMP 3 North"
-    },
-    {
-     "id": "mfp:au.aims:cape-ferguson:d526g3902g0a2bg0745",
-     "start": "2026-07-09T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Testing New Technologies to Survey Microplastics"
-    }
-   ]
-  },
   "MV-1321": {
    "n": 8,
    "years": [
@@ -2435,25 +2166,41 @@
    ],
    "next": [
     {
+     "id": "mfp:eu:sir-david-attenborough:3155g219fgb5e9g05ae",
+     "start": "2026-12-13",
+     "end": "2026-12-17",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "POLO-MINTS (Polar Ocean Mixing by Internal Tsunamis) - yr 2 2026-27"
+    },
+    {
+     "id": "mfp:eu:sir-david-attenborough:943cgbcc7g7687g6232",
+     "start": "2026-12-13",
+     "end": "2027-01-30",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "POETS-WCB"
+    },
+    {
      "id": "mfp:eu:sir-david-attenborough:9f08gcbdbgcbaegd316",
-     "start": "2027-03-23T00:00:00Z",
-     "end": "2027-03-31T00:00:00Z",
+     "start": "2027-03-28",
+     "end": "2027-04-26",
      "status": "planned",
      "entry_kind": "transit",
      "title": "SD069 - Last call Islands (Signy, KEP, BI)"
     },
     {
      "id": "mfp:eu:sir-david-attenborough:fdb2ge9c2gfa34gd6b8",
-     "start": "2027-04-26T00:00:00Z",
-     "end": "2027-04-30T00:00:00Z",
+     "start": "2027-04-29",
+     "end": "2027-05-15",
      "status": "planned",
      "entry_kind": "transit",
      "title": "SD070 - Fourth call Rothera"
     },
     {
      "id": "mfp:eu:sir-david-attenborough:a13bge87bgb6edg92ef",
-     "start": "2027-05-15T00:00:00Z",
-     "end": "2027-05-19T00:00:00Z",
+     "start": "2027-05-17",
+     "end": "2027-05-31",
      "status": "planned",
      "entry_kind": "transit",
      "title": "SD071 - Last (5th) call Rothera"
@@ -2461,127 +2208,142 @@
    ],
    "recent": [
     {
-     "id": "mfp:eu:sir-david-attenborough:943cgbcc7g7687g6232",
-     "start": "2026-12-01T00:00:00Z",
-     "end": "2027-03-31T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "POETS-WCB"
-    },
-    {
-     "id": "mfp:eu:sir-david-attenborough:3155g219fgb5e9g05ae",
-     "start": "2026-12-01T00:00:00Z",
-     "end": "2027-03-31T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "POLO-MINTS (Polar Ocean Mixing by Internal Tsunamis) - yr 2 2026-27"
-    },
-    {
      "id": "mfp:eu:sir-david-attenborough:3c65g4237g384eg7297",
-     "start": "2026-11-13T00:00:00Z",
-     "end": "2026-11-15T00:00:00Z",
+     "start": "2026-11-13",
+     "end": "2026-12-08",
      "status": "completed",
      "entry_kind": "transit",
      "title": "SD066 - First call Signy & Rothera"
     },
     {
      "id": "mfp:eu:sir-david-attenborough:f0ffgeb51gdbbdgda92",
-     "start": "2026-10-19T00:00:00Z",
-     "end": "2026-10-20T00:00:00Z",
+     "start": "2026-10-19",
+     "end": "2026-11-10",
      "status": "completed",
      "entry_kind": "transit",
      "title": "SD065 - Passage south"
     },
     {
      "id": "mfp:eu:sir-david-attenborough:8b4bg7aebgb2dcg79a4",
-     "start": "2026-07-21T00:00:00Z",
-     "end": "2026-08-15T00:00:00Z",
+     "start": "2026-07-16T07:00:00Z",
+     "end": "2026-08-29",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "GIANT: Greenland Ice sheet-to-AtlaNtic Tipping points from ice loss\u200b"
     }
    ]
   },
-  "MV-0999": {
-   "n": 21,
+  "MV-0394": {
+   "n": 61,
    "years": [
     "2026",
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:au.aims:solander:fb46gcc03ge4d6gac2c",
-     "start": "2026-12-27T00:00:00Z",
-     "end": "2027-01-04T00:00:00Z",
+     "id": "mfp:eu:hans-brattstrom:633dgc319g8616g6ce3",
+     "start": "2027-01-05",
+     "end": "2027-01-06",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "Reef tech development/ Legacy effects of Bleaching survey/ SRIF - TSV Reefs"
+     "title": "Rederikonferanse",
+     "title_en": "Shipowners conference"
     },
     {
-     "id": "mfp:au.aims:solander:dbc2gfb0cg1952gfca5",
-     "start": "2027-01-03",
+     "id": "mfp:eu:hans-brattstrom:5636g00b4g9fbeg8319",
+     "start": "2027-01-13",
+     "end": "2027-01-14",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "HB - Vedlikehold",
+     "title_en": "HB - maintenance"
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:ff3ag35b4ga7a4gb011",
+     "start": "2027-01-15",
+     "end": "2027-01-15",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Havforsuring i fjorder",
+     "title_en": "Ocean acidification in fjords"
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:f331g7180g3276g9ce8",
+     "start": "2027-01-16",
      "end": "2027-01-17",
      "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
+     "entry_kind": "transit",
+     "title": "Passage"
     },
     {
-     "id": "mfp:au.aims:solander:8099gd6f3g3d44geee1",
-     "start": "2027-01-18T00:00:00Z",
-     "end": "2027-02-20T00:00:00Z",
+     "id": "mfp:eu:hans-brattstrom:1552g8f68g7e5dgfee9",
+     "start": "2027-01-23",
+     "end": "2027-01-24",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:5b8egf250gd776gbb31",
+     "start": "2027-01-25",
+     "end": "2027-01-29",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "LTMP Queensland"
-    },
-    {
-     "id": "mfp:au.aims:solander:d9b6g65f7g9bd6g73c1",
-     "start": "2027-02-09",
-     "end": "2027-02-13",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
-     "id": "mfp:au.aims:solander:a26fg7d2ag57d5g3284",
-     "start": "2027-02-09T00:00:00Z",
-     "end": "2027-02-11T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "CDF for Deep Water Capability Development- Fish Sounder"
-    },
-    {
-     "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
-     "start": "2027-02-15",
-     "end": "2027-03-09",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
+     "title": "Fjordoseanografi Vestland 1",
+     "title_en": "Fjord oceanography, Vestland 1"
     }
    ],
    "recent": [
     {
-     "id": "mfp:au.aims:solander:55c1g0653g932dg94e6",
-     "start": "2026-10-12T00:00:00Z",
-     "end": "2027-02-01T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "3D Reef"
+     "id": "mfp:eu:hans-brattstrom:9dbag4d6dg4eb7g6360",
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
     },
     {
-     "id": "mfp:au.aims:solander:b7d0g1a2dg7936gc056",
-     "start": "2026-08-29T00:00:00Z",
-     "end": "2027-01-31T00:00:00Z",
-     "status": "confirmed",
+     "id": "mfp:eu:hans-brattstrom:b2b4gd40dg6e5cg8228",
+     "start": "2026-12-01T07:00:00Z",
+     "end": "2026-12-01T15:00:00Z",
+     "status": "completed",
      "entry_kind": "cruise",
-     "title": "Pre-Slip Inspection + ISM Audit"
+     "title": "Collection of Appendicularia"
     },
     {
-     "id": "mfp:au.aims:solander:4febg5b2bg492fgb382",
-     "start": "2026-08-11T00:00:00Z",
-     "end": "2027-02-20T00:00:00Z",
-     "status": "confirmed",
+     "id": "mfp:eu:hans-brattstrom:bdb6g8a6cga2dfgd405",
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:7efag86ceg9eeegdd26",
+     "start": "2026-11-23",
+     "end": "2026-11-27",
+     "status": "completed",
      "entry_kind": "cruise",
-     "title": "Q-IMOS SGBR + YON Summer Cruise"
+     "title": "Fjordoseanografi Vestland 9",
+     "title_en": "Fjord oceanography, Vestland 9"
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:de94g2cc8g0d2dg63ed",
+     "start": "2026-11-03",
+     "end": "2026-11-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HB - Verkstedsopphold",
+     "title_en": "HB - yard period"
+    },
+    {
+     "id": "mfp:eu:hans-brattstrom:ed35g8c93g66e5gd083",
+     "start": "2026-11-02",
+     "end": "2026-11-02",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Havforsuring i fjorder",
+     "title_en": "Ocean acidification in fjords"
     }
    ]
   },
@@ -2603,7 +2365,7 @@
     {
      "id": "mfp:eu:aranda:d4b5g6135g6cc9g2107",
      "start": "2027-01-22",
-     "end": "2027-01-28",
+     "end": "2027-02-03",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "COMBINE 1 2027 leg 2"
@@ -2638,7 +2400,7 @@
     {
      "id": "mfp:eu:aranda:139cg438bg269bg4d62",
      "start": "2026-09-23T05:00:00Z",
-     "end": "2026-09-28",
+     "end": "2026-10-07T13:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "ICES-BIAS-2026"
@@ -2670,6 +2432,105 @@
     }
    ]
   },
+  "MV-0176": {
+   "n": 25,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:au.aims:cape-ferguson:13e8gc502ged9bg7141",
+     "start": "2027-01-04",
+     "end": "2027-01-26",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:f895ge9fdg8d28ga148",
+     "start": "2027-01-04",
+     "end": "2027-01-26",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "LTMP 4 South"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:9f39gd2c9g4580ged12",
+     "start": "2027-01-28",
+     "end": "2027-02-14",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:f38egddd8gc267g8126",
+     "start": "2027-01-28",
+     "end": "2027-02-14",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Deployed corals monitoring- Keppels + Cap Bunkers"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:a4eag3d3bga5d7g2e25",
+     "start": "2027-02-16",
+     "end": "2027-03-03",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MMP Fitzroy River to Fitzroy Island"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:27fdg7b7dg59ffg54f5",
+     "start": "2027-03-03",
+     "end": "2027-03-03",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:au.aims:cape-ferguson:15a6g932dge644g1ef8",
+     "start": "2026-12-06",
+     "end": "2026-12-29",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "LTMP 3 North"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:4be1g6569g57b3ga05c",
+     "start": "2026-11-22",
+     "end": "2026-11-30",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Sea Sim Coral Spawning Collection - mid shelf rfs"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:fac8g6c9bgbd0agebd5",
+     "start": "2026-10-02",
+     "end": "2026-10-20",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MMP Fitzroy River to Fitzroy Is."
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:ee59gbb63ge611gda57",
+     "start": "2026-09-18",
+     "end": "2026-09-23",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "###POSSIBLE#### Testing new technologies to survey Microplastics"
+    },
+    {
+     "id": "mfp:au.aims:cape-ferguson:d526g3902g0a2bg0745",
+     "start": "2026-09-13",
+     "end": "2026-09-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Testing New Technologies to Survey Microplastics"
+    }
+   ]
+  },
   "MV-0343": {
    "n": 2,
    "years": [
@@ -2679,17 +2540,17 @@
    "recent": [
     {
      "id": "mfp:eu:g-m-dannevig:1007g7447g699fg5be2",
-     "start": "2026-11-17T00:00:00Z",
-     "end": "2026-12-04T00:00:00Z",
-     "status": "completed",
+     "start": "2026-11-25T09:00:00Z",
+     "end": "2026-12-12",
+     "status": "confirmed",
      "entry_kind": "cruise",
      "title": "Vinterfiske",
      "title_en": "Winter fishing"
     },
     {
      "id": "mfp:eu:g-m-dannevig:a4deg90f6g24e4g497d",
-     "start": "2026-09-15T00:00:00Z",
-     "end": "2026-10-07T00:00:00Z",
+     "start": "2026-09-15T11:30:00Z",
+     "end": "2026-10-07",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Beach seine survey (Strandnotunders\u00f8kelsene)",
@@ -2706,16 +2567,16 @@
    "next": [
     {
      "id": "mfp:eu:hesperides:794fgc424g26b1g577b",
-     "start": "2026-12-18T00:00:00Z",
-     "end": "2027-01-20T00:00:00Z",
+     "start": "2026-12-18",
+     "end": "2027-01-17",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "POLAROMICS"
     },
     {
      "id": "mfp:eu:hesperides:b47bg59aag1763g2e46",
-     "start": "2027-01-24T00:00:00Z",
-     "end": "2027-01-29T00:00:00Z",
+     "start": "2027-01-21",
+     "end": "2027-02-22",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "South Atlantic COnnections - Southern Ocean (SACO-SO)"
@@ -2772,6 +2633,97 @@
      "title": "Trials"
     }
    ]
+  },
+  "MV-0999": {
+   "n": 21,
+   "years": [
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:au.aims:solander:dbc2gfb0cg1952gfca5",
+     "start": "2027-01-03",
+     "end": "2027-01-17",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
+     "id": "mfp:au.aims:solander:fb46gcc03ge4d6gac2c",
+     "start": "2027-01-03",
+     "end": "2027-01-17",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Reef tech development/ Legacy effects of Bleaching survey/ SRIF - TSV Reefs"
+    },
+    {
+     "id": "mfp:au.aims:solander:55c1g0653g932dg94e6",
+     "start": "2027-01-04",
+     "end": "2027-01-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "3D Reef"
+    },
+    {
+     "id": "mfp:au.aims:solander:4febg5b2bg492fgb382",
+     "start": "2027-01-19",
+     "end": "2027-02-04",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Q-IMOS SGBR + YON Summer Cruise"
+    },
+    {
+     "id": "mfp:au.aims:solander:b7d0g1a2dg7936gc056",
+     "start": "2027-02-04",
+     "end": "2027-02-09",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Pre-Slip Inspection + ISM Audit"
+    },
+    {
+     "id": "mfp:au.aims:solander:a26fg7d2ag57d5g3284",
+     "start": "2027-02-09",
+     "end": "2027-02-13",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "CDF for Deep Water Capability Development- Fish Sounder"
+    }
+   ],
+   "recent": []
+  },
+  "MV-0788": {
+   "n": 1,
+   "years": [
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:pelagia:f0d7g1584gfebcgb683",
+     "start": "2027-01-05",
+     "end": "2027-01-21",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SANDCAT"
+    }
+   ],
+   "recent": []
+  },
+  "MV-0456": {
+   "n": 1,
+   "years": [
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:eu:james-clark-ross:0275g26ecg0c43g5dc8",
+     "start": "2027-02-04",
+     "end": "2027-03-28",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Drivers of Oceanic Change in the Amundsen Sea (DeCAdeS)"
+    }
+   ],
+   "recent": []
   }
  },
  "sources": [
@@ -2799,7 +2751,7 @@
  ],
  "counts": {
   "entries": 776,
-  "years": 5,
+  "years": 2,
   "ships": 30
  }
 }

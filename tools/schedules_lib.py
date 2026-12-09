@@ -1021,9 +1021,72 @@ def mfp_row_dates(row: dict, locale: str | None = None) -> dict:
 
 
 def mfp_start_end(row: dict, locale: str | None = None) -> tuple[str | None, str | None, str]:
-    """Prefer application StartDate/EndDate, else nested planned/actual departure and arrival."""
+    """Prefer application StartDate/EndDate, else nested planned/actual departure and arrival.
+
+    The US importer uses this. International rows use mfp_voyage_dates instead.
+    """
     dates = mfp_row_dates(row, locale=locale)
     return dates["start"], dates["end"], dates["precision"]
+
+
+def _mfp_request_window(row: dict, locale: str | None) -> dict | None:
+    """ISO application window. A month with no day is omitted, not given a day."""
+    start = _mfp_pick_instant([("iso", row.get("o"))], locale)
+    end = _mfp_pick_instant([("iso", row.get("p")), ("iso", row.get("q"))], locale)
+    window = {}
+    if start["iso"]:
+        window["start"] = start["iso"]
+    if end["iso"]:
+        window["end"] = end["iso"]
+    return window or None
+
+
+def mfp_voyage_dates(row: dict, locale: str | None = None) -> dict:
+    """Actual voyage start and end from the nested voyage fields.
+
+    Actual instants (l, ll) win over planned dates (b, c). The cruise block
+    is read before the in-port block. The ISO application window is not a
+    voyage date. A month with no day, a missing voyage date, or an unproved
+    ambiguous date is an issue and is not given a day.
+    """
+    cruise = row.get("h") if isinstance(row.get("h"), dict) else {}
+    port = row.get("i") if isinstance(row.get("i"), dict) else {}
+    depart = [cruise.get("d"), port.get("d")]
+    arrive = [cruise.get("e"), port.get("e"), cruise.get("d"), port.get("d")]
+
+    def candidates(blocks: list, keys: tuple[str, ...]) -> list[tuple[str, object]]:
+        out = []
+        for block in blocks:
+            if not isinstance(block, dict):
+                continue
+            for key in keys:
+                out.append(("voyage." + key, block.get(key)))
+        return out
+
+    start = _mfp_pick_instant(candidates(depart, ("l", "b")), locale)
+    end = _mfp_pick_instant(candidates(arrive, ("ll", "c")), locale)
+
+    def issue_for(item: dict) -> str | None:
+        if item["iso"]:
+            return None
+        if item["issue"] == "month_only":
+            return "month_only"
+        if item["issue"] == "ambiguous_date":
+            return "ambiguous_date"
+        return "missing_voyage_date"
+
+    issue = issue_for(start) or issue_for(end)
+    precision = "date"
+    if start["precision"] == "datetime" or end["precision"] == "datetime":
+        precision = "datetime"
+    return {
+        "start": start["iso"],
+        "end": end["iso"],
+        "precision": precision if start["iso"] else "date",
+        "origin": start["origin"],
+        "issue": issue,
+        "request_window": _mfp_request_window(row, locale),
+    }
 
 
 def mfp_port(block: dict | None, idx: dict) -> dict:
@@ -1134,6 +1197,7 @@ def make_entry(
         "translation",
         "notes",
         "notes_en",
+        "request_window",
     ):
         if extra.get(key) not in (None, "", [], {}):
             entry[key] = extra[key]
@@ -1205,6 +1269,15 @@ def validate_optional_schedule(entry: dict) -> list[str]:
     review = entry.get("review")
     if review is not None and not isinstance(review, dict):
         errors.append("review")
+    window = entry.get("request_window")
+    if window is not None:
+        if (
+            not isinstance(window, dict)
+            or not window
+            or set(window) - {"start", "end"}
+            or any(not isinstance(window.get(side), str) or not re.match(r"^\d{4}-\d{2}-\d{2}", window[side]) for side in window)
+        ):
+            errors.append("request_window")
     return errors
 
 
@@ -1695,6 +1768,19 @@ def self_test() -> int:
     ok("ambiguous row is an issue", ambiguous_row["start"] is None and ambiguous_row["issue"] == "ambiguous_date")
     iso_row = mfp_row_dates({"o": "2027-08-01", "p": "2027-08-10", "h": {"d": {"b": "01/08/2027", "c": "10/08/2027"}}}, locale="dmy")
     ok("iso date preferred", iso_row["start"] == "2027-08-01" and iso_row["origin"] == "iso")
+    voyage = mfp_voyage_dates(
+        {"o": "2027-08-01T00:00:00Z", "p": "2027-08-31T00:00:00Z", "h": {"d": {"l": "2027-08-05T12:00:00Z", "b": "01/08/2027"}, "e": {"c": "12/08/2027"}}},
+        locale="dmy",
+    )
+    ok(
+        "voyage date wins over the request window",
+        voyage["start"] == "2027-08-05T12:00:00Z" and voyage["end"] == "2027-08-12" and voyage["issue"] is None
+        and voyage["request_window"] == {"start": "2027-08-01T00:00:00Z", "end": "2027-08-31T00:00:00Z"},
+    )
+    month_voyage = mfp_voyage_dates({"o": "2027-03-01", "p": "2027-03-31", "h": {"d": {"b": "March 2027"}, "e": {"c": "March 2027"}}}, locale="dmy")
+    ok("month only voyage is not given a day", month_voyage["start"] is None and month_voyage["issue"] == "month_only" and month_voyage["request_window"]["start"] == "2027-03-01")
+    missing_voyage = mfp_voyage_dates({"o": "2027-04-01", "p": "2027-04-20"}, locale="dmy")
+    ok("missing voyage date is not filled from the request window", missing_voyage["start"] is None and missing_voyage["issue"] == "missing_voyage_date")
     chief = chief_record("Ada Lovelace ada@example.edu 555-010-1234", "Institute of Example")
     ok("chief drops contact", chief == {"name": "Ada Lovelace", "institution": "Institute of Example"})
     ok("chief omitted when empty", chief_record("555-010-1234", "Somewhere") is None)

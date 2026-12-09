@@ -1,6 +1,6 @@
 {
  "schema": "rv-mfp-intl-excluded/1",
- "note": "Rows left out of the international MFP import. A month with no day is not given a day.",
+ "note": "Rows left out of the international MFP import. A voyage date that is only a month, or is missing, is not given a day. The ISO application window is not used to fill a missing voyage date.",
  "excluded": [
   {
    "reason": "placeholder",
