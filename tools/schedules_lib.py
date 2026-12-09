@@ -53,6 +53,9 @@ ENTRY_KINDS = (
 )
 STATUSES = ("planned", "tentative", "confirmed", "completed", "cancelled")
 PRECISION = ("date", "datetime")
+CONFIDENCE = ("machine", "parsed", "ocr_verified", "manual")
+TRANSLATION_METHODS = ("machine", "manual")
+DATE_LOCALES = ("dmy", "mdy")
 
 R2R_LICENSE_NOTE = "license not stated by R2R; source credited"
 MFP_LICENSE_NOTE = "No reuse terms are stated by Marine Facilities Planning; source credited with link."
@@ -289,30 +292,133 @@ def parse_iso_date(value) -> date | None:
         return None
 
 
-def parse_mfp_date(value) -> str | None:
-    """Return ISO date or datetime, or None. Drops 1/1/0001 and blank."""
+NUMERIC_DATE_RE = re.compile(r"^(\d{1,2})([/\-])(\d{1,2})\2(\d{4})$")
+MONTH_ONLY_NUM_RE = re.compile(r"^(?:(\d{4})[/\-](\d{1,2})|(\d{1,2})[/\-](\d{4}))$")
+MONTH_NAMES = (
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+)
+MONTH_ONLY_NAME_RE = re.compile(
+    r"^(" + "|".join(MONTH_NAMES) + r")\s+\d{4}$",
+    re.I,
+)
+
+
+def _blank_mfp_date(text: str) -> bool:
+    raw = text.strip()
+    return (
+        not raw
+        or raw.startswith("1/1/0001")
+        or raw.startswith("01/01/0001")
+        or raw.startswith("0001-")
+    )
+
+
+def numeric_date_parts(value) -> tuple[int, int, int] | None:
+    """Return (first, second, year) for d/m/Y or m/d/Y with / or - separators."""
+    text = str(value or "").strip()
+    match = NUMERIC_DATE_RE.fullmatch(text)
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(3)), int(match.group(4))
+
+
+def numeric_date_reading(first: int, second: int) -> str:
+    """dmy, mdy, ambiguous, or invalid. A part over 12 is proof. Never a guess."""
+    if first > 12 and second <= 12:
+        return "dmy"
+    if second > 12 and first <= 12:
+        return "mdy"
+    if first <= 12 and second <= 12:
+        return "ambiguous"
+    return "invalid"
+
+
+def is_mfp_month_only(value) -> bool:
+    """True when the text is a year and month and has no day. Never invents a day."""
+    text = str(value or "").strip()
+    if not text or ISO_DATE.match(text) or ISO_DT.match(text):
+        return False
+    if MONTH_ONLY_NAME_RE.fullmatch(text):
+        return True
+    match = MONTH_ONLY_NUM_RE.fullmatch(text)
+    if not match:
+        return False
+    if match.group(1):
+        month = int(match.group(2))
+    else:
+        month = int(match.group(3))
+    return 1 <= month <= 12
+
+
+def detect_mfp_locale(rows) -> str | None:
+    """Day-first or month-first only when the same instance proves it.
+
+    One numeric date with a part over 12 is proof. Ambiguous dates do not
+    vote. Mixed proof returns None. Callers must not guess.
+    """
+    proofs = set()
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        for text in mfp_date_field_strings(row):
+            parts = numeric_date_parts(text)
+            if not parts:
+                continue
+            reading = numeric_date_reading(parts[0], parts[1])
+            if reading in DATE_LOCALES:
+                proofs.add(reading)
+    if proofs == {"dmy"}:
+        return "dmy"
+    if proofs == {"mdy"}:
+        return "mdy"
+    return None
+
+
+def parse_mfp_date(value, locale: str | None = None) -> str | None:
+    """Return ISO date or datetime, or None. Drops 1/1/0001 and blank.
+
+    ISO values are taken as written. A numeric date is day-first or
+    month-first only when that value is unambiguous, or when locale was
+    proved from the same instance. Ambiguous values are not guessed.
+    Month-only values return None.
+    """
     if value is None:
         return None
     text = str(value).strip()
-    if not text or text.startswith("1/1/0001") or text.startswith("0001-"):
+    if _blank_mfp_date(text):
         return None
     if ISO_DT.match(text):
         return text.replace("Z", "") + ("Z" if text.endswith("Z") or "T" in text else "")
     if ISO_DATE.match(text):
         return text
-    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
-    if not m:
+    if is_mfp_month_only(text):
         return None
-    month, day, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
-    if year < 1900:
+    parts = numeric_date_parts(text)
+    if not parts:
         return None
+    first, second, year = parts
+    if year < 1900 or year > 2200:
+        return None
+    reading = numeric_date_reading(first, second)
+    if reading == "invalid":
+        return None
+    if reading == "ambiguous":
+        if locale not in DATE_LOCALES:
+            return None
+        reading = locale
+    if reading == "dmy":
+        day, month = first, second
+    else:
+        month, day = first, second
     try:
         return date(year, month, day).isoformat()
     except ValueError:
         return None
 
 
-def normalize_dt(value) -> tuple[str | None, str]:
+def normalize_dt(value, locale: str | None = None) -> tuple[str | None, str]:
     """Return (iso start/end, precision)."""
     raw = str(value or "").strip()
     if ISO_DT.match(raw):
@@ -321,7 +427,7 @@ def normalize_dt(value) -> tuple[str | None, str]:
         return raw + "Z", "datetime"
     if ISO_DATE.match(raw):
         return raw, "date"
-    parsed = parse_mfp_date(raw)
+    parsed = parse_mfp_date(raw, locale=locale)
     if parsed:
         return parsed, "datetime" if "T" in parsed else "date"
     return None, "date"
@@ -350,6 +456,12 @@ def fetch_url(url: str, timeout: int = 180, extra_headers: dict | None = None):
             body = resp.read()
             hdrs = {k.lower(): v for k, v in resp.headers.items()}
             status = getattr(resp, "status", 200)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 304:
+            raise
+        hdrs = {k.lower(): v for k, v in (exc.headers.items() if exc.headers else [])}
+        body = b""
+        status = 304
     except (urllib.error.URLError, TimeoutError, socket.timeout, ssl.SSLError):
         body = None
         hdrs = {}
@@ -364,11 +476,12 @@ def fetch_url(url: str, timeout: int = 180, extra_headers: dict | None = None):
         "url": url,
         "status": status,
         "body": body,
+        "not_modified": status == 304,
         "headers": hdrs,
-        "sha256": sha256_bytes(body),
+        "sha256": None if status == 304 else sha256_bytes(body),
         "etag": etag.strip('"') if etag else None,
         "last_modified": last_modified,
-        "bytes": len(body),
+        "bytes": 0 if status == 304 else len(body),
         "retrieved": now_iso(),
     }
     row.update(pdf_dates(body or b""))
@@ -807,6 +920,32 @@ def mfp_funding(row: dict) -> tuple[str | None, str | None]:
     return agency, status
 
 
+def mfp_date_blocks(row: dict) -> list[dict]:
+    """Cruise start, cruise end, and in-port blocks. Nested slash dates live here."""
+    blocks = []
+    cruise = row.get("h") if isinstance(row.get("h"), dict) else {}
+    in_port = row.get("i") if isinstance(row.get("i"), dict) else {}
+    for parent in (cruise, in_port):
+        for key in ("d", "e"):
+            block = parent.get(key)
+            if isinstance(block, dict):
+                blocks.append(block)
+    return blocks
+
+
+def mfp_date_field_strings(row: dict) -> list[str]:
+    """Date strings used for locale proof. Sentinels are ignored."""
+    texts = []
+    for key in ("o", "p", "q"):
+        if row.get(key) not in (None, ""):
+            texts.append(str(row.get(key)).strip())
+    for block in mfp_date_blocks(row):
+        for key in ("b", "c", "l", "ll"):
+            if block.get(key) not in (None, ""):
+                texts.append(str(block.get(key)).strip())
+    return [text for text in texts if text and not _blank_mfp_date(text)]
+
+
 def mfp_nested_event(row: dict) -> dict:
     cruise = row.get("h") or {}
     if isinstance(cruise, dict):
@@ -821,24 +960,133 @@ def mfp_nested_event(row: dict) -> dict:
     return {}
 
 
-def mfp_start_end(row: dict) -> tuple[str | None, str | None, str]:
-    nested = mfp_nested_event(row)
-    start = None
-    end = None
-    prec = "date"
-    for value in (row.get("o"), nested.get("l"), nested.get("b")):
-        got, p = normalize_dt(value)
-        if got:
-            start, prec = got, p
-            break
-    for value in (row.get("p"), nested.get("ll"), nested.get("c"), nested.get("d")):
-        got, p = normalize_dt(value)
-        if got:
-            end = got
-            if p == "datetime":
-                prec = "datetime"
-            break
-    return start, end, prec
+def _mfp_pick_instant(candidates: list[tuple[str, object]], locale: str | None) -> dict:
+    """First usable instant. Never invents a day and never guesses an ambiguous date."""
+    saw_month = False
+    saw_ambiguous = False
+    saw_text = False
+    for origin, raw in candidates:
+        if raw in (None, "") or isinstance(raw, (dict, list)):
+            continue
+        text = str(raw).strip()
+        if _blank_mfp_date(text):
+            continue
+        saw_text = True
+        if is_mfp_month_only(text):
+            saw_month = True
+            continue
+        iso, prec = normalize_dt(text, locale=locale)
+        if iso:
+            return {"iso": iso, "precision": prec, "origin": origin, "issue": None}
+        parts = numeric_date_parts(text)
+        if parts and numeric_date_reading(parts[0], parts[1]) == "ambiguous" and locale not in DATE_LOCALES:
+            saw_ambiguous = True
+    if saw_ambiguous:
+        issue = "ambiguous_date"
+    elif saw_month:
+        issue = "month_only"
+    elif saw_text:
+        issue = "no_reliable_date"
+    else:
+        issue = "no_reliable_date"
+    return {"iso": None, "precision": "date", "origin": None, "issue": issue}
+
+
+def mfp_row_dates(row: dict, locale: str | None = None) -> dict:
+    """Start and end for one application.
+
+    ISO StartDate and EndDate win when they parse. Nested planned and actual
+    dates on the cruise and in-port blocks are the fallback, which recovers
+    the slash field a month-first reading used to drop. A month with no day,
+    or a numeric date that this instance has not proved, is an issue.
+    """
+    start = _mfp_pick_instant(
+        [("iso", row.get("o"))]
+        + [(f"nested.{key}", block.get(key)) for block in mfp_date_blocks(row) for key in ("l", "b")],
+        locale,
+    )
+    end = _mfp_pick_instant(
+        [("iso", row.get("p")), ("iso", row.get("q"))]
+        + [(f"nested.{key}", block.get(key)) for block in mfp_date_blocks(row) for key in ("ll", "c")],
+        locale,
+    )
+    precision = "datetime" if end["precision"] == "datetime" else start["precision"]
+    return {
+        "start": start["iso"],
+        "end": end["iso"] or start["iso"],
+        "precision": precision,
+        "origin": start["origin"],
+        "issue": None if start["iso"] else start["issue"],
+    }
+
+
+def mfp_start_end(row: dict, locale: str | None = None) -> tuple[str | None, str | None, str]:
+    """Prefer application StartDate/EndDate, else nested planned/actual departure and arrival.
+
+    The US importer uses this. International rows use mfp_voyage_dates instead.
+    """
+    dates = mfp_row_dates(row, locale=locale)
+    return dates["start"], dates["end"], dates["precision"]
+
+
+def _mfp_request_window(row: dict, locale: str | None) -> dict | None:
+    """ISO application window. A month with no day is omitted, not given a day."""
+    start = _mfp_pick_instant([("iso", row.get("o"))], locale)
+    end = _mfp_pick_instant([("iso", row.get("p")), ("iso", row.get("q"))], locale)
+    window = {}
+    if start["iso"]:
+        window["start"] = start["iso"]
+    if end["iso"]:
+        window["end"] = end["iso"]
+    return window or None
+
+
+def mfp_voyage_dates(row: dict, locale: str | None = None) -> dict:
+    """Actual voyage start and end from the nested voyage fields.
+
+    Actual instants (l, ll) win over planned dates (b, c). The cruise block
+    is read before the in-port block. The ISO application window is not a
+    voyage date. A month with no day, a missing voyage date, or an unproved
+    ambiguous date is an issue and is not given a day.
+    """
+    cruise = row.get("h") if isinstance(row.get("h"), dict) else {}
+    port = row.get("i") if isinstance(row.get("i"), dict) else {}
+    depart = [cruise.get("d"), port.get("d")]
+    arrive = [cruise.get("e"), port.get("e"), cruise.get("d"), port.get("d")]
+
+    def candidates(blocks: list, keys: tuple[str, ...]) -> list[tuple[str, object]]:
+        out = []
+        for block in blocks:
+            if not isinstance(block, dict):
+                continue
+            for key in keys:
+                out.append(("voyage." + key, block.get(key)))
+        return out
+
+    start = _mfp_pick_instant(candidates(depart, ("l", "b")), locale)
+    end = _mfp_pick_instant(candidates(arrive, ("ll", "c")), locale)
+
+    def issue_for(item: dict) -> str | None:
+        if item["iso"]:
+            return None
+        if item["issue"] == "month_only":
+            return "month_only"
+        if item["issue"] == "ambiguous_date":
+            return "ambiguous_date"
+        return "missing_voyage_date"
+
+    issue = issue_for(start) or issue_for(end)
+    precision = "date"
+    if start["precision"] == "datetime" or end["precision"] == "datetime":
+        precision = "datetime"
+    return {
+        "start": start["iso"],
+        "end": end["iso"],
+        "precision": precision if start["iso"] else "date",
+        "origin": start["origin"],
+        "issue": issue,
+        "request_window": _mfp_request_window(row, locale),
+    }
 
 
 def mfp_port(block: dict | None, idx: dict) -> dict:
@@ -916,6 +1164,12 @@ def make_entry(
         "license_note": license_note,
         "status": extra.pop("status", "planned"),
     }
+    source_sha = extra.pop("source_sha256", None)
+    source_seen = extra.pop("source_last_seen", None)
+    if source_sha:
+        entry["source"]["sha256"] = source_sha
+    if source_seen:
+        entry["source"]["last_seen"] = source_seen
     for key in (
         "institution_id",
         "scheduler_id",
@@ -926,17 +1180,145 @@ def make_entry(
         "r2r_cruise_id",
         "leg",
         "title",
+        "title_en",
         "project",
+        "project_en",
+        "purpose_en",
+        "kind_label",
+        "kind_label_en",
         "funding",
         "chief_scientist",
         "pi",
         "parent_entry_id",
         "ship_id",
         "status_basis",
+        "confidence",
+        "review",
+        "translation",
+        "notes",
+        "notes_en",
+        "request_window",
     ):
-        if key in extra:
+        if extra.get(key) not in (None, "", [], {}):
             entry[key] = extra[key]
     return entry
+
+
+def chief_record(name, institution=None) -> dict | None:
+    """Name and institution only. Phone, email, and an empty name are dropped."""
+    person = strip_contact(clean_text(name, 160))
+    org = strip_contact(clean_text(institution, 160))
+    if not person:
+        return None
+    rec = {"name": person}
+    if org:
+        rec["institution"] = org
+    return rec
+
+
+def _translation_leaf_error(obj) -> str | None:
+    if not isinstance(obj, dict):
+        return "translation must be an object"
+    if obj.get("method") not in TRANSLATION_METHODS:
+        return "translation method"
+    if not re.fullmatch(r"[a-z]{2}", str(obj.get("lang") or "")):
+        return "translation lang"
+    if not isinstance(obj.get("reviewed"), bool):
+        return "translation reviewed"
+    return None
+
+
+def validate_optional_schedule(entry: dict) -> list[str]:
+    """Optional provenance and translation fields. Absent fields are valid.
+
+    A US row with none of these keys passes. A bad value fails.
+    """
+    errors = []
+    if not isinstance(entry, dict):
+        return ["entry"]
+    confidence = entry.get("confidence")
+    if confidence is not None and confidence not in CONFIDENCE:
+        errors.append("confidence")
+    translation = entry.get("translation")
+    if translation is not None:
+        if not isinstance(translation, dict):
+            errors.append("translation")
+        elif "method" in translation:
+            err = _translation_leaf_error(translation)
+            if err:
+                errors.append(err)
+        else:
+            for key, leaf in translation.items():
+                err = _translation_leaf_error(leaf)
+                if err:
+                    errors.append(str(key) + " " + err)
+    for key in ("title_en", "purpose_en", "project_en", "kind_label_en", "notes_en", "kind_label", "notes"):
+        if key in entry and entry[key] is not None and not isinstance(entry[key], str):
+            errors.append(key)
+    chief = entry.get("chief_scientist")
+    if isinstance(chief, dict):
+        if set(chief) - {"name", "institution"} or not clean_text(chief.get("name"), 160):
+            errors.append("chief_scientist")
+        blob = json.dumps(chief)
+        if EMAIL_RE.search(blob) or PHONE_RE.search(blob):
+            errors.append("chief contact")
+    source = entry.get("source") if isinstance(entry.get("source"), dict) else {}
+    sha = source.get("sha256")
+    if sha is not None and not re.fullmatch(r"[0-9a-f]{64}", str(sha)):
+        errors.append("sha256")
+    review = entry.get("review")
+    if review is not None and not isinstance(review, dict):
+        errors.append("review")
+    window = entry.get("request_window")
+    if window is not None:
+        if (
+            not isinstance(window, dict)
+            or not window
+            or set(window) - {"start", "end"}
+            or any(not isinstance(window.get(side), str) or not re.match(r"^\d{4}-\d{2}-\d{2}", window[side]) for side in window)
+        ):
+            errors.append("request_window")
+    return errors
+
+
+def retain_missing_planned(old_entries: list, new_entries: list) -> tuple[list, list]:
+    """Keep a planned entry that a later snapshot dropped.
+
+    Status becomes tentative. The row is not deleted and not cancelled.
+    last_seen stays at the previous snapshot. Completed and already
+    cancelled rows that leave the snapshot are not kept. Confirmed rows
+    are kept the same way, because cancelled is only for a source that
+    says so.
+    """
+    old_by = {e["id"]: e for e in old_entries if isinstance(e, dict) and e.get("id")}
+    new_ids = {e["id"] for e in new_entries if isinstance(e, dict) and e.get("id")}
+    out = list(new_entries)
+    report = []
+    for eid, old in old_by.items():
+        if eid in new_ids:
+            continue
+        if old.get("status") not in ("planned", "tentative", "confirmed"):
+            continue
+        row = deepcopy(old)
+        previous = row.get("status")
+        row["status"] = "tentative"
+        row["status_basis"] = (
+            "Missing from a later snapshot. Kept as tentative and not cancelled."
+        )
+        seen = (row.get("source") or {}).get("last_seen") or (row.get("source") or {}).get("retrieved")
+        if isinstance(row.get("source"), dict) and seen:
+            row["source"]["last_seen"] = seen
+        out.append(row)
+        report.append({
+            "id": eid,
+            "name_as_published": (row.get("asset") or {}).get("name_as_published"),
+            "title": row.get("title"),
+            "previous_status": previous,
+            "status": "tentative",
+            "last_seen": seen,
+        })
+    out.sort(key=lambda e: (e.get("start") or "", e.get("id") or ""))
+    return out, report
 
 
 def asset_key(entry: dict) -> tuple:
@@ -1361,6 +1743,101 @@ def self_test() -> int:
     }
     ns, ne, np = mfp_start_end(nested)
     ok("mfp nested in-port dates", ns == "2027-03-17" and ne == "2027-03-18" and np == "date")
+    ok("unambiguous mdy parses alone", parse_mfp_date("3/17/2027") == "2027-03-17")
+    ok("unambiguous dmy parses alone", parse_mfp_date("31/01/2027") == "2027-01-31")
+    ok("ambiguous date is not guessed", parse_mfp_date("02/03/2027") is None)
+    ok("proved dmy locale", parse_mfp_date("02/03/2027", locale="dmy") == "2027-03-02")
+    ok("proved mdy locale", parse_mfp_date("02/03/2027", locale="mdy") == "2027-02-03")
+    ok("month only has no day", is_mfp_month_only("March 2027") and parse_mfp_date("2027-03") is None)
+    dmy_rows = [{"o": None, "h": {"d": {"b": "31/01/2027", "c": "02/03/2027"}}}]
+    ok("instance locale from one proof", detect_mfp_locale(dmy_rows) == "dmy")
+    mixed_rows = [{"h": {"d": {"b": "31/01/2027"}}}, {"h": {"d": {"b": "01/31/2027"}}}]
+    ok("mixed locale is not guessed", detect_mfp_locale(mixed_rows) is None)
+    nested_slash = {"o": None, "p": None, "h": {"d": {"b": "22/01/2027"}, "e": {"c": "28/01/2027"}}}
+    recovered = mfp_row_dates(nested_slash, locale="dmy")
+    ok(
+        "nested slash date recovered",
+        recovered["start"] == "2027-01-22" and recovered["end"] == "2027-01-28" and str(recovered["origin"]).startswith("nested"),
+    )
+    sentinel = {"o": "01/01/0001", "h": {"d": {"b": "01/01/0001"}, "e": {"b": "15/06/2027", "c": "20/06/2027"}}}
+    skipped = mfp_row_dates(sentinel, locale="dmy")
+    ok("sentinel date skipped", skipped["start"] == "2027-06-15" and skipped["end"] == "2027-06-20")
+    month_row = mfp_row_dates({"o": "March 2027", "p": "April 2027"}, locale="dmy")
+    ok("month only is an issue", month_row["start"] is None and month_row["issue"] == "month_only")
+    ambiguous_row = mfp_row_dates({"o": "02/03/2027", "p": "04/03/2027"}, locale=None)
+    ok("ambiguous row is an issue", ambiguous_row["start"] is None and ambiguous_row["issue"] == "ambiguous_date")
+    iso_row = mfp_row_dates({"o": "2027-08-01", "p": "2027-08-10", "h": {"d": {"b": "01/08/2027", "c": "10/08/2027"}}}, locale="dmy")
+    ok("iso date preferred", iso_row["start"] == "2027-08-01" and iso_row["origin"] == "iso")
+    voyage = mfp_voyage_dates(
+        {"o": "2027-08-01T00:00:00Z", "p": "2027-08-31T00:00:00Z", "h": {"d": {"l": "2027-08-05T12:00:00Z", "b": "01/08/2027"}, "e": {"c": "12/08/2027"}}},
+        locale="dmy",
+    )
+    ok(
+        "voyage date wins over the request window",
+        voyage["start"] == "2027-08-05T12:00:00Z" and voyage["end"] == "2027-08-12" and voyage["issue"] is None
+        and voyage["request_window"] == {"start": "2027-08-01T00:00:00Z", "end": "2027-08-31T00:00:00Z"},
+    )
+    month_voyage = mfp_voyage_dates({"o": "2027-03-01", "p": "2027-03-31", "h": {"d": {"b": "March 2027"}, "e": {"c": "March 2027"}}}, locale="dmy")
+    ok("month only voyage is not given a day", month_voyage["start"] is None and month_voyage["issue"] == "month_only" and month_voyage["request_window"]["start"] == "2027-03-01")
+    missing_voyage = mfp_voyage_dates({"o": "2027-04-01", "p": "2027-04-20"}, locale="dmy")
+    ok("missing voyage date is not filled from the request window", missing_voyage["start"] is None and missing_voyage["issue"] == "missing_voyage_date")
+    chief = chief_record("Ada Lovelace ada@example.edu 555-010-1234", "Institute of Example")
+    ok("chief drops contact", chief == {"name": "Ada Lovelace", "institution": "Institute of Example"})
+    ok("chief omitted when empty", chief_record("555-010-1234", "Somewhere") is None)
+    us_like = make_entry(
+        eid="mfp:unols:1",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0001",
+        name_as_published="Atlantis",
+        start="2027-03-17",
+        end="2027-03-18",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-08T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="planned",
+        title="A cruise",
+        pi="Doe, Jane",
+    )
+    ok("us row without translation stays valid", validate_optional_schedule(us_like) == [])
+    translated = make_entry(
+        eid="mfp:eu:1",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0344",
+        name_as_published="G.O. Sars",
+        start="2027-01-22",
+        end="2027-01-28",
+        precision="date",
+        source_url="https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-08T00:00:00Z",
+        ingest_method="html",
+        license_note="No reuse terms stated by Institute of Marine Research; source credited with link",
+        status="planned",
+        scheduler_id="no.imr",
+        title="Vintertoktet",
+        title_en="The winter survey",
+        confidence="machine",
+        translation={"method": "machine", "lang": "no", "reviewed": False},
+        chief_scientist=chief,
+        source_sha256="a" * 64,
+    )
+    ok("optional translation validates", validate_optional_schedule(translated) == [] and translated["title"] == "Vintertoktet")
+    bad = dict(translated)
+    bad["translation"] = {"method": "guess", "lang": "norwegian", "reviewed": "no"}
+    ok("bad translation fails", bool(validate_optional_schedule(bad)))
+    kept_v, report_v = retain_missing_planned(
+        [dict(translated, id="mfp:eu:gone", status="planned")],
+        [],
+    )
+    ok(
+        "vanished planned stays tentative",
+        kept_v and kept_v[0]["status"] == "tentative" and kept_v[0]["status"] != "cancelled" and report_v and report_v[0]["id"] == "mfp:eu:gone",
+    )
     ok(
         "cheap last-modified plus bytes",
         cheap_unchanged(

@@ -1516,7 +1516,7 @@
   {
    "vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "sac_id": "00009",
    "also_sac_ids": [],
    "cruise_id": "MW9304",
@@ -1529,7 +1529,7 @@
   {
    "vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "sac_id": "00043",
    "also_sac_ids": [],
    "cruise_id": "MW8913",
@@ -1568,7 +1568,7 @@
   {
    "vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "sac_id": "00279",
    "also_sac_ids": [],
    "cruise_id": "MW9901",
@@ -1581,7 +1581,7 @@
   {
    "vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "sac_id": "00290",
    "also_sac_ids": [],
    "cruise_id": "MW9904",
@@ -1594,7 +1594,7 @@
   {
    "vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "sac_id": "00291",
    "also_sac_ids": [],
    "cruise_id": "MW9905",

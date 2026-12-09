@@ -1,0 +1,5 @@
+{
+ "schema": "rv-mfp-intl-refresh/1",
+ "note": "Planned, tentative, or confirmed rows missing from a later snapshot. They stay, with status tentative, and are not cancelled. last_seen stays at the previous snapshot. The first import has no previous snapshot.",
+ "missing": []
+}

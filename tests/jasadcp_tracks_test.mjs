@@ -9,7 +9,12 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8891/';
 const DASH = /\u2013|\u2014/;
 const LICENSE = 'Some of the data in this dataset has been dedicated to the public domain under the Creative Commons CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.';
 const BASIS = new Set(['adcp_cruises.json:r2r_url', 'jasadcp_inventory:CRUISE']);
-const UNCERTAIN = ['MV-0051', 'MV-1181', 'MV-0734', 'MV-0729'];
+const CONFIRMED = [
+  ['MV-0051', 'MOANA WAVE'],
+  ['MV-1181', 'DISCOVERER'],
+  ['MV-0734', "KA'IMIMOANA"],
+  ['MV-0729', 'CHARLES DARWIN']
+];
 const LEFT_OUT = ['Thompson', 'Kaiyo'];
 
 function read(rel) {
@@ -48,21 +53,22 @@ ok('helper builds links with text nodes and has no innerHTML',
 ok('new helper and review note have no em or en dash',
   !DASH.test(helper) && !DASH.test(review.note || '') && !DASH.test(tiesDoc.note || ''));
 
-const yearFiles = fs.readdirSync(__ROOT + 'data/jasadcp_tracks').filter(n => /^(?:uncertain_)?y\d{4}\.js$/.test(n));
+const yearFiles = fs.readdirSync(__ROOT + 'data/jasadcp_tracks').filter(n => /^y\d{4}\.js$/.test(n));
+const uncertainFiles = fs.readdirSync(__ROOT + 'data/jasadcp_tracks').filter(n => n.startsWith('uncertain_'));
 let features = 0;
 let badLicence = 0;
 let badShip = 0;
 let badSource = 0;
-let uncertainInConfirmed = 0;
-let confirmedInUncertain = 0;
+let uncertainLeft = 0;
+let confirmedMissing = 0;
 let wholeSet = 0;
 const seenSac = new Map();
+const confirmedIds = new Set(CONFIRMED.map(row => row[0]));
 for (const name of yearFiles) {
   const text = read('data/jasadcp_tracks/' + name);
-  const uncertainFile = name.startsWith('uncertain_');
   const ctx = {window: {}};
   vm.runInNewContext(text, ctx);
-  const bag = uncertainFile ? ctx.window.RV_JASADCP_UNCERTAIN : ctx.window.RV_JASADCP_TRACKS;
+  const bag = ctx.window.RV_JASADCP_TRACKS;
   const cols = bag ? Object.values(bag) : [];
   for (const fc of cols) {
     for (const f of fc.features || []) {
@@ -72,21 +78,33 @@ for (const name of yearFiles) {
       if (/whole set is CC0|all of the data in this dataset has been dedicated/i.test(p.license_note || '')) wholeSet++;
       if (p.source !== 'JASADCP') badSource++;
       if (!vessels.has(p.vessel_id)) badShip++;
-      if (uncertainFile && p.mapping !== 'uncertain') confirmedInUncertain++;
-      if (!uncertainFile && p.mapping === 'uncertain') uncertainInConfirmed++;
-      if (UNCERTAIN.includes(p.vessel_id) && !uncertainFile) uncertainInConfirmed++;
+      if (p.mapping === 'uncertain') uncertainLeft++;
+      if (confirmedIds.has(p.vessel_id) && (p.mapping !== 'confirmed' || p.confirmed_on !== '2026-12-09' || p.confirmed_by !== 'Doug')) confirmedMissing++;
       seenSac.set(p.sac_id, p.vessel_id);
     }
   }
 }
+const missingReview = JSON.parse(read('data/review/jasadcp_missing_cru.json'));
 ok('every imported feature keeps the licence sentence, source, and an existing vessel id',
   features > 0 && badLicence === 0 && badSource === 0 && badShip === 0 && wholeSet === 0,
   {features, badLicence, badSource, badShip, wholeSet});
-ok('unconfirmed ship mappings stay in the uncertain year files',
-  uncertainInConfirmed === 0 && confirmedInUncertain === 0 &&
-  UNCERTAIN.every(id => index.uncertain_ships && index.uncertain_ships[id]) &&
-  UNCERTAIN.every(id => !(index.ships && index.ships[id])),
-  {uncertainInConfirmed, confirmedInUncertain, uncertain: Object.keys(index.uncertain_ships || {})});
+ok('Doug confirmed the four ship mappings on 2026-12-09 and they sit in the normal year files',
+  uncertainFiles.length === 0 && uncertainLeft === 0 && confirmedMissing === 0 &&
+  Object.keys(index.uncertain_ships || {}).length === 0 &&
+  CONFIRMED.every(([id, platform]) => {
+    const ship = index.ships && index.ships[id];
+    return ship && ship.mapping === 'confirmed' && ship.confirmed_on === '2026-12-09' && ship.confirmed_by === 'Doug' && ship.platform === platform;
+  }) &&
+  !/Ship mapping unconfirmed/.test(helper + mapHtml + vesselHtml),
+  {uncertainFiles, uncertainLeft, confirmedMissing, ships: CONFIRMED.map(([id]) => index.ships && index.ships[id])});
+ok('failed navigation downloads stay without tracks and are listed for review',
+  missingReview.schema === 'rv-review-jasadcp-missing-cru/1' &&
+  missingReview.counts && missingReview.counts.rows === 187 &&
+  missingReview.counts['404'] === 186 && missingReview.counts.empty === 1 &&
+  (missingReview.rows || []).length === 187 &&
+  (dropped.missing_cru || []).length === 187 &&
+  !DASH.test(missingReview.note || ''),
+  missingReview.counts);
 ok('Thompson and Kaiyo were not imported',
   ![...vessels].some(id => {
     const ship = (index.ships || {})[id] || (index.uncertain_ships || {})[id];
@@ -146,10 +164,16 @@ if (!importedTie || !importedSac || !skippedTie) {
   process.exit(t.done('jasadcp_tracks_test') ? 1 : 0);
 }
 
-await nav('map.html', 2000);
+function yearOf(iso) {
+  const m = /^(\d{4})/.exec(String(iso || ''));
+  return m ? m[1] : '';
+}
+const jasYear = yearOf(importedTie.jasadcp_start);
+const r2rYear = yearOf(skippedTie.r2r_start);
+await nav('map.html?year=' + encodeURIComponent(jasYear), 2000);
 let ready = false;
 for (let i = 0; i < 90 && !ready; i++) {
-  ready = await ev(`/imported cruise tracks drawn/.test((document.getElementById('trk-status')||{}).textContent||'')`);
+  ready = await ev(`(()=>{const y=document.getElementById('cm-year');const st=(document.getElementById('trk-status')||{}).textContent||'';return !!(y&&y.value===${JSON.stringify(jasYear)}&&/imported cruise tracks drawn/.test(st))})()`);
   if (!ready) await sleep(1000);
 }
 const noneNote = await ev(`(()=>{
@@ -184,6 +208,15 @@ ok('map popup on a JASADCP track links also in R2R in a new tab',
   ready && popup && popup.text === 'also in R2R' && popup.href === importedTie.r2r_url && popup.target === '_blank' && /noopener/.test(popup.rel || '') && popup.html === false,
   popup);
 
+if (r2rYear && r2rYear !== jasYear) {
+  await nav('map.html?year=' + encodeURIComponent(r2rYear), 2000);
+  let r2rReady = false;
+  for (let i = 0; i < 90 && !r2rReady; i++) {
+    r2rReady = await ev(`(()=>{const y=document.getElementById('cm-year');const st=(document.getElementById('trk-status')||{}).textContent||'';return !!(y&&y.value===${JSON.stringify(r2rYear)}&&/imported cruise tracks drawn/.test(st))})()`);
+    if (!r2rReady) await sleep(1000);
+  }
+  ready = ready && r2rReady;
+}
 const r2rPopup = skippedTie ? await ev(`(()=>{
   const fc = window.__rvTracks ? window.__rvTracks() : null;
   const feat = fc && (fc.features||[]).find(f => f.properties && f.properties.src==='r2r' && String(f.properties.cid)===${JSON.stringify(skippedTie.r2r_cruise_id)});

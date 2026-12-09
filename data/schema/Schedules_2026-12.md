@@ -6,6 +6,8 @@ This is a draft. Field names may still change. `ais_link`, `visibility`, and `bo
 
 `data/schedules.json` is the index (`window.RV_SCHEDULES` in `data/schedules.js`). Year shards live in `data/schedules/YYYY.json` and `data/schedules/YYYY.js` (`window.RV_SCHEDULES_Y{year}`). Staging files from each importer stay under `data/sources/schedules/`. Cheap fetch signals live in `data/sources/schedule_state.json`. Unmatched names stay in `data/review/schedule_unmatched.json`.
 
+International MFP rows are not in those US files. They live in `data/schedules/intl/index.json` (`window.RV_SCHEDULES_INTL`) and `data/schedules/intl/YYYY.json` (`window.RV_SCHEDULES_INTL_Y{year}`). `schedule.html` loads them only when Show international cruises is on, or when the ship in the URL has a country other than United States. A blank country does not count as foreign.
+
 The index stores `preview_as_of` (UTC calendar date). Ship and van `next` / `recent` lists are the first six entries on or after that date, and the first six before it. A write sets `preview_as_of` to today. `tools/build_schedules.py --check` rebuilds those lists against the committed `preview_as_of` so a later day does not count as a data change. Year shards do not depend on that date.
 
 The compilation is CC BY 4.0. Attribution: "Data compiled by Doug White / researchvessels.org". Upstream licences still apply. R2R schedule ingest is credited and is not treated as CC0.
@@ -41,12 +43,19 @@ A future entry that disappears from a source is kept with `status` `cancelled` a
 | `id` | Stable per source. `r2r:{cruise_id}`, `mfp:{programme}:{application id}`, `wcvp:{uid}` |
 | `entry_kind` | Controlled list above |
 | `asset` | `{type, id, name_as_published}` |
-| `start`, `end` | ISO date or datetime. iCal `DTEND` date values are exclusive and stored as the last included day |
+| `start`, `end` | ISO date or datetime. iCal `DTEND` date values are exclusive and stored as the last included day. International MFP rows store the nested voyage dates here |
+| `request_window` | Optional `{start, end}`. International MFP ISO application window. Absent on US rows |
 | `precision` | `date` or `datetime` |
 | `tz` | `UTC` unless a source states otherwise |
-| `source` | `{url, type, doc_date, retrieved, ingest_method}` |
+| `source` | `{url, type, doc_date, retrieved, ingest_method}`. Optional `sha256` and `last_seen` on international rows |
 | `license_note` | Per-source reuse note |
 | `status`, `status_basis` | Controlled status plus why, when cancelled |
+| `scheduler_id` | Optional. International rows use ids such as `uk.noc`, `nl.nioz`, `no.imr`, `no.npi`, `es.ieo`, `es.csic`, `ie.marine`, `fi.syke`, `se.gu`, `au.csiro`, `au.aims`, `uk.bas`, `nl.rws` |
+| `confidence` | Optional. `machine`, `parsed`, `ocr_verified`, or `manual`. MFP rows are `machine` |
+| `review` | Optional `{who, when}` |
+| `title_en`, `purpose_en`, `project_en`, `kind_label`, `kind_label_en`, `notes`, `notes_en` | Optional. Original text stays in `title`, `area_text`, `project`, and `kind_label`. English is added beside it |
+| `translation` | Optional. Either `{method, lang, reviewed}` or one such object per field. `method` is `machine` or `manual`. `lang` is the source ISO 639-1 code. `reviewed` is false until a person checks it |
+| `chief_scientist` | A string, or `{name, institution}` only. Phone and email are not stored |
 | `institution_id` | Directory institution when uniquely matched |
 | `ports` | `{depart, arrive, via[]}` each `{id, raw}`. `id` is a World Port Index number when uniquely matched; otherwise null |
 | `title`, `project`, `funding`, `chief_scientist`, `pi` | As published, contact details stripped |
@@ -65,6 +74,21 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 | MFP NOAA `https://moms.omao.noaa.gov/programme/gridtimeline` | same | Aircraft names skipped |
 | West Coast Van Pool public iCal | `tools/import_schedule_wcvp.py` | Page: `https://marineops.oregonstate.edu/west-coast-van-pool` |
 | East Coast Van Pool PDFs | `tools/import_schedule_ecvp.py` | Gantt PDFs. Signals stored. No entries invented |
+| MFP Europe, CSIRO, AIMS | `tools/import_schedule_mfp_intl.py` | Separate intl shards. See below |
+
+## International MFP
+
+The shared European page is `https://mi.marinefacilitiesplanning.com/programme/gridtimeline`. The nerc, nioz, and csic programme pages repeat those rows and are not imported again. CSIRO is `https://mfp.csiro.au/programme/gridtimeline`. AIMS is `https://mfp.aims.gov.au/programme/gridtimeline`. Names match only through `data/sources/schedules/mfp_intl_aliases.json`. An unlisted name keeps `asset.id` null. No MV id is created.
+
+`start` and `end` are the nested voyage dates. Actual instants are used before planned dates. The cruise block is read before the in-port block. The ISO application window is the optional `request_window` object `{start, end}` and is not stored as the voyage date. Status is computed from the voyage dates. A numeric date is day-first or month-first only when the same page contains an unambiguous value (a day over 12). Ambiguous dates are not guessed. A voyage date that is only a month, or is missing, is excluded and written to `data/review/schedules_intl_excluded.json`. No day is invented, and the request window is not used to fill that gap. The US importer still prefers its ISO start and end. US shards are separate.
+
+Entry kinds on these pages: Science, NL Science, Science@Sea, EU Science, Research, Voyage, Monitoring, FEAS, EMFAF, ORE, INFOMAR, Shiptime Funded, Barter, Charter, Trial, and Trials map to `cruise`. Passage, Transit, and Logistics map to `transit`. Alongside, Break, Crew Change, Mannskapsbytte, PR Day, and Reprovisioning map to `port_period`. Mobilisation maps to `mobilization`. Maintenance, Planned Maintenance, and ReCert map to `maintenance`. Refit maps to `shipyard`. A blank event type is imported as `cruise`. An unknown type is excluded. Third Party Ship and Third Party Vessel rows are skipped. Text that says proposed, unscheduled, or not scheduled is `tentative`, never `confirmed`.
+
+A planned, tentative, or confirmed row that is missing from a later snapshot stays, with status `tentative`, and is not cancelled. `source.last_seen` stays at the previous snapshot. The row is listed in `data/review/schedules_intl_refresh.json`. Completed and already cancelled rows that leave a snapshot are not kept. The US importer still marks a removed future row `cancelled`. That US rule is unchanged.
+
+Non-English free text keeps the original and adds English in `title_en`, `purpose_en`, `project_en`, or `kind_label_en`, with `translation.method` `machine` and `translation.reviewed` false. Vessel names, personal names, and institution or programme names are not translated. The pairs are in `data/review/schedules_intl_translations.md`. Port values in this snapshot are place names and are not translated.
+
+`license_note` is `No reuse terms stated by <operator>; source credited with link` unless a page states a licence. These pages did not.
 
 ## Change detection
 

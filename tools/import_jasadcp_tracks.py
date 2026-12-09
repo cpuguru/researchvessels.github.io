@@ -145,11 +145,14 @@ NAME_MAP = {
     "BLUE HERON": ("MV-0152", "name"),
     "F.G. WALTON SMITH": ("MV-0309", "name"),
     "MALCOMB BALDRIGE": ("MV-0594", "name"),
-    "MOANA WAVE": ("MV-0051", "uncertain"),
-    "DISCOVERER": ("MV-1181", "uncertain"),
-    "KA'IMIMOANA": ("MV-0734", "uncertain"),
-    "CHARLES DARWIN": ("MV-0729", "uncertain"),
+    # Doug confirmed these four on 2026-12-09. They use the normal year files.
+    "MOANA WAVE": ("MV-0051", "confirmed"),
+    "DISCOVERER": ("MV-1181", "confirmed"),
+    "KA'IMIMOANA": ("MV-0734", "confirmed"),
+    "CHARLES DARWIN": ("MV-0729", "confirmed"),
 }
+CONFIRMED_ON = "2026-12-09"
+CONFIRMED_BY = "Doug"
 YEAR_SPLIT = {
     # RRS Discovery through 2012 is MV-0263. The 2013 ship is MV-1424.
     "RRS DISCOVERY": ((2012, "MV-0263"), (9999, "MV-1424")),
@@ -682,6 +685,10 @@ def feature_for(group, chosen, lines, names, collision_ids) -> dict:
         "doi": COLLECTION_DOI,
         "mapping": chosen["mapping"],
     }
+    if chosen["mapping"] == "confirmed":
+        props["confirmed_by"] = CONFIRMED_BY
+        props["confirmed_on"] = CONFIRMED_ON
+        props["platform"] = chosen["platform"]
     if chosen["sonar"]:
         props["sonar"] = chosen["sonar"]
     if others:
@@ -764,7 +771,11 @@ def self_test() -> None:
     assert "HI'IALAKAI" in NAME_MAP and "KA'IMIMOANA" in NAME_MAP
     assert "KA`IMIKAI-O-KANALO" in NAME_MAP
     vid, mapping = map_platform("MOANA WAVE", 1990)
-    assert vid == "MV-0051" and mapping == "uncertain"
+    assert vid == "MV-0051" and mapping == "confirmed"
+    assert map_platform("DISCOVERER", 1994) == ("MV-1181", "confirmed")
+    assert map_platform("KA'IMIMOANA", 2000) == ("MV-0734", "confirmed")
+    assert map_platform("CHARLES DARWIN", 1991) == ("MV-0729", "confirmed")
+    assert CONFIRMED_ON == "2026-12-09" and CONFIRMED_BY == "Doug"
     assert map_platform("RRS DISCOVERY", 2009) == ("MV-0263", "name")
     assert map_platform("RRS DISCOVERY", 2013) == ("MV-1424", "name")
     assert map_platform("SONNE", 1998) == ("MV-1003", "name")
@@ -1024,15 +1035,11 @@ def main() -> None:
             })
     review.sort(key=lambda r: (r["vessel_id"], r["gap_days"], r["sac_id"], r["r2r_cruise_id"]))
 
-    # Write year files. Confirmed and uncertain stay apart.
+    # Write year files. Doug confirmed the four former uncertain mappings on 2026-12-09,
+    # so every imported cruise is in the normal year file.
     by_year = defaultdict(list)
-    by_year_u = defaultdict(list)
     for feat in imported_features:
-        year = str(feat["properties"]["year"])
-        if feat["properties"]["mapping"] == "uncertain":
-            by_year_u[year].append(feat)
-        else:
-            by_year[year].append(feat)
+        by_year[str(feat["properties"]["year"])].append(feat)
 
     if OUT_DIR.exists():
         for old in OUT_DIR.glob("*.js"):
@@ -1041,8 +1048,8 @@ def main() -> None:
             old.unlink()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    def collection(year: str, feats: list, uncertain: bool) -> dict:
-        header = {
+    def collection(year: str, feats: list) -> dict:
+        return {
             "type": "FeatureCollection",
             "source": SOURCE,
             "year": int(year),
@@ -1050,10 +1057,8 @@ def main() -> None:
             "generated": today,
             "retrieved": today,
             "license_note": LICENSE_NOTE,
-            "mapping": "uncertain" if uncertain else "name",
             "features": feats,
         }
-        return header
 
     year_index = {}
     for year in sorted(by_year):
@@ -1063,22 +1068,10 @@ def main() -> None:
             ROOT / rel,
             f"/* JASADCP cruise tracks for {year}. Source: UH Sea Level Center shipboard ADCP inventory. Not an R2R track file. */",
             'window.RV_JASADCP_TRACKS = window.RV_JASADCP_TRACKS || {};\nwindow.RV_JASADCP_TRACKS["' + year + '"] = ',
-            collection(year, feats, False),
+            collection(year, feats),
         )
         ships = sorted({f["properties"]["vessel_id"] for f in feats})
         year_index[year] = {"file": rel, "cruises": len(feats), "ships": ships}
-    uncertain_index = {}
-    for year in sorted(by_year_u):
-        rel = f"data/jasadcp_tracks/uncertain_y{year}.js"
-        feats = sorted(by_year_u[year], key=lambda f: (f["properties"]["vessel_id"], f["properties"]["sac_id"]))
-        write_js(
-            ROOT / rel,
-            f"/* JASADCP cruise tracks for {year}, ship mapping unconfirmed. Kept separate so they can be dropped without touching the other year files. */",
-            'window.RV_JASADCP_UNCERTAIN = window.RV_JASADCP_UNCERTAIN || {};\nwindow.RV_JASADCP_UNCERTAIN["' + year + '"] = ',
-            collection(year, feats, True),
-        )
-        ships = sorted({f["properties"]["vessel_id"] for f in feats})
-        uncertain_index[year] = {"file": rel, "cruises": len(feats), "ships": ships}
 
     def ship_block(feats: list) -> dict:
         out = {}
@@ -1090,6 +1083,10 @@ def main() -> None:
                 "cruises": 0,
                 "years": [],
             })
+            if p["mapping"] == "confirmed":
+                rec["confirmed_by"] = CONFIRMED_BY
+                rec["confirmed_on"] = CONFIRMED_ON
+                rec["platform"] = p.get("platform") or rec.get("platform", "")
             rec["cruises"] += 1
             if p["year"] not in rec["years"]:
                 rec["years"].append(p["year"])
@@ -1097,8 +1094,23 @@ def main() -> None:
             rec["years"].sort()
         return out
 
-    confirmed = [f for f in imported_features if f["properties"]["mapping"] == "name"]
-    uncertain = [f for f in imported_features if f["properties"]["mapping"] == "uncertain"]
+    confirmed = list(imported_features)
+    uncertain = []
+    confirmations = []
+    seen_confirmed = set()
+    for feat in imported_features:
+        p = feat["properties"]
+        if p["mapping"] != "confirmed" or p["vessel_id"] in seen_confirmed:
+            continue
+        seen_confirmed.add(p["vessel_id"])
+        confirmations.append({
+            "platform": p.get("platform", ""),
+            "vessel_id": p["vessel_id"],
+            "ship": names.get(p["vessel_id"], p["vessel_id"]),
+            "confirmed_by": CONFIRMED_BY,
+            "confirmed_on": CONFIRMED_ON,
+        })
+    confirmations.sort(key=lambda r: r["vessel_id"])
     ties = sorted(tie_bucket.values(), key=lambda r: (r["r2r_cruise_id"], r["sac_ids"]))
     basis_counts = defaultdict(int)
     for rec in ties:
@@ -1137,12 +1149,13 @@ def main() -> None:
         "sonar_choice": "One track per cruise (same ship, start, and end, and the same cruise id). The lowest SAC id with a usable .cru file is drawn. Other SAC ids on that cruise are also_sac_ids.",
         "overlap_rule": "A cruise is not imported when the same ship has an R2R track whose dates overlap within 2 days. Catalog dates without a track do not skip a cruise.",
         "years": year_index,
-        "uncertain_years": uncertain_index,
+        "uncertain_years": {},
         "ships": ship_block(confirmed),
-        "uncertain_ships": ship_block(uncertain),
+        "uncertain_ships": {},
+        "confirmations": confirmations,
         "counts": {
             "imported": len(confirmed),
-            "uncertain": len(uncertain),
+            "uncertain": 0,
             "overlap_skipped": len(overlap_skipped),
         },
     }
@@ -1191,6 +1204,19 @@ def main() -> None:
     )
     write_json(OUT_DIR / "dropped.json", dropped)
     write_json(REVIEW_PATH, review_doc)
+    missing_doc = {
+        "schema": "rv-review-jasadcp-missing-cru/1",
+        "as_of": today,
+        "script": "tools/import_jasadcp_tracks.py",
+        "note": "These JASADCP cruises have no track. The navigation file was HTTP 404 or empty, so nothing was drawn. Post-2020 NCEI accessions are a separate gap and are not listed here.",
+        "counts": {
+            "rows": len(missing),
+            "404": sum(1 for row in missing if row["status"] == "404"),
+            "empty": sum(1 for row in missing if row["status"] == "empty"),
+        },
+        "rows": missing,
+    }
+    write_json(ROOT / "data/review/jasadcp_missing_cru.json", missing_doc)
 
     js_bytes = 0
     gz_bytes = 0
@@ -1230,15 +1256,15 @@ def main() -> None:
         "by_ship": {
             vid: {
                 "name": names.get(vid, vid),
-                "mapping": "uncertain" if vid in index["uncertain_ships"] and vid not in index["ships"] else index["ships"].get(vid, index["uncertain_ships"].get(vid, {})).get("mapping", ""),
+                "mapping": index["ships"].get(vid, {}).get("mapping", ""),
                 "cruises": sum(years.values()),
                 "years": dict(years),
             }
             for vid, years in sorted(by_ship_year.items())
         },
         "by_year": {
-            year: len(by_year.get(year, [])) + len(by_year_u.get(year, []))
-            for year in sorted(set(by_year) | set(by_year_u))
+            year: len(feats)
+            for year, feats in sorted(by_year.items())
         },
     }
     # Fix missing_by_status properly.

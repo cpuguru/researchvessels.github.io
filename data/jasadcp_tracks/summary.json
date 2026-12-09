@@ -7,8 +7,8 @@
   "404": 186,
   "empty": 1
  },
- "imported": 713,
- "uncertain": 250,
+ "imported": 963,
+ "uncertain": 0,
  "overlap_skipped": 696,
  "no_usable_cru": 89,
  "bad_geometry": 0,
@@ -36,8 +36,8 @@
  "bytes": {
   "cru_downloaded": 28647920,
   "cru_chosen_for_imported": 10709584,
-  "committed_js": 3489317,
-  "committed_js_gzip": 1045685
+  "committed_js": 3491580,
+  "committed_js_gzip": 1031431
  },
  "by_ship": {
   "MV-0037": {
@@ -60,7 +60,7 @@
   },
   "MV-0051": {
    "name": "Alpha Crucis",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "cruises": 120,
    "years": {
     "1992": 12,
@@ -462,7 +462,7 @@
   },
   "MV-0729": {
    "name": "OCEAN RESEARCHER",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "cruises": 5,
    "years": {
     "1991": 4,
@@ -471,7 +471,7 @@
   },
   "MV-0734": {
    "name": "Ocean Titan",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "cruises": 96,
    "years": {
     "1996": 5,
@@ -695,7 +695,7 @@
   },
   "MV-1181": {
    "name": "Discoverer",
-   "mapping": "uncertain",
+   "mapping": "confirmed",
    "cruises": 29,
    "years": {
     "1994": 6,

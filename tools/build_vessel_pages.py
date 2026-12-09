@@ -1022,6 +1022,10 @@ class Catalog:
             link_doc = load_json(link_path)
             self.r2r_links = (link_doc.get("vessels") or {})
             self.r2r_link_as_of = link_doc.get("as_of") or ""
+        self.intl_schedules = {}
+        intl_path = ROOT / "data" / "schedules" / "intl" / "index.json"
+        if intl_path.exists():
+            self.intl_schedules = (load_json(intl_path).get("ships") or {})
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1098,37 +1102,58 @@ def badge(status: str) -> str:
     )
 
 
+def _schedule_lists(preview: dict) -> list:
+    parts = []
+    for label, key in (("Next", "next"), ("Recent", "recent")):
+        rows = preview.get(key) or []
+        if not rows:
+            continue
+        parts.append('<h3 class="h6 mt-3">' + esc(label) + "</h3><ul class=\"list-unstyled mb-2\">")
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            title = esc(row.get("title") or row.get("entry_kind") or "entry")
+            if row.get("title_en"):
+                title += " (" + esc(row.get("title_en")) + ")"
+            start = esc(row.get("start") or "")
+            end = esc(row.get("end") or "")
+            status = esc(row.get("status") or "")
+            bits = '<span class="text-nowrap">' + start + "</span>"
+            if end:
+                bits += ' to <span class="text-nowrap">' + end + "</span>"
+            bits += " · " + title
+            if status:
+                bits += " · " + status
+            parts.append("<li>" + bits + "</li>")
+        parts.append("</ul>")
+    return parts
+
+
 def schedule_section_html(cat: Catalog, vid: str) -> str:
-    preview = cat.schedules.get(vid) or {"n": 0, "next": [], "recent": []}
+    """US preview stays as published. International rows are listed when that ship has them.
+
+    A card must not say there are no compiled entries when the international shard has rows.
+    The US schedule index does not contain those rows.
+    """
+    us = cat.schedules.get(vid) or {}
+    intl = cat.intl_schedules.get(vid) or {}
+    us_n = us.get("n") or 0
+    intl_n = intl.get("n") or 0
     href = "/schedule.html?kind=ship&ship=" + quote(vid)
+    if intl_n:
+        href += "&intl=1"
     parts = [
         '<section class="card mt-4 rv-anchor" id="schedule" aria-labelledby="schedule-h"><div class="card-body">',
         '<h2 id="schedule-h" class="h5 card-title">Schedule</h2>',
     ]
-    n = preview.get("n") or 0
-    if n:
-        parts.append('<p class="small text-body-secondary">' + esc(str(n)) + " compiled entries.</p>")
-        for label, key in (("Next", "next"), ("Recent", "recent")):
-            rows = preview.get(key) or []
-            if not rows:
-                continue
-            parts.append('<h3 class="h6 mt-3">' + esc(label) + "</h3><ul class=\"list-unstyled mb-2\">")
-            for row in rows:
-                if not isinstance(row, dict):
-                    continue
-                title = esc(row.get("title") or row.get("entry_kind") or "entry")
-                start = esc(row.get("start") or "")
-                end = esc(row.get("end") or "")
-                status = esc(row.get("status") or "")
-                bits = '<span class="text-nowrap">' + start + "</span>"
-                if end:
-                    bits += ' to <span class="text-nowrap">' + end + "</span>"
-                bits += " · " + title
-                if status:
-                    bits += " · " + status
-                parts.append("<li>" + bits + "</li>")
-            parts.append("</ul>")
-    else:
+    if us_n:
+        parts.append('<p class="small text-body-secondary">' + esc(str(us_n)) + " compiled entries.</p>")
+        parts.extend(_schedule_lists(us))
+    if intl_n:
+        sentence = str(intl_n) + (" international compiled entries." if us_n else " compiled entries.")
+        parts.append('<p class="small text-body-secondary">' + esc(sentence) + "</p>")
+        parts.extend(_schedule_lists(intl))
+    if not us_n and not intl_n:
         parts.append('<p class="small text-body-secondary">No compiled schedule entries for this ship yet.</p>')
     parts.append(
         '<p class="mb-0"><a href="' + esc(href) + '">All compiled schedule entries for this ship</a></p></div></section>'
@@ -2161,6 +2186,17 @@ def self_test() -> int:
     check_case("armstrong delivery", "2015-09-23" in armstrong and "Directory year built is 1992, which differs from this 2015 delivery." in armstrong)
     check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
     check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong and "<table" not in (armstrong.split('id="r2r-catalog"', 1)[-1].split("</section>", 1)[0] if 'id="r2r-catalog"' in armstrong else ""))
+    sars = page_html(cat, "MV-0344")
+    sars_card = sars.split('id="schedule"', 1)[-1].split("</section>", 1)[0]
+    check_case(
+        "foreign ship card lists international cruises",
+        "MV-0344" in cat.intl_schedules
+        and "No compiled schedule entries for this ship yet." not in sars_card
+        and "compiled entries." in sars_card
+        and "/schedule.html?kind=ship&amp;ship=MV-0344&amp;intl=1" in sars_card,
+    )
+    armstrong_card = armstrong.split('id="schedule"', 1)[-1].split("</section>", 1)[0]
+    check_case("us ship card does not force the international shard", "&amp;intl=1" not in armstrong_card)
     check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
     if "MV-0112" in cat.r2r_links:
         atlantis_page = page_html(cat, "MV-0112")

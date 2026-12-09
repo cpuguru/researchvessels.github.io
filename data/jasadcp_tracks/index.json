@@ -12,10 +12,18 @@
  "sonar_choice": "One track per cruise (same ship, start, and end, and the same cruise id). The lowest SAC id with a usable .cru file is drawn. Other SAC ids on that cruise are also_sac_ids.",
  "overlap_rule": "A cruise is not imported when the same ship has an R2R track whose dates overlap within 2 days. Catalog dates without a track do not skip a cruise.",
  "years": {
+  "1985": {
+   "file": "data/jasadcp_tracks/y1985.js",
+   "cruises": 3,
+   "ships": [
+    "MV-0051"
+   ]
+  },
   "1986": {
    "file": "data/jasadcp_tracks/y1986.js",
-   "cruises": 1,
+   "cruises": 2,
    "ships": [
+    "MV-0051",
     "MV-1155"
    ]
   },
@@ -29,15 +37,17 @@
   },
   "1988": {
    "file": "data/jasadcp_tracks/y1988.js",
-   "cruises": 2,
+   "cruises": 5,
    "ships": [
+    "MV-0051",
     "MV-1153"
    ]
   },
   "1989": {
    "file": "data/jasadcp_tracks/y1989.js",
-   "cruises": 5,
+   "cruises": 12,
    "ships": [
+    "MV-0051",
     "MV-0334",
     "MV-0594",
     "MV-0741",
@@ -46,8 +56,9 @@
   },
   "1990": {
    "file": "data/jasadcp_tracks/y1990.js",
-   "cruises": 10,
+   "cruises": 17,
    "ships": [
+    "MV-0051",
     "MV-0334",
     "MV-0622",
     "MV-0822",
@@ -58,22 +69,26 @@
   },
   "1991": {
    "file": "data/jasadcp_tracks/y1991.js",
-   "cruises": 19,
+   "cruises": 30,
    "ships": [
+    "MV-0051",
     "MV-0052",
     "MV-0334",
     "MV-0622",
     "MV-0629",
+    "MV-0729",
     "MV-0741",
     "MV-1065",
     "MV-1083",
-    "MV-1134"
+    "MV-1134",
+    "MV-1181"
    ]
   },
   "1992": {
    "file": "data/jasadcp_tracks/y1992.js",
-   "cruises": 45,
+   "cruises": 62,
    "ships": [
+    "MV-0051",
     "MV-0263",
     "MV-0334",
     "MV-0449",
@@ -86,14 +101,16 @@
     "MV-1083",
     "MV-1134",
     "MV-1155",
+    "MV-1181",
     "MV-1296",
     "MV-1302"
    ]
   },
   "1993": {
    "file": "data/jasadcp_tracks/y1993.js",
-   "cruises": 36,
+   "cruises": 54,
    "ships": [
+    "MV-0051",
     "MV-0225",
     "MV-0263",
     "MV-0334",
@@ -111,14 +128,16 @@
     "MV-1083",
     "MV-1134",
     "MV-1155",
+    "MV-1181",
     "MV-1296",
     "MV-1302"
    ]
   },
   "1994": {
    "file": "data/jasadcp_tracks/y1994.js",
-   "cruises": 30,
+   "cruises": 53,
    "ships": [
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0263",
@@ -132,13 +151,15 @@
     "MV-0695",
     "MV-0822",
     "MV-1083",
-    "MV-1134"
+    "MV-1134",
+    "MV-1181"
    ]
   },
   "1995": {
    "file": "data/jasadcp_tracks/y1995.js",
-   "cruises": 55,
+   "cruises": 72,
    "ships": [
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0263",
@@ -155,13 +176,15 @@
     "MV-0960",
     "MV-1083",
     "MV-1134",
+    "MV-1181",
     "MV-1502"
    ]
   },
   "1996": {
    "file": "data/jasadcp_tracks/y1996.js",
-   "cruises": 27,
+   "cruises": 45,
    "ships": [
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0285",
@@ -170,18 +193,21 @@
     "MV-0456",
     "MV-0527",
     "MV-0695",
+    "MV-0734",
     "MV-0741",
     "MV-0822",
     "MV-1083",
     "MV-1134",
+    "MV-1181",
     "MV-1502"
    ]
   },
   "1997": {
    "file": "data/jasadcp_tracks/y1997.js",
-   "cruises": 61,
+   "cruises": 82,
    "ships": [
     "MV-0037",
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0263",
@@ -190,6 +216,7 @@
     "MV-0614",
     "MV-0622",
     "MV-0695",
+    "MV-0734",
     "MV-0741",
     "MV-0812",
     "MV-0824",
@@ -203,9 +230,10 @@
   },
   "1998": {
    "file": "data/jasadcp_tracks/y1998.js",
-   "cruises": 54,
+   "cruises": 77,
    "ships": [
     "MV-0037",
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0263",
@@ -213,6 +241,7 @@
     "MV-0614",
     "MV-0622",
     "MV-0695",
+    "MV-0734",
     "MV-0741",
     "MV-0812",
     "MV-0822",
@@ -227,9 +256,10 @@
   },
   "1999": {
    "file": "data/jasadcp_tracks/y1999.js",
-   "cruises": 78,
+   "cruises": 88,
    "ships": [
     "MV-0037",
+    "MV-0051",
     "MV-0118",
     "MV-0247",
     "MV-0285",
@@ -240,6 +270,7 @@
     "MV-0614",
     "MV-0677",
     "MV-0695",
+    "MV-0734",
     "MV-0741",
     "MV-0812",
     "MV-0822",
@@ -251,12 +282,13 @@
   },
   "2000": {
    "file": "data/jasadcp_tracks/y2000.js",
-   "cruises": 27,
+   "cruises": 34,
    "ships": [
     "MV-0247",
     "MV-0605",
     "MV-0614",
     "MV-0695",
+    "MV-0734",
     "MV-0812",
     "MV-0894",
     "MV-1083",
@@ -265,12 +297,13 @@
   },
   "2001": {
    "file": "data/jasadcp_tracks/y2001.js",
-   "cruises": 28,
+   "cruises": 29,
    "ships": [
     "MV-0247",
     "MV-0295",
     "MV-0605",
     "MV-0695",
+    "MV-0734",
     "MV-0812",
     "MV-0894",
     "MV-1134"
@@ -278,13 +311,14 @@
   },
   "2002": {
    "file": "data/jasadcp_tracks/y2002.js",
-   "cruises": 26,
+   "cruises": 27,
    "ships": [
     "MV-0247",
     "MV-0295",
     "MV-0605",
     "MV-0677",
     "MV-0695",
+    "MV-0729",
     "MV-0812",
     "MV-0894",
     "MV-1134"
@@ -309,7 +343,7 @@
   },
   "2004": {
    "file": "data/jasadcp_tracks/y2004.js",
-   "cruises": 30,
+   "cruises": 38,
    "ships": [
     "MV-0247",
     "MV-0263",
@@ -320,6 +354,7 @@
     "MV-0620",
     "MV-0677",
     "MV-0695",
+    "MV-0734",
     "MV-0812",
     "MV-0894",
     "MV-1134"
@@ -327,10 +362,11 @@
   },
   "2005": {
    "file": "data/jasadcp_tracks/y2005.js",
-   "cruises": 11,
+   "cruises": 18,
    "ships": [
     "MV-0605",
     "MV-0632",
+    "MV-0734",
     "MV-0764",
     "MV-0812",
     "MV-0894"
@@ -338,12 +374,13 @@
   },
   "2006": {
    "file": "data/jasadcp_tracks/y2006.js",
-   "cruises": 19,
+   "cruises": 29,
    "ships": [
     "MV-0409",
     "MV-0497",
     "MV-0605",
     "MV-0620",
+    "MV-0734",
     "MV-0764",
     "MV-0812",
     "MV-0822",
@@ -353,23 +390,25 @@
   },
   "2007": {
    "file": "data/jasadcp_tracks/y2007.js",
-   "cruises": 17,
+   "cruises": 24,
    "ships": [
     "MV-0247",
     "MV-0295",
     "MV-0524",
     "MV-0605",
     "MV-0632",
+    "MV-0734",
     "MV-0812",
     "MV-0894"
    ]
   },
   "2008": {
    "file": "data/jasadcp_tracks/y2008.js",
-   "cruises": 14,
+   "cruises": 23,
    "ships": [
     "MV-0409",
     "MV-0677",
+    "MV-0734",
     "MV-0812",
     "MV-0822",
     "MV-0890",
@@ -378,37 +417,40 @@
   },
   "2009": {
    "file": "data/jasadcp_tracks/y2009.js",
-   "cruises": 7,
+   "cruises": 11,
    "ships": [
     "MV-0263",
     "MV-0295",
     "MV-0560",
     "MV-0605",
     "MV-0632",
+    "MV-0734",
     "MV-0822"
    ]
   },
   "2010": {
    "file": "data/jasadcp_tracks/y2010.js",
-   "cruises": 5,
+   "cruises": 12,
    "ships": [
     "MV-0409",
-    "MV-0497"
+    "MV-0497",
+    "MV-0734"
    ]
   },
   "2011": {
    "file": "data/jasadcp_tracks/y2011.js",
-   "cruises": 7,
+   "cruises": 14,
    "ships": [
     "MV-0497",
     "MV-0560",
     "MV-0605",
+    "MV-0734",
     "MV-0894"
    ]
   },
   "2012": {
    "file": "data/jasadcp_tracks/y2012.js",
-   "cruises": 14,
+   "cruises": 17,
    "ships": [
     "MV-0409",
     "MV-0560",
@@ -416,6 +458,7 @@
     "MV-0632",
     "MV-0677",
     "MV-0695",
+    "MV-0734",
     "MV-0894"
    ]
   },
@@ -481,201 +524,7 @@
    ]
   }
  },
- "uncertain_years": {
-  "1985": {
-   "file": "data/jasadcp_tracks/uncertain_y1985.js",
-   "cruises": 3,
-   "ships": [
-    "MV-0051"
-   ]
-  },
-  "1986": {
-   "file": "data/jasadcp_tracks/uncertain_y1986.js",
-   "cruises": 1,
-   "ships": [
-    "MV-0051"
-   ]
-  },
-  "1988": {
-   "file": "data/jasadcp_tracks/uncertain_y1988.js",
-   "cruises": 3,
-   "ships": [
-    "MV-0051"
-   ]
-  },
-  "1989": {
-   "file": "data/jasadcp_tracks/uncertain_y1989.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0051"
-   ]
-  },
-  "1990": {
-   "file": "data/jasadcp_tracks/uncertain_y1990.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0051"
-   ]
-  },
-  "1991": {
-   "file": "data/jasadcp_tracks/uncertain_y1991.js",
-   "cruises": 11,
-   "ships": [
-    "MV-0051",
-    "MV-0729",
-    "MV-1181"
-   ]
-  },
-  "1992": {
-   "file": "data/jasadcp_tracks/uncertain_y1992.js",
-   "cruises": 17,
-   "ships": [
-    "MV-0051",
-    "MV-1181"
-   ]
-  },
-  "1993": {
-   "file": "data/jasadcp_tracks/uncertain_y1993.js",
-   "cruises": 18,
-   "ships": [
-    "MV-0051",
-    "MV-1181"
-   ]
-  },
-  "1994": {
-   "file": "data/jasadcp_tracks/uncertain_y1994.js",
-   "cruises": 23,
-   "ships": [
-    "MV-0051",
-    "MV-1181"
-   ]
-  },
-  "1995": {
-   "file": "data/jasadcp_tracks/uncertain_y1995.js",
-   "cruises": 17,
-   "ships": [
-    "MV-0051",
-    "MV-1181"
-   ]
-  },
-  "1996": {
-   "file": "data/jasadcp_tracks/uncertain_y1996.js",
-   "cruises": 18,
-   "ships": [
-    "MV-0051",
-    "MV-0734",
-    "MV-1181"
-   ]
-  },
-  "1997": {
-   "file": "data/jasadcp_tracks/uncertain_y1997.js",
-   "cruises": 21,
-   "ships": [
-    "MV-0051",
-    "MV-0734"
-   ]
-  },
-  "1998": {
-   "file": "data/jasadcp_tracks/uncertain_y1998.js",
-   "cruises": 23,
-   "ships": [
-    "MV-0051",
-    "MV-0734"
-   ]
-  },
-  "1999": {
-   "file": "data/jasadcp_tracks/uncertain_y1999.js",
-   "cruises": 10,
-   "ships": [
-    "MV-0051",
-    "MV-0734"
-   ]
-  },
-  "2000": {
-   "file": "data/jasadcp_tracks/uncertain_y2000.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2001": {
-   "file": "data/jasadcp_tracks/uncertain_y2001.js",
-   "cruises": 1,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2002": {
-   "file": "data/jasadcp_tracks/uncertain_y2002.js",
-   "cruises": 1,
-   "ships": [
-    "MV-0729"
-   ]
-  },
-  "2004": {
-   "file": "data/jasadcp_tracks/uncertain_y2004.js",
-   "cruises": 8,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2005": {
-   "file": "data/jasadcp_tracks/uncertain_y2005.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2006": {
-   "file": "data/jasadcp_tracks/uncertain_y2006.js",
-   "cruises": 10,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2007": {
-   "file": "data/jasadcp_tracks/uncertain_y2007.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2008": {
-   "file": "data/jasadcp_tracks/uncertain_y2008.js",
-   "cruises": 9,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2009": {
-   "file": "data/jasadcp_tracks/uncertain_y2009.js",
-   "cruises": 4,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2010": {
-   "file": "data/jasadcp_tracks/uncertain_y2010.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2011": {
-   "file": "data/jasadcp_tracks/uncertain_y2011.js",
-   "cruises": 7,
-   "ships": [
-    "MV-0734"
-   ]
-  },
-  "2012": {
-   "file": "data/jasadcp_tracks/uncertain_y2012.js",
-   "cruises": 3,
-   "ships": [
-    "MV-0734"
-   ]
-  }
- },
+ "uncertain_years": {},
  "ships": {
   "MV-1134": {
    "name": "Wecoma",
@@ -698,6 +547,30 @@
     2003,
     2004
    ]
+  },
+  "MV-0051": {
+   "name": "Alpha Crucis",
+   "mapping": "confirmed",
+   "cruises": 120,
+   "years": [
+    1985,
+    1986,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "MOANA WAVE"
   },
   "MV-0527": {
    "name": "Knorr",
@@ -781,6 +654,22 @@
     1996,
     1998
    ]
+  },
+  "MV-1181": {
+   "name": "Discoverer",
+   "mapping": "confirmed",
+   "cruises": 29,
+   "years": [
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "DISCOVERER"
   },
   "MV-1155": {
    "name": "Xiang Yang Hong No. 5",
@@ -873,6 +762,31 @@
    "years": [
     1991
    ]
+  },
+  "MV-0734": {
+   "name": "Ocean Titan",
+   "mapping": "confirmed",
+   "cruises": 96,
+   "years": [
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "KA'IMIMOANA"
   },
   "MV-0741": {
    "name": "Oceanus",
@@ -1012,6 +926,18 @@
     2017,
     2018
    ]
+  },
+  "MV-0729": {
+   "name": "OCEAN RESEARCHER",
+   "mapping": "confirmed",
+   "cruises": 5,
+   "years": [
+    1991,
+    2002
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "CHARLES DARWIN"
   },
   "MV-0456": {
    "name": "James Clark Ross",
@@ -1312,76 +1238,40 @@
    ]
   }
  },
- "uncertain_ships": {
-  "MV-0051": {
-   "name": "Alpha Crucis",
-   "mapping": "uncertain",
-   "cruises": 120,
-   "years": [
-    1985,
-    1986,
-    1988,
-    1989,
-    1990,
-    1991,
-    1992,
-    1993,
-    1994,
-    1995,
-    1996,
-    1997,
-    1998,
-    1999
-   ]
+ "uncertain_ships": {},
+ "confirmations": [
+  {
+   "platform": "MOANA WAVE",
+   "vessel_id": "MV-0051",
+   "ship": "Alpha Crucis",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
   },
-  "MV-1181": {
-   "name": "Discoverer",
-   "mapping": "uncertain",
-   "cruises": 29,
-   "years": [
-    1991,
-    1992,
-    1993,
-    1994,
-    1995,
-    1996
-   ]
+  {
+   "platform": "CHARLES DARWIN",
+   "vessel_id": "MV-0729",
+   "ship": "OCEAN RESEARCHER",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
   },
-  "MV-0734": {
-   "name": "Ocean Titan",
-   "mapping": "uncertain",
-   "cruises": 96,
-   "years": [
-    1996,
-    1997,
-    1998,
-    1999,
-    2000,
-    2001,
-    2004,
-    2005,
-    2006,
-    2007,
-    2008,
-    2009,
-    2010,
-    2011,
-    2012
-   ]
+  {
+   "platform": "KA'IMIMOANA",
+   "vessel_id": "MV-0734",
+   "ship": "Ocean Titan",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
   },
-  "MV-0729": {
-   "name": "OCEAN RESEARCHER",
-   "mapping": "uncertain",
-   "cruises": 5,
-   "years": [
-    1991,
-    2002
-   ]
+  {
+   "platform": "DISCOVERER",
+   "vessel_id": "MV-1181",
+   "ship": "Discoverer",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
   }
- },
+ ],
  "counts": {
-  "imported": 713,
-  "uncertain": 250,
+  "imported": 963,
+  "uncertain": 0,
   "overlap_skipped": 696
  }
 }

@@ -260,8 +260,7 @@
     });
   }
 
-  /* year null loads every year file. A four-digit year loads only that year,
-     including the unconfirmed-mapping file when one exists. */
+  /* year null loads every year file. A four-digit year loads only that year. */
   function loadIntoMap(year) {
     const files = filesForYear(year);
     return loadFiles(files).then(ok => {
@@ -281,7 +280,6 @@
     featuresForShip(id).then(feats => {
       const h = window.RV && RV.h;
       if (!h || !feats.length) return;
-      const uncertain = info && info.mapping === "uncertain";
       const body = h("tbody");
       feats.forEach(f => {
         const p = f.properties;
@@ -298,8 +296,7 @@
         h("h2", {class: "h4 mb-1", id: "jasadcp-h"}, "JASADCP cruises ",
           h("span", {class: "text-body-secondary small fw-normal"}, "(", String(feats.length), ")")),
         h("p", {class: "small text-body-secondary"},
-          "Shipboard ADCP cruise tracks from the UH Sea Level Center JASADCP inventory, one track per cruise. NCEI says some of this data is CC0 1.0, not the whole set.",
-          uncertain ? " Ship mapping unconfirmed." : ""),
+          "Shipboard ADCP cruise tracks from the UH Sea Level Center JASADCP inventory, one track per cruise. NCEI says some of this data is CC0 1.0, not the whole set."),
         h("div", {class: "table-responsive border rounded bg-body"},
           h("table", {class: "table table-sm align-middle mb-0"},
             h("thead", {class: "table-light"}, h("tr", {},
