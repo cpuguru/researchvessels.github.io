@@ -97,8 +97,9 @@ ok('Ronald H. Brown RB0801 is on that ship',
   byShip['MV-0894'].r2r_id==='Ronald H. Brown'&&byShip['MV-0894'].cruises.some(r=>r[0]==='RB0801'));
 ok('Alpha Helix matches on identifiers with no stored r2r_id',
   byShip['MV-0052'].r2r_id==='Alpha Helix'&&byShip['MV-0052'].match==='imo+mmsi+cs+ices'&&byShip['MV-0052'].cruises.length===88);
-ok('duplicate history rows and Gaia Blu do not get a second copy of the cruise list',
-  !index.vessels['MV-0177']&&!index.vessels['MV-0345']&&!index.vessels['MV-0642']&&!index.vessels['MV-0643']&&!index.vessels['MV-0113']);
+ok('Cape Hatteras cruises are on MV-0177 and the other duplicate rows still have no second copy',
+  index.vessels['MV-0177']&&index.vessels['MV-0177'].r2r_id==='Cape Hatteras'&&index.vessels['MV-0177'].cruises===44
+  &&!index.vessels['MV-0178']&&!index.vessels['MV-0345']&&!index.vessels['MV-0642']&&!index.vessels['MV-0643']&&!index.vessels['MV-0113']);
 
 const unmatched=review.unmatched.map(r=>r.r2r_id).sort();
 ok('review lists the seven stored ids that are not in the R2R vessel catalog',

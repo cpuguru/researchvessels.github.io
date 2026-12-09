@@ -32,7 +32,7 @@ Those terms are not replaced by CC BY 4.0:
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| Rolling Deck to Repository (R2R), [rvdata.us](https://www.rvdata.us/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cruise, equipment, and navigation used on vessel pages and the track map. The separate schedule ingest in `data/sources/schedules/r2r_entries.json` is not covered by this CC0 row. |
+| Rolling Deck to Repository (R2R), [rvdata.us](https://www.rvdata.us/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cruise, equipment, and navigation used on vessel pages and the track map. The link snapshot in `data/r2r/links/` keeps report, NSF award, and data-repository links, plus chief scientist name and institution on cruises that have a kept link. Each file has an as-of date. The separate schedule ingest in `data/sources/schedules/r2r_entries.json` is not covered by this CC0 row. |
 | R2R schedule ingest (`tools/import_schedule_r2r.py`) | license not stated by R2R; source credited | Do not treat this ingest as CC0. |
 | Marine Facilities Planning (mfp.us and NOAA OMAO) | No reuse terms stated; source credited | Programme HTML used for compiled schedules. |
 | West Coast Van Pool public iCal | No reuse terms stated; source credited | Descriptions and phone numbers are stripped and not stored. |

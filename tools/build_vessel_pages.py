@@ -1015,6 +1015,13 @@ class Catalog:
         sched_path = ROOT / "data" / "schedules.json"
         if sched_path.exists():
             self.schedules = (load_json(sched_path).get("ships") or {})
+        link_path = ROOT / "data" / "r2r" / "links" / "index.json"
+        self.r2r_links = {}
+        self.r2r_link_as_of = ""
+        if link_path.exists():
+            link_doc = load_json(link_path)
+            self.r2r_links = (link_doc.get("vessels") or {})
+            self.r2r_link_as_of = link_doc.get("as_of") or ""
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1032,6 +1039,8 @@ class Catalog:
             data["underway"] = self.underway.get(vid)
         if vid in self.schedules:
             data["schedule_preview"] = self.schedules.get(vid)
+        if vid in self.r2r_links:
+            data["r2r_links"] = self.r2r_links.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1040,6 +1049,46 @@ class Catalog:
     def stub_ids(self) -> list:
         ids = set(self.platform_aliases) | set(self.aliases)
         return sorted(ids)
+
+
+def r2r_catalog_html(cat: "Catalog", vid: str) -> str:
+    """Counts and links only. The cruise table stays on vessel.html."""
+    row = cat.r2r_links.get(vid)
+    if not isinstance(row, dict) or not row.get("cruises"):
+        return ""
+    cruises = int(row.get("cruises") or 0)
+    doi = int(row.get("with_doi") or 0)
+    reports = int(row.get("cruises_with_report") or 0)
+    awards = int(row.get("cruises_with_award") or 0)
+    data_n = int(row.get("cruises_with_data") or 0)
+    y0, y1 = row.get("first_year"), row.get("last_year")
+    span = ""
+    if isinstance(y0, int) and isinstance(y1, int):
+        span = " from " + str(y0) + " to " + str(y1)
+    sentence = (
+        str(cruises) + " cruises" + span + ". " + str(doi) + " of " + str(cruises)
+        + " have a DOI. " + str(reports) + " have a report link, " + str(awards)
+        + " have an NSF award link, and " + str(data_n) + " have a data repository link."
+    )
+    as_of = cat.r2r_link_as_of if isinstance(cat.r2r_link_as_of, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cat.r2r_link_as_of) else ""
+    vessel_url = safe_url(row.get("vessel_url"))
+    if not (vessel_url.startswith("https://www.rvdata.us/") or vessel_url.startswith("https://service.rvdata.us/")):
+        vessel_url = ""
+    bits = []
+    if vessel_url:
+        bits.append(link(vessel_url, "R2R vessel record"))
+    bits.append('<a href="' + esc("/vessel.html?id=" + quote(vid) + "#cruises") + '">Open the cruise list</a>')
+    credit = "Rolling Deck to Repository (R2R), CC0."
+    if as_of:
+        credit += " Snapshot as of " + as_of + "."
+    return (
+        '<section class="card mt-4" id="r2r-catalog" aria-labelledby="r2r-catalog-h"><div class="card-body">'
+        '<h2 class="h5 card-title" id="r2r-catalog-h">R2R cruise catalog</h2>'
+        '<p class="mb-2">' + esc(sentence) + "</p>"
+        '<p class="small mb-2">' + " · ".join(bits) + "</p>"
+        '<p class="small text-body-secondary mb-0">' + esc(credit) + "</p>"
+        "</div></section>"
+    )
 
 
 def badge(status: str) -> str:
@@ -1856,6 +1905,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     if sources:
         source_block = '<p class="small text-body-secondary mt-3 mb-0">Sources: ' + " · ".join(sources) + "</p>"
     schedule_block = schedule_section_html(cat, vid)
+    r2r_catalog_block = r2r_catalog_html(cat, vid)
+    if r2r_catalog_block:
+        r2r_catalog_block = "\n" + r2r_catalog_block
 
     return f"""<!doctype html>
 <html lang="en">
@@ -1936,7 +1988,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields.{src_html}</p>
  </div></section></div>
 </div>
-{schedule_block}
+{schedule_block}{r2r_catalog_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -2108,8 +2160,25 @@ def self_test() -> int:
     armstrong = page_html(cat, "MV-0690")
     check_case("armstrong delivery", "2015-09-23" in armstrong and "Directory year built is 1992, which differs from this 2015 delivery." in armstrong)
     check_case("armstrong length sourced", "72.542" in armstrong and "83.5" not in armstrong)
-    check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong)
+    check_case("armstrong no cruise table", "Cruise history" not in armstrong and 'href="/vessel.html?id=MV-0690"' in armstrong and "<table" not in (armstrong.split('id="r2r-catalog"', 1)[-1].split("</section>", 1)[0] if 'id="r2r-catalog"' in armstrong else ""))
     check_case("armstrong dashes", "\u2013" not in armstrong and "\u2014" not in armstrong)
+    if "MV-0112" in cat.r2r_links:
+        atlantis_page = page_html(cat, "MV-0112")
+        catalog_bit = atlantis_page.split('id="r2r-catalog"', 1)[-1].split("</section>", 1)[0]
+        check_case(
+            "atlantis r2r catalog is counts and links",
+            'id="r2r-catalog"' in atlantis_page
+            and "R2R cruise catalog" in atlantis_page
+            and "CC0" in catalog_bit
+            and "Snapshot as of" in catalog_bit
+            and "<table" not in catalog_bit
+            and "Chief" not in catalog_bit
+            and 'target="_blank"' in catalog_bit
+            and 'rel="noopener"' in catalog_bit,
+        )
+    uncovered = next((item for item in cat.content_ids() if item not in cat.r2r_links), "")
+    if uncovered:
+        check_case("ship without a link file has no r2r catalog block", 'id="r2r-catalog"' not in page_html(cat, uncovered))
     check_case(
         "armstrong social meta",
         'property="og:image"' in armstrong
