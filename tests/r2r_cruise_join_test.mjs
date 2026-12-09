@@ -65,7 +65,7 @@ ok('source credits R2R and adds no cruise rows',
   &&review.counts.linked_by_cruise_id===0&&review.counts.linked_by_dates===3146
   &&review.counts.linked_exact_dates===2405&&review.counts.linked_partial_overlap===741
   &&review.counts.ambiguous_legacy_rows===2561&&review.counts.ambiguous_r2r_cruises===1210
-  &&review.counts.cruise_id_text_not_linked===6&&review.counts.endpoint_only===9
+  &&review.counts.cruise_id_text_not_linked===7&&review.counts.endpoint_only===9
   &&review.counts.kept_unmatched_ships===7&&review.counts.stage1_ships===45
   &&review.counts.ships_without_legacy_cruises===14
   &&/Rolling Deck to Repository \(R2R\)/.test(cruises.source)
@@ -132,7 +132,7 @@ const textOnMention=review.cruise_id_text.filter(item=>{
 }).length;
 ok('ambiguous cruises are not linked, and cruise-id mentions do not select their row',
   review.ambiguous_r2r.length===1210&&review.ambiguous_legacy.length===2561
-  &&review.cruise_id_text.length===6&&ambiguousIds.size===1210
+  &&review.cruise_id_text.length===7&&ambiguousIds.size===1210
   &&ambiguousLinked===0&&textOnMention===0
   &&review.ships_without_legacy_cruises.every(item=>!cruises.cruises[item.vessel_id]),
   {ambiguousLinked,textOnMention});

@@ -18,6 +18,8 @@
 
 `r2r_cruise_unmatched.json` is the stage 1 R2R cruise-list review from `tools/import_r2r_cruises.py` (2026-12-04). It lists stored R2R vessel ids that are not in the current R2R vessel catalog, and identifier notes for ships that did get a cruise file under `data/r2r/cruises/`. It is not a join to `data/cruises.json`. `r2r_cruise_join.json` is the stage 2 review from `tools/join_r2r_cruises.py`. It lists legacy cruises and R2R cruises that overlapped more than one partner, cruise-id text that did not select a row, and the stage 1 ships that stayed unmatched. Those were not linked. `id_crosswalk_conflicts.json` is the identifier crosswalk and is separate.
 
+`legacy_pi_review.json` is the 8 December 2026 shipsdb.mdb PI backfill review from `tools/fill_legacy_pi.py`. Empty `chief_scientist` cells were filled from `ship_sched` PI only when one PI matched the cruise. Existing UNOLS values were not overwritten. Conflicts (34) list the stored name beside the legacy PI. Year-long and other multi-PI rows stayed empty. After this fill, R2R cruise-id text matching reports one extra unmatched token (`WHG` on MV-0789) because that string now appears in a PI cell; no R2R links were added or removed.
+
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
 ## Underway sensors Stage A, 5 December 2026
