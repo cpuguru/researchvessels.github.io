@@ -10,25 +10,29 @@
   }
  ],
  "issue_140_international_count_claimed": 19,
- "international_same_name_group_count": 23,
+ "international_same_name_group_count": 24,
  "known_same_name_groups": [
   {
    "key": "aldebaran",
    "ids": [
     "MV-0039",
-    "MV-0040"
+    "MV-0040",
+    "MV-1524"
    ],
    "names": [
     "Aldebaran",
-    "ALDEBARAN"
+    "ALDEBARAN",
+    "Aldebaran"
    ],
    "imos": [
     null,
-    null
+    null,
+    "8819483"
    ],
    "countries": [
     "Mexico",
-    "Germany"
+    "Germany",
+    "Uruguay"
    ]
   },
   {
@@ -588,6 +592,25 @@
    "countries": [
     "United States",
     "United States"
+   ]
+  },
+  {
+   "key": "sirius",
+   "ids": [
+    "MV-0991",
+    "MV-1523"
+   ],
+   "names": [
+    "Sirius",
+    "Sirius"
+   ],
+   "imos": [
+    null,
+    null
+   ],
+   "countries": [
+    "Brazil",
+    "Ecuador"
    ]
   },
   {

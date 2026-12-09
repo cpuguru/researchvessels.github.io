@@ -1,0 +1,814 @@
+{
+ "schema": "rv-latin-america-africa/2026-12",
+ "as_of": "2026-12-09",
+ "issue": 140,
+ "phase": "Latin America and Africa",
+ "stacked_on": "Based on main 22f949d0 after #157 squash-merge (Canada, Australia and New Zealand, MV-1486 to MV-1514, 1508 rows). New ids continue from MV-1515. This pull request is not GitHub-stacked. Ids do not collide with #142 MV-1204 to MV-1423. Main records win: nonempty ICES, IMO, call sign, built, src, directory status, and ices_former were not overwritten.",
+ "note": "Latin America and Africa after Canada/AU/NZ. Harvest is NERC C17 class 31 (research vessel) plus the ICES SHIPC dump already used for #142. Schedule links use vessel_status.schedule only; no cruise rows were imported. New IMO 8819483 is unique versus the whole registry including the 219 ICES ships. Fill IMOs 8003802 and 7813901 were empty on main and unique. MV-1249 stays an alias of MV-0060 and is not reused.",
+ "new_id_first": "MV-1515",
+ "new_id_last": "MV-1528",
+ "new_ids": [
+  "MV-1515",
+  "MV-1516",
+  "MV-1517",
+  "MV-1518",
+  "MV-1519",
+  "MV-1520",
+  "MV-1521",
+  "MV-1522",
+  "MV-1523",
+  "MV-1524",
+  "MV-1525",
+  "MV-1526",
+  "MV-1527",
+  "MV-1528"
+ ],
+ "counts": {
+  "added": 14,
+  "listed": 7,
+  "retired": 7,
+  "fills": 5,
+  "by_country": {
+   "Cape Verde": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Côte d'Ivoire": {
+    "Listed": 1,
+    "Retired": 2
+   },
+   "Puerto Rico": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Madagascar": {
+    "Listed": 0,
+    "Retired": 1
+   },
+   "Tunisia": {
+    "Listed": 1,
+    "Retired": 1
+   },
+   "Senegal": {
+    "Listed": 0,
+    "Retired": 2
+   },
+   "Ecuador": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Uruguay": {
+    "Listed": 1,
+    "Retired": 0
+   },
+   "Congo": {
+    "Listed": 0,
+    "Retired": 1
+   },
+   "Mexico": {
+    "Listed": 1,
+    "Retired": 0
+   }
+  }
+ },
+ "fills_existing": [
+  {
+   "id": "MV-0288",
+   "name": "El Austral",
+   "applied": {
+    "ices": "08AH",
+    "cs": "L2EF",
+    "mmsi": "701006249",
+    "name_variants": [
+     "Dr. Bernardo Houssay",
+     "Dr. Bernardo A. Houssay",
+     "Atlantis"
+    ],
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-1112",
+   "name": "Vidal Gormaz",
+   "applied": {
+    "ices": "20VD",
+    "cs": "CCVG",
+    "former_names": [
+     "Thomas Washington"
+    ],
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0087",
+   "name": "Arc Providencia",
+   "applied": {
+    "ices": "22PL",
+    "imo": "8003802",
+    "cs": "HKLO",
+    "wod": "11807",
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0937",
+   "name": "Sea Surveyor (GSL)",
+   "applied": {
+    "ices": "BHSS",
+    "imo": "7813901",
+    "cs": "C6QL6",
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0277",
+   "name": "Dr. Eduardo Holmberg",
+   "applied": {
+    "ices": "08EH",
+    "cs": "LRAQ",
+    "overlay_status": "Listed"
+   }
+  }
+ ],
+ "schedule_link_rule": "For each new vessel, record a link to the operator published schedule or cruise calendar page where one exists. Link only, no imported cruise rows. Reuse vessel_status.schedule {kind,label,url}. Only record a URL actually fetched that shows that ship's schedule. Operator home pages that do not name the ship's schedule were not attached. NERC C17 concept pages are not schedules.",
+ "schedule_links": {
+  "listed_new": 7,
+  "with_schedule": 0,
+  "phase_backfill": 0,
+  "phase_new": 0,
+  "coverage": "0 of 7 new Listed. No fetched public page named a schedule for Islandia, La Coryphène, Sultana, Sirius, Aldebaran, Salammbo, or Alejandro de Humboldt. Existing CONICET, UNAM, and IFOP schedule links on other hulls were left unchanged. Retired hulls left blank.",
+  "records": [],
+  "operator_pages_fetched": [
+   {
+    "url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/",
+    "http_status": 200,
+    "note": "C17 concept page, not a schedule"
+   },
+   {
+    "url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/",
+    "http_status": 200,
+    "note": "C17 concept page, not a schedule"
+   },
+   {
+    "url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/",
+    "http_status": 200,
+    "note": "C17 concept page, not a schedule"
+   },
+   {
+    "url": "https://www.gub.uy/ministerio-ganaderia-agricultura-pesca/institucional/dinara",
+    "http_status": 200,
+    "note": "DINARA institutional page; does not show Aldebaran voyage calendar"
+   },
+   {
+    "url": "https://www.inocar.mil.ec/web/",
+    "http_status": 200,
+    "note": "INOCAR home; does not show Sirius voyage calendar"
+   },
+   {
+    "url": "https://www.ifremer.fr/",
+    "http_status": 200,
+    "note": "Ifremer home; not a ship schedule"
+   },
+   {
+    "url": "https://en.ird.fr/",
+    "http_status": 200,
+    "note": "IRD home; does not show La Coryphène voyage calendar"
+   },
+   {
+    "url": "https://www.uprm.edu/cima/",
+    "http_status": "000 or 404",
+    "note": "UPR CIMA did not return a Sultana schedule page"
+   },
+   {
+    "url": "https://www.dinara.gub.uy/",
+    "http_status": "000",
+    "note": "connection failed"
+   },
+   {
+    "url": "https://www.prefecturanaval.gob.ar/",
+    "http_status": "000",
+    "note": "connection failed"
+   },
+   {
+    "url": "https://www.instm.rnrt.tn/",
+    "http_status": "000",
+    "note": "connection failed"
+   },
+   {
+    "url": "https://www.shoa.cl/",
+    "http_status": 405,
+    "note": "not a Vidal Gormaz schedule"
+   },
+   {
+    "url": "https://www.imarpe.gob.pe/",
+    "http_status": 403,
+    "note": "not used"
+   }
+  ]
+ },
+ "reserved_imos_pr142": [
+  "8137574",
+  "1029144",
+  "8324610",
+  "8332320",
+  "9421245",
+  "9246956",
+  "7349455",
+  "9285811",
+  "9920710",
+  "8895097",
+  "9798820",
+  "9871294",
+  "1086752",
+  "8006153",
+  "9013787",
+  "8600246",
+  "8023096",
+  "8320444",
+  "6522713",
+  "9627277",
+  "9781839",
+  "9781853",
+  "9656163",
+  "8320456",
+  "8320432",
+  "9656151",
+  "9781841",
+  "7510834",
+  "8624759",
+  "9656149",
+  "9495351",
+  "8316895",
+  "9804100",
+  "9588550",
+  "9126857",
+  "9751042",
+  "9063823",
+  "9126821",
+  "9638317",
+  "9638305",
+  "7303293",
+  "9881225",
+  "7392311",
+  "7431571",
+  "9681596",
+  "9524645",
+  "7743467",
+  "7942001",
+  "9772694",
+  "9601120",
+  "7942685",
+  "7392842",
+  "9908188",
+  "9342920",
+  "9608855",
+  "9499565",
+  "5309059",
+  "9516210",
+  "9811139",
+  "8642751",
+  "9262077",
+  "6727973",
+  "9799472",
+  "9414096",
+  "9190298",
+  "9371361",
+  "8716655",
+  "9484845",
+  "8118994",
+  "8028515",
+  "8019409",
+  "7013898",
+  "8404599",
+  "8943545",
+  "9845245",
+  "7024550",
+  "9507049",
+  "7382902",
+  "9174543",
+  "9193537",
+  "9231925",
+  "8401999",
+  "9224178",
+  "7382926",
+  "8620399",
+  "8875011",
+  "9776640",
+  "7800277",
+  "9801110",
+  "9904247",
+  "9861342",
+  "9643788",
+  "8427034",
+  "9391892",
+  "9405758",
+  "9549126",
+  "9769506",
+  "9779680",
+  "8427046",
+  "9779692",
+  "8226961",
+  "7638416",
+  "8129383",
+  "7105146",
+  "9195030",
+  "7729667",
+  "6851530",
+  "9577135",
+  "9369021",
+  "8211083",
+  "8422462",
+  "8008539",
+  "8610667",
+  "9299977",
+  "9701645",
+  "9488554",
+  "7431337",
+  "9798222",
+  "7608708",
+  "9662978",
+  "8980282",
+  "6615467",
+  "9713636",
+  "9640346",
+  "7730111",
+  "8704858",
+  "9668544",
+  "7424724",
+  "9246188",
+  "4644878",
+  "7827017",
+  "7202554",
+  "9050448",
+  "8501971",
+  "8409032",
+  "7640500",
+  "8408985",
+  "9548536",
+  "8227056",
+  "7423299",
+  "7384584",
+  "7703027",
+  "8119015",
+  "8313958",
+  "8606587",
+  "8607074",
+  "8835516",
+  "8862686",
+  "7016981",
+  "7360655",
+  "7211438",
+  "5423817",
+  "7224382",
+  "5271434",
+  "6510760",
+  "6726802",
+  "7214844",
+  "8137005",
+  "5230040",
+  "5404342",
+  "9614098",
+  "9167875",
+  "5381148",
+  "8990964",
+  "7366805",
+  "7052349",
+  "6401438",
+  "9013309",
+  "5195862",
+  "7804780",
+  "9152428",
+  "7018379",
+  "8609412",
+  "7414119",
+  "9233997",
+  "5272684",
+  "5280875",
+  "8709951",
+  "6407573",
+  "6812833",
+  "6718427",
+  "5389932",
+  "5331492",
+  "6422573",
+  "6607393",
+  "5422253",
+  "5372513",
+  "6814790",
+  "5173321",
+  "5428439",
+  "9268629",
+  "5149813",
+  "5329786",
+  "8226844",
+  "8424991",
+  "8426793",
+  "6851736",
+  "7427051",
+  "6404155",
+  "6850366",
+  "7044976",
+  "6726084",
+  "7205685",
+  "6806896",
+  "6904155",
+  "7642807",
+  "6701280",
+  "8934738",
+  "6904167",
+  "5396600",
+  "7048427",
+  "6707674",
+  "8133645",
+  "7611315",
+  "9538139",
+  "6825191",
+  "5380376",
+  "7232729",
+  "8228610",
+  "8211904"
+ ],
+ "added": [
+  {
+   "id": "MV-1515",
+   "name": "Islandia",
+   "country": "Cape Verde",
+   "ices": "CVIS",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 22.5,
+   "built": "1993"
+  },
+  {
+   "id": "MV-1516",
+   "name": "La Coryphène",
+   "country": "Côte d'Ivoire",
+   "ices": "ICCO",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 11.0,
+   "built": "1955"
+  },
+  {
+   "id": "MV-1517",
+   "name": "Sultana",
+   "country": "Puerto Rico",
+   "ices": "PRST",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 12.8,
+   "built": null
+  },
+  {
+   "id": "MV-1518",
+   "name": "Ambariaka",
+   "country": "Madagascar",
+   "ices": "55AM",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 14.85,
+   "built": "1956"
+  },
+  {
+   "id": "MV-1519",
+   "name": "Hannoun",
+   "country": "Tunisia",
+   "ices": "88HA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 21.0,
+   "built": "1970"
+  },
+  {
+   "id": "MV-1520",
+   "name": "Thue Junior",
+   "country": "Côte d'Ivoire",
+   "ices": "ICTH",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1968"
+  },
+  {
+   "id": "MV-1521",
+   "name": "Arfang",
+   "country": "Senegal",
+   "ices": "SEAR",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 16.0,
+   "built": null
+  },
+  {
+   "id": "MV-1522",
+   "name": "Laurent, Amaro",
+   "country": "Senegal",
+   "ices": "SELA",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 24.0,
+   "built": "1968"
+  },
+  {
+   "id": "MV-1523",
+   "name": "Sirius",
+   "country": "Ecuador",
+   "ices": "28SI",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": "2011"
+  },
+  {
+   "id": "MV-1524",
+   "name": "Aldebaran",
+   "country": "Uruguay",
+   "ices": "92AU",
+   "imo": "8819483",
+   "overlay": "Listed",
+   "len": 36.7,
+   "built": "1990"
+  },
+  {
+   "id": "MV-1525",
+   "name": "Reine Pokou",
+   "country": "Côte d'Ivoire",
+   "ices": "ICRP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 24.1,
+   "built": "1931"
+  },
+  {
+   "id": "MV-1526",
+   "name": "Ombango",
+   "country": "Congo",
+   "ices": "RCOM",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 22.75,
+   "built": "1949"
+  },
+  {
+   "id": "MV-1527",
+   "name": "Salammbo",
+   "country": "Tunisia",
+   "ices": "88SA",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 63.3,
+   "built": "1966"
+  },
+  {
+   "id": "MV-1528",
+   "name": "Alejandro de Humboldt",
+   "country": "Mexico",
+   "ices": "57VA",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 42.45,
+   "built": "1971"
+  }
+ ],
+ "skips": [
+  {
+   "name": "El Austral / Dr. Bernardo Houssay 08AH",
+   "reason": "Same hull as existing MV-0288 El Austral (ex WHOI Atlantis 1931, rebuilt, PNA Houssay 2012). Identifiers filled. Directory name El Austral kept."
+  },
+  {
+   "name": "Vidal Gormaz 20VD",
+   "reason": "Same hull as existing MV-1112. ICES 20VD, call sign CCVG, former_names Thomas Washington filled."
+  },
+  {
+   "name": "Providencia 22PL",
+   "reason": "Same hull as existing Arc Providencia MV-0087. IMO 8003802, ICES, call sign, WOD filled."
+  },
+  {
+   "name": "Sea Surveyor BHSS",
+   "reason": "Same hull as existing Sea Surveyor (GSL) MV-0937. IMO 7813901, ICES, call sign filled."
+  },
+  {
+   "name": "Dr. Eduardo Holmberg 08EH",
+   "reason": "Same hull as existing MV-0277. ICES 08EH and call sign LRAQ filled."
+  },
+  {
+   "name": "Alpha Crucis 14AI",
+   "reason": "Current ICES 32MW kept. 14AI is the Brazil-era code for the same IMO 7319008. #142 already held 14AI off ices_former; this phase does not add it."
+  },
+  {
+   "name": "Existing LA/Africa hulls already in the registry",
+   "reason": "Puerto Deseado, Abate Molina, El Puma, Justo Sierra, Mtafiti, S.A. Agulhas, Africana, Orion, and others already present were not duplicated."
+  },
+  {
+   "name": "FOC Panama, Bahamas, Cayman commercial survey ships from #142",
+   "reason": "Already on main. Not re-added. Sea Surveyor (GSL) was filled as an existing Bahamas row."
+  }
+ ],
+ "held": [
+  {
+   "name": "MAR ARGENTINO 08LM IMO 9883833 cs LW3845 MMSI 701143000",
+   "reason": "Existing Mar Argentino MV-0598 has IMO 9624847, call sign LWCP, and the same MMSI 701143000. Both are about 36 m. Two valid IMOs, one MMSI. Held; do not guess.",
+   "recommendation": "Doug to decide whether these are one hull with a later IMO or two ships sharing an MMSI."
+  },
+  {
+   "name": "ANTARES 572N IMO 8428466",
+   "reason": "C17 says built as S.P. Lee 1968, became Mexican Navy Antares 1992. IMO matches USGS Lee MV-0563. Mexican Antares MV-0065 (1966, 63.5 m, no IMO) looks like a possible same hull. #142 HELD_CURRENT_ICES already includes 572N. Held.",
+   "recommendation": "merge Lee MV-0563 and Mexican Antares if they are the same hull; do not store 572N as current ICES until then."
+  },
+  {
+   "name": "Kanawa TTAH Trinidad",
+   "reason": "C17 owl:deprecated true and empty body. Do not store as current ICES."
+  },
+  {
+   "name": "Africana I 91AE, Africana II 91AF, Thomas B. Davie 91DT",
+   "reason": "C17 owl:deprecated true and empty body, same pattern as Ikatere. Held; not stored as current ICES on existing South African rows."
+  },
+  {
+   "name": "Almirante Irizar 08AI, Justo Sierra 57AC, Puma 57AE, Yelcho 20YE, Prof. W. Besnard 14BS, Capitan Alcazar 20CA",
+   "reason": "Deprecated empty C17 codes. Existing rows kept. Current ICES not overwritten or set from empty deprecated codes."
+  },
+  {
+   "name": "Mokarran MV-0646 8.5 m Costa Rica",
+   "reason": "Under 10 m already in the registry. Not edited. Phase treats 10 to 30 m as in scope; under 10 m held."
+  },
+  {
+   "name": "Glomar Vantage PA7Y, JOIDES 54SD",
+   "reason": "Already ices_former on Mitra MV-0638 and JOIDES Resolution MV-0480."
+  }
+ ],
+ "borderline": [
+  {
+   "name": "Sirius 28SI Ecuador",
+   "decision": "included",
+   "reason": "C17 class 31 navy science research vessel, pennant LH-96, built 2011. Dual-role navy/hydrographic. Different hull from Brazilian Sirius MV-0991."
+  },
+  {
+   "name": "Salammbo 88SA Tunisia",
+   "decision": "included",
+   "reason": "C17 class 31 Conrad class oceanographic research vessel operated by the Tunisian navy, pennant A701. Dual-role navy."
+  },
+  {
+   "name": "Sultana PRST Puerto Rico",
+   "decision": "included",
+   "reason": "US unincorporated territory. C17 country is Puerto Rico as published. University of Puerto Rico Department of Marine Sciences, 12.8 m. Kept country Puerto Rico."
+  },
+  {
+   "name": "La Coryphène ICCO Côte d'Ivoire",
+   "decision": "included as Listed",
+   "reason": "11 m IRD coastal research vessel commissioned 1955 with no decommissioned date. Historic but still a live C17 code. Native name La Coryphène kept; unaccented C17 prefLabel stored as Native name_en (machine, unreviewed)."
+  },
+  {
+   "name": "Arc Providencia MV-0087 / 22PL",
+   "decision": "included as a fill",
+   "reason": "Colombian Navy oceanographic research vessel. Dual-role navy/hydrographic. Same hull fill."
+  },
+  {
+   "name": "Vidal Gormaz MV-1112 / 20VD",
+   "decision": "included as a fill",
+   "reason": "Chilean Navy (SHOA) hydrographic/oceanographic. Dual-role navy. Same hull fill."
+  },
+  {
+   "name": "El Austral / Houssay MV-0288 / 08AH",
+   "decision": "included as a fill",
+   "reason": "Prefectura Naval Argentina oceanographic motorsailer, rebuilt 2012. Directory operator CONICET kept. Dual-role coast-guard/science."
+  },
+  {
+   "name": "Sea Surveyor (GSL) MV-0937 / BHSS",
+   "decision": "included as a fill",
+   "reason": "Bahamas-flag Gardline survey support vessel already in the registry. FOC commercial survey; filled identifiers only."
+  },
+  {
+   "name": "Congo Ombango RCOM",
+   "decision": "included as Retired",
+   "reason": "C17 country is Congo as published (ORSTOM Equatorial Africa, decommissioned 1969). Not expanded to Republic of the Congo or DRC."
+  },
+  {
+   "name": "Arfang SEAR Senegal",
+   "decision": "included as Retired",
+   "reason": "ICES SHIPC records decommissioned 1946; C17 has no decommissioned date. Overlay Retired from SHIPC."
+  }
+ ],
+ "sources": [
+  {
+   "name": "NERC Vocabulary Server collection C17",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/",
+   "licence": "no stated licence on the C17 concept pages fetched for this phase; NVS is a public vocabulary",
+   "attribution": "British Oceanographic Data Centre / NERC Vocabulary Server, ICES platform codes"
+  },
+  {
+   "name": "ICES SHIPC CodeDetail dump",
+   "url": "https://vocab.ices.dk/",
+   "licence": "no stated licence on the CodeDetail pages used in the #142 dump",
+   "attribution": "ICES ship codes"
+  }
+ ],
+ "pr142_imo_check": {
+  "range": "MV-1204 to MV-1423",
+  "new_ices_ships": 219,
+  "new_imos_this_phase": [
+   "8819483"
+  ],
+  "fill_imos_this_phase": [
+   "8003802",
+   "7813901"
+  ],
+  "duplicates_held": [
+   {
+    "name": "MAR ARGENTINO 08LM",
+    "imo": "9883833",
+    "reason": "same MMSI as MV-0598 IMO 9624847"
+   }
+  ],
+  "note": "New IMO 8819483 (Aldebaran 92AU) does not collide with the 219 new ICES ships or the rest of the registry. Fill IMOs 8003802 and 7813901 were empty on main."
+ },
+ "main_wins": {
+  "main": "22f949d0",
+  "rule": "Main records win. Never overwrite nonempty fields.",
+  "identifier_disagreements": [
+   {
+    "id": "MV-0288",
+    "name": "El Austral",
+    "field": "built",
+    "main": "1930",
+    "source": "1931",
+    "kept": "1930"
+   },
+   {
+    "id": "MV-0288",
+    "name": "El Austral",
+    "field": "len",
+    "main": 44.3,
+    "source": 47,
+    "kept": 44.3
+   },
+   {
+    "id": "MV-0288",
+    "name": "El Austral",
+    "field": "operator",
+    "main": "CONICET",
+    "source": "Argentine Naval Prefecture",
+    "kept": "CONICET"
+   },
+   {
+    "id": "MV-0288",
+    "name": "El Austral",
+    "field": "name",
+    "main": "El Austral",
+    "source": "Dr. Bernardo Houssay",
+    "kept": "El Austral"
+   },
+   {
+    "id": "MV-1112",
+    "name": "Vidal Gormaz",
+    "field": "built",
+    "main": "1965",
+    "source": "1964",
+    "kept": "1965"
+   },
+   {
+    "id": "MV-1112",
+    "name": "Vidal Gormaz",
+    "field": "len",
+    "main": 63.4,
+    "source": 63.7,
+    "kept": 63.4
+   },
+   {
+    "id": "MV-1112",
+    "name": "Vidal Gormaz",
+    "field": "owner",
+    "main": "US Navy",
+    "source": "Chilean Navy",
+    "kept": "US Navy"
+   },
+   {
+    "id": "MV-0087",
+    "name": "Arc Providencia",
+    "field": "operator",
+    "main": "Comunidad Cientifico Nacional Colombiana",
+    "source": "Colombian Navy",
+    "kept": "Comunidad Cientifico Nacional Colombiana"
+   },
+   {
+    "id": "MV-0937",
+    "name": "Sea Surveyor (GSL)",
+    "field": "name",
+    "main": "Sea Surveyor (GSL)",
+    "source": "Sea Surveyor",
+    "kept": "Sea Surveyor (GSL)"
+   }
+  ],
+  "empty_on_main_so_filled": [
+   "El Austral MV-0288 ICES 08AH cs L2EF MMSI 701006249 name_variants Dr. Bernardo Houssay / Dr. Bernardo A. Houssay / Atlantis (built left 1930, len left 44.3, operator left CONICET)",
+   "Vidal Gormaz MV-1112 ICES 20VD cs CCVG former_names Thomas Washington (built left 1965, len left 63.4, owner left US Navy)",
+   "Arc Providencia MV-0087 IMO 8003802 ICES 22PL cs HKLO WOD 11807 (operator left Comunidad Cientifico Nacional Colombiana)",
+   "Sea Surveyor (GSL) MV-0937 IMO 7813901 ICES BHSS cs C6QL6",
+   "Dr. Eduardo Holmberg MV-0277 ICES 08EH cs LRAQ"
+  ],
+  "src": "Nonempty src left as main (ResearchVessels.org). NERC C17 URLs stay on extra identifiers and sources.",
+  "directory_status": "Nonempty directory status left as main on fills. Overlay Listed applied where main overlay was Unconfirmed.",
+  "overlay_unconfirmed_filled": [
+   "El Austral, Vidal Gormaz, Arc Providencia, Sea Surveyor (GSL), Dr. Eduardo Holmberg: overlay Listed"
+  ]
+ }
+}
