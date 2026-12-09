@@ -27,6 +27,20 @@
   function byKind(){return (idx()&&idx().counts&&idx().counts.by_entry_kind)||{};}
   function byStatus(){return (idx()&&idx().counts&&idx().counts.by_status)||{};}
   function years(){return ((idx()&&idx().years)||[]).map(y=>y.year).filter(Boolean);}
+  function intlIdx(){
+    return window.RV_SCHEDULES_INTL&&typeof window.RV_SCHEDULES_INTL==='object'?window.RV_SCHEDULES_INTL:null;
+  }
+  function shipCountry(id){
+    const v=window.RV&&RV.byId&&RV.byId()[id];
+    return v&&v.country?String(v.country):'';
+  }
+  function foreignShip(id){
+    const country=shipCountry(id);
+    return !!country&&country!=='United States';
+  }
+  function wantsIntl(state){
+    return !!(state&&(state.intl||foreignShip(state.ship)));
+  }
   function visibleTypes(){return TYPE_ORDER.filter(t=>(byType()[t]||0)>0);}
   function visibleKinds(){return (idx()&&idx().entry_kinds||[]).filter(k=>(byKind()[k]||0)>0);}
   function visibleStatuses(){return (idx()&&idx().statuses||[]).filter(s=>(byStatus()[s]||0)>0);}
@@ -56,7 +70,8 @@
       status:p.get('status')||'',
       q:(p.get('q')||'').trim(),
       sort:parseSort(p.get('sort'),kind),
-      dir:parseDir(p.get('dir'))
+      dir:parseDir(p.get('dir')),
+      intl:p.get('intl')==='1'
     };
   }
   function writeParams(next){
@@ -70,30 +85,43 @@
     if(next.q&&next.q!==name)p.set('q',next.q);
     if(next.sort&&next.sort!=='dates')p.set('sort',next.sort);
     if(next.dir==='desc')p.set('dir','desc');
+    if(next.intl)p.set('intl','1');
     const q=p.toString();
     const hash=location.hash||'';
     const href=location.pathname.split('/').pop()+(q?'?'+q:'')+hash;
     try{history.replaceState(null,'',href);}catch(err){}
   }
+  function mergedYears(state){
+    const all=years().slice();
+    if(!wantsIntl(state)||!intlIdx())return all;
+    const extra=((intlIdx().years)||[]).map(y=>y.year).filter(Boolean);
+    extra.forEach(y=>{if(all.indexOf(y)<0)all.push(y);});
+    all.sort();
+    return all;
+  }
   function yearsForFilter(state){
-    const all=years();
+    const all=mergedYears(state);
     if(state.ship){
       const rec=((idx().ships||{})[state.ship])||((idx().vans||{})[state.ship]);
-      const sy=(rec&&rec.years)||[];
-      if(sy.length)return all.filter(y=>sy.includes(y));
+      const intlRec=wantsIntl(state)&&intlIdx()?((intlIdx().ships||{})[state.ship]):null;
+      const sy=[...((rec&&rec.years)||[]),...((intlRec&&intlRec.years)||[])];
+      if(sy.length)return all.filter(y=>sy.indexOf(y)>=0);
     }
     if(state.kind){
       const recs=idx().years||[];
+      const irecs=wantsIntl(state)&&intlIdx()?(intlIdx().years||[]):[];
       return all.filter(y=>{
         const rec=recs.find(r=>r.year===y);
-        return rec&&((rec.by_asset_type||{})[state.kind]||0)>0;
+        if(rec&&((rec.by_asset_type||{})[state.kind]||0)>0)return true;
+        const irec=irecs.find(r=>r.year===y);
+        return !!(irec&&((irec.by_asset_type||{})[state.kind]||0)>0);
       });
     }
     return all;
   }
   function yearList(state){
     const list=yearsForFilter(state);
-    const all=years();
+    const all=mergedYears(state);
     if(state.year&&all.includes(state.year)&&!list.includes(state.year)){
       return all.filter(y=>list.includes(y)||y===state.year);
     }
@@ -110,13 +138,14 @@
     return list[list.length-1];
   }
   function defaultYear(state){
-    const all=years();
+    const all=mergedYears(state);
     if(state.year&&all.includes(state.year))return state.year;
     return pickDefaultYear(yearsForFilter(state));
   }
   function loadYear(year){
     return new Promise((res,rej)=>{
       if(!year)return res(null);
+      if(years().indexOf(year)<0)return res(null);
       const g='RV_SCHEDULES_Y'+year;
       if(window[g]&&window[g].entries){loaded[year]=window[g];return res(window[g]);}
       if(loaded[year])return res(loaded[year]);
@@ -126,6 +155,39 @@
       s.addEventListener('error',()=>rej(new Error('year')));
       document.head.append(s);
     });
+  }
+  const intlLoaded={};
+  function loadIntlIndex(){
+    return new Promise((res,rej)=>{
+      if(intlIdx())return res(intlIdx());
+      const s=document.createElement('script');
+      s.src='data/schedules/intl/index.js';
+      s.addEventListener('load',()=>res(intlIdx()));
+      s.addEventListener('error',()=>rej(new Error('intl')));
+      document.head.append(s);
+    });
+  }
+  function loadIntlYear(year){
+    return new Promise((res,rej)=>{
+      if(!year)return res(null);
+      const g='RV_SCHEDULES_INTL_Y'+year;
+      if(window[g]&&window[g].entries){intlLoaded[year]=window[g];return res(window[g]);}
+      if(intlLoaded[year])return res(intlLoaded[year]);
+      const s=document.createElement('script');
+      s.src='data/schedules/intl/'+encodeURIComponent(year)+'.js';
+      s.addEventListener('load',()=>{intlLoaded[year]=window[g]||null;res(intlLoaded[year]);});
+      s.addEventListener('error',()=>res(null));
+      document.head.append(s);
+    });
+  }
+  function chiefText(entry){
+    const cs=entry.chief_scientist;
+    if(!cs)return '';
+    if(typeof cs==='string')return cs;
+    const name=cs.name||'';
+    const inst=cs.institution||'';
+    if(name&&inst)return name+', '+inst;
+    return name||inst;
   }
   function shipName(id){
     const v=window.RV&&RV.byId&&RV.byId()[id];
@@ -237,7 +299,7 @@
       const q=state.q.toLowerCase();
       const blob=[assetLabel(entry),entry.title,entry.entry_kind,entry.status,entry.cruise_id,entry.r2r_cruise_id,
         portText((entry.ports||{}).depart),portText((entry.ports||{}).arrive),a.name_as_published,a.id,
-        hostLabel(entry),entry.ship_id,entry.pi].join(' ').toLowerCase();
+        hostLabel(entry),entry.ship_id,entry.pi,entry.title_en,entry.purpose_en,chiefText(entry)].join(' ').toLowerCase();
       if(blob.indexOf(q)<0)return false;
     }
     return true;
@@ -278,7 +340,8 @@
       status:status.length===1?status[0]:(status.length?start.status:''),
       q,
       sort:parseSort(start.sort,kind),
-      dir:start.dir||'asc'
+      dir:start.dir||'asc',
+      intl:!!(document.getElementById('sched-intl')&&document.getElementById('sched-intl').checked)
     };
   }
   function saveTabState(state){
@@ -300,10 +363,11 @@
     const host=document.getElementById('sched-source-list');
     if(!host||!h)return;
     const sources=(idx()&&idx().sources)||[];
+    const intlSources=intlIdx()&&wantsIntl(currentState())?(intlIdx().sources||[]):[];
     const todos=(idx()&&idx().todos)||[];
     const placeholders=(idx()&&idx().placeholders)||{};
     const bits=[];
-    sources.forEach(src=>{
+    sources.concat(intlSources).forEach(src=>{
       if(!src||src.missing)return;
       const p=h('p',{class:'mb-2'});
       const label=src.id||src.file||'source';
@@ -350,7 +414,17 @@
     const a=entry.asset||{};
     const href=a.type==='ship'&&a.id?vesselHref(a.id):null;
     const name=href?h('a',{href:href},assetLabel(entry)):assetLabel(entry);
-    return h('td',{},name,h('div',{class:'small text-body-secondary'},KIND_LABEL[entry.entry_kind]||entry.entry_kind||''));
+    const kindLabel=entry.kind_label_en||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
+    return h('td',{},name,h('div',{class:'small text-body-secondary'},kindLabel));
+  }
+  function requestWindowText(entry){
+    const w=entry.request_window;
+    if(!w||typeof w!=='object')return '';
+    const a=w.start||'';
+    const b=w.end||'';
+    if(a&&b)return 'Request window: '+a+' to '+b;
+    if(a||b)return 'Request window: '+(a||b);
+    return '';
   }
   function titleCell(entry){
     const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
@@ -358,14 +432,20 @@
     const from=portText(ports.depart);
     const to=portText(ports.arrive);
     const route=from||to?(from||'?')+' to '+(to||'?'):'';
-    return h('td',{},title,route?h('div',{class:'small text-body-secondary'},route):null,
+    return h('td',{},title,
+      entry.title_en?h('div',{class:'small text-body-secondary'},'English: '+entry.title_en):null,
+      route?h('div',{class:'small text-body-secondary'},route):null,
+      entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en):null,
+      requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
       entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
   }
   function sourceCell(entry){
     const src=entry.source||{};
     const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},src.type||'source'):(src.type||'');
     const extra=entry.pi?h('div',{class:'small text-body-secondary'},String(entry.pi)):null;
-    return h('td',{class:'small'},srcLink,extra);
+    const chief=(entry.scheduler_id||entry.translation||entry.title_en)?chiefText(entry):'';
+    const chiefNode=chief?h('div',{class:'small text-body-secondary'},chief):null;
+    return h('td',{class:'small'},srcLink,extra,chiefNode);
   }
   function hostCell(entry,yearEntries,year){
     const sid=entry.ship_id;
@@ -486,6 +566,8 @@
     const on=()=>draw();
     if(yearEl)yearEl.addEventListener('change',on);
     if(qEl)qEl.addEventListener('input',on);
+    const intlEl=document.getElementById('sched-intl');
+    if(intlEl)intlEl.addEventListener('change',on);
     const tabs=document.getElementById('sched-tabs');
     if(tabs)tabs.addEventListener('click',ev=>{
       const b=ev.target.closest('button[data-kind]');
@@ -551,21 +633,47 @@
     }
     fillChecks(document.getElementById('sched-kinds'),document.getElementById('sched-kind-wrap'),'entry',visibleKinds(),KIND_LABEL,state.entry);
     fillChecks(document.getElementById('sched-status'),document.getElementById('sched-status-wrap'),'status',visibleStatuses(),{},state.status);
+    const intlEl=document.getElementById('sched-intl');
+    if(intlEl)intlEl.checked=!!(state.intl||foreignShip(state.ship));
+  }
+  function showYearError(){
+    const host=document.getElementById('sched-list');
+    if(host&&h)host.replaceChildren(h('div',{class:'alert alert-warning',role:'status'},'That year file could not be loaded.'));
   }
   function draw(){
     const state=currentState();
-    state.year=defaultYear(state);
-    fillTabs(state);
-    fillYears(state);
-    writeParams(state);
-    renderShipBanner(state);
-    loadYear(state.year).then(doc=>{
-      const entries=(doc&&doc.entries)||[];
-      renderList(entries,state);
-    }).catch(()=>{
-      const host=document.getElementById('sched-list');
-      if(host&&h)host.replaceChildren(h('div',{class:'alert alert-warning',role:'status'},'That year file could not be loaded.'));
-    });
+    if(!wantsIntl(state)){
+      state.year=defaultYear(state);
+      fillTabs(state);
+      fillYears(state);
+      writeParams(state);
+      renderShipBanner(state);
+      loadYear(state.year).then(doc=>{
+        const entries=(doc&&doc.entries)||[];
+        renderList(entries,state);
+      }).catch(showYearError);
+      return;
+    }
+    const box=document.getElementById('sched-intl');
+    if(box)box.checked=true;
+    state.intl=true;
+    loadIntlIndex().then(()=>{
+      state.year=defaultYear(state);
+      fillTabs(state);
+      fillYears(state);
+      writeParams(state);
+      renderShipBanner(state);
+      renderSources();
+      return Promise.all([
+        loadYear(state.year).catch(()=>null),
+        loadIntlYear(state.year)
+      ]);
+    }).then(parts=>{
+      if(!parts)return;
+      const us=(parts[0]&&parts[0].entries)||[];
+      const extra=(parts[1]&&parts[1].entries)||[];
+      renderList(us.concat(extra),state);
+    }).catch(showYearError);
   }
   function boot(){
     if(!h||!idx()){

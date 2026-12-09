@@ -1,0 +1,18 @@
+{
+ "schema": "rv-mfp-intl-excluded/1",
+ "note": "Rows left out of the international MFP import. A voyage date that is only a month, or is missing, is not given a day. The ISO application window is not used to fill a missing voyage date.",
+ "excluded": [
+  {
+   "reason": "placeholder",
+   "name_as_published": "Third Party Vessel",
+   "title": "ZuZ BACi najaar",
+   "source": "eu"
+  },
+  {
+   "reason": "placeholder",
+   "name_as_published": "Third Party Vessel",
+   "title": "Trials",
+   "source": "eu"
+  }
+ ]
+}

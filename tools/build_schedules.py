@@ -262,6 +262,8 @@ def write_files(root: Path, files: dict) -> None:
     keep = {Path(rel).name for rel in files if str(rel).replace("\\", "/").startswith("data/schedules/")}
     if year_dir.exists():
         for path in year_dir.glob("*"):
+            if not path.is_file():
+                continue
             if path.name not in keep:
                 path.unlink()
     for rel, text in files.items():
@@ -341,6 +343,18 @@ def self_test() -> int:
     ok("next/recent follow preview_as_of", bool(drifted), drifted[:8])
     year_keys = [k for k in files_a if str(k).replace("\\", "/").startswith("data/schedules/")]
     ok("year shards ignore preview_as_of", all(files_a[k] == files_b[k] for k in year_keys) and year_keys)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root_tmp = Path(tmp)
+        year_tmp = root_tmp / "data" / "schedules"
+        intl_tmp = year_tmp / "intl"
+        intl_tmp.mkdir(parents=True)
+        marker = intl_tmp / "2027.json"
+        marker.write_text("{}\n", encoding="utf-8")
+        us_file = year_tmp / "2026.json"
+        us_file.write_text("old\n", encoding="utf-8")
+        write_files(root_tmp, {"data/schedules/2026.json": "new\n"})
+        ok("intl directory survives a US rebuild", marker.read_text(encoding="utf-8") == "{}\n" and us_file.read_text(encoding="utf-8") == "new\n")
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))

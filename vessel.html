@@ -145,27 +145,46 @@ document.addEventListener('DOMContentLoaded',()=>{
  (function renderSchedule(){
   const host=document.getElementById('rv-schedule');
   if(!host||!h)return;
-  const preview=((window.RV_SCHEDULES&&RV_SCHEDULES.ships)||{})[id]||{n:0,next:[],recent:[]};
-  const href='schedule.html?kind=ship&ship='+encodeURIComponent(id);
-  const body=h('div',{class:'card-body'});
-  body.append(h('h2',{id:'schedule-h',class:'h5 card-title'},'Schedule'));
-  if(preview.n){
-   body.append(h('p',{class:'small text-body-secondary'},String(preview.n),' compiled entries.'));
-   [['Next',preview.next||[]],['Recent',preview.recent||[]]].forEach(([label,rows])=>{
-    if(!rows.length)return;
-    body.append(h('h3',{class:'h6 mt-3'},label));
-    const ul=h('ul',{class:'list-unstyled mb-2'});
-    rows.forEach(row=>{
-     const title=row.title||row.entry_kind||'entry';
-     ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+(row.status?' · '+row.status:'')));
-    });
-    body.append(ul);
-   });
-  }else{
-   body.append(h('p',{class:'small text-body-secondary'},'No compiled schedule entries for this ship yet.'));
+  const foreign=!!(v.country&&v.country!=='United States');
+  function hrefFor(){
+   let href='schedule.html?kind=ship&ship='+encodeURIComponent(id);
+   if(foreign)href+='&intl=1';
+   return href;
   }
-  body.append(h('p',{class:'mb-0'},h('a',{href:href},'All compiled schedule entries for this ship')));
-  host.replaceChildren(h('section',{class:'card','aria-labelledby':'schedule-h'},body));
+  function paint(preview){
+   const body=h('div',{class:'card-body'});
+   body.append(h('h2',{id:'schedule-h',class:'h5 card-title'},'Schedule'));
+   if(preview.n){
+    body.append(h('p',{class:'small text-body-secondary'},String(preview.n),' compiled entries.'));
+    [['Next',preview.next||[]],['Recent',preview.recent||[]]].forEach(([label,rows])=>{
+     if(!rows.length)return;
+     body.append(h('h3',{class:'h6 mt-3'},label));
+     const ul=h('ul',{class:'list-unstyled mb-2'});
+     rows.forEach(row=>{
+      const title=row.title||row.entry_kind||'entry';
+      const en=row.title_en?' ('+row.title_en+')':'';
+      ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+en+(row.status?' · '+row.status:'')));
+     });
+     body.append(ul);
+    });
+   }else{
+    body.append(h('p',{class:'small text-body-secondary'},'No compiled schedule entries for this ship yet.'));
+   }
+   body.append(h('p',{class:'mb-0'},h('a',{href:hrefFor()},'All compiled schedule entries for this ship')));
+   host.replaceChildren(h('section',{class:'card','aria-labelledby':'schedule-h'},body));
+  }
+  const preview=((window.RV_SCHEDULES&&RV_SCHEDULES.ships)||{})[id]||{n:0,next:[],recent:[]};
+  paint(preview);
+  if(!foreign||preview.n)return;
+  function applyIntl(){
+   const rec=(window.RV_SCHEDULES_INTL&&RV_SCHEDULES_INTL.ships||{})[id];
+   if(rec&&rec.n)paint(rec);
+  }
+  if(window.RV_SCHEDULES_INTL){applyIntl();return;}
+  const s=document.createElement('script');
+  s.src='data/schedules/intl/index.js';
+  s.addEventListener('load',applyIntl);
+  document.head.append(s);
  })();
  if(window.RV_CORE){try{RV_CORE.renderPublic(v)}catch(err){console.error(err)}}
  if(window.RV_SPECS){try{RV_SPECS.renderPublic(id)}catch(err){console.error(err)}}

@@ -52,7 +52,7 @@ def stored_entries(root: Path) -> list:
     return list((S.load_json(path).get("entries") or []))
 
 
-def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str) -> tuple[dict | None, dict | None]:
+def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str, locale: str | None = None) -> tuple[dict | None, dict | None]:
     names = S.mfp_ship_names(row)
     name = names[0] if names else None
     if name and S.looks_like_aircraft(name):
@@ -63,7 +63,7 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
             "reason": "aircraft names are stored as unmatched; equipment and aircraft stay empty in this ingest",
         }
     app_id = row.get("c") or row.get("d") or (row.get("z") or {}).get("Workflow_id") or row.get("N")
-    start, end, prec = S.mfp_start_end(row)
+    start, end, prec = S.mfp_start_end(row, locale=locale)
     if not start:
         return None, None
     agency, fund_disp = S.mfp_funding(row)
@@ -141,10 +141,11 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url):
     skipped = []
     seen = set()
     for programme, rows, url in (("unols", unols_rows, unols_url), ("noaa", noaa_rows, noaa_url)):
+        locale = S.detect_mfp_locale(rows)
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            entry, note = row_entry(row, programme, idx, retrieved, url)
+            entry, note = row_entry(row, programme, idx, retrieved, url, locale=locale)
             if note and note.get("asset_type") == "aircraft":
                 skipped.append(note)
                 continue
