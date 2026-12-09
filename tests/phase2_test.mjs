@@ -177,10 +177,15 @@ const intercept=async(mode)=>{ // mode: 'ok' | 'block' | 'badjson' | 'http500' |
 const WORLD='&bbox=-180,-90,180,90';
 // default: no feed requests at all
 await intercept('off');const feedReq=[];t.T.handlers.length=0;t.T.handlers.push(m=>{if(m.method==='Network.requestWillBeSent'&&/gliders\.ioos\.us/.test(m.params.request.url))feedReq.push(m.params.request.url)});
-await nav('map.html',4500);
-let ms=await ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,g:document.getElementById('dep-panel').dataset.gliders})`);
-ok('map.html: the uncrewed layer is off by default and makes no feed request',!ms.on&&feedReq.length===0&&/^Off/.test(ms.st)&&ms.g==='0',{ms,feedReq});
-ok('map.html loads with no console errors (layer off)',T.errors.length===0,T.errors);
+await nav('map.html',2000);
+let ms=null;
+for(let i=0;i<24;i++){
+ ms=await ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo})`);
+ if(ms&&ms.on&&ms.g>0&&ms.a>0&&/Gliders:/.test(ms.st||'')&&/Argo floats:/.test(ms.st||''))break;
+ await sleep(1000);
+}
+ok('map.html: the uncrewed layer is on by default, requests the glider feed, and draws gliders and Argo',ms&&ms.on&&feedReq.length>0&&ms.g>0&&ms.a===ar.length&&/Gliders:/.test(ms.st)&&/Argo floats:/.test(ms.st)&&!/^Off/.test(ms.st),{ms,feed:feedReq.length});
+ok('map.html loads with no console errors (uncrewed layer on)',!T.errors.some(e=>!/Failed to load resource|ERR_|net::|CORS|status of 500/.test(e)),T.errors);
 await shot('map_default.png',false);
 const mapOn=async(mode,q='')=>{await intercept(mode);await nav('map.html?layer=uncrewed'+q,6500);return ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,attr:document.getElementById('dep-attr').innerText,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo,res:document.getElementById('dep-results')?.innerText||'',pwn:window.__pwn||null,inj:document.querySelectorAll('#dep-panel img,#dep-panel script,#results img,#results script,#dep-panel [onerror]').length})`)};
 let m1=await mapOn('ok',WORLD);
@@ -194,10 +199,16 @@ for(const mode of ['block','badjson','http500']){
 const mh=await mapOn('hostile',WORLD);
 ok('map layer, hostile feed: bad ids and positions dropped, markup never rendered, no script ran',mh.g===2&&!mh.pwn&&mh.inj===0,{g:mh.g,inj:mh.inj,pwn:mh.pwn});
 await intercept('off');
-// toggle behaviour (live network allowed to fail)
-await nav('map.html',4500);
-await ev(`document.getElementById('dep-on').click()`);await sleep(9000);
-let tg=await ev(`({on:document.getElementById('dep-on').checked,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo,st:document.getElementById('dep-status').innerText})`);
+// toggle behaviour (live network allowed to fail). Start from off so the click turns the layer on.
+await nav('map.html?uncrewed=off',2000);
+ok('?uncrewed=off leaves the uncrewed layer off',await ev(`document.getElementById('dep-on').checked===false&&/^Off/.test(document.getElementById('dep-status').innerText)`));
+await ev(`document.getElementById('dep-on').click()`);
+let tg=null;
+for(let i=0;i<24;i++){
+ await sleep(1000);
+ tg=await ev(`({on:document.getElementById('dep-on').checked,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo,st:document.getElementById('dep-status').innerText})`);
+ if(tg&&tg.on&&tg.g>0&&tg.a===ar.length&&/Gliders:/.test(tg.st||'')&&/Argo floats:/.test(tg.st||''))break;
+}
 ok('map layer toggle on (real feed or snapshot): gliders and Argo shown, status explains the source',tg.on&&tg.g>0&&tg.a===ar.length&&/Gliders:/.test(tg.st)&&/Argo floats:/.test(tg.st),tg);
 await ev(`document.getElementById('dep-ar').click()`);await sleep(300);
 ok('map layer: Argo sub-toggle hides the Argo group only',await ev(`+document.getElementById('dep-panel').dataset.argo===0&&+document.getElementById('dep-panel').dataset.gliders>0`));

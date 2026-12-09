@@ -118,7 +118,7 @@ ok('map.html This area / Results panel follows the map container, not the side t
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
 ok('map.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
-  &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml)
+  &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Active uncrewed deployments are on when the page opens\. The uncrewed controls and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml)
   &&/Cruise tracks, not positions\./.test(mapHtml)
   &&/map\.resize\(\)/.test(mapHtml)
   &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
@@ -183,7 +183,11 @@ ok('map.html: time slider and playback controls are labelled and keyboard-ready'
       &&document.getElementById('cruise-play').hidden===true;
   })()`));
 ok('map.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
-ok('map.html: uncrewed layer still off by default, no feed request',!s.dep&&/^Off/.test(s.depSt)&&feedReq.length===0,{depSt:s.depSt,feedReq});
+ok('map.html: uncrewed layer is on by default and requests the glider feed',s.dep===true&&!/^Off/.test(s.depSt)&&feedReq.length>0,{dep:s.dep,depSt:s.depSt,feedReq:feedReq.length});
+await nav('map.html?uncrewed=off',2000);s=await ev(ST);
+const offFeed=await ev(`[...performance.getEntriesByType('resource')].some(r=>/gliders\\.ioos\\.us/.test(r.name))`);
+ok('?uncrewed=off turns the uncrewed layer off and does not call the live glider feed',s.dep===false&&/^Off/.test(s.depSt)&&offFeed===false,{dep:s.dep,depSt:s.depSt,offFeed});
+await nav('map.html',2000);s=await ev(ST);
 ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
 let fold1280=await ev(FOLD);
 for(let i=0;i<20&&!(fold1280&&fold1280.canvas);i++){await sleep(200);fold1280=await ev(FOLD)}
