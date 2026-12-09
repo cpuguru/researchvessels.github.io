@@ -1,0 +1,1277 @@
+{
+ "schema": "rv-jasadcp-tracks/1",
+ "generated": "2026-12-09",
+ "retrieved": "2026-12-09",
+ "source": "JASADCP",
+ "source_page": "https://uhslc.soest.hawaii.edu/sadcp/",
+ "inventory": "https://uhslc.soest.hawaii.edu/sadcp/INVNTORY/total.html",
+ "doi": "10.25921/g961-ya97",
+ "tolerance_deg": 0.005,
+ "license_note": "Some of the data in this dataset has been dedicated to the public domain under the Creative Commons CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.",
+ "license_note_scope": "NCEI says some of the data in this dataset is CC0 1.0. This import does not treat the whole set as CC0.",
+ "sonar_choice": "One track per cruise (same ship, start, and end, and the same cruise id). The lowest SAC id with a usable .cru file is drawn. Other SAC ids on that cruise are also_sac_ids.",
+ "overlap_rule": "A cruise is not imported when the same ship has an R2R track whose dates overlap within 2 days. Catalog dates without a track do not skip a cruise.",
+ "years": {
+  "1985": {
+   "file": "data/jasadcp_tracks/y1985.js",
+   "cruises": 3,
+   "ships": [
+    "MV-0051"
+   ]
+  },
+  "1986": {
+   "file": "data/jasadcp_tracks/y1986.js",
+   "cruises": 2,
+   "ships": [
+    "MV-0051",
+    "MV-1155"
+   ]
+  },
+  "1987": {
+   "file": "data/jasadcp_tracks/y1987.js",
+   "cruises": 2,
+   "ships": [
+    "MV-0263",
+    "MV-1153"
+   ]
+  },
+  "1988": {
+   "file": "data/jasadcp_tracks/y1988.js",
+   "cruises": 5,
+   "ships": [
+    "MV-0051",
+    "MV-1153"
+   ]
+  },
+  "1989": {
+   "file": "data/jasadcp_tracks/y1989.js",
+   "cruises": 12,
+   "ships": [
+    "MV-0051",
+    "MV-0334",
+    "MV-0594",
+    "MV-0741",
+    "MV-1153"
+   ]
+  },
+  "1990": {
+   "file": "data/jasadcp_tracks/y1990.js",
+   "cruises": 17,
+   "ships": [
+    "MV-0051",
+    "MV-0334",
+    "MV-0622",
+    "MV-0822",
+    "MV-1083",
+    "MV-1134",
+    "MV-1153"
+   ]
+  },
+  "1991": {
+   "file": "data/jasadcp_tracks/y1991.js",
+   "cruises": 30,
+   "ships": [
+    "MV-0051",
+    "MV-0052",
+    "MV-0334",
+    "MV-0622",
+    "MV-0629",
+    "MV-0729",
+    "MV-0741",
+    "MV-1065",
+    "MV-1083",
+    "MV-1134",
+    "MV-1181"
+   ]
+  },
+  "1992": {
+   "file": "data/jasadcp_tracks/y1992.js",
+   "cruises": 62,
+   "ships": [
+    "MV-0051",
+    "MV-0263",
+    "MV-0334",
+    "MV-0449",
+    "MV-0477",
+    "MV-0527",
+    "MV-0605",
+    "MV-0622",
+    "MV-0741",
+    "MV-0822",
+    "MV-1083",
+    "MV-1134",
+    "MV-1155",
+    "MV-1181",
+    "MV-1296",
+    "MV-1302"
+   ]
+  },
+  "1993": {
+   "file": "data/jasadcp_tracks/y1993.js",
+   "cruises": 54,
+   "ships": [
+    "MV-0051",
+    "MV-0225",
+    "MV-0263",
+    "MV-0334",
+    "MV-0384",
+    "MV-0449",
+    "MV-0456",
+    "MV-0477",
+    "MV-0527",
+    "MV-0544",
+    "MV-0605",
+    "MV-0695",
+    "MV-0741",
+    "MV-0822",
+    "MV-1003",
+    "MV-1083",
+    "MV-1134",
+    "MV-1155",
+    "MV-1181",
+    "MV-1296",
+    "MV-1302"
+   ]
+  },
+  "1994": {
+   "file": "data/jasadcp_tracks/y1994.js",
+   "cruises": 53,
+   "ships": [
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0263",
+    "MV-0334",
+    "MV-0384",
+    "MV-0449",
+    "MV-0476",
+    "MV-0527",
+    "MV-0620",
+    "MV-0622",
+    "MV-0695",
+    "MV-0822",
+    "MV-1083",
+    "MV-1134",
+    "MV-1181"
+   ]
+  },
+  "1995": {
+   "file": "data/jasadcp_tracks/y1995.js",
+   "cruises": 72,
+   "ships": [
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0263",
+    "MV-0295",
+    "MV-0334",
+    "MV-0456",
+    "MV-0527",
+    "MV-0544",
+    "MV-0594",
+    "MV-0620",
+    "MV-0622",
+    "MV-0695",
+    "MV-0741",
+    "MV-0960",
+    "MV-1083",
+    "MV-1134",
+    "MV-1181",
+    "MV-1502"
+   ]
+  },
+  "1996": {
+   "file": "data/jasadcp_tracks/y1996.js",
+   "cruises": 45,
+   "ships": [
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0285",
+    "MV-0295",
+    "MV-0334",
+    "MV-0456",
+    "MV-0527",
+    "MV-0695",
+    "MV-0734",
+    "MV-0741",
+    "MV-0822",
+    "MV-1083",
+    "MV-1134",
+    "MV-1181",
+    "MV-1502"
+   ]
+  },
+  "1997": {
+   "file": "data/jasadcp_tracks/y1997.js",
+   "cruises": 82,
+   "ships": [
+    "MV-0037",
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0263",
+    "MV-0295",
+    "MV-0527",
+    "MV-0614",
+    "MV-0622",
+    "MV-0695",
+    "MV-0734",
+    "MV-0741",
+    "MV-0812",
+    "MV-0824",
+    "MV-0893",
+    "MV-0960",
+    "MV-1003",
+    "MV-1083",
+    "MV-1134",
+    "MV-1502"
+   ]
+  },
+  "1998": {
+   "file": "data/jasadcp_tracks/y1998.js",
+   "cruises": 77,
+   "ships": [
+    "MV-0037",
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0263",
+    "MV-0334",
+    "MV-0614",
+    "MV-0622",
+    "MV-0695",
+    "MV-0734",
+    "MV-0741",
+    "MV-0812",
+    "MV-0822",
+    "MV-0824",
+    "MV-0893",
+    "MV-0894",
+    "MV-1003",
+    "MV-1083",
+    "MV-1134",
+    "MV-1502"
+   ]
+  },
+  "1999": {
+   "file": "data/jasadcp_tracks/y1999.js",
+   "cruises": 88,
+   "ships": [
+    "MV-0037",
+    "MV-0051",
+    "MV-0118",
+    "MV-0247",
+    "MV-0285",
+    "MV-0295",
+    "MV-0497",
+    "MV-0560",
+    "MV-0605",
+    "MV-0614",
+    "MV-0677",
+    "MV-0695",
+    "MV-0734",
+    "MV-0741",
+    "MV-0812",
+    "MV-0822",
+    "MV-0893",
+    "MV-0894",
+    "MV-1083",
+    "MV-1134"
+   ]
+  },
+  "2000": {
+   "file": "data/jasadcp_tracks/y2000.js",
+   "cruises": 34,
+   "ships": [
+    "MV-0247",
+    "MV-0605",
+    "MV-0614",
+    "MV-0695",
+    "MV-0734",
+    "MV-0812",
+    "MV-0894",
+    "MV-1083",
+    "MV-1134"
+   ]
+  },
+  "2001": {
+   "file": "data/jasadcp_tracks/y2001.js",
+   "cruises": 29,
+   "ships": [
+    "MV-0247",
+    "MV-0295",
+    "MV-0605",
+    "MV-0695",
+    "MV-0734",
+    "MV-0812",
+    "MV-0894",
+    "MV-1134"
+   ]
+  },
+  "2002": {
+   "file": "data/jasadcp_tracks/y2002.js",
+   "cruises": 27,
+   "ships": [
+    "MV-0247",
+    "MV-0295",
+    "MV-0605",
+    "MV-0677",
+    "MV-0695",
+    "MV-0729",
+    "MV-0812",
+    "MV-0894",
+    "MV-1134"
+   ]
+  },
+  "2003": {
+   "file": "data/jasadcp_tracks/y2003.js",
+   "cruises": 29,
+   "ships": [
+    "MV-0247",
+    "MV-0562",
+    "MV-0605",
+    "MV-0620",
+    "MV-0632",
+    "MV-0677",
+    "MV-0695",
+    "MV-0812",
+    "MV-0893",
+    "MV-0894",
+    "MV-1134"
+   ]
+  },
+  "2004": {
+   "file": "data/jasadcp_tracks/y2004.js",
+   "cruises": 38,
+   "ships": [
+    "MV-0247",
+    "MV-0263",
+    "MV-0524",
+    "MV-0544",
+    "MV-0560",
+    "MV-0605",
+    "MV-0620",
+    "MV-0677",
+    "MV-0695",
+    "MV-0734",
+    "MV-0812",
+    "MV-0894",
+    "MV-1134"
+   ]
+  },
+  "2005": {
+   "file": "data/jasadcp_tracks/y2005.js",
+   "cruises": 18,
+   "ships": [
+    "MV-0605",
+    "MV-0632",
+    "MV-0734",
+    "MV-0764",
+    "MV-0812",
+    "MV-0894"
+   ]
+  },
+  "2006": {
+   "file": "data/jasadcp_tracks/y2006.js",
+   "cruises": 29,
+   "ships": [
+    "MV-0409",
+    "MV-0497",
+    "MV-0605",
+    "MV-0620",
+    "MV-0734",
+    "MV-0764",
+    "MV-0812",
+    "MV-0822",
+    "MV-0894",
+    "MV-0960"
+   ]
+  },
+  "2007": {
+   "file": "data/jasadcp_tracks/y2007.js",
+   "cruises": 24,
+   "ships": [
+    "MV-0247",
+    "MV-0295",
+    "MV-0524",
+    "MV-0605",
+    "MV-0632",
+    "MV-0734",
+    "MV-0812",
+    "MV-0894"
+   ]
+  },
+  "2008": {
+   "file": "data/jasadcp_tracks/y2008.js",
+   "cruises": 23,
+   "ships": [
+    "MV-0409",
+    "MV-0677",
+    "MV-0734",
+    "MV-0812",
+    "MV-0822",
+    "MV-0890",
+    "MV-0960"
+   ]
+  },
+  "2009": {
+   "file": "data/jasadcp_tracks/y2009.js",
+   "cruises": 11,
+   "ships": [
+    "MV-0263",
+    "MV-0295",
+    "MV-0560",
+    "MV-0605",
+    "MV-0632",
+    "MV-0734",
+    "MV-0822"
+   ]
+  },
+  "2010": {
+   "file": "data/jasadcp_tracks/y2010.js",
+   "cruises": 12,
+   "ships": [
+    "MV-0409",
+    "MV-0497",
+    "MV-0734"
+   ]
+  },
+  "2011": {
+   "file": "data/jasadcp_tracks/y2011.js",
+   "cruises": 14,
+   "ships": [
+    "MV-0497",
+    "MV-0560",
+    "MV-0605",
+    "MV-0734",
+    "MV-0894"
+   ]
+  },
+  "2012": {
+   "file": "data/jasadcp_tracks/y2012.js",
+   "cruises": 17,
+   "ships": [
+    "MV-0409",
+    "MV-0560",
+    "MV-0605",
+    "MV-0632",
+    "MV-0677",
+    "MV-0695",
+    "MV-0734",
+    "MV-0894"
+   ]
+  },
+  "2013": {
+   "file": "data/jasadcp_tracks/y2013.js",
+   "cruises": 10,
+   "ships": [
+    "MV-0524",
+    "MV-0605",
+    "MV-0632",
+    "MV-0894",
+    "MV-1502"
+   ]
+  },
+  "2014": {
+   "file": "data/jasadcp_tracks/y2014.js",
+   "cruises": 9,
+   "ships": [
+    "MV-0311",
+    "MV-0497",
+    "MV-0560",
+    "MV-0605",
+    "MV-1502"
+   ]
+  },
+  "2015": {
+   "file": "data/jasadcp_tracks/y2015.js",
+   "cruises": 12,
+   "ships": [
+    "MV-0043",
+    "MV-0398",
+    "MV-0497",
+    "MV-0894",
+    "MV-1502"
+   ]
+  },
+  "2016": {
+   "file": "data/jasadcp_tracks/y2016.js",
+   "cruises": 7,
+   "ships": [
+    "MV-0110",
+    "MV-0497",
+    "MV-0605",
+    "MV-0894",
+    "MV-1502"
+   ]
+  },
+  "2017": {
+   "file": "data/jasadcp_tracks/y2017.js",
+   "cruises": 9,
+   "ships": [
+    "MV-0409",
+    "MV-0497"
+   ]
+  },
+  "2018": {
+   "file": "data/jasadcp_tracks/y2018.js",
+   "cruises": 7,
+   "ships": [
+    "MV-0497",
+    "MV-0524",
+    "MV-0894"
+   ]
+  }
+ },
+ "uncertain_years": {},
+ "ships": {
+  "MV-1134": {
+   "name": "Wecoma",
+   "mapping": "name",
+   "cruises": 53,
+   "years": [
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ]
+  },
+  "MV-0051": {
+   "name": "Alpha Crucis",
+   "mapping": "confirmed",
+   "cruises": 120,
+   "years": [
+    1985,
+    1986,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "MOANA WAVE"
+  },
+  "MV-0527": {
+   "name": "Knorr",
+   "mapping": "name",
+   "cruises": 26,
+   "years": [
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997
+   ]
+  },
+  "MV-1065": {
+   "name": "Thomas Washington",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1991
+   ]
+  },
+  "MV-0052": {
+   "name": "Alpha Helix",
+   "mapping": "name",
+   "cruises": 6,
+   "years": [
+    1991
+   ]
+  },
+  "MV-1083": {
+   "name": "Townsend Cromwell",
+   "mapping": "name",
+   "cruises": 65,
+   "years": [
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000
+   ]
+  },
+  "MV-0695": {
+   "name": "New Horizon",
+   "mapping": "name",
+   "cruises": 25,
+   "years": [
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2012
+   ]
+  },
+  "MV-0334": {
+   "name": "Franklin (sold to Tiger Marine Systems)",
+   "mapping": "name",
+   "cruises": 20,
+   "years": [
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1998
+   ]
+  },
+  "MV-1181": {
+   "name": "Discoverer",
+   "mapping": "confirmed",
+   "cruises": 29,
+   "years": [
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "DISCOVERER"
+  },
+  "MV-1155": {
+   "name": "Xiang Yang Hong No. 5",
+   "mapping": "name",
+   "cruises": 4,
+   "years": [
+    1986,
+    1992,
+    1993
+   ]
+  },
+  "MV-1302": {
+   "name": "SHI YAN 3",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1992,
+    1993
+   ]
+  },
+  "MV-1153": {
+   "name": "Xiang Yang Hong No. 14",
+   "mapping": "name",
+   "cruises": 6,
+   "years": [
+    1987,
+    1988,
+    1989,
+    1990
+   ]
+  },
+  "MV-0620": {
+   "name": "Melville",
+   "mapping": "name",
+   "cruises": 9,
+   "years": [
+    1994,
+    1995,
+    2003,
+    2004,
+    2006
+   ]
+  },
+  "MV-1296": {
+   "name": "Ke Xue Yi Hao",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1992,
+    1993
+   ]
+  },
+  "MV-0477": {
+   "name": "John V. Vickers",
+   "mapping": "name",
+   "cruises": 4,
+   "years": [
+    1992,
+    1993
+   ]
+  },
+  "MV-0476": {
+   "name": "John P. Tully (CCGS)",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1994
+   ]
+  },
+  "MV-0263": {
+   "name": "Discovery",
+   "mapping": "name",
+   "cruises": 14,
+   "years": [
+    1987,
+    1992,
+    1993,
+    1994,
+    1995,
+    1997,
+    1998,
+    2004,
+    2009
+   ]
+  },
+  "MV-0629": {
+   "name": "Miller Freeman",
+   "mapping": "name",
+   "cruises": 1,
+   "years": [
+    1991
+   ]
+  },
+  "MV-0734": {
+   "name": "Ocean Titan",
+   "mapping": "confirmed",
+   "cruises": 96,
+   "years": [
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "KA'IMIMOANA"
+  },
+  "MV-0741": {
+   "name": "Oceanus",
+   "mapping": "name",
+   "cruises": 39,
+   "years": [
+    1989,
+    1991,
+    1992,
+    1993,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999
+   ]
+  },
+  "MV-0960": {
+   "name": "Seward Johnson",
+   "mapping": "name",
+   "cruises": 5,
+   "years": [
+    1995,
+    1997,
+    2006,
+    2008
+   ]
+  },
+  "MV-0295": {
+   "name": "Endeavor",
+   "mapping": "name",
+   "cruises": 46,
+   "years": [
+    1995,
+    1996,
+    1997,
+    1999,
+    2001,
+    2002,
+    2007,
+    2009
+   ]
+  },
+  "MV-0893": {
+   "name": "Roger Revelle",
+   "mapping": "name",
+   "cruises": 7,
+   "years": [
+    1997,
+    1998,
+    1999,
+    2003
+   ]
+  },
+  "MV-0544": {
+   "name": "L'Atalante",
+   "mapping": "name",
+   "cruises": 5,
+   "years": [
+    1993,
+    1995,
+    2004
+   ]
+  },
+  "MV-0622": {
+   "name": "Meteor",
+   "mapping": "name",
+   "cruises": 20,
+   "years": [
+    1990,
+    1991,
+    1992,
+    1994,
+    1995,
+    1997,
+    1998
+   ]
+  },
+  "MV-0594": {
+   "name": "Malcolm Baldrige",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  "MV-0225": {
+   "name": "Columbus Iselin",
+   "mapping": "name",
+   "cruises": 1,
+   "years": [
+    1993
+   ]
+  },
+  "MV-1003": {
+   "name": "Sonne",
+   "mapping": "name",
+   "cruises": 5,
+   "years": [
+    1993,
+    1997,
+    1998
+   ]
+  },
+  "MV-0247": {
+   "name": "David Starr Jordan",
+   "mapping": "name",
+   "cruises": 25,
+   "years": [
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2007
+   ]
+  },
+  "MV-0497": {
+   "name": "Ka`imikai-O-Kanaloa",
+   "mapping": "name",
+   "cruises": 30,
+   "years": [
+    1999,
+    2006,
+    2010,
+    2011,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+   ]
+  },
+  "MV-0729": {
+   "name": "OCEAN RESEARCHER",
+   "mapping": "confirmed",
+   "cruises": 5,
+   "years": [
+    1991,
+    2002
+   ],
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09",
+   "platform": "CHARLES DARWIN"
+  },
+  "MV-0456": {
+   "name": "James Clark Ross",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1993,
+    1995,
+    1996
+   ]
+  },
+  "MV-0118": {
+   "name": "Aurora Australis",
+   "mapping": "name",
+   "cruises": 8,
+   "years": [
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999
+   ]
+  },
+  "MV-0285": {
+   "name": "Edwin Link",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1996,
+    1999
+   ]
+  },
+  "MV-0449": {
+   "name": "J. W. Powell",
+   "mapping": "name",
+   "cruises": 6,
+   "years": [
+    1992,
+    1993,
+    1994
+   ]
+  },
+  "MV-0384": {
+   "name": "Gyre",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    1993,
+    1994
+   ]
+  },
+  "MV-0614": {
+   "name": "McArthur",
+   "mapping": "name",
+   "cruises": 6,
+   "years": [
+    1997,
+    1998,
+    1999,
+    2000
+   ]
+  },
+  "MV-0812": {
+   "name": "Point Sur",
+   "mapping": "name",
+   "cruises": 75,
+   "years": [
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008
+   ]
+  },
+  "MV-0824": {
+   "name": "Poseidon",
+   "mapping": "name",
+   "cruises": 2,
+   "years": [
+    1997,
+    1998
+   ]
+  },
+  "MV-0822": {
+   "name": "Polarstern",
+   "mapping": "name",
+   "cruises": 14,
+   "years": [
+    1990,
+    1992,
+    1993,
+    1994,
+    1996,
+    1998,
+    1999,
+    2006,
+    2008,
+    2009
+   ]
+  },
+  "MV-0894": {
+   "name": "Ronald H. Brown",
+   "mapping": "name",
+   "cruises": 48,
+   "years": [
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2011,
+    2012,
+    2013,
+    2015,
+    2016,
+    2018
+   ]
+  },
+  "MV-0605": {
+   "name": "Marion Dufresne",
+   "mapping": "name",
+   "cruises": 28,
+   "years": [
+    1992,
+    1993,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2009,
+    2011,
+    2012,
+    2013,
+    2014,
+    2016
+   ]
+  },
+  "MV-1502": {
+   "name": "Hudson",
+   "mapping": "name",
+   "cruises": 14,
+   "years": [
+    1995,
+    1996,
+    1997,
+    1998,
+    2013,
+    2014,
+    2015,
+    2016
+   ]
+  },
+  "MV-0677": {
+   "name": "Nathaniel B. Palmer",
+   "mapping": "name",
+   "cruises": 7,
+   "years": [
+    1999,
+    2002,
+    2003,
+    2004,
+    2008,
+    2012
+   ]
+  },
+  "MV-0560": {
+   "name": "Laurence M. Gould",
+   "mapping": "name",
+   "cruises": 9,
+   "years": [
+    1999,
+    2004,
+    2009,
+    2011,
+    2012,
+    2014
+   ]
+  },
+  "MV-0037": {
+   "name": "Albatross IV",
+   "mapping": "name",
+   "cruises": 5,
+   "years": [
+    1997,
+    1998,
+    1999
+   ]
+  },
+  "MV-0524": {
+   "name": "Kilo Moana",
+   "mapping": "name",
+   "cruises": 10,
+   "years": [
+    2004,
+    2007,
+    2013,
+    2018
+   ]
+  },
+  "MV-0632": {
+   "name": "Mirai",
+   "mapping": "name",
+   "cruises": 13,
+   "years": [
+    2003,
+    2005,
+    2007,
+    2009,
+    2012,
+    2013
+   ]
+  },
+  "MV-0409": {
+   "name": "Hi'Ialakai",
+   "mapping": "name",
+   "cruises": 14,
+   "years": [
+    2006,
+    2008,
+    2010,
+    2012,
+    2017
+   ]
+  },
+  "MV-0764": {
+   "name": "Oscar Elton Sette",
+   "mapping": "name",
+   "cruises": 4,
+   "years": [
+    2005,
+    2006
+   ]
+  },
+  "MV-0890": {
+   "name": "Robert Gordon Sproul",
+   "mapping": "name",
+   "cruises": 3,
+   "years": [
+    2008
+   ]
+  },
+  "MV-0562": {
+   "name": "Le Suroit",
+   "mapping": "name",
+   "cruises": 1,
+   "years": [
+    2003
+   ]
+  },
+  "MV-0311": {
+   "name": "Falkor",
+   "mapping": "name",
+   "cruises": 2,
+   "years": [
+    2014
+   ]
+  },
+  "MV-0043": {
+   "name": "Algoa",
+   "mapping": "name",
+   "cruises": 1,
+   "years": [
+    2015
+   ]
+  },
+  "MV-0398": {
+   "name": "Healy",
+   "mapping": "name",
+   "cruises": 2,
+   "years": [
+    2015
+   ]
+  },
+  "MV-0110": {
+   "name": "Atlantic Explorer",
+   "mapping": "name",
+   "cruises": 1,
+   "years": [
+    2016
+   ]
+  }
+ },
+ "uncertain_ships": {},
+ "confirmations": [
+  {
+   "platform": "MOANA WAVE",
+   "vessel_id": "MV-0051",
+   "ship": "Alpha Crucis",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
+  },
+  {
+   "platform": "CHARLES DARWIN",
+   "vessel_id": "MV-0729",
+   "ship": "OCEAN RESEARCHER",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
+  },
+  {
+   "platform": "KA'IMIMOANA",
+   "vessel_id": "MV-0734",
+   "ship": "Ocean Titan",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
+  },
+  {
+   "platform": "DISCOVERER",
+   "vessel_id": "MV-1181",
+   "ship": "Discoverer",
+   "confirmed_by": "Doug",
+   "confirmed_on": "2026-12-09"
+  }
+ ],
+ "counts": {
+  "imported": 963,
+  "uncertain": 0,
+  "overlap_skipped": 696
+ }
+}

@@ -23,10 +23,24 @@ function trackYears(){
   }
   return {years:[...years].sort(),bytes,files,cruises};
 }
+function jasadcpYears(){
+  const years=new Set();
+  const dir=__ROOT+'data/jasadcp_tracks/';
+  if(!fs.existsSync(dir))return [];
+  for(const name of fs.readdirSync(dir)){
+    if(!/^(?:uncertain_)?y\d{4}\.js$/.test(name))continue;
+    const text=fs.readFileSync(dir+name,'utf8');
+    const ys=text.match(/"year"\s*:\s*(\d{4})/g)||[];
+    ys.forEach(hit=>{const m=/"year"\s*:\s*(\d{4})/.exec(hit);if(m)years.add(m[1])});
+  }
+  return [...years].sort();
+}
 const data=trackYears();
+const jasYears=jasadcpYears();
 const minY=data.years[0], maxY=data.years[data.years.length-1];
+const covered=new Set(data.years.concat(jasYears));
 const missing=[];
-for(let y=+minY;y<=+maxY;y++)if(!data.years.includes(String(y)))missing.push(String(y));
+for(let y=+minY;y<=+maxY;y++)if(!covered.has(String(y)))missing.push(String(y));
 
 const t=await start({base:BASE,shots:process.env.SHOTS||''});
 const {ev,nav,ok,send}=t;
@@ -112,6 +126,7 @@ const aisOnly=open&&open.ais?open.ais.filter(id=>!new Set(overlap||[]).has(id)):
 ok('default open turns cruise tracks on, keeps year 2024, and builds the year list from track files',
   open&&open.on&&open.year==='2024'&&open.opts[0]===''&&open.opts.includes('2024')
   &&data.years.every(y=>open.opts.includes(y))
+  &&jasYears.every(y=>open.opts.includes(y))
   &&missing.every(y=>!open.opts.includes(y))
   &&open.n>0&&open.wwOn&&JSON.stringify(open.names)===JSON.stringify(firstNames)
   &&open.bytes>0&&open.bytes<=yearIndexBytes+y2024Bytes&&open.bytes<Math.floor(data.bytes/4),
@@ -201,12 +216,13 @@ ok('?tracks=off wins and does not load track files',
 await nav('map.html?year=2010',2500);
 const y2010Names=['data/tracks/year_index.js','data/tracks/years/2010.js'];
 const y2010=await waitSnap(s=>s.year==='2010'&&s.loaded&&s.n>0&&s.ww===0&&/No AIS day lines are drawn/.test(s.wwst||'')&&s.badges.length>0&&s.badges.every(b=>b==='r2r')&&JSON.stringify(s.names)===JSON.stringify(y2010Names),180000);
-ok('2010 draws R2R tracks only and the AIS layer says it shows nothing',
+ok('2010 draws that year\'s cruise tracks and the AIS layer says it shows nothing',
   y2010&&y2010.year==='2010'&&y2010.on&&y2010.n>0&&y2010.ww===0
   &&/outside worldwide AIS coverage/.test(y2010.wwst||'')
   &&/No AIS day lines are drawn/.test(y2010.wwst||'')
   &&y2010.badges.length>0&&y2010.badges.every(b=>b==='r2r')
-  &&!y2010.opts.includes('1986')
+  &&jasYears.includes('1986')&&y2010.opts.includes('1986')
+  &&missing.every(y=>!y2010.opts.includes(y))
   &&JSON.stringify(y2010.names)===JSON.stringify(y2010Names),
   {year:y2010&&y2010.year,n:y2010&&y2010.n,ww:y2010&&y2010.ww,names:y2010&&y2010.names,badges:[...new Set(y2010&&y2010.badges||[])],wwst:(y2010&&y2010.wwst||'').slice(0,220)});
 

@@ -17,6 +17,7 @@ run(){ name=$1; shift; env "$@" > "$OUT/${TAG}_$name.txt" 2>&1; echo "$name exit
 cd "$ROOT"
 python3 tools/merge_unols_wayback.py --self-test && python3 tools/merge_unols_wayback.py --check || { echo "unols merge check failed"; exit 1; }
 python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test failed"; exit 1; }
+python3 tools/import_jasadcp_tracks.py --self-test || { echo "jasadcp track self-test failed"; exit 1; }
 python3 tools/id_crosswalk.py --self-test || { echo "id crosswalk self-test failed"; exit 1; }
 python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test failed"; exit 1; }
 python3 tools/import_r2r_links.py --self-test && python3 tools/import_r2r_links.py --check || { echo "r2r link self-test failed"; exit 1; }
@@ -114,6 +115,7 @@ run legacy_european_fill_test timeout 120 node tests/legacy_european_fill_test.m
 run legacy_translate_test timeout 120 node tests/legacy_translate_test.mjs
 run adcp_test BASE=$B timeout 600 node tests/adcp_test.mjs
 run adcp_cruises_test BASE=$B timeout 600 node tests/adcp_cruises_test.mjs
+run jasadcp_tracks_test BASE=$B timeout 600 node tests/jasadcp_tracks_test.mjs
 run ais_test BASE=$B timeout 900 node tests/ais_test.mjs
 run ais_tracks_test BASE=$B timeout 900 node tests/ais_tracks_test.mjs
 run globe_anim_test BASE=$B timeout 400 node tests/globe_anim_test.mjs

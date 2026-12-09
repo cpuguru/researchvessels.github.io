@@ -171,8 +171,9 @@
       const shown = rows.filter((row) => !year || String(row.dep || "").startsWith(year));
       tbody.replaceChildren(...shown.map((row) => {
         const cruiseHref = allowUrl(CRUISE_PAGE + encodeURIComponent(row.id));
+        const also = window.RV_JASADCP ? RV_JASADCP.alsoJasadcp(row.id) : [];
         return h("tr", {"data-cid": row.id},
-          h("td", {class: "text-nowrap"}, cruiseHref ? h("a", {href: cruiseHref, rel: "noopener", class: "fw-semibold"}, row.id) : row.id),
+          h("td", {class: "text-nowrap"}, cruiseHref ? h("a", {href: cruiseHref, rel: "noopener", class: "fw-semibold"}, row.id) : row.id, also.length ? h("div", {}, also) : null),
           h("td", {class: "text-nowrap small"}, row.dep || ""),
           chiefCell(row, "", ""),
           cells(row)[0], cells(row)[1], cells(row)[2]);

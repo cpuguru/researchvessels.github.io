@@ -1,0 +1,1509 @@
+{
+ "schema": "rv-review-jasadcp-missing-cru/1",
+ "as_of": "2026-12-09",
+ "script": "tools/import_jasadcp_tracks.py",
+ "note": "These JASADCP cruises have no track. The navigation file was HTTP 404 or empty, so nothing was drawn. Post-2020 NCEI accessions are a separate gap and are not listed here.",
+ "counts": {
+  "rows": 187,
+  "404": 186,
+  "empty": 1
+ },
+ "rows": [
+  {
+   "sac_id": "01557",
+   "platform": "KILO MOANA",
+   "cruise": "KM1127",
+   "start": "2011-09-24",
+   "end": "2011-09-28",
+   "status": "empty"
+  },
+  {
+   "sac_id": "02400",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN366",
+   "start": "2019-04-03",
+   "end": "2019-05-13",
+   "status": "404"
+  },
+  {
+   "sac_id": "02401",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN366",
+   "start": "2019-04-03",
+   "end": "2019-05-13",
+   "status": "404"
+  },
+  {
+   "sac_id": "02402",
+   "platform": "FALKOR",
+   "cruise": "FK181031",
+   "start": "2018-10-31",
+   "end": "2018-11-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02403",
+   "platform": "FALKOR",
+   "cruise": "FK181031",
+   "start": "2018-10-31",
+   "end": "2018-11-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02404",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1606",
+   "start": "2016-06-27",
+   "end": "2016-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02405",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1606",
+   "start": "2016-06-27",
+   "end": "2016-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02406",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1609",
+   "start": "2016-10-06",
+   "end": "2016-10-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02407",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1609",
+   "start": "2016-10-06",
+   "end": "2016-10-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02408",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1610",
+   "start": "2016-10-23",
+   "end": "2016-11-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02409",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1610",
+   "start": "2016-10-23",
+   "end": "2016-11-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02410",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1611",
+   "start": "2016-11-10",
+   "end": "2016-11-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02411",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1611",
+   "start": "2016-11-10",
+   "end": "2016-11-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02412",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1612",
+   "start": "2016-12-04",
+   "end": "2016-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02413",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1612",
+   "start": "2016-12-04",
+   "end": "2016-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02414",
+   "platform": "FALKOR",
+   "cruise": "FK190831",
+   "start": "2019-09-04",
+   "end": "2019-09-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02415",
+   "platform": "FALKOR",
+   "cruise": "FK190831",
+   "start": "2019-08-29",
+   "end": "2019-09-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02416",
+   "platform": "FALKOR",
+   "cruise": "FK190831",
+   "start": "2019-08-29",
+   "end": "2019-09-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02417",
+   "platform": "FALKOR",
+   "cruise": "FK190726",
+   "start": "2019-07-27",
+   "end": "2019-08-26",
+   "status": "404"
+  },
+  {
+   "sac_id": "02418",
+   "platform": "FALKOR",
+   "cruise": "FK190726",
+   "start": "2019-07-27",
+   "end": "2019-08-26",
+   "status": "404"
+  },
+  {
+   "sac_id": "02419",
+   "platform": "FALKOR",
+   "cruise": "FK190726",
+   "start": "2019-07-31",
+   "end": "2019-08-26",
+   "status": "404"
+  },
+  {
+   "sac_id": "02420",
+   "platform": "NANCY FOSTER",
+   "cruise": "NF1502_03",
+   "start": "2015-04-10",
+   "end": "2015-06-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02421",
+   "platform": "NANCY FOSTER",
+   "cruise": "NF1502_03",
+   "start": "2015-04-10",
+   "end": "2015-06-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02422",
+   "platform": "NANCY FOSTER",
+   "cruise": "NF1602_03",
+   "start": "2016-05-10",
+   "end": "2016-05-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02423",
+   "platform": "F.G. WALTON SMITH",
+   "cruise": "WS176135",
+   "start": "2017-05-15",
+   "end": "2017-06-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02424",
+   "platform": "REVELLE",
+   "cruise": "RR1815",
+   "start": "2018-10-25",
+   "end": "2018-11-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02425",
+   "platform": "REVELLE",
+   "cruise": "RR1815",
+   "start": "2018-10-25",
+   "end": "2018-11-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02426",
+   "platform": "REVELLE",
+   "cruise": "RR1815",
+   "start": "2018-10-25",
+   "end": "2018-11-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02427",
+   "platform": "REVELLE",
+   "cruise": "RR1814",
+   "start": "2018-09-19",
+   "end": "2018-10-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02428",
+   "platform": "REVELLE",
+   "cruise": "RR1814",
+   "start": "2018-09-19",
+   "end": "2018-10-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02429",
+   "platform": "REVELLE",
+   "cruise": "RR1814",
+   "start": "2018-09-19",
+   "end": "2018-10-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02430",
+   "platform": "FALKOR",
+   "cruise": "FK191012",
+   "start": "2019-10-12",
+   "end": "2019-10-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02431",
+   "platform": "FALKOR",
+   "cruise": "FK191012",
+   "start": "2019-10-12",
+   "end": "2019-10-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02432",
+   "platform": "FALKOR",
+   "cruise": "FK191012",
+   "start": "2019-10-12",
+   "end": "2019-10-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02433",
+   "platform": "FALKOR",
+   "cruise": "FK191031",
+   "start": "2019-11-04",
+   "end": "2019-11-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02434",
+   "platform": "FALKOR",
+   "cruise": "FK191031",
+   "start": "2019-11-04",
+   "end": "2019-11-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02435",
+   "platform": "FALKOR",
+   "cruise": "FK191120",
+   "start": "2019-11-21",
+   "end": "2019-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02436",
+   "platform": "FALKOR",
+   "cruise": "FK191120",
+   "start": "2019-11-21",
+   "end": "2019-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02437",
+   "platform": "FALKOR",
+   "cruise": "FK191120",
+   "start": "2019-11-21",
+   "end": "2019-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02438",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1701",
+   "start": "2016-12-31",
+   "end": "2017-02-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02439",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1701",
+   "start": "2016-12-31",
+   "end": "2017-02-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02440",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1702",
+   "start": "2017-02-15",
+   "end": "2017-03-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02441",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1702",
+   "start": "2017-02-15",
+   "end": "2017-03-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02442",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1703",
+   "start": "2017-03-26",
+   "end": "2017-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02443",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1703",
+   "start": "2017-03-26",
+   "end": "2017-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02444",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1704",
+   "start": "2017-04-14",
+   "end": "2017-05-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02445",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1704",
+   "start": "2017-04-14",
+   "end": "2017-05-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02446",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1706",
+   "start": "2017-07-13",
+   "end": "2017-08-07",
+   "status": "404"
+  },
+  {
+   "sac_id": "02447",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1706",
+   "start": "2017-07-13",
+   "end": "2017-08-07",
+   "status": "404"
+  },
+  {
+   "sac_id": "02448",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1707",
+   "start": "2017-08-12",
+   "end": "2017-09-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02449",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1707",
+   "start": "2017-08-12",
+   "end": "2017-09-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02450",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1708",
+   "start": "2017-09-09",
+   "end": "2017-09-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02451",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1708",
+   "start": "2017-09-09",
+   "end": "2017-09-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02452",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1709",
+   "start": "2017-10-03",
+   "end": "2017-10-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02453",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1709",
+   "start": "2017-10-03",
+   "end": "2017-10-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02454",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1710",
+   "start": "2017-10-21",
+   "end": "2017-11-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02455",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1710",
+   "start": "2017-10-21",
+   "end": "2017-11-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02456",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1711",
+   "start": "2017-11-15",
+   "end": "2017-11-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02457",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1711",
+   "start": "2017-11-15",
+   "end": "2017-11-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02458",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1712",
+   "start": "2017-12-09",
+   "end": "2017-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02459",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1712",
+   "start": "2017-12-09",
+   "end": "2017-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02460",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1801",
+   "start": "2017-12-31",
+   "end": "2018-02-11",
+   "status": "404"
+  },
+  {
+   "sac_id": "02461",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1801",
+   "start": "2017-12-31",
+   "end": "2018-02-11",
+   "status": "404"
+  },
+  {
+   "sac_id": "02462",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1802",
+   "start": "2018-02-17",
+   "end": "2018-03-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02463",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1802",
+   "start": "2018-02-17",
+   "end": "2018-03-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02464",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1803",
+   "start": "2018-03-25",
+   "end": "2018-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02465",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1803",
+   "start": "2018-03-25",
+   "end": "2018-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02466",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1804",
+   "start": "2018-04-14",
+   "end": "2018-05-13",
+   "status": "404"
+  },
+  {
+   "sac_id": "02467",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1804",
+   "start": "2018-04-14",
+   "end": "2018-05-13",
+   "status": "404"
+  },
+  {
+   "sac_id": "02468",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1805",
+   "start": "2018-05-20",
+   "end": "2018-06-18",
+   "status": "404"
+  },
+  {
+   "sac_id": "02469",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1805",
+   "start": "2018-05-20",
+   "end": "2018-06-18",
+   "status": "404"
+  },
+  {
+   "sac_id": "02470",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1808",
+   "start": "2018-10-03",
+   "end": "2018-10-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02471",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1808",
+   "start": "2018-10-03",
+   "end": "2018-10-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02472",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1809",
+   "start": "2018-10-22",
+   "end": "2018-11-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02473",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1809",
+   "start": "2018-10-22",
+   "end": "2018-11-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02474",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1810",
+   "start": "2018-11-08",
+   "end": "2018-12-01",
+   "status": "404"
+  },
+  {
+   "sac_id": "02475",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1810",
+   "start": "2018-11-08",
+   "end": "2018-12-01",
+   "status": "404"
+  },
+  {
+   "sac_id": "02476",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1811",
+   "start": "2018-12-08",
+   "end": "2018-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02477",
+   "platform": "LAURENCE M. GOULD",
+   "cruise": "LG1811",
+   "start": "2018-12-08",
+   "end": "2018-12-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02478",
+   "platform": "RON BROWN",
+   "cruise": "RB1606_LEG2",
+   "start": "2017-01-01",
+   "end": "2017-02-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02479",
+   "platform": "RON BROWN",
+   "cruise": "RB1606_LEG2",
+   "start": "2017-01-01",
+   "end": "2017-02-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02480",
+   "platform": "RON BROWN",
+   "cruise": "RB2002",
+   "start": "2020-02-21",
+   "end": "2020-04-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02481",
+   "platform": "RON BROWN",
+   "cruise": "RB2002",
+   "start": "2020-02-21",
+   "end": "2020-04-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02482",
+   "platform": "PELICAN",
+   "cruise": "PE1928",
+   "start": "2019-06-12",
+   "end": "2019-06-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02483",
+   "platform": "PELICAN",
+   "cruise": "PE1928",
+   "start": "2019-06-12",
+   "end": "2019-06-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02484",
+   "platform": "PELICAN",
+   "cruise": "PE1928",
+   "start": "2019-06-12",
+   "end": "2019-06-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02485",
+   "platform": "PELICAN",
+   "cruise": "PE1928",
+   "start": "2019-06-12",
+   "end": "2019-06-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02486",
+   "platform": "NEIL ARMSTRONG",
+   "cruise": "AR30-04",
+   "start": "2018-07-02",
+   "end": "2018-07-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02487",
+   "platform": "NEIL ARMSTRONG",
+   "cruise": "AR30-04",
+   "start": "2018-07-02",
+   "end": "2018-07-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02488",
+   "platform": "NEIL ARMSTRONG",
+   "cruise": "AR30-04",
+   "start": "2018-07-02",
+   "end": "2018-07-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02489",
+   "platform": "ENDEAVOR",
+   "cruise": "EN620",
+   "start": "2018-08-19",
+   "end": "2018-09-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02490",
+   "platform": "ENDEAVOR",
+   "cruise": "EN620",
+   "start": "2018-08-19",
+   "end": "2018-08-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02491",
+   "platform": "ENDEAVOR",
+   "cruise": "EN620",
+   "start": "2018-08-19",
+   "end": "2018-09-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02492",
+   "platform": "ENDEAVOR",
+   "cruise": "EN642",
+   "start": "2019-07-21",
+   "end": "2019-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02493",
+   "platform": "ENDEAVOR",
+   "cruise": "EN642",
+   "start": "2019-07-21",
+   "end": "2019-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02494",
+   "platform": "ENDEAVOR",
+   "cruise": "EN642",
+   "start": "2019-07-21",
+   "end": "2019-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02495",
+   "platform": "USCGC HEALY",
+   "cruise": "HLY1702",
+   "start": "2017-08-26",
+   "end": "2017-09-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02496",
+   "platform": "USCGC HEALY",
+   "cruise": "HLY1702",
+   "start": "2017-08-26",
+   "end": "2017-09-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02497",
+   "platform": "USCGC HEALY",
+   "cruise": "HLY1801",
+   "start": "2018-08-08",
+   "end": "2018-08-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02498",
+   "platform": "USCGC HEALY",
+   "cruise": "HLY1801",
+   "start": "2018-08-08",
+   "end": "2018-08-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02499",
+   "platform": "ATLANTIS",
+   "cruise": "AT26_26",
+   "start": "2014-12-31",
+   "end": "2015-01-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02500",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-07",
+   "start": "2017-01-01",
+   "end": "2017-01-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02501",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-07",
+   "start": "2017-01-01",
+   "end": "2017-01-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02502",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-07",
+   "start": "2017-01-01",
+   "end": "2017-01-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02503",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-08",
+   "start": "2017-01-16",
+   "end": "2017-02-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02504",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-08",
+   "start": "2017-01-16",
+   "end": "2017-02-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02505",
+   "platform": "ATLANTIS",
+   "cruise": "AT37-08",
+   "start": "2017-01-16",
+   "end": "2017-02-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02506",
+   "platform": "KILO MOANA",
+   "cruise": "KM1415",
+   "start": "2014-07-07",
+   "end": "2014-07-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02507",
+   "platform": "KILO MOANA",
+   "cruise": "KM1415",
+   "start": "2014-07-07",
+   "end": "2014-07-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02508",
+   "platform": "KILO MOANA",
+   "cruise": "KM1415",
+   "start": "2014-07-07",
+   "end": "2014-07-17",
+   "status": "404"
+  },
+  {
+   "sac_id": "02509",
+   "platform": "KILO MOANA",
+   "cruise": "KM1416",
+   "start": "2014-07-19",
+   "end": "2014-08-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02510",
+   "platform": "KILO MOANA",
+   "cruise": "KM1416",
+   "start": "2014-07-19",
+   "end": "2014-08-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02511",
+   "platform": "KILO MOANA",
+   "cruise": "KM1416",
+   "start": "2014-07-19",
+   "end": "2014-08-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02512",
+   "platform": "KILO MOANA",
+   "cruise": "KM1417",
+   "start": "2014-08-09",
+   "end": "2014-08-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02513",
+   "platform": "KILO MOANA",
+   "cruise": "KM1417",
+   "start": "2014-08-09",
+   "end": "2014-08-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02514",
+   "platform": "KILO MOANA",
+   "cruise": "KM1417",
+   "start": "2014-08-09",
+   "end": "2014-08-22",
+   "status": "404"
+  },
+  {
+   "sac_id": "02515",
+   "platform": "KILO MOANA",
+   "cruise": "KM1606",
+   "start": "2016-04-09",
+   "end": "2016-05-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02516",
+   "platform": "KILO MOANA",
+   "cruise": "KM1606",
+   "start": "2016-04-09",
+   "end": "2016-05-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02517",
+   "platform": "KILO MOANA",
+   "cruise": "KM1606",
+   "start": "2016-04-09",
+   "end": "2016-05-20",
+   "status": "404"
+  },
+  {
+   "sac_id": "02518",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "cruise": "KK1607",
+   "start": "2016-05-09",
+   "end": "2016-05-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02519",
+   "platform": "MARCUS G. LANGSETH",
+   "cruise": "MGL1115",
+   "start": "2011-11-26",
+   "end": "2011-12-29",
+   "status": "404"
+  },
+  {
+   "sac_id": "02520",
+   "platform": "MARCUS G. LANGSETH",
+   "cruise": "MGL1115",
+   "start": "2011-11-26",
+   "end": "2011-12-29",
+   "status": "404"
+  },
+  {
+   "sac_id": "02521",
+   "platform": "MARCUS G. LANGSETH",
+   "cruise": "MGL1703",
+   "start": "2017-04-13",
+   "end": "2017-05-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02522",
+   "platform": "MARCUS G. LANGSETH",
+   "cruise": "MGL1703",
+   "start": "2017-04-13",
+   "end": "2017-05-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02523",
+   "platform": "POINT SUR",
+   "cruise": "PS1240",
+   "start": "2012-11-29",
+   "end": "2013-01-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02524",
+   "platform": "POINT SUR",
+   "cruise": "PS1240",
+   "start": "2012-11-29",
+   "end": "2013-01-02",
+   "status": "404"
+  },
+  {
+   "sac_id": "02525",
+   "platform": "POINT SUR",
+   "cruise": "PS1240",
+   "start": "2012-11-29",
+   "end": "2013-01-06",
+   "status": "404"
+  },
+  {
+   "sac_id": "02526",
+   "platform": "POINT SUR",
+   "cruise": "PS1307",
+   "start": "2013-03-22",
+   "end": "2013-04-12",
+   "status": "404"
+  },
+  {
+   "sac_id": "02527",
+   "platform": "POINT SUR",
+   "cruise": "PS1307",
+   "start": "2013-03-22",
+   "end": "2013-04-12",
+   "status": "404"
+  },
+  {
+   "sac_id": "02528",
+   "platform": "POINT SUR",
+   "cruise": "PS1307",
+   "start": "2013-03-22",
+   "end": "2013-04-12",
+   "status": "404"
+  },
+  {
+   "sac_id": "02529",
+   "platform": "POINT SUR",
+   "cruise": "PS1706",
+   "start": "2016-09-18",
+   "end": "2016-09-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02530",
+   "platform": "POINT SUR",
+   "cruise": "PS1706",
+   "start": "2016-09-18",
+   "end": "2016-09-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02531",
+   "platform": "POINT SUR",
+   "cruise": "PS1706",
+   "start": "2016-09-18",
+   "end": "2016-09-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02532",
+   "platform": "POINT SUR",
+   "cruise": "PS1828",
+   "start": "2018-06-21",
+   "end": "2018-06-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02533",
+   "platform": "POINT SUR",
+   "cruise": "PS1828",
+   "start": "2018-06-21",
+   "end": "2018-06-28",
+   "status": "404"
+  },
+  {
+   "sac_id": "02534",
+   "platform": "MELVILLE",
+   "cruise": "MV1218",
+   "start": "2012-12-19",
+   "end": "2013-01-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02535",
+   "platform": "MELVILLE",
+   "cruise": "MV1218",
+   "start": "2012-12-19",
+   "end": "2013-01-14",
+   "status": "404"
+  },
+  {
+   "sac_id": "02536",
+   "platform": "RON BROWN",
+   "cruise": "RB1702_LEG2",
+   "start": "2017-05-09",
+   "end": "2017-05-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02537",
+   "platform": "RON BROWN",
+   "cruise": "RB1702_LEG2",
+   "start": "2017-05-09",
+   "end": "2017-05-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02538",
+   "platform": "RON BROWN",
+   "cruise": "RB1703_LEG1",
+   "start": "2017-05-28",
+   "end": "2017-05-31",
+   "status": "404"
+  },
+  {
+   "sac_id": "02539",
+   "platform": "RON BROWN",
+   "cruise": "RB1703_LEG1",
+   "start": "2017-05-31",
+   "end": "2017-06-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02540",
+   "platform": "RON BROWN",
+   "cruise": "RB1401",
+   "start": "2014-02-28",
+   "end": "2014-03-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02541",
+   "platform": "RON BROWN",
+   "cruise": "RB1401",
+   "start": "2014-02-28",
+   "end": "2014-03-13",
+   "status": "404"
+  },
+  {
+   "sac_id": "02542",
+   "platform": "RON BROWN",
+   "cruise": "RB1402",
+   "start": "2014-03-23",
+   "end": "2014-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02543",
+   "platform": "RON BROWN",
+   "cruise": "RB1402",
+   "start": "2014-03-23",
+   "end": "2014-04-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02544",
+   "platform": "POINT SUR",
+   "cruise": "PS1806",
+   "start": "2017-08-17",
+   "end": "2017-09-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02545",
+   "platform": "POINT SUR",
+   "cruise": "PS1806",
+   "start": "2017-08-17",
+   "end": "2017-09-04",
+   "status": "404"
+  },
+  {
+   "sac_id": "02546",
+   "platform": "REVELLE",
+   "cruise": "RR1610",
+   "start": "2016-08-14",
+   "end": "2016-09-23",
+   "status": "404"
+  },
+  {
+   "sac_id": "02547",
+   "platform": "REVELLE",
+   "cruise": "RR1610",
+   "start": "2016-08-14",
+   "end": "2016-09-23",
+   "status": "404"
+  },
+  {
+   "sac_id": "02548",
+   "platform": "REVELLE",
+   "cruise": "RR1610",
+   "start": "2016-08-14",
+   "end": "2016-09-23",
+   "status": "404"
+  },
+  {
+   "sac_id": "02549",
+   "platform": "SIKULIAQ",
+   "cruise": "SKQ201400L601",
+   "start": "2014-09-27",
+   "end": "2014-10-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02550",
+   "platform": "SIKULIAQ",
+   "cruise": "SKQ201400L601",
+   "start": "2014-09-27",
+   "end": "2014-10-21",
+   "status": "404"
+  },
+  {
+   "sac_id": "02551",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN188",
+   "start": "2005-12-03",
+   "end": "2006-01-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02552",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN188",
+   "start": "2005-12-03",
+   "end": "2006-01-09",
+   "status": "404"
+  },
+  {
+   "sac_id": "02553",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN188_TRANSIT",
+   "start": "2005-11-22",
+   "end": "2005-12-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02554",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN188_TRANSIT",
+   "start": "2005-11-22",
+   "end": "2005-12-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02555",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN189",
+   "start": "2006-01-31",
+   "end": "2006-02-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02556",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN189",
+   "start": "2006-01-29",
+   "end": "2006-02-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02557",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN320",
+   "start": "2015-04-06",
+   "end": "2015-05-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02558",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN320",
+   "start": "2015-04-06",
+   "end": "2015-05-08",
+   "status": "404"
+  },
+  {
+   "sac_id": "02559",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN340",
+   "start": "2016-03-01",
+   "end": "2016-04-18",
+   "status": "404"
+  },
+  {
+   "sac_id": "02560",
+   "platform": "THOMPSON,THOMAS G.",
+   "cruise": "TN340",
+   "start": "2016-03-01",
+   "end": "2016-04-18",
+   "status": "404"
+  },
+  {
+   "sac_id": "02561",
+   "platform": "FALKOR",
+   "cruise": "FK200122",
+   "start": "2020-01-22",
+   "end": "2020-01-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02562",
+   "platform": "FALKOR",
+   "cruise": "FK200122",
+   "start": "2020-01-22",
+   "end": "2020-01-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02563",
+   "platform": "FALKOR",
+   "cruise": "FK200122",
+   "start": "2020-01-22",
+   "end": "2020-01-24",
+   "status": "404"
+  },
+  {
+   "sac_id": "02564",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "cruise": "KK1404",
+   "start": "2014-05-30",
+   "end": "2014-06-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02565",
+   "platform": "FALKOR",
+   "cruise": "FK200126",
+   "start": "2020-01-25",
+   "end": "2020-02-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02566",
+   "platform": "FALKOR",
+   "cruise": "FK200126",
+   "start": "2020-01-25",
+   "end": "2020-02-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02567",
+   "platform": "FALKOR",
+   "cruise": "FK200126",
+   "start": "2020-01-25",
+   "end": "2020-02-25",
+   "status": "404"
+  },
+  {
+   "sac_id": "02568",
+   "platform": "MELVILLE",
+   "cruise": "ME05TUIM09",
+   "start": "2005-07-11",
+   "end": "2005-07-19",
+   "status": "404"
+  },
+  {
+   "sac_id": "02569",
+   "platform": "MELVILLE",
+   "cruise": "ME05TUIM09",
+   "start": "2005-07-15",
+   "end": "2005-07-18",
+   "status": "404"
+  },
+  {
+   "sac_id": "02570",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "cruise": "KK0514",
+   "start": "2005-08-12",
+   "end": "2005-08-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02571",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "cruise": "KK0518",
+   "start": "2005-12-11",
+   "end": "2005-12-16",
+   "status": "404"
+  },
+  {
+   "sac_id": "02572",
+   "platform": "FALKOR",
+   "cruise": "FK200308",
+   "start": "2020-03-10",
+   "end": "2020-04-15",
+   "status": "404"
+  },
+  {
+   "sac_id": "02573",
+   "platform": "FALKOR",
+   "cruise": "FK200308",
+   "start": "2020-03-10",
+   "end": "2020-04-15",
+   "status": "404"
+  },
+  {
+   "sac_id": "02574",
+   "platform": "FALKOR",
+   "cruise": "FK200308",
+   "start": "2020-03-07",
+   "end": "2020-04-15",
+   "status": "404"
+  },
+  {
+   "sac_id": "02575",
+   "platform": "FALKOR",
+   "cruise": "FK200429",
+   "start": "2020-04-29",
+   "end": "2020-05-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02576",
+   "platform": "FALKOR",
+   "cruise": "FK200429",
+   "start": "2020-04-29",
+   "end": "2020-05-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02577",
+   "platform": "FALKOR",
+   "cruise": "FK200429",
+   "start": "2020-04-29",
+   "end": "2020-05-10",
+   "status": "404"
+  },
+  {
+   "sac_id": "02578",
+   "platform": "FALKOR",
+   "cruise": "FK200802",
+   "start": "2020-08-01",
+   "end": "2020-08-29",
+   "status": "404"
+  },
+  {
+   "sac_id": "02579",
+   "platform": "FALKOR",
+   "cruise": "FK200802",
+   "start": "2020-08-01",
+   "end": "2020-08-29",
+   "status": "404"
+  },
+  {
+   "sac_id": "02580",
+   "platform": "FALKOR",
+   "cruise": "FK200802",
+   "start": "2020-07-31",
+   "end": "2020-08-29",
+   "status": "404"
+  },
+  {
+   "sac_id": "02581",
+   "platform": "FALKOR",
+   "cruise": "FK200930",
+   "start": "2020-10-01",
+   "end": "2020-10-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02582",
+   "platform": "FALKOR",
+   "cruise": "FK200930",
+   "start": "2020-10-01",
+   "end": "2020-10-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02583",
+   "platform": "FALKOR",
+   "cruise": "FK200930",
+   "start": "2020-09-29",
+   "end": "2020-10-27",
+   "status": "404"
+  },
+  {
+   "sac_id": "02584",
+   "platform": "PELICAN",
+   "cruise": "PE2006",
+   "start": "2019-09-21",
+   "end": "2019-10-03",
+   "status": "404"
+  },
+  {
+   "sac_id": "02585",
+   "platform": "PELICAN",
+   "cruise": "PE2006",
+   "start": "2019-09-21",
+   "end": "2019-10-03",
+   "status": "404"
+  }
+ ]
+}

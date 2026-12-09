@@ -182,7 +182,7 @@ def split_by_year(records: list[dict]) -> tuple[dict, dict]:
             cid = "" if props.get("cruise_id") is None else str(props.get("cruise_id"))
             prev = latest.get(vid)
             if cid and (prev is None or rank > prev["_rank"]):
-                latest[vid] = {
+                row = {
                     "_rank": rank,
                     "cruise_id": cid,
                     "year": rank[0],
@@ -190,6 +190,13 @@ def split_by_year(records: list[dict]) -> tuple[dict, dict]:
                     "source": rec["source"],
                     "label": rec["label"],
                 }
+                url = props.get("url")
+                if isinstance(url, str) and url.startswith("https://") and len(url) <= 300:
+                    row["url"] = url
+                sac = props.get("sac_id")
+                if isinstance(sac, str) and re.fullmatch(r"\d{5}", sac):
+                    row["sac_id"] = sac
+                latest[vid] = row
         if not any(by_year.values()):
             continue
         provenance = collection.get("source")
@@ -418,8 +425,61 @@ def report_sizes(root: Path, files: dict[str, str]) -> None:
     )
 
 
+def slices_from_jasadcp(root: Path) -> list[dict]:
+    """One record per ship from data/jasadcp_tracks/yYYYY.js.
+
+    Unconfirmed files are not read. A missing directory yields no records,
+    so a checkout without the JASADCP import still builds the R2R year files.
+    """
+    directory = root / "data" / "jasadcp_tracks"
+    if not directory.is_dir():
+        return []
+    by_vid: dict[str, list] = {}
+    generated = ""
+    tolerance = None
+    for path in sorted(directory.glob("y*.js")):
+        if not re.fullmatch(r"y\d{4}\.js", path.name):
+            continue
+        text = path.read_text(encoding="utf-8")
+        mark = text.find('window.RV_JASADCP_TRACKS["')
+        if mark < 0:
+            raise ValueError("missing JASADCP assignment in " + path.name)
+        brace = text.find("{", mark)
+        doc, _end = json.JSONDecoder().raw_decode(text[brace:])
+        if isinstance(doc.get("generated"), str):
+            generated = doc["generated"]
+        if isinstance(doc.get("tolerance_deg"), (int, float)) and not isinstance(doc.get("tolerance_deg"), bool):
+            tolerance = doc["tolerance_deg"]
+        for feat in doc.get("features") or []:
+            if not isinstance(feat, dict):
+                continue
+            vid = str((feat.get("properties") or {}).get("vessel_id") or "")
+            if not VID_RE.fullmatch(vid):
+                raise ValueError("bad vessel id in " + path.name + ": " + vid)
+            by_vid.setdefault(vid, []).append(feat)
+    records = []
+    for vid in sorted(by_vid):
+        collection = {
+            "type": "FeatureCollection",
+            "source": "JASADCP shipboard ADCP inventory, simplified",
+            "generated": generated or "1970-01-01",
+            "features": by_vid[vid],
+        }
+        if tolerance is not None:
+            collection["tolerance_deg"] = tolerance
+        records.append(
+            {
+                "vessel_id": vid,
+                "source": "jasadcp",
+                "label": "JASADCP shipboard ADCP cruise track",
+                "collection": collection,
+            }
+        )
+    return records
+
+
 def run(root: Path, check: bool) -> int:
-    records = slices_from_index(root)
+    records = slices_from_index(root) + slices_from_jasadcp(root)
     files = build_files(records)
     report_sizes(root, files)
     if check:
@@ -513,6 +573,11 @@ def self_test() -> int:
                     years.add(year)
         ok("live menu years match year properties", set(live_buckets) == years)
         ok("1986 to 1988 stay absent when the tracks omit them", all(y not in live_buckets for y in (1986, 1987, 1988)))
+        jas_records = slices_from_jasadcp(root)
+        if jas_records:
+            ok("JASADCP slices use their own source key", all(rec["source"] == "jasadcp" and rec["label"].startswith("JASADCP") for rec in jas_records))
+            joined, _joined_latest = split_by_year(live + jas_records)
+            ok("JASADCP fills a year the R2R tracks omit", any(year in joined for year in (1986, 1987, 1988)))
         bad_place = 0
         index_by_source: dict[tuple, dict[int, set]] = {}
         for year, vessels in live_buckets.items():

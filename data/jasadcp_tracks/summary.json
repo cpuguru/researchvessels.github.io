@@ -1,0 +1,779 @@
+{
+ "generated": "2026-12-09",
+ "sac_rows": 2569,
+ "platforms": 76,
+ "missing_cru": 187,
+ "missing_by_status": {
+  "404": 186,
+  "empty": 1
+ },
+ "imported": 963,
+ "uncertain": 0,
+ "overlap_skipped": 696,
+ "no_usable_cru": 89,
+ "bad_geometry": 0,
+ "duplicate_sonar_groups": 478,
+ "unresolved_platforms": {
+  "KAIYO (49XK)": 18,
+  "THOMAS G. THOMPSON": 6,
+  "THOMPSON,THOMAS G.": 61
+ },
+ "unmapped_platforms": {
+  "FIRST JUPITER": 25,
+  "LE NOROIT": 2,
+  "M.V. OLEANDER (COM": 43,
+  "MS NORRONA (RO-RO/": 10
+ },
+ "ties": 350,
+ "ties_by_basis": {
+  "adcp_cruises.json:r2r_url": 10,
+  "adcp_cruises.json:r2r_url+jasadcp_inventory:CRUISE": 202,
+  "jasadcp_inventory:CRUISE": 138
+ },
+ "ties_track_imported": 22,
+ "ties_track_not_imported": 328,
+ "review_pairs": 1862,
+ "bytes": {
+  "cru_downloaded": 28647920,
+  "cru_chosen_for_imported": 10709584,
+  "committed_js": 3491580,
+  "committed_js_gzip": 1031431
+ },
+ "by_ship": {
+  "MV-0037": {
+   "name": "Albatross IV",
+   "mapping": "name",
+   "cruises": 5,
+   "years": {
+    "1997": 2,
+    "1998": 2,
+    "1999": 1
+   }
+  },
+  "MV-0043": {
+   "name": "Algoa",
+   "mapping": "name",
+   "cruises": 1,
+   "years": {
+    "2015": 1
+   }
+  },
+  "MV-0051": {
+   "name": "Alpha Crucis",
+   "mapping": "confirmed",
+   "cruises": 120,
+   "years": {
+    "1992": 12,
+    "1993": 12,
+    "1986": 1,
+    "1988": 3,
+    "1991": 4,
+    "1994": 17,
+    "1989": 7,
+    "1990": 7,
+    "1995": 10,
+    "1996": 11,
+    "1985": 3,
+    "1997": 14,
+    "1998": 16,
+    "1999": 3
+   }
+  },
+  "MV-0052": {
+   "name": "Alpha Helix",
+   "mapping": "name",
+   "cruises": 6,
+   "years": {
+    "1991": 6
+   }
+  },
+  "MV-0110": {
+   "name": "Atlantic Explorer",
+   "mapping": "name",
+   "cruises": 1,
+   "years": {
+    "2016": 1
+   }
+  },
+  "MV-0118": {
+   "name": "Aurora Australis",
+   "mapping": "name",
+   "cruises": 8,
+   "years": {
+    "1994": 1,
+    "1995": 1,
+    "1996": 2,
+    "1997": 1,
+    "1998": 2,
+    "1999": 1
+   }
+  },
+  "MV-0225": {
+   "name": "Columbus Iselin",
+   "mapping": "name",
+   "cruises": 1,
+   "years": {
+    "1993": 1
+   }
+  },
+  "MV-0247": {
+   "name": "David Starr Jordan",
+   "mapping": "name",
+   "cruises": 25,
+   "years": {
+    "1998": 4,
+    "1997": 4,
+    "1999": 2,
+    "1994": 2,
+    "2000": 1,
+    "2001": 2,
+    "2002": 2,
+    "2003": 1,
+    "2004": 3,
+    "1995": 2,
+    "1996": 1,
+    "2007": 1
+   }
+  },
+  "MV-0263": {
+   "name": "Discovery",
+   "mapping": "name",
+   "cruises": 14,
+   "years": {
+    "1992": 2,
+    "1987": 1,
+    "1995": 2,
+    "1993": 1,
+    "1994": 2,
+    "1997": 1,
+    "1998": 1,
+    "2004": 3,
+    "2009": 1
+   }
+  },
+  "MV-0285": {
+   "name": "Edwin Link",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1996": 1,
+    "1999": 2
+   }
+  },
+  "MV-0295": {
+   "name": "Endeavor",
+   "mapping": "name",
+   "cruises": 46,
+   "years": {
+    "1995": 12,
+    "1997": 13,
+    "1996": 5,
+    "2001": 1,
+    "2002": 2,
+    "1999": 9,
+    "2007": 3,
+    "2009": 1
+   }
+  },
+  "MV-0311": {
+   "name": "Falkor",
+   "mapping": "name",
+   "cruises": 2,
+   "years": {
+    "2014": 2
+   }
+  },
+  "MV-0334": {
+   "name": "Franklin (sold to Tiger Marine Systems)",
+   "mapping": "name",
+   "cruises": 20,
+   "years": {
+    "1992": 3,
+    "1993": 3,
+    "1995": 3,
+    "1990": 1,
+    "1991": 2,
+    "1994": 3,
+    "1998": 1,
+    "1989": 1,
+    "1996": 3
+   }
+  },
+  "MV-0384": {
+   "name": "Gyre",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1993": 1,
+    "1994": 2
+   }
+  },
+  "MV-0398": {
+   "name": "Healy",
+   "mapping": "name",
+   "cruises": 2,
+   "years": {
+    "2015": 2
+   }
+  },
+  "MV-0409": {
+   "name": "Hi'Ialakai",
+   "mapping": "name",
+   "cruises": 14,
+   "years": {
+    "2006": 3,
+    "2008": 2,
+    "2012": 4,
+    "2010": 1,
+    "2017": 4
+   }
+  },
+  "MV-0449": {
+   "name": "J. W. Powell",
+   "mapping": "name",
+   "cruises": 6,
+   "years": {
+    "1992": 2,
+    "1993": 3,
+    "1994": 1
+   }
+  },
+  "MV-0456": {
+   "name": "James Clark Ross",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1995": 1,
+    "1993": 1,
+    "1996": 1
+   }
+  },
+  "MV-0476": {
+   "name": "John P. Tully (CCGS)",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1994": 3
+   }
+  },
+  "MV-0477": {
+   "name": "John V. Vickers",
+   "mapping": "name",
+   "cruises": 4,
+   "years": {
+    "1992": 3,
+    "1993": 1
+   }
+  },
+  "MV-0497": {
+   "name": "Ka`imikai-O-Kanaloa",
+   "mapping": "name",
+   "cruises": 30,
+   "years": {
+    "1999": 6,
+    "2006": 1,
+    "2011": 2,
+    "2010": 4,
+    "2014": 1,
+    "2016": 3,
+    "2015": 6,
+    "2017": 5,
+    "2018": 2
+   }
+  },
+  "MV-0524": {
+   "name": "Kilo Moana",
+   "mapping": "name",
+   "cruises": 10,
+   "years": {
+    "2004": 4,
+    "2007": 1,
+    "2013": 1,
+    "2018": 4
+   }
+  },
+  "MV-0527": {
+   "name": "Knorr",
+   "mapping": "name",
+   "cruises": 26,
+   "years": {
+    "1992": 7,
+    "1993": 1,
+    "1994": 2,
+    "1995": 10,
+    "1996": 2,
+    "1997": 4
+   }
+  },
+  "MV-0544": {
+   "name": "L'Atalante",
+   "mapping": "name",
+   "cruises": 5,
+   "years": {
+    "1993": 2,
+    "1995": 2,
+    "2004": 1
+   }
+  },
+  "MV-0560": {
+   "name": "Laurence M. Gould",
+   "mapping": "name",
+   "cruises": 9,
+   "years": {
+    "1999": 1,
+    "2004": 1,
+    "2011": 1,
+    "2012": 3,
+    "2009": 1,
+    "2014": 2
+   }
+  },
+  "MV-0562": {
+   "name": "Le Suroit",
+   "mapping": "name",
+   "cruises": 1,
+   "years": {
+    "2003": 1
+   }
+  },
+  "MV-0594": {
+   "name": "Malcolm Baldrige",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1995": 2,
+    "1989": 1
+   }
+  },
+  "MV-0605": {
+   "name": "Marion Dufresne",
+   "mapping": "name",
+   "cruises": 28,
+   "years": {
+    "1993": 1,
+    "1992": 1,
+    "2001": 2,
+    "2004": 3,
+    "2003": 2,
+    "1999": 1,
+    "2000": 3,
+    "2002": 2,
+    "2005": 2,
+    "2006": 1,
+    "2007": 1,
+    "2009": 2,
+    "2011": 3,
+    "2012": 1,
+    "2013": 1,
+    "2014": 1,
+    "2016": 1
+   }
+  },
+  "MV-0614": {
+   "name": "McArthur",
+   "mapping": "name",
+   "cruises": 6,
+   "years": {
+    "1997": 1,
+    "1998": 3,
+    "1999": 1,
+    "2000": 1
+   }
+  },
+  "MV-0620": {
+   "name": "Melville",
+   "mapping": "name",
+   "cruises": 9,
+   "years": {
+    "1995": 1,
+    "1994": 2,
+    "2004": 4,
+    "2003": 1,
+    "2006": 1
+   }
+  },
+  "MV-0622": {
+   "name": "Meteor",
+   "mapping": "name",
+   "cruises": 20,
+   "years": {
+    "1995": 5,
+    "1991": 3,
+    "1992": 4,
+    "1994": 3,
+    "1990": 2,
+    "1997": 2,
+    "1998": 1
+   }
+  },
+  "MV-0629": {
+   "name": "Miller Freeman",
+   "mapping": "name",
+   "cruises": 1,
+   "years": {
+    "1991": 1
+   }
+  },
+  "MV-0632": {
+   "name": "Mirai",
+   "mapping": "name",
+   "cruises": 13,
+   "years": {
+    "2003": 4,
+    "2005": 2,
+    "2007": 3,
+    "2009": 1,
+    "2012": 2,
+    "2013": 1
+   }
+  },
+  "MV-0677": {
+   "name": "Nathaniel B. Palmer",
+   "mapping": "name",
+   "cruises": 7,
+   "years": {
+    "1999": 1,
+    "2002": 1,
+    "2003": 2,
+    "2004": 1,
+    "2012": 1,
+    "2008": 1
+   }
+  },
+  "MV-0695": {
+   "name": "New Horizon",
+   "mapping": "name",
+   "cruises": 25,
+   "years": {
+    "1993": 2,
+    "1994": 1,
+    "1998": 3,
+    "2003": 4,
+    "1995": 2,
+    "1996": 1,
+    "1997": 2,
+    "1999": 2,
+    "2000": 2,
+    "2001": 2,
+    "2002": 2,
+    "2004": 1,
+    "2012": 1
+   }
+  },
+  "MV-0729": {
+   "name": "OCEAN RESEARCHER",
+   "mapping": "confirmed",
+   "cruises": 5,
+   "years": {
+    "1991": 4,
+    "2002": 1
+   }
+  },
+  "MV-0734": {
+   "name": "Ocean Titan",
+   "mapping": "confirmed",
+   "cruises": 96,
+   "years": {
+    "1996": 5,
+    "1997": 7,
+    "1998": 7,
+    "1999": 7,
+    "2000": 7,
+    "2001": 1,
+    "2004": 8,
+    "2005": 7,
+    "2006": 10,
+    "2007": 7,
+    "2008": 9,
+    "2010": 7,
+    "2011": 7,
+    "2012": 3,
+    "2009": 4
+   }
+  },
+  "MV-0741": {
+   "name": "Oceanus",
+   "mapping": "name",
+   "cruises": 39,
+   "years": {
+    "1991": 1,
+    "1992": 3,
+    "1995": 1,
+    "1989": 1,
+    "1993": 2,
+    "1999": 12,
+    "1996": 1,
+    "1997": 7,
+    "1998": 11
+   }
+  },
+  "MV-0764": {
+   "name": "Oscar Elton Sette",
+   "mapping": "name",
+   "cruises": 4,
+   "years": {
+    "2005": 2,
+    "2006": 2
+   }
+  },
+  "MV-0812": {
+   "name": "Point Sur",
+   "mapping": "name",
+   "cruises": 75,
+   "years": {
+    "1997": 6,
+    "1998": 8,
+    "1999": 17,
+    "2000": 1,
+    "2001": 8,
+    "2002": 7,
+    "2003": 7,
+    "2004": 5,
+    "2005": 1,
+    "2006": 6,
+    "2007": 3,
+    "2008": 6
+   }
+  },
+  "MV-0822": {
+   "name": "Polarstern",
+   "mapping": "name",
+   "cruises": 14,
+   "years": {
+    "1990": 1,
+    "1992": 2,
+    "1996": 1,
+    "1993": 1,
+    "1994": 1,
+    "1998": 3,
+    "1999": 2,
+    "2006": 1,
+    "2008": 1,
+    "2009": 1
+   }
+  },
+  "MV-0824": {
+   "name": "Poseidon",
+   "mapping": "name",
+   "cruises": 2,
+   "years": {
+    "1997": 1,
+    "1998": 1
+   }
+  },
+  "MV-0890": {
+   "name": "Robert Gordon Sproul",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "2008": 3
+   }
+  },
+  "MV-0893": {
+   "name": "Roger Revelle",
+   "mapping": "name",
+   "cruises": 7,
+   "years": {
+    "1997": 3,
+    "1998": 2,
+    "2003": 1,
+    "1999": 1
+   }
+  },
+  "MV-0894": {
+   "name": "Ronald H. Brown",
+   "mapping": "name",
+   "cruises": 48,
+   "years": {
+    "1999": 5,
+    "1998": 1,
+    "2001": 6,
+    "2000": 6,
+    "2002": 4,
+    "2003": 3,
+    "2005": 4,
+    "2004": 2,
+    "2007": 5,
+    "2006": 3,
+    "2011": 1,
+    "2013": 3,
+    "2012": 2,
+    "2015": 1,
+    "2016": 1,
+    "2018": 1
+   }
+  },
+  "MV-0960": {
+   "name": "Seward Johnson",
+   "mapping": "name",
+   "cruises": 5,
+   "years": {
+    "1995": 2,
+    "1997": 1,
+    "2006": 1,
+    "2008": 1
+   }
+  },
+  "MV-1003": {
+   "name": "Sonne",
+   "mapping": "name",
+   "cruises": 5,
+   "years": {
+    "1993": 2,
+    "1998": 1,
+    "1997": 2
+   }
+  },
+  "MV-1065": {
+   "name": "Thomas Washington",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1991": 3
+   }
+  },
+  "MV-1083": {
+   "name": "Townsend Cromwell",
+   "mapping": "name",
+   "cruises": 65,
+   "years": {
+    "1993": 9,
+    "1994": 6,
+    "1995": 6,
+    "1996": 7,
+    "1992": 6,
+    "1990": 3,
+    "1991": 1,
+    "1997": 7,
+    "1998": 4,
+    "1999": 9,
+    "2000": 7
+   }
+  },
+  "MV-1134": {
+   "name": "Wecoma",
+   "mapping": "name",
+   "cruises": 53,
+   "years": {
+    "1992": 6,
+    "1993": 2,
+    "1990": 2,
+    "1991": 2,
+    "1997": 3,
+    "1994": 1,
+    "1995": 2,
+    "1996": 1,
+    "2002": 6,
+    "2001": 7,
+    "2000": 6,
+    "2003": 3,
+    "2004": 2,
+    "1998": 5,
+    "1999": 5
+   }
+  },
+  "MV-1153": {
+   "name": "Xiang Yang Hong No. 14",
+   "mapping": "name",
+   "cruises": 6,
+   "years": {
+    "1987": 1,
+    "1988": 2,
+    "1989": 2,
+    "1990": 1
+   }
+  },
+  "MV-1155": {
+   "name": "Xiang Yang Hong No. 5",
+   "mapping": "name",
+   "cruises": 4,
+   "years": {
+    "1992": 2,
+    "1993": 1,
+    "1986": 1
+   }
+  },
+  "MV-1181": {
+   "name": "Discoverer",
+   "mapping": "confirmed",
+   "cruises": 29,
+   "years": {
+    "1994": 6,
+    "1995": 7,
+    "1996": 2,
+    "1993": 6,
+    "1992": 5,
+    "1991": 3
+   }
+  },
+  "MV-1296": {
+   "name": "Ke Xue Yi Hao",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1992": 2,
+    "1993": 1
+   }
+  },
+  "MV-1302": {
+   "name": "SHI YAN 3",
+   "mapping": "name",
+   "cruises": 3,
+   "years": {
+    "1992": 2,
+    "1993": 1
+   }
+  },
+  "MV-1502": {
+   "name": "Hudson",
+   "mapping": "name",
+   "cruises": 14,
+   "years": {
+    "1995": 1,
+    "1996": 1,
+    "1998": 1,
+    "1997": 1,
+    "2013": 4,
+    "2014": 3,
+    "2015": 2,
+    "2016": 1
+   }
+  }
+ },
+ "by_year": {
+  "1985": 3,
+  "1986": 2,
+  "1987": 2,
+  "1988": 5,
+  "1989": 12,
+  "1990": 17,
+  "1991": 30,
+  "1992": 62,
+  "1993": 54,
+  "1994": 53,
+  "1995": 72,
+  "1996": 45,
+  "1997": 82,
+  "1998": 77,
+  "1999": 88,
+  "2000": 34,
+  "2001": 29,
+  "2002": 27,
+  "2003": 29,
+  "2004": 38,
+  "2005": 18,
+  "2006": 29,
+  "2007": 24,
+  "2008": 23,
+  "2009": 11,
+  "2010": 12,
+  "2011": 14,
+  "2012": 17,
+  "2013": 10,
+  "2014": 9,
+  "2015": 12,
+  "2016": 7,
+  "2017": 9,
+  "2018": 7
+ }
+}
