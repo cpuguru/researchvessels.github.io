@@ -679,10 +679,11 @@
   },
   "MV-0087": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 22PL is a current research-vessel code for Providencia, IMO 8003802, call sign HKLO, pennant 155, Colombian Navy oceanographic research vessel. The directory already holds this hull as Arc Providencia MV-0087. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 22PL",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
   },
   "MV-0088": {
    "legacy_status": "active",
@@ -2290,10 +2291,11 @@
   },
   "MV-0277": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 08EH is a current ICES platform code for Dr. Eduardo Holmberg, call sign LRAQ, country Argentina. Platform class is empty on C17 but the code is not deprecated. The directory already holds this hull as MV-0277. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 08EH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/08EH/"
   },
   "MV-0278": {
    "legacy_status": "active",
@@ -2372,10 +2374,11 @@
   },
   "MV-0288": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 08AH is a current research-vessel code for Dr. Bernardo Houssay, the rebuilt Argentine Naval Prefecture oceanographic motorsailer, call sign L2EF, MMSI 701006249, commissioned 2012. The directory already holds this hull as El Austral MV-0288. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 08AH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
   },
   "MV-0289": {
    "legacy_status": "active",
@@ -7815,10 +7818,11 @@
   },
   "MV-0937": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 BHSS is a current research-vessel code for Sea Surveyor, IMO 7813901, call sign C6QL6. The directory already holds this hull as Sea Surveyor (GSL) MV-0937. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 BHSS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
   },
   "MV-0938": {
    "legacy_status": "active",
@@ -9288,10 +9292,11 @@
   },
   "MV-1112": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 20VD is a current research-vessel code for Vidal Gormaz, call sign CCVG, former Thomas Washington. The directory already holds this hull as MV-1112. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 20VD",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
   },
   "MV-1113": {
    "legacy_status": "active",
@@ -12597,6 +12602,118 @@
    "status_date": "1997",
    "status_source": "NERC C17 61T2",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/61T2/"
+  },
+  "MV-1515": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 CVIS is a current research-vessel code. Islandia is 22.5 m, built 1993, call sign D4DJ, port of registry Mindelo, operated by INDP. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 CVIS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+  },
+  "MV-1516": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 ICCO is a current research-vessel code. La Coryphène is the IRD coastal research vessel based in Abidjan, length 11 m, commissioned 1955. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 ICCO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+  },
+  "MV-1517": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 PRST is a current research-vessel code. Sultana is 12.8 m, operated by the University of Puerto Rico Department of Marine Sciences, with data from 2009 to 2016. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 PRST",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+  },
+  "MV-1518": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 55AM records Ambariaka as decommissioned in 1974. Converted to a research vessel in 1962, length 14.85 m, built 1956. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 55AM",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+  },
+  "MV-1519": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 88HA records Hannoun as decommissioned in 1998. Wood trawler belonging to INSTM, length 21 m, commissioned 1970. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 88HA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+  },
+  "MV-1520": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 ICTH records Thue Junior as decommissioned in 1971. RV used in the Regional fisheries survey in West Africa, commissioned 1968. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 ICTH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+  },
+  "MV-1521": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "ICES SHIPC SEAR records Arfang as decommissioned in 1946, length 16 m, previous name D'Jilor. NERC C17 SEAR is a research-vessel code. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 SEAR; ICES SHIPC",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+  },
+  "MV-1522": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 SELA records Laurent, Amaro as decommissioned in 1985. Built in Rotterdam in 1968 for the FAO and operated by Orstom, length 24 m. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 SELA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+  },
+  "MV-1523": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 28SI is a current research-vessel code. Sirius is the Ecuadorian Navy science research vessel, pennant LH-96, built 2011-07-08. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 28SI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+  },
+  "MV-1524": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 92AU is a current research-vessel code. Aldebaran is the DINARA scientific research vessel, IMO 8819483, call sign CXQR, length 36.7 m, built 1990-03. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 92AU",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+  },
+  "MV-1525": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 ICRP records Reine Pokou as decommissioned in 1973. Built 1931 as Othello, bought in 1957 by the Côte d'Ivoire Fishery Service, length 24.1 m. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 ICRP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+  },
+  "MV-1526": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 RCOM records Ombango as decommissioned in 1969. Built 1949 as Charles de Gaulle, bought by Orstom in 1959, length 22.75 m, call sign TKFL. Overlay is Retired.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RCOM",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+  },
+  "MV-1527": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 88SA is a current research-vessel code. Salammbo is a Conrad class oceanographic research vessel operated by the Tunisian navy, pennant A701, length 63.3 m, built 1966, commissioned 1992-11-02. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 88SA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+  },
+  "MV-1528": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 57VA is a current research-vessel code. Alejandro de Humboldt is 42.45 m, built 1971. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 57VA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
   }
  }
 }

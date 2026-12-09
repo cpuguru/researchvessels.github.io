@@ -26,7 +26,7 @@ ok('Canada/AU/NZ review: ids MV-1486 to MV-1514, based on main after #142, not s
 ok('vessel file includes the 29 new ids and they do not collide with #142 or Europe 1B',
   VES.length===vesselRecords(__ROOT).raw&&NEW.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===VES.length
   &&NEW.every(id=>{const n=Number(id.split('-')[1]);return n>=1486&&n<=1514})
-  &&B['MV-1485']&&B['MV-1442']&&!B['MV-1249']&&!B['MV-1515'],VES.length);
+  &&B['MV-1485']&&B['MV-1442']&&!B['MV-1249']&&!NEW.includes('MV-1515'),VES.length);
 
 ok('country overlay counts: Canada 10 Listed / 11 Retired; Australia 1 / 2; New Zealand 1 / 4',
   PHASE.counts.by_country.Canada.Listed===10&&PHASE.counts.by_country.Canada.Retired===11

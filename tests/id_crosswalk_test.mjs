@@ -38,8 +38,8 @@ ok('112 Wikipedia URLs kept and every one is a Wikipedia host',vessels.filter(v=
   catch{return false}
 }));
 ok('Wikidata values are Q-ids',vessels.every(v=>!v.wikidata||QID.test(v.wikidata))&&vessels.filter(v=>v.wikidata).length===414);
-ok('WOD codes are numeric and only stored when present',vessels.every(v=>!Object.prototype.hasOwnProperty.call(v,'wod')||WOD.test(String(v.wod)))&&vessels.filter(v=>v.wod).length===307);
-ok('ICES codes stay 4 characters',vessels.every(v=>!v.ices||/^[0-9A-Z]{4}$/.test(v.ices))&&vessels.filter(v=>v.ices).length===732);
+ok('WOD codes are numeric and only stored when present',vessels.every(v=>!Object.prototype.hasOwnProperty.call(v,'wod')||WOD.test(String(v.wod)))&&vessels.filter(v=>v.wod).length===309);
+ok('ICES codes stay 4 characters',vessels.every(v=>!v.ices||/^[0-9A-Z]{4}$/.test(v.ices))&&vessels.filter(v=>v.ices).length===751);
 ok('ices_former is a list of 4-character codes and wod_former was not added',vessels.every(v=>!Object.prototype.hasOwnProperty.call(v,'wod_former')&&(!Object.prototype.hasOwnProperty.call(v,'ices_former')||(Array.isArray(v.ices_former)&&v.ices_former.length>0&&v.ices_former.every(c=>/^[0-9A-Z]{4}$/.test(c)))))&&vessels.filter(v=>v.ices_former).length===64);
 ok('S.A. Agulhas keeps its Wikipedia URL and gains a Q-id, ICES 91AA and WOD 6654',
   by['MV-0013'].wikipedia==='https://en.wikipedia.org/wiki/S._A._Agulhas'&&by['MV-0013'].wikidata==='Q2204545'&&by['MV-0013'].ices==='91AA'&&by['MV-0013'].wod==='6654');

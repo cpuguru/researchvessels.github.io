@@ -209,6 +209,31 @@ ok('Franklin and Northern Franklin share IMO 8301797 with a Same hull link',
   by['MV-0334'].imo==='8301797'&&by['MV-0708'].imo==='8301797'
   &&sameHull.has('MV-0334,MV-0708'));
 
+const phaseLa=J('data/review/latin_america_africa.json');
+const newLa=phaseLa.new_ids||[];
+ok('Latin America/Africa review file is dated 2026-12-09 and has no em or en dash',
+  phaseLa.as_of==='2026-12-09'&&phaseLa.schema==='rv-latin-america-africa/2026-12'
+  &&phaseLa.new_id_first==='MV-1515'&&phaseLa.new_id_last==='MV-1528'
+  &&!DASH.test(read('data/review/latin_america_africa.json'))
+  &&!DASH.test(read('tests/latin_america_africa_test.mjs')));
+ok('Latin America/Africa ids are MV-1515 to MV-1528 in order and present',
+  newLa.length===14&&newLa[0]==='MV-1515'&&newLa[13]==='MV-1528'
+  &&newLa.every((id,i)=>id==='MV-'+(1515+i).toString().padStart(4,'0'))
+  &&newLa.every(id=>by[id]));
+const newImosLa=newLa.map(id=>by[id].imo).filter(Boolean);
+ok('new Latin America/Africa IMOs are unique, valid, and not in the #142 reserved IMO set or earlier issue 140 IMOs',
+  (phaseLa.reserved_imos_pr142||[]).length>=200
+  &&newImosLa.length===1&&new Set(newImosLa).size===1
+  &&newImosLa.every(imoOk)
+  &&!newImosLa.some(imo=>(phaseLa.reserved_imos_pr142||[]).includes(imo))
+  &&!newImosLa.some(imo=>newImos.includes(imo)||newImos1b.includes(imo)||newImosCanz.includes(imo))
+  &&by['MV-1524'].imo==='8819483');
+ok('fill IMOs 8003802 and 7813901 are unique and valid',
+  by['MV-0087'].imo==='8003802'&&imoOk('8003802')
+  &&by['MV-0937'].imo==='7813901'&&imoOk('7813901')
+  &&vessels.filter(v=>v.imo==='8003802').map(v=>v.id).join()==='MV-0087'
+  &&vessels.filter(v=>v.imo==='7813901').map(v=>v.id).join()==='MV-0937');
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));

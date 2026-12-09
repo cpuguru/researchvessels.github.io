@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -31134,6 +31134,812 @@
     {
      "title": "NERC C17 09K7 Rig Seismic",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/09K7/"
+    }
+   ]
+  },
+  "MV-1515": {
+   "sources": [
+    {
+     "title": "NERC C17 CVIS Islandia",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "CVIS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "D4DJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "22.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    },
+    {
+     "label": "Built",
+     "value": "1993",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1994-03-18",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Port of registry Mindelo, Cape Verde. Operated by Instituto Nacional de Desenvolvimento das Pescas (INDP), Mindelo.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/CVIS/"
+    }
+   ]
+  },
+  "MV-1516": {
+   "sources": [
+    {
+     "title": "NERC C17 ICCO La Coryphène",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "ICCO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "11 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1955",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    },
+    {
+     "label": "Native name",
+     "value": "La Coryphène",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "La Coryphene",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/",
+     "translation": {
+      "method": "machine",
+      "lang": "fr",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "IRD coastal research vessel based in Abidjan. Length 11m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICCO/"
+    }
+   ]
+  },
+  "MV-1517": {
+   "sources": [
+    {
+     "title": "NERC C17 PRST Sultana",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "PRST",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "11118",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "12.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Operated by University of Puerto Rico, Department of Marine Sciences. Data collected from 2009-01-05 to 2016-02-01 in the southwest coast of Puerto Rico.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/PRST/"
+    }
+   ]
+  },
+  "MV-1518": {
+   "sources": [
+    {
+     "title": "NERC C17 55AM Ambariaka",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "55AM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "14.85 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    },
+    {
+     "label": "Built",
+     "value": "1956",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1974",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    },
+    {
+     "label": "Commissioned as research vessel",
+     "value": "1962",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Converted to a research vessel in 1962.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/55AM/"
+    }
+   ]
+  },
+  "MV-1519": {
+   "sources": [
+    {
+     "title": "NERC C17 88HA Hannoun",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "88HA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1970",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1998",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Wood trawler belonging to INSTM. 1998 data held at ICES.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88HA/"
+    }
+   ]
+  },
+  "MV-1520": {
+   "sources": [
+    {
+     "title": "NERC C17 ICTH Thue Junior",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "ICTH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Commissioned",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1971",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "RV used in the Regional fisheries survey in West Africa",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICTH/"
+    }
+   ]
+  },
+  "MV-1521": {
+   "sources": [
+    {
+     "title": "NERC C17 SEAR Arfang",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "SEAR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "16 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+    },
+    {
+     "label": "Previous name",
+     "value": "D'Jilor",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Length 16m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SEAR/"
+    }
+   ]
+  },
+  "MV-1522": {
+   "sources": [
+    {
+     "title": "NERC C17 SELA Laurent, Amaro",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "SELA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1985",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in Rotterdam in 1968 for the FAO. Operated by Orstom until 1985. Length 24m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/SELA/"
+    }
+   ]
+  },
+  "MV-1523": {
+   "sources": [
+    {
+     "title": "NERC C17 28SI Sirius",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "28SI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    },
+    {
+     "label": "Pennant",
+     "value": "LH-96",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "2011-07-08",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    },
+    {
+     "label": "Title",
+     "value": "LAE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Ecuadorian Navy science research vessel.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/28SI/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0991",
+     "text": "A different hull from the Brazilian hydrographic ship Sirius,",
+     "note": "Sirius 14SI"
+    }
+   ]
+  },
+  "MV-1524": {
+   "sources": [
+    {
+     "title": "NERC C17 92AU Aldebaran",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "92AU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8819483",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CXQR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "36.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    },
+    {
+     "label": "Built",
+     "value": "1990-03",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Scientific research vessel for DINARA, Uruguay.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/92AU/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0039",
+     "text": "A different hull from the Mexican Aldebaran,",
+     "note": "Mexican Aldebaran MV-0039 has no IMO"
+    }
+   ]
+  },
+  "MV-1525": {
+   "sources": [
+    {
+     "title": "NERC C17 ICRP Reine Pokou",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "ICRP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "24.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1957",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1973",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    },
+    {
+     "label": "Previous name",
+     "value": "Othello",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built 1931 in the Netherlands named Othello. Bought in 1957 by Côte d'Ivoire Fishery Service and converted to a research vessel and renamed. Length 24.1m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/ICRP/"
+    }
+   ]
+  },
+  "MV-1526": {
+   "sources": [
+    {
+     "title": "NERC C17 RCOM Ombango",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "RCOM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    },
+    {
+     "label": "Call sign",
+     "value": "TKFL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "22.75 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1959",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1969",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    },
+    {
+     "label": "Previous name",
+     "value": "Charles de Gaulle",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in 1949 named Charles de Gaulle. Bought by Orstom in 1959 and renamed Ombango for work off Equatorial Africa. Length 22.75m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RCOM/"
+    }
+   ]
+  },
+  "MV-1527": {
+   "sources": [
+    {
+     "title": "NERC C17 88SA Salammbo",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "88SA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    },
+    {
+     "label": "Pennant",
+     "value": "A701",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "63.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    },
+    {
+     "label": "Built",
+     "value": "1966",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1992-11-02",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Conrad class oceanographic research vessel operated by the Tunisian navy.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/88SA/"
+    }
+   ]
+  },
+  "MV-1528": {
+   "sources": [
+    {
+     "title": "NERC C17 57VA Alejandro de Humboldt",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "57VA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "42.45 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    },
+    {
+     "label": "Built",
+     "value": "1971",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1971",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Previously spelled Ale Andro De Humboldt.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+    }
+   ]
+  },
+  "MV-0991": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1523",
+     "text": "A different hull from the Ecuadorian Navy science ship Sirius,",
+     "note": "Sirius 28SI"
+    }
+   ]
+  },
+  "MV-0039": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1524",
+     "text": "A different hull from the Uruguayan DINARA Aldebaran,",
+     "note": "Aldebaran 92AU IMO 8819483"
+    }
+   ]
+  },
+  "MV-0288": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "08AH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "Call sign",
+     "value": "L2EF",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "MMSI",
+     "value": "701006249",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "47 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "Built",
+     "value": "1931",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "Commissioned as Houssay",
+     "value": "2012",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "Previous name",
+     "value": "El Austral",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Oceanographic motorsailer. It was built between 1929 and 1930 in Denmark as Atlantis. Served as the first and also the main research vessel for the Woods Hole Oceanographic Institution 1931-1964. Sold to Argentina and renamed El Austral in 1966. She was entirely rebuilt and designed. Commissioned as an oceanographic research vessel in the Argentine Naval Prefecture as the Dr. Bernardo A. Houssay in 2012.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 08AH Dr. Bernardo Houssay",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0112",
+     "text": "A different hull from the current WHOI Atlantis,",
+     "note": "Atlantis 33AT IMO 9105798"
+    },
+    {
+     "rel": "related",
+     "id": "MV-0113",
+     "text": "A different hull from Atlantis II,",
+     "note": "Atlantis II 31AN"
+    }
+   ]
+  },
+  "MV-1112": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "20VD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CCVG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "63.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    },
+    {
+     "label": "Built",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    },
+    {
+     "label": "Previous name",
+     "value": "Thomas Washington",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Former Scripps research vessel sold to the Chilean Navy.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 20VD Vidal Gormaz",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/20VD/"
+    }
+   ]
+  },
+  "MV-0087": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "22PL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "IMO number",
+     "value": "8003802",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "Call sign",
+     "value": "HKLO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "11807",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "50.3 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "Built",
+     "value": "1981",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "Pennant",
+     "value": "155",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Oceanographic Research Vessel operated by the Colombian Navy. Built as Providencia in 1981",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 22PL Arc Providencia",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/22PL/"
+    }
+   ]
+  },
+  "MV-0937": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "BHSS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    },
+    {
+     "label": "IMO number",
+     "value": "7813901",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "C6QL6",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "64.4 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    },
+    {
+     "label": "Built",
+     "value": "1979",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Multiple-purpose survey support vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 BHSS Sea Surveyor",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/BHSS/"
+    }
+   ]
+  },
+  "MV-0277": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "08EH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08EH/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LRAQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08EH/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NERC C17 08EH Dr. Eduardo Holmberg",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/08EH/"
     }
    ]
   }
