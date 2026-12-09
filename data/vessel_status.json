@@ -119,10 +119,11 @@
   },
   "MV-0014": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 90NI is a current research-vessel code for Ahill (built 1972, 54.23 m). No decommissioned date. Overlay is Listed. Unique match on name, built year, and length versus MV-0014.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90NI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NI/"
   },
   "MV-0015": {
    "legacy_status": "active",
@@ -140,10 +141,11 @@
   },
   "MV-0017": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 RUAK is a current research-vessel code for Akademik Aleksandr Karpinskiy (IMO 8227238). No decommissioned date. Overlay is Listed. Directory length 122.2 m was kept over C17 105 m.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RUAK",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAK/"
   },
   "MV-0018": {
    "legacy_status": "active",
@@ -6182,10 +6184,11 @@
   },
   "MV-0742": {
    "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
+   "status": "Listed",
+   "status_basis": "NERC C17 RUP4 is a current research-vessel code for Persey 4 (IMO 8326204, previous_name Ocher). Directory name Ocher kept. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RUP4",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
   },
   "MV-0743": {
    "legacy_status": "active",
@@ -12714,6 +12717,230 @@
    "status_date": "2026-12-09",
    "status_source": "NERC C17 57VA",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/57VA/"
+  },
+  "MV-1529": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 RUAA is a current research-vessel code. Aysberg-2 is 21 m, built 1981. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RUAA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+  },
+  "MV-1530": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 RUAD is a current research-vessel code. Deneb is 31.85 m, built 1993. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RUAD",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+  },
+  "MV-1531": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 RUSV is a current research-vessel code. Sever. No decommissioned date. Overlay is Listed.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 RUSV",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+  },
+  "MV-1532": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "NERC C17 90JB Grad. Decommission date is uncertain. Was active in 1964-65. Overlay is Listed on the live C17 code.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90JB",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+  },
+  "MV-1533": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 900L class 31 research vessel. Decommissioned 1937-02-02 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 900L",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+  },
+  "MV-1534": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 905O class 31 research vessel. Decommissioned None in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 905O",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+  },
+  "MV-1535": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 908O class 31 research vessel. Decommissioned 1932-01-01 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 908O",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+  },
+  "MV-1536": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90AP class 31 research vessel. Decommissioned 1910 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90AP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+  },
+  "MV-1537": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90BS class 31 research vessel. Decommissioned 1987 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90BS",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+  },
+  "MV-1538": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90DO class 31 research vessel. Decommissioned 1996 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90DO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+  },
+  "MV-1539": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90G1 class 31 research vessel. Decommissioned 1932 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90G1",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+  },
+  "MV-1540": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90J9 class 31 research vessel. Decommissioned 1970 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90J9",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+  },
+  "MV-1541": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90JL class 31 research vessel. Decommissioned 1941 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90JL",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+  },
+  "MV-1542": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90KI class 31 research vessel. Decommissioned 1994 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90KI",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+  },
+  "MV-1543": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90MP class 31 research vessel. Decommissioned 1932 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90MP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+  },
+  "MV-1544": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90MY class 31 research vessel. Decommissioned 1990 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90MY",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+  },
+  "MV-1545": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90MZ class 31 research vessel. Decommissioned 1978 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90MZ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+  },
+  "MV-1546": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90O5 class 31 research vessel. Decommissioned 1927-04-18 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90O5",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+  },
+  "MV-1547": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90RX class 31 research vessel. Decommissioned 1942-08 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90RX",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+  },
+  "MV-1548": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90SE class 31 research vessel. Decommissioned 1967 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90SE",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+  },
+  "MV-1549": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90SP class 31 research vessel. Decommissioned 1965 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90SP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+  },
+  "MV-1550": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90TP class 31 research vessel. Decommissioned 1973 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90TP",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+  },
+  "MV-1551": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90VU class 31 research vessel. Decommissioned 1940 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90VU",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+  },
+  "MV-1552": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90ZQ class 31 research vessel. Decommissioned 1902 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90ZQ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+  },
+  "MV-1553": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90TJ class 31 research vessel. Decommissioned 1943-07-27 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90TJ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+  },
+  "MV-1554": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90LX class 31 research vessel. Decommissioned 1983 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90LX",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+  },
+  "MV-1555": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90NQ class 31 research vessel. Decommissioned None in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90NQ",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+  },
+  "MV-1556": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 90LM class 31 research vessel. Decommissioned 1941 in the vocabulary (fetched 2026-12-09). Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2026-12-09",
+   "status_source": "NERC C17 90LM",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
   }
  }
 }

@@ -10,7 +10,7 @@
   }
  ],
  "issue_140_international_count_claimed": 19,
- "international_same_name_group_count": 24,
+ "international_same_name_group_count": 25,
  "known_same_name_groups": [
   {
    "key": "aldebaran",
@@ -132,6 +132,25 @@
    "countries": [
     "United Kingdom",
     "Germany"
+   ]
+  },
+  {
+   "key": "deneb",
+   "ids": [
+    "MV-0258",
+    "MV-1530"
+   ],
+   "names": [
+    "Deneb",
+    "Deneb"
+   ],
+   "imos": [
+    "9079470",
+    "8928715"
+   ],
+   "countries": [
+    "Germany",
+    "Russia"
    ]
   },
   {

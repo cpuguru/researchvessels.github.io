@@ -16061,6 +16061,10 @@
     {
      "title": "NERC C17 90MD",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/"
+    },
+    {
+     "title": "NERC C17 RUMH Dmitry Mendeleev",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMH/"
     }
    ],
    "identifiers": [
@@ -16088,6 +16092,11 @@
      "label": "Country",
      "value": "USSR",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "RUMH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMH/"
     }
    ],
    "specs": [
@@ -17900,6 +17909,11 @@
      "label": "Country",
      "value": "Russia",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMZ/"
+    },
+    {
+     "label": "MMSI",
+     "value": "273459920",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMZ/"
     }
    ],
    "specs": [
@@ -17918,6 +17932,19 @@
      "value": "2003-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMZ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "76 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMZ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1543",
+     "text": "Different hull from Mezen (1912) MV-1543 (ICES 90MP).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
     }
    ]
   },
@@ -18311,6 +18338,11 @@
     {
      "label": "Country",
      "value": "Russia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUB3/"
+    },
+    {
+     "label": "MMSI",
+     "value": "273359440",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUB3/"
     }
    ],
@@ -18968,6 +19000,11 @@
     {
      "label": "Country",
      "value": "Russia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUZ8/"
+    },
+    {
+     "label": "MMSI",
+     "value": "273455310",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUZ8/"
     }
    ],
@@ -20855,6 +20892,10 @@
     {
      "title": "NERC C17 LAIZ",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/LAIZ/"
+    },
+    {
+     "title": "NERC C17 90JM Issledovatel Baltiki",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90JM/"
     }
    ],
    "identifiers": [
@@ -20877,6 +20918,16 @@
      "label": "Country",
      "value": "Latvia",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/LAIZ/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "90JM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JM/"
+    },
+    {
+     "label": "Call sign",
+     "value": "LYHU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JM/"
     }
    ],
    "specs": [
@@ -21931,6 +21982,11 @@
      "label": "Country",
      "value": "Russia",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
+    },
+    {
+     "label": "MMSI",
+     "value": "273416400",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
     }
    ],
    "specs": [
@@ -21949,6 +22005,11 @@
      "value": "1992-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "68 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
     }
    ]
   },
@@ -24702,6 +24763,11 @@
      "label": "Country",
      "value": "Russia",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/"
+    },
+    {
+     "label": "MMSI",
+     "value": "273210600",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/"
     }
    ],
    "specs": [
@@ -24720,6 +24786,16 @@
      "value": "1992-; 1984-1991",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "59 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/"
+    },
+    {
+     "label": "Native name",
+     "value": "Вильнюс",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUFH/"
     }
    ],
    "name_history": [
@@ -29013,6 +29089,14 @@
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VZ/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
     }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1547",
+     "text": "Different hull from Professor Vize (1936) MV-1547 (ICES 90RX).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
    ]
   },
   "MV-1218": {
@@ -31940,6 +32024,1901 @@
     {
      "title": "NERC C17 08EH Dr. Eduardo Holmberg",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/08EH/"
+    }
+   ]
+  },
+  "MV-0017": {
+   "sources": [
+    {
+     "title": "NERC C17 RUAK Akademik Aleksandr Karpinskiy",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAK/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "8227238",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAK/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "RUAK",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAK/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "90WG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90WG/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Possible other namings: \"Akad. Aleksandr Karpinsky\", \"Akademik A. Karpinskiy\"",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90WG/"
+    }
+   ]
+  },
+  "MV-0742": {
+   "sources": [
+    {
+     "title": "NERC C17 RUP4 Persey 4",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "8326204",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UGNQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "RUP4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Fisheries research vessel owned by ISC VEGA. Built 1983. Named Ocher from 1986-09-08 to 1999-12-31 when renamed Persey-4.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUP4/"
+    }
+   ]
+  },
+  "MV-0111": {
+   "sources": [
+    {
+     "title": "NERC C17 RUAL Atlantida",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAL/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "WOD",
+     "value": "6728",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAL/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1554",
+     "text": "Different hull from Atlantida (1968) MV-1554 (ICES 90LX).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-0025": {
+   "sources": [
+    {
+     "title": "NERC C17 90BP Akademik Mstislav Keldysh",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90BP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "90BP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BP/"
+    }
+   ]
+  },
+  "MV-0018": {
+   "sources": [
+    {
+     "title": "NERC C17 90BN Akademik Aleksandr Vinogradov",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "7826312",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UYEV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "90BN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1983",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1992",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BN/"
+    }
+   ]
+  },
+  "MV-0014": {
+   "sources": [
+    {
+     "title": "NERC C17 90NI Ahill",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90NI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90NI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Reported active 1979-1981.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NI/"
+    }
+   ]
+  },
+  "MV-0579": {
+   "sources": [
+    {
+     "title": "NERC C17 90ML Mikhail Lomonosov",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90ML/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "90ML",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ML/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UQIH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ML/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "NERC notes",
+     "value": "Built 1957 Rostok, GDR as a multipurpose ice-strengthened RV. Length 102.4m. Operated by Marine Hydrophysical Institute (MHI).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ML/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1555",
+     "text": "Different hull from Lomonosov (1951) MV-1555 (ICES 90NQ).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    },
+    {
+     "rel": "related",
+     "id": "MV-1556",
+     "text": "Different hull from Lomonosov (1867) MV-1556 (ICES 90LM).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-0030": {
+   "sources": [
+    {
+     "title": "NERC C17 90BQ Akademik Shokalskiy",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "WOD",
+     "value": "6335",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1553",
+     "text": "Different hull from Akademik Shokalskiy (1940) MV-1553 (ICES 90TJ).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1529": {
+   "sources": [
+    {
+     "title": "NERC C17 RUAA Aysberg-2",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "RUAA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "Country",
+     "value": "Russia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "Pennant",
+     "value": "C-01-480",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "21 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "Built",
+     "value": "1981",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1993",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "Iceberg-2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/",
+     "translation": {
+      "method": "machine",
+      "lang": "ru",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "Expedition boat with homeport in Arkhangelsk. Translation of the vessel name is Iceberg-2",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAA/"
+    }
+   ]
+  },
+  "MV-1530": {
+   "sources": [
+    {
+     "title": "NERC C17 RUAD Deneb",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "8928715",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UESI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "RUAD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "Country",
+     "value": "Russia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "31.85 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "Built",
+     "value": "1993-12-20",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "2006-12",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Marine fishing vessel Deneb bought and upgraded in December 2006 by the Southern Scientific Center of the Russian Academy of Sciences (SSC RAS). Home port Taganrog.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0258",
+     "text": "Different hull from German Deneb MV-0258 (IMO 9079470, ICES 06JX, BSH).",
+     "note": "Same published name, different IMO, ICES code, and country. Do not merge."
+    }
+   ]
+  },
+  "MV-1531": {
+   "sources": [
+    {
+     "title": "NERC C17 RUSV Sever",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "RUSV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    },
+    {
+     "label": "Country",
+     "value": "Russia",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Native name",
+     "value": "CEBEP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "Sever",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/",
+     "translation": {
+      "method": "machine",
+      "lang": "ru",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "R/V Sever was used in 2007 field season for Bering Strait Mooring Project 2007 for Russian-American Long-term Census of the Arctic (RUSALCA) Program. Original language spelling CEBEP.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUSV/"
+    }
+   ]
+  },
+  "MV-1532": {
+   "sources": [
+    {
+     "title": "NERC C17 90JB Grad",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "UFHJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90JB",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "26 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "Built",
+     "value": "1948",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1948",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Homeport Astrakhan. Decomission date is uncertain. Was active in 1964-65.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JB/"
+    }
+   ]
+  },
+  "MV-1533": {
+   "sources": [
+    {
+     "title": "NERC C17 900L Politotdelets",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "900L",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "WOD",
+     "value": "10384",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "34.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "Built",
+     "value": "1936",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1936",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1937-02-02",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel, motor sail boat. WOD Arctic data collected in 1936.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/900L/"
+    }
+   ]
+  },
+  "MV-1534": {
+   "sources": [
+    {
+     "title": "NERC C17 905O Farvarter",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "905O",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "WOD",
+     "value": "10492",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "30 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "Built",
+     "value": "1914",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1932-01-01",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Survey vessel that operated in Arctic in 1920s-30s. WOD code 10492 with data from 1935. Built in Denmark as P.Hansen, renamed Orlik in 1917, Farvater in 1922, Priboy in 1925.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/905O/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0828",
+     "text": "Different hull from Priboy MV-0828 (built 1969, 96.3 m). Farvarter previous_name Priboy is the 1914 30 m survey vessel, not the later Priboy.",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-0828": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1534",
+     "text": "Different hull from Farvarter MV-1534 (ICES 905O).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1535": {
+   "sources": [
+    {
+     "title": "NERC C17 908O Kupava",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "908O",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "46.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "Built",
+     "value": "1915",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1916-11-05",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1932-01-01",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Arctic hydrographic vessel, built in Norway, renamed Migalka 1932, scrapped 1957.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/908O/"
+    }
+   ]
+  },
+  "MV-1536": {
+   "sources": [
+    {
+     "title": "NERC C17 90AP Andrei Pervozvanny",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90AP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "WOD",
+     "value": "6304",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1899",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1899",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1910",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Russian Empire research steamship used in Murmansk research and fisheries expeditions. In 1910 renamed 'Murman'.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90AP/"
+    }
+   ]
+  },
+  "MV-1537": {
+   "sources": [
+    {
+     "title": "NERC C17 90BS Bespokoinyi",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90BS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Pennant",
+     "value": "P-8",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "32 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1987",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Native name",
+     "value": "Беспокойный",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "Bespokoinyi",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/",
+     "translation": {
+      "method": "machine",
+      "lang": "ru",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "Research vessel used by the Baltic Fisaheries Research Institute (Latvia)",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BS/"
+    }
+   ]
+  },
+  "MV-1538": {
+   "sources": [
+    {
+     "title": "NERC C17 90DO Fedor Litke",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90DO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "89.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "Built",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1996",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Data at WODC from 1966-1979. Research vessel that belonged to the U.S.S.R. Pacific Ocean Fleet. Possible other spelling: Fyodor Litke.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90DO/"
+    }
+   ]
+  },
+  "MV-1539": {
+   "sources": [
+    {
+     "title": "NERC C17 90G1 Polyarnyy",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90G1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "WOD",
+     "value": "10317",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "52.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "Built",
+     "value": "1911",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1915",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1932",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel. WOD code 10317 with Arctic data from 1919-27. Built in Norway, renamed Meridian in 1932, destroyed in 1941.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90G1/"
+    }
+   ]
+  },
+  "MV-1540": {
+   "sources": [
+    {
+     "title": "NERC C17 90J9 Yana",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90J9",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "WOD",
+     "value": "10459",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "67.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "Built",
+     "value": "1935",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1946",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1970",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel. Before 1946 - German vessel Wiking. WOD Arctic data from 1954-1955.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90J9/"
+    }
+   ]
+  },
+  "MV-1541": {
+   "sources": [
+    {
+     "title": "NERC C17 90JL Savva Loshkin",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90JL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "WOD",
+     "value": "10056",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "15 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Built",
+     "value": "1929",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1929",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1941",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Native name",
+     "value": "Савва Лошкин",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "Savva Loshkin",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/",
+     "translation": {
+      "method": "machine",
+      "lang": "ru",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "Motor-sail boat. Worked in the 1930s in the coastal Barents Sea. Transferred to U.S.S.R. Navy in 1941.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90JL/"
+    }
+   ]
+  },
+  "MV-1542": {
+   "sources": [
+    {
+     "title": "NERC C17 90KI Aleksey Chirikov",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90KI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "WOD",
+     "value": "9282",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "89.7 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "Built",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1994",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Data at WODC (for 9282) from 1966 to 1978. Research vessel that belonged to the U.S.S.R. Pacific Ocean Fleet.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90KI/"
+    }
+   ]
+  },
+  "MV-1543": {
+   "sources": [
+    {
+     "title": "NERC C17 90MP Mezen (1912)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90MP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "30.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "Built",
+     "value": "1912",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1918-05-08",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1932",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in Norway as Hubro, renamed T-4 1915-1918, Mezen 1918-1932, Marka 1932-1954, then became OT-14, destroyed 1956.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MP/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1344",
+     "text": "Different hull from Mezen MV-1344 (IMO 7384584, ICES RUMZ, built 1975).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1544": {
+   "sources": [
+    {
+     "title": "NERC C17 90MY Professor Mesyatsev",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "EWVS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90MY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "Pennant",
+     "value": "NIS-5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "39.49 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "Built",
+     "value": "1952",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1952",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Medium trawler (SRT-1) built for research purposes. Operated mainly in the Norwegian sea.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MY/"
+    }
+   ]
+  },
+  "MV-1545": {
+   "sources": [
+    {
+     "title": "NERC C17 90MZ Mazirbe",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "UFND",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90MZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "WOD",
+     "value": "6464",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "39 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "Built",
+     "value": "1958",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1958",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MZ/"
+    }
+   ]
+  },
+  "MV-1546": {
+   "sources": [
+    {
+     "title": "NERC C17 90O5 Kola",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90O5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "WOD",
+     "value": "10311",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "43.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "Built",
+     "value": "1916",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1925-04-25",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1927-04-18",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel. WOD White Sea data 1925-1926.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90O5/"
+    }
+   ]
+  },
+  "MV-1547": {
+   "sources": [
+    {
+     "title": "NERC C17 90RX Professor Vize (1936)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90RX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "WOD",
+     "value": "10385",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1936",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1936",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1942-08",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel, motor sail boat. Sank in August 1942. WOD Kara Sea data from 1936-37.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90RX/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1415",
+     "text": "Different hull from PROFESSOR VIZE MV-1415 (IMO 6707674, ICES 90VZ, built 1966).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1548": {
+   "sources": [
+    {
+     "title": "NERC C17 90SE Georgiy Sedov",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90SE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "74 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "Built",
+     "value": "1909",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1916",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Icebreaker/sealing steamer. Also can be referred to as: \"Georgi Sedov\", \"G.Sedov\", \"Sedov\", \"LD-3\"(1941-1942).",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SE/"
+    }
+   ]
+  },
+  "MV-1549": {
+   "sources": [
+    {
+     "title": "NERC C17 90SP Sevastopol",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90SP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "Pennant",
+     "value": "RT-97",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "74 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "Built",
+     "value": "1951",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1954",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1965",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Big trawler rebuilt in 1957 for research purposes. Vessel died from fire in 1965.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90SP/"
+    }
+   ]
+  },
+  "MV-1550": {
+   "sources": [
+    {
+     "title": "NERC C17 90TP Topseda",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "UNHO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90TP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "39 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "Built",
+     "value": "1956",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1956",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1973",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TP/"
+    }
+   ]
+  },
+  "MV-1551": {
+   "sources": [
+    {
+     "title": "NERC C17 90VU Stalinets",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90VU",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    },
+    {
+     "label": "WOD",
+     "value": "10323",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Commissioned",
+     "value": "1933",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1940",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Motor sail boat, small hydrographic vessel. WOD Arctic data collected in 1935-1940.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90VU/"
+    }
+   ]
+  },
+  "MV-1552": {
+   "sources": [
+    {
+     "title": "NERC C17 90ZQ Zarya",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90ZQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "WOD",
+     "value": "10014",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "44 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Built",
+     "value": "1872",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1899",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1902",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Native name",
+     "value": "Заря",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    },
+    {
+     "label": "Native name_en",
+     "value": "Zarya",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/",
+     "translation": {
+      "method": "machine",
+      "lang": "ru",
+      "reviewed": false
+     }
+    },
+    {
+     "label": "NERC notes",
+     "value": "Built in Norway. Steam- and sail-powered brig used by the Russian Academy of Sciences for a polar exploration during 1900-1902. The ship belonged to the Russian Empire.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90ZQ/"
+    }
+   ]
+  },
+  "MV-1553": {
+   "sources": [
+    {
+     "title": "NERC C17 90TJ Akademik Shokalskiy (1940)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90TJ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "WOD",
+     "value": "10309",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "32 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "Built",
+     "value": "1940",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1940",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1943-07-27",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic measurements in White Sea, Barents Sea, Laptev Sea, Kara Sea. Sunk on 1943-07-27.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90TJ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0030",
+     "text": "Different hull from AKADEMIK SHOKALSKIY MV-0030 (IMO 8010336, ICES RUBE, built 1982).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1554": {
+   "sources": [
+    {
+     "title": "NERC C17 90LX Atlantida (1968)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "7031371",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UMRZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90LX",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "54.2 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "Built",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1968",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1983",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Research trawler operated by PINRO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LX/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0111",
+     "text": "Different hull from Atlantida MV-0111 (IMO 8607000, ICES RUJB, built 1987).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1555": {
+   "sources": [
+    {
+     "title": "NERC C17 90NQ Lomonosov (1951)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "IMO",
+     "value": "6854489",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UZKD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "90NQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "WOD",
+     "value": "10558",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "38.1 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "Built",
+     "value": "1951",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Hydrographic vessel operated by the Chief Directorate of the Northern Sea Route (GUSMP). Port of registry Arkhangelsk. WOD data 1954-1962.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90NQ/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0579",
+     "text": "Different hull from Lomonosov MV-0579 (Ukraine, built 1957, 102.4 m, C17 90ML).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-1556": {
+   "sources": [
+    {
+     "title": "NERC C17 90LM Lomonosov (1867)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "90LM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "ICES platform class",
+     "value": "31 Research vessel",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "Country",
+     "value": "USSR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "WOD",
+     "value": "10450",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "43 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "Built",
+     "value": "1867-01-03",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1931",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1941",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    },
+    {
+     "label": "NERC notes",
+     "value": "Registered at Peterhead, UK. 1909 Sold to Norway then Russia. Oceanographic vessel. WOD code 10450 with data from 1931-1933.",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LM/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0579",
+     "text": "Different hull from Lomonosov MV-0579 (Ukraine, built 1957, 102.4 m).",
+     "note": "Same published name or a former name on a different hull. Do not merge."
+    }
+   ]
+  },
+  "MV-0258": {
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1530",
+     "text": "Different hull from Russian Deneb MV-1530 (IMO 8928715, ICES RUAD, SSC RAS).",
+     "note": "Same published name, different IMO, ICES code, and country. Do not merge."
     }
    ]
   }
