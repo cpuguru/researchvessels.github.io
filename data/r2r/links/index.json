@@ -26,24 +26,24 @@
  "counts": {
   "catalog_vessels": 45,
   "cruise_vessels": 50,
-  "matched": 49,
+  "matched": 50,
   "unmatched": 0,
-  "ambiguous": 1,
+  "ambiguous": 0,
   "matched_outside_catalog": 5,
-  "cruises": 10291,
-  "cruises_with_doi": 10215,
-  "cruises_with_report": 646,
-  "cruises_with_award": 1921,
-  "cruises_with_data": 2482,
-  "report_links": 897,
-  "award_links": 2518,
-  "data_links": 3452,
-  "chiefs": 4026,
-  "named_chiefs": 9270,
+  "cruises": 10335,
+  "cruises_with_doi": 10259,
+  "cruises_with_report": 647,
+  "cruises_with_award": 1932,
+  "cruises_with_data": 2483,
+  "report_links": 898,
+  "award_links": 2531,
+  "data_links": 3453,
+  "chiefs": 4037,
+  "named_chiefs": 9307,
   "stored_r2r_id_conflicts": 0
  },
  "dropped": {
-  "http": 4700,
+  "http": 4713,
   "host": 13,
   "nsf_not_award": 0,
   "vesselconnect": 0,
@@ -56,13 +56,13 @@
   "doi.org": 1254,
   "ecl.earthchem.org": 90,
   "osprey.bco-dmo.org": 202,
-  "service.rvdata.us": 897,
+  "service.rvdata.us": 898,
   "snd.se": 1,
   "walrus.wr.usgs.gov": 2,
   "www.bco-dmo.org": 168,
-  "www.marine-geo.org": 299,
+  "www.marine-geo.org": 300,
   "www.ngdc.noaa.gov": 28,
-  "www.nsf.gov": 2518,
+  "www.nsf.gov": 2531,
   "www.usap-dc.org": 113
  },
  "vessels": {
@@ -191,6 +191,27 @@
    "data_links": 18,
    "chiefs": 67,
    "named_chiefs": 380
+  },
+  "MV-0177": {
+   "file": "MV-0177.json",
+   "r2r_id": "Cape Hatteras",
+   "r2r_shortname": "Hatteras",
+   "match": "imo+mmsi+cs+ices+r2r_id",
+   "outside_catalog": false,
+   "vessel_name": "Cape Hatteras",
+   "vessel_url": "https://www.rvdata.us/search/vessel/Cape%20Hatteras",
+   "cruises": 44,
+   "with_doi": 44,
+   "first_year": 1998,
+   "last_year": 2012,
+   "cruises_with_report": 1,
+   "cruises_with_award": 11,
+   "cruises_with_data": 1,
+   "report_links": 1,
+   "award_links": 13,
+   "data_links": 1,
+   "chiefs": 11,
+   "named_chiefs": 37
   },
   "MV-0215": {
    "file": "MV-0215.json",
@@ -1096,5 +1117,5 @@
    "named_chiefs": 2
   }
  },
- "served_gzip_bytes": 145144
+ "served_gzip_bytes": 146362
 }

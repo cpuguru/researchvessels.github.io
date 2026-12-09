@@ -50,8 +50,8 @@ const ids=files.map(n=>n.slice(0,-5)).sort();
 const indexIds=Object.keys(index.vessels).sort();
 const jsIds=JSON.parse(read('data/r2r/links/index.js').split('window.RV_R2R_LINKS_INDEX=')[1].replace(/;\s*$/,'')).ids.slice().sort();
 ok('link files match both indexes and add no MV ids',
- files.length===49&&ids.join()===indexIds.join()&&ids.join()===jsIds.join()&&ids.every(id=>known.has(id))
- &&!ids.includes('MV-0177')&&!ids.includes('MV-0178'));
+ files.length===50&&ids.join()===indexIds.join()&&ids.join()===jsIds.join()&&ids.every(id=>known.has(id))
+ &&ids.includes('MV-0177')&&!ids.includes('MV-0178'));
 
 let gzip=0,urlCount=0,chiefRows=0,bad=[];
 const hosts={};
@@ -89,12 +89,13 @@ ok('every link file keeps schema credit as_of and allowlisted https links',bad.l
 ok('served gzip stays near the link-only budget',index.served_gzip_bytes<=GZIP_BUDGET&&index.served_gzip_bytes>100000&&Math.abs(gzip-index.served_gzip_bytes)<5000,'recorded '+index.served_gzip_bytes+' node '+gzip);
 ok('chief cells are name and institution on linked cruises only',chiefRows===index.counts.chiefs&&chiefRows>0&&chiefRows<index.counts.named_chiefs,'stored '+chiefRows+' named '+index.counts.named_chiefs);
 
-ok('review holds Cape Hatteras and the five outside-catalog ships',
- review.unmatched.length===0&&review.ambiguous.length===1
- &&review.ambiguous[0].r2r_id==='Cape Hatteras'
- &&review.ambiguous[0].vessel_ids.join()==='MV-0177,MV-0178'
+ok('review has no unmatched or ambiguous ships and keeps the five outside-catalog matches',
+ review.unmatched.length===0&&review.ambiguous.length===0
  &&review.matched_outside_catalog.map(r=>r.r2r_id).sort().join()==='Atlantis II,Kaimalino,Kila,Na\'Ina,Townsend Cromwell'
  &&review.matched_outside_catalog.every(r=>known.has(r.vessel_id)));
+const cape=JSON.parse(read('data/r2r/links/MV-0177.json'));
+ok('Cape Hatteras link file is MV-0177 with the 44 cruises',
+ cape.id==='MV-0177'&&cape.r2r_id==='Cape Hatteras'&&cape.counts.cruises===44&&!read('data/r2r/links/index.json').includes('MV-0178'));
 
 const renderer=read('assets/r2r_links.js');
 const page=read('vessel.html');

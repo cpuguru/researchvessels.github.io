@@ -508,9 +508,9 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
 def apply_prior(decisions: list, prior: dict) -> None:
     """Do not move a link file onto a different ship than the committed cruise list.
 
-    A fresh identifier intersection can select the other hull record (Cape
-    Hatteras is the known case). That disagreement is a review row, not a
-    silent reassignment.
+    A fresh identifier intersection can select the other hull record. That
+    disagreement is a review row, not a silent reassignment. Doug assigned
+    the Cape Hatteras list to MV-0177 on 2026-12-08, so that pair now agrees.
     """
     for item in decisions:
         if item.get("status") != "matched":

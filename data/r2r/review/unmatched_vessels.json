@@ -5,30 +5,11 @@
  "note": "R2R vessels that did not uniquely match one existing directory ship. No new MV ids were created. matched_outside_catalog lists ships that are absent from /api/vessel/ but named on cruise rows and matched a stored r2r_id or identifier already in the directory. A name was not used as a match key. A match that disagrees with the committed cruise list in data/r2r/cruises/ is left for review instead of moving the links onto the other ship.",
  "counts": {
   "unmatched": 0,
-  "ambiguous": 1,
+  "ambiguous": 0,
   "matched_outside_catalog": 5
  },
  "unmatched": [],
- "ambiguous": [
-  {
-   "r2r_id": "Cape Hatteras",
-   "reason": "identifier intersection selects MV-0177 but the committed R2R cruise list is on MV-0178",
-   "vessel_ids": [
-    "MV-0177",
-    "MV-0178"
-   ],
-   "vessel_names": [
-    "Cape Hatteras",
-    "Cape Hatteras"
-   ],
-   "shortname": "Hatteras",
-   "imo": "8023541",
-   "mmsi": "366929330",
-   "cs": "WRZ8934",
-   "ices": "32KZ",
-   "outside_catalog": false
-  }
- ],
+ "ambiguous": [],
  "matched_outside_catalog": [
   {
    "r2r_id": "Atlantis II",
@@ -123,7 +104,7 @@
  ],
  "stored_r2r_id_conflicts": [],
  "dropped": {
-  "http": 4700,
+  "http": 4713,
   "host": 13,
   "nsf_not_award": 0,
   "vesselconnect": 0,

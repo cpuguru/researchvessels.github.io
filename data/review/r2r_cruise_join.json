@@ -5,24 +5,24 @@
   "note": "Join of data/r2r/cruises/ onto existing data/cruises.json rows. A row is linked only when the stage 1 ship has exactly one R2R cruise whose dates overlap that row, and that cruise overlaps exactly one legacy row. A cruise id in the legacy text links the same pair when the dates also overlap. Everything else in this file was not linked. No cruise rows were added. The stage 1 unmatched ships stay unmatched.",
   "counts": {
     "stage1_ships": 45,
-    "ships_with_legacy_cruises": 31,
-    "ships_without_legacy_cruises": 14,
-    "r2r_cruises_on_ships_with_legacy": 8606,
-    "linked": 3146,
+    "ships_with_legacy_cruises": 32,
+    "ships_without_legacy_cruises": 13,
+    "r2r_cruises_on_ships_with_legacy": 8650,
+    "linked": 3183,
     "linked_by_cruise_id": 0,
-    "linked_by_dates": 3146,
-    "linked_exact_dates": 2405,
-    "linked_partial_overlap": 741,
-    "existing_entries_linked": 3146,
+    "linked_by_dates": 3183,
+    "linked_exact_dates": 2434,
+    "linked_partial_overlap": 749,
+    "existing_entries_linked": 3183,
     "new_entries": 0,
     "legacy_rows": 25214,
     "legacy_ships": 188,
-    "ambiguous_legacy_rows": 2561,
-    "ambiguous_r2r_cruises": 1210,
+    "ambiguous_legacy_rows": 2571,
+    "ambiguous_r2r_cruises": 1216,
     "cruise_id_text_not_linked": 7,
     "endpoint_only": 9,
     "url_problems": 0,
-    "r2r_cruises_with_no_candidate": 4250,
+    "r2r_cruises_with_no_candidate": 4251,
     "kept_unmatched_ships": 7
   },
   "ships_without_legacy_cruises": [
@@ -30,12 +30,6 @@
       "vessel_id": "MV-0051",
       "r2r_id": "Moana Wave",
       "cruises": 80,
-      "reason": "this ship has an R2R cruise file and no legacy cruises, so nothing was added"
-    },
-    {
-      "vessel_id": "MV-0178",
-      "r2r_id": "Cape Hatteras",
-      "cruises": 44,
       "reason": "this ship has an R2R cruise file and no legacy cruises, so nothing was added"
     },
     {
@@ -7322,6 +7316,117 @@
       "end": "2015-10-19",
       "r2r_ids": [
         "BH15-18"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 297,
+      "start": "1998-05-05",
+      "end": "1998-05-22",
+      "r2r_ids": [
+        "CH0698"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 298,
+      "start": "1998-05-05",
+      "end": "1998-05-22",
+      "r2r_ids": [
+        "CH0698"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 657,
+      "start": "2011-05-29",
+      "end": "2011-06-22",
+      "r2r_ids": [
+        "CH0511"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 658,
+      "start": "2011-05-29",
+      "end": "2011-06-22",
+      "r2r_ids": [
+        "CH0511"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 659,
+      "start": "2011-06-24",
+      "end": "2011-06-27",
+      "r2r_ids": [
+        "CH0611"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 660,
+      "start": "2011-06-24",
+      "end": "2011-06-27",
+      "r2r_ids": [
+        "CH0611"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 672,
+      "start": "2011-10-31",
+      "end": "2011-11-17",
+      "r2r_ids": [
+        "CH1211"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 673,
+      "start": "2011-10-31",
+      "end": "2011-11-17",
+      "r2r_ids": [
+        "CH1211"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 691,
+      "start": "2012-09-17",
+      "end": "2012-09-26",
+      "r2r_ids": [
+        "CH0612",
+        "CH0712"
+      ],
+      "reason": "more than one R2R cruise overlaps this legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "row": 692,
+      "start": "2012-09-27",
+      "end": "2012-09-28",
+      "r2r_ids": [
+        "CH0712"
       ],
       "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
     },
@@ -33675,6 +33780,77 @@
       "rows": [
         590,
         591
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH0698",
+      "dep": "1998-05-07",
+      "arr": "1998-05-20",
+      "rows": [
+        297,
+        298
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH0511",
+      "dep": "2011-06-01",
+      "arr": "2011-06-21",
+      "rows": [
+        657,
+        658
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH0611",
+      "dep": "2011-06-25",
+      "arr": "2011-06-26",
+      "rows": [
+        659,
+        660
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH1211",
+      "dep": "2011-11-03",
+      "arr": "2011-11-16",
+      "rows": [
+        672,
+        673
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH0612",
+      "dep": "2012-09-18",
+      "arr": "2012-09-22",
+      "rows": [
+        691
+      ],
+      "reason": "this R2R cruise overlaps one legacy cruise that also overlaps other R2R cruises"
+    },
+    {
+      "vessel_id": "MV-0177",
+      "r2r_vessel": "Cape Hatteras",
+      "r2r_id": "CH0712",
+      "dep": "2012-09-25",
+      "arr": "2012-10-02",
+      "rows": [
+        691,
+        692
       ],
       "reason": "this R2R cruise overlaps more than one legacy cruise"
     },
