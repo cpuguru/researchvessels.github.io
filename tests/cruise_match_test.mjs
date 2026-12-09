@@ -155,16 +155,17 @@ ok('cruise match panel has accessible labels, a Year select, and a Clear button'
   &&/ships-cruises-'\+TW\.year\+'/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 ok('guide map section mentions the year list, 2024 default, drawn box, ?year=, ?ship=, and the ?cruise= deep link',
-  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Draw an area, Clear area, and Copy link')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines')&&guide.includes('Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined'));
+  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Draw an area, Clear area, and Copy link')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines')&&guide.includes('Cruise tracks (R2R / NCEI) are on when the page opens')&&guide.includes('A badge names the source that is drawn')&&guide.includes('Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')
   &&about.includes(method)
   &&about.includes('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management,'));
-ok('about page describes the currently visible map, not hidden R2R / NCEI tracks as the default',
-  about.includes('The Where were ships? map shows AIS positions in U.S. waters and the 2021-2025 worldwide AIS set when it opens.')
-  &&about.includes('Imported R2R / NCEI cruise tracks stay on the map but are hidden for now')
-  &&!about.includes('the Where were ships? map now uses imported R2R / NCEI cruise tracks'));
+ok('about page describes cruise tracks on by default and AIS day lines omitted when an R2R track exists',
+  about.includes('The Where were ships? map shows cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set when it opens.')
+  &&about.includes('A ship with an R2R track in the selected year is drawn from that track, and its AIS day lines are not drawn on top.')
+  &&about.includes('Uncrewed deployments and the month window tools stay hidden for now.')
+  &&!about.includes('Imported R2R / NCEI cruise tracks stay on the map but are hidden for now'));
 ok('new copy uses the 2021-2025 worldwide AIS set',
   /the 2021-2025 worldwide AIS set/.test(method)
   &&guide.includes('the 2021-2025 worldwide AIS set')
@@ -189,7 +190,10 @@ ok('other right-column tools are hidden for the proof of concept and stay in the
   &&/Restore by removing class="d-none"/.test(mapHtml)
   &&hid.includes('id="time-panel"')
   &&hid.includes('id="ais-panel"')
-  &&hid.includes('id="trk-panel"')
+  &&!hid.includes('id="trk-panel"')
+  &&mapHtml.indexOf('id="trk-panel"')<mapHtml.indexOf('data-hidden-for-poc')
+  &&/id="trk-on"[^>]*\bchecked\b/.test(mapHtml)
+  &&/wantTracks=true/.test(mapHtml)
   &&hid.includes('id="dep-panel"')
   &&hid.includes('id="y0"')
   &&!hid.includes('id="draw"')
@@ -208,7 +212,7 @@ ok('right-hand map tools column is not height-matched to the map and the ships l
   &&!/\.rv-map-tools\{[^}]*overflow:\s*auto/.test(styleCss)
   &&!/#cm-win\{[^}]*max-height/.test(styleCss)
   &&!/#cm-win\{[^}]*overflow:\s*auto/.test(styleCss)
-  &&/#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 17rem\),640px\)\}/.test(toolsRule)
+  &&/#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 19rem\),640px\)\}/.test(toolsRule)
   &&!/innerHTML/.test(styleCss),
   {toolsRule});
 
