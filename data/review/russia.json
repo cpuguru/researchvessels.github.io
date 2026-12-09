@@ -1,0 +1,1013 @@
+{
+ "schema": "rv-russia/2026-12",
+ "as_of": "2026-12-09",
+ "issue": 140,
+ "phase": "Russia",
+ "stacked_on": "Based on main 91750e50 after #163 squash-merge (Latin America and Africa, MV-1515 to MV-1528, 1522 rows). New ids continue from MV-1529. This pull request is not GitHub-stacked. Ids do not collide with #142 MV-1204 to MV-1423. Main records win: nonempty ICES, IMO, call sign, built, src, directory status, and ices_former were not overwritten.",
+ "note": "Russia and Soviet historic class 31 after Latin America and Africa. Harvest is NERC C17 class 31 plus the ICES SHIPC dump already used for #142. Post-1991 reflags are linked as ices_former on the current/last-flag hull where IMO or unique name+build prove the same ship; they are not duplicated. Schedule links use vessel_status.schedule only; no cruise rows were imported. New IMOs 8928715, 7031371 and 6854489 are unique versus the whole registry. Fill IMOs 8227238, 8326204 and 7826312 were empty on main and unique. MV-1249 stays an alias of MV-0060 and is not reused.",
+ "new_id_first": "MV-1529",
+ "new_id_last": "MV-1556",
+ "new_ids": [
+  "MV-1529",
+  "MV-1530",
+  "MV-1531",
+  "MV-1532",
+  "MV-1533",
+  "MV-1534",
+  "MV-1535",
+  "MV-1536",
+  "MV-1537",
+  "MV-1538",
+  "MV-1539",
+  "MV-1540",
+  "MV-1541",
+  "MV-1542",
+  "MV-1543",
+  "MV-1544",
+  "MV-1545",
+  "MV-1546",
+  "MV-1547",
+  "MV-1548",
+  "MV-1549",
+  "MV-1550",
+  "MV-1551",
+  "MV-1552",
+  "MV-1553",
+  "MV-1554",
+  "MV-1555",
+  "MV-1556"
+ ],
+ "counts": {
+  "added": 28,
+  "listed": 4,
+  "retired": 24,
+  "fills": 15,
+  "by_country": {
+   "Russia": {
+    "Listed": 3,
+    "Retired": 0
+   },
+   "USSR": {
+    "Listed": 1,
+    "Retired": 24
+   }
+  }
+ },
+ "fills_existing": [
+  {
+   "id": "MV-0017",
+   "name": "Akademik A. Karpinsky",
+   "applied": {
+    "ices": "RUAK",
+    "imo": "8227238",
+    "ices_former": [
+     "90WG"
+    ],
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0742",
+   "name": "Ocher",
+   "applied": {
+    "ices": "RUP4",
+    "imo": "8326204",
+    "cs": "UGNQ",
+    "name_variants": [
+     "Persey 4",
+     "Persey-4"
+    ],
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0111",
+   "name": "Atlantida",
+   "applied": {
+    "wod": "6728"
+   }
+  },
+  {
+   "id": "MV-1347",
+   "name": "AKADEMIK FERSMAN",
+   "applied": {
+    "mmsi": "273455310",
+    "former_names": [
+     "Spasatel Prokopchik"
+    ]
+   }
+  },
+  {
+   "id": "MV-1345",
+   "name": "PROFESSOR SHTOKMAN",
+   "applied": {
+    "mmsi": "273416400",
+    "len": 68
+   }
+  },
+  {
+   "id": "MV-1342",
+   "name": "VILNYUS",
+   "applied": {
+    "mmsi": "273210600",
+    "len": 59
+   }
+  },
+  {
+   "id": "MV-1341",
+   "name": "AKADEMIK TRYOSHNIKOV",
+   "applied": {
+    "mmsi": "273359440",
+    "name_variants": [
+     "Akademik Treshnikov"
+    ]
+   }
+  },
+  {
+   "id": "MV-1344",
+   "name": "Mezen",
+   "applied": {
+    "mmsi": "273459920",
+    "len": 76,
+    "former_names": [
+     "Dagon"
+    ]
+   }
+  },
+  {
+   "id": "MV-1422",
+   "name": "BALTIJAS PETNIEKS",
+   "applied": {
+    "ices_former": [
+     "90JM"
+    ],
+    "cs": "LYHU",
+    "former_names": [
+     "ISSLEDOVATEL BALTIKI",
+     "Issledovatel Baltiki"
+    ]
+   }
+  },
+  {
+   "id": "MV-1407",
+   "name": "DMITRY MENDELEYEV",
+   "applied": {
+    "ices_former": [
+     "RUMH"
+    ]
+   }
+  },
+  {
+   "id": "MV-0025",
+   "name": "Akademik Mstislav Keldysh",
+   "applied": {
+    "ices_former": [
+     "90BP"
+    ]
+   }
+  },
+  {
+   "id": "MV-0018",
+   "name": "Akademik Alexander Vinogradov",
+   "applied": {
+    "imo": "7826312",
+    "cs": "UYEV",
+    "ices_former": [
+     "90BN"
+    ],
+    "built": "1983"
+   }
+  },
+  {
+   "id": "MV-0014",
+   "name": "Ahill",
+   "applied": {
+    "ices": "90NI",
+    "overlay_status": "Listed"
+   }
+  },
+  {
+   "id": "MV-0579",
+   "name": "Lomonosov",
+   "applied": {
+    "ices_former": [
+     "90ML"
+    ],
+    "cs": "UQIH"
+   }
+  },
+  {
+   "id": "MV-0030",
+   "name": "AKADEMIK SHOKALSKIY",
+   "applied": {
+    "wod": "6335"
+   }
+  }
+ ],
+ "schedule_link_rule": "For each new vessel, record a link to the operator published schedule or cruise calendar page where one exists. Link only, no imported cruise rows. Reuse vessel_status.schedule {kind,label,url}. Only record a URL actually fetched that shows that ship's schedule. Operator home pages that do not name the ship's schedule were not attached. NERC C17 concept pages are not schedules.",
+ "schedule_links": {
+  "listed_new": 4,
+  "with_schedule": 0,
+  "phase_backfill": 0,
+  "phase_new": 0,
+  "coverage": "0 of 4 new Listed. No fetched public page named a schedule for Aysberg-2, Deneb, Sever, or Grad. SSC RAS, AARI, and Shirshov home pages do not show those ships' voyage calendars. Retired hulls left blank.",
+  "records": [],
+  "operator_pages_fetched": [
+   {
+    "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUAD/",
+    "http_status": 200,
+    "note": "C17 concept page, not a schedule"
+   },
+   {
+    "url": "https://www.ssc-ras.ru/",
+    "http_status": 200,
+    "note": "SSC RAS home; does not show a Deneb voyage calendar"
+   },
+   {
+    "url": "https://www.aari.ru/en",
+    "http_status": 200,
+    "note": "AARI English home; not a ship schedule"
+   },
+   {
+    "url": "https://www.aari.ru/",
+    "http_status": 200,
+    "note": "AARI home; not a ship schedule"
+   },
+   {
+    "url": "https://www.ocean.ru/en/",
+    "http_status": 404,
+    "note": "Shirshov English home 404; not used"
+   },
+   {
+    "url": "https://www.shirshov.ru/",
+    "http_status": "000",
+    "note": "host did not resolve"
+   }
+  ]
+ },
+ "reserved_imos_pr142": [
+  "8137574",
+  "1029144",
+  "8324610",
+  "8332320",
+  "9421245",
+  "9246956",
+  "7349455",
+  "9285811",
+  "9920710",
+  "8895097",
+  "9798820",
+  "9871294",
+  "1086752",
+  "8006153",
+  "9013787",
+  "8600246",
+  "8023096",
+  "8320444",
+  "6522713",
+  "9627277",
+  "9781839",
+  "9781853",
+  "9656163",
+  "8320456",
+  "8320432",
+  "9656151",
+  "9781841",
+  "7510834",
+  "8624759",
+  "9656149",
+  "9495351",
+  "8316895",
+  "9804100",
+  "9588550",
+  "9126857",
+  "9751042",
+  "9063823",
+  "9126821",
+  "9638317",
+  "9638305",
+  "7303293",
+  "9881225",
+  "7392311",
+  "7431571",
+  "9681596",
+  "9524645",
+  "7743467",
+  "7942001",
+  "9772694",
+  "9601120",
+  "7942685",
+  "7392842",
+  "9908188",
+  "9342920",
+  "9608855",
+  "9499565",
+  "5309059",
+  "9516210",
+  "9811139",
+  "8642751",
+  "9262077",
+  "6727973",
+  "9799472",
+  "9414096",
+  "9190298",
+  "9371361",
+  "8716655",
+  "9484845",
+  "8118994",
+  "8028515",
+  "8019409",
+  "7013898",
+  "8404599",
+  "8943545",
+  "9845245",
+  "7024550",
+  "9507049",
+  "7382902",
+  "9174543",
+  "9193537",
+  "9231925",
+  "8401999",
+  "9224178",
+  "7382926",
+  "8620399",
+  "8875011",
+  "9776640",
+  "7800277",
+  "9801110",
+  "9904247",
+  "9861342",
+  "9643788",
+  "8427034",
+  "9391892",
+  "9405758",
+  "9549126",
+  "9769506",
+  "9779680",
+  "8427046",
+  "9779692",
+  "8226961",
+  "7638416",
+  "8129383",
+  "7105146",
+  "9195030",
+  "7729667",
+  "6851530",
+  "9577135",
+  "9369021",
+  "8211083",
+  "8422462",
+  "8008539",
+  "8610667",
+  "9299977",
+  "9701645",
+  "9488554",
+  "7431337",
+  "9798222",
+  "7608708",
+  "9662978",
+  "8980282",
+  "6615467",
+  "9713636",
+  "9640346",
+  "7730111",
+  "8704858",
+  "9668544",
+  "7424724",
+  "9246188",
+  "4644878",
+  "7827017",
+  "7202554",
+  "9050448",
+  "8501971",
+  "8409032",
+  "7640500",
+  "8408985",
+  "9548536",
+  "8227056",
+  "7423299",
+  "7384584",
+  "7703027",
+  "8119015",
+  "8313958",
+  "8606587",
+  "8607074",
+  "8835516",
+  "8862686",
+  "7016981",
+  "7360655",
+  "7211438",
+  "5423817",
+  "7224382",
+  "5271434",
+  "6510760",
+  "6726802",
+  "7214844",
+  "8137005",
+  "5230040",
+  "5404342",
+  "9614098",
+  "9167875",
+  "5381148",
+  "8990964",
+  "7366805",
+  "7052349",
+  "6401438",
+  "9013309",
+  "5195862",
+  "7804780",
+  "9152428",
+  "7018379",
+  "8609412",
+  "7414119",
+  "9233997",
+  "5272684",
+  "5280875",
+  "8709951",
+  "6407573",
+  "6812833",
+  "6718427",
+  "5389932",
+  "5331492",
+  "6422573",
+  "6607393",
+  "5422253",
+  "5372513",
+  "6814790",
+  "5173321",
+  "5428439",
+  "9268629",
+  "5149813",
+  "5329786",
+  "8226844",
+  "8424991",
+  "8426793",
+  "6851736",
+  "7427051",
+  "6404155",
+  "6850366",
+  "7044976",
+  "6726084",
+  "7205685",
+  "6806896",
+  "6904155",
+  "7642807",
+  "6701280",
+  "8934738",
+  "6904167",
+  "5396600",
+  "7048427",
+  "6707674",
+  "8133645",
+  "7611315",
+  "9538139",
+  "6825191",
+  "5380376",
+  "7232729",
+  "8228610",
+  "8211904"
+ ],
+ "added": [
+  {
+   "id": "MV-1529",
+   "name": "Aysberg-2",
+   "country": "Russia",
+   "ices": "RUAA",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 21,
+   "built": "1981"
+  },
+  {
+   "id": "MV-1530",
+   "name": "Deneb",
+   "country": "Russia",
+   "ices": "RUAD",
+   "imo": "8928715",
+   "overlay": "Listed",
+   "len": 31.85,
+   "built": "1993"
+  },
+  {
+   "id": "MV-1531",
+   "name": "Sever",
+   "country": "Russia",
+   "ices": "RUSV",
+   "imo": null,
+   "overlay": "Listed",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1532",
+   "name": "Grad",
+   "country": "USSR",
+   "ices": "90JB",
+   "imo": null,
+   "overlay": "Listed",
+   "len": 26,
+   "built": "1948"
+  },
+  {
+   "id": "MV-1533",
+   "name": "Politotdelets",
+   "country": "USSR",
+   "ices": "900L",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 34.1,
+   "built": "1936"
+  },
+  {
+   "id": "MV-1534",
+   "name": "Farvarter",
+   "country": "USSR",
+   "ices": "905O",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 30,
+   "built": "1914"
+  },
+  {
+   "id": "MV-1535",
+   "name": "Kupava",
+   "country": "USSR",
+   "ices": "908O",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 46.1,
+   "built": "1915"
+  },
+  {
+   "id": "MV-1536",
+   "name": "Andrei Pervozvanny",
+   "country": "USSR",
+   "ices": "90AP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1899"
+  },
+  {
+   "id": "MV-1537",
+   "name": "Bespokoinyi",
+   "country": "USSR",
+   "ices": "90BS",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 32,
+   "built": null
+  },
+  {
+   "id": "MV-1538",
+   "name": "Fedor Litke",
+   "country": "USSR",
+   "ices": "90DO",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 89.7,
+   "built": "1964"
+  },
+  {
+   "id": "MV-1539",
+   "name": "Polyarnyy",
+   "country": "USSR",
+   "ices": "90G1",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 52.5,
+   "built": "1911"
+  },
+  {
+   "id": "MV-1540",
+   "name": "Yana",
+   "country": "USSR",
+   "ices": "90J9",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 67.5,
+   "built": "1935"
+  },
+  {
+   "id": "MV-1541",
+   "name": "Savva Loshkin",
+   "country": "USSR",
+   "ices": "90JL",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 15,
+   "built": "1929"
+  },
+  {
+   "id": "MV-1542",
+   "name": "Aleksey Chirikov",
+   "country": "USSR",
+   "ices": "90KI",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 89.7,
+   "built": "1964"
+  },
+  {
+   "id": "MV-1543",
+   "name": "Mezen (1912)",
+   "country": "USSR",
+   "ices": "90MP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 30.2,
+   "built": "1912"
+  },
+  {
+   "id": "MV-1544",
+   "name": "Professor Mesyatsev",
+   "country": "USSR",
+   "ices": "90MY",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 39.49,
+   "built": "1952"
+  },
+  {
+   "id": "MV-1545",
+   "name": "Mazirbe",
+   "country": "USSR",
+   "ices": "90MZ",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 39,
+   "built": "1958"
+  },
+  {
+   "id": "MV-1546",
+   "name": "Kola",
+   "country": "USSR",
+   "ices": "90O5",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 43.2,
+   "built": "1916"
+  },
+  {
+   "id": "MV-1547",
+   "name": "Professor Vize (1936)",
+   "country": "USSR",
+   "ices": "90RX",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": "1936"
+  },
+  {
+   "id": "MV-1548",
+   "name": "Georgiy Sedov",
+   "country": "USSR",
+   "ices": "90SE",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 74,
+   "built": "1909"
+  },
+  {
+   "id": "MV-1549",
+   "name": "Sevastopol",
+   "country": "USSR",
+   "ices": "90SP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 74,
+   "built": "1951"
+  },
+  {
+   "id": "MV-1550",
+   "name": "Topseda",
+   "country": "USSR",
+   "ices": "90TP",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 39,
+   "built": "1956"
+  },
+  {
+   "id": "MV-1551",
+   "name": "Stalinets",
+   "country": "USSR",
+   "ices": "90VU",
+   "imo": null,
+   "overlay": "Retired",
+   "len": null,
+   "built": null
+  },
+  {
+   "id": "MV-1552",
+   "name": "Zarya",
+   "country": "USSR",
+   "ices": "90ZQ",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 44,
+   "built": "1872"
+  },
+  {
+   "id": "MV-1553",
+   "name": "Akademik Shokalskiy (1940)",
+   "country": "USSR",
+   "ices": "90TJ",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 32,
+   "built": "1940"
+  },
+  {
+   "id": "MV-1554",
+   "name": "Atlantida (1968)",
+   "country": "USSR",
+   "ices": "90LX",
+   "imo": "7031371",
+   "overlay": "Retired",
+   "len": 54.2,
+   "built": "1968"
+  },
+  {
+   "id": "MV-1555",
+   "name": "Lomonosov (1951)",
+   "country": "USSR",
+   "ices": "90NQ",
+   "imo": "6854489",
+   "overlay": "Retired",
+   "len": 38.1,
+   "built": "1951"
+  },
+  {
+   "id": "MV-1556",
+   "name": "Lomonosov (1867)",
+   "country": "USSR",
+   "ices": "90LM",
+   "imo": null,
+   "overlay": "Retired",
+   "len": 43,
+   "built": "1867"
+  }
+ ],
+ "skips": [
+  {
+   "name": "Akademik A. Karpinsky / RUAK / 90WG",
+   "reason": "Same hull as existing MV-0017. ICES RUAK, IMO 8227238, ices_former 90WG filled. Directory name and length 122.2 m kept."
+  },
+  {
+   "name": "Persey 4 RUP4",
+   "reason": "Same hull as existing Ocher MV-0742 (C17 previous_name Ocher, IMO 8326204). Directory name Ocher kept. Persey 4 stored as a name variant."
+  },
+  {
+   "name": "Issledovatel Baltiki 90JM",
+   "reason": "Same hull as existing BALTIJAS PETNIEKS MV-1422 (synonym Baltijas Petnieks, 55 m, 1984). ices_former 90JM and call sign LYHU filled. Country stays Latvia."
+  },
+  {
+   "name": "Dmitry Mendeleev RUMH",
+   "reason": "Same hull as existing DMITRY MENDELEYEV MV-1407 (IMO 6806896). ices_former RUMH filled. Not copied onto Dmitry Mendeleev MV-0265."
+  },
+  {
+   "name": "Akademik Mstislav Keldysh 90BP",
+   "reason": "Same hull as existing MV-0025 (current ICES RUBP, IMO 7811018). ices_former 90BP filled."
+  },
+  {
+   "name": "Akademik Aleksandr Vinogradov 90BN",
+   "reason": "Same hull as existing Akademik Alexander Vinogradov MV-0018. IMO 7826312, call sign UYEV, built 1983, ices_former 90BN filled. Directory length 110 m kept."
+  },
+  {
+   "name": "Ahill 90NI",
+   "reason": "Same hull as existing Ahill MV-0014 (built 1972, 54.2 m). ICES 90NI filled. Overlay Listed."
+  },
+  {
+   "name": "Mikhail Lomonosov 90ML",
+   "reason": "Same hull as existing Lomonosov MV-0579 (Ukraine, built 1957, 102.4 m, operator MHI). ices_former 90ML and call sign UQIH filled. Country stays Ukraine."
+  },
+  {
+   "name": "Existing Russia / USSR hulls already in the registry",
+   "reason": "Akademik Ioffe, Akademik Keldysh, Akademik Fersman, Professor Shtokman, Mezen 1975, PROFESSOR VIZE 1966, and the #142 RU** rows were not duplicated. Post-1991 ices_former already on Ukraine/Latvia/Lithuania/Azerbaijan rows (Parshin, Ignat, Smirnitskiy, Akvanavt, Lazarev, Polshkov, Vilnyus, Baltijas Zvaigzne, Vetra, Passat, Bugayev, Gakkel, Alif Hajiyev) was left in place."
+  }
+ ],
+ "held": [
+  {
+   "name": "Professor Khromov RUCI / 90CI IMO 8010350 cs UBNR",
+   "reason": "Existing PROFESSOR KHROMOV MV-0844 has IMO 8726325, the same call sign UBNR, length about 71 m, built 1983. Two valid IMOs, one call sign. Held; ices not filled.",
+   "recommendation": "Doug to decide which IMO is the hull identifier before storing RUCI or 90CI."
+  },
+  {
+   "name": "Akademik Shokalsky MV-0031 vs AKADEMIK SHOKALSKIY MV-0030 IMO 8010336",
+   "reason": "Likely the same 1982 FERHRI hull. MV-0030 already has ICES RUBE and ices_former 90BQ. Held; do not merge in this phase.",
+   "recommendation": "alias or Same hull merge of MV-0031 into MV-0030."
+  },
+  {
+   "name": "Professor Shtockman MV-0852 vs PROFESSOR SHTOKMAN MV-1345 IMO 7703027",
+   "reason": "Likely the same Shirshov hull (built 1979, about 68 m). Held; do not merge in this phase.",
+   "recommendation": "alias or Same hull merge of MV-0852 into MV-1345."
+  },
+  {
+   "name": "Dmitry Mendeleev MV-0265 vs DMITRY MENDELEYEV MV-1407 IMO 6806896",
+   "reason": "MV-0265 is Russia, active, no IMO, 124.2 m, 1968, Shirshov. MV-1407 is USSR, Retired, broken up 2001. Likely the same hull. Held; IMO not copied onto MV-0265.",
+   "recommendation": "treat MV-0265 as the same hull as MV-1407 and retire or alias it; do not keep an active Russia row for a ship broken up in 2001."
+  },
+  {
+   "name": "Akademik Vernadsky MV-0033 and Vernadsky MV-1111 vs 90VE Akademik Vernadskiy",
+   "reason": "Two Ukraine rows, no IMO, versus C17 90VE (call sign ULYN, MHI, decommissioned 1992). Not a unique match.",
+   "recommendation": "merge the two Ukraine rows first, then store 90VE as ices_former if the hull matches."
+  },
+  {
+   "name": "90AV Akademik Sergey Vavilov (C17 notes A. Vavilov 1957 Ukraine)",
+   "reason": "Existing Akademik Sergey Vavilov MV-0028 is IMO 8507729, built 1988, ICES RUSG / 90SG. 90AV is a different era and possibly a different hull. Held.",
+   "recommendation": "keep 90AV off MV-0028 until a unique identifier proves they are the same ship."
+  },
+  {
+   "name": "Ashamba RUAS",
+   "reason": "C17 small boat registry 1979RFB, unknown length, likely under 10 m. Phase treats 10 to 30 m as in scope; under 10 m held."
+  },
+  {
+   "name": "YugNIRO Kerch / Ukrainian Hydrometeorological / MHI Ukraine historic C17 codes",
+   "reason": "Live class 31 codes whose C17 notes name YugNIRO Kerch, MB of UkrNIGMI, MHI Sevastopol, or UkrSCES as operator (Semen Volkov, Zheleznyakov, Geroi Kerchi, Kumachevo, Kara-Dag, Zheleznyi Potok, Kometa Galleya, Dmitriy Stefanov, Razvedchiki, Chernomor, Tsiklon, Mys Ostrovskogo, V. Vorobyev, Merak, General Arshintsev, Moreved, Georgy Ushakov, Sevastopolskiy Rybak, Aelita, Kontakt, Fiolent, Uragan, Neptun, Ingul, Konstantin Boldyrev, Poiskovik, Ariel, Grot, Okeanograf, Kristall, Luch, Yunaya Smena, Tantal, Kerchenskiy Rabochiy, Kontur, Marlin, Srtr, Gonets, Mgla, Ihtiolog, Volna 90VR/90VB, Aytodor, Poryv 90PB). Last C17 country is U.S.S.R. Unique-match to a Russia hull was not proven. Held for a Ukraine pass rather than minting Russia-phase ids.",
+   "recommendation": "review as Ukraine / Black Sea historic hulls; add as USSR only if a later pass wants every C17 class 31 country U.S.S.R. code in the directory."
+  },
+  {
+   "name": "Priboy 90PY vs Priboy MV-0828; Priliv 90PI vs Priliv MV-0831",
+   "reason": "UkrNIGMI notes and thin C17 bodies. Existing rows have different built years or IMOs. Held."
+  },
+  {
+   "name": "Grumant II RUGF, 90A1, 90GS, 90E1/E4/F1/F5/FA, Oka 90E9, RUBF Viktor Buynitskiy",
+   "reason": "Deprecated, empty body, or not L06/31. Not stored as current ICES."
+  },
+  {
+   "name": "UREX Experiment Ukraine MHI",
+   "reason": "Already Ukrainian; not a missing Soviet-to-Russia reflag of an absent hull. Out of Russia-phase country scope."
+  }
+ ],
+ "borderline": [
+  {
+   "name": "Georgiy Sedov 90SE",
+   "decision": "included as Retired",
+   "reason": "C17 class 31 icebreaker/sealing steamer, 74 m, 1909-1967, previous_name Beothic. Dual-use icebreaker. Recommend keep: class 31 with sourced hydrographic/Arctic work."
+  },
+  {
+   "name": "Sevastopol 90SP",
+   "decision": "included as Retired",
+   "reason": "Big trawler rebuilt 1957 for research, lost to fire 1965. Fisheries-research. Recommend keep: C17 class 31."
+  },
+  {
+   "name": "Bespokoinyi 90BS",
+   "decision": "included as Retired",
+   "reason": "Baltic Fisheries Research Institute (Latvia) research vessel, last C17 country U.S.S.R. Fisheries-research. Recommend keep as USSR historic; not duplicated as a Latvia row."
+  },
+  {
+   "name": "Professor Mesyatsev 90MY",
+   "decision": "included as Retired",
+   "reason": "Medium trawler (SRT-1) built for research. Fisheries-research. Recommend keep: class 31."
+  },
+  {
+   "name": "Deneb RUAD IMO 8928715",
+   "decision": "included as Listed",
+   "reason": "Marine fishing vessel bought and upgraded by SSC RAS in 2006. Fisheries-research, unique IMO. Recommend keep as current Russia Listed."
+  },
+  {
+   "name": "Andrei Pervozvanny 90AP and Zarya 90ZQ",
+   "decision": "included as Retired",
+   "reason": "Russian Empire hulls; last C17 country U.S.S.R. Recommend keep country USSR to match #142 historic rows."
+  },
+  {
+   "name": "Savva Loshkin 90JL",
+   "decision": "included as Retired",
+   "reason": "15 m motor-sail boat, transferred to U.S.S.R. Navy in 1941. 10 to 30 m in scope; navy transfer at the end of the science career. Recommend keep as Retired hydrographic."
+  },
+  {
+   "name": "Grad 90JB",
+   "decision": "included as Listed",
+   "reason": "26 m, decommission date uncertain, live C17 code, homeport Astrakhan. Recommend Listed on the live code, not Retired."
+  },
+  {
+   "name": "Sever RUSV",
+   "decision": "included as Listed",
+   "reason": "Thin metadata (RUSALCA 2007, original spelling CEBEP). Live RF class 31 code. Recommend keep Listed; no invented length or IMO."
+  },
+  {
+   "name": "Aysberg-2 RUAA",
+   "decision": "included as Listed",
+   "reason": "21 m expedition boat, Arkhangelsk. 10 to 30 m in scope. Recommend keep."
+  },
+  {
+   "name": "Ocher / Persey 4 RUP4",
+   "decision": "included as a fill",
+   "reason": "Fisheries research vessel owned by ISC VEGA. Same hull fill; directory name Ocher kept."
+  }
+ ],
+ "sources": [
+  {
+   "name": "NERC Vocabulary Server collection C17",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/",
+   "licence": "no stated licence on the C17 concept pages fetched for this phase; NVS is a public vocabulary",
+   "attribution": "British Oceanographic Data Centre / NERC Vocabulary Server, ICES platform codes"
+  },
+  {
+   "name": "ICES SHIPC CodeDetail dump",
+   "url": "https://vocab.ices.dk/",
+   "licence": "no stated licence on the CodeDetail pages used in the #142 dump",
+   "attribution": "ICES ship codes"
+  }
+ ],
+ "pr142_imo_check": {
+  "range": "MV-1204 to MV-1423",
+  "new_ices_ships": 219,
+  "new_imos_this_phase": [
+   "8928715",
+   "7031371",
+   "6854489"
+  ],
+  "fill_imos_this_phase": [
+   "8227238",
+   "8326204",
+   "7826312"
+  ],
+  "duplicates_held": [
+   {
+    "name": "Professor Khromov RUCI",
+    "imo": "8010350",
+    "reason": "directory IMO 8726325 on MV-0844, same call sign UBNR"
+   }
+  ],
+  "note": "New IMOs 8928715 (Deneb), 7031371 (Atlantida 1968) and 6854489 (Lomonosov 1951) do not collide with the 219 new ICES ships or the rest of the registry. Fill IMOs 8227238, 8326204 and 7826312 were empty on main."
+ },
+ "main_wins": {
+  "main": "91750e50",
+  "rule": "Main records win. Never overwrite nonempty fields.",
+  "identifier_disagreements": [
+   {
+    "id": "MV-0030",
+    "name": "AKADEMIK SHOKALSKIY",
+    "field": "cs",
+    "main": "UBNF",
+    "source": "UUPB (C17 90BQ)",
+    "kept": "UBNF"
+   },
+   {
+    "id": "MV-0017",
+    "name": "Akademik A. Karpinsky",
+    "field": "len",
+    "main": 122.2,
+    "source": 105,
+    "kept": 122.2
+   },
+   {
+    "id": "MV-0017",
+    "name": "Akademik A. Karpinsky",
+    "field": "name",
+    "main": "Akademik A. Karpinsky",
+    "source": "Akademik Aleksandr Karpinskiy",
+    "kept": "Akademik A. Karpinsky"
+   },
+   {
+    "id": "MV-0742",
+    "name": "Ocher",
+    "field": "name",
+    "main": "Ocher",
+    "source": "Persey 4",
+    "kept": "Ocher"
+   }
+  ],
+  "empty_on_main_so_filled": [
+   "MV-0017 Akademik A. Karpinsky ices=RUAK (C17 RUAK)",
+   "MV-0017 Akademik A. Karpinsky imo=8227238 (C17 RUAK)",
+   "MV-0017 ices_former=['90WG']",
+   "MV-0017 overlay Listed",
+   "MV-0742 Ocher ices=RUP4 (C17 RUP4)",
+   "MV-0742 Ocher imo=8326204 (C17 RUP4)",
+   "MV-0742 Ocher cs=UGNQ (C17 RUP4)",
+   "MV-0742 name_variants Persey 4 / Persey-4",
+   "MV-0742 overlay Listed",
+   "MV-0111 Atlantida wod=6728 (C17/SHIPC RUAL)",
+   "MV-1347 AKADEMIK FERSMAN mmsi=273455310 (C17 RUZ8)",
+   "MV-1345 PROFESSOR SHTOKMAN mmsi=273416400 (C17 RUPS)",
+   "MV-1345 PROFESSOR SHTOKMAN len=68 (C17 RUPS)",
+   "MV-1342 VILNYUS mmsi=273210600 (C17 RUFH)",
+   "MV-1342 VILNYUS len=59 (C17 RUFH)",
+   "MV-1341 AKADEMIK TRYOSHNIKOV mmsi=273359440 (C17 RUB3)",
+   "MV-1341 name_variants Akademik Treshnikov",
+   "MV-1344 Mezen mmsi=273459920 (C17 RUMZ notes)",
+   "MV-1344 Mezen len=76 (C17 RUMZ)",
+   "MV-1422 ices_former=['90JM']",
+   "MV-1422 BALTIJAS PETNIEKS cs=LYHU (C17 90JM)",
+   "MV-1407 ices_former=['RUMH']",
+   "MV-0025 ices_former=['90BP']",
+   "MV-0018 Akademik Alexander Vinogradov imo=7826312 (C17 90BN)",
+   "MV-0018 Akademik Alexander Vinogradov cs=UYEV (C17 90BN)",
+   "MV-0018 Akademik Alexander Vinogradov built=1983 (C17 90BN)",
+   "MV-0018 ices_former=['90BN']",
+   "MV-0014 Ahill ices=90NI (C17 90NI)",
+   "MV-0014 overlay Listed",
+   "MV-0579 ices_former=['90ML']",
+   "MV-0579 Lomonosov cs=UQIH (C17 90ML)",
+   "MV-0030 AKADEMIK SHOKALSKIY wod=6335 (C17 90BQ notes)"
+  ],
+  "src": "Nonempty src left as main (ResearchVessels.org or ICES SHIPC). NERC C17 URLs stay on extra identifiers and sources.",
+  "directory_status": "Nonempty directory status left as main on fills. Overlay Listed applied where main overlay was Unconfirmed and C17 has no decommissioned date.",
+  "overlay_unconfirmed_filled": [
+   "Akademik A. Karpinsky, Ocher, Ahill: overlay Listed"
+  ]
+ }
+}

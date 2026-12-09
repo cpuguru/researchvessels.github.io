@@ -234,6 +234,33 @@ ok('fill IMOs 8003802 and 7813901 are unique and valid',
   &&vessels.filter(v=>v.imo==='8003802').map(v=>v.id).join()==='MV-0087'
   &&vessels.filter(v=>v.imo==='7813901').map(v=>v.id).join()==='MV-0937');
 
+const phaseRu=J('data/review/russia.json');
+const newRu=phaseRu.new_ids||[];
+ok('Russia review file is dated 2026-12-09 and has no em or en dash',
+  phaseRu.as_of==='2026-12-09'&&phaseRu.schema==='rv-russia/2026-12'
+  &&phaseRu.new_id_first==='MV-1529'&&phaseRu.new_id_last==='MV-1556'
+  &&!DASH.test(read('data/review/russia.json'))
+  &&!DASH.test(read('tests/russia_test.mjs')));
+ok('Russia ids are MV-1529 to MV-1556 in order and present',
+  newRu.length===28&&newRu[0]==='MV-1529'&&newRu[27]==='MV-1556'
+  &&newRu.every((id,i)=>id==='MV-'+(1529+i).toString().padStart(4,'0'))
+  &&newRu.every(id=>by[id]));
+const newImosRu=newRu.map(id=>by[id].imo).filter(Boolean);
+ok('new Russia IMOs are unique, valid, and not in the #142 reserved IMO set or earlier issue 140 IMOs',
+  (phaseRu.reserved_imos_pr142||[]).length>=200
+  &&newImosRu.length===3&&new Set(newImosRu).size===3
+  &&newImosRu.every(imoOk)
+  &&!newImosRu.some(imo=>(phaseRu.reserved_imos_pr142||[]).includes(imo))
+  &&!newImosRu.some(imo=>newImos.includes(imo)||newImos1b.includes(imo)||newImosCanz.includes(imo)||newImosLa.includes(imo))
+  &&by['MV-1530'].imo==='8928715'&&by['MV-1554'].imo==='7031371'&&by['MV-1555'].imo==='6854489');
+ok('fill IMOs 8227238, 8326204 and 7826312 are unique and valid',
+  by['MV-0017'].imo==='8227238'&&imoOk('8227238')
+  &&by['MV-0742'].imo==='8326204'&&imoOk('8326204')
+  &&by['MV-0018'].imo==='7826312'&&imoOk('7826312')
+  &&vessels.filter(v=>v.imo==='8227238').map(v=>v.id).join()==='MV-0017'
+  &&vessels.filter(v=>v.imo==='8326204').map(v=>v.id).join()==='MV-0742'
+  &&vessels.filter(v=>v.imo==='7826312').map(v=>v.id).join()==='MV-0018');
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('imo_collision_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
