@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const TW_CSV=['ship_id','ship_name','ais_days','cruise_id','start','end','ports','level','data_url'];
  const TW_YEARS=['2021','2022','2023','2024','2025'];
  const TW_YEAR_DEFAULT='2024';
- /* Years found in loaded cruise-track files. Empty until those files load. Not a hardcoded 1985 to 2026 list. */
+ /* Years found in the generated track year index. Empty until that index loads. Not a hardcoded 1985 to 2026 list. */
  const TRK_YEARS=new Set();
  const twParseYear=raw=>{
   const s=String(raw==null?'':raw).trim();
@@ -564,11 +564,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const TIME={lo:ym(2015,1),hi:ym(2025,12),t0:ym(2015,1),t1:ym(2025,12),full:true,playing:false,speed:wantTimeSpeed,acc:0,last:0,raf:0,urlOnce:true};
  const PLAY={vid:'',cid:'',playing:false,speed:wantCruiseSpeed,i:0,n:0,parts:[],feat:null,marker:null,last:0,raf:0,st:0,fitted:false};
  /* ---------- Cruise tracks: hybrid. Ships listed in data/track_index.js get their imported R2R (or NCEI) tracks;
-    every other ship has no track data yet, and none is drawn or estimated. Track files are loaded only when the
-    layer is turned on; geometry and properties are cleaned by RV.tracksFor (untrusted). DOM/text only. ---------- */
+    every other ship has no track data yet, and none is drawn or estimated. The map loads one year file from
+    data/tracks/years/ (plus the small year index) for the selected year, and caches it in memory.
+    All years loads every year file. Vessel pages still use the per-ship files. Geometry and properties are
+    cleaned by RV.tracksFor (untrusted). DOM/text only. ---------- */
  /* Cruise tracks are on unless a URL turns them off. ?tracks=off wins over ?layers=tracks,
     ?tracks=on, and ?layer=tracks. Track files stay out of the page and load only while this layer is on. */
- const TRK={on:wantTracks,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[]};
+ const TRK={on:wantTracks,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[],failYears:[],index:null,cache:{},inflight:{},shownYear:null,loadingYear:'',yearsSet:false,gen:0};
  const TIDS=RV.trackIds(),shipName=id=>(VB[id]&&VB[id].name)||id;
  const trkStatus=t=>{$('trk-status').textContent=t};
  const nTracked=TIDS.length,nAll=RV.vessels().length;
@@ -577,21 +579,122 @@ document.addEventListener('DOMContentLoaded',()=>{
  const loadScript=(src,n)=>new Promise(res=>{const s=document.createElement('script');s.src=src+(n?'?retry='+n+'&t='+Date.now():'');s.addEventListener('load',()=>res(true));s.addEventListener('error',()=>res(false));document.head.append(s)});
  /* Track files are large; a dropped first fetch must not silently omit a ship. Retry a couple of times, cache-busted. */
  const loadScriptTries=async src=>{for(let i=0;i<3;i++){if(await loadScript(src,i))return true;await new Promise(r=>setTimeout(r,250*(i+1)))}return false};
- async function loadTracks(){
-  if(TRK.loaded||TRK.busy)return;TRK.busy=true;trkStatus('Loading cruise tracks…');
-  const feats=[];let fid=0;
-  for(const id of TIDS){const t=RV.trackIndex(id);if(!t)continue;const ok=await loadScriptTries(t.file);if(!ok){TRK.failed.push(id);continue}const fc=RV.tracksFor(id);if(!fc){TRK.failed.push(id);continue};
-   TRK.ships.push({id,n:fc.features.length,label:t.label});
-   const src=t.source==='ncei'?'ncei':'r2r';
-   fc.features.forEach(f=>{
-    const pr={vid:id,cid:f.properties.cruise_id,year:f.properties.year==null?'':String(f.properties.year),dates:f.properties.dates||'',type:f.properties.type||'',cs:f.properties.chief_scientist||'',route:f.properties.route||'',url:f.properties.url||'',doi:f.properties.doi||'',src,label:t.label||''};
-    stampSpan(pr,spanMonths(pr.dates,pr.year));
-    feats.push({type:'Feature',id:fid++,geometry:f.geometry,properties:pr});
-   })}
-  TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();timeSyncBounds(true);applyPendingTrackYear();trkDraw();
-  if(WW&&WW.on&&WW.ready)wwApply();
-  twRefresh();
-  if(bbox)refresh();tryStartUrlCruise();
+ const TRACK_YEAR_FILE=/^data\/tracks\/years\/\d{4}\.js$/;
+ function wantedTrackYear(){
+  if(pendingTrackYear&&/^\d{4}$/.test(pendingTrackYear)&&(!TRK.index||TRK_YEARS.has(pendingTrackYear)))return pendingTrackYear;
+  return twReadYear();
+ }
+ function trackYearReady(year){return !!(TRK.loaded&&!TRK.busy&&TRK.shownYear===(year||''))}
+ function trackLoadLabel(year){return year||'all years'}
+ function ingestSlice(id,slice){
+  window.RV_TRACKS=window.RV_TRACKS||{};
+  const prev=window.RV_TRACKS[id];
+  window.RV_TRACKS[id]=slice;
+  const fc=RV.tracksFor(id);
+  if(prev&&Array.isArray(prev.features)){
+   const have=new Set(prev.features.map(f=>String((f.properties||{}).cruise_id||'')));
+   (slice.features||[]).forEach(f=>{const cid=String((f&&f.properties&&f.properties.cruise_id)||'');if(cid&&!have.has(cid)){prev.features.push(f);have.add(cid)}});
+   window.RV_TRACKS[id]=prev;
+  }else if(slice&&Array.isArray(slice.features))window.RV_TRACKS[id]={type:'FeatureCollection',features:slice.features.slice()};
+  else delete window.RV_TRACKS[id];
+  return fc;
+ }
+ async function loadTrackIndex(){
+  if(TRK.index)return true;
+  const ok=await loadScriptTries('data/tracks/year_index.js');
+  const idx=window.RV_TRACK_YEARS;
+  if(!ok||!idx||typeof idx.years!=='object')return false;
+  TRK.index=idx;
+  Object.keys(idx.years).forEach(y=>{if(/^\d{4}$/.test(y))TRK_YEARS.add(y)});
+  return true;
+ }
+ function assembleTracks(year){
+  const years=year?[year]:[...TRK_YEARS].sort();
+  const seen=new Set(),feats=[],shipN=new Map(),shipLabel=new Map(),fail=[];
+  years.forEach(y=>{
+   const pack=TRK.cache[y];
+   if(!pack){fail.push(y);return}
+   if(pack.failed)fail.push(y);
+   (pack.features||[]).forEach(f=>{
+    const pr=f.properties||{},k=pr.vid+'|'+pr.cid;
+    if(!pr.vid||seen.has(k))return;
+    seen.add(k);feats.push(f);
+    shipN.set(pr.vid,(shipN.get(pr.vid)||0)+1);
+    if(pr.label)shipLabel.set(pr.vid,pr.label);
+   });
+  });
+  feats.forEach((f,i)=>{f.id=i});
+  TRK.fc={type:'FeatureCollection',features:feats};
+  TRK.ships=[...shipN.entries()].map(([id,n])=>({id,n,label:shipLabel.get(id)||''}));
+  TRK.failYears=fail;TRK.failed=fail.slice();
+  TRK.shownYear=year||'';TRK.loaded=true;
+ }
+ async function loadYearFile(year){
+  if(TRK.cache[year])return TRK.cache[year];
+  if(TRK.inflight[year])return TRK.inflight[year];
+  TRK.inflight[year]=(async()=>{
+   const meta=TRK.index&&TRK.index.years&&TRK.index.years[year];
+   const file=meta&&meta.file;
+   if(!TRACK_YEAR_FILE.test(String(file||''))){TRK.cache[year]={features:[],failed:true};return TRK.cache[year]}
+   const ok=await loadScriptTries(file);
+   const pack=window.RV_TRACK_YEAR&&window.RV_TRACK_YEAR[year];
+   if(window.RV_TRACK_YEAR)delete window.RV_TRACK_YEAR[year];
+   if(!ok||!pack||typeof pack.vessels!=='object'){TRK.cache[year]={features:[],failed:true};return TRK.cache[year]}
+   const features=[];
+   Object.keys(pack.vessels).forEach(id=>{
+    if(!/^MV-[0-9]{4}$/.test(id))return;
+    const slices=Array.isArray(pack.vessels[id])?pack.vessels[id]:[pack.vessels[id]];
+    slices.forEach(slice=>{
+     if(!slice||typeof slice!=='object'||!Array.isArray(slice.features))return;
+     const fc=ingestSlice(id,slice);if(!fc)return;
+     const src=/^[a-z][a-z0-9_]{0,20}$/.test(String(slice.source||''))?String(slice.source):'r2r';
+     const label=String(slice.label==null?'':slice.label).slice(0,160);
+     fc.features.forEach(f=>{
+      const pr={vid:id,cid:f.properties.cruise_id,year:f.properties.year==null?'':String(f.properties.year),dates:f.properties.dates||'',type:f.properties.type||'',cs:f.properties.chief_scientist||'',route:f.properties.route||'',url:f.properties.url||'',doi:f.properties.doi||'',src,label};
+      stampSpan(pr,spanMonths(pr.dates,pr.year));
+      features.push({type:'Feature',geometry:f.geometry,properties:pr});
+     });
+    });
+   });
+   TRK.cache[year]={features,failed:false};
+   return TRK.cache[year];
+  })();
+  try{return await TRK.inflight[year]}finally{delete TRK.inflight[year]}
+ }
+ function ensureTracks(){
+  const my=++TRK.gen;
+  TRK.busy=true;TRK.loaded=false;TRK.loadingYear='*';
+  return (async()=>{
+   try{
+    await Promise.resolve();
+    if(my!==TRK.gen)return;
+    const ok=await loadTrackIndex();
+    if(my!==TRK.gen)return;
+    if(!ok){
+     TRK.fc={type:'FeatureCollection',features:[]};TRK.ships=[];TRK.failYears=['index'];TRK.failed=['index'];
+     TRK.shownYear=twReadYear()||'';TRK.loaded=true;return;
+    }
+    if(!TRK.yearsSet){
+     fillYears([...TRK_YEARS].map(y=>+y).sort((a,b)=>a-b));
+     timeSyncBounds(true);
+     TRK.yearsSet=true;
+    }
+    applyPendingTrackYear();
+    if(my!==TRK.gen)return;
+    const year=twReadYear();
+    TRK.loadingYear=year||'';
+    const need=year?[year]:[...TRK_YEARS].sort();
+    await Promise.all(need.map(loadYearFile));
+    if(my!==TRK.gen)return;
+    assembleTracks(year);
+   }finally{if(my===TRK.gen)TRK.busy=false}
+   if(my!==TRK.gen)return;
+   trkDraw();
+   if(WW&&WW.on&&WW.ready)wwApply();
+   twRefresh();
+   if(bbox)refresh();
+   tryStartUrlCruise();
+  })();
  }
  /* Years come from the imported tracks (whole years; a track with no year is kept for any range). */
  const yOf=f=>/^\d{4}$/.test(String(f.properties.year))?+f.properties.year:null;
@@ -642,8 +745,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const years=a||b?'cruise years '+(a||'any')+' to '+(b||'any'):'any year';
   return years+(TIME&&TIME.full?'':' · '+timeWindowText());
  }
- function fillYears(){
-  const ys=[...new Set(TRK.fc.features.map(yOf).filter(y=>y!=null))].sort((a,b)=>a-b);if(!ys.length)return;
+ function fillYears(list){
+  const ys=(Array.isArray(list)&&list.length?list:[...new Set(TRK.fc.features.map(yOf).filter(y=>y!=null))]).slice().sort((a,b)=>a-b);if(!ys.length)return;
   for(const id of ['y0','y1']){const s=$(id);s.replaceChildren();ys.forEach(y=>{const o=document.createElement('option');o.value=String(y);o.textContent=String(y);s.append(o)});s.disabled=false}
   const q0=wantY0,q1=wantY1;
   $('y0').value=String(ys.includes(q0)?q0:ys[0]);$('y1').value=String(ys.includes(q1)?q1:ys[ys.length-1]);
@@ -653,7 +756,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(a!=null&&b!=null){TIME.t0=ym(a,1);TIME.t1=ym(b,12);TIME.full=false}
   }
  }
- /* Options come only from years that appear on loaded track features. Existing AIS year labels stay. */
+ /* Options come from the year index. Existing AIS year labels stay. */
  function fillCmYears(ys){
   (ys||[]).forEach(y=>{const v=String(y);if(/^\d{4}$/.test(v))TRK_YEARS.add(v)});
   const sel=$('cm-year');if(!sel)return;
@@ -934,29 +1037,68 @@ document.addEventListener('DOMContentLoaded',()=>{
   cruiseStart(wantCruise.vid,wantCruise.cid,wantCruiseIndex,wantCruisePlay);
  }
  /* Most recent cruise per tracked ship, from the imported track data only (not a live position). */
+ function trackRecency(year,dates){
+  const y=/^\d{4}$/.test(String(year))?+year:(typeof year==='number'&&isFinite(year)?year:0);
+  return {y:y||0,d:String(dates||'')};
+ }
  function trkRecent(){
-  const box=$('trk-recent');box.replaceChildren();if(!TRK.on||!TRK.loaded){box.hidden=true;return}
-  const last={};TRK.fc.features.forEach(f=>{const k=f.properties.vid,y=yOf(f)||0,d=String(f.properties.dates||'');const c=last[k];if(!c||y>c.y||(y===c.y&&d>c.d))last[k]={y,d,f}});
+  const box=$('trk-recent');box.replaceChildren();
+  const year=wantedTrackYear();
+  if(!TRK.on||!TRK.index||!trackYearReady(year)){box.hidden=true;return}
+  const last={};
+  const consider=(vid,yearVal,dates,cid)=>{
+   if(!vid)return;
+   const rank=trackRecency(yearVal,dates);
+   const cur=last[vid];
+   if(!cur||rank.y>cur.y||(rank.y===cur.y&&rank.d>cur.d))last[vid]={y:rank.y,d:rank.d,cid:String(cid||''),dates:rank.d};
+  };
+  const latest=TRK.index.latest||{};
+  Object.keys(latest).forEach(vid=>{
+   const row=latest[vid];if(!row||typeof row!=='object')return;
+   consider(vid,row.year,row.dates,row.cruise_id);
+  });
+  (TRK.fc.features||[]).forEach(f=>{const pr=f.properties||{};consider(pr.vid,pr.year,pr.dates,pr.cid)});
   const ks=Object.keys(last);if(!ks.length){box.hidden=true;return}
   const h=document.createElement('div');h.className='fw-semibold mt-1';h.textContent='Most recent imported cruise per ship';box.append(h);
   const ul=document.createElement('ul');ul.className='mb-1';
-  ks.forEach(k=>{const r=last[k],pr=r.f.properties,li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=shipName(k);li.append(a);
+  ks.forEach(k=>{const r=last[k],li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=shipName(k);li.append(a);
    const st=RV.vessels().find(v=>v.id===k);if(st&&RV.statusBadge){li.append(' ',RV.statusBadge(st.status))}
-   li.append(' \u00b7 cruise '+String(pr.cid||'')+(pr.dates?' ('+String(pr.dates).slice(0,60)+')':(r.y?' ('+r.y+')':'')));
-   const cid=String(pr.cid||'');if(k!=='MV-0751'&&/^[A-Za-z0-9_-]{1,40}$/.test(cid)){const l=document.createElement('a');l.setAttribute('href','https://www.rvdata.us/search/cruise/'+encodeURIComponent(cid));l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';li.append(' \u00b7 ',l);if(window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(cid);if(ad){li.append(' ',ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')li.append(RV_ADCP_CRUISE.citation())}}}
+   li.append(' \u00b7 cruise '+String(r.cid||'')+(r.dates?' ('+String(r.dates).slice(0,60)+')':(r.y?' ('+r.y+')':'')));
+   const cid=String(r.cid||'');if(k!=='MV-0751'&&/^[A-Za-z0-9_-]{1,40}$/.test(cid)){const l=document.createElement('a');l.setAttribute('href','https://www.rvdata.us/search/cruise/'+encodeURIComponent(cid));l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='R2R cruise page';li.append(' \u00b7 ',l);if(window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(cid);if(ad){li.append(' ',ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')li.append(RV_ADCP_CRUISE.citation())}}}
    ul.append(li)});
   box.append(ul);const n=document.createElement('div');n.className='text-body-secondary';n.textContent='From the imported cruise data, not a live position. Current schedules: see each vessel page.';box.append(n);box.hidden=false;
  }
+ function cachedTracksReady(year){
+  if(!TRK.index)return false;
+  const need=year?[year]:[...TRK_YEARS];
+  return need.length>0&&need.every(y=>TRK.cache[y]);
+ }
  function trkDraw(){
-  const S=TRK.on&&TRK.loaded?shown():[];
+  const year=wantedTrackYear();
+  if(TRK.on&&cachedTracksReady(year)&&!(TRK.loaded&&TRK.shownYear===(year||''))){
+   TRK.gen++;TRK.busy=false;TRK.loadingYear=year||'';assembleTracks(year);
+  }
+  const ready=TRK.on&&trackYearReady(year);
+  const S=ready?shown():[];
   $('trk-panel').setAttribute('data-tracks',String(S.length));$('trk-panel').setAttribute('data-on',TRK.on?'1':'0');
-  $('y0').disabled=$('y1').disabled=!(TRK.on&&TRK.loaded);
+  $('trk-panel').setAttribute('data-track-year',year||'all');
+  $('trk-panel').setAttribute('data-track-loading',ready?'0':'1');
+  $('y0').disabled=$('y1').disabled=!(TRK.on&&ready);
   if(map&&map.getSource('trk'))map.getSource('trk').setData({type:'FeatureCollection',features:S});
   trkRecent();
-  if(!TRK.on){trkOff();trkResults();return}
-  if(!TRK.loaded){loadTracks();return}
+  if(!TRK.on){$('trk-panel').removeAttribute('aria-busy');if($('cm-year'))$('cm-year').removeAttribute('aria-busy');trkOff();trkResults();return}
+  if(!ready){
+   if(!(TRK.busy&&(TRK.loadingYear==='*'||TRK.loadingYear===(year||''))))ensureTracks();
+   trkStatus('Loading cruise tracks for '+trackLoadLabel(year)+'.');
+   $('trk-panel').setAttribute('aria-busy','true');
+   if($('cm-year'))$('cm-year').setAttribute('aria-busy','true');
+   trkResults();return;
+  }
+  $('trk-panel').removeAttribute('aria-busy');
+  if($('cm-year'))$('cm-year').removeAttribute('aria-busy');
   if(!TRK.ships.length){trkStatus('The cruise-track files could not be loaded, so no tracks are drawn.');trkResults();return}
-  trkStatus(S.length.toLocaleString()+' of '+TRK.fc.features.length.toLocaleString()+' imported cruise tracks drawn ('+yearLabel()+') for '+TRK.ships.map(s=>shipName(s.id)+' ('+s.n+')').join(', ')+'. Sources: R2R cruise navigation (CC0) and NCEI / NOAA Ocean Exploration (public domain). Click a track for its cruise.'+(TRK.failed.length?' Could not load tracks for '+TRK.failed.map(shipName).join(', ')+'.':'')+(map?'':' The map library could not load, so only counts are shown.'));
+  const fail=(TRK.failYears||[]).filter(y=>y!=='index');
+  trkStatus(S.length.toLocaleString()+' of '+TRK.fc.features.length.toLocaleString()+' imported cruise tracks drawn ('+yearLabel()+') for '+TRK.ships.map(s=>shipName(s.id)+' ('+s.n+')').join(', ')+'. Sources: R2R cruise navigation (CC0) and NCEI / NOAA Ocean Exploration (public domain). Click a track for its cruise.'+(fail.length?' Could not load tracks for '+fail.join(', ')+'.':'')+(TRK.failYears&&TRK.failYears.indexOf('index')>=0?' The track year index could not be loaded.':'')+(map?'':' The map library could not load, so only counts are shown.'));
   trkResults();
  }
  function trkResults(){
@@ -1316,6 +1458,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  function wwShown(){return wwList()}
  function wwTimeFilter(){
   if(!map||!WW.on||!WW.ready||!map.getSource('aisg'))return;
+  if(TRK.on&&!trackYearReady(TW.year)){
+   map.getSource('aisg').setData({type:'FeatureCollection',features:[]});
+   window.__wwFeatures=[];
+   const outside=TW.year&&TW_YEARS.indexOf(TW.year)<0;
+   wwStatus(outside?aisOutsideText(TW.year):('Cruise tracks for '+trackLoadLabel(TW.year)+' are still loading. AIS day lines are drawn after those tracks load.'));
+   return;
+  }
   const list=twTagCruise(wwList(),CM.sel);
   map.getSource('aisg').setData({type:'FeatureCollection',features:list});
   WW.posted=true;
@@ -1663,6 +1812,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    timeSyncBounds(false);
    twSyncTimeFromYear();
    timeSetInputs();
+   trkDraw();
   }
   if($('cm-ship').value!==cruise.vid){$('cm-ship').value=cruise.vid;cmFillCruises()}
   $('cm-cruise').value=cruise.id;
@@ -1965,12 +2115,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   const pair=twYearSpan(TW.year);TW.d0=pair[0];TW.d1=pair[1];
   const outside=!!(TW.year&&TW_YEARS.indexOf(TW.year)<0);
   if(outside)wwStatus(aisOutsideText(TW.year));
-  if(!outside&&!WW.ready){
-   const tot=$('cm-win-totals');if(tot)tot.textContent=TRK.on&&!TRK.loaded?'Loading cruise tracks and worldwide AIS.':'Worldwide AIS is still loading.';
+  if(TRK.on&&!trackYearReady(TW.year)){
+   const tot=$('cm-win-totals');
+   if(tot){
+    const label=trackLoadLabel(TW.year);
+    const tail=outside?(' No AIS day lines are drawn for '+TW.year+'.'):(WW.ready?'':' Worldwide AIS is still loading.');
+    tot.textContent='Loading cruise tracks for '+label+'.'+tail;
+   }
    return;
   }
-  if(outside&&TRK.on&&!TRK.loaded){
-   const tot=$('cm-win-totals');if(tot)tot.textContent='Loading cruise tracks. No AIS day lines are drawn for '+TW.year+'.';
+  if(!outside&&!WW.ready){
+   const tot=$('cm-win-totals');if(tot)tot.textContent='Worldwide AIS is still loading.';
    return;
   }
   const covered=r2rCoveredVids();

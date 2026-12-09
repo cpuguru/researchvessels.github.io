@@ -34,6 +34,7 @@ python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_fr
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
 python3 tools/build_api_v1.py --self-test && python3 tools/build_api_v1.py --check || { echo "api v1 check failed"; exit 1; }
+python3 tools/build_track_years.py --self-test && python3 tools/build_track_years.py --check || { echo "track years check failed"; exit 1; }
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
 python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
