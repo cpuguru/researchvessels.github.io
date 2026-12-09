@@ -2,16 +2,16 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://gliders.ioos.us https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Where were ships? · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/map.html">
-<meta name="description" content="Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and the 2021-2025 worldwide AIS set are on when the page opens.">
+<meta name="description" content="Draw an area and choose a year to see which research ships were there. Cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set are on when the page opens. A ship with an R2R track in the selected year is not also drawn as AIS day lines.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Where were ships? · ResearchVessels.org">
-<meta property="og:description" content="Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and the 2021-2025 worldwide AIS set are on when the page opens.">
+<meta property="og:description" content="Draw an area and choose a year to see which research ships were there. Cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set are on when the page opens. A ship with an R2R track in the selected year is not also drawn as AIS day lines.">
 <meta property="og:url" content="https://researchvessels.org/map.html">
 <meta property="og:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <meta property="og:site_name" content="ResearchVessels.org">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Where were ships? · ResearchVessels.org">
-<meta name="twitter:description" content="Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and the 2021-2025 worldwide AIS set are on when the page opens.">
+<meta name="twitter:description" content="Draw an area and choose a year to see which research ships were there. Cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set are on when the page opens. A ship with an R2R track in the selected year is not also drawn as AIS day lines.">
 <meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
@@ -22,14 +22,14 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container pt-3 pb-4 flex-grow-1">
 <h1 class="mb-2">Where were ships?</h1>
-<p class="lead text-body-secondary mb-3">Draw an area and choose a year to see which research ships were there. AIS positions in U.S. waters and worldwide AIS position data (2021 to 2025) are on when the page opens.</p>
+<p class="lead text-body-secondary mb-3">Draw an area and choose a year to see which research ships were there. Cruise tracks (R2R / NCEI) and worldwide AIS position data (2021 to 2025) are on when the page opens. A ship with an R2R track in the selected year is not also drawn as AIS day lines.</p>
 <noscript>
 <style>#aisg-status{display:none}</style>
 <p>The map needs JavaScript. Static vessel pages are under vessels/, for example <a href="vessels/MV-0423.html">Hugh R. Sharp</a>. Downloads: <a href="data/vessels.json">data/vessels.json</a> and <a href="data/cruises.json">data/cruises.json</a>.</p>
 </noscript>
 <div class="row g-3 align-items-start">
 <div class="col-12 col-lg-8">
-<div id="map" role="region" aria-label="Map of AIS positions in U.S. waters and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
+<div id="map" role="region" aria-label="Map of cruise tracks (R2R / NCEI) and worldwide AIS position data. Use the Draw an area button, then drag on the map. The lists below the map name the same ships and cruises."></div>
 <aside class="card rv-side mt-3" aria-live="polite"><div class="card-body" id="results"><h2 class="h5">Results</h2><p class="text-body-secondary">Click <strong>Draw an area</strong>, then drag a box on the map. Or try a preset:</p>
 <p class="d-flex flex-wrap gap-2 mb-0"><button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-76,36,-72,40">Mid-Atlantic Bight</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-98,18,-80,31">Gulf of Mexico</button> <button type="button" class="btn btn-sm btn-outline-primary" data-bbox="-160,18,-154,23">Hawaii</button></p></div></aside>
 </div>
@@ -40,7 +40,16 @@
  <button id="clear" type="button" class="btn btn-outline-secondary">Clear area</button>
  <button id="copy-link" type="button" class="btn btn-outline-secondary">Copy link</button>
 </div>
-<!-- Temporary: hide other map tools while the cruise-match / time-window ships-and-cruises proof of concept is the only right-column control. Restore by removing class="d-none" from the data-hidden-for-poc wrapper (or delete the wrapper and keep its children). -->
+<div class="card mb-2" id="trk-panel" aria-labelledby="trk-h"><div class="card-body py-2">
+ <div class="d-flex flex-wrap align-items-center gap-3">
+  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="trk-on" checked><label class="form-check-label fw-semibold" for="trk-on" id="trk-h">Cruise tracks (R2R / NCEI)</label></div>
+  <div class="legend small"><span><i class="dot" style="background:#7b2cbf"></i>Imported cruise track</span></div>
+ </div>
+ <p class="small text-body-secondary mb-0 mt-1" id="trk-status" aria-live="polite"></p>
+ <div class="small mb-0" id="trk-recent" hidden></div>
+ <p class="small text-body-secondary mb-0" id="trk-none" data-state="no-track-data"></p>
+</div></div>
+<!-- Temporary: uncrewed deployments, the month window, and the U.S. waters AIS controls stay hidden while the ships-and-cruises proof of concept is refined. Cruise tracks stay visible and on. Restore by removing class="d-none" from the data-hidden-for-poc wrapper (or delete the wrapper and keep its children). -->
 <div class="d-none" data-hidden-for-poc>
 <div class="row g-2 align-items-end mb-2">
  <div class="col-6 col-sm-3 col-lg-6"><label class="form-label fw-semibold small mb-1" for="y0">From year</label><select class="form-select" id="y0" disabled><option value="">Any</option></select></div><div class="col-6 col-sm-3 col-lg-6"><label class="form-label fw-semibold small mb-1" for="y1">To year</label><select class="form-select" id="y1" disabled><option value="">Any</option></select></div>
@@ -93,15 +102,6 @@
  <p class="small text-body-secondary mb-0 mt-1" id="dep-status" aria-live="polite">Off. This layer is separate from the ship cruise tracks. Turn it on to load the latest glider and Argo float positions.</p>
  <p class="small text-body-secondary mb-0" id="dep-attr" hidden></p>
 </div></div>
-<div class="card mb-2" id="trk-panel" aria-labelledby="trk-h"><div class="card-body py-2">
- <div class="d-flex flex-wrap align-items-center gap-3">
-  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="trk-on"><label class="form-check-label fw-semibold" for="trk-on" id="trk-h">Cruise tracks (R2R / NCEI)</label></div>
-  <div class="legend small"><span><i class="dot" style="background:#7b2cbf"></i>Imported cruise track</span></div>
- </div>
- <p class="small text-body-secondary mb-0 mt-1" id="trk-status" aria-live="polite"></p>
- <div class="small mb-0" id="trk-recent" hidden></div>
- <p class="small text-body-secondary mb-0" id="trk-none" data-state="no-track-data"></p>
-</div></div>
 <div class="card mb-2" id="ais-panel" aria-labelledby="ais-h"><div class="card-body py-2">
  <div id="ais-controls">
   <div class="d-flex flex-wrap align-items-end gap-3">
@@ -122,7 +122,7 @@
 </div>
 <div class="card mb-2" id="cm-panel" aria-labelledby="cm-h"><div class="card-body py-2">
  <h2 class="h6 mb-2" id="cm-h">Ships and cruises in this year</h2>
- <p class="small text-body-secondary mb-2" id="cm-win-help">Lists every ship in the 2021-2025 worldwide AIS set with day lines in the selected year, and every compiled cruise for those ships that overlaps that year. 2021 starts 9 Aug and 2025 ends 17 Apr. Each matched cruise is also drawn as one simplified cruise line (level A or B). Click a line for details and to select that cruise. Select a ship to hide the others. Select a cruise to highlight its line and fade the rest of that ship's tracks. Match badges come from the cruise-match proof of concept.</p>
+ <p class="small text-body-secondary mb-2" id="cm-win-help">Lists ships drawn for the selected year. A badge names the source that is drawn. R2R track means that ship has an imported R2R or NCEI cruise track in the selected year, so its worldwide AIS day lines are not drawn and the same cruise is not drawn twice. AIS means the ship has no R2R track in that year, so its AIS day lines are drawn. Ships with no R2R track keep AIS. For All years, AIS day lines are omitted only when that ship has an R2R track during 9 Aug 2021 to 17 Apr 2025. Years outside that coverage draw no AIS day lines. All years remains an option. 2024 is the default. The year list is built from the years present in the imported cruise tracks. Each matched cruise is also drawn as one simplified cruise line (level A or B). Click a line for details and to select that cruise. Select a ship to hide the others. Select a cruise to highlight its line and fade the rest of that ship's tracks. Match badges come from the cruise-match proof of concept.</p>
  <div class="mb-2"><label class="form-label fw-semibold small mb-1" for="cm-year">Year</label>
   <select class="form-select form-select-sm" id="cm-year" aria-describedby="cm-win-help">
    <option value="">All years</option>
@@ -140,7 +140,7 @@
  <button type="button" class="btn btn-outline-secondary btn-sm" id="cm-clear" aria-label="Clear cruise match">Clear</button>
  <p class="small text-body-secondary mb-0 mt-2" id="cm-status" aria-live="polite"></p>
  <div class="mt-2" id="cm-card" hidden></div>
- <div class="mt-3" id="cm-win" aria-label="Ships with worldwide AIS day lines in this year"></div>
+ <div class="mt-3" id="cm-win" aria-label="Ships and cruises drawn for this year"></div>
 </div></div>
 </div>
 </div>
@@ -148,10 +148,10 @@
 <div class="mt-3">
 <button type="button" class="btn btn-outline-secondary btn-sm" id="map-about-btn" data-bs-toggle="collapse" data-bs-target="#map-about" aria-expanded="false" aria-controls="map-about">About this data</button>
 <div class="collapse mt-2" id="map-about">
-<p class="small text-body-secondary">Year defaults to 2024. All years remains an option. Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined.</p>
-<p class="small text-body-secondary">Cruise lines are one simplified line per matched cruise (levels A and B). Click a line for the cruise id, ship name, dates, match badge, and data link. Positions are shown only as simplified lines. Raw positions are not redistributed.</p>
+<p class="small text-body-secondary">Year defaults to 2024. All years remains an option. The year list is built from the years present in the imported cruise tracks. Cruise tracks (R2R / NCEI) are on when the page opens. Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined.</p>
+<p class="small text-body-secondary">Worldwide AIS covers 9 Aug 2021 to 17 Apr 2025 and stays on. A ship with an R2R track in the selected year is drawn from that track, so its AIS day lines are not drawn on top. Ships with no R2R track keep AIS. A year outside that coverage shows no AIS day lines. Cruise lines are one simplified line per matched cruise (levels A and B). Click a line for the cruise id, ship name, dates, match badge, and data link. Positions are shown only as simplified lines. Raw positions are not redistributed.</p>
 <div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
-<p class="small text-body-secondary mb-0">Results list ships whose AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded.</p>
+<p class="small text-body-secondary mb-0">Results list ships whose cruise tracks or AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded.</p>
 </div>
 </div>
 </main>
@@ -233,10 +233,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const TW_CSV=['ship_id','ship_name','ais_days','cruise_id','start','end','ports','level','data_url'];
  const TW_YEARS=['2021','2022','2023','2024','2025'];
  const TW_YEAR_DEFAULT='2024';
+ /* Years found in loaded cruise-track files. Empty until those files load. Not a hardcoded 1985 to 2026 list. */
+ const TRK_YEARS=new Set();
  const twParseYear=raw=>{
   const s=String(raw==null?'':raw).trim();
   if(!s||/^(all|\*|any)$/i.test(s))return '';
-  return TW_YEARS.indexOf(s)>=0?s:'';
+  if(TW_YEARS.indexOf(s)>=0)return s;
+  return TRK_YEARS.has(s)?s:'';
  };
  const twWantYear=raw=>{
   if(raw==null||String(raw).trim()==='')return TW_YEAR_DEFAULT;
@@ -390,7 +393,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   return on;
  };
  const fmtN=(n,d)=>{const x=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return String(x)};
- let wantTracks=false,wantAis=true,wantAisg=true,wantDep=false,viewFromUrl=false;
+ let wantTracks=true,wantAis=true,wantAisg=true,wantDep=false,viewFromUrl=false;
  const layersQ=RV.qs('layers');
  if(layersQ!=null&&String(layersQ).trim()!==''){
   const on=parseLayers(layersQ);
@@ -413,12 +416,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  const wantCruise=parseCruiseKey(RV.qs('pc'));
  const wantCruiseMatch=parseCruiseId(RV.qs('cruise'));
  const wantShip=knownVessel(RV.qs('ship'));
+ const yearRaw=RV.qs('year');
  const wantYear=twWantYear(RV.qs('year'));
+ /* A 4-digit year that is not an AIS year yet may still be an R2R year. Keep it until the track files say so. ?tracks=off is applied below and wins over this. */
+ let pendingTrackYear='';
+ {
+  const s=String(yearRaw==null?'':yearRaw).trim();
+  if(/^\d{4}$/.test(s)&&TW_YEARS.indexOf(s)<0)pendingTrackYear=s;
+ }
  const wantY0=parseYear(RV.qs('y0')),wantY1=parseYear(RV.qs('y1'));
  const wantCruisePlay=flagOn(RV.qs('cplay'));
  const wantCruiseSpeed=parseSpeed(RV.qs('cspd'),CRUISE_SPEEDS,60);
  const wantCruiseIndex=parsePointIndex(RV.qs('pi'));
- if(wantCruise)wantTracks=true;
+ /* Playing a cruise needs the track layer, unless the URL explicitly turns tracks off. */
+ if(wantCruise&&!flagOff(String(RV.qs('tracks')||'')))wantTracks=true;
  const startLon=parseLon(RV.qs('lon')),startLat=parseLat(RV.qs('lat')),startZoom=parseZoom(RV.qs('z'));
  if(startLon!=null&&startLat!=null)viewFromUrl=true;
  let bbox=parseBbox(RV.qs('bbox'));
@@ -555,8 +566,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* ---------- Cruise tracks: hybrid. Ships listed in data/track_index.js get their imported R2R (or NCEI) tracks;
     every other ship has no track data yet, and none is drawn or estimated. Track files are loaded only when the
     layer is turned on; geometry and properties are cleaned by RV.tracksFor (untrusted). DOM/text only. ---------- */
- /* Cruise tracks are off unless the URL asks for them. ?tracks=on and ?layer=tracks turn them on.
-    ?tracks=off keeps them off, including when both are present. */
+ /* Cruise tracks are on unless a URL turns them off. ?tracks=off wins over ?layers=tracks,
+    ?tracks=on, and ?layer=tracks. Track files stay out of the page and load only while this layer is on. */
  const TRK={on:wantTracks,loaded:false,busy:false,fc:{type:'FeatureCollection',features:[]},ships:[],failed:[]};
  const TIDS=RV.trackIds(),shipName=id=>(VB[id]&&VB[id].name)||id;
  const trkStatus=t=>{$('trk-status').textContent=t};
@@ -577,14 +588,52 @@ document.addEventListener('DOMContentLoaded',()=>{
     stampSpan(pr,spanMonths(pr.dates,pr.year));
     feats.push({type:'Feature',id:fid++,geometry:f.geometry,properties:pr});
    })}
-  TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();timeSyncBounds(true);trkDraw();if(bbox)refresh();tryStartUrlCruise();
+  TRK.fc={type:'FeatureCollection',features:feats};TRK.loaded=true;TRK.busy=false;fillYears();timeSyncBounds(true);applyPendingTrackYear();trkDraw();
+  if(WW&&WW.on&&WW.ready)wwApply();
+  twRefresh();
+  if(bbox)refresh();tryStartUrlCruise();
  }
  /* Years come from the imported tracks (whole years; a track with no year is kept for any range). */
  const yOf=f=>/^\d{4}$/.test(String(f.properties.year))?+f.properties.year:null;
  const inYears=f=>{const y=yOf(f),a=+$('y0').value||0,b=+$('y1').value||9999;return y==null||(y>=a&&y<=b)};
  const inTime=f=>featureOverlaps(f.properties,TIME.t0,TIME.t1);
+ /* Calendar year from the track feature, not the AIS partial-year clamp (9 Aug 2021, 17 Apr 2025). */
+ function trackOverlapsYear(f,year){
+  if(!year)return true;
+  const m0=parseMonth(String(year)+'-01'),m1=parseMonth(String(year)+'-12');
+  return featureOverlaps(f&&f.properties,m0,m1);
+ }
+ /* A ship is covered when one of its R2R tracks overlaps the selected year, or, for All years, the AIS coverage window. */
+ function r2rCoveredVids(){
+  const set=new Set();
+  if(!TRK.on||!TRK.loaded)return set;
+  (TRK.fc.features||[]).forEach(f=>{
+   const vid=knownVessel(f.properties&&f.properties.vid);
+   if(!vid||!trackInDrawWindow(f))return;
+   if(TW.year){if(TW_YEARS.indexOf(TW.year)<0)return;set.add(vid);return}
+   const m0=parseMonth('2021-08'),m1=parseMonth('2025-04');
+   if(featureOverlaps(f.properties,m0,m1))set.add(vid);
+  });
+  return set;
+ }
+ function trackInDrawWindow(f){
+  if(TW.year&&!trackOverlapsYear(f,TW.year))return false;
+  return inTime(f);
+ }
+ function r2rShipsInView(){
+  if(!TRK.on||!TRK.loaded)return [];
+  const hits=new Map();
+  (TRK.fc.features||[]).forEach(f=>{
+   if(!trackInDrawWindow(f))return;
+   if(bbox&&!twFeatureHitsBbox(f,bbox))return;
+   const vid=knownVessel(f.properties&&f.properties.vid);
+   if(!vid)return;
+   hits.set(vid,(hits.get(vid)||0)+1);
+  });
+  return [...hits.entries()].map(([vid,n])=>({vid,name:shipName(vid),n})).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+ }
  const shown=()=>TRK.fc.features.filter(f=>{
-  if(!inYears(f)||!inTime(f))return false;
+  if(!inYears(f)||!trackInDrawWindow(f))return false;
   if(PLAY.vid&&PLAY.cid&&f.properties.vid===PLAY.vid&&String(f.properties.cid)===PLAY.cid)return false;
   return true;
  });
@@ -598,10 +647,33 @@ document.addEventListener('DOMContentLoaded',()=>{
   for(const id of ['y0','y1']){const s=$(id);s.replaceChildren();ys.forEach(y=>{const o=document.createElement('option');o.value=String(y);o.textContent=String(y);s.append(o)});s.disabled=false}
   const q0=wantY0,q1=wantY1;
   $('y0').value=String(ys.includes(q0)?q0:ys[0]);$('y1').value=String(ys.includes(q1)?q1:ys[ys.length-1]);
+  fillCmYears(ys);
   if((q0!=null||q1!=null)&&wantTime0==null&&wantTime1==null){
    const a=parseYear($('y0').value),b=parseYear($('y1').value);
    if(a!=null&&b!=null){TIME.t0=ym(a,1);TIME.t1=ym(b,12);TIME.full=false}
   }
+ }
+ /* Options come only from years that appear on loaded track features. Existing AIS year labels stay. */
+ function fillCmYears(ys){
+  (ys||[]).forEach(y=>{const v=String(y);if(/^\d{4}$/.test(v))TRK_YEARS.add(v)});
+  const sel=$('cm-year');if(!sel)return;
+  const have=new Set([...sel.options].map(o=>o.value));
+  (ys||[]).forEach(y=>{
+   const v=String(y);
+   if(have.has(v))return;
+   const o=document.createElement('option');o.value=v;o.textContent=v;
+   let before=null;
+   for(const opt of sel.options){if(opt.value!==''&&+opt.value>+v){before=opt;break}}
+   sel.insertBefore(o,before);
+   have.add(v);
+  });
+ }
+ function applyPendingTrackYear(){
+  if(!pendingTrackYear)return;
+  const y=pendingTrackYear;pendingTrackYear='';
+  if(!TRK_YEARS.has(y))return;
+  if($('cm-year'))$('cm-year').value=y;
+  twApplyYear(true);
  }
  function timeWindowText(){return ymLabel(TIME.t0)+(TIME.t0===TIME.t1?'':(' to '+ymLabel(TIME.t1)))}
  function timeBounds(){
@@ -622,9 +694,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
    }
   }
-  if(TW&&TW.year){
+  if(TW&&TW.year&&(TRK_YEARS.has(TW.year)||TW_YEARS.indexOf(TW.year)>=0)){
    const y=+TW.year;
-   if(y>=2021&&y<=2025)grow(ym(y,1),ym(y,12));
+   if(y>=1900&&y<=2200)grow(ym(y,1),ym(y,12));
   }
   if(lo==null||hi==null){lo=ym(2015,1);hi=ym(2025,12)}
   return [lo,hi];
@@ -957,7 +1029,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   trkDraw();
   if(PLAY.vid)cruisePlayDraw();
  });
- /* Tracks stay off until the switch or a tracks/layer URL asks for them. */
+ /* The switch follows the URL. It is on unless ?tracks=off, or a layers list that omits tracks, says otherwise. */
  $('trk-on').checked=TRK.on;trkDraw();
 
  /* ---------- AIS positions (US waters) and worldwide AIS position data. Both switches default on.
@@ -1222,7 +1294,13 @@ document.addEventListener('DOMContentLoaded',()=>{
    return {type:f.type,properties:props,geometry:f.geometry};
   });
  }
+ function aisOutsideText(year){
+  return year+' is outside worldwide AIS coverage (9 Aug 2021 to 17 Apr 2025). No AIS day lines are drawn for this year.';
+ }
  function wwList(){
+  const outside=!!(TW.year&&TW_YEARS.indexOf(TW.year)<0);
+  if(outside)return [];
+  const covered=r2rCoveredVids();
   return twCompose(WW.features||[],{
    year:TW.year,
    bbox:bbox,
@@ -1230,6 +1308,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   }).filter(f=>{
    const pr=f.properties||{};
    if(!featureOverlaps(pr,TIME.t0,TIME.t1))return false;
+   const vid=knownVessel(pr.vid);
+   if(vid&&covered.has(vid))return false;
    return true;
   });
  }
@@ -1245,10 +1325,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   cmPaint();
   const yAis=$('ais-year')&&$('ais-year').value;
   const label=TW.year||yAis||'All years';
+  const outside=TW.year&&TW_YEARS.indexOf(TW.year)<0?aisOutsideText(TW.year):'';
+  if(outside){wwStatus(outside);window.__wwFeatures=list;return}
   const ships=new Set(list.map(f=>f.properties&&f.properties.vid).filter(aisVidOk));
   const area=bbox?' in this area':'';
   const shipBit=wwVid()?(', '+(VB[wwVid()]&&VB[wwVid()].name||wwVid())):'';
-  wwStatus(list.length?(label+area+shipBit+': '+ships.size+' vessel'+(ships.size===1?'':'s')+', '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+area+': no worldwide AIS positions. This layer covers 2021 to 2025.'));
+  const covered=r2rCoveredVids();
+  const dedup=covered.size?(' Ships with an R2R track in this '+(TW.year?'year':'window')+' are drawn from that track, so their AIS day lines are not shown.'):'';
+  wwStatus((list.length?(label+area+shipBit+': '+ships.size+' vessel'+(ships.size===1?'':'s')+', '+wwCount(list).toLocaleString()+' display points. Dates are UTC. Positions are about hourly.'):(label+area+': no worldwide AIS positions. This layer covers 9 Aug 2021 to 17 Apr 2025.'))+dedup);
   window.__wwFeatures=list;
  }
  function wwBounds(list){
@@ -1572,7 +1656,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   CM.sel=cruise;CM.fitted=false;TW.vid=cruise.vid;
   if(!twInYear(cruise.start,cruise.end,TW.year)){
    const y0=String(cruise.start||'').slice(0,4),y1=String(cruise.end||'').slice(0,4);
-   TW.year=(y0===y1&&TW_YEARS.indexOf(y0)>=0)?y0:'';
+   TW.year=(y0===y1&&(TW_YEARS.indexOf(y0)>=0||TRK_YEARS.has(y0)))?y0:'';
    const pair=twYearSpan(TW.year);
    TW.d0=pair[0];TW.d1=pair[1];
    if($('cm-year'))$('cm-year').value=TW.year;
@@ -1641,7 +1725,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function twSyncTimeFromYear(){
   if(!TW.year){TIME.t0=TIME.lo;TIME.t1=TIME.hi;return}
-  const m0=parseMonth(TW.d0.slice(0,7)),m1=parseMonth(TW.d1.slice(0,7));
+  /* Full calendar year so R2R tracks in January 2021 or May 2025 are not clipped to the AIS dates. AIS drawing still uses twYearSpan. */
+  const m0=parseMonth(TW.year+'-01'),m1=parseMonth(TW.year+'-12');
   if(m0==null||m1==null)return;
   const w=timeClampWindow(m0,m1);
   TIME.t0=w[0];TIME.t1=w[1];
@@ -1654,6 +1739,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const syncTime=!fromUrl||(wantTime0==null&&wantTime1==null);
   TW.fromDates=true;
   if(syncTime){twSyncTimeFromYear();timeSetInputs()}
+  if(TW.year&&TW_YEARS.indexOf(TW.year)<0)wwStatus(aisOutsideText(TW.year));
   if(fromUrl){
    if(WW.on&&WW.ready)wwTimeFilter();
   }else timeApply(false);
@@ -1846,8 +1932,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   rows.forEach(ship=>{
    const det=document.createElement('details');det.className='cm-win-ship';
    det.setAttribute('data-vid',ship.vid);
+   const drawn=ship.drawn==='r2r'?'r2r':ship.drawn==='both'?'both':'ais';
+   det.setAttribute('data-drawn',drawn);
    const sum=document.createElement('summary');sum.className='small';
-   sum.textContent=ship.name+' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s')+' · '+ship.cruises.length+' cruise'+(ship.cruises.length===1?'':'s');
+   sum.append(document.createTextNode(ship.name+' '));
+   const badge=document.createElement('span');
+   badge.className='badge rv-cm-badge align-text-bottom '+(drawn==='ais'?'bg-secondary-subtle text-secondary-emphasis':'bg-primary-subtle text-primary-emphasis');
+   badge.setAttribute('data-drawn',drawn);
+   badge.textContent=drawn==='r2r'?'R2R track':drawn==='both'?'R2R track and AIS':'AIS';
+   sum.append(badge);
+   if(drawn==='r2r')sum.append(document.createTextNode(' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · AIS day lines not drawn'));
+   else if(drawn==='both')sum.append(document.createTextNode(' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s')));
+   else sum.append(document.createTextNode(' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s')));
+   sum.append(document.createTextNode(' · '+ship.cruises.length+' cruise'+(ship.cruises.length===1?'':'s')));
    det.append(sum);
    det.addEventListener('toggle',()=>{
     if(TW.expanding)return;
@@ -1866,11 +1963,34 @@ document.addEventListener('DOMContentLoaded',()=>{
  async function twRefresh(){
   const my=++TW.gen;
   const pair=twYearSpan(TW.year);TW.d0=pair[0];TW.d1=pair[1];
-  if(!WW.ready){
-   const tot=$('cm-win-totals');if(tot)tot.textContent='Worldwide AIS is still loading.';
+  const outside=!!(TW.year&&TW_YEARS.indexOf(TW.year)<0);
+  if(outside)wwStatus(aisOutsideText(TW.year));
+  if(!outside&&!WW.ready){
+   const tot=$('cm-win-totals');if(tot)tot.textContent=TRK.on&&!TRK.loaded?'Loading cruise tracks and worldwide AIS.':'Worldwide AIS is still loading.';
    return;
   }
-  const ships=twShipsInWindow();
+  if(outside&&TRK.on&&!TRK.loaded){
+   const tot=$('cm-win-totals');if(tot)tot.textContent='Loading cruise tracks. No AIS day lines are drawn for '+TW.year+'.';
+   return;
+  }
+  const covered=r2rCoveredVids();
+  const r2rShips=r2rShipsInView();
+  const aisShips=outside||!WW.ready?[]:twShipsInWindow();
+  const aisIds=new Set(aisShips.map(s=>s.vid));
+  const ships=[];
+  const seen=new Set();
+  r2rShips.forEach(s=>{
+   seen.add(s.vid);
+   const suppress=covered.has(s.vid)||outside;
+   const keepAis=!suppress&&aisIds.has(s.vid);
+   ships.push({vid:s.vid,name:s.name,aisDays:keepAis?twAisDays(s.vid):0,cruises:[],drawn:keepAis?'both':'r2r',r2r:s.n});
+  });
+  aisShips.forEach(s=>{
+   if(seen.has(s.vid)||covered.has(s.vid))return;
+   s.drawn='ais';
+   ships.push(s);
+  });
+  ships.sort((a,b)=>a.name.localeCompare(b.name,'en'));
   try{await twLoadYears()}catch(err){}
   if(my!==TW.gen)return;
   const entries=twEntries();
@@ -2054,7 +2174,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('time-speed').value=String(wantTimeSpeed);
  $('cruise-speed').value=String(wantCruiseSpeed);
  timeSyncBounds(true);
- if($('cm-year'))$('cm-year').value=wantYear;
+ if($('cm-year')){
+  $('cm-year').value=wantYear;
+  if(pendingTrackYear&&!TRK_YEARS.has(pendingTrackYear))$('cm-year').value=TW_YEAR_DEFAULT;
+ }
  twApplyYear(true);
  if(wantTimePlay&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
   TIME.speed=wantTimeSpeed;timePlay();

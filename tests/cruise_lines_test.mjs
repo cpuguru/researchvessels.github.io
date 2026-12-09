@@ -199,7 +199,7 @@ ok('guide and About this data mention simplified cruise lines, A and B levels, a
   &&/Cruise lines are one simplified line per matched cruise \(levels A and B\)/.test(mapHtml)
   &&mapHtml.includes('Click a line for the cruise id, ship name, dates, match badge, and data link')
   &&mapHtml.includes('Positions are shown only as simplified lines. Raw positions are not redistributed.')
-  &&/Year defaults to 2024\. All years remains an option\. Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined\./.test(mapHtml));
+  &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml));
 ok('new map, guide, and test copy does not name a vendor',
   !namesProvider(clBlock)&&!namesProvider(guide.slice(guide.indexOf('id="map"'),guide.indexOf('id="schedules"')))
   &&!namesProvider(mapHtml.slice(mapHtml.indexOf('id="cm-win-help"'),mapHtml.indexOf('id="map-about"')+800)));

@@ -84,7 +84,7 @@ for(let i=0;i<50;i++){
   await sleep(500);
 }
 ok('default map load does not request all_years.json while the US-waters panel is hidden',
-  st&&st.on&&st.ww&&st.trk===false&&st.year===''&&st.first==='All years'&&st.n===12&&st.dy==='all'&&st.v===0&&st.drawn===0&&st.wwDrawn>0&&st.wwVis==='visible'&&st.overview===false&&st.yearFiles===0&&st.wwReqs>0&&st.cl&&st.clDrawn>0&&st.clVis==='visible'&&st.hidden===true&&st.cmYear==='2024'&&/about hourly/.test(st.wwst||''),st);
+  st&&st.on&&st.ww&&st.trk===true&&st.year===''&&st.first==='All years'&&st.n===12&&st.dy==='all'&&st.v===0&&st.drawn===0&&st.wwDrawn>0&&st.wwVis==='visible'&&st.overview===false&&st.yearFiles===0&&st.wwReqs>0&&st.cl&&st.clDrawn>0&&st.clVis==='visible'&&st.hidden===true&&st.cmYear==='2024'&&/about hourly/.test(st.wwst||''),st);
 ok('year control is labelled and the Marine Cadastre credit is next to the layer',st&&st.label==='Year'&&st.ship&&/MarineCadastre\.gov/.test(st.attr)&&/U\.S\. waters only/.test(st.attr)&&/thinned for display/.test(st.attr),st&&st.attr);
 await ev(`document.getElementById('map').scrollIntoView({block:'center'})`);
 await sleep(600);

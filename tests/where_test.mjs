@@ -1,5 +1,5 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// "Where were ships?" (map.html): Sailwx removed; cruise tracks off until asked; hostile track data; screenshots.
+// "Where were ships?" (map.html): Sailwx removed; cruise tracks on unless ?tracks=off; hostile track data; screenshots.
 import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8871/',XBASE=process.env.XBASE||'http://127.0.0.1:8873/';
@@ -82,6 +82,8 @@ const YST=`(()=>{
     vids,
     cm:list.filter(f=>f.properties&&f.properties.cm===1).length,
     open:open&&open.getAttribute('data-vid'),
+    drawn:open&&open.getAttribute('data-drawn'),
+    nTrk:+(document.getElementById('trk-panel')&&document.getElementById('trk-panel').dataset.tracks||0),
     visHi:map&&map.getLayer&&map.getLayer('aisg-hi')&&map.getLayoutProperty('aisg-hi','visibility'),
     op:map&&map.getLayer&&map.getLayer('aisg')&&map.getPaintProperty('aisg','line-opacity'),
     presets:[...document.querySelectorAll('#results [data-bbox]')].map(b=>b.getAttribute('data-bbox'))
@@ -116,7 +118,7 @@ ok('map.html This area / Results panel follows the map container, not the side t
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
 ok('map.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
-  &&/Year defaults to 2024\. All years remains an option\. Imported cruise tracks, uncrewed deployments, and the month window tools are temporarily hidden while the proof of concept is refined\./.test(mapHtml)
+  &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml)
   &&/Cruise tracks, not positions\./.test(mapHtml)
   &&/map\.resize\(\)/.test(mapHtml)
   &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
@@ -139,7 +141,7 @@ ok('tracks.html is a legacy stub that redirects to map.html with cruise tracks o
 let feedReq=[];T.handlers.push(m=>{if(m.method==='Network.requestWillBeSent'&&/gliders\.ioos\.us|erddap/.test(m.params.request.url))feedReq.push(m.params.request.url)});
 await nav('map.html',2000);
 let s=await ev(ST);
-ok('map.html: cruise tracks are off by default and nothing is drawn',s.on===false&&s.n===0&&/^Off/.test(s.st)&&s.yd,s.st);
+ok('map.html: cruise tracks are on by default',s.on===true&&!/^Off/.test(s.st),s.st);
 ok('map.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
 ok('map.html: Results text does not claim a PostGIS backend',!/PostGIS|ST_Intersects/.test(s.res)&&!(await ev(`/PostGIS|ST_Intersects/.test(document.querySelector('main').innerText)`)));
 ok('map.html: Copy link button is present',await ev(`(()=>{const b=document.getElementById('copy-link');return !!b&&b.tagName==='BUTTON'&&b.type==='button'&&b.textContent==='Copy link'})()`));
@@ -355,7 +357,7 @@ ok('an empty year range says no tracks cross and that other ships have no data y
 await nav('map.html?tracks=off&bbox=-76,36,-72,40',5000);s=await ev(ST);
 ok('area search with tracks off explains that tracks are off',/Cruise tracks are off/.test(s.res),s.res.slice(0,200));
 await nav('map.html?layer=uncrewed',8000);s=await ev(ST);
-ok('?layer=uncrewed still turns on the uncrewed layer (cruise tracks stay off)',s.dep&&s.on===false&&!/^Off/.test(s.depSt),{dep:s.dep,on:s.on,depSt:s.depSt.slice(0,120)});
+ok('?layer=uncrewed still turns on the uncrewed layer (cruise tracks stay on unless tracks=off)',s.dep&&s.on===true&&!/^Off/.test(s.depSt),{dep:s.dep,on:s.on,depSt:s.depSt.slice(0,120)});
 // shareable URL round-trip: bbox, years, layers, vessel, and camera
 await nav('map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all',2000);
 s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all');
@@ -506,7 +508,8 @@ ok('default Year is 2024, CSV is ships-cruises-2024.csv, and worldwide tracks ar
   ydef);
 await ev(`(()=>{
   const rows=(window.__rvTimeWindow&&window.__rvTimeWindow.rows)||[];
-  const hit=rows.find(r=>r.cruises&&r.cruises.some(c=>c.level==='A'||c.level==='strict A'||c.level==='B'))||rows.find(r=>r.cruises&&r.cruises.length>0);
+  const matched=r=>r.cruises&&r.cruises.some(c=>c.level==='A'||c.level==='strict A'||c.level==='B');
+  const hit=rows.find(r=>r.drawn==='ais'&&matched(r))||rows.find(r=>r.drawn==='ais'&&r.cruises&&r.cruises.length);
   const d=hit&&document.querySelector('#cm-win details.cm-win-ship[data-vid="'+hit.vid+'"]');
   if(d)d.open=true;
   return hit?hit.vid:'';
@@ -639,36 +642,38 @@ ok('?year=all selects All years and names the CSV ships-cruises-all-years.csv',
   yAll);
 await nav('map.html?cruise=HLY2202',2000);
 let cruiseY=null;
-for(let i=0;i<80;i++){
+for(let i=0;i<120;i++){
   cruiseY=await ev(YST);
-  if(cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.vids&&cruiseY.vids.length===1&&cruiseY.vids[0]==='MV-0398'&&cruiseY.visHi==='visible'&&cruiseY.cm>0)break;
+  if(cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.drawn==='r2r'&&cruiseY.nTrk>0&&Array.isArray(cruiseY.vids)&&!cruiseY.vids.includes('MV-0398'))break;
   await sleep(400);
 }
-ok('?cruise=HLY2202 switches Year to 2022 so the cruise is not hidden',
+ok('?cruise=HLY2202 switches Year to 2022 and draws that ship from R2R, not AIS day lines',
   cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.ship==='MV-0398'&&cruiseY.qShip==='MV-0398'&&cruiseY.qCruise==='HLY2202'
-  &&cruiseY.vids&&cruiseY.vids.length===1&&cruiseY.vids[0]==='MV-0398'&&cruiseY.visHi==='visible'&&cruiseY.op===0.25,
+  &&cruiseY.drawn==='r2r'&&cruiseY.nTrk>0&&Array.isArray(cruiseY.vids)&&!cruiseY.vids.includes('MV-0398'),
   cruiseY);
 await nav('map.html?ship=MV-0423',2000);
 let shipUrl=null;
 for(let i=0;i<60;i++){
   shipUrl=await ev(YST);
-  if(shipUrl&&shipUrl.ship==='MV-0423'&&shipUrl.vids&&shipUrl.vids.length===1&&shipUrl.vids[0]==='MV-0423'&&shipUrl.open==='MV-0423')break;
+  if(shipUrl&&shipUrl.ship==='MV-0423'&&shipUrl.drawn==='r2r'&&shipUrl.nTrk>0&&Array.isArray(shipUrl.vids)&&!shipUrl.vids.includes('MV-0423')&&shipUrl.open==='MV-0423')break;
   await sleep(400);
 }
-ok('?ship=MV-0423 selects that ship and hides other tracks',
+ok('?ship=MV-0423 selects that ship, draws its R2R tracks, and does not draw its AIS day lines',
   shipUrl&&shipUrl.ship==='MV-0423'&&shipUrl.year==='2024'&&!shipUrl.cruise
-  &&shipUrl.vids&&shipUrl.vids.length===1&&shipUrl.vids[0]==='MV-0423'&&shipUrl.open==='MV-0423'&&shipUrl.qShip==='MV-0423',
+  &&shipUrl.drawn==='r2r'&&shipUrl.nTrk>0
+  &&Array.isArray(shipUrl.vids)&&!shipUrl.vids.includes('MV-0423')
+  &&shipUrl.open==='MV-0423'&&shipUrl.qShip==='MV-0423',
   shipUrl);
 await nav('map.html?cruise=TN440',2000);
 let cruise24=null;
-for(let i=0;i<80;i++){
+for(let i=0;i<120;i++){
   cruise24=await ev(YST);
-  if(cruise24&&cruise24.cruise==='TN440'&&cruise24.vids&&cruise24.vids.length===1&&cruise24.vids[0]==='MV-1063'&&cruise24.visHi==='visible')break;
+  if(cruise24&&cruise24.cruise==='TN440'&&cruise24.year==='2024'&&cruise24.drawn==='r2r'&&cruise24.nTrk>0&&Array.isArray(cruise24.vids)&&!cruise24.vids.includes('MV-1063'))break;
   await sleep(400);
 }
-ok('?cruise=TN440 stays visible under the 2024 default',
+ok('?cruise=TN440 stays on the 2024 R2R track and is not also drawn as AIS day lines',
   cruise24&&cruise24.cruise==='TN440'&&cruise24.year==='2024'&&cruise24.ship==='MV-1063'
-  &&cruise24.vids&&cruise24.vids.length===1&&cruise24.vids[0]==='MV-1063'&&cruise24.visHi==='visible',
+  &&cruise24.drawn==='r2r'&&cruise24.nTrk>0&&Array.isArray(cruise24.vids)&&!cruise24.vids.includes('MV-1063'),
   cruise24);
 // 375px
 await viewport(375,812,true);
