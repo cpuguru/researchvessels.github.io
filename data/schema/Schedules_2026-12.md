@@ -51,7 +51,7 @@ A future entry that disappears from a source is kept with `status` `cancelled` a
 | `license_note` | Per-source reuse note |
 | `status`, `status_basis` | Controlled status plus why, when cancelled |
 | `scheduler_id` | Optional. International rows use ids such as `uk.noc`, `nl.nioz`, `no.imr`, `no.npi`, `es.ieo`, `es.csic`, `ie.marine`, `fi.syke`, `se.gu`, `au.csiro`, `au.aims`, `uk.bas`, `nl.rws` |
-| `confidence` | Optional. `machine`, `parsed`, `ocr_verified`, or `manual`. MFP rows are `machine` |
+| `confidence` | Optional. `machine`, `parsed`, `ocr_verified`, or `spot-checked`. MFP rows are `machine`. The 20 BSH and Ifremer rows checked against the saved pages are `spot-checked` |
 | `review` | Optional `{who, when}` |
 | `title_en`, `purpose_en`, `project_en`, `kind_label`, `kind_label_en`, `notes`, `notes_en` | Optional. Original text stays in `title`, `area_text`, `project`, and `kind_label`. English is added beside it |
 | `translation` | Optional. Either `{method, lang, reviewed}` or one such object per field. `method` is `machine` or `manual`. `lang` is the source ISO 639-1 code. `reviewed` is false until a person checks it |
@@ -101,7 +101,7 @@ Shipyard rows stay in the year files and are shown on the schedule page and on v
 
 File-level credit lives on `sources[]` in `data/schedules/intl/index.json`. BSH and Ifremer items add `credit` (the publisher sentence) and `scheduler_ids` (the scheduling organisations covered by that publisher). `url` is the link back. `assets/schedule.js` prints the credit and a Source page link.
 
-`title_en` and `notes_en` are machine translations with `translation.reviewed` false. The schedule page shows them beside the original and marks them unreviewed. Ifremer `notes` keep both `Theme:` (short theme) and `Work:` (long description). Vessel names, personal names, and institution names are not translated. Chief scientist values are the printed name and institution only.
+`title_en` and `notes_en` are machine translations with `translation.reviewed` false. The schedule page shows them beside the original and marks them unreviewed. The same `(unreviewed)` mark is used for every machine English field on an international row, including MFP `title_en`, `purpose_en`, and `kind_label_en`, when the translation language is not English and the English differs from the original. Original English is not marked. Ifremer `notes` keep both `Theme:` (short theme) and `Work:` (long description). Vessel names, personal names, and institution names are not translated. Chief scientist values are the printed name and institution only. `confidence` value `spot-checked` is stored on the 20 rows checked against the saved pages. The schedule page does not display that value.
 
 A later refresh must not delete a planned, tentative, or confirmed row that the new snapshot omits. The importer keeps that row, sets status to `tentative`, and does not cancel it. `source.last_seen` stays at the previous snapshot. The row is listed in `data/review/schedules_bsh_ifremer_refresh.json`. Completed and already cancelled rows that leave a snapshot are not kept. The first import has an empty missing list.
 

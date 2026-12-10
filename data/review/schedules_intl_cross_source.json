@@ -1,0 +1,6 @@
+{
+ "schema": "rv-intl-cross-source/1",
+ "importer": "import_schedule_bsh_ifremer.py",
+ "note": "Same vessel and overlapping dates in two schedule sources. Both rows are kept. This file does not merge or delete either row.",
+ "pairs": []
+}

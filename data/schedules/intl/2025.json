@@ -321,7 +321,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:thalassa:ab95a0c199c1136f2eb95cf547e1ac6248:2025-01-15",
@@ -1087,7 +1087,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:cotes-de-la-manche:18003560:2025-02-08",
@@ -1324,7 +1324,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:cotes-de-la-manche:9fafbb29587ba6ecfe9be69af200b40b95:2025-02-11",
@@ -1565,7 +1565,7 @@
     "reviewed": false
    },
    "notes": "Theme: campagne d'initiation aux prospections des environnements c\u00f4tiers par g\u00e9ophysique (sismique et SMF)\nWork: sismique THR et SMF",
-   "notes_en": "Theme: initiation campaign to coastal environment prospecting by geophysics (seismic and SMF)\nWork: sismique THR et SMF"
+   "notes_en": "Theme: initiation campaign to coastal environment prospecting by geophysics (seismic and SMF)\nWork: THR seismic and SMF"
   },
   {
    "id": "ifremer:antea:18003224:2025-02-19",
@@ -1615,7 +1615,7 @@
     "reviewed": false
    },
    "notes": "Theme: Pompe biologique \u00e0 carbone\nWork: D\u00e9ploiement et rel\u00e8ves de mouillages fixes et d\u00e9rivants, profils rosette-CTD + Deep-net, Marine snow catcher, Pompage eau propre, D\u00e9ploiement Vertical Velocity Profiler, Free-Fall ADCP",
-   "notes_en": "Theme: Carbon biological pump\nWork: Deployment and replacement of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
+   "notes_en": "Theme: Biological carbon pump\nWork: Deployment and recovery of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
   },
   {
    "id": "ifremer:l-atalante:18003804:2025-02-19",
@@ -1702,14 +1702,14 @@
     "name": "PICHERAL Marc",
     "institution": "LABORATOIRE D'OC\u00c9ANOGRAPHIE DE VILLEFRANCHE-SUR-MER - UMR 7093"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "de",
     "reviewed": false
    },
    "notes": "Theme: Campagne courte de test du filet instrument\u00e9 multinappes BIONESS appartenant au PNIO.\nWork: D\u00e9ploiement du Bioness \u00e0 partir du protique AR en utilisant le cable 10mm. Plong\u00e9es \u00e0 250m et 1000m et trait du Bioness en \"oblique\" pour collecte du plancton \u00e0 la remont\u00e9e.",
-   "notes_en": "Theme: Short test campaign of the instrumented multi-net BIONESS belonging to PNIO.\nWork: Deployment of Bioness from the AR winch using the 10mm cable. Dives at 250m and 1000m and Bioness tilt in \"oblique\" for plankton collection on ascent."
+   "notes_en": "Theme: Short test campaign of the instrumented multi-net BIONESS belonging to PNIO.\nWork: Deployment of Bioness from the AR A-frame using the 10mm cable. Dives at 250m and 1000m and Bioness tow in \"oblique\" for plankton collection on ascent."
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64166:2025-02-23",
@@ -2240,7 +2240,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:cotes-de-la-manche:0b37e561a78272dfa33ef2d0fbc28dcb:2025-03-09",
@@ -2392,7 +2392,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:l-europe:01b9a1ef98838646907eb9d085a128aa:2025-03-13",
@@ -2660,7 +2660,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage acquisition, traitement et interpr\u00e9tation de profils de sismique r\u00e9flexion par les M1 STPE de l'universit\u00e9 Grenoble-Alpes\nWork: Sismique r\u00e9flexion",
-   "notes_en": "Theme: Acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
+   "notes_en": "Theme: Internship in acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
   },
   {
    "id": "ifremer:haliotis:18003711:2025-03-21",
@@ -3396,7 +3396,7 @@
     "reviewed": false
    },
    "notes": "Theme: Analyse de la qualit\u00e9 chimique des s\u00e9diments c\u00f4tiers en vue des \u00e9valuations internationales r\u00e9glementaires, y compris la d\u00e9termination de valeurs de r\u00e9f\u00e9rence\nWork: carottage",
-   "notes_en": "Theme: Analysis of the chemical quality of coastal sediments for international regulatory assessments, including the determination of reference values\nWork: carottage"
+   "notes_en": "Theme: Analysis of the chemical quality of coastal sediments for international regulatory assessments, including the determination of reference values\nWork: coring"
   },
   {
    "id": "ifremer:tethys-2:18003729:2025-04-09",
@@ -3446,7 +3446,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:l-europe:18004111:2025-04-12",
@@ -3592,7 +3592,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:cotes-de-la-manche:9fafbb29587ba6ecfe9be69af200b40b87:2025-04-19",
@@ -3676,7 +3676,7 @@
     "reviewed": false
    },
    "notes": "Theme: Dossier scientifique de demande de temps bateau pour l'\u00e9volution et la maintenance de l'observatoire c\u00e2bl\u00e9 EMSO ligure Ouest. Ligne de mouillage instrument\u00e9 ALBATROSS\nWork: R\u00e9cup\u00e9ration et d\u00e9ploiement ligne de mouillage instrument\u00e9e. CTD intercomparaison capteurs pr\u00e9 et post d\u00e9ploiement",
-   "notes_en": "Theme: Scientific dossier for boat time request for the evolution and maintenance of the cable observatory EMSO Ligurian West. Instrumented mooring line ALBATROSS\nWork: Recovery and deployment of instrumented mooring line. CTD sensor intercomparison pre and post deployment"
+   "notes_en": "Theme: Scientific dossier for ship time request for the evolution and maintenance of the EMSO Western Ligurian cabled observatory. Instrumented mooring line ALBATROSS\nWork: Recovery and deployment of instrumented mooring line. CTD sensor intercomparison pre and post deployment"
   },
   {
    "id": "ifremer:l-europe:18002999:2025-04-23",
@@ -3950,7 +3950,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC.",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC."
+   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC."
   },
   {
    "id": "ifremer:antea:58a02cc10572770c4fce13490e522f40:2025-04-29",
@@ -4153,7 +4153,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64147:2025-05-08",
@@ -4226,7 +4226,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:l-europe:a2aa140dff8a7bcdeb527a19ce97621565:2025-05-13",
@@ -4452,7 +4452,7 @@
    "title": "TR EU-25",
    "kind_label": "Transit-Quai log",
    "kind_label_en": "Transit and quay logistics",
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -4670,7 +4670,7 @@
     "reviewed": false
    },
    "notes": "Theme: Etude de la distribution spatiale des larves de langouste et cigale de mer en mer d'Iroise et \u00e0 l'entr\u00e9e de la Manche, en relation avec les param\u00e8tres hydrologiques ; \u00e9tude de l'alimentation des larves en milieu naturel.\nWork: Traits de filets \u00e0 plancton WP3 ; Profils CTD ; pr\u00e9l\u00e8vements d'eau \u00e0 la bouteille NISKIN",
-   "notes_en": "Theme: Study of the spatial distribution of lobster and spider crab larvae in the Celtic Sea and at the entrance of the English Channel, in relation to hydrological parameters; study of larval feeding in natural environment.\nWork: WP3 plankton nets; CTD profiles; NISKIN bottle water sampling"
+   "notes_en": "Theme: Study of the spatial distribution of lobster and spider crab larvae in the Iroise Sea and at the entrance of the English Channel, in relation to hydrological parameters; study of larval feeding in natural environment.\nWork: WP3 plankton net hauls; CTD profiles; NISKIN bottle water sampling"
   },
   {
    "id": "ifremer:cotes-de-la-manche:18003561:2025-05-24",
@@ -4720,7 +4720,7 @@
     "reviewed": false
    },
    "notes": "Theme: Imagerie sismique tr\u00e8s-haute r\u00e9solution des structures tectoniques et morpho-s\u00e9dimentaires en Manche Occidentale au nord du Tr\u00e9gor et autour de la Fosse Centrale, pour la r\u00e9vision des g\u00e9om\u00e9tries et des processus.\nWork: Sismique",
-   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Sismique"
+   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Seismic"
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64141:2025-05-24",
@@ -4804,7 +4804,7 @@
     "reviewed": false
    },
    "notes": "Theme: Dossier scientifique de demande de temps bateau pour l'\u00e9volution et la maintenance de l'observatoire c\u00e2bl\u00e9 EMSO ligure Ouest. Ligne de mouillage instrument\u00e9 ALBATROSS\nWork: R\u00e9cup\u00e9ration et d\u00e9ploiement ligne de mouillage instrument\u00e9e. CTD intercomparaison capteurs pr\u00e9 et post d\u00e9ploiement",
-   "notes_en": "Theme: Scientific dossier for boat time request for the evolution and maintenance of the cable observatory EMSO Ligurian West. Instrumented mooring line ALBATROSS\nWork: Recovery and deployment of instrumented mooring line. CTD sensor intercomparison pre and post deployment"
+   "notes_en": "Theme: Scientific dossier for ship time request for the evolution and maintenance of the EMSO Western Ligurian cabled observatory. Instrumented mooring line ALBATROSS\nWork: Recovery and deployment of instrumented mooring line. CTD sensor intercomparison pre and post deployment"
   },
   {
    "id": "ifremer:l-europe:18003530:2025-05-29",
@@ -4973,7 +4973,7 @@
     "reviewed": false
    },
    "notes": "Theme: Pompe biologique \u00e0 carbone\nWork: D\u00e9ploiement et rel\u00e8ves de mouillages fixes et d\u00e9rivants, profils rosette-CTD + Deep-net, Marine snow catcher, Pompage eau propre, D\u00e9ploiement Vertical Velocity Profiler, Free-Fall ADCP",
-   "notes_en": "Theme: Carbon biological pump\nWork: Deployment and replacement of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
+   "notes_en": "Theme: Biological carbon pump\nWork: Deployment and recovery of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
   },
   {
    "id": "ifremer:l-atalante:45c69e5d4c511c9e989b7984be43249055:2025-05-30",
@@ -5244,7 +5244,7 @@
     "reviewed": false
    },
    "notes": "Theme: Imagerie sismique tr\u00e8s-haute r\u00e9solution des structures tectoniques et morpho-s\u00e9dimentaires en Manche Occidentale au nord du Tr\u00e9gor et autour de la Fosse Centrale, pour la r\u00e9vision des g\u00e9om\u00e9tries et des processus.\nWork: Sismique",
-   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Sismique"
+   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Seismic"
   },
   {
    "id": "ifremer:antea:39f88c8c48da25c47069a41122c0dc0727:2025-06-09",
@@ -5329,7 +5329,7 @@
     "reviewed": false
    },
    "notes": "Theme: Imagerie sismique tr\u00e8s-haute r\u00e9solution des structures tectoniques et morpho-s\u00e9dimentaires en Manche Occidentale au nord du Tr\u00e9gor et autour de la Fosse Centrale, pour la r\u00e9vision des g\u00e9om\u00e9tries et des processus.\nWork: Sismique",
-   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Sismique"
+   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Seismic"
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64135:2025-06-14",
@@ -5487,7 +5487,7 @@
     "reviewed": false
    },
    "notes": "Theme: Imagerie sismique tr\u00e8s-haute r\u00e9solution des structures tectoniques et morpho-s\u00e9dimentaires en Manche Occidentale au nord du Tr\u00e9gor et autour de la Fosse Centrale, pour la r\u00e9vision des g\u00e9om\u00e9tries et des processus.\nWork: Sismique",
-   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Sismique"
+   "notes_en": "Theme: Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes.\nWork: Seismic"
   },
   {
    "id": "ifremer:tethys-2:18003563:2025-06-17",
@@ -5587,7 +5587,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation physique, biog\u00e9ochimique et biologique du bassin nord-occidental de la M\u00e9diterran\u00e9e\nWork: Collecte de mouillages, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)",
-   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings, CTD stations with seawater sampling, plankton net hauls, deployment/recovery of Argo floats and gliders (optional)"
   },
   {
    "id": "ifremer:antea:18002418:2025-06-18",
@@ -5776,7 +5776,7 @@
     "name": "VERNEY Romaric",
     "institution": "DYNECO/DHYSED - LABORATOIRE DYNAMIQUE HYDRO-S\u00c9DIMENTAIRE"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -5867,7 +5867,7 @@
     "reviewed": false
    },
    "notes": "Theme: Acquisition d'images vid\u00e9o afin d'\u00e9valuer les populations de coquilles St-Jacques en baie de Seine\nWork: Op\u00e9ration de dragage \u00e0 l'aide d'une drague modifi\u00e9e et \u00e9quip\u00e9e de syst\u00e8me vid\u00e9o ; d\u00e9ploiement d'AUV",
-   "notes_en": "Theme: Acquisition of video images to assess the populations of scallops in the Bay of Seine\nWork: Trawl operation using a modified trawl equipped with a video system; deployment of AUV"
+   "notes_en": "Theme: Acquisition of video images to assess the populations of scallops in the Bay of Seine\nWork: Dredging operation using a modified dredge equipped with a video system; deployment of AUV"
   },
   {
    "id": "ifremer:pourquoi-pas:8df10f164e48ea5dcf585b5a9f6f4b9f27:2025-07-02",
@@ -6002,7 +6002,7 @@
     "reviewed": false
    },
    "notes": "Theme: L'objectif de la campagne PELMED est d'\u00e9valuer les biomasses de petits p\u00e9lagiques du golfe du Lion par m\u00e9thode acoustique et de collecter un maximum de param\u00e8tres \u00e0 chaque niveau du r\u00e9seau trophique.\nWork: Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, filets Manta (micro-plastiques), observations des mammif\u00e8res marins et oiseaux.",
-   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network.\nWork: Acoustic survey, identification trawling, bathysounders, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
+   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network.\nWork: Acoustic survey, identification trawling, CTD probes, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64132:2025-07-04",
@@ -6126,7 +6126,7 @@
     "reviewed": false
    },
    "notes": "Theme: Evaluation annuelle du stock de coquilles Saint-Jacques de a baie de Seine\nWork: Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques ; pr\u00e9l\u00e8vements d'eau ; op\u00e9rations de biom\u00e9trie sur CSJ, mollusques, crustac\u00e9s et poissons",
-   "notes_en": "Theme: Annual evaluation of the scallop stock in the Seine Bay.\nWork: Trawl operations using a Breton scallop dredge; water sampling; biom\u00e9try operations on scallops, mollusks, crustaceans, and fish"
+   "notes_en": "Theme: Annual evaluation of the scallop stock in the Bay of Seine\nWork: Dredging operations using a Breton scallop dredge; water sampling; biometric operations on scallops, mollusks, crustaceans, and fish"
   },
   {
    "id": "ifremer:pourquoi-pas:c4bfd534a1d06e75b19471ad93a295f1:2025-07-08",
@@ -6211,7 +6211,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:antea:a264eb3c5a6b8830a81dcf7b3c9949d224:2025-07-13",
@@ -6363,7 +6363,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:pourquoi-pas:92da312d07ddc17f48c292e1e5b3eb10:2025-07-19",
@@ -6904,7 +6904,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c64122:2025-08-12",
@@ -7552,7 +7552,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:pourquoi-pas:a6dbad6d6f8a555e96daec2f949e549f:2025-09-06",
@@ -7715,7 +7715,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:l-atalante:45c69e5d4c511c9e989b7984be43249043:2025-09-09",
@@ -8433,7 +8433,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage de Master de G\u00e9ophysique marine et d'oc\u00e9anographie physique dans le Bassin Ligure\nWork: sismique marine, mesures CTD",
-   "notes_en": "Theme: Master's stage in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
+   "notes_en": "Theme: Master's internship in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
   },
   {
    "id": "ifremer:cotes-de-la-manche:9fafbb29587ba6ecfe9be69af200b40b62:2025-09-26",
@@ -8911,7 +8911,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:thalia:c09430bdc9ae04b6c61e84648dcf9bd148:2025-10-11",
@@ -9237,7 +9237,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00c9valuation des ressources halieutiques, Impact de la p\u00eache sur les peuplements, Observatoire des ressources vivantes, Cartographie des habitats, biodiversit\u00e9\nWork: Chalutages GOV, Chalutages bathy-p\u00e9lagiques, sonde CTD, filet Manta, Traineau video Pagure, profils acoustiques SMFH, profils verticaux (filet \u00e0 plancton WP2, bathysonde), pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes, drague Rallier du Baty))",
-   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grabs, Rallier du Baty dredge)"
   },
   {
    "id": "ifremer:tethys-2:18003693:2025-10-21",
@@ -9714,7 +9714,7 @@
     "reviewed": false
    },
    "notes": "Theme: ORHAGO 25 est une campagne de chalut \u00e0 perche visant \u00e0 compl\u00e9ter un s\u00e9rie d'indicateurs d'abondance de la sole et d'\u00e9tat des peuplements ichtyologiques benthiques du golfe de Gascogne.\nWork: Chalutages \u00e0 perche",
-   "notes_en": "Theme: ORHAGO 25 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and the state of benthic ichthyological populations in the Bay of Biscay.\nWork: Slope trawling"
+   "notes_en": "Theme: ORHAGO 25 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and the state of benthic ichthyological populations in the Bay of Biscay.\nWork: Beam trawling"
   },
   {
    "id": "ifremer:l-europe:18003524:2025-11-08",
@@ -9917,7 +9917,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:tethys-2:8c39122590e77a7aaae1ed7812d25c6497:2025-11-13",
@@ -10489,7 +10489,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   {
    "id": "ifremer:l-atalante:45c69e5d4c511c9e989b7984be43249035:2025-12-11",
@@ -10721,7 +10721,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation \u00e0 long terme des caract\u00e9ristiques hydrologiques, biog\u00e9ochimiques et biologiques en M\u00e9diterran\u00e9e nord-occidentale\nWork: Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).",
-   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "notes_en": "Theme: Long-term observation of hydrological, biogeochemical, and biological characteristics in the northwestern Mediterranean\nWork: CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   }
  ]
 }

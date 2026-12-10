@@ -190,12 +190,26 @@
     const leaf=tr[field];
     return leaf&&typeof leaf==='object'?leaf:null;
   }
+  function originalFor(entry, field){
+    if(field==='title')return entry.title||'';
+    if(field==='notes')return entry.notes||'';
+    if(field==='purpose')return entry.area_text||'';
+    if(field==='kind_label')return entry.kind_label||'';
+    if(field==='project')return entry.project||'';
+    return '';
+  }
+  /* Machine English beside a non-English original. Original English (no translation, or lang en, or the same string) is not tagged. */
+  function machineUnreviewed(entry, field, text){
+    const leaf=translationLeaf(entry, field);
+    if(!text||!leaf||leaf.method!=='machine'||leaf.reviewed!==false)return false;
+    if(!leaf.lang||leaf.lang==='en')return false;
+    const original=String(originalFor(entry, field)||'').trim();
+    if(original&&original===String(text).trim())return false;
+    return true;
+  }
   function englishLine(entry, field, text){
     if(!text)return '';
-    const id=String(entry&&entry.id||'');
-    const ours=id.startsWith('bsh:')||id.startsWith('ifremer:');
-    const leaf=translationLeaf(entry, field);
-    const mark=ours&&leaf&&leaf.reviewed===false?' (unreviewed)':'';
+    const mark=machineUnreviewed(entry, field, text)?' (unreviewed)':'';
     return 'English: '+text+mark;
   }
   function lineNodes(text){
@@ -445,7 +459,8 @@
     const href=a.type==='ship'&&a.id?vesselHref(a.id):null;
     const name=href?h('a',{href:href},assetLabel(entry)):assetLabel(entry);
     const kindLabel=entry.kind_label_en||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
-    return h('td',{},name,h('div',{class:'small text-body-secondary'},kindLabel));
+    const kindMark=entry.kind_label_en&&machineUnreviewed(entry,'kind_label',entry.kind_label_en)?' (unreviewed)':'';
+    return h('td',{},name,h('div',{class:'small text-body-secondary'},kindLabel+kindMark));
   }
   function requestWindowText(entry){
     const w=entry.request_window;
@@ -469,7 +484,7 @@
       entry.notes?h('div',{class:'small'},lineNodes(entry.notes)):null,
       notesEn?h('div',{class:'small text-body-secondary'},lineNodes(notesEn)):null,
       route?h('div',{class:'small text-body-secondary'},route):null,
-      entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en):null,
+      entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en+(machineUnreviewed(entry,'purpose',entry.purpose_en)?' (unreviewed)':'')):null,
       requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
       entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
   }

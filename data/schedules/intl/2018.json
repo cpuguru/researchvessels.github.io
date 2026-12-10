@@ -2645,7 +2645,7 @@
     "reviewed": false
    },
    "notes": "Theme: La mission SEDLAB vise \u00e0 caract\u00e9riser les morphologies et les faci\u00e8s s\u00e9dimentaires de la plateforme carbonat\u00e9e ennoy\u00e9e du Banc de Lansdowne (ZEE de Nouvelle-Cal\u00e9donie), alimentant trois bassins profonds via des syst\u00e8mes turbiditiques de pente.\nWork: - Sondeur multifaisceaux EM1002 - Dragues \u00e0 roche - Carottages - Bennes - Sondeur de s\u00e9diments (Chirp)",
-   "notes_en": "Theme: The SEDLAB mission aims to characterize the morphologies and sedimentary facies of the drowned carbonate platform of the Lansdowne Bank (New Caledonia EEZ), feeding three deep basins via slope turbidite systems.\nWork: Multibeam sonar EM1002 - Rock dredges - Core sampling - Baskets - Sediment sonar (Chirp)"
+   "notes_en": "Theme: The SEDLAB mission aims to characterize the morphologies and sedimentary facies of the drowned carbonate platform of the Lansdowne Bank (New Caledonia EEZ), feeding three deep basins via slope turbidite systems.\nWork: - Multibeam echosounder EM1002 - Rock dredges - Coring - Grabs - Sediment echosounder (Chirp)"
   },
   {
    "id": "ifremer:thalassa:93fb8a2c2118cd72daedabc9ed931bb7:2018-04-08",
@@ -3517,7 +3517,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC, EROC",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC, EROC"
+   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC, EROC"
   },
   {
    "id": "ifremer:thalia:fa9be9c9c90e9ef4f8bb180c9329eb0d:2018-04-29",
@@ -4588,7 +4588,7 @@
     "reviewed": false
    },
    "notes": "Theme: Acoustique halieutique multi-plateformes : test de la combinaison de : i) l\u2019\u00e9quipement acoustique halieutique standard d\u2019un navire de recherche, ii) un engin remorqu\u00e9 \u00e9quip\u00e9 d\u2019une cam\u00e9ra vid\u00e9o et d\u2019un \u00e9chosondeur monofaisceau et iii) d\u2019un sondeur lar\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC, EROC",
-   "notes_en": "Theme: Fish acoustic multi-platform: test of the combination of: i) the standard research vessel fish acoustic equipment, ii) a towed vehicle equipped with a video camera and a single-beam echosounder, and iii) a sonar\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC, EROC"
+   "notes_en": "Theme: Fish acoustic multi-platform: test of the combination of: i) the standard research vessel fish acoustic equipment, ii) a towed vehicle equipped with a video camera and a single-beam echosounder, and iii) a sonar\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC, EROC"
   },
   {
    "id": "ifremer:tethys-2:c5a97b8aa52b902518821087ae66e81b:2018-06-04",
@@ -5427,7 +5427,7 @@
     "reviewed": false
    },
    "notes": "Theme: Etude des niveaux trophiques interm\u00e9diaires de l\u2019\u00e9cosyst\u00e8me p\u00e9lagique : caract\u00e9risation du milieu, acoustique et \u00e9chantillonnage et mod\u00e9lisation du zooplancton et du micronecton de Wallis et Futuna\nWork: Acoustique (SIMRAD EK60, ADCP, TAPS), CTD, rosette, filets \u00e0 zooplankton, filets \u00e0 micronecton",
-   "notes_en": "Theme: Study of intermediate trophic levels of the pelagic ecosystem: characterization of the environment, acoustics, sampling, and modeling of zooplankton and microneuston from Wallis and Futuna\nWork: Acoustics (SIMRAD EK60, ADCP, TAPS), CTD, rosette, zooplankton nets, micronecton nets"
+   "notes_en": "Theme: Study of intermediate trophic levels of the pelagic ecosystem: characterization of the environment, acoustics and sampling and modeling of zooplankton and micronecton from Wallis and Futuna\nWork: Acoustics (SIMRAD EK60, ADCP, TAPS), CTD, rosette, zooplankton nets, micronecton nets"
   },
   {
    "id": "ifremer:l-europe:ef65bcf2f28553517c2558237d534267:2018-07-03",

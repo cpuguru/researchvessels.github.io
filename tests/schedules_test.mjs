@@ -180,18 +180,30 @@ ok('BSH and Ifremer row counts match the signed-off draft',
   &&Object.keys(bySourceYear).length===Object.keys(wantCounts).length
   &&bshRows.filter(e=>e.id.startsWith('bsh:')).length===165
   &&bshRows.filter(e=>e.id.startsWith('ifremer:')).length===2517
-  &&bshRows.filter(e=>e.confidence==='manual').length===20
+  &&bshRows.filter(e=>e.confidence==='spot-checked').length===20
+  &&bshRows.filter(e=>e.confidence==='manual').length===0
   &&yards.length===115&&yards.every(e=>e.id.startsWith('ifremer:')),
-  {n:bshRows.length,bySourceYear,manual:bshRows.filter(e=>e.confidence==='manual').length,yards:yards.length});
+  {n:bshRows.length,bySourceYear,spotChecked:bshRows.filter(e=>e.confidence==='spot-checked').length,yards:yards.length});
 ok('BSH and Ifremer sources carry credit and a link',
   srcById.bsh&&srcById.bsh.credit&&srcById.bsh.url==='https://www2.bsh.de/aktdat/dod/fahrtplanung/'
   &&Array.isArray(srcById.bsh.scheduler_ids)&&srcById.bsh.scheduler_ids.includes('de.bsh')
   &&srcById.ifremer&&srcById.ifremer.credit&&srcById.ifremer.url==='https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers'
   &&srcById.ifremer.scheduler_ids&&srcById.ifremer.scheduler_ids.includes('fr.ifremer')
   &&/Source page/.test(js)&&/src\.credit/.test(js)&&/target:'_blank'/.test(js)&&/rel:'noopener'/.test(js));
+const mfpTranslated=mfpRows.filter(e=>e.translation&&e.translation.method==='machine'&&e.translation.reviewed===false&&e.translation.lang&&e.translation.lang!=='en');
+const mfpEnglishOnly=mfpRows.filter(e=>!e.translation&&(e.title_en||e.purpose_en||e.kind_label_en||e.notes_en||e.project_en));
 ok('machine English on BSH and Ifremer rows is marked unreviewed',
   unmarked.length===0&&bshRows.some(e=>e.notes_en)&&bshRows.some(e=>e.title_en)
-  &&/unreviewed/.test(js)&&/englishLine/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
+  &&/unreviewed/.test(js)&&/englishLine/.test(js)&&/machineUnreviewed/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
+ok('MFP machine English is tagged and original English is not',
+  mfpTranslated.length===229
+  &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===164
+  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===196
+  &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===17
+  &&mfpRows.filter(e=>e.title_en&&e.title_en===e.title).length===0
+  &&mfpEnglishOnly.length===0
+  &&!/startsWith\('bsh:'\)/.test(js),
+  {rows:mfpTranslated.length,plain:mfpEnglishOnly.length});
 ok('shipyard rows stay visible and every BSH or Ifremer vessel id is in the directory',
   hidden.length===0&&badVessel.length===0&&dupIds.length===0&&overlapHits.length===0
   &&readFileSync(root+'map.html','utf8').includes("row.entry_kind==='shipyard'")
@@ -763,6 +775,7 @@ const foreign=await ev(`(()=>{
     intl:u.searchParams.get('intl'),
     q:document.getElementById('sched-q')?.value||'',
     english:text.includes('English:'),
+    unreviewed:text.includes('(unreviewed)'),
     original:text.includes('Vedlikehold')||text.includes('overvåking')||text.includes('Kalibrering'),
     voyage:text.includes('2026-11-10')&&text.includes('2026-11-11'),
     window:text.includes('Request window:'),
@@ -770,7 +783,7 @@ const foreign=await ev(`(()=>{
   };
 })()`);
 ok('a foreign ship turns on international cruises and keeps the published title beside English',
-  foreign&&foreign.checked&&foreign.intl==='1'&&foreign.q==='G. O. Sars'&&foreign.english&&foreign.original&&foreign.voyage&&foreign.window&&foreign.extOk,foreign);
+  foreign&&foreign.checked&&foreign.intl==='1'&&foreign.q==='G. O. Sars'&&foreign.english&&foreign.unreviewed&&foreign.original&&foreign.voyage&&foreign.window&&foreign.extOk,foreign);
 
 await nav('vessels/MV-0344.html',2000);
 const foreignCard=await ev(`(()=>{

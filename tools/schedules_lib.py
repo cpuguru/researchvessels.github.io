@@ -53,7 +53,7 @@ ENTRY_KINDS = (
 )
 STATUSES = ("planned", "tentative", "confirmed", "completed", "cancelled")
 PRECISION = ("date", "datetime")
-CONFIDENCE = ("machine", "parsed", "ocr_verified", "manual")
+CONFIDENCE = ("machine", "parsed", "ocr_verified", "spot-checked")
 TRANSLATION_METHODS = ("machine", "manual")
 DATE_LOCALES = ("dmy", "mdy")
 

@@ -38,6 +38,7 @@ STAGING = Path("data/sources/schedules/mfp_intl_entries.json")
 STATE = Path("data/sources/schedule_state.json")
 INTL_DIR = Path("data/schedules/intl")
 EXCLUDED = Path("data/review/schedules_intl_excluded.json")
+CROSS_SOURCE = Path("data/review/schedules_intl_cross_source.json")
 UNMATCHED = Path("data/review/schedules_intl_unmatched.json")
 REFRESH = Path("data/review/schedules_intl_refresh.json")
 TRANSLATIONS = Path("data/review/schedules_intl_translations.md")
@@ -504,8 +505,7 @@ def preview_rows(rows: list, as_of: date) -> dict:
         }
         if entry.get("title_en"):
             row["title_en"] = entry["title_en"]
-            eid = str(entry.get("id") or "")
-            if eid.startswith(("bsh:", "ifremer:")) and title_translation_unreviewed(entry):
+            if title_translation_unreviewed(entry):
                 row["title_en_unreviewed"] = True
         return row
 
@@ -513,10 +513,161 @@ def preview_rows(rows: list, as_of: date) -> dict:
     return {"n": len(rows), "years": years, "next": [slim(e) for e in future[:6]], "recent": [slim(e) for e in past[:6]]}
 
 
-def title_translation_unreviewed(entry: dict) -> bool:
+def translation_leaf(entry: dict, field: str) -> dict:
     tr = entry.get("translation") if isinstance(entry.get("translation"), dict) else {}
-    leaf = tr if tr.get("method") else (tr.get("title") if isinstance(tr.get("title"), dict) else {})
-    return leaf.get("reviewed") is False
+    if tr.get("method"):
+        return tr
+    leaf = tr.get(field)
+    return leaf if isinstance(leaf, dict) else {}
+
+
+def machine_english_unreviewed(entry: dict, field: str, text) -> bool:
+    """True when this English string is a machine translation of a non-English original."""
+    if not text:
+        return False
+    leaf = translation_leaf(entry, field)
+    if leaf.get("method") != "machine" or leaf.get("reviewed") is not False:
+        return False
+    lang = leaf.get("lang")
+    if not lang or lang == "en":
+        return False
+    originals = {
+        "title": entry.get("title") or "",
+        "notes": entry.get("notes") or "",
+        "purpose": entry.get("area_text") or "",
+        "kind_label": entry.get("kind_label") or "",
+        "project": entry.get("project") or "",
+    }
+    original = str(originals.get(field) or "").strip()
+    if original and original == str(text).strip():
+        return False
+    return True
+
+
+def title_translation_unreviewed(entry: dict) -> bool:
+    return machine_english_unreviewed(entry, "title", entry.get("title_en"))
+
+
+def own_id(entry: dict, prefixes: tuple[str, ...]) -> bool:
+    return str((entry or {}).get("id") or "").startswith(prefixes)
+
+
+def cross_source_pairs(rows: list, others: list) -> list:
+    """Same vessel and overlapping dates. Both rows stay. Nothing is merged."""
+    by_asset = defaultdict(list)
+    for other in others:
+        if not isinstance(other, dict):
+            continue
+        aid = (other.get("asset") or {}).get("id")
+        if aid:
+            by_asset[aid].append(other)
+    hits = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        aid = (row.get("asset") or {}).get("id")
+        for other in by_asset.get(aid, ()):
+            if other.get("id") == row.get("id"):
+                continue
+            if not S.overlaps(row.get("start"), row.get("end"), other.get("start"), other.get("end")):
+                continue
+            other_id = str(other.get("id") or "")
+            if other_id.startswith("mfp:"):
+                other_source = "mfp"
+            elif other_id.startswith("bsh:"):
+                other_source = "bsh"
+            elif other_id.startswith("ifremer:"):
+                other_source = "ifremer"
+            else:
+                other_source = "us"
+            hits.append({
+                "vessel_id": aid,
+                "id": row.get("id"),
+                "start": str(row.get("start") or "")[:10],
+                "end": str(row.get("end") or "")[:10],
+                "other_id": other.get("id"),
+                "other_start": str(other.get("start") or "")[:10],
+                "other_end": str(other.get("end") or "")[:10],
+                "other_source": other_source,
+            })
+    hits.sort(key=lambda item: (str(item.get("id") or ""), str(item.get("other_id") or "")))
+    return hits
+
+
+def merge_intl_entries(existing: list, replacement: list, own_prefixes: tuple[str, ...]) -> tuple[list, list]:
+    """Replace only this source. Other sources' entry objects are not copied or edited."""
+    others = [e for e in existing if isinstance(e, dict) and not own_id(e, own_prefixes)]
+    new_own = [e for e in replacement if isinstance(e, dict) and own_id(e, own_prefixes)]
+    return others + new_own, cross_source_pairs(new_own, others)
+
+
+def write_cross_source(root: Path, pairs: list, importer: str) -> None:
+    S.write_json(root / CROSS_SOURCE, {
+        "schema": "rv-intl-cross-source/1",
+        "importer": importer,
+        "note": (
+            "Same vessel and overlapping dates in two schedule sources. "
+            "Both rows are kept. This file does not merge or delete either row."
+        ),
+        "pairs": pairs,
+    })
+
+
+def test_source_scope(ok) -> None:
+    """(a) an MFP replacement leaves BSH and Ifremer rows identical.
+    (b) a BSH and Ifremer replacement leaves MFP rows identical.
+    (c) a synthetic cross-source overlap is listed and both rows stay.
+    """
+    root = Path(S.ROOT)
+    existing = []
+    base = root / "data/schedules/intl"
+    for path in sorted(base.glob("[0-9][0-9][0-9][0-9].json")):
+        existing.extend(json.loads(path.read_text(encoding="utf-8")).get("entries") or [])
+
+    def dump(entry):
+        return json.dumps(entry, ensure_ascii=True, sort_keys=True)
+
+    bsh = [e for e in existing if str(e.get("id") or "").startswith(("bsh:", "ifremer:"))]
+    mfp = [e for e in existing if str(e.get("id") or "").startswith("mfp:")]
+    before_bsh = {e["id"]: dump(e) for e in bsh}
+    changed = []
+    flipped = False
+    for entry in mfp:
+        if not flipped:
+            row = dict(entry)
+            row["title"] = (row.get("title") or "") + " x"
+            changed.append(row)
+            flipped = True
+        else:
+            changed.append(entry)
+    merged, _pairs = merge_intl_entries(existing, changed, ("mfp:",))
+    after_bsh = {e["id"]: dump(e) for e in merged if str(e.get("id") or "").startswith(("bsh:", "ifremer:"))}
+    ok(
+        "mfp reimport keeps bsh and ifremer rows",
+        before_bsh == after_bsh and len(before_bsh) == len(bsh) and len(bsh) == 2682,
+        len(bsh),
+    )
+    before_mfp = {e["id"]: dump(e) for e in mfp}
+    merged2, _pairs2 = merge_intl_entries(existing, bsh, ("bsh:", "ifremer:"))
+    after_mfp = {e["id"]: dump(e) for e in merged2 if str(e.get("id") or "").startswith("mfp:")}
+    ok(
+        "bsh ifremer reimport keeps mfp rows",
+        before_mfp == after_mfp and len(before_mfp) == len(mfp) and len(mfp) > 0,
+        len(mfp),
+    )
+    left = {"id": "mfp:eu:ship:1", "asset": {"id": "MV-0001"}, "start": "2026-01-01", "end": "2026-01-10", "title": "A"}
+    right = {"id": "ifremer:ship:1:2026-01-05", "asset": {"id": "MV-0001"}, "start": "2026-01-05", "end": "2026-01-12", "title": "B"}
+    merged3, hits = merge_intl_entries([left], [right], ("ifremer:",))
+    ids = {e["id"] for e in merged3}
+    ok(
+        "cross source overlap is kept and flagged",
+        ids == {"mfp:eu:ship:1", "ifremer:ship:1:2026-01-05"}
+        and len(hits) == 1
+        and hits[0]["id"] == "ifremer:ship:1:2026-01-05"
+        and hits[0]["other_id"] == "mfp:eu:ship:1"
+        and hits[0]["other_source"] == "mfp"
+        and dump(merged3[0]) == dump(left),
+    )
 
 
 def year_source_label(rows: list) -> str:
@@ -893,11 +1044,44 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
             "license_note": "No reuse terms stated by the publishing operator; source credited with link",
             "sha256": fetched.get("sha256"),
         })
-    extra_entries, extra_sources = load_other_intl(root)
-    have = {e.get("id") for e in public}
-    extra_entries = [e for e in extra_entries if e.get("id") not in have]
-    files = build_shards(list(public) + extra_entries, sources_meta + extra_sources, S.today_utc())
+    existing_intl = []
+    intl_dir = root / INTL_DIR
+    if intl_dir.exists():
+        for path in sorted(intl_dir.glob("[0-9][0-9][0-9][0-9].json")):
+            existing_intl.extend(json.loads(path.read_text(encoding="utf-8")).get("entries") or [])
+    merged, pairs = merge_intl_entries(existing_intl, public, ("mfp:",))
+    if not any(str(e.get("id") or "").startswith(("bsh:", "ifremer:")) for e in merged):
+        extra_entries, extra_sources = load_other_intl(root)
+        have = {e.get("id") for e in merged}
+        merged = list(merged) + [e for e in extra_entries if e.get("id") not in have]
+        pairs = cross_source_pairs(
+            [e for e in merged if str(e.get("id") or "").startswith("mfp:")],
+            [e for e in merged if not str(e.get("id") or "").startswith("mfp:")],
+        )
+    else:
+        old_index_path = root / INTL_DIR / "index.json"
+        old_index = json.loads(old_index_path.read_text(encoding="utf-8")) if old_index_path.exists() else {}
+        extra_sources = [
+            s for s in (old_index.get("sources") or [])
+            if isinstance(s, dict) and s.get("id") not in ("eu", "csiro", "aims")
+        ]
+    us_rows = []
+    us_dir = root / "data/schedules"
+    if us_dir.exists():
+        for path in sorted(us_dir.glob("[0-9][0-9][0-9][0-9].json")):
+            us_rows.extend(json.loads(path.read_text(encoding="utf-8")).get("entries") or [])
+    own_mfp = [e for e in merged if str(e.get("id") or "").startswith("mfp:")]
+    pairs = pairs + cross_source_pairs(own_mfp, us_rows)
+    old_index_path = root / INTL_DIR / "index.json"
+    old_index = json.loads(old_index_path.read_text(encoding="utf-8")) if old_index_path.exists() else {}
+    as_of_text = old_index.get("preview_as_of")
+    if isinstance(as_of_text, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of_text):
+        preview_day = date.fromisoformat(as_of_text)
+    else:
+        preview_day = S.today_utc()
+    files = build_shards(merged, sources_meta + extra_sources, preview_day)
     write_shards(root, files)
+    write_cross_source(root, pairs, "import_schedule_mfp_intl.py")
     state = S.load_state(root / STATE)
     for spec in SOURCES:
         fetched = fetched_by_key[spec["key"]]
@@ -1001,6 +1185,7 @@ def self_test() -> int:
     same_a = entry_identity(base, "G.O. Sars")
     same_b = entry_identity(dict(base), "G.O. Sars")
     ok("entry identity stable", same_a == same_b and "g" in same_a and not S.PHONE_RE.search(same_a))
+    test_source_scope(ok)
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))

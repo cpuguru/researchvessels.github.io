@@ -1494,7 +1494,7 @@
     "reviewed": false
    },
    "notes": "Theme: Red\u00e9ployer le dispositif de fibres optiques install\u00e9 en 2019 et vandalis\u00e9, effectuer des tirs au mini-GI pour enregistrer la d\u00e9tection acoustique distribu\u00e9e/d\u00e9tection de vibration distribu\u00e9e (DAS/DVS)\nWork: Tractage \u00e9quipement lourd, mesures",
-   "notes_en": "Theme: Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)\nWork: Heavy equipment handling, measurements"
+   "notes_en": "Theme: Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)\nWork: Heavy equipment towing, measurements"
   },
   {
    "id": "ifremer:antea:609f22b2585020312665d4c768932a8b36:2021-02-27",
@@ -1578,7 +1578,7 @@
     "reviewed": false
    },
    "notes": "Theme: Maintenance et calibration R\u00e9seau d'observation COAST-HF, Observation coupl\u00e9e optiques et acoustiques des MES, Dynamique des MES / production primaire\nWork: Rotation capteurs stations SCENES et SMILE, stations de 12h au mouillage \u00e0 proximit\u00e9 des stations pour calibration et \u00e9valuation de la dynamique des MES",
-   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour mooring stations near calibration and MES dynamics evaluation stations"
+   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour stations at anchor near the stations for calibration and evaluation of MES dynamics"
   },
   {
    "id": "ifremer:thalia:23704571fd8608e9f85123f45971d7c4103:2021-02-27",
@@ -1742,7 +1742,7 @@
     "reviewed": false
    },
    "notes": "Theme: Surveillance des masses c\u00f4ti\u00e8res et de transition dans le cadre de la DCE (param\u00e8tre Macro-Invert\u00e9br\u00e9s Benthiques)\nWork: Pr\u00e9l\u00e8vements de faune et de s\u00e9diments \u00e0 la benne Van Veen",
-   "notes_en": "Theme: Monitoring of coastal and transitional masses within the framework of the HELCOM (Macro-Benthic Invertebrates parameter)\nWork: Van Veen grab samples of fauna and sediments"
+   "notes_en": "Theme: Monitoring of coastal and transitional masses within the framework of the WFD (Macro-Benthic Invertebrates parameter)\nWork: Van Veen grab samples of fauna and sediments"
   },
   {
    "id": "ifremer:cotes-de-la-manche:e373d561c2432061f9d4c449b257e37288:2021-03-03",
@@ -2517,7 +2517,7 @@
     "reviewed": false
    },
    "notes": "Theme: Surveillance de la contamination chimique dans le cadre de la DCE, la DCSMM et la Convention de Barcelone\nWork: Pose stations artificielles de moules, pr\u00e9l\u00e8vement de s\u00e9diment, pr\u00e9l\u00e8vement de microplastiques",
-   "notes_en": "Theme: Monitoring of chemical contamination within the framework of the HELCOM, OSPAR and Barcelona Convention\nWork: Deployment of artificial mussel stations, sediment sampling, microplastic sampling"
+   "notes_en": "Theme: Monitoring of chemical contamination within the framework of the WFD, the MSFD and the Barcelona Convention\nWork: Deployment of artificial mussel stations, sediment sampling, microplastic sampling"
   },
   {
    "id": "ifremer:l-atalante:339c17e3b3ffb1debb31e1370a159f5730:2021-03-20",
@@ -3034,7 +3034,7 @@
     "reviewed": false
    },
    "notes": "Theme: Appr\u00e9hender les capacit\u00e9s de r\u00e9silience physique et biologique sur la plateforme continentale interne d'un ancien site d'extraction de granulats marins\nWork: Acquisition donn\u00e9es acoustiques par sondeur multifaisceau et sonar \u00e0 balayage lat\u00e9ral, Pr\u00e9l\u00e8vements s\u00e9dimentaires bennes Van Veen et/ou Shipeck, Box core TAAF, Pr\u00e9l\u00e8vements bio-s\u00e9dimentaires bennes Van Veen lest\u00e9e ou Day, Chalut \u00e0 perche, D\u00e9ploiement de 3 cages benthiques (ADCP, Altim\u00e8tres, turbidim\u00e8tres), Bathysonde",
-   "notes_en": "Theme: Assessing the physical and biological resilience capacities on the inner continental shelf of an old marine aggregate extraction site\nWork: Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), Bathysonde"
+   "notes_en": "Theme: Assessing the physical and biological resilience capacities on the inner continental shelf of an old marine aggregate extraction site\nWork: Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), CTD probe"
   },
   {
    "id": "ifremer:cotes-de-la-manche:e373d561c2432061f9d4c449b257e37282:2021-04-02",
@@ -3882,7 +3882,7 @@
     "reviewed": false
    },
    "notes": "Theme: Echantillonner plusieurs compartiments s\u00e9dimentaires afin de proposer une approche \u00e9cosyst\u00e9mique pour l'\u00e9valuation de conservation des habitats benthiques de substrats meubles en utilisant la zone de travaux de Port-La-Nouvelle comme site atelier.\nWork: Photos de quadrats du fond et de profils s\u00e9dimentaires; carottage et benne van veen",
-   "notes_en": "Theme: Sampling several sediment compartments to propose an ecosystem approach for the conservation assessment of benthic habitats of soft substrates using the Port-La-Nouvelle works area as a pilot site.\nWork: Quadrat photos of the seabed and sediment profiles; core sampling and peat dredging"
+   "notes_en": "Theme: Sampling several sediment compartments to propose an ecosystem approach for the conservation assessment of benthic habitats of soft substrates using the Port-La-Nouvelle works area as a pilot site.\nWork: Quadrat photos of the seabed and sediment profiles; coring and van veen grab"
   },
   {
    "id": "ifremer:thalassa:2a563be412d5dfc7de03538189b2b03a:2021-04-23",
@@ -4019,7 +4019,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC.",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC."
+   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC."
   },
   {
    "id": "ifremer:thalia:398e30f7726d90151fef31b1e28b7e0093:2021-04-27",
@@ -4533,7 +4533,7 @@
     "reviewed": false
    },
    "notes": "Theme: Maintenance et calibration R\u00e9seau d'observation COAST-HF, Observation coupl\u00e9e optiques et acoustiques des MES, Dynamique des MES / production primaire\nWork: Rotation capteurs stations SCENES et SMILE, stations de 12h au mouillage \u00e0 proximit\u00e9 des stations pour calibration et \u00e9valuation de la dynamique des MES",
-   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour mooring stations near calibration and MES dynamics evaluation stations"
+   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour stations at anchor near the stations for calibration and evaluation of MES dynamics"
   },
   {
    "id": "ifremer:antea:ab8090e07fd16d750bc9039813e125ff:2021-05-12",
@@ -4906,7 +4906,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00e9valuation de la qualit\u00e9 chimique des s\u00e9diments marins c\u00f4tiers de Manche ouest pour les programmes internationaux de protection de la qualit\u00e9 des eaux\nWork: carottage",
-   "notes_en": "Theme: Assessment of chemical quality of coastal marine sediments in the Western English Channel for international water quality protection programs\nWork: carottage"
+   "notes_en": "Theme: Assessment of chemical quality of coastal marine sediments in the Western English Channel for international water quality protection programs\nWork: coring"
   },
   {
    "id": "ifremer:cotes-de-la-manche:e373d561c2432061f9d4c449b257e37275:2021-05-22",
@@ -5341,7 +5341,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation physique, biog\u00e9ochimique et biologique du bassin nord-occidental de la M\u00e9diterran\u00e9e\nWork: Collecte de mouillages et bou\u00e9es ODAS, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)",
-   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, CTD stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
   },
   {
    "id": "ifremer:pourquoi-pas:0d97ab539532e0bb5d16b9ab7286463b45:2021-06-10",
@@ -5641,7 +5641,7 @@
     "reviewed": false
    },
    "notes": "Theme: Surveillance de la contamination chimique dans le cadre de la DCE, la DCSMM et la Convention de Barcelone\nWork: R\u00e9cup\u00e9ration stations artificielles de moules",
-   "notes_en": "Theme: Monitoring of chemical contamination within the framework of the HELCOM, OSPAR and Barcelona Convention\nWork: Recovery of artificial mussel stations"
+   "notes_en": "Theme: Monitoring of chemical contamination within the framework of the WFD, the MSFD and the Barcelona Convention\nWork: Recovery of artificial mussel stations"
   },
   {
    "id": "ifremer:thalia:1.8001589E7:2021-06-15",
@@ -5912,7 +5912,7 @@
     "reviewed": false
    },
    "notes": "Theme: La campagne PELMED a pour but premier d'\u00e9valuer les stocks de petits p\u00e9lagiques, mais elle s'attache \u00e9galement \u00e0 accumuler le plus de donn\u00e9es possible sur les diff\u00e9rents compartiments de l'\u00e9cosyst\u00e8me p\u00e9lagique, allant des param\u00e8tres physiques.\nWork: Chalutage; prospection acoustique; stations hydrologiques (bathysonde, niskin, filets \u00e0 plancton); observations pr\u00e9dateurs sup\u00e9rieurs (mammif\u00e8res marins et oiseaux)",
-   "notes_en": "Theme: The PELMED campaign's primary goal is to assess small pelagic stocks, but it also aims to accumulate as much data as possible on the different compartments of the pelagic ecosystem, ranging from physical parameters.\nWork: Bottom trawling; acoustic survey; hydrological stations (bathysonde, Niskin, plankton nets); upper predator observations (marine mammals and birds)"
+   "notes_en": "Theme: The PELMED campaign's primary goal is to assess small pelagic stocks, but it also aims to accumulate as much data as possible on the different compartments of the pelagic ecosystem, starting with physical parameters.\nWork: Trawling; acoustic survey; hydrological stations (CTD, Niskin, plankton nets); upper predator observations (marine mammals and birds)"
   },
   {
    "id": "ifremer:pourquoi-pas:0d97ab539532e0bb5d16b9ab7286463b44:2021-06-26",
@@ -6306,7 +6306,7 @@
     "reviewed": false
    },
    "notes": "Theme: Evaluation de stock de coquilles Saint-jacques\nWork: Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques",
-   "notes_en": "Theme: Scallop stock evaluation\nWork: Trawl operations using a Breton scallop dredge"
+   "notes_en": "Theme: Scallop stock evaluation\nWork: Dredging operations using a Breton scallop dredge"
   },
   {
    "id": "ifremer:cotes-de-la-manche:e373d561c2432061f9d4c449b257e37270:2021-07-07",
@@ -6974,7 +6974,7 @@
     "reviewed": false
    },
    "notes": "Theme: Maintenance et calibration R\u00e9seau d'observation COAST-HF, Observation coupl\u00e9e optiques et acoustiques des MES, Dynamique des MES / production primaire\nWork: Rotation capteurs stations SCENES et SMILE, stations de 12h au mouillage \u00e0 proximit\u00e9 des stations pour calibration et \u00e9valuation de la dynamique des MES",
-   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour mooring stations near calibration and MES dynamics evaluation stations"
+   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour stations at anchor near the stations for calibration and evaluation of MES dynamics"
   },
   {
    "id": "ifremer:tethys-2:8f00c64b6ec3ca960c8cbc52ec007d71105:2021-07-25",
@@ -7324,7 +7324,7 @@
     "reviewed": false
    },
    "notes": "Theme: IMpact de la PEChe sur les \u00e9cosyst\u00e8mes benthiques du large: Evaluation de l'\u00e9tat \u00e9cologique des habitats benthiques du circalittoral du large du Golfe du Lion au regard des pressions issues des activit\u00e9s de la p\u00eache d\u00e9mersale aux arts trainants\nWork: Carottage Multitube et Kullenberg, imagerie s\u00e9dimentaire, transect vid\u00e9o et benne",
-   "notes_en": "Theme: Impact of bottom trawling on benthic ecosystems in the deep offshore: Evaluation of the ecological status of benthic habitats in the circalittoral zone of the Gulf of Lion in relation to pressures from demersal trawling activities\nWork: Multitube and Kullenberg coring, sediment imaging, video transects, and grab"
+   "notes_en": "Theme: Impact of fishing on offshore benthic ecosystems: Evaluation of the ecological status of benthic habitats in the offshore circalittoral of the Gulf of Lion with regard to pressures from demersal fishing activities using towed gear\nWork: Multitube and Kullenberg coring, sediment imaging, video transects and grab"
   },
   {
    "id": "ifremer:thalia:23704571fd8608e9f85123f45971d7c479:2021-08-01",
@@ -7459,7 +7459,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi de l'environnement p\u00e9lagique autour d'un site de production d'\u00e9nergie marine renouvelable\nWork: acoustique halieutique, bathysonde, filets \u00e0 plancton et micronecton, maintenance observatoire sous marin",
-   "notes_en": "Theme: Pelagic environment monitoring around a marine renewable energy production site\nWork: Fishery acoustics, bathysounder, plankton and micronekton nets, submarine observatory maintenance"
+   "notes_en": "Theme: Pelagic environment monitoring around a marine renewable energy production site\nWork: Fishery acoustics, CTD probe, plankton and micronekton nets, submarine observatory maintenance"
   },
   {
    "id": "ifremer:antea:660a1e9f96df486f300509c31f880d6d:2021-08-05",
@@ -8450,7 +8450,7 @@
     "reviewed": false
    },
    "notes": "Theme: Mesures de g\u00e9od\u00e9sie fond de mer\nWork: Lev\u00e9 de donn\u00e9es g\u00e9od\u00e9siques fond de mer \u00e0 l'aide d'un modem acoustique et d'un drone de surface",
-   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Bathymetric data collection using an acoustic modem and a surface drone"
+   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Seafloor geodetic data collection using an acoustic modem and a surface drone"
   },
   {
    "id": "ifremer:cotes-de-la-manche:e373d561c2432061f9d4c449b257e37261:2021-08-28",
@@ -10256,7 +10256,7 @@
     "reviewed": false
    },
    "notes": "Theme: Maintenance et calibration R\u00e9seau d'observation COAST-HF, Observation coupl\u00e9e optiques et acoustiques des MES, Dynamique des MES / production primaire\nWork: Rotation capteurs stations SCENES et SMILE, stations de 12h au mouillage \u00e0 proximit\u00e9 des stations pour calibration et \u00e9valuation de la dynamique des MES",
-   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour mooring stations near calibration and MES dynamics evaluation stations"
+   "notes_en": "Theme: Maintenance and calibration of the COAST-HF observation network, coupled optical and acoustic observation of MES, MES dynamics / primary production\nWork: Sensor rotation for SCENES and SMILE stations, 12-hour stations at anchor near the stations for calibration and evaluation of MES dynamics"
   },
   {
    "id": "ifremer:pourquoi-pas:b9f2bd9231cbbfe056344707b054cb30:2021-10-09",
@@ -10341,7 +10341,7 @@
     "reviewed": false
    },
    "notes": "Theme: Contribution des diff\u00e9rents modes nutritionnels chez les communaut\u00e9s nanophytoplanctoniques des eaux c\u00f4ti\u00e8res guyanaises sous l'influence des limitations en lumi\u00e8re et en nutriment\nWork: Propri\u00e9t\u00e9 physique et biog\u00e9ochimie; Optique; phytoplancton; production et m\u00e9tabolisme",
-   "notes_en": "Theme: Contribution of different nutritional modes in nanophytoplankton communities in Guyanese coastal waters under light and nutrient limitations.\nWork: Physical and biogeochemistry; Optics; phytoplankton; production and metabolism"
+   "notes_en": "Theme: Contribution of different nutritional modes in nanophytoplankton communities in Guyanese coastal waters under the influence of light and nutrient limitations. Work: Physical properties and biogeochemistry; Optics; phytoplankton; production and metabolism"
   },
   {
    "id": "ifremer:cotes-de-la-manche:1.8001606E7:2021-10-11",
@@ -11096,7 +11096,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00c9valuation des ressources halieutiques, Impact de la p\u00eache sur les peuplements, Observatoire des ressources vivantes, Cartographie des habitats, biodiversit\u00e9\nWork: Chalutages GOV, Chalutages bathy-p\u00e9lagiques, sonde CTD, filet Manta, Traineau video Pagure, profils acoustiques SMFH, profils verticaux (filet \u00e0 plancton WP2, bathysonde), pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes, drague Rallier du Baty))",
-   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grabs, Rallier du Baty dredge)"
   },
   {
    "id": "ifremer:l-europe:edf5665ec9e1f5c9ec32e4970232e3f728:2021-10-24",
@@ -11436,7 +11436,7 @@
     "reviewed": false
    },
    "notes": "Theme: Appr\u00e9hender les capacit\u00e9s de r\u00e9silience physique et biologique sur la plateforme continentale interne d'un ancien site d'extraction de granulats marins\nWork: Acquisition donn\u00e9es acoustiques par sondeur multifaisceau et sonar \u00e0 balayage lat\u00e9ral, Pr\u00e9l\u00e8vements s\u00e9dimentaires bennes Van Veen et/ou Shipeck, Box core TAAF, Pr\u00e9l\u00e8vements bio-s\u00e9dimentaires bennes Van Veen lest\u00e9e ou Day, Chalut \u00e0 perche, D\u00e9ploiement de 3 cages benthiques (ADCP, Altim\u00e8tres, turbidim\u00e8tres), Bathysonde",
-   "notes_en": "Theme: Assessing the physical and biological resilience capacities on the inner continental shelf of an old marine aggregate extraction site\nWork: Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), Bathysonde"
+   "notes_en": "Theme: Assessing the physical and biological resilience capacities on the inner continental shelf of an old marine aggregate extraction site\nWork: Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), CTD probe"
   },
   {
    "id": "ifremer:l-europe:313eedd81eb58f28c6bd60677c3d7c9f:2021-11-10",
@@ -11821,7 +11821,7 @@
     "reviewed": false
    },
    "notes": "Theme: ORHAGO 21 est une campagne de chalut \u00e0 perche visant \u00e0 compl\u00e9ter un s\u00e9rie d'indicateurs d'abondance de la sole et d'\u00e9tat des peuplements ichtyologiques benthiques du golfe de Gascogne.\nWork: Chalutages \u00e0 perche",
-   "notes_en": "Theme: ORHAGO 21 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and benthic ichthyological community status in the Bay of Biscay.\nWork: Slope trawling"
+   "notes_en": "Theme: ORHAGO 21 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and benthic ichthyological community status in the Bay of Biscay.\nWork: Beam trawling"
   },
   {
    "id": "ifremer:tethys-2:1.8001608E7:2021-11-19",

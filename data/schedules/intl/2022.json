@@ -3097,7 +3097,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage acquisition, traitement et interpr\u00e9tation de profils de sismique r\u00e9flexion par les M1 STPE de l'universit\u00e9 Grenoble-Alpes\nWork: Sismique r\u00e9flexion",
-   "notes_en": "Theme: Acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
+   "notes_en": "Theme: Internship in acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
   },
   {
    "id": "ifremer:thalia:18001905:2022-03-15",
@@ -4550,7 +4550,7 @@
     "name": "GREGOIRE Gwendoline",
     "institution": "INSTITUT NAT. DES SCIENCES ET TECHNIQUES DE LA MER INTECHMER"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -4788,7 +4788,7 @@
     "reviewed": false
    },
    "notes": "Theme: Red\u00e9ployer le dispositif de fibres optiques install\u00e9 en 2019 et vandalis\u00e9, effectuer des tirs au mini-GI et Spaarker pour enregistrer la d\u00e9tection acoustique distribu\u00e9e/d\u00e9tection de vibration distribu\u00e9e (DAS/DVS)\nWork: Tractage \u00e9quipement lourd, charrue, sismique l\u00e9g\u00e8re HR, Sparker, mesures acoustiques DAS.",
-   "notes_en": "Theme: Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI and Spaarker shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)\nWork: Heavy equipment towing, plow, light seismic HR, Sparker, DAS acoustic measurements."
+   "notes_en": "Theme: Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI and Sparker shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)\nWork: Heavy equipment towing, plow, light seismic HR, Sparker, DAS acoustic measurements."
   },
   {
    "id": "ifremer:thalassa:18001845:2022-04-27",
@@ -4839,7 +4839,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC.",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC."
+   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC."
   },
   {
    "id": "ifremer:thalia:067d444d635954b1fe21475a302c47cc88:2022-04-27",
@@ -5783,7 +5783,7 @@
     "reviewed": false
    },
    "notes": "Theme: Analyse de la qualit\u00e9 chimique des s\u00e9diments c\u00f4tiers en vue des \u00e9valuations internationales r\u00e9glementaires\nWork: carottage",
-   "notes_en": "Theme: Analysis of the chemical quality of coastal sediments for international regulatory assessments\nWork: carottage"
+   "notes_en": "Theme: Analysis of the chemical quality of coastal sediments for international regulatory assessments\nWork: coring"
   },
   {
    "id": "ifremer:antea:6d568312a0d98b0f147c639a10c5f10560:2022-05-20",
@@ -6191,7 +6191,7 @@
     "reviewed": false
    },
    "notes": "Theme: Dossier scientifique de demande de temps bateau pour l'\u00e9volution et la maintenance de l'observatoire c\u00e2bl\u00e9 EMSO ligure Ouest.",
-   "notes_en": "Theme: Scientific dossier for boat time request for the evolution and maintenance of the cable observatory EMSO Ligurian West."
+   "notes_en": "Theme: Scientific dossier for ship time request for the evolution and maintenance of the EMSO Ligurian West cabled observatory."
   },
   {
    "id": "ifremer:thalassa:a73640a49fc612c2c902b7cd6f6f780433:2022-05-31",
@@ -6887,7 +6887,7 @@
     "reviewed": false
    },
    "notes": "Theme: Caract\u00e9risation in-situ des taux de remin\u00e9ralisation du carbone organique s\u00e9dimentaire \u00e0 l'\u00e9chelle de la Vasi\u00e8re Ouest Gironde (Golfe de Gascogne) \u00e0 l'aide d'un micro-profileur in-situ de micro\u00e9lectrodes\nWork: mesures in situ avec profileur de micro\u00e9lectrode O2 et pH, pr\u00e9l\u00e8vement carotte de s\u00e9diment, \u00e9chantillonnage eau de fond",
-   "notes_en": "Theme: In-situ characterization of sedimentary organic carbon remineralization rates at the West Gironde Mudflat (Gulf of Gascony) using an in-situ microelectrode microprofiler\nWork: In situ measurements with O2 and pH microelectrode profiler, sediment core sampling, bottom water sampling"
+   "notes_en": "Theme: In-situ characterization of sedimentary organic carbon remineralization rates at the West Gironde Mudflat (Bay of Biscay) using an in-situ microelectrode microprofiler\nWork: In situ measurements with O2 and pH microelectrode profiler, sediment core sampling, bottom water sampling"
   },
   {
    "id": "ifremer:tethys-2:47be95df5f0cc47ee1c42e5df91cbfd290:2022-06-15",
@@ -7197,7 +7197,7 @@
     "reviewed": false
    },
    "notes": "Theme: L'objectif de la campagne PELMED est d'\u00e9valuer les biomasses de petits p\u00e9lagiques du golfe du Lion par m\u00e9thode acoustique et de collecter un maximum de param\u00e9tres \u00e0 chaque niveau du r\u00e9seau trophique. Cette d\u00e9marche permet de tendre vers une campa\nWork: Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, observations des mammif\u00e9res marins et oiseaux.",
-   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network. This approach aims to move towards a campaign\nWork: Acoustic survey, identification trawling, bathysounders, plankton nets, marine mammal and bird observations."
+   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network. This approach aims to move towards a campaign\nWork: Acoustic survey, identification trawling, CTD probes, plankton nets, marine mammal and bird observations."
   },
   {
    "id": "ifremer:pourquoi-pas:c7c42c2afb0de9dd58a8288bf62a4b6950:2022-06-29",
@@ -7281,7 +7281,7 @@
     "reviewed": false
    },
    "notes": "Theme: Mesures physiques pour gestion et mod\u00e9lisation des atolls perlicoles ; Evaluation des stocks sauvages de Pinctada Margaritifera\nWork: BATHYMETRIE ; INSTRUMENTATION PHYSIQUE ; EVALUATION DE STOCKS",
-   "notes_en": "Theme: Physical measurements for management and modeling of pearl farming atolls; Evaluation of wild Pinctada Margaritifera stocks\nWork: BATHYMETRIE ; INSTRUMENTATION PHYSIQUE ; EVALUATION DE STOCKS"
+   "notes_en": "Theme: Physical measurements for management and modeling of pearl farming atolls; Evaluation of wild Pinctada Margaritifera stocks\nWork: BATHYMETRY ; PHYSICAL INSTRUMENTATION ; STOCK EVALUATION"
   },
   {
    "id": "ifremer:thalia:067d444d635954b1fe21475a302c47cc78:2022-06-30",
@@ -7817,7 +7817,7 @@
     "reviewed": false
    },
    "notes": "Theme: Exploration sur le permis fran\u00e7ais pour les sulfures polym\u00e9talliques. Localisation de nouveaux sites hydrothermaux sur la ride m\u00e9dio-atlantique entre 21\u00b0N et 26\u00b0N. Caract\u00e9risation g\u00e9ologique, chimique, et biodiversit\u00e9 des nouveaux sites d\u00e9couverts\nWork: Exploration des sulfures polym\u00e9talliques. Localisation de sites hydrothermaux actifs et inactifs dans la zone du permis fran\u00e7ais ; Op\u00e9rations de bathysonde pour confirmer la pr\u00e9sence des panaches ; Plong\u00e9es en AUV pour cartographier les fonds, d\u00e9tecter les sorties de fluides dans la colonne d'eau et r\u00e9aliser des acquisitions g\u00e9ophysiques ; Plong\u00e9e en submersible pour \u00e9chantillonnage (g\u00e9ologie, fluide, biodiversit\u00e9).",
-   "notes_en": "Theme: Exploration of the French license for polymetallic sulfides. Location of new hydrothermal sites on the Mid-Atlantic Ridge between 21\u00b0N and 26\u00b0N. Geological, chemical, and biodiversity characterization of newly discovered sites.\nWork: Exploration of polymetallic sulfides. Location of active and inactive hydrothermal sites in the French permit area; Bathysonde operations to confirm plume presence; AUV dives to map seafloor, detect fluid discharges in water column and conduct geophysical surveys; Submersible dive for sampling (geology, fluid, biodiversity)."
+   "notes_en": "Theme: Exploration of the French license for polymetallic sulfides. Location of new hydrothermal sites on the Mid-Atlantic Ridge between 21\u00b0N and 26\u00b0N. Geological, chemical, and biodiversity characterization of newly discovered sites.\nWork: Exploration of polymetallic sulfides. Location of active and inactive hydrothermal sites in the French permit area; CTD operations to confirm plume presence; AUV dives to map seafloor, detect fluid discharges in water column and conduct geophysical surveys; Submersible dive for sampling (geology, fluid, biodiversity)."
   },
   {
    "id": "ifremer:tethys-2:18002195:2022-07-11",
@@ -9217,7 +9217,7 @@
     "reviewed": false
    },
    "notes": "Theme: Mesures de g\u00e9od\u00e9sie fond de mer\nWork: Lev\u00e9 de donn\u00e9es g\u00e9od\u00e9siques fond de mer \u00e0 l'aide d'un modem acoustique et d'un drone de surface",
-   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Bathymetric data collection using an acoustic modem and a surface drone"
+   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Seafloor geodetic data collection using an acoustic modem and a surface drone"
   },
   {
    "id": "ifremer:cotes-de-la-manche:bf3d88885a58155b73ab0325da6e66cc74:2022-08-28",
@@ -9647,7 +9647,7 @@
     "reviewed": false
    },
    "notes": "Theme: Cette campagne se propose de contribuer \u00e0 une description quantitative et fonctionnelle des communaut\u00e9s c\u00f4ti\u00e8res du golfe de Gascogne. L'emphase sera mise sur quatre secteurs caract\u00e9ris\u00e9s par diverses contraintes environnementales .\nWork: chalutage, CTD",
-   "notes_en": "Theme: This campaign aims to contribute to a quantitative and functional description of coastal communities in the Bay of Biscay. The focus will be on four sectors characterized by various environmental constraints.\nWork: chalutage, CTD"
+   "notes_en": "Theme: This campaign aims to contribute to a quantitative and functional description of coastal communities in the Bay of Biscay. The focus will be on four sectors characterized by various environmental constraints.\nWork: trawling, CTD"
   },
   {
    "id": "ifremer:tethys-2:18002216:2022-09-06",
@@ -9797,7 +9797,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation physique, biog\u00e9ochimique et biologique du bassin nord-occidental de la M\u00e9diterran\u00e9e\nWork: Collecte de mouillages et bou\u00e9es ODAS, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)",
-   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, CTD stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
   },
   {
    "id": "ifremer:tethys-2:47be95df5f0cc47ee1c42e5df91cbfd281:2022-09-08",
@@ -10719,7 +10719,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage de Master de G\u00e9ophysique marine et d'oc\u00e9anographie physique dans le Bassin Ligure\nWork: sismique marine, mesures CTD",
-   "notes_en": "Theme: Master's stage in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
+   "notes_en": "Theme: Master's internship in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
   },
   {
    "id": "ifremer:l-atalante:c3d4498468ebcf609b462c5b862d7f7429:2022-10-01",
@@ -11352,7 +11352,7 @@
     "name": "DESSA Jean-Xavier",
     "institution": "LABORATOIRE GEOAZUR - UMR 7329 / UR082"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -11566,7 +11566,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00c9volution des plates- formes continentales : description structurale et morphologique, enregistrement s\u00e9dimentaire\nWork: Sismique r\u00e9flexion pr\u00e9l\u00e8vements \u00e9ventuellement sismique r\u00e9fraction et SMF",
-   "notes_en": "Theme: Evolution of continental shelves: structural and morphological description, sedimentary record\nWork: Reflection seismic possibly with refraction seismic and SMF"
+   "notes_en": "Theme: Evolution of continental shelves: structural and morphological description, sedimentary record\nWork: Reflection seismic, sampling, possibly refraction seismic and SMF"
   },
   {
    "id": "ifremer:antea:18002063:2022-10-20",
@@ -11774,7 +11774,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00c9valuation des ressources halieutiques, Impact de la p\u00eache sur les peuplements, Observatoire des ressources vivantes, Cartographie des habitats, biodiversit\u00e9\nWork: Chalutages GOV, Chalutages bathy-p\u00e9lagiques, sonde CTD, filet Manta, Traineau video Pagure, profils acoustiques SMFH, profils verticaux (filet \u00e0 plancton WP2, bathysonde), pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes, drague Rallier du Baty))",
-   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grabs, Rallier du Baty dredge)"
   },
   {
    "id": "ifremer:thalia:18002227:2022-10-25",
@@ -12068,7 +12068,7 @@
     "reviewed": false
    },
    "notes": "Theme: ORHAGO 22 est une campagne de chalut \u00e0 perche visant \u00e0 compl\u00e9ter un s\u00e9rie d'indicateurs d'abondance de la sole et d'\u00e9tat des peuplements ichtyologiques benthiques du golfe de Gascogne.\nWork: Chalutages \u00e0 perche",
-   "notes_en": "Theme: ORHAGO 22 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and benthic ichthyological community status in the Bay of Biscay.\nWork: Slope trawling"
+   "notes_en": "Theme: ORHAGO 22 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and benthic ichthyological community status in the Bay of Biscay.\nWork: Beam trawling"
   },
   {
    "id": "ifremer:tethys-2:18002257:2022-11-10",

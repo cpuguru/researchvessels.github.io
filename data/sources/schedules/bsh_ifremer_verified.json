@@ -1,6 +1,6 @@
 {
  "schema": "rv-bsh-ifremer-verified/1",
- "note": "Rows checked against the raw pages in the signed-off draft. confidence is manual. The check was a regex read of the saved pages, not a second visit by the site owner.",
+ "note": "Rows checked against the raw pages in the signed-off draft. confidence is spot-checked. The check was a regex read of the saved pages, not a second visit by the site owner.",
  "ids": [
   "bsh:capella:2026",
   "bsh:komet:2026",

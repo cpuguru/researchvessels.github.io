@@ -126,8 +126,8 @@ def prepare_row(entry: dict, today: date, valid_ids: set[str]) -> tuple[dict | N
     chief = row.get("chief_scientist")
     if isinstance(chief, dict):
         row["chief_scientist"] = {k: chief[k] for k in ("name", "institution") if k in chief}
-    if row.get("confidence") == "verified":
-        row["confidence"] = "manual"
+    if row.get("confidence") in ("verified", "manual"):
+        row["confidence"] = "spot-checked"
     start = str(row.get("start") or "")
     end = str(row.get("end") or "")
     if not ISO_DAY.match(start[:10]) or not ISO_DAY.match(end[:10]):
@@ -285,6 +285,25 @@ def translation_markdown(rows: list) -> str:
     return text
 
 
+def preview_without_unreviewed(preview):
+    """Compare ship previews aside from the machine-English flag."""
+    if not isinstance(preview, dict):
+        return preview
+    out = {}
+    for key, value in preview.items():
+        if key in ("next", "recent") and isinstance(value, list):
+            cleaned = []
+            for row in value:
+                if isinstance(row, dict):
+                    cleaned.append({k: v for k, v in row.items() if k != "title_en_unreviewed"})
+                else:
+                    cleaned.append(row)
+            out[key] = cleaned
+        else:
+            out[key] = value
+    return out
+
+
 def publish(root: Path, rows: list, today: date, check: bool) -> int:
     idx = S.directory_indexes(root)
     valid_ids = {v["id"] for v in idx["vessels"] if isinstance(v, dict) and v.get("id")}
@@ -311,11 +330,9 @@ def publish(root: Path, rows: list, today: date, check: bool) -> int:
     others_intl = [e for e in existing_intl if not our_id(e)]
     kept, vanished = S.retain_missing_planned(previous, prepared)
     # retain_missing_planned may append old rows. Recompute nothing on those copies.
-    hits = overlaps_against([e for e in kept if our_id(e)], others_intl + existing_us)
+    hits = M.cross_source_pairs([e for e in kept if our_id(e)], others_intl + existing_us)
     if hits:
-        print(json.dumps({"overlaps": hits[:30], "n": len(hits)}, indent=2))
-        print("bsh ifremer: overlapping rows were not guessed or merged", file=sys.stderr)
-        return S.EXIT_ERROR
+        print("bsh ifremer: cross-source overlaps kept and listed:", len(hits))
 
     by_year = Counter(S.year_of(e) for e in kept if our_id(e))
     by_source = Counter(source_key(e) for e in kept if our_id(e))
@@ -324,7 +341,7 @@ def publish(root: Path, rows: list, today: date, check: bool) -> int:
         "by_source": dict(by_source),
         "by_year": dict(sorted(by_year.items())),
         "by_kind": dict(Counter(e.get("entry_kind") for e in kept if our_id(e))),
-        "manual": sum(1 for e in kept if our_id(e) and e.get("confidence") == "manual"),
+        "spot-checked": sum(1 for e in kept if our_id(e) and e.get("confidence") == "spot-checked"),
         "shipyard": sum(1 for e in kept if our_id(e) and e.get("entry_kind") == "shipyard"),
         "vanished_kept": len(vanished),
         "as_of": today.isoformat(),
@@ -378,9 +395,8 @@ def publish(root: Path, rows: list, today: date, check: bool) -> int:
     else:
         preview_day = today
     mfp_sources = [s for s in (old_index.get("sources") or []) if s.get("id") in ("eu", "csiro", "aims")]
-    mfp_entries = [e for e in existing_intl if not our_id(e)]
-    # Vanished BSH/Ifremer rows are already inside `kept`.
-    combined = mfp_entries + [e for e in kept if our_id(e)]
+    # Vanished BSH/Ifremer rows are already inside `kept`. Other sources stay as the same objects.
+    combined, _intl_hits = M.merge_intl_entries(existing_intl, [e for e in kept if our_id(e)], ("bsh:", "ifremer:"))
     files = M.build_shards(combined, mfp_sources + sources, preview_day)
     new_index = json.loads(files[str(INTL_DIR / "index.json")])
     touched = {(e.get("asset") or {}).get("id") for e in kept if our_id(e)}
@@ -388,7 +404,7 @@ def publish(root: Path, rows: list, today: date, check: bool) -> int:
     for vid, old in (old_index.get("ships") or {}).items():
         if vid in touched:
             continue
-        if new_index.get("ships", {}).get(vid) != old:
+        if preview_without_unreviewed(new_index.get("ships", {}).get(vid)) != preview_without_unreviewed(old):
             drifted.append(vid)
     if drifted:
         print("bsh ifremer: MFP preview drift " + ", ".join(drifted[:8]), file=sys.stderr)
@@ -419,8 +435,16 @@ def publish(root: Path, rows: list, today: date, check: bool) -> int:
             "month_only": 0,
         },
     })
-    (root / TRANSLATIONS).write_text(translation_markdown(staging["entries"]), encoding="utf-8")
+    review = translation_markdown(staging["entries"])
+    old_review = (root / TRANSLATIONS).read_text(encoding="utf-8") if (root / TRANSLATIONS).exists() else ""
+    marker = "## Cross-check"
+    if marker in old_review and marker not in review:
+        review = review.rstrip() + "\n" + old_review[old_review.index(marker):]
+        if not review.endswith("\n"):
+            review += "\n"
+    (root / TRANSLATIONS).write_text(review, encoding="utf-8")
     M.write_shards(root, files)
+    M.write_cross_source(root, hits, "import_schedule_bsh_ifremer.py")
     print(json.dumps(summary, indent=2))
     print("bsh ifremer wrote", summary["entries"], "entries")
     return 0
@@ -490,6 +514,10 @@ def self_test() -> int:
     bad_alias = [a for a in aliases["ships"] if a.get("id") not in valid]
     ok("alias ids are in the directory", not bad_alias, bad_alias[:3])
     ok("no em dash in excluded note", "\u2014" not in EXCLUDED_NOTE and "\u2013" not in EXCLUDED_NOTE)
+    manual = dict(sample, id="bsh:test:manual", confidence="manual")
+    row_m, err_m = prepare_row(manual, date(2026, 12, 10), valid)
+    ok("manual confidence is stored as spot-checked", err_m is None and row_m and row_m["confidence"] == "spot-checked")
+    M.test_source_scope(ok)
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))

@@ -383,7 +383,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:90c5g2b09g4496g217d",
@@ -392,7 +393,8 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
-     "title_en": "Crew change"
+     "title_en": "Crew change",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:04e0g4b15g14eag8e20",
@@ -401,7 +403,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "M\u00e5ling Vestlandet",
-     "title_en": "Measurement, Vestlandet"
+     "title_en": "Measurement, Vestlandet",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:4564g9d29g1983gfe08",
@@ -410,7 +413,8 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
-     "title_en": "Crew change"
+     "title_en": "Crew change",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:3202g1764g2c2ega819",
@@ -419,7 +423,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "HYG - Verksted/vedlikehold",
-     "title_en": "HYG - yard and maintenance"
+     "title_en": "HYG - yard and maintenance",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:a0ffg0694g47ffgd083",
@@ -438,7 +443,8 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "M\u00e5ling Vestlandet",
-     "title_en": "Measurement, Vestlandet"
+     "title_en": "Measurement, Vestlandet",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:e54cg97b0g85e1ga799",
@@ -455,7 +461,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "M\u00e5ling \u00d8stlandet",
-     "title_en": "Measurement, \u00d8stlandet"
+     "title_en": "Measurement, \u00d8stlandet",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hydrograf:699aga858gdc76g9421",
@@ -505,7 +512,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:dr-fridtjof-nansen:5677g3564gadf3g703c",
@@ -514,7 +522,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Eksternrevisjon - Renewal ISM, ISPS, MLC og ISO",
-     "title_en": "External audit - renewal of ISM, ISPS, MLC and ISO"
+     "title_en": "External audit - renewal of ISM, ISPS, MLC and ISO",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:dr-fridtjof-nansen:04dfg3928g2a1eg39af",
@@ -531,7 +540,8 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
-     "title_en": "Crew change"
+     "title_en": "Crew change",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:dr-fridtjof-nansen:d307g888cgeb05g25a0",
@@ -550,7 +560,8 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "DFN - Verkstedsopphold",
-     "title_en": "DFN - yard period"
+     "title_en": "DFN - yard period",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:dr-fridtjof-nansen:6791gbe36ge31fg9639",
@@ -559,7 +570,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "DFN - Internrevisjon",
-     "title_en": "DFN - internal audit"
+     "title_en": "DFN - internal audit",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:dr-fridtjof-nansen:f134gcf30g10c9g3148",
@@ -659,7 +671,8 @@
      "status": "confirmed",
      "entry_kind": "transit",
      "title": "Apertura BAEs + Proyectos",
-     "title_en": "Opening of BAEs and projects"
+     "title_en": "Opening of BAEs and projects",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:odon-de-buen:421ag6541g7437ge266",
@@ -733,7 +746,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "GOS -Vedlikehold/Service",
-     "title_en": "GOS - maintenance and service"
+     "title_en": "GOS - maintenance and service",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:c3e8gae21g6c4eg9578",
@@ -742,7 +756,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:b976gfff6gcdecg7575",
@@ -751,7 +766,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "GOS - EK80 Kalibrering",
-     "title_en": "GOS - EK80 calibration"
+     "title_en": "GOS - EK80 calibration",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:4d70g93f9g058cg5ceb",
@@ -760,7 +776,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Overv\u00e5king av klima og plankton i Nordsj\u00f8en og Skagerrak: Vintersnitt",
-     "title_en": "Monitoring of climate and plankton in the North Sea and Skagerrak: winter section"
+     "title_en": "Monitoring of climate and plankton in the North Sea and Skagerrak: winter section",
+     "title_en_unreviewed": true
     }
    ],
    "recent": [
@@ -771,7 +788,8 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
-     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November"
+     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:7b68g8297gb5b3g17b9",
@@ -780,7 +798,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "H\u00f8y-teknologisk overv\u00e5king i de omr\u00e5dene \u00e5pnet for havvind utbygging",
-     "title_en": "High-technology monitoring in the areas opened for offshore wind development"
+     "title_en": "High-technology monitoring in the areas opened for offshore wind development",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:ca87g5f68ge5a1g1bfa",
@@ -789,7 +808,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "GOS - Vedlikeholdsdager H2",
-     "title_en": "GOS - maintenance days, H2"
+     "title_en": "GOS - maintenance days, H2",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:6a85g93c4g6cb4g15f8",
@@ -798,7 +818,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Mareano Nordsj\u00f8en leg 2",
-     "title_en": "Mareano North Sea leg 2"
+     "title_en": "Mareano North Sea leg 2",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-o-sars:ffa2gbbbcg79a9gce78",
@@ -832,7 +853,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Overvintringstokt for norsk v\u00e5rgytende sild",
-     "title_en": "Overwintering survey of Norwegian spring-spawning herring"
+     "title_en": "Overwintering survey of Norwegian spring-spawning herring",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:9dd6g90bbg1955gfe2f",
@@ -849,7 +871,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "JH - Verksted",
-     "title_en": "JH - yard"
+     "title_en": "JH - yard",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:faf3g2d5egbce5g67ca",
@@ -858,7 +881,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:b224g0815g61bfg05e8",
@@ -875,7 +899,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "JH- EK80 Kalibrering",
-     "title_en": "JH - EK80 calibration"
+     "title_en": "JH - EK80 calibration",
+     "title_en_unreviewed": true
     }
    ],
    "recent": [
@@ -894,7 +919,8 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "Unders\u00f8kelser av forurensning i Norskehavet - deltakelse p\u00e5 Kystressurstokt",
-     "title_en": "Pollution surveys in the Norwegian Sea. Participation in the coastal-resource survey"
+     "title_en": "Pollution surveys in the Norwegian Sea. Participation in the coastal-resource survey",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:3636g94f1ga2b1gfb85",
@@ -903,7 +929,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "JH - Vedlikehold H2",
-     "title_en": "JH - maintenance H2"
+     "title_en": "JH - maintenance H2",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:684ag6e3bg5e21g0e5b",
@@ -920,7 +947,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "NEMO AP1 Fullskala tokt, kalibrering av AUV og vanlig toktdatainnsamling p\u00e5 kongekrabbe.",
-     "title_en": "NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab."
+     "title_en": "NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab.",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:johan-hjort:abe6g0337g789cge01d",
@@ -929,7 +957,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Fjordoseanografi Troms 3 (h\u00f8st26)",
-     "title_en": "Fjord oceanography, Troms 3 (autumn 2026)"
+     "title_en": "Fjord oceanography, Troms 3 (autumn 2026)",
+     "title_en_unreviewed": true
     }
    ]
   },
@@ -947,7 +976,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Milj\u00f8overv\u00e5kning Skagerrak 12",
-     "title_en": "Environmental monitoring, Skagerrak 12"
+     "title_en": "Environmental monitoring, Skagerrak 12",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:cc47g7ad3gf5c0g2bdf",
@@ -972,7 +1002,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:9a7agf556gab84g8918",
@@ -981,7 +1012,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "PIA - Verksted",
-     "title_en": "PIA - yard"
+     "title_en": "PIA - yard",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:06begc181g1e78g93ca",
@@ -990,7 +1022,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Milj\u00f8overv\u00e5kning Skagerrak 1",
-     "title_en": "Environmental monitoring, Skagerrak 1"
+     "title_en": "Environmental monitoring, Skagerrak 1",
+     "title_en_unreviewed": true
     }
    ],
    "recent": [
@@ -1001,7 +1034,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Milj\u00f8overv\u00e5kning Skagerrak 11",
-     "title_en": "Environmental monitoring, Skagerrak 11"
+     "title_en": "Environmental monitoring, Skagerrak 11",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:fe19g8790gbf63gc218",
@@ -1010,7 +1044,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "\u00d8kosystemtokt Oslofjorden 2026",
-     "title_en": "Oslofjorden ecosystem survey 2026"
+     "title_en": "Oslofjorden ecosystem survey 2026",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:d92dg71c5g9783gb6e3",
@@ -1027,7 +1062,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "PIA - Fart\u00f8yinspeksjon",
-     "title_en": "PIA - vessel inspection"
+     "title_en": "PIA - vessel inspection",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:47c9g63b3gf360g1d0e",
@@ -1036,7 +1072,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "PIA - Vedlikehold/Admin",
-     "title_en": "PIA - maintenance and admin"
+     "title_en": "PIA - maintenance and admin",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:prinsesse-ingrid-alexandra:78e1g7bc1g3781gbe8a",
@@ -1045,7 +1082,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Milj\u00f8overv\u00e5kning Skagerrak 10",
-     "title_en": "Environmental monitoring, Skagerrak 10"
+     "title_en": "Environmental monitoring, Skagerrak 10",
+     "title_en_unreviewed": true
     }
    ]
   },
@@ -1170,7 +1208,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "SIBES 2026 herbemonstering Griend",
-     "title_en": "SIBES 2026 resampling at Griend"
+     "title_en": "SIBES 2026 resampling at Griend",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:wim-wolff:20ebga288g7b9ag1b06",
@@ -1343,7 +1382,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "MAV104 HT26 Det fria vattnet - provtagningsmetodik",
-     "title_en": "MAV104 HT26 The free water: sampling methodology"
+     "title_en": "MAV104 HT26 The free water: sampling methodology",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:skagerak:ba28g5229gae28g519d",
@@ -1715,7 +1755,8 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
-     "title_en": "Crew change"
+     "title_en": "Crew change",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:kronprins-haakon:61d1g4762g94a1g2497",
@@ -1724,7 +1765,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "S\u00f8rishavstokt leg 1 - Kysttokt i Kong H\u00e5kon VII Hav",
-     "title_en": "Southern Ocean survey leg 1. Coastal survey in the King Haakon VII Sea"
+     "title_en": "Southern Ocean survey leg 1. Coastal survey in the King Haakon VII Sea",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:kronprins-haakon:a195g6ee3gff16g2560",
@@ -1733,7 +1775,8 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Mannskapsbytte",
-     "title_en": "Crew change"
+     "title_en": "Crew change",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:kronprins-haakon:81beg4736g2f3ag0912",
@@ -1750,7 +1793,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Bouvet\u00f8ya Cruise",
-     "title_en": "Bouvet Island cruise"
+     "title_en": "Bouvet Island cruise",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:kronprins-haakon:bfdbgbda8g014cg1377",
@@ -1785,7 +1829,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "KH - Verksted",
-     "title_en": "KH - yard"
+     "title_en": "KH - yard",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:kronprins-haakon:3120ga389g7317g2328",
@@ -1827,7 +1872,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Albor\u00e1n (ESZZ16005)",
-     "title_en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)"
+     "title_en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:angeles-alvarino:c507gdd8bg6590ge298",
@@ -1836,7 +1882,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "BIODIV2_A3.2: LICs Sur de Almer\u00eda - Seco de los Olivos (ESZZ16003)",
-     "title_en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)"
+     "title_en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:angeles-alvarino:0e84g19b3g7394g0f93",
@@ -2307,7 +2354,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
-     "title_en": "Shipowners conference"
+     "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hans-brattstrom:5636g00b4g9fbeg8319",
@@ -2316,7 +2364,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "HB - Vedlikehold",
-     "title_en": "HB - maintenance"
+     "title_en": "HB - maintenance",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hans-brattstrom:ff3ag35b4ga7a4gb011",
@@ -2325,7 +2374,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Havforsuring i fjorder",
-     "title_en": "Ocean acidification in fjords"
+     "title_en": "Ocean acidification in fjords",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hans-brattstrom:f331g7180g3276g9ce8",
@@ -2350,7 +2400,8 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Fjordoseanografi Vestland 1",
-     "title_en": "Fjord oceanography, Vestland 1"
+     "title_en": "Fjord oceanography, Vestland 1",
+     "title_en_unreviewed": true
     }
    ],
    "recent": [
@@ -2385,7 +2436,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Fjordoseanografi Vestland 9",
-     "title_en": "Fjord oceanography, Vestland 9"
+     "title_en": "Fjord oceanography, Vestland 9",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hans-brattstrom:de94g2cc8g0d2dg63ed",
@@ -2394,7 +2446,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "HB - Verkstedsopphold",
-     "title_en": "HB - yard period"
+     "title_en": "HB - yard period",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hans-brattstrom:ed35g8c93g66e5gd083",
@@ -2403,7 +2456,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Havforsuring i fjorder",
-     "title_en": "Ocean acidification in fjords"
+     "title_en": "Ocean acidification in fjords",
+     "title_en_unreviewed": true
     }
    ]
   },
@@ -2455,7 +2509,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Hylkymatka syksy 2026",
-     "title_en": "Wreck trip, autumn 2026"
+     "title_en": "Wreck trip, autumn 2026",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:aranda:139cg438bg269bg4d62",
@@ -2472,7 +2527,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Ajelehtiminen2026",
-     "title_en": "Drifting 2026"
+     "title_en": "Drifting 2026",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:aranda:5bf3g0530g605dgfb4c",
@@ -2605,7 +2661,8 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "Vinterfiske",
-     "title_en": "Winter fishing"
+     "title_en": "Winter fishing",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:g-m-dannevig:a4deg90f6g24e4g497d",
@@ -2614,7 +2671,8 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Beach seine survey (Strandnotunders\u00f8kelsene)",
-     "title_en": "Beach seine survey (the beach-seine surveys)"
+     "title_en": "Beach seine survey (the beach-seine surveys)",
+     "title_en_unreviewed": true
     }
    ]
   },
@@ -2656,7 +2714,8 @@
      "status": "planned",
      "entry_kind": "transit",
      "title": "Cierre BAEs",
-     "title_en": "Closing of BAEs"
+     "title_en": "Closing of BAEs",
+     "title_en_unreviewed": true
     },
     {
      "id": "mfp:eu:hesperides:4f49ge815gbab5g82de",
@@ -3827,7 +3886,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
-     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en": "Cross-section cruise / Emergency assistance Uth\u00f6rn",
      "title_en_unreviewed": true
     },
     {
@@ -3847,7 +3906,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
-     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en": "Cross-section cruise / Emergency assistance Uth\u00f6rn",
      "title_en_unreviewed": true
     },
     {
@@ -3875,7 +3934,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
-     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en": "Cross-section cruise / Emergency assistance Uth\u00f6rn",
      "title_en_unreviewed": true
     }
    ],
@@ -4059,7 +4118,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Sprottenakustik, Ostsee",
-     "title_en": "Sprotten acoustic, Baltic Sea",
+     "title_en": "Sprat acoustics, Baltic Sea",
      "title_en_unreviewed": true
     },
     {
@@ -4069,7 +4128,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Rotbarsch, Irmingersee",
-     "title_en": "Rough dab, Irminger Sea",
+     "title_en": "Redfish, Irminger Sea",
      "title_en_unreviewed": true
     },
     {
@@ -4450,7 +4509,7 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Fangtechnik, Nord- oder Ostsee",
-     "title_en": "Fangtechnik, North or East Sea",
+     "title_en": "Fangtechnik, North or Baltic Sea",
      "title_en_unreviewed": true
     },
     {

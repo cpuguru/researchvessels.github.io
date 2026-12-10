@@ -2572,7 +2572,7 @@
     "name": "BOSSE Anthony",
     "institution": "INSTITUT M\u00c9DITERRAN\u00c9EN D'OC\u00c9ANOLOGIE - UMR 7294 UMR IRD 235 - MARSEILLE"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -2936,14 +2936,14 @@
     "name": "MARIN Fr\u00e9d\u00e9ric",
     "institution": "LABORATOIRE D'ETUDES EN G\u00c9OPHYSIQUE ET OC\u00c9ANOGRAPHIE SPATIALES - UMR 5566"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
     "reviewed": false
    },
    "notes": "Theme: Observabilit\u00e9 des petites \u00e9chelles oc\u00e9aniques mesur\u00e9e par le niveau de la mer de SWOT",
-   "notes_en": "Theme: Observability of small-scale oceanography measured by SWOT sea level"
+   "notes_en": "Theme: Observability of small ocean scales measured by SWOT sea level"
   },
   {
    "id": "ifremer:cotes-de-la-manche:18002483:2023-03-15",
@@ -3127,7 +3127,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage acquisition, traitement et interpr\u00e9tation de profils de sismique r\u00e9flexion par les M1 STPE de l'universit\u00e9 Grenoble-Alpes\nWork: Sismique r\u00e9flexion",
-   "notes_en": "Theme: Acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
+   "notes_en": "Theme: Internship in acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University\nWork: Reflection seismic"
   },
   {
    "id": "ifremer:marion-dufresne:f4ce958c03ef2e4c02a376291e9dfccb:2023-03-16",
@@ -3557,7 +3557,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observabilit\u00e9 des petites \u00e9chelles oc\u00e9aniques mesur\u00e9e par le niveau de la mer de SWOT",
-   "notes_en": "Theme: Observability of small-scale oceanography measured by SWOT sea level"
+   "notes_en": "Theme: Observability of small ocean scales measured by SWOT sea level"
   },
   {
    "id": "ifremer:thalia:051f5bcf42d09772643d0bc23e5e6de869:2023-03-25",
@@ -4169,7 +4169,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observabilit\u00e9 des petites \u00e9chelles oc\u00e9aniques mesur\u00e9e par le niveau de la mer de SWOT",
-   "notes_en": "Theme: Observability of small-scale oceanography measured by SWOT sea level"
+   "notes_en": "Theme: Observability of small ocean scales measured by SWOT sea level"
   },
   {
    "id": "ifremer:cotes-de-la-manche:1800249184:2023-04-14",
@@ -5056,7 +5056,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC.",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC."
+   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC."
   },
   {
    "id": "ifremer:haliotis:18002853:2023-05-03",
@@ -6685,7 +6685,7 @@
     "reviewed": false
    },
    "notes": "Theme: Evaluation annuelle du stock de coquilles Saint-Jacques de a baie de Seine\nWork: Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques ; pr\u00e9l\u00e8vements d'eau ; op\u00e9rations de biom\u00e9trie sur CSJ, mollusques, crustac\u00e9s et poissons",
-   "notes_en": "Theme: Annual evaluation of the scallop stock in the Seine Bay.\nWork: Trawl operations using a Breton scallop dredge; water sampling; biom\u00e9try operations on scallops, mollusks, crustaceans, and fish"
+   "notes_en": "Theme: Annual evaluation of the scallop stock in the Bay of Seine\nWork: Dredging operations using a Breton scallop dredge; water sampling; biometric operations on scallops, mollusks, crustaceans, and fish"
   },
   {
    "id": "ifremer:thalia:18002484:2023-06-28",
@@ -6736,7 +6736,7 @@
     "reviewed": false
    },
    "notes": "Theme: Evaluation annuelle du stock de coquilles Saint-Jacques de a baie de Seine\nWork: Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques ; pr\u00e9l\u00e8vements d'eau ; op\u00e9rations de biom\u00e9trie sur CSJ, mollusques, crustac\u00e9s et poissons",
-   "notes_en": "Theme: Annual evaluation of the scallop stock in the Seine Bay.\nWork: Trawl operations using a Breton scallop dredge; water sampling; biom\u00e9try operations on scallops, mollusks, crustaceans, and fish"
+   "notes_en": "Theme: Annual evaluation of the scallop stock in the Bay of Seine\nWork: Dredging operations using a Breton scallop dredge; water sampling; biometric operations on scallops, mollusks, crustaceans, and fish"
   },
   {
    "id": "ifremer:cotes-de-la-manche:f6eeb1ba46368ffd84410f4996b8a94978:2023-07-02",
@@ -6821,7 +6821,7 @@
     "reviewed": false
    },
    "notes": "Theme: L'objectif de la campagne PELMED est d'\u00e9valuer les biomasses de petits p\u00e9lagiques du golfe du Lion par m\u00e9thode acoustique et de collecter un maximum de param\u00e9tres \u00e0 chaque niveau du r\u00e9seau trophique.\nWork: Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, observations des mammif\u00e9res marins et oiseaux.",
-   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network.\nWork: Acoustic survey, identification trawling, bathysounders, plankton nets, marine mammal and bird observations."
+   "notes_en": "Theme: The objective of the PELMED campaign is to assess the biomass of small pelagic fish in the Gulf of Lion using acoustic methods and to collect as many parameters as possible at each level of the trophic network.\nWork: Acoustic survey, identification trawling, CTD probes, plankton nets, marine mammal and bird observations."
   },
   {
    "id": "ifremer:cotes-de-la-manche:18002801:2023-07-04",
@@ -7295,7 +7295,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observation physique, biog\u00e9ochimique et biologique du bassin nord-occidental de la M\u00e9diterran\u00e9e\nWork: Collecte de mouillages et bou\u00e9es ODAS, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)",
-   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "notes_en": "Theme: Physical, biogeochemical, and biological observation of the northwestern Mediterranean basin\nWork: Collection of moorings and ODAS buoys, CTD stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
   },
   {
    "id": "ifremer:tethys-2:92e300d37eb323e04c48828499841169114:2023-07-28",
@@ -8098,7 +8098,7 @@
     "reviewed": false
    },
    "notes": "Theme: Suivi des nourriceries c\u00f4ti\u00e8res en vue d'\u00e9valuer leur \u00e9tat \u00e9cologique et afin d'am\u00e9liorer les connaissances sur leur fonctionnement, en particulier les processus \u00e9cologiques en lien avec le recrutement des poissons nourriceries-d\u00e9pendants.\nWork: Chaluts \u00e0 perche \u00e9quip\u00e9s de sondes NKE (TPS et O2)",
-   "notes_en": "Theme: Monitoring of coastal nurseries to assess their ecological status and improve knowledge of their functioning, particularly ecological processes related to recruitment of nursery-dependent fish.\nWork: Spear trawls equipped with NKE probes (TPS and O2)"
+   "notes_en": "Theme: Monitoring of coastal nurseries to assess their ecological status and improve knowledge of their functioning, particularly ecological processes related to recruitment of nursery-dependent fish.\nWork: Beam trawls equipped with NKE probes (TPS and O2)"
   },
   {
    "id": "ifremer:antea:1.8001609E7:2023-08-19",
@@ -8148,7 +8148,7 @@
     "reviewed": false
    },
    "notes": "Theme: collecte d'\u00e9chantillons biologiques en scaphandre autonome pour futures analyses g\u00e9n\u00e9tiques\nWork: Collecte d'\u00e9chantillons biologiques en Plong\u00e9e sous-marine",
-   "notes_en": "Theme: collection of biological samples in autonomous diving suit for future genetic analyses\nWork: Biological sample collection by scuba diving"
+   "notes_en": "Theme: collection of biological samples using scuba diving for future genetic analyses\nWork: Biological sample collection by scuba diving"
   },
   {
    "id": "ifremer:pourquoi-pas:f0d49ec74b5d82b51a7b4b685dd243db50:2023-08-19",
@@ -8237,7 +8237,7 @@
     "reviewed": false
    },
    "notes": "Theme: Mesures de g\u00e9od\u00e9sie fond de mer\nWork: Lev\u00e9 de donn\u00e9es g\u00e9od\u00e9siques fond de mer \u00e0 l'aide d'un modem acoustique et d'un drone de surface",
-   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Bathymetric data collection using an acoustic modem and a surface drone"
+   "notes_en": "Theme: Seafloor Geodesy Measurements\nWork: Seafloor geodetic data collection using an acoustic modem and a surface drone"
   },
   {
    "id": "ifremer:thalassa:689a2fd5aad1ed32c2f4306ade6d234431:2023-08-22",
@@ -9822,7 +9822,7 @@
     "reviewed": false
    },
    "notes": "Theme: Etude des \u00e9cosyst\u00e8mes p\u00e9lagiques \u00e0 l'\u00e9chelle du Pacifique\nWork: acoustique oc\u00e9anographie physique chimie production primaire zooplancton micronecton",
-   "notes_en": "Theme: Study of pelagic ecosystems at the Pacific scale\nWork: Oceanographic acoustics, physical chemistry, primary production, zooplankton, micronekton"
+   "notes_en": "Work: acoustics, physical oceanography, chemistry, primary production, zooplankton, micronekton"
   },
   {
    "id": "ifremer:tethys-2:6de0417f9833632524dbfce54ca1f8db:2023-09-26",
@@ -10194,7 +10194,7 @@
     "reviewed": false
    },
    "notes": "Theme: Stage de Master de G\u00e9ophysique marine et d'oc\u00e9anographie physique dans le Bassin Ligure\nWork: sismique marine, mesures CTD",
-   "notes_en": "Theme: Master's stage in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
+   "notes_en": "Theme: Master's internship in marine geophysics and physical oceanography in the Ligurian Basin\nWork: marine seismic, CTD measurements"
   },
   {
    "id": "ifremer:l-europe:18002794:2023-10-02",
@@ -10276,7 +10276,7 @@
     "name": "GAULLIER Virginie",
     "institution": "LABORATOIRE D'OC\u00c9ANOLOGIE ET DE G\u00c9OSCIENCES - UMR 8187"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
@@ -11324,7 +11324,7 @@
     "reviewed": false
    },
    "notes": "Theme: \u00c9valuation des ressources halieutiques, Impact de la p\u00eache sur les peuplements, Observatoire des ressources vivantes, Cartographie des habitats, biodiversit\u00e9\nWork: Chalutages GOV, Chalutages bathy-p\u00e9lagiques, sonde CTD, filet Manta, Traineau video Pagure, profils acoustiques SMFH, profils verticaux (filet \u00e0 plancton WP2, bathysonde), pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes, drague Rallier du Baty))",
-   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "notes_en": "Theme: Fisheries resource assessment, Impact of fishing on populations, Living resources observatory, Habitat mapping, biodiversity\nWork: GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grabs, Rallier du Baty dredge)"
   },
   {
    "id": "ifremer:cotes-de-la-manche:1800255260:2023-10-24",
@@ -12055,7 +12055,7 @@
     "reviewed": false
    },
    "notes": "Theme: ORHAGO 23 est une campagne de chalut \u00e0 perche visant \u00e0 compl\u00e9ter un s\u00e9rie d'indicateurs d'abondance de la sole et d'\u00e9tat des peuplements ichtyologiques benthiques du golfe de Gascogne.\nWork: Chalutages \u00e0 perche",
-   "notes_en": "Theme: ORHAGO 23 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and the state of benthic ichthyological populations in the Bay of Biscay.\nWork: Slope trawling"
+   "notes_en": "Theme: ORHAGO 23 is a beam trawl campaign aimed at completing a series of indicators of sole abundance and the state of benthic ichthyological populations in the Bay of Biscay.\nWork: Beam trawling"
   },
   {
    "id": "ifremer:tethys-2:85e4ad83a0da85c44fc7ace0ae47164582:2023-11-14",
@@ -12139,7 +12139,7 @@
     "reviewed": false
    },
    "notes": "Theme: Observabilit\u00e9 des petites \u00e9chelles oc\u00e9aniques mesur\u00e9e par le niveau de la mer de SWOT",
-   "notes_en": "Theme: Observability of small-scale oceanography measured by SWOT sea level"
+   "notes_en": "Theme: Observability of small ocean scales measured by SWOT sea level"
   },
   {
    "id": "ifremer:tethys-2:92e300d37eb323e04c4882849984116979:2023-11-28",

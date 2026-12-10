@@ -40,12 +40,12 @@ Ifremer notes keep the short theme and the long description, as `Theme:` and `Wo
 | ESSTECH essais mer | ESSTECH sea trials |
 | Fangtechnik [Nordsee] | Fangtechnik [North Sea] |
 | Fangtechnik und SQUID, Nordsee | Fangtechnik and SQUID, North Sea |
-| Fangtechnik, Nord- oder Ostsee | Fangtechnik, North or East Sea |
+| Fangtechnik, Nord- oder Ostsee | Fangtechnik, North or Baltic Sea |
 | Fangtechnik, Nordsee | Fangtechnik, North Sea |
 | Forschungstaucher Ausbildung D / DK | Research diver training D / DK |
 | GASEEZ, Deutsche Bucht | GASEEZ, German Bight |
 | Gerätetest Fishlift | Device test Fishlift |
-| Gerätetest weiterer Fahrtleiter: Dr. Felix Mittermeyer-Schmittmann | Device test further navigation: Dr. Felix Mittermeyer-Schmittmann |
+| Gerätetest weiterer Fahrtleiter: Dr. Felix Mittermeyer-Schmittmann | Device test further cruise leader: Dr. Felix Mittermeyer-Schmittmann |
 | Heringslarvensurvey, IHLS, Nordsee (EU) | Herring larvae survey, IHLS, North Sea (EU) |
 | IMIS-Übung, Nordsee | IMIS training, North Sea |
 | Logistik / Probefahrt | Logistics / Trial run |
@@ -65,14 +65,63 @@ Ifremer notes keep the short theme and the long description, as `Theme:` and `Wo
 | Retard Transit | Delayed transit |
 | RHLS +Zusatz [Ostsee] | RHLS +Additional [Baltic Sea] |
 | RHLS2 +Zusatz - Ostsee | RHLS2 +Additional - Baltic Sea |
-| Rotbarsch, Irmingersee | Rough dab, Irminger Sea |
+| Rotbarsch, Irmingersee | Redfish, Irminger Sea |
 | Rügen-Herings Akustik-Survey Q1 + Zusatz [Ostsee] | Rügen-Herings acoustic survey Q1 + additional [Baltic Sea] |
 | Rügen-Herings Akustik-Survey Q1 + Zusatz [Ostsee] ; RHLS | Rügen-Herring Acoustic Survey Q1 + Additional [Baltic Sea]; RHLS |
 | Rügen-Herings-Akustik + Zusatz | Rügen-Herring Acoustic + Additional |
-| Schnittfahrt / Nothilfe Uthörn | Cutting voyage / Emergency assistance Uthörn |
-| Sprottenakustik, Ostsee | Sprotten acoustic, Baltic Sea |
+| Schnittfahrt / Nothilfe Uthörn | Cross-section cruise / Emergency assistance Uthörn |
+| Sprottenakustik, Ostsee | Sprat acoustics, Baltic Sea |
 | Transit-valorisé - Ecole de PI | Transit-valorized - School of PI |
 | Windpark - Ostsee | Wind farm - Baltic Sea |
-| zweite Fahrtleitung: Dr. Helmke Hepach | Second voyage leadership: Dr. Helmke Hepach |
+| zweite Fahrtleitung: Dr. Helmke Hepach | Second cruise leader: Dr. Helmke Hepach |
 
 Note pairs are stored on each row as `notes` and `notes_en`. They are not copied here a second time.
+
+## Cross-check
+
+An independent cross-check of the machine English was applied on 2026-12-10.
+A row whose verdict was minor or wrong had that field's English replaced, matched by row id.
+Pair P0160 was skipped. It is a false positive on the accent in Antea.
+Original-language text, ship names, and people's names were not changed.
+`reviewed` stays false, so the schedule page still marks the English unreviewed.
+
+| Result | Count |
+| --- | --- |
+| English fields replaced | 198 |
+| of those, title_en | 11 |
+| of those, notes_en | 187 |
+| verdict wrong | 70 |
+| verdict minor | 128 |
+| already equal to the suggestion, left as stored | 0 |
+| skipped | 1 |
+| Gulf of Gascony replaced with Bay of Biscay | 12 |
+| l'UE rows already reading EU, no change | 2 |
+
+Two applied note translations came back as one line. The original notes still have Theme and Work on separate lines.
+
+- ifremer:antea:1.800147E7:2021-10-11 (P0108): the suggestion joined Theme and Work onto one line.
+- ifremer:antea:18001831:2023-09-26 (P0201): the suggestion kept Work and dropped the Theme line.
+
+Skipped:
+
+- ifremer:antea:cac1e18316815499e64635d2ad86e0d244:2022-10-02 (P0160): known false positive, name accent
+
+Gulf of Gascony rows (the suggestion was not used when the verdict was ok; the English phrase was still replaced):
+
+- ifremer:antea:1.8001063E7:2020-09-23
+- ifremer:cotes-de-la-manche:18001913:2022-06-15
+- ifremer:cotes-de-la-manche:1800323253:2024-10-29
+- ifremer:cotes-de-la-manche:1800323254:2024-10-28
+- ifremer:cotes-de-la-manche:18003232:2024-10-24
+- ifremer:thalia:18003233:2024-11-14
+- ifremer:thalia:1800412849:2026-10-17
+- ifremer:thalia:1800412850:2026-10-13
+- ifremer:thalia:1800412851:2026-10-12
+- ifremer:thalia:1800412853:2026-10-05
+- ifremer:thalia:1800412854:2026-10-03
+- ifremer:thalia:1800412855:2026-10-02
+
+l'UE already reads EU on both rows. No English was changed for that phrase.
+
+- ifremer:tethys-2:18003970:2026-03-08 (EU present: yes)
+- ifremer:tethys-2:18003970125:2026-03-09 (EU present: yes)

@@ -10,7 +10,7 @@
 
 `schedules_intl_excluded.json` lists international MFP rows left out of the import, including a month with no day. `schedules_intl_unmatched.json` lists published ship names with no reviewed MV id. `schedules_intl_refresh.json` lists planned rows that a later snapshot dropped. Those rows stay tentative and are not cancelled. `schedules_intl_translations.md` pairs each imported non-English string with its machine English translation.
 
-`schedules_bsh_ifremer_excluded.json` records the idle-in-port and waiting rows left out of the BSH and Ifremer import, plus the other signed-off exclusions. `schedules_bsh_ifremer_refresh.json` is where a later snapshot lists planned rows that disappeared. Those rows stay tentative and are not deleted or cancelled. `schedules_bsh_ifremer_translations.md` lists the machine title pairs. Note pairs stay on the schedule rows.
+`schedules_bsh_ifremer_excluded.json` records the idle-in-port and waiting rows left out of the BSH and Ifremer import, plus the other signed-off exclusions. `schedules_bsh_ifremer_refresh.json` is where a later snapshot lists planned rows that disappeared. Those rows stay tentative and are not deleted or cancelled. `schedules_bsh_ifremer_translations.md` lists the machine title pairs. Note pairs stay on the schedule rows. `schedules_intl_cross_source.json` lists the same vessel on overlapping dates in two sources. Both rows stay. The file does not merge or delete either row.
 
 `unols_unmatched_1991_2007.csv` is the UNOLS 1991-2007 schedule rows that were not applied to `data/cruises.json`.
 

@@ -1863,7 +1863,7 @@
     "reviewed": false
    },
    "notes": "Theme: Evolution structurale des limites de plaque transformantes\nWork: bathym\u00e9trie multifaisceaux-sondeur de s\u00e9diments-sismique rapide- magn\u00e9tom\u00e8tre-gravim\u00e8tre- r\u00e9fl\u00e9ctivit\u00e9",
-   "notes_en": "Theme: Structural evolution of transform plate boundaries\nWork: Multibeam bathymetry-sediment profiler-seismic reflection-magnetometer-gravimeter-reflection"
+   "notes_en": "Theme: Structural evolution of transform plate boundaries\nWork: multibeam bathymetry-sediment echo sounder-rapid seismic-magnetometer-gravimeter-reflectivity"
   },
   {
    "id": "ifremer:marion-dufresne:5b369ec9258320220bcba0f5a552dc2d:2019-03-12",
@@ -3275,7 +3275,7 @@
     "reviewed": false
    },
    "notes": "Work: essais potence + bathysonde ferrybox",
-   "notes_en": "Work: Pendulum tests + bathysonde ferrybox"
+   "notes_en": "Work: A-frame tests + CTD ferrybox"
   },
   {
    "id": "ifremer:thalassa:f901e54ac48f4818627f6a19005f6bbf:2019-04-22",
@@ -3539,14 +3539,14 @@
    "chief_scientist": {
     "name": "DORAY, Mathieu"
    },
-   "confidence": "manual",
+   "confidence": "spot-checked",
    "translation": {
     "method": "machine",
     "lang": "fr",
     "reviewed": false
    },
    "notes": "Theme: Suivi des populations de petits poissons p\u00e9lagiques exploit\u00e9s et surveillance \u00e9cosyst\u00e9mique du golfe de Gascogne\nWork: Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC",
-   "notes_en": "Theme: Monitoring of exploited pelagic small fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC"
+   "notes_en": "Theme: Monitoring of exploited small pelagic fish populations and ecosystem surveillance of the Bay of Biscay.\nWork: Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC"
   },
   {
    "id": "ifremer:l-europe:862075fbad1fb69e7f7696feb79a2a6a:2019-04-28",
@@ -7479,7 +7479,7 @@
     "reviewed": false
    },
    "notes": "Theme: Biodiversit\u00e9\nWork: Chalut \u00e0 perche, drague Warren et drague \u00e0 roche cartographie d\u2019habitat (ROV Victor)",
-   "notes_en": "Theme: Biodiversit\u00e9\nWork: Pole trawl, Warren dredge, and rock dredge habitat mapping (ROV Victor)"
+   "notes_en": "Theme: Biodiversity\nWork: Beam trawl, Warren dredge, and rock dredge habitat mapping (ROV Victor)"
   },
   {
    "id": "ifremer:haliotis:c5cf76add2da34394b52935730f04a43:2019-09-06",
@@ -7914,7 +7914,7 @@
     "reviewed": false
    },
    "notes": "Theme: Approche \u00e9cosyst\u00e9mique des p\u00eaches, \u00c9valuation des p\u00eacheries sous gestion communautaire, Calcul d'indicateurs de population, \u00c9volution de la biodiversit\u00e9, \u00c9volution des communaut\u00e9s planctoniques et nectoniques, Evaluation de l'\u00e9tat ecologique\nWork: Chalutage de fond, hydrologie, \u00e9chantillonnage aux filets \u00e0 plancton et microplastiques, pompage d\u2019\u0153ufs de poisson, mesures hautes fr\u00e9quences des communaut\u00e9s phytoplanctoniques, observations des oiseaux et mammif\u00e8res marins",
-   "notes_en": "Theme: Ecosystem approach to fisheries, Evaluation of community-managed fisheries, Calculation of population indicators, Evolution of biodiversity, Evolution of planktonic and neustonic communities, Evaluation of ecological status\nWork: Bottom trawling, hydrology, plankton and microplastics sampling, fish egg pumping, high-frequency phytoplankton community measurements, bird and marine mammal observations"
+   "notes_en": "Theme: Ecosystem approach to fisheries, Evaluation of community-managed fisheries, Calculation of population indicators, Evolution of biodiversity, Evolution of planktonic and nectonic communities, Evaluation of ecological status\nWork: Bottom trawling, hydrology, plankton and microplastics sampling, fish egg pumping, high-frequency phytoplankton community measurements, bird and marine mammal observations"
   },
   {
    "id": "ifremer:haliotis:ad746fa800f6bf2f5b5be574dfeaf96e:2019-09-17",

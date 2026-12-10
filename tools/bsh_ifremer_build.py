@@ -58,8 +58,8 @@ SOURCE_META = {
     "ifremer": {"credit": "Ifremer, Flotte oc\u00e9anographique fran\u00e7aise (flotteoceanographique.fr), calendriers et bilans des navires",
                 "link": "https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers", "operator": "Ifremer"},
 }
-# A3: "verified" is not in schedules_lib.CONFIDENCE (machine, parsed, ocr_verified, manual); the nearest valid value is used.
-VERIFIED_CONFIDENCE = "manual"
+# The 20 rows checked against the saved pages use confidence spot-checked.
+VERIFIED_CONFIDENCE = "spot-checked"
 DRY_DOCK_SUBS = {"Chantier", "travaux", "?", None, "ESC", "Attente", "Attente \u00e0 quai avec Equipage",
                  "Attente \u00e0 quai sans Equipage", "Attente \u00e0 quai effectif r\u00e9duit"}
 

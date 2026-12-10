@@ -1,6 +1,6 @@
 {
  "schema": "rv-bsh-ifremer-phrases/1",
- "note": "Machine translations taken from the signed-off draft. The importer does not call a language model. A string that is not in this file is left out of a later parse rather than translated again. Ship names, personal names, and institution names are not translated.",
+ "note": "Machine translations taken from the signed-off draft, with the later English corrections. The importer does not call a language model. A string that is not in this file is left out of a later parse rather than translated again. Ship names, personal names, and institution names are not translated.",
  "phrases": {
   "AT": {
    "lang": "en",
@@ -308,7 +308,7 @@
   },
   "- Sondeur multifaisceaux EM1002 - Dragues \u00e0 roche - Carottages - Bennes - Sondeur de s\u00e9diments (Chirp)": {
    "lang": "fr",
-   "en": "Multibeam sonar EM1002 - Rock dredges - Core sampling - Baskets - Sediment sonar (Chirp)"
+   "en": "- Multibeam echosounder EM1002 - Rock dredges - Coring - Grabs - Sediment echosounder (Chirp)"
   },
   "MICROCO-Leg1": {
    "lang": "en",
@@ -388,7 +388,7 @@
   },
   "Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC, EROC": {
    "lang": "fr",
-   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC, EROC"
+   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC, EROC"
   },
   "SYPOCO-18": {
    "lang": "en",
@@ -568,7 +568,7 @@
   },
   "Etude des niveaux trophiques interm\u00e9diaires de l\u2019\u00e9cosyst\u00e8me p\u00e9lagique : caract\u00e9risation du milieu, acoustique et \u00e9chantillonnage et mod\u00e9lisation du zooplancton et du micronecton de Wallis et Futuna": {
    "lang": "fr",
-   "en": "Study of intermediate trophic levels of the pelagic ecosystem: characterization of the environment, acoustics, sampling, and modeling of zooplankton and microneuston from Wallis and Futuna"
+   "en": "Study of intermediate trophic levels of the pelagic ecosystem: characterization of the environment, acoustics and sampling and modeling of zooplankton and micronecton from Wallis and Futuna"
   },
   "Acoustique (SIMRAD EK60, ADCP, TAPS), CTD, rosette, filets \u00e0 zooplankton, filets \u00e0 micronecton": {
    "lang": "fr",
@@ -1072,7 +1072,7 @@
   },
   "bathym\u00e9trie multifaisceaux-sondeur de s\u00e9diments-sismique rapide- magn\u00e9tom\u00e8tre-gravim\u00e8tre- r\u00e9fl\u00e9ctivit\u00e9": {
    "lang": "fr",
-   "en": "Multibeam bathymetry-sediment profiler-seismic reflection-magnetometer-gravimeter-reflection"
+   "en": "multibeam bathymetry-sediment echo sounder-rapid seismic-magnetometer-gravimeter-reflectivity"
   },
   "DEMOB CAROTTAGE": {
    "lang": "en",
@@ -1188,7 +1188,7 @@
   },
   "essais potence + bathysonde ferrybox": {
    "lang": "fr",
-   "en": "Pendulum tests + bathysonde ferrybox"
+   "en": "A-frame tests + CTD ferrybox"
   },
   "ESS-DEC": {
    "lang": "en",
@@ -1212,7 +1212,7 @@
   },
   "Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC": {
    "lang": "fr",
-   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC"
+   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC"
   },
   "ABYSOUND-19": {
    "lang": "en",
@@ -1460,7 +1460,7 @@
   },
   "Chalut \u00e0 perche, drague Warren et drague \u00e0 roche cartographie d\u2019habitat (ROV Victor)": {
    "lang": "fr",
-   "en": "Pole trawl, Warren dredge, and rock dredge habitat mapping (ROV Victor)"
+   "en": "Beam trawl, Warren dredge, and rock dredge habitat mapping (ROV Victor)"
   },
   "MARAHALIO-LEG02-19": {
    "lang": "en",
@@ -1480,7 +1480,7 @@
   },
   "Approche \u00e9cosyst\u00e9mique des p\u00eaches, \u00c9valuation des p\u00eacheries sous gestion communautaire, Calcul d'indicateurs de population, \u00c9volution de la biodiversit\u00e9, \u00c9volution des communaut\u00e9s planctoniques et nectoniques, Evaluation de l'\u00e9tat ecologique": {
    "lang": "fr",
-   "en": "Ecosystem approach to fisheries, Evaluation of community-managed fisheries, Calculation of population indicators, Evolution of biodiversity, Evolution of planktonic and neustonic communities, Evaluation of ecological status"
+   "en": "Ecosystem approach to fisheries, Evaluation of community-managed fisheries, Calculation of population indicators, Evolution of biodiversity, Evolution of planktonic and nectonic communities, Evaluation of ecological status"
   },
   "Chalutage de fond, hydrologie, \u00e9chantillonnage aux filets \u00e0 plancton et microplastiques, pompage d\u2019\u0153ufs de poisson, mesures hautes fr\u00e9quences des communaut\u00e9s phytoplanctoniques, observations des oiseaux et mammif\u00e8res marins": {
    "lang": "fr",
@@ -1948,11 +1948,11 @@
   },
   "Observer l'impact des ondes internes et des solitons sur la dynamique s\u00e9dimentaire du plateau du Golfe de Gascogne": {
    "lang": "fr",
-   "en": "Observe the impact of internal waves and solitons on the sediment dynamics of the Gulf of Gascony continental shelf"
+   "en": "Observe the impact of internal waves and solitons on the sediment dynamics of the Bay of Biscay continental shelf"
   },
   "d\u00e9ploiements de mouillages, profils bathysonde, sections MVP": {
    "lang": "fr",
-   "en": "mooring deployments, bathysounder profiles, MVP sections"
+   "en": "mooring deployments, CTD profiles, MVP sections"
   },
   "ROCCHSED20": {
    "lang": "en",
@@ -2328,7 +2328,7 @@
   },
   "Tractage \u00e9quipement lourd, mesures": {
    "lang": "fr",
-   "en": "Heavy equipment handling, measurements"
+   "en": "Heavy equipment towing, measurements"
   },
   "PHRESQUES 2021": {
    "lang": "en",
@@ -2340,7 +2340,7 @@
   },
   "Rotation capteurs stations SCENES et SMILE, stations de 12h au mouillage \u00e0 proximit\u00e9 des stations pour calibration et \u00e9valuation de la dynamique des MES": {
    "lang": "fr",
-   "en": "Sensor rotation for SCENES and SMILE stations, 12-hour mooring stations near calibration and MES dynamics evaluation stations"
+   "en": "Sensor rotation for SCENES and SMILE stations, 12-hour stations at anchor near the stations for calibration and evaluation of MES dynamics"
   },
   "AT ANTEA 2021": {
    "lang": "en",
@@ -2356,7 +2356,7 @@
   },
   "Surveillance des masses c\u00f4ti\u00e8res et de transition dans le cadre de la DCE (param\u00e8tre Macro-Invert\u00e9br\u00e9s Benthiques)": {
    "lang": "fr",
-   "en": "Monitoring of coastal and transitional masses within the framework of the HELCOM (Macro-Benthic Invertebrates parameter)"
+   "en": "Monitoring of coastal and transitional masses within the framework of the WFD (Macro-Benthic Invertebrates parameter)"
   },
   "Pr\u00e9l\u00e8vements de faune et de s\u00e9diments \u00e0 la benne Van Veen": {
    "lang": "fr",
@@ -2456,7 +2456,7 @@
   },
   "Surveillance de la contamination chimique dans le cadre de la DCE, la DCSMM et la Convention de Barcelone": {
    "lang": "fr",
-   "en": "Monitoring of chemical contamination within the framework of the HELCOM, OSPAR and Barcelona Convention"
+   "en": "Monitoring of chemical contamination within the framework of the WFD, the MSFD and the Barcelona Convention"
   },
   "Pose stations artificielles de moules, pr\u00e9l\u00e8vement de s\u00e9diment, pr\u00e9l\u00e8vement de microplastiques": {
    "lang": "fr",
@@ -2524,7 +2524,7 @@
   },
   "Acquisition donn\u00e9es acoustiques par sondeur multifaisceau et sonar \u00e0 balayage lat\u00e9ral, Pr\u00e9l\u00e8vements s\u00e9dimentaires bennes Van Veen et/ou Shipeck, Box core TAAF, Pr\u00e9l\u00e8vements bio-s\u00e9dimentaires bennes Van Veen lest\u00e9e ou Day, Chalut \u00e0 perche, D\u00e9ploiement de 3 cages benthiques (ADCP, Altim\u00e8tres, turbidim\u00e8tres), Bathysonde": {
    "lang": "fr",
-   "en": "Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), Bathysonde"
+   "en": "Acquisition of acoustic data by multibeam sonar and side-scan sonar, Sediment sampling with Van Veen and/or Shipeck grabs, TAAF box core, Bio-sediment sampling with weighted Van Veen or Day grabs, Beam trawl, Deployment of 3 benthic cages (ADCP, Altimeters, turbidimeters), CTD probe"
   },
   "BICHECALIS": {
    "lang": "en",
@@ -2588,7 +2588,7 @@
   },
   "Photos de quadrats du fond et de profils s\u00e9dimentaires; carottage et benne van veen": {
    "lang": "fr",
-   "en": "Quadrat photos of the seabed and sediment profiles; core sampling and peat dredging"
+   "en": "Quadrat photos of the seabed and sediment profiles; coring and van veen grab"
   },
   "EMSO-KM3NET 2021": {
    "lang": "en",
@@ -2600,7 +2600,7 @@
   },
   "Acoustique, chalutages p\u00e9lagiques, pompage d'oeufs en surface en continu (CUFES), p\u00eaches planctoniques, stations bathysonde, LOPC.": {
    "lang": "fr",
-   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton fishing, bathysounder stations, LOPC."
+   "en": "Acoustics, pelagic trawling, continuous surface egg pumping (CUFES), plankton net hauls, CTD stations, LOPC."
   },
   "EMSO-ANTARES": {
    "lang": "en",
@@ -2659,8 +2659,8 @@
    "en": "Assessment of chemical quality of coastal marine sediments in the Western English Channel for international water quality protection programs"
   },
   "carottage": {
-   "lang": "en",
-   "en": "carottage"
+   "lang": "fr",
+   "en": "coring"
   },
   "MEDITS 2021": {
    "lang": "en",
@@ -2716,7 +2716,7 @@
   },
   "Collecte de mouillages et bou\u00e9es ODAS, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)": {
    "lang": "fr",
-   "en": "Collection of moorings and ODAS buoys, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "en": "Collection of moorings and ODAS buoys, CTD stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
   },
   "REEFADAPT": {
    "lang": "en",
@@ -2740,11 +2740,11 @@
   },
   "La campagne PELMED a pour but premier d'\u00e9valuer les stocks de petits p\u00e9lagiques, mais elle s'attache \u00e9galement \u00e0 accumuler le plus de donn\u00e9es possible sur les diff\u00e9rents compartiments de l'\u00e9cosyst\u00e8me p\u00e9lagique, allant des param\u00e8tres physiques.": {
    "lang": "fr",
-   "en": "The PELMED campaign's primary goal is to assess small pelagic stocks, but it also aims to accumulate as much data as possible on the different compartments of the pelagic ecosystem, ranging from physical parameters."
+   "en": "The PELMED campaign's primary goal is to assess small pelagic stocks, but it also aims to accumulate as much data as possible on the different compartments of the pelagic ecosystem, starting with physical parameters."
   },
   "Chalutage; prospection acoustique; stations hydrologiques (bathysonde, niskin, filets \u00e0 plancton); observations pr\u00e9dateurs sup\u00e9rieurs (mammif\u00e8res marins et oiseaux)": {
    "lang": "fr",
-   "en": "Bottom trawling; acoustic survey; hydrological stations (bathysonde, Niskin, plankton nets); upper predator observations (marine mammals and birds)"
+   "en": "Trawling; acoustic survey; hydrological stations (CTD, Niskin, plankton nets); upper predator observations (marine mammals and birds)"
   },
   "SPANBIOS": {
    "lang": "en",
@@ -2776,7 +2776,7 @@
   },
   "Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques": {
    "lang": "fr",
-   "en": "Trawl operations using a Breton scallop dredge"
+   "en": "Dredging operations using a Breton scallop dredge"
   },
   "CALADU2022": {
    "lang": "en",
@@ -2848,11 +2848,11 @@
   },
   "IMpact de la PEChe sur les \u00e9cosyst\u00e8mes benthiques du large: Evaluation de l'\u00e9tat \u00e9cologique des habitats benthiques du circalittoral du large du Golfe du Lion au regard des pressions issues des activit\u00e9s de la p\u00eache d\u00e9mersale aux arts trainants": {
    "lang": "fr",
-   "en": "Impact of bottom trawling on benthic ecosystems in the deep offshore: Evaluation of the ecological status of benthic habitats in the circalittoral zone of the Gulf of Lion in relation to pressures from demersal trawling activities"
+   "en": "Impact of fishing on offshore benthic ecosystems: Evaluation of the ecological status of benthic habitats in the offshore circalittoral of the Gulf of Lion with regard to pressures from demersal fishing activities using towed gear"
   },
   "Carottage Multitube et Kullenberg, imagerie s\u00e9dimentaire, transect vid\u00e9o et benne": {
    "lang": "fr",
-   "en": "Multitube and Kullenberg coring, sediment imaging, video transects, and grab"
+   "en": "Multitube and Kullenberg coring, sediment imaging, video transects and grab"
   },
   "ECHOSONDE 2020-1": {
    "lang": "en",
@@ -2864,7 +2864,7 @@
   },
   "acoustique halieutique, bathysonde, filets \u00e0 plancton et micronecton, maintenance observatoire sous marin": {
    "lang": "fr",
-   "en": "Fishery acoustics, bathysounder, plankton and micronekton nets, submarine observatory maintenance"
+   "en": "Fishery acoustics, CTD probe, plankton and micronekton nets, submarine observatory maintenance"
   },
   "PEGUY": {
    "lang": "en",
@@ -2944,7 +2944,7 @@
   },
   "Lev\u00e9 de donn\u00e9es g\u00e9od\u00e9siques fond de mer \u00e0 l'aide d'un modem acoustique et d'un drone de surface": {
    "lang": "fr",
-   "en": "Bathymetric data collection using an acoustic modem and a surface drone"
+   "en": "Seafloor geodetic data collection using an acoustic modem and a surface drone"
   },
   "AMAZOMIX": {
    "lang": "en",
@@ -3096,11 +3096,11 @@
   },
   "Contribution des diff\u00e9rents modes nutritionnels chez les communaut\u00e9s nanophytoplanctoniques des eaux c\u00f4ti\u00e8res guyanaises sous l'influence des limitations en lumi\u00e8re et en nutriment": {
    "lang": "fr",
-   "en": "Contribution of different nutritional modes in nanophytoplankton communities in Guyanese coastal waters under light and nutrient limitations."
+   "en": "Contribution of different nutritional modes in nanophytoplankton communities in Guyanese coastal waters under the influence of light and nutrient limitations. Work: Physical properties and biogeochemistry; Optics; phytoplankton; production and metabolism"
   },
   "Propri\u00e9t\u00e9 physique et biog\u00e9ochimie; Optique; phytoplancton; production et m\u00e9tabolisme": {
-   "lang": "fr",
-   "en": "Physical and biogeochemistry; Optics; phytoplankton; production and metabolism"
+   "lang": "en",
+   "en": "Propri\u00e9t\u00e9 physique et biog\u00e9ochimie; Optique; phytoplancton; production et m\u00e9tabolisme"
   },
   "MSTULR21": {
    "lang": "en",
@@ -3168,7 +3168,7 @@
   },
   "Chalutages GOV, Chalutages bathy-p\u00e9lagiques, sonde CTD, filet Manta, Traineau video Pagure, profils acoustiques SMFH, profils verticaux (filet \u00e0 plancton WP2, bathysonde), pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes, drague Rallier du Baty))": {
    "lang": "fr",
-   "en": "GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "en": "GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grabs, Rallier du Baty dredge)"
   },
   "OP-2021-03": {
    "lang": "en",
@@ -3208,7 +3208,7 @@
   },
   "Chalutages \u00e0 perche": {
    "lang": "fr",
-   "en": "Slope trawling"
+   "en": "Beam trawling"
   },
   "OP-2021-04": {
    "lang": "en",
@@ -3468,7 +3468,7 @@
   },
   "Stage acquisition, traitement et interpr\u00e9tation de profils de sismique r\u00e9flexion par les M1 STPE de l'universit\u00e9 Grenoble-Alpes": {
    "lang": "fr",
-   "en": "Acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University"
+   "en": "Internship in acquisition, processing, and interpretation of reflection seismic profiles by the M1 STPE of Grenoble-Alpes University"
   },
   "Sismique r\u00e9flexion": {
    "lang": "fr",
@@ -3624,7 +3624,7 @@
   },
   "Red\u00e9ployer le dispositif de fibres optiques install\u00e9 en 2019 et vandalis\u00e9, effectuer des tirs au mini-GI et Spaarker pour enregistrer la d\u00e9tection acoustique distribu\u00e9e/d\u00e9tection de vibration distribu\u00e9e (DAS/DVS)": {
    "lang": "fr",
-   "en": "Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI and Spaarker shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)"
+   "en": "Redeploy the optical fiber device installed in 2019 and vandalized, perform mini-GI and Sparker shots to record distributed acoustic sensing/distributed vibration sensing (DAS/DVS)"
   },
   "Tractage \u00e9quipement lourd, charrue, sismique l\u00e9g\u00e8re HR, Sparker, mesures acoustiques DAS.": {
    "lang": "fr",
@@ -3748,7 +3748,7 @@
   },
   "Dossier scientifique de demande de temps bateau pour l'\u00e9volution et la maintenance de l'observatoire c\u00e2bl\u00e9 EMSO ligure Ouest.": {
    "lang": "fr",
-   "en": "Scientific dossier for boat time request for the evolution and maintenance of the cable observatory EMSO Ligurian West."
+   "en": "Scientific dossier for ship time request for the evolution and maintenance of the EMSO Ligurian West cabled observatory."
   },
   "AT TL-2022": {
    "lang": "en",
@@ -3820,7 +3820,7 @@
   },
   "Caract\u00e9risation in-situ des taux de remin\u00e9ralisation du carbone organique s\u00e9dimentaire \u00e0 l'\u00e9chelle de la Vasi\u00e8re Ouest Gironde (Golfe de Gascogne) \u00e0 l'aide d'un micro-profileur in-situ de micro\u00e9lectrodes": {
    "lang": "fr",
-   "en": "In-situ characterization of sedimentary organic carbon remineralization rates at the West Gironde Mudflat (Gulf of Gascony) using an in-situ microelectrode microprofiler"
+   "en": "In-situ characterization of sedimentary organic carbon remineralization rates at the West Gironde Mudflat (Bay of Biscay) using an in-situ microelectrode microprofiler"
   },
   "mesures in situ avec profileur de micro\u00e9lectrode O2 et pH, pr\u00e9l\u00e8vement carotte de s\u00e9diment, \u00e9chantillonnage eau de fond": {
    "lang": "fr",
@@ -3848,7 +3848,7 @@
   },
   "Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, observations des mammif\u00e9res marins et oiseaux.": {
    "lang": "fr",
-   "en": "Acoustic survey, identification trawling, bathysounders, plankton nets, marine mammal and bird observations."
+   "en": "Acoustic survey, identification trawling, CTD probes, plankton nets, marine mammal and bird observations."
   },
   "MALIS 3": {
    "lang": "en",
@@ -3859,8 +3859,8 @@
    "en": "Physical measurements for management and modeling of pearl farming atolls; Evaluation of wild Pinctada Margaritifera stocks"
   },
   "BATHYMETRIE ; INSTRUMENTATION PHYSIQUE ; EVALUATION DE STOCKS": {
-   "lang": "en",
-   "en": "BATHYMETRIE ; INSTRUMENTATION PHYSIQUE ; EVALUATION DE STOCKS"
+   "lang": "fr",
+   "en": "BATHYMETRY ; PHYSICAL INSTRUMENTATION ; STOCK EVALUATION"
   },
   "SHOMAN 2022": {
    "lang": "en",
@@ -3920,7 +3920,7 @@
   },
   "Exploration des sulfures polym\u00e9talliques. Localisation de sites hydrothermaux actifs et inactifs dans la zone du permis fran\u00e7ais ; Op\u00e9rations de bathysonde pour confirmer la pr\u00e9sence des panaches ; Plong\u00e9es en AUV pour cartographier les fonds, d\u00e9tecter les sorties de fluides dans la colonne d'eau et r\u00e9aliser des acquisitions g\u00e9ophysiques ; Plong\u00e9e en submersible pour \u00e9chantillonnage (g\u00e9ologie, fluide, biodiversit\u00e9).": {
    "lang": "fr",
-   "en": "Exploration of polymetallic sulfides. Location of active and inactive hydrothermal sites in the French permit area; Bathysonde operations to confirm plume presence; AUV dives to map seafloor, detect fluid discharges in water column and conduct geophysical surveys; Submersible dive for sampling (geology, fluid, biodiversity)."
+   "en": "Exploration of polymetallic sulfides. Location of active and inactive hydrothermal sites in the French permit area; CTD operations to confirm plume presence; AUV dives to map seafloor, detect fluid discharges in water column and conduct geophysical surveys; Submersible dive for sampling (geology, fluid, biodiversity)."
   },
   "BOUSSOLE 2022 - 7": {
    "lang": "en",
@@ -4035,8 +4035,8 @@
    "en": "This campaign aims to contribute to a quantitative and functional description of coastal communities in the Bay of Biscay. The focus will be on four sectors characterized by various environmental constraints."
   },
   "chalutage, CTD": {
-   "lang": "en",
-   "en": "chalutage, CTD"
+   "lang": "fr",
+   "en": "trawling, CTD"
   },
   "FIRETRAC - 9": {
    "lang": "en",
@@ -4120,7 +4120,7 @@
   },
   "Stage de Master de G\u00e9ophysique marine et d'oc\u00e9anographie physique dans le Bassin Ligure": {
    "lang": "fr",
-   "en": "Master's stage in marine geophysics and physical oceanography in the Ligurian Basin"
+   "en": "Master's internship in marine geophysics and physical oceanography in the Ligurian Basin"
   },
   "sismique marine, mesures CTD": {
    "lang": "fr",
@@ -4212,7 +4212,7 @@
   },
   "Sismique r\u00e9flexion pr\u00e9l\u00e8vements \u00e9ventuellement sismique r\u00e9fraction et SMF": {
    "lang": "fr",
-   "en": "Reflection seismic possibly with refraction seismic and SMF"
+   "en": "Reflection seismic, sampling, possibly refraction seismic and SMF"
   },
   "EPARSES": {
    "lang": "en",
@@ -4596,7 +4596,7 @@
   },
   "Observabilit\u00e9 des petites \u00e9chelles oc\u00e9aniques mesur\u00e9e par le niveau de la mer de SWOT": {
    "lang": "fr",
-   "en": "Observability of small-scale oceanography measured by SWOT sea level"
+   "en": "Observability of small ocean scales measured by SWOT sea level"
   },
   "MASTER_IGL_GEOPHY_2023": {
    "lang": "en",
@@ -4860,11 +4860,11 @@
   },
   "Evaluation annuelle du stock de coquilles Saint-Jacques de a baie de Seine": {
    "lang": "fr",
-   "en": "Annual evaluation of the scallop stock in the Seine Bay."
+   "en": "Annual evaluation of the scallop stock in the Bay of Seine"
   },
   "Op\u00e9rations de dragage \u00e0 l'aide d'une drague bretonne \u00e0 coquilles Saint-Jacques ; pr\u00e9l\u00e8vements d'eau ; op\u00e9rations de biom\u00e9trie sur CSJ, mollusques, crustac\u00e9s et poissons": {
    "lang": "fr",
-   "en": "Trawl operations using a Breton scallop dredge; water sampling; biom\u00e9try operations on scallops, mollusks, crustaceans, and fish"
+   "en": "Dredging operations using a Breton scallop dredge; water sampling; biometric operations on scallops, mollusks, crustaceans, and fish"
   },
   "PELMED 2023": {
    "lang": "en",
@@ -4960,7 +4960,7 @@
   },
   "Chaluts \u00e0 perche \u00e9quip\u00e9s de sondes NKE (TPS et O2)": {
    "lang": "fr",
-   "en": "Spear trawls equipped with NKE probes (TPS and O2)"
+   "en": "Beam trawls equipped with NKE probes (TPS and O2)"
   },
   "ICONIC": {
    "lang": "en",
@@ -4968,7 +4968,7 @@
   },
   "collecte d'\u00e9chantillons biologiques en scaphandre autonome pour futures analyses g\u00e9n\u00e9tiques": {
    "lang": "fr",
-   "en": "collection of biological samples in autonomous diving suit for future genetic analyses"
+   "en": "collection of biological samples using scuba diving for future genetic analyses"
   },
   "Collecte d'\u00e9chantillons biologiques en Plong\u00e9e sous-marine": {
    "lang": "fr",
@@ -5087,12 +5087,12 @@
    "en": "WARMALIS 3"
   },
   "Etude des \u00e9cosyst\u00e8mes p\u00e9lagiques \u00e0 l'\u00e9chelle du Pacifique": {
-   "lang": "fr",
-   "en": "Study of pelagic ecosystems at the Pacific scale"
+   "lang": "en",
+   "en": "Etude des \u00e9cosyst\u00e8mes p\u00e9lagiques \u00e0 l'\u00e9chelle du Pacifique"
   },
   "acoustique oc\u00e9anographie physique chimie production primaire zooplancton micronecton": {
    "lang": "fr",
-   "en": "Oceanographic acoustics, physical chemistry, primary production, zooplankton, micronekton"
+   "en": "acoustics, physical oceanography, chemistry, primary production, zooplankton, micronekton"
   },
   "MGGL23": {
    "lang": "en",
@@ -5352,7 +5352,7 @@
   },
   "Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option), maintenance mouillage, plong\u00e9e.": {
    "lang": "fr",
-   "en": "Bathysonde profiles and UVP, rosette sampling, plankton net tows, deployment/retrieval of Argo float or glider (optional), mooring maintenance, diving."
+   "en": "CTD profiles and UVP, rosette sampling, plankton net tows, deployment/retrieval of Argo float or glider (optional), mooring maintenance, diving."
   },
   "TR TL-24": {
    "lang": "en",
@@ -5404,7 +5404,7 @@
   },
   "Stations fixes hydrologie Niskin profils CTD et courantologie \u00e9chantillonnage zooplanction et benthos": {
    "lang": "fr",
-   "en": "Fixed stations, hydrology Niskin and CTD, ADCP surface measurements, zooplankton and benthos sampling"
+   "en": "Fixed stations, hydrology Niskin, CTD profiles and currentology, zooplankton and benthos sampling"
   },
   "TPINT-2024-01": {
    "lang": "en",
@@ -5443,8 +5443,8 @@
    "en": "MASTER_IGL_GEOPHY_2024"
   },
   "sismique THR, SMF": {
-   "lang": "en",
-   "en": "sismique THR, SMF"
+   "lang": "fr",
+   "en": "THR seismic, SMF"
   },
   "TR EU-24": {
    "lang": "en",
@@ -5480,11 +5480,11 @@
   },
   "Pompe biologique \u00e0 carbone": {
    "lang": "fr",
-   "en": "Carbon biological pump"
+   "en": "Biological carbon pump"
   },
   "D\u00e9ploiement et rel\u00e8ves de mouillages fixes et d\u00e9rivants, profils rosette-CTD + Deep-net, Marine snow catcher, Pompage eau propre, D\u00e9ploiement Vertical Velocity Profiler, Free-Fall ADCP": {
    "lang": "fr",
-   "en": "Deployment and replacement of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
+   "en": "Deployment and recovery of fixed and drifting moorings, rosette-CTD profiles + Deep-net, Marine snow catcher, Clean water pumping, Deployment of Vertical Velocity Profiler, Free-Fall ADCP"
   },
   "ECHOSONDE 2024-1": {
    "lang": "en",
@@ -5560,7 +5560,7 @@
   },
   "Surveillance de la contamination chimique dans de cadre de la DCE, DCSMM et la Convention de Barcelone": {
    "lang": "fr",
-   "en": "Monitoring of chemical contamination within the framework of the HELCOM, OSPAR and Barcelona Convention"
+   "en": "Monitoring of chemical contamination within the framework of the WFD, MSFD and the Barcelona Convention"
   },
   "Pose de stations artificielles de moules, pr\u00e9l\u00e8vement de s\u00e9diment, pr\u00e9l\u00e8vement de microplastiques": {
    "lang": "fr",
@@ -5636,7 +5636,7 @@
   },
   "Profils verticaux de bathysonde, mesures en continu via pocket ferrybox, \u00e9chantillonnage bouteille niskin, filets \u00e0 plancton": {
    "lang": "fr",
-   "en": "Vertical bathysounder profiles, continuous measurements via pocket ferrybox, Niskin bottle sampling, plankton nets"
+   "en": "Vertical CTD profiles, continuous measurements via pocket ferrybox, Niskin bottle sampling, plankton nets"
   },
   "REBENT 2024": {
    "lang": "en",
@@ -5788,7 +5788,7 @@
   },
   "Collecte de mouillages, stations bathysondes avec collecte d'eau de mer, filets \u00e0 plancton, d\u00e9ploiement/collecte de flotteurs Argo et gliders (optionnel)": {
    "lang": "fr",
-   "en": "Collection of moorings, bathyscopes stations with seawater sampling, plankton nets, deployment/recovery of Argo floats and gliders (optional)"
+   "en": "Collection of moorings, CTD stations with seawater sampling, plankton net hauls, deployment/recovery of Argo floats and gliders (optional)"
   },
   "COMOR2024": {
    "lang": "en",
@@ -5804,7 +5804,7 @@
   },
   "Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, filets Manta (micro-plastiques), observations des mammif\u00e9res marins et oiseaux.": {
    "lang": "fr",
-   "en": "Acoustic survey, identification trawling, bathysounders, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
+   "en": "Acoustic survey, identification trawling, CTD probes, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
   },
   "MASC": {
    "lang": "en",
@@ -6100,7 +6100,7 @@
   },
   "Observer et anticiper l'\u00e9volution au 21e si\u00e8cle de des \u00e9cosyst\u00e8mes p\u00e9lagique et benthique de la Vasi\u00e8re Ouest Gironde (Golfe de Gascogne) sous l'influence de la Gironde en r\u00e9ponse aux for\u00e7ages anthropiques (e.g. contaminants) et au changement global": {
    "lang": "fr",
-   "en": "Observe and anticipate the 21st century evolution of pelagic and benthic ecosystems of the West Gironde Mudflat (Gulf of Gascony) under the influence of the Gironde in response to anthropogenic forcings (e.g. contaminants) and global change"
+   "en": "Observe and anticipate the 21st century evolution of pelagic and benthic ecosystems of the West Gironde Mudflat (Bay of Biscay) under the influence of the Gironde in response to anthropogenic forcings (e.g. contaminants) and global change"
   },
   "mesure in situ et pr\u00e9l\u00e8vement dans la colonne d'eau et dans le s\u00e9diment: scanfish, ligne de mouillage Mastodon-2D, glider, trait C\u00f4te-Large CTD (12 stations), station benthique, SPI, pr\u00e9l\u00e8vement de la faune (benne Hamon et traineau suprabenthique), carottier multitubes": {
    "lang": "fr",
@@ -6224,7 +6224,7 @@
   },
   "Profils bathysonde et UVP, pr\u00e9l\u00e8vements rosette, traits de filets \u00e0 plancton, maintenance mouillage, plong\u00e9e, d\u00e9ploiement/r\u00e9cup\u00e9ration flotteur Argo ou glider (en option).": {
    "lang": "fr",
-   "en": "Bathysonde profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
+   "en": "CTD profiles and UVP, rosette sampling, plankton net tows, mooring maintenance, diving, deployment/retrieval of Argo float or glider (optional)."
   },
   "TR TL-25": {
    "lang": "en",
@@ -6351,8 +6351,8 @@
    "en": "initiation campaign to coastal environment prospecting by geophysics (seismic and SMF)"
   },
   "sismique THR et SMF": {
-   "lang": "en",
-   "en": "sismique THR et SMF"
+   "lang": "fr",
+   "en": "THR seismic and SMF"
   },
   "HOPE - 7": {
    "lang": "en",
@@ -6380,7 +6380,7 @@
   },
   "D\u00e9ploiement du Bioness \u00e0 partir du protique AR en utilisant le cable 10mm. Plong\u00e9es \u00e0 250m et 1000m et trait du Bioness en \"oblique\" pour collecte du plancton \u00e0 la remont\u00e9e.": {
    "lang": "de",
-   "en": "Deployment of Bioness from the AR winch using the 10mm cable. Dives at 250m and 1000m and Bioness tilt in \"oblique\" for plankton collection on ascent."
+   "en": "Deployment of Bioness from the AR A-frame using the 10mm cable. Dives at 250m and 1000m and Bioness tow in \"oblique\" for plankton collection on ascent."
   },
   "TPINT-2025-01": {
    "lang": "en",
@@ -6560,7 +6560,7 @@
   },
   "Dossier scientifique de demande de temps bateau pour l'\u00e9volution et la maintenance de l'observatoire c\u00e2bl\u00e9 EMSO ligure Ouest. Ligne de mouillage instrument\u00e9 ALBATROSS": {
    "lang": "fr",
-   "en": "Scientific dossier for boat time request for the evolution and maintenance of the cable observatory EMSO Ligurian West. Instrumented mooring line ALBATROSS"
+   "en": "Scientific dossier for ship time request for the evolution and maintenance of the EMSO Western Ligurian cabled observatory. Instrumented mooring line ALBATROSS"
   },
   "R\u00e9cup\u00e9ration et d\u00e9ploiement ligne de mouillage instrument\u00e9e. CTD intercomparaison capteurs pr\u00e9 et post d\u00e9ploiement": {
    "lang": "fr",
@@ -6644,11 +6644,11 @@
   },
   "Etude de la distribution spatiale des larves de langouste et cigale de mer en mer d'Iroise et \u00e0 l'entr\u00e9e de la Manche, en relation avec les param\u00e8tres hydrologiques ; \u00e9tude de l'alimentation des larves en milieu naturel.": {
    "lang": "fr",
-   "en": "Study of the spatial distribution of lobster and spider crab larvae in the Celtic Sea and at the entrance of the English Channel, in relation to hydrological parameters; study of larval feeding in natural environment."
+   "en": "Study of the spatial distribution of lobster and spider crab larvae in the Iroise Sea and at the entrance of the English Channel, in relation to hydrological parameters; study of larval feeding in natural environment."
   },
   "Traits de filets \u00e0 plancton WP3 ; Profils CTD ; pr\u00e9l\u00e8vements d'eau \u00e0 la bouteille NISKIN": {
    "lang": "fr",
-   "en": "WP3 plankton nets; CTD profiles; NISKIN bottle water sampling"
+   "en": "WP3 plankton net hauls; CTD profiles; NISKIN bottle water sampling"
   },
   "SiSTeMMO": {
    "lang": "en",
@@ -6659,8 +6659,8 @@
    "en": "Very high-resolution seismic imaging of tectonic and morpho-sedimentary structures in the Western English Channel north of Tr\u00e9gor and around the Central Basin, for revising geometries and processes."
   },
   "Sismique": {
-   "lang": "en",
-   "en": "Sismique"
+   "lang": "fr",
+   "en": "Seismic"
   },
   "EMSO LIGURE OUEST 2025 - 2": {
    "lang": "en",
@@ -6740,7 +6740,7 @@
   },
   "Op\u00e9ration de dragage \u00e0 l'aide d'une drague modifi\u00e9e et \u00e9quip\u00e9e de syst\u00e8me vid\u00e9o ; d\u00e9ploiement d'AUV": {
    "lang": "fr",
-   "en": "Trawl operation using a modified trawl equipped with a video system; deployment of AUV"
+   "en": "Dredging operation using a modified dredge equipped with a video system; deployment of AUV"
   },
   "Transit PP? 2025": {
    "lang": "en",
@@ -6760,7 +6760,7 @@
   },
   "Prospection acoustique, chalutages d'identification, bathysondes, filets \u00e0 plancton, filets Manta (micro-plastiques), observations des mammif\u00e8res marins et oiseaux.": {
    "lang": "fr",
-   "en": "Acoustic survey, identification trawling, bathysounders, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
+   "en": "Acoustic survey, identification trawling, CTD probes, plankton nets, Manta nets (microplastics), marine mammal and bird observations."
   },
   "DIMAPLAN 2025": {
    "lang": "en",
@@ -7064,7 +7064,7 @@
   },
   "Validation d'un ensemble de nouveaux \u00e9quipements scientifiques destin\u00e9s aux engins profonds de la Flotte": {
    "lang": "fr",
-   "en": "Validation of a set of new scientific equipment intended for deep-sea vessels of the Fleet"
+   "en": "Validation of a set of new scientific equipment intended for the Fleet's deep-sea gear"
   },
   "Plong\u00e9es engins HROV Ariane et AUV Ulyx pour validations technologiques d'\u00e9quipements scientifiques": {
    "lang": "fr",
@@ -7368,7 +7368,7 @@
   },
   "Caract\u00e9risation de l'architecture tectono-s\u00e9dimentaire post-obduction de la plateforme Corne sud de la Nouvelle-Cal\u00e9donie \u00e0 l'aide de profils sismiques THR Sparker et de carottages Kullenberg": {
    "lang": "fr",
-   "en": "Characterization of the post-obduction tectono-sedimentary architecture of the southern Coral Platform of New Caledonia using THR Sparker seismic profiles and Kullenberg coring"
+   "en": "Characterization of the post-obduction tectono-sedimentary architecture of the southern Corne platform of New Caledonia using THR Sparker seismic profiles and Kullenberg coring"
   },
   "DEO2M 2026": {
    "lang": "en",
@@ -7452,7 +7452,7 @@
   },
   "REVisite de stations d\u00e9j\u00e0 \u00e9chantillonn\u00e9es sur la zone de clapage d'entretien et de travaux du port de Port-La-Nouvelle ainsi que sur la zone pilote d'\u00e9olien flottant de Leucate-Barcar\u00e8s": {
    "lang": "fr",
-   "en": "RE-Visit of stations previously sampled in the maintenance and construction port area of Port-La-Nouvelle as well as in the Leucate-Barcar\u00e8s floating wind farm pilot zone"
+   "en": "RE-Visit of stations previously sampled in the maintenance and works dumping area of the port of Port-La-Nouvelle as well as in the Leucate-Barcar\u00e8s floating wind farm pilot zone"
   },
   "SISTeMMO 2026": {
    "lang": "en",
@@ -7552,7 +7552,7 @@
   },
   "Recherche Scientifique (Carottes longues et interfaces filets \u00e0 plancton)": {
    "lang": "fr",
-   "en": "Scientific Research (Long carrots and plankton net interfaces)"
+   "en": "Scientific Research (Long cores and interface cores, plankton nets)"
   },
   "NODSSUM - 2": {
    "lang": "en",
@@ -7572,7 +7572,7 @@
   },
   "Etude d\u00e9taill\u00e9e des fosses de la Manche (Fosse Centrale ou des Casquets, hurd deep). Pr\u00e9l\u00e8vements d'\u00e9chantillons du fond pour contr\u00f4le stratigraphique et compr\u00e9hension des processus. Lev\u00e9s bathym\u00e9triques et SDS": {
    "lang": "fr",
-   "en": "Detailed study of the Channel trenches (Central Trench or Hurd Deep). Sampling of the seabed for stratigraphic control and understanding of processes. Bathymetric surveys and SDS."
+   "en": "Detailed study of the English Channel trenches (Central Trench or Casquets, Hurd Deep). Sampling of the seabed for stratigraphic control and understanding of processes. Bathymetric surveys and SDS."
   },
   "OVIDE 2025": {
    "lang": "en",
@@ -7632,7 +7632,7 @@
   },
   "Evaluation annuelle du stock de coquilles Saint-Jacques de la baie de Seine": {
    "lang": "fr",
-   "en": "Annual evaluation of the scallop stock in the Seine Bay."
+   "en": "Annual evaluation of the scallop stock in the Bay of Seine"
   },
   "WHIRLS": {
    "lang": "en",
@@ -7791,8 +7791,8 @@
    "en": "biodiversity, marine connectivity"
   },
   "plong\u00e9e": {
-   "lang": "en",
-   "en": "plong\u00e9e"
+   "lang": "fr",
+   "en": "diving"
   },
   "MASTENS 2026": {
    "lang": "en",
@@ -7828,7 +7828,7 @@
   },
   "Observer et anticiper l'\u00e9volution au 21e si\u00e8cle des \u00e9cosyst\u00e8mes p\u00e9lagique et benthique de la Vasi\u00e8re Ouest- Gironde (Golfe de Gascogne) sous l'influence de la Gironde en r\u00e9ponse aux for\u00e7ages naturels et anthropiques en contexte de changement global": {
    "lang": "fr",
-   "en": "Observe and anticipate the 21st century evolution of pelagic and benthic ecosystems of the West Gironde Mudflat (Gulf of Gascony) under the influence of the Gironde in response to natural and anthropogenic forcings in the context of global change"
+   "en": "Observe and anticipate the 21st century evolution of pelagic and benthic ecosystems of the West Gironde Mudflat (Bay of Biscay) under the influence of the Gironde in response to natural and anthropogenic forcings in the context of global change"
   },
   "TP GIRONDE 2026": {
    "lang": "en",
@@ -7896,7 +7896,7 @@
   },
   "Chalutages GOV Chalutages bathy-p\u00e9lagiques sonde CTD filet Manta Traineau video Pagure profils acoustiques SMFH profils verticaux (filet \u00e0 plancton WP2 bathysonde) pr\u00e9l\u00e8vements s\u00e9dimentaires (Bennes drague Rallier du Baty)": {
    "lang": "fr",
-   "en": "GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, bathysonde), sediment sampling (Benches, Rallier du Baty dredge)"
+   "en": "GOV trawls, bathypelagic trawls, CTD probe, Manta net, Pagure video sled, SMFH acoustic profiles, vertical profiles (WP2 plankton net, CTD probe), sediment sampling (Grab samplers, Rallier du Baty dredge)"
   },
   "RHLS2 +Zusatz - Ostsee": {
    "lang": "de",
@@ -8056,11 +8056,11 @@
   },
   "Schnittfahrt / Nothilfe Uth\u00f6rn": {
    "lang": "de",
-   "en": "Cutting voyage / Emergency assistance Uth\u00f6rn"
+   "en": "Cross-section cruise / Emergency assistance Uth\u00f6rn"
   },
   "Fangtechnik, Nord- oder Ostsee": {
    "lang": "de",
-   "en": "Fangtechnik, North or East Sea"
+   "en": "Fangtechnik, North or Baltic Sea"
   },
   "Logistik / Probefahrt": {
    "lang": "de",
@@ -8152,7 +8152,7 @@
   },
   "zweite Fahrtleitung: Dr. Helmke Hepach": {
    "lang": "de",
-   "en": "Second voyage leadership: Dr. Helmke Hepach"
+   "en": "Second cruise leader: Dr. Helmke Hepach"
   },
   "SeaStore 2 / ZOBLUC": {
    "lang": "en",
@@ -8188,7 +8188,7 @@
   },
   "Sprottenakustik, Ostsee": {
    "lang": "de",
-   "en": "Sprotten acoustic, Baltic Sea"
+   "en": "Sprat acoustics, Baltic Sea"
   },
   "IMIS-\u00dcbung, Nordsee": {
    "lang": "de",
@@ -8228,7 +8228,7 @@
   },
   "Rotbarsch, Irmingersee": {
    "lang": "de",
-   "en": "Rough dab, Irminger Sea"
+   "en": "Redfish, Irminger Sea"
   },
   "Irminger Basin": {
    "lang": "en",
@@ -8404,7 +8404,7 @@
   },
   "Ger\u00e4tetest weiterer Fahrtleiter: Dr. Felix Mittermeyer-Schmittmann": {
    "lang": "de",
-   "en": "Device test further navigation: Dr. Felix Mittermeyer-Schmittmann"
+   "en": "Device test further cruise leader: Dr. Felix Mittermeyer-Schmittmann"
   },
   "DuMM-DW": {
    "lang": "en",
