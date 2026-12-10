@@ -1114,7 +1114,10 @@ def _schedule_lists(preview: dict) -> list:
                 continue
             title = esc(row.get("title") or row.get("entry_kind") or "entry")
             if row.get("title_en"):
-                title += " (" + esc(row.get("title_en")) + ")"
+                title += " (" + esc(row.get("title_en"))
+                if row.get("title_en_unreviewed"):
+                    title += ", unreviewed"
+                title += ")"
             start = esc(row.get("start") or "")
             end = esc(row.get("end") or "")
             status = esc(row.get("status") or "")

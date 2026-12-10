@@ -1,22 +1,78 @@
 {
  "schema": "rv-schedules/0.1-draft",
- "source": "mfp_intl",
+ "source": "intl",
  "preview_as_of": "2026-12-09",
- "note": "International MFP cruises. Loaded only for a foreign ship or when international cruises are turned on. US year files are separate.",
+ "note": "International cruise schedules from MFP Europe, CSIRO, AIMS, BSH, and Ifremer. Loaded only for a foreign ship or when international cruises are turned on. US year files are separate. Shipyard rows stay on the schedule and are not drawn as map cruise tracks.",
  "license": "CC BY 4.0",
  "years": [
   {
-   "year": "2026",
-   "entries": 405,
+   "year": "2018",
+   "entries": 274,
    "by_asset_type": {
-    "ship": 405
+    "ship": 274
+   }
+  },
+  {
+   "year": "2019",
+   "entries": 280,
+   "by_asset_type": {
+    "ship": 280
+   }
+  },
+  {
+   "year": "2020",
+   "entries": 202,
+   "by_asset_type": {
+    "ship": 202
+   }
+  },
+  {
+   "year": "2021",
+   "entries": 309,
+   "by_asset_type": {
+    "ship": 309
+   }
+  },
+  {
+   "year": "2022",
+   "entries": 333,
+   "by_asset_type": {
+    "ship": 333
+   }
+  },
+  {
+   "year": "2023",
+   "entries": 312,
+   "by_asset_type": {
+    "ship": 312
+   }
+  },
+  {
+   "year": "2024",
+   "entries": 274,
+   "by_asset_type": {
+    "ship": 274
+   }
+  },
+  {
+   "year": "2025",
+   "entries": 260,
+   "by_asset_type": {
+    "ship": 260
+   }
+  },
+  {
+   "year": "2026",
+   "entries": 703,
+   "by_asset_type": {
+    "ship": 703
    }
   },
   {
    "year": "2027",
-   "entries": 371,
+   "entries": 511,
    "by_asset_type": {
-    "ship": 371
+    "ship": 511
    }
   }
  ],
@@ -204,8 +260,11 @@
    ]
   },
   "MV-0919": {
-   "n": 24,
+   "n": 27,
    "years": [
+    "2020",
+    "2021",
+    "2023",
     "2026",
     "2027"
    ],
@@ -1642,8 +1701,9 @@
    ]
   },
   "MV-0539": {
-   "n": 33,
+   "n": 34,
    "years": [
+    "2024",
     "2026",
     "2027"
    ],
@@ -2724,6 +2784,1856 @@
     }
    ],
    "recent": []
+  },
+  "MV-0240": {
+   "n": 409,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [
+    {
+     "id": "ifremer:cotes-de-la-manche:0680654de927dadfa5107858f78ccc1640:2026-12-28",
+     "start": "2026-12-28",
+     "end": "2026-12-28",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Transit Thalia 2026"
+    }
+   ],
+   "recent": [
+    {
+     "id": "ifremer:cotes-de-la-manche:18004157:2026-12-08",
+     "start": "2026-12-08",
+     "end": "2026-12-17",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "TPINT-2026-02"
+    },
+    {
+     "id": "ifremer:cotes-de-la-manche:0680654de927dadfa5107858f78ccc1644:2026-12-03",
+     "start": "2026-12-03",
+     "end": "2026-12-05",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit Thalia 2026"
+    },
+    {
+     "id": "ifremer:cotes-de-la-manche:18003928:2026-11-04",
+     "start": "2026-11-04",
+     "end": "2026-12-01",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "ORHAGO 2026"
+    },
+    {
+     "id": "ifremer:cotes-de-la-manche:0680654de927dadfa5107858f78ccc1647:2026-11-01",
+     "start": "2026-11-01",
+     "end": "2026-11-02",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit Thalia 2026"
+    },
+    {
+     "id": "ifremer:cotes-de-la-manche:0680654de927dadfa5107858f78ccc1648:2026-10-31",
+     "start": "2026-10-31",
+     "end": "2026-10-31",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit Thalia 2026"
+    },
+    {
+     "id": "ifremer:cotes-de-la-manche:18004124:2026-10-26",
+     "start": "2026-10-26",
+     "end": "2026-10-29",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "PHRESQUES 2026 - 4"
+    }
+   ]
+  },
+  "MV-1059": {
+   "n": 571,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [
+    {
+     "id": "ifremer:tethys-2:8d1a73502a705adf902f3468036ec79e69:2026-12-10",
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "TR TT-26"
+    }
+   ],
+   "recent": [
+    {
+     "id": "ifremer:tethys-2:18004146:2026-12-07",
+     "start": "2026-12-07",
+     "end": "2026-12-09",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MOOSE (DYFAMED) 2026 - 10"
+    },
+    {
+     "id": "ifremer:tethys-2:8d1a73502a705adf902f3468036ec79e70:2026-12-06",
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR TT-26"
+    },
+    {
+     "id": "ifremer:tethys-2:18004156:2026-12-03",
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MOOSE (ANTARES) 2026 - 10"
+    },
+    {
+     "id": "ifremer:tethys-2:8d1a73502a705adf902f3468036ec79e74:2026-11-12",
+     "start": "2026-11-12",
+     "end": "2026-11-12",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR TT-26"
+    },
+    {
+     "id": "ifremer:tethys-2:18004145:2026-11-09",
+     "start": "2026-11-09",
+     "end": "2026-11-11",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MOOSE (DYFAMED) 2026 - 9"
+    },
+    {
+     "id": "ifremer:tethys-2:8d1a73502a705adf902f3468036ec79e75:2026-11-08",
+     "start": "2026-11-08",
+     "end": "2026-11-08",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR TT-26"
+    }
+   ]
+  },
+  "MV-0605": {
+   "n": 132,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [
+    {
+     "id": "ifremer:marion-dufresne:18003601:2026-12-09",
+     "start": "2026-12-09",
+     "end": "2026-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "EXPAND - 1"
+    }
+   ],
+   "recent": [
+    {
+     "id": "ifremer:marion-dufresne:d52fd6b027882e010a38a46751dcb8bf:2026-12-01",
+     "start": "2026-12-01",
+     "end": "2026-12-07",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESS CALIB-MD-27"
+    },
+    {
+     "id": "ifremer:marion-dufresne:18004403:2026-09-30",
+     "start": "2026-09-30",
+     "end": "2026-10-07",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MAYOBS36"
+    },
+    {
+     "id": "ifremer:marion-dufresne:18004403:2026-09-21",
+     "start": "2026-09-21",
+     "end": "2026-09-29",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MAYOBS36"
+    },
+    {
+     "id": "ifremer:marion-dufresne:51f32336d736b711d6543a643309c6b5:2026-09-19",
+     "start": "2026-09-19",
+     "end": "2026-09-20",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "EBO MD-26"
+    },
+    {
+     "id": "ifremer:marion-dufresne:7579ec7cb8bd5668959d9923e3ac3c3f:2026-07-31",
+     "start": "2026-07-31",
+     "end": "2026-08-08",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR MD-26"
+    },
+    {
+     "id": "ifremer:marion-dufresne:18003402:2026-06-29",
+     "start": "2026-06-29",
+     "end": "2026-07-28",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "WHIRLS"
+    }
+   ]
+  },
+  "MV-0545": {
+   "n": 246,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:l-europe:2d91d11d560ac600bb94c2ebf413202146:2026-10-14",
+     "start": "2026-10-14",
+     "end": "2026-10-14",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR EU-26"
+    },
+    {
+     "id": "ifremer:l-europe:18004144:2026-10-13",
+     "start": "2026-10-13",
+     "end": "2026-10-13",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MOOSE (DYFAMED) 2026 - 8"
+    },
+    {
+     "id": "ifremer:l-europe:2d91d11d560ac600bb94c2ebf413202147:2026-10-11",
+     "start": "2026-10-11",
+     "end": "2026-10-11",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR EU-26"
+    },
+    {
+     "id": "ifremer:l-europe:2d91d11d560ac600bb94c2ebf413202151:2026-09-21",
+     "start": "2026-09-21",
+     "end": "2026-09-22",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR EU-26"
+    },
+    {
+     "id": "ifremer:l-europe:18004444:2026-09-16",
+     "start": "2026-09-16",
+     "end": "2026-09-19",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HYSOPE-2026-2-EU"
+    },
+    {
+     "id": "ifremer:l-europe:2d91d11d560ac600bb94c2ebf413202152:2026-09-13",
+     "start": "2026-09-13",
+     "end": "2026-09-14",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR EU-26"
+    }
+   ]
+  },
+  "MV-1060": {
+   "n": 168,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:thalassa:18003793:2026-10-25",
+     "start": "2026-10-25",
+     "end": "2026-12-06",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "EVHOE 2026"
+    },
+    {
+     "id": "ifremer:thalassa:18a04959564081d78b4edfda25c6a62028:2026-10-20",
+     "start": "2026-10-20",
+     "end": "2026-10-21",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR TL-26"
+    },
+    {
+     "id": "ifremer:thalassa:18003792:2026-09-18",
+     "start": "2026-09-18",
+     "end": "2026-10-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "CGFS2026"
+    },
+    {
+     "id": "ifremer:thalassa:625f819ee83e9a9b48c9bf841b3617fc:2026-09-09",
+     "start": "2026-09-09",
+     "end": "2026-09-13",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESS NSE"
+    },
+    {
+     "id": "ifremer:thalassa:18a04959564081d78b4edfda25c6a62033:2026-06-28",
+     "start": "2026-06-28",
+     "end": "2026-06-30",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TR TL-26"
+    },
+    {
+     "id": "ifremer:thalassa:45a09365d10fd795cbb3cf424ae73149:2026-06-12",
+     "start": "2026-06-12",
+     "end": "2026-06-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "NO REGRETS WINDFARM"
+    }
+   ]
+  },
+  "MV-0826": {
+   "n": 187,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [
+    {
+     "id": "ifremer:pourquoi-pas:48c030210aaca5a02af58a3c0bc3989637:2026-12-11",
+     "start": "2026-12-11",
+     "end": "2026-12-15",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "transit 26"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:18003391:2026-12-17",
+     "start": "2026-12-17",
+     "end": "2026-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MYVISTA"
+    }
+   ],
+   "recent": [
+    {
+     "id": "ifremer:pourquoi-pas:8df10f164e48ea5dcf585b5a9f6f4b9f39:2026-11-01",
+     "start": "2026-11-01",
+     "end": "2026-12-07",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit PP? 2025"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:3be78b3bcdf8955a129c0e356a7a8990:2026-10-24",
+     "start": "2026-10-24",
+     "end": "2026-10-25",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESS EOP 2026"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:42a55498cbfcadb607e01d691cf2be45:2026-10-08",
+     "start": "2026-10-08",
+     "end": "2026-10-19",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESS PP CAL PENF 26"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:5a1339e3718cbb4bcd030805a8db1b1d:2026-09-25",
+     "start": "2026-09-25",
+     "end": "2026-10-04",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MFM-26"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:48c030210aaca5a02af58a3c0bc3989649:2026-09-15",
+     "start": "2026-09-15",
+     "end": "2026-09-20",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "transit 26"
+    },
+    {
+     "id": "ifremer:pourquoi-pas:18003799:2026-08-26",
+     "start": "2026-08-26",
+     "end": "2026-09-12",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MOMARSAT2026"
+    }
+   ]
+  },
+  "MV-0045": {
+   "n": 73,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:alis:f18656fd5779b583240ef793bd6dd7d723:2022-10-14",
+     "start": "2022-10-14",
+     "end": "2022-10-14",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TT ALIS 2022"
+    },
+    {
+     "id": "ifremer:alis:b6338368ef5f28fbc0a63304435f0ad3:2022-10-13",
+     "start": "2022-10-13",
+     "end": "2022-10-13",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Survey Bathy Swot"
+    },
+    {
+     "id": "ifremer:alis:f18656fd5779b583240ef793bd6dd7d724:2022-10-07",
+     "start": "2022-10-07",
+     "end": "2022-10-12",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TT ALIS 2022"
+    },
+    {
+     "id": "ifremer:alis:f18656fd5779b583240ef793bd6dd7d7:2022-09-27",
+     "start": "2022-09-27",
+     "end": "2022-10-05",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "TT ALIS 2022"
+    },
+    {
+     "id": "ifremer:alis:7e9092eb572942f26a0516b4192c0f2c:2022-09-14",
+     "start": "2022-09-14",
+     "end": "2022-09-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "WARMALIS 2"
+    },
+    {
+     "id": "ifremer:alis:57d4e9815560a529516c63a87eb3392c:2022-07-16",
+     "start": "2022-07-16",
+     "end": "2022-07-16",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "ESCALE ALIS 2022"
+    }
+   ]
+  },
+  "MV-1434": {
+   "n": 71,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:haliotis:0cdb3ca275ffe68fd50cb7b552b496979:2026-09-12",
+     "start": "2026-09-12",
+     "end": "2026-09-13",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TRANSIT ROUTIER HALIOTIS 2026"
+    },
+    {
+     "id": "ifremer:haliotis:18004443:2026-09-05",
+     "start": "2026-09-05",
+     "end": "2026-09-10",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HYSOPE-2026-1-HA"
+    },
+    {
+     "id": "ifremer:haliotis:0cdb3ca275ffe68fd50cb7b552b4969710:2026-09-01",
+     "start": "2026-09-01",
+     "end": "2026-09-02",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "TRANSIT ROUTIER HALIOTIS 2026"
+    },
+    {
+     "id": "ifremer:haliotis:417c38e3bd7766c7cf256269ac76f370:2026-05-19",
+     "start": "2026-05-19",
+     "end": "2026-05-31",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "AFF POSEIDON"
+    },
+    {
+     "id": "ifremer:haliotis:3eb07c6ef9fee53afef27747f39c6879:2026-04-21",
+     "start": "2026-04-21",
+     "end": "2026-04-27",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESSTECH POST AT HALIOTS 2026"
+    },
+    {
+     "id": "ifremer:haliotis:8e1ef72c98dbfca0fd72737412572b8b14:2026-03-30",
+     "start": "2026-03-30",
+     "end": "2026-04-19",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": "AT HALIOTIS 2026"
+    }
+   ]
+  },
+  "MV-0544": {
+   "n": 168,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:l-atalante:18003788:2026-11-20",
+     "start": "2026-11-20",
+     "end": "2026-12-15",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "FocusX4"
+    },
+    {
+     "id": "ifremer:l-atalante:48c030210aaca5a02af58a3c0bc3989621:2026-11-09",
+     "start": "2026-11-09",
+     "end": "2026-11-17",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "transit 26"
+    },
+    {
+     "id": "ifremer:l-atalante:e9ae2a7cea030dfe4228f28091060ddc:2026-11-04",
+     "start": "2026-11-04",
+     "end": "2026-11-08",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESSTECH - ATA"
+    },
+    {
+     "id": "ifremer:l-atalante:77e8efa7bd23ce782b6a1ddae0e3ae5a23:2026-09-29",
+     "start": "2026-09-29",
+     "end": "2026-11-02",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": "AT- ATA - 2026 - DAMEN"
+    },
+    {
+     "id": "ifremer:l-atalante:cee12f21535aaf2f157e3295a0173bd724:2026-09-27",
+     "start": "2026-09-27",
+     "end": "2026-09-28",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "AT ATA 2026"
+    },
+    {
+     "id": "ifremer:l-atalante:18004401:2026-07-31",
+     "start": "2026-07-31",
+     "end": "2026-08-24",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "REDECOR"
+    }
+   ]
+  },
+  "MV-1061": {
+   "n": 340,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [
+    {
+     "id": "ifremer:thalia:1800418439:2026-12-13",
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": "RIOMar-VOG 2026 4 - 3"
+    },
+    {
+     "id": "ifremer:thalia:1800418438:2026-12-14",
+     "start": "2026-12-14",
+     "end": "2026-12-14",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": "RIOMar-VOG 2026 4 - 3"
+    },
+    {
+     "id": "ifremer:thalia:1800418437:2026-12-15",
+     "start": "2026-12-15",
+     "end": "2026-12-15",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": "RIOMar-VOG 2026 4 - 3"
+    }
+   ],
+   "recent": [
+    {
+     "id": "ifremer:thalia:1800418241:2026-11-21",
+     "start": "2026-11-21",
+     "end": "2026-11-21",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 10"
+    },
+    {
+     "id": "ifremer:thalia:1800418242:2026-11-17",
+     "start": "2026-11-17",
+     "end": "2026-11-20",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 10"
+    },
+    {
+     "id": "ifremer:thalia:1800418243:2026-11-16",
+     "start": "2026-11-16",
+     "end": "2026-11-16",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 10"
+    },
+    {
+     "id": "ifremer:thalia:1800418145:2026-10-24",
+     "start": "2026-10-24",
+     "end": "2026-10-24",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 9"
+    },
+    {
+     "id": "ifremer:thalia:1800418146:2026-10-20",
+     "start": "2026-10-20",
+     "end": "2026-10-23",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 9"
+    },
+    {
+     "id": "ifremer:thalia:1800418147:2026-10-19",
+     "start": "2026-10-19",
+     "end": "2026-10-19",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "SOGIR 2026 9"
+    }
+   ]
+  },
+  "MV-0066": {
+   "n": 139,
+   "years": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:antea:18004402:2026-10-16",
+     "start": "2026-10-16",
+     "end": "2026-10-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HOPE-2026-4"
+    },
+    {
+     "id": "ifremer:antea:18003985:2026-09-24",
+     "start": "2026-09-24",
+     "end": "2026-10-12",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "CALOCHEST-1"
+    },
+    {
+     "id": "ifremer:antea:18004200:2026-07-23",
+     "start": "2026-07-23",
+     "end": "2026-07-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HOPE-2026-3"
+    },
+    {
+     "id": "ifremer:antea:46afd94c72f8a410b556cb04484225f8:2026-07-13",
+     "start": "2026-07-13",
+     "end": "2026-07-20",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESSTECH-AN-2026"
+    },
+    {
+     "id": "ifremer:antea:afd25d95c3ca4a609df87352d10b8c4320:2026-07-08",
+     "start": "2026-07-08",
+     "end": "2026-07-12",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": "AT ANTEA 2026"
+    },
+    {
+     "id": "ifremer:antea:afd25d95c3ca4a609df87352d10b8c4321:2026-05-20",
+     "start": "2026-05-20",
+     "end": "2026-07-07",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": "AT ANTEA 2026"
+    }
+   ]
+  },
+  "MV-0135": {
+   "n": 4,
+   "years": [
+    "2019"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:beautemps-beaupre:281:2019-04-03",
+     "start": "2019-04-03",
+     "end": "2019-04-30",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "CARLMAG"
+    },
+    {
+     "id": "ifremer:beautemps-beaupre:0319c13a33c36c5878d80a3ef0bfbb41:2019-03-27",
+     "start": "2019-03-27",
+     "end": "2019-04-02",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "DEMOB SIS3"
+    },
+    {
+     "id": "ifremer:beautemps-beaupre:292:2019-03-11",
+     "start": "2019-03-11",
+     "end": "2019-03-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "VARUNA"
+    },
+    {
+     "id": "ifremer:beautemps-beaupre:8fdcbefb68bb01fbb1525b9cfd737dee:2019-03-08",
+     "start": "2019-03-08",
+     "end": "2019-03-10",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "MOB SIS3"
+    }
+   ]
+  },
+  "MV-0056": {
+   "n": 1,
+   "years": [
+    "2024"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:ngcc-amundsen:18002449:2024-08-09",
+     "start": "2024-08-09",
+     "end": "2024-10-02",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "REFUGE ARCTIC"
+    }
+   ]
+  },
+  "MV-1256": {
+   "n": 1,
+   "years": [
+    "2025"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:alfred-merlin:d6f6e79316b58cb8b7ec6c07646b02e7:2025-03-10",
+     "start": "2025-03-10",
+     "end": "2025-03-21",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESS HROV-25"
+    }
+   ]
+  },
+  "MV-0181": {
+   "n": 2,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:capella:2027",
+     "start": "2027-01-01",
+     "end": "2027-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Marine Geod\u00e4sie, Wracksuche",
+     "title_en": "Marine Geodesy, Wreck Search",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:capella:2026",
+     "start": "2026-01-01",
+     "end": "2026-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": null
+    }
+   ]
+  },
+  "MV-0532": {
+   "n": 2,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:komet:2027",
+     "start": "2027-01-01",
+     "end": "2027-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Marine Geod\u00e4sie, Wracksuche",
+     "title_en": "Marine Geodesy, Wreck Search",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:komet:2026",
+     "start": "2026-01-01",
+     "end": "2026-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": null
+    }
+   ]
+  },
+  "MV-0061": {
+   "n": 3,
+   "years": [
+    "2026"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "ifremer:anita-conti:7f7e9438257d1753702d2cad218647ab7:2026-11-29",
+     "start": "2026-11-29",
+     "end": "2026-12-01",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit AC 2026"
+    },
+    {
+     "id": "ifremer:anita-conti:06f25104b7b1196e3be68e58496828df:2026-10-01",
+     "start": "2026-10-01",
+     "end": "2026-11-27",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "ESSAIS CHANTIER AC 2026"
+    },
+    {
+     "id": "ifremer:anita-conti:e57c0ebf0329b84f34f67482fe3703279:2026-01-01",
+     "start": "2026-01-01",
+     "end": "2026-09-30",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": "CHANTIER AC 2026"
+    }
+   ]
+  },
+  "MV-0602": {
+   "n": 11,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:maria-s-merian:MSM148-2",
+     "start": "2027-01-05",
+     "end": "2027-02-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "INDEX26"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM149-1",
+     "start": "2027-02-13",
+     "end": "2027-03-04",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Agulhas Slide"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM149-2",
+     "start": "2027-03-07",
+     "end": "2027-03-29",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Agulhas Slide"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM150",
+     "start": "2027-04-01",
+     "end": "2027-05-05",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "AUTOBOT I"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM151",
+     "start": "2027-07-17",
+     "end": "2027-08-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GEONORTH"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM152",
+     "start": "2027-08-19",
+     "end": "2027-09-14",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MIXSED I"
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:maria-s-merian:MSM148-1",
+     "start": "2026-12-04",
+     "end": "2027-01-03",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "INDEX26"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM147-Transit",
+     "start": "2026-11-05",
+     "end": "2026-12-01",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit"
+    },
+    {
+     "id": "bsh:maria-s-merian:MSM147",
+     "start": "2026-10-07",
+     "end": "2026-11-02",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "LADDER"
+    }
+   ]
+  },
+  "MV-0401": {
+   "n": 27,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:heincke:HE698",
+     "start": "2027-01-11",
+     "end": "2027-01-15",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:heincke:HE699",
+     "start": "2027-01-19",
+     "end": "2027-01-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Logistik / Probefahrt",
+     "title_en": "Logistics / Trial run",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:heincke:HE700",
+     "start": "2027-02-01",
+     "end": "2027-02-05",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:heincke:HE701",
+     "start": "2027-02-08",
+     "end": "2027-02-12",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Bluehouse / Tierbeschaffung",
+     "title_en": "Bluehouse / Animal procurement",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:heincke:HE701/2",
+     "start": "2027-02-24",
+     "end": "2027-02-26",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ger\u00e4tetest"
+    },
+    {
+     "id": "bsh:heincke:HE702",
+     "start": "2027-03-01",
+     "end": "2027-03-05",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+     "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:heincke:HE697",
+     "start": "2026-11-14",
+     "end": "2026-11-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Nothilfe Uth\u00f6rn"
+    },
+    {
+     "id": "bsh:heincke:HE696",
+     "start": "2026-11-09",
+     "end": "2026-11-14",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Bluehouse / Tierbeschaffung",
+     "title_en": "Bluehouse / Animal procurement",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:heincke:HE695",
+     "start": "2026-11-02",
+     "end": "2026-11-08",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Schnittfahrt"
+    },
+    {
+     "id": "bsh:heincke:HE694",
+     "start": "2026-10-16",
+     "end": "2026-11-01",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MuniSpot"
+    },
+    {
+     "id": "bsh:heincke:HE693-2",
+     "start": "2026-10-12",
+     "end": "2026-10-14",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "BioTech"
+    },
+    {
+     "id": "bsh:heincke:HE693-1",
+     "start": "2026-10-09",
+     "end": "2026-10-11",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "BioTech"
+    }
+   ]
+  },
+  "MV-0046": {
+   "n": 27,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:alkor:AL665-1",
+     "start": "2027-01-28",
+     "end": "2027-02-12",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Monitoring"
+    },
+    {
+     "id": "bsh:alkor:AL665-2",
+     "start": "2027-02-15",
+     "end": "2027-02-17",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ger\u00e4tetest"
+    },
+    {
+     "id": "bsh:alkor:AL666",
+     "start": "2027-02-20",
+     "end": "2027-03-01",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ausbildung"
+    },
+    {
+     "id": "bsh:alkor:AL667",
+     "start": "2027-03-03",
+     "end": "2027-03-05",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ger\u00e4tetest Fishlift",
+     "title_en": "Device test Fishlift",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:alkor:AL668",
+     "start": "2027-03-08",
+     "end": "2027-03-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Fisch\u00f6kologie"
+    },
+    {
+     "id": "bsh:alkor:AL669-1",
+     "start": "2027-03-15",
+     "end": "2027-03-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ausbildung"
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:alkor:AL664",
+     "start": "2026-11-16",
+     "end": "2026-11-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Monitoring"
+    },
+    {
+     "id": "bsh:alkor:AL663b",
+     "start": "2026-11-05",
+     "end": "2026-11-07",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "TRT, Ger\u00e4tetest"
+    },
+    {
+     "id": "bsh:alkor:AL663",
+     "start": "2026-10-12",
+     "end": "2026-11-04",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "COMMS-26 - D/PL/EE/LT/SE/FI/LV"
+    }
+   ]
+  },
+  "MV-1130": {
+   "n": 13,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:walther-herwig-iii:WH505",
+     "start": "2027-01-05",
+     "end": "2027-01-15",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Heringslarvensurvey, IHLS, Nordsee (EU)",
+     "title_en": "Herring larvae survey, IHLS, North Sea (EU)",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH506",
+     "start": "2027-01-21",
+     "end": "2027-03-01",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "IBTSQ1, Nordsee (EU)"
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH507",
+     "start": "2027-03-08",
+     "end": "2027-03-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Fangtechnik, Nordsee",
+     "title_en": "Fangtechnik, North Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH508",
+     "start": "2027-05-03",
+     "end": "2027-05-28",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Sprottenakustik, Ostsee",
+     "title_en": "Sprotten acoustic, Baltic Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH509",
+     "start": "2027-06-04",
+     "end": "2027-07-01",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Rotbarsch, Irmingersee",
+     "title_en": "Rough dab, Irminger Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH510",
+     "start": "2027-07-05",
+     "end": "2027-08-02",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Bodenfisch-Survey, Gr\u00f6nland (EU)",
+     "title_en": "Bottom fish survey, Greenland (EU)",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:walther-herwig-iii:WH504",
+     "start": "2026-11-02",
+     "end": "2026-11-27",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": null
+    },
+    {
+     "id": "bsh:walther-herwig-iii:WH503",
+     "start": "2026-10-12",
+     "end": "2026-10-30",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Erprobungs- und Trainingsfahrt Fischerei - und Surveytechnik zwischen Nord- und Ostsee Fahrtleitung: Dr. A. Hermann / Dr. Paul Kotterba",
+     "title_en": "Testing and training voyage for fisheries and survey technology between North and Baltic Sea, led by Dr. A. Hermann / Dr. Paul Kotterba",
+     "title_en_unreviewed": true
+    }
+   ]
+  },
+  "MV-0217": {
+   "n": 10,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:clupea:402",
+     "start": "2027-01-11",
+     "end": "2027-02-19",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "R\u00fcgen-Herings Akustik-Survey Q1 + Zusatz [Ostsee] ; RHLS",
+     "title_en": "R\u00fcgen-Herring Acoustic Survey Q1 + Additional [Baltic Sea]; RHLS",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:clupea:403",
+     "start": "2027-02-22",
+     "end": "2027-06-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "RHLS +Zusatz [Ostsee]",
+     "title_en": "RHLS +Additional [Baltic Sea]",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:clupea:404",
+     "start": "2027-06-28",
+     "end": "2027-07-30",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Fangtechnik [Nordsee]",
+     "title_en": "Fangtechnik [North Sea]",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:clupea:405",
+     "start": "2027-08-02",
+     "end": "2027-08-06",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "ELBX (Nordsee)"
+    },
+    {
+     "id": "bsh:clupea:406",
+     "start": "2027-08-16",
+     "end": "2027-08-27",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Windpark - Ostsee",
+     "title_en": "Wind farm - Baltic Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:clupea:407",
+     "start": "2027-09-06",
+     "end": "2027-09-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MOBEEZ - Nordsee"
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:clupea:401",
+     "start": "2026-11-02",
+     "end": "2026-12-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "R\u00fcgen-Herings-Akustik + Zusatz",
+     "title_en": "R\u00fcgen-Herring Acoustic + Additional",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:clupea:400",
+     "start": "2026-10-26",
+     "end": "2026-10-30",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "RHLS2 +Zusatz - Ostsee",
+     "title_en": "RHLS2 +Additional - Baltic Sea",
+     "title_en_unreviewed": true
+    }
+   ]
+  },
+  "MV-0258": {
+   "n": 10,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:deneb:06JX-N13",
+     "start": "2027-01-01",
+     "end": "2027-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Seeverme\u00dfung"
+    },
+    {
+     "id": "bsh:deneb:06JX-M23-Feb",
+     "start": "2027-02-09",
+     "end": "2027-02-11",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:deneb:06JX-M23-Mai",
+     "start": "2027-05-04",
+     "end": "2027-05-08",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:deneb:06JX-S24-Mai",
+     "start": "2027-05-18",
+     "end": "2027-05-20",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Nautisch-technische Forschung",
+     "title_en": "Marine technical research",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:deneb:06JX-M23-Juni",
+     "start": "2027-06-29",
+     "end": "2027-07-01",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:deneb:06JX-M23-Sept",
+     "start": "2027-09-14",
+     "end": "2027-09-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:deneb:06JX-M23-11",
+     "start": "2026-11-03",
+     "end": "2026-11-05",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    }
+   ]
+  },
+  "MV-1135": {
+   "n": 12,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:wega:06AC-N13",
+     "start": "2027-01-01",
+     "end": "2027-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Seeverme\u00dfung"
+    },
+    {
+     "id": "bsh:wega:06AC-M23-Jan",
+     "start": "2027-01-19",
+     "end": "2027-01-25",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-M23-M\u00e4rz",
+     "start": "2027-03-16",
+     "end": "2027-03-22",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-M23-Mai",
+     "start": "2027-05-18",
+     "end": "2027-05-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-M23-Juni",
+     "start": "2027-06-15",
+     "end": "2027-06-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-M33-Juni",
+     "start": "2027-06-29",
+     "end": "2027-07-08",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Marine Sedimente",
+     "title_en": "Marine Sediments",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:wega:06AC-M23-12",
+     "start": "2026-12-08",
+     "end": "2026-12-12",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-M23-11",
+     "start": "2026-11-24",
+     "end": "2026-11-28",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:wega:06AC-246",
+     "start": "2026-11-10",
+     "end": "2026-11-14",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Mobile und Station\u00e4re Me\u00dfungen - O22 Untersuchungen",
+     "title_en": "Mobile and stationary measurements - O22 investigations",
+     "title_en_unreviewed": true
+    }
+   ]
+  },
+  "MV-0822": {
+   "n": 10,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:polarstern:PS158-1",
+     "start": "2026-12-14",
+     "end": "2027-01-06",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Neumeyer III Support"
+    },
+    {
+     "id": "bsh:polarstern:PS158-2",
+     "start": "2027-01-09",
+     "end": "2027-02-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "EvoWAIS"
+    },
+    {
+     "id": "bsh:polarstern:PS159",
+     "start": "2027-02-21",
+     "end": "2027-04-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "KrillBIS - Ant.Penins & Islands"
+    },
+    {
+     "id": "bsh:polarstern:PS160-1",
+     "start": "2027-04-21",
+     "end": "2027-05-11",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "AWI Bathy"
+    },
+    {
+     "id": "bsh:polarstern:PS160-2",
+     "start": "2027-05-15",
+     "end": "2027-05-30",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "WASCAL-IV"
+    },
+    {
+     "id": "bsh:polarstern:PS161",
+     "start": "2027-06-22",
+     "end": "2027-08-11",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Beau Pair I (Arctic Pulse)"
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:polarstern:PS157-2 Transit",
+     "start": "2026-11-24",
+     "end": "2026-12-12",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Transit"
+    }
+   ]
+  },
+  "MV-1000": {
+   "n": 15,
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:solea:873",
+     "start": "2027-01-13",
+     "end": "2027-01-27",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Fangtechnik, Nord- oder Ostsee",
+     "title_en": "Fangtechnik, North or East Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:solea:874",
+     "start": "2027-02-01",
+     "end": "2027-02-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SQUID, Nordsee"
+    },
+    {
+     "id": "bsh:solea:875",
+     "start": "2027-02-17",
+     "end": "2027-03-09",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "BITS1Q, Ostsee"
+    },
+    {
+     "id": "bsh:solea:876",
+     "start": "2027-05-11",
+     "end": "2027-05-13",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "IMIS-\u00dcbung, Nordsee",
+     "title_en": "IMIS training, North Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:solea:877",
+     "start": "2027-05-18",
+     "end": "2027-05-30",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "AWZ, Nordsee"
+    },
+    {
+     "id": "bsh:solea:878",
+     "start": "2027-06-03",
+     "end": "2027-06-16",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Fangtechnik und SQUID, Nordsee",
+     "title_en": "Fangtechnik and SQUID, North Sea",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": [
+    {
+     "id": "bsh:solea:872",
+     "start": "2026-11-30",
+     "end": "2026-12-20",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GASEEZ, Deutsche Bucht",
+     "title_en": "GASEEZ, German Bight",
+     "title_en_unreviewed": true
+    }
+   ]
+  },
+  "MV-0108": {
+   "n": 10,
+   "years": [
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:atair:AT-N13",
+     "start": "2027-01-01",
+     "end": "2027-12-31",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Seeverme\u00dfung"
+    },
+    {
+     "id": "bsh:atair:AT-M31-M\u00e4rz",
+     "start": "2027-03-16",
+     "end": "2027-03-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Chemische Ozeanographie",
+     "title_en": "Chemical Oceanography",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:atair:AT-M23-April",
+     "start": "2027-04-06",
+     "end": "2027-04-12",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Mobile und station\u00e4re Me\u00dfungen",
+     "title_en": "Mobile and stationary measurements",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:atair:AT-M33M34-April",
+     "start": "2027-04-20",
+     "end": "2027-04-29",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Marine Sedimente",
+     "title_en": "Marine Sediments",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:atair:AT-O2-Juni",
+     "start": "2027-06-15",
+     "end": "2027-06-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Ordnung des Meeres",
+     "title_en": "Order of the Sea",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "bsh:atair:AT-M2-Juli",
+     "start": "2027-07-27",
+     "end": "2027-08-07",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Meeresphysik und Klima",
+     "title_en": "Marine Physics and Climate",
+     "title_en_unreviewed": true
+    }
+   ],
+   "recent": []
+  },
+  "MV-0576": {
+   "n": 16,
+   "years": [
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "bsh:littorina:L27-12",
+     "start": "2027-02-23",
+     "end": "2027-02-24",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "MB-KBP"
+    },
+    {
+     "id": "bsh:littorina:L27-19",
+     "start": "2027-03-18",
+     "end": "2027-03-26",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "OLTACor"
+    },
+    {
+     "id": "bsh:littorina:L27-20",
+     "start": "2027-03-31",
+     "end": "2027-04-07",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Loggert"
+    },
+    {
+     "id": "bsh:littorina:L27-22",
+     "start": "2027-04-12",
+     "end": "2027-04-15",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SeaStore 2 / ZOBLUC"
+    },
+    {
+     "id": "bsh:littorina:L27-23",
+     "start": "2027-04-19",
+     "end": "2027-04-29",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SCHUFI"
+    },
+    {
+     "id": "bsh:littorina:L27-25",
+     "start": "2027-05-02",
+     "end": "2027-05-08",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "ElbeXtreme"
+    }
+   ],
+   "recent": []
   }
  },
  "sources": [
@@ -2747,11 +4657,35 @@
    "entries": 46,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb"
+  },
+  {
+   "id": "bsh",
+   "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/",
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "credit": "Bundesamt f\u00fcr Seeschifffahrt und Hydrographie (BSH), Fahrtplanung der Forschungsschiffe",
+   "scheduler_ids": [
+    "de.awi",
+    "de.bsh",
+    "de.geomar",
+    "de.ldf",
+    "de.thuenen"
+   ],
+   "entries": 165
+  },
+  {
+   "id": "ifremer",
+   "url": "https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers",
+   "license_note": "No reuse terms stated by Ifremer; source credited with link",
+   "credit": "Ifremer, Flotte oc\u00e9anographique fran\u00e7aise (flotteoceanographique.fr), calendriers et bilans des navires",
+   "scheduler_ids": [
+    "fr.ifremer"
+   ],
+   "entries": 2517
   }
  ],
  "counts": {
-  "entries": 776,
-  "years": 2,
-  "ships": 30
+  "entries": 3458,
+  "years": 10,
+  "ships": 58
  }
 }

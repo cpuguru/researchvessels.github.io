@@ -24,7 +24,7 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok diff added/.test(lib.out)&&/ok future not deleted/.test(lib.out)&&/ok cheap match/.test(lib.out)
   &&/ok mfp nested in-port dates/.test(lib.out),lib.out.slice(-800));
 
-for(const script of ['import_schedule_r2r.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','check_schedules.py','build_schedules.py']){
+for(const script of ['import_schedule_r2r.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
   ok(script+' --self-test passes',r.code===0&&/SELF-TEST OK/.test(r.out),r.out.slice(-400));
 }
@@ -110,6 +110,94 @@ ok('generated vessel pages link to the Ships tab',
   &&/schedule\.html\?kind=ship&amp;ship=MV-0423/.test(readFileSync(root+'vessels/MV-0423.html','utf8')));
 ok('wrapper is stdlib and mentions Windows',/subprocess/.test(readFileSync(root+'tools/check_schedules.py','utf8'))&&/Windows/.test(readFileSync(root+'tools/check_schedules.py','utf8'))&&!/import requests/.test(readFileSync(root+'tools/check_schedules.py','utf8')));
 
+function loadJsonDir(rel){
+  const dir=root+rel;
+  const out=[];
+  for(const name of readdirSync(dir)){
+    if(!/^[0-9]{4}\.json$/.test(name))continue;
+    const doc=JSON.parse(readFileSync(dir+name,'utf8'));
+    for(const e of doc.entries||[])out.push(e);
+  }
+  return out;
+}
+function day10(v){return String(v||'').slice(0,10);}
+function rangesOverlap(a,b){
+  const a0=day10(a.start),a1=day10(a.end)||a0,b0=day10(b.start),b1=day10(b.end)||b0;
+  if(!a0||!b0)return false;
+  return a0<=b1&&b0<=a1;
+}
+const vessels=JSON.parse(readFileSync(root+'data/vessels.json','utf8'));
+const vesselIds=new Set(vessels.filter(v=>v&&v.id).map(v=>v.id));
+const intlRows=loadJsonDir('data/schedules/intl/');
+const usRows=loadJsonDir('data/schedules/');
+const bshRows=intlRows.filter(e=>String(e.id||'').startsWith('bsh:')||String(e.id||'').startsWith('ifremer:'));
+const mfpRows=intlRows.filter(e=>!String(e.id||'').startsWith('bsh:')&&!String(e.id||'').startsWith('ifremer:'));
+const bySourceYear={};
+for(const e of bshRows){
+  const src=String(e.id).startsWith('bsh:')?'bsh':'ifremer';
+  const year=day10(e.start).slice(0,4);
+  const key=src+' '+year;
+  bySourceYear[key]=(bySourceYear[key]||0)+1;
+}
+const wantCounts={
+  'ifremer 2018':274,'ifremer 2019':280,'ifremer 2020':202,'ifremer 2021':309,'ifremer 2022':333,
+  'ifremer 2023':312,'ifremer 2024':274,'ifremer 2025':260,'ifremer 2026':273,'bsh 2026':25,'bsh 2027':140
+};
+const intlIdxEarly=JSON.parse(readFileSync(root+'data/schedules/intl/index.json','utf8'));
+const srcById=Object.fromEntries((intlIdxEarly.sources||[]).map(s=>[s.id,s]));
+const badVessel=bshRows.filter(e=>!vesselIds.has((e.asset||{}).id));
+const dupIds=bshRows.map(e=>e.id).filter((id,i,arr)=>arr.indexOf(id)!==i);
+const byAsset=new Map();
+for(const e of mfpRows.concat(usRows)){
+  const id=(e.asset||{}).id;
+  if(!id)continue;
+  if(!byAsset.has(id))byAsset.set(id,[]);
+  byAsset.get(id).push(e);
+}
+const overlapHits=[];
+for(const e of bshRows){
+  const id=(e.asset||{}).id;
+  for(const other of byAsset.get(id)||[]){
+    if(rangesOverlap(e,other))overlapHits.push(e.id+' '+other.id);
+  }
+}
+function leafReviewed(tr){
+  if(!tr||typeof tr!=='object')return true;
+  if(tr.method)return tr.reviewed!==false;
+  return Object.values(tr).some(leaf=>leaf&&leaf.reviewed===false)?false:true;
+}
+const unmarked=bshRows.filter(e=>{
+  const hasEn=e.title_en||e.notes_en||e.purpose_en;
+  if(!hasEn)return false;
+  return leafReviewed(e.translation);
+});
+const hidden=bshRows.filter(e=>e.display===false||e.hidden_reason);
+const yards=bshRows.filter(e=>e.entry_kind==='shipyard');
+const bothNotes=bshRows.filter(e=>e.notes&&e.notes.includes('Theme:')&&e.notes.includes('Work:'));
+ok('BSH and Ifremer row counts match the signed-off draft',
+  bshRows.length===2682
+  &&Object.keys(wantCounts).every(k=>bySourceYear[k]===wantCounts[k])
+  &&Object.keys(bySourceYear).length===Object.keys(wantCounts).length
+  &&bshRows.filter(e=>e.id.startsWith('bsh:')).length===165
+  &&bshRows.filter(e=>e.id.startsWith('ifremer:')).length===2517
+  &&bshRows.filter(e=>e.confidence==='manual').length===20
+  &&yards.length===115&&yards.every(e=>e.id.startsWith('ifremer:')),
+  {n:bshRows.length,bySourceYear,manual:bshRows.filter(e=>e.confidence==='manual').length,yards:yards.length});
+ok('BSH and Ifremer sources carry credit and a link',
+  srcById.bsh&&srcById.bsh.credit&&srcById.bsh.url==='https://www2.bsh.de/aktdat/dod/fahrtplanung/'
+  &&Array.isArray(srcById.bsh.scheduler_ids)&&srcById.bsh.scheduler_ids.includes('de.bsh')
+  &&srcById.ifremer&&srcById.ifremer.credit&&srcById.ifremer.url==='https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers'
+  &&srcById.ifremer.scheduler_ids&&srcById.ifremer.scheduler_ids.includes('fr.ifremer')
+  &&/Source page/.test(js)&&/src\.credit/.test(js)&&/target:'_blank'/.test(js)&&/rel:'noopener'/.test(js));
+ok('machine English on BSH and Ifremer rows is marked unreviewed',
+  unmarked.length===0&&bshRows.some(e=>e.notes_en)&&bshRows.some(e=>e.title_en)
+  &&/unreviewed/.test(js)&&/englishLine/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
+ok('shipyard rows stay visible and every BSH or Ifremer vessel id is in the directory',
+  hidden.length===0&&badVessel.length===0&&dupIds.length===0&&overlapHits.length===0
+  &&readFileSync(root+'map.html','utf8').includes("row.entry_kind==='shipyard'")
+  &&readFileSync(root+'data/review/schedules_bsh_ifremer_refresh.json','utf8').includes('not cancelled'),
+  {hidden:hidden.length,badVessel:badVessel.slice(0,5),dupIds:dupIds.slice(0,5),overlaps:overlapHits.slice(0,5)});
+
 const wf=existsSync(root+'.github/workflows')?readdirSync(root+'.github/workflows'):[];
 ok('no CI or scheduled workflow for schedule import',wf.every(f=>!/schedule/i.test(f)));
 
@@ -143,7 +231,7 @@ const live=await waitEv(`(()=>{
   const listText=document.getElementById('sched-list')?.innerText||'';
   const u=new URL(location.href);
   const checked=!!document.getElementById('sched-intl')?.checked;
-  if(!checked||u.searchParams.get('intl')!=='1'||!listText.includes('English:')||dataRows<${expectIntlShipRows})throw new Error('intl default');
+  if(!checked||u.searchParams.get('intl')!=='1'||!listText.includes('English:')||dataRows<${expectIntlShipRows})throw new Error('intl default checked='+checked+' intl='+u.searchParams.get('intl')+' english='+listText.includes('English:')+' rows='+dataRows+' need='+${expectIntlShipRows});
   return {
     h1:document.querySelector('h1')?.textContent,
     tabs,
@@ -717,6 +805,43 @@ const usShip=await ev(`(()=>{
 })()`);
 ok('a US ship keeps the page default on, and the ship filter still limits the rows',
   usShip&&usShip.checked===true&&usShip.intl==='1'&&usShip.scripts&&!usShip.english&&usShip.rows>0&&usShip.rows<expectIntlShipRows,usShip);
+
+const yardRow=bshRows.find(e=>e.entry_kind==='shipyard'&&e.notes_en&&e.notes&&e.notes.includes('Theme:')&&e.notes.includes('Work:'));
+const yardYear=yardRow?day10(yardRow.start).slice(0,4):'';
+const yardShip=yardRow&&yardRow.asset?yardRow.asset.id:'';
+const yardTitle=yardRow&&yardRow.title?yardRow.title:'';
+const yardStart=yardRow?day10(yardRow.start):'';
+const cardHit=Object.entries(intlIdxEarly.ships||{}).map(([vid,preview])=>{
+  const rows=[...(preview.next||[]),...(preview.recent||[])];
+  const row=rows.find(r=>r.title_en_unreviewed&&r.title_en);
+  return row?{vid,title:row.title_en}:null;
+}).find(Boolean);
+const cardHtml=cardHit&&existsSync(root+'vessels/'+cardHit.vid+'.html')?readFileSync(root+'vessels/'+cardHit.vid+'.html','utf8'):'';
+ok('a vessel card marks an unreviewed English title',
+  !!cardHit&&cardHtml.includes(cardHit.title)&&cardHtml.includes(', unreviewed'),cardHit&&cardHit.vid);
+await nav('schedule.html?kind=ship&ship='+encodeURIComponent(yardShip)+'&year='+yardYear+'&intl=1',3000);
+const yardPage=await ev(`(()=>{
+  const text=document.getElementById('sched-list')?.innerText||'';
+  const box=document.getElementById('sched-source-list');
+  const links=[...document.querySelectorAll('#sched-source-list a')].map(a=>({href:a.getAttribute('href')||'',t:a.target,r:a.getAttribute('rel')||''}));
+  return {
+    title:text.includes(${JSON.stringify(yardTitle)}),
+    start:text.includes(${JSON.stringify(yardStart)}),
+    unreviewed:text.includes('(unreviewed)'),
+    theme:text.includes('Theme:'),
+    work:text.includes('Work:'),
+    english:text.includes('English:'),
+    bsh:/BSH/.test(box?box.textContent:''),
+    ifremer:/Ifremer/.test(box?box.textContent:''),
+    links
+  };
+})()`);
+ok('a shipyard row stays on the schedule with unreviewed English and source links',
+  yardPage&&yardPage.title&&yardPage.start&&yardPage.unreviewed&&yardPage.theme&&yardPage.work&&yardPage.english
+  &&yardPage.bsh&&yardPage.ifremer
+  &&yardPage.links.some(a=>a.href.includes('bsh.de')&&a.t==='_blank'&&/noopener/.test(a.r))
+  &&yardPage.links.some(a=>a.href.includes('flotteoceanographique.fr')&&a.t==='_blank'&&/noopener/.test(a.r)),
+  {ship:yardShip,year:yardYear,title:yardTitle,page:yardPage});
 
 await viewport(375,800,true);
 await nav('schedule.html',2000);

@@ -1,0 +1,5 @@
+{
+ "schema": "rv-bsh-ifremer-refresh/1",
+ "note": "Planned, tentative, or confirmed rows missing from a later BSH or Ifremer snapshot stay, with status tentative, and are not cancelled. source.last_seen stays at the previous snapshot. Completed and already cancelled rows that leave a snapshot are not kept. The first import has no previous snapshot.",
+ "missing": []
+}

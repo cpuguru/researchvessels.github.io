@@ -1,0 +1,13 @@
+{
+ "schema": "rv-bsh-ifremer-excluded/1",
+ "note": "Idle in port and waiting rows are not imported. The signed-off draft left out Ifremer quay logistics (port_period, 1222) and waiting (standby, 411), plus 35 mobilization-only campaigns, 8 placeholders, 5 span mismatches, and 1 unknown type. Month-only rows are not given a day. None were in the signed-off draft. Shipyard rows are kept and shown on the schedule. They are not drawn as map cruise tracks.",
+ "counts": {
+  "port_period": 1222,
+  "standby": 411,
+  "mob_demob_only": 35,
+  "placeholder": 8,
+  "span_mismatch": 5,
+  "unknown_type": 1,
+  "month_only": 0
+ }
+}

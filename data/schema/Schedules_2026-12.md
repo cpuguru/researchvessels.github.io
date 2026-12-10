@@ -75,6 +75,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 | West Coast Van Pool public iCal | `tools/import_schedule_wcvp.py` | Page: `https://marineops.oregonstate.edu/west-coast-van-pool` |
 | East Coast Van Pool PDFs | `tools/import_schedule_ecvp.py` | Gantt PDFs. Signals stored. No entries invented |
 | MFP Europe, CSIRO, AIMS | `tools/import_schedule_mfp_intl.py` | Separate intl shards. See below |
+| BSH Fahrtplanung and Ifremer fleet calendars | `tools/import_schedule_bsh_ifremer.py` | Same intl shards. See below |
 
 ## International MFP
 
@@ -89,6 +90,24 @@ A planned, tentative, or confirmed row that is missing from a later snapshot sta
 Non-English free text keeps the original and adds English in `title_en`, `purpose_en`, `project_en`, or `kind_label_en`, with `translation.method` `machine` and `translation.reviewed` false. Vessel names, personal names, and institution or programme names are not translated. The pairs are in `data/review/schedules_intl_translations.md`. Port values in this snapshot are place names and are not translated.
 
 `license_note` is `No reuse terms stated by <operator>; source credited with link` unless a page states a licence. These pages did not.
+
+## BSH and Ifremer
+
+BSH ship pages and the Ifremer fleet calendars are imported by `tools/import_schedule_bsh_ifremer.py` into the same `data/schedules/intl/` year files as MFP. The site build does not fetch those pages and does not call a language model. Translations are the machine strings stored in `data/sources/schedules/bsh_ifremer_phrases.json`.
+
+Cruise `start` and `end` are sea days. Mobilization and demobilization days are not part of the cruise span. Transit, maintenance, and shipyard rows are not trimmed. Idle in port and waiting rows are not imported. A date that is only a month is not given a day. Status is `completed` when the end date is before the import date, otherwise `planned`.
+
+Shipyard rows stay in the year files and are shown on the schedule page and on vessel pages. `map.html` drops `entry_kind` `shipyard` in `scheduleCruiseCandidate` before a schedule row can become a cruise track.
+
+File-level credit lives on `sources[]` in `data/schedules/intl/index.json`. BSH and Ifremer items add `credit` (the publisher sentence) and `scheduler_ids` (the scheduling organisations covered by that publisher). `url` is the link back. `assets/schedule.js` prints the credit and a Source page link.
+
+`title_en` and `notes_en` are machine translations with `translation.reviewed` false. The schedule page shows them beside the original and marks them unreviewed. Ifremer `notes` keep both `Theme:` (short theme) and `Work:` (long description). Vessel names, personal names, and institution names are not translated. Chief scientist values are the printed name and institution only.
+
+A later refresh must not delete a planned, tentative, or confirmed row that the new snapshot omits. The importer keeps that row, sets status to `tentative`, and does not cancel it. `source.last_seen` stays at the previous snapshot. The row is listed in `data/review/schedules_bsh_ifremer_refresh.json`. Completed and already cancelled rows that leave a snapshot are not kept. The first import has an empty missing list.
+
+Vessel ids come only from `data/sources/schedules/bsh_ifremer_aliases.json`. The fetch hashes for the signed-off snapshot are in `data/sources/schedules/bsh_ifremer_manifest.json`. Raw HTML is not stored.
+
+`--check` on this importer compares the prepared rows with the committed staging file. It does not fetch. `--fetch` is the only mode that uses the network, and it writes into a directory you pass, not into the repo. `tools/check_schedules.py` does not run this importer, so an offline MFP check does not need the BSH or Ifremer pages.
 
 ## Change detection
 

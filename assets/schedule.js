@@ -183,6 +183,30 @@
       document.head.append(s);
     });
   }
+  function translationLeaf(entry, field){
+    const tr=entry&&entry.translation;
+    if(!tr||typeof tr!=='object')return null;
+    if(tr.method)return tr;
+    const leaf=tr[field];
+    return leaf&&typeof leaf==='object'?leaf:null;
+  }
+  function englishLine(entry, field, text){
+    if(!text)return '';
+    const id=String(entry&&entry.id||'');
+    const ours=id.startsWith('bsh:')||id.startsWith('ifremer:');
+    const leaf=translationLeaf(entry, field);
+    const mark=ours&&leaf&&leaf.reviewed===false?' (unreviewed)':'';
+    return 'English: '+text+mark;
+  }
+  function lineNodes(text){
+    const parts=String(text).split('\n');
+    const kids=[];
+    parts.forEach((line,i)=>{
+      if(i)kids.push(h('br'));
+      kids.push(line);
+    });
+    return kids;
+  }
   function chiefText(entry){
     const cs=entry.chief_scientist;
     if(!cs)return '';
@@ -302,7 +326,8 @@
       const q=state.q.toLowerCase();
       const blob=[assetLabel(entry),entry.title,entry.entry_kind,entry.status,entry.cruise_id,entry.r2r_cruise_id,
         portText((entry.ports||{}).depart),portText((entry.ports||{}).arrive),a.name_as_published,a.id,
-        hostLabel(entry),entry.ship_id,entry.pi,entry.title_en,entry.purpose_en,chiefText(entry)].join(' ').toLowerCase();
+        hostLabel(entry),entry.ship_id,entry.pi,entry.title_en,entry.purpose_en,entry.notes,entry.notes_en,
+        chiefText(entry)].join(' ').toLowerCase();
       if(blob.indexOf(q)<0)return false;
     }
     return true;
@@ -376,6 +401,8 @@
       const label=src.id||src.file||'source';
       p.append(h('strong',{},String(label)),' · ',String(src.entries||0),' entries');
       if(src.license_note)p.append('. ',String(src.license_note));
+      if(src.credit)p.append(' ',String(src.credit),'.');
+      if(src.url)p.append(' ',h('a',{href:String(src.url),target:'_blank',rel:'noopener'},'Source page'));
       bits.push(p);
     });
     todos.forEach(t=>{
@@ -435,8 +462,12 @@
     const from=portText(ports.depart);
     const to=portText(ports.arrive);
     const route=from||to?(from||'?')+' to '+(to||'?'):'';
+    const titleEn=englishLine(entry,'title',entry.title_en);
+    const notesEn=englishLine(entry,'notes',entry.notes_en);
     return h('td',{},title,
-      entry.title_en?h('div',{class:'small text-body-secondary'},'English: '+entry.title_en):null,
+      titleEn?h('div',{class:'small text-body-secondary'},titleEn):null,
+      entry.notes?h('div',{class:'small'},lineNodes(entry.notes)):null,
+      notesEn?h('div',{class:'small text-body-secondary'},lineNodes(notesEn)):null,
       route?h('div',{class:'small text-body-secondary'},route):null,
       entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en):null,
       requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,

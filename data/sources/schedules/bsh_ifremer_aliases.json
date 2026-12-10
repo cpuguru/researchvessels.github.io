@@ -1,0 +1,224 @@
+{
+ "schema": "rv-bsh-ifremer-aliases/1",
+ "note": "Reviewed name table for the BSH hub and the Ifremer calendars. Matching uses only this table. asset.name_as_published stays as printed. A null id would be a reviewed non-match. Ambiguous names that are not listed stay unmatched. Evidence for each id is in the note. Checked against main on 2026-12-10.",
+ "scheduler_ids": {
+  "de.geomar": "GEOMAR Helmholtz Centre for Ocean Research Kiel. Alkor and Littorina (scheduling organisation printed on the BSH pages).",
+  "de.awi": "Alfred Wegener Institute. Polarstern and Heincke.",
+  "de.ldf": "Leitstelle Deutsche Forschungsschiffe, Hamburg. Maria S. Merian.",
+  "de.thuenen": "Thuenen Institute. Walther Herwig III, Clupea and Solea.",
+  "de.bsh": "Federal Maritime and Hydrographic Agency (BSH). Wega, Deneb, Atair, Komet and Capella.",
+  "fr.ifremer": "French oceanographic fleet calendar operated by Ifremer."
+ },
+ "ships": [
+  {
+   "name": "Alkor",
+   "id": "MV-0046",
+   "scheduler_id": "de.geomar",
+   "operator": "GEOMAR",
+   "note": "BSH page prints length 54,59 m and call sign DBND. Directory MV-0046 Alkor (1990, 54.6 m, GEOMAR). MV-1429 Alkor (1966) is out of service."
+  },
+  {
+   "name": "Heincke",
+   "id": "MV-0401",
+   "scheduler_id": "de.awi",
+   "operator": "Alfred Wegener Institute (AWI)",
+   "note": "BSH page prints length 55,2 m, call sign DBCK. Directory MV-0401 Heincke 55.0 m, AWI."
+  },
+  {
+   "name": "Polarstern",
+   "id": "MV-0822",
+   "scheduler_id": "de.awi",
+   "operator": "Alfred Wegener Institute (AWI)",
+   "note": "BSH page prints length 118 m, call sign DBLK. Directory MV-0822 Polarstern 118.0 m, AWI."
+  },
+  {
+   "name": "Maria S. Merian",
+   "id": "MV-0602",
+   "scheduler_id": "de.ldf",
+   "operator": "Leitstelle Deutsche Forschungsschiffe (LDF)",
+   "note": "BSH page prints length 94,76 m, call sign DBBT. Directory MV-0602 Maria S. Merian 94.8 m. Scheduling organisation printed on the page is the LDF."
+  },
+  {
+   "name": "Walther Herwig III",
+   "id": "MV-1130",
+   "scheduler_id": "de.thuenen",
+   "operator": "Thuenen Institute",
+   "note": "BSH page prints length 64,5 m, GT 2131. Directory MV-1130 Walther Herwig III GT 2131 (directory length 63.1 m). MV-1354 Walther Herwig II is out of service."
+  },
+  {
+   "name": "Clupea",
+   "id": "MV-0217",
+   "scheduler_id": "de.thuenen",
+   "operator": "Thuenen Institute",
+   "note": "BSH page prints length 28,80 m, call sign DBFM, Thuenen Institute for Baltic Sea Fisheries. Directory MV-0217 Clupea 28.8 m, built 2014, Thuenen. MV-0218 Clupea (Germany) is 17.6 m and is not this ship."
+  },
+  {
+   "name": "Solea",
+   "id": "MV-1000",
+   "scheduler_id": "de.thuenen",
+   "operator": "Thuenen Institute",
+   "note": "BSH page prints length 42,74 m, call sign DBFH. Directory MV-1000 Solea 42.7 m, Thuenen."
+  },
+  {
+   "name": "Littorina",
+   "id": "MV-0576",
+   "scheduler_id": "de.geomar",
+   "operator": "GEOMAR",
+   "note": "BSH page prints length 29,5 m, call sign DLMG. Directory MV-0576 Littorina 29.8 m, GEOMAR."
+  },
+  {
+   "name": "Wega",
+   "id": "MV-1135",
+   "scheduler_id": "de.bsh",
+   "operator": "BSH (Federal Maritime and Hydrographic Agency)",
+   "note": "BSH page prints length 52,06 m, GT 969. Directory MV-1135 Wega 52.0 m, GT 969."
+  },
+  {
+   "name": "Deneb",
+   "id": "MV-0258",
+   "scheduler_id": "de.bsh",
+   "operator": "BSH (Federal Maritime and Hydrographic Agency)",
+   "note": "BSH page prints length 52,05 m, GT 969. Directory MV-0258 Deneb 51.9 m, GT 969."
+  },
+  {
+   "name": "Atair",
+   "id": "MV-0108",
+   "scheduler_id": "de.bsh",
+   "operator": "BSH (Federal Maritime and Hydrographic Agency)",
+   "note": "BSH page prints length 75,01 m, GT 3134. Directory MV-0108 Atair (IV) is 75.0 m, built 2021, BSH. MV-0107 Atair is 51.4 m (1987) and MV-1430 Atair (1962) is out of service, so neither matches the page."
+  },
+  {
+   "name": "Komet",
+   "id": "MV-0532",
+   "scheduler_id": "de.bsh",
+   "operator": "BSH (Federal Maritime and Hydrographic Agency)",
+   "note": "BSH page prints length 64,20 m, GT 1482. Directory MV-0532 Komet (2) is 64.2 m, GT 1482. MV-1431 Komet (1969) is out of service."
+  },
+  {
+   "name": "Capella",
+   "id": "MV-0181",
+   "scheduler_id": "de.bsh",
+   "operator": "BSH (Federal Maritime and Hydrographic Agency)",
+   "note": "BSH page prints length 43,2 m. Directory MV-0181 Capella 43.2 m, BSH."
+  },
+  {
+   "name": "Pourquoi pas ?",
+   "id": "MV-0826",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0826 Pourquoi pas? (Ifremer / Genavir). Name differs only by a space and punctuation."
+  },
+  {
+   "name": "L'Atalante",
+   "id": "MV-0544",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0544 L'Atalante (Ifremer / Genavir)."
+  },
+  {
+   "name": "Thalassa",
+   "id": "MV-1060",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-1060 Thalassa (Ifremer / Genavir)."
+  },
+  {
+   "name": "Marion Dufresne",
+   "id": "MV-0605",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0605 Marion Dufresne. Listed on the Ifremer fleet calendar."
+  },
+  {
+   "name": "Alis",
+   "id": "MV-0045",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0045 Alis (IRD Bretagne, out of service). Listed on the Ifremer fleet calendar in 2018 to 2022."
+  },
+  {
+   "name": "Antea",
+   "id": "MV-0066",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0066 Antea (Ifremer / Genavir)."
+  },
+  {
+   "name": "L'Europe",
+   "id": "MV-0545",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0545 L'Europe (Ifremer / Genavir)."
+  },
+  {
+   "name": "Tethys 2",
+   "id": "MV-1059",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-1059 Tethys II (Ifremer / Genavir). Printed as Tethys 2."
+  },
+  {
+   "name": "Thalia",
+   "id": "MV-1061",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-1061 Thalia (Ifremer / Genavir)."
+  },
+  {
+   "name": "Cotes de la manche",
+   "id": "MV-0240",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0240 Cotes de la Manche (Ifremer / Genavir). Printed without accent."
+  },
+  {
+   "name": "Haliotis",
+   "id": "MV-1434",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-1434 Haliotis (Genavir)."
+  },
+  {
+   "name": "Anita Conti",
+   "id": "MV-0061",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0061 Anita Conti (Ifremer / Genavir)."
+  },
+  {
+   "name": "Alfred Merlin",
+   "id": "MV-1256",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-1256 ALFRED MERLIN (France, built 2022). Listed once in the 2025 calendar."
+  },
+  {
+   "name": "Sarmiento de Gamboa",
+   "id": "MV-0919",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Spanish CSIC ship MV-0919, listed on the Ifremer calendar for 2020, 2021 and 2023. Same MV id as the MFP alias table (es.csic); here the scheduling source is the Ifremer calendar."
+  },
+  {
+   "name": "Beautemps-Beaupre",
+   "id": "MV-0135",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0135 Beautemps-Beaupre (French Naval Hydrographic and Oceanographic Service). Listed once in 2019."
+  },
+  {
+   "name": "Konprins Haakon",
+   "id": "MV-0539",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Printed as Konprins Haakon in the 2024 calendar. Treated as a misspelling of Kronprins Haakon, directory MV-0539 (Norwegian Polar Institute). The MFP alias table already matches Kronprins Haakon to MV-0539. Confirmed by Doug (A2)."
+  },
+  {
+   "name": "NGCC AMUNDSEN",
+   "id": "MV-0056",
+   "scheduler_id": "fr.ifremer",
+   "operator": "Ifremer",
+   "note": "Directory MV-0056 Amundsen (CCGS), Canada, Amundsen Science. Listed in the 2024 calendar."
+  }
+ ]
+}

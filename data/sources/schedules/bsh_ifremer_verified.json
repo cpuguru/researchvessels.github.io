@@ -1,0 +1,26 @@
+{
+ "schema": "rv-bsh-ifremer-verified/1",
+ "note": "Rows checked against the raw pages in the signed-off draft. confidence is manual. The check was a regex read of the saved pages, not a second visit by the site owner.",
+ "ids": [
+  "bsh:capella:2026",
+  "bsh:komet:2026",
+  "bsh:atair:AT-N13",
+  "bsh:capella:2027",
+  "bsh:deneb:06JX-N13",
+  "bsh:komet:2027",
+  "bsh:wega:06AC-N13",
+  "ifremer:cotes-de-la-manche:18002052:2022-04-22",
+  "ifremer:cotes-de-la-manche:18003698:2025-06-23",
+  "ifremer:tethys-2:18003518:2025-02-20",
+  "ifremer:tethys-2:18002073:2022-10-14",
+  "ifremer:antea:18001909:2023-03-15",
+  "ifremer:thalassa:18003793:2026-10-25",
+  "ifremer:cotes-de-la-manche:18003930:2026-08-18",
+  "ifremer:cotes-de-la-manche:18002573:2023-10-03",
+  "ifremer:tethys-2:18003068:2024-04-21",
+  "ifremer:thalassa:274:2019-04-27",
+  "ifremer:tethys-2:18002481:2023-03-06",
+  "ifremer:thalia:18004177:2026-06-22",
+  "ifremer:l-europe:a2aa140dff8a7bcdeb527a19ce97621564:2025-05-15"
+ ]
+}

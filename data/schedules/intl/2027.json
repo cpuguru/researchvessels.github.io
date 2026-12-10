@@ -1,11 +1,218 @@
 {
  "schema": "rv-schedules/0.1-draft",
  "year": "2027",
- "source": "mfp_intl",
+ "source": "intl",
  "counts": {
-  "entries": 371
+  "entries": 511
  },
  "entries": [
+  {
+   "id": "bsh:atair:AT-N13",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Seeverme\u00dfung",
+   "confidence": "manual"
+  },
+  {
+   "id": "bsh:capella:2027",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0181",
+    "name_as_published": "Capella"
+   },
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Capella.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:32Z",
+    "ingest_method": "html",
+    "sha256": "e5cc83d4a8a188215753f5d2a902c9a9b8b1a6f8bebece47f982534f4eda131c",
+    "last_seen": "2026-12-09T15:20:32Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Marine Geod\u00e4sie, Wracksuche",
+   "title_en": "Marine Geodesy, Wreck Search",
+   "confidence": "manual",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:deneb:06JX-N13",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Seeverme\u00dfung",
+   "confidence": "manual"
+  },
+  {
+   "id": "bsh:komet:2027",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0532",
+    "name_as_published": "Komet"
+   },
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Komet.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:28Z",
+    "ingest_method": "html",
+    "sha256": "730d476a97388d57c0f7b6df7a27db667bbd4bffffa4f9cff82d0e4c7ca2b9d8",
+    "last_seen": "2026-12-09T15:20:28Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Marine Geod\u00e4sie, Wracksuche",
+   "title_en": "Marine Geodesy, Wreck Search",
+   "confidence": "manual",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:wega:06AC-N13",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Seeverme\u00dfung",
+   "confidence": "manual"
+  },
   {
    "id": "mfp:eu:dr-fridtjof-nansen:8ee3g8dc3g7801g4fb3",
    "entry_kind": "port_period",
@@ -872,6 +1079,99 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:maria-s-merian:MSM148-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-01-05",
+   "end": "2027-02-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Mauritius"
+    },
+    "arrive": {
+     "id": "46850",
+     "raw": "Durban"
+    },
+    "via": []
+   },
+   "title": "INDEX26",
+   "project": "INDEX",
+   "chief_scientist": {
+    "name": "Udo Barckhausen",
+    "institution": "Bundesanstalt f\u00fcr Geowi\u00dfenschaften und Rohstoffe, Hannover"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH505",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-01-05",
+   "end": "2027-01-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "title": "Heringslarvensurvey, IHLS, Nordsee (EU)",
+   "title_en": "Herring larvae survey, IHLS, North Sea (EU)",
+   "project": "IHLS",
+   "chief_scientist": {
+    "name": "Norbert Rohlf",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography"
+  },
+  {
    "id": "mfp:eu:dr-fridtjof-nansen:adcaga476gac37g32fb",
    "entry_kind": "cruise",
    "asset": {
@@ -1447,6 +1747,49 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:polarstern:PS158-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-01-09",
+   "end": "2027-02-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic Ocean",
+   "title": "EvoWAIS",
+   "chief_scientist": {
+    "name": "Johann Philipp Klages",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:discovery:d641g53abgc128g4db2",
    "entry_kind": "cruise",
    "asset": {
@@ -1643,6 +1986,107 @@
    }
   },
   {
+   "id": "bsh:clupea:402",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-01-11",
+   "end": "2027-02-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "R\u00fcgen-Herings Akustik-Survey Q1 + Zusatz [Ostsee] ; RHLS",
+   "title_en": "R\u00fcgen-Herring Acoustic Survey Q1 + Additional [Baltic Sea]; RHLS",
+   "project": "HERAS",
+   "chief_scientist": {
+    "name": "Paul Kotterba",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:heincke:HE698",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-01-11",
+   "end": "2027-01-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+   "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+   "chief_scientist": {
+    "name": "Inga Kirstein",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:francisco-de-paula-navarro:d128ge920g68d3g0acc",
    "entry_kind": "cruise",
    "asset": {
@@ -1800,6 +2244,56 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:solea:873",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-01-13",
+   "end": "2027-01-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "title": "Fangtechnik, Nord- oder Ostsee",
+   "title_en": "Fangtechnik, North or East Sea",
+   "project": "GASEEZ",
+   "chief_scientist": {
+    "name": "Juan Santos",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:eu:hans-brattstrom:5636g00b4g9fbeg8319",
@@ -2122,6 +2616,101 @@
    }
   },
   {
+   "id": "bsh:heincke:HE699",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-01-19",
+   "end": "2027-01-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Logistik / Probefahrt",
+   "title_en": "Logistics / Trial run",
+   "chief_scientist": {
+    "name": "Ralf Krocker",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:wega:06AC-M23-Jan",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-01-19",
+   "end": "2027-01-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:au.aims:solander:4febg5b2bg492fgb382",
    "entry_kind": "cruise",
    "asset": {
@@ -2220,6 +2809,51 @@
     "institution": "SYKE"
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH506",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-01-21",
+   "end": "2027-03-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "IBTSQ1, Nordsee (EU)",
+   "project": "IBTS",
+   "chief_scientist": {
+    "name": "Hermann Neumann",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:eu:dr-fridtjof-nansen:1041g8e89g6f4cg07a3",
@@ -3018,6 +3652,50 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:alkor:AL665-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-01-28",
+   "end": "2027-02-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Monitoring",
+   "chief_scientist": {
+    "name": "Michael Naumann",
+    "institution": "Leibniz-Institut f\u00fcr Ostseeforschung, Warnem\u00fcnde"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography"
+  },
+  {
    "id": "mfp:au.aims:cape-ferguson:9f39gd2c9g4580ged12",
    "entry_kind": "port_period",
    "asset": {
@@ -3219,6 +3897,101 @@
     "start": "2026-11-18T00:00:00Z",
     "end": "2027-04-15T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:heincke:HE700",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "arrive": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+   "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+   "chief_scientist": {
+    "name": "Inga Kirstein",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:solea:874",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "SQUID, Nordsee",
+   "project": "GASEEZ",
+   "chief_scientist": {
+    "name": "Daniel Oesterwind",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:eu:angeles-alvarino:0e84g19b3g7394g0f93",
@@ -4014,6 +4787,56 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:heincke:HE701",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-02-08",
+   "end": "2027-02-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "arrive": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Bluehouse / Tierbeschaffung",
+   "title_en": "Bluehouse / Animal procurement",
+   "chief_scientist": {
+    "name": "Eva-Maria Brodte",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:hans-brattstrom:61f1g4f05g4bf6g7cbb",
    "entry_kind": "cruise",
    "asset": {
@@ -4163,6 +4986,51 @@
    "request_window": {
     "start": "2027-02-01T00:00:00Z",
     "end": "2028-11-30T00:00:00Z"
+   }
+  },
+  {
+   "id": "bsh:deneb:06JX-M23-Feb",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-02-09",
+   "end": "2027-02-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
    }
   },
   {
@@ -4623,6 +5491,48 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:maria-s-merian:MSM149-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-02-13",
+   "end": "2027-03-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "46850",
+     "raw": "Durban"
+    },
+    "arrive": {
+     "id": "46770",
+     "raw": "Cape Town"
+    },
+    "via": []
+   },
+   "title": "Agulhas Slide",
+   "chief_scientist": {
+    "name": "Sebastian Krastel",
+    "institution": "Christian-Albrechts Universit\u00e4t zu Kiel"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:tom-crean:ce2bga01ag0540ga1c2",
    "entry_kind": "transit",
    "asset": {
@@ -4664,6 +5574,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL665-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-02-15",
+   "end": "2027-02-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ger\u00e4tetest",
+   "chief_scientist": {
+    "name": "Jens Greinert",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography"
   },
   {
    "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
@@ -5041,6 +5995,50 @@
    }
   },
   {
+   "id": "bsh:solea:875",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-02-17",
+   "end": "2027-03-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "BITS1Q, Ostsee",
+   "chief_scientist": {
+    "name": "Andres Velasco",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
    "id": "mfp:eu:hans-brattstrom:564ag5331g5377gb630",
    "entry_kind": "cruise",
    "asset": {
@@ -5210,6 +6208,50 @@
    }
   },
   {
+   "id": "bsh:alkor:AL666",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-02-20",
+   "end": "2027-03-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Flemming Dahlke",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography"
+  },
+  {
    "id": "mfp:eu:james-cook:8120g3e4ag7cedgbff1",
    "entry_kind": "cruise",
    "asset": {
@@ -5259,6 +6301,50 @@
     "start": "2027-01-01T00:00:00Z",
     "end": "2027-04-30T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:polarstern:PS159",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-02-21",
+   "end": "2027-04-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "via": []
+   },
+   "title": "KrillBIS - Ant.Penins & Islands",
+   "project": "KRILLBIS",
+   "chief_scientist": {
+    "name": "Bettina Meyer",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:eu:angeles-alvarino:004eg1a4bgb1f4g3673",
@@ -5319,6 +6405,56 @@
    }
   },
   {
+   "id": "bsh:clupea:403",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-02-22",
+   "end": "2027-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28848",
+     "raw": "Stralsund"
+    },
+    "arrive": {
+     "id": "28848",
+     "raw": "Stralsund"
+    },
+    "via": []
+   },
+   "title": "RHLS +Zusatz [Ostsee]",
+   "title_en": "RHLS +Additional [Baltic Sea]",
+   "project": "RHLS",
+   "chief_scientist": {
+    "name": "Patrick Polte",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
    "id": "mfp:eu:mytilus:36c1gfd75g6d19gd1f3",
    "entry_kind": "cruise",
    "asset": {
@@ -5359,6 +6495,51 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:littorina:L27-12",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-02-23",
+   "end": "2027-02-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "MB-KBP",
+   "project": "TRANKIEL",
+   "chief_scientist": {
+    "name": "Mariam Perner",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography"
   },
   {
    "id": "mfp:eu:anna-weber-van-bosse:07f8g671cgb75dg7cab",
@@ -5454,6 +6635,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:heincke:HE701/2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Ger\u00e4tetest",
+   "chief_scientist": {
+    "name": "Oliver Wurl",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:eu:francisco-de-paula-navarro:2171g8e1cg6380g1cae",
@@ -5886,6 +7111,56 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:heincke:HE702",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-03-01",
+   "end": "2027-03-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "arrive": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+   "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+   "chief_scientist": {
+    "name": "Inga Kirstein",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:discovery:0d98g511bgb4bag1bd8",
    "entry_kind": "cruise",
    "asset": {
@@ -6122,6 +7397,56 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL667",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-03-03",
+   "end": "2027-03-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ger\u00e4tetest Fishlift",
+   "title_en": "Device test Fishlift",
+   "chief_scientist": {
+    "name": "Femke Thoben",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:au.aims:cape-ferguson:27fdg7b7dg59ffg54f5",
@@ -6580,6 +7905,48 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:maria-s-merian:MSM149-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-03-07",
+   "end": "2027-03-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "46770",
+     "raw": "Cape Town"
+    },
+    "arrive": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "via": []
+   },
+   "title": "Agulhas Slide",
+   "chief_scientist": {
+    "name": "Sebastian Krastel",
+    "institution": "Christian-Albrechts Universit\u00e4t zu Kiel"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:g-o-sars:998cg1cccg28f7g997e",
    "entry_kind": "port_period",
    "asset": {
@@ -6620,6 +7987,100 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL668",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-03-08",
+   "end": "2027-03-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Fisch\u00f6kologie",
+   "chief_scientist": {
+    "name": "Hanna Rudnick",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH507",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-03-08",
+   "end": "2027-03-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Fangtechnik, Nordsee",
+   "title_en": "Fangtechnik, North Sea",
+   "chief_scientist": {
+    "name": "Daniel Stepputtis",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:eu:angeles-alvarino:92cdgdfc4g1ea3gd674",
@@ -6865,6 +8326,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:heincke:HE703",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-03-09",
+   "end": "2027-03-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "German Bight North Sea",
+   "title": "AppMaRes (Applied Marine Resources)",
+   "chief_scientist": {
+    "name": "Thomas Badewien",
+    "institution": "Institut f\u00fcr Chemie und Biologie des Meeres"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:eu:prinsesse-ingrid-alexandra:4981gb16ag1e76g7aa9",
@@ -7421,6 +8926,50 @@
    }
   },
   {
+   "id": "bsh:alkor:AL669-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-03-15",
+   "end": "2027-03-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Florian Scholz",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Chemical oceanography"
+  },
+  {
    "id": "mfp:eu:hans-brattstrom:8359g24f4g0241g493f",
    "entry_kind": "cruise",
    "asset": {
@@ -7519,6 +9068,96 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:atair:AT-M31-M\u00e4rz",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-03-16",
+   "end": "2027-03-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Chemische Ozeanographie",
+   "title_en": "Chemical Oceanography",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:wega:06AC-M23-M\u00e4rz",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-03-16",
+   "end": "2027-03-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
   },
   {
    "id": "mfp:eu:anna-weber-van-bosse:7218g617bg030bg2790",
@@ -7632,6 +9271,94 @@
    }
   },
   {
+   "id": "bsh:heincke:HE704",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-03-18",
+   "end": "2027-03-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "LTER Benthos",
+   "project": "LTER BENTHOS",
+   "chief_scientist": {
+    "name": "Jan Beermann",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:littorina:L27-19",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-03-18",
+   "end": "2027-03-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "OLTACor",
+   "chief_scientist": {
+    "name": "Mariam Perner",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:sarmiento-de-gamboa:c731gfa3bg4828g7208",
    "entry_kind": "port_period",
    "asset": {
@@ -7716,6 +9443,49 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL669-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ger\u00e4tetest",
+   "chief_scientist": {
+    "name": "Jens Greinert",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:eu:johan-hjort:447fga385ged7bg6bad",
@@ -8724,6 +10494,99 @@
    }
   },
   {
+   "id": "bsh:heincke:HE705",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-03-31",
+   "end": "2027-04-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+   "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+   "chief_scientist": {
+    "name": "Inga Kirstein",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:littorina:L27-20",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-03-31",
+   "end": "2027-04-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Loggert",
+   "chief_scientist": {
+    "name": "Christian Lieberum",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:dr-fridtjof-nansen:7e13g6c19g5170gf7f2",
    "entry_kind": "port_period",
    "asset": {
@@ -8882,6 +10745,48 @@
     "start": "2027-04-01T00:00:00Z",
     "end": "2027-04-19T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:maria-s-merian:MSM150",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-04-01",
+   "end": "2027-05-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Mindelo"
+    },
+    "via": []
+   },
+   "title": "AUTOBOT I",
+   "chief_scientist": {
+    "name": "Ingo Grevemeyer",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:au.aims:cape-ferguson:2881gc0b0g9610g4b58",
@@ -9672,6 +11577,139 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:alkor:AL670",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-04-06",
+   "end": "2027-04-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Fisch\u00f6kologie",
+   "chief_scientist": {
+    "name": "Hanna Rudnick",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:atair:AT-M23-April",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-04-06",
+   "end": "2027-04-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:heincke:HE706",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-04-06",
+   "end": "2027-04-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea German Bight",
+   "title": "HEART",
+   "chief_scientist": {
+    "name": "Gernot Nehrke",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:hans-brattstrom:5c9dg72cag978eg859a",
    "entry_kind": "transit",
    "asset": {
@@ -9977,6 +12015,56 @@
    }
   },
   {
+   "id": "bsh:alkor:AL671",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-04-11",
+   "end": "2027-04-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "zweite Fahrtleitung: Dr. Helmke Hepach",
+   "title_en": "Second voyage leadership: Dr. Helmke Hepach",
+   "chief_scientist": {
+    "name": "Anja Engel",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:angeles-alvarino:ef5fgd36bga4efg78dd",
    "entry_kind": "cruise",
    "asset": {
@@ -10104,6 +12192,49 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:littorina:L27-22",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-04-12",
+   "end": "2027-04-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "SeaStore 2 / ZOBLUC",
+   "chief_scientist": {
+    "name": "Esther Thomsen",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:eu:aranda:d1f5gb944gc26fg6e36",
@@ -10566,6 +12697,50 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:heincke:HE707",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-04-16",
+   "end": "2027-04-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "German Bight North Sea",
+   "title": "HE-edu",
+   "chief_scientist": {
+    "name": "Wilken-Jon von Appen",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:angeles-alvarino:03eegbab3gfa74g3bcc",
    "entry_kind": "cruise",
    "asset": {
@@ -10929,6 +13104,49 @@
    }
   },
   {
+   "id": "bsh:littorina:L27-23",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-04-19",
+   "end": "2027-04-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "SCHUFI",
+   "chief_scientist": {
+    "name": "Christopher Monk",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:g-o-sars:f4dfg2810g4567gd60d",
    "entry_kind": "cruise",
    "asset": {
@@ -11106,6 +13324,51 @@
    }
   },
   {
+   "id": "bsh:atair:AT-M33M34-April",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-04-20",
+   "end": "2027-04-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Marine Sedimente",
+   "title_en": "Marine Sediments",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:eu:discovery:c29eg25beg0a14g1821",
    "entry_kind": "cruise",
    "asset": {
@@ -11156,6 +13419,89 @@
     "start": "2026-10-01T00:00:00Z",
     "end": "2026-11-01T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:alkor:AL672-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-04-21",
+   "end": "2027-04-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "IMBOMPA - Improved Monitoring of Baltic Offshore Marine Protected Areas",
+   "chief_scientist": {
+    "name": "Jens Greinert",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:polarstern:PS160-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-04-21",
+   "end": "2027-05-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "via": []
+   },
+   "title": "AWI Bathy",
+   "project": "KRILLBIS",
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:au.aims:solander:8ed2gf7d7ge7b8g73e7",
@@ -11718,6 +14064,50 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:heincke:HE708",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-04-28",
+   "end": "2027-05-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "MARGEO",
+   "chief_scientist": {
+    "name": "Niko Lahajnar",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:prinsesse-ingrid-alexandra:19bdge488g8d4eg184e",
    "entry_kind": "port_period",
    "asset": {
@@ -11766,6 +14156,49 @@
     "lang": "no",
     "reviewed": false
    }
+  },
+  {
+   "id": "bsh:alkor:AL672-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-04-29",
+   "end": "2027-05-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "IMBOMPA - Improved Monitoring of Baltic Offshore Marine Protected Areas",
+   "chief_scientist": {
+    "name": "Christopher Monk",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:eu:prinsesse-ingrid-alexandra:6f8cg3c80gcda5g390c",
@@ -12208,6 +14641,49 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:littorina:L27-25",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-05-02",
+   "end": "2027-05-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "ElbeXtreme",
+   "chief_scientist": {
+    "name": "Eric Achterberg",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:angeles-alvarino:32e6g1dabg0f20g8f79",
    "entry_kind": "cruise",
    "asset": {
@@ -12264,6 +14740,56 @@
     "start": "2027-04-01T00:00:00Z",
     "end": "2027-05-16T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH508",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-05-03",
+   "end": "2027-05-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Sprottenakustik, Ostsee",
+   "title_en": "Sprotten acoustic, Baltic Sea",
+   "chief_scientist": {
+    "name": "Paul Kotterba",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:au.csiro:investigator:ffb9ga80cg57d3gab5c",
@@ -12460,6 +14986,51 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:deneb:06JX-M23-Mai",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-05-04",
+   "end": "2027-05-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
   },
   {
    "id": "mfp:au.aims:cape-ferguson:ca97g5522ga661g350a",
@@ -13143,6 +15714,49 @@
    }
   },
   {
+   "id": "bsh:alkor:AL672-3",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-05-09",
+   "end": "2027-05-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "IMBOMPA - Improved Monitoring of Baltic Offshore Marine Protected Areas",
+   "chief_scientist": {
+    "name": "Felix Mittermayer-Schmittmann",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:dr-fridtjof-nansen:6cd0ge00bgb534gc0a5",
    "entry_kind": "cruise",
    "asset": {
@@ -13201,6 +15815,56 @@
    }
   },
   {
+   "id": "bsh:heincke:HE709",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-05-10",
+   "end": "2027-05-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "arrive": {
+     "id": "30930",
+     "raw": "Helgoland"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schnittfahrt / Nothilfe Uth\u00f6rn",
+   "title_en": "Cutting voyage / Emergency assistance Uth\u00f6rn",
+   "chief_scientist": {
+    "name": "Inga Kirstein",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:eu:prinsesse-ingrid-alexandra:9a18gd567g3a0ag70ea",
    "entry_kind": "transit",
    "asset": {
@@ -13242,6 +15906,55 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:solea:876",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-05-11",
+   "end": "2027-05-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "IMIS-\u00dcbung, Nordsee",
+   "title_en": "IMIS training, North Sea",
+   "chief_scientist": {
+    "name": "Pedro Nogueira",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Fischerei\u00f6kologie"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
   },
   {
    "id": "mfp:au.csiro:investigator:4f08gc47cgd74cg40f9",
@@ -13590,6 +16303,50 @@
     "start": "2026-04-13T00:00:00Z",
     "end": "2026-10-01T00:00:00Z"
    }
+  },
+  {
+   "id": "bsh:polarstern:PS160-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-05-15",
+   "end": "2027-05-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Punta Arenas"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic Ocean",
+   "title": "WASCAL-IV",
+   "chief_scientist": {
+    "name": "Bj\u00f6rn Fiedler",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:eu:johan-hjort:31b0g18ecg94ecgff0e",
@@ -13988,6 +16745,139 @@
    }
   },
   {
+   "id": "bsh:deneb:06JX-S24-Mai",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-05-18",
+   "end": "2027-05-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Nautisch-technische Forschung",
+   "title_en": "Marine technical research",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:solea:877",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-05-18",
+   "end": "2027-05-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "AWZ, Nordsee",
+   "chief_scientist": {
+    "name": "Holger Haslob",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:wega:06AC-M23-Mai",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-05-18",
+   "end": "2027-05-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:eu:g-o-sars:51f2g35f9gf62dgdae8",
    "entry_kind": "cruise",
    "asset": {
@@ -14263,6 +17153,136 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL673",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-05-19",
+   "end": "2027-05-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Christian Winter",
+    "institution": "Christian-Albrechts Universit\u00e4t zu Kiel"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography; Marine geology"
+  },
+  {
+   "id": "bsh:heincke:HE710",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-05-19",
+   "end": "2027-05-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "MARSYS - Marine Ecosystem and Fisheries Sciences",
+   "chief_scientist": {
+    "name": "Jens Floeter",
+    "institution": "Institut f\u00fcr Hydrobiologie und Fischereiwi\u00dfenschaft der Universit\u00e4t Hamburg"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:littorina:L27-29",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-05-19",
+   "end": "2027-05-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "title": "Aquarium D/DK",
+   "chief_scientist": {
+    "name": "Armin Form",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:au.aims:solander:d7fbg07b8g7d2cg7676",
@@ -15113,6 +18133,191 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:heincke:HE711",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-06-03",
+   "end": "2027-06-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea German Bight",
+   "title": "NERIBS",
+   "chief_scientist": {
+    "name": "Jasper Hoffmann",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:solea:878",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-06-03",
+   "end": "2027-06-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Fangtechnik und SQUID, Nordsee",
+   "title_en": "Fangtechnik and SQUID, North Sea",
+   "chief_scientist": {
+    "name": "Daniel Oesterwind",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:alkor:AL674",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-06-04",
+   "end": "2027-06-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Iceland Sea",
+   "chief_scientist": {
+    "name": "Saskia Brix",
+    "institution": "Forschungsinstitut Senckenberg, Abt. Meeresgeologie/ biologie, Wilhelmshaven"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH509",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-06-04",
+   "end": "2027-07-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "100",
+     "raw": "Reykjavik"
+    },
+    "via": []
+   },
+   "area_text": "Irminger Basin",
+   "title": "Rotbarsch, Irmingersee",
+   "title_en": "Rough dab, Irminger Sea",
+   "chief_scientist": {
+    "name": "Matthias Bernreuther",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
   },
   {
    "id": "mfp:eu:hans-brattstrom:f339gd8d6g4781g6626",
@@ -16364,6 +19569,55 @@
    }
   },
   {
+   "id": "bsh:littorina:L27-34a",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-06-14",
+   "end": "2027-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Artenbildung Ostseekabeljau D/DK",
+   "title_en": "Species formation Baltic cod D/DK",
+   "chief_scientist": {
+    "name": "Kwi Young Han",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:eu:odon-de-buen:4541geecega9acg9eba",
    "entry_kind": "cruise",
    "asset": {
@@ -16465,6 +19719,96 @@
    }
   },
   {
+   "id": "bsh:atair:AT-O2-Juni",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-06-15",
+   "end": "2027-06-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Ordnung des Meeres",
+   "title_en": "Order of the Sea",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:wega:06AC-M23-Juni",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-06-15",
+   "end": "2027-06-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:eu:angeles-alvarino:82a0g7122g1b83g1df7",
    "entry_kind": "cruise",
    "asset": {
@@ -16505,6 +19849,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:heincke:HE712",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-06-16",
+   "end": "2027-07-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea German Bight",
+   "title": "70GE-Wind",
+   "chief_scientist": {
+    "name": "Thomas Badewien",
+    "institution": "Institut f\u00fcr Chemie und Biologie des Meeres"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
   },
   {
    "id": "mfp:eu:dr-fridtjof-nansen:56e2g3850gea39g7722",
@@ -17018,6 +20406,49 @@
    }
   },
   {
+   "id": "bsh:littorina:L27-35",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-06-21",
+   "end": "2027-07-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "SeaStore 2 / ZOBLUC",
+   "chief_scientist": {
+    "name": "Esther Thomsen",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:eu:g-o-sars:e8b0ga8abgd0b6g9246",
    "entry_kind": "transit",
    "asset": {
@@ -17161,6 +20592,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:polarstern:PS161",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-06-22",
+   "end": "2027-08-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Tuktoyaktuk"
+    },
+    "via": []
+   },
+   "area_text": "Arctic Ocean Atlantic Ocean Beaufort Sea",
+   "title": "Beau Pair I (Arctic Pulse)",
+   "chief_scientist": {
+    "name": "Marcus Gutjahr",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography; Marine geology; Atmosphere"
   },
   {
    "id": "mfp:eu:g-o-sars:113agc6ddg7addg5ed3",
@@ -17448,6 +20923,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:solea:879",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-06-24",
+   "end": "2027-07-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "HERAS, Nordsee",
+   "project": "HERAS",
+   "chief_scientist": {
+    "name": "Matthias Schaber",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
   },
   {
    "id": "mfp:eu:g-o-sars:7de8g7ff5g4de9gfe89",
@@ -17771,6 +21290,56 @@
    }
   },
   {
+   "id": "bsh:clupea:404",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-06-28",
+   "end": "2027-07-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Fangtechnik [Nordsee]",
+   "title_en": "Fangtechnik [North Sea]",
+   "chief_scientist": {
+    "name": "Hauke Flores",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Physical oceanography; Fisheries and aquaculture"
+  },
+  {
    "id": "mfp:eu:g-o-sars:8240g28e0g79f8ge952",
    "entry_kind": "cruise",
    "asset": {
@@ -17915,6 +21484,137 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:alkor:AL675",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-06-29",
+   "end": "2027-07-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "chief_scientist": {
+    "name": "Florian Scholz",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:deneb:06JX-M23-Juni",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-06-29",
+   "end": "2027-07-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:wega:06AC-M33-Juni",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-06-29",
+   "end": "2027-07-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Marine Sedimente",
+   "title_en": "Marine Sediments",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:eu:angeles-alvarino:f2f8gf523g09b5gd2f1",
    "entry_kind": "transit",
    "asset": {
@@ -17958,6 +21658,101 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:walther-herwig-iii:WH510",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-07-05",
+   "end": "2027-08-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "100",
+     "raw": "Reykjavik"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "title": "Bodenfisch-Survey, Gr\u00f6nland (EU)",
+   "title_en": "Bottom fish survey, Greenland (EU)",
+   "project": "GGS - GERMAN GROUNDFISH SURVEY",
+   "chief_scientist": {
+    "name": "Karl-Michael Werner",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:heincke:HE713",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-07-06",
+   "end": "2027-07-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "LABEL",
+   "project": "LABEL - ASSESSMENT, EVALUATION AND MAPPI",
+   "chief_scientist": {
+    "name": "Jan Beermann",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
    "id": "mfp:au.csiro:investigator:452agedb2gbbb0gab3b",
    "entry_kind": "port_period",
    "asset": {
@@ -17999,6 +21794,51 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:wega:06AC-M23-Juli",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-07-13",
+   "end": "2027-07-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
   },
   {
    "id": "mfp:au.csiro:investigator:8f5fg251eg8c29g49a5",
@@ -18052,6 +21892,312 @@
    }
   },
   {
+   "id": "bsh:maria-s-merian:MSM151",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-07-17",
+   "end": "2027-08-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "30950",
+     "raw": "Emden"
+    },
+    "arrive": {
+     "id": "30950",
+     "raw": "Emden"
+    },
+    "via": []
+   },
+   "title": "GEONORTH",
+   "chief_scientist": {
+    "name": "Axel Ehrhardt",
+    "institution": "Bundesanstalt f\u00fcr Geowi\u00dfenschaften und Rohstoffe, Hannover"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:alkor:AL676",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-07-19",
+   "end": "2027-07-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Eleanor Frajka-Williams",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Chemical oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:solea:880",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-07-19",
+   "end": "2027-08-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "BTS, Nordsee",
+   "project": "BTS",
+   "chief_scientist": {
+    "name": "Kay Panten",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:atair:AT-M2-Juli",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-07-27",
+   "end": "2027-08-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Meeresphysik und Klima",
+   "title_en": "Marine Physics and Climate",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:heincke:HE714",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-07-28",
+   "end": "2027-08-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "WILD UK / Netherlands - North-Sea",
+   "chief_scientist": {
+    "name": "Moritz Sonnewald",
+    "institution": "Forschungsinstitut Senckenberg, Abt. Meeresgeologie/ biologie, Wilhelmshaven"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:alkor:AL677",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-08-02",
+   "end": "2027-08-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Rena Czeschel",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography"
+  },
+  {
+   "id": "bsh:clupea:405",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-08-02",
+   "end": "2027-08-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "ELBX (Nordsee)",
+   "chief_scientist": {
+    "name": "J\u00f6rn Scharsack",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Fischerei\u00f6kologie"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:au.csiro:investigator:d3f3g2cd6ge628g20ad",
    "entry_kind": "port_period",
    "asset": {
@@ -18093,6 +22239,232 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH511",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-08-09",
+   "end": "2027-08-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "title": "IBTS Q3, Nordsee (EU) ; BTS",
+   "project": "IBTS",
+   "chief_scientist": {
+    "name": "Anne Sell",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:atair:AT-M2M3-Aug",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-08-10",
+   "end": "2027-08-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Meeresphysik und Klima / Meereschemisches Labor \u00bf Schifffahrt und Umwelt",
+   "title_en": "Marine Physics and Climate / Marine Chemical Laboratory - Shipping and Environment",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:alkor:AL678",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-08-11",
+   "end": "2027-08-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Anja Engel",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:solea:881",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-08-11",
+   "end": "2027-08-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "GSBTS, Nordsee",
+   "project": "GSBTS",
+   "chief_scientist": {
+    "name": "Vane\u00dfa Stelzenm\u00fcller",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:littorina:L27-46",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-08-12",
+   "end": "2027-08-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Forschungstaucher Ausbildung D / DK",
+   "title_en": "Research diver training D / DK",
+   "chief_scientist": {
+    "name": "Markus Zimmerer",
+    "institution": "Christian-Albrechts Universit\u00e4t zu Kiel"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
   },
   {
    "id": "mfp:au.csiro:investigator:356eg2c08g1580g17a4",
@@ -18190,6 +22562,229 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:polarstern:PS162",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-08-14",
+   "end": "2027-10-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Tuktoyaktuk"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "Beaufort Sea Arctic Ocean Mackenzie Shelf",
+   "title": "Beau Pair II (Arctic Pulse)",
+   "chief_scientist": {
+    "name": "Gesine Mollenhauer",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography; Marine geology; Atmosphere"
+  },
+  {
+   "id": "bsh:clupea:406",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-08-16",
+   "end": "2027-08-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Windpark - Ostsee",
+   "title_en": "Wind farm - Baltic Sea",
+   "chief_scientist": {
+    "name": "Daniel Oesterwind",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Physical oceanography"
+  },
+  {
+   "id": "bsh:heincke:HE715",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-08-19",
+   "end": "2027-09-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Atlantic Ocean",
+   "title": "AI6 - Svalbard",
+   "chief_scientist": {
+    "name": "Felix Christopher Mark",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:maria-s-merian:MSM152",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-08-19",
+   "end": "2027-09-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "30950",
+     "raw": "Emden"
+    },
+    "arrive": {
+     "id": "100",
+     "raw": "Reykjavik"
+    },
+    "via": []
+   },
+   "title": "MIXSED I",
+   "chief_scientist": {
+    "name": "Eleanor Frajka-Williams",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:littorina:L27-49",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-08-20",
+   "end": "2027-08-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Aquarium D / DK",
+   "chief_scientist": {
+    "name": "Armin Form",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
    "id": "mfp:au.csiro:investigator:c528g383cg45c6g46f4",
    "entry_kind": "port_period",
    "asset": {
@@ -18231,6 +22826,50 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:alkor:AL679",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-08-27",
+   "end": "2027-09-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Tillmann Schwenk",
+    "institution": "Fachbereich Geowi\u00dfenschaften der Universit\u00e4t Bremen"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Physical oceanography; Marine geology"
   },
   {
    "id": "mfp:au.csiro:investigator:83b3g8019g47ebgf065",
@@ -18284,6 +22923,1006 @@
    }
   },
   {
+   "id": "bsh:wega:06AC-M23-August",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-08-31",
+   "end": "2027-09-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH512",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-09-01",
+   "end": "2027-09-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea Baltic Sea",
+   "title": "Biologisches Effektmonitoring, Nord- und Ostsee",
+   "title_en": "Biological effect monitoring, North and Baltic Seas",
+   "chief_scientist": {
+    "name": "Pedro Nogueira",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Fischerei\u00f6kologie"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "fr",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:solea:882",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-09-04",
+   "end": "2027-09-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Fangtechnik, Nordsee",
+   "title_en": "Fangtechnik, North Sea",
+   "chief_scientist": {
+    "name": "Juan Santos",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:clupea:407",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-09-06",
+   "end": "2027-09-10",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "MOBEEZ - Nordsee",
+   "chief_scientist": {
+    "name": "Hermann Neumann",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:littorina:L27-53",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-09-06",
+   "end": "2027-09-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "RiffBewKoop D",
+   "chief_scientist": {
+    "name": "Claas Hiebenthal",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:alkor:AL680",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-09-12",
+   "end": "2027-09-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ausbildung",
+   "chief_scientist": {
+    "name": "Sebastian Krastel-Gudegast",
+    "institution": "Institut f\u00fcr Geophysik der Universit\u00e4t Kiel"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:clupea:408",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-09-13",
+   "end": "2027-10-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Demersal Young Fish Survey [Nordsee]",
+   "title_en": "Demersal Young Fish Survey [North Sea]",
+   "chief_scientist": {
+    "name": "Holger Haslob",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "fr",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:atair:AT-M33-Sept",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-09-14",
+   "end": "2027-09-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Marine Sedimente",
+   "title_en": "Marine Sediments",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:deneb:06JX-M23-Sept",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-09-14",
+   "end": "2027-09-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:littorina:L27-54",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-09-15",
+   "end": "2027-09-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea Kiel Bight",
+   "title": "Trankiel Kieler Bucht",
+   "chief_scientist": {
+    "name": "Marc Seidel",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:maria-s-merian:MSM153",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-09-17",
+   "end": "2027-10-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "100",
+     "raw": "Reykjavik"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "title": "MIXSED III",
+   "chief_scientist": {
+    "name": "Eleanor Frajka-Williams",
+    "institution": "UNI HAMBURG"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:solea:883",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-09-23",
+   "end": "2027-10-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "title": "MuPeds, Ostsee",
+   "title_en": "MuPeds, Baltic Sea",
+   "project": "MUPEDS",
+   "chief_scientist": {
+    "name": "Uwe Krumme",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH513",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-09-23",
+   "end": "2027-10-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "title": "Heringslarvensurvey, IHLS, Nordsee (EU)",
+   "title_en": "Herring larvae survey, IHLS, North Sea (EU)",
+   "project": "IHLS",
+   "chief_scientist": {
+    "name": "Norbert Rohlf",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:heincke:HE716",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-09-24",
+   "end": "2027-10-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "EduObs",
+   "chief_scientist": {
+    "name": "Jochen Wollschl\u00e4ger",
+    "institution": "Institut f\u00fcr Chemie und Biologie des Meeres"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:alkor:AL681",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-09-25",
+   "end": "2027-09-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "title": "Ausbildung BioGeoTrain",
+   "title_en": "Training BioGeoTrain",
+   "chief_scientist": {
+    "name": "Florian Scholz",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Marine geology"
+  },
+  {
+   "id": "bsh:littorina:L27-55",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-09-26",
+   "end": "2027-10-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "ElbeXtreme Nordsee",
+   "title_en": "ElbeXtreme North Sea",
+   "chief_scientist": {
+    "name": "Eric Achterberg",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:atair:AT-S-Sept",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-09-28",
+   "end": "2027-10-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Schifffahrt",
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:deneb:06JX-S24-Sept",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-09-28",
+   "end": "2027-09-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Nautisch technische Forschung",
+   "title_en": "Marine technical research",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:alkor:AL682-1",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-10-01",
+   "end": "2027-10-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "ACTAMAP",
+   "chief_scientist": {
+    "name": "Jens Greinert",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography; Marine geology"
+  },
+  {
+   "id": "bsh:heincke:HE717",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0401",
+    "name_as_published": "Heincke"
+   },
+   "start": "2027-10-06",
+   "end": "2027-10-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Heincke.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:53Z",
+    "ingest_method": "html",
+    "sha256": "edf95f14d509baded5f17a54cfe41d3974b6e7e9be3954661691f11e7a1f0f7a",
+    "last_seen": "2026-12-09T15:19:53Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "BioTech",
+   "chief_scientist": {
+    "name": "Bela Hieronymus Buck",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography"
+  },
+  {
+   "id": "bsh:solea:884",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-10-06",
+   "end": "2027-10-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "BIAS, Ostsee",
+   "project": "BIAS",
+   "chief_scientist": {
+    "name": "Matthias Schaber",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:alkor:AL682-2",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-10-10",
+   "end": "2027-10-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "ACTAMAP",
+   "chief_scientist": {
+    "name": "Christopher Monk",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography; Marine geology"
+  },
+  {
    "id": "mfp:au.csiro:investigator:8204g038dga6e7gf347",
    "entry_kind": "port_period",
    "asset": {
@@ -18325,6 +23964,144 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:clupea:409",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0217",
+    "name_as_published": "Clupea"
+   },
+   "start": "2027-10-11",
+   "end": "2027-12-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Clupea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:07Z",
+    "ingest_method": "html",
+    "sha256": "8f972b6e9c454e4250ab03c0d14057ae20c75dcd5c4d58d094976358be95e8ec",
+    "last_seen": "2026-12-09T15:20:07Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Sa\u00dfnitz"
+    },
+    "via": []
+   },
+   "title": "R\u00fcgen-Herings Akustik-Survey Q1 + Zusatz [Ostsee]",
+   "title_en": "R\u00fcgen-Herings acoustic survey Q1 + additional [Baltic Sea]",
+   "project": "HERAS",
+   "chief_scientist": {
+    "name": "Paul Kotterba",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:littorina:L27-59",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-10-11",
+   "end": "2027-10-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "SeaStore 2 / ZOBLUC",
+   "chief_scientist": {
+    "name": "Esther Thomsen",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH514",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-10-18",
+   "end": "2027-10-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "MOBEEZ, Nordsee",
+   "project": "EMFAF - MOBEEZ",
+   "chief_scientist": {
+    "name": "Holger Haslob",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "notes": "Disciplines: Biological oceanography; Physical oceanography"
   },
   {
    "id": "mfp:au.csiro:investigator:b057g9adag5cebga7ad",
@@ -18376,6 +24153,408 @@
     "start": "2027-10-23T13:00:00Z",
     "end": "2028-04-04T14:00:00Z"
    }
+  },
+  {
+   "id": "bsh:alkor:AL683",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0046",
+    "name_as_published": "Alkor"
+   },
+   "start": "2027-10-19",
+   "end": "2027-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Alkor.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:49Z",
+    "ingest_method": "html",
+    "sha256": "282d516ef54c7cc1e5b756d675901ca0b4c62ef126e2f92816eda3cee72f6b0c",
+    "last_seen": "2026-12-09T15:19:49Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Ger\u00e4tetest weiterer Fahrtleiter: Dr. Felix Mittermeyer-Schmittmann",
+   "title_en": "Device test further navigation: Dr. Felix Mittermeyer-Schmittmann",
+   "chief_scientist": {
+    "name": "Gregor B\u00f6rner",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Chemical oceanography; Physical oceanography"
+  },
+  {
+   "id": "bsh:deneb:06JX-M23-Oct",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-10-19",
+   "end": "2027-10-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:maria-s-merian:MSM154",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0602",
+    "name_as_published": "Maria S. Merian"
+   },
+   "start": "2027-10-19",
+   "end": "2027-11-13",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Merian.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:00Z",
+    "ingest_method": "html",
+    "sha256": "55c219bdf87fa27beff606c87c79bb0f994b54bf230b0c92bc81b082c8dabe76",
+    "last_seen": "2026-12-09T15:20:00Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.ldf",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "title": "DuMM-DW",
+   "chief_scientist": {
+    "name": "Jens Greinert",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:littorina:L27-62",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0576",
+    "name_as_published": "Littorina"
+   },
+   "start": "2027-10-21",
+   "end": "2027-10-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Littorina.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:14Z",
+    "ingest_method": "html",
+    "sha256": "41ecab739a83897a2f5022ea2e7fcd0646679a0db2be54600eff4643b12ab3a0",
+    "last_seen": "2026-12-09T15:20:14Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.geomar",
+   "ports": {
+    "depart": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "arrive": {
+     "id": "28930",
+     "raw": "Kiel"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "MB-KBP",
+   "chief_scientist": {
+    "name": "Mariam Perner",
+    "institution": "Helmholtz Centre for Ocean Research Kiel (GEOMAR)"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:deneb:06JX-S24-Oct",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0258",
+    "name_as_published": "Deneb"
+   },
+   "start": "2027-10-25",
+   "end": "2027-10-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Deneb.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:21Z",
+    "ingest_method": "html",
+    "sha256": "87504181cb8f6ee17f6c469839b5c269f01b5d16301876297f4b01595a9c3aab",
+    "last_seen": "2026-12-09T15:20:21Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "Nautisch technischer Forschung",
+   "title_en": "Marine technical research",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:solea:885",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-11-01",
+   "end": "2027-11-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "arrive": {
+     "id": "28860",
+     "raw": "Rostock"
+    },
+    "via": []
+   },
+   "area_text": "Baltic Sea",
+   "title": "BITS4Q, Ostsee",
+   "project": "BITS",
+   "chief_scientist": {
+    "name": "Andres Velasco",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed"
+  },
+  {
+   "id": "bsh:walther-herwig-iii:WH515",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1130",
+    "name_as_published": "Walther Herwig III"
+   },
+   "start": "2027-11-08",
+   "end": "2027-11-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Herwig.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:04Z",
+    "ingest_method": "html",
+    "sha256": "0e67cb41947217542c195a269867cdcad1e88d75514bdff8a06374222698a618",
+    "last_seen": "2026-12-09T15:20:04Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "title": "Fangtechnik, Nord- oder Ostsee",
+   "title_en": "Fangtechnik, North or East Sea",
+   "chief_scientist": {
+    "name": "Andreas Hermann",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Ostseefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   },
+   "notes": "Disciplines: Biological oceanography; Physical oceanography; Fisheries and aquaculture"
+  },
+  {
+   "id": "bsh:atair:AT-M23-Nov",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0108",
+    "name_as_published": "Atair"
+   },
+   "start": "2027-11-09",
+   "end": "2027-11-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Atair.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:25Z",
+    "ingest_method": "html",
+    "sha256": "614c5946d7b62ba4eba6d74f62780aa92d095a961ee642fa7f4bfdf1f1dbc6f7",
+    "last_seen": "2026-12-09T15:20:25Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "arrive": {
+     "id": "30810",
+     "raw": "Bremerhaven"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:polarstern:PS163",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-11-14",
+   "end": "2027-12-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "31140",
+     "raw": "Rotterdam"
+    },
+    "arrive": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic Ocean Mackenzie Shelf",
+   "title": "NOSOAT - Las Palmas",
+   "confidence": "parsed"
   },
   {
    "id": "mfp:au.csiro:investigator:7414g698bg12bfgca11",
@@ -18464,6 +24643,56 @@
    "confidence": "machine"
   },
   {
+   "id": "bsh:solea:886",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1000",
+    "name_as_published": "Solea"
+   },
+   "start": "2027-12-02",
+   "end": "2027-12-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Solea.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:11Z",
+    "ingest_method": "html",
+    "sha256": "13376499a6cbf317d14a78827aeefc473e12c3829a5987a6035c1bf6ecf0c959",
+    "last_seen": "2026-12-09T15:20:11Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.thuenen",
+   "ports": {
+    "depart": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "arrive": {
+     "id": "30800",
+     "raw": "Cuxhaven"
+    },
+    "via": []
+   },
+   "area_text": "German Bight North Sea",
+   "title": "GASEEZ, Deutsche Bucht",
+   "title_en": "GASEEZ, German Bight",
+   "project": "GASEEZ",
+   "chief_scientist": {
+    "name": "Kay Panten",
+    "institution": "Th\u00fcnen-Institut f\u00fcr Seefischerei"
+   },
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
    "id": "mfp:au.csiro:investigator:273fg9ec8g8503g7491",
    "entry_kind": "port_period",
    "asset": {
@@ -18505,6 +24734,94 @@
     "status": null
    },
    "confidence": "machine"
+  },
+  {
+   "id": "bsh:wega:06AC-M23-Dez",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1135",
+    "name_as_published": "Wega"
+   },
+   "start": "2027-12-07",
+   "end": "2027-12-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Wega.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:20:18Z",
+    "ingest_method": "html",
+    "sha256": "aecf41e4e27ae2a4cf411cd4c54c80c8a9ab679f61304edbda22b260cde6fb0e",
+    "last_seen": "2026-12-09T15:20:18Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.bsh",
+   "ports": {
+    "depart": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "arrive": {
+     "id": "30780",
+     "raw": "Hamburg"
+    },
+    "via": []
+   },
+   "area_text": "North Sea",
+   "title": "Mobile und Station\u00e4re Me\u00dfungen",
+   "title_en": "Mobile and stationary measurements",
+   "confidence": "parsed",
+   "translation": {
+    "method": "machine",
+    "lang": "de",
+    "reviewed": false
+   }
+  },
+  {
+   "id": "bsh:polarstern:PS164",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0822",
+    "name_as_published": "Polarstern"
+   },
+   "start": "2027-12-18",
+   "end": "2028-01-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www2.bsh.de/aktdat/dod/fahrtplanung/Polarstern.htm",
+    "type": "bsh-html",
+    "doc_date": "2026-12-05",
+    "retrieved": "2026-12-09T15:19:56Z",
+    "ingest_method": "html",
+    "sha256": "507fd62bf7197c53525d9b2789be72b3643cd7c52d0a18bd77f82fc02480b0bb",
+    "last_seen": "2026-12-09T15:19:56Z"
+   },
+   "license_note": "No reuse terms stated by BSH; source credited with link",
+   "status": "planned",
+   "scheduler_id": "de.awi",
+   "ports": {
+    "depart": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "arrive": {
+     "id": "46640",
+     "raw": "Walvis Bay"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic Ocean Mackenzie Shelf",
+   "title": "InSync I (HAFOS)",
+   "chief_scientist": {
+    "name": "Markus Janout",
+    "institution": "Alfred-Wegener-Institut f\u00fcr Polar- und Meeresforschung"
+   },
+   "confidence": "parsed"
   }
  ]
 }
