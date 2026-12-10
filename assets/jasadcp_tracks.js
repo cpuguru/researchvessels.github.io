@@ -9,7 +9,8 @@
   const SONAR_RE = /^[a-z]{2,4}\d{2,4}[a-z]{0,4}$/;
   const BASIS = {
     "adcp_cruises.json:r2r_url": 1,
-    "jasadcp_inventory:CRUISE": 1
+    "jasadcp_inventory:CRUISE": 1,
+    "crosslink_review:2026-12-10": 1
   };
   const loaded = Object.create(null);
   let sacIndex = Object.create(null);

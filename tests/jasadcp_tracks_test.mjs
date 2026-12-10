@@ -8,7 +8,7 @@ const __ROOT = process.env.SITE || __f2p(new URL('../', import.meta.url));
 const BASE = process.env.BASE || 'http://127.0.0.1:8891/';
 const DASH = /\u2013|\u2014/;
 const LICENSE = 'Some of the data in this dataset has been dedicated to the public domain under the Creative Commons CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.';
-const BASIS = new Set(['adcp_cruises.json:r2r_url', 'jasadcp_inventory:CRUISE']);
+const BASIS = new Set(['adcp_cruises.json:r2r_url', 'jasadcp_inventory:CRUISE', 'crosslink_review:2026-12-10']);
 const CONFIRMED = [
   ['MV-0051', 'MOANA WAVE'],
   ['MV-1181', 'DISCOVERER'],
@@ -126,6 +126,18 @@ for (const tie of tiesDoc.ties || []) {
   tie.sac_ids.forEach(sac => tieKeys.add(norm(tie.vessel_id) + '|' + sac + '|' + norm(tie.r2r_cruise_id)));
 }
 ok('every explicit tie records its basis and both record URLs', badTie === 0 && (tiesDoc.ties || []).length > 0, {ties: (tiesDoc.ties || []).length, badTie, by: tiesDoc.counts});
+const reviewTies = (tiesDoc.ties || []).filter(tie => (tie.basis || []).includes('crosslink_review:2026-12-10'));
+const kn204 = (tiesDoc.ties || []).find(tie => tie.r2r_cruise_id === 'KN204-01');
+const knSacs = kn204 ? kn204.sac_ids.slice().sort().join(',') : '';
+ok('10 December 2026 review adds 426 ties and the KN204-01 sibling sonars',
+  (tiesDoc.ties || []).length === 776 && tiesDoc.counts && tiesDoc.counts.ties === 776 &&
+  reviewTies.length === 427 &&
+  reviewTies.every(tie => tie.id_relation) &&
+  knSacs === '01872,01873,01874' &&
+  kn204.basis.includes('crosslink_review:2026-12-10') &&
+  kn204.id_relation === 'same_id' &&
+  summary.ties === 776 && summary.review_pairs === (review.pairs || []).length,
+  {ties: (tiesDoc.ties || []).length, reviewTies: reviewTies.length, knSacs, summaryTies: summary.ties, pairs: (review.pairs || []).length});
 
 let badPair = 0;
 let linkedPair = 0;
