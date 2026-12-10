@@ -117,7 +117,6 @@
    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="ais-on" aria-describedby="ais-attr" checked><label class="form-check-label fw-semibold" for="ais-on" id="ais-h">AIS positions, US waters</label></div>
    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" role="switch" id="aisg-on" aria-describedby="aisg-attr" checked><label class="form-check-label fw-semibold" for="aisg-on" id="aisg-h">Worldwide AIS, 2021 to 2025</label></div>
    <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-year">Year</label><select class="form-select form-select-sm" id="ais-year"></select></div>
-   <div class="ais-field"><label class="form-label fw-semibold small mb-1" for="ais-ship">Vessel</label><select class="form-select form-select-sm" id="ais-ship"><option value="">All vessels</option></select></div>
    <div class="legend small mb-1" id="ais-legend"><span><i class="swatch-line" aria-hidden="true"></i>US waters</span><span><i class="dot" style="background:#881337" aria-hidden="true"></i>Isolated fix</span><span><i class="swatch-line" style="background:#1d4ed8" aria-hidden="true"></i>Worldwide AIS</span></div>
   </div>
   <p class="small text-body-secondary mb-0 mt-1" id="ais-status" aria-live="polite"></p>
@@ -131,7 +130,7 @@
 </div>
 <div class="card mb-2" id="cm-panel" aria-labelledby="cm-h"><div class="card-body py-2">
  <h2 class="h6 mb-2" id="cm-h">Ships and cruises in this year</h2>
- <p class="small text-body-secondary mb-2" id="cm-win-help">Lists ships drawn for the selected year. A badge names the source that is drawn. R2R track means that ship has an imported R2R or NCEI cruise track in the selected year, so its worldwide AIS day lines are not drawn and the same cruise is not drawn twice. AIS means the ship has no R2R track in that year, so its AIS day lines are drawn. Ships with no R2R track keep AIS. For All years, AIS day lines are omitted only when that ship has an R2R track during 9 Aug 2021 to 17 Apr 2025. Years outside that coverage draw no AIS day lines. All years remains an option. 2024 is the default. The year list is built from the years present in the imported cruise tracks. Each matched cruise is also drawn as one simplified cruise line (level A or B). Click a line for details and to select that cruise. Select a ship to hide the others. Select a cruise to highlight its line and fade the rest of that ship's tracks. Match badges come from the cruise-match proof of concept.</p>
+ <p class="small text-body-secondary mb-2" id="cm-win-help">Lists ships drawn for the selected year. This is the only ship list. A badge names the source that is drawn. R2R track means that ship has an imported R2R or NCEI cruise track in the selected year, so its worldwide AIS day lines are not drawn and the same cruise is not drawn twice. AIS means the ship has no R2R track in that year, so its AIS day lines are drawn. Ships with no R2R track keep AIS. A ship with only AIS positions in the selected year is still listed. A ship with an R2R track and AIS is listed once, and the row names both when both are drawn. For All years, AIS day lines are omitted only when that ship has an R2R track during 9 Aug 2021 to 17 Apr 2025, and each ship is listed once. Years outside that coverage draw no AIS day lines. US waters positions join this list when that layer is loaded for the same year, or when the simplified all-years file is loaded and filtered to the selected year. All years does not load a separate US waters file per year. All years remains an option. 2024 is the default. The year list is built from the years present in the imported cruise tracks. Each matched cruise is also drawn as one simplified cruise line (level A or B). Click a line for details and to select that cruise. Select a ship to hide the others. Select a cruise to highlight its line and fade the rest of that ship's tracks. Match badges come from the cruise-match proof of concept.</p>
  <div class="mb-2"><label class="form-label fw-semibold small mb-1" for="cm-year">Year</label>
   <select class="form-select form-select-sm" id="cm-year" aria-describedby="cm-win-help">
    <option value="">All years</option>
@@ -158,7 +157,7 @@
 <button type="button" class="btn btn-outline-secondary btn-sm" id="map-about-btn" data-bs-toggle="collapse" data-bs-target="#map-about" aria-expanded="false" aria-controls="map-about">About this data</button>
 <div class="collapse mt-2" id="map-about">
 <p class="small text-body-secondary">Year defaults to 2024. All years remains an option. The year list is built from the years present in the imported cruise tracks. Cruise tracks (R2R / NCEI) are on when the page opens. Active uncrewed deployments are on when the page opens. The uncrewed controls and the month window tools stay hidden while the proof of concept is refined.</p>
-<p class="small text-body-secondary">Worldwide AIS covers 9 Aug 2021 to 17 Apr 2025 and stays on. A ship with an R2R track in the selected year is drawn from that track, so its AIS day lines are not drawn on top. Ships with no R2R track keep AIS. A year outside that coverage shows no AIS day lines. Cruise lines are one simplified line per matched cruise (levels A and B). Click a line for the cruise id, ship name, dates, match badge, and data link. Positions are shown only as simplified lines. Raw positions are not redistributed.</p>
+<p class="small text-body-secondary">Worldwide AIS covers 9 Aug 2021 to 17 Apr 2025 and stays on. A ship with an R2R track in the selected year is drawn from that track, so its AIS day lines are not drawn on top. Ships with no R2R track keep AIS. A year outside that coverage shows no AIS day lines. The ship list under Ships and cruises in this year is the only vessel list. US waters positions join that list when the layer is loaded for the same year. Cruise lines are one simplified line per matched cruise (levels A and B). Click a line for the cruise id, ship name, dates, match badge, and data link. Positions are shown only as simplified lines. Raw positions are not redistributed.</p>
 <div class="alert alert-info small" role="note" id="trk-about"><strong>Cruise tracks, not positions.</strong> Lines are imported cruise navigation: R2R (Rolling Deck to Repository, CC0) for U.S. academic ships and NCEI / NOAA Ocean Exploration for NOAA Ship Okeanos Explorer. Only ships listed in the track index have them; every other ship has no track data yet, and nothing is estimated or drawn from schedules.</div>
 <p class="small text-body-secondary mb-0">Results list ships whose cruise tracks or AIS positions cross the box you drew. The check runs in this browser against the files this page has already loaded.</p>
 </div>
@@ -1272,11 +1271,18 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('trk-on').checked=TRK.on;trkDraw();
 
  /* ---------- AIS positions (US waters) and worldwide AIS position data. Both switches default on.
-    Year defaults to All years. A specific year still loads that U.S. waters year in full
-    (RV.aisYearFeatures) and filters the worldwide tracks. All years uses RV.aisAllYearsFeatures,
-    one simplified file. While #ais-panel is inside [data-hidden-for-poc].d-none, aisSync does not
-    fetch U.S. waters files. Removing that class (or the wrapper) restores the fetch on the next
-    load. Worldwide AIS still loads. ---------- */
+    The US waters year control (#ais-year) stays in the hidden proof-of-concept block and still
+    defaults to All years. A specific year still loads that U.S. waters year in full
+    (RV.aisYearFeatures). All years uses RV.aisAllYearsFeatures, one simplified file.
+    Ship choice is the ships-and-cruises list (#cm-win / #cm-ship), not a second vessel menu.
+    That list follows #cm-year. US waters rows join it only when this panel is shown and the
+    loaded pack is the same year, or the simplified all-years file filtered to the selected year.
+    All years keeps one row per ship and does not fetch each US waters year file for the list.
+    A single US waters year is not merged into All years. While #ais-panel is inside
+    [data-hidden-for-poc].d-none, aisSync does not fetch U.S. waters files. Removing that class
+    (or the wrapper) restores the fetch on the next load. Worldwide AIS still loads.
+    ?vessel= still names a ship for this layer when the list has no selection. ?ship= wins
+    when both are set, because the list is the only selection. ---------- */
  const AIS={on:wantAis,year:'',pack:null,cache:{},index:null,ctrl:null,gen:0,fitted:false,want:''};
  const WW={on:wantAisg,features:[],ids:[],ctrl:null,gen:0,ready:false,posted:false,fitted:false};
  /* ?ais=2025 still picks that year. ?ais=all, ?ais=*, ?ais=any, or no ais parameter means All years. ?ais=off turns the layer off. */
@@ -1291,21 +1297,40 @@ document.addEventListener('DOMContentLoaded',()=>{
  RV.aisWriteCredit($('ais-attr'),null);
  const aisStatus=t=>{$('ais-status').textContent=t};
  const aisOffText=()=>'Off. Turn this on to load AIS positions. All years draws every year from a simplified file. A single year loads that year in full. Coverage is U.S. waters only, and positions are thinned for display.';
+ function aisVesselKnown(id){
+  if(!aisVidOk(id))return false;
+  if(WW.on&&Array.isArray(WW.ids)&&WW.ids.indexOf(id)>=0)return true;
+  const rows=AIS.on&&AIS.pack&&AIS.pack.rows;
+  if(!Array.isArray(rows))return false;
+  return rows.some(r=>r.vessel_id===id||(Array.isArray(r.vessel_ids)&&r.vessel_ids.indexOf(id)>=0));
+ }
+ /* List selection (#cm-ship / #cm-win) wins. ?vessel= applies only when the list has no ship. */
+ function aisPickId(){
+  const fromShip=knownVessel(TW.vid);
+  if(fromShip)return fromShip;
+  return knownVessel(AIS.want);
+ }
+ function shareVessel(){
+  const id=aisPickId();
+  if(!id)return '';
+  if(id===knownVessel(AIS.want)||aisVesselKnown(id))return id;
+  return '';
+ }
  function aisKept(features){
-  const id=$('ais-ship').value;
+  const id=aisPickId();
   let out=features||[];
   if(aisVidOk(id))out=out.filter(f=>String(f.properties&&f.properties.ids||'').split(' ').indexOf(id)>=0);
   return out.filter(f=>featureOverlaps(f.properties,TIME.t0,TIME.t1));
  }
  function applyAisShip(skipFit){
-  const id=$('ais-ship').value;
-  const box=$('ais-open');box.replaceChildren();
+  const id=aisPickId();
+  const box=$('ais-open');if(box){box.replaceChildren();
   if(!aisVidOk(id)){box.hidden=true}
   else{
    const a=document.createElement('a');a.setAttribute('href',RV.vesselHref(id));
-   const label=($('ais-ship').selectedOptions[0]&&$('ais-ship').selectedOptions[0].textContent)||id;
+   const label=(VB[id]&&VB[id].name)||id;
    a.textContent='Open '+label+' page';box.append(a);box.hidden=false;
-  }
+  }}
   if(!map||!map.getLayer('ais')||!AIS.pack||!AIS.on)return;
   map.getSource('ais').setData({type:'FeatureCollection',features:aisKept(AIS.pack.lines)});
   map.getSource('ais-pt').setData({type:'FeatureCollection',features:aisKept(AIS.pack.points)});
@@ -1318,24 +1343,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:40,maxZoom:8,duration:500});
   }
  }
- function fillAisShips(rows){
-  const sel=$('ais-ship'),prev=knownVessel(AIS.want)||sel.value;
-  sel.replaceChildren();
-  const seen=new Map();
-  const add=(id,name)=>{if(!aisVidOk(id)||seen.has(id))return;seen.set(id,name||id)};
-  if(AIS.on&&Array.isArray(rows))rows.forEach(r=>{(Array.isArray(r.vessel_ids)&&r.vessel_ids.length?r.vessel_ids:[r.vessel_id]).forEach(id=>{
-   const reg=VB[id];add(id,(reg&&reg.name)||r.name||id);
-  })});
-  if(WW.on&&Array.isArray(WW.ids))WW.ids.forEach(id=>{const reg=VB[id];add(id,(reg&&reg.name)||id)});
-  const all=document.createElement('option');all.value='';all.textContent='All vessels ('+seen.size+')';sel.append(all);
-  const names=[...seen.values()];
-  [...seen.entries()].sort((a,b)=>a[1].localeCompare(b[1],'en')).forEach(([id,name])=>{
-   const o=document.createElement('option');o.value=id;
-   o.textContent=names.filter(n=>n===name).length>1?name+' ('+id+')':name;sel.append(o);
-  });
-  if([...sel.options].some(o=>o.value===prev)){sel.value=prev;AIS.want=''}
-  else AIS.want=knownVessel(prev);
- }
+ /* The vessel menu is gone. A loaded pack only asks the ship list to rebuild. */
+ function noteAisShips(){twDebounce(twRefresh,200)}
  function aisHits(f,x0,y0,x1,y1){
   const g=f.geometry;if(!g)return false;
   const pin=p=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1;
@@ -1353,7 +1362,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const yLabel=$('ais-year').value||'all years';
   if(!AIS.on){p.textContent='AIS positions are off. Turn them on to see which ships reported in this area (U.S. waters only).';d.append(p);$('results').append(d);return}
   if(!AIS.pack||AIS.year!==$('ais-year').value){p.textContent='AIS positions for '+yLabel+' are still loading.';d.append(p);$('results').append(d);return}
-  const [x0,y0,x1,y1]=bbox,ship=$('ais-ship').value,hit={};
+  const [x0,y0,x1,y1]=bbox,ship=aisPickId(),hit={};
   const feats=aisKept(AIS.pack.lines.concat(AIS.pack.points));
   feats.forEach(f=>{
    const ids=String(f.properties.ids||'').split(' ').filter(aisVidOk);
@@ -1367,7 +1376,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(ks.length){const ul=document.createElement('ul');ul.className='small mb-0';ks.slice(0,12).forEach(k=>{
    const li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=(VB[k]&&VB[k].name)||k;
    li.append(a,AIS.year?' · '+AIS.year:'');ul.append(li)});
-   if(ks.length>12){const li=document.createElement('li');li.textContent=(ks.length-12)+' more vessels. Use the vessel list to choose one.';ul.append(li)}
+   if(ks.length>12){const li=document.createElement('li');li.textContent=(ks.length-12)+' more vessels. Use the ship list to choose one.';ul.append(li)}
    d.append(ul)}
   $('results').append(d);
  }
@@ -1394,7 +1403,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function aisRemember(key,pack){stampAisPack(pack);AIS.cache[key]=pack;AIS.pack=pack;AIS.year=key==='all'?'':key}
  function aisFit(pack){
-  if(AIS.fitted||!map||bbox||WW.on||viewFromUrl||aisVidOk($('ais-ship').value)||!pack.rows.length)return;
+  if(AIS.fitted||!map||bbox||WW.on||viewFromUrl||aisVidOk(aisPickId())||!pack.rows.length)return;
   let a=180,b=90,c=-180,d=-90,n=0;
   pack.rows.forEach(r=>{if(!r.bbox)return;a=Math.min(a,r.bbox[0]);b=Math.min(b,r.bbox[1]);c=Math.max(c,r.bbox[2]);d=Math.max(d,r.bbox[3]);n++});
   if(n&&a<c&&b<d)map.fitBounds([[a,b],[c,d]],{padding:36,maxZoom:5,duration:0});
@@ -1419,7 +1428,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    }});
    if(my!==AIS.gen)return;
    aisRemember(y,pack);
-   fillAisShips(pack.rows);
+   noteAisShips();
    aisDraw();
    aisFit(pack);
   }catch(err){
@@ -1439,7 +1448,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const pack=await RV.aisAllYearsFeatures({signal});
    if(my!==AIS.gen)return;
    aisRemember('all',pack);
-   fillAisShips(pack.rows);
+   noteAisShips();
    aisDraw();
    aisFit(pack);
   }catch(err){
@@ -1459,7 +1468,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('ais-on').checked=AIS.on;
   if(!AIS.on){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisDraw();return}
   if(aisPanelHidden()){aisDraw();return}
-  if(AIS.cache[key]){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisRemember(key,AIS.cache[key]);fillAisShips(AIS.pack.rows);aisDraw();return}
+  if(AIS.cache[key]){AIS.gen++;if(AIS.ctrl){AIS.ctrl.abort();AIS.ctrl=null}aisRemember(key,AIS.cache[key]);noteAisShips();aisDraw();return}
   if(!y)loadAisAll();
   else loadAisYear(y);
  }
@@ -1480,7 +1489,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   else if(aisYearOk($('ais-year').value))u.set('ais',$('ais-year').value);
   if(!WW.on)u.set('aisg','off');
   if(DEP.on)u.set('layer','uncrewed');
-  const vid=knownVessel($('ais-ship').value)||knownVessel(AIS.want);
+  const vid=shareVessel();
   if(vid)u.set('vessel',vid);
   if(bbox)u.set('bbox',bbox.map(n=>fmtN(n,4)).join(','));
   if(TRK.on&&!$('y0').disabled){
@@ -1517,7 +1526,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
   }catch(err){}
  }
- window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:knownVessel($('ais-ship').value),want:knownVessel($('ais-ship').value)||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing,ship:TW.vid||'',cruise:CM.sel?CM.sel.id:'',year:TW.year||''}};
+ window.__rvMapShare=()=>{const q=shareSearch();return {search:'?'+q.toString(),href:location.origin+location.pathname+'?'+q.toString(),layers:currentLayers(),bbox,tracks:!!TRK.on,ais:!!AIS.on,aisg:!!WW.on,uncrewed:!!DEP.on,vessel:shareVessel(),want:shareVessel()||knownVessel(AIS.want),y0:$('y0').value,y1:$('y1').value,t0:fmtMonth(TIME.t0),t1:fmtMonth(TIME.t1),tplay:!!TIME.playing,pc:PLAY.vid&&PLAY.cid?PLAY.vid+':'+PLAY.cid:'',pi:Math.floor(PLAY.i),cplay:!!PLAY.playing,ship:TW.vid||'',cruise:CM.sel?CM.sel.id:'',year:TW.year||''}};
  window.__rvMapParse={parseBbox,parseLayers:raw=>[...parseLayers(raw)],knownVessel,parseLon,parseLat,parseZoom,parseYear,parseMonth,parseSpeed,parsePointIndex,parseCruiseKey,parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twWantYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCruiseHit,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,clVid,clTagCruise,LINE_CLICK_ORDER,pickLineClick,TW_CSV,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT,fmtMonth,LAYER_NAMES,TIME_SPEEDS,CRUISE_SPEEDS,SCHEDULE_LON_MAX:340};
  window.__rvTime={TIME,PLAY,ym,ymLabel,fmtMonth,parseMonth,spanMonths,isoMonths,monthsOverlap,featureSpan,featureOverlaps,timeBounds,timeClampWindow,timeWindowText,cruiseFlatten,cruisePrefix,cruisePointAt,startCruise:cruiseStart,filterCruises:(feats,t0,t1,y0,y1)=>(feats||[]).filter(f=>{const y=yOf(f),okY=y==null||((y0==null||y>=y0)&&(y1==null||y<=y1));return okY&&featureOverlaps(f.properties,t0,t1)})};
  function wwVid(){
@@ -1618,11 +1627,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!WW.on){
    WW.gen++;if(WW.ctrl){WW.ctrl.abort();WW.ctrl=null}
    if(map)['aisg','aisg-hi','aisg-hit','aisg-pt'].forEach(l=>{if(map.getLayer(l))map.setLayoutProperty(l,'visibility','none')});
-   fillAisShips(AIS.on&&AIS.pack?AIS.pack.rows:null);
+   noteAisShips();
    wwStatus('Off. Turn this on to load AIS position data for 2021 to 2025. Nothing is loaded until then.');
    return;
   }
-  if(WW.ready){fillAisShips(AIS.on&&AIS.pack?AIS.pack.rows:null);wwApply();return}
+  if(WW.ready){noteAisShips();wwApply();return}
   const my=++WW.gen;
   if(WW.ctrl)WW.ctrl.abort();
   WW.ctrl=new AbortController();
@@ -1639,7 +1648,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    WW.features=pack.features||[];
    WW.ids=(pack.ids||[]).filter(aisVidOk);
    WW.ready=true;
-   fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null);
+   noteAisShips();
    wwApply();
    if(CM.sel)cmRefresh();
    twRefresh();
@@ -1887,7 +1896,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   box.hidden=false;
  }
  function cmClear(keepUrl){
-  CM.sel=null;CM.fitted=false;TW.vid='';
+  CM.sel=null;CM.fitted=false;TW.vid='';AIS.want='';
   $('cm-ship').value='';cmFillCruises();
   $('cm-card').replaceChildren();$('cm-card').hidden=true;
   $('cm-status').textContent=CM.loaded?(CM.cruises.length+' matched cruises.'):'';
@@ -1895,6 +1904,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   drawScheduleBbox(null);
   if(WW.on&&WW.ready)wwTimeFilter();
   else cmPaint();
+  applyAisShip(true);
   if(!keepUrl)writeUrl();
  }
  function cmSelect(cruise,fromUrl){
@@ -1920,6 +1930,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   else $('cm-status').textContent=lines.length?('Highlighted '+lines.length+' worldwide day line'+(lines.length===1?'':'s')+' for this cruise. Other tracks for this ship stay visible, faded.'):'No overlapping worldwide day lines in this year and area.';
   if(WW.on&&WW.ready)wwTimeFilter();
   else cmPaint();
+  applyAisShip(true);
   if(WW.ready&&lines.length){cmFit(lines);CM.fitted=true}
   writeUrl();
  }
@@ -2127,13 +2138,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   const name=(VB[vid]&&VB[vid].name)||vid;
   twEnsureShip(vid,name);
   TW.vid=vid;
+  if(knownVessel(AIS.want)&&AIS.want!==vid)AIS.want='';
   $('cm-ship').value=vid;cmFillCruises();
-  if($('ais-ship')&&[...$('ais-ship').options].some(o=>o.value===vid))$('ais-ship').value=vid;
   if(CM.sel&&CM.sel.vid!==vid){CM.sel=null;cmCard(null);$('cm-cruise').value=''}
   $('cm-status').textContent='Showing tracks for this ship in the current year and area.';
   twExpandShip(vid);
   if(WW.on&&WW.ready)wwTimeFilter();
   else cmPaint();
+  applyAisShip();
   writeUrl();
  }
  function twPickCruise(row){
@@ -2145,6 +2157,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  function twFillCruises(det,ship){
   if(!det||det.dataset.filled==='1')return;
   det.dataset.filled='1';
+  const page=document.createElement('p');page.className='small mb-1';
+  const pageA=document.createElement('a');
+  pageA.setAttribute('href',RV.vesselHref(ship.vid));
+  pageA.textContent=(VB[ship.vid]&&VB[ship.vid].name)||ship.name||ship.vid;
+  page.append(pageA);det.append(page);
   const box=document.createElement('ul');box.className='list-unstyled small mb-2 ms-1';
   if(!ship.cruises.length){
    const li=document.createElement('li');li.className='text-body-secondary';li.textContent='No compiled cruises in this year.';box.append(li);
@@ -2182,6 +2199,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    det.setAttribute('data-vid',ship.vid);
    const drawn=ship.drawn==='r2r'?'r2r':ship.drawn==='both'?'both':'ais';
    det.setAttribute('data-drawn',drawn);
+   if(ship.us)det.setAttribute('data-us','1');
    const sum=document.createElement('summary');sum.className='small';
    sum.append(document.createTextNode(ship.name+' '));
    const badge=document.createElement('span');
@@ -2189,10 +2207,14 @@ document.addEventListener('DOMContentLoaded',()=>{
    badge.setAttribute('data-drawn',drawn);
    badge.textContent=drawn==='r2r'?'R2R track':drawn==='both'?'R2R track and AIS':'AIS';
    sum.append(badge);
-   if(drawn==='r2r')sum.append(document.createTextNode(' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · AIS day lines not drawn'));
-   else if(drawn==='both')sum.append(document.createTextNode(' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s')));
-   else sum.append(document.createTextNode(' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s')));
-   sum.append(document.createTextNode(' · '+ship.cruises.length+' cruise'+(ship.cruises.length===1?'':'s')));
+   let tail='';
+   if(drawn==='r2r')tail=' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · AIS day lines not drawn';
+   else if(drawn==='both')tail=' · '+(ship.r2r||0)+' cruise track'+((ship.r2r||0)===1?'':'s')+' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s');
+   else if(ship.us&&!ship.aisDays)tail=' · US waters positions';
+   else tail=' · '+ship.aisDays+' AIS day'+(ship.aisDays===1?'':'s');
+   if(ship.us&&!(drawn==='ais'&&!ship.aisDays))tail+=' · US waters positions';
+   tail+=' · '+ship.cruises.length+' cruise'+(ship.cruises.length===1?'':'s');
+   sum.append(document.createTextNode(tail));
    det.append(sum);
    det.addEventListener('toggle',()=>{
     if(TW.expanding)return;
@@ -2207,6 +2229,43 @@ document.addEventListener('DOMContentLoaded',()=>{
    box.append(det);
   });
   if(TW.vid)twExpandShip(TW.vid);
+ }
+ /* Rows join the ship list only for the year #cm-year is showing.
+    A loaded single year whose value differs from #cm-year stays off this list.
+    All years uses pack.rows (one entry per ship per year in the simplified file) and keeps one ship. */
+ function usRowYear(row,loaded){
+  if(row&&row.year!=null&&row.year!=='')return String(row.year);
+  return loaded||'';
+ }
+ function usWatersShips(){
+  if(!AIS.on||!AIS.pack||aisPanelHidden())return [];
+  const loaded=($('ais-year')&&$('ais-year').value)||'';
+  if((AIS.year||'')!==loaded)return [];
+  const listY=TW.year||'';
+  if(!listY&&loaded)return [];
+  if(listY&&loaded&&listY!==loaded)return [];
+  const hits=new Map();
+  const add=(id,name)=>{
+   if(!aisVidOk(id)||hits.has(id))return;
+   hits.set(id,(VB[id]&&VB[id].name)||name||id);
+  };
+  if(!bbox){
+   (AIS.pack.rows||[]).forEach(r=>{
+    if(listY&&usRowYear(r,loaded)!==listY)return;
+    const ids=Array.isArray(r.vessel_ids)&&r.vessel_ids.length?r.vessel_ids:[r.vessel_id];
+    ids.forEach(id=>add(id,r.name));
+   });
+  }else{
+   (AIS.pack.lines||[]).concat(AIS.pack.points||[]).forEach(f=>{
+    const pr=f.properties||{};
+    if(listY&&String(pr.year||loaded)!==listY)return;
+    if(!aisHits(f,bbox[0],bbox[1],bbox[2],bbox[3]))return;
+    const ids=String(pr.ids||'').split(' ').filter(aisVidOk);
+    if(aisVidOk(pr.vid)&&ids.indexOf(String(pr.vid))<0)ids.push(String(pr.vid));
+    ids.forEach(id=>add(id,pr.name));
+   });
+  }
+  return [...hits.entries()].map(([vid,name])=>({vid,name}));
  }
  async function twRefresh(){
   const my=++TW.gen;
@@ -2242,6 +2301,14 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(seen.has(s.vid)||covered.has(s.vid))return;
    s.drawn='ais';
    ships.push(s);
+   seen.add(s.vid);
+  });
+  /* US waters ships for this same year. One row if the ship is already listed. */
+  usWatersShips().forEach(s=>{
+   const cur=ships.find(x=>x.vid===s.vid);
+   if(cur){cur.us=true;return}
+   seen.add(s.vid);
+   ships.push({vid:s.vid,name:s.name,aisDays:0,cruises:[],drawn:'ais',us:true,r2r:0});
   });
   ships.sort((a,b)=>a.name.localeCompare(b.name,'en'));
   try{await twLoadYears()}catch(err){}
@@ -2263,9 +2330,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  window.__clPopup=clPopup;
  window.__rvTimeWindow=TW;
  window.__rvScheduleBbox={usableScheduleBbox,scheduleLonSpan,scheduleBoxGj,fitScheduleBbox,drawScheduleBbox,SCHEDULE_LON_MAX:340};
- $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync();fillAisShips(AIS.on&&AIS.pack&&AIS.year===$('ais-year').value?AIS.pack.rows:null);timeSyncBounds(false);writeUrl()});
+ $('ais-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=$('ais-on').checked;aisSync();noteAisShips();timeSyncBounds(false);writeUrl()});
  $('ais-year').addEventListener('change',()=>{if(!RV.aisFetchOk())return;AIS.on=true;$('ais-on').checked=true;aisSync();timeSyncBounds(false);wwApply();writeUrl()});
- $('ais-ship').addEventListener('change',()=>{applyAisShip();wwApply();if(bbox)aisResults();writeUrl()});
  $('aisg-on').addEventListener('change',()=>{if(!RV.aisFetchOk())return;WW.on=$('aisg-on').checked;WW.posted=false;wwSync();timeSyncBounds(false);writeUrl()});
  $('cm-ship').addEventListener('change',()=>{
   CM.sel=null;
@@ -2275,10 +2341,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   cmCard(null);
   drawScheduleBbox(null);
   if(!TW.vid){
+   AIS.want='';
    twExpandShip('');
    $('cm-status').textContent=CM.loaded?(CM.cruises.length+' matched cruises.'):'';
    if(WW.on&&WW.ready)wwTimeFilter();
    else cmPaint();
+   applyAisShip(true);
    writeUrl();
    return;
   }

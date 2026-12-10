@@ -225,12 +225,12 @@ for(let i=0;i<80;i++){
 }
 let world=null;
 for(let i=0;i<80;i++){
-  world=await ev(`(()=>{const map=window.__rvMap;const list=window.__wwFeatures||[];let max=-90,lines=0,pts=0;list.forEach(f=>{const g=f.geometry;if(g.type==='Point'){pts++;if(g.coordinates[1]>max)max=g.coordinates[1]}else{lines++;g.coordinates.forEach(line=>line.forEach(p=>{if(p[1]>max)max=p[1]}))}});const drawn=map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0;const coastDrawn=map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0;const opts=[...document.getElementById('ais-ship').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,lines,pts,max,drawn,coastDrawn,st:document.getElementById('aisg-status').textContent,ships:opts.length,healy:opts.includes('MV-0398'),siku:opts.includes('MV-0988'),sharp:opts.includes('MV-0423'),agulhas:opts.includes('MV-0013'),vis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),coastVis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);
-  if(world&&world.on&&world.lines>100&&world.drawn>0&&world.healy&&world.siku&&world.coastVis==='visible')break;
+  world=await ev(`(()=>{const map=window.__rvMap;const list=window.__wwFeatures||[];let max=-90,lines=0,pts=0;list.forEach(f=>{const g=f.geometry;if(g.type==='Point'){pts++;if(g.coordinates[1]>max)max=g.coordinates[1]}else{lines++;g.coordinates.forEach(line=>line.forEach(p=>{if(p[1]>max)max=p[1]}))}});const drawn=map&&map.getLayer('aisg')?map.queryRenderedFeatures({layers:['aisg']}).length:0;const coastDrawn=map&&map.getLayer('ais')?map.queryRenderedFeatures({layers:['ais']}).length:0;const ids=[...document.querySelectorAll('#cm-win details.cm-win-ship')].map(d=>d.getAttribute('data-vid'));const uniq=new Set(ids);return {on:document.getElementById('aisg-on').checked,lines,pts,max,drawn,coastDrawn,st:document.getElementById('aisg-status').textContent,dropdown:!!document.getElementById('ais-ship'),ships:ids.length,once:ids.length===uniq.size,healy:uniq.has('MV-0398'),siku:uniq.has('MV-0988'),sharp:uniq.has('MV-0423'),agulhas:uniq.has('MV-0013'),year:document.getElementById('cm-year')&&document.getElementById('cm-year').value,vis:map&&map.getLayer('aisg')&&map.getLayoutProperty('aisg','visibility'),coastVis:map&&map.getLayer('ais')&&map.getLayoutProperty('ais','visibility')}})()`);
+  if(world&&world.on&&world.lines>100&&world.drawn>0&&world.healy&&world.siku&&world.sharp&&world.coastVis==='visible'&&world.year==='2024')break;
   await sleep(500);
 }
-ok('2022 shows U.S. waters and worldwide AIS together, with the manifest ships in the vessel list',
-  coast&&coast.y==='2022'&&coast.v>20&&world&&world.lines>100&&world.pts>0&&world.max<=85&&world.drawn>0&&world.vis==='visible'&&world.coastVis==='visible'&&world.ships>26&&world.healy&&world.siku&&world.sharp&&world.agulhas&&/2024:/.test(world.st||'')&&/about hourly/.test(world.st||''),
+ok('2022 shows U.S. waters and worldwide AIS together, and the 2024 ship list names manifest ships that have 2024 data',
+  coast&&coast.y==='2022'&&coast.v>20&&world&&world.dropdown===false&&world.once&&world.lines>100&&world.pts>0&&world.max<=85&&world.drawn>0&&world.vis==='visible'&&world.coastVis==='visible'&&world.year==='2024'&&world.healy&&world.siku&&world.sharp&&world.agulhas===false&&/2024:/.test(world.st||'')&&/about hourly/.test(world.st||''),
   {coast,world,err:clean().slice(0,4)});
 await ev(`document.getElementById('ais-on').click()`);
 let aisOff=null;
@@ -275,6 +275,58 @@ await viewport(1440,1700,false);
 await ev(`document.getElementById('ais-panel').scrollIntoView({block:'start'})`);
 await sleep(900);
 await shot('ais_map_both_2022.png',false);
+
+await ev(`(()=>{const s=document.getElementById('cm-year');s.value='2022';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+let joined=null;
+for(let i=0;i<80;i++){
+  joined=await ev(`(()=>{
+    const rows=[...document.querySelectorAll('#cm-win details.cm-win-ship')];
+    const ids=rows.map(d=>d.getAttribute('data-vid'));
+    const uniq=new Set(ids);
+    const one=id=>ids.filter(x=>x===id).length;
+    const healy=document.querySelector('#cm-win details.cm-win-ship[data-vid="MV-0398"]');
+    const sharp=document.querySelector('#cm-win details.cm-win-ship[data-vid="MV-0423"]');
+    return {
+      year:document.getElementById('cm-year')&&document.getElementById('cm-year').value,
+      n:ids.length, once:ids.length===uniq.size&&ids.length>0,
+      healy:uniq.has('MV-0398'), siku:uniq.has('MV-0988'), sharp:uniq.has('MV-0423'),
+      healyOnce:one('MV-0398'), sharpOnce:one('MV-0423'),
+      healyUs:healy&&healy.getAttribute('data-us'),
+      sharpUs:sharp&&sharp.getAttribute('data-us'),
+      sharpDrawn:sharp&&sharp.getAttribute('data-drawn'),
+      us:document.querySelectorAll('#cm-win details.cm-win-ship[data-us="1"]').length,
+      st:document.getElementById('aisg-status')&&document.getElementById('aisg-status').textContent
+    };
+  })()`);
+  if(joined&&joined.year==='2022'&&joined.n>26&&joined.once&&joined.us>20&&joined.healy&&joined.siku&&joined.sharp&&joined.healyUs==='1'&&joined.sharpUs==='1'&&/2022:/.test(joined.st||''))break;
+  await sleep(500);
+}
+ok('the same year lists each ship once, including US waters ships and ships that also have an R2R or worldwide track',
+  joined&&joined.year==='2022'&&joined.n>26&&joined.once&&joined.us>20
+  &&joined.healyOnce===1&&joined.sharpOnce===1&&joined.healyUs==='1'&&joined.sharpUs==='1'
+  &&joined.siku&&/2022:/.test(joined.st||''),
+  joined);
+
+await ev(`(()=>{const s=document.getElementById('cm-year');s.value='2025';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+let y2025=null;
+for(let i=0;i<80;i++){
+  y2025=await ev(`(()=>{
+    const ids=[...document.querySelectorAll('#cm-win details.cm-win-ship')].map(d=>d.getAttribute('data-vid'));
+    const row=document.querySelector('#cm-win details.cm-win-ship[data-vid="MV-0013"]');
+    return {
+      year:document.getElementById('cm-year')&&document.getElementById('cm-year').value,
+      n:ids.filter(id=>id==='MV-0013').length,
+      drawn:row&&row.getAttribute('data-drawn'),
+      name:row&&row.querySelector('summary')&&row.querySelector('summary').textContent,
+      st:document.getElementById('aisg-status')&&document.getElementById('aisg-status').textContent
+    };
+  })()`);
+  if(y2025&&y2025.year==='2025'&&y2025.n===1&&/2025:/.test(y2025.st||''))break;
+  await sleep(500);
+}
+ok('2025 lists S.A. Agulhas once from AIS, a ship with no row in 2024',
+  y2025&&y2025.year==='2025'&&y2025.n===1&&y2025.drawn==='ais'&&/Agulhas/.test(y2025.name||'')&&/2025:/.test(y2025.st||''),
+  y2025);
 
 await nav('vessel.html?id=MV-0013',1800);
 const agSpan=await waitSpan();
