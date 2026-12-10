@@ -24,17 +24,17 @@
   "M.V. OLEANDER (COM": 43,
   "MS NORRONA (RO-RO/": 10
  },
- "ties": 776,
+ "ties": 906,
  "ties_by_basis": {
   "adcp_cruises.json:r2r_url": 10,
   "adcp_cruises.json:r2r_url+crosslink_review:2026-12-10+jasadcp_inventory:CRUISE": 1,
   "adcp_cruises.json:r2r_url+jasadcp_inventory:CRUISE": 201,
-  "crosslink_review:2026-12-10": 426,
+  "crosslink_review:2026-12-10": 556,
   "jasadcp_inventory:CRUISE": 138
  },
- "ties_track_imported": 54,
- "ties_track_not_imported": 722,
- "review_pairs": 1441,
+ "ties_track_imported": 148,
+ "ties_track_not_imported": 758,
+ "review_pairs": 1309,
  "bytes": {
   "cru_downloaded": 28647920,
   "cru_chosen_for_imported": 10709584,

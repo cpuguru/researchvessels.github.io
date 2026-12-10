@@ -129,15 +129,21 @@ ok('every explicit tie records its basis and both record URLs', badTie === 0 && 
 const reviewTies = (tiesDoc.ties || []).filter(tie => (tie.basis || []).includes('crosslink_review:2026-12-10'));
 const kn204 = (tiesDoc.ties || []).find(tie => tie.r2r_cruise_id === 'KN204-01');
 const knSacs = kn204 ? kn204.sac_ids.slice().sort().join(',') : '';
-ok('10 December 2026 review adds 426 ties and the KN204-01 sibling sonars',
-  (tiesDoc.ties || []).length === 776 && tiesDoc.counts && tiesDoc.counts.ties === 776 &&
-  reviewTies.length === 427 &&
-  reviewTies.every(tie => tie.id_relation) &&
+const mediumTies = reviewTies.filter(tie => tie.confidence === 'medium');
+const highReviewTies = reviewTies.filter(tie => tie.confidence !== 'medium');
+ok('10 December 2026 review adds 426 high ties and the KN204-01 sibling sonars',
+  highReviewTies.length === 427 &&
+  highReviewTies.every(tie => tie.id_relation) &&
   knSacs === '01872,01873,01874' &&
   kn204.basis.includes('crosslink_review:2026-12-10') &&
   kn204.id_relation === 'same_id' &&
-  summary.ties === 776 && summary.review_pairs === (review.pairs || []).length,
-  {ties: (tiesDoc.ties || []).length, reviewTies: reviewTies.length, knSacs, summaryTies: summary.ties, pairs: (review.pairs || []).length});
+  !kn204.confidence);
+ok('Doug approved 130 medium ties on 10 December 2026',
+  (tiesDoc.ties || []).length === 906 && tiesDoc.counts && tiesDoc.counts.ties === 906 &&
+  mediumTies.length === 130 &&
+  mediumTies.every(tie => tie.confidence === 'medium' && tie.id_relation && (tie.basis || []).includes('crosslink_review:2026-12-10')) &&
+  summary.ties === 906 && summary.review_pairs === (review.pairs || []).length,
+  {ties: (tiesDoc.ties || []).length, medium: mediumTies.length, summaryTies: summary.ties, pairs: (review.pairs || []).length});
 
 let badPair = 0;
 let linkedPair = 0;

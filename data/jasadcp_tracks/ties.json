@@ -2,14 +2,14 @@
  "schema": "rv-jasadcp-r2r-ties/1",
  "as_of": "2026-12-09",
  "script": "tools/import_jasadcp_tracks.py",
- "note": "Explicit ties only. adcp_cruises.json:r2r_url means data/adcp_cruises.json lists the SAC id and an R2R cruise URL. jasadcp_inventory:CRUISE means the inventory CRUISE id matches an R2R cruise id on the same ship. crosslink_review:2026-12-10 means Doug confirmed the 10 December 2026 cross-link review. id_relation on those ties records how the cruise ids match (same id, prefix alias, year 2000 written 20 or 00, zero padding, or a hyphen in the number). SAC 01872 and 01873 were added to the existing KN204-01 tie as sibling sonars. Date proximity is not a basis. track_imported false means the JASADCP track was not drawn (usually the 2 day R2R overlap rule) but the R2R record still links to the JASADCP page.",
+ "note": "Explicit ties only. adcp_cruises.json:r2r_url means data/adcp_cruises.json lists the SAC id and an R2R cruise URL. jasadcp_inventory:CRUISE means the inventory CRUISE id matches an R2R cruise id on the same ship. crosslink_review:2026-12-10 means Doug confirmed the 10 December 2026 cross-link review. id_relation on those ties records how the cruise ids match (same id, prefix alias, year 2000 written 20 or 00, zero padding, or a hyphen in the number). SAC 01872 and 01873 were added to the existing KN204-01 tie as sibling sonars. Date proximity is not a basis. track_imported false means the JASADCP track was not drawn (usually the 2 day R2R overlap rule) but the R2R record still links to the JASADCP page. Ties with confidence medium are the medium-confidence rows Doug approved on 10 December 2026, including HOT cruises whose Station ALOHA check passed. The tie schema had no confidence field. It is set only on those rows, using the same medium string other reviewed records use.",
  "counts": {
-  "ties": 776,
+  "ties": 906,
   "by_basis": {
    "adcp_cruises.json:r2r_url": 10,
    "adcp_cruises.json:r2r_url+crosslink_review:2026-12-10+jasadcp_inventory:CRUISE": 1,
    "adcp_cruises.json:r2r_url+jasadcp_inventory:CRUISE": 201,
-   "crosslink_review:2026-12-10": 426,
+   "crosslink_review:2026-12-10": 556,
    "jasadcp_inventory:CRUISE": 138
   }
  },
@@ -144,6 +144,28 @@
    "r2r_vessel_id": "MV-0112",
    "platform": "ATLANTIS",
    "sac_ids": [
+    "01379"
+   ],
+   "jasadcp_cruise_id": "AT0809",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01379.html",
+   "jasadcp_start": "2008-09-10",
+   "jasadcp_end": "2008-09-17",
+   "r2r_cruise_id": "AT15-37",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AT15-37",
+   "r2r_start": "2008-09-10",
+   "r2r_end": "2008-09-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "r2r_vessel_id": "MV-0112",
+   "platform": "ATLANTIS",
+   "sac_ids": [
     "01728"
    ],
    "jasadcp_cruise_id": "AT15_41",
@@ -228,6 +250,28 @@
    "r2r_vessel_id": "MV-0112",
    "platform": "ATLANTIS",
    "sac_ids": [
+    "01624"
+   ],
+   "jasadcp_cruise_id": "AT15_62",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01624.html",
+   "jasadcp_start": "2010-03-07",
+   "jasadcp_end": "2010-03-13",
+   "r2r_cruise_id": "AT15-62",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AT15-62",
+   "r2r_start": "2010-03-06",
+   "r2r_end": "2010-03-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "same_id",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0112",
+   "r2r_vessel_id": "MV-0112",
+   "platform": "ATLANTIS",
+   "sac_ids": [
     "01625"
    ],
    "jasadcp_cruise_id": "AT15_63",
@@ -287,6 +331,30 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0112",
+   "r2r_vessel_id": "MV-0112",
+   "platform": "ATLANTIS",
+   "sac_ids": [
+    "01719",
+    "01720",
+    "01721"
+   ],
+   "jasadcp_cruise_id": "AT22_01",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01719.html",
+   "jasadcp_start": "2012-08-15",
+   "jasadcp_end": "2012-09-10",
+   "r2r_cruise_id": "AT22",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AT22",
+   "r2r_start": "2012-08-15",
+   "r2r_end": "2012-09-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "leg_variant",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0112",
@@ -354,6 +422,94 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00439"
+   ],
+   "jasadcp_cruise_id": "MV9910",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00439.html",
+   "jasadcp_start": "1999-08-05",
+   "jasadcp_end": "1999-08-14",
+   "r2r_cruise_id": "AVON10MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AVON10MV",
+   "r2r_start": "1999-08-05",
+   "r2r_end": "1999-08-14",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00441"
+   ],
+   "jasadcp_cruise_id": "MV9912",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00441.html",
+   "jasadcp_start": "1999-08-15",
+   "jasadcp_end": "1999-08-18",
+   "r2r_cruise_id": "AVON11MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AVON11MV",
+   "r2r_start": "1999-08-14",
+   "r2r_end": "1999-08-18",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00440"
+   ],
+   "jasadcp_cruise_id": "MV9911",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00440.html",
+   "jasadcp_start": "1999-08-19",
+   "jasadcp_end": "1999-08-26",
+   "r2r_cruise_id": "AVON12MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/AVON12MV",
+   "r2r_start": "1999-08-19",
+   "r2r_end": "1999-08-25",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00637"
+   ],
+   "jasadcp_cruise_id": "R0311",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00637.html",
+   "jasadcp_start": "2003-06-18",
+   "jasadcp_end": "2003-06-22",
+   "r2r_cruise_id": "CNTL11RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/CNTL11RR",
+   "r2r_start": "2003-06-18",
+   "r2r_end": "2003-06-22",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0295",
@@ -1671,6 +1827,1634 @@
    "track_imported": false
   },
   {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00039"
+   ],
+   "jasadcp_cruise_id": "MW8812",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00039.html",
+   "jasadcp_start": "1988-10-30",
+   "jasadcp_end": "1988-11-03",
+   "r2r_cruise_id": "HOT-001",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-001",
+   "r2r_start": "1988-10-29",
+   "r2r_end": "1988-11-03",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00040"
+   ],
+   "jasadcp_cruise_id": "MW8814",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00040.html",
+   "jasadcp_start": "1988-12-01",
+   "jasadcp_end": "1988-12-05",
+   "r2r_cruise_id": "HOT-002",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-002",
+   "r2r_start": "1988-11-30",
+   "r2r_end": "1988-12-04",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00041"
+   ],
+   "jasadcp_cruise_id": "MW8901",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00041.html",
+   "jasadcp_start": "1989-01-07",
+   "jasadcp_end": "1989-01-11",
+   "r2r_cruise_id": "HOT-003",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-003",
+   "r2r_start": "1989-01-06",
+   "r2r_end": "1989-01-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00042"
+   ],
+   "jasadcp_cruise_id": "MW8905",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00042.html",
+   "jasadcp_start": "1989-03-26",
+   "jasadcp_end": "1989-03-30",
+   "r2r_cruise_id": "HOT-005",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-005",
+   "r2r_start": "1989-03-25",
+   "r2r_end": "1989-03-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00044"
+   ],
+   "jasadcp_cruise_id": "MW8915",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00044.html",
+   "jasadcp_start": "1989-11-27",
+   "jasadcp_end": "1989-11-29",
+   "r2r_cruise_id": "HOT-012",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-012",
+   "r2r_start": "1989-11-26",
+   "r2r_end": "1989-11-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00045"
+   ],
+   "jasadcp_cruise_id": "MW9001",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00045.html",
+   "jasadcp_start": "1990-01-03",
+   "jasadcp_end": "1990-01-07",
+   "r2r_cruise_id": "HOT-013",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-013",
+   "r2r_start": "1990-01-03",
+   "r2r_end": "1990-01-07",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00046"
+   ],
+   "jasadcp_cruise_id": "WC-HOT16",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00046.html",
+   "jasadcp_start": "1990-04-11",
+   "jasadcp_end": "1990-04-15",
+   "r2r_cruise_id": "HOT-016",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-016",
+   "r2r_start": "1990-04-11",
+   "r2r_end": "1990-04-15",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00047"
+   ],
+   "jasadcp_cruise_id": "WC-HOT18",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00047.html",
+   "jasadcp_start": "1990-06-11",
+   "jasadcp_end": "1990-06-15",
+   "r2r_cruise_id": "HOT-018",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-018",
+   "r2r_start": "1990-06-11",
+   "r2r_end": "1990-06-15",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00049"
+   ],
+   "jasadcp_cruise_id": "MW9013",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00049.html",
+   "jasadcp_start": "1990-12-16",
+   "jasadcp_end": "1990-12-21",
+   "r2r_cruise_id": "HOT-022",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-022",
+   "r2r_start": "1990-12-16",
+   "r2r_end": "1990-12-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00050"
+   ],
+   "jasadcp_cruise_id": "MW9103",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00050.html",
+   "jasadcp_start": "1991-02-01",
+   "jasadcp_end": "1991-02-06",
+   "r2r_cruise_id": "HOT-023",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-023",
+   "r2r_start": "1991-02-01",
+   "r2r_end": "1991-02-06",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0052",
+   "r2r_vessel_id": "MV-0052",
+   "platform": "ALPHA HELIX",
+   "sac_ids": [
+    "00051"
+   ],
+   "jasadcp_cruise_id": "AH24",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00051.html",
+   "jasadcp_start": "1991-03-05",
+   "jasadcp_end": "1991-03-09",
+   "r2r_cruise_id": "HOT-024",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-024",
+   "r2r_start": "1991-03-05",
+   "r2r_end": "1991-03-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0052",
+   "r2r_vessel_id": "MV-0052",
+   "platform": "ALPHA HELIX",
+   "sac_ids": [
+    "00053"
+   ],
+   "jasadcp_cruise_id": "AH26",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00053.html",
+   "jasadcp_start": "1991-05-06",
+   "jasadcp_end": "1991-05-11",
+   "r2r_cruise_id": "HOT-026",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-026",
+   "r2r_start": "1991-05-06",
+   "r2r_end": "1991-05-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0052",
+   "r2r_vessel_id": "MV-0052",
+   "platform": "ALPHA HELIX",
+   "sac_ids": [
+    "00055"
+   ],
+   "jasadcp_cruise_id": "AH28",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00055.html",
+   "jasadcp_start": "1991-07-08",
+   "jasadcp_end": "1991-07-13",
+   "r2r_cruise_id": "HOT-028",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-028",
+   "r2r_start": "1991-07-08",
+   "r2r_end": "1991-07-12",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0052",
+   "r2r_vessel_id": "MV-0052",
+   "platform": "ALPHA HELIX",
+   "sac_ids": [
+    "00056"
+   ],
+   "jasadcp_cruise_id": "AH29",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00056.html",
+   "jasadcp_start": "1991-08-08",
+   "jasadcp_end": "1991-08-13",
+   "r2r_cruise_id": "HOT-029",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-029",
+   "r2r_start": "1991-08-08",
+   "r2r_end": "1991-08-12",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00057"
+   ],
+   "jasadcp_cruise_id": "MW9111",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00057.html",
+   "jasadcp_start": "1991-09-17",
+   "jasadcp_end": "1991-09-20",
+   "r2r_cruise_id": "HOT-030",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-030",
+   "r2r_start": "1991-09-16",
+   "r2r_end": "1991-09-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00058"
+   ],
+   "jasadcp_cruise_id": "WC31",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00058.html",
+   "jasadcp_start": "1991-10-19",
+   "jasadcp_end": "1991-10-24",
+   "r2r_cruise_id": "HOT-031",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-031",
+   "r2r_start": "1991-10-19",
+   "r2r_end": "1991-10-24",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00059"
+   ],
+   "jasadcp_cruise_id": "WC32",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00059.html",
+   "jasadcp_start": "1991-12-04",
+   "jasadcp_end": "1991-12-09",
+   "r2r_cruise_id": "HOT-032",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-032",
+   "r2r_start": "1991-12-04",
+   "r2r_end": "1991-12-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00060"
+   ],
+   "jasadcp_cruise_id": "WC33",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00060.html",
+   "jasadcp_start": "1992-01-03",
+   "jasadcp_end": "1992-01-08",
+   "r2r_cruise_id": "HOT-033",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-033",
+   "r2r_start": "1992-01-03",
+   "r2r_end": "1992-01-08",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00061"
+   ],
+   "jasadcp_cruise_id": "WC34",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00061.html",
+   "jasadcp_start": "1992-02-12",
+   "jasadcp_end": "1992-02-17",
+   "r2r_cruise_id": "HOT-034",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-034",
+   "r2r_start": "1992-02-12",
+   "r2r_end": "1992-02-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00062"
+   ],
+   "jasadcp_cruise_id": "WC35",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00062.html",
+   "jasadcp_start": "1992-03-03",
+   "jasadcp_end": "1992-03-08",
+   "r2r_cruise_id": "HOT-035",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-035",
+   "r2r_start": "1992-03-03",
+   "r2r_end": "1992-03-08",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00063"
+   ],
+   "jasadcp_cruise_id": "WC36",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00063.html",
+   "jasadcp_start": "1992-04-15",
+   "jasadcp_end": "1992-04-20",
+   "r2r_cruise_id": "HOT-036",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-036",
+   "r2r_start": "1992-04-15",
+   "r2r_end": "1992-04-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00066"
+   ],
+   "jasadcp_cruise_id": "MW9211",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00066.html",
+   "jasadcp_start": "1992-08-04",
+   "jasadcp_end": "1992-08-08",
+   "r2r_cruise_id": "HOT-039",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-039",
+   "r2r_start": "1992-08-03",
+   "r2r_end": "1992-08-08",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00067"
+   ],
+   "jasadcp_cruise_id": "MW9215",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00067.html",
+   "jasadcp_start": "1992-09-20",
+   "jasadcp_end": "1992-09-25",
+   "r2r_cruise_id": "HOT-040",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-040",
+   "r2r_start": "1992-09-20",
+   "r2r_end": "1992-09-25",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00068"
+   ],
+   "jasadcp_cruise_id": "MW9217",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00068.html",
+   "jasadcp_start": "1992-10-17",
+   "jasadcp_end": "1992-10-22",
+   "r2r_cruise_id": "HOT-041",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-041",
+   "r2r_start": "1992-10-17",
+   "r2r_end": "1992-10-22",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00070"
+   ],
+   "jasadcp_cruise_id": "W9304A",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00070.html",
+   "jasadcp_start": "1993-04-12",
+   "jasadcp_end": "1993-04-17",
+   "r2r_cruise_id": "HOT-046",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-046",
+   "r2r_start": "1993-04-12",
+   "r2r_end": "1993-04-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0695",
+   "r2r_vessel_id": "MV-0695",
+   "platform": "NEW HORIZON",
+   "sac_ids": [
+    "00071"
+   ],
+   "jasadcp_cruise_id": "AH47",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00071.html",
+   "jasadcp_start": "1993-05-18",
+   "jasadcp_end": "1993-05-24",
+   "r2r_cruise_id": "HOT-047",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-047",
+   "r2r_start": "1993-05-18",
+   "r2r_end": "1993-05-23",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00073"
+   ],
+   "jasadcp_cruise_id": "MW9315",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00073.html",
+   "jasadcp_start": "1993-10-27",
+   "jasadcp_end": "1993-11-01",
+   "r2r_cruise_id": "HOT-050",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-050",
+   "r2r_start": "1993-10-27",
+   "r2r_end": "1993-11-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00074"
+   ],
+   "jasadcp_cruise_id": "MW9401",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00074.html",
+   "jasadcp_start": "1994-01-19",
+   "jasadcp_end": "1994-01-23",
+   "r2r_cruise_id": "HOT-051",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-051",
+   "r2r_start": "1994-01-18",
+   "r2r_end": "1994-01-23",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00075"
+   ],
+   "jasadcp_cruise_id": "MW9406",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00075.html",
+   "jasadcp_start": "1994-02-15",
+   "jasadcp_end": "1994-02-20",
+   "r2r_cruise_id": "HOT-052",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-052",
+   "r2r_start": "1994-02-15",
+   "r2r_end": "1994-02-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00076"
+   ],
+   "jasadcp_cruise_id": "MW9409",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00076.html",
+   "jasadcp_start": "1994-03-07",
+   "jasadcp_end": "1994-03-12",
+   "r2r_cruise_id": "HOT-053",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-053",
+   "r2r_start": "1994-03-07",
+   "r2r_end": "1994-03-12",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00104"
+   ],
+   "jasadcp_cruise_id": "MW9414",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00104.html",
+   "jasadcp_start": "1994-06-18",
+   "jasadcp_end": "1994-06-22",
+   "r2r_cruise_id": "HOT-054",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-054",
+   "r2r_start": "1994-06-17",
+   "r2r_end": "1994-06-22",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00077"
+   ],
+   "jasadcp_cruise_id": "MW9416",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00077.html",
+   "jasadcp_start": "1994-07-23",
+   "jasadcp_end": "1994-07-28",
+   "r2r_cruise_id": "HOT-055",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-055",
+   "r2r_start": "1994-07-23",
+   "r2r_end": "1994-07-28",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00096"
+   ],
+   "jasadcp_cruise_id": "MW9418",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00096.html",
+   "jasadcp_start": "1994-08-28",
+   "jasadcp_end": "1994-09-02",
+   "r2r_cruise_id": "HOT-056",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-056",
+   "r2r_start": "1994-08-28",
+   "r2r_end": "1994-09-02",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00097"
+   ],
+   "jasadcp_cruise_id": "MW9420",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00097.html",
+   "jasadcp_start": "1994-09-22",
+   "jasadcp_end": "1994-09-26",
+   "r2r_cruise_id": "HOT-057",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-057",
+   "r2r_start": "1994-09-21",
+   "r2r_end": "1994-09-26",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00099"
+   ],
+   "jasadcp_cruise_id": "MW9427",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00099.html",
+   "jasadcp_start": "1994-11-17",
+   "jasadcp_end": "1994-11-22",
+   "r2r_cruise_id": "HOT-059",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-059",
+   "r2r_start": "1994-11-17",
+   "r2r_end": "1994-11-21",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00100"
+   ],
+   "jasadcp_cruise_id": "MW9501",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00100.html",
+   "jasadcp_start": "1995-02-04",
+   "jasadcp_end": "1995-02-09",
+   "r2r_cruise_id": "HOT-060",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-060",
+   "r2r_start": "1995-02-04",
+   "r2r_end": "1995-02-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00101"
+   ],
+   "jasadcp_cruise_id": "MW9503",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00101.html",
+   "jasadcp_start": "1995-03-02",
+   "jasadcp_end": "1995-03-07",
+   "r2r_cruise_id": "HOT-061",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-061",
+   "r2r_start": "1995-03-02",
+   "r2r_end": "1995-03-07",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00102"
+   ],
+   "jasadcp_cruise_id": "MW9504",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00102.html",
+   "jasadcp_start": "1995-04-04",
+   "jasadcp_end": "1995-04-09",
+   "r2r_cruise_id": "HOT-062",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-062",
+   "r2r_start": "1995-04-04",
+   "r2r_end": "1995-04-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00103"
+   ],
+   "jasadcp_cruise_id": "MW9505",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00103.html",
+   "jasadcp_start": "1995-05-05",
+   "jasadcp_end": "1995-05-10",
+   "r2r_cruise_id": "HOT-063",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-063",
+   "r2r_start": "1995-05-05",
+   "r2r_end": "1995-05-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00105"
+   ],
+   "jasadcp_cruise_id": "MW9511",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00105.html",
+   "jasadcp_start": "1995-08-27",
+   "jasadcp_end": "1995-09-01",
+   "r2r_cruise_id": "HOT-065",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-065",
+   "r2r_start": "1995-08-27",
+   "r2r_end": "1995-09-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00106"
+   ],
+   "jasadcp_cruise_id": "MW9512",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00106.html",
+   "jasadcp_start": "1995-09-25",
+   "jasadcp_end": "1995-09-29",
+   "r2r_cruise_id": "HOT-066",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-066",
+   "r2r_start": "1995-09-24",
+   "r2r_end": "1995-09-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00120"
+   ],
+   "jasadcp_cruise_id": "MW9513",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00120.html",
+   "jasadcp_start": "1995-10-25",
+   "jasadcp_end": "1995-10-30",
+   "r2r_cruise_id": "HOT-067",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-067",
+   "r2r_start": "1995-10-25",
+   "r2r_end": "1995-10-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00124"
+   ],
+   "jasadcp_cruise_id": "MW9601",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00124.html",
+   "jasadcp_start": "1996-01-15",
+   "jasadcp_end": "1996-01-19",
+   "r2r_cruise_id": "HOT-069",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-069",
+   "r2r_start": "1996-01-15",
+   "r2r_end": "1996-01-19",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00134"
+   ],
+   "jasadcp_cruise_id": "MW9605",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00134.html",
+   "jasadcp_start": "1996-03-25",
+   "jasadcp_end": "1996-03-29",
+   "r2r_cruise_id": "HOT-070",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-070",
+   "r2r_start": "1996-03-25",
+   "r2r_end": "1996-03-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00135"
+   ],
+   "jasadcp_cruise_id": "MW9606",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00135.html",
+   "jasadcp_start": "1996-04-22",
+   "jasadcp_end": "1996-04-26",
+   "r2r_cruise_id": "HOT-071",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-071",
+   "r2r_start": "1996-04-22",
+   "r2r_end": "1996-04-26",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00147"
+   ],
+   "jasadcp_cruise_id": "MW9610",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00147.html",
+   "jasadcp_start": "1996-06-24",
+   "jasadcp_end": "1996-06-28",
+   "r2r_cruise_id": "HOT-073",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-073",
+   "r2r_start": "1996-06-24",
+   "r2r_end": "1996-06-28",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00149"
+   ],
+   "jasadcp_cruise_id": "MW9612",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00149.html",
+   "jasadcp_start": "1996-07-25",
+   "jasadcp_end": "1996-07-29",
+   "r2r_cruise_id": "HOT-074",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-074",
+   "r2r_start": "1996-07-25",
+   "r2r_end": "1996-07-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00150"
+   ],
+   "jasadcp_cruise_id": "MW9613",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00150.html",
+   "jasadcp_start": "1996-08-19",
+   "jasadcp_end": "1996-08-23",
+   "r2r_cruise_id": "HOT-075",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-075",
+   "r2r_start": "1996-08-19",
+   "r2r_end": "1996-08-23",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00158"
+   ],
+   "jasadcp_cruise_id": "MW9616",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00158.html",
+   "jasadcp_start": "1996-09-30",
+   "jasadcp_end": "1996-10-04",
+   "r2r_cruise_id": "HOT-076",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-076",
+   "r2r_start": "1996-09-30",
+   "r2r_end": "1996-10-04",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00159"
+   ],
+   "jasadcp_cruise_id": "MW9618",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00159.html",
+   "jasadcp_start": "1996-10-28",
+   "jasadcp_end": "1996-11-01",
+   "r2r_cruise_id": "HOT-077",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-077",
+   "r2r_start": "1996-10-28",
+   "r2r_end": "1996-11-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00160"
+   ],
+   "jasadcp_cruise_id": "MW9621",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00160.html",
+   "jasadcp_start": "1996-12-08",
+   "jasadcp_end": "1996-12-12",
+   "r2r_cruise_id": "HOT-078",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-078",
+   "r2r_start": "1996-12-09",
+   "r2r_end": "1996-12-13",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00161"
+   ],
+   "jasadcp_cruise_id": "MW9701",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00161.html",
+   "jasadcp_start": "1997-01-06",
+   "jasadcp_end": "1997-01-10",
+   "r2r_cruise_id": "HOT-079",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-079",
+   "r2r_start": "1997-01-06",
+   "r2r_end": "1997-01-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00173"
+   ],
+   "jasadcp_cruise_id": "MW9703",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00173.html",
+   "jasadcp_start": "1997-02-16",
+   "jasadcp_end": "1997-02-20",
+   "r2r_cruise_id": "HOT-080",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-080",
+   "r2r_start": "1997-02-16",
+   "r2r_end": "1997-02-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00174"
+   ],
+   "jasadcp_cruise_id": "MW9705",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00174.html",
+   "jasadcp_start": "1997-03-10",
+   "jasadcp_end": "1997-03-14",
+   "r2r_cruise_id": "HOT-081",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-081",
+   "r2r_start": "1997-03-10",
+   "r2r_end": "1997-03-14",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00176"
+   ],
+   "jasadcp_cruise_id": "MW9707",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00176.html",
+   "jasadcp_start": "1997-04-07",
+   "jasadcp_end": "1997-04-11",
+   "r2r_cruise_id": "HOT-082",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-082",
+   "r2r_start": "1997-04-07",
+   "r2r_end": "1997-04-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00186"
+   ],
+   "jasadcp_cruise_id": "MW9709",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00186.html",
+   "jasadcp_start": "1997-05-05",
+   "jasadcp_end": "1997-05-09",
+   "r2r_cruise_id": "HOT-083",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-083",
+   "r2r_start": "1997-05-05",
+   "r2r_end": "1997-05-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00187"
+   ],
+   "jasadcp_cruise_id": "MW9712SP",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00187.html",
+   "jasadcp_start": "1997-06-02",
+   "jasadcp_end": "1997-06-06",
+   "r2r_cruise_id": "HOT-084",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-084",
+   "r2r_start": "1997-06-02",
+   "r2r_end": "1997-06-06",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00201"
+   ],
+   "jasadcp_cruise_id": "MW9715SP",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00201.html",
+   "jasadcp_start": "1997-07-07",
+   "jasadcp_end": "1997-07-11",
+   "r2r_cruise_id": "HOT-085",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-085",
+   "r2r_start": "1997-07-07",
+   "r2r_end": "1997-07-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00202"
+   ],
+   "jasadcp_cruise_id": "MW9717SP",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00202.html",
+   "jasadcp_start": "1997-07-31",
+   "jasadcp_end": "1997-08-04",
+   "r2r_cruise_id": "HOT-086",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-086",
+   "r2r_start": "1997-07-31",
+   "r2r_end": "1997-08-04",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00222"
+   ],
+   "jasadcp_cruise_id": "MW9724",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00222.html",
+   "jasadcp_start": "1997-12-03",
+   "jasadcp_end": "1997-12-07",
+   "r2r_cruise_id": "HOT-088",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-088",
+   "r2r_start": "1997-12-03",
+   "r2r_end": "1997-12-07",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00224"
+   ],
+   "jasadcp_cruise_id": "MW9801",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00224.html",
+   "jasadcp_start": "1998-01-09",
+   "jasadcp_end": "1998-01-13",
+   "r2r_cruise_id": "HOT-089",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-089",
+   "r2r_start": "1998-01-09",
+   "r2r_end": "1998-01-13",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00225"
+   ],
+   "jasadcp_cruise_id": "MW9803",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00225.html",
+   "jasadcp_start": "1998-02-17",
+   "jasadcp_end": "1998-02-21",
+   "r2r_cruise_id": "HOT-090",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-090",
+   "r2r_start": "1998-02-17",
+   "r2r_end": "1998-02-21",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00231"
+   ],
+   "jasadcp_cruise_id": "MW9804",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00231.html",
+   "jasadcp_start": "1998-03-16",
+   "jasadcp_end": "1998-03-20",
+   "r2r_cruise_id": "HOT-091",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-091",
+   "r2r_start": "1998-03-16",
+   "r2r_end": "1998-03-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00234"
+   ],
+   "jasadcp_cruise_id": "MW9807",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00234.html",
+   "jasadcp_start": "1998-04-13",
+   "jasadcp_end": "1998-04-17",
+   "r2r_cruise_id": "HOT-092",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-092",
+   "r2r_start": "1998-04-13",
+   "r2r_end": "1998-04-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00256"
+   ],
+   "jasadcp_cruise_id": "MW9814",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00256.html",
+   "jasadcp_start": "1998-06-15",
+   "jasadcp_end": "1998-06-19",
+   "r2r_cruise_id": "HOT-094",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-094",
+   "r2r_start": "1998-06-15",
+   "r2r_end": "1998-06-19",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00264"
+   ],
+   "jasadcp_cruise_id": "MW9815",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00264.html",
+   "jasadcp_start": "1998-07-13",
+   "jasadcp_end": "1998-07-17",
+   "r2r_cruise_id": "HOT-095",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-095",
+   "r2r_start": "1998-07-13",
+   "r2r_end": "1998-07-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00275"
+   ],
+   "jasadcp_cruise_id": "MW9821",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00275.html",
+   "jasadcp_start": "1998-10-17",
+   "jasadcp_end": "1998-10-21",
+   "r2r_cruise_id": "HOT-098",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-098",
+   "r2r_start": "1998-10-17",
+   "r2r_end": "1998-10-21",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
+    "00276"
+   ],
+   "jasadcp_cruise_id": "MW9824",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00276.html",
+   "jasadcp_start": "1998-11-09",
+   "jasadcp_end": "1998-11-13",
+   "r2r_cruise_id": "HOT-099",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-099",
+   "r2r_start": "1998-11-09",
+   "r2r_end": "1998-11-12",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "00337"
+   ],
+   "jasadcp_cruise_id": "KK9902",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00337.html",
+   "jasadcp_start": "1999-07-12",
+   "jasadcp_end": "1999-07-16",
+   "r2r_cruise_id": "HOT-106",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-106",
+   "r2r_start": "1999-07-12",
+   "r2r_end": "1999-07-16",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "00338"
+   ],
+   "jasadcp_cruise_id": "KK9906",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00338.html",
+   "jasadcp_start": "1999-08-11",
+   "jasadcp_end": "1999-08-16",
+   "r2r_cruise_id": "HOT-107",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-107",
+   "r2r_start": "1999-08-11",
+   "r2r_end": "1999-08-16",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "00341"
+   ],
+   "jasadcp_cruise_id": "KK9909",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00341.html",
+   "jasadcp_start": "1999-10-13",
+   "jasadcp_end": "1999-10-18",
+   "r2r_cruise_id": "HOT-108",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-108",
+   "r2r_start": "1999-10-13",
+   "r2r_end": "1999-10-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "00375"
+   ],
+   "jasadcp_cruise_id": "KK9917",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00375.html",
+   "jasadcp_start": "1999-12-13",
+   "jasadcp_end": "1999-12-17",
+   "r2r_cruise_id": "HOT-110",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-110",
+   "r2r_start": "1999-12-13",
+   "r2r_end": "1999-12-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00571"
+   ],
+   "jasadcp_cruise_id": "WC0208D",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00571.html",
+   "jasadcp_start": "2002-08-27",
+   "jasadcp_end": "2002-08-30",
+   "r2r_cruise_id": "HOT-139",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-139",
+   "r2r_start": "2002-08-26",
+   "r2r_end": "2002-08-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1134",
+   "r2r_vessel_id": "MV-1134",
+   "platform": "WECOMA",
+   "sac_ids": [
+    "00643"
+   ],
+   "jasadcp_cruise_id": "W0210A",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00643.html",
+   "jasadcp_start": "2002-11-02",
+   "jasadcp_end": "2002-11-06",
+   "r2r_cruise_id": "HOT-141",
+   "r2r_url": "https://www.rvdata.us/search/cruise/HOT-141",
+   "r2r_start": "2002-11-02",
+   "r2r_end": "2002-11-06",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
    "vessel_id": "MV-0423",
    "r2r_vessel_id": "MV-0423",
    "platform": "HUGH R. SHARP",
@@ -1689,6 +3473,116 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "ROGER REVELLE",
+   "sac_ids": [
+    "00204"
+   ],
+   "jasadcp_cruise_id": "R9707",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00204.html",
+   "jasadcp_start": "1997-09-24",
+   "jasadcp_end": "1997-09-26",
+   "r2r_cruise_id": "KIWI04RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KIWI04RR",
+   "r2r_start": "1997-09-24",
+   "r2r_end": "1997-09-26",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00329"
+   ],
+   "jasadcp_cruise_id": "R9710",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00329.html",
+   "jasadcp_start": "1997-10-20",
+   "jasadcp_end": "1997-11-23",
+   "r2r_cruise_id": "KIWI06RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KIWI06RR",
+   "r2r_start": "1997-10-20",
+   "r2r_end": "1997-11-24",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00469"
+   ],
+   "jasadcp_cruise_id": "R9711",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00469.html",
+   "jasadcp_start": "1997-12-02",
+   "jasadcp_end": "1998-01-02",
+   "r2r_cruise_id": "KIWI07RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KIWI07RR",
+   "r2r_start": "1997-11-30",
+   "r2r_end": "1998-01-03",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00330"
+   ],
+   "jasadcp_cruise_id": "R9801",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00330.html",
+   "jasadcp_start": "1998-01-09",
+   "jasadcp_end": "1998-02-07",
+   "r2r_cruise_id": "KIWI08RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KIWI08RR",
+   "r2r_start": "1998-01-08",
+   "r2r_end": "1998-02-08",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00470"
+   ],
+   "jasadcp_cruise_id": "R9802",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00470.html",
+   "jasadcp_start": "1998-02-19",
+   "jasadcp_end": "1998-03-18",
+   "r2r_cruise_id": "KIWI09RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KIWI09RR",
+   "r2r_start": "1998-02-13",
+   "r2r_end": "1998-03-19",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0524",
@@ -1921,6 +3815,29 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0524",
+   "r2r_vessel_id": "MV-0524",
+   "platform": "KILO MOANA",
+   "sac_ids": [
+    "00935",
+    "00936"
+   ],
+   "jasadcp_cruise_id": "KM0413A",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00935.html",
+   "jasadcp_start": "2004-06-04",
+   "jasadcp_end": "2004-06-18",
+   "r2r_cruise_id": "KM0413",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KM0413",
+   "r2r_start": "2004-06-04",
+   "r2r_end": "2004-06-18",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "leg_variant",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0524",
@@ -5398,6 +7315,72 @@
    "r2r_vessel_id": "MV-0527",
    "platform": "KNORR",
    "sac_ids": [
+    "00278"
+   ],
+   "jasadcp_cruise_id": "KN1514",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00278.html",
+   "jasadcp_start": "1997-08-15",
+   "jasadcp_end": "1997-09-03",
+   "r2r_cruise_id": "KN151-04",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KN151-04",
+   "r2r_start": "1997-08-15",
+   "r2r_end": "1997-09-03",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "r2r_vessel_id": "MV-0527",
+   "platform": "KNORR",
+   "sac_ids": [
+    "00991"
+   ],
+   "jasadcp_cruise_id": "KN166",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00991.html",
+   "jasadcp_start": "2002-05-30",
+   "jasadcp_end": "2002-06-30",
+   "r2r_cruise_id": "KN166-11",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KN166-11",
+   "r2r_start": "2002-05-30",
+   "r2r_end": "2002-07-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "leg_variant",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "r2r_vessel_id": "MV-0527",
+   "platform": "KNORR",
+   "sac_ids": [
+    "00726"
+   ],
+   "jasadcp_cruise_id": "KN173B",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00726.html",
+   "jasadcp_start": "2003-10-23",
+   "jasadcp_end": "2003-11-13",
+   "r2r_cruise_id": "KN173-02",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KN173-02",
+   "r2r_start": "2003-10-23",
+   "r2r_end": "2003-11-13",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "r2r_vessel_id": "MV-0527",
+   "platform": "KNORR",
+   "sac_ids": [
     "01970"
    ],
    "jasadcp_cruise_id": "KN182-02",
@@ -5629,6 +7612,29 @@
    ],
    "track_imported": false,
    "id_relation": "zero_padding_variant"
+  },
+  {
+   "vessel_id": "MV-0527",
+   "r2r_vessel_id": "MV-0527",
+   "platform": "KNORR",
+   "sac_ids": [
+    "01503",
+    "01504"
+   ],
+   "jasadcp_cruise_id": "KNOX195-7",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01503.html",
+   "jasadcp_start": "2009-04-27",
+   "jasadcp_end": "2009-05-01",
+   "r2r_cruise_id": "KN195-07",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KN195-07",
+   "r2r_start": "2009-04-27",
+   "r2r_end": "2009-05-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0527",
@@ -6197,6 +8203,28 @@
    "r2r_vessel_id": "MV-0497",
    "platform": "KA`IMIKAI-O-KANALO",
    "sac_ids": [
+    "00531"
+   ],
+   "jasadcp_cruise_id": "KK0102",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00531.html",
+   "jasadcp_start": "2001-01-15",
+   "jasadcp_end": "2001-01-19",
+   "r2r_cruise_id": "KOK0102",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KOK0102",
+   "r2r_start": "2001-01-15",
+   "r2r_end": "2001-01-29",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
     "00532"
    ],
    "jasadcp_cruise_id": "KK0103",
@@ -6491,6 +8519,28 @@
    "r2r_vessel_id": "MV-0497",
    "platform": "KA`IMIKAI-O-KANALO",
    "sac_ids": [
+    "00572"
+   ],
+   "jasadcp_cruise_id": "KK0213",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00572.html",
+   "jasadcp_start": "2002-10-05",
+   "jasadcp_end": "2002-10-09",
+   "r2r_cruise_id": "KOK0220",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KOK0220",
+   "r2r_start": "2002-10-05",
+   "r2r_end": "2002-10-09",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
     "00634"
    ],
    "jasadcp_cruise_id": "KK0301",
@@ -6548,6 +8598,28 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "00636"
+   ],
+   "jasadcp_cruise_id": "KK03??",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00636.html",
+   "jasadcp_start": "2003-05-19",
+   "jasadcp_end": "2003-05-23",
+   "r2r_cruise_id": "KOK0308",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KOK0308",
+   "r2r_start": "2003-05-19",
+   "r2r_end": "2003-05-23",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0497",
@@ -6825,6 +8897,28 @@
    "r2r_vessel_id": "MV-0497",
    "platform": "KA`IMIKAI-O-KANALO",
    "sac_ids": [
+    "00842"
+   ],
+   "jasadcp_cruise_id": "KK0432",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00842.html",
+   "jasadcp_start": "2004-12-19",
+   "jasadcp_end": "2004-12-23",
+   "r2r_cruise_id": "KOK0435",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KOK0435",
+   "r2r_start": "2004-12-19",
+   "r2r_end": "2004-12-24",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
     "02570"
    ],
    "jasadcp_cruise_id": "KK0514",
@@ -6903,6 +8997,28 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0497",
+   "r2r_vessel_id": "MV-0497",
+   "platform": "KA`IMIKAI-O-KANALO",
+   "sac_ids": [
+    "01505"
+   ],
+   "jasadcp_cruise_id": "KK0903",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01505.html",
+   "jasadcp_start": "2009-05-26",
+   "jasadcp_end": "2009-05-30",
+   "r2r_cruise_id": "KOK0909",
+   "r2r_url": "https://www.rvdata.us/search/cruise/KOK0909",
+   "r2r_start": "2009-05-26",
+   "r2r_end": "2009-05-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0497",
@@ -8976,6 +11092,28 @@
    "r2r_vessel_id": "MV-0560",
    "platform": "LAURENCE M. GOULD",
    "sac_ids": [
+    "02129"
+   ],
+   "jasadcp_cruise_id": "LG0508",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02129.html",
+   "jasadcp_start": "2005-07-13",
+   "jasadcp_end": "2005-07-24",
+   "r2r_cruise_id": "LMG0508",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG0508",
+   "r2r_start": "2005-07-03",
+   "r2r_end": "2005-07-31",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
     "02130"
    ],
    "jasadcp_cruise_id": "LG0509",
@@ -9525,6 +11663,29 @@
    "r2r_vessel_id": "MV-0560",
    "platform": "LAURENCE M. GOULD",
    "sac_ids": [
+    "01426",
+    "01427"
+   ],
+   "jasadcp_cruise_id": "LG0707",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01426.html",
+   "jasadcp_start": "2007-06-08",
+   "jasadcp_end": "2007-06-23",
+   "r2r_cruise_id": "LMG0707",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG0707",
+   "r2r_start": "2007-06-07",
+   "r2r_end": "2007-06-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
     "01428",
     "01429"
    ],
@@ -9980,6 +12141,52 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
+    "02131",
+    "02132"
+   ],
+   "jasadcp_cruise_id": "LG0907",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02131.html",
+   "jasadcp_start": "2009-07-12",
+   "jasadcp_end": "2009-07-18",
+   "r2r_cruise_id": "LMG0907",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG0907",
+   "r2r_start": "2009-07-04",
+   "r2r_end": "2009-07-31",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
+    "02133",
+    "02134"
+   ],
+   "jasadcp_cruise_id": "LG0908",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02133.html",
+   "jasadcp_start": "2009-08-25",
+   "jasadcp_end": "2009-08-31",
+   "r2r_cruise_id": "LMG0908",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG0908",
+   "r2r_start": "2009-08-16",
+   "r2r_end": "2009-09-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0560",
@@ -10536,6 +12743,52 @@
    "r2r_vessel_id": "MV-0560",
    "platform": "LAURENCE M. GOULD",
    "sac_ids": [
+    "02135",
+    "02136"
+   ],
+   "jasadcp_cruise_id": "LG1207",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02135.html",
+   "jasadcp_start": "2012-07-07",
+   "jasadcp_end": "2012-07-13",
+   "r2r_cruise_id": "LMG1207",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG1207",
+   "r2r_start": "2012-06-28",
+   "r2r_end": "2012-07-23",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
+    "02137",
+    "02138"
+   ],
+   "jasadcp_cruise_id": "LG1209",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02137.html",
+   "jasadcp_start": "2012-08-27",
+   "jasadcp_end": "2012-09-02",
+   "r2r_cruise_id": "LMG1209",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG1209",
+   "r2r_start": "2012-08-17",
+   "r2r_end": "2012-09-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
     "02003",
     "02004"
    ],
@@ -10640,6 +12893,29 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
+    "02023",
+    "02024"
+   ],
+   "jasadcp_cruise_id": "LG1302",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02023.html",
+   "jasadcp_start": "2013-02-13",
+   "jasadcp_end": "2013-03-03",
+   "r2r_cruise_id": "LMG1302",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG1302",
+   "r2r_start": "2013-02-12",
+   "r2r_end": "2013-04-02",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0560",
@@ -11124,6 +13400,29 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0560",
+   "r2r_vessel_id": "MV-0560",
+   "platform": "LAURENCE M. GOULD",
+   "sac_ids": [
+    "02240",
+    "02241"
+   ],
+   "jasadcp_cruise_id": "LG1509",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02240.html",
+   "jasadcp_start": "2015-10-23",
+   "jasadcp_end": "2015-11-12",
+   "r2r_cruise_id": "LMG1509",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LMG1509",
+   "r2r_start": "2015-10-21",
+   "r2r_end": "2015-10-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0560",
@@ -11892,6 +14191,28 @@
    "id_relation": "alias_prefix_same_suffix"
   },
   {
+   "vessel_id": "MV-0893",
+   "r2r_vessel_id": "MV-0893",
+   "platform": "REVELLE",
+   "sac_ids": [
+    "00645"
+   ],
+   "jasadcp_cruise_id": "R0208",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00645.html",
+   "jasadcp_start": "2002-07-31",
+   "jasadcp_end": "2002-08-19",
+   "r2r_cruise_id": "LPRS03RR",
+   "r2r_url": "https://www.rvdata.us/search/cruise/LPRS03RR",
+   "r2r_start": "2002-07-31",
+   "r2r_end": "2002-08-19",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
    "vessel_id": "MV-0600",
    "r2r_vessel_id": "MV-0600",
    "platform": "MARCUS G. LANGSETH",
@@ -11977,6 +14298,28 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "01084"
+   ],
+   "jasadcp_cruise_id": "MAGELLAN",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01084.html",
+   "jasadcp_start": "2006-06-01",
+   "jasadcp_end": "2006-07-05",
+   "r2r_cruise_id": "MGLN04MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/MGLN04MV",
+   "r2r_start": "2006-06-01",
+   "r2r_end": "2006-07-05",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0620",
@@ -12440,6 +14783,28 @@
    "r2r_vessel_id": "MV-0051",
    "platform": "MOANA WAVE",
    "sac_ids": [
+    "00043"
+   ],
+   "jasadcp_cruise_id": "MW8913",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00043.html",
+   "jasadcp_start": "1989-10-17",
+   "jasadcp_end": "1989-10-20",
+   "r2r_cruise_id": "MW8912",
+   "r2r_url": "https://www.rvdata.us/search/cruise/MW8912",
+   "r2r_start": "1989-10-17",
+   "r2r_end": "1989-10-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0051",
+   "r2r_vessel_id": "MV-0051",
+   "platform": "MOANA WAVE",
+   "sac_ids": [
     "00065"
    ],
    "jasadcp_cruise_id": "MW9208",
@@ -12787,6 +15152,28 @@
    "r2r_vessel_id": "MV-0677",
    "platform": "N.B. PALMER",
    "sac_ids": [
+    "00588"
+   ],
+   "jasadcp_cruise_id": "NP0007",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00588.html",
+   "jasadcp_start": "2000-10-28",
+   "jasadcp_end": "2000-11-13",
+   "r2r_cruise_id": "NBP0007A",
+   "r2r_url": "https://www.rvdata.us/search/cruise/NBP0007A",
+   "r2r_start": "2000-10-27",
+   "r2r_end": "2000-11-18",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_leg_variant",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "r2r_vessel_id": "MV-0677",
+   "platform": "N.B. PALMER",
+   "sac_ids": [
     "00589"
    ],
    "jasadcp_cruise_id": "NP0007B",
@@ -13081,6 +15468,28 @@
    "r2r_vessel_id": "MV-0677",
    "platform": "N.B. PALMER",
    "sac_ids": [
+    "00847"
+   ],
+   "jasadcp_cruise_id": "NP0206",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00847.html",
+   "jasadcp_start": "2002-10-30",
+   "jasadcp_end": "2002-11-09",
+   "r2r_cruise_id": "NBP0206",
+   "r2r_url": "https://www.rvdata.us/search/cruise/NBP0206",
+   "r2r_start": "2002-10-29",
+   "r2r_end": "2002-11-03",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "r2r_vessel_id": "MV-0677",
+   "platform": "N.B. PALMER",
+   "sac_ids": [
     "00848"
    ],
    "jasadcp_cruise_id": "NP0207",
@@ -13159,6 +15568,28 @@
    ],
    "track_imported": false,
    "id_relation": "alias_prefix_same_suffix"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "r2r_vessel_id": "MV-0677",
+   "platform": "N.B. PALMER",
+   "sac_ids": [
+    "00852"
+   ],
+   "jasadcp_cruise_id": "NP0301B",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00852.html",
+   "jasadcp_start": "2003-02-20",
+   "jasadcp_end": "2003-02-23",
+   "r2r_cruise_id": "NBP0301B",
+   "r2r_url": "https://www.rvdata.us/search/cruise/NBP0301B",
+   "r2r_start": "2003-02-20",
+   "r2r_end": "2003-02-22",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0677",
@@ -14721,6 +17152,29 @@
    "r2r_vessel_id": "MV-0677",
    "platform": "N.B. PALMER",
    "sac_ids": [
+    "01807",
+    "01808"
+   ],
+   "jasadcp_cruise_id": "NP1309",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01807.html",
+   "jasadcp_start": "2013-08-11",
+   "jasadcp_end": "2013-09-08",
+   "r2r_cruise_id": "NBP1309",
+   "r2r_url": "https://www.rvdata.us/search/cruise/NBP1309",
+   "r2r_start": "2013-08-10",
+   "r2r_end": "2013-09-10",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "r2r_vessel_id": "MV-0677",
+   "platform": "N.B. PALMER",
+   "sac_ids": [
     "01964",
     "01965"
    ],
@@ -14998,6 +17452,28 @@
    "r2r_vessel_id": "MV-0677",
    "platform": "N.B. PALMER",
    "sac_ids": [
+    "00581"
+   ],
+   "jasadcp_cruise_id": "NP9908A",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00581.html",
+   "jasadcp_start": "1999-12-05",
+   "jasadcp_end": "1999-12-08",
+   "r2r_cruise_id": "NBP9908A",
+   "r2r_url": "https://www.rvdata.us/search/cruise/NBP9908A",
+   "r2r_start": "1999-09-08",
+   "r2r_end": "1999-12-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "alias_prefix_same_suffix",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0677",
+   "r2r_vessel_id": "MV-0677",
+   "platform": "N.B. PALMER",
+   "sac_ids": [
     "00582"
    ],
    "jasadcp_cruise_id": "NP9909",
@@ -15163,6 +17639,29 @@
    ],
    "track_imported": false,
    "id_relation": "zero_padding_variant"
+  },
+  {
+   "vessel_id": "MV-0741",
+   "r2r_vessel_id": "MV-0741",
+   "platform": "OCEANUS",
+   "sac_ids": [
+    "01878",
+    "01879"
+   ],
+   "jasadcp_cruise_id": "OC468",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01878.html",
+   "jasadcp_start": "2010-08-21",
+   "jasadcp_end": "2010-09-16",
+   "r2r_cruise_id": "OC468-02",
+   "r2r_url": "https://www.rvdata.us/search/cruise/OC468-02",
+   "r2r_start": "2010-08-21",
+   "r2r_end": "2010-09-16",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "leg_variant",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0789",
@@ -15406,6 +17905,28 @@
    "r2r_vessel_id": "MV-0894",
    "platform": "RON BROWN",
    "sac_ids": [
+    "01303"
+   ],
+   "jasadcp_cruise_id": "RB0806B",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01303.html",
+   "jasadcp_start": "2008-11-10",
+   "jasadcp_end": "2008-12-01",
+   "r2r_cruise_id": "RB0806",
+   "r2r_url": "https://www.rvdata.us/search/cruise/RB0806",
+   "r2r_start": "2008-10-21",
+   "r2r_end": "2008-12-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "leg_variant",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0894",
+   "r2r_vessel_id": "MV-0894",
+   "platform": "RON BROWN",
+   "sac_ids": [
     "01298",
     "01880"
    ],
@@ -15505,6 +18026,28 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0894",
+   "r2r_vessel_id": "MV-0894",
+   "platform": "RON BROWN",
+   "sac_ids": [
+    "01981"
+   ],
+   "jasadcp_cruise_id": "RB1009,",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01981.html",
+   "jasadcp_start": "2010-11-28",
+   "jasadcp_end": "2010-12-01",
+   "r2r_cruise_id": "RB1009",
+   "r2r_url": "https://www.rvdata.us/search/cruise/RB1009",
+   "r2r_start": "2010-11-28",
+   "r2r_end": "2010-12-20",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "same_id",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0894",
@@ -16254,6 +18797,73 @@
    "track_imported": false
   },
   {
+   "vessel_id": "MV-0890",
+   "r2r_vessel_id": "MV-0890",
+   "platform": "R.G. SPROUL",
+   "sac_ids": [
+    "01381"
+   ],
+   "jasadcp_cruise_id": "RS0808",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01381.html",
+   "jasadcp_start": "2008-08-01",
+   "jasadcp_end": "2008-08-11",
+   "r2r_cruise_id": "SP0825",
+   "r2r_url": "https://www.rvdata.us/search/cruise/SP0825",
+   "r2r_start": "2008-08-01",
+   "r2r_end": "2008-08-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0890",
+   "r2r_vessel_id": "MV-0890",
+   "platform": "R.G. SPROUL",
+   "sac_ids": [
+    "01382"
+   ],
+   "jasadcp_cruise_id": "RS0810",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01382.html",
+   "jasadcp_start": "2008-10-16",
+   "jasadcp_end": "2008-10-27",
+   "r2r_cruise_id": "SP0832",
+   "r2r_url": "https://www.rvdata.us/search/cruise/SP0832",
+   "r2r_start": "2008-10-16",
+   "r2r_end": "2008-10-26",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1063",
+   "r2r_vessel_id": "MV-1063",
+   "platform": "",
+   "sac_ids": [
+    "01065",
+    "01066"
+   ],
+   "jasadcp_cruise_id": "TN191_2",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01065.html",
+   "jasadcp_start": "",
+   "jasadcp_end": "",
+   "r2r_cruise_id": "TN191B",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TN191B",
+   "r2r_start": "2006-03-10",
+   "r2r_end": "2006-03-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
    "vessel_id": "MV-1063",
    "r2r_vessel_id": "MV-1063",
    "platform": "",
@@ -16593,6 +19203,184 @@
    "track_imported": false
   },
   {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "02569"
+   ],
+   "jasadcp_cruise_id": "ME05TUIM09",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02569.html",
+   "jasadcp_start": "2005-07-15",
+   "jasadcp_end": "2005-07-18",
+   "r2r_cruise_id": "TUIM09MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TUIM09MV",
+   "r2r_start": "2005-07-15",
+   "r2r_end": "2005-07-19",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "01286"
+   ],
+   "jasadcp_cruise_id": "ME05TUIM10",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01286.html",
+   "jasadcp_start": "2005-07-24",
+   "jasadcp_end": "2005-07-30",
+   "r2r_cruise_id": "TUIM10MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TUIM10MV",
+   "r2r_start": "2005-07-23",
+   "r2r_end": "2005-07-30",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1065",
+   "r2r_vessel_id": "MV-1065",
+   "platform": "THOMAS WASHINGTON",
+   "sac_ids": [
+    "00019"
+   ],
+   "jasadcp_cruise_id": "TW91LEG1",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00019.html",
+   "jasadcp_start": "1991-05-31",
+   "jasadcp_end": "1991-07-11",
+   "r2r_cruise_id": "TUNE01WT",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TUNE01WT",
+   "r2r_start": "1991-05-31",
+   "r2r_end": "1991-07-11",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1065",
+   "r2r_vessel_id": "MV-1065",
+   "platform": "THOMAS WASHINGTON",
+   "sac_ids": [
+    "00020"
+   ],
+   "jasadcp_cruise_id": "TW91LEG2",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00020.html",
+   "jasadcp_start": "1991-07-17",
+   "jasadcp_end": "1991-08-27",
+   "r2r_cruise_id": "TUNE02WT",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TUNE02WT",
+   "r2r_start": "1991-07-17",
+   "r2r_end": "1991-08-25",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-1065",
+   "r2r_vessel_id": "MV-1065",
+   "platform": "THOMAS WASHINGTON",
+   "sac_ids": [
+    "00021"
+   ],
+   "jasadcp_cruise_id": "TW91LEG3",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00021.html",
+   "jasadcp_start": "1991-09-01",
+   "jasadcp_end": "1991-10-02",
+   "r2r_cruise_id": "TUNE03WT",
+   "r2r_url": "https://www.rvdata.us/search/cruise/TUNE03WT",
+   "r2r_start": "1991-08-31",
+   "r2r_end": "1991-10-01",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "01033"
+   ],
+   "jasadcp_cruise_id": "MV0302",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/01033.html",
+   "jasadcp_start": "2003-02-14",
+   "jasadcp_end": "2003-03-14",
+   "r2r_cruise_id": "VANC08MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/VANC08MV",
+   "r2r_start": "2003-02-14",
+   "r2r_end": "2003-03-17",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00803",
+    "00804"
+   ],
+   "jasadcp_cruise_id": "MV0407",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00803.html",
+   "jasadcp_start": "2004-06-15",
+   "jasadcp_end": "2004-07-25",
+   "r2r_cruise_id": "VANC32MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/VANC32MV",
+   "r2r_start": "2004-06-15",
+   "r2r_end": "2004-07-25",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00805",
+    "00806"
+   ],
+   "jasadcp_cruise_id": "MV0408",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00805.html",
+   "jasadcp_start": "2004-07-25",
+   "jasadcp_end": "2004-08-27",
+   "r2r_cruise_id": "VANC33MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/VANC33MV",
+   "r2r_start": "2004-07-29",
+   "r2r_end": "2004-08-27",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
    "vessel_id": "MV-1134",
    "r2r_vessel_id": "MV-1134",
    "platform": "WECOMA",
@@ -16720,6 +19508,94 @@
     "jasadcp_inventory:CRUISE"
    ],
    "track_imported": false
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00371"
+   ],
+   "jasadcp_cruise_id": "P21E",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00371.html",
+   "jasadcp_start": "1994-03-27",
+   "jasadcp_end": "1994-05-13",
+   "r2r_cruise_id": "WEST04MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/WEST04MV",
+   "r2r_start": "1994-03-27",
+   "r2r_end": "1994-05-13",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00372"
+   ],
+   "jasadcp_cruise_id": "P21W",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00372.html",
+   "jasadcp_start": "1994-05-20",
+   "jasadcp_end": "1994-06-23",
+   "r2r_cruise_id": "WEST05MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/WEST05MV",
+   "r2r_start": "1994-05-19",
+   "r2r_end": "1994-06-25",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0620",
+   "r2r_vessel_id": "MV-0620",
+   "platform": "MELVILLE",
+   "sac_ids": [
+    "00122"
+   ],
+   "jasadcp_cruise_id": "A9503",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/00122.html",
+   "jasadcp_start": "1995-03-23",
+   "jasadcp_end": "1995-04-14",
+   "r2r_cruise_id": "WEST11MV",
+   "r2r_url": "https://www.rvdata.us/search/cruise/WEST11MV",
+   "r2r_start": "1995-03-18",
+   "r2r_end": "1995-04-14",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": true,
+   "id_relation": "different",
+   "confidence": "medium"
+  },
+  {
+   "vessel_id": "MV-0309",
+   "r2r_vessel_id": "MV-0309",
+   "platform": "F.G. WALTON SMITH",
+   "sac_ids": [
+    "02423"
+   ],
+   "jasadcp_cruise_id": "WS176135",
+   "jasadcp_url": "https://uhslc.soest.hawaii.edu/sadcp/DATABASE/02423.html",
+   "jasadcp_start": "2017-05-15",
+   "jasadcp_end": "2017-06-10",
+   "r2r_cruise_id": "WS17135",
+   "r2r_url": "https://www.rvdata.us/search/cruise/WS17135",
+   "r2r_start": "2017-05-15",
+   "r2r_end": "2017-06-13",
+   "basis": [
+    "crosslink_review:2026-12-10"
+   ],
+   "track_imported": false,
+   "id_relation": "different",
+   "confidence": "medium"
   },
   {
    "vessel_id": "MV-0893",
