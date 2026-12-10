@@ -97,10 +97,10 @@ Original-language text, ship names, and people's names were not changed.
 | Gulf of Gascony replaced with Bay of Biscay | 12 |
 | l'UE rows already reading EU, no change | 2 |
 
-Two applied note translations came back as one line. The original notes still have Theme and Work on separate lines.
+Two applied note translations came back as one line. The line breaks were put back so Theme and Work are on separate lines again. The corrected wording was kept. The original notes still have Theme and Work on separate lines.
 
-- ifremer:antea:1.800147E7:2021-10-11 (P0108): the suggestion joined Theme and Work onto one line.
-- ifremer:antea:18001831:2023-09-26 (P0201): the suggestion kept Work and dropped the Theme line.
+- ifremer:antea:1.800147E7:2021-10-11 (P0108): Theme and Work are on separate lines again.
+- ifremer:antea:18001831:2023-09-26 (P0201): the Theme line is back, and Work stays on the next line.
 
 Skipped:
 
