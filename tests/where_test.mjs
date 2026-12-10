@@ -482,7 +482,9 @@ const hostileUrl=await ev(`(()=>{
     ais:document.getElementById('ais-on').checked,
     aisg:document.getElementById('aisg-on').checked,
     dep:document.getElementById('dep-on').checked,
-    ship:document.getElementById('ais-ship').value,
+    ship:(document.getElementById('cm-ship')||{}).value||'',
+    noAisShip:!document.getElementById('ais-ship'),
+    want:window.__rvMapShare&&window.__rvMapShare().want,
     res:/This area/.test(document.getElementById('results').innerText),
     lat:c&&c.lat,lon:c&&c.lng,z:m&&m.getZoom&&m.getZoom(),
     v:P&&P.knownVessel(q.get('vessel')),
@@ -493,7 +495,7 @@ const hostileUrl=await ev(`(()=>{
 })()`);
 ok('hostile or unknown URL params are ignored or clamped, and do not select a vessel or draw an area',
   hostileUrl&&hostileUrl.on===false&&hostileUrl.ais===false&&hostileUrl.aisg===false&&hostileUrl.dep===false
-  &&!hostileUrl.ship&&hostileUrl.res===false&&hostileUrl.v===''
+  &&!hostileUrl.ship&&hostileUrl.noAisShip&&!hostileUrl.want&&hostileUrl.res===false&&hostileUrl.v===''
   &&hostileUrl.pLat===85&&hostileUrl.pLon===179&&hostileUrl.pZ===0.5
   &&typeof hostileUrl.lat==='number'&&isFinite(hostileUrl.lat)&&Math.abs(hostileUrl.lat)<=85
   &&typeof hostileUrl.lon==='number'&&isFinite(hostileUrl.lon)&&Math.abs(hostileUrl.lon)<=180
