@@ -343,6 +343,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const twCsvHeader=()=>TW_CSV.join(',');
  const twCsvForbidden=k=>/^(lat|lon|latitude|longitude|mmsi|time|timestamp|coord|coords|coordinates|geometry)$/i.test(String(k||''));
+ /* Shipyard rows stay on the schedule. They are never cruise tracks. */
+ const scheduleCruiseCandidate=row=>{
+  if(!row||typeof row!=='object')return false;
+  if(row.entry_kind==='shipyard')return false;
+  if(row.entry_kind&&row.entry_kind!=='cruise')return false;
+  return true;
+ };
  /* Cruise line (matched-cruise) before worldwide AIS day line. queryRenderedFeatures layer lists filter, they do not rank. */
  const LINE_CLICK_ORDER=['cruise-lines-hit','cruise-lines','aisg-hit','aisg-pt'];
  const pickLineClick=(features,order)=>{
@@ -2034,8 +2041,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }).sort((a,b)=>a.name.localeCompare(b.name,'en'));
  }
  function twCleanEntry(row){
-  if(!row||typeof row!=='object')return null;
-  if(row.entry_kind&&row.entry_kind!=='cruise')return null;
+  if(!scheduleCruiseCandidate(row))return null;
   const asset=row.asset||{};
   if(asset.type&&asset.type!=='ship')return null;
   const vid=knownVessel(asset.id);

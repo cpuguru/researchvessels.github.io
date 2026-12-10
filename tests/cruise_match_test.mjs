@@ -57,7 +57,7 @@ ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
 ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear')&&helperBlock.includes('twCruiseHit'));
 let H=null;
-try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twWantYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCruiseHit,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,TW_CSV,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')()}catch(err){H={__err:String(err&&err.message||err)}}
+try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twWantYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCruiseHit,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,scheduleCruiseCandidate,TW_CSV,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')()}catch(err){H={__err:String(err&&err.message||err)}}
 ok('deep-link parser accepts cruise ids and drops hostile values',
   H&&!H.__err
   &&H.parseCruiseId('TN440')==='TN440'
@@ -347,6 +347,36 @@ ok('ship-only and ship+cruise compose with year and region via twCompose',
   &&/RV\.qs\('ship'\)/.test(mapHtml)
   &&/twSyncTimeFromYear\(\)/.test(mapHtml.slice(mapHtml.indexOf('function cmSelect'),mapHtml.indexOf('function cmRefresh'))),
   {shipOnly:featIds(shipOnly),shipCruise:featIds(shipCruise),cruiseComposed:featIds(cruiseComposed)});
+
+ok('scheduleCruiseCandidate rejects shipyard and keeps a cruise',
+  H&&H.scheduleCruiseCandidate
+  &&H.scheduleCruiseCandidate({entry_kind:'cruise'})===true
+  &&H.scheduleCruiseCandidate({})===true
+  &&H.scheduleCruiseCandidate({entry_kind:'shipyard'})===false
+  &&H.scheduleCruiseCandidate({entry_kind:'transit'})===false
+  &&H.scheduleCruiseCandidate({entry_kind:'maintenance'})===false
+  &&/if\(!scheduleCruiseCandidate\(row\)\)return null/.test(mapHtml));
+function shipyardLeak(){
+  let yards=0,leaked=0,ifremer=0;
+  for(const dir of ['data/schedules','data/schedules/intl']){
+    const abs=path.join(root,dir);
+    let names=[];
+    try{names=readdirSync(abs);}catch(err){continue;}
+    for(const name of names){
+      if(!/^[0-9]{4}\.json$/.test(name))continue;
+      const doc=JSON.parse(readFileSync(path.join(abs,name),'utf8'));
+      for(const row of doc.entries||[]){
+        if(row.entry_kind!=='shipyard')continue;
+        yards++;
+        if(String(row.id||'').startsWith('ifremer:'))ifremer++;
+        if(H.scheduleCruiseCandidate(row))leaked++;
+      }
+    }
+  }
+  return {yards,leaked,ifremer};
+}
+const yardScan=H&&H.scheduleCruiseCandidate?shipyardLeak():{yards:0,leaked:1,ifremer:0};
+ok('every shipyard schedule row is rejected as a map cruise track',yardScan.leaked===0&&yardScan.ifremer===115&&yardScan.yards>=115,yardScan);
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));

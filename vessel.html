@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      const ul=h('ul',{class:'list-unstyled mb-2'});
      rows.forEach(row=>{
       const title=row.title||row.entry_kind||'entry';
-      const en=row.title_en?' ('+row.title_en+')':'';
+      const en=row.title_en?' ('+row.title_en+(row.title_en_unreviewed?', unreviewed':'')+')':'';
       ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+en+(row.status?' · '+row.status:'')));
      });
      body.append(ul);
