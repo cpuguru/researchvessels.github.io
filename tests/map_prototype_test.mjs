@@ -1,7 +1,9 @@
 import {start,sleep,AUDIT} from './lib.mjs';
-// Ship map prototype (map_prototype.html): hover names, clustering, slide-out panel, search, layers, playback, draw, globe, theme, mobile.
+// Default ship map (map.html, built by tools/build_map_prototype.py): hover names, clustering, slide-out panel, search, layers, playback, draw, globe, theme, mobile.
+// Also checks that map_prototype.html redirects to /map.html and that map_classic.html loads and is noindex.
 // Usage: BASE=http://127.0.0.1:<port>/ node tests/map_prototype_test.mjs
 // RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org through Node's fetch, for hosts where headless Chrome cannot reach it.
+import fs from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/';
@@ -31,12 +33,46 @@ const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawK
 const mapPx=async(lon,lat)=>ev(`(()=>{const m=${P}.S.map,p=m.project([${lon},${lat}]),r=m.getCanvas().getBoundingClientRect();return {x:r.left+p.x,y:r.top+p.y}})()`);
 
 await viewport(1366,900,false);
-await nav('map_prototype.html',500);
+await nav('map.html',500);
 await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1500);
 ok('page loads, map ready',await ev(`!!${P}.S.map.getLayer('pt')`));
+const click=id=>ev(`document.getElementById(${JSON.stringify(id)}).click()`);
+const drawn=async layer=>{
+  await ev(`void ${P}.S.map.jumpTo({center:[0,15],zoom:0.7})`);await idle();
+  return waitFor(`(()=>{const m=${P}.S.map,l=${JSON.stringify(layer)};if(!m.getLayer(l)||m.getLayoutProperty(l,'visibility')==='none')return 0;const n=m.queryRenderedFeatures({layers:[l]}).length;return n>0?n:0})()`,30000);
+};
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0`,40000);
+const nTrk=await drawn('trk'),nLine=await drawn('tracks'),nAis=await drawn('aisg');
+ok('2024 cruise track lines are drawn',nTrk>0,{rendered:nTrk,source:await ev(`${P}.S.trkFC.features.length`)});
+ok('2024 simplified cruise lines are drawn',nLine>0,{rendered:nLine,source:await ev(`${P}.S.tracksFC.features.length`)});
+ok('2024 AIS day lines are drawn for ships without a cruise track',nAis>0,{rendered:nAis,source:await ev(`${P}.S.aisFC.features.length`)});
+ok('year arrows are visible buttons',await ev(`(()=>{const a=document.getElementById('map-year-prev'),b=document.getElementById('map-year-next');const r=a.getBoundingClientRect();return !!a&&!!b&&a.getAttribute('aria-label')==='Previous year'&&b.getAttribute('aria-label')==='Next year'&&!a.disabled&&!b.disabled&&r.width>=24&&r.height>=24})()`));
+await click('map-year-next');
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
+ok('next year button steps to 2025 and still draws tracks',(await drawn('trk'))>0,await ev(`${P}.S.year`));
+await ev(`document.getElementById('map-year-next').focus()`);
+await key('ArrowLeft','ArrowLeft');await sleep(200);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
+ok('Left arrow on the year control steps back one year',await ev(`${P}.S.year==='2024'&&document.getElementById('map-year-value').textContent==='2024'`));
+await ev(`document.getElementById('map-year-prev').focus()`);
+await key('ArrowRight','ArrowRight');await sleep(200);
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy`,20000);
+ok('Right arrow on the year control steps forward one year',await ev(`${P}.S.year==='2025'`));
+const ends=await ev(`({a:${P}.S.years[0],z:${P}.S.years.slice(-1)[0]})`);
+await ev(`${P}.goYear(${JSON.stringify(ends.a)})`);
+await waitFor(`${P}.S.year===${JSON.stringify(ends.a)}&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.some(f=>f.properties.src==='jasadcp')`,30000);
+ok('first year disables Previous year and includes a JASADCP track',await ev(`document.getElementById('map-year-prev').disabled&&!document.getElementById('map-year-next').disabled&&${P}.S.trkFC.features.some(f=>f.properties.src==='jasadcp')`));
+ok('that year draws track lines',(await drawn('trk'))>0);
+await ev(`${P}.goYear(${JSON.stringify(ends.z)})`);
+await waitFor(`${P}.S.year===${JSON.stringify(ends.z)}&&!${P}.S.yearBusy`,20000);
+ok('last year disables Next year',await ev(`document.getElementById('map-year-next').disabled&&!document.getElementById('map-year-prev').disabled`));
+await ev(`${P}.goYear('2024')`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
+await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
 const ld=await ev(`(()=>{try{const j=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);return j['@graph'].map(x=>x['@type']+':'+(x.numberOfItems||''))}catch(e){return 'ERR '+e}})()`);
 ok('JSON-LD parses (WebPage, Dataset, ItemList)',Array.isArray(ld)&&ld.length===3,ld);
 ok('nav: Home first',await ev(`document.querySelector('#mainNav .nav-link').textContent.trim()==='Home'`));
+ok('nav: Map/Tracks is the current page',await ev(`(()=>{const a=document.querySelector('#mainNav a[href="map.html"]');return !!a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&a.textContent.trim()==='Map/Tracks'})()`));
 ok('theme toggle present',await ev(`!!document.getElementById('rvTheme')`));
 ok('no em or en dash in rendered text',await ev(`!/[\\u2013\\u2014]/.test(document.body.innerText)`));
 const counts=await ev(`(()=>{const m=${P}.S.map;return {cl:m.queryRenderedFeatures({layers:['cl']}).length,pt:m.queryRenderedFeatures({layers:['pt']}).length,z:m.getZoom()}})()`);
@@ -102,7 +138,7 @@ await clickId('ly-plat');await waitFor(`${P}.S.platFC&&${P}.S.platFC.features.le
 ok('platform layer on with types',await ev(`${P}.S.map.getLayoutProperty('plat-pt','visibility')==='visible'&&!document.getElementById('ly-gl').disabled`),await ev(`document.getElementById('mp-layer-status').textContent`));
 await clickId('ly-ar');await sleep(300);ok('Argo type toggle filters',await ev(`${P}.S.platFC.features.every(f=>f.properties.k==='g')`));
 await clickId('ly-ar');await clickId('ly-plat');await sleep(200);
-ok('defaults restored',await ev(`/^BasemapVessel positions$/.test(document.getElementById('mp-active-list').textContent)`),await ev(`document.getElementById('mp-active-list').textContent`));
+ok('defaults restored',await ev(`/^BasemapVessel positionsAIS tracks$/.test(document.getElementById('mp-active-list').textContent)`),await ev(`document.getElementById('mp-active-list').textContent`));
 const nBefore=await ev(`${P}.S.map.getSource('ships')._data.features?.length??null`);
 await clickId('ly-retired');await sleep(300);
 const nAfter=await ev(`${P}.S.map.getSource('ships')._data.features?.length??null`);
@@ -144,7 +180,7 @@ await ev(`document.querySelector('#mp-panel-body button').click()`);await sleep(
 /* globe and spin */
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);
 await clickId('mp-globe');await sleep(800);ok('globe view',await ev(`${P}.S.map.getProjection().type==='globe'`));
-await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await sleep(1500);const c1=await ev(`${P}.S.map.getCenter().lng`);
+await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await sleep(4500);const c1=await ev(`${P}.S.map.getCenter().lng`);
 ok('globe spins',Math.abs(c1-c0)>2,{c0,c1});await clickId('mp-spin');await idle();
 await shot('07_globe.png',false);
 await clickId('mp-globe');
@@ -158,7 +194,7 @@ ok('no console errors (desktop)',T.errors.length===0,T.errors);
 ok('no failed requests (desktop)',T.net.length===0,T.net);
 /* mobile */
 await viewport(390,844,true);
-await nav('map_prototype.html',500);
+await nav('map.html',500);
 await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1200);
 ok('mobile: layers collapsed behind a button',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
 await shot('09_mobile_default.png',false);
@@ -169,6 +205,43 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
+const root=path.join(HERE,'..');
+const pageHtml=fs.readFileSync(path.join(root,'map.html'),'utf8');
+const stubHtml=fs.readFileSync(path.join(root,'map_prototype.html'),'utf8');
+const classicHtml=fs.readFileSync(path.join(root,'map_classic.html'),'utf8');
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+const stubScripts=stubHtml.match(/<script\b[^>]*>/gi)||[];
+ok('map.html canonical, og:url, and JSON-LD use /map.html',
+  /rel="canonical" href="https:\/\/researchvessels.org\/map.html"/.test(pageHtml)
+  &&/property="og:url" content="https:\/\/researchvessels.org\/map.html"/.test(pageHtml)
+  &&/"@id": "https:\/\/researchvessels.org\/map.html"/.test(pageHtml)
+  &&/"url": "https:\/\/researchvessels.org\/map.html"/.test(pageHtml)
+  &&!pageHtml.includes('map_prototype.html'));
+ok('map_prototype.html is a noindex stub with a canonical and a visible link to /map.html',
+  /name="robots" content="noindex"/.test(stubHtml)
+  &&/rel="canonical" href="https:\/\/researchvessels.org\/map.html"/.test(stubHtml)
+  &&/http-equiv="refresh" content="0; url=\/map.html"/.test(stubHtml)
+  &&/href="\/map.html"/.test(stubHtml)
+  &&stubScripts.some(tag=>/\/assets\/map-redirect\.js/.test(tag))
+  &&stubScripts.every(tag=>/\bsrc\s*=/i.test(tag)));
+ok('map_classic.html is noindex and its canonical is /map.html',
+  /name="robots" content="noindex"/.test(classicHtml)
+  &&/rel="canonical" href="https:\/\/researchvessels.org\/map.html"/.test(classicHtml));
+ok('sitemap lists map.html and omits map_classic.html and map_prototype.html',
+  /\/map\.html<\/loc>/.test(sitemap)&&!sitemap.includes('map_classic')&&!sitemap.includes('map_prototype'));
+await nav('map_prototype.html?ship=MV-0423#kept',400);
+let landed=null;
+for(let i=0;i<30;i++){
+  landed=await ev(`({path:location.pathname,search:location.search,hash:location.hash})`);
+  if(landed&&String(landed.path||'').endsWith('/map.html')&&/ship=MV-0423/.test(landed.search||'')&&landed.hash==='#kept')break;
+  await sleep(200);
+}
+ok('map_prototype.html redirects to /map.html and keeps the query string and hash',
+  landed&&String(landed.path||'').endsWith('/map.html')&&/ship=MV-0423/.test(landed.search||'')&&landed.hash==='#kept',landed);
+await nav('map_classic.html',2500);
+const classicView=await ev(`({h1:(document.querySelector('h1')||{}).textContent||'',trk:!!document.getElementById('trk-on'),robots:(document.querySelector('meta[name="robots"]')||{}).content||'',canon:(document.querySelector('link[rel="canonical"]')||{}).getAttribute('href')||''})`);
+ok('map_classic.html loads the previous map and is noindex',
+  classicView&&/Where were ships/.test(classicView.h1)&&classicView.trk===true&&classicView.robots==='noindex'&&classicView.canon==='https://researchvessels.org/map.html',classicView);
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
 ,null,0));

@@ -86,9 +86,9 @@ s=await ev(`(()=>{const S=window.RV_VSTATUS?.vessels||{};const urls=[];for(const
  tiOk:Object.values(RV_TRACK_INDEX.tracks||{}).every(v=>/^data\\/[a-z0-9_-]+\\.js$/i.test(v.file||'')||Array.isArray(v.expeditions))}})()`);
 ok('4 schedule/status URLs are all https, none point at retired STRS',s.n>100&&s.bad.length===0&&s.strs===0,s);
 ok('4 track index lists only ships with real track data, with valid data/*.js paths',s.ti.length>=2&&s.tiOk,s);
-await nav('map.html?layer=tracks',7000);
+await nav('map_classic.html?layer=tracks',7000);
 s=await ev(`({on:document.getElementById('trk-on').checked,st:document.getElementById('trk-status').innerText,none:document.getElementById('trk-none').innerText,state:document.getElementById('trk-none').getAttribute('data-state')})`);
-ok('4 map.html?layer=tracks turns the track layer on and states which vessels have no track data',s.on&&s.state==='no-track-data'&&/No track data yet/.test(s.none)&&clean().length===0,{s,e:clean()});
+ok('4 map_classic.html?layer=tracks turns the track layer on and states which vessels have no track data',s.on&&s.state==='no-track-data'&&/No track data yet/.test(s.none)&&clean().length===0,{s,e:clean()});
 await shot('map_tracks_1280.png',false);
 
 /* ---------- item 5: home counts ---------- */

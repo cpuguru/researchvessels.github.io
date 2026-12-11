@@ -130,7 +130,7 @@ if(BASE){
  const chromeFail=[];
  try{
   for(const p of pages){
-   const wait=/^(map|vessel|index|globe-anim|operators)\.html/.test(p)?2200:900;
+   const wait=/^(map|map_classic|map_prototype|vessel|index|globe-anim|operators)\.html/.test(p)?2200:900;
    await nav(p,wait);
    const hits=[...T.errors,...T.net].filter(isSriNoise);
    if(hits.length)chromeFail.push(p+': '+hits.join(' | '));

@@ -1,4 +1,4 @@
-// Cruise-match proof of concept: index schema, map.html guards, deep-link parser. No browser.
+// Cruise-match proof of concept: index schema, map_classic.html guards, deep-link parser. No browser.
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -9,7 +9,7 @@ const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
 const idx=JSON.parse(readFileSync(path.join(root,'data/cruise_index.json'),'utf8'));
-const mapHtml=readFileSync(path.join(root,'map.html'),'utf8');
+const mapHtml=readFileSync(path.join(root,'map_classic.html'),'utf8');
 const styleCss=readFileSync(path.join(root,'assets/style.css'),'utf8');
 const about=readFileSync(path.join(root,'about.html'),'utf8');
 const guide=readFileSync(path.join(root,'guide.html'),'utf8');
@@ -55,7 +55,7 @@ const unmatched=[...ships].filter(id=>!manIds.has(id));
 ok('every cruise ship id is an AIS-manifest rvorg_vessel_id',unmatched.length===0&&ships.size>0,unmatched.slice(0,8));
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear')&&helperBlock.includes('twCruiseHit'));
+ok('map_classic.html exposes extractable cruise-match helpers',helperBlock.includes('parseCruiseId')&&helperBlock.includes('usableScheduleBbox')&&helperBlock.includes('twDataUrl')&&helperBlock.includes('twYearsNeeded')&&helperBlock.includes('twCompose')&&helperBlock.includes('twParseYear')&&helperBlock.includes('twCruiseHit'));
 let H=null;
 try{H=new Function(helperBlock+'; return {parseCruiseId,isoDay,datesOverlap,scheduleLonSpan,usableScheduleBbox,cmSourceLabel,twParseYear,twWantYear,twYearSpan,twInYear,twYearsNeeded,twFeatureHitsBbox,twCruiseHit,twCompose,twCruiseId,twPorts,twDataUrl,twMatchLevel,twCsvHeader,twCsvForbidden,scheduleCruiseCandidate,TW_CSV,TW_D0,TW_D1,TW_YEARS,TW_YEAR_DEFAULT};')()}catch(err){H={__err:String(err&&err.message||err)}}
 ok('deep-link parser accepts cruise ids and drops hostile values',

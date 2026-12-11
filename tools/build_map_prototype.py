@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the map page prototype: data/map_prototype.json and map_prototype.html.
+"""Build the default ship map: data/map_prototype.json and map.html.
 
-Prototype page at /map_prototype.html. Not linked from the nav or the sitemap yet; map.html is unchanged. A person runs this
+The page is /map.html. /map_prototype.html is a separate redirect stub and is not written here.
+/map_classic.html keeps the previous map and is not written here. A person runs this
 script and reviews the output. GitHub Pages does not run it.
 
     python3 tools/build_map_prototype.py            # write both files
@@ -20,9 +21,12 @@ Inputs (all already published by the site):
 
 Output data/map_prototype.json holds one compact row per mapped ship: the
 latest published simplified position (never raw AIS), a home port fallback,
-recent R2R cruise ports, schedule pointers and link flags. The page joins
-nothing else at run time except data/cruise_lines.json, data/ais_tracks/daily.json
-and data/uncrewed_deployments.json when their layers are switched on.
+recent R2R cruise ports, schedule pointers and link flags. At run time the
+page also reads data/tracks/year_index.js and one data/tracks/years/YYYY.js
+file (R2R, NCEI and JASADCP cruise tracks for the selected year, 2024 on
+open), data/cruise_lines.json, data/ais_tracks/manifest.json and
+data/ais_tracks/tracks/*.json (simplified AIS day lines), data/ais_tracks/daily.json
+and, when that layer is switched on, data/uncrewed_deployments.json.
 
 Standard library only. Text is folded so no em or en dashes reach the page.
 """
@@ -39,7 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://researchvessels.org"
-PAGE = "map_prototype.html"
+PAGE = "map.html"
 DATA_OUT = ROOT / "data" / "map_prototype.json"
 HTML_OUT = ROOT / PAGE
 RECENT_DAYS = 7  # Flagged assumption, see SPEC.md.
@@ -472,7 +476,15 @@ def render_html(data) -> str:
  </form>
 </div>
 <div class="mp-wrap flex-grow-1" id="mp-wrap">
- <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
+ <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions and cruise tracks for the selected year. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
+ <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
+  <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
+  <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
+   <span id="map-year-value">2024</span>
+   <span id="map-year-note" class="rv-map-year-note"></span>
+  </span>
+  <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
+ </div>
  <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
  <div class="card mp-layers shadow-sm" id="mp-layers">
   <div class="card-body p-2">
@@ -485,10 +497,11 @@ def render_html(data) -> str:
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-home" checked><label class="form-check-label" for="ly-home">Ships with no position, at home port</label></div>
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-retired"><label class="form-check-label" for="ly-retired">Include retired ships</label></div>
     </div>
+    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ais" checked><label class="form-check-label" for="ly-ais">Worldwide AIS, 2021 to 2025</label></div>
     <hr class="my-1">
     <p class="small text-body-secondary mb-1">Add one at a time:</p>
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-depth"><label class="form-check-label" for="ly-depth">Ocean depth (GEBCO_2026)</label></div>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-tracks"><label class="form-check-label" for="ly-tracks">Cruise tracks, 2021 to 2025</label></div>
+    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-tracks" checked><label class="form-check-label" for="ly-tracks">Cruise tracks (R2R / NCEI)</label></div>
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
     <div class="ms-4 small" id="ly-plat-types">
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
@@ -578,6 +591,9 @@ def self_test() -> int:
     check("json-ld escapes <", "\\u003c/script" in page)
     check("no em or en dash", "\u2014" not in page and "\u2013" not in page)
     check("home first nav not overridden", 'id="mainNav"' not in page)
+    check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
+    check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
+    check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     data = build()
     c = data["meta"]["counts"]

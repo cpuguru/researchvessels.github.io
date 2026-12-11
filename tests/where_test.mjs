@@ -1,5 +1,5 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
-// "Where were ships?" (map.html): Sailwx removed; cruise tracks on unless ?tracks=off; hostile track data; screenshots.
+// "Where were ships?" (map_classic.html): Sailwx removed; cruise tracks on unless ?tracks=off; hostile track data; screenshots.
 import fs from 'node:fs';
 import { start, sleep, AUDIT } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8871/',XBASE=process.env.XBASE||'http://127.0.0.1:8873/';
@@ -42,7 +42,7 @@ const FOLD=`(()=>{
 })()`;
 await viewport(1280,800,false);
 // Wait until every ship in the track index is in the recent-cruise list. A fixed sleep is not
-// enough: the first map.html load races MapLibre and can drop one of the large track files.
+// enough: the first map_classic.html load races MapLibre and can drop one of the large track files.
 const allRec=s=>/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec);
 async function waitTracks(sess,path,ms=180000){
   const t0=Date.now();let s=null,reloaded=false;
@@ -99,30 +99,30 @@ async function waitYearList(sess,ms=60000){
   return s;
 }
 const DASH=/\u2013|\u2014/;
-const mapHtml=fs.readFileSync(__ROOT+'map.html','utf8');
+const mapHtml=fs.readFileSync(__ROOT+'map_classic.html','utf8');
 const tracksHtml=fs.readFileSync(__ROOT+'tracks.html','utf8');
-ok('map.html has no PostGIS / ST_Intersects mockup text',!/PostGIS|ST_Intersects/.test(mapHtml));
-ok('map.html has a Copy link button and no innerHTML writes',/id="copy-link"/.test(mapHtml)&&/Copy link/.test(mapHtml)&&!/\.innerHTML\s*=/.test(mapHtml));
-ok('map.html Copy link and results wording have no em or en dash',
+ok('map_classic.html has no PostGIS / ST_Intersects mockup text',!/PostGIS|ST_Intersects/.test(mapHtml));
+ok('map_classic.html has a Copy link button and no innerHTML writes',/id="copy-link"/.test(mapHtml)&&/Copy link/.test(mapHtml)&&!/\.innerHTML\s*=/.test(mapHtml));
+ok('map_classic.html Copy link and results wording have no em or en dash',
   !DASH.test((mapHtml.match(/id="copy-link"[^>]*>[^<]+/)||[''])[0])
   &&!DASH.test((mapHtml.match(/Results list ships[\s\S]{0,500}/)||[''])[0]));
-ok('map.html map container appears before the long explanatory text',
+ok('map_classic.html map container appears before the long explanatory text',
   mapHtml.indexOf('id="map"')>=0
   &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('id="trk-about"')
   &&mapHtml.indexOf('id="map"')<mapHtml.indexOf('About this data')
   &&mapHtml.indexOf('id="trk-about"')>mapHtml.indexOf('id="map-about"'));
-ok('map.html This area / Results panel follows the map container, not the side tools',
+ok('map_classic.html This area / Results panel follows the map container, not the side tools',
   mapHtml.indexOf('id="map"')>=0
   &&mapHtml.indexOf('id="results"')>mapHtml.indexOf('id="map"')
   &&mapHtml.indexOf('id="results"')<mapHtml.indexOf('class="rv-map-tools"')
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
-ok('map.html keeps About this data wording, collapse controls, and map.resize',
+ok('map_classic.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
   &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Active uncrewed deployments are on when the page opens\. The uncrewed controls and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml)
   &&/Cruise tracks, not positions\./.test(mapHtml)
   &&/map\.resize\(\)/.test(mapHtml)
   &&!DASH.test((mapHtml.match(/About this data[\s\S]{0,200}/)||[''])[0]));
-ok('map.html has labelled time sliders, play/pause, speed, and the honest cruise-timing note',
+ok('map_classic.html has labelled time sliders, play/pause, speed, and the honest cruise-timing note',
   /id="tm0"/.test(mapHtml)&&/id="tm1"/.test(mapHtml)&&/id="time-play"/.test(mapHtml)&&/id="time-speed"/.test(mapHtml)
   &&/for="tm0"/.test(mapHtml)&&/for="tm1"/.test(mapHtml)&&/for="time-speed"/.test(mapHtml)
   &&/Play this cruise/.test(mapHtml)
@@ -139,12 +139,12 @@ ok('tracks.html is a legacy stub that redirects to map.html with cruise tracks o
   &&!DASH.test(tracksHtml));
 // default state
 let feedReq=[];T.handlers.push(m=>{if(m.method==='Network.requestWillBeSent'&&/gliders\.ioos\.us|erddap/.test(m.params.request.url))feedReq.push(m.params.request.url)});
-await nav('map.html',2000);
+await nav('map_classic.html',2000);
 let s=await ev(ST);
-ok('map.html: cruise tracks are on by default',s.on===true&&!/^Off/.test(s.st),s.st);
-ok('map.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
-ok('map.html: Results text does not claim a PostGIS backend',!/PostGIS|ST_Intersects/.test(s.res)&&!(await ev(`/PostGIS|ST_Intersects/.test(document.querySelector('main').innerText)`)));
-ok('map.html: Copy link button is present',await ev(`(()=>{const b=document.getElementById('copy-link');return !!b&&b.tagName==='BUTTON'&&b.type==='button'&&b.textContent==='Copy link'})()`));
+ok('map_classic.html: cruise tracks are on by default',s.on===true&&!/^Off/.test(s.st),s.st);
+ok('map_classic.html: no Sailwx UI, text, position-type filter or positions.js load',!s.sail&&!s.kind&&!s.pos,{sail:s.sail,kind:s.kind,pos:s.pos});
+ok('map_classic.html: Results text does not claim a PostGIS backend',!/PostGIS|ST_Intersects/.test(s.res)&&!(await ev(`/PostGIS|ST_Intersects/.test(document.querySelector('main').innerText)`)));
+ok('map_classic.html: Copy link button is present',await ev(`(()=>{const b=document.getElementById('copy-link');return !!b&&b.tagName==='BUTTON'&&b.type==='button'&&b.textContent==='Copy link'})()`));
 const yearDraw=await ev(`(()=>{
   const y=document.getElementById('cm-year');
   const draw=document.getElementById('draw');
@@ -172,7 +172,7 @@ ok('Year defaults to 2024 with All years listed, and Draw/Clear/Copy are visible
   &&yearDraw.inTools&&yearDraw.inHid===false&&yearDraw.timeShown===false
   &&yearDraw.want==='2024',
   yearDraw);
-ok('map.html: time slider and playback controls are labelled and keyboard-ready',
+ok('map_classic.html: time slider and playback controls are labelled and keyboard-ready',
   await ev(`(()=>{
     const a=document.getElementById('tm0'),b=document.getElementById('tm1'),p=document.getElementById('time-play'),s=document.getElementById('time-speed');
     const la=document.querySelector('label[for="tm0"]'),lb=document.querySelector('label[for="tm1"]'),ls=document.querySelector('label[for="time-speed"]');
@@ -182,16 +182,16 @@ ok('map.html: time slider and playback controls are labelled and keyboard-ready'
       &&document.getElementById('time-label')&&document.getElementById('time-help')
       &&document.getElementById('cruise-play').hidden===true;
   })()`));
-ok('map.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
-ok('map.html: uncrewed layer is on by default and requests the glider feed',s.dep===true&&!/^Off/.test(s.depSt)&&feedReq.length>0,{dep:s.dep,depSt:s.depSt,feedReq:feedReq.length});
-await nav('map.html?uncrewed=off',2000);s=await ev(ST);
+ok('map_classic.html: clear "No track data yet" note for the other vessels',s.state==='no-track-data'&&/No track data yet for the other [\d,]+ vessels/.test(s.none),s.none);
+ok('map_classic.html: uncrewed layer is on by default and requests the glider feed',s.dep===true&&!/^Off/.test(s.depSt)&&feedReq.length>0,{dep:s.dep,depSt:s.depSt,feedReq:feedReq.length});
+await nav('map_classic.html?uncrewed=off',2000);s=await ev(ST);
 const offFeed=await ev(`[...performance.getEntriesByType('resource')].some(r=>/gliders\\.ioos\\.us/.test(r.name))`);
 ok('?uncrewed=off turns the uncrewed layer off and does not call the live glider feed',s.dep===false&&/^Off/.test(s.depSt)&&offFeed===false,{dep:s.dep,depSt:s.depSt,offFeed});
-await nav('map.html',2000);s=await ev(ST);
-ok('map.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
+await nav('map_classic.html',2000);s=await ev(ST);
+ok('map_classic.html: no JS errors; links audit clean',clean().length===0&&(await ev(AUDIT)).bad.length===0,clean());
 let fold1280=await ev(FOLD);
 for(let i=0;i<20&&!(fold1280&&fold1280.canvas);i++){await sleep(200);fold1280=await ev(FOLD)}
-ok('map.html at 1280x800: map is fully in the first viewport, before About this data',
+ok('map_classic.html at 1280x800: map is fully in the first viewport, before About this data',
   fold1280&&fold1280.top>=0&&fold1280.bottom<=fold1280.vh&&fold1280.y===0
   &&fold1280.before&&fold1280.toolsAfter&&fold1280.canvas
   &&fold1280.draw&&fold1280.tm0&&fold1280.res
@@ -199,7 +199,7 @@ ok('map.html at 1280x800: map is fully in the first viewport, before About this 
   &&fold1280.year==='2024'
   &&fold1280.cw>100&&Math.abs(fold1280.cw-fold1280.width)<4,
   fold1280);
-ok('map.html at 1280x800: This area / Results sits below the map at map-column width',
+ok('map_classic.html at 1280x800: This area / Results sits below the map at map-column width',
   fold1280&&fold1280.resAfter&&fold1280.resInTools===false
   &&fold1280.resTop>=fold1280.bottom-1
   &&Math.abs(fold1280.resW-fold1280.width)<8,
@@ -262,12 +262,12 @@ await shot('map_default_1280.png',false);
 const lay=await ev(`(()=>{const m=document.querySelector('#map');return !!m.querySelector('canvas')})()`);
 ok('map canvas present',lay);
 // off switch via URL, and toggling writes the URL
-await nav('map.html?tracks=off',5000);s=await ev(ST);
+await nav('map_classic.html?tracks=off',5000);s=await ev(ST);
 ok('?tracks=off starts with tracks off; status says Off; nothing drawn; years disabled',!s.on&&s.n===0&&/^Off/.test(s.st)&&s.yd,s);
 await ev(`(()=>{const c=document.getElementById('trk-on');c.click()})()`);
-s=await waitTracks(t,'map.html?tracks=on');
+s=await waitTracks(t,'map_classic.html?tracks=on');
 ok('turning tracks on draws them and writes tracks=on',s.on&&s.n>0&&/tracks=on/.test(s.u)&&!/tracks=off/.test(s.u),{u:s.u,n:s.n,st:s.st});
-ok('map.html: most recent imported cruise per tracked ship listed, labelled as not live',/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec)&&/not a live position/.test(s.rec),s.rec);
+ok('map_classic.html: most recent imported cruise per tracked ship listed, labelled as not live',/Hugh R\. Sharp/.test(s.rec)&&/Atlantis/.test(s.rec)&&/Okeanos Explorer/.test(s.rec)&&/not a live position/.test(s.rec),s.rec);
 const pop=await ev(`(()=>{
   const fc=RV.tracksFor('MV-0423');const sample=fc&&fc.features[0];if(!sample||!window.__rvTrackPopup)return {missing:true};
   const p=sample.properties;
@@ -316,7 +316,7 @@ const copied=await ev(`(async()=>{
   return {label:btn.textContent, tracks:u.searchParams.get('tracks'), layers:u.searchParams.get('layers'), path:u.pathname, called};
 })()`);
 ok('Copy link writes a URL with the current layer state',
-  copied&&copied.label==='Copied'&&copied.tracks==='on'&&/tracks/.test(copied.layers||'')&&String(copied.path||'').endsWith('map.html'),
+  copied&&copied.label==='Copied'&&copied.tracks==='on'&&/tracks/.test(copied.layers||'')&&String(copied.path||'').endsWith('map_classic.html'),
   copied);
 const recLinks=await ev(`[...document.querySelectorAll('#trk-recent a')].map(a=>a.textContent+'|'+a.getAttribute('href')+'|'+(a.target||'')+'|'+(a.rel||''))`);
 const jasIdx=JSON.parse(fs.readFileSync(__ROOT+'data/jasadcp_tracks/index.json','utf8'));
@@ -327,24 +327,24 @@ const vesselLinks=recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.
 const r2rLinks=recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l));
 const jasLinks=recLinks.filter(l=>/^JASADCP cruise page(?: \(opens in new tab\))?\|https:\/\/uhslc\.soest\.hawaii\.edu\/sadcp\/DATABASE\/\d+\.html\|_blank\|noopener$/.test(l));
 ok('recent-cruise links: vessel pages same tab, R2R and JASADCP cruise pages new tab noopener',vesselLinks.length===recentShips&&r2rLinks.length>=1&&jasLinks.length>=1, {ships:recentShips,vessels:vesselLinks.length,r2r:r2rLinks.length,jas:jasLinks.length});
-ok('map.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&&/^\d{4}$/.test(s.y1)&&+s.y0<=+s.y1,s);
+ok('map_classic.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&&/^\d{4}$/.test(s.y1)&&+s.y0<=+s.y1,s);
 await ev(`document.getElementById('trk-on').click()`);await sleep(800);s=await ev(ST);
 ok('turning tracks off writes ?tracks=off',!s.on&&s.n===0&&/tracks=off/.test(s.u),s.u);
-await nav('map.html?layer=tracks',2000);s=await waitTracks(t,'map.html?layer=tracks');
+await nav('map_classic.html?layer=tracks',2000);s=await waitTracks(t,'map_classic.html?layer=tracks');
 ok('old ?layer=tracks links still show tracks',s.on&&s.n>0,s.st);
 // area + years
-await nav('map.html?tracks=on&bbox=-76,36,-72,40&year=all',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&year=all');
+await nav('map_classic.html?tracks=on&bbox=-76,36,-72,40&year=all',2000);s=await waitTracks(t,'map_classic.html?tracks=on&bbox=-76,36,-72,40&year=all');
 const ncei=await ev(`[...document.querySelectorAll('#trk-results a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.href)).map(a=>a.getAttribute('href'))`);
 ok('Mid-Atlantic box lists ships whose tracks cross it, with year ranges and NCEI search links',/Imported cruise tracks crossing this area/.test(s.res)&&/Hugh R\. Sharp · \d+ cruises \(\d{4}(?:-\d{4})?\)/.test(s.res)&&ncei.length>=1&&ncei.every(h=>/^https:\/\/www\.ncei\.noaa\.gov\/access\/search\/data-search\/all\?text=/.test(h)),{res:s.res.slice(0,400),ncei:ncei.slice(0,2)});
 await shot('map_midatlantic_1280.png',false);
 await ev(`document.querySelector('[data-bbox="-98,18,-80,31"]').click()`);await sleep(2500);s=await ev(ST);
 ok('Gulf of Mexico preset (replaces German Bight) lists all three tracked ships',/Hugh R\. Sharp · \d+ cruises/.test(s.res)&&/Atlantis · \d+ cruises/.test(s.res)&&/Okeanos Explorer · \d+ cruises/.test(s.res)&&!(await ev(`!!document.querySelector('[data-bbox="5,53.5,9,56"]')`)),s.res.slice(0,400));
 await shot('map_gulf_of_mexico_1280.png',false);
-await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all',2000);s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all');
+await nav('map_classic.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all',2000);s=await waitTracks(t,'map_classic.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2025&year=all');
 const exp=await ev(`(()=>{let n=0;for(const id of RV.trackIds()){const fc=RV.tracksFor(id);if(fc)n+=fc.features.filter(f=>f.properties.year>=2024&&f.properties.year<=2025).length}return n})()`);
 ok('?y0=2024&y1=2025 filters drawn tracks to those years ('+s.n+' = '+exp+')',s.y0==='2024'&&s.y1==='2025'&&s.n===exp&&/2024 to 2025/.test(s.res),{n:s.n,exp,res:s.res.slice(0,200)});
-await nav('map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off',2000);
-s=await waitTracks(t,'map.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off');
+await nav('map_classic.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off',2000);
+s=await waitTracks(t,'map_classic.html?tracks=on&bbox=-160,18,-154,23&y0=2024&y1=2024&t0=2024-01&t1=2024-01&ais=off&aisg=off');
 const jan=await ev(`(()=>{
   const T=window.__rvTime,P=window.__rvMapParse,m=P.parseMonth('2024-01');
   let n=0,all=0;
@@ -365,13 +365,13 @@ await ev(`(()=>{const a=document.getElementById('y0'),b=document.getElementById(
   for(const s of [a,b]){if(![...s.options].some(o=>o.value==='2001')){const o=document.createElement('option');o.value='2001';o.textContent='2001';s.append(o)}}
   a.value='2001';b.value='2001';a.dispatchEvent(new Event('input',{bubbles:true}))})()`);await sleep(600);s=await ev(ST);
 ok('an empty year range says no tracks cross and that other ships have no data yet',/None of the imported tracks cross this box/.test(s.res)&&/no track data yet/i.test(s.res),s.res.slice(0,300));
-await nav('map.html?tracks=off&bbox=-76,36,-72,40',5000);s=await ev(ST);
+await nav('map_classic.html?tracks=off&bbox=-76,36,-72,40',5000);s=await ev(ST);
 ok('area search with tracks off explains that tracks are off',/Cruise tracks are off/.test(s.res),s.res.slice(0,200));
-await nav('map.html?layer=uncrewed',8000);s=await ev(ST);
+await nav('map_classic.html?layer=uncrewed',8000);s=await ev(ST);
 ok('?layer=uncrewed still turns on the uncrewed layer (cruise tracks stay on unless tracks=off)',s.dep&&s.on===true&&!/^Off/.test(s.depSt),{dep:s.dep,on:s.on,depSt:s.depSt.slice(0,120)});
 // shareable URL round-trip: bbox, years, layers, vessel, and camera
-await nav('map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all',2000);
-s=await waitTracks(t,'map.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all');
+await nav('map_classic.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all',2000);
+s=await waitTracks(t,'map_classic.html?tracks=on&bbox=-76,36,-72,40&y0=2024&y1=2025&layers=tracks&ais=off&aisg=off&vessel=MV-0423&lon=-74&lat=38&z=5&year=all');
 const round=await ev(`(()=>{
   const m=window.__rvMap,c=m&&m.getCenter&&m.getCenter();
   const share=window.__rvMapShare?window.__rvMapShare():null;
@@ -399,8 +399,8 @@ ok('shareable URL restores tracks, bbox, years, AIS off, worldwide AIS off, vess
   &&typeof round.lon==='number'&&Math.abs(round.lon-(-74))<1
   &&typeof round.lat==='number'&&Math.abs(round.lat-38)<1,
   round);
-await nav('map.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off',2000);
-s=await waitTracks(t,'map.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off');
+await nav('map_classic.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off',2000);
+s=await waitTracks(t,'map_classic.html?tracks=on&y0=2024&y1=2024&t0=2024-03&t1=2024-06&tspd=4&ais=off&aisg=off');
 const timeUrl=await ev(`(()=>{
   const pan=document.getElementById('time-panel');
   const share=window.__rvMapShare?window.__rvMapShare():null;
@@ -449,7 +449,7 @@ ok('Play this cruise shows the honest timing note and shareable pc param, withou
   &&!cruisePlay.cplay
   &&/Play cruise/.test(cruisePlay.tog||'')&&/Stop cruise/.test(cruisePlay.stop||''),
   cruisePlay);
-await nav('map.html?t0=nope&t1=2024-13&tplay=evil&tspd=99&pc=MV-9999:HRS1&pi=-3&cplay=1&cspd=7',2500);
+await nav('map_classic.html?t0=nope&t1=2024-13&tplay=evil&tspd=99&pc=MV-9999:HRS1&pi=-3&cplay=1&cspd=7',2500);
 const hostileTime=await ev(`(()=>{
   const P=window.__rvMapParse,T=window.__rvTime,pan=document.getElementById('time-panel');
   const q=new URL(location.href).searchParams;
@@ -472,7 +472,7 @@ ok('hostile time and playback params are ignored or clamped',
   &&hostileTime.speed==='2'&&hostileTime.full===false
   &&hostileTime.t0==='2024-01'&&hostileTime.t1==='2024-12',
   hostileTime);
-await nav('map.html?layers=bogus,evil&vessel=MV-9999&bbox=nope&y0=abc&lat=999&lon=200&z=-4&ais=%3Cimg%3E',2500);
+await nav('map_classic.html?layers=bogus,evil&vessel=MV-9999&bbox=nope&y0=abc&lat=999&lon=200&z=-4&ais=%3Cimg%3E',2500);
 const hostileUrl=await ev(`(()=>{
   const m=window.__rvMap,c=m&&m.getCenter&&m.getCenter();
   const P=window.__rvMapParse;
@@ -509,12 +509,14 @@ for(let i=0;i<20;i++){
   await sleep(200);
 }
 ok('tracks.html lands on map.html with cruise tracks requested',redir&&String(redir.path||'').endsWith('map.html')&&/tracks=on/.test(redir.search||''),redir);
-s=await waitTracks(t,'map.html?tracks=on');
-ok('tracks.html redirect turns cruise tracks on',s&&s.on&&s.n>0,s&&{on:s.on,n:s.n,st:s.st});
+// The default map ignores ?tracks=on. The previous map still turns cruise tracks on.
+await nav('map_classic.html?tracks=on',2000);
+s=await waitTracks(t,'map_classic.html?tracks=on');
+ok('map_classic.html?tracks=on turns cruise tracks on',s&&s.on&&s.n>0,s&&{on:s.on,n:s.n,st:s.st});
 // vessel pages keep their Sailwx positions (not part of this change)
 await nav('vessel.html?id=MV-0423',5000);
 ok('vessel pages still load positions.js (Sailwx stays there)',await ev(`[...document.querySelectorAll('script[src]')].some(s=>/positions\\.js/.test(s.src))`));
-await nav('map.html',2000);
+await nav('map_classic.html',2000);
 let ydef=await waitYearList(t);
 ok('default Year is 2024, CSV is ships-cruises-2024.csv, and worldwide tracks are in 2024',
   ydef&&ydef.year==='2024'&&ydef.tw==='2024'&&ydef.csv==='ships-cruises-2024.csv'&&ydef.n>50&&ydef.ships>0&&/2024/.test(ydef.st||''),
@@ -633,7 +635,7 @@ for(let i=0;i<30;i++){
 ok('a drawn box replaces the preset bbox',
   replaced&&replaced.year==='2022'&&replaced.bbox&&replaced.bbox.join(',')==='-80,30,-60,50',
   replaced);
-await nav('map.html?year=2022',2000);
+await nav('map_classic.html?year=2022',2000);
 let yUrl=await waitYearList(t);
 ok('?year=2022 overrides the 2024 default',
   yUrl&&yUrl.year==='2022'&&yUrl.tw==='2022'&&yUrl.csv==='ships-cruises-2022.csv'&&yUrl.n>50,
@@ -648,12 +650,12 @@ for(let i=0;i<40;i++){
 ok('Year then draw still filters tracks to that year and box',
   yearThenDraw&&yearThenDraw.year==='2022'&&yearThenDraw.bbox&&yearThenDraw.bbox.join(',')==='-80,30,-60,50'&&yearThenDraw.n>0,
   yearThenDraw);
-await nav('map.html?year=all',2000);
+await nav('map_classic.html?year=all',2000);
 let yAll=await waitYearList(t);
 ok('?year=all selects All years and names the CSV ships-cruises-all-years.csv',
   yAll&&yAll.year===''&&yAll.tw===''&&yAll.csv==='ships-cruises-all-years.csv'&&yAll.n>50,
   yAll);
-await nav('map.html?cruise=HLY2202',2000);
+await nav('map_classic.html?cruise=HLY2202',2000);
 let cruiseY=null;
 for(let i=0;i<120;i++){
   cruiseY=await ev(YST);
@@ -664,7 +666,7 @@ ok('?cruise=HLY2202 switches Year to 2022 and draws that ship from R2R, not AIS 
   cruiseY&&cruiseY.cruise==='HLY2202'&&cruiseY.year==='2022'&&cruiseY.ship==='MV-0398'&&cruiseY.qShip==='MV-0398'&&cruiseY.qCruise==='HLY2202'
   &&cruiseY.drawn==='r2r'&&cruiseY.nTrk>0&&Array.isArray(cruiseY.vids)&&!cruiseY.vids.includes('MV-0398'),
   cruiseY);
-await nav('map.html?ship=MV-0423',2000);
+await nav('map_classic.html?ship=MV-0423',2000);
 let shipUrl=null;
 for(let i=0;i<60;i++){
   shipUrl=await ev(YST);
@@ -677,7 +679,7 @@ ok('?ship=MV-0423 selects that ship, draws its R2R tracks, and does not draw its
   &&Array.isArray(shipUrl.vids)&&!shipUrl.vids.includes('MV-0423')
   &&shipUrl.open==='MV-0423'&&shipUrl.qShip==='MV-0423',
   shipUrl);
-await nav('map.html?cruise=TN440',2000);
+await nav('map_classic.html?cruise=TN440',2000);
 let cruise24=null;
 for(let i=0;i<120;i++){
   cruise24=await ev(YST);
@@ -690,10 +692,10 @@ ok('?cruise=TN440 stays on the 2024 R2R track and is not also drawn as AIS day l
   cruise24);
 // 375px
 await viewport(375,812,true);
-await nav('map.html',2000);
+await nav('map_classic.html',2000);
 let fold375=await ev(FOLD);
 for(let i=0;i<20&&!(fold375&&fold375.canvas);i++){await sleep(200);fold375=await ev(FOLD)}
-ok('map.html at 375 width: map top is in the first viewport, before About this data',
+ok('map_classic.html at 375 width: map top is in the first viewport, before About this data',
   fold375&&fold375.top>=0&&fold375.top<fold375.vh&&fold375.y===0
   &&fold375.before&&fold375.toolsAfter&&fold375.canvas
   &&fold375.draw&&fold375.tm0&&fold375.res
@@ -701,25 +703,25 @@ ok('map.html at 375 width: map top is in the first viewport, before About this d
   &&fold375.year==='2024'
   &&fold375.cw>100&&Math.abs(fold375.cw-fold375.width)<4,
   fold375);
-ok('map.html at 375 width: This area / Results sits below the map, not in the tools column',
+ok('map_classic.html at 375 width: This area / Results sits below the map, not in the tools column',
   fold375&&fold375.resAfter&&fold375.resInTools===false
   &&fold375.resTop>=fold375.bottom-1
   &&Math.abs(fold375.resW-fold375.width)<8,
   fold375);
-for(const [p,n] of [['map.html?bbox=-98,18,-80,31','map_gulf_of_mexico'],['map.html','map_default'],['map.html?bbox=-76,36,-72,40','map_midatlantic'],['map.html?tracks=off','map_tracks_off']]){await nav(p,7000);
+for(const [p,n] of [['map_classic.html?bbox=-98,18,-80,31','map_gulf_of_mexico'],['map_classic.html','map_default'],['map_classic.html?bbox=-76,36,-72,40','map_midatlantic'],['map_classic.html?tracks=off','map_tracks_off']]){await nav(p,7000);
  const o=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})`);ok('375px '+p+': no horizontal overflow',o.sw<=o.cw+1,o);await shot(n+'_375.png',true);}
-await viewport(1280,900,false);await nav('map.html?tracks=off',5000);await shot('map_tracks_off_1280.png',false);
+await viewport(1280,900,false);await nav('map_classic.html?tracks=off',5000);await shot('map_tracks_off_1280.png',false);
 // hostile track data on the XSS clone
 const x=await start({base:XBASE});
-for(const p of ['map.html?tracks=on','map.html?tracks=on&bbox=-76,36,-72,40','map.html?tracks=on&bbox=-76,36,-72,40&y0=2099&y1=2099']){
+for(const p of ['map_classic.html?tracks=on','map_classic.html?tracks=on&bbox=-76,36,-72,40','map_classic.html?tracks=on&bbox=-76,36,-72,40&y0=2099&y1=2099']){
  await x.nav(p,2000);
- if(p==='map.html?tracks=on')await waitTracks(x,p);
+ if(p==='map_classic.html?tracks=on')await waitTracks(x,p);
  const r=await x.ev(`({pwn:window.__pwn||null,inj:document.querySelectorAll('main img[src="x"], main script, main [onerror], main b').length,
   bad:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>/^\\s*(javascript|data|vbscript):/i.test(h||'')),
   rec:document.getElementById('trk-recent').innerText,res:document.getElementById('results').innerText.slice(0,300)})`);
  const unc=x.T.errors.filter(e=>!/Failed to load resource|net::|ERR_|Failed to fetch[\s\S]*maplibre-gl/.test(e));
  ok('hostile track properties on '+p+': shown as text, nothing executed, no bad links',!r.pwn&&r.inj===0&&r.bad.length===0&&unc.length===0&&x.T.dialogs.length===0,{r,unc:unc.slice(0,2)});
- if(p==='map.html?tracks=on')ok('hostile cruise ID/dates appear literally in the recent-cruise list and get no R2R link',/HRS9999<img src=x/.test(r.rec)&&!(await x.ev(`[...document.querySelectorAll('#trk-recent a')].some(a=>/HRS9999/.test(a.href))`)),r.rec.slice(0,300));
+ if(p==='map_classic.html?tracks=on')ok('hostile cruise ID/dates appear literally in the recent-cruise list and get no R2R link',/HRS9999<img src=x/.test(r.rec)&&!(await x.ev(`[...document.querySelectorAll('#trk-recent a')].some(a=>/HRS9999/.test(a.href))`)),r.rec.slice(0,300));
 }
 x.close();
 const code=t.done('WHERE');

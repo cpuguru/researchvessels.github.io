@@ -5,7 +5,7 @@ import {start, sleep} from './lib.mjs';
 const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8871/';
 const DASH=/\u2013|\u2014/;
-const mapHtml=fs.readFileSync(__ROOT+'map.html','utf8');
+const mapHtml=fs.readFileSync(__ROOT+'map_classic.html','utf8');
 const guide=fs.readFileSync(__ROOT+'guide.html','utf8');
 
 function trackYears(){
@@ -47,7 +47,7 @@ const {ev,nav,ok,send}=t;
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`performance.setResourceTimingBufferSize(8000);window.__trkReqs=[];try{new PerformanceObserver(list=>{for(const e of list.getEntries()){if(/\\/data\\/tracks_MV-|\\/data\\/tracks\\/(year_index|years\\/\\d{4})\\.js/.test(e.name))window.__trkReqs.push({name:e.name,bytes:e.decodedBodySize||e.encodedBodySize||0})}}).observe({type:'resource',buffered:true})}catch(e){}`});
 const yearIndexBytes=fs.statSync(__ROOT+'data/tracks/year_index.js').size;
 const y2024Bytes=fs.statSync(__ROOT+'data/tracks/years/2024.js').size;
-ok('track files are not script tags in map.html (they stay lazy)',
+ok('track files are not script tags in map_classic.html (they stay lazy)',
   !/<script[^>]+src="data\/tracks_MV-/.test(mapHtml)
   &&!/<script[^>]+src="data\/tracks\//.test(mapHtml)
   &&!/for\s*\(\s*let y=1985/.test(mapHtml)
@@ -117,7 +117,7 @@ function r2rYearSet(year){
   })()`);
 }
 
-await nav('map.html',2500);
+await nav('map_classic.html',2500);
 const firstNames=['data/tracks/year_index.js','data/tracks/years/2024.js'];
 const open=await waitSnap(s=>s.on&&s.loaded&&s.year==='2024'&&s.opts.includes(minY)&&s.opts.includes(maxY)&&s.ww>0&&s.badges.length>0&&JSON.stringify(s.names)===JSON.stringify(firstNames));
 const overlap=open&&open.ais?await r2rYearSet('2024'):[];
@@ -207,13 +207,13 @@ ok('switching back to 2024 uses the in-memory cache and does not fetch 2024 agai
 mode='off';
 await send('Fetch.disable');
 
-await nav('map.html?tracks=off',4000);
+await nav('map_classic.html?tracks=off',4000);
 const off=await waitSnap(s=>s.on===false&&/^Off/.test(s.st)&&s.uniq===0,20000);
 ok('?tracks=off wins and does not load track files',
   off&&off.on===false&&off.n===0&&/^Off/.test(off.st)&&off.uniq===0&&off.bytes===0&&off.wwOn,
   {on:off&&off.on,reqs:off&&off.reqs,st:(off&&off.st||'').slice(0,80),ww:off&&off.ww});
 
-await nav('map.html?year=2010',2500);
+await nav('map_classic.html?year=2010',2500);
 const y2010Names=['data/tracks/year_index.js','data/tracks/years/2010.js'];
 const y2010=await waitSnap(s=>s.year==='2010'&&s.loaded&&s.n>0&&s.ww===0&&/No AIS day lines are drawn/.test(s.wwst||'')&&s.badges.length>0&&s.badges.every(b=>b==='r2r')&&JSON.stringify(s.names)===JSON.stringify(y2010Names),180000);
 ok('2010 draws that year\'s cruise tracks and the AIS layer says it shows nothing',

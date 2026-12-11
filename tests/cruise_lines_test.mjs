@@ -1,4 +1,4 @@
-// Cruise lines on map.html: GeoJSON schema, id join, filter composition, layer wiring. No browser.
+// Cruise lines on map_classic.html: GeoJSON schema, id join, filter composition, layer wiring. No browser.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -29,7 +29,7 @@ function namesProvider(text){
 const linesBuf=readFileSync(path.join(root,'data/cruise_lines.json'));
 const lines=JSON.parse(linesBuf.toString('utf8'));
 const idx=JSON.parse(readFileSync(path.join(root,'data/cruise_index.json'),'utf8'));
-const mapHtml=readFileSync(path.join(root,'map.html'),'utf8');
+const mapHtml=readFileSync(path.join(root,'map_classic.html'),'utf8');
 const styleCss=readFileSync(path.join(root,'assets/style.css'),'utf8');
 const guide=readFileSync(path.join(root,'guide.html'),'utf8');
 const cruises=Array.isArray(idx.cruises)?idx.cruises:[];
@@ -91,7 +91,7 @@ ok('the line file does not name a vendor and has no MMSI, IMO, or call-sign fiel
   !namesProvider(linesBuf.toString('utf8').slice(0,2000))&&extraKeys.length===0);
 
 const helperBlock=(mapHtml.match(/\/\* cruise-match-helpers \*\/([\s\S]*?)\/\* \/cruise-match-helpers \*\//)||[])[1]||'';
-ok('map.html helpers include clVid, clTagCruise, twCompose, and pickLineClick',
+ok('map_classic.html helpers include clVid, clTagCruise, twCompose, and pickLineClick',
   helperBlock.includes('clVid')&&helperBlock.includes('clTagCruise')&&helperBlock.includes('twCompose')
   &&helperBlock.includes('pr.vid||pr.vessel_id')&&helperBlock.includes('pickLineClick')&&helperBlock.includes('LINE_CLICK_ORDER'));
 let H=null;
@@ -133,7 +133,7 @@ const clEnd=mapHtml.indexOf('function cmDayLines');
 const clBlock=clStart>=0&&clEnd>clStart?mapHtml.slice(clStart,clEnd):'';
 const layerStart=mapHtml.indexOf("id:'cruise-lines'");
 const layerBlock=layerStart>=0?mapHtml.slice(layerStart,layerStart+900):'';
-ok('map.html draws a cruise-lines layer and hit layer from data/cruise_lines.json',
+ok('map_classic.html draws a cruise-lines layer and hit layer from data/cruise_lines.json',
   /id:'cruise-lines'/.test(mapHtml)
   &&/id:'cruise-lines-hit'/.test(mapHtml)
   &&/addSource\('cruise-lines'/.test(mapHtml)

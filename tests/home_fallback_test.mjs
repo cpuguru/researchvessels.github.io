@@ -16,7 +16,8 @@ ok('home stats builder --check passes',pyCheck.status===0,{status:pyCheck.status
 
 const index=read('index.html');
 const vessels=read('vessels.html');
-const map=read('map.html');
+const map=read('map_classic.html');
+const mapNew=read('map.html');
 const vessel=read('vessel.html');
 const globe=read('globe-anim.html');
 const globeJs=read('assets/globe-anim.js');
@@ -50,11 +51,14 @@ ok('vessels.html noscript links to static vessel pages and the data download',
   /<noscript>/.test(vessels)&&vessels.includes('href="vessels/MV-0423.html"')
   &&vessels.includes('Hugh R. Sharp')&&vessels.includes('href="data/vessels.json"')
   &&vessels.includes('href="sitemap.xml"'));
-ok('map.html and vessel.html noscript notes point at static pages and downloads',
+ok('map_classic.html and vessel.html noscript notes point at static pages and downloads',
   map.includes('The map needs JavaScript')&&map.includes('href="vessels/MV-0423.html"')
   &&map.includes('href="data/vessels.json"')&&map.includes('href="data/cruises.json"')
   &&vessel.includes('This interactive page needs JavaScript')&&vessel.includes('href="vessels/MV-0423.html"')
   &&vessel.includes('href="data/vessels.json"'));
+ok('map.html noscript says the interactive map needs JavaScript',
+  /<noscript>[\s\S]*The interactive map needs JavaScript\. The list above links every ship with a published position\.[\s\S]*<\/noscript>/.test(mapNew)
+  &&!DASH.test((mapNew.match(/<noscript>[\s\S]*?<\/noscript>/)||[''])[0]));
 ok('JS-built pages have a small noscript footer',
   [index,vessels,map,vessel,globe].every(h=>/<noscript>\s*<footer class="bg-dark text-white-50 py-4 mt-auto">/.test(h)
     &&h.includes('mailto:ships@oceandata.org')&&h.includes('Contact:')));
@@ -74,7 +78,7 @@ ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
 })());
 ok('external links that set target=_blank also set rel=noopener',(()=>{
   const bad=[];
-  for(const [name,html] of [['index',index],['vessels',vessels],['map',map],['vessel',vessel],['globe',globe]]){
+  for(const [name,html] of [['index',index],['vessels',vessels],['map',map],['map.html',mapNew],['vessel',vessel],['globe',globe]]){
     const tags=html.match(/<a\b[^>]*>/g)||[];
     for(const t of tags){
       if(/target="_blank"/.test(t)&&!/\brel="noopener"/.test(t))bad.push(name+' '+t);

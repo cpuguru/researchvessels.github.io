@@ -206,7 +206,7 @@ ok('MFP machine English is tagged and original English is not',
   {rows:mfpTranslated.length,plain:mfpEnglishOnly.length});
 ok('shipyard rows stay visible and every BSH or Ifremer vessel id is in the directory',
   hidden.length===0&&badVessel.length===0&&dupIds.length===0&&overlapHits.length===0
-  &&readFileSync(root+'map.html','utf8').includes("row.entry_kind==='shipyard'")
+  &&readFileSync(root+'map_classic.html','utf8').includes("row.entry_kind==='shipyard'")
   &&readFileSync(root+'data/review/schedules_bsh_ifremer_refresh.json','utf8').includes('not cancelled'),
   {hidden:hidden.length,badVessel:badVessel.slice(0,5),dupIds:dupIds.slice(0,5),overlaps:overlapHits.slice(0,5)});
 
