@@ -4610,13 +4610,11 @@
     },
     {
      "label": "ICES platform code",
-     "value": "61KK",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61KK/"
+     "value": "61KK"
     },
     {
      "label": "Call sign",
-     "value": "ZMNW",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/61KK/"
+     "value": "ZMNW"
     }
    ],
    "specs": [
@@ -4708,8 +4706,7 @@
      "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/fdd2d160-3a1b-45f5-82cb-8b681b80b38f"
     },
     {
-     "title": "NERC C17 61KK",
-     "url": "https://vocab.nerc.ac.uk/collection/C17/current/61KK/"
+     "title": "NERC C17 61KK"
     }
    ]
   },
@@ -12257,8 +12254,7 @@
     },
     {
      "label": "Former ICES platform code",
-     "value": "MLUR",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/MLUR/"
+     "value": "MLUR"
     }
    ],
    "specs": [
@@ -12323,8 +12319,7 @@
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/MHPT/"
     },
     {
-     "title": "NERC C17 MLUR",
-     "url": "https://vocab.nerc.ac.uk/collection/C17/current/MLUR/"
+     "title": "NERC C17 MLUR"
     }
    ]
   },
@@ -18493,57 +18488,47 @@
      "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/d8daf72f-cc22-4caf-9cb8-970cf1711318"
     },
     {
-     "title": "NERC C17 BHFM",
-     "url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "title": "NERC C17 BHFM"
     }
    ],
    "identifiers": [
     {
      "label": "IMO",
-     "value": "6825191",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "6825191"
     },
     {
      "label": "Call sign",
-     "value": "C6NV9",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "C6NV9"
     },
     {
      "label": "ICES platform code",
-     "value": "BHFM",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "BHFM"
     },
     {
      "label": "ICES platform class",
-     "value": "31 Research vessel",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "31 Research vessel"
     },
     {
      "label": "Country",
-     "value": "Bahamas",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "Bahamas"
     }
    ],
    "specs": [
     {
      "label": "Commissioned",
-     "value": "2004-02-11",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "2004-02-11"
     },
     {
      "label": "Decommissioned",
-     "value": "2011",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "2011"
     },
     {
      "label": "Built",
-     "value": "1969",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+     "value": "1969"
     },
     {
      "label": "ICES service years",
      "value": "2004-2011",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
     }
    ]
@@ -25337,15 +25322,13 @@
      "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/6b31cd09-456d-4b19-a29c-e90649d90e17"
     },
     {
-     "title": "NERC C17 39JD",
-     "url": "https://vocab.nerc.ac.uk/collection/C17/current/39JD/"
+     "title": "NERC C17 39JD"
     }
    ],
    "identifiers": [
     {
      "label": "ICES platform code",
-     "value": "39JD",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/39JD/"
+     "value": "39JD"
     }
    ]
   },

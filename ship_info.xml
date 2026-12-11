@@ -8941,7 +8941,6 @@ Note 1: Vessel is charters as bareboat with qualified crew. Vessel can be config
 <country>Germany</country>
 <url_ship>http://www.ifm-geomar.de/index.php?id=1052&amp;L=1</url_ship>
 <url_schedule>http://www.ifm-geomar.de/fileadmin/ifm-geomar/fuer_alle/schiffe/fahrtplan_alkor2006.pdf</url_schedule>
-<url_operator>http://www.rf-bremen.com/</url_operator>
 <contact_email>alkor@ifm-geomar.de</contact_email>
 <NODC_Code>06AK</NODC_Code>
 <Call_sign>DBND</Call_sign>
@@ -25624,9 +25623,6 @@ Safe working load at maximum reach: In habour 10 t; At sea 3</Notes>
 <updated>2003-09-26T00:00:00</updated>
 <country>Germany</country>
 <homeport>Bremen, Germany</homeport>
-<url_ship>http://www.rf-bremen.com/html/fs_sonne.html</url_ship>
-<url_schedule>http://www.rf-bremen.com/html2/sonne_cruisetab.html</url_schedule>
-<url_operator>http://www.rf-bremen.com/</url_operator>
 <NODC_Code>06BE</NODC_Code>
 <Call_sign>DFCG</Call_sign>
 <Operating_area>Worldwide</Operating_area>
@@ -30825,7 +30821,6 @@ Ishikawajima-Harima Heavy Industries Co., Ltd and Mitsubishi Heavy Industries Co
 <VOS>0</VOS>
 <IWGFI>0</IWGFI>
 <country>Germany</country>
-<url_ship>http://www.rf-bremen.com/fsvaldivia.htm</url_ship>
 <NODC_Code>06AZ</NODC_Code>
 <Contact>Mr. Arnim Kaiser</Contact>
 <Operator_Name>Rf Reedereigemeinschaft Forschungsschiffahrt Gmbh</Operator_Name>
@@ -31326,8 +31321,6 @@ Ishikawajima-Harima Heavy Industries Co., Ltd and Mitsubishi Heavy Industries Co
 <updated>2005-04-22T00:00:00</updated>
 <country>Canada</country>
 <homeport>Ottawa, Ontario-Canada/St. Lawrence R. (homeport Lake)</homeport>
-<url_ship>http://www.starlineinc.com/prince.html</url_ship>
-<url_operator>http://www.starlineinc.com/index.html</url_operator>
 <contact_email>gburry.starline@nfld.net</contact_email>
 <Owner>Star Line Inc.</Owner>
 <Contact>Chris Newman</Contact>
@@ -33880,8 +33873,6 @@ Ishikawajima-Harima Heavy Industries Co., Ltd and Mitsubishi Heavy Industries Co
 <country>Germany</country>
 <homeport>Bremen, Germany</homeport>
 <url_ship>http://www.awi-bremerhaven.de/BAH/heincke.html</url_ship>
-<url_schedule>http://www.rf-bremen.com/</url_schedule>
-<url_operator>http://www.rf-bremen.com/</url_operator>
 <Call_sign>DBCK</Call_sign>
 <Operating_area>Worldwide operation, mainly employed in the North Sea, Baltic Sea and continental shelf area</Operating_area>
 <Owner>Biologische Anstalt Helgoland, Hamburg</Owner>
@@ -34187,9 +34178,6 @@ Ishikawajima-Harima Heavy Industries Co., Ltd and Mitsubishi Heavy Industries Co
 <updated>2003-09-26T00:00:00</updated>
 <country>Germany</country>
 <homeport>Bremen, Germany</homeport>
-<url_ship>http://www.rf-bremen.com/html/fs_schall.html</url_ship>
-<url_schedule>http://www.rf-bremen.com/html/fs_schall.html#</url_schedule>
-<url_operator>http://www.rf-bremen.com/</url_operator>
 <Call_sign>DNBQ</Call_sign>
 <Operating_area>North Sea, Baltic Sea and continental shelf area</Operating_area>
 <Owner>STN Atlas Elektronik GmbH, Bremen</Owner>
@@ -47354,7 +47342,6 @@ articulated grapple, hydraulic cutters/tools, sampling equipment, jetting/dredgi
 <updated>2005-04-20T00:00:00</updated>
 <country>Canada</country>
 <homeport>St. Lawrence R. (homeport lake)</homeport>
-<url_operator>http://www.starlineinc.com/index.html</url_operator>
 <Operating_area>Great Lakes</Operating_area>
 <Operating_grids>GL4</Operating_grids>
 <Owner>Star Line, Inc.</Owner>
@@ -49048,7 +49035,6 @@ Certificate of registry : Cardiff, England</Notes>
 <updated>2005-03-28T00:00:00</updated>
 <country>Canada</country>
 <homeport>St. Lawrence R. (homeport Lake)</homeport>
-<url_operator>http://www.starlineinc.com/index.html</url_operator>
 <Operating_area>East Coast of Canada</Operating_area>
 <Operating_grids>GL4</Operating_grids>
 <Owner>Starline, Inc.</Owner>

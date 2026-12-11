@@ -12340,8 +12340,7 @@
    "status": "Retired",
    "status_basis": "ICES SHIPC class 31 research vessel. Decommissioned 2011 in the vocabulary (fetched 2026-12-08). ICES service years 2004-2011. Historic vessels are kept so scientists can match published data to the ship that collected it.",
    "status_date": "2026-12-08",
-   "status_source": "ICES SHIPC",
-   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/"
+   "status_source": "ICES SHIPC"
   },
   "MV-1420": {
    "legacy_status": "out of service",

@@ -11,7 +11,8 @@ const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
 const BEFORE_DT=3179;
-const BEFORE_SRC=3352;
+// 3352 before 2026-12-11. Four per-value source links on MV-1419 cited only the dead C17 BHFM concept page. Those hrefs are gone. The values stay.
+const BEFORE_SRC=3348;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
@@ -57,7 +58,8 @@ for(const name of files){
   totalDt+=dtCount(html);
   totalSrc+=srcCount(html);
   if(!/data-spec-group=/.test(chunk))missingGroup++;
-  if(!/sourced-specs-sources/.test(chunk))missingSrcList++;
+  // MV-1419 still renders the spec values. Its only per-value source URL was the dead concept, so the in-section source list is omitted. The page source line keeps the plain text label.
+  if(!/sourced-specs-sources/.test(chunk)&&name!=='MV-1419.html')missingSrcList++;
 }
 ok('pages with sourced specs still have grouped cards',pages>0&&missingGroup===0,{pages,missingGroup});
 ok('pages with sourced specs include a source list',pages>0&&missingSrcList===0,{pages,missingSrcList});

@@ -1,0 +1,1099 @@
+{
+  "checked": "2026-12-11",
+  "source_linkcheck": "2026-12-10",
+  "method": "https://archive.org/wayback/available?url=",
+  "queried_hosts": [
+    "moc.noaa.gov",
+    "marine.gov.uk",
+    "jamstec.go.jp",
+    "w3.jamstec.go.jp",
+    "msc.navy.mil"
+  ],
+  "notes": [
+    "Option (b) counts in tools/null_ship_info_dead_urls.py use snapshots whose capture_status is 200.",
+    "The availability API reports the closest capture status. A replay GET was done for one snapshot on each queried host on 2026-12-11. Those five replay URLs returned HTTP 200. The other snapshot URLs were not GET-checked one by one.",
+    "vocab.nerc.ac.uk concept URLs are not in queried_hosts. They are listed under vocab_no_snapshot. The collection index and other concept ids still resolve; these 13 ids returned HTTP 404 on 2026-12-11 and the availability API found no closest snapshot.",
+    "http://www.jamstec.go.jp/jamstec-e/index-e.html is not in the 2026-12-10 failure list. A live check returned HTTP 200. It is not a snapshot candidate and it is not in the option (a) input.",
+    "Hosts other than the five queried hosts were not sent to the availability API."
+  ],
+  "replay_spotcheck": [
+    {
+      "original": "http://www.moc.noaa.gov/tc/index.html",
+      "status": 200,
+      "final": "https://web.archive.org/web/20120317203029/http://www.moc.noaa.gov:80/tc/index.html",
+      "checked": "2026-12-11"
+    },
+    {
+      "original": "http://www.marine.gov.uk/vigilance.htm",
+      "status": 200,
+      "final": "https://web.archive.org/web/20120212220426/http://www.marine.gov.uk:80/vigilance.htm",
+      "checked": "2026-12-11"
+    },
+    {
+      "original": "http://www.jamstec.go.jp/jamstec-e/ships/yoko1.html",
+      "status": 200,
+      "final": "https://web.archive.org/web/20130124053339/http://www.jamstec.go.jp/jamstec-e/ships/yoko1.html",
+      "checked": "2026-12-11"
+    },
+    {
+      "original": "http://w3.jamstec.go.jp/jamstec-e/gyomu/results_yoko.html",
+      "status": 200,
+      "final": "https://web.archive.org/web/20081231224027/http://w3.jamstec.go.jp:80/jamstec-e/gyomu/results_yoko.html",
+      "checked": "2026-12-11"
+    },
+    {
+      "original": "http://www.msc.navy.mil/",
+      "status": 200,
+      "final": "https://web.archive.org/web/20200922102518/https://www.msc.navy.mil/",
+      "checked": "2026-12-11"
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "http://www.moc.noaa.gov/tc/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120317203029",
+      "snapshot": "http://web.archive.org/web/20120317203029/http://www.moc.noaa.gov:80/tc/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/tc.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20020507225253",
+      "snapshot": "http://web.archive.org/web/20020507225253/http://www.moc.noaa.gov:80/schedule/tc.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/vigilance.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120212220426",
+      "snapshot": "http://web.archive.org/web/20120212220426/http://www.marine.gov.uk:80/vigilance.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/ships/yoko1.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130124053339",
+      "snapshot": "http://web.archive.org/web/20130124053339/http://www.jamstec.go.jp/jamstec-e/ships/yoko1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://w3.jamstec.go.jp/jamstec-e/gyomu/results_yoko.html",
+      "host": "w3.jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081231224027",
+      "snapshot": "http://web.archive.org/web/20081231224027/http://w3.jamstec.go.jp:80/jamstec-e/gyomu/results_yoko.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/ka.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20111027184048",
+      "snapshot": "http://web.archive.org/web/20111027184048/http://www.moc.noaa.gov/schedule/ka.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/mf/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160303175823",
+      "snapshot": "http://web.archive.org/web/20160303175823/http://www.moc.noaa.gov/mf/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/ka/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160303233626",
+      "snapshot": "http://web.archive.org/web/20160303233626/http://www.moc.noaa.gov/ka/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/rb/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160623022141",
+      "snapshot": "http://web.archive.org/web/20160623022141/http://www.moc.noaa.gov:80/rb/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/mf.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20100528040201",
+      "snapshot": "http://web.archive.org/web/20100528040201/http://www.moc.noaa.gov/schedule/mf.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/rb.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20100528040809",
+      "snapshot": "http://web.archive.org/web/20100528040809/http://www.moc.noaa.gov/schedule/rb.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160612155031",
+      "snapshot": "http://web.archive.org/web/20160612155031/http://www.moc.noaa.gov:80/",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/gyomu/results_hakuho.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130127044653",
+      "snapshot": "http://web.archive.org/web/20130127044653/http://www.jamstec.go.jp/jamstec-e/gyomu/results_hakuho.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/ar/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160314094803",
+      "snapshot": "http://web.archive.org/web/20160314094803/http://www.moc.noaa.gov:80/ar/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/ships/hakuho1.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130124053431",
+      "snapshot": "http://web.archive.org/web/20130124053431/http://www.jamstec.go.jp/jamstec-e/ships/hakuho1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/ar.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090508142419",
+      "snapshot": "http://web.archive.org/web/20090508142419/http://www.moc.noaa.gov/schedule/ar.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/ships/natsu1.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130124053322",
+      "snapshot": "http://web.archive.org/web/20130124053322/http://www.jamstec.go.jp/jamstec-e/ships/natsu1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/gyomu/results_tansei.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130127044638",
+      "snapshot": "http://web.archive.org/web/20130127044638/http://www.jamstec.go.jp/jamstec-e/gyomu/results_tansei.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/gyomu/results_natsu.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081231223601",
+      "snapshot": "http://web.archive.org/web/20081231223601/http://www.jamstec.go.jp:80/jamstec-e/gyomu/results_natsu.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/ships/kaiyo1.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130124053121",
+      "snapshot": "http://web.archive.org/web/20130124053121/http://www.jamstec.go.jp/jamstec-e/ships/kaiyo1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/gyomu/results_kaiyo.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20050721063439",
+      "snapshot": "http://web.archive.org/web/20050721063439/http://www.jamstec.go.jp/jamstec-e/gyomu/results_kaiyo.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/ds/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160303192411",
+      "snapshot": "http://web.archive.org/web/20160303192411/http://www.moc.noaa.gov/ds/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/charles_darwin.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120204190526",
+      "snapshot": "http://web.archive.org/web/20120204190526/http://www.marine.gov.uk/charles_darwin.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/lough_foyle.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20100919125010",
+      "snapshot": "http://web.archive.org/web/20100919125010/http://www.marine.gov.uk:80/lough_foyle.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/ds.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090825130417",
+      "snapshot": "http://web.archive.org/web/20090825130417/http://www.moc.noaa.gov:80/schedule/ds.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/al/",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20150430125230",
+      "snapshot": "http://web.archive.org/web/20150430125230/http://www.moc.noaa.gov:80/al/",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/prince_madog.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120425192253",
+      "snapshot": "http://web.archive.org/web/20120425192253/http://www.marine.gov.uk:80/prince_madog.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/calanus.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120112014107",
+      "snapshot": "http://web.archive.org/web/20120112014107/http://www.marine.gov.uk:80/calanus.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/discovery.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120209192234",
+      "snapshot": "http://web.archive.org/web/20120209192234/http://www.marine.gov.uk/discovery.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/al.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090507133234",
+      "snapshot": "http://web.archive.org/web/20090507133234/http://www.moc.noaa.gov/schedule/al.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/ships.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20070624144835",
+      "snapshot": "http://web.archive.org/web/20070624144835/http://www.marine.gov.uk:80/ships.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/de/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160607064859",
+      "snapshot": "http://web.archive.org/web/20160607064859/http://www.moc.noaa.gov:80/de/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/beagle.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081121153044",
+      "snapshot": "http://web.archive.org/web/20081121153044/http://www.marine.gov.uk/beagle.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/de.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090507110103",
+      "snapshot": "http://web.archive.org/web/20090507110103/http://www.moc.noaa.gov/schedule/de.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/fe/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20150803013603",
+      "snapshot": "http://web.archive.org/web/20150803013603/http://www.moc.noaa.gov:80/fe/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/fa.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20100527164239",
+      "snapshot": "http://web.archive.org/web/20100527164239/http://www.moc.noaa.gov/schedule/fa.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://w3.jamstec.go.jp/jamstec-e/ships/kairei1.html",
+      "host": "w3.jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130124030826",
+      "snapshot": "http://web.archive.org/web/20130124030826/http://w3.jamstec.go.jp/jamstec-e/ships/kairei1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/whatsnew/H17_mirai/plan.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130125114706",
+      "snapshot": "http://web.archive.org/web/20130125114706/http://www.jamstec.go.jp/jamstec-e/whatsnew/H17_mirai/plan.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/water_guardian.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120301042646",
+      "snapshot": "http://web.archive.org/web/20120301042646/http://www.marine.gov.uk/water_guardian.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://w3.jamstec.go.jp/jamstec-e/ships/mirai1.html",
+      "host": "w3.jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130123020205",
+      "snapshot": "http://web.archive.org/web/20130123020205/http://w3.jamstec.go.jp/jamstec-e/ships/mirai1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/sepia.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20071206091348",
+      "snapshot": "http://web.archive.org/web/20071206091348/http://www.marine.gov.uk:80/sepia.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/squilla.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20050422080543",
+      "snapshot": "http://web.archive.org/web/20050422080543/http://www.marine.gov.uk:80/squilla.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/tamaris.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20080604135813",
+      "snapshot": "http://web.archive.org/web/20080604135813/http://www.marine.gov.uk:80/tamaris.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/coastal_guardian.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120331121851",
+      "snapshot": "http://web.archive.org/web/20120331121851/http://www.marine.gov.uk/coastal_guardian.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/rov/kaiko.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130122015036",
+      "snapshot": "http://web.archive.org/web/20130122015036/http://www.jamstec.go.jp/jamstec-e/rov/kaiko.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/sea_vigil.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20120212220520",
+      "snapshot": "http://web.archive.org/web/20120212220520/http://www.marine.gov.uk:80/sea_vigil.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/seol%20mara.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20071206085521",
+      "snapshot": "http://web.archive.org/web/20071206085521/http://www.marine.gov.uk:80/seol%20mara.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/index.html",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20121230202219",
+      "snapshot": "http://web.archive.org/web/20121230202219/http://www.marine.gov.uk:80/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/colonel_templer.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090601111205",
+      "snapshot": "http://web.archive.org/web/20090601111205/http://www.marine.gov.uk:80/colonel_templer.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/gleaner.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081121163206",
+      "snapshot": "http://web.archive.org/web/20081121163206/http://www.marine.gov.uk/gleaner.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/rov/auv_ex1.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130122015047",
+      "snapshot": "http://web.archive.org/web/20130122015047/http://www.jamstec.go.jp/jamstec-e/rov/auv_ex1.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/hecla.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20110216081150",
+      "snapshot": "http://web.archive.org/web/20110216081150/http://www.marine.gov.uk:80/hecla.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/herald.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081121163742",
+      "snapshot": "http://web.archive.org/web/20081121163742/http://www.marine.gov.uk/herald.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/odinfo/sdsreport.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20060221131604",
+      "snapshot": "http://web.archive.org/web/20060221131604/http://www.jamstec.go.jp:80/jamstec-e/odinfo/sdsreport.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/ships/shinkai3.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20140329183731",
+      "snapshot": "http://web.archive.org/web/20140329183731/http://www.jamstec.go.jp:80/jamstec-e/ships/shinkai3.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/rov/hyper.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130122015153",
+      "snapshot": "http://web.archive.org/web/20130122015153/http://www.jamstec.go.jp/jamstec-e/rov/hyper.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec/2k.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081021110447",
+      "snapshot": "http://web.archive.org/web/20081021110447/http://www.jamstec.go.jp:80/jamstec/2k.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/newton.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20071206100056",
+      "snapshot": "http://web.archive.org/web/20071206100056/http://www.marine.gov.uk:80/newton.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/bulldog.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081121164214",
+      "snapshot": "http://web.archive.org/web/20081121164214/http://www.marine.gov.uk/bulldog.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/od.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090703101800",
+      "snapshot": "http://web.archive.org/web/20090703101800/http://www.moc.noaa.gov:80/schedule/od.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/rov/deepto.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130122015200",
+      "snapshot": "http://web.archive.org/web/20130122015200/http://www.jamstec.go.jp/jamstec-e/rov/deepto.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/rov/urov7k.html",
+      "host": "jamstec.go.jp",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20130122015101",
+      "snapshot": "http://web.archive.org/web/20130122015101/http://www.jamstec.go.jp/jamstec-e/rov/urov7k.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/sula.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20121031165222",
+      "snapshot": "http://web.archive.org/web/20121031165222/http://www.marine.gov.uk/sula.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/roagan.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20121031172219",
+      "snapshot": "http://web.archive.org/web/20121031172219/http://www.marine.gov.uk/roagan.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/tj/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160303235544",
+      "snapshot": "http://web.archive.org/web/20160303235544/http://www.moc.noaa.gov/tj/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/tj.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090717025747",
+      "snapshot": "http://web.archive.org/web/20090717025747/http://www.moc.noaa.gov:80/schedule/tj.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/os.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090506091847",
+      "snapshot": "http://web.archive.org/web/20090506091847/http://www.moc.noaa.gov/schedule/os.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/mt/",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160502072347",
+      "snapshot": "http://web.archive.org/web/20160502072347/http://www.moc.noaa.gov:80/mt/",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/os/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160520133348",
+      "snapshot": "http://web.archive.org/web/20160520133348/http://www.moc.noaa.gov:80/os/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/mt.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090506132651",
+      "snapshot": "http://web.archive.org/web/20090506132651/http://www.moc.noaa.gov/schedule/mt.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/nf/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160303174146",
+      "snapshot": "http://web.archive.org/web/20160303174146/http://www.moc.noaa.gov/nf/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/nf.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090818163345",
+      "snapshot": "http://web.archive.org/web/20090818163345/http://www.moc.noaa.gov:80/schedule/nf.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/hi.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20091009122224",
+      "snapshot": "http://web.archive.org/web/20091009122224/http://www.moc.noaa.gov:80/schedule/hi.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/hi/index.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090818123527",
+      "snapshot": "http://web.archive.org/web/20090818123527/http://www.moc.noaa.gov:80/hi/index.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/hb/",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160304092009",
+      "snapshot": "http://web.archive.org/web/20160304092009/http://www.moc.noaa.gov/hb/",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/schedule/hb.htm",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20090506090724",
+      "snapshot": "http://web.archive.org/web/20090506090724/http://www.moc.noaa.gov/schedule/hb.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.marine.gov.uk/roebuck.htm",
+      "host": "marine.gov.uk",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081121152743",
+      "snapshot": "http://web.archive.org/web/20081121152743/http://www.marine.gov.uk/roebuck.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.moc.noaa.gov/sh/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160605003423",
+      "snapshot": "http://web.archive.org/web/20160605003423/http://www.moc.noaa.gov:80/sh/index.html",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20200922102518",
+      "snapshot": "http://web.archive.org/web/20200922102518/https://www.msc.navy.mil/",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=hayes&type=AcousticSurveyShip",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20070519123915",
+      "snapshot": "http://web.archive.org/web/20070519123915/http://www.msc.navy.mil:80/inventory/ships.asp?ship=hayes&type=AcousticSurveyship",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=johnmcdonnell&type=OceanographicSurveyShip",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081005064933",
+      "snapshot": "http://web.archive.org/web/20081005064933/http://www.msc.navy.mil:80/inventory/ships.asp?ship=johnmcdonnell&type=OceanographicSurveyShip",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=17",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20180829072412",
+      "snapshot": "http://web.archive.org/web/20180829072412/http://www.msc.navy.mil/inventory/ships.asp?ship=17",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/factsheet/t-ags.htm",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20080831232808",
+      "snapshot": "http://web.archive.org/web/20080831232808/http://www.msc.navy.mil:80/factsheet/t-ags.htm",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=135",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20180803152339",
+      "snapshot": "http://web.archive.org/web/20180803152339/http://www.msc.navy.mil:80/inventory/ships.asp?ship=135",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=103",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20180803153743",
+      "snapshot": "http://web.archive.org/web/20180803153743/http://www.msc.navy.mil:80/inventory/ships.asp?ship=103",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=161",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20160822012113",
+      "snapshot": "http://web.archive.org/web/20160822012113/http://www.msc.navy.mil/inventory/ships.asp?ship=161",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=bruceheezen&type=OceanographicSurveyShip",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20081005114611",
+      "snapshot": "http://web.archive.org/web/20081005114611/http://www.msc.navy.mil:80/inventory/ships.asp?ship=bruceheezen&type=OceanographicSurveyShip",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/ships.asp?ship=152",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20180803195425",
+      "snapshot": "http://web.archive.org/web/20180803195425/http://www.msc.navy.mil:80/inventory/ships.asp?ship=152",
+      "capture_status": "200"
+    },
+    {
+      "url": "http://www.msc.navy.mil/inventory/inventory.asp?var=PM2",
+      "host": "msc.navy.mil",
+      "api_status": 200,
+      "available": true,
+      "timestamp": "20200701235343",
+      "snapshot": "http://web.archive.org/web/20200701235343/https://www.msc.navy.mil/inventory/inventory.asp?var=PM2",
+      "capture_status": "200"
+    }
+  ],
+  "no_snapshot": [
+    {
+      "url": "http://w3.jamstec.go.jp/jamstec-e/gyomu/results_kairei.html",
+      "host": "w3.jamstec.go.jp",
+      "api_status": 200,
+      "available": false,
+      "timestamp": "",
+      "snapshot": "",
+      "capture_status": ""
+    },
+    {
+      "url": "http://www.moc.noaa.gov/fa/index.html",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": false,
+      "timestamp": "",
+      "snapshot": "",
+      "capture_status": ""
+    },
+    {
+      "url": "http://www.moc.noaa.gov/od/",
+      "host": "moc.noaa.gov",
+      "api_status": 200,
+      "available": false,
+      "timestamp": "",
+      "snapshot": "",
+      "capture_status": ""
+    }
+  ],
+  "vocab_no_snapshot": [
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/299C/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/2MXC/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/39JD/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/57AV/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/61KK/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/90YQ/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/90YR/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "checked 2026-12-11"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/BHFM/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/CIRF/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/MLUR/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/PBXD/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/PBYQ/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "http://vocab.nerc.ac.uk/collection/C17/current/STAT/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/299C/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/2MXC/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/39JD/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/57AV/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/61KK/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/90YQ/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/90YR/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "first pass"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/BHFM/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/CIRF/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/MLUR/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/PBXD/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/PBYQ/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    },
+    {
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/STAT/",
+      "api_status": 200,
+      "available": false,
+      "snapshot": "",
+      "capture_status": "",
+      "note": "sequential retry after HTTP 429"
+    }
+  ],
+  "live_left_in_place": [
+    {
+      "url": "http://www.jamstec.go.jp/jamstec-e/index-e.html",
+      "reason": "Not in the 2026-12-10 failure list. Live check returned HTTP 200 (redirects to https)."
+    }
+  ]
+}

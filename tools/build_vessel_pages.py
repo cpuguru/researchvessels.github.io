@@ -325,6 +325,36 @@ def link(url: str, label: str) -> str:
     return f'<a href="{esc(href)}"{ext_attrs(href)}>{esc(label)}</a>'
 
 
+# C17 concept URLs that returned HTTP 404 on 2026-12-11.
+# https://vocab.nerc.ac.uk/collection/C17/current/ still returns 200, and other
+# concept ids (checked: 91AA and 61TG) still return 200. The same id with no
+# trailing slash, and the http scheme, also 404. The Wayback availability API
+# returned no closest snapshot for either scheme, and the CDX index had no
+# status-200 capture. The code stays as text until a same-id NVS URL or a
+# snapshot URL returns 200.
+ICES_NO_CONCEPT_PAGE = frozenset({
+    "299C",
+    "2MXC",
+    "39JD",
+    "57AV",
+    "61KK",
+    "90YQ",
+    "90YR",
+    "BHFM",
+    "CIRF",
+    "MLUR",
+    "PBXD",
+    "PBYQ",
+    "STAT",
+})
+
+
+def ices_href(code: str) -> str:
+    if code in ICES_NO_CONCEPT_PAGE:
+        return ""
+    return "https://vocab.nerc.ac.uk/collection/C17/current/" + code + "/"
+
+
 def norm_status(value) -> str:
     text = "" if value is None else str(value).strip()
     if text in STATUS_LEVELS:
@@ -813,14 +843,15 @@ def page_json_ld(
     if vessel.get("mmsi"):
         identifiers.append({"@type": "PropertyValue", "propertyID": "MMSI", "value": str(vessel.get("mmsi"))})
     if ices:
-        identifiers.append(
-            {
-                "@type": "PropertyValue",
-                "propertyID": "ICES platform code",
-                "value": ices,
-                "url": "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/",
-            }
-        )
+        ices_id = {
+            "@type": "PropertyValue",
+            "propertyID": "ICES platform code",
+            "value": ices,
+        }
+        ices_url = ices_href(ices)
+        if ices_url:
+            ices_id["url"] = ices_url
+        identifiers.append(ices_id)
     if wod:
         identifiers.append({"@type": "PropertyValue", "propertyID": "WOD platform code", "value": wod})
     if vessel.get("hull"):
@@ -1624,13 +1655,10 @@ def page_html(cat: Catalog, vid: str) -> str:
         web_html = link(web, short_url(web))
 
     ices = vessel.get("ices") if re.fullmatch(r"[0-9A-Z]{4}", str(vessel.get("ices") or "")) else ""
-    ices_html = ""
-    if ices:
-        href = "https://vocab.nerc.ac.uk/collection/C17/current/" + ices + "/"
-        ices_html = link(href, ices)
+    ices_html = link(ices_href(ices), ices) if ices else ""
     former_ices = vessel.get("ices_former") if isinstance(vessel.get("ices_former"), list) else []
     ices_former_html = ", ".join(
-        link("https://vocab.nerc.ac.uk/collection/C17/current/" + code + "/", code)
+        link(ices_href(code), code)
         for code in former_ices
         if re.fullmatch(r"[0-9A-Z]{4}", str(code or ""))
     )
@@ -2594,6 +2622,29 @@ def self_test() -> int:
         (sik_v.get("owner") or {}).get("name") == "National Science Foundation"
         and (ld_prop(sik_v, "Operator") or {}).get("value") == "University of Alaska Fairbanks"
         and "url" not in (sik_v.get("owner") or {}),
+    )
+
+    isis = page_html(cat, "MV-0440")
+    check_case(
+        "dead c17 concept is plain text",
+        "PBXD" in isis and "collection/C17/current/PBXD/" not in isis,
+    )
+    mercator = page_html(cat, "MV-1419")
+    check_case(
+        "dead c17 status url is not linked",
+        "BHFM" in mercator and "collection/C17/current/BHFM/" not in mercator,
+    )
+    oceanx = page_html(cat, "MV-1196")
+    check_case(
+        "dead former c17 concept is plain text",
+        "MLUR" in oceanx and "collection/C17/current/MLUR/" not in oceanx,
+    )
+    live_ices = page_html(cat, "MV-0445")
+    check_case(
+        "live c17 concept stays linked",
+        'href="https://vocab.nerc.ac.uk/collection/C17/current/48IT/"' in live_ices
+        and 'target="_blank"' in live_ices
+        and 'rel="noopener"' in live_ices,
     )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}

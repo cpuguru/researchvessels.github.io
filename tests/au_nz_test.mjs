@@ -34,10 +34,20 @@ ok('retired ships have the legacy status "out of service" and are not in service
 
 /* ---- data: sourcing ---- */
 const URL_OK=u=>typeof u==='string'&&/^https:\/\/[^\s<>"]+$/.test(u);
+// These C17 concept pages returned HTTP 404 on 2026-12-11 and the Wayback availability API had no snapshot. The label stays. The href does not.
+const DEAD_C17=new Set(['299C','2MXC','39JD','57AV','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
+const omittedDeadConcept=(id,kind,row)=>{
+ if(kind==='identifiers'&&row.label==='ICES platform code'&&DEAD_C17.has(row.value)&&!row.source_url)return true;
+ const code=(String(row.title||'').match(/^NERC C17 ([0-9A-Z]{4})$/)||[])[1];
+ if(kind==='sources'&&DEAD_C17.has(code)&&!row.url)return true;
+ // Kaharoa II call sign was cited only from the dead 61KK concept page.
+ if(id==='MV-0492'&&kind==='identifiers'&&row.label==='Call sign'&&row.value==='ZMNW'&&!row.source_url)return true;
+ return false;
+};
 const bad=[];
 for(const id of NEW){const x=EX[id]||{};
- for(const k of ['identifiers','specs','timeline','equipment'])for(const r of x[k]||[]){if(!URL_OK(r.source_url))bad.push(id+' '+k+' '+(r.label||r.event||r.group))}
- for(const r of x.sources||[])if(!URL_OK(r.url)||!r.title)bad.push(id+' source '+r.title);
+ for(const k of ['identifiers','specs','timeline','equipment'])for(const r of x[k]||[]){if(!URL_OK(r.source_url)&&!omittedDeadConcept(id,k,r))bad.push(id+' '+k+' '+(r.label||r.event||r.group))}
+ for(const r of x.sources||[])if((!URL_OK(r.url)||!r.title)&&!omittedDeadConcept(id,'sources',r))bad.push(id+' source '+r.title);
  if(x.status_note){if(!x.status_note.text||!(x.status_note.sources||[]).length||!x.status_note.sources.every(s=>URL_OK(s.url)))bad.push(id+' status_note')}
  if(!B[id].src)bad.push(id+' no src');
  for(const r of x.relations||[])if(!B[r.id])bad.push(id+' relation to missing '+r.id);}
