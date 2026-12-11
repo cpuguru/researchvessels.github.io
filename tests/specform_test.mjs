@@ -13,6 +13,7 @@ const {ev,nav,shot,ok,viewport,send}=t;
 
 const DASH=/\u2013|\u2014/;
 const specJs=fs.readFileSync(path.join(__ROOT,'assets/specform.js'),'utf8');
+const specBoot=fs.readFileSync(path.join(__ROOT,'assets/specform-boot.js'),'utf8');
 const catalog=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/schema/vessel_spec_fields.json'),'utf8'));
 const sample=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/schema/vessel_specs_sample.json'),'utf8'));
 const overlay=JSON.parse(fs.readFileSync(path.join(__ROOT,'data/sources/specs_curated.json'),'utf8'));
@@ -65,7 +66,11 @@ ok('operators page mounts a searchable listed-vessel picker with createElement a
   &&!DASH.test(operatorsHtml.match(/id=['"]rv-specform-listed-help['"][\s\S]{0,400}/)?.[0]||''));
 ok('generated Atlantis and sparse pages include the download button and prefill JSON',
   genHtml.includes('id="rv-specform-download"')&&genHtml.includes('id="rv-specform-prefill"')
-  &&genHtml.includes('/assets/specform.js')&&genSparse.includes('id="rv-specform-download"')
+  &&genHtml.includes('src="/assets/specform-boot.js"')
+  &&specBoot.includes("s.src='/assets/specform.js'")
+  &&specBoot.includes('textContent')
+  &&!/innerHTML|insertAdjacentHTML/.test(specBoot)
+  &&genSparse.includes('id="rv-specform-download"')
   &&!DASH.test(genHtml.match(/id="rv-specform-help"[^<]*<[^>]*>[^<]+/)?.[0]||''));
 
 const PARSE=`(async()=>{

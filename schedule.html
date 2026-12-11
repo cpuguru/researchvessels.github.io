@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta property="og:locale" content="en"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Schedules · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/schedule.html">
 <meta name="description" content="Compiled cruise and van schedules from R2R, Marine Facilities Planning, and the West Coast Van Pool public feed. East Coast Van Pool PDFs are listed as sources and are not parsed into entries.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script>
 <script src="data/vessels.js"></script>
 <script src="data/schedules.js"></script>
 <script src="assets/schedule.js" defer></script>
@@ -29,7 +29,7 @@
 <p class="lead text-body-secondary">Past and future cruise and van movements compiled from public sources. A year is loaded only when you choose it. Tabs show only asset types that have entries.</p>
 <p class="small text-body-secondary">ais_link, visibility, and booking are reserved fields and are not populated. Equipment and aircraft have no entries in this ingest. Removed future rows are kept as cancelled, not deleted. International cruises stay in separate files. Show international cruises starts on, so those files load with the page. Turn it off to leave them out. A foreign ship turns it on. BSH (Germany) and Ifremer (France) cruises, transits, maintenance, and shipyard periods are in those international files, with a link back to each publisher. Machine English sits beside the original text and is marked unreviewed. Shipyard rows are listed here and are not drawn as cruise tracks on the map. R2R ingest is credited; do not treat that ingest as CC0.</p>
 <ul id="sched-tabs" class="nav nav-tabs mb-3 flex-wrap" role="tablist"></ul>
-<form id="sched-filters" class="card mb-3" role="search" onsubmit="return false"><div class="card-body">
+<form id="sched-filters" class="card mb-3" role="search" data-rv-nosubmit><div class="card-body">
 <div class="row g-3 align-items-end">
  <div class="col-12 col-md-4"><label class="form-label fw-semibold small mb-1" for="sched-year">Year</label>
   <select id="sched-year" class="form-select"></select></div>

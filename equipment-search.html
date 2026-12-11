@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta property="og:locale" content="en"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Equipment search · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/equipment-search.html">
 <meta name="description" content="Search research vessels by equipment category: acoustics, overboard handling, sampling, vehicles, and ship capabilities.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script>
 <script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script>
 <script src="assets/equipment_vocab.js"></script>
 <script src="data/equipment.js"></script>
@@ -31,7 +31,7 @@
 <h1 class="mb-2">Search equipment across the fleet</h1>
 <p class="lead text-body-secondary">Find ships by vessel, by capability, by R2R device type, or by make and model. A ship is listed only when it matches the selected vessel and has every capability and every device type you select.</p>
 <p class="small text-body-secondary">Capability checkboxes use the compiled category flags. Device types and make or model text come from the R2R underway inventory, loaded as one slim index rather than every vessel file. Compiled records in the equipment file are still searched, including operator entries. Rows marked unverified are kept when a source is incomplete. This page does not use the private NSF Ship Condition Form database. Personal contact details are never shown.</p>
-<form id="eq-search" class="card mb-3" role="search" onsubmit="return false"><div class="card-body">
+<form id="eq-search" class="card mb-3" role="search" data-rv-nosubmit><div class="card-body">
 <div class="row g-3 align-items-end">
  <div class="col-12 col-md-8"><label class="form-label fw-semibold small mb-1" for="eq-vessel">Vessel</label>
   <select id="eq-vessel" class="form-select"><option value="">All vessels</option></select></div>
