@@ -69,6 +69,24 @@ ok('last year disables Next year',await ev(`document.getElementById('map-year-ne
 await ev(`${P}.goYear('2024')`);
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
+const BASEU=process.env.BASE||'http://127.0.0.1:8000/';
+const posPack=await (await fetch(new URL('data/map_prototype.json', BASEU))).json();
+const posDates=(posPack.v||[]).filter(r=>Array.isArray(r.p)&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.p[2]||''))).map(r=>r.p[2]);
+const maxPos=posDates.reduce((a,b)=>a>b?a:b,'');
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const [py,pm,pd]=maxPos.split('-');
+const shown=`${+pd} ${MONTHS[+pm-1]} ${py}`;
+const posSummary=await ev(`document.getElementById('mp-summary').textContent`);
+const posLegend=await ev(`document.getElementById('mp-legend').textContent`);
+const posCoverage=await ev(`(()=>{try{const j=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);const ds=(j['@graph']||[]).find(x=>x['@type']==='Dataset');return ds&&ds.temporalCoverage||''}catch(e){return ''}})()`);
+const posRendered=await ev(`(()=>{const m=${P}.S.map;return m.queryRenderedFeatures({layers:['pt','cl']}).length})()`);
+ok('position layer has rendered features',posRendered>0,posRendered);
+ok('stated newest position date equals the max date in the rebuilt JSON',
+  posPack.meta&&posPack.meta.latest_position_date===maxPos
+  &&posSummary.includes('Newest position in the data: '+shown+'.')
+  &&posLegend.includes(shown)
+  &&String(posCoverage).endsWith('/'+maxPos),
+  {maxPos,shown,meta:posPack.meta&&posPack.meta.latest_position_date,coverage:posCoverage,summary:posSummary});
 const ld=await ev(`(()=>{try{const j=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);return j['@graph'].map(x=>x['@type']+':'+(x.numberOfItems||''))}catch(e){return 'ERR '+e}})()`);
 ok('JSON-LD parses (WebPage, Dataset, ItemList)',Array.isArray(ld)&&ld.length===3,ld);
 ok('nav: Home first',await ev(`document.querySelector('#mainNav .nav-link').textContent.trim()==='Home'`));
@@ -102,6 +120,9 @@ let tipText=null;
 if(hv&&hv.xy){const p=(hv&&hv.xy)||{x:-100,y:-100};await mouse('mouseMoved',p.x-20,p.y-20);await mouse('mouseMoved',p.x,p.y);await sleep(300);
  tipText=await ev(`document.getElementById('mp-tip').hidden?null:document.getElementById('mp-tip').textContent`);
  const name=await ev(`${P}.S.rows[${hv.i}].n`);ok('hover shows the ship name without a click',tipText&&tipText.startsWith(name),tipText);
+ const shipDay=await ev(`(()=>{const fs=${P}.S.map.queryRenderedFeatures({layers:['pt']});const hit=fs.map(f=>${P}.S.rows[f.properties.i]).find(o=>o&&o.p);return hit?{id:hit.id,day:hit.p.day}:null})()`);
+ const fileRow=shipDay&&(posPack.v||[]).find(r=>r.id===shipDay.id);
+ ok('a rendered ship position date matches the rebuilt JSON',!!(shipDay&&fileRow&&Array.isArray(fileRow.p)&&fileRow.p[2]===shipDay.day),{shipDay,file:fileRow&&fileRow.p&&fileRow.p[2]});
  await shot('02_hover_tooltip.png',false);
  await mouse('mousePressed',p.x,p.y);await mouse('mouseReleased',p.x,p.y);await sleep(500);
  ok('click opens the slide-out panel',await ev(`!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.rows[${hv.i}].n`));

@@ -255,9 +255,13 @@ def build():
     directory = [v for v in vessels if v.get("id") not in paliases]
     mapped = [v for v in directory if v.get("id") not in aliases]
 
+    # Newest day among the published sources this function already read:
+    # simplified worldwide lines, US waters files listed in data/ais/index.json
+    # (every year in that index, including a later year when one is published),
+    # and historic positions. Not a fixed date.
     srcs = [worldwide_positions(), us_waters_positions(), historic_positions()]
-    latest_any = max(p[0] for s in srcs for p in s.values())
     source_end = {k: max((p[0] for p in s.values()), default="") for k, s in zip("wuh", srcs)}
+    latest_any = max(source_end.values())
 
     rows = []
     stats = {"recent": 0, "stale": 0, "none_home": 0, "none_unplaced": 0, "by_source": {"w": 0, "u": 0, "h": 0},
@@ -601,6 +605,11 @@ def self_test() -> int:
     check("every row has a valid recency", all(r["r"] in ("r", "s", "n") for r in data["v"]))
     check("no row without a position is marked recent or stale", all(("p" in r) == (r["r"] != "n") for r in data["v"]))
     check("every position uses a known published source", all(r["p"][3] in SRC_LABEL for r in data["v"] if "p" in r))
+    pos_days = [r["p"][2] for r in data["v"] if "p" in r]
+    latest = data["meta"]["latest_position_date"]
+    check("newest position date is the latest published fix", bool(pos_days) and latest == max(pos_days) == max(data["meta"]["source_end"].values()))
+    real = render_html(data)
+    check("page states the computed newest position date", f"Newest position in the data: {fmt_day(latest)}" in real and f"within {data['meta']['recent_days']} days of {fmt_day(latest)}" in real)
     print("build_map_prototype self-test:", "OK" if not fails else "FAILED: " + ", ".join(fails))
     return 1 if fails else 0
 
