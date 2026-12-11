@@ -36,8 +36,8 @@ ok('country overlay counts: DK 7 Listed / 2 Retired; NO 4 / 6; SE 4 / 2; NL 1 / 
   &&PHASE.counts.by_country.Netherlands.Listed===1&&PHASE.counts.by_country.Netherlands.Retired===2
   &&PHASE.counts.by_country.Italy.Listed===3&&PHASE.counts.by_country.Italy.Retired===1
   &&NEW.every(i=>['Listed','Retired'].includes(ST[i].status))
-  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].status==='active')
-  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].status==='out of service'));
+  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].legacy_status==='active'&&B[i].status==='Listed')
+  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].legacy_status==='out of service'&&B[i].status==='Retired'));
 
 ok('Dana 1937 MV-1443: IMO 5085897, ICES 26D3, different hull from Dana MV-0244',
   B['MV-1443'].imo==='5085897'&&B['MV-1443'].ices==='26D3'&&B['MV-1443'].country==='Denmark'

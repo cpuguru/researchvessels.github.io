@@ -24,7 +24,7 @@
       "@id": "https://researchvessels.org/#vessel-registry",
       "name": "ResearchVessels.org vessel registry",
       "inLanguage": "en",
-      "description": "Compiled public registry of research vessels, with identifiers, operator and status notes, and links to curated sources. The compilation is CC BY 4.0. Upstream sources have their own licenses.",
+      "description": "Compiled public registry of research vessels, with identifiers, operator and status. As of 2026-12-11, status is the reviewed ship label and legacy_status is the previous public value. The compilation is CC BY 4.0. Upstream sources have their own licenses.",
       "url": "https://researchvessels.org/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {"@type": "Person", "name": "Doug White"},
@@ -139,8 +139,8 @@
 <p>Raw AIS positions are not redistributed. Positions on the map are shown only as simplified lines.</p>
 <section class="card mb-3" id="vessel-registry" aria-labelledby="dl-vessels-h"><div class="card-body">
 <h2 id="dl-vessels-h" class="h5 card-title">Vessel registry</h2>
-<p>Identifiers, operator and status notes, and links to curated sources for research vessels. Browse on the <a href="vessels.html">vessel directory</a>.</p>
-<p class="mb-0"><a href="data/vessels.json">data/vessels.json</a></p>
+<p>Identifiers, operator, and status for research vessels. Browse on the <a href="vessels.html">vessel directory</a>. As of 2026-12-11, <code>status</code> is the reviewed label shown on the site (Active, Listed, Probable, Dormant, Unconfirmed, Under Construction, or Retired). <code>legacy_status</code> is the previous public value (<code>active</code>, <code>out of service</code>, <code>under construction</code>, or null). <code>status_date</code> and <code>status_source</code> come from the status overlay. The same records are at <a href="api/v1/vessels.json">api/v1/vessels.json</a>.</p>
+<p class="mb-0"><a href="data/vessels.json">data/vessels.json</a> · <a href="data/vessel_status.json">data/vessel_status.json</a> (reviewed status overlay, also at <a href="api/v1/vessel_status.json">api/v1/vessel_status.json</a>)</p>
 </div></section>
 <section class="card mb-3" id="platforms" aria-labelledby="dl-platforms-h"><div class="card-body">
 <h2 id="dl-platforms-h" class="h5 card-title">Platforms</h2>

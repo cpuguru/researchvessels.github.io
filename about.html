@@ -23,7 +23,7 @@
       "@id": "https://researchvessels.org/#vessel-registry",
       "name": "ResearchVessels.org vessel registry",
       "inLanguage": "en",
-      "description": "Compiled public registry of research vessels, with identifiers, operator and status notes, and links to curated sources. The compilation is CC BY 4.0. Upstream sources have their own licenses.",
+      "description": "Compiled public registry of research vessels, with identifiers, operator and status. As of 2026-12-11, status is the reviewed ship label and legacy_status is the previous public value. The compilation is CC BY 4.0. Upstream sources have their own licenses.",
       "url": "https://researchvessels.org/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {"@type": "Person", "name": "Doug White"},
@@ -158,7 +158,7 @@
 </ol>
 <p class="small text-body-secondary mb-0">An operator's confirmation is shown as <em>operator-verified</em>. Everything else is <em>compiled</em> from public sources.</p></div></section></div>
 <div class="col-12"><section class="card" aria-labelledby="gov-st-h"><div class="card-body"><h3 id="gov-st-h" class="h5 card-title">Verification and what the statuses mean</h3>
-<p>Each label is our reading of dated public evidence, not an official statement by the operator. Every vessel and platform page shows the basis for its status, the date it was checked and the source. Ships keep <strong>Listed</strong> when a fleet page names the ship but no dated use was checked. Platforms with no dated use confirmed show as <strong>Unknown</strong>, not Listed. A legacy ship value of Unknown is still mapped to Unconfirmed. Unconfirmed still means existence is not independently verified.</p>
+<p>Each label is our reading of dated public evidence, not an official statement by the operator. Every vessel and platform page shows the basis for its status, the date it was checked and the source. Ships keep <strong>Listed</strong> when a fleet page names the ship but no dated use was checked. Platforms with no dated use confirmed show as <strong>Unknown</strong>, not Listed. A legacy ship value of Unknown is still mapped to Unconfirmed. Unconfirmed still means existence is not independently verified. The public download uses these same ship labels in <code>status</code>. <code>legacy_status</code> keeps the previous public value (active, out of service, under construction, or null).</p>
 <dl class="row mb-2" id="gov-statuses">
 <dt class="col-sm-3"><span class="badge text-bg-success">Active</span></dt><dd class="col-sm-9">Used or published within about 12 months of the last check (for example a cruise in the R2R catalog or a dated expedition).</dd>
 <dt class="col-sm-3"><span class="badge text-bg-info">Listed</span></dt><dd class="col-sm-9">Ships: listed as current on the operator's own site or in a fleet register such as R2R; no dated use checked yet. Platforms do not use this label.</dd>

@@ -59,7 +59,8 @@ JS_HEADER = (
 
 FIELD_ORDER = [
     "id", "name", "former_names", "imo", "mmsi", "mmsi_former", "cs", "cs_former",
-    "ices", "ices_former", "wod", "hull", "name_variants", "country", "status", "type", "owner",
+    "ices", "ices_former", "wod", "hull", "name_variants", "country",
+    "legacy_status", "status", "status_date", "status_source", "type", "owner",
     "operator", "homeport", "len", "built", "gt", "berths", "url", "wikipedia",
     "wikidata", "rvorg", "ais", "src",
 ]

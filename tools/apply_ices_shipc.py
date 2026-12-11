@@ -15,7 +15,8 @@ with ices_former, matching the registry's era-code pattern.
     python3 tools/apply_ices_shipc.py --self-test
 
 Reads the completed cross-match in /cursor/stores/bot/ices_shipc/ and the
-raw CodeDetail dump under /tmp/ices_shipc/raw/. Standard library only.
+raw CodeDetail dump under /tmp/ices_shipc/raw/. Standard library only,
+plus tools/apply_public_status.py so a rewrite keeps the public status fields.
 """
 from __future__ import annotations
 
@@ -23,11 +24,16 @@ import argparse
 import csv
 import json
 import re
+import sys
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLS = Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+from apply_public_status import apply_vessels  # noqa: E402
 STORE = Path("/cursor/stores/bot/ices_shipc")
 RAW = Path("/tmp/ices_shipc/raw")
 AS_OF = "2026-12-08"
@@ -37,7 +43,8 @@ DASH = re.compile("[\u2013\u2014]")
 
 FIELD_ORDER = [
     "id", "name", "former_names", "imo", "mmsi", "mmsi_former", "cs", "cs_former",
-    "ices", "ices_former", "wod", "hull", "name_variants", "country", "status", "type", "owner",
+    "ices", "ices_former", "wod", "hull", "name_variants", "country",
+    "legacy_status", "status", "status_date", "status_source", "type", "owner",
     "operator", "homeport", "len", "built", "gt", "berths", "url", "wikipedia",
     "wikidata", "rvorg", "ais", "src",
 ]
@@ -745,6 +752,7 @@ def apply() -> dict:
             "reason": COVERAGE_REASON,
         })
 
+    vessels = apply_vessels(vessels, status_doc)
     dump_json(ROOT / "data/vessels.json", vessels, False)
     write_js(ROOT / "data/vessels.js", JS_VESSELS, "window.RV_VESSELS=", vessels)
     dump_json(ROOT / "data/vessel_extra.json", extra_doc, True)

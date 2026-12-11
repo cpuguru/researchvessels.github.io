@@ -293,7 +293,11 @@ def collect(root: Path) -> list[dict]:
                 "About describes this as the master vessel list (2026), merged from the "
                 "legacy researchvessels.org database, GMSO, and Wikipedia/Wikidata. "
                 "The JSON file is a bare array, so it has no generated field. "
-                "The matching data/vessels.js header states the CC BY 4.0 license."
+                "The matching data/vessels.js header states the CC BY 4.0 license. "
+                "As of 2026-12-11, status on each record is the reviewed ship status "
+                "(Active, Listed, Probable, Dormant, Unconfirmed, Under Construction, or Retired). "
+                "legacy_status keeps the previous public value (active, out of service, under construction, or null). "
+                "status_date and status_source are copied from the vessel status overlay."
             ),
             "date_range": "Not a dated time series",
             "compiled": NOT_STORED,
@@ -309,7 +313,8 @@ def collect(root: Path) -> list[dict]:
                 esc(first_sentence(status.get("note")))
                 + " "
                 + esc(comma(n_status))
-                + " overlay entries."
+                + " overlay entries. The same reviewed status is copied onto data/vessels.json. "
+                "This file is also published at /api/v1/vessel_status.json."
             ).strip(),
             "date_range": "Status check dates vary by ship",
             "compiled": iso_day(status.get("generated")) or NOT_STORED,

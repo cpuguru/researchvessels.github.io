@@ -28,9 +28,9 @@ ok('Nuyina WPI home port is Hobart 54760, like Investigator',PORTS.home['MV-1182
 ok('Statuses: Nuyina Active; Solander and Cape Ferguson Listed; Aurora Australis, Southern Surveyor, Kaharoa and James Cook Retired',
  ST['MV-1182'].status==='Active'&&ST['MV-0999'].status==='Listed'&&ST['MV-0176'].status==='Listed'&&['MV-0118','MV-1005','MV-0491','MV-0457'].every(i=>ST[i].status==='Retired'),NEW.map(i=>i+':'+ST[i].status));
 ok('every new or changed status has a source name, a dated check and an https source URL',['MV-1182','MV-0999','MV-0176','MV-0118','MV-1005','MV-0491','MV-0457'].every(i=>ST[i].status_source&&ST[i].status_date==='2026-11-28'&&/^https:\/\//.test(ST[i].status_url)&&ST[i].status_basis&&ST[i].status_basis.length>40),NEW.map(i=>i+':'+ST[i].status_url));
-ok('the six Offshore Unlimited charter boats stay Unconfirmed and unchanged',OFFSHORE.every(i=>ST[i]&&ST[i].status==='Unconfirmed'&&ST[i].status_date==null&&B[i]&&B[i].status==='active'),OFFSHORE.map(i=>ST[i]&&ST[i].status));
+ok('the six Offshore Unlimited charter boats stay Unconfirmed and unchanged',OFFSHORE.every(i=>ST[i]&&ST[i].status==='Unconfirmed'&&ST[i].status_date==null&&B[i]&&B[i].legacy_status==='active'&&B[i].status==='Unconfirmed'),OFFSHORE.map(i=>ST[i]&&ST[i].status));
 ok('Franklin name says "Tiger", no "Thiger" anywhere in the vessel data',B['MV-0334'].name==='Franklin (sold to Tiger Marine Systems)'&&!/Thiger/.test(fs.readFileSync(__ROOT+'data/vessels.json','utf8')+fs.readFileSync(__ROOT+'data/vessels.js','utf8')),B['MV-0334'].name);
-ok('retired ships have the legacy status "out of service" and are not in service',['MV-0118','MV-1005','MV-0491','MV-0457'].every(i=>B[i].status==='out of service'));
+ok('retired ships have the legacy status "out of service" and are not in service',['MV-0118','MV-1005','MV-0491','MV-0457'].every(i=>B[i].legacy_status==='out of service'&&B[i].status==='Retired'));
 
 /* ---- data: sourcing ---- */
 const URL_OK=u=>typeof u==='string'&&/^https:\/\/[^\s<>"]+$/.test(u);

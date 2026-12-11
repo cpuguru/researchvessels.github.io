@@ -87,7 +87,7 @@ const t0={checks:[]};
 const ok0=(name,pass,info)=>t0.checks.push({name,pass:!!pass,info:info??null});
 ok0('manifest lists 26 vessels and each track file exists, including S.A. Agulhas MV-0013',
   ids.length===26&&files.length===26&&listed.join()===ids.join()&&man.totals.vessels===26&&ids.includes('MV-0013')&&man.by_imo['7628136']==='MV-0013'&&fs.existsSync(agulhas)&&bad.length===0
-  &&agShip&&agShip.name==='S.A. Agulhas'&&agShip.imo==='7628136'&&agShip.mmsi==='601048000'&&agShip.cs==='ZSAF'&&agShip.status==='out of service'&&agShip.len===111.95&&agShip.gt==='6122'&&agShip.built==='1977'&&agShip.wikipedia==='https://en.wikipedia.org/wiki/S._A._Agulhas'&&agShip.wikidata==='Q2204545'&&!agShip.wiki
+  &&agShip&&agShip.name==='S.A. Agulhas'&&agShip.imo==='7628136'&&agShip.mmsi==='601048000'&&agShip.cs==='ZSAF'&&agShip.legacy_status==='out of service'&&agShip.status==='Retired'&&agShip.len===111.95&&agShip.gt==='6122'&&agShip.built==='1977'&&agShip.wikipedia==='https://en.wikipedia.org/wiki/S._A._Agulhas'&&agShip.wikidata==='Q2204545'&&!agShip.wiki
   &&otherAg&&otherAg.name==='SA Agulhus'&&!otherAg.imo,
   {ids:ids.length,files:files.length,bad:bad.slice(0,6),checked});
 ok0('Healy file reaches the North Pole area, so the page has to clip it',maxLatHealy>89&&healyHi>10,{maxLatHealy,healyHi});

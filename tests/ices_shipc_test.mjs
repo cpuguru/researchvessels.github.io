@@ -79,8 +79,8 @@ ok('historic new ships are directory out of service and overlay Retired; no-end-
   newShips.every(v=>{
     const st=status[v.id];
     if(!st)return false;
-    if(st.status==='Retired')return v.status==='out of service'&&/Historic vessels are kept/.test(st.status_basis||'');
-    if(st.status==='Listed')return v.status==='active'&&/not marked Active from ICES listing alone/.test(st.status_basis||'');
+    if(st.status==='Retired')return v.legacy_status==='out of service'&&v.status==='Retired'&&/Historic vessels are kept/.test(st.status_basis||'');
+    if(st.status==='Listed')return v.legacy_status==='active'&&v.status==='Listed'&&/not marked Active from ICES listing alone/.test(st.status_basis||'');
     return false;
   })&&newShips.every(v=>status[v.id].status!=='Active')
   &&newShips.filter(v=>status[v.id].status==='Retired').length===73

@@ -37,6 +37,7 @@
     "ices_former",
     "id",
     "imo",
+    "legacy_status",
     "len",
     "merged_ids",
     "mmsi",
@@ -48,6 +49,8 @@
     "rvorg",
     "src",
     "status",
+    "status_date",
+    "status_source",
     "type",
     "url",
     "vc",
@@ -56,7 +59,16 @@
     "wikipedia",
     "wod"
    ],
-   "description": "Public vessel registry. Same records and fields as data/vessels.json (a bare JSON array, so page scripts keep working)."
+   "description": "Public vessel registry. Same records and fields as data/vessels.json (a bare JSON array, so page scripts keep working). status is the reviewed ship status. legacy_status is the previous public value. status_date and status_source come from the vessel status overlay."
+  },
+  {
+   "id": "vessel_status",
+   "href": "/api/v1/vessel_status.json",
+   "format": "json",
+   "source": "/data/vessel_status.json",
+   "copied": true,
+   "count": 1554,
+   "description": "Reviewed ship status overlay. The site reads this file. The same reviewed status, status_date, and status_source are copied onto each record in vessels.json."
   },
   {
    "id": "platforms",

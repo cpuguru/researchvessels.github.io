@@ -84,7 +84,7 @@ ok('index.json has version, generated timestamp, and the site license',
   index.schema==='rv-api/1'&&index.version==='1'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(index.generated)
   &&index.license==='CC BY 4.0'&&index.attribution==='Data compiled by Doug White / researchvessels.org'
   &&index.license_url==='https://creativecommons.org/licenses/by/4.0/'
-  &&Array.isArray(index.endpoints)&&index.endpoints.map(e=>e.id).join()==='index,vessels,platforms,cruise_lines,tracks');
+  &&Array.isArray(index.endpoints)&&index.endpoints.map(e=>e.id).join()==='index,vessels,vessel_status,platforms,cruise_lines,tracks');
 
 const vesselFields=new Set();
 vessels.forEach(v=>Object.keys(v||{}).forEach(k=>vesselFields.add(k)));
@@ -134,6 +134,7 @@ ok('operators.html describes live static files and still-planned query endpoints
   &&apiSec.includes('Still planned (not static files)')
   &&apiSec.includes('GET /api/v1/index.json')
   &&apiSec.includes('GET /api/v1/vessels.json')
+&&apiSec.includes('GET /api/v1/vessel_status.json')
   &&apiSec.includes('GET /api/v1/platforms.json')
   &&apiSec.includes('GET /api/v1/cruise_lines.geojson')
   &&apiSec.includes('GET /api/v1/tracks/index.json')
