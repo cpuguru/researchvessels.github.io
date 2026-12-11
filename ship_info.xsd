@@ -333,7 +333,31 @@
 </xsd:annotation>
 <xsd:simpleType>
 <xsd:restriction base="xsd:string">
-<xsd:maxLength value="255"/>
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_ship_original" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="Original url_ship value kept when that link was swapped for an archive snapshot or cleared because no usable snapshot was found (2026-12-11)."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_ship_status" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="archive when url_ship is a Wayback snapshot. dead_no_archive when url_ship was cleared."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="32"/>
 </xsd:restriction>
 </xsd:simpleType>
 </xsd:element>
@@ -347,7 +371,7 @@
 <od:fieldProperty name="AllowZeroLength" type="1" value="0"/>
 <od:fieldProperty name="DisplayControl" type="3" value="109"/>
 <od:fieldProperty name="UnicodeCompression" type="1" value="0"/>
-<od:fieldProperty name="Description" type="10" value="URL of the ship schedule"/>
+<od:fieldProperty name="Description" type="10" value="URL of the ship schedule. Max length is 1024 so an archive snapshot URL can fit."/>
 <od:fieldProperty name="IMEMode" type="2" value="0"/>
 <od:fieldProperty name="IMESentenceMode" type="2" value="3"/>
 <od:fieldProperty name="TextAlign" type="2" value="0"/>
@@ -358,7 +382,31 @@
 </xsd:annotation>
 <xsd:simpleType>
 <xsd:restriction base="xsd:string">
-<xsd:maxLength value="255"/>
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_schedule_original" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="Original url_schedule value kept when that link was swapped for an archive snapshot or cleared because no usable snapshot was found (2026-12-11)."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_schedule_status" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="archive when url_schedule is a Wayback snapshot. dead_no_archive when url_schedule was cleared."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="32"/>
 </xsd:restriction>
 </xsd:simpleType>
 </xsd:element>
@@ -368,7 +416,7 @@
 <od:fieldProperty name="ColumnWidth" type="3" value="2805"/>
 <od:fieldProperty name="ColumnOrder" type="3" value="0"/>
 <od:fieldProperty name="ColumnHidden" type="1" value="0"/>
-<od:fieldProperty name="Description" type="10" value="URL of the ship operator"/>
+<od:fieldProperty name="Description" type="10" value="URL of the ship operator. Max length is 1024 so an archive snapshot URL can fit."/>
 <od:fieldProperty name="Required" type="1" value="0"/>
 <od:fieldProperty name="AllowZeroLength" type="1" value="0"/>
 <od:fieldProperty name="DisplayControl" type="3" value="109"/>
@@ -383,7 +431,31 @@
 </xsd:annotation>
 <xsd:simpleType>
 <xsd:restriction base="xsd:string">
-<xsd:maxLength value="255"/>
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_operator_original" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="Original url_operator value kept when that link was swapped for an archive snapshot or cleared because no usable snapshot was found (2026-12-11)."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="1024"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="url_operator_status" minOccurs="0" od:jetType="text" od:sqlSType="nvarchar">
+<xsd:annotation>
+<xsd:appinfo>
+<od:fieldProperty name="Description" type="10" value="archive when url_operator is a Wayback snapshot. dead_no_archive when url_operator was cleared."/>
+</xsd:appinfo>
+</xsd:annotation>
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:maxLength value="32"/>
 </xsd:restriction>
 </xsd:simpleType>
 </xsd:element>

@@ -1,6 +1,87 @@
 # Legacy ship_info dead URLs, 2026-12-10
 
-Proposal only, except for the parked-domain strip already applied in this pull request. `tools/null_ship_info_dead_urls.py` prints option (a) and does not write `ship_info.json` or `ship_info.xml` unless `--apply` is passed. This pull request does not pass `--apply`.
+## Decision, 2026-12-11
+
+The owner chose option (b). `tools/apply_ship_info_archive.py` wrote it into `ship_info.json` and `ship_info.xml`. `tools/null_ship_info_dead_urls.py --apply` was not used. That older command only clears a field. It does not insert an archive URL.
+
+684 `url_ship`, `url_schedule`, and `url_operator` fields were on the 2026-12-10 failure list (530 distinct stored URLs, 526 once a fragment is removed).
+
+- 645 fields now hold `https://web.archive.org/web/<timestamp>/<original>`. That is 497 distinct stored URLs. Status `archive`.
+- 39 fields were cleared. The original URL is kept. That is 33 distinct stored URLs. Status `dead_no_archive`.
+
+Provenance is a pair of flat fields beside the URL, in both downloads:
+
+- `url_ship_original` and `url_ship_status`
+- `url_schedule_original` and `url_schedule_status`
+- `url_operator_original` and `url_operator_status`
+
+`archive` means the URL field is a Wayback snapshot. `dead_no_archive` means the URL field was removed. The original value, including a fragment, is in `url_*_original`.
+
+Option (a) had drafted a nested `url_status` object. That object was not written. `ship_info.xsd` is a strict sequence, so the new fields are optional elements in that sequence, immediately after the URL they describe. The three URL fields and the three original fields now allow 1024 characters (the URL fields were 255). An archive URL is a prefix plus the original, which can pass 255. The longest URL written in this pass is 190 characters. The new elements do not copy the Access `od:fieldProperty` block. `xmllint --schema ship_info.xsd ship_info.xml` validates.
+
+The chosen capture is the latest CDX row with status 200 at or before 2026-12-10 whose original is the same URL. A default port (`:80` or `:443`) and one trailing slash are ignored. A different host is not used. The availability API (`https://archive.org/wayback/available`) was queried for every bare URL, with timestamp `20261210000000`. It is not the selector. Its single closest capture is often a later non-200 even when an older 200 exists. Death dates before 2026-12-10 are not known, so no capture after that day is used. CDX first asks for the newest 50 status-200 rows. When those rows are all a different URL, it asks for the newest 500. That second window supplied the snapshot for `http://cmima.csic.es`, the Celtic Voyager page on marine.ie, and `http://www.bml.ucdavis.edu/`.
+
+Every chosen snapshot URL was replayed with a GET. It was kept only when that GET returned 200 and the body was not an obvious archive error or a parked page. A toolbar shell was also checked through the raw `id_` capture. One replay returned HTTP 404: `http://www.ncl.ac.uk/marine/` at timestamp `20240903052151`. An older status-200 capture of that same URL was replayed and kept (`20170712115509`). No other replay GET failed. 33 URLs had no usable snapshot, so those 39 fields were cleared.
+
+12 fields were matched only because the stored value adds a fragment to a checked path. All 12 now point at the snapshot of the bare URL, with the fragment kept on the end. That match is an assumption: the 2026-12-10 list did not include the fragment, and the fragment was not fetched on its own.
+
+`http://www.jamstec.go.jp/jamstec-e/index-e.html` is still a normal URL (2 fields). It was not on the failure list. The two Notes-only URLs were not rewritten. `data/sources/legacy_shipsdb/ship_info.json` was not edited. Nothing on the site renders these fields (`ship_info.html` is a redirect), so no new `target="_blank"` markup was added.
+
+Cache: `data/review/wayback_ship_info_2026-12-11.json`. The earlier five-host file `data/review/wayback_dead_domains_2026-12-10.json` is unchanged.
+
+```bash
+python3 tools/apply_ship_info_archive.py --fetch
+python3 tools/apply_ship_info_archive.py --apply
+python3 tools/apply_ship_info_archive.py --self-test
+```
+
+`--fetch` is polite (one request at a time, a pause, retries on HTTP 429, 503, and connection errors). It can be run again to finish a partial cache. `--apply` reads the cache and does not use the network. The default is a dry run.
+
+### Snapshot swapped, top hosts by field
+
+| Fields | Host |
+| --- | --- |
+| 37 | moc.noaa.gov |
+| 32 | marine.gov.uk |
+| 25 | unif.febras.ru |
+| 19 | msc.navy.mil |
+| 18 | jamstec.go.jp |
+| 16 | bsh.de |
+| 12 | hboi.edu |
+| 11 | scs-shipping.com |
+| 9 | imr.no |
+| 9 | glsc.usgs.gov |
+| 8 | tokyo-u-fish.ac.jp |
+| 8 | soest.hawaii.edu |
+| 8 | dt.insu.cnrs.fr |
+| 8 | royal-navy.mod.uk |
+| 7 | gardline.com |
+
+### Cleared, no usable snapshot, top hosts by field
+
+| Fields | Host |
+| --- | --- |
+| 7 | gardline.com |
+| 6 | imr.no |
+| 4 | coas.oregonstate.edu |
+| 2 | researchvessels.org |
+| 2 | glsc.usgs.gov |
+| 2 | ecometria.net |
+| 1 | nioz.nl |
+| 1 | ogs.trieste.it |
+| 1 | io-bas.bg |
+| 1 | w3.jamstec.go.jp |
+| 1 | hydroecology.lv |
+| 1 | ymparisto.fi |
+| 1 | uef.fi |
+| 1 | marine.unh.edu |
+| 1 | bidcomarine.com |
+
+Of the 33 cleared URLs, 27 had no status-200 capture before 2026-12-10, 3 had status-200 captures only of a different URL, and 3 returned CDX HTTP 403 while the availability API reported no snapshot (`coas.oregonstate.edu`).
+
+## Earlier notes (before this decision)
+
+The rest of this file is the 2026-12-11 proposal, including the parked-domain strip and the five-host spot check. Those counts are not the applied result above.
 
 The public downloads are `ship_info.json` and `ship_info.xml` (950 ships). `ship_info.html` is a noindex redirect. Nothing on the site renders `url_ship`, `url_schedule`, or `url_operator`. `data/sources/legacy_shipsdb/ship_info.json` is a checksummed export and was not edited.
 
@@ -49,7 +130,7 @@ For each `url_ship`, `url_schedule`, or `url_operator` whose value is on the L l
 
 `dead_url` is the value that was stored, including a fragment when the file had one. No page renders `url_status`. There is no existing `dead_url` or `url_status` field on ship_info. `data/link_retry.json` is a separate retry list and is not this shape.
 
-`ship_info.xsd` is a strict sequence and does not declare `url_status`. `--apply` would drop the matching XML elements and add `url_status` only to the JSON. The XML download would then omit those URLs with no provenance element, and the JSON would no longer match the XSD if the XSD were applied to it. Applying option (a) needs a schema decision. This pull request does not change the XSD.
+`ship_info.xsd` is a strict sequence and does not declare a nested `url_status`. The applied pass did not use that object. It declared flat provenance elements instead. See the decision section.
 
 A stored URL that only adds a `#fragment` to a checked path is treated as that checked URL. Example: the list has `http://www.tokyo-u-fish.ac.jp/English/facilities/ew11.html` and the file has the same path with `#umitaka`, `#shinyo`, `#seiyo`, and `#hiyodori`. That match is an assumption: the 2026-12-10 list did not include the fragment, and the fragment was not re-fetched on its own. The dry run reports `fragment_fields`.
 
@@ -76,9 +157,9 @@ python3 tools/null_ship_info_dead_urls.py
 python3 tools/null_ship_info_dead_urls.py --self-test
 ```
 
-## Option (b): point the field at a live equivalent
+## Option (b) spot check, five hosts only
 
-Automatic method used here: the Wayback availability API, `https://archive.org/wayback/available?url=URL`. A snapshot counts only when `archived_snapshots.closest` is available and its capture status is `200`. The snapshot URL is the API's `url` (`http://web.archive.org/web/<timestamp>/<original>`).
+This section is the earlier spot check. It is not the applied pass. The applied pass is the decision section above. Automatic method used for the spot check: the Wayback availability API, `https://archive.org/wayback/available?url=URL`. A snapshot counted only when `archived_snapshots.closest` was available and its capture status was `200`.
 
 Queried hosts, and only these: moc.noaa.gov, marine.gov.uk, jamstec.go.jp, w3.jamstec.go.jp, msc.navy.mil. The other legacy hosts were not sent to the API, so option (b) for those hosts is "not queried", not zero. Operator homepages were not matched automatically. There is no stored crosswalk from a dead ship_info URL to a current operator page that was checked in this pass.
 
@@ -111,7 +192,7 @@ vocab.nerc.ac.uk is not a ship_info option (b) host. The 13 concept URLs are han
 
 | Set | Option (a) | Option (b) |
 | --- | --- | --- |
-| Five queried hosts, 110 fields | Would clear all 110 and keep each stored URL on url_status | 107 fields have an API snapshot. 3 do not. Not written. |
+| Five queried hosts, 110 fields | Would clear all 110 and keep each stored URL on url_status | Spot check only: 107 fields had an API snapshot. 3 did not. The applied pass is the decision section, not this row. |
 | Other L hosts | Would clear the rest of the 684 fields. Per-host counts below. | Not queried. |
 | Parked domains | Already cleared, with no url_status copy. 14 fields. | Not applicable. The domains are parked or repurposed, so an archive URL was not substituted. |
 | Notes-only URLs | Not cleared. 2 URLs. | Not queried. |
@@ -119,10 +200,11 @@ vocab.nerc.ac.uk is not a ship_info option (b) host. The 13 concept URLs are han
 ## Assumptions
 
 - The review files live in `data/review/` and this proposal lives in `docs/proposals/`, which is the existing layout. A new `docs/reviews/` directory was not added.
-- Fragment matching, described above, is an assumption.
-- Option (b) does not try to guess an operator's current site.
-- Replay GETs covered five snapshot URLs, not all 89.
-- `ship_info.xsd` was left unchanged because `--apply` was not run.
+- Fragment matching is an assumption. The applied pass kept the fragment on the archive URL and did not fetch the fragment on its own.
+- The applied pass does not guess an operator's current site.
+- Death dates before 2026-12-10 are not known. The capture cutoff is the end of that day.
+- XML values that differed from JSON only by trailing spaces were treated as the same URL. The provenance value is the JSON string, without those spaces.
+- `ship_info.xsd` now declares the six provenance elements and raises the URL max length to 1024. The Access field-property block was not copied onto the new elements.
 
 ## Option (a) field counts by host
 

@@ -78,6 +78,8 @@ PROPER_NOUN_COLUMNS = {
     "operator", "Contact", "contact", "Affiliation", "affiliation",
     "Operator_Add1", "Operator_Add2", "Operator_Add3", "homeport",
     "Email", "Phone", "Fax", "url_ship", "url_schedule", "url_operator",
+    "url_ship_original", "url_schedule_original", "url_operator_original",
+    "url_ship_status", "url_schedule_status", "url_operator_status",
     "contact_email", "Call_sign", "NODC_Code", "Inmarsat_ID", "chief_scientist",
     "PI", "pi", "agency", "from", "to",
 }
@@ -87,6 +89,8 @@ IDENTIFIER_COLUMNS = {
 }
 CONTACT_COLUMNS = {
     "Email", "Phone", "Fax", "url_ship", "url_schedule", "url_operator",
+    "url_ship_original", "url_schedule_original", "url_operator_original",
+    "url_ship_status", "url_schedule_status", "url_operator_status",
     "contact_email",
 }
 SCAN_SKIP_COLUMNS = IDENTIFIER_COLUMNS | CONTACT_COLUMNS
