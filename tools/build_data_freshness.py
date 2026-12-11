@@ -41,7 +41,7 @@ FORBIDDEN_HASHES = {
 }
 
 CSP = (
-    "default-src 'self'; script-src 'self' 'unsafe-inline' blob: "
+    "default-src 'self'; script-src 'self' blob: "
     "https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; "
     "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; "
     "img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; "

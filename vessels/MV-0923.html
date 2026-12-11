@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Savannah · ResearchVessels.org</title>
 <link rel="canonical" href="https://researchvessels.org/vessels/MV-0923.html">
 <meta name="description" content="Savannah (MV-0923). IMO 8992651. MMSI 303117000. Operator: Skidaway Institute of Oceanography. Status: Listed.">
@@ -263,25 +263,7 @@
 <p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
 <p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
 <script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0923","vessel_name":"Savannah","fields":{"loa_m":31.699,"lwl_m":25.654,"length_m":28,"beam_m":8.23,"draft_amidships_m":2.591,"draft_max_m":2.4,"hull_depth_m":4.115,"freeboard_m":1.524,"side_rail_m":"~50","lab_main_m2":28.61,"lab_wet_m2":14.68,"lab_library_m2":16.54,"science_storage_m2":"~60","hazmat_storage_m2":"portable lockers","aft_deck_m2":56.3,"gross_tonnage_itc":265,"displacement_t":356.63,"max_science_load_t":10.16,"speed_cruise_kn":9,"speed_max_kn":9,"speed_kn":9,"range_km":4444.8,"endurance_days":10,"fuel_capacity_l":39747,"fuel_consumption_l_per_day":2725,"bow_thruster_type":"tunnel","bow_thruster_hp":65,"propulsion_type":"direct-drive, conventional single screw","propulsion_hp":"2 x 450","urn_below_ices_209":"no","science_marine_tech_berths":17,"crew_berths":5,"mobility_impaired":"no","berthing_van":"no","total_berths":22,"van_locations_20ft":0,"stern_ramp":"no","delivered":2001,"fresh_water_capacity_m3":3.41},"confirm":{"loa_m":{"needs":true,"alternates":[{"value":"28.042","unit":"m","source":"https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-r","published_text":"92","as_of":"2026-12-04"},{"value":"31.577","unit":"m","source":"https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningMa","published_text":"Length overall: 103.6 feet","as_of":"2026-12-05"}]},"speed_cruise_kn":{"needs":true,"alternates":[{"value":"8","unit":"kn","source":"https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf","published_text":"8","as_of":"2015-08-18"},{"value":"9.5","unit":"kn","source":"https://www.skio.uga.edu/wp-content/uploads/2026/04/RV-Savannah-CruisePlanningMa","published_text":"Cruise Speed: 9.5 kts.","as_of":"2026-12-05"}]}}}</script>
-<script>
-(function(){
- var btn=document.getElementById('rv-specform-download');
- if(!btn)return;
- btn.addEventListener('click',function(){
-  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
-  if(window.RV_SPECFORM){run();return}
-  var s=document.createElement('script');
-  s.src='/assets/specform.js';
-  s.addEventListener('load',run);
-  s.addEventListener('error',function(){
-   var st=document.getElementById('rv-specform-status');
-   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
-   st.textContent='The form script could not be loaded.';
-  });
-  document.head.appendChild(s);
- });
-})();
-</script>
+<script src="/assets/specform-boot.js"></script>
 <p class="small mt-2 mb-2"><a id="rv-submit-correct" href="/operators.html?vessel=MV-0923#submit">Suggest a correction</a></p>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>

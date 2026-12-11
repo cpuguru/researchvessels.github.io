@@ -242,7 +242,7 @@ UNIT_SUFFIX = {
 }
 
 CSP = (
-    "default-src 'self'; script-src 'self' 'unsafe-inline' "
+    "default-src 'self'; script-src 'self' "
     "https://cdn.jsdelivr.net https://static.cloudflareinsights.com; "
     "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
     "img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; "
@@ -538,25 +538,7 @@ SPEC_FORM_HELP = (
     "Fill it in offline and email it to ships@oceandata.org. "
     "Nothing is published until it is reviewed."
 )
-SPEC_FORM_BOOT = """<script>
-(function(){
- var btn=document.getElementById('rv-specform-download');
- if(!btn)return;
- btn.addEventListener('click',function(){
-  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
-  if(window.RV_SPECFORM){run();return}
-  var s=document.createElement('script');
-  s.src='/assets/specform.js';
-  s.addEventListener('load',run);
-  s.addEventListener('error',function(){
-   var st=document.getElementById('rv-specform-status');
-   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
-   st.textContent='The form script could not be loaded.';
-  });
-  document.head.appendChild(s);
- });
-})();
-</script>"""
+SPEC_FORM_BOOT = '<script src="/assets/specform-boot.js"></script>'
 
 
 def spec_text(field: dict, key: str = "") -> str:
@@ -2423,7 +2405,9 @@ def self_test() -> int:
         'id="rv-specform-download"' in atlantis_html
         and SPEC_FORM_BUTTON in atlantis_html
         and 'id="rv-specform-prefill"' in atlantis_html
-        and "/assets/specform.js" in atlantis_html
+        and 'src="/assets/specform-boot.js"' in atlantis_html
+        and "<script>" not in atlantis_html
+        and "'unsafe-inline'" not in (re.search(r"script-src\s+([^;]+)", atlantis_html).group(1))
         and 'href="/operators.html?vessel=MV-0112#submit"' in atlantis_html
         and "Suggest a correction" in atlantis_html
         and "challenges.cloudflare.com" not in atlantis_html
@@ -2435,6 +2419,14 @@ def self_test() -> int:
         and atl_confirm.get("gross_tonnage_itc", {}).get("needs") is True
         and atl_confirm.get("speed_kn", {}).get("needs") is True
         and (atl_confirm.get("lab_space_m2", {}).get("alternates") or [{}])[0].get("source"),
+    )
+    boot_js = (ROOT / "assets" / "specform-boot.js").read_text(encoding="utf-8")
+    check_case(
+        "spec form boot is an external file",
+        "s.src='/assets/specform.js'" in boot_js
+        and "textContent" in boot_js
+        and "innerHTML" not in boot_js
+        and "insertAdjacentHTML" not in boot_js,
     )
     fake_overlay = {
         "fuel_capacity_m3": {

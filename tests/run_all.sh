@@ -84,6 +84,7 @@ run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs
 run schedules_test BASE=$B timeout 240 node tests/schedules_test.mjs
 run cf_beacon_test timeout 60 node tests/cf_beacon_test.mjs
+run csp_inline_test BASE=$B timeout 180 node tests/csp_inline_test.mjs
 run sri_test BASE=$B timeout 600 node tests/sri_test.mjs
 run meta_jsonld_test timeout 60 node tests/meta_jsonld_test.mjs
 run lang_test timeout 60 node tests/lang_test.mjs

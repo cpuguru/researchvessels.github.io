@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>F.G. Walton Smith · ResearchVessels.org</title>
 <link rel="canonical" href="https://researchvessels.org/vessels/MV-0309.html">
 <meta name="description" content="F.G. Walton Smith (MV-0309). IMO 8964501. MMSI 367020910. Operator: University of Miami, RSMAS. Status: Listed.">
@@ -275,25 +275,7 @@
 <p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
 <p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
 <script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0309","vessel_name":"F.G. Walton Smith","fields":{"loa_m":29.261,"lwl_m":27.432,"length_m":29.3,"beam_m":12.192,"draft_amidships_m":2.134,"draft_max_m":2,"draft_m":2.134,"hull_depth_m":12.192,"freeboard_m":1.727,"side_rail_m":1.219,"lab_main_m2":44.59,"lab_wet_m2":18.58,"science_storage_m2":"-in labs","hazmat_storage_m2":1.67,"aft_deck_m2":89.19,"gross_tonnage_itc":325,"displacement_t":158.5,"max_science_load_t":23.37,"speed_cruise_kn":"9-10","speed_max_kn":10,"speed_kn":10,"range_km":3333.6,"endurance_days":12,"fuel_capacity_l":37854,"fuel_consumption_l_per_day":1514,"bow_thruster_type":"hydraulic","bow_thruster_hp":25,"propulsion_type":"direct-drive, conventional single screw","propulsion_hp":"2x760","urn_below_ices_209":"no","dp_class":"-yes","science_marine_tech_berths":13,"crew_berths":7,"mobility_impaired":"no","berthing_van":"no","total_berths":20,"van_locations_20ft":0,"stern_ramp":"no","removable_bulwarks":"partial","delivered":2000,"has_moon_pool":true,"fuel_capacity_m3":37.85}}</script>
-<script>
-(function(){
- var btn=document.getElementById('rv-specform-download');
- if(!btn)return;
- btn.addEventListener('click',function(){
-  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
-  if(window.RV_SPECFORM){run();return}
-  var s=document.createElement('script');
-  s.src='/assets/specform.js';
-  s.addEventListener('load',run);
-  s.addEventListener('error',function(){
-   var st=document.getElementById('rv-specform-status');
-   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
-   st.textContent='The form script could not be loaded.';
-  });
-  document.head.appendChild(s);
- });
-})();
-</script>
+<script src="/assets/specform-boot.js"></script>
 <p class="small mt-2 mb-2"><a id="rv-submit-correct" href="/operators.html?vessel=MV-0309#submit">Suggest a correction</a></p>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>

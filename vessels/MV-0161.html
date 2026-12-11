@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Brig · ResearchVessels.org</title>
 <link rel="canonical" href="https://researchvessels.org/vessels/MV-0161.html">
 <meta name="description" content="Brig (MV-0161). Operator: Department of Marine Research Fleet (DMRF). Status: Unconfirmed.">
@@ -203,25 +203,7 @@
 <p class="mt-2 mb-2"><button type="button" class="btn btn-outline-primary" id="rv-specform-download">Download fillable spec form (PDF)</button></p>
 <p class="small text-body-secondary mb-2" id="rv-specform-help">A fillable PDF of the specification fields, prefilled from this record. Fill it in offline and email it to ships@oceandata.org. Nothing is published until it is reviewed.</p>
 <script type="application/json" id="rv-specform-prefill">{"vessel_id":"MV-0161","vessel_name":"Brig","fields":{}}</script>
-<script>
-(function(){
- var btn=document.getElementById('rv-specform-download');
- if(!btn)return;
- btn.addEventListener('click',function(){
-  function run(){if(window.RV_SPECFORM)window.RV_SPECFORM.downloadFromPage()}
-  if(window.RV_SPECFORM){run();return}
-  var s=document.createElement('script');
-  s.src='/assets/specform.js';
-  s.addEventListener('load',run);
-  s.addEventListener('error',function(){
-   var st=document.getElementById('rv-specform-status');
-   if(!st){st=document.createElement('p');st.id='rv-specform-status';st.className='small text-body-secondary mt-2 mb-0';st.setAttribute('role','status');btn.after(st)}
-   st.textContent='The form script could not be loaded.';
-  });
-  document.head.appendChild(s);
- });
-})();
-</script>
+<script src="/assets/specform-boot.js"></script>
 <p class="small mt-2 mb-2"><a id="rv-submit-correct" href="/operators.html?vessel=MV-0161#submit">Suggest a correction</a></p>
 <p class="small text-body-secondary mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears. See <a href="/about.html#governance">how corrections and verification work</a>.</p>
 </main>
