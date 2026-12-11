@@ -39,6 +39,7 @@ python3 tools/build_api_v1.py --self-test && python3 tools/build_api_v1.py --che
 python3 tools/build_track_years.py --self-test && python3 tools/build_track_years.py --check || { echo "track years check failed"; exit 1; }
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
 python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
+python3 tools/build_map_prototype.py --self-test && python3 tools/build_map_prototype.py --check || { echo "map prototype check failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run r2r_primary_test BASE=$B timeout 900 node tests/r2r_primary_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
@@ -124,4 +125,5 @@ run ais_tracks_test BASE=$B timeout 900 node tests/ais_tracks_test.mjs
 run globe_anim_test BASE=$B timeout 400 node tests/globe_anim_test.mjs
 run maplibre_pin_test BASE=$B timeout 400 node tests/maplibre_pin_test.mjs
 run video_page_test BASE=$B timeout 180 node tests/video_page_test.mjs
+run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

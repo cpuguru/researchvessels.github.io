@@ -1,0 +1,175 @@
+import {start,sleep,AUDIT} from './lib.mjs';
+// Ship map prototype (map_prototype.html): hover names, clustering, slide-out panel, search, layers, playback, draw, globe, theme, mobile.
+// Usage: BASE=http://127.0.0.1:<port>/ node tests/map_prototype_test.mjs
+// RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org through Node's fetch, for hosts where headless Chrome cannot reach it.
+import path from 'node:path';import {fileURLToPath} from 'node:url';
+const HERE=path.dirname(fileURLToPath(import.meta.url));
+const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/';
+const t=await start({base:process.env.BASE||'http://127.0.0.1:8000/',shots:SHOTS});
+const {ev,nav,shot,viewport,ok,T,send}=t;
+const P='window.RV_MAP_PROTOTYPE';
+const waitFor=async(expr,ms=20000)=>{const t0=Date.now();while(Date.now()-t0<ms){const v=await ev(expr);if(v&&!v.__err)return v;await sleep(250)}return null};
+const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.loaded()&&!m.isMoving())setTimeout(r,400);else m.once('idle',()=>setTimeout(r,200))})`);
+/* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch tiles.openfreemap.org (map.html fails the same
+   way there; see the network note in this README), so basemap requests are relayed through Node's fetch. */
+const relayStats={n:0,fail:0};
+t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
+ try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
+  await send('Fetch.fulfillRequest',{requestId:id,responseCode:r.status,responseHeaders:[{name:'Content-Type',value:r.headers.get('content-type')||'application/octet-stream'},{name:'Access-Control-Allow-Origin',value:'*'}],body:buf.toString('base64')})}
+ catch(e){relayStats.fail++;await send('Fetch.failRequest',{requestId:id,errorReason:'Failed'})}});
+/* Headless Chrome here reuses cached OpenFreeMap responses that were stored without CORS headers (cache-control max-age=86400),
+   which makes the basemap style fetch fail. Bypass the HTTP cache for the test browser, as a fresh profile would. */
+await send('Network.setCacheDisabled',{cacheDisabled:true});
+/* Warm-up: on this box the first requests a freshly launched headless Chrome makes (basemap style, first data fetch) can fail
+   while the box's request layer attaches to the browser; later loads are fine. Load a small page once, then clear the
+   collected errors, so the real checks start on a settled browser. Observed only on a fresh browser, so this is an environment race, not a page bug. */
+await nav('404.html',2500);T.errors.length=0;T.net.length=0;
+if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'}]});
+const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
+const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
+/* map container offset in page coords */
+const mapPx=async(lon,lat)=>ev(`(()=>{const m=${P}.S.map,p=m.project([${lon},${lat}]),r=m.getCanvas().getBoundingClientRect();return {x:r.left+p.x,y:r.top+p.y}})()`);
+
+await viewport(1366,900,false);
+await nav('map_prototype.html',500);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1500);
+ok('page loads, map ready',await ev(`!!${P}.S.map.getLayer('pt')`));
+const ld=await ev(`(()=>{try{const j=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);return j['@graph'].map(x=>x['@type']+':'+(x.numberOfItems||''))}catch(e){return 'ERR '+e}})()`);
+ok('JSON-LD parses (WebPage, Dataset, ItemList)',Array.isArray(ld)&&ld.length===3,ld);
+ok('nav: Home first',await ev(`document.querySelector('#mainNav .nav-link').textContent.trim()==='Home'`));
+ok('theme toggle present',await ev(`!!document.getElementById('rvTheme')`));
+ok('no em or en dash in rendered text',await ev(`!/[\\u2013\\u2014]/.test(document.body.innerText)`));
+const counts=await ev(`(()=>{const m=${P}.S.map;return {cl:m.queryRenderedFeatures({layers:['cl']}).length,pt:m.queryRenderedFeatures({layers:['pt']}).length,z:m.getZoom()}})()`);
+ok('clusters at world zoom',counts.cl>5,counts);
+await shot('01_desktop_default.png',false);
+/* zoom levels: a cluster seen at zoom 3 must split into smaller groups or single ships when zoomed to its expansion zoom,
+   and the rendered pieces must account for all of its ships. Checked for the three largest splittable clusters. */
+await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:3})`);await idle();
+const big=await ev(`(async()=>{const m=${P}.S.map,src=m.getSource('ships');const fs=m.queryRenderedFeatures({layers:['cl']}).sort((a,b)=>b.properties.point_count-a.properties.point_count);const out=[];const seen=new Set();
+ for(const f of fs){const id=f.properties.cluster_id;if(seen.has(id))continue;seen.add(id);const z=await src.getClusterExpansionZoom(id);if(z<=11){out.push({id,n:f.properties.point_count,z,c:f.geometry.coordinates,leaves:(await src.getClusterLeaves(id,10000,0)).map(l=>l.properties.i).sort((a,b)=>a-b)})}if(out.length>=3)break}return out})()`);
+const splits=[];
+ok('found splittable clusters at zoom 3',Array.isArray(big)&&big.length===3,big);
+for(const c of (Array.isArray(big)?big:[])){
+ await ev(`void ${P}.S.map.jumpTo({center:[${c.c[0]},${c.c[1]}],zoom:${c.z}+0.01})`);await idle();
+ const r=await ev(`(async()=>{const m=${P}.S.map,src=m.getSource('ships');const want=new Set(${JSON.stringify(c.leaves)});let got=0,pieces=0,same=false;
+  const fs=m.queryRenderedFeatures({layers:['cl','pt']});const done=new Set();
+  for(const f of fs){if(f.properties.cluster_id!=null){const id=f.properties.cluster_id;if(done.has('c'+id))continue;done.add('c'+id);if(id===${c.id})same=true;const lv=await src.getClusterLeaves(id,10000,0);const hit=lv.filter(l=>want.has(l.properties.i)).length;if(hit){pieces++;got+=hit}}
+   else{const i=f.properties.i;if(done.has('p'+i))continue;done.add('p'+i);if(want.has(i)){pieces++;got++}}}
+  return {pieces,got,same}})()`);
+ splits.push({n:c.n,z:c.z,...r});
+}
+ok('clusters split into smaller groups or ships on zoom in (3 largest clusters)',splits.length===3&&splits.every(x=>!x.same&&x.pieces>=2&&x.got===x.n),splits);
+/* hover tooltip on a single ship */
+await ev(`void ${P}.S.map.jumpTo({center:[-75.1,38.8],zoom:7})`);await idle();
+const hv=await ev(`(()=>{const m=${P}.S.map;const f=m.queryRenderedFeatures({layers:['pt']});if(!f.length)return null;const g=f[0];return {i:g.properties.i,c:g.geometry.coordinates,xy:(q=>{const r=m.getCanvas().getBoundingClientRect();return {x:r.left+q.x,y:r.top+q.y}})(m.project(g.geometry.coordinates))}})()`);
+let tipText=null;
+if(hv&&hv.xy){const p=(hv&&hv.xy)||{x:-100,y:-100};await mouse('mouseMoved',p.x-20,p.y-20);await mouse('mouseMoved',p.x,p.y);await sleep(300);
+ tipText=await ev(`document.getElementById('mp-tip').hidden?null:document.getElementById('mp-tip').textContent`);
+ const name=await ev(`${P}.S.rows[${hv.i}].n`);ok('hover shows the ship name without a click',tipText&&tipText.startsWith(name),tipText);
+ await shot('02_hover_tooltip.png',false);
+ await mouse('mousePressed',p.x,p.y);await mouse('mouseReleased',p.x,p.y);await sleep(500);
+ ok('click opens the slide-out panel',await ev(`!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.rows[${hv.i}].n`));
+ ok('panel has focus on open',await ev(`document.activeElement.id==='mp-panel-title'`));
+ await key('Escape','Escape');await sleep(200);
+ ok('Escape closes panel',await ev(`document.getElementById('mp-panel').hidden`));
+}else ok('found a ship to hover',false);
+/* cluster hover */
+await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
+const cf=await ev(`(()=>{const f=${P}.S.map.queryRenderedFeatures({layers:['cl']}).sort((a,b)=>b.properties.point_count-a.properties.point_count)[0];return f?f.geometry.coordinates:null})()`);
+if(cf){const p=await mapPx(cf[0],cf[1]);await mouse('mouseMoved',p.x,p.y);await sleep(300);const tt=await ev(`document.getElementById('mp-tip').textContent`);ok('cluster hover shows a count breakdown',/ships/.test(tt),tt);
+ const z0=await ev(`${P}.S.map.getZoom()`);await mouse('mousePressed',p.x,p.y);await mouse('mouseReleased',p.x,p.y);await sleep(900);const z1=await ev(`${P}.S.map.getZoom()`);ok('cluster click zooms in',z1>z0,{z0,z1});await mouse('mouseMoved',5,5)}
+/* search */
+const doSearch=async q=>{await ev(`(()=>{const i=document.getElementById('mp-q');i.focus();i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))})()`);await sleep(300);const first=await ev(`(()=>{const li=document.querySelector('#mp-results [role=option]');return li?li.textContent:null})()`);await key('Enter','Enter');await sleep(1200);return {first,title:await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`)}};
+const s1=await doSearch('Hugh R. Sharp');ok('search by name',s1.title==='Hugh R. Sharp',s1);
+ok('result list closes after a pick',await ev(`document.getElementById('mp-results').hidden&&document.getElementById('mp-q').getAttribute('aria-expanded')==='false'`));
+ok('schedule entries never show an empty date',!/\(,/.test(await ev(`document.getElementById('mp-panel-body').textContent`)));
+await shot('03_search_panel_sharp.png',false);
+const s2=await doSearch('9388443');ok('search by IMO',s2.title==='Hugh R. Sharp',s2);
+const s3=await doSearch('367063060');ok('search by MMSI',s3.title==='Hugh R. Sharp',s3);
+const s4=await doSearch('atlantis');ok('partial name search',!!s4.title,s4);
+ok('panel shows registry status badge and live-AIS gap',await ev(`!!document.querySelector('#mp-panel-body [data-status]')&&/Live AIS status: not available yet/.test(document.getElementById('mp-panel-body').textContent)&&/Port calls from AIS: not available yet/.test(document.getElementById('mp-panel-body').textContent)`));
+const au=await ev(AUDIT);ok('external links target=_blank rel=noopener',au.bad.length===0,au);
+await ev(`void ${P}.closePanel()`);
+/* layers: one at a time */
+const clickId=id=>ev(`document.getElementById('${id}').click()`);
+await clickId('ly-depth');await sleep(1500);
+ok('depth layer on',await ev(`${P}.S.map.getLayoutProperty('gebco','visibility')==='visible'`));
+await shot('04_layer_depth.png',false);
+await clickId('ly-tracks');await waitFor(`${P}.S.tracksFC`);await sleep(800);
+ok('tracks on turns depth off (one at a time)',await ev(`${P}.S.map.getLayoutProperty('tracks','visibility')==='visible'&&${P}.S.map.getLayoutProperty('gebco','visibility')==='none'&&!document.getElementById('ly-depth').checked`));
+ok('active-layer indicator names tracks',await ev(`/Cruise tracks/.test(document.getElementById('mp-active-list').textContent)&&!/Ocean depth/.test(document.getElementById('mp-active-list').textContent)`));
+await clickId('ly-plat');await waitFor(`${P}.S.platFC&&${P}.S.platFC.features.length`);await sleep(800);
+ok('platform layer on with types',await ev(`${P}.S.map.getLayoutProperty('plat-pt','visibility')==='visible'&&!document.getElementById('ly-gl').disabled`),await ev(`document.getElementById('mp-layer-status').textContent`));
+await clickId('ly-ar');await sleep(300);ok('Argo type toggle filters',await ev(`${P}.S.platFC.features.every(f=>f.properties.k==='g')`));
+await clickId('ly-ar');await clickId('ly-plat');await sleep(200);
+ok('defaults restored',await ev(`/^BasemapVessel positions$/.test(document.getElementById('mp-active-list').textContent)`),await ev(`document.getElementById('mp-active-list').textContent`));
+const nBefore=await ev(`${P}.S.map.getSource('ships')._data.features?.length??null`);
+await clickId('ly-retired');await sleep(300);
+const nAfter=await ev(`${P}.S.map.getSource('ships')._data.features?.length??null`);
+ok('include retired adds ships',nAfter===null||nAfter>nBefore,{nBefore,nAfter});
+await clickId('ly-retired');
+/* playback */
+await waitFor(`${P}.S.daily`);
+await ev(`document.getElementById('pb-day').focus()`);
+await key('ArrowLeft','ArrowLeft');await sleep(400);
+const d1=await ev(`${P}.S.day`),dmax=await ev(`${P}.S.daily.days-1`);
+ok('Left arrow steps back one day',d1===dmax-1,{d1,dmax});
+await key('ArrowLeft','ArrowLeft',8);await sleep(400);
+ok('Shift+Left steps back 30 days',await ev(`${P}.S.day`)===dmax-31);
+await key('ArrowRight','ArrowRight');await sleep(400);ok('Right arrow steps forward',await ev(`${P}.S.day`)===dmax-30);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2023-03-01';})()`);await clickId('pb-go');await sleep(600);
+const jl=await ev(`document.getElementById('pb-label').textContent`);ok('jump to date',/^1 Mar 2023/.test(jl)&&await ev(`${P}.S.daily&&${P}.S.day===Math.round((Date.UTC(2023,2,1)-${P}.S.daily.base)/86400000)`),jl);
+ok('ship layers hidden, day layer shown in playback',await ev(`${P}.S.map.getLayoutProperty('pt','visibility')==='none'&&${P}.S.map.getLayoutProperty('day-pt','visibility')==='visible'`));
+await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
+await shot('05_playback_2023-03-01.png',false);
+await ev(`(()=>{const s=document.getElementById('pb-speed');s.value='30';s.dispatchEvent(new Event('change'))})()`);
+const a0=await ev(`${P}.S.day`);await clickId('pb-play');await sleep(2000);await clickId('pb-play');const a1=await ev(`${P}.S.day`);
+ok('play at 1 month per second advances about 60 days in 2 s',a1-a0>=35&&a1-a0<=75,{a0,a1});
+await ev(`(()=>{const s=document.getElementById('pb-speed');s.value='1';s.dispatchEvent(new Event('change'))})()`);
+const b0=await ev(`${P}.S.day`);await clickId('pb-play');await sleep(2000);await clickId('pb-play');const b1=await ev(`${P}.S.day`);
+ok('play at 1 day per second advances about 2 days',b1-b0>=1&&b1-b0<=3,{b0,b1});
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(400);
+ok('out-of-range date gives a message',/Pick a date/.test(await ev(`document.getElementById('pb-label').textContent`)));
+await clickId('pb-exit');await sleep(300);
+ok('exit playback restores latest positions',await ev(`${P}.S.day===-1&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'`));
+/* draw an area */
+await ev(`void ${P}.S.map.jumpTo({center:[-72,38],zoom:4})`);await idle();
+await clickId('mp-draw');
+const a=await mapPx(-78,42),b=await mapPx(-66,35);
+await mouse('mousePressed',a.x,a.y);for(let k=1;k<=5;k++)await mouse('mouseMoved',a.x+(b.x-a.x)*k/5,a.y+(b.y-a.y)*k/5,{buttons:1});await mouse('mouseReleased',b.x,b.y);await sleep(600);
+const dt=await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`);
+ok('draw a box lists ships in the area',/ships in this area/.test(dt||'')&&!/^0 /.test(dt),dt);
+await shot('06_draw_area.png',false);
+await ev(`document.querySelector('#mp-panel-body button').click()`);await sleep(200);
+/* globe and spin */
+await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);
+await clickId('mp-globe');await sleep(800);ok('globe view',await ev(`${P}.S.map.getProjection().type==='globe'`));
+await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await sleep(1500);const c1=await ev(`${P}.S.map.getCenter().lng`);
+ok('globe spins',Math.abs(c1-c0)>2,{c0,c1});await clickId('mp-spin');await idle();
+await shot('07_globe.png',false);
+await clickId('mp-globe');
+/* dark theme */
+await ev(`RVTheme.set('dark')`);await sleep(3000);await idle();
+ok('dark theme swaps basemap and keeps layers',await ev(`${P}.S.styleUrl.endsWith('/dark')&&!!${P}.S.map.getLayer('pt')&&!!${P}.S.map.getSource('ships')`));
+await doSearch('Atlantis');await sleep(800);
+await shot('08_dark_panel.png',false);
+await ev(`void ${P}.closePanel()`);await ev(`RVTheme.set('light')`);await sleep(1500);
+ok('no console errors (desktop)',T.errors.length===0,T.errors);
+ok('no failed requests (desktop)',T.net.length===0,T.net);
+/* mobile */
+await viewport(390,844,true);
+await nav('map_prototype.html',500);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1200);
+ok('mobile: layers collapsed behind a button',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+await shot('09_mobile_default.png',false);
+await clickId('mp-layers-toggle');await sleep(300);ok('mobile: layers button opens list',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'`));
+await shot('10_mobile_layers.png',false);await clickId('mp-layers-toggle');
+const m1=await doSearch('Hugh R. Sharp');ok('mobile: search opens panel',m1.title==='Hugh R. Sharp',m1);
+await shot('11_mobile_panel.png',false);
+ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
+ok('no console errors (mobile)',T.errors.length===0,T.errors);
+ok('no failed requests (mobile)',T.net.length===0,T.net);
+const fails=t.done('map_prototype');
+console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
+,null,0));
+t.close();process.exit(fails?1:0);
