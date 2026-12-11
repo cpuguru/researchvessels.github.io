@@ -8,11 +8,10 @@ would be cleared, and it does not write ship_info.json or ship_info.xml.
     python3 tools/null_ship_info_dead_urls.py
     python3 tools/null_ship_info_dead_urls.py --self-test
 
---apply writes option (a). Each matching field is removed. The old URL is kept
-on the same record under url_status, which no page renders (ship_info.html is
-a redirect stub). This PR does not run --apply. The current ship_info.xsd does
-not declare url_status, so an applied file would need a schema decision before
-it could validate.
+--apply writes option (a) only: each matching field is removed and the old URL
+is kept under url_status. The owner chose option (b) on 2026-12-11. That swap
+is tools/apply_ship_info_archive.py, which writes archive URLs and flat
+url_*_original / url_*_status fields. Do not run --apply on top of that.
 
 --strip-parked is the item-2 edit, not option (a). It removes URL fields whose
 host is rf-bremen.com, starlineinc.com, or globec.org, and it clears the same

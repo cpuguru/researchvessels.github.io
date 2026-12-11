@@ -36,7 +36,7 @@
 
 The other CSV and JSON files (`r2r_conflicts.csv`, `r2r_fill_rates.json`, `r2r_join.json`, `batch1_review.csv`) are from earlier reviews and are unchanged.
 
-`linkcheck_2026-12-10.tsv` is the legacy (section L) input for `tools/null_ship_info_dead_urls.py`. It does not change ship_info by itself. The default run is a dry run. `wayback_dead_domains_2026-12-10.json` is the 2026-12-11 Wayback availability result for moc.noaa.gov, marine.gov.uk, jamstec.go.jp, w3.jamstec.go.jp, and msc.navy.mil, plus the 13 vocab.nerc.ac.uk concept URLs that had no snapshot. `ngdc_r2r_links_2026-12-10.md` lists the R2R cruise links from the same check, including the 28 ngdc.noaa.gov rows. Those R2R links were not edited. The ship_info choice is in `docs/proposals/ship_info_dead_urls_2026-12-10.md`.
+`linkcheck_2026-12-10.tsv` is the legacy (section L) input for `tools/null_ship_info_dead_urls.py` and `tools/apply_ship_info_archive.py`. `wayback_dead_domains_2026-12-10.json` is the 2026-12-11 Wayback availability result for moc.noaa.gov, marine.gov.uk, jamstec.go.jp, w3.jamstec.go.jp, and msc.navy.mil, plus the 13 vocab.nerc.ac.uk concept URLs that had no snapshot. `wayback_ship_info_2026-12-11.json` is the full availability, CDX, and replay cache for the legacy ship_info URLs. The applied swap is recorded in `docs/proposals/ship_info_dead_urls_2026-12-10.md`. `ngdc_r2r_links_2026-12-10.md` lists the R2R cruise links from the same check, including the 28 ngdc.noaa.gov rows. Those R2R links were not edited.
 
 ## Underway sensors Stage A, 5 December 2026
 
