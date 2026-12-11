@@ -416,7 +416,14 @@
   PF.forEach(f=>{if(!own(MPF,f.key))return;const x=MPF[f.key],pv=x.prov||{};const val=fmtQ(x.value,f.quantity,x.display_unit||f.display);if(!val)return;
    dl.append(h('dt',{class:'col-5 col-md-3 fw-normal text-body-secondary'},f.label),h('dd',{class:'col-7 col-md-9 mb-1'},val,' ',badge(pv.verification),pv.at&&okDate(pv.at)?h('span',{class:'text-body-secondary'},' ',okDate(pv.at)):null,' ',link(pv.source_url,'source')||(pv.source?h('span',{class:'text-body-secondary'},'· ',str(pv.source).slice(0,160)):null)))});
   const sp=h('div',{class:'mt-4'},h('h3',{class:'h6'},S('eq.public.specsTitle')),dl);
-  if(rec&&typeof rec.ices_code==='string'&&/^[0-9A-Z]{4}$/.test(rec.ices_code))dl.append(h('dt',{class:'col-5 col-md-3 fw-normal text-body-secondary'},'ICES ship code (C17)'),h('dd',{class:'col-7 col-md-9 mb-1'},h('a',{href:'https://vocab.nerc.ac.uk/collection/C17/current/'+rec.ices_code+'/',rel:'noopener'},rec.ices_code)));
+  if(rec&&typeof rec.ices_code==='string'&&/^[0-9A-Z]{4}$/.test(rec.ices_code)){
+   const code=rec.ices_code;
+   /* Same 13 C17 ids as tools/build_vessel_pages.py. Concept URL 404 and no Wayback snapshot on 2026-12-11. */
+   const noPage=new Set(['299C','2MXC','39JD','57AV','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
+   const href='https://vocab.nerc.ac.uk/collection/C17/current/'+code+'/';
+   const shown=noPage.has(code)?code:h('a',{href:href,rel:'noopener'},code);
+   dl.append(h('dt',{class:'col-5 col-md-3 fw-normal text-body-secondary'},'ICES ship code (C17)'),h('dd',{class:'col-7 col-md-9 mb-1'},shown));
+  }
   const C=arr(rec&&rec.contacts).filter(c=>c&&typeof c==='object');
   if(C.length){const ul=h('ul',{class:'small mb-0'});const RL={};arr(VOC.contact_roles).forEach(r=>RL[r.key]=r.label);
    C.slice(0,LIM.contacts).forEach(c=>{const m=mailtoEl(c.email),u=link(c.url,str(c.url).replace(/^https?:\/\//,'').slice(0,60));if(!m&&!u)return;ul.append(h('li',{},h('span',{class:'text-body-secondary'},str(RL[c.role]||'Contact'),': '),m,m&&u?' · ':null,u,' ',badge(c.prov&&c.prov.verification)))});

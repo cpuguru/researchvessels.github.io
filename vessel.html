@@ -84,9 +84,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  const PC=Object.values(calls),hasMap=P.length>0||PC.length>0||!!HOME||XP.length>0||!!trackFile||hasJ;
  const row=(k,val)=>val?`<dt class="col-5 col-sm-4 fw-normal text-body-secondary">${e(k)}</dt><dd class="col-7 col-sm-8 mb-1">${e(val)}</dd>`:'';
  const icesCode=/^[0-9A-Z]{4}$/.test(v.ices||'')?v.ices:'';
- const icesHtml=icesCode?`<a href="${e('https://vocab.nerc.ac.uk/collection/C17/current/'+icesCode+'/')}"${RV.extAttrs('https://vocab.nerc.ac.uk/collection/C17/current/'+icesCode+'/')}>${e(icesCode)}</a>`:'';
+ /* Same 13 C17 ids as tools/build_vessel_pages.py ICES_NO_CONCEPT_PAGE. Checked 2026-12-11: concept URL 404, no Wayback snapshot. */
+ const icesNoPage=new Set(['299C','2MXC','39JD','57AV','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
+ const icesAnchor=code=>{if(icesNoPage.has(code))return e(code);const href='https://vocab.nerc.ac.uk/collection/C17/current/'+code+'/';return `<a href="${e(href)}"${RV.extAttrs(href)}>${e(code)}</a>`};
+ const icesHtml=icesCode?icesAnchor(icesCode):'';
  const icesFormer=(Array.isArray(v.ices_former)?v.ices_former:[]).filter(c=>/^[0-9A-Z]{4}$/.test(c));
- const icesFormerHtml=icesFormer.map(c=>{const href='https://vocab.nerc.ac.uk/collection/C17/current/'+c+'/';return `<a href="${e(href)}"${RV.extAttrs(href)}>${e(c)}</a>`}).join(', ');
+ const icesFormerHtml=icesFormer.map(icesAnchor).join(', ');
  const wodCode=/^[1-9][0-9]{0,5}$/.test(String(v.wod||''))?String(v.wod):'';
  const wodList='https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt';
  const wodHtml=wodCode?`${e(wodCode)} <a class="small" href="${wodList}"${RV.extAttrs(wodList)}>NCEI platform list</a>`:'';

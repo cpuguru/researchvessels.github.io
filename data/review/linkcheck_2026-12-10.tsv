@@ -1,0 +1,530 @@
+# L rows from the 2026-12-10 failure list, except the two starlineinc.com URLs already removed by --strip-parked. A stored url_* value that only adds a #fragment is matched to the checked path. Two checked URLs exist only in Notes, not in url_ship, url_schedule, or url_operator.
+section	status	url	sources
+L	HTTP 404	http://w3.jamstec.go.jp/jamstec-e/gyomu/results_kairei.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://w3.jamstec.go.jp/jamstec-e/gyomu/results_yoko.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://w3.jamstec.go.jp/jamstec-e/ships/kairei1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://w3.jamstec.go.jp/jamstec-e/ships/mirai1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/gyomu/results_hakuho.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/gyomu/results_kaiyo.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/gyomu/results_natsu.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/gyomu/results_tansei.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/odinfo/sdsreport.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/rov/auv_ex1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/rov/deepto.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/rov/hyper.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/rov/kaiko.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/rov/urov7k.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/ships/hakuho1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/ships/kaiyo1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/ships/natsu1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/ships/shinkai3.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/ships/yoko1.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec-e/whatsnew/H17_mirai/plan.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.jamstec.go.jp/jamstec/2k.html	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/beagle.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/bulldog.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/calanus.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/charles_darwin.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/coastal_guardian.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/colonel_templer.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/discovery.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/gleaner.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/hecla.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/herald.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/lough_foyle.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/newton.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/prince_madog.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/roagan.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/roebuck.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/sea_vigil.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/seol%20mara.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/sepia.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/ships.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/squilla.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/sula.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/tamaris.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/vigilance.htm	ship_info.json | ship_info.xml
+L	dns	http://www.marine.gov.uk/water_guardian.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/al/	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/ar/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/de/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/ds/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/fa/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/fe/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/hb/	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/hi/index.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/ka/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/mf/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/mt/	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/nf/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/od/	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/os/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/rb/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/al.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/ar.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/de.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/ds.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/fa.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/hb.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/hi.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/ka.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/mf.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/mt.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/nf.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/od.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/os.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/rb.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/tc.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/schedule/tj.htm	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/sh/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/tc/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.moc.noaa.gov/tj/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/factsheet/t-ags.htm	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/inventory.asp?var=PM2	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=103	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=135	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=152	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=161	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=17	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=bruceheezen&type=OceanographicSurveyShip	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=hayes&type=AcousticSurveyShip	ship_info.json | ship_info.xml
+L	dns	http://www.msc.navy.mil/inventory/ships.asp?ship=johnmcdonnell&type=OceanographicSurveyShip	ship_info.json | ship_info.xml
+L	dns	http://alpha1.msrc.sunysb.edu/~vessels/Seawolf/schedule.htm	ship_info.json | ship_info.xml
+L	dns	http://artedi.fish.washington.edu/okhotskia/ikip/Proposal/ships.html	ship_info.json | ship_info.xml
+L	dns	http://bell.mma.edu/~ship/	ship_info.json | ship_info.xml
+L	dns	http://borris.glerl.noaa.gov/	ship_info.json | ship_info.xml
+L	dns	http://borris.glerl.noaa.gov/lmfs/vessels/laurentian/laurentian1.html	ship_info.json | ship_info.xml
+L	dns	http://borris.glerl.noaa.gov/lmfs/vessels/shenehon/shenehon.html	ship_info.json | ship_info.xml
+L	dns	http://cdiac.esd.ornl.gov/oceans/baldrige.html	ship_info.json | ship_info.xml
+L	dns	http://cdiac.esd.ornl.gov/oceans/vickers.html	ship_info.json | ship_info.xml
+L	dns	http://cmima.csic.es	ship_info.json | ship_info.xml
+L	HTTP 404	http://dnr.wi.gov/org/gmu/superior/Fish/Hack.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://dnr.wi.gov/org/water/fhp/fish/lakemich/Barney%20Devine%20-%20schedule.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://dnr.wi.gov/org/water/fhp/fish/lakemich/Barney%20Devine.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://dnr.wi.gov/org/water/fhp/fish/lakemich/Perca%20-%20schedule.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://dnr.wi.gov/org/water/fhp/fish/lakemich/Perca.htm	ship_info.json | ship_info.xml
+L	dns	http://dod.nic.in/vessel1.htm	ship_info.json | ship_info.xml
+L	dns	http://dod.nic.in/welcome.html	ship_info.json | ship_info.xml
+L	dns	http://kmfri.co.ke/newkmfri/?page_id=1256	ship_info.json | ship_info.xml
+L	dns	http://maf.mod.gov.my/homepage/navy/homepage/36thh.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://marine.rutgers.edu/nurp/factech.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://marine.unh.edu/challengerspecification	ship_info.json | ship_info.xml
+L	HTTP 404	http://marine.unh.edu/facilitiesoverview.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://marinelab.fsu.edu/facilities/portside/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://mnf.csiro.au/Vessel/Investigator-2014.aspx	ship_info.json | ship_info.xml
+L	HTTP 404	http://mnf.csiro.au/Voyages/Investigator-schedules.aspx	ship_info.json | ship_info.xml
+L	dns	http://ncaor.nic.in/orvsk.htm	ship_info.json | ship_info.xml
+L	dns	http://ncaor.nic.in/welcome.htm	ship_info.json | ship_info.xml
+L	dns	http://nmml01.afsc.noaa.gov/	ship_info.json | ship_info.xml
+L	dns	http://npiweb.npolar.no/	ship_info.json | ship_info.xml
+L	HTTP 404	http://portal.mbss.org/portal.php?do=aboutus	ship_info.json | ship_info.xml
+L	dns	http://portal.pohub.com/portal/page?_pageid=51,49056,51_49058&_dad=pogprtl&_schema=POGPRTL	ship_info.json | ship_info.xml
+L	dns	http://portal.pohub.com/portal/page?_pageid=51,49056,51_49148:51_49554&_dad=pogprtl&_schema=POGPRTL	ship_info.json | ship_info.xml
+L	dns	http://publicsite.fsu.edu/sites/fsucml/default.aspx	ship_info.json | ship_info.xml
+L	dns	http://scripts.uvm.edu/cgi-bin/CT_Cal.pl?fn1=Melosira&gn1=RV&period=year&ascal=1	ship_info.json | ship_info.xml
+L	dns	http://server.dmc.maine.edu/vessels.html	ship_info.json | ship_info.xml
+L	dns	http://server.dmc.maine.edu/welcome.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://shipwreck.net/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://shipwreck.net/oe/index.shtml	ship_info.json | ship_info.xml
+L	HTTP 404	http://shipwreck.net/zeus/index.shtml	ship_info.json | ship_info.xml
+L	HTTP 404	http://sites.state.pa.us/PA_Exec/Fish_Boat/mpag1.htm	ship_info.json | ship_info.xml
+L	dns	http://ss.enyo.affrc.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://ss.hnf.affrc.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://ss.hnf.affrc.go.jp/youran/hokko-e.html	ship_info.json | ship_info.xml
+L	dns	http://ss.hnf.affrc.go.jp/youran/tankai-e.html	ship_info.json | ship_info.xml
+L	dns	http://ss.myg.affrc.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://ss.nrifs.affrc.go.jp/index-e.html	ship_info.json | ship_info.xml
+L	dns	http://td.seafdec.org/td013.html	ship_info.json | ship_info.xml
+L	dns	http://vm.uconn.edu/~wwwmstc/	ship_info.json | ship_info.xml
+L	dns	http://vm.uconn.edu/~wwwmstc/rv_chall.html	ship_info.json | ship_info.xml
+L	dns	http://vm.uconn.edu/~wwwmstc/rvct.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://walrus.wr.usgs.gov/infobank/programs/html/dates2html/2004.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://walrus.wr.usgs.gov/infobank/programs/html/karluk/specs.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://walrus.wr.usgs.gov/mapping/Snavely.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://web.odu.edu/webroot/orgs/sci/colsciences.nsf/pages/ocen-holton.html	ship_info.json | ship_info.xml
+L	dns	http://www-mpl.ucsd.edu/	ship_info.json | ship_info.xml
+L	dns	http://www-mpl.ucsd.edu/resources/flip.intro.html	ship_info.json | ship_info.xml
+L	dns	http://www-mpl.ucsd.edu/resources/flip.schedule.html	ship_info.json | ship_info.xml
+L	dns	http://www.ac.wwu.edu/~spmc	ship_info.json | ship_info.xml
+L	dns	http://www.ac.wwu.edu/~spmc/	ship_info.json | ship_info.xml
+L	dns	http://www.ac.wwu.edu/~spmc/facilities.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.aldebaran.org/english/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.alguita.com/charter.html	ship_info.json | ship_info.xml
+L	dns	http://www.amundsen.quebec-ocean.ulaval.ca/amundsenenglish.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.antarctica.ac.uk/Corporate/Heritage/rrs_bransfield.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.antarctica.ac.uk/Living_and_Working/Diaries/RRS_Ernest_Shackleton/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.antarctica.ac.uk/Living_and_Working/Transport/Ships/RRS_Ernest_Shackleton.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.apl.washington.edu/about_apl-uw/facs+fund.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.apl.washington.edu/home.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.aquageo.co.uk/aquageo-services/research-vessels/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.auroramagnetica.com	ship_info.json | ship_info.xml
+L	dns	http://www.awi-bremerhaven.de/BAH/heincke.html	ship_info.json | ship_info.xml
+L	dns	http://www.awi-bremerhaven.de/Polar/polarstern.html	ship_info.json | ship_info.xml
+L	dns	http://www.awi-bremerhaven.de/php/ResearchPlatform/Display.php?year=2004&name=polarstern&type=ship	ship_info.json | ship_info.xml
+L	dns	http://www.bbsr.edu	ship_info.json | ship_info.xml
+L	dns	http://www.bbsr.edu/	ship_info.json | ship_info.xml
+L	dns	http://www.bbsr.edu/About_BBSR/Facilities/Weatherbird_II/weatherbird_ii.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bfa-fish.de/info/info-d/schiffe/fahrpl-d.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bfa-fish.de/info/res_vessels/solea.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bfa-fish.de/ish/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bidcomarine.com/offshore.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bidcomarine.com/surveyor.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bio.gc.ca/welcome-e.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bio.mie-u.ac.jp/index-en.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bio.ntnu.no/tbs	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.biology.au.dk/genetica/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bios.edu/ship-ops/vessel_specifications/	ship_info.json | ship_info.xml
+L	dns	http://www.bml.ucdavis.edu/	ship_info.json | ship_info.xml
+L	dns	http://www.bml.ucdavis.edu/facility/musselpoint.html	ship_info.json | ship_info.xml
+L	dns	http://www.bml.ucdavis.edu:8085/researchvessel	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bsh.de/de/index.jsp	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bsh.de/en/Marine%20uses/Science/Research%20vessels/index.jsp	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.bsh.de/en/The%20BSH/Organisation/Ships/index.jsp	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.buffalostate.edu/orgs/glc/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.buffalostate.edu/orgs/glc/vessels.htm	ship_info.json | ship_info.xml
+L	dns	http://www.cayugawatershed.org/floatingclassroom/fcc_home.html	ship_info.json | ship_info.xml
+L	dns	http://www.cayugawoodenboatworks.com/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cco.gov.co/spa/malpelo.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cco.gov.co/spa/providencia.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cefas.co.uk/about-us/research-vessel.aspx	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cefas.co.uk/researchvessels.htm	ship_info.json | ship_info.xml
+L	dns	http://www.cggeinternational.com/ships.htm	ship_info.json | ship_info.xml
+L	dns	http://www.cggeinternational.com/ships_yuz.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cnr.it/sitocnr/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cnr.it/sitocnr/UPO/gestione/infoce/navi/UPOnavi.html	ship_info.json | ship_info.xml
+L	dns	http://www.coas.oregonstate.edu/	ship_info.json | ship_info.xml
+L	dns	http://www.coas.oregonstate.edu/Vessels/martech/ElakhaHome.html	ship_info.json | ship_info.xml
+L	dns	http://www.coas.oregonstate.edu/coasvessel/martech/Elakha/Elakha_Calendar_05.pdf	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.coastal.edu/cmws/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.coastal.edu/cmws/boatinfo.html	ship_info.json | ship_info.xml
+L	dns	http://www.coi.gov.cn/eoverview/ejd/	ship_info.json | ship_info.xml
+L	dns	http://www.coi.gov.cn/eoverview/ejd/jdc.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.comex.fr/marinedept/index.en.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.conisma.it/index1.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.cosl.com.cn/Bus_Seg/Geo_Ser/index.shtml	ship_info.json | ship_info.xml
+L	dns	http://www.deltaoceanographics.com/	ship_info.json | ship_info.xml
+L	dns	http://www.deltaoceanographics.com/Equipment.htm	ship_info.json | ship_info.xml
+L	dns	http://www.dfu.min.dk/	ship_info.json | ship_info.xml
+L	dns	http://www.dfu.min.dk/dana/	ship_info.json | ship_info.xml
+L	dns	http://www.diablocharters.co.uk/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.disl.org/loc_vessels.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.disl.org/location.html	ship_info.json | ship_info.xml
+L	dns	http://www.dmrinc.us/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dnr.state.sc.us/marine/mrri/mrri.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dnr.state.sc.us/marine/mrri/vessels.htm	ship_info.json | ship_info.xml
+L	dns	http://www.drea.dnd.ca	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/antedon2.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/coteaquitaine.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/cotemanche.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/nereis2.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/sepia.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/tethys.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/flottille/tethys.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.dt.insu.cnrs.fr/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.ecometria.net/empresa.htm	ship_info.json | ship_info.xml
+L	dns	http://www.ecometria.net/es.buque.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.env.duke.edu/marinelab/facilities/hatteras/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.env.duke.edu/marinelab/facilities/susanhudson.html	ship_info.json | ship_info.xml
+L	dns	http://www.environment.gov.za/mcm/offshore/africana.htm	ship_info.json | ship_info.xml
+L	dns	http://www.environment.gov.za/mcm/offshore/agulspec.htm	ship_info.json | ship_info.xml
+L	dns	http://www.environment.gov.za/mcm/offshore/algoa.htm	ship_info.json | ship_info.xml
+L	dns	http://www.environment.gov.za/mcm/offshore/sardi.htm	ship_info.json | ship_info.xml
+L	dns	http://www.enyo.affrc.go.jp/indexe.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/OWOW/coastal/Anderson/Anderson.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/glnpo/guard/schedule_2004.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/glnpo/guard/ship.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/glnpo/sediment/mudwork.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/med/Res_Areas/rv_lake_explorer_ii.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.epa.gov/ord/archives/2004/august/htm/article3.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.extech.msk.su/english/ocean/ships/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fish-u.ac.jp/e-top/e-top_ships.html	ship_info.json | ship_info.xml
+L	dns	http://www.fish.hokudai.ac.jp/fac/ship/hokusei/hokusei-e.html	ship_info.json | ship_info.xml
+L	dns	http://www.fish.hokudai.ac.jp/fac/ship/oshoro/crs87-e.html	ship_info.json | ship_info.xml
+L	dns	http://www.fish.hokudai.ac.jp/fac/ship/oshoro/oshoro-e.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fish.kagoshima-u.ac.jp/p1/f0master.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fish.nagasaki-u.ac.jp/FISH/fuzoku/ts-kaku/ts-kakue.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fish.nagasaki-u.ac.jp/FISH/fuzoku/ts-naga/ts-nagae.htm	ship_info.json | ship_info.xml
+L	dns	http://www.fish.pref.okinawa.jp/english_version/tonan-maru.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fit.edu/AcadRes/dmes/delphinus.html	ship_info.json | ship_info.xml
+L	dns	http://www.frontier.iarc.uaf.edu/NABOS/cruise/dranitsyn/index.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fws.gov/midwest/JordanRiver/togue.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.fws.gov/midwest/sturgeon/omnr.htm	ship_info.json | ship_info.xml
+L	HTTP 404	https://www.fws.gov/refuge/Alaska_Maritime/what_we_do/mv_tiglax.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/coastal.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/endeavour.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/explorer.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/gsvy_home.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/profiler.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/seeker.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/surveyor.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gardline.com/html/trident.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.geoecomar.ro/naval_dpt_halmy.html	ship_info.json | ship_info.xml
+L	dns	http://www.geotek.lipi.go.id/dbbg/	ship_info.json | ship_info.xml
+L	dns	http://www.geotek.lipi.go.id/dbbg/BJVIII.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gkss.de/index_e_js.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/_files/factsheets/Vessels%202002%20Grayling.pdf	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/_files/factsheets/Vessels%202002%20Kaho.pdf	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/_files/factsheets/Vessels%202002%20Musky%20II.pdf	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/default.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/main.php?content=aboutus_theglsc&title=The%20GLSC0&menu=aboutus	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/main.php?content=aboutus_theglsc_vessels&title=The%20GLSC0&menu=aboutus	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/main.php?content=aboutus_theglsc_vessels_sturgeon&title=The%20GLSC0&menu=aboutus	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/node/139152	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.glsc.usgs.gov/node/139162	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gvsu.edu/wri/education/angus.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gvsu.edu/wri/education/jackson.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.gvsu.edu/wri/index.htm	ship_info.json | ship_info.xml
+L	dns	http://www.hakodate-jma.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://www.hazegray.org/worldnav/usa/noaa.htm	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/index_01.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/index_04.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/clelia.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/jsl1.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/marineops_home.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/schedules.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/sj.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marineops/sj2.html	ship_info.json | ship_info.xml
+L	dns	http://www.hboi.edu/marops/maro.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hhi.hr/en/odjeli/hidra/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hhi.hr/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hidrografico.pt/hidrografico/	ship_info.json | ship_info.xml
+L	dns	http://www.hnf.affrc.go.jp/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hnhs.gr/en/enindex.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hnhs.gr/en/stravon.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hnhs.gr/en/vessels.htm	ship_info.json | ship_info.xml
+L	dns	http://www.horta.uac.pt	ship_info.json | ship_info.xml
+L	dns	http://www.horta.uac.pt/port/equipamento/ships_1.html	ship_info.json | ship_info.xml
+L	dns	http://www.horta.uac.pt/port/equipamento/ships_2.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.humboldt.edu/~hsuship/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hydro.nl/en/index_en.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hydro.nl/pgs/en/bsk_info_en.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hydro.nl/pgs/en/tdm_info_en.htm	ship_info.json | ship_info.xml
+L	dns	http://www.hydroecology.lv/en_index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.hydromet.com/service/Ship.Lease.shtml	ship_info.json | ship_info.xml
+L	dns	http://www.ibm.ve.cnr.it/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.iccs.ch/Spasatel_Prokopchik/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ifm.uni-hamburg.de/leitstelle	ship_info.json | ship_info.xml
+L	dns	http://www.im.gda.pl/	ship_info.json | ship_info.xml
+L	dns	http://www.im.gda.pl/pl/newsyWiecej/imor.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/Dokumenter/toktplan2002.xls	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/__data/page/4236/Toktprogram_2004.xls	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/about/vessels/index.php?fil=michaelsars	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/dr._fridtjof_nansen	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/fangst	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/g.m._dannevig	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/g.o._sars	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/hans_brattstrom	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/hkon_mosby	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.imr.no/english/about_imr/vessels/johan_hjort	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ims.metu.edu.tr/index.asp?doc=equipment/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ims.metu.edu.tr/index.htm	ship_info.json | ship_info.xml
+L	dns	http://www.inidep.gov.ar/infraestructura/buque_holmberg.htm	ship_info.json | ship_info.xml
+L	dns	http://www.inidep.gov.ar/infraestructura/buque_oca.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.io-bas.bg/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ioe.ucla.edu/Sea_World/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ioe.ucla.edu/Sea_World/sea_world_specifications.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.iopan.gda.pl/CeSSS-WP7/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.iopan.gda.pl/oceania/oceania.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.irizar.org/activities.html	ship_info.json | ship_info.xml
+L	dns	http://www.ist.me.cnr.it	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.itameriportaali.fi/en/aranda/aranda_matkat/en_GB/2010/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.itameriportaali.fi/en/aranda/laiva/en_GB/laiva/	ship_info.json | ship_info.xml
+L	dns	http://www.jhd.go.jp/jhd-E.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.kmec.uhh.hawaii.edu/Default.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.kmec.uhh.hawaii.edu/cruise_data.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.kmec.uhh.hawaii.edu/four_winds.htm	ship_info.json | ship_info.xml
+L	dns	http://www.kobe-jma.go.jp/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ldeo.columbia.edu/res/fac/oma/ewing/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ldeo.columbia.edu/res/fac/oma/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.liv.ac.uk/peml/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.lumcon.edu/facilities/vessels/rvacadiana.asp	ship_info.json | ship_info.xml
+L	dns	http://www.maizuru-jma.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://www.mapya.es/es/pesca/pags/vizconde_web/index.htm	ship_info.json | ship_info.xml
+L	dns	https://www.mar.mil.br/dhn	ship_info.json | ship_info.xml
+L	dns	https://www.mar.mil.br/dhn/gnho/navios/nhisir/nhisir.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marine.ie/Home/site-area/infrastructure-facilities/research-vessels/celtic-voyager	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marine.unc.edu/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marine.unc.edu/IMS/facility/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinelab.fsu.edu/boats.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinelab.fsu.edu/mlturkeybayou.html	ship_info.json | ship_info.xml
+L	dns	http://www.marinescience.neu.edu/	ship_info.json | ship_info.xml
+L	dns	http://www.marinescience.neu.edu/rvmysis/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinha.pt/Marinha/PT/Menu/DescobrirMarinha/MeiosOperacionais/Superficie/cientificos/Andromeda/nrp_andromeda.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinha.pt/Marinha/PT/Menu/DescobrirMarinha/MeiosOperacionais/Superficie/cientificos/Andromeda/nrp_auriga.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinha.pt/Marinha/PT/Menu/DescobrirMarinha/MeiosOperacionais/Superficie/cientificos/DCarlos/nrp_dcarlos.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marinha.pt/Marinha/PT/Menu/DescobrirMarinha/MeiosOperacionais/Superficie/cientificos/DCarlos/nrp_gago_coutinho.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marlab.ac.uk/FRS.Web/Delivery/display_standalone.aspx?contentid=514	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.marlab.ac.uk/FRS.Web/Delivery/display_standalone.aspx?contentid=516	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.mbari.org/default.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.michigan.gov/dnr/0,1607,7-153-10319-97833--,00.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.michigan.gov/dnr/0,1607,7-153-10363---,00.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.michigan.gov/dnr/0,1607,7-153-10364_10951_11244-22930--,00.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.michigan.gov/dnr/0,1607,7-153-10364_10951_11303---,00.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.michigan.gov/dnr/0,1607,7-153-10364_10951_11304-26631--,00.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.mir.gdynia.pl/english/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.mir.gdynia.pl/inst/rejs2004.pdf	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.mstc.uconn.edu/SCHED05.HTML	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.mta.gov.tr/mta_web/deniz/deniz_eng1.asp	ship_info.json | ship_info.xml
+L	dns	http://www.mumm.ac.be	ship_info.json | ship_info.xml
+L	dns	http://www.mumm.ac.be/EN/Monitoring/Belgica/campaigns.php	ship_info.json | ship_info.xml
+L	dns	http://www.mumm.ac.be/EN/Monitoring/Belgica/index.php	ship_info.json | ship_info.xml
+L	dns	http://www.mvflatholm.co.uk	ship_info.json | ship_info.xml
+L	dns	http://www.mybfg.net/03_com_wmlyc_charter.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nagasaki-jma.go.jp/	ship_info.json | ship_info.xml
+L	dns	http://www.navsource.org/archives/09/5712.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ncl.ac.uk/marine/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ncl.ac.uk/marine/about/facilities/bernicia.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nerej.hr/	ship_info.json | ship_info.xml
+L	dns	http://www.nfesc.navy.mil/ocean/esc50/indy/default.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nfesc.navy.mil/ocean/esc50/vesveh/max.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nfesc.navy.mil/ocean/esc50/vesveh/phantom.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ngu.no/index.asp?ilangid=1	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.niot.res.in/vmc/Vesselstatus.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.niot.res.in/vmc/crv.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.niot.res.in/vmc/new%20vessels.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nioz.nl/en/facilities/dmg/meta/2001.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nioz.nl/nioz_nl/386d4f0fee290da945fd7d7b8c235733.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nioz.nl/nioz_nl/75722e86e00334fb37ad49f05f9bb17a.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.niwa.co.nz/rc/vessels/kaharoa	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.niwa.co.nz/rc/vessels/tangaroa	ship_info.json | ship_info.xml
+L	dns	http://www.nmao.noaa.gov/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.noc.soton.ac.uk/soes/resources/boats/vessels.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.noordzee.org/rws/dnz/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.noordzee.org/rws/dnz/vloot/mitra.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.noordzee.org/vloot/arca.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.noordzee.org/vloot/zirfaea.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ntnu.no/trondheim-marine-RI/HBI.html	ship_info.json | ship_info.xml
+L	dns	http://www.nurc.uconn.edu/Research/Operations/Docs/ROV%20Technical%20Specifications%20&%20Cruise%20Planning%20Manual.pdf	ship_info.json | ship_info.xml
+L	dns	http://www.nurc.uconn.edu/index.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nurc.uconn.edu/technologies/hela.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nurc.uconn.edu/technologies/hovs.htm	ship_info.json | ship_info.xml
+L	dns	http://www.nurc.uconn.edu/technologies/uvlaboratory.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nuytco.com/aquarius.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nuytco.com/deepflyer.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nuytco.com/deeprover.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nuytco.com/deepworker.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.nuytco.com/seaotter.html	ship_info.json | ship_info.xml
+L	dns	http://www.ocean.udel.edu/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.ocean.udel.edu/ships&facilities/rvch.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ocean.washington.edu/ships/barnes/cab.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.odu.edu/sci/oceanography/fayslover/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ogs.trieste.it/Show/ShowNews/DataNews.aspx?Action=Data&FromAction=List&IdUniversity=2&IdDepartment=15&IdLanguage=1&IdNew=14	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ogs.trieste.it/Show/ShowResource/DataResource.aspx?Action=Show&FromAction=List&IdLanguage=1&IdUniversity=2&IdDepartment=15&IdResource=20	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.omao.noaa.gov/learn/marine-operations/ships/gordon-gunter	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.omao.noaa.gov/learn/marine-operations/ships/okeanos-explorer	ship_info.json | ship_info.xml
+L	dns	http://www.ori.u-tokyo.ac.jp/en/	ship_info.json | ship_info.xml
+L	dns	http://www.ori.u-tokyo.ac.jp/en/facilities/tanseimaru.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.outerlimit.net/schedule.htm	ship_info.json | ship_info.xml
+L	dns	http://www.pacificworkboat.com	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.polar.se/english/expeditions/beringia2005/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.researchvessels.org/ship_info_display.asp?shipID=113	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.researchvessels.org/ship_sea.asp?shipid=118&y_search=2006&Graph=ON&sortby=depdate&submit=Begin+Search&agency=none&project=none&experiment=none&pi=none&country=none&discipline=none&genarea=none&grid=none	ship_info.json | ship_info.xml
+L	dns	http://www.rieber-shipping.no/render.asp?chp=Polar_Duke	ship_info.json | ship_info.xml
+L	dns	http://www.rieber-shipping.no/render.asp?chp=Polar_King	ship_info.json | ship_info.xml
+L	dns	http://www.rieber-shipping.no/render.asp?chp=mainpage	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ropos.com/cssf/cssf.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ropos.com/desc/desc.htm	ship_info.json | ship_info.xml
+L	dns	http://www.royal-navy.mod.uk/static/pages/3490.html	ship_info.json | ship_info.xml
+L	dns	http://www.royal-navy.mod.uk/static/pages/3499.html	ship_info.json | ship_info.xml
+L	dns	http://www.royal-navy.mod.uk/static/pages/454.html	ship_info.json | ship_info.xml
+L	dns	http://www.royal-navy.mod.uk/static/pages/466.html	ship_info.json | ship_info.xml
+L	dns	http://www.royal-navy.mod.uk/static/pages/467.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.rsmas.miami.edu/rccl	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.rsmas.miami.edu/support/mardep/cat/introcat.html	ship_info.json | ship_info.xml
+L	dns	http://www.rvannikamarie.com/	ship_info.json | ship_info.xml
+L	dns	http://www.rvmtmitchell.com	ship_info.json | ship_info.xml
+L	dns	http://www.rvosprey.com/home.htm	ship_info.json | ship_info.xml
+L	dns	http://www.saclantc.nato.int/	ship_info.json | ship_info.xml
+L	dns	http://www.saclantc.nato.int/alliance.html	ship_info.json | ship_info.xml
+L	dns	http://www.saclantc.nato.int/leonardo.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Service/service.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/akademikborispetrov.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/akademikfedorov.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/akademikgolitsyn.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/akademikioffe.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/mikhailsomov.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/professormultanovskiy.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.scs-shipping.com/EnglishHome/Vessels/vessels.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sea-surveyor.com/schedules.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sea.edu/home/index_flash.asp	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sea.edu/sea2000/AboutSEA2000/OurShips.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sea.edu/sea2000/Supporting2000/RobertSeamansIntro.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sea.edu/sea2000/aboutsea2000/OurShips.htm	ship_info.json | ship_info.xml
+L	dns	http://www.sealifeconservation.org	ship_info.json | ship_info.xml
+L	dns	http://www.sealifeconservation.org/baylis.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.seawardltd.com/toppage1.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.seawardservices.com/pages/715774/index.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.semar.gob.mx/galeria/buques/escinv/investigacion/altair/Altair.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sfi.gdynia.pl/inst/balt.htm	ship_info.json | ship_info.xml
+L	dns	http://www.sg.ohio-state.edu/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.shipindia.com/list2.asp?mid=26&lid=2&menuid=68	ship_info.json | ship_info.xml
+L	dns	http://www.shipops.oregonstate.edu/ops/wecoma/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.shipwreck.net/rvo	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sio.rssi.ru/riftn.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sio.rssi.ru/shtockn.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sio.rssi.ru/vitiazn.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sjofartsverket.se/default____603.aspx	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.sjofartsverket.se/templates/SFVXPage____1077.aspx	ship_info.json | ship_info.xml
+L	dns	http://www.skio.peachnet.edu	ship_info.json | ship_info.xml
+L	dns	http://www.skio.peachnet.edu/resources/rvsavannah/	ship_info.json | ship_info.xml
+L	dns	http://www.smf-europe.fr/	ship_info.json | ship_info.xml
+L	dns	http://www.snf.affrc.go.jp/int/div/yoko/yoko.htm	ship_info.json | ship_info.xml
+L	dns	http://www.soc.soton.ac.uk/RVS/rvsmarine/home.html	ship_info.json | ship_info.xml
+L	dns	http://www.soc.soton.ac.uk/index.php	ship_info.json | ship_info.xml
+L	dns	http://www.soc.soton.ac.uk/soes/resources/boats/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/HURL/ROV_specs.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/HURL/facilities.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/HURL/hurl_pisces_V_specs.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/HURL/pisces_IV_specs.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/UMC/KOK/SCHED05.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/UMC/KiloMoana.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/UMC/RVKOK.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.soest.hawaii.edu/soest/about.facilities.html	ship_info.json | ship_info.xml
+L	dns	http://www.stennermarine.com	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.swan.ac.uk/bs/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.swan.ac.uk/bs/facilities/noctiluca/info.htm	ship_info.json | ship_info.xml
+L	dns	http://www.Thekairoscompany.com/	ship_info.json | ship_info.xml
+L	dns	http://www.thekairoscompany.com/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.tmbl.gu.se/geninfo/geninfo3.html	ship_info.json | ship_info.xml
+L	dns	http://www.tokyo-u-fish.ac.jp/English/facilities/ew11.html	ship_info.json | ship_info.xml
+L	dns	http://www.tokyo-u-fish.ac.jp/English/index-e.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.uef.fi/biologia/muikku	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.umces.edu/fleeta.htm	ship_info.json | ship_info.xml
+L	dns	http://www.umf.umu.se/gastforskare/fartyg_005.htm	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/cmsr/	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/cmsr/facilities/index.html	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/cmsr/index.htm	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/cmsr/seahawk.html	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/nurc/systems/rov.htm	ship_info.json | ship_info.xml
+L	dns	http://www.uncwil.edu/nurc/systems/rov_specs.pdf	ship_info.json | ship_info.xml
+L	dns	http://www.unif.febras.ru	ship_info.json | ship_info.xml
+L	dns	http://www.unif.febras.ru/en/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.usm.edu/gcrl/research_vessels/hermes.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.usm.edu/gcrl/research_vessels/tom_mcllwain.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.usm.edu/gcrl/research_vessels/tommy_munro.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.usm.edu/gcrl/site_map/flash.php	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.utm.csic.es/Gdc/garcia.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.utm.csic.es/Hesperides/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.utm.csic.es/Hesperides/actual/actual.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.utm.csic.es/gdc/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.utm.csic.es/nuevobio_caract.asp	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.uwm.edu/Dept/GLWI/	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.uwm.edu/Dept/GLWI/neeskay.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.vims.edu/facilities/vessels.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.vliz.be/En/Activ/zeeleeuw.htm	ship_info.json | ship_info.xml
+L	dns	http://www.wmlyc.com	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.wsm.szczecin.pl/eng/index.html	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ymparisto.fi/muikku	ship_info.json | ship_info.xml
+L	HTTP 404	http://www.ysfri.ac.cn/english/main-main.htm	ship_info.json | ship_info.xml
+L	HTTP 404	http://www1.kaiho.mlit.go.jp/MSA/msaE.html	ship_info.json | ship_info.xml
+L	dns	http://www2.uwsuper.edu/biology/LSRI/LLSmith/Llbroch.htm	ship_info.json | ship_info.xml
+L	dns	http://www2.uwsuper.edu/biology/LSRI/LSRI.htm	ship_info.json | ship_info.xml
+L	dns	http://wwwutmsi.zo.utexas.edu/	ship_info.json | ship_info.xml
+L	dns	http://wwwutmsi.zo.utexas.edu/index.htm	ship_info.json | ship_info.xml
+L	dns	http://wwwutmsi.zo.utexas.edu/institute/longhorn/katy.htm	ship_info.json | ship_info.xml
+L	dns	http://wwwutmsi.zo.utexas.edu/institute/longhorn/longhorn.htm	ship_info.json | ship_info.xml
+L	dns	http://wwwzoo.im.gda.pl/r/vdoktor.htm	ship_info.json | ship_info.xml
