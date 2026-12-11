@@ -37,7 +37,7 @@
   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
   <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">${navItems}</ul></div>
   </div></nav>
-  <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submission forms and accounts are coming soon; operators can update specs now with the <a class="alert-link" href="operators.html#specform-op-body">fillable PDF form</a>.</div>`;
+  <div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submissions are not open yet. To update a record now, use the <a class="alert-link" href="operators.html#specform-op-body">fillable PDF form</a> or email <a class="alert-link" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</div>`;
 
   /* Shared footer: constant labels only, built with createElement (no innerHTML, no data).
      Cite this points at about.html#license, where the existing suggested citation already lives. */
@@ -150,7 +150,7 @@
   const STATUS_CLASS=Object.freeze({Active:'text-bg-success',Listed:'text-bg-info',Probable:'text-bg-primary',Dormant:'text-bg-warning',Unconfirmed:'bg-body-secondary text-body border border-secondary rv-unverified','Under Construction':'text-bg-secondary',Retired:'text-bg-dark'});
   const normStatus=s=>{const t=s==null?'':String(s).trim();if(STATUS_LEVELS.includes(t))return t;const l=t.toLowerCase();if(l==='out of service'||l==='retired'||l==='scrapped'||l==='lost')return 'Retired';if(l==='under construction'||l==='in construction'||l==='building')return 'Under Construction';return 'Unconfirmed'};
   const isRetired=r=>normStatus(r&&r.status)==='Retired';
-  /* In service = neither retired nor still under construction. Fleet counts and the default directory filter use this. */
+  /* Not retired: neither retired nor still under construction. Includes Unconfirmed and Dormant. Fleet counts and the default directory filter use this. */
   /* Search keys for a ship's hull number ("R337" also matches "R 337" and "R-337") and its alternate spellings. */
   const hullKeys=v=>{const x=v&&v.hull!=null?String(v.hull).trim():'';if(!x)return [];const m=/^([A-Za-z]+)[\s-]*(\d+)$/.exec(x);return m?[x,m[1]+' '+m[2],m[1]+'-'+m[2]]:[x]};
   const nameVariants=v=>Array.isArray(v&&v.name_variants)?v.name_variants.filter(x=>x!=null).map(String):[];
@@ -360,7 +360,9 @@
   const qs=k=>new URLSearchParams(location.search).get(k);
   const fmt=n=>n==null?'':Number(n).toLocaleString();
   const TIER2=['imo','mmsi','cs','owner','operator','homeport','len','built','gt','berths','url'];/* rebuilt_year is optional context, not a completeness field */
-  const completeness=v=>Math.round(100*TIER2.filter(k=>v[k]!=null&&v[k]!=='').length/TIER2.length);
+  const registryFilled=v=>TIER2.filter(k=>v[k]!=null&&v[k]!=='').length;
+  const REGISTRY_FIELD_COUNT=TIER2.length;
+  const completeness=v=>Math.round(100*registryFilled(v)/REGISTRY_FIELD_COUNT);
   /* DOM builder for external data (R2R). Never parses HTML: strings become text nodes, attributes go through
      setAttribute, href/src always pass through safeUrl (dropped if unsafe), and on* attributes are refused. */
   const h=(tag,attrs,...kids)=>{
@@ -856,5 +858,5 @@
     return map;
   }
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,registryFilled,REGISTRY_FIELD_COUNT,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
 })();

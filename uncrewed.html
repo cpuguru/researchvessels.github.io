@@ -22,7 +22,7 @@
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Uncrewed platforms</h1>
 <p class="lead text-body-secondary">Gliders, AUVs, ROVs, uncrewed surface and aerial vehicles, profiling floats, deep-water moorings and other vehicles and observatories that work with, or instead of, a crewed research ship. This page counts what is in the registry, links to the filtered views, and gathers the related institutions, support ships and Resources.</p>
-<div class="alert alert-warning" role="note"><strong>Draft &ndash; unverified; corrections welcome at <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</strong> Counts come from public sources and show what the registry holds, not how many vehicles exist. A vehicle record can stand for a fleet.</div>
+<div class="alert alert-warning" role="note"><strong>Draft, unverified; corrections welcome at <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</strong> Counts come from public sources and show what the registry holds, not how many vehicles exist. A vehicle record can stand for a fleet.</div>
 <div id="u-root"><noscript><p>This page needs JavaScript to count the registry.</p></noscript><p class="text-body-secondary">Loading&hellip;</p></div>
 </main>
 <script>
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   card(suppVes.size,'Ships linked to vehicles',null),
   card(nat.length,'National-facility vehicles',null),
   card(con.length,'Contracted services',null)),
-  h('p',{class:'small text-body-secondary mt-2 mb-0'},'Uncrewed = remotely operated, supervised autonomous or fully autonomous. Crewed = crewed or minimally crewed. Vessels marked retired are left out, as on the vessels page. Records with no stated autonomy are counted as unknown and left out of both. Vessels with an uncrewed autonomy value: '+nVesUn+'. Crewed submersibles (HOV) count as crewed.')));
+  h('p',{class:'small text-body-secondary mt-2 mb-0'},'Uncrewed = remotely operated, supervised autonomous or fully autonomous. Crewed = crewed or minimally crewed. Vessel counts use the directory default, Not retired (includes unconfirmed and dormant). Ships under construction are left out too. Records with no stated autonomy are counted as unknown and left out of both. Vessels with an uncrewed autonomy value: '+nVesUn+'. Crewed submersibles (HOV) count as crewed.')));
  /* by class */
  const clsRows=RV.VEHICLE_CLASSES.filter(c=>c!=='ship').map(c=>{const pl=PL.filter(p=>p.platform_class===c),ve=VS.filter(v=>v.vehicle_class===c);return {c,pl:pl.length,ve:ve.length,un:pl.filter(p=>grp(p)==='uncrewed').length+ve.filter(v=>grp(v)==='uncrewed').length}}).filter(r=>r.pl+r.ve>0);
  const tb=h('tbody');clsRows.forEach(r=>tb.append(h('tr',{'data-class':r.c},h('th',{scope:'row',class:'fw-normal'},RV.VEHICLE_CLASS_LABELS[r.c]||r.c),h('td',{class:'text-end'},String(r.pl)),h('td',{class:'text-end'},String(r.ve)),h('td',{class:'text-end'},String(r.un)),
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const per=new Map();PL.filter(p=>grp(p)==='uncrewed').forEach(p=>{const seen=new Set();P.operatorsOf(p).forEach(a=>{const r=P.instRoot(a.institution_id);if(r&&!seen.has(r.institution_id)){seen.add(r.institution_id);per.set(r.institution_id,(per.get(r.institution_id)||0)+1)}})});
  const top=[...per.entries()].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]))).slice(0,14);
  kids.push(h('section',{class:'mb-4','aria-labelledby':'u-ins-h'},h('h2',{class:'h4 mb-3',id:'u-ins-h'},'Institutions and groups with uncrewed platforms'),
-  h('ul',{class:'list-unstyled row row-cols-1 row-cols-md-2 mb-2',id:'u-inst'},top.map(([id,n])=>{const i=P.findInst(id);return h('li',{class:'col','data-inst':id},h('a',{href:P.instHref(id)},i?i.name:id),h('span',{class:'small text-body-secondary ms-1'},'\u2013 '+n+' uncrewed platform'+(n===1?'':'s')))})),
+  h('ul',{class:'list-unstyled row row-cols-1 row-cols-md-2 mb-2',id:'u-inst'},top.map(([id,n])=>{const i=P.findInst(id);return h('li',{class:'col','data-inst':id},h('a',{href:P.instHref(id)},i?i.name:id),h('span',{class:'small text-body-secondary ms-1'},', '+n+' uncrewed platform'+(n===1?'':'s')))})),
   h('p',{class:'small mb-0'},h('a',{href:'institution.html'},'All institutions and groups'),' (nested, by country)')));
  /* support ships */
  const byShip=new Map();supp.forEach(({p,e})=>{const k=String(e.vessel_id);if(!byShip.has(k))byShip.set(k,[]);byShip.get(k).push(p)});lrIds.forEach(id=>{if(!byShip.has(id))byShip.set(id,[])});
@@ -69,16 +69,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  const ships=[...byShip.entries()].filter(([id])=>own(VB,id)).sort((a,b)=>b[1].length-a[1].length||VB[a[0]].name.localeCompare(VB[b[0]].name));
  kids.push(h('section',{class:'mb-4','aria-labelledby':'u-shp-h'},h('h2',{class:'h4 mb-3',id:'u-shp-h'},'Ships that launch and recover vehicles'),
   h('p',{class:'small text-body-secondary'},'Each ship page lists the vehicles it supports; each vehicle page lists its support ships. Both come from the same list, and entries not yet confirmed against a source are flagged.'),
-  h('ul',{class:'list-unstyled row row-cols-1 row-cols-md-2 mb-0',id:'u-ships'},ships.map(([id,L])=>h('li',{class:'col','data-vessel':id},h('a',{href:RV.vesselHref(id)},VB[id].name),h('span',{class:'small text-body-secondary ms-1'},'\u2013 '+(L.length?L.length+' vehicle record'+(L.length===1?'':'s'):'launch-and-recovery details only')))))));
+  h('ul',{class:'list-unstyled row row-cols-1 row-cols-md-2 mb-0',id:'u-ships'},ships.map(([id,L])=>h('li',{class:'col','data-vessel':id},h('a',{href:RV.vesselHref(id)},VB[id].name),h('span',{class:'small text-body-secondary ms-1'},', '+(L.length?L.length+' vehicle record'+(L.length===1?'':'s'):'launch-and-recovery details only')))))));
  /* access */
  const progs=new Map();nat.forEach(p=>{const k=(P.accessOf(p).program)||'National facility';progs.set(k,(progs.get(k)||0)+1)});
  kids.push(h('section',{class:'mb-4','aria-labelledby':'u-acc-h'},h('h2',{class:'h4 mb-3',id:'u-acc-h'},'How to get time or data'),
   h('p',{class:'small text-body-secondary'},'Each platform page has an Access section: whether it is a national facility, whether it is a contracted commercial service, and how to ask. Filled in so far for '+PL.filter(p=>P.accessOf(p)).length+' of '+PL.length+' records, only where a public page says so.'),
-  h('ul',{class:'mb-0',id:'u-prog'},[...progs.entries()].map(([k,n])=>h('li',null,k,h('span',{class:'small text-body-secondary ms-1'},'\u2013 '+n+' platform record'+(n===1?'':'s')))),con.length?h('li',null,'Contracted commercial service',h('span',{class:'small text-body-secondary ms-1'},'\u2013 '+con.map(p=>p.display_name||p.name).join(', '))):null)));
+  h('ul',{class:'mb-0',id:'u-prog'},[...progs.entries()].map(([k,n])=>h('li',null,k,h('span',{class:'small text-body-secondary ms-1'},', '+n+' platform record'+(n===1?'':'s')))),con.length?h('li',null,'Contracted commercial service',h('span',{class:'small text-body-secondary ms-1'},', '+con.map(p=>p.display_name||p.name).join(', '))):null)));
  /* map + forms */
  kids.push(h('section',{class:'mb-4','aria-labelledby':'u-more-h'},h('h2',{class:'h4 mb-3',id:'u-more-h'},'Maps and forms'),h('ul',{class:'mb-0'},
-  h('li',null,h('a',{href:'map.html?layer=uncrewed'},'Map of active uncrewed deployments'),' \u2013 IOOS Glider DAC positions and Argo floats, kept separate from the historical ship positions.'),
-  h('li',null,h('a',{href:P.VCF_HREF()},'Uncrewed Vehicle Condition Form'),' \u2013 printable pre-deployment checklist for AUVs, gliders, USVs, ROVs and floats. Nothing is sent anywhere.'),
+  h('li',null,h('a',{href:'map.html?layer=uncrewed'},'Map of active uncrewed deployments'),': IOOS Glider DAC positions and Argo floats, kept separate from the historical ship positions.'),
+  h('li',null,h('a',{href:P.VCF_HREF()},'Uncrewed Vehicle Condition Form'),': printable pre-deployment checklist for AUVs, gliders, USVs, ROVs and floats. Nothing is sent anywhere.'),
   h('li',null,h('a',{href:'platforms.html'},'All platforms beyond ships'),' \u00b7 ',h('a',{href:'vessels.html'},'Vessel directory'),' with the Crewed / Uncrewed / All switch.'))));
  /* resources */
  const RG=((window.RV_RESOURCES||{}).research_links||[]).filter(g=>g&&/^(Uncrewed|Profiling floats)/.test(String(g.group)));
