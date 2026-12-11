@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!v){el.replaceChildren();const h=document.createElement('h1');h.textContent='Vessel not found';const p=document.createElement('p');const a=document.createElement('a');a.href='vessels.html';a.textContent='Back to the directory';p.append('No vessel with ID ',id,'. ',a,'.');el.append(h,p);return}
  document.title=v.name+' · ResearchVessels.org';
  const cr=RV.cruisesFor(id),P=(window.RV_POSITIONS?RV_POSITIONS.points:[]).filter(p=>p[0]===id);
- const comp=RV.completeness(v),h=RV.h;
+ const filled=RV.registryFilled(v),fieldN=RV.REGISTRY_FIELD_COUNT,h=RV.h;
  const R2=RV.r2rFor(id),R2P=(window.RV_R2R&&RV_R2R.ports)||{};
  /* R2R port calls: placed by RV.resolvePort (existing berth, else WPI via the accepted crosswalk, else R2R/project supplement). */
  const calls={};if(R2)R2.cr.forEach(c=>[c.dport,c.aport].forEach(pid=>{
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-2">${rowHtml('Status',statusHtml)}${row('Owner',v.owner)}${row('Operator',v.operator)}${rowHtml('Homeport',homeHtml)}${row('Flag / country',v.country)}${rowHtml('Schedule',schedHtml)}${rowHtml('R2R',r2rLink)}</dl>
    <p class="small text-body-secondary mb-0">Owner, operator, home port and flag are listed with the dates they applied and the source for each.</p></div></section></div>
   <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity &amp; specs</h2><dl class="row mb-2" id="specs-dl">${row('IMO',v.imo)}${row('MMSI',v.mmsi)}${row('Former MMSI',typeof v.mmsi_former==='string'?v.mmsi_former:'')}${row('Call sign',v.cs)}${row('Former call sign',typeof v.cs_former==='string'?v.cs_former:'')}${rowHtml('ICES platform code',icesHtml)}${rowHtml('Former ICES platform code',icesFormerHtml)}${rowHtml('WOD platform code',wodHtml)}${row('Hull number',v.hull)}${row('Also written',RV.nameVariants(v).join('; '))}${row('Length',v.len?v.len+' m':'')}${row('Year built',v.built)}${rowHtml('Rebuilt',rebuiltHtml)}${row('Gross tonnage',v.gt)}${row('Science berths',v.berths)}${rowHtml('Website',webHtml)}${rowHtml('Wikipedia',wp?`<a href="${e(wp)}"${RV.extAttrs(wp)}>article</a>`:'')}${rowHtml('Wikidata',wdHref?`<a href="${e(wdHref)}"${RV.extAttrs(wdHref)}>${e(qid)}</a>`:'')}${row('Legacy ID',v.rvorg?'researchvessels.org shipID '+v.rvorg:'')}${row('Registry ID',v.id)}${row('Autonomy',v.autonomy)}${row('Autonomy basis',v.autonomy_basis)}${row('Vehicle class',v.vehicle_class&&v.vehicle_class!=='ship'?v.vehicle_class:'')}</dl>
-   <p class="small text-body-secondary mb-0">Record completeness: <strong>${comp}%</strong> of key fields.${srcHtml}</p></div></section></div>
+   <p class="small text-body-secondary mb-0">Registry fields filled: <strong>${filled} of ${fieldN}</strong> (not a check of accuracy).${srcHtml}</p></div></section></div>
  </div>
  <div id="rv-schedule" class="rv-anchor mt-4" data-rv-menu="schedule"></div>
  <div id="vx-sourced-specs" class="rv-anchor rv-sourced-specs"></div>

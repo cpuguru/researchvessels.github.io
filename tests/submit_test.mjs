@@ -61,7 +61,8 @@ ok('operators page hosts the online form beside the PDF card and the closed noti
   &&/id="rv-submit-send"[^>]*\bdisabled\b/.test(operatorsHtml)
   &&operatorsHtml.includes('aria-disabled="true"')
   &&operatorsHtml.includes('The Core profile and spec builder stay on your device')
-  &&operatorsHtml.includes('The online form below sends what you submit to ResearchVessels.org for review')
+  &&operatorsHtml.includes('Planned: once submissions open, an approved suggestion would update the public record')
+  &&!operatorsHtml.includes('The online form below sends what you submit')
   &&!/Nothing you enter here is sent/.test(operatorsHtml)
   &&!DASH.test(operatorsHtml)
   &&!/submit[\s\S]{0,200}innerHTML/.test(operatorsHtml));
@@ -124,7 +125,8 @@ ok('online form renders with closed notice, labels, and #submit selected for Atl
   &&rendered.home==='Home'
   &&rendered.btnDisabled&&rendered.btnAria==='true'&&rendered.flag
   &&/Core profile and spec builder stay on your device/.test(rendered.banner)
-  &&/online form below sends what you submit/.test(rendered.banner)
+  &&/once submissions open, an approved suggestion would update/.test(rendered.banner)
+  &&!/online form below sends what you submit/.test(rendered.banner)
   &&!/Nothing you enter here is sent/.test(rendered.banner),rendered);
 
 await ev(`document.getElementById('submit').scrollIntoView({block:'start'})`);

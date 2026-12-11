@@ -93,7 +93,7 @@ ok('Okeanos links Discoverer MV-0262 and no longer says "not in the registry yet
 
 /* counts */
 await nav('fleet.html',3500);
-ok('fleet KPIs say "in service"',/in service/.test(await ev(`document.getElementById('kpis')?.innerText||''`)));
+ok('fleet KPIs say not retired, including unconfirmed and dormant',/not retired \(includes unconfirmed and dormant\)/.test(await ev(`document.getElementById('kpis')?.innerText||''`)));
 await nav('index.html',3000);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
  const n=document.querySelector('#stat-vessels .rv-stat')?.textContent;if(!n)throw new Error('stat-vessels not rendered');

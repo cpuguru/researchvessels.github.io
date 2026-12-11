@@ -135,7 +135,7 @@
     });
     return L;
   };
-  const DRAFT_TEXT='Draft \u2013 unverified; corrections welcome at ';
+  const DRAFT_TEXT='Draft, unverified; corrections welcome at ';
   function mailLink(subject,text){
     const a=document.createElement('a');
     a.setAttribute('href','mailto:ships@oceandata.org'+(subject?'?subject='+encodeURIComponent(String(subject).slice(0,120)):''));

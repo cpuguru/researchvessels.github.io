@@ -1747,7 +1747,6 @@ def page_html(cat: Catalog, vid: str) -> str:
         ("Autonomy basis", esc(vessel.get("autonomy_basis")) if vessel.get("autonomy_basis") else ""),
     ]
     filled = sum(1 for key in TIER2 if vessel.get(key) not in (None, ""))
-    complete = round(100 * filled / len(TIER2))
     src_shown = sources_line(vessel)
     src_html = f" Sources: {esc(src_shown)}." if src_shown else ""
 
@@ -2013,7 +2012,7 @@ def page_html(cat: Catalog, vid: str) -> str:
   </ul></li>
  </ul></div>
 </div></nav>
-<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submission forms and accounts are coming soon; operators can update specs now with the <a class="alert-link" href="/operators.html#specform-op-body">fillable PDF form</a>.</div>
+<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submissions are not open yet. To update a record now, use the <a class="alert-link" href="/operators.html#specform-op-body">fillable PDF form</a> or email <a class="alert-link" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</div>
 <main id="content" class="container py-4 flex-grow-1">
 <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="/vessels.html">Vessel directory</a></li><li class="breadcrumb-item active" aria-current="page">{esc(name)}</li></ol></nav>
 <h1 class="mb-2">{esc(name)}</h1>
@@ -2023,7 +2022,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <div class="row g-4">
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-0">{dl_rows(who_rows)}</dl></div></section></div>
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity and specs</h2><dl class="row mb-2">{dl_rows(id_rows)}</dl>
- <p class="small text-body-secondary mb-0">Record completeness: <strong>{complete}%</strong> of key registry fields.{src_html}</p>
+ <p class="small text-body-secondary mb-0">Registry fields filled: <strong>{filled} of {len(TIER2)}</strong> (not a check of accuracy).{src_html}</p>
  </div></section></div>
 </div>
 {schedule_block}{r2r_catalog_block}

@@ -27,9 +27,9 @@
 <div class="col-12 col-md-6 col-lg-3"><label class="form-label fw-semibold small mb-1" for="agency">…or ships with cruises funded by</label><select class="form-select" id="agency"><option value="">(choose an agency)</option></select></div></div>
 <p class="small text-body-secondary mb-3" id="fleetNote" hidden></p>
 <div class="row g-3" id="kpis"></div>
-<h2 class="h4 mt-5 mb-3">Cruises per year <span class="small text-body-secondary fw-normal" id="cap"></span></h2>
+<h2 class="h4 mt-5 mb-3">Legacy cruises per year, 1991 to 2015 <span class="small text-body-secondary fw-normal" id="cap"></span></h2>
 <div class="card"><div class="card-body">
-<div class="bars" id="bars" role="group" aria-label="Cruises per year. Each bar is a button. Press Enter or Space to filter the ship list to that year."></div>
+<div class="bars" id="bars" role="group" aria-label="Legacy cruises per year, 1991 to 2015. Each bar is a button. Press Enter or Space to filter the ship list to that year."></div>
 <div class="small text-body-secondary d-flex justify-content-between" id="barlab"></div>
 <div class="row g-2 align-items-end mt-3" id="yearFilter">
 <div class="col-6 col-sm-auto"><label class="form-label fw-semibold small mb-1" for="fromYear">From year</label><select class="form-select" id="fromYear"></select></div>
@@ -58,7 +58,7 @@
 <span class="small text-body-secondary" id="shipPage" aria-live="polite"></span>
 <button type="button" class="btn btn-sm btn-outline-secondary" id="shipNext">Next</button>
 </nav>
-<div class="alert alert-info small mt-3" role="note">Cruise counts come from the legacy schedule database (1990-2015); new cruises will come from operator updates and UNOLS, R2R, and NOAA feeds. Agency names are shown as recorded and still need normalizing (e.g., NSF, NSF/OCE/BIO). The legacy site's FAQ says NOAA asked for its upcoming schedules to be suppressed, which likely explains why NOAA counts stop in the early 2000s.</div>
+<div class="alert alert-info small mt-3" role="note">Cruise counts on this chart are legacy cruises from 1991 to 2015. The source data starts in late 1990 (one cruise begins on 18 December 1990), and that row is not drawn on this chart. New cruises will come from operator updates and UNOLS, R2R, and NOAA feeds. Agency names are shown as recorded and still need normalizing (e.g., NSF, NSF/OCE/BIO). The legacy site's FAQ says NOAA asked for its upcoming schedules to be suppressed, which likely explains why NOAA counts stop in the early 2000s.</div>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -149,12 +149,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   const base=agency?V.filter(v=>(C[v.id]||[]).some(r=>r[ai]===agency)&&inFleet(v)):showOrg?V.filter(v=>(mem?true:v[k])&&inFleet(v)):V.filter(v=>v[k]===o&&inFleet(v));
   const ships=base.filter(v=>!active||matching(v,agency,from,to,true).length>0);
   const note=$('fleetNote');if(mem&&mem.description){note.hidden=false;note.textContent=mem.description}else{note.hidden=true;note.textContent=''}
-  $('cap').textContent=(agency?'· cruises funded by '+agency:'· all legacy cruises for these ships')+(mem?' · '+mem.label:'')+(active?(from===to?' · '+from:' · '+from+' to '+to):'');
+  $('cap').textContent=(agency?'· cruises funded by '+agency:'')+(mem?' · '+mem.label:'')+(active?(from===to?' · '+from:' · '+from+' to '+to):'');
   const now=2026,ages=ships.map(v=>+v.built).filter(x=>x>1850).map(x=>now-x),act=ships.filter(v=>RV.isInService(v)).length,ver=ships.filter(v=>v.status==='Active'||v.status==='Listed').length;
   const avgc=ships.length?Math.round(ships.reduce((s,v)=>s+RV.completeness(v),0)/ships.length):0;
   const rs=ships.flatMap(v=>matching(v,agency,from,to,active));
   const chartRows=base.flatMap(v=>(C[v.id]||[]).filter(r=>!agency||r[ai]===agency));
-  const kpis=[[ships.length,'ships'],[act,'in service (not retired or under construction)'],[ver,'active or listed (verified)'],[ages.length?Math.round(ages.reduce((s,x)=>s+x,0)/ages.length)+' yrs':'n/a','average age'],[avgc+'%','average record completeness'],[rs.length.toLocaleString(),active?'legacy cruises in range':'legacy cruises'],[ships.filter(v=>v.ais).length,'AIS-queryable']];
+  const kpis=[[ships.length,'ships'],[act,'not retired (includes unconfirmed and dormant)'],[ver,'active or listed (verified)'],[ages.length?Math.round(ages.reduce((s,x)=>s+x,0)/ages.length)+' yrs':'n/a','average age'],[avgc+'%','average record completeness'],[rs.length.toLocaleString(),active?'legacy cruises in range':'legacy cruises'],[ships.filter(v=>v.ais).length,'AIS-queryable']];
   $('kpis').replaceChildren(...kpis.map(([n,l])=>h('div',{class:'col-6 col-md-4 col-xl-2'},h('div',{class:'card h-100'},h('div',{class:'card-body'},h('div',{class:'rv-stat'},String(n)),h('div',{class:'small text-body-secondary'},l))))));
   const by={};chartRows.forEach(r=>{const y=yearOf(r);if(y>=Y0&&y<=Y1)by[String(y)]=(by[String(y)]||0)+1});
   const mx=Math.max(1,...YS.map(y=>by[y]||0)),key=(agency||'')+'|'+k+'|'+(showOrg?ALL:o)+'|'+(mem?mem.id:'');
