@@ -1,0 +1,636 @@
+/* Ship map PROTOTYPE (map_prototype.html). Not linked from the nav.
+   Data: data/map_prototype.json (tools/build_map_prototype.py), plus, only when their layer or control is used,
+   data/cruise_lines.json, data/ais_tracks/daily.json and data/uncrewed_deployments.json.
+   MapLibre GL JS 5.x: built-in GeoJSON clustering, globe projection. No build step, no other libraries.
+   Security: every file is treated as untrusted. Records are rebuilt with validated ids, numbers and dates.
+   DOM text is set with RV.h (text nodes) or textContent only; links go through RV.safeUrl inside RV.h.
+   Map events resolve back to the sanitized record by numeric index, so nothing from rendered feature
+   properties reaches the DOM. */
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const RVh=(t,a,...k)=>window.RV.h(t,a,...k);
+  const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+  const VID=/^MV-\d{4}$/, DAY=/^\d{4}-\d{2}-\d{2}$/;
+  const num=x=>typeof x==='number'&&isFinite(x);
+  const okLL=(lon,lat)=>num(lon)&&num(lat)&&Math.abs(lon)<=180&&Math.abs(lat)<=90;
+  const plain=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n||200);
+  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmtDay=d=>DAY.test(d)?(+d.slice(8,10))+' '+MONTHS[+d.slice(5,7)-1]+' '+d.slice(0,4):'';
+  const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
+  const FONT=['Noto Sans Regular'];
+  const REC={
+    r:{label:'Recent position',fill:'#1a9850',stroke:'#ffffff'},
+    s:{label:'Older position',fill:'#f2b01e',stroke:'#3b2f00'},
+    n:{label:'No position, shown at home port',fill:'#ffffff',stroke:'#d73027'}
+  };
+  const SRC={w:'Worldwide AIS position data, 2021 to 2025 (simplified)',u:'US waters AIS (Marine Cadastre, BOEM/NOAA), simplified',h:'Historic daily weather report positions, 2008 to 2014'};
+  const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- state ---------- */
+  const S={rows:[],byId:Object.create(null),meta:null,map:null,styleReady:false,
+    showShips:true,showHome:true,showRetired:false,depth:false,tracks:false,plat:false,gl:true,ar:true,
+    globe:false,spin:false,selected:-1,area:null,
+    tracksFC:null,tracksRecs:[],platRecs:[],platFC:null,
+    daily:null,dailyP:null,day:-1,playing:false,speed:7,lastFrame:0,acc:0,
+    lastFocus:null,activeOpt:-1,matches:[]};
+
+  /* ---------- marker icons (shape plus color, so color is never the only cue) ---------- */
+  function drawSym(ctx,kind,s){
+    const c=s/2;ctx.lineJoin='round';
+    if(kind==='r'){ctx.beginPath();ctx.arc(c,c,s*0.34,0,Math.PI*2);ctx.fillStyle=REC.r.fill;ctx.fill();ctx.lineWidth=s*0.1;ctx.strokeStyle=REC.r.stroke;ctx.stroke()}
+    else if(kind==='s'){ctx.beginPath();ctx.moveTo(c,s*0.12);ctx.lineTo(s*0.88,s*0.84);ctx.lineTo(s*0.12,s*0.84);ctx.closePath();ctx.fillStyle=REC.s.fill;ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle=REC.s.stroke;ctx.stroke()}
+    else if(kind==='n'){ctx.beginPath();ctx.moveTo(c,s*0.1);ctx.lineTo(s*0.9,c);ctx.lineTo(c,s*0.9);ctx.lineTo(s*0.1,c);ctx.closePath();ctx.fillStyle=REC.n.fill;ctx.fill();ctx.lineWidth=s*0.14;ctx.strokeStyle=REC.n.stroke;ctx.stroke()}
+    else if(kind==='c'){ctx.beginPath();ctx.arc(c,c,s*0.42,0,Math.PI*2);ctx.fillStyle='#0b5fa5';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
+    else if(kind==='d'){ctx.beginPath();ctx.moveTo(c,s*0.08);ctx.lineTo(s*0.82,s*0.9);ctx.lineTo(c,s*0.7);ctx.lineTo(s*0.18,s*0.9);ctx.closePath();ctx.fillStyle='#5b2a86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
+    else if(kind==='g'){ctx.fillStyle='#6a3d9a';ctx.strokeStyle='#ffffff';ctx.lineWidth=s*0.1;ctx.fillRect(s*0.2,s*0.2,s*0.6,s*0.6);ctx.strokeRect(s*0.2,s*0.2,s*0.6,s*0.6)}
+    else if(kind==='a'){ctx.beginPath();ctx.arc(c,c,s*0.22,0,Math.PI*2);ctx.fillStyle='#0e7c86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
+  }
+  function iconData(kind,px){
+    const cv=document.createElement('canvas');cv.width=cv.height=px;
+    const ctx=cv.getContext('2d');drawSym(ctx,kind,px);
+    return ctx.getImageData(0,0,px,px);
+  }
+  function legendSym(kind){
+    const cv=document.createElement('canvas');const px=36;cv.width=cv.height=px;cv.className='mp-sym-cv';
+    drawSym(cv.getContext('2d'),kind,px);return cv;
+  }
+
+  /* ---------- data ---------- */
+  function cleanRows(raw){
+    if(!raw||typeof raw!=='object'||!Array.isArray(raw.v))return null;
+    const m=raw.meta&&typeof raw.meta==='object'?raw.meta:{};
+    const levels=Array.isArray(m.status_levels)?m.status_levels.map(x=>plain(x,40)):['Active','Listed','Probable','Dormant','Unconfirmed','Under Construction','Retired'];
+    const rows=[];
+    for(const r of raw.v.slice(0,5000)){
+      if(!r||typeof r!=='object'||!VID.test(String(r.id))||own(S.byId,r.id))continue;
+      const o={i:rows.length,id:String(r.id),n:plain(r.n,120)||String(r.id),status:levels[Number.isInteger(r.s)?r.s:4]||'Unconfirmed',
+        imo:/^\d{7}$/.test(String(r.imo||''))?String(r.imo):'',mmsi:/^\d{9}$/.test(String(r.mmsi||''))?String(r.mmsi):'',
+        cs:plain(r.cs,20),c:plain(r.c,60),op:plain(r.op,160),hp:plain(r.hp,120),
+        alt:Array.isArray(r.alt)?r.alt.slice(0,12).map(x=>plain(x,120)).filter(Boolean):[],
+        r:r.r==='r'||r.r==='s'?r.r:'n',p:null,h:null,sc:null,r2r:null,pc:[],l:Array.isArray(r.l)?r.l.filter(x=>['t','a','s'].includes(x)):[],
+        af:/^data\/ais_tracks\/tracks\/MV-\d{4}_IMO\d{7}\.json$/.test(String(r.af||''))?String(r.af):'',
+        r2u:/^https:\/\/www\.rvdata\.us\/[A-Za-z0-9/_.%-]{1,200}$/.test(String(r.r2u||''))?String(r.r2u):''};
+      if(Array.isArray(r.p)&&okLL(r.p[0],r.p[1])&&DAY.test(String(r.p[2]))&&own(SRC,r.p[3]))o.p={lon:r.p[0],lat:r.p[1],day:String(r.p[2]),src:r.p[3]};
+      else o.r='n';
+      if(Array.isArray(r.h)&&okLL(r.h[0],r.h[1]))o.h={lon:r.h[0],lat:r.h[1],name:plain(r.h[2],120)};
+      if(r.sc&&typeof r.sc==='object'){
+        const e=x=>Array.isArray(x)?{t:plain(x[0],200),a:DAY.test(String(x[1]))?String(x[1]):'',b:DAY.test(String(x[2]))?String(x[2]):'',st:plain(x[3],20)}:null;
+        o.sc={n:Number.isInteger(r.sc.n)?r.sc.n:0,next:(r.sc.next||[]).map(e).filter(Boolean),recent:(r.sc.recent||[]).map(e).filter(Boolean)};
+      }
+      if(r.r2r&&typeof r.r2r==='object'&&Array.isArray(r.r2r.last)){
+        o.r2r={n:Number.isInteger(r.r2r.n)?r.r2r.n:0,last:r.r2r.last.slice(0,3).filter(Array.isArray).map(x=>({id:plain(x[0],30),t:plain(x[1],200),a:DAY.test(String(x[2]))?String(x[2]):'',b:DAY.test(String(x[3]))?String(x[3]):'',dp:plain(x[4],80),ap:plain(x[5],80)}))};
+      }
+      if(Array.isArray(r.pc))o.pc=r.pc.slice(0,6).filter(Array.isArray).map(x=>({name:plain(x[0],80),day:DAY.test(String(x[1]))?String(x[1]):''})).filter(x=>x.name);
+      o.key=[o.n,...o.alt].map(x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join('|');
+      rows.push(o);S.byId[o.id]=o;
+    }
+    const counts=m.counts&&typeof m.counts==='object'?m.counts:{};
+    return {rows,meta:{latest:DAY.test(String(m.latest_position_date))?String(m.latest_position_date):'',recentDays:Number.isInteger(m.recent_days)?m.recent_days:7,counts}};
+  }
+  function shipFC(){
+    const f=[];
+    for(const o of S.rows){
+      if(o.status==='Retired'&&!S.showRetired)continue;
+      let at=o.p;
+      if(!at){if(!S.showHome||!o.h)continue;at=o.h}
+      f.push({type:'Feature',id:o.i,geometry:{type:'Point',coordinates:[at.lon,at.lat]},properties:{i:o.i,r:o.r,n:o.n}});
+    }
+    return {type:'FeatureCollection',features:f};
+  }
+  const onMap=o=>!!(o&&(o.p||o.h&&S.showHome)&&(o.status!=='Retired'||S.showRetired));
+  const where=o=>o.p?{lon:o.p.lon,lat:o.p.lat}:o.h?{lon:o.h.lon,lat:o.h.lat}:null;
+
+  /* ---------- map layers (re-added after every style load, e.g. a theme switch) ---------- */
+  function addIcons(map){
+    for(const k of ['r','s','n','d','g','a'])if(!map.hasImage('ic-'+k))map.addImage('ic-'+k,iconData(k,44),{pixelRatio:2});
+  }
+  function firstSymbol(map){const L=map.getStyle().layers||[];const x=L.find(l=>l.type==='symbol');return x?x.id:undefined}
+  function addLayers(){
+    const map=S.map;if(!map)return;
+    addIcons(map);
+    const theme=document.documentElement.getAttribute('data-bs-theme')==='dark'?'dark':'light';
+    const halo=theme==='dark'?'#111827':'#ffffff',ink=theme==='dark'?'#f3f4f6':'#0f1e2e';
+    /* GEBCO_2026 relief: local z0 to z4 tiles already in assets/gebco (same files the home globe uses). */
+    if(!map.getSource('gebco')){
+      const base=new URL('assets/gebco/',location.href).href;
+      map.addSource('gebco',{type:'raster',tiles:[base+'{z}/{x}/{y}.jpg'],tileSize:256,minzoom:0,maxzoom:4,attribution:'Bathymetry: GEBCO_2026 Grid, GEBCO Compilation Group (2026)'});
+      map.addLayer({id:'gebco',type:'raster',source:'gebco',layout:{visibility:S.depth?'visible':'none'},paint:{'raster-saturation':-0.35,'raster-contrast':-0.2,'raster-brightness-min':0.22,'raster-fade-duration':0}},map.getLayer('water')?'water':firstSymbol(map));
+    }
+    if(!map.getSource('tracks')){
+      map.addSource('tracks',{type:'geojson',data:S.tracksFC||{type:'FeatureCollection',features:[]}});
+      map.addLayer({id:'tracks',type:'line',source:'tracks',layout:{visibility:S.tracks?'visible':'none','line-cap':'round'},paint:{'line-color':['match',['get','lv'],'A','#0f9d8a','#0b5fa5'],'line-width':['interpolate',['linear'],['zoom'],1,1.2,8,2.5],'line-opacity':0.8}});
+    }
+    if(!map.getSource('area')){
+      map.addSource('area',{type:'geojson',data:areaFC()});
+      map.addLayer({id:'area',type:'line',source:'area',paint:{'line-color':'#b01f68','line-width':2,'line-dasharray':[2,1]}});
+    }
+    if(!map.getSource('plat')){
+      map.addSource('plat',{type:'geojson',data:S.platFC||{type:'FeatureCollection',features:[]},cluster:true,clusterRadius:40,clusterMaxZoom:6});
+      const vis=S.plat?'visible':'none';
+      map.addLayer({id:'plat-cl',type:'circle',source:'plat',filter:['has','point_count'],layout:{visibility:vis},paint:{'circle-color':'#0e7c86','circle-opacity':0.75,'circle-radius':['step',['get','point_count'],11,50,15,300,20],'circle-stroke-color':'#ffffff','circle-stroke-width':1.5}});
+      map.addLayer({id:'plat-cl-n',type:'symbol',source:'plat',filter:['has','point_count'],layout:{visibility:vis,'text-field':['get','point_count_abbreviated'],'text-font':FONT,'text-size':11,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
+      map.addLayer({id:'plat-pt',type:'symbol',source:'plat',filter:['!',['has','point_count']],layout:{visibility:vis,'icon-image':['match',['get','k'],'g','ic-g','ic-a'],'icon-allow-overlap':true}});
+    }
+    if(!map.getSource('ships')){
+      map.addSource('ships',{type:'geojson',data:shipFC(),cluster:true,clusterRadius:42,clusterMaxZoom:11,
+        clusterProperties:{r:['+',['case',['==',['get','r'],'r'],1,0]],s:['+',['case',['==',['get','r'],'s'],1,0]],n:['+',['case',['==',['get','r'],'n'],1,0]]}});
+      const vis=S.showShips&&S.day<0?'visible':'none';
+      map.addLayer({id:'cl',type:'circle',source:'ships',filter:['has','point_count'],layout:{visibility:vis},paint:{'circle-color':'#0b5fa5','circle-radius':['step',['get','point_count'],14,10,18,50,23,200,28],'circle-stroke-color':'#ffffff','circle-stroke-width':2}});
+      map.addLayer({id:'cl-n',type:'symbol',source:'ships',filter:['has','point_count'],layout:{visibility:vis,'text-field':['get','point_count_abbreviated'],'text-font':FONT,'text-size':12,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
+      map.addLayer({id:'pt-sel',type:'circle',source:'ships',filter:['==',['get','i'],S.selected],layout:{visibility:vis},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#b01f68','circle-stroke-width':3}});
+      map.addLayer({id:'pt',type:'symbol',source:'ships',filter:['!',['has','point_count']],layout:{visibility:vis,'icon-image':['match',['get','r'],'r','ic-r','s','ic-s','ic-n'],'icon-allow-overlap':true,'icon-ignore-placement':true,
+        'text-field':['step',['zoom'],'',6,['get','n']],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}});
+    }
+    if(!map.getSource('day')){
+      map.addSource('day',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addSource('trail',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      const vis=S.day>=0?'visible':'none';
+      map.addLayer({id:'day-trail',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2,'line-opacity':0.75}});
+      map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,'icon-image':'ic-d','icon-allow-overlap':true,'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}});
+    }
+    if(S.globe)setProj();
+    if(S.day>=0)renderDay();
+  }
+  function areaFC(){
+    const a=S.area;if(!a)return {type:'FeatureCollection',features:[]};
+    return {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[a.w,a.s],[a.e,a.s],[a.e,a.n],[a.w,a.n],[a.w,a.s]]]}}]};
+  }
+  const setVis=(ids,on)=>{if(!S.map)return;for(const id of ids)if(S.map.getLayer(id))S.map.setLayoutProperty(id,'visibility',on?'visible':'none')};
+  const SHIP_LAYERS=['cl','cl-n','pt','pt-sel'];
+  function refreshShips(){const src=S.map&&S.map.getSource('ships');if(src)src.setData(shipFC());updateLegendCounts();updateActive()}
+  function updateLegendCounts(){
+    const c={r:0,s:0,n:0};for(const o of S.rows)if(onMap(o))c[o.r]++;
+    document.querySelectorAll('#mp-legend [data-count]').forEach(el=>{const k=el.getAttribute('data-count');el.textContent='('+(c[k]||0).toLocaleString('en-US')+')'});
+  }
+  function updateActive(){
+    const parts=['Basemap'];
+    if(S.showShips)parts.push(S.day>=0&&S.daily?'Positions on '+dayLabel(S.day):'Vessel positions');
+    if(S.depth)parts.push('Ocean depth');
+    if(S.tracks)parts.push('Cruise tracks');
+    if(S.plat){const t=[S.gl?'gliders':'',S.ar?'Argo floats':''].filter(Boolean).join(' and ');parts.push('Uncrewed platforms'+(t?' ('+t+')':''))}
+    if(S.area)parts.push('Drawn area');
+    const host=$('mp-active-list');host.replaceChildren();
+    parts.forEach(p=>host.append(RVh('span',{class:'badge rounded-pill mp-chip'},p)));
+  }
+
+  /* ---------- tooltip (hover reveals names; no click needed) ---------- */
+  const tip=()=>$('mp-tip');
+  function showTip(point,lines){
+    const t=tip();t.replaceChildren();
+    lines.forEach((l,k)=>t.append(RVh(k?'div':'strong',{class:k?'small':''},l)));
+    t.hidden=false;
+    const W=$('mp-wrap').clientWidth,x=Math.min(point.x+14,W-t.offsetWidth-6);
+    t.style.left=Math.max(4,x)+'px';t.style.top=Math.max(4,point.y-t.offsetHeight-10)+'px';
+  }
+  function hideTip(){tip().hidden=true}
+  function recLine(o){
+    if(o.p)return (o.r==='r'?'Recent position':'Older position')+', '+fmtDay(o.p.day);
+    return 'No published position. Marker is at the home port'+(o.h&&o.h.name?' ('+o.h.name+')':'')+'.';
+  }
+
+  /* ---------- details panel (stays on the map) ---------- */
+  function section(title,...kids){return RVh('section',{class:'mb-3'},RVh('h3',{class:'h6 mb-1'},title),...kids)}
+  const dl=pairs=>RVh('dl',{class:'row small mb-0'},pairs.filter(p=>p[1]).map(([k,v])=>[RVh('dt',{class:'col-5 fw-normal text-body-secondary'},k),RVh('dd',{class:'col-7 mb-1'},v)]));
+  const na=t=>RVh('p',{class:'small text-body-secondary mb-0 fst-italic'},t);
+  function openPanel(title,body,keepFocus){
+    const p=$('mp-panel');
+    if(p.hidden&&!keepFocus)S.lastFocus=document.activeElement;
+    $('mp-panel-title').textContent=title;
+    $('mp-panel-body').replaceChildren(...body);
+    p.hidden=false;$('mp-wrap').classList.add('mp-panel-open');
+    if(!keepFocus)$('mp-panel-title').focus({preventScroll:true});
+  }
+  function closePanel(){
+    const p=$('mp-panel');if(p.hidden)return;
+    p.hidden=true;$('mp-wrap').classList.remove('mp-panel-open');
+    select(-1);
+    try{const u=new URL(location.href);u.searchParams.delete('ship');history.replaceState(null,'',u)}catch(e){}
+    const f=S.lastFocus;S.lastFocus=null;
+    if(f&&document.contains(f)&&typeof f.focus==='function')f.focus();
+  }
+  function select(i){
+    S.selected=i;
+    if(S.map&&S.map.getLayer('pt-sel'))S.map.setFilter('pt-sel',['==',['get','i'],i]);
+  }
+  function openShip(i,opt){
+    const o=S.rows[i];if(!o)return;
+    select(i);
+    try{const u=new URL(location.href);u.searchParams.set('ship',o.id);history.replaceState(null,'',u)}catch(e){}
+    const body=[];
+    const head=RVh('div',{class:'d-flex flex-wrap gap-2 align-items-center mb-2'},
+      RVh('span',{class:'small text-body-secondary'},'Registry status:'),window.RV.statusBadge(o.status));
+    body.push(head);
+    if(o.op||o.c)body.push(RVh('p',{class:'small mb-2'},[o.op,o.c].filter(Boolean).join(', ')));
+    /* Position */
+    const recBox=RVh('div',{class:'d-flex align-items-center gap-2 mb-1'},legendSym(o.p?o.r:'n'),RVh('span',{class:'fw-semibold'},o.p?(o.r==='r'?'Recent position':'Older position'):'No published position'));
+    const pos=[recBox];
+    if(o.p){
+      pos.push(dl([['Last position',fmtDay(o.p.day)],['Where',o.p.lat.toFixed(2)+', '+o.p.lon.toFixed(2)],['Source',SRC[o.p.src]]]));
+    }else if(o.h){
+      pos.push(na('No position in the published data. The marker sits at the home port'+(o.h.name?' ('+o.h.name+')':'')+'.'));
+    }else{
+      pos.push(na('No position and no home port coordinates, so this ship is not on the map.'));
+    }
+    if(o.status==='Retired'&&!S.showRetired&&(o.p||o.h))pos.push(na('Retired ships are hidden on the map. Turn on "Include retired ships" to see it.'));
+    pos.push(RVh('p',{class:'small mb-0 mt-1'},RVh('span',{class:'fw-semibold'},'Live AIS status: '),'not available yet. Positions on this map come from archive sets that end on '+fmtDay(S.meta.latest)+'.'));
+    body.push(section('Position',...pos));
+    body.push(section('Identifiers',(o.imo||o.mmsi||o.cs)?dl([['IMO',o.imo],['MMSI',o.mmsi],['Call sign',o.cs],['Home port',o.hp]]):na('No IMO, MMSI or call sign on record.')));
+    /* Cruises */
+    const cr=[];
+    if(o.sc){
+      const line=(lbl,e)=>{const when=[e.a?fmtDay(e.a)+(e.b&&e.b!==e.a?' to '+fmtDay(e.b):''):'date not published',e.st].filter(Boolean).join(', ');return RVh('li',null,RVh('span',{class:'text-body-secondary'},lbl+': '),(e.t||'Untitled entry')+' ('+when+')')};
+      const items=[...o.sc.next.map(e=>line('Next',e)),...o.sc.recent.slice(0,1).map(e=>line('Latest',e))];
+      if(items.length)cr.push(RVh('ul',{class:'small ps-3 mb-1'},items));
+      cr.push(RVh('p',{class:'small mb-1'},RVh('a',{href:'schedule.html?ship='+encodeURIComponent(o.id)},'All '+o.sc.n.toLocaleString('en-US')+' schedule entries')));
+    }
+    if(o.r2r&&o.r2r.last.length){
+      cr.push(RVh('p',{class:'small mb-1 fw-semibold'},'Latest R2R cruises ('+o.r2r.n.toLocaleString('en-US')+' in all)'));
+      cr.push(RVh('ul',{class:'small ps-3 mb-0'},o.r2r.last.map(c=>RVh('li',null,c.id+': '+(c.t||'cruise')+' ('+fmtDay(c.a)+(c.b&&c.b!==c.a?' to '+fmtDay(c.b):'')+')'+(c.dp||c.ap?', '+[c.dp,c.ap].filter(Boolean).join(' to '):'')))));
+    }
+    if(!cr.length)cr.push(na('No cruise schedule or R2R cruise data yet.'));
+    body.push(section('Cruises',...cr));
+    /* Port calls */
+    const pc=[RVh('p',{class:'small mb-1'},RVh('span',{class:'fw-semibold'},'Port calls from AIS: '),'not available yet.')];
+    if(o.pc.length){
+      pc.push(RVh('p',{class:'small mb-1 text-body-secondary'},'Ports from recent R2R cruises (departure and arrival):'));
+      pc.push(RVh('ul',{class:'small ps-3 mb-0'},o.pc.map(x=>RVh('li',null,x.name+(x.day?' ('+fmtDay(x.day)+')':'')))));
+    }
+    body.push(section('Port calls',...pc));
+    /* Data and links */
+    const links=[RVh('li',null,RVh('a',{href:'vessels/'+encodeURIComponent(o.id)+'.html'},'Full vessel page'))];
+    if(o.l.includes('t'))links.push(RVh('li',null,RVh('a',{href:'api/v1/tracks/'+encodeURIComponent(o.id)+'.geojson'},'Cruise tracks (GeoJSON)')));
+    if(o.af)links.push(RVh('li',null,RVh('a',{href:o.af},'Simplified AIS track, 2021 to 2025 (GeoJSON)')));
+    if(o.r2u)links.push(RVh('li',null,RVh('a',{href:o.r2u},'R2R vessel page')));
+    if(o.l.includes('t'))links.push(RVh('li',null,RVh('a',{href:'map.html?ship='+encodeURIComponent(o.id)},'Cruise tracks on the current map page')));
+    body.push(section('Data and links',RVh('ul',{class:'small ps-3 mb-0'},links)));
+    openPanel(o.n,body,opt&&opt.keepFocus);
+    if(opt&&opt.fly&&S.map&&onMap(o)){const w=where(o);S.map.flyTo({center:[w.lon,w.lat],zoom:Math.max(S.map.getZoom(),6),duration:reduceMotion?0:900})}
+  }
+  function listPanel(title,rows,note){
+    const sorted=rows.slice().sort((a,b)=>({r:0,s:1,n:2}[a.r]-{r:0,s:1,n:2}[b.r])||a.n.localeCompare(b.n));
+    const body=[];
+    if(note)body.push(RVh('p',{class:'small text-body-secondary'},note));
+    if(!sorted.length)body.push(na('No ships here with the current layer settings.'));
+    const ul=RVh('ul',{class:'list-unstyled mb-0 mp-list'});
+    for(const o of sorted.slice(0,300)){
+      const b=RVh('button',{type:'button',class:'btn btn-link btn-sm p-0 text-start'},o.n);
+      b.addEventListener('click',()=>openShip(o.i,{fly:true}));
+      ul.append(RVh('li',{class:'d-flex align-items-center gap-2 mb-1'},legendSym(o.r),b,RVh('span',{class:'small text-body-secondary'},o.p?fmtDay(o.p.day):'home port')));
+    }
+    body.push(ul);
+    if(sorted.length>300)body.push(na('Showing the first 300.'));
+    openPanel(title,body);
+  }
+
+  /* ---------- search ---------- */
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  function search(q){
+    const t=norm(q).replace(/^(imo|mmsi)\s*:?\s*/,'');
+    if(t.length<2)return [];
+    const digits=/^\d+$/.test(t);
+    const out=[];
+    for(const o of S.rows){
+      let sc=0;
+      if(digits){
+        if(o.imo===t||o.mmsi===t)sc=100;else if(o.imo.startsWith(t)||o.mmsi.startsWith(t))sc=60;
+      }else{
+        const n=norm(o.n);
+        if(n===t)sc=100;else if(n.startsWith(t))sc=80;else if(n.split(/[\s.'"-]+/).some(w=>w.startsWith(t)))sc=70;else if(o.key.includes(t))sc=50;
+        if(!sc&&o.cs&&norm(o.cs)===t)sc=90;
+      }
+      if(sc)out.push([sc+(onMap(o)?5:0)+(o.r==='r'?2:0),o]);
+    }
+    out.sort((a,b)=>b[0]-a[0]||a[1].n.localeCompare(b[1].n));
+    return out.slice(0,10).map(x=>x[1]);
+  }
+  function renderResults(){
+    const ul=$('mp-results'),q=$('mp-q');
+    ul.replaceChildren();
+    if(!S.matches.length){
+      if(norm(q.value).length>=2&&!S.picked){ul.append(RVh('li',{class:'list-group-item small text-body-secondary',role:'option','aria-disabled':'true',id:'mp-opt-none'},'No ship matches that name, IMO or MMSI.'));ul.hidden=false;q.setAttribute('aria-expanded','true')}
+      else{ul.hidden=true;q.setAttribute('aria-expanded','false')}
+      q.removeAttribute('aria-activedescendant');return;
+    }
+    S.matches.forEach((o,k)=>{
+      const meta=[o.imo?'IMO '+o.imo:'',o.mmsi?'MMSI '+o.mmsi:'',o.c,onMap(o)?(o.p?(o.r==='r'?'recent':'older')+' position':'at home port'):'not on map'].filter(Boolean).join(' · ');
+      const li=RVh('li',{class:'list-group-item list-group-item-action d-flex align-items-center gap-2'+(k===S.activeOpt?' active':''),role:'option',id:'mp-opt-'+k,'aria-selected':k===S.activeOpt?'true':'false'},legendSym(o.r),RVh('span',null,RVh('span',{class:'d-block'},o.n),RVh('span',{class:'d-block small mp-opt-meta'},meta)));
+      li.addEventListener('mousedown',ev=>{ev.preventDefault();pick(k)});
+      ul.append(li);
+    });
+    ul.hidden=false;q.setAttribute('aria-expanded','true');
+    if(S.activeOpt>=0)q.setAttribute('aria-activedescendant','mp-opt-'+S.activeOpt);else q.removeAttribute('aria-activedescendant');
+  }
+  function pick(k){
+    const o=S.matches[k];if(!o)return;
+    $('mp-q').value=o.n;S.matches=[];S.activeOpt=-1;S.picked=true;renderResults();
+    openShip(o.i,{fly:true});
+  }
+  function bindSearch(){
+    const q=$('mp-q');let tm=0;
+    q.disabled=false;
+    q.addEventListener('input',()=>{S.picked=false;clearTimeout(tm);tm=setTimeout(()=>{S.matches=search(q.value);S.activeOpt=S.matches.length?0:-1;renderResults()},60)});
+    q.addEventListener('keydown',ev=>{
+      if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){if(!S.matches.length)return;ev.preventDefault();const d=ev.key==='ArrowDown'?1:-1;S.activeOpt=(S.activeOpt+d+S.matches.length)%S.matches.length;renderResults()}
+      else if(ev.key==='Enter'){ev.preventDefault();if(S.activeOpt>=0)pick(S.activeOpt)}
+      else if(ev.key==='Escape'){S.matches=[];renderResults()}
+    });
+    q.addEventListener('blur',()=>setTimeout(()=>{S.matches=[];renderResults()},150));
+    $('mp-search-form').addEventListener('submit',ev=>ev.preventDefault());
+  }
+
+  /* ---------- daily playback (data/ais_tracks/daily.json, same file as the home page globe) ---------- */
+  function parseDaily(raw){
+    if(!raw||typeof raw!=='object'||raw.schema!==1||raw.scale!==10000)return null;
+    const t0=String(raw.t0||''),t1=String(raw.t1||'');
+    if(!DAY.test(t0)||!DAY.test(t1))return null;
+    const base=Date.UTC(+t0.slice(0,4),+t0.slice(5,7)-1,+t0.slice(8,10));
+    const days=Math.round((Date.UTC(+t1.slice(0,4),+t1.slice(5,7)-1,+t1.slice(8,10))-base)/86400000)+1;
+    if(!(days>0&&days<10000))return null;
+    const hold=Number.isInteger(raw.hold_min)?raw.hold_min:720;
+    const vs=[];
+    for(const row of (Array.isArray(raw.v)?raw.v.slice(0,100):[])){
+      if(!row||!VID.test(String(row.id)))continue;
+      const segs=[];
+      for(const s of (Array.isArray(row.s)?row.s:[])){
+        if(!Array.isArray(s)||s.length<5||(s.length-3)%2)continue;
+        const k=s[0],a=s[1],b=s[2];if(![1,2,3].includes(k)||!Number.isInteger(a)||!Number.isInteger(b)||b<=a)continue;
+        const pts=[];let bad=false;
+        for(let j=3;j<s.length;j+=2){const lon=s[j]/1e4,lat=s[j+1]/1e4;if(!okLL(lon,lat)){bad=true;break}pts.push([lon,lat])}
+        if(!bad&&pts.length)segs.push({k,a,b,pts});
+      }
+      segs.sort((x,y)=>x.a-y.a);
+      if(segs.length)vs.push({id:String(row.id),name:plain(row.name,120),c:/^#[0-9a-fA-F]{6}$/.test(String(row.c))?String(row.c):'#5b2a86',segs});
+    }
+    return vs.length?{t0,base,days,hold,vs}:null;
+  }
+  function loadDaily(){
+    if(!S.dailyP)S.dailyP=fetch('data/ais_tracks/daily.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(raw=>{
+      const d=parseDaily(raw);if(!d)throw new Error('bad daily file');S.daily=d;
+      const rng=$('pb-day');rng.max=String(d.days-1);rng.value=String(d.days-1);
+      const di=$('pb-date');di.min=d.t0;di.max=dayIso(d.days-1);di.value=dayIso(d.days-1);
+      return d;
+    }).catch(err=>{S.dailyP=null;$('pb-label').textContent='Daily positions could not load.';throw err});
+    return S.dailyP;
+  }
+  const dayIso=d=>new Date(S.daily.base+d*86400000).toISOString().slice(0,10);
+  const dayLabel=d=>S.daily?fmtDay(dayIso(d)):'';
+  function posAt(v,m){
+    let last=null;
+    for(const s of v.segs){
+      if(s.a>m)break;
+      if(m<=s.b){
+        if(s.pts.length===1)return s.pts[0];
+        const f=(m-s.a)/(s.b-s.a),x=f*(s.pts.length-1),j=Math.min(Math.floor(x),s.pts.length-2),g=x-j;
+        const p=s.pts[j],q=s.pts[j+1];return [p[0]+(q[0]-p[0])*g,p[1]+(q[1]-p[1])*g];
+      }
+      last=s;
+    }
+    return last&&m-last.b<=S.daily.hold?last.pts[last.pts.length-1]:null;
+  }
+  function renderDay(){
+    const D=S.daily;if(!D||S.day<0||!S.map||!S.map.getSource('day'))return;
+    const m=S.day*1440+720,from=m-3*1440,pts=[],trails=[];
+    for(const v of D.vs){
+      const p=posAt(v,m);
+      const o=S.byId[v.id];
+      if(p)pts.push({type:'Feature',properties:{i:o?o.i:-1,n:o?o.n:v.name,c:v.c},geometry:{type:'Point',coordinates:p}});
+      const line=[];
+      for(const s of v.segs){if(s.b<from)continue;if(s.a>m)break;for(const q of s.pts)line.push(q)}
+      if(p)line.push(p);
+      const parts=[];let cur=[];
+      for(const q of line){if(cur.length&&Math.abs(q[0]-cur[cur.length-1][0])>180){if(cur.length>1)parts.push(cur);cur=[]}cur.push(q)}
+      if(cur.length>1)parts.push(cur);
+      if(parts.length)trails.push({type:'Feature',properties:{c:v.c},geometry:{type:'MultiLineString',coordinates:parts}});
+    }
+    S.map.getSource('day').setData({type:'FeatureCollection',features:pts});
+    S.map.getSource('trail').setData({type:'FeatureCollection',features:trails});
+    $('pb-label').textContent=dayLabel(S.day)+': '+pts.length+' of '+D.vs.length+' ships reporting';
+    $('pb-day').setAttribute('aria-valuetext',dayLabel(S.day));
+    $('pb-date').value=dayIso(S.day);
+    updateActive();
+  }
+  async function setDay(d){
+    await loadDaily();
+    const D=S.daily;d=Math.max(0,Math.min(D.days-1,Math.round(d)));
+    const entering=S.day<0;S.day=d;$('pb-day').value=String(d);
+    if(entering){setVis(SHIP_LAYERS,false);setVis(['day-pt','day-trail'],S.showShips);$('pb-exit').disabled=false;hideTip()}
+    renderDay();
+  }
+  function exitPlayback(){
+    stopPlay();S.day=-1;setVis(['day-pt','day-trail'],false);setVis(SHIP_LAYERS,S.showShips);
+    $('pb-label').textContent='Latest positions';$('pb-exit').disabled=true;updateActive();
+  }
+  function frame(ts){
+    if(!S.playing)return;
+    if(!S.lastFrame)S.lastFrame=ts;
+    S.acc+=(ts-S.lastFrame)/1000*S.speed;S.lastFrame=ts;
+    if(S.acc>=1){const step=Math.floor(S.acc);S.acc-=step;
+      if(S.day+step>=S.daily.days-1){setDay(S.daily.days-1);stopPlay();return}
+      setDay(S.day+step)}
+    requestAnimationFrame(frame);
+  }
+  async function startPlay(){
+    await loadDaily();
+    if(S.day<0||S.day>=S.daily.days-1)await setDay(0);
+    S.playing=true;S.lastFrame=0;S.acc=0;
+    const b=$('pb-play');b.textContent='Pause';b.setAttribute('aria-pressed','true');
+    requestAnimationFrame(frame);
+  }
+  function stopPlay(){S.playing=false;const b=$('pb-play');b.textContent='Play';b.setAttribute('aria-pressed','false')}
+  function bindPlayback(){
+    ['pb-play','pb-day','pb-speed','pb-date','pb-go'].forEach(id=>$(id).disabled=false);
+    $('pb-play').addEventListener('click',()=>{S.playing?stopPlay():startPlay().catch(()=>{})});
+    const rng=$('pb-day');
+    const ensure=()=>{loadDaily().catch(()=>{})};
+    rng.addEventListener('focus',ensure);rng.addEventListener('pointerdown',ensure);
+    rng.addEventListener('input',()=>{stopPlay();setDay(+rng.value).catch(()=>{})});
+    rng.addEventListener('keydown',ev=>{
+      const k=ev.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(k))return;
+      ev.preventDefault();stopPlay();
+      loadDaily().then(D=>{
+        const cur=S.day<0?D.days-1:S.day;
+        const big=ev.shiftKey?30:1;
+        let d=cur;
+        if(k==='ArrowLeft'||k==='ArrowDown')d=cur-big;else if(k==='ArrowRight'||k==='ArrowUp')d=cur+big;
+        else if(k==='PageDown')d=cur-30;else if(k==='PageUp')d=cur+30;else if(k==='Home')d=0;else if(k==='End')d=D.days-1;
+        return setDay(d);
+      }).catch(()=>{});
+    });
+    $('pb-speed').addEventListener('change',ev=>{const v=+ev.target.value;S.speed=[1,3,7,30].includes(v)?v:7});
+    const jump=()=>{const v=$('pb-date').value;loadDaily().then(D=>{if(!DAY.test(v))return;const d=Math.round((Date.UTC(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8,10))-D.base)/86400000);stopPlay();
+      if(d<0||d>D.days-1){$('pb-label').textContent='Pick a date from '+fmtDay(D.t0)+' to '+fmtDay(dayIso(D.days-1))+'.';return}
+      return setDay(d)}).catch(()=>{})};
+    $('pb-go').addEventListener('click',jump);
+    $('pb-date').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();jump()}});
+    $('pb-exit').addEventListener('click',exitPlayback);
+  }
+
+  /* ---------- optional layers ---------- */
+  async function ensureTracks(){
+    if(S.tracksFC)return;
+    $('mp-layer-status').textContent='Loading cruise tracks...';
+    const r=await fetch('data/cruise_lines.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const raw=await r.json();const feats=[];S.tracksRecs=[];
+    for(const f of (Array.isArray(raw&&raw.features)?raw.features.slice(0,5000):[])){
+      const g=f&&f.geometry,p=(f&&f.properties)||{};if(!g)continue;
+      const lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
+      const parts=(Array.isArray(lines)?lines:[]).map(l=>Array.isArray(l)?l.filter(q=>Array.isArray(q)&&okLL(q[0],q[1])).map(q=>[q[0],q[1]]):[]).filter(l=>l.length>1);
+      if(!parts.length)continue;
+      const rec={k:S.tracksRecs.length,id:plain(p.id,30),v:VID.test(String(p.vessel_id))?String(p.vessel_id):'',lv:p.level==='A'?'A':'B',a:DAY.test(String(p.start))?String(p.start):'',b:DAY.test(String(p.end))?String(p.end):''};
+      S.tracksRecs.push(rec);
+      feats.push({type:'Feature',id:rec.k,properties:{k:rec.k,lv:rec.lv},geometry:{type:'MultiLineString',coordinates:parts}});
+    }
+    S.tracksFC={type:'FeatureCollection',features:feats};
+    const src=S.map.getSource('tracks');if(src)src.setData(S.tracksFC);
+    $('mp-layer-status').textContent=feats.length.toLocaleString('en-US')+' cruise tracks loaded (simplified, 2021 to 2025).';
+  }
+  async function ensurePlat(){
+    if(S.platFC)return;
+    $('mp-layer-status').textContent='Loading uncrewed platforms...';
+    const r=await fetch('data/uncrewed_deployments.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const raw=await r.json();S.platRecs=[];
+    const gl=raw&&raw.gliders&&Array.isArray(raw.gliders.items)?raw.gliders.items.slice(0,2000):[];
+    for(const g of gl){if(g&&okLL(g.lon,g.lat))S.platRecs.push({k:'g',name:plain(g.title||g.id,80),inst:plain(g.institution,160),day:plain(g.time,10)||'',lon:g.lon,lat:g.lat})}
+    const ar=raw&&raw.argo&&Array.isArray(raw.argo.items)?raw.argo.items.slice(0,10000):[];
+    for(const a of ar){if(Array.isArray(a)&&okLL(a[2],a[1]))S.platRecs.push({k:'a',name:'Argo float '+plain(a[0],12),inst:'',day:DAY.test(String(a[3]))?String(a[3]):'',lon:a[2],lat:a[1]})}
+    platData();
+    const n=k=>S.platRecs.filter(x=>x.k===k).length.toLocaleString('en-US');
+    $('mp-layer-status').textContent=n('g')+' gliders and '+n('a')+' Argo floats (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 145 registry platforms have no coordinates yet.';
+  }
+  function platData(){
+    S.platFC={type:'FeatureCollection',features:S.platRecs.filter(x=>x.k==='g'?S.gl:S.ar).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
+    const src=S.map&&S.map.getSource('plat');if(src)src.setData(S.platFC);
+  }
+  function oneAtATime(id){
+    /* "Added one at a time": turning on one optional layer turns the other optional layers off. */
+    const map={depth:'ly-depth',tracks:'ly-tracks',plat:'ly-plat'};
+    for(const k of Object.keys(map)){if(k===id||!S[k])continue;S[k]=false;$(map[k]).checked=false;applyOptional(k)}
+  }
+  function applyOptional(k){
+    if(k==='depth')setVis(['gebco'],S.depth);
+    if(k==='tracks')setVis(['tracks'],S.tracks);
+    if(k==='plat'){setVis(['plat-cl','plat-cl-n','plat-pt'],S.plat);$('ly-gl').disabled=$('ly-ar').disabled=!S.plat}
+    if(!S.depth&&!S.tracks&&!S.plat)$('mp-layer-status').textContent='';
+    updateActive();
+  }
+  function bindLayers(){
+    $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;setVis(S.day>=0?['day-pt','day-trail']:SHIP_LAYERS,S.showShips);$('ly-home').disabled=$('ly-retired').disabled=!S.showShips;updateActive()});
+    $('ly-home').addEventListener('change',ev=>{S.showHome=ev.target.checked;refreshShips()});
+    $('ly-retired').addEventListener('change',ev=>{S.showRetired=ev.target.checked;refreshShips()});
+    $('ly-depth').addEventListener('change',ev=>{S.depth=ev.target.checked;if(S.depth){oneAtATime('depth');$('mp-layer-status').textContent='Ocean depth shading: GEBCO_2026 Grid, GEBCO Compilation Group (2026). Not for navigation.'}applyOptional('depth')});
+    $('ly-tracks').addEventListener('change',ev=>{S.tracks=ev.target.checked;if(S.tracks){oneAtATime('tracks');ensureTracks().catch(()=>{$('mp-layer-status').textContent='Cruise tracks could not load.'})}applyOptional('tracks')});
+    $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
+    $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
+    $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
+    const tg=$('mp-layers-toggle');
+    tg.addEventListener('click',()=>{const open=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',String(open));$('mp-layers').classList.toggle('mp-open',open)});
+  }
+
+  /* ---------- globe, spin, reset ---------- */
+  function setProj(){try{S.map.setProjection({type:S.globe?'globe':'mercator'})}catch(e){}}
+  function setGlobe(on){S.globe=on;$('mp-globe').setAttribute('aria-pressed',String(on));$('mp-globe').textContent=on?'Flat map':'Globe view';setProj();if(!on)setSpin(false)}
+  function spinFrame(ts){
+    if(!S.spin)return;
+    if(S.spinLast){const dt=Math.min(100,ts-S.spinLast);const c=S.map.getCenter();S.map.jumpTo({center:[((c.lng+dt*0.006+540)%360)-180,c.lat]})}
+    S.spinLast=ts;requestAnimationFrame(spinFrame);
+  }
+  function setSpin(on){
+    S.spin=on;S.spinLast=0;$('mp-spin').setAttribute('aria-pressed',String(on));$('mp-spin').textContent=on?'Stop spinning':'Spin globe';
+    if(on){if(!S.globe)setGlobe(true);if(S.map.getZoom()>3)S.map.jumpTo({zoom:1.6});requestAnimationFrame(spinFrame)}
+  }
+
+  /* ---------- draw an area ---------- */
+  function bindDraw(){
+    const btn=$('mp-draw'),box=$('mp-box'),wrap=$('mp-map-host')||$('map');
+    let on=false,start=null;
+    const set=v=>{on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Cancel drawing':'Draw an area';wrap.classList.toggle('mp-drawing',v);
+      if(v){S.map.dragPan.disable();S.map.boxZoom.disable();$('mp-layer-status').textContent='Drag a box on the map. Press Escape to cancel.'}else{S.map.dragPan.enable();S.map.boxZoom.enable();box.hidden=true;start=null}};
+    btn.addEventListener('click',()=>set(!on));
+    const rel=ev=>{const r=S.map.getCanvasContainer().getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}};
+    const cc=S.map.getCanvasContainer();
+    cc.addEventListener('pointerdown',ev=>{if(!on)return;ev.preventDefault();start=rel(ev);try{cc.setPointerCapture(ev.pointerId)}catch(e){}Object.assign(box.style,{left:start.x+'px',top:start.y+'px',width:'0px',height:'0px'});box.hidden=false});
+    cc.addEventListener('pointermove',ev=>{if(!on||!start)return;const p=rel(ev);Object.assign(box.style,{left:Math.min(p.x,start.x)+'px',top:Math.min(p.y,start.y)+'px',width:Math.abs(p.x-start.x)+'px',height:Math.abs(p.y-start.y)+'px'})});
+    cc.addEventListener('pointerup',ev=>{
+      if(!on||!start)return;const p=rel(ev),a=start;set(false);
+      if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){$('mp-layer-status').textContent='That box was too small. Try again.';return}
+      const c1=S.map.unproject([Math.min(a.x,p.x),Math.min(a.y,p.y)]),c2=S.map.unproject([Math.max(a.x,p.x),Math.max(a.y,p.y)]);
+      const area={w:Math.max(-180,c1.lng),e:Math.min(180,c2.lng),n:Math.min(85,c1.lat),s:Math.max(-85,c2.lat)};
+      S.area=area;S.map.getSource('area').setData(areaFC());updateActive();$('mp-layer-status').textContent='';
+      const inside=(lon,lat)=>lat<=area.n&&lat>=area.s&&(area.w<=area.e?lon>=area.w&&lon<=area.e:lon>=area.w||lon<=area.e);
+      const hits=S.rows.filter(o=>onMap(o)&&(w=>inside(w.lon,w.lat))(where(o)));
+      listPanel(hits.length.toLocaleString('en-US')+' ships in this area',hits,'Latest positions inside the box ('+area.s.toFixed(1)+' to '+area.n.toFixed(1)+' latitude, '+area.w.toFixed(1)+' to '+area.e.toFixed(1)+' longitude).');
+      const clr=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mb-2'},'Clear area');
+      clr.addEventListener('click',()=>{S.area=null;S.map.getSource('area').setData(areaFC());updateActive();closePanel()});
+      $('mp-panel-body').prepend(clr);
+    });
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on){set(false);$('mp-layer-status').textContent=''}});
+  }
+
+  /* ---------- map events ---------- */
+  function bindMapEvents(){
+    const map=S.map;
+    const ptr=on=>{map.getCanvas().style.cursor=on?'pointer':''};
+    map.on('mousemove','pt',e=>{const f=e.features&&e.features[0];const o=f&&S.rows[f.properties.i];if(!o)return;ptr(true);showTip(e.point,[o.n,recLine(o)])});
+    map.on('mousemove','cl',e=>{const f=e.features&&e.features[0];if(!f)return;const p=f.properties;ptr(true);
+      showTip(e.point,[p.point_count+' ships',[p.r?p.r+' recent':'',p.s?p.s+' older':'',p.n?p.n+' with no position':''].filter(Boolean).join(', '),'Click to zoom in'])});
+    map.on('mousemove','day-pt',e=>{const f=e.features&&e.features[0];if(!f)return;const o=S.rows[f.properties.i];ptr(true);showTip(e.point,[o?o.n:'Ship',dayLabel(S.day)])});
+    map.on('mousemove','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];ptr(true);
+      showTip(e.point,['Cruise '+t.id+(o?', '+o.n:''),fmtDay(t.a)+(t.b&&t.b!==t.a?' to '+fmtDay(t.b):'')+', match level '+t.lv])});
+    map.on('mousemove','plat-pt',e=>{const f=e.features&&e.features[0];const x=f&&S.platRecs[f.properties.j];if(!x)return;ptr(true);showTip(e.point,[x.name,(x.k==='g'?'Glider':'Argo float')+(x.day?', last report '+fmtDay(x.day.slice(0,10)):'')])});
+    map.on('mousemove','plat-cl',e=>{const f=e.features&&e.features[0];if(!f)return;ptr(true);showTip(e.point,[f.properties.point_count+' uncrewed platforms','Click to zoom in'])});
+    for(const id of ['pt','cl','day-pt','tracks','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
+    map.on('click','pt',e=>{const f=e.features&&e.features[0];if(f)openShip(f.properties.i)});
+    map.on('click','day-pt',e=>{const f=e.features&&e.features[0];if(f&&f.properties.i>=0)openShip(f.properties.i)});
+    map.on('click','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
+    map.on('click','cl',async e=>{
+      const f=e.features&&e.features[0];if(!f)return;
+      const src=map.getSource('ships'),cid=f.properties.cluster_id;
+      try{
+        const z=await src.getClusterExpansionZoom(cid);
+        if(z>11.5||map.getZoom()>=11){
+          const leaves=await src.getClusterLeaves(cid,500,0);
+          listPanel(f.properties.point_count+' ships at this spot',leaves.map(l=>S.rows[l.properties.i]).filter(Boolean),'These ships share a position or home port, so they stay grouped at every zoom.');
+        }else map.easeTo({center:f.geometry.coordinates,zoom:z+0.2,duration:reduceMotion?0:500});
+      }catch(err){}
+    });
+    map.on('click','plat-cl',async e=>{const f=e.features&&e.features[0];if(!f)return;try{const z=await map.getSource('plat').getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z,duration:reduceMotion?0:500})}catch(err){}});
+    const stopSpin=()=>{if(S.spin)setSpin(false)};
+    map.on('mousedown',stopSpin);map.on('touchstart',stopSpin);map.on('wheel',stopSpin);
+  }
+
+  /* ---------- boot ---------- */
+  function themeName(){return document.documentElement.getAttribute('data-bs-theme')==='dark'?'dark':'light'}
+  async function boot(){
+    if(!window.RV||!window.maplibregl){$('mp-summary').textContent='The map library did not load. The ship list below still works.';return}
+    document.querySelectorAll('#mp-legend [data-sym]').forEach(el=>el.replaceChildren(legendSym(el.getAttribute('data-sym'))));
+    let raw;
+    try{const r=await fetch('data/map_prototype.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);raw=await r.json()}
+    catch(err){$('mp-summary').textContent='Ship positions could not load (data/map_prototype.json). The ship list below still works.';return}
+    const c=cleanRows(raw);if(!c){$('mp-summary').textContent='Ship positions file was not usable.';return}
+    S.rows=c.rows;S.meta=c.meta;
+    const q=new URLSearchParams(location.search);
+    const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:STYLE[themeName()],center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:true}}));
+    S.map=map;
+    map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
+    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive()});
+    /* The OpenFreeMap dark style names a few POI icons (for example circle-11) that its sprite lacks. Supply a blank
+       image so the basemap does not log warnings; our own icons are always added before use. */
+    map.on('styleimagemissing',e=>{const id=String(e.id||'');if(!id||/^ic-/.test(id))return;try{if(map.hasImage(id))map.updateImage(id,{width:1,height:1,data:new Uint8Array(4)});else map.addImage(id,{width:1,height:1,data:new Uint8Array(4)})}catch(err){}});
+    bindMapEvents();bindSearch();bindLayers();bindPlayback();bindDraw();
+    $('mp-globe').addEventListener('click',()=>setGlobe(!S.globe));
+    $('mp-spin').addEventListener('click',()=>setSpin(!S.spin));
+    $('mp-reset').addEventListener('click',()=>{setSpin(false);map.flyTo({center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,duration:reduceMotion?0:600})});
+    $('mp-panel-close').addEventListener('click',closePanel);
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('mp-panel').hidden&&document.activeElement!==$('mp-q'))closePanel()});
+    document.addEventListener('rv-theme',()=>{const want=STYLE[themeName()];if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(want,{diff:false})}});
+    S.styleUrl=STYLE[themeName()];
+    map.once('idle',()=>{loadDaily().catch(()=>{})});
+    const sid=q.get('ship');
+    if(sid&&VID.test(sid)&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
+    const dq=q.get('day');
+    if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel};/* test hook */
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
