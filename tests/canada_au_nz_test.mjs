@@ -33,8 +33,8 @@ ok('country overlay counts: Canada 10 Listed / 11 Retired; Australia 1 / 2; New 
   &&PHASE.counts.by_country.Australia.Listed===1&&PHASE.counts.by_country.Australia.Retired===2
   &&PHASE.counts.by_country['New Zealand'].Listed===1&&PHASE.counts.by_country['New Zealand'].Retired===4
   &&NEW.every(i=>['Listed','Retired'].includes(ST[i].status))
-  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].status==='active')
-  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].status==='out of service'));
+  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].legacy_status==='active'&&B[i].status==='Listed')
+  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].legacy_status==='out of service'&&B[i].status==='Retired'));
 
 ok('Otter Bay MV-1486: ICES 18D3, 13.4 m, Listed, CCG',
   B['MV-1486'].ices==='18D3'&&B['MV-1486'].len===13.4&&B['MV-1486'].country==='Canada'

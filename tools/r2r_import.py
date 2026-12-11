@@ -16,7 +16,7 @@ Operator website URLs from the R2R payload are not copied. They are often stale.
 Joins use IMO, MMSI, call sign, or name plus operator. A shared name alone is
 never enough when more than one directory record uses it.
 
-Standard library only.
+Standard library only, plus tools/apply_public_status.py so a rewrite keeps the public status fields.
 """
 from __future__ import annotations
 
@@ -33,6 +33,10 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLS = Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+from apply_public_status import apply_vessels  # noqa: E402
 R2R_URL = "https://service.rvdata.us/api/vessel/"
 UA = "researchvessels-data-batch/1.0 (ships@oceandata.org)"
 ICES_RE = re.compile(r"^[0-9A-Z]{4}$")
@@ -965,6 +969,7 @@ def main(argv):
         print("Dry run. Review files written. Pass --apply to update data.")
         return 0
 
+    vessels = apply_vessels(vessels, status)
     dump_json(ROOT / "data/vessels.json", vessels, False)
     dump_json(ROOT / "data/vessel_extra.json", extra, True)
     dump_json(ROOT / "data/vessel_status.json", status, True)

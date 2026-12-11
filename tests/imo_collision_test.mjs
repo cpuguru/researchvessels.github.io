@@ -108,12 +108,12 @@ ok('same-name different-IMO groups match the known warn list (not a failure list
   {unexpected,missing,live:live.length,known:known.length,intl_claimed:coll.issue_140_international_count_claimed,intl_live:coll.international_same_name_group_count});
 
 ok('Discovery 1962 is out of service on IMO 5090660 and the 2013 hull is MV-1424',
-  by['MV-0263'].status==='out of service'&&by['MV-0263'].imo==='5090660'&&by['MV-0263'].cs==='GLNE'&&by['MV-0263'].ices==='74E3'
-  &&by['MV-1424']&&by['MV-1424'].status==='active'&&by['MV-1424'].imo==='9588029'&&by['MV-1424'].cs==='2FGX5'&&by['MV-1424'].ices==='74EQ'
+  by['MV-0263'].legacy_status==='out of service'&&by['MV-0263'].status==='Retired'&&by['MV-0263'].imo==='5090660'&&by['MV-0263'].cs==='GLNE'&&by['MV-0263'].ices==='74E3'
+  &&by['MV-1424']&&by['MV-1424'].legacy_status==='active'&&by['MV-1424'].status==='Listed'&&by['MV-1424'].imo==='9588029'&&by['MV-1424'].cs==='2FGX5'&&by['MV-1424'].ices==='74EQ'
   &&cleanup.new_id.id==='MV-1424'&&!/same hull/i.test(JSON.stringify(ev['MV-0263'].relations))
   &&!/same hull/i.test(JSON.stringify(ev['MV-1424'].relations)));
 ok('Alis is out of service and the Ifremer 2023 source is stored',
-  by['MV-0045'].status==='out of service'&&/Ifremer/.test(JSON.stringify(ev['MV-0045'])));
+  by['MV-0045'].legacy_status==='out of service'&&by['MV-0045'].status==='Retired'&&/Ifremer/.test(JSON.stringify(ev['MV-0045'])));
 ok('MV-0060 is Angeles Alvarino with the old spelling as a name variant',
   by['MV-0060'].name==='Ángeles Alvariño'&&(by['MV-0060'].name_variants||[]).includes('Angeles Anvarino')
   &&by['MV-0060'].imo==='9524645'&&by['MV-0060'].cs==='EASE'&&by['MV-0060'].ices==='29AJ');

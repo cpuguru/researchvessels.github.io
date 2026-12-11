@@ -239,7 +239,10 @@ def service_years(rec: dict, extra: dict | None, status: dict | None) -> tuple[i
         st = str(overlay.get("status") or "")
         if st in {"Retired", "out of service"}:
             end = year_of(overlay.get("status_date")) or end
-    rec_status = str(rec.get("status") or "").lower()
+    if "legacy_status" in rec:
+        rec_status = str(rec.get("legacy_status") or "").lower()
+    else:
+        rec_status = str(rec.get("status") or "").lower()
     block = (extra or {}).get(vid) if isinstance(extra, dict) else None
     events = []
     if isinstance(block, dict) and isinstance(block.get("timeline"), list):

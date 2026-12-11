@@ -85,7 +85,7 @@ ok('Point Sur year built is the owner page year',byId['MV-0812'].built==='1980')
 ok('Point Sur timeline keeps the 1985 rename and the 2015 purchase',extra.vessels['MV-0812'].timeline.some(t=>t.date==='1985')&&extra.vessels['MV-0812'].timeline.some(t=>t.date==='2015-02'&&/San Jose State/.test(t.event)));
 const lang=extra.vessels['MV-0600'].timeline.map(t=>t.event).join('\n');
 ok('Langseth timeline names Western Legend and keeps LDEO as the current owner statement',/Western Legend/.test(lang)&&/owned and operated by Lamont-Doherty/.test(lang));
-ok('Knorr directory status is out of service and the timeline names Rio Tecolutla',byId['MV-0527'].status==='out of service'&&/Rio Tecolutla/.test(extra.vessels['MV-0527'].timeline.map(t=>t.event).join('\n')));
+ok('Knorr directory status is out of service and the timeline names Rio Tecolutla',byId['MV-0527'].legacy_status==='out of service'&&byId['MV-0527'].status==='Retired'&&/Rio Tecolutla/.test(extra.vessels['MV-0527'].timeline.map(t=>t.event).join('\n')));
 const st=JSON.parse(readFileSync(root+'data/vessel_status.json','utf8'));
 ok('Knorr checked status is Retired',st.vessels['MV-0527'].status==='Retired');
 ok('Healy keeps a UNOLS schedule link and has no class letter',st.vessels['MV-0398'].schedule&&st.vessels['MV-0398'].schedule.kind==='unols'&&!st.vessels['MV-0398'].unols_class);

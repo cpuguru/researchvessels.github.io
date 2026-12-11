@@ -18,13 +18,14 @@ python3 tools/build_api_v1.py --check
 | Path | What it is |
 | --- | --- |
 | `/api/v1/index.json` | Endpoints, version `1`, generated timestamp, license |
-| `/api/v1/vessels.json` | Public vessel registry. Same records and fields as `data/vessels.json` (a bare JSON array) |
+| `/api/v1/vessels.json` | Public vessel registry. Same records and fields as `data/vessels.json` (a bare JSON array). `status` is the reviewed ship status. `legacy_status` is the previous public value. `status_date` and `status_source` come from the overlay |
+| `/api/v1/vessel_status.json` | Reviewed ship status overlay. Same document as `data/vessel_status.json` |
 | `/api/v1/platforms.json` | Public platform registry. Same document as `data/platforms.json` |
 | `/api/v1/cruise_lines.geojson` | Simplified matched cruise lines. Same FeatureCollection as `data/cruise_lines.json` |
 | `/api/v1/tracks/index.json` | Catalog of public track layers |
 | `/api/v1/tracks/MV-….geojson` | Imported cruise navigation already on the site, written as GeoJSON |
 
-Vessel fields are whatever `data/vessels.json` already publishes. The catalog lists the union of those keys. This API does not add owner/operator history, Core profile overlays, or other files.
+Vessel fields are whatever `data/vessels.json` already publishes. The catalog lists the union of those keys. As of 2026-12-11, `status` is the reviewed label and `legacy_status` is the previous public value (`active`, `out of service`, `under construction`, or null). `status_date` may be a full date, a year, or null. This API does not add owner/operator history, Core profile overlays, or other files. The status overlay is published on its own as `/api/v1/vessel_status.json`.
 
 ## Tracks
 

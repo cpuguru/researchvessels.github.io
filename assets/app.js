@@ -213,10 +213,13 @@
     const list=(window.RV_VESSELS||[]).filter(v=>v&&!platformAlias(v.id)).map(v=>{
       const o={...v};
       /* One status vocabulary (Active / Listed / Probable / Dormant / Unconfirmed / Under Construction / Retired). The overlay
-         (data/vessel_status.js) holds the checked status; without it a legacy record is Unconfirmed, never Active. */
-      o.legacy_status=v.status==null?null:String(v.status);
+         (data/vessel_status.js) holds the checked status; without it a legacy record is Unconfirmed, never Active.
+         The public download already stores that reviewed status, plus legacy_status. The overlay still wins, so the
+         badge matches the overlay even when the download is stale. */
+      const legacyRaw=own(v,'legacy_status')?v.legacy_status:v.status;
+      o.legacy_status=legacyRaw==null?null:String(legacyRaw);
       const st=own(VS,v.id)&&VS[v.id]&&typeof VS[v.id]==='object'?VS[v.id]:null;
-      o.status=normStatus(st&&st.status!=null?st.status:v.status);
+      o.status=normStatus(st&&st.status!=null?st.status:legacyRaw);
       o.status_basis=st&&st.status_basis!=null?String(st.status_basis):(o.status==='Retired'?'The legacy registry marks it out of service.':'Legacy record: not yet verified against a current source.');
       o.status_date=st&&/^\d{4}-\d{2}-\d{2}$/.test(String(st.status_date))?String(st.status_date):'';
       o.status_source=st&&st.status_source!=null?String(st.status_source):'';

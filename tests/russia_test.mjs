@@ -32,8 +32,8 @@ ok('vessel file includes the 28 new ids and they do not collide with #142, Europ
 
 ok('Listed vs Retired overlays match directory status on the new ids',
   NEW.every(i=>['Listed','Retired'].includes(ST[i].status))
-  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].status==='active')
-  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].status==='out of service')
+  &&NEW.filter(i=>ST[i].status==='Listed').every(i=>B[i].legacy_status==='active'&&B[i].status==='Listed')
+  &&NEW.filter(i=>ST[i].status==='Retired').every(i=>B[i].legacy_status==='out of service'&&B[i].status==='Retired')
   &&NEW.filter(i=>ST[i].status==='Listed').length===4
   &&NEW.filter(i=>ST[i].status==='Retired').length===24);
 

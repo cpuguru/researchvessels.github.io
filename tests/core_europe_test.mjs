@@ -34,7 +34,7 @@ ok('country overlay counts: DE 4 Listed / 5 Retired; FR 1 Listed; UK 5 Listed; E
   &&PHASE.counts.by_country.Spain.Listed===1&&PHASE.counts.by_country.Ireland.Retired===1
   &&PHASE.counts.by_country.Belgium.Retired===1
   &&LISTED.every(i=>ST[i].status==='Listed')&&RETIRED.every(i=>ST[i].status==='Retired')
-  &&LISTED.every(i=>B[i].status==='active')&&RETIRED.every(i=>B[i].status==='out of service'));
+  &&LISTED.every(i=>B[i].legacy_status==='active'&&B[i].status==='Listed')&&RETIRED.every(i=>B[i].legacy_status==='out of service'&&B[i].status==='Retired'));
 
 ok('Buise MV-1425: ICES 06BS, call sign DLKF, 24.3 m, NLWKN, Germany',
   B['MV-1425'].name==='Buise'&&B['MV-1425'].ices==='06BS'&&B['MV-1425'].cs==='DLKF'&&B['MV-1425'].len===24.3

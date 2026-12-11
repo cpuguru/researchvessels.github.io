@@ -174,7 +174,8 @@
 <h4 class="h6 mt-3">Live now (static files)</h4>
 <div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-3"><caption class="visually-hidden">Live static API files</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
 <tr><td><code>GET /api/v1/index.json</code></td><td>Catalog, version, generated time, and license</td></tr>
-<tr><td><code>GET /api/v1/vessels.json</code></td><td>Public vessel registry (same as data/vessels.json)</td></tr>
+<tr><td><code>GET /api/v1/vessels.json</code></td><td>Public vessel registry (same as data/vessels.json). status is the reviewed label; legacy_status is the previous public value</td></tr>
+<tr><td><code>GET /api/v1/vessel_status.json</code></td><td>Reviewed ship status overlay (same as data/vessel_status.json)</td></tr>
 <tr><td><code>GET /api/v1/platforms.json</code></td><td>Public platform registry (same as data/platforms.json)</td></tr>
 <tr><td><code>GET /api/v1/cruise_lines.geojson</code></td><td>Simplified matched cruise lines</td></tr>
 <tr><td><code>GET /api/v1/tracks/index.json</code></td><td>Public track layers, including the 2021-2025 worldwide AIS set</td></tr>

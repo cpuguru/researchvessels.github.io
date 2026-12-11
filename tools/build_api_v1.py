@@ -173,7 +173,14 @@ def build_files(root: Path) -> dict[str, bytes]:
     if not isinstance(cruise.get("features"), list):
         raise ValueError("data/cruise_lines.json has no features")
 
-    generated_dates = [platforms.get("generated")]
+    status_path = root / "data" / "vessel_status.json"
+    if not status_path.is_file():
+        raise ValueError("missing data/vessel_status.json")
+    status_raw = status_path.read_bytes()
+    status_doc = json.loads(status_raw.decode("utf-8"))
+    if not isinstance(status_doc, dict) or not isinstance(status_doc.get("vessels"), dict):
+        raise ValueError("data/vessel_status.json must be an object with vessels{}")
+    generated_dates = [platforms.get("generated"), status_doc.get("generated")]
     ais_rows = collect_ais_tracks(root, generated_dates)
     cruise_rows, cruise_files = collect_cruise_tracks(root, generated_dates)
     generated = iso_generated(generated_dates)
@@ -183,6 +190,7 @@ def build_files(root: Path) -> dict[str, bytes]:
     )
     files: dict[str, bytes] = {}
     files[str(API_DIR / "vessels.json").replace("\\", "/")] = vessels_raw
+    files[str(API_DIR / "vessel_status.json").replace("\\", "/")] = status_raw
     files[str(API_DIR / "platforms.json").replace("\\", "/")] = platforms_raw
     files[str(API_DIR / "cruise_lines.geojson").replace("\\", "/")] = cruise_raw
     files.update(cruise_files)
@@ -252,7 +260,21 @@ def build_files(root: Path) -> dict[str, bytes]:
                 "fields": vessel_fields,
                 "description": (
                     "Public vessel registry. Same records and fields as data/vessels.json "
-                    "(a bare JSON array, so page scripts keep working)."
+                    "(a bare JSON array, so page scripts keep working). "
+                    "status is the reviewed ship status. legacy_status is the previous public value. "
+                    "status_date and status_source come from the vessel status overlay."
+                ),
+            },
+            {
+                "id": "vessel_status",
+                "href": "/api/v1/vessel_status.json",
+                "format": "json",
+                "source": "/data/vessel_status.json",
+                "copied": True,
+                "count": len(status_doc["vessels"]),
+                "description": (
+                    "Reviewed ship status overlay. The site reads this file. "
+                    "The same reviewed status, status_date, and status_source are copied onto each record in vessels.json."
                 ),
             },
             {
@@ -451,6 +473,26 @@ def self_test() -> int:
         }
         ais_name = "MV-0002_IMO1234567.json"
         (ais_dir / ais_name).write_text(json.dumps(ais_fc, separators=(",", ":")) + "\n", encoding="utf-8")
+        (data / "vessel_status.json").write_text(
+            json.dumps(
+                {
+                    "license": LICENSE,
+                    "attribution": ATTRIBUTION,
+                    "generated": "2026-11-28",
+                    "vessels": {
+                        "MV-0001": {
+                            "legacy_status": "active",
+                            "status": "Unconfirmed",
+                            "status_date": None,
+                            "status_source": None,
+                        }
+                    },
+                },
+                indent=1,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         (data / "ais_tracks" / "manifest.json").write_text(
             json.dumps(
                 {
@@ -466,6 +508,10 @@ def self_test() -> int:
 
         files = build_files(root)
         check("writes vessels copy", files["api/v1/vessels.json"] == (data / "vessels.json").read_bytes())
+        check(
+            "writes vessel_status copy",
+            files["api/v1/vessel_status.json"] == (data / "vessel_status.json").read_bytes(),
+        )
         check("writes platforms copy", files["api/v1/platforms.json"] == (data / "platforms.json").read_bytes())
         check("writes cruise_lines copy", files["api/v1/cruise_lines.geojson"] == (data / "cruise_lines.json").read_bytes())
         extracted = json.loads(files["api/v1/tracks/MV-0001.geojson"])
@@ -473,6 +519,12 @@ def self_test() -> int:
         catalog = json.loads(files["api/v1/index.json"])
         tracks = json.loads(files["api/v1/tracks/index.json"])
         check("generated is the newest source date", catalog["generated"] == "2026-12-07T00:00:00Z")
+        check(
+            "catalog lists the status overlay",
+            [e["id"] for e in catalog["endpoints"]][2] == "vessel_status"
+            and catalog["endpoints"][2]["count"] == 1
+            and catalog["endpoints"][2]["href"] == "/api/v1/vessel_status.json",
+        )
         check("license matches the site", catalog["license"] == LICENSE and catalog["attribution"] == ATTRIBUTION)
         ais_layer = tracks["layers"][0]
         cruise_layer = tracks["layers"][1]

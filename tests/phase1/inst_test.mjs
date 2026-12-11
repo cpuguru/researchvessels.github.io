@@ -359,7 +359,7 @@ await setToggle('uncrewed');
 vd=await ev(`({count:document.getElementById('count')?.textContent,v:document.querySelectorAll('#rows tr[data-id]').length,p:document.querySelectorAll('#plat-rows tr[data-id]').length,url:location.search,aut:document.getElementById('autonomy-uncrewed')?.checked})`);
 const expPU=data.platforms.filter(p=>['remotely operated','supervised autonomous','fully autonomous'].includes(p.autonomy)).length;
 const ALIAS=JSON.parse(fs.readFileSync(__ROOT+'data/vessel_extra.json','utf8')).platform_aliases||{};/* 2026-11-27 review fixes: */
-const expVU=VESSELS.filter(v=>!ALIAS[v.id]&&v.status!=='out of service'&&['remotely operated','supervised autonomous','fully autonomous'].includes(v.autonomy)).length;
+const expVU=VESSELS.filter(v=>!ALIAS[v.id]&&v.legacy_status!=='out of service'&&['remotely operated','supervised autonomous','fully autonomous'].includes(v.autonomy)).length;
 ok('vessels.html Uncrewed lists uncrewed vessels and platforms, writes ?autonomy=uncrewed',vd.aut&&vd.v===expVU&&vd.p===expPU&&/autonomy=uncrewed/.test(vd.url),{vd,expVU,expPU});
 await shot('vessels_uncrewed_desktop.png');
 
