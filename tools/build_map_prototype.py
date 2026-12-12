@@ -385,7 +385,7 @@ def render_html(data) -> str:
     c = m["counts"]
     url = SITE + "/" + PAGE
     title = "Ship map · ResearchVessels.org"
-    desc = (f"Prototype map of {c['mapped_ships']:,} research ships: hover a marker for its name, click for details, "
+    desc = (f"Ship map of {c['mapped_ships']:,} research ships: hover a marker for its name, click for details, "
             f"search by name, IMO or MMSI, and play back daily positions. Latest published position date: {fmt_day(m['latest_position_date'])}.")
     placed = [r for r in data["v"] if "p" in r]
     placed.sort(key=lambda r: (r["p"][2]), reverse=True)
@@ -466,7 +466,7 @@ def render_html(data) -> str:
 <main id="content" class="flex-grow-1 d-flex flex-column">
 <div class="container-fluid px-2 px-md-3 pt-2">
  <div class="d-flex flex-wrap align-items-baseline gap-2">
-  <h1 class="h4 mb-1">Ship map <span class="badge text-bg-warning align-middle fs-6">Prototype</span></h1>
+  <h1 class="h4 mb-1">Ship map</h1>
   <p class="small text-body-secondary mb-1" id="mp-summary">{c['with_position']:,} of {c['mapped_ships']:,} ships have a published position. Newest position in the data: {e(fmt_day(m['latest_position_date']))}. Positions are archive data, not live.</p>
  </div>
  <form class="mp-search mx-auto" role="search" id="mp-search-form" autocomplete="off">
