@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<title>Ship map (prototype) · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/map.html">
-<meta name="description" content="Prototype map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.">
+<title>Ship map · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/map.html">
+<meta name="description" content="Ship map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.">
 <meta property="og:type" content="website"><meta property="og:locale" content="en">
-<meta property="og:title" content="Ship map (prototype) · ResearchVessels.org"><meta property="og:description" content="Prototype map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.">
+<meta property="og:title" content="Ship map · ResearchVessels.org"><meta property="og:description" content="Ship map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.">
 <meta property="og:url" content="https://researchvessels.org/map.html"><meta property="og:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <meta property="og:site_name" content="ResearchVessels.org"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ship map (prototype) · ResearchVessels.org"><meta name="twitter:description" content="Prototype map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025."><meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
+<meta name="twitter:title" content="Ship map · ResearchVessels.org"><meta name="twitter:description" content="Ship map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025."><meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
@@ -24,8 +24,8 @@
    "@type": "WebPage",
    "@id": "https://researchvessels.org/map.html",
    "url": "https://researchvessels.org/map.html",
-   "name": "Ship map (prototype) · ResearchVessels.org",
-   "description": "Prototype map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.",
+   "name": "Ship map · ResearchVessels.org",
+   "description": "Ship map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.",
    "inLanguage": "en",
    "isPartOf": {
     "@type": "WebSite",
@@ -2226,7 +2226,7 @@
 <main id="content" class="flex-grow-1 d-flex flex-column">
 <div class="container-fluid px-2 px-md-3 pt-2">
  <div class="d-flex flex-wrap align-items-baseline gap-2">
-  <h1 class="h4 mb-1">Ship map <span class="badge text-bg-warning align-middle fs-6">Prototype</span></h1>
+  <h1 class="h4 mb-1">Ship map</h1>
   <p class="small text-body-secondary mb-1" id="mp-summary">356 of 1,547 ships have a published position. Newest position in the data: 31 Dec 2025. Positions are archive data, not live.</p>
  </div>
  <form class="mp-search mx-auto" role="search" id="mp-search-form" autocomplete="off">
@@ -2269,7 +2269,7 @@
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
     <div class="ms-4 small" id="ly-plat-types">
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" checked disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
+     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
     </div>
     <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
    </div>

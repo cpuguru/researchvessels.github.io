@@ -384,8 +384,8 @@ def render_html(data) -> str:
     m = data["meta"]
     c = m["counts"]
     url = SITE + "/" + PAGE
-    title = "Ship map (prototype) · ResearchVessels.org"
-    desc = (f"Prototype map of {c['mapped_ships']:,} research ships: hover a marker for its name, click for details, "
+    title = "Ship map · ResearchVessels.org"
+    desc = (f"Ship map of {c['mapped_ships']:,} research ships: hover a marker for its name, click for details, "
             f"search by name, IMO or MMSI, and play back daily positions. Latest published position date: {fmt_day(m['latest_position_date'])}.")
     placed = [r for r in data["v"] if "p" in r]
     placed.sort(key=lambda r: (r["p"][2]), reverse=True)
@@ -466,7 +466,7 @@ def render_html(data) -> str:
 <main id="content" class="flex-grow-1 d-flex flex-column">
 <div class="container-fluid px-2 px-md-3 pt-2">
  <div class="d-flex flex-wrap align-items-baseline gap-2">
-  <h1 class="h4 mb-1">Ship map <span class="badge text-bg-warning align-middle fs-6">Prototype</span></h1>
+  <h1 class="h4 mb-1">Ship map</h1>
   <p class="small text-body-secondary mb-1" id="mp-summary">{c['with_position']:,} of {c['mapped_ships']:,} ships have a published position. Newest position in the data: {e(fmt_day(m['latest_position_date']))}. Positions are archive data, not live.</p>
  </div>
  <form class="mp-search mx-auto" role="search" id="mp-search-form" autocomplete="off">
@@ -509,7 +509,7 @@ def render_html(data) -> str:
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
     <div class="ms-4 small" id="ly-plat-types">
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" checked disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
+     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
     </div>
     <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
    </div>
@@ -598,6 +598,7 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
+    check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     data = build()
     c = data["meta"]["counts"]
