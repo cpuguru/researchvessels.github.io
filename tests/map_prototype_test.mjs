@@ -257,13 +257,15 @@ const layoutBox=async()=>{
     const overlap=hit(leg,layers);
     const legendOnMap=leg.t>=map.t-2&&leg.b<=map.b+2&&leg.l>=map.l-2&&leg.r<=map.r+2;
     const legendClear=!hit(leg,year)&&!hit(leg,attr)&&!hit(leg,layers)&&!hit(leg,tools);
-    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,legendClear,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+    const yearOnMap=year.t>=map.t-2&&year.b<=map.b+2&&year.h>=40;
+    const yearBelow=year.t>=map.b-2&&year.h>=40&&!hit(year,map)&&!hit(year,active);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,legendClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
   })()`);
 };
 const opaque=s=>/^rgb\(/.test(String(s||''));
 const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendOnMap&&b.legendClear&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOnMap&&b.legendClear&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendOnMap&&b.legendClear&&b.yearOnMap&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOnMap&&b.legendClear&&b.yearBelow&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);

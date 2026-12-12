@@ -483,14 +483,6 @@ def render_html(data) -> str:
 <div class="mp-stage" id="mp-stage">
 <div class="mp-wrap flex-grow-1" id="mp-wrap">
  <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions and cruise tracks for the selected year. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
- <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
-  <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
-  <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
-   <span id="map-year-value">2024</span>
-   <span id="map-year-note" class="rv-map-year-note"></span>
-  </span>
-  <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
- </div>
  <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
   <div class="card-body p-2">
    <div class="d-flex align-items-center gap-1">
@@ -520,6 +512,14 @@ def render_html(data) -> str:
  <div class="mp-box" id="mp-box" hidden></div>
 </div>
 <div class="mp-dock" id="mp-dock">
+ <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
+  <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
+  <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
+   <span id="map-year-value">2024</span>
+   <span id="map-year-note" class="rv-map-year-note"></span>
+  </span>
+  <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
+ </div>
  <div class="mp-dock-toggles">
  <div class="card mp-layers shadow-sm" id="mp-layers">
   <div class="card-body p-2">

@@ -14,7 +14,8 @@
 /* The site-wide div#map rule caps every map at 640px. This page's canvas has to fill the frame instead. */
 div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
 .mp-play{flex:0 0 auto}
-.mp-wrap > .rv-map-year{z-index:4}
+/* The year stepper lives in the dock. On a wide screen the dock covers the map, so the shared
+   absolute top-center rule keeps it over the canvas. */
 /* On a wide screen the dock covers the map and its children are positioned over it.
    On a phone the dock is in normal flow under the map, so nothing covers the canvas. */
 .mp-dock{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -66,6 +67,7 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-stage{flex:0 0 auto;min-height:0}
   .mp-wrap{flex:0 0 auto;height:max(260px,48vh);min-height:260px}
   .mp-dock{position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
+  .mp-dock>.rv-map-year{position:static;left:auto;top:auto;transform:none;max-width:100%;align-self:center;z-index:auto}
   .mp-dock-toggles{display:flex;gap:.35rem;align-items:flex-start}
   .mp-dock-toggles>.mp-layers,.mp-dock-toggles>.mp-tools{flex:1 1 0;min-width:0}
   .mp-layers,.mp-tools,.mp-active{position:static;inset:auto;transform:none;width:auto;max-width:100%;max-height:none;margin:0}
