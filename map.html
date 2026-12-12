@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://gibs.earthdata.nasa.gov https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Ship map · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/map.html">
 <meta name="description" content="Ship map of 1,547 research ships: hover a marker for its name, click for details, search by name, IMO or MMSI, and play back daily positions. Latest published position date: 31 Dec 2025.">
 <meta property="og:type" content="website"><meta property="og:locale" content="en">
@@ -2224,6 +2224,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="flex-grow-1 d-flex flex-column">
+<div class="mp-viewport" id="mp-viewport">
 <div class="container-fluid px-2 px-md-3 pt-2">
  <div class="d-flex flex-wrap align-items-baseline gap-2">
   <h1 class="h4 mb-1">Ship map</h1>
@@ -2239,8 +2240,38 @@
   <ul class="list-group mp-results shadow" id="mp-results" role="listbox" aria-label="Matching ships" hidden></ul>
  </form>
 </div>
+<div class="mp-stage" id="mp-stage">
 <div class="mp-wrap flex-grow-1" id="mp-wrap">
  <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions and cruise tracks for the selected year. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
+ <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
+  <div class="card-body p-2">
+   <div class="d-flex align-items-center gap-1">
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Legend</button>
+    <button type="button" class="btn-close ms-auto mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
+   </div>
+   <div id="mp-legend-body" class="mp-legend-body">
+    <h2 class="h6 mb-1 mt-1" id="mp-legend-title">Marker shape and color: position age</h2>
+    <ul class="list-unstyled mb-1" id="mp-legend-list">
+     <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position (within 7 days of 31 Dec 2025) <span class="text-body-secondary" data-count="r"></span></li>
+     <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
+     <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
+     <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
+    </ul>
+    <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
+   </div>
+  </div>
+ </div>
+ <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
+  <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
+   <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
+   <button type="button" class="btn-close" id="mp-panel-close" aria-label="Close details"></button>
+  </div>
+  <div class="mp-panel-body p-3" id="mp-panel-body"></div>
+ </aside>
+ <div class="mp-tip" id="mp-tip" role="tooltip" hidden></div>
+ <div class="mp-box" id="mp-box" hidden></div>
+</div>
+<div class="mp-dock" id="mp-dock">
  <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
   <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
   <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
@@ -2249,10 +2280,10 @@
   </span>
   <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
  </div>
- <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
+ <div class="mp-dock-toggles">
  <div class="card mp-layers shadow-sm" id="mp-layers">
   <div class="card-body p-2">
-   <button class="btn btn-sm btn-outline-secondary w-100 d-md-none mb-1" type="button" id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body">Layers</button>
+   <button class="btn btn-sm btn-outline-secondary w-100 mb-1" type="button" id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body">Layers</button>
    <div id="mp-layers-body" class="mp-layers-body">
     <h2 class="h6 mb-1">Layers</h2>
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
@@ -2275,33 +2306,18 @@
    </div>
   </div>
  </div>
- <div class="mp-tools btn-group-vertical shadow-sm" role="group" aria-label="Map tools">
+ <div class="mp-tools shadow-sm" id="mp-tools">
+  <button type="button" class="btn btn-sm btn-outline-secondary mp-tools-toggle" id="mp-tools-toggle" aria-expanded="false" aria-controls="mp-tools-body">Map tools</button>
+  <div id="mp-tools-body" class="btn-group-vertical mp-tools-body" role="group" aria-label="Map tools">
   <button type="button" class="btn btn-light btn-sm" id="mp-draw" aria-pressed="false">Draw an area</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-globe" aria-pressed="false">Globe view</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
- </div>
- <div class="card mp-legend shadow-sm small" id="mp-legend">
-  <div class="card-body p-2">
-   <h2 class="h6 mb-1">Marker shape and color: position age</h2>
-   <ul class="list-unstyled mb-1" id="mp-legend-list">
-    <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position (within 7 days of 31 Dec 2025) <span class="text-body-secondary" data-count="r"></span></li>
-    <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
-    <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
-    <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
-   </ul>
-   <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
   </div>
  </div>
- <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
-  <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
-   <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
-   <button type="button" class="btn-close" id="mp-panel-close" aria-label="Close details"></button>
-  </div>
-  <div class="mp-panel-body p-3" id="mp-panel-body"></div>
- </aside>
- <div class="mp-tip" id="mp-tip" role="tooltip" hidden></div>
- <div class="mp-box" id="mp-box" hidden></div>
+ </div>
+ <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
+</div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
@@ -2320,6 +2336,7 @@
   <button type="button" class="btn btn-outline-secondary btn-sm" id="pb-exit" disabled>Back to latest positions</button>
  </div>
  <p class="small text-body-secondary mb-0" id="pb-help">Daily positions cover 9 Aug 2021 to 17 Apr 2025 for the ships in the worldwide AIS set. Left and right arrow keys step one day; Shift with an arrow steps 30 days; Home and End jump to the first and last day.</p>
+</div>
 </div>
 <div class="container-fluid px-2 px-md-3 py-3">
  <details class="card" id="mp-list"><summary class="card-header">All 356 ships with a published position (newest first)</summary>
@@ -2681,7 +2698,7 @@
 <li><a href="vessels/MV-0052.html">Alpha Helix</a> <span class="text-body-secondary">Older position, 19 Oct 2009, IMO 6600905</span></li>
 <li><a href="vessels/MV-0978.html">Shirase</a> <span class="text-body-secondary">Older position, 7 Apr 2008</span></li>
   </ul></div></details>
- <p class="small text-body-secondary mt-2 mb-0">Sources: simplified AIS position data (2021 to 2025); US waters AIS from Marine Cadastre (BOEM/NOAA, public domain); historic daily weather report positions (2008 to 2014); home ports from curated berths and the World Port Index (NGA); cruise ports from R2R (CC0). Basemap: OpenFreeMap, OpenStreetMap contributors. Not for navigation. Download: <a href="data/map_prototype.json">data/map_prototype.json</a>.</p>
+ <p class="small text-body-secondary mt-2 mb-0">Sources: simplified AIS position data (2021 to 2025); US waters AIS from Marine Cadastre (BOEM/NOAA, public domain); historic daily weather report positions (2008 to 2014); home ports from curated berths and the World Port Index (NGA); cruise ports from R2R (CC0). Basemap imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA Blue Marble / GIBS</a>. Place names and borders: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Not for navigation. Download: <a href="data/map_prototype.json">data/map_prototype.json</a>.</p>
 </div>
 <noscript><div class="container"><p>The interactive map needs JavaScript. The list above links every ship with a published position.</p></div></noscript>
 </main>

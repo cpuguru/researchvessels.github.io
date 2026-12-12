@@ -2,7 +2,7 @@ import {start,sleep,AUDIT} from './lib.mjs';
 // Default ship map (map.html, built by tools/build_map_prototype.py): hover names, clustering, slide-out panel, search, layers, playback, draw, globe, theme, mobile.
 // Also checks that map_prototype.html redirects to /map.html and that map_classic.html loads and is noindex.
 // Usage: BASE=http://127.0.0.1:<port>/ node tests/map_prototype_test.mjs
-// RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org through Node's fetch, for hosts where headless Chrome cannot reach it.
+// RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org and gibs.earthdata.nasa.gov through Node's fetch, for hosts where headless Chrome cannot reach them.
 import fs from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
@@ -12,8 +12,8 @@ const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
 const waitFor=async(expr,ms=20000)=>{const t0=Date.now();while(Date.now()-t0<ms){const v=await ev(expr);if(v&&!v.__err)return v;await sleep(250)}return null};
 const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.loaded()&&!m.isMoving())setTimeout(r,400);else m.once('idle',()=>setTimeout(r,200))})`);
-/* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch tiles.openfreemap.org (map.html fails the same
-   way there; see the network note in this README), so basemap requests are relayed through Node's fetch. */
+/* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
+   way there; see the network note in this README), so those requests are relayed through Node's fetch. */
 const relayStats={n:0,fail:0};
 t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
  try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
@@ -26,7 +26,7 @@ await send('Network.setCacheDisabled',{cacheDisabled:true});
    while the box's request layer attaches to the browser; later loads are fine. Load a small page once, then clear the
    collected errors, so the real checks start on a settled browser. Observed only on a fresh browser, so this is an environment race, not a page bug. */
 await nav('404.html',2500);T.errors.length=0;T.net.length=0;
-if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'}]});
+if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]});
 const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
 const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
 /* map container offset in page coords */
@@ -208,9 +208,18 @@ await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await s
 ok('globe spins',Math.abs(c1-c0)>2,{c0,c1});await clickId('mp-spin');await idle();
 await shot('07_globe.png',false);
 await clickId('mp-globe');
-/* dark theme */
-await ev(`RVTheme.set('dark')`);await sleep(3000);await idle();
-ok('dark theme swaps basemap and keeps layers',await ev(`${P}.S.styleUrl.endsWith('/dark')&&!!${P}.S.map.getLayer('pt')&&!!${P}.S.map.getSource('ships')`));
+/* basemap: NASA Blue Marble with bathymetry in both themes. Native tiles stop at zoom 8. */
+const basemapFacts=()=>ev(`(()=>{const m=${P}.S.map,src=m.getStyle().sources['blue-marble'];const ctrl=(document.querySelector('.maplibregl-ctrl-attrib')||{}).textContent||'';return {key:${P}.S.styleUrl,theme:document.documentElement.getAttribute('data-bs-theme'),tiles:src&&src.tiles||[],maxzoom:src&&src.maxzoom,attr:src&&src.attribution,ctrl,imagery:!!m.getLayer('bm-imagery'),ships:!!m.getLayer('pt'),labels:!!m.getLayer('bm-label-country')}})()`);
+const marbleOk=f=>!!(f&&f.key==='blue-marble'&&f.imagery&&f.ships&&f.labels&&f.maxzoom===8&&f.attr==='Imagery: NASA Blue Marble / GIBS'&&/BlueMarble_ShadedRelief_Bathymetry/.test(String(f.tiles[0]||''))&&/GoogleMapsCompatible_Level8/.test(String(f.tiles[0]||''))&&/gibs\.earthdata\.nasa\.gov/.test(String(f.tiles[0]||''))&&String(f.ctrl).includes('Imagery: NASA Blue Marble / GIBS'));
+await ev(`RVTheme.set('light')`);await sleep(400);
+const lightBm=await basemapFacts();
+ok('light theme uses NASA Blue Marble bathymetry',marbleOk(lightBm)&&lightBm.theme==='light',lightBm);
+await ev(`RVTheme.set('dark')`);await sleep(800);await idle();
+const darkBm=await basemapFacts();
+ok('dark theme keeps NASA Blue Marble and the ship layers',marbleOk(darkBm)&&darkBm.theme==='dark'&&darkBm.tiles[0]===lightBm.tiles[0],darkBm);
+await ev(`void ${P}.S.map.jumpTo({center:[-75.2,38.9],zoom:10})`);await idle();await sleep(600);
+const zTiles=await ev(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('BlueMarble_ShadedRelief_Bathymetry'))`);
+ok('zoom past native level 8 reuses level 8 tiles',Array.isArray(zTiles)&&zTiles.some(u=>/GoogleMapsCompatible_Level8\/8\//.test(u))&&!zTiles.some(u=>/GoogleMapsCompatible_Level8\/(?:9|1\d)\//.test(u)),Array.isArray(zTiles)?zTiles.slice(0,6):zTiles);
 await doSearch('Atlantis');await sleep(800);
 await shot('08_dark_panel.png',false);
 await ev(`void ${P}.closePanel()`);await ev(`RVTheme.set('light')`);await sleep(1500);
@@ -229,6 +238,62 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
+/* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: layers, map tools,
+   and the Showing chips sit under the map. The legend is a corner pop-out on the map, closed until opened,
+   and it does not cover the year control, the layers list, or the attribution. */
+const layoutBox=async()=>{
+  await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
+  await sleep(300);
+  return ev(`(()=>{
+    const vh=window.innerHeight;
+    const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
+    const hit=(a,b)=>a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+    const map=R('map'),wrap=R('mp-wrap'),play=R('mp-play'),dock=R('mp-dock'),leg=R('mp-legend'),layers=R('mp-layers'),tools=R('mp-tools'),active=R('mp-active'),year=R('map-year');
+    const attrN=document.querySelector('.maplibregl-ctrl-attrib');
+    const ar=attrN?attrN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
+    const attr={t:ar.top,b:ar.bottom,l:ar.left,r:ar.right,h:ar.height,w:ar.width};
+    const cs=attrN?getComputedStyle(attrN):null;
+    const link=attrN&&attrN.querySelector('a');
+    const overlap=hit(leg,layers);
+    const legendOnMap=leg.t>=map.t-2&&leg.b<=map.b+2&&leg.l>=map.l-2&&leg.r<=map.r+2;
+    const legendClear=!hit(leg,year)&&!hit(leg,attr)&&!hit(leg,layers)&&!hit(leg,tools);
+    const yearOnMap=year.t>=map.t-2&&year.b<=map.b+2&&year.h>=40;
+    const yearBelow=year.t>=map.b-2&&year.h>=40&&!hit(year,map)&&!hit(year,active);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,legendClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+  })()`);
+};
+const opaque=s=>/^rgb\(/.test(String(s||''));
+const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendOnMap&&b.legendClear&&b.yearOnMap&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOnMap&&b.legendClear&&b.yearBelow&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+await viewport(1366,768,false);
+let lay=await layoutBox();
+ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+await ev(`document.getElementById('mp-legend-toggle').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(150);
+ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)`));
+ok('open legend stays clear of layers, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),layers=R('mp-layers'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.top>=layers.bottom-1&&!hit(leg,year)&&!hit(leg,a)})()`));
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await sleep(150);
+ok('Escape closes the legend and returns focus',await ev(`document.activeElement.id==='mp-legend-toggle'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'`));
+await viewport(1920,1080,false);
+lay=await layoutBox();
+ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+await viewport(390,844,true);
+lay=await layoutBox();
+ok('390px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
+await ev(`document.getElementById('mp-tools-toggle').click()`);
+await sleep(150);
+ok('390px: map tools open below the map',await ev(`(()=>{const map=document.getElementById('map').getBoundingClientRect();const body=document.getElementById('mp-tools-body').getBoundingClientRect();const open=document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true';return open&&body.top>=map.bottom-2&&getComputedStyle(body).display!=='none'})()`));
+await viewport(375,812,true);
+lay=await layoutBox();
+ok('375px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
+await viewport(430,932,true);
+lay=await layoutBox();
+ok('430px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
 /* Share links the new map can apply, and old-map links that must land on map_classic.html. */
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);

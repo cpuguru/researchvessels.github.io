@@ -23,8 +23,66 @@
   const plain=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n||200);
   const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmtDay=d=>DAY.test(d)?(+d.slice(8,10))+' '+MONTHS[+d.slice(5,7)-1]+' '+d.slice(0,4):'';
-  const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
+  /* NASA GIBS Blue Marble shaded relief with bathymetry. Public WMTS, no key.
+     GoogleMapsCompatible_Level8 is the real matrix: zoom 0 through 8 return tiles, zoom 9 is HTTP 400.
+     Source maxzoom 8 makes MapLibre reuse those tiles when the user zooms further (they scale up, they do not 404). */
+  const NASA_TILES='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg';
+  const NASA_MAX_Z=8;
+  const NASA_ATTR='Imagery: NASA Blue Marble / GIBS';
+  const LABEL_ATTR='<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>';
+  const STYLE_KEY='blue-marble';
+  const GLYPHS='https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+  const PLACE_NAME=['coalesce',['get','name_en'],['get','name:en'],['get','name']];
+  /* Daylight imagery in both themes, so labels stay dark ink with a white halo. A light-on-dark label disappears on ice and desert. */
+  const LABEL={ink:'#0f1e2e',halo:'#ffffff'};
   const FONT=['Noto Sans Regular'];
+  const NARROW='(max-width:767.98px)';
+  function basemapStyle(){
+    const place=(id,filter,minzoom,maxzoom,size)=>({
+      id,type:'symbol',source:'openmaptiles','source-layer':'place',minzoom,maxzoom,filter,
+      layout:{'text-field':PLACE_NAME,'text-font':FONT,'text-size':size,'text-max-width':8,'text-padding':2},
+      paint:{'text-color':LABEL.ink,'text-halo-color':LABEL.halo,'text-halo-width':1.6,'text-halo-blur':0.4}
+    });
+    const water=(id,geom)=>({
+      id,type:'symbol',source:'openmaptiles','source-layer':'water_name',minzoom:1,
+      filter:['all',['match',['geometry-type'],geom,true,false],['match',['get','class'],['ocean','sea'],true,false]],
+      layout:{'text-field':PLACE_NAME,'text-font':FONT,'text-size':['interpolate',['linear'],['zoom'],1,11,6,16],'text-letter-spacing':0.08,'text-max-width':8,'symbol-placement':geom[0]==='Point'?'point':'line','symbol-spacing':350},
+      paint:{'text-color':'#f4f8ff','text-halo-color':'#0b2544','text-halo-width':1.5}
+    });
+    return {
+      version:8,
+      name:'ResearchVessels Blue Marble',
+      glyphs:GLYPHS,
+      sources:{
+        'blue-marble':{type:'raster',tiles:[NASA_TILES],tileSize:256,minzoom:0,maxzoom:NASA_MAX_Z,attribution:NASA_ATTR},
+        openmaptiles:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:LABEL_ATTR}
+      },
+      layers:[
+        {id:'bm-background',type:'background',paint:{'background-color':'#071a33'}},
+        {id:'bm-imagery',type:'raster',source:'blue-marble',paint:{'raster-resampling':'linear','raster-fade-duration':0}},
+        {id:'bm-border-country-case',type:'line',source:'openmaptiles','source-layer':'boundary',
+          filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1],['!=',['get','disputed'],1]],
+          layout:{'line-cap':'round','line-join':'round'},
+          paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],1,1.2,6,2.4,12,4],'line-opacity':0.85}},
+        {id:'bm-border-country',type:'line',source:'openmaptiles','source-layer':'boundary',
+          filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1],['!=',['get','disputed'],1]],
+          layout:{'line-cap':'round','line-join':'round'},
+          paint:{'line-color':'#1f2937','line-width':['interpolate',['linear'],['zoom'],1,0.6,6,1.1,12,1.8]}},
+        {id:'bm-border-disputed',type:'line',source:'openmaptiles','source-layer':'boundary',
+          filter:['all',['!=',['get','maritime'],1],['==',['get','disputed'],1]],
+          paint:{'line-color':'#1f2937','line-dasharray':[1.2,1.6],'line-width':['interpolate',['linear'],['zoom'],2,0.7,8,1.3]}},
+        {id:'bm-border-sub',type:'line',source:'openmaptiles','source-layer':'boundary',minzoom:4,
+          filter:['all',['==',['typeof',['get','admin_level']],'number'],['>=',['get','admin_level'],3],['<=',['get','admin_level'],4],['!=',['get','maritime'],1],['!=',['get','disputed'],1]],
+          paint:{'line-color':'#334155','line-dasharray':[1.5,1.2],'line-width':['interpolate',['linear'],['zoom'],4,0.5,8,1.1]}},
+        water('bm-water-name-point',['Point','MultiPoint']),
+        water('bm-water-name-line',['LineString','MultiLineString']),
+        place('bm-label-country',['==',['get','class'],'country'],1,6,['interpolate',['linear'],['zoom'],1,10,5,15]),
+        place('bm-label-state',['==',['get','class'],'state'],4,8,['interpolate',['linear'],['zoom'],4,10,8,14]),
+        place('bm-label-city',['==',['get','class'],'city'],3,22,['interpolate',['linear'],['zoom'],3,11,8,15]),
+        place('bm-label-town',['==',['get','class'],'town'],6,22,12)
+      ]
+    };
+  }
   const REC={
     r:{label:'Recent position',fill:'#1a9850',stroke:'#ffffff'},
     s:{label:'Older position',fill:'#f2b01e',stroke:'#3b2f00'},
@@ -117,25 +175,33 @@
   function addLayers(){
     const map=S.map;if(!map)return;
     addIcons(map);
-    const theme=document.documentElement.getAttribute('data-bs-theme')==='dark'?'dark':'light';
-    const halo=theme==='dark'?'#111827':'#ffffff',ink=theme==='dark'?'#f3f4f6':'#0f1e2e';
-    /* GEBCO_2026 relief: local z0 to z4 tiles already in assets/gebco (same files the home globe uses). */
+    const halo=LABEL.halo,ink=LABEL.ink;
+    const casePaint=(width)=>({'line-color':'#ffffff','line-width':width,'line-opacity':0.92});
+    /* GEBCO_2026 relief: local z0 to z4 tiles already in assets/gebco (same files the home globe uses).
+       Drawn under country borders so the optional depth overlay does not hide labels. */
     if(!map.getSource('gebco')){
       const base=new URL('assets/gebco/',location.href).href;
+      const before=map.getLayer('bm-border-country-case')?'bm-border-country-case':firstSymbol(map);
       map.addSource('gebco',{type:'raster',tiles:[base+'{z}/{x}/{y}.jpg'],tileSize:256,minzoom:0,maxzoom:4,attribution:'Bathymetry: GEBCO_2026 Grid, GEBCO Compilation Group (2026)'});
-      map.addLayer({id:'gebco',type:'raster',source:'gebco',layout:{visibility:S.depth?'visible':'none'},paint:{'raster-saturation':-0.35,'raster-contrast':-0.2,'raster-brightness-min':0.22,'raster-fade-duration':0}},map.getLayer('water')?'water':firstSymbol(map));
+      map.addLayer({id:'gebco',type:'raster',source:'gebco',layout:{visibility:S.depth?'visible':'none'},paint:{'raster-saturation':-0.35,'raster-contrast':-0.2,'raster-brightness-min':0.22,'raster-fade-duration':0}},before);
     }
     if(!map.getSource('aisg')){
       map.addSource('aisg',{type:'geojson',data:S.aisFC||{type:'FeatureCollection',features:[]}});
-      map.addLayer({id:'aisg',type:'line',source:'aisg',layout:{visibility:S.ais?'visible':'none','line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':1.6,'line-opacity':0.85}});
+      const vis=S.ais?'visible':'none';
+      map.addLayer({id:'aisg-case',type:'line',source:'aisg',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:casePaint(4)});
+      map.addLayer({id:'aisg',type:'line',source:'aisg',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':1.8,'line-opacity':0.95}});
     }
     if(!map.getSource('trk')){
       map.addSource('trk',{type:'geojson',data:S.trkFC||{type:'FeatureCollection',features:[]}});
-      map.addLayer({id:'trk',type:'line',source:'trk',layout:{visibility:S.tracks?'visible':'none','line-join':'round','line-cap':'round'},paint:{'line-color':'#7b2cbf','line-width':1.4,'line-opacity':0.75}});
+      const vis=S.tracks?'visible':'none';
+      map.addLayer({id:'trk-case',type:'line',source:'trk',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:casePaint(3.8)});
+      map.addLayer({id:'trk',type:'line',source:'trk',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#7b2cbf','line-width':1.6,'line-opacity':0.95}});
     }
     if(!map.getSource('tracks')){
       map.addSource('tracks',{type:'geojson',data:S.tracksFC||{type:'FeatureCollection',features:[]}});
-      map.addLayer({id:'tracks',type:'line',source:'tracks',layout:{visibility:S.tracks?'visible':'none','line-cap':'round'},paint:{'line-color':['match',['get','lv'],'A','#0f9d8a','#0b5fa5'],'line-width':['interpolate',['linear'],['zoom'],1,1.2,8,2.5],'line-opacity':0.8}});
+      const vis=S.tracks?'visible':'none';
+      map.addLayer({id:'tracks-case',type:'line',source:'tracks',layout:{visibility:vis,'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-opacity':0.92,'line-width':['interpolate',['linear'],['zoom'],1,3.2,8,4.8]}});
+      map.addLayer({id:'tracks',type:'line',source:'tracks',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['match',['get','lv'],'A','#0f9d8a','#0b5fa5'],'line-width':['interpolate',['linear'],['zoom'],1,1.4,8,2.6],'line-opacity':0.95}});
     }
     if(!map.getSource('area')){
       map.addSource('area',{type:'geojson',data:areaFC()});
@@ -152,18 +218,19 @@
       map.addSource('ships',{type:'geojson',data:shipFC(),cluster:true,clusterRadius:42,clusterMaxZoom:11,
         clusterProperties:{r:['+',['case',['==',['get','r'],'r'],1,0]],s:['+',['case',['==',['get','r'],'s'],1,0]],n:['+',['case',['==',['get','r'],'n'],1,0]]}});
       const vis=S.showShips&&S.day<0?'visible':'none';
-      map.addLayer({id:'cl',type:'circle',source:'ships',filter:['has','point_count'],layout:{visibility:vis},paint:{'circle-color':'#0b5fa5','circle-radius':['step',['get','point_count'],14,10,18,50,23,200,28],'circle-stroke-color':'#ffffff','circle-stroke-width':2}});
+      map.addLayer({id:'cl',type:'circle',source:'ships',filter:['has','point_count'],layout:{visibility:vis},paint:{'circle-color':'#0b5fa5','circle-radius':['step',['get','point_count'],14,10,18,50,23,200,28],'circle-stroke-color':'#ffffff','circle-stroke-width':3}});
       map.addLayer({id:'cl-n',type:'symbol',source:'ships',filter:['has','point_count'],layout:{visibility:vis,'text-field':['get','point_count_abbreviated'],'text-font':FONT,'text-size':12,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
       map.addLayer({id:'pt-sel',type:'circle',source:'ships',filter:['==',['get','i'],S.selected],layout:{visibility:vis},paint:{'circle-radius':16,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#b01f68','circle-stroke-width':3}});
       map.addLayer({id:'pt',type:'symbol',source:'ships',filter:['!',['has','point_count']],layout:{visibility:vis,'icon-image':['match',['get','r'],'r','ic-r','s','ic-s','ic-n'],'icon-allow-overlap':true,'icon-ignore-placement':true,
-        'text-field':['step',['zoom'],'',6,['get','n']],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}});
+        'text-field':['step',['zoom'],'',6,['get','n']],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
     }
     if(!map.getSource('day')){
       map.addSource('day',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       map.addSource('trail',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       const vis=S.day>=0?'visible':'none';
-      map.addLayer({id:'day-trail',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2,'line-opacity':0.75}});
-      map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,'icon-image':'ic-d','icon-allow-overlap':true,'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}});
+      map.addLayer({id:'day-trail-case',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':4.4,'line-opacity':0.9}});
+      map.addLayer({id:'day-trail',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2.2,'line-opacity':0.95}});
+      map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,'icon-image':'ic-d','icon-allow-overlap':true,'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
     }
     if(S.globe)setProj();
     if(S.day>=0)renderDay();
@@ -215,12 +282,12 @@
     if(p.hidden&&!keepFocus)S.lastFocus=document.activeElement;
     $('mp-panel-title').textContent=title;
     $('mp-panel-body').replaceChildren(...body);
-    p.hidden=false;$('mp-wrap').classList.add('mp-panel-open');
+    p.hidden=false;($('mp-stage')||$('mp-wrap')).classList.add('mp-panel-open');
     if(!keepFocus)$('mp-panel-title').focus({preventScroll:true});
   }
   function closePanel(){
     const p=$('mp-panel');if(p.hidden)return;
-    p.hidden=true;$('mp-wrap').classList.remove('mp-panel-open');
+    p.hidden=true;($('mp-stage')||$('mp-wrap')).classList.remove('mp-panel-open');
     select(-1);
     try{const u=new URL(location.href);u.searchParams.delete('ship');history.replaceState(null,'',u)}catch(e){}
     const f=S.lastFocus;S.lastFocus=null;
@@ -431,11 +498,11 @@
     await loadDaily();
     const D=S.daily;d=Math.max(0,Math.min(D.days-1,Math.round(d)));
     const entering=S.day<0;S.day=d;$('pb-day').value=String(d);
-    if(entering){setVis(SHIP_LAYERS,false);setVis(['day-pt','day-trail'],S.showShips);$('pb-exit').disabled=false;hideTip()}
+    if(entering){setVis(SHIP_LAYERS,false);setVis(['day-pt','day-trail','day-trail-case'],S.showShips);$('pb-exit').disabled=false;hideTip()}
     renderDay();
   }
   function exitPlayback(){
-    stopPlay();S.day=-1;setVis(['day-pt','day-trail'],false);setVis(SHIP_LAYERS,S.showShips);
+    stopPlay();S.day=-1;setVis(['day-pt','day-trail','day-trail-case'],false);setVis(SHIP_LAYERS,S.showShips);
     $('pb-label').textContent='Latest positions';$('pb-exit').disabled=true;updateActive();
   }
   function frame(ts){
@@ -537,8 +604,8 @@
     }
   }
   function put(id,fc){const src=S.map&&S.map.getSource(id);if(src)src.setData(fc||emptyFC())}
-  function applyTracksVis(){setVis(['trk','tracks'],S.tracks)}
-  function applyAisVis(){setVis(['aisg'],!!(S.ais&&S.aisFC&&S.aisFC.features.length))}
+  function applyTracksVis(){setVis(['trk-case','trk','tracks-case','tracks'],S.tracks)}
+  function applyAisVis(){setVis(['aisg-case','aisg'],!!(S.ais&&S.aisFC&&S.aisFC.features.length))}
   function trackStatus(){
     if(!S.tracks)return;
     if(S.yearBusy&&!(S.trkFC&&S.trkFC.features.length)){$('mp-layer-status').textContent='Loading cruise tracks for '+S.year+'...';return}
@@ -716,7 +783,7 @@
     $('ly-tracks').checked=!!S.tracks;$('ly-ais').checked=!!S.ais;$('ly-plat').checked=!!S.plat;
     $('ly-gl').checked=!!S.gl;$('ly-ar').checked=!!S.ar;
     $('ly-gl').disabled=$('ly-ar').disabled=!S.plat;
-    $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;setVis(S.day>=0?['day-pt','day-trail']:SHIP_LAYERS,S.showShips);$('ly-home').disabled=$('ly-retired').disabled=!S.showShips;updateActive()});
+    $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;setVis(S.day>=0?['day-pt','day-trail','day-trail-case']:SHIP_LAYERS,S.showShips);$('ly-home').disabled=$('ly-retired').disabled=!S.showShips;updateActive()});
     $('ly-home').addEventListener('change',ev=>{S.showHome=ev.target.checked;refreshShips()});
     $('ly-retired').addEventListener('change',ev=>{S.showRetired=ev.target.checked;refreshShips()});
     $('ly-ais').addEventListener('change',ev=>{S.ais=ev.target.checked;if(S.ais&&!S.aisP)ensureAis();applyAisVis();updateActive()});
@@ -725,8 +792,11 @@
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
-    const tg=$('mp-layers-toggle');
-    tg.addEventListener('click',()=>{const open=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',String(open));$('mp-layers').classList.toggle('mp-open',open)});
+    $('mp-layers-toggle').addEventListener('click',()=>applyDisclosure('layers',$('mp-layers-toggle').getAttribute('aria-expanded')!=='true'));
+    $('mp-legend-toggle').addEventListener('click',()=>applyLegend($('mp-legend-toggle').getAttribute('aria-expanded')!=='true',true));
+    $('mp-legend-close').addEventListener('click',()=>applyLegend(false,true));
+    const toolsBtn=$('mp-tools-toggle');
+    if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
 
   /* ---------- globe, spin, reset ---------- */
@@ -845,8 +915,61 @@
     else if(vesselRaw!=null&&VID.test(String(vesselRaw).trim()))ship=String(vesselRaw).trim();
     return {tracks,plat,year,ship};
   }
-  /* ---------- boot ---------- */
-  function themeName(){return document.documentElement.getAttribute('data-bs-theme')==='dark'?'dark':'light'}
+  /* ---------- frame, disclosures, boot ---------- */
+  /* Phone: the layers list starts collapsed. mp-open shows that list on a phone. mp-shut hides it on a wider screen. */
+  function applyDisclosure(kind,open){
+    if(kind==='legend'){applyLegend(open,false);return}
+    const root=$('mp-layers');
+    const btn=$('mp-layers-toggle');
+    if(!root||!btn)return;
+    const narrow=window.matchMedia(NARROW).matches;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    root.classList.toggle('mp-open',narrow&&open);
+    root.classList.toggle('mp-shut',!narrow&&!open);
+  }
+  /* The legend is a corner pop-out on every width, closed until the reader opens it.
+     On a short laptop the layers list is already open down the left side, so an open legend would cover markers. */
+  function applyLegend(open,moveFocus){
+    const root=$('mp-legend'),btn=$('mp-legend-toggle');
+    if(!root||!btn)return;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    root.classList.toggle('mp-open',!!open);
+    root.classList.toggle('mp-shut',!open);
+    if(!moveFocus)return;
+    const el=open?$('mp-legend-close'):btn;
+    if(el)el.focus();
+  }
+  /* Map tools stay a vertical stack on a wide screen. On a phone they start behind one button. */
+  function applyTools(open){
+    const root=$('mp-tools'),btn=$('mp-tools-toggle');
+    if(!root||!btn)return;
+    const narrow=window.matchMedia(NARROW).matches;
+    const show=narrow?!!open:true;
+    btn.setAttribute('aria-expanded',show?'true':'false');
+    root.classList.toggle('mp-open',narrow&&!!open);
+  }
+  function syncDisclosures(){
+    const wide=!window.matchMedia(NARROW).matches;
+    applyDisclosure('layers',wide);
+    applyDisclosure('legend',false);
+    applyTools(false);
+  }
+  /* On a laptop, size the title, map, and Daily positions block to the visible viewport so the playback bar
+     is on screen and the map canvas fills that frame. On a phone the banner is tall, so the map keeps a
+     usable height and Daily positions sits directly under it (scroll to reach it; there is no empty band).
+     The ship list below stays on the page. */
+  function fitFrame(){
+    const frame=$('mp-viewport');
+    if(!frame)return;
+    if(window.matchMedia(NARROW).matches){
+      if(frame.style.height)frame.style.height='';
+    }else{
+      const docTop=frame.getBoundingClientRect().top+window.scrollY;
+      frame.style.height=Math.max(420,Math.round(window.innerHeight-docTop))+'px';
+    }
+    if(S.map){try{S.map.resize()}catch(err){}}
+  }
+  function syncMapChrome(){syncDisclosures();fitFrame()}
   async function boot(){
     const q0=new URLSearchParams(location.search);
     if(needsClassic(q0)){location.replace('/map_classic.html'+location.search+location.hash);return}
@@ -855,6 +978,18 @@
     if(share.plat!=null)S.plat=share.plat;
     if(share.year){S.year=share.year;S.urlYear=share.year}
     S.shareShip=share.ship;
+    syncMapChrome();
+    const mq=window.matchMedia(NARROW);
+    const onMq=()=>syncMapChrome();
+    if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+    window.addEventListener('resize',fitFrame);
+    if(window.ResizeObserver){
+      const ro=new ResizeObserver(()=>fitFrame());
+      const nav=document.querySelector('nav.navbar');
+      const note=document.querySelector('body > .alert');
+      if(nav)ro.observe(nav);
+      if(note)ro.observe(note);
+    }
     if(!window.RV||!window.maplibregl){$('mp-summary').textContent='The map library did not load. The ship list below still works.';return}
     document.querySelectorAll('#mp-legend [data-sym]').forEach(el=>el.replaceChildren(legendSym(el.getAttribute('data-sym'))));
     let raw;
@@ -863,27 +998,35 @@
     const c=cleanRows(raw);if(!c){$('mp-summary').textContent='Ship positions file was not usable.';return}
     S.rows=c.rows;S.meta=c.meta;
     const q=new URLSearchParams(location.search);
-    const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:STYLE[themeName()],center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:true}}));
+    fitFrame();
+    const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:basemapStyle(),center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:false}}));
     S.map=map;
     map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();if(S.plat)ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'});if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
-    /* The OpenFreeMap dark style names a few POI icons (for example circle-11) that its sprite lacks. Supply a blank
-       image so the basemap does not log warnings; our own icons are always added before use. */
+    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();fitFrame();if(S.plat)ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'});if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
+    /* A style layer that asks for a sprite we did not add gets a blank image, so the console stays quiet.
+       Our own icons are always added before use. */
     map.on('styleimagemissing',e=>{const id=String(e.id||'');if(!id||/^ic-/.test(id))return;try{if(map.hasImage(id))map.updateImage(id,{width:1,height:1,data:new Uint8Array(4)});else map.addImage(id,{width:1,height:1,data:new Uint8Array(4)})}catch(err){}});
     bindMapEvents();bindSearch();bindLayers();bindPlayback();bindDraw();bindYear();
     $('mp-globe').addEventListener('click',()=>setGlobe(!S.globe));
     $('mp-spin').addEventListener('click',()=>setSpin(!S.spin));
     $('mp-reset').addEventListener('click',()=>{setSpin(false);map.flyTo({center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,duration:reduceMotion?0:600})});
     $('mp-panel-close').addEventListener('click',closePanel);
-    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('mp-panel').hidden&&document.activeElement!==$('mp-q'))closePanel()});
-    document.addEventListener('rv-theme',()=>{const want=STYLE[themeName()];if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(want,{diff:false})}});
-    S.styleUrl=STYLE[themeName()];
+    document.addEventListener('keydown',ev=>{
+      if(ev.key!=='Escape'||document.activeElement===$('mp-q'))return;
+      const legendOpen=$('mp-legend-toggle').getAttribute('aria-expanded')==='true';
+      if(legendOpen&&$('mp-legend').contains(document.activeElement)){applyLegend(false,true);return}
+      if(!$('mp-panel').hidden){closePanel();return}
+      if(legendOpen)applyLegend(false,true);
+    });
+    /* Both themes use the same Blue Marble style. Theme still restyles the page chrome. */
+    document.addEventListener('rv-theme',()=>{const want=STYLE_KEY;if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(basemapStyle(),{diff:false})}});
+    S.styleUrl=STYLE_KEY;
     map.once('idle',()=>{loadDaily().catch(()=>{})});
     const sid=S.shareShip;
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,fitFrame,syncMapChrome,basemapStyle};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
