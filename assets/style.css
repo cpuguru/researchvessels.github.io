@@ -18,11 +18,11 @@
 .rv-scroll{max-height:70vh;overflow:auto}
 .rv-scroll thead th{position:sticky;top:0;z-index:1}
 
-/* Maps: responsive heights. On the Where were ships page the map sits under the title, so height leaves room for nav plus the cruise-track intro. The right-hand tools column is not height-matched to the map; it grows with its content and the page scrolls. */
-#map{position:relative;height:clamp(260px,48vh,640px);border-radius:var(--bs-border-radius-lg);border:1px solid var(--bs-border-color)}
-#map.rv-map-sm{height:clamp(260px,45vh,480px)}
+/* Map canvases only (div#map). guide.html uses the same id on a text section, and a fixed height there lets that section overflow onto Schedules. On the Where were ships page the map sits under the title, so height leaves room for nav plus the cruise-track intro. The right-hand tools column is not height-matched to the map; it grows with its content and the page scrolls. */
+div#map{position:relative;height:clamp(260px,48vh,640px);border-radius:var(--bs-border-radius-lg);border:1px solid var(--bs-border-color)}
+div#map.rv-map-sm{height:clamp(260px,45vh,480px)}
 @media(min-width:992px){
- #map:not(.rv-map-sm){height:clamp(360px,calc(100vh - 19rem),640px)}
+ div#map:not(.rv-map-sm){height:clamp(360px,calc(100vh - 19rem),640px)}
 }
 /* Year stepper over the map. Top center leaves the attribution corner and any corner zoom control clear. */
 .rv-map-year{
