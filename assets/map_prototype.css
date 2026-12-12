@@ -6,7 +6,8 @@
 .mp-opt-meta{color:var(--bs-secondary-color)}
 .mp-wrap{position:relative;min-height:420px;height:calc(100vh - 230px);border-top:1px solid var(--bs-border-color);overflow:hidden}
 .mp-map{position:absolute;inset:0}
-.mp-active{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
+.mp-wrap > .rv-map-year{z-index:4}
+.mp-active{position:absolute;top:3.6rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
 .mp-layers{position:absolute;top:2.8rem;left:.5rem;z-index:3;width:250px;max-height:calc(100% - 3.5rem);overflow:auto}

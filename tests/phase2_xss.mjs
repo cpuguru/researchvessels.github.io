@@ -37,7 +37,7 @@ const hook=async(mode)=>{await send('Fetch.disable');await send('Fetch.enable',{
   if(/allDatasets/.test(u))return full(JSON.stringify({table:{rows:[['ok-1',E,E,E,E],['x/../y','a','b','','']]}}));
   return full(JSON.stringify({table:{rows:[[E,15,25]]}}));});};
 for(const mode of ['block','live']){
- await hook(mode);await t.viewport(1280,900,false);await nav('map.html?layer=uncrewed'+WORLD,7000);
+ await hook(mode);await t.viewport(1280,900,false);await nav('map_classic.html?layer=uncrewed'+WORLD,7000);
  const m=await ev(`({st:document.getElementById('dep-status').innerText,g:document.getElementById('dep-panel').dataset.gliders,a:document.getElementById('dep-panel').dataset.argo,pwn:window.__pwn||null,inj:document.querySelectorAll('#dep-panel img,#dep-panel script,#results img,#results script').length,res:document.getElementById('dep-results')?.innerText||''})`);
  ok('hostile '+mode+' map data: only valid positions drawn, no markup executed ('+m.g+' gliders, '+m.a+' Argo)',!m.pwn&&m.inj===0&&+m.g>=1&&+m.a>=1,m);
  // click rendered uncrewed points, then a grid, to open a popup on a hostile feature

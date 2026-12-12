@@ -111,8 +111,14 @@ function pageResult(id,pass,info){
 await viewport(1280,900,false);
 await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
 
-/* map.html: fleet map, worldwide AIS on by default. */
-await nav('map.html',1800);
+/* map.html: the default ship map pins the same MapLibre build. */
+await nav('map.html',800);
+const mapPinNow=await ev(`(()=>{const tag=document.querySelector('script[src*="maplibre-gl"]');return {ver:window.maplibregl&&maplibregl.version,src:tag&&tag.getAttribute('src'),sri:tag&&tag.getAttribute('integrity')}})()`);
+const mapPin=!!(mapPinNow&&/maplibre-gl@5\.24\.1\//.test(mapPinNow.src||'')&&mapPinNow.sri===PIN_JS_SRI);
+pageResult('map.html pinned to '+PIN,mapPin,{ver:mapPinNow&&mapPinNow.ver,src:mapPinNow&&mapPinNow.src,sri:mapPinNow&&mapPinNow.sri});
+
+/* map_classic.html: previous fleet map, worldwide AIS on by default. */
+await nav('map_classic.html',1800);
 const mapReady=await waitFor(async()=>{
  const s=await ev(`(()=>{const map=window.__rvMap;const tag=document.querySelector('script[src*="maplibre-gl"]');
   let layers=[];try{layers=(map&&map.getStyle&&map.getStyle()&&map.getStyle().layers||[]).map(l=>l.id)}catch(e){}
@@ -133,10 +139,8 @@ if(mapReady&&mapReady.ok){
 }
 const mapErr=clean();
 const mapFn=!!(mapReady&&mapReady.ok&&mapPop&&mapPop.text&&mapPop.html===false&&mapErr.length===0);
-const mapPin=!!(mapReady&&/maplibre-gl@5\.24\.1\//.test(mapReady.src||'')&&mapReady.sri===PIN_JS_SRI);
-pageResult('map.html layers, popup, no console errors',mapFn,
+pageResult('map_classic.html layers, popup, no console errors',mapFn,
   {ver:mapReady&&mapReady.ver,src:mapReady&&mapReady.src,loaded:mapReady&&mapReady.loaded,layers:mapReady&&mapReady.layers,drawn:mapReady&&mapReady.drawn,popup:mapPop&&mapPop.text&&String(mapPop.text).slice(0,160),err:mapErr.slice(0,6)});
-pageResult('map.html pinned to '+PIN,mapPin,{ver:mapReady&&mapReady.ver,src:mapReady&&mapReady.src,sri:mapReady&&mapReady.sri});
 
 /* Interactive vessel page: cruise-track map plus worldwide AIS map. */
 await nav('vessel.html?id=MV-0423',2000);

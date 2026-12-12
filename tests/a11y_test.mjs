@@ -103,7 +103,7 @@ ok('vessel map is a labelled region with a text alternative, and cruise tables u
 const can=await ev(`document.querySelector('link[rel="canonical"]')&&document.querySelector('link[rel="canonical"]').getAttribute('href')`);
 ok('interactive vessel page sets a canonical to the matching static record',can==='https://researchvessels.org/vessels/MV-0423.html',can);
 
-await nav('map.html',2200);
+await nav('map_classic.html',2200);
 let map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent'),path:location.pathname};})()`);
 for(let i=0;i<20&&!(map&&map.role==='region'&&map.list);i++){await sleep(200);map=await ev(`(()=>{const m=document.getElementById('map');return {role:m&&m.getAttribute('role'),label:m&&m.getAttribute('aria-label'),list:!!document.getElementById('trk-recent'),path:location.pathname};})()`)}
 ok('where-were-ships map is a labelled region and keeps a text list of cruises',map&&map.role==='region'&&/lists below the map/.test(map.label||'')&&map.list===true,map);

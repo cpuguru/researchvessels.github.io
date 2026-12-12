@@ -128,7 +128,7 @@ ok('a hostile sonar and javascript URL stay text, and _leg plus sonar still matc
   &&xss.cite==='JASADCP data: Caldwell, Firing, Hummon (2001), NCEI DOI 10.25921/g961-ya97, CC0.',
   xss);
 
-await nav('map.html?tracks=on',1500);
+await nav('map_classic.html?tracks=on',1500);
 const recent=await t.waitEv(`(()=>{
   const box=document.getElementById('trk-recent');
   if(!box||box.hidden)return null;

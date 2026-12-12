@@ -56,7 +56,7 @@ const pages=fs.readdirSync(SITE).filter(f=>{
 }).sort();
 const stubs=fs.readdirSync(SITE).filter(f=>f.endsWith('.html')&&!pages.includes(f));
 const missingNav=[];
-for(const pg of pages){await nav(pg, pg==='map.html'?3500:1500);
+for(const pg of pages){await nav(pg, pg==='map.html'||pg==='map_classic.html'?3500:1500);
   let r=null; for(let i=0;i<8 && r!=='Uncrewed';i++){ r=await ev(`(()=>{const a=document.querySelector('nav.navbar a[href="uncrewed.html"]');return a?a.textContent.trim():null})()`); if(r!=='Uncrewed') await sleep(400);}
   if(r!=='Uncrewed')missingNav.push(pg)}
 ok('"Uncrewed" nav item on every page that loads the shared nav ('+pages.length+' pages)',missingNav.length===0,{missingNav,stubs});
@@ -177,17 +177,17 @@ const intercept=async(mode)=>{ // mode: 'ok' | 'block' | 'badjson' | 'http500' |
 const WORLD='&bbox=-180,-90,180,90';
 // default: no feed requests at all
 await intercept('off');const feedReq=[];t.T.handlers.length=0;t.T.handlers.push(m=>{if(m.method==='Network.requestWillBeSent'&&/gliders\.ioos\.us/.test(m.params.request.url))feedReq.push(m.params.request.url)});
-await nav('map.html',2000);
+await nav('map_classic.html',2000);
 let ms=null;
 for(let i=0;i<24;i++){
  ms=await ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo})`);
  if(ms&&ms.on&&ms.g>0&&ms.a>0&&/Gliders:/.test(ms.st||'')&&/Argo floats:/.test(ms.st||''))break;
  await sleep(1000);
 }
-ok('map.html: the uncrewed layer is on by default, requests the glider feed, and draws gliders and Argo',ms&&ms.on&&feedReq.length>0&&ms.g>0&&ms.a===ar.length&&/Gliders:/.test(ms.st)&&/Argo floats:/.test(ms.st)&&!/^Off/.test(ms.st),{ms,feed:feedReq.length});
-ok('map.html loads with no console errors (uncrewed layer on)',!T.errors.some(e=>!/Failed to load resource|ERR_|net::|CORS|status of 500/.test(e)),T.errors);
+ok('map_classic.html: the uncrewed layer is on by default, requests the glider feed, and draws gliders and Argo',ms&&ms.on&&feedReq.length>0&&ms.g>0&&ms.a===ar.length&&/Gliders:/.test(ms.st)&&/Argo floats:/.test(ms.st)&&!/^Off/.test(ms.st),{ms,feed:feedReq.length});
+ok('map_classic.html loads with no console errors (uncrewed layer on)',!T.errors.some(e=>!/Failed to load resource|ERR_|net::|CORS|status of 500/.test(e)),T.errors);
 await shot('map_default.png',false);
-const mapOn=async(mode,q='')=>{await intercept(mode);await nav('map.html?layer=uncrewed'+q,6500);return ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,attr:document.getElementById('dep-attr').innerText,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo,res:document.getElementById('dep-results')?.innerText||'',pwn:window.__pwn||null,inj:document.querySelectorAll('#dep-panel img,#dep-panel script,#results img,#results script,#dep-panel [onerror]').length})`)};
+const mapOn=async(mode,q='')=>{await intercept(mode);await nav('map_classic.html?layer=uncrewed'+q,6500);return ev(`({on:document.getElementById('dep-on').checked,st:document.getElementById('dep-status').innerText,attr:document.getElementById('dep-attr').innerText,g:+document.getElementById('dep-panel').dataset.gliders,a:+document.getElementById('dep-panel').dataset.argo,res:document.getElementById('dep-results')?.innerText||'',pwn:window.__pwn||null,inj:document.querySelectorAll('#dep-panel img,#dep-panel script,#results img,#results script,#dep-panel [onerror]').length})`)};
 let m1=await mapOn('ok',WORLD);
 ok('map layer, live feed OK: 3 gliders from the feed, Argo from the snapshot, status shows live + as-of UTC + snapshot date, attribution present',m1.on&&m1.g===3&&m1.a===ar.length&&/live from the IOOS Glider DAC at \d{4}-\d\d-\d\d \d\d:\d\d UTC/.test(m1.st)&&/Argo floats: saved snapshot from/.test(m1.st)&&/IOOS Glider Data Assembly Center/.test(m1.attr)&&/Argo Program/.test(m1.attr),m1);
 ok('map layer: area result counts uncrewed deployments separately from ships',/3 gliders and [\d,]+ Argo floats/.test(m1.res)&&/separate from the ship count/.test(m1.res),m1.res);
@@ -200,7 +200,7 @@ const mh=await mapOn('hostile',WORLD);
 ok('map layer, hostile feed: bad ids and positions dropped, markup never rendered, no script ran',mh.g===2&&!mh.pwn&&mh.inj===0,{g:mh.g,inj:mh.inj,pwn:mh.pwn});
 await intercept('off');
 // toggle behaviour (live network allowed to fail). Start from off so the click turns the layer on.
-await nav('map.html?uncrewed=off',2000);
+await nav('map_classic.html?uncrewed=off',2000);
 ok('?uncrewed=off leaves the uncrewed layer off',await ev(`document.getElementById('dep-on').checked===false&&/^Off/.test(document.getElementById('dep-status').innerText)`));
 await ev(`document.getElementById('dep-on').click()`);
 let tg=null;
@@ -215,10 +215,10 @@ ok('map layer: Argo sub-toggle hides the Argo group only',await ev(`+document.ge
 await ev(`document.getElementById('dep-on').click()`);await sleep(300);
 ok('map layer toggle off hides both groups',await ev(`+document.getElementById('dep-panel').dataset.argo===0&&+document.getElementById('dep-panel').dataset.gliders===0&&/^Off/.test(document.getElementById('dep-status').innerText)`));
 ok('map: no uncaught errors during toggling',!T.errors.some(e=>!/Failed to load resource|net::/.test(e)),T.errors);
-const au3=await ev(AUDIT);ok('map.html links audit',au3.bad.length===0,au3.bad);
-await viewport(375,800,true);await nav('map.html?layer=uncrewed',7000);
+const au3=await ev(AUDIT);ok('map_classic.html links audit',au3.bad.length===0,au3.bad);
+await viewport(375,800,true);await nav('map_classic.html?layer=uncrewed',7000);
 const mm=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,panel:document.getElementById('dep-panel').getBoundingClientRect().width})`);
-ok('map.html at 375 px has no horizontal overflow with the layer panel',mm.sw<=mm.cw+1,mm);await shot('map_uncrewed_mobile_375.png',false);
+ok('map_classic.html at 375 px has no horizontal overflow with the layer panel',mm.sw<=mm.cw+1,mm);await shot('map_uncrewed_mobile_375.png',false);
 await viewport(1280,900,false);
 
 // ================= mobile spot checks of changed pages =================

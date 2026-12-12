@@ -207,7 +207,7 @@ for(let i=0;i<25;i++){
 const retry=await ev(`(async()=>{let n=0;const orig=window.fetch;window.fetch=function(url,opt){const u=String(url);if(u.indexOf('MV-0988_IMO9578945')>=0){n++;if(n===1)return Promise.resolve({ok:false,status:503,json:async()=>({})})}return orig.call(this,url,opt)};try{const fc=await RV.aisgLoad('MV-0988');let max=-90;fc.features.forEach(f=>{const g=f.geometry;const pts=g.type==='Point'?[g.coordinates]:g.coordinates.flat();pts.forEach(p=>{if(p[1]>max)max=p[1]})});return {n,feats:fc.features.length,max,vid:fc.features[0].properties.vid}}finally{window.fetch=orig}})()`);
 ok('a failed track fetch is retried, then clipped and tagged with the vessel id',retry&&retry.n>=2&&retry.feats>10&&retry.max<=85&&retry.vid==='MV-0988',retry);
 
-await nav('map.html',1500);
+await nav('map_classic.html',1500);
 let mapIdle=null;
 for(let i=0;i<50;i++){
   mapIdle=await ev(`(()=>{const reqs=performance.getEntriesByType('resource').map(r=>r.name);const years=[...document.getElementById('ais-year').options].map(o=>o.value);return {on:document.getElementById('aisg-on').checked,label:document.getElementById('aisg-h').textContent,years,first:years[0],firstLabel:document.getElementById('ais-year').options[0]&&document.getElementById('ais-year').options[0].textContent,reqs:reqs.filter(n=>n.indexOf('/data/ais_tracks/')>=0).length,overview:reqs.some(n=>n.includes('/data/ais/all_years.json')),attr:document.getElementById('aisg-attr').textContent,coast:document.getElementById('ais-on').checked,trk:document.getElementById('trk-on').checked,st:document.getElementById('aisg-status').textContent}})()`);

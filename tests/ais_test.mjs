@@ -50,7 +50,7 @@ ok('all-years overview is one simplified file covering 2015-2025',
   &&overviewBytes>1e6&&overviewBytes<12e6&&/Douglas-Peucker/.test(overview.about||'')&&/0\.05 degrees/.test(overview.about||'')
   &&app.includes("const AIS_ALL_FILE='data/ais/all_years.json'")&&/function aisAllYearsFeatures/.test(app),
   {features:overview.features.length,bytes:overviewBytes,years:[...overviewYears]});
-const mapHtml=fs.readFileSync(path.join(__ROOT,'map.html'),'utf8');
+const mapHtml=fs.readFileSync(path.join(__ROOT,'map_classic.html'),'utf8');
 const hidAis=mapHtml.slice(mapHtml.indexOf('data-hidden-for-poc'),mapHtml.indexOf('id="cm-panel"'));
 ok('US-waters AIS fetch is skipped while the hidden-for-poc wrapper has d-none',
   /function aisPanelHidden/.test(mapHtml)
@@ -76,7 +76,7 @@ async function revealUsWaters(){
 }
 
 await viewport(1280,900,false);
-await nav('map.html',2500);
+await nav('map_classic.html',2500);
 let st=null;
 for(let i=0;i<50;i++){
   st=await ev(AIS_ST);
@@ -148,7 +148,7 @@ ok('hostile geometry and names are cleaned, and a caller cannot fetch an arbitra
 const overviewHostile=await ev(`(()=>{const c=RV.aisAllYearsClean({type:'FeatureCollection',features:[{type:'Feature',properties:{vid:'MV-0423',ids:'MV-0423 <img>',name:'<img src=x onerror="window.__pwn=1">',year:'2025',dates:'<b>nope</b>',cid:'AIS-2025',mmsi:'367063060'},geometry:{type:'LineString',coordinates:[[-70,40],[-200,10],[NaN,1],[-70.1,40.2]]}},{type:'Feature',properties:{vid:'../x',year:'2025',cid:'AIS-2025'},geometry:{type:'LineString',coordinates:[[0,0],[1,1]]}}]});const d=document.createElement('div');d.textContent=c.lines[0]?c.lines[0].properties.name:'';return {lines:c.lines.length,pts:c.lines[0]?c.lines[0].geometry.coordinates[0].length:0,name:d.innerHTML,img:!!d.querySelector('img'),pwn:window.__pwn||null,bad:c.lines.some(f=>String(f.properties.vid).indexOf('/')>=0)}})()`);
 ok('all-years cleaner drops a bad vessel id and keeps names as text',overviewHostile&&overviewHostile.lines===1&&overviewHostile.pts===2&&overviewHostile.name.includes('&lt;img')&&!overviewHostile.img&&!overviewHostile.pwn&&overviewHostile.bad===false,overviewHostile);
 
-const axeMap=await runAxe('map.html?ais=2025',1500);
+const axeMap=await runAxe('map_classic.html?ais=2025',1500);
 await revealUsWaters();
 /* wait until that year is actually drawn, then axe again on the live layer */
 let q2025=null;
@@ -169,7 +169,7 @@ ok('axe finds no WCAG 2.2 AA violations on the map with AIS on',axeMapOn&&axeMap
 await shot('ais_map_axe.png',false);
 
 await viewport(375,812,true);
-await nav('map.html',2000);
+await nav('map_classic.html',2000);
 const narrow=await ev(`document.documentElement.scrollWidth-document.documentElement.clientWidth`);
 ok('map with the AIS controls reflows at 375px',typeof narrow==='number'&&narrow<=1,narrow);
 await viewport(1280,900,false);
@@ -209,7 +209,7 @@ ok('a vessel with no AIS rows keeps the section hidden and does not fetch a trac
 
 /* file:// : controls hidden, cruise-track switch still present. */
 const fileHtml=await new Promise(resolve=>{
-  const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--virtual-time-budget=6000','--dump-dom','file://'+path.join(__ROOT,'map.html')],{stdio:['ignore','pipe','pipe']});
+  const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--virtual-time-budget=6000','--dump-dom','file://'+path.join(__ROOT,'map_classic.html')],{stdio:['ignore','pipe','pipe']});
   let out='';chrome.stdout.on('data',d=>out+=d);chrome.on('close',()=>resolve(out));
   setTimeout(()=>{try{chrome.kill()}catch(e){}},20000);
 });

@@ -38,7 +38,7 @@ const dropped = JSON.parse(read('data/jasadcp_tracks/dropped.json'));
 const summary = JSON.parse(read('data/jasadcp_tracks/summary.json'));
 const vessels = new Set(JSON.parse(read('data/vessels.json')).map(v => v.id));
 const helper = read('assets/jasadcp_tracks.js');
-const mapHtml = read('map.html');
+const mapHtml = read('map_classic.html');
 const vesselHtml = read('vessel.html');
 
 const t = await start({base: BASE});
@@ -188,7 +188,7 @@ function yearOf(iso) {
 }
 const jasYear = yearOf(importedTie.jasadcp_start);
 const r2rYear = yearOf(skippedTie.r2r_start);
-await nav('map.html?year=' + encodeURIComponent(jasYear), 2000);
+await nav('map_classic.html?year=' + encodeURIComponent(jasYear), 2000);
 let ready = false;
 for (let i = 0; i < 90 && !ready; i++) {
   ready = await ev(`(()=>{const y=document.getElementById('cm-year');const st=(document.getElementById('trk-status')||{}).textContent||'';return !!(y&&y.value===${JSON.stringify(jasYear)}&&/imported cruise tracks drawn/.test(st))})()`);
@@ -227,7 +227,7 @@ ok('map popup on a JASADCP track links also in R2R in a new tab',
   popup);
 
 if (r2rYear && r2rYear !== jasYear) {
-  await nav('map.html?year=' + encodeURIComponent(r2rYear), 2000);
+  await nav('map_classic.html?year=' + encodeURIComponent(r2rYear), 2000);
   let r2rReady = false;
   for (let i = 0; i < 90 && !r2rReady; i++) {
     r2rReady = await ev(`(()=>{const y=document.getElementById('cm-year');const st=(document.getElementById('trk-status')||{}).textContent||'';return !!(y&&y.value===${JSON.stringify(r2rYear)}&&/imported cruise tracks drawn/.test(st))})()`);
