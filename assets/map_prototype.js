@@ -282,12 +282,12 @@
     if(p.hidden&&!keepFocus)S.lastFocus=document.activeElement;
     $('mp-panel-title').textContent=title;
     $('mp-panel-body').replaceChildren(...body);
-    p.hidden=false;$('mp-wrap').classList.add('mp-panel-open');
+    p.hidden=false;($('mp-stage')||$('mp-wrap')).classList.add('mp-panel-open');
     if(!keepFocus)$('mp-panel-title').focus({preventScroll:true});
   }
   function closePanel(){
     const p=$('mp-panel');if(p.hidden)return;
-    p.hidden=true;$('mp-wrap').classList.remove('mp-panel-open');
+    p.hidden=true;($('mp-stage')||$('mp-wrap')).classList.remove('mp-panel-open');
     select(-1);
     try{const u=new URL(location.href);u.searchParams.delete('ship');history.replaceState(null,'',u)}catch(e){}
     const f=S.lastFocus;S.lastFocus=null;
@@ -794,6 +794,8 @@
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
     $('mp-layers-toggle').addEventListener('click',()=>applyDisclosure('layers',$('mp-layers-toggle').getAttribute('aria-expanded')!=='true'));
     $('mp-legend-toggle').addEventListener('click',()=>applyDisclosure('legend',$('mp-legend-toggle').getAttribute('aria-expanded')!=='true'));
+    const toolsBtn=$('mp-tools-toggle');
+    if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
 
   /* ---------- globe, spin, reset ---------- */
@@ -924,10 +926,20 @@
     root.classList.toggle('mp-open',narrow&&open);
     root.classList.toggle('mp-shut',!narrow&&!open);
   }
+  /* Map tools stay a vertical stack on a wide screen. On a phone they start behind one button. */
+  function applyTools(open){
+    const root=$('mp-tools'),btn=$('mp-tools-toggle');
+    if(!root||!btn)return;
+    const narrow=window.matchMedia(NARROW).matches;
+    const show=narrow?!!open:true;
+    btn.setAttribute('aria-expanded',show?'true':'false');
+    root.classList.toggle('mp-open',narrow&&!!open);
+  }
   function syncDisclosures(){
     const wide=!window.matchMedia(NARROW).matches;
     applyDisclosure('layers',wide);
     applyDisclosure('legend',false);
+    applyTools(false);
   }
   /* On a laptop, size the title, map, and Daily positions block to the visible viewport so the playback bar
      is on screen and the map canvas fills that frame. On a phone the banner is tall, so the map keeps a

@@ -9,11 +9,17 @@
    11rem is the fallback before that measurement (nav plus the beta note). */
 .mp-viewport{display:flex;flex-direction:column;height:calc(100dvh - 11rem);min-height:280px}
 .mp-viewport>.container-fluid{flex:0 0 auto}
+.mp-stage{position:relative;flex:1 1 auto;min-height:160px;display:flex;flex-direction:column}
 .mp-wrap{position:relative;flex:1 1 auto;min-height:160px;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
 /* The site-wide div#map rule caps every map at 640px. This page's canvas has to fill the frame instead. */
 div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
 .mp-play{flex:0 0 auto}
 .mp-wrap > .rv-map-year{z-index:4}
+/* On a wide screen the dock covers the map and its children are positioned over it.
+   On a phone the dock is in normal flow under the map, so nothing covers the canvas. */
+.mp-dock{position:absolute;inset:0;z-index:3;pointer-events:none}
+.mp-dock-toggles{display:contents}
+.mp-dock .mp-layers,.mp-dock .mp-tools,.mp-dock .mp-active,.mp-dock .mp-legend{pointer-events:auto}
 .mp-active{position:absolute;top:3.6rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
@@ -22,16 +28,17 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-layers-body{display:block}
 .mp-layers.mp-shut .mp-layers-body{display:none}
 .mp-tools{position:absolute;top:2.8rem;right:.5rem;z-index:3}
+.mp-tools-toggle{display:none}
 .mp-tools .btn{background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color)}
 .mp-tools .btn[aria-pressed=true]{background:var(--rv-brand);color:#fff}
 .mp-legend{position:absolute;left:.5rem;bottom:.5rem;z-index:3;width:max-content;max-width:min(18rem,calc(100% - 8rem))}
 .mp-legend-body{display:block}
 .mp-legend.mp-shut .mp-legend-body{display:none}
-.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:min(34rem,calc(100vw - 14rem));font-size:.7rem}
-.maplibregl-ctrl-attrib{background:color-mix(in srgb, var(--bs-body-bg) 90%, transparent);color:var(--bs-body-color)}
-.maplibregl-ctrl-attrib-inner{line-height:1.25;white-space:normal}
-.maplibregl-ctrl-attrib a{color:var(--rv-brand)}
-[data-bs-theme=dark] .maplibregl-ctrl-attrib a{color:var(--rv-brand-dk)}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:min(32rem,calc(100vw - 16rem));font-size:.75rem}
+/* MapLibre's own rule is two classes and a 50% white bar. Match that specificity so theme text stays readable. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:var(--bs-body-bg);color:var(--bs-body-color)}
+.maplibregl-ctrl-attrib-inner{line-height:1.3;white-space:normal}
+.maplibregl-ctrl-attrib a{color:var(--bs-link-color)}
 .mp-legend li{display:flex;align-items:center;gap:.35rem;margin-bottom:.1rem}
 .mp-sym{display:inline-flex}
 .mp-sym-cv{width:18px;height:18px;flex:0 0 18px}
@@ -50,19 +57,31 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-list .btn-link{text-decoration:none}
 @media (max-width:767.98px){
   .mp-viewport{height:auto;min-height:0}
+  .mp-stage{flex:0 0 auto;min-height:0}
   .mp-wrap{flex:0 0 auto;height:max(260px,48vh);min-height:260px}
-  .mp-layers{width:auto;right:auto;max-width:calc(100% - 7.5rem)}
+  .mp-dock{position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
+  .mp-dock-toggles{display:flex;gap:.35rem;align-items:flex-start}
+  .mp-dock-toggles>.mp-layers,.mp-dock-toggles>.mp-tools{flex:1 1 0;min-width:0}
+  .mp-layers,.mp-tools,.mp-legend,.mp-active{position:static;inset:auto;transform:none;width:auto;max-width:100%;max-height:none;margin:0}
+  .mp-layers{overflow:visible}
   .mp-layers-body{display:none}
   .mp-layers.mp-open .mp-layers-body{display:block}
   .mp-layers.mp-shut .mp-layers-body{display:none}
-  .mp-legend{max-width:min(16rem,calc(100% - 7.5rem));font-size:.75rem}
+  .mp-tools-toggle{display:block;width:100%}
+  .mp-tools-body{display:none}
+  .mp-tools.mp-open .mp-tools-body{display:flex}
+  .mp-legend{font-size:.8rem}
   .mp-legend-body{display:none}
   .mp-legend.mp-open .mp-legend-body{display:block}
   .mp-legend.mp-shut .mp-legend-body{display:none}
   .mp-legend p{display:none}
-  .mp-active{top:auto;bottom:.5rem;left:auto;right:3.5rem;transform:none;font-size:.75rem;max-width:45%}
+  .mp-active{white-space:normal;overflow:visible;font-size:.8rem;max-width:100%;border-radius:.5rem}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
-  .mp-panel-open .mp-tools{right:.5rem}
+  .mp-panel-open .mp-tools{right:auto}
   .mp-date{min-width:0}
+  .maplibregl-ctrl-bottom-right{left:.25rem;right:.25rem;max-width:none;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl{pointer-events:auto}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{order:1;margin:0 0 .25rem}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{order:2;align-self:stretch;max-width:none;margin:0;font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce){.mp-panel{transition:none}}

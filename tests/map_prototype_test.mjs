@@ -238,16 +238,30 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
-/* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: the map keeps a usable
-   height and Daily positions follows it with no empty band (it may sit just below the fold). Layers start
-   open on a wide screen and collapsed on a phone. The position-age legend starts collapsed at every width. */
+/* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: layers, map tools,
+   the Showing chips, and the position-age legend sit in normal flow under the map, so they do not cover
+   the canvas or the attribution. The legend and the tool list start collapsed. */
 const layoutBox=async()=>{
   await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
   await sleep(300);
-  return ev(`(()=>{const vh=window.innerHeight;const map=document.getElementById('map').getBoundingClientRect();const wrap=document.getElementById('mp-wrap').getBoundingClientRect();const play=document.getElementById('mp-play').getBoundingClientRect();const leg=document.getElementById('mp-legend').getBoundingClientRect();const layers=document.getElementById('mp-layers').getBoundingClientRect();const overlap=!(leg.right<layers.left+1||leg.left>layers.right-1||leg.bottom<layers.top+1||leg.top>layers.bottom-1);return {vh,mapH:Math.round(map.height),wrapH:Math.round(wrap.height),innerGap:Math.round(Math.abs(wrap.height-map.height)),seam:Math.round(play.top-wrap.bottom),playTop:Math.round(play.top),playBottom:Math.round(play.bottom),legendIn:leg.top>=wrap.top-2&&leg.bottom<=wrap.bottom+2,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),overlap}})()`);
+  return ev(`(()=>{
+    const vh=window.innerHeight;
+    const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
+    const hit=(a,b)=>a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+    const map=R('map'),wrap=R('mp-wrap'),play=R('mp-play'),dock=R('mp-dock'),leg=R('mp-legend'),layers=R('mp-layers'),tools=R('mp-tools'),active=R('mp-active'),year=R('map-year');
+    const attrN=document.querySelector('.maplibregl-ctrl-attrib');
+    const ar=attrN?attrN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
+    const attr={t:ar.top,b:ar.bottom,l:ar.left,r:ar.right,h:ar.height,w:ar.width};
+    const cs=attrN?getComputedStyle(attrN):null;
+    const link=attrN&&attrN.querySelector('a');
+    const overlap=hit(leg,layers);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendIn:leg.t>=wrap.t-2&&leg.b<=wrap.b+2,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(leg,map)||hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+  })()`);
 };
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false);
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.mapH>=260&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.overlap===false);
+const opaque=s=>/^rgb\(/.test(String(s||''));
+const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
@@ -261,7 +275,16 @@ lay=await layoutBox();
 ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
 await viewport(390,844,true);
 lay=await layoutBox();
-ok('390px: usable map, Daily positions directly under it, layers and legend start collapsed',layoutPhone(lay),lay);
+ok('390px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
+await ev(`document.getElementById('mp-tools-toggle').click()`);
+await sleep(150);
+ok('390px: map tools open below the map',await ev(`(()=>{const map=document.getElementById('map').getBoundingClientRect();const body=document.getElementById('mp-tools-body').getBoundingClientRect();const open=document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true';return open&&body.top>=map.bottom-2&&getComputedStyle(body).display!=='none'})()`));
+await viewport(375,812,true);
+lay=await layoutBox();
+ok('375px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
+await viewport(430,932,true);
+lay=await layoutBox();
+ok('430px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
 /* Share links the new map can apply, and old-map links that must land on map_classic.html. */
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);

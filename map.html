@@ -2240,6 +2240,7 @@
   <ul class="list-group mp-results shadow" id="mp-results" role="listbox" aria-label="Matching ships" hidden></ul>
  </form>
 </div>
+<div class="mp-stage" id="mp-stage">
 <div class="mp-wrap flex-grow-1" id="mp-wrap">
  <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions and cruise tracks for the selected year. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
  <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
@@ -2250,7 +2251,18 @@
   </span>
   <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
  </div>
- <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
+ <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
+  <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
+   <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
+   <button type="button" class="btn-close" id="mp-panel-close" aria-label="Close details"></button>
+  </div>
+  <div class="mp-panel-body p-3" id="mp-panel-body"></div>
+ </aside>
+ <div class="mp-tip" id="mp-tip" role="tooltip" hidden></div>
+ <div class="mp-box" id="mp-box" hidden></div>
+</div>
+<div class="mp-dock" id="mp-dock">
+ <div class="mp-dock-toggles">
  <div class="card mp-layers shadow-sm" id="mp-layers">
   <div class="card-body p-2">
    <button class="btn btn-sm btn-outline-secondary w-100 mb-1" type="button" id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body">Layers</button>
@@ -2276,12 +2288,17 @@
    </div>
   </div>
  </div>
- <div class="mp-tools btn-group-vertical shadow-sm" role="group" aria-label="Map tools">
+ <div class="mp-tools shadow-sm" id="mp-tools">
+  <button type="button" class="btn btn-sm btn-outline-secondary mp-tools-toggle" id="mp-tools-toggle" aria-expanded="false" aria-controls="mp-tools-body">Map tools</button>
+  <div id="mp-tools-body" class="btn-group-vertical mp-tools-body" role="group" aria-label="Map tools">
   <button type="button" class="btn btn-light btn-sm" id="mp-draw" aria-pressed="false">Draw an area</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-globe" aria-pressed="false">Globe view</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
+  </div>
  </div>
+ </div>
+ <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
  <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
   <div class="card-body p-2">
    <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Position age</button>
@@ -2297,15 +2314,7 @@
    </div>
   </div>
  </div>
- <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
-  <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
-   <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
-   <button type="button" class="btn-close" id="mp-panel-close" aria-label="Close details"></button>
-  </div>
-  <div class="mp-panel-body p-3" id="mp-panel-body"></div>
- </aside>
- <div class="mp-tip" id="mp-tip" role="tooltip" hidden></div>
- <div class="mp-box" id="mp-box" hidden></div>
+</div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
