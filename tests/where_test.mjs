@@ -509,7 +509,7 @@ for(let i=0;i<20;i++){
   await sleep(200);
 }
 ok('tracks.html lands on map.html with cruise tracks requested',redir&&String(redir.path||'').endsWith('map.html')&&/tracks=on/.test(redir.search||''),redir);
-// The default map ignores ?tracks=on. The previous map still turns cruise tracks on.
+// tracks.html now lands on the default map with tracks on. The previous map still turns cruise tracks on too.
 await nav('map_classic.html?tracks=on',2000);
 s=await waitTracks(t,'map_classic.html?tracks=on');
 ok('map_classic.html?tracks=on turns cruise tracks on',s&&s.on&&s.n>0,s&&{on:s.on,n:s.n,st:s.st});

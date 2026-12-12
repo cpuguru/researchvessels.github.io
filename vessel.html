@@ -731,7 +731,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const mapEl=h('div',{id:'ais-map',role:'region','aria-label':'Map of thinned AIS positions in U.S. waters for the selected year','aria-describedby':'ais-map-text'});
   const mapText=h('p',{id:'ais-map-text',class:'small text-body-secondary mt-2 mb-0'},'This map shows thinned AIS positions in U.S. waters for the selected year. The year list and the dates under the map name the same track.');
   const legend=h('div',{class:'legend small'},h('span',{},h('span',{class:'swatch-line','aria-hidden':'true'}), 'AIS track'),h('span',{},h('span',{class:'dot','aria-hidden':'true',style:'background:#881337'}), 'Isolated AIS fix'));
-  const fleet=h('a',{href:'map.html?ais='+encodeURIComponent(String(latest.year))+'&ais_vessel='+encodeURIComponent(id)},'Show this year on the fleet map');
+  const fleet=h('a',{href:'map_classic.html?ais='+encodeURIComponent(String(latest.year))+'&ais_vessel='+encodeURIComponent(id)},'Show this year on the fleet map');
   host.replaceChildren(
    h('h2',{class:'h4 mb-3'},'AIS tracks'),
    h('p',{class:'small text-body-secondary'},'Available years: '+years[0]+(years.length>1?' to '+years[years.length-1]:'')+' ('+years.length+' year'+(years.length===1?'':'s')+'). Coverage is U.S. waters only. Positions are thinned for display.'),
@@ -745,7 +745,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const a=(row.first_utc||'').slice(0,10),b=(row.last_utc||'').slice(0,10);
    const dates=a&&b?a+' to '+b:'';
    status.textContent=row.year+(dates?' ('+dates+')':'')+': '+row.points.toLocaleString()+' display points'+(row.isolated_points?', '+row.isolated_points+' isolated fixes':'')+'.';
-   fleet.setAttribute('href','map.html?ais='+encodeURIComponent(String(row.year))+'&ais_vessel='+encodeURIComponent(id));
+   fleet.setAttribute('href','map_classic.html?ais='+encodeURIComponent(String(row.year))+'&ais_vessel='+encodeURIComponent(id));
    fleet.textContent='Show '+row.year+' on the fleet map';
   };
   const drawPack=(g,row)=>{

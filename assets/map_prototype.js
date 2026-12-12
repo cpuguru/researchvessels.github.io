@@ -2,7 +2,11 @@
    Data: data/map_prototype.json (tools/build_map_prototype.py). On open, the selected year
    (2024) also loads data/tracks/years/YYYY.js (R2R, NCEI, JASADCP), data/cruise_lines.json
    and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json.
-   Uncrewed platforms load only when that layer is switched on.
+   Uncrewed platforms load when that layer is on, including from ?layer=uncrewed.
+   Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
+   ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?ship=MV-####, ?vessel=MV-####, and ?day=YYYY-MM-DD.
+   A link that needs the previous map (US waters year, a cruise id, a drawn box, a camera,
+   a month window, or #cm-year / #cm-ship) is sent to /map_classic.html with the same query and hash.
    MapLibre GL JS 5.x: built-in GeoJSON clustering, globe projection. No build step, no other libraries.
    Security: every file is treated as untrusted. Records are rebuilt with validated ids, numbers and dates.
    DOM text is set with RV.h (text nodes) or textContent only; links go through RV.safeUrl inside RV.h.
@@ -671,7 +675,10 @@
   function bootTracks(){
     loadIndex().then(years=>{
       S.years=years;
-      if(S.years.indexOf(S.year)<0)S.year=S.years[S.years.length-1]||S.year;
+      if(S.urlYear){
+        if(S.years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
+        S.year=S.urlYear;
+      }else if(S.years.indexOf(S.year)<0)S.year=S.years[S.years.length-1]||S.year;
       syncYear();goYear(S.year);
     }).catch(()=>{S.yearFail=true;syncYear();$('mp-layer-status').textContent='Cruise tracks could not load.'});
   }
@@ -706,7 +713,8 @@
     updateActive();
   }
   function bindLayers(){
-    $('ly-tracks').checked=!!S.tracks;$('ly-ais').checked=!!S.ais;
+    $('ly-tracks').checked=!!S.tracks;$('ly-ais').checked=!!S.ais;$('ly-plat').checked=!!S.plat;
+    $('ly-gl').disabled=$('ly-ar').disabled=!S.plat;
     $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;setVis(S.day>=0?['day-pt','day-trail']:SHIP_LAYERS,S.showShips);$('ly-home').disabled=$('ly-retired').disabled=!S.showShips;updateActive()});
     $('ly-home').addEventListener('change',ev=>{S.showHome=ev.target.checked;refreshShips()});
     $('ly-retired').addEventListener('change',ev=>{S.showRetired=ev.target.checked;refreshShips()});
@@ -798,9 +806,54 @@
     map.on('mousedown',stopSpin);map.on('touchstart',stopSpin);map.on('wheel',stopSpin);
   }
 
+  /* ---------- share links ---------- */
+  const FLAG_ON=new Set(['on','1','yes','true','show']);
+  const FLAG_OFF=new Set(['off','0','no','false','hide']);
+  const CLASSIC_KEYS=new Set(['ais','ais_vessel','aisg','bbox','y0','y1','t0','t1','tplay','tspd','layers','pc','cruise','cplay','cspd','pi','lon','lat','z']);
+  function flag(raw){
+    const s=String(raw==null?'':raw).trim().toLowerCase();
+    if(FLAG_ON.has(s))return 1;
+    if(FLAG_OFF.has(s))return 0;
+    return null;
+  }
+  function needsClassic(q){
+    for(const k of q.keys()){if(CLASSIC_KEYS.has(String(k).toLowerCase()))return true}
+    const y=q.get('year');
+    if(y!=null&&/^(all|\*|any)$/i.test(String(y).trim()))return true;
+    const h=String(location.hash||'');
+    return h==='#cm-year'||h==='#cm-ship';
+  }
+  function readShare(q){
+    let tracks=null,plat=null;
+    const layer=String(q.get('layer')||'').trim().toLowerCase();
+    const tr=flag(q.get('tracks'));
+    if(tr===0)tracks=false;
+    else if(tr===1||layer==='tracks')tracks=true;
+    const un=flag(q.get('uncrewed'));
+    if(layer==='uncrewed'||un===1)plat=true;
+    if(un===0)plat=false;
+    const yearRaw=q.get('year');
+    let year='';
+    if(yearRaw!=null&&/^\d{4}$/.test(String(yearRaw).trim())){
+      const n=+String(yearRaw).trim();
+      if(n>=1900&&n<=2200)year=String(yearRaw).trim();
+    }
+    const shipRaw=q.get('ship'),vesselRaw=q.get('vessel');
+    let ship='';
+    if(shipRaw!=null&&VID.test(String(shipRaw).trim()))ship=String(shipRaw).trim();
+    else if(vesselRaw!=null&&VID.test(String(vesselRaw).trim()))ship=String(vesselRaw).trim();
+    return {tracks,plat,year,ship};
+  }
   /* ---------- boot ---------- */
   function themeName(){return document.documentElement.getAttribute('data-bs-theme')==='dark'?'dark':'light'}
   async function boot(){
+    const q0=new URLSearchParams(location.search);
+    if(needsClassic(q0)){location.replace('/map_classic.html'+location.search+location.hash);return}
+    const share=readShare(q0);
+    if(share.tracks!=null)S.tracks=share.tracks;
+    if(share.plat!=null)S.plat=share.plat;
+    if(share.year){S.year=share.year;S.urlYear=share.year}
+    S.shareShip=share.ship;
     if(!window.RV||!window.maplibregl){$('mp-summary').textContent='The map library did not load. The ship list below still works.';return}
     document.querySelectorAll('#mp-legend [data-sym]').forEach(el=>el.replaceChildren(legendSym(el.getAttribute('data-sym'))));
     let raw;
@@ -812,7 +865,7 @@
     const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:STYLE[themeName()],center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:true}}));
     S.map=map;
     map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
+    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();if(S.plat)ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'});if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
     /* The OpenFreeMap dark style names a few POI icons (for example circle-11) that its sprite lacks. Supply a blank
        image so the basemap does not log warnings; our own icons are always added before use. */
     map.on('styleimagemissing',e=>{const id=String(e.id||'');if(!id||/^ic-/.test(id))return;try{if(map.hasImage(id))map.updateImage(id,{width:1,height:1,data:new Uint8Array(4)});else map.addImage(id,{width:1,height:1,data:new Uint8Array(4)})}catch(err){}});
@@ -825,8 +878,8 @@
     document.addEventListener('rv-theme',()=>{const want=STYLE[themeName()];if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(want,{diff:false})}});
     S.styleUrl=STYLE[themeName()];
     map.once('idle',()=>{loadDaily().catch(()=>{})});
-    const sid=q.get('ship');
-    if(sid&&VID.test(sid)&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
+    const sid=S.shareShip;
+    if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
     window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear};/* test hook */
