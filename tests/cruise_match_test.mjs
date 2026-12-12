@@ -212,7 +212,7 @@ ok('right-hand map tools column is not height-matched to the map and the ships l
   &&!/\.rv-map-tools\{[^}]*overflow:\s*auto/.test(styleCss)
   &&!/#cm-win\{[^}]*max-height/.test(styleCss)
   &&!/#cm-win\{[^}]*overflow:\s*auto/.test(styleCss)
-  &&/#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 19rem\),640px\)\}/.test(toolsRule)
+  &&/div#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 19rem\),640px\)\}/.test(toolsRule)
   &&!/innerHTML/.test(styleCss),
   {toolsRule});
 

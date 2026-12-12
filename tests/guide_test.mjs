@@ -1,11 +1,14 @@
 // How to use this site: page exists, About menu placement, no em or en dashes.
+// With BASE, the Map section must not overlap Schedules (the map canvas height is div#map only).
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {start} from './lib.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const html=readFileSync(root+'guide.html','utf8');
 const app=readFileSync(root+'assets/app.js','utf8');
 const sm=readFileSync(root+'sitemap.xml','utf8');
+const css=readFileSync(root+'assets/style.css','utf8');
 const DASH=/\u2013|\u2014/;
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
@@ -86,6 +89,62 @@ ok('map section describes the visible Year, draw tools, ships list, and deep lin
   &&!/From year \/ To year/.test(mapSec)
   &&!/AIS Vessel menu/.test(mapSec)
   &&!/IOOS gliders and Argo floats/.test(mapSec));
+ok('map canvas height is limited to div#map so the guide section is not a fixed-height box',
+  /div#map\{position:relative;height:clamp\(260px,48vh,640px\)/.test(css)
+  &&/div#map\.rv-map-sm\{height:clamp\(260px,45vh,480px\)\}/.test(css)
+  &&/div#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 19rem\),640px\)\}/.test(css)
+  &&!/(^|[^\w-])#map\{/.test(css)
+  &&/<section class="mb-5" id="map" aria-labelledby="map-h">/.test(html));
+
+const LAYOUT=`(()=>{
+  const secs=[...document.querySelectorAll('main#content > section')];
+  const box=el=>{const r=el.getBoundingClientRect();return {id:el.id,top:r.top+scrollY,bottom:r.bottom+scrollY,left:r.left,right:r.right,h:r.height,scroll:el.scrollHeight,client:el.clientHeight};};
+  const rows=secs.map(box);
+  const overlaps=[];
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+    const a=rows[i],b=rows[j];
+    if(a.top<b.bottom-1&&b.top<a.bottom-1&&a.left<b.right-1&&b.left<a.right-1)overlaps.push(a.id+'/'+b.id);
+  }
+  const map=document.getElementById('map');
+  const cs=map?getComputedStyle(map):null;
+  return {n:rows.length,overlaps,scroll:map&&map.scrollHeight,client:map&&map.clientHeight,height:cs&&cs.height,position:cs&&cs.position,overflow:cs&&cs.overflowY};
+})()`;
+const VISIBLE=`(()=>{
+  const secs=[...document.querySelectorAll('main#content > section')];
+  const vis=secs.map(el=>{const r=el.getBoundingClientRect();return {id:el.id,top:r.top,bottom:r.bottom,left:r.left,right:r.right};}).filter(r=>r.bottom>1&&r.top<innerHeight-1);
+  const bad=[];
+  for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){
+    const a=vis[i],b=vis[j];
+    if(a.top<b.bottom-1&&b.top<a.bottom-1&&a.left<b.right-1&&b.left<a.right-1)bad.push(a.id+'/'+b.id);
+  }
+  return bad;
+})()`;
+
+if(process.env.BASE){
+  const t=await start({base:process.env.BASE,shots:process.env.SHOTS||''});
+  for(const c of checks) t.ok(c.name,c.pass,c.info);
+  const {ev,nav,viewport}=t;
+  for(const [w,h,mobile,label] of [[390,844,true,'390x844'],[1280,900,false,'1280x900']]){
+    await viewport(w,h,mobile);
+    await nav('guide.html',800);
+    const lay=await ev(LAYOUT);
+    const fit=lay&&Math.abs(lay.scroll-lay.client)<=2&&lay.overflow==='visible'&&lay.position==='static';
+    t.ok('guide Map section grows with its text at '+label,!!fit&&lay.overlaps.length===0&&lay.n>=7,lay);
+    const max=await ev('Math.max(0,document.documentElement.scrollHeight-innerHeight)');
+    const seen=[];
+    if(typeof max==='number'){
+      for(let y=0;y<=max+1;y+=700){
+        await ev('scrollTo(0,'+Math.min(y,max)+')');
+        const hit=await ev(VISIBLE);
+        if(hit&&hit.length)seen.push({y:Math.min(y,max),hit});
+      }
+    }
+    t.ok('guide sections do not overlap while scrolling at '+label,seen.length===0&&typeof max==='number',seen.length?seen:max);
+  }
+  const code=t.done('guide_test');
+  t.close();
+  process.exit(code?1:0);
+}
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
