@@ -384,7 +384,7 @@ def render_html(data) -> str:
     m = data["meta"]
     c = m["counts"]
     url = SITE + "/" + PAGE
-    title = "Ship map (prototype) · ResearchVessels.org"
+    title = "Ship map · ResearchVessels.org"
     desc = (f"Prototype map of {c['mapped_ships']:,} research ships: hover a marker for its name, click for details, "
             f"search by name, IMO or MMSI, and play back daily positions. Latest published position date: {fmt_day(m['latest_position_date'])}.")
     placed = [r for r in data["v"] if "p" in r]
