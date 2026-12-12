@@ -35,7 +35,7 @@
 
   /* ---------- state ---------- */
   const S={rows:[],byId:Object.create(null),meta:null,map:null,styleReady:false,
-    showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:true,
+    showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
     globe:false,spin:false,selected:-1,area:null,
     year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
@@ -714,6 +714,7 @@
   }
   function bindLayers(){
     $('ly-tracks').checked=!!S.tracks;$('ly-ais').checked=!!S.ais;$('ly-plat').checked=!!S.plat;
+    $('ly-gl').checked=!!S.gl;$('ly-ar').checked=!!S.ar;
     $('ly-gl').disabled=$('ly-ar').disabled=!S.plat;
     $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;setVis(S.day>=0?['day-pt','day-trail']:SHIP_LAYERS,S.showShips);$('ly-home').disabled=$('ly-retired').disabled=!S.showShips;updateActive()});
     $('ly-home').addEventListener('change',ev=>{S.showHome=ev.target.checked;refreshShips()});

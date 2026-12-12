@@ -509,7 +509,7 @@ def render_html(data) -> str:
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
     <div class="ms-4 small" id="ly-plat-types">
      <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" checked disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
+     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
     </div>
     <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
    </div>
@@ -598,6 +598,7 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
+    check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     data = build()
     c = data["meta"]["counts"]
