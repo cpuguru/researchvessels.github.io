@@ -2,7 +2,7 @@ import {start,sleep,AUDIT} from './lib.mjs';
 // Default ship map (map.html, built by tools/build_map_prototype.py): hover names, clustering, slide-out panel, search, layers, playback, draw, globe, theme, mobile.
 // Also checks that map_prototype.html redirects to /map.html and that map_classic.html loads and is noindex.
 // Usage: BASE=http://127.0.0.1:<port>/ node tests/map_prototype_test.mjs
-// RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org through Node's fetch, for hosts where headless Chrome cannot reach it.
+// RV_RELAY_BASEMAP=1 relays tiles.openfreemap.org and gibs.earthdata.nasa.gov through Node's fetch, for hosts where headless Chrome cannot reach them.
 import fs from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
@@ -12,8 +12,8 @@ const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
 const waitFor=async(expr,ms=20000)=>{const t0=Date.now();while(Date.now()-t0<ms){const v=await ev(expr);if(v&&!v.__err)return v;await sleep(250)}return null};
 const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.loaded()&&!m.isMoving())setTimeout(r,400);else m.once('idle',()=>setTimeout(r,200))})`);
-/* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch tiles.openfreemap.org (map.html fails the same
-   way there; see the network note in this README), so basemap requests are relayed through Node's fetch. */
+/* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
+   way there; see the network note in this README), so those requests are relayed through Node's fetch. */
 const relayStats={n:0,fail:0};
 t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
  try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
@@ -26,7 +26,7 @@ await send('Network.setCacheDisabled',{cacheDisabled:true});
    while the box's request layer attaches to the browser; later loads are fine. Load a small page once, then clear the
    collected errors, so the real checks start on a settled browser. Observed only on a fresh browser, so this is an environment race, not a page bug. */
 await nav('404.html',2500);T.errors.length=0;T.net.length=0;
-if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'}]});
+if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]});
 const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
 const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
 /* map container offset in page coords */
@@ -208,9 +208,18 @@ await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await s
 ok('globe spins',Math.abs(c1-c0)>2,{c0,c1});await clickId('mp-spin');await idle();
 await shot('07_globe.png',false);
 await clickId('mp-globe');
-/* dark theme */
-await ev(`RVTheme.set('dark')`);await sleep(3000);await idle();
-ok('dark theme swaps basemap and keeps layers',await ev(`${P}.S.styleUrl.endsWith('/dark')&&!!${P}.S.map.getLayer('pt')&&!!${P}.S.map.getSource('ships')`));
+/* basemap: NASA Blue Marble with bathymetry in both themes. Native tiles stop at zoom 8. */
+const basemapFacts=()=>ev(`(()=>{const m=${P}.S.map,src=m.getStyle().sources['blue-marble'];const ctrl=(document.querySelector('.maplibregl-ctrl-attrib')||{}).textContent||'';return {key:${P}.S.styleUrl,theme:document.documentElement.getAttribute('data-bs-theme'),tiles:src&&src.tiles||[],maxzoom:src&&src.maxzoom,attr:src&&src.attribution,ctrl,imagery:!!m.getLayer('bm-imagery'),ships:!!m.getLayer('pt'),labels:!!m.getLayer('bm-label-country')}})()`);
+const marbleOk=f=>!!(f&&f.key==='blue-marble'&&f.imagery&&f.ships&&f.labels&&f.maxzoom===8&&f.attr==='Imagery: NASA Blue Marble / GIBS'&&/BlueMarble_ShadedRelief_Bathymetry/.test(String(f.tiles[0]||''))&&/GoogleMapsCompatible_Level8/.test(String(f.tiles[0]||''))&&/gibs\.earthdata\.nasa\.gov/.test(String(f.tiles[0]||''))&&String(f.ctrl).includes('Imagery: NASA Blue Marble / GIBS'));
+await ev(`RVTheme.set('light')`);await sleep(400);
+const lightBm=await basemapFacts();
+ok('light theme uses NASA Blue Marble bathymetry',marbleOk(lightBm)&&lightBm.theme==='light',lightBm);
+await ev(`RVTheme.set('dark')`);await sleep(800);await idle();
+const darkBm=await basemapFacts();
+ok('dark theme keeps NASA Blue Marble and the ship layers',marbleOk(darkBm)&&darkBm.theme==='dark'&&darkBm.tiles[0]===lightBm.tiles[0],darkBm);
+await ev(`void ${P}.S.map.jumpTo({center:[-75.2,38.9],zoom:10})`);await idle();await sleep(600);
+const zTiles=await ev(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('BlueMarble_ShadedRelief_Bathymetry'))`);
+ok('zoom past native level 8 reuses level 8 tiles',Array.isArray(zTiles)&&zTiles.some(u=>/GoogleMapsCompatible_Level8\/8\//.test(u))&&!zTiles.some(u=>/GoogleMapsCompatible_Level8\/(?:9|1\d)\//.test(u)),Array.isArray(zTiles)?zTiles.slice(0,6):zTiles);
 await doSearch('Atlantis');await sleep(800);
 await shot('08_dark_panel.png',false);
 await ev(`void ${P}.closePanel()`);await ev(`RVTheme.set('light')`);await sleep(1500);
@@ -229,6 +238,30 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
+/* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: the map keeps a usable
+   height and Daily positions follows it with no empty band (it may sit just below the fold). Layers start
+   open on a wide screen and collapsed on a phone. The position-age legend starts collapsed at every width. */
+const layoutBox=async()=>{
+  await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
+  await sleep(300);
+  return ev(`(()=>{const vh=window.innerHeight;const map=document.getElementById('map').getBoundingClientRect();const wrap=document.getElementById('mp-wrap').getBoundingClientRect();const play=document.getElementById('mp-play').getBoundingClientRect();const leg=document.getElementById('mp-legend').getBoundingClientRect();const layers=document.getElementById('mp-layers').getBoundingClientRect();const overlap=!(leg.right<layers.left+1||leg.left>layers.right-1||leg.bottom<layers.top+1||leg.top>layers.bottom-1);return {vh,mapH:Math.round(map.height),wrapH:Math.round(wrap.height),innerGap:Math.round(Math.abs(wrap.height-map.height)),seam:Math.round(play.top-wrap.bottom),playTop:Math.round(play.top),playBottom:Math.round(play.bottom),legendIn:leg.top>=wrap.top-2&&leg.bottom<=wrap.bottom+2,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),overlap}})()`);
+};
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false);
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.mapH>=260&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.overlap===false);
+await viewport(1366,768,false);
+let lay=await layoutBox();
+ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+await ev(`document.getElementById('mp-legend-toggle').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(150);
+ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-toggle'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'`));
+await viewport(1920,1080,false);
+lay=await layoutBox();
+ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+await viewport(390,844,true);
+lay=await layoutBox();
+ok('390px: usable map, Daily positions directly under it, layers and legend start collapsed',layoutPhone(lay),lay);
 /* Share links the new map can apply, and old-map links that must land on map_classic.html. */
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);

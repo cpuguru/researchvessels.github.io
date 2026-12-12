@@ -4,17 +4,34 @@
 .mp-results .list-group-item{cursor:pointer}
 .mp-results .list-group-item.active .mp-opt-meta{color:inherit}
 .mp-opt-meta{color:var(--bs-secondary-color)}
-.mp-wrap{position:relative;min-height:420px;height:calc(100vh - 230px);border-top:1px solid var(--bs-border-color);overflow:hidden}
-.mp-map{position:absolute;inset:0}
+/* Title, map, and Daily positions share one viewport-tall frame. JS sets the exact height from the frame's
+   offset so the playback bar stays on screen. The ship list below the frame scrolls with the page.
+   11rem is the fallback before that measurement (nav plus the beta note). */
+.mp-viewport{display:flex;flex-direction:column;height:calc(100dvh - 11rem);min-height:280px}
+.mp-viewport>.container-fluid{flex:0 0 auto}
+.mp-wrap{position:relative;flex:1 1 auto;min-height:160px;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
+/* The site-wide div#map rule caps every map at 640px. This page's canvas has to fill the frame instead. */
+div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
+.mp-play{flex:0 0 auto}
 .mp-wrap > .rv-map-year{z-index:4}
 .mp-active{position:absolute;top:3.6rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
-.mp-layers{position:absolute;top:2.8rem;left:.5rem;z-index:3;width:250px;max-height:calc(100% - 3.5rem);overflow:auto}
+.mp-layers{position:absolute;top:2.8rem;left:.5rem;z-index:3;width:250px;max-height:calc(100% - 7.5rem);overflow:auto}
+.mp-layers.mp-shut{width:auto;max-width:11rem}
+.mp-layers-body{display:block}
+.mp-layers.mp-shut .mp-layers-body{display:none}
 .mp-tools{position:absolute;top:2.8rem;right:.5rem;z-index:3}
 .mp-tools .btn{background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color)}
 .mp-tools .btn[aria-pressed=true]{background:var(--rv-brand);color:#fff}
-.mp-legend{position:absolute;left:.5rem;bottom:.5rem;z-index:3;max-width:300px}
+.mp-legend{position:absolute;left:.5rem;bottom:.5rem;z-index:3;width:max-content;max-width:min(18rem,calc(100% - 8rem))}
+.mp-legend-body{display:block}
+.mp-legend.mp-shut .mp-legend-body{display:none}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:min(34rem,calc(100vw - 14rem));font-size:.7rem}
+.maplibregl-ctrl-attrib{background:color-mix(in srgb, var(--bs-body-bg) 90%, transparent);color:var(--bs-body-color)}
+.maplibregl-ctrl-attrib-inner{line-height:1.25;white-space:normal}
+.maplibregl-ctrl-attrib a{color:var(--rv-brand)}
+[data-bs-theme=dark] .maplibregl-ctrl-attrib a{color:var(--rv-brand-dk)}
 .mp-legend li{display:flex;align-items:center;gap:.35rem;margin-bottom:.1rem}
 .mp-sym{display:inline-flex}
 .mp-sym-cv{width:18px;height:18px;flex:0 0 18px}
@@ -32,11 +49,16 @@
 .mp-shiplist{columns:3 260px}
 .mp-list .btn-link{text-decoration:none}
 @media (max-width:767.98px){
-  .mp-wrap{height:72vh}
+  .mp-viewport{height:auto;min-height:0}
+  .mp-wrap{flex:0 0 auto;height:max(260px,48vh);min-height:260px}
   .mp-layers{width:auto;right:auto;max-width:calc(100% - 7.5rem)}
   .mp-layers-body{display:none}
   .mp-layers.mp-open .mp-layers-body{display:block}
-  .mp-legend{max-width:60%;font-size:.75rem}
+  .mp-layers.mp-shut .mp-layers-body{display:none}
+  .mp-legend{max-width:min(16rem,calc(100% - 7.5rem));font-size:.75rem}
+  .mp-legend-body{display:none}
+  .mp-legend.mp-open .mp-legend-body{display:block}
+  .mp-legend.mp-shut .mp-legend-body{display:none}
   .mp-legend p{display:none}
   .mp-active{top:auto;bottom:.5rem;left:auto;right:3.5rem;transform:none;font-size:.75rem;max-width:45%}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}

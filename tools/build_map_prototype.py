@@ -442,7 +442,7 @@ def render_html(data) -> str:
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://gibs.earthdata.nasa.gov https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>{e(title)}</title><link rel="canonical" href="{url}">
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="en">
@@ -464,6 +464,7 @@ def render_html(data) -> str:
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="flex-grow-1 d-flex flex-column">
+<div class="mp-viewport" id="mp-viewport">
 <div class="container-fluid px-2 px-md-3 pt-2">
  <div class="d-flex flex-wrap align-items-baseline gap-2">
   <h1 class="h4 mb-1">Ship map</h1>
@@ -492,7 +493,7 @@ def render_html(data) -> str:
  <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
  <div class="card mp-layers shadow-sm" id="mp-layers">
   <div class="card-body p-2">
-   <button class="btn btn-sm btn-outline-secondary w-100 d-md-none mb-1" type="button" id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body">Layers</button>
+   <button class="btn btn-sm btn-outline-secondary w-100 mb-1" type="button" id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body">Layers</button>
    <div id="mp-layers-body" class="mp-layers-body">
     <h2 class="h6 mb-1">Layers</h2>
     <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
@@ -521,9 +522,11 @@ def render_html(data) -> str:
   <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
   <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
  </div>
- <div class="card mp-legend shadow-sm small" id="mp-legend">
+ <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
   <div class="card-body p-2">
-   <h2 class="h6 mb-1">Marker shape and color: position age</h2>
+   <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Position age</button>
+   <div id="mp-legend-body" class="mp-legend-body">
+   <h2 class="h6 mb-1 mt-1">Marker shape and color: position age</h2>
    <ul class="list-unstyled mb-1" id="mp-legend-list">
     <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position ({e(recent_lbl)}) <span class="text-body-secondary" data-count="r"></span></li>
     <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
@@ -531,6 +534,7 @@ def render_html(data) -> str:
     <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
    </ul>
    <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
+   </div>
   </div>
  </div>
  <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
@@ -561,12 +565,13 @@ def render_html(data) -> str:
  </div>
  <p class="small text-body-secondary mb-0" id="pb-help">Daily positions cover 9 Aug 2021 to 17 Apr 2025 for the ships in the worldwide AIS set. Left and right arrow keys step one day; Shift with an arrow steps 30 days; Home and End jump to the first and last day.</p>
 </div>
+</div>
 <div class="container-fluid px-2 px-md-3 py-3">
  <details class="card" id="mp-list"><summary class="card-header">All {len(placed):,} ships with a published position (newest first)</summary>
   <div class="card-body"><ul class="mp-shiplist small mb-0">
 {shiplist}
   </ul></div></details>
- <p class="small text-body-secondary mt-2 mb-0">Sources: simplified AIS position data (2021 to 2025); US waters AIS from Marine Cadastre (BOEM/NOAA, public domain); historic daily weather report positions (2008 to 2014); home ports from curated berths and the World Port Index (NGA); cruise ports from R2R (CC0). Basemap: OpenFreeMap, OpenStreetMap contributors. Not for navigation. Download: <a href="data/map_prototype.json">data/map_prototype.json</a>.</p>
+ <p class="small text-body-secondary mt-2 mb-0">Sources: simplified AIS position data (2021 to 2025); US waters AIS from Marine Cadastre (BOEM/NOAA, public domain); historic daily weather report positions (2008 to 2014); home ports from curated berths and the World Port Index (NGA); cruise ports from R2R (CC0). Basemap imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA Blue Marble / GIBS</a>. Place names and borders: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Not for navigation. Download: <a href="data/map_prototype.json">data/map_prototype.json</a>.</p>
 </div>
 <noscript><div class="container"><p>The interactive map needs JavaScript. The list above links every ship with a published position.</p></div></noscript>
 </main>
