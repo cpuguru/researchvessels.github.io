@@ -491,6 +491,24 @@ def render_html(data) -> str:
   </span>
   <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
  </div>
+ <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
+  <div class="card-body p-2">
+   <div class="d-flex align-items-center gap-1">
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Legend</button>
+    <button type="button" class="btn-close ms-auto mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
+   </div>
+   <div id="mp-legend-body" class="mp-legend-body">
+    <h2 class="h6 mb-1 mt-1" id="mp-legend-title">Marker shape and color: position age</h2>
+    <ul class="list-unstyled mb-1" id="mp-legend-list">
+     <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position ({e(recent_lbl)}) <span class="text-body-secondary" data-count="r"></span></li>
+     <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
+     <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
+     <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
+    </ul>
+    <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
+   </div>
+  </div>
+ </div>
  <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
   <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
    <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
@@ -539,21 +557,6 @@ def render_html(data) -> str:
  </div>
  </div>
  <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
- <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
-  <div class="card-body p-2">
-   <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Position age</button>
-   <div id="mp-legend-body" class="mp-legend-body">
-   <h2 class="h6 mb-1 mt-1">Marker shape and color: position age</h2>
-   <ul class="list-unstyled mb-1" id="mp-legend-list">
-    <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position ({e(recent_lbl)}) <span class="text-body-secondary" data-count="r"></span></li>
-    <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
-    <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
-    <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
-   </ul>
-   <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
-   </div>
-  </div>
- </div>
 </div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">

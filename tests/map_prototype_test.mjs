@@ -239,8 +239,8 @@ ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElement
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
 /* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: layers, map tools,
-   the Showing chips, and the position-age legend sit in normal flow under the map, so they do not cover
-   the canvas or the attribution. The legend and the tool list start collapsed. */
+   and the Showing chips sit under the map. The legend is a corner pop-out on the map, closed until opened,
+   and it does not cover the year control, the layers list, or the attribution. */
 const layoutBox=async()=>{
   await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
   await sleep(300);
@@ -255,13 +255,15 @@ const layoutBox=async()=>{
     const cs=attrN?getComputedStyle(attrN):null;
     const link=attrN&&attrN.querySelector('a');
     const overlap=hit(leg,layers);
-    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendIn:leg.t>=wrap.t-2&&leg.b<=wrap.b+2,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(leg,map)||hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+    const legendOnMap=leg.t>=map.t-2&&leg.b<=map.b+2&&leg.l>=map.l-2&&leg.r<=map.r+2;
+    const legendClear=!hit(leg,year)&&!hit(leg,attr)&&!hit(leg,layers)&&!hit(leg,tools);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,legendClear,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
   })()`);
 };
 const opaque=s=>/^rgb\(/.test(String(s||''));
 const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendIn&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendOnMap&&b.legendClear&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOnMap&&b.legendClear&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
@@ -269,7 +271,12 @@ await ev(`document.getElementById('mp-legend-toggle').focus()`);
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
 await sleep(150);
-ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-toggle'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'`));
+ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)`));
+ok('open legend stays clear of layers, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),layers=R('mp-layers'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.top>=layers.bottom-1&&!hit(leg,year)&&!hit(leg,a)})()`));
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await sleep(150);
+ok('Escape closes the legend and returns focus',await ev(`document.activeElement.id==='mp-legend-toggle'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'`));
 await viewport(1920,1080,false);
 lay=await layoutBox();
 ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);

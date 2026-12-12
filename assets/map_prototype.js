@@ -793,7 +793,8 @@
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
     $('mp-layers-toggle').addEventListener('click',()=>applyDisclosure('layers',$('mp-layers-toggle').getAttribute('aria-expanded')!=='true'));
-    $('mp-legend-toggle').addEventListener('click',()=>applyDisclosure('legend',$('mp-legend-toggle').getAttribute('aria-expanded')!=='true'));
+    $('mp-legend-toggle').addEventListener('click',()=>applyLegend($('mp-legend-toggle').getAttribute('aria-expanded')!=='true',true));
+    $('mp-legend-close').addEventListener('click',()=>applyLegend(false,true));
     const toolsBtn=$('mp-tools-toggle');
     if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
@@ -915,16 +916,28 @@
     return {tracks,plat,year,ship};
   }
   /* ---------- frame, disclosures, boot ---------- */
-  /* Phone: the layers list starts collapsed. The position-age legend starts collapsed at every width
-     so its card does not cover the layers list. mp-open forces a body visible on a phone. mp-shut hides it on a wider screen. */
+  /* Phone: the layers list starts collapsed. mp-open shows that list on a phone. mp-shut hides it on a wider screen. */
   function applyDisclosure(kind,open){
-    const root=$(kind==='layers'?'mp-layers':'mp-legend');
-    const btn=$(kind==='layers'?'mp-layers-toggle':'mp-legend-toggle');
+    if(kind==='legend'){applyLegend(open,false);return}
+    const root=$('mp-layers');
+    const btn=$('mp-layers-toggle');
     if(!root||!btn)return;
     const narrow=window.matchMedia(NARROW).matches;
     btn.setAttribute('aria-expanded',open?'true':'false');
     root.classList.toggle('mp-open',narrow&&open);
     root.classList.toggle('mp-shut',!narrow&&!open);
+  }
+  /* The legend is a corner pop-out on every width, closed until the reader opens it.
+     On a short laptop the layers list is already open down the left side, so an open legend would cover markers. */
+  function applyLegend(open,moveFocus){
+    const root=$('mp-legend'),btn=$('mp-legend-toggle');
+    if(!root||!btn)return;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    root.classList.toggle('mp-open',!!open);
+    root.classList.toggle('mp-shut',!open);
+    if(!moveFocus)return;
+    const el=open?$('mp-legend-close'):btn;
+    if(el)el.focus();
   }
   /* Map tools stay a vertical stack on a wide screen. On a phone they start behind one button. */
   function applyTools(open){
@@ -998,7 +1011,13 @@
     $('mp-spin').addEventListener('click',()=>setSpin(!S.spin));
     $('mp-reset').addEventListener('click',()=>{setSpin(false);map.flyTo({center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,duration:reduceMotion?0:600})});
     $('mp-panel-close').addEventListener('click',closePanel);
-    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('mp-panel').hidden&&document.activeElement!==$('mp-q'))closePanel()});
+    document.addEventListener('keydown',ev=>{
+      if(ev.key!=='Escape'||document.activeElement===$('mp-q'))return;
+      const legendOpen=$('mp-legend-toggle').getAttribute('aria-expanded')==='true';
+      if(legendOpen&&$('mp-legend').contains(document.activeElement)){applyLegend(false,true);return}
+      if(!$('mp-panel').hidden){closePanel();return}
+      if(legendOpen)applyLegend(false,true);
+    });
     /* Both themes use the same Blue Marble style. Theme still restyles the page chrome. */
     document.addEventListener('rv-theme',()=>{const want=STYLE_KEY;if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(basemapStyle(),{diff:false})}});
     S.styleUrl=STYLE_KEY;
