@@ -626,6 +626,69 @@ await nav('map.html?box=-1.1234567,0,2,1',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&location.search.indexOf('box=-1.123457,0,2,1')>=0&&document.getElementById('mp-box-w')&&document.getElementById('mp-box-w').value==='-1.123457'`,40000);
 const six=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,year:new URLSearchParams(location.search).get('year')})`);
 ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2024',six);
+/* Grouped-marker list, then a year step, then an area box. Back lands on the list entry.
+   The list cannot be rebuilt, so the area panel must close instead of staying up over an empty box.
+   Phone layouts earlier in this file leave a narrow viewport, so this sequence starts from the desktop frame. */
+await viewport(1366,900,false);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.map&&${P}.S.map.getLayer('cl')&&${P}.S.rows&&${P}.S.rows.length>100`,40000);
+const grouped=await ev(`(async()=>{
+  const m=${P}.S.map,src=m.getSource('ships');
+  await new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;r()};m.once('idle',fin);m.jumpTo({center:[-40,25],zoom:3});setTimeout(fin,1500)});
+  const fs=m.queryRenderedFeatures({layers:['cl']});
+  const seen=new Set();
+  const sticky=[];
+  for(const f of fs){
+    const id=f.properties.cluster_id;
+    if(id==null||seen.has(id))continue;
+    seen.add(id);
+    let z=0;
+    try{z=await src.getClusterExpansionZoom(id)}catch(e){continue}
+    if(z>11.5)sticky.push({n:f.properties.point_count,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],z});
+    if(sticky.length>=1)break;
+  }
+  return {clusters:fs.length,sticky};
+})()`);
+ok('a grouped marker is on the map for the Back test',!!(grouped&&grouped.sticky&&grouped.sticky.length),grouped);
+const spot=grouped&&grouped.sticky&&grouped.sticky[0];
+let aim=null;
+if(spot){
+  aim=await ev(`(async()=>{
+    const m=${P}.S.map;
+    await new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;r()};m.once('idle',fin);m.jumpTo({center:[${spot.lon},${spot.lat}],zoom:11});setTimeout(fin,1500)});
+    const hits=m.queryRenderedFeatures({layers:['cl']});
+    let chosen=null;
+    for(const h of hits){
+      const pt=m.project(h.geometry.coordinates);
+      const under=m.queryRenderedFeatures([pt.x,pt.y]).slice(0,4).map(u=>u.layer.id);
+      if(!under.includes('cl'))continue;
+      const rect=m.getCanvas().getBoundingClientRect();
+      chosen={n:h.properties.point_count,x:rect.left+pt.x,y:rect.top+pt.y,under};
+      if(under[0]==='cl'||under[0]==='cl-n')break;
+    }
+    return {hits:hits.length,zoom:m.getZoom(),chosen};
+  })()`);
+  if(aim&&aim.chosen){await mouse('mousePressed',aim.chosen.x,aim.chosen.y);await mouse('mouseReleased',aim.chosen.x,aim.chosen.y)}
+}
+const listed=await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='list'&&!!document.querySelector('#mp-panel-body .mp-list')`,8000);
+ok('the grouped marker opens the ship list',!!listed,aim||grouped);
+if(listed){
+  await click('map-year-prev');
+  await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'&&${P}.S.panelKind==='list'&&history.state&&history.state.rvMap&&history.state.rvMap.panel==='list'`,30000);
+  const stepped=await ev(`({year:${P}.S.year,kind:${P}.S.panelKind,panel:history.state&&history.state.rvMap&&history.state.rvMap.panel,list:!!document.querySelector('#mp-panel-body .mp-list')})`);
+  ok('changing year stores the open ship list on that history entry',stepped&&stepped.year==='2023'&&stepped.kind==='list'&&stepped.panel==='list'&&stepped.list===true,stepped);
+  await setFields('40','36','-72','-76');await submitBox();
+  await waitFor(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&location.search.indexOf('box=-76,36,-72,40')>=0`,20000);
+  ok('the area box replaces the ship list',await ev(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&!document.querySelector('#mp-panel-body .mp-list')`));
+  await ev('history.back()');
+  await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2023'&&${P}.S.panelKind!=='box'`,20000);
+  const listBack=await ev(`({year:${P}.S.year,param:new URLSearchParams(location.search).get('year'),hidden:document.getElementById('mp-panel').hidden,kind:${P}.S.panelKind,box:${P}.S.box,hasBox:new URLSearchParams(location.search).has('box'),list:!!document.querySelector('#mp-panel-body .mp-list')})`);
+  ok('Back from an area box closes the stale panel when history only knew a ship list was open',listBack&&listBack.year==='2023'&&listBack.param==='2023'&&listBack.hidden===true&&listBack.kind!=='box'&&listBack.box==null&&listBack.hasBox===false&&listBack.list===false,listBack);
+}else{
+  ok('changing year stores the open ship list on that history entry',false,aim||grouped);
+  ok('the area box replaces the ship list',false,aim||grouped);
+  ok('Back from an area box closes the stale panel when history only knew a ship list was open',false,aim||grouped);
+}
 await nav('map.html?bbox=-71.3,32.8,-55.8,41.9&year=2024',400);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/bbox=/.test(u.search||'')&&/year=2024/.test(u.search||''));
 ok('?bbox= still opens the previous map when a year is also set',!!land,land);

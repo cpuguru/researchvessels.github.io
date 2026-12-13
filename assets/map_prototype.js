@@ -9,7 +9,8 @@
    Changing the year or the area writes ?year= and ?box= together. Typed coordinates keep their
    own precision, up to 6 decimal places. Back and Forward restore that year, that box, and
    whether the area panel was open. That flag is stored on the history entry. It is not read
-   from the panel heading. No other query keys are added.
+   from the panel heading. A grouped ship list is not stored, so Back closes the panel unless
+   that list is still the one on screen. No other query keys are added.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
    (US waters year, a cruise id, a ?bbox= box, a camera, a month window, or #cm-year / #cm-ship) is sent to
    /map_classic.html with the same query and hash.
@@ -823,7 +824,16 @@
       if(o)openShip(o.i,{history:'skip',keepFocus:true});
       return;
     }
-    if(S.panelKind==='list')return;
+    /* History records that a grouped ship list was open, not which ships were in it.
+       Leave the panel only when that list is still what is on screen. A later panel,
+       such as the area results, is stale once this entry is restored. */
+    if(S.panelKind==='list'){
+      const panel=$('mp-panel');
+      const body=$('mp-panel-body');
+      const showingList=!!(panel&&!panel.hidden&&body&&body.querySelector('.mp-list'));
+      if(!showingList){hidePanel();S.panelKind=''}
+      return;
+    }
     if(S.panelKind!=='box'&&$('mp-panel')&&!$('mp-panel').hidden)hidePanel();
   }
   function goYear(year,opt){
