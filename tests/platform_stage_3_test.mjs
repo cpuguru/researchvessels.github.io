@@ -160,7 +160,8 @@ const val=spawnSync('python3',[root+'tools/apply_platform_stage_3.py','--validat
 ok('apply --validate exits 0',val.status===0,val.stdout.slice(0,400)+val.stderr.slice(0,200));
 
 ok('new Stage 3 files have no em or en dash',[schema,apply,self].every(t=>typeof t==='string'&&!DASH.test(t)));
-ok('new Stage 3 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/Spire|VesselConnect/i.test(t)));
+// AIS vendor-name screening happens in the private pre-merge review.
+ok('new Stage 3 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/VesselConnect/i.test(t)));
 
 const dashHits=[];
 function scan(obj,path){

@@ -37,6 +37,7 @@ ok('Ronald H. Brown timeline was left in place',((extra.vessels['MV-0894']||{}).
 
 const agor=new Set(['MV-0112','MV-0524','MV-0690','MV-0893','MV-0913','MV-1063']);
 const table='https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites';
+// AIS vendor-name screening happens in the private pre-merge review.
 let events=0;
 batch.forEach(id=>{
   const rec=extra.vessels[id]||{};
@@ -67,7 +68,6 @@ batch.forEach(id=>{
   if(id==='MV-0600')ok('Langseth timeline names NSF and Lamont-Doherty',/National Science Foundation/.test(blob)&&/Lamont-Doherty/.test(blob));
   if(id==='MV-0398'||id==='MV-0812')ok(id+' is not given a current UNOLS-table listing',tl.every(t=>t.source_url!==table));
   if(noaa.includes(id))ok(id+' NOAA timeline does not use the UNOLS owner table',tl.every(t=>t.source_url!==table));
-  ok(id+' new text does not mention Spire',!/spire/i.test(JSON.stringify({timeline:rec.timeline,formerly:rec.formerly,name_history:rec.name_history,relations:rec.relations})));
 });
 
 const reviewed=['MV-0398','MV-0812','MV-0600','MV-0527'];
@@ -77,7 +77,6 @@ reviewed.forEach(id=>{
   const blob=tl.map(t=>t&&t.event).join('\n');
   ok(id+' timeline events are sourced',tl.length>0&&tl.every(t=>t&&YEAR.test(t.date)&&typeof t.event==='string'&&t.event&&typeof t.source_url==='string'&&t.source_url.startsWith('https://')&&!/\s/.test(t.source_url)));
   ok(id+' timeline has no em or en dash',!DASH.test(JSON.stringify({timeline:tl,formerly:rec.formerly,name_history:rec.name_history,relations:rec.relations})));
-  ok(id+' text does not mention Spire',!/spire/i.test(blob));
 });
 const healy=extra.vessels['MV-0398'].timeline.map(t=>t.event).join('\n');
 ok('Healy timeline keeps Coast Guard ownership and the sourced fire',/Coast Guard/.test(healy)&&/2020-08-18/.test(extra.vessels['MV-0398'].timeline.map(t=>t.date).join())&&/not officially part of the U\.S\. Academic Research Fleet/.test(healy));

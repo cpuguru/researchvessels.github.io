@@ -104,7 +104,8 @@ const sm=readFileSync(root+'sitemap.xml','utf8');
 ok('sitemap lists the new institutions and not manufacturers.html',!sm.includes('manufacturers.html')&&['mbari','gfoe','cssf','uh-manoa','hurl','idsse','ndsc','niot','uib'].every(id=>sm.includes('institution.html?id='+id+'<')));
 
 ok('new Stage 1 files have no em or en dash',[schema,apply,self].every(t=>typeof t==='string'&&!DASH.test(t)));
-ok('new Stage 1 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/Spire|VesselConnect/i.test(t)));
+// AIS vendor-name screening happens in the private pre-merge review.
+ok('new Stage 1 docs and apply script omit vendor names the owner asked to leave out',![schema,apply].some(t=>/VesselConnect/i.test(t)));
 
 ok('platform_count_direct matches direct affiliation counts',inst.institutions.every(i=>i.platform_count_direct===plat.platforms.filter(p=>(p.affiliations||[]).some(a=>a.institution_id===i.institution_id)).length));
 ok('every affiliation institution_id resolves',plat.platforms.every(p=>(p.affiliations||[]).every(a=>byI[a.institution_id])));

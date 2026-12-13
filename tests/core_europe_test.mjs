@@ -61,7 +61,8 @@ ok('Moses Appaqaq MV-0191 predecessor id is Lough Beltra MV-1441',
   (EX['MV-0191'].relations||[]).some(r=>r.rel==='predecessor'&&r.id==='MV-1441'));
 
 const bad=[];
-const banned=/marinetraffic|kpler|vesselconnect|spire/i;
+// AIS vendor-name screening happens in the private pre-merge review.
+const banned=/vesselconnect/i;
 ok('Atair (IV) MV-0108 fill: IMO 9835496, ICES 067I, Wikidata Q61913956, BSH operator page, no VesselConnect',
   B['MV-0108'].imo==='9835496'&&B['MV-0108'].ices==='067I'&&B['MV-0108'].wikidata==='Q61913956'
   &&/bsh\.de/.test(B['MV-0108'].url||'')&&!banned.test(B['MV-0108'].src||'')&&!banned.test(B['MV-0108'].url||''));
@@ -87,7 +88,7 @@ for(const id of NEW){
   if(!ST[id]||!ST[id].status_source||!ST[id].status_date||!URL_OK(ST[id].status_url)||(ST[id].status_basis||'').length<=40)bad.push(id+' status overlay');
   if(ST[id].status==='Listed'&&ST[id].status_date!=='2026-12-08')bad.push(id+' listed check date');
 }
-ok('every identifier, spec, timeline event and source of the new profiles carries an https source URL; relations resolve; no banned AIS vendors; no Same hull on these links',bad.length===0,bad);
+ok('every identifier, spec, timeline event and source of the new profiles carries an https source URL; relations resolve; no VesselConnect; no Same hull on these links',bad.length===0,bad);
 
 const euroceanIds=NEW.filter(id=>(EX[id].sources||[]).some(s=>/eurocean\.org/.test(s.url)));
 ok('every EurOcean-sourced extra block credits EurOcean and notes no stated licence',

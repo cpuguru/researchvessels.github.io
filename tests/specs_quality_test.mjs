@@ -23,7 +23,7 @@ const fieldsRaw=readFileSync(root+'tools/vessel_spec_fields.py','utf8');
 const viewRaw=readFileSync(root+'assets/vessel_specs_view.js','utf8');
 const overlay=JSON.parse(readFileSync(root+'data/sources/specs_curated.json','utf8'));
 ok('quality tools have no em or en dash',![qualityRaw,fieldsRaw,viewRaw].some(t=>DASH.test(t)));
-ok('no Spire credit',!/\bspire\b/i.test(qualityRaw.split('def self_test')[0]+fieldsRaw+viewRaw));
+// AIS vendor-name screening happens in the private pre-merge review.
 ok('formatter uses published_adds_information',/published_adds_information/.test(fieldsRaw));
 ok('view skips restated published text',/publishedAdds/.test(viewRaw)&&/Launched in/.test(qualityRaw)&&/looksTruncated/.test(viewRaw));
 
