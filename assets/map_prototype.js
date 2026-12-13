@@ -18,11 +18,14 @@
    ship list is not stored, so Back closes the panel unless that list is still the one on screen.
    No query keys other than year, box, ship, and day are added.
    An area box counts cruises whose simplified tracks cross it, for one year or for All years.
+   A segment longer than 5 degrees still counts. The map draws that connector dashed and lighter.
+   The cruise row and the CSV note call it an approximate straight connector, not a sailed path.
+   A bad coordinate or an explicit gap splits the line for both drawing and search.
    All years reads the chunked tracks already in memory. A cruise stored in two year files counts
    once (vessel, source, and the full cruise id). The map dims All years tracks that miss the box.
    Download list writes one row per cruise in the box, with links. The CSV starts with the
-   column header. The status sentence stays on the page. The file name still ends in
-   -incomplete when a requested source failed.
+   column header and ends with a note column. The status sentence stays on the page. The file
+   name still ends in -incomplete when a requested source failed.
    Drawn, typed, and shared boxes use one bounds normalizer. A drag keeps its left-to-right span,
    then each end is wrapped into signed longitude. West greater than East crosses the date line.
    The coordinate form accepts longitude from -180 through 360. A value above 180 is wrapped
@@ -229,10 +232,13 @@
       map.addLayer({id:'aisg',type:'line',source:'aisg',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':1.8,'line-opacity':0.95}});
     }
     if(!map.getSource('trk')){
-      map.addSource('trk',{type:'geojson',data:S.trkFC||{type:'FeatureCollection',features:[]}});
+      const shown=drawSplitFC(S.trkFC||{type:'FeatureCollection',features:[]});
+      map.addSource('trk',{type:'geojson',data:shown.solid});
+      map.addSource('trk-join',{type:'geojson',data:shown.join});
       const vis=S.tracks?'visible':'none';
       map.addLayer({id:'trk-case',type:'line',source:'trk',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:casePaint(3.8)});
       map.addLayer({id:'trk',type:'line',source:'trk',layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#7b2cbf','line-width':1.6,'line-opacity':0.95}});
+      map.addLayer({id:'trk-join',type:'line',source:'trk-join',layout:{visibility:vis,'line-join':'round','line-cap':'butt'},paint:joinPaint()});
     }
     if(!map.getSource('tracks')){
       map.addSource('tracks',{type:'geojson',data:S.tracksFC||{type:'FeatureCollection',features:[]}});
@@ -833,23 +839,29 @@
     const end=DAY.test(b)?b:a;
     return a<=year+'-12-31'&&end>=year+'-01-01';
   }
+  /* Valid runs only. A bad coordinate or an explicit gap (null, or any value that is not a
+     lon/lat) ends the run, so the next fix is not joined across it. Separate lines stay separate.
+     A renderer chunk keeps the last vertex so the following segment is not dropped. A longitude
+     jump over 180 stays in the run: search unwraps that short crossing, and drawing splits it. */
   function cleanParts(g){
     if(!g||typeof g!=='object')return [];
     const raw=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
     const parts=[];
+    const flush=cur=>{if(cur.length>1)parts.push(cur);return []};
     for(const line of (Array.isArray(raw)?raw:[])){
       if(!Array.isArray(line))continue;
       let cur=[];
-      const flush=()=>{if(cur.length>1)parts.push(cur);cur=[]};
       for(const q of line){
-        if(!Array.isArray(q)||!okLL(q[0],q[1]))continue;
-        const p=[q[0],q[1]];
-        if(cur.length&&Math.abs(p[0]-cur[cur.length-1][0])>180)flush();
-        cur.push(p);
-        if(cur.length>=8000)flush();
+        if(!Array.isArray(q)||!okLL(q[0],q[1])){cur=flush(cur);continue}
+        cur.push([q[0],q[1]]);
+        if(cur.length>=8000){
+          const keep=cur[cur.length-1];
+          cur=flush(cur);
+          cur=[keep];
+        }
         if(parts.length>=400)return parts;
       }
-      flush();
+      cur=flush(cur);
       if(parts.length>=400)return parts;
     }
     return parts;
@@ -877,12 +889,41 @@
     }
   }
   function put(id,fc){const src=S.map&&S.map.getSource(id);if(src)src.setData(fc||emptyFC())}
+  /* Search keeps the full geometry. Paint splits long connectors onto trk-join
+     and splits a date-line crossing so it is not drawn through Greenwich. */
+  function drawSplitFC(fc){
+    const solid=[],join=[];
+    const feats=fc&&Array.isArray(fc.features)?fc.features:[];
+    for(const f of feats){
+      if(!f||!f.geometry)continue;
+      const g=f.geometry;
+      const coords=g.type==='MultiLineString'?g.coordinates:g.type==='LineString'?[g.coordinates]:[];
+      const split=drawSplit(coords);
+      const props=f.properties||{};
+      if(split.solid.length)solid.push({type:'Feature',id:f.id,properties:props,geometry:{type:'MultiLineString',coordinates:split.solid}});
+      if(split.join.length)join.push({type:'Feature',id:f.id,properties:props,geometry:{type:'MultiLineString',coordinates:split.join}});
+    }
+    return {solid:{type:'FeatureCollection',features:solid},join:{type:'FeatureCollection',features:join}};
+  }
+  function putCruise(fc){
+    const parts=drawSplitFC(fc||emptyFC());
+    put('trk',parts.solid);
+    put('trk-join',parts.join);
+  }
+  function tokenColor(name,fallback){
+    let v='';
+    try{v=getComputedStyle(document.documentElement).getPropertyValue(name).trim()}catch(err){}
+    return v||fallback;
+  }
+  function joinPaint(){
+    return {'line-color':tokenColor('--bs-secondary-color','#6c757d'),'line-dasharray':[1.2,1.6],'line-width':['interpolate',['linear'],['zoom'],1,1.1,6,1.6,12,2.2],'line-opacity':0.72};
+  }
   function chunkLayerIds(){
     const ids=[],layers=S.map&&S.map.getStyle()?S.map.getStyle().layers:[];
     for(const layer of layers||[])if(String(layer.id||'').indexOf('trk-all-')===0)ids.push(layer.id);
     return ids;
   }
-  function applyTracksVis(){setVis(['trk-case','trk','tracks-case','tracks'].concat(chunkLayerIds()),S.tracks)}
+  function applyTracksVis(){setVis(['trk-case','trk','trk-join','tracks-case','tracks'].concat(chunkLayerIds()),S.tracks)}
   function applyAisVis(){setVis(['aisg-case','aisg'],!!(S.ais&&S.aisFC&&S.aisFC.features.length))}
   function srcBlank(key){
     return {key:key,state:'idle',req:0,loaded:0,expected:0,skipped:0,reason:'',missingYears:[],missing:0,failed:0};
@@ -1156,10 +1197,10 @@
     }
     return (S.trkRecs||[]).slice();
   }
-  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license';
+  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
   function csvLine(rec){
     rec=rec||{};
-    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license)].join(',');
+    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license),csvCell(rec.note)].join(',');
   }
   function exportCandidates(){
     const report=formatDiscovery();
@@ -1205,7 +1246,7 @@
     cancelBoxScan();
     S.trkFC=emptyFC();S.trkRecs=[];S.yearVids=[];
     S.tracksFC=emptyFC();S.aisFC=emptyFC();
-    put('trk',emptyFC());put('tracks',emptyFC());put('aisg',emptyFC());
+    putCruise(emptyFC());put('tracks',emptyFC());put('aisg',emptyFC());
   }
   function applyYearPack(pack){
     if(!pack||!pack.valid){failYear(pack&&pack.malformed?'malformed':'missing');return}
@@ -1280,7 +1321,7 @@
     if(S.allYears)trk=emptyFC();
     else if(S.box)trk=(S.boxLive&&Array.isArray(S.boxHits))?{type:'FeatureCollection',features:S.boxHits}:emptyFC();
     else trk=S.trkFC||emptyFC();
-    put('trk',trk);put('tracks',S.tracksFC||emptyFC());put('aisg',S.aisFC||emptyFC());
+    putCruise(trk);put('tracks',S.tracksFC||emptyFC());put('aisg',S.aisFC||emptyFC());
     applyTracksVis();applyAisVis();
     renderStatus();
     updateActive();
@@ -1315,7 +1356,9 @@
           if(feats.length>=5000)break;
           const pr=(f&&f.properties)||{},parts=cleanParts(f&&f.geometry);
           if(!parts.length){skipped++;continue}
-          const cid=/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cruise_id||''))?String(pr.cruise_id):'';
+          /* A slash is part of some published cruise ids. It stays text. The R2R link
+             still requires letters, digits, underscore, or hyphen, so a slash is not a new URL. */
+          const cid=/^[A-Za-z0-9_./-]{1,40}$/.test(String(pr.cruise_id||''))?String(pr.cruise_id):'';
           const rawUrl=window.RV&&RV.safeUrl?RV.safeUrl(String(pr.url||'')):'';
           const sac=/^\d{4,8}$/.test(String(pr.sac_id||''))?String(pr.sac_id):'';
           const note=pr.license!=null&&String(pr.license)!==''?pr.license:pr.license_note;
@@ -1448,13 +1491,19 @@
   function addChunkLayers(i,fc){
     const map=S.map;if(!map||!map.getStyle()||!fc)return;
     const id='trk-all-'+i;
-    if(!map.getSource(id))map.addSource(id,{type:'geojson',data:fc});
-    else map.getSource(id).setData(fc);
+    const shown=drawSplitFC(fc);
+    if(!map.getSource(id))map.addSource(id,{type:'geojson',data:shown.solid});
+    else map.getSource(id).setData(shown.solid);
     const vis=S.tracks?'visible':'none';
     const before=map.getLayer('tracks-case')? 'tracks-case':undefined;
     if(!map.getLayer(id+'-case'))map.addLayer({id:id+'-case',type:'line',source:id,layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#ffffff','line-width':3.8,'line-opacity':0.92}},before);
     if(!map.getLayer(id))map.addLayer({id:id,type:'line',source:id,layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#7b2cbf','line-width':1.6,'line-opacity':0.95}},before);
+    const jid=id+'-join';
+    if(!map.getSource(jid))map.addSource(jid,{type:'geojson',data:shown.join});
+    else map.getSource(jid).setData(shown.join);
+    if(!map.getLayer(jid))map.addLayer({id:jid,type:'line',source:jid,layout:{visibility:vis,'line-join':'round','line-cap':'butt'},paint:joinPaint()},before);
     bindTrkLayer(id);
+    bindTrkLayer(jid);
   }
   function restoreChunks(){(S.allChunkFCs||[]).forEach((fc,i)=>addChunkLayers(i,fc))}
   function finishNav(opt){
@@ -1466,10 +1515,10 @@
       setBoxMsg('Could not read that box. Use west, south, east, north in decimal degrees.');
       S.boxBad=false;
       S.boxHits=null;S.boxLive=false;
-      put('trk',S.trkFC||emptyFC());
+      putCruise(S.trkFC||emptyFC());
     }else{
       S.boxHits=null;S.boxLive=false;
-      put('trk',S.trkFC||emptyFC());
+      putCruise(S.trkFC||emptyFC());
       if(S.tracks)trackStatus();
     }
     if(!opt.restore)return;
@@ -1983,6 +2032,7 @@
 
   /* ---------- area box: typed N/S/E/W, or the draw tool. One year uses that file. All years scans the chunks. ---------- */
   const SEG_MAX=5;
+  const APPROX_NOTE='Approximate straight connector between distant fixes. Not evidence the ship sailed that line.';
   let stopDraw=()=>{};
   function yearIsAll(){
     if(S.allYears)return true;
@@ -2285,9 +2335,10 @@
     return [lon1,x2];
   }
   /* Move both ends by the same amount. Shifting only the end that sits past the
-     date line turns a short segment into a long jump, so a date-line box misses it. */
+     date line turns a short segment into a long jump, so a date-line box misses it.
+     Length does not reject the segment. A long connector is still a crossing. */
   function segCrossesBox(a,b,box){
-    if(segLenDeg(a,b)>SEG_MAX)return false;
+    if(!a||!b||!box)return false;
     const y1=a[1],y2=b[1];
     let dx=b[0]-a[0];
     if(dx>180)dx-=360;
@@ -2299,19 +2350,111 @@
     if(segHitsAabb(x1-360,y1,x2-360,y2,xmin,box.s,xmax,box.n))return true;
     return false;
   }
-  function trackCrossesBox(geom,box){
-    if(!geom||!box)return false;
+  /* vertex: a fix lies in the box. segment: a short connector crosses.
+     sparse: the only crossing is a connector longer than SEG_MAX.
+     A bad coordinate or a gap ends the run, so neighbors are not joined. */
+  function trackLead(geom,box){
+    if(!geom||!box)return '';
     const lines=geom.type==='MultiLineString'?geom.coordinates:geom.type==='LineString'?[geom.coordinates]:[];
+    let rank=0;
     for(const line of (Array.isArray(lines)?lines:[])){
       if(!Array.isArray(line))continue;
-      for(const p of line){if(Array.isArray(p)&&p.length>=2&&pointInBox(p[0],p[1],box))return true}
-      for(let i=1;i<line.length;i++){
-        const a=line[i-1],b=line[i];
-        if(!Array.isArray(a)||!Array.isArray(b)||a.length<2||b.length<2)continue;
-        if(segCrossesBox(a,b,box))return true;
+      let prev=null;
+      for(const q of line){
+        if(!Array.isArray(q)||q.length<2||!okLL(q[0],q[1])){prev=null;continue}
+        const p=[q[0],q[1]];
+        if(pointInBox(p[0],p[1],box))return 'vertex';
+        if(prev&&segCrossesBox(prev,p,box))rank=Math.max(rank,segLenDeg(prev,p)>SEG_MAX?1:2);
+        prev=p;
       }
     }
-    return false;
+    return rank===2?'segment':rank===1?'sparse':'';
+  }
+  function trackCrossesBox(geom,box){
+    return trackLead(geom,box)!=='';
+  }
+  /* Strict crossing of +180 or -180. The short way is split where it meets the
+     date line. Null means there is no strict crossing: the short way only
+     touches +180 or -180, or both ends share a meridian. Callers draw that as
+     one piece, not a line through Greenwich. */
+  function cut180(a,b){
+    const x1=a[0],y1=a[1],y2=b[1];
+    let dx=b[0]-x1;
+    if(dx>180)dx-=360;
+    else if(dx<-180)dx+=360;
+    if(!(Math.abs(dx)>1e-7))return null;
+    const x2=x1+dx;
+    const lo=Math.min(x1,x2),hi=Math.max(x1,x2);
+    let bound=null;
+    if(hi>180&&lo<=180)bound=180;
+    else if(lo<-180&&hi>=-180)bound=-180;
+    if(bound==null)return null;
+    const t=(bound-x1)/dx;
+    if(!(t>=-1e-9&&t<=1+1e-9))return null;
+    const y=y1+(y2-y1)*Math.max(0,Math.min(1,t));
+    if(!isFinite(y))return null;
+    return {edge:[bound,y],other:[bound>0?-180:180,y]};
+  }
+  /* Short way with both ends on one side. A touch keeps the date-line end on
+     the side we started from. A same-meridian pair stays on that edge. */
+  function oneSide(a,b){
+    const x1=a[0];
+    let dx=b[0]-x1;
+    if(dx>180)dx-=360;
+    else if(dx<-180)dx+=360;
+    return [[x1,a[1]],[x1+dx,b[1]]];
+  }
+  function screenPieces(a,b){
+    if(!(Math.abs(b[0]-a[0])>180))return [[a,b]];
+    const cut=cut180(a,b);
+    if(!cut)return [oneSide(a,b)];
+    const out=[];
+    const first=[a];
+    if(cut.edge[0]!==a[0]||cut.edge[1]!==a[1])first.push(cut.edge);
+    if(first.length>1)out.push(first);
+    if(cut.other[0]!==b[0]||cut.other[1]!==b[1])out.push([cut.other,b]);
+    return out;
+  }
+  /* Solid runs are the short connectors. Long connectors go to join, including
+     when the short way across 180 is itself longer than SEG_MAX. No piece spans
+     more than 180 degrees of longitude, so the paint does not cross Greenwich. */
+  function drawSplit(parts){
+    const solid=[],join=[];
+    for(const line of (Array.isArray(parts)?parts:[])){
+      if(!Array.isArray(line)||line.length<2)continue;
+      let cur=[];
+      const flush=()=>{if(cur.length>1)solid.push(cur);cur=[]};
+      for(let i=1;i<line.length;i++){
+        const a=line[i-1],b=line[i];
+        if(!Array.isArray(a)||!Array.isArray(b))continue;
+        if(!cur.length)cur.push(a);
+        else{
+          const last=cur[cur.length-1];
+          if(last[0]!==a[0]||last[1]!==a[1])cur.push(a);
+        }
+        const jump=Math.abs(b[0]-a[0])>180;
+        const long=segLenDeg(a,b)>SEG_MAX;
+        if(!long&&!jump){cur.push(b);continue}
+        if(long){
+          flush();
+          for(const seg of screenPieces(a,b))if(seg.length>1)join.push(seg);
+          cur=[b];
+          continue;
+        }
+        const pieces=screenPieces(a,b);
+        const lead=pieces[0];
+        const startsHere=!!(lead&&lead.length>1&&lead[0][0]===a[0]&&lead[0][1]===a[1]);
+        if(startsHere){for(let k=1;k<lead.length;k++)cur.push(lead[k])}
+        const end=cur[cur.length-1];
+        if(!(end&&end[0]===b[0]&&end[1]===b[1])){
+          flush();
+          for(let p=startsHere?1:0;p<pieces.length;p++)if(pieces[p].length>1)solid.push(pieces[p]);
+          cur=[b];
+        }
+      }
+      flush();
+    }
+    return {solid:solid,join:join};
   }
   function cruiseLinks(rec){
     const out=[];
@@ -2348,10 +2491,18 @@
     if(Number.isFinite(kn))res.hitIds.add(kn);
     const rec=S.trkRecs&&S.trkRecs[kn];
     if(!rec)return;
+    const lead=S.box?trackLead(feature.geometry,S.box):'';
     const key=cruiseKey(rec);
-    if(res.seen.has(key))return;
+    if(res.seen.has(key)){
+      if(lead&&lead!=='sparse'){
+        for(const row of res.rows){if(cruiseKey(row)===key)row.note=''}
+      }
+      return;
+    }
     res.seen.add(key);
-    res.rows.push(rec);
+    const row=Object.assign({},rec);
+    row.note=lead==='sparse'?APPROX_NOTE:'';
+    res.rows.push(row);
     if(VID.test(rec.v))res.shipSet.add(rec.v);
     const bucket=rec.src==='ncei'?'ncei':rec.src==='jasadcp'?'jasadcp':'r2r';
     res.src[bucket]=(res.src[bucket]||0)+1;
@@ -2511,7 +2662,7 @@
       S.boxResult=res;
       if(!yearLoading){S.boxShown=25;S.boxSort='newest'}
     }
-    put('trk',{type:'FeatureCollection',features:hits});
+    putCruise({type:'FeatureCollection',features:hits});
   }
   function publishBoxView(scan){
     if(!boxScanLive(scan))return;
@@ -2586,8 +2737,9 @@
     }
     for(const id of chunkLayerIds()){
       const casing=/-case$/.test(id);
-      const full=casing?0.92:0.95;
-      const low=casing?0.16:0.2;
+      const join=id.indexOf('join')>=0;
+      const full=join?0.72:(casing?0.92:0.95);
+      const low=join?0.18:(casing?0.16:0.2);
       let value=full;
       if(dim)value=ids&&ids.length?['case',['in',['to-number',['get','k']],['literal',ids]],full,low]:low;
       try{map.setPaintProperty(id,'line-opacity',value)}catch(err){}
@@ -2627,7 +2779,7 @@
     const src=res&&res.src?res.src:{r2r:0,jasadcp:0,ncei:0};
     body.push(RVh('p',{class:'small mb-1','data-box-sources':'1'},'R2R '+(src.r2r||0).toLocaleString('en-US')+', JASADCP '+(src.jasadcp||0).toLocaleString('en-US')+', NCEI '+(src.ncei||0).toLocaleString('en-US')+'.'));
     body.push(RVh('p',{class:'small mp-box-ships'},nShips.toLocaleString('en-US')+' ship'+(nShips===1?' has':'s have')+' a latest position or home port in this box.'));
-    body.push(RVh('p',{class:'small text-body-secondary'},'Counts use simplified tracks. Dates are for the whole cruise, not the time inside the box.'));
+    body.push(RVh('p',{class:'small text-body-secondary'},'Counts use simplified tracks. A dashed line is an approximate straight connector between distant fixes, not a sailed path. Dates are for the whole cruise, not the time inside the box.'));
     const sortHost=RVh('div',{class:'mp-cruise-sort mb-2'});
     const sortTable=RVh('table');
     sortTable.append(RVh('caption',{class:'visually-hidden'},'Sort cruises'));
@@ -2665,8 +2817,12 @@
         links.append(RVh('a',{href:L.href},L.label));
       });
       const cell=(k,node)=>RVh('td',null,RVh('span',{class:'mp-cruise-k'},k),node);
-      tb.append(RVh('tr',{'data-cruise':rec.id||'','data-vessel':rec.v||'','data-src':rec.src||''},
-        cell('Cruise',rec.id||'Cruise track'),
+      const idText=rec.id||'Cruise track';
+      const cruise=rec.note?RVh('span',null,idText,RVh('span',{class:'d-block small text-body-secondary','data-approx':'1'},rec.note)):idText;
+      const rowAttrs={'data-cruise':rec.id||'','data-vessel':rec.v||'','data-src':rec.src||''};
+      if(rec.note)rowAttrs['data-approx']='1';
+      tb.append(RVh('tr',rowAttrs,
+        cell('Cruise',cruise),
         cell('Ship',ship),
         cell('Dates',rec.dates||''),
         cell('Source',sourceShort(rec.src)),
@@ -2782,7 +2938,7 @@
     applyChunkDim();
     if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
     fillBoxFields(null);
-    put('trk',S.trkFC||emptyFC());
+    putCruise(S.trkFC||emptyFC());
     if(closeBox){hidePanel();S.panelKind=''}
     if(hist!=='skip')commitQuery({history:hist,ship:closeBox?null:undefined});
     updateActive();
@@ -2939,7 +3095,9 @@
     map.on('mousemove',id,e=>{
       const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];
       map.getCanvas().style.cursor='pointer';
-      showTip(e.point,[(t.id?('Cruise '+t.id):'Cruise track')+(o?', '+o.n:''),TRK_SRC[t.src]||'Cruise track',t.dates||''].filter(Boolean));
+      const lines=[(t.id?('Cruise '+t.id):'Cruise track')+(o?', '+o.n:''),TRK_SRC[t.src]||'Cruise track',t.dates||''];
+      if(id.indexOf('join')>=0)lines.push(APPROX_NOTE);
+      showTip(e.point,lines.filter(Boolean));
     });
     map.on('mouseleave',id,()=>{map.getCanvas().style.cursor='';hideTip()});
     map.on('click',id,e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
@@ -2954,6 +3112,7 @@
     map.on('mousemove','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];ptr(true);
       showTip(e.point,['Cruise '+t.id+(o?', '+o.n:''),fmtDay(t.a)+(t.b&&t.b!==t.a?' to '+fmtDay(t.b):'')+', match level '+t.lv])});
     bindTrkLayer('trk');
+    bindTrkLayer('trk-join');
     map.on('mousemove','aisg',e=>{const f=e.features&&e.features[0];const p=f&&f.properties;if(!p)return;const o=S.byId[p.v];ptr(true);
       showTip(e.point,[o?o.n:'Research ship','AIS position data',fmtDay(p.a)+(p.b&&p.b!==p.a?' to '+fmtDay(p.b):'')])});
     map.on('mousemove','plat-pt',e=>{const f=e.features&&e.features[0];const x=f&&S.platRecs[f.properties.j];if(!x)return;ptr(true);showTip(e.point,[x.name,(x.k==='g'?'Glider':'Argo float')+(x.day?', last report '+fmtDay(x.day.slice(0,10)):'')])});
@@ -3103,6 +3262,13 @@
     }
     if(!window.RV||!window.maplibregl){$('mp-summary').textContent='The map library did not load. The ship list below still works.';return}
     document.querySelectorAll('#mp-legend [data-sym]').forEach(el=>el.replaceChildren(legendSym(el.getAttribute('data-sym'))));
+    const legendList=$('mp-legend-list');
+    if(legendList&&!legendList.querySelector('[data-join-legend]')){
+      const sw=document.createElement('span');
+      sw.className='mp-sym mp-sym-join';
+      sw.setAttribute('aria-hidden','true');
+      legendList.append(RVh('li',{'data-join-legend':'1'},sw,'Approximate connector between distant fixes'));
+    }
     let raw;
     try{const r=await fetch('data/map_prototype.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);raw=await r.json()}
     catch(err){$('mp-summary').textContent='Ship positions could not load (data/map_prototype.json). The ship list below still works.';return}
@@ -3159,7 +3325,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

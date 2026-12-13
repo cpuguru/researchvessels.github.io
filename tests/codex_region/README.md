@@ -31,11 +31,12 @@ node tests/codex_region/check-matched.mjs data/cruise_lines.json
 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
 ```
 
-The first command checks the independent reference. All 16 cases should pass. The last command checks the page geometry (`cleanParts` and `trackCrossesBox` in `assets/map_prototype.js`). These five cases are known failures of current page behavior, recorded in `known-gaps.json`. A mismatch outside that list fails the run. A listed case that starts passing also fails, so the list is not left stale.
+The first command checks the independent reference. All 16 cases should pass. The last command checks the page geometry (`cleanParts` and `trackCrossesBox` in `assets/map_prototype.js`). Four cases are known failures of current page behavior, recorded in `known-gaps.json`. A mismatch outside that list fails the run. A listed case that starts passing also fails, so the list is not left stale.
+
+LongSimplifiedSegment now passes. A connector longer than 5 degrees is kept as an approximate lead. The page still does not apply a date window inside a year, and All years does not collapse one cruise stored in two year files.
 
 | Case | Why the page does not match yet |
 |---|---|
-| LongSimplifiedSegment | Stage 4. Segments longer than 5 degrees are dropped, so AT50-32 is missing. |
 | HawaiiMayJune, BermudaMarch, AmundsenMarch | The page searches a whole year. It does not apply a date window inside the year. |
 | AtlanticTwoYears | All years turns the area filter off. A cruise stored in two year files is not collapsed, so the page adapter counts AR79 twice. |
 
