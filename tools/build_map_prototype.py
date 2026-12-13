@@ -548,11 +548,28 @@ def render_html(data) -> str:
  </div>
  <div class="mp-tools shadow-sm" id="mp-tools">
   <button type="button" class="btn btn-sm btn-outline-secondary mp-tools-toggle" id="mp-tools-toggle" aria-expanded="false" aria-controls="mp-tools-body">Map tools</button>
-  <div id="mp-tools-body" class="btn-group-vertical mp-tools-body" role="group" aria-label="Map tools">
-  <button type="button" class="btn btn-light btn-sm" id="mp-draw" aria-pressed="false">Draw an area</button>
-  <button type="button" class="btn btn-light btn-sm" id="mp-globe" aria-pressed="false">Globe view</button>
-  <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
-  <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
+  <div id="mp-tools-body" class="mp-tools-body">
+   <div class="btn-group-vertical" role="group" aria-label="Map tools">
+   <button type="button" class="btn btn-light btn-sm" id="mp-draw" aria-pressed="false">Draw an area</button>
+   <button type="button" class="btn btn-light btn-sm" id="mp-globe" aria-pressed="false">Globe view</button>
+   <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
+   <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
+   </div>
+   <form id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h">
+    <p class="small fw-semibold mb-1" id="mp-box-h">Cruise tracks in a box</p>
+    <div class="row g-1">
+     <div class="col-6"><label class="form-label" for="mp-box-n">North</label><input class="form-control form-control-sm" id="mp-box-n" name="north" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
+     <div class="col-6"><label class="form-label" for="mp-box-s">South</label><input class="form-control form-control-sm" id="mp-box-s" name="south" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
+     <div class="col-6"><label class="form-label" for="mp-box-e">East</label><input class="form-control form-control-sm" id="mp-box-e" name="east" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
+     <div class="col-6"><label class="form-label" for="mp-box-w">West</label><input class="form-control form-control-sm" id="mp-box-w" name="west" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
+    </div>
+    <p class="small text-body-secondary mb-1" id="mp-box-help">Decimal degrees. A box that crosses the date line has West greater than East.</p>
+    <div class="d-flex gap-1">
+     <button type="submit" class="btn btn-primary btn-sm" id="mp-box-go">Show tracks</button>
+     <button type="button" class="btn btn-outline-secondary btn-sm" id="mp-box-clear">Clear</button>
+    </div>
+    <p class="small mb-0 mt-1" id="mp-box-msg" role="status"></p>
+   </form>
   </div>
  </div>
  </div>
@@ -615,6 +632,7 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
+    check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     data = build()

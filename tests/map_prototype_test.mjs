@@ -200,16 +200,19 @@ await clickId('mp-draw');
 const a=await mapPx(-78,42),b=await mapPx(-66,35);
 await mouse('mousePressed',a.x,a.y);for(let k=1;k<=5;k++)await mouse('mouseMoved',a.x+(b.x-a.x)*k/5,a.y+(b.y-a.y)*k/5,{buttons:1});await mouse('mouseReleased',b.x,b.y);await sleep(600);
 const dt=await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`);
-ok('draw a box lists ships in the area',/ships in this area/.test(dt||'')&&!/^0 /.test(dt),dt);
+const db=await ev(`document.getElementById('mp-panel-body').textContent`);
+ok('draw a box lists cruise tracks in the area',/cruise tracks? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position or home port/.test(db||''),{dt,db});
 await shot('06_draw_area.png',false);
 await ev(`document.querySelector('#mp-panel-body button').click()`);await sleep(200);
 /* globe and spin */
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);
 await clickId('mp-globe');await sleep(800);ok('globe view',await ev(`${P}.S.map.getProjection().type==='globe'`));
+ok('globe view disables drawing',await ev(`document.getElementById('mp-draw').disabled===true&&/Globe view/.test(document.getElementById('mp-draw').title||'')`));
 await clickId('mp-spin');const c0=await ev(`${P}.S.map.getCenter().lng`);await sleep(4500);const c1=await ev(`${P}.S.map.getCenter().lng`);
 ok('globe spins',Math.abs(c1-c0)>2,{c0,c1});await clickId('mp-spin');await idle();
 await shot('07_globe.png',false);
 await clickId('mp-globe');
+ok('flat map enables drawing',await ev(`document.getElementById('mp-draw').disabled===false&&${P}.S.globe===false`));
 /* basemap: NASA Blue Marble with bathymetry in both themes. Native tiles stop at zoom 8. */
 const basemapFacts=()=>ev(`(()=>{const m=${P}.S.map,src=m.getStyle().sources['blue-marble'];const ctrl=(document.querySelector('.maplibregl-ctrl-attrib')||{}).textContent||'';return {key:${P}.S.styleUrl,theme:document.documentElement.getAttribute('data-bs-theme'),tiles:src&&src.tiles||[],maxzoom:src&&src.maxzoom,attr:src&&src.attribution,ctrl,imagery:!!m.getLayer('bm-imagery'),ships:!!m.getLayer('pt'),labels:!!m.getLayer('bm-label-country')}})()`);
 const marbleOk=f=>!!(f&&f.key==='blue-marble'&&f.imagery&&f.ships&&f.labels&&f.maxzoom===8&&f.attr==='Imagery: NASA Blue Marble / GIBS'&&/BlueMarble_ShadedRelief_Bathymetry/.test(String(f.tiles[0]||''))&&/GoogleMapsCompatible_Level8/.test(String(f.tiles[0]||''))&&/gibs\.earthdata\.nasa\.gov/.test(String(f.tiles[0]||''))&&String(f.ctrl).includes('Imagery: NASA Blue Marble / GIBS'));
@@ -428,6 +431,131 @@ ok('vessel AIS year link points at the previous map',
   vesselHtml.includes('map_classic.html?ais=')&&!vesselHtml.includes('map.html?ais='));
 ok('guide cruise example points at the previous map',
   guideHtml.includes('map_classic.html?cruise=TN440')&&guideHtml.includes('map.html?tracks=on'));
+/* Area box: one loaded year, cruise tracks only. ?bbox= stays on the previous map (checked above). */
+await viewport(1366,900,false);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+const geo=await ev(`(()=>{
+  const X=${P},mid={w:-76,s:36,e:-72,n:40},dl={w:170,s:-10,e:-170,n:10};
+  const L=c=>({type:'LineString',coordinates:c});
+  return {
+    inside:X.trackCrossesBox(L([[-74,38],[-73,39]]),mid),
+    cross:X.trackCrossesBox(L([[-76.2,38],[-71.8,38]]),mid),
+    long:X.trackCrossesBox(L([[-90,38],[-70,38]]),mid),
+    lon0:X.trackCrossesBox(L([[0,10],[1,10]]),{w:170,s:-10,e:-170,n:20}),
+    date:X.trackCrossesBox(L([[179,0],[-179,0]]),dl),
+    parsed:X.parseBoxParam('170,-10,-170,10'),
+    bad:X.parseBoxParam('nope')
+  };
+})()`);
+ok('point or short segment crosses a box, a long segment does not',geo&&geo.inside===true&&geo.cross===true&&geo.long===false&&geo.lon0===false&&geo.date===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
+const hostile=await ev(`(()=>{
+  const X=${P};
+  const bad=X.cruiseLinks({src:'r2r',id:'javascript:alert(1)',doi:'javascript:alert(1)'});
+  const img=X.cruiseLinks({src:'r2r',id:'<img src=x onerror=alert(1)>',doi:'not-a-doi'});
+  const doi=X.cruiseLinks({src:'r2r',id:'TN440',doi:'10.7284/910825'});
+  const jsurl=X.cruiseLinks({src:'jasadcp',id:'X',url:'javascript:alert(1)'});
+  const page=X.cruiseLinks({src:'ncei',id:'X',url:'https://www.ncei.noaa.gov/access/example'});
+  return {bad,img,doi,jsurl,page};
+})()`);
+ok('a bad cruise id or javascript url does not become a link',hostile&&hostile.bad.length===0&&hostile.img.length===0&&hostile.jsurl.length===0&&hostile.doi.some(L=>L.href==='https://doi.org/10.7284/910825'&&L.label==='DOI')&&hostile.doi.some(L=>L.href==='https://www.rvdata.us/search/cruise/TN440'&&L.label==='R2R cruise page')&&hostile.page.some(L=>L.label==='NCEI page'&&L.href.startsWith('https://www.ncei.noaa.gov/')),hostile);
+const cam=()=>ev(`(()=>{const m=${P}.S.map,c=m.getCenter();return {lng:c.lng,lat:c.lat,z:m.getZoom(),box:${P}.S.box}})()`);
+const setFields=async(n,s,e,w)=>ev(`(()=>{const set=(id,v)=>{document.getElementById(id).value=v};set('mp-box-n',${JSON.stringify(n)});set('mp-box-s',${JSON.stringify(s)});set('mp-box-e',${JSON.stringify(e)});set('mp-box-w',${JSON.stringify(w)});return true})()`);
+const submitBox=()=>ev(`document.getElementById('mp-box-form').requestSubmit()`);
+const sameCam=(a,b)=>!!(a&&b&&Math.abs(a.lng-b.lng)<0.02&&Math.abs(a.lat-b.lat)<0.02&&Math.abs(a.z-b.z)<0.02&&!b.box);
+let before=await cam();
+await setFields('10','20','-60','-70');await submitBox();await sleep(200);
+let msg=await ev(`document.getElementById('mp-box-msg').textContent`);
+ok('North less than South shows an error and does not move the map',msg==='North must be greater than South.'&&sameCam(before,await cam()),{msg,before,after:await cam()});
+before=await cam();
+await setFields('40','36','181','-76');await submitBox();await sleep(200);
+msg=await ev(`document.getElementById('mp-box-msg').textContent`);
+ok('a longitude past 180 shows an error and does not move the map',/longitudes from -180 to 180/.test(msg||'')&&sameCam(before,await cam()),msg);
+before=await cam();
+await setFields('40','36','-72','-72');await submitBox();await sleep(200);
+msg=await ev(`document.getElementById('mp-box-msg').textContent`);
+ok('a zero-area box shows an error and does not move the map',msg==='That box needs a height and a width.'&&sameCam(before,await cam()),msg);
+await setFields('40','36','-72','-76');await submitBox();
+await waitFor(`!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
+await idle();
+const mid=await ev(`(()=>{
+  const X=${P},box=X.S.box,shown=X.S.map.getSource('trk')._data.geojson.features,full=X.S.trkFC.features,c=X.S.map.getCenter();
+  const as=[...document.querySelectorAll('#mp-panel-body a')].map(a=>({h:a.getAttribute('href')||'',t:a.getAttribute('target')||'',r:a.getAttribute('rel')||''}));
+  const text=(document.getElementById('mp-panel-body').textContent||'')+(document.getElementById('mp-box-form').textContent||'');
+  return {
+    n:shown.length,full:full.length,
+    allHit:shown.every(f=>X.trackCrossesBox(f.geometry,box)),
+    someMiss:full.some(f=>!X.trackCrossesBox(f.geometry,box)),
+    zoom:X.S.map.getZoom(),
+    sees:(()=>{const vb=X.S.map.getBounds();return vb.getWest()<box.e&&vb.getEast()>box.w&&vb.getSouth()<box.n&&vb.getNorth()>box.s})(),
+    ships:X.S.map.getSource('ships')._data.geojson.features.length,
+    lines:X.S.map.getSource('tracks')._data.geojson.features.length,
+    shipVis:X.S.map.getLayoutProperty('pt','visibility'),
+    lineVis:X.S.map.getLayoutProperty('tracks','visibility'),
+    url:location.search,
+    title:document.getElementById('mp-panel-title').textContent,
+    vessel:as.filter(a=>a.h.startsWith('vessels/')),
+    ext:as.filter(a=>/^https?:/.test(a.h)),
+    sch:as.filter(a=>a.h.includes('schedule.html?kind=ship')),
+    dash:/[\\u2013\\u2014]/.test(text),
+    vendor:/\\b(spire|vesselconnect|exactearth|marinetraffic)\\b/i.test(text)
+  };
+})()`);
+ok('North 40 South 36 East -72 West -76 in 2024 lists cruises, hides other tracks, and zooms',
+  mid&&mid.n>0&&mid.n<mid.full&&mid.allHit&&mid.someMiss&&mid.zoom>2&&mid.sees&&mid.ships>50&&mid.lines>0&&mid.shipVis==='visible'&&mid.lineVis==='visible'&&/box=-76,36,-72,40/.test(mid.url||'')&&/cruise track/.test(mid.title||'')&&!/^0 /.test(mid.title||''),mid);
+ok('result links stay in this tab for vessels and schedules, and external cruise links open in a new tab',
+  mid&&mid.vessel&&mid.vessel.length>0&&mid.vessel.every(a=>!a.t)&&mid.ext&&mid.ext.length>0&&mid.ext.every(a=>a.t==='_blank'&&/noopener/.test(a.r||''))&&mid.sch&&mid.sch.length>0&&mid.sch.every(a=>!a.t&&/year=2024/.test(a.h))&&mid.dash===false&&mid.vendor===false,mid);
+const zBefore=mid.zoom;
+await ev(`${P}.goYear('2023')`);
+await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&${P}.S.box&&document.getElementById('mp-box-msg').textContent.includes('2023')`,30000);
+await idle();
+const yr=await ev(`(()=>{const X=${P},c=X.S.map.getCenter();return {year:X.S.year,box:X.S.box,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,zoom:X.S.map.getZoom(),url:location.search,msg:document.getElementById('mp-box-msg').textContent,title:document.getElementById('mp-panel-title').textContent}})()`);
+ok('changing year keeps the box and refreshes the list',yr&&yr.box&&yr.box.w===-76&&yr.box.e===-72&&yr.n>=0&&yr.n<=yr.full&&/box=-76,36,-72,40/.test(yr.url||'')&&/2023/.test(yr.msg||'')&&/cruise track/.test(yr.title||'')&&Math.abs(yr.zoom-zBefore)<0.2,yr);
+await ev(`(()=>{${P}.S.allYears=true;${P}.applyCruiseBox({refit:false,panel:false});return true})()`);
+const allOff=await ev(`(()=>{const X=${P};return {all:X.yearIsAll(),live:X.S.boxLive,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,msg:document.getElementById('mp-box-msg').textContent,box:!!X.S.box}})()`);
+ok('All years disables the box filter',allOff&&allOff.all===true&&allOff.live===false&&allOff.n===allOff.full&&allOff.box===true&&/Area filter is off while All years is selected/.test(allOff.msg||''),allOff);
+await nav('map.html?box=nope',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&/Could not read that box/.test(document.getElementById('mp-box-msg').textContent||'')`,30000);
+const badBox=await ev(`({path:location.pathname,search:location.search,box:${P}.S.box,z:${P}.S.map.getZoom(),lng:${P}.S.map.getCenter().lng})`);
+ok('a bad ?box= is ignored and stays on this map',badBox&&String(badBox.path||'').endsWith('map.html')&&!/map_classic/.test(badBox.path||'')&&badBox.box==null&&badBox.z<3&&!/box=/.test(badBox.search||''),badBox);
+await nav('map.html?box=-98,18,-80,31',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
+await idle();await sleep(800);
+const gulf=await ev(`(()=>{const X=${P},b=X.S.box,c=X.S.map.getCenter();return {b,n:X.S.map.getSource('trk')._data.geojson.features.length,zoom:X.S.map.getZoom(),inside:b&&c.lng>=b.w&&c.lng<=b.e&&c.lat>=b.s&&c.lat<=b.n,w:document.getElementById('mp-box-w').value,nfield:document.getElementById('mp-box-n').value}})()`);
+ok('a shared ?box= restores the Gulf of Mexico box',gulf&&gulf.b&&gulf.b.w===-98&&gulf.b.e===-80&&gulf.n>0&&gulf.zoom>2&&gulf.inside&&gulf.w==='-98'&&gulf.nfield==='31',gulf);
+await shot('box_gulf_2024_desktop.png',false);
+await nav('map.html?box=170,-20,-170,20',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w>${P}.S.box.e`,30000);
+await idle();await sleep(600);
+const dlbox=await ev(`(()=>{const X=${P},b=X.S.box,m=X.S.map,area=m.getSource('area')._data.geojson.features.length,p=m.project([180,0]),cv=m.getCanvas().getBoundingClientRect(),panel=document.getElementById('mp-panel').getBoundingClientRect();return {b,area,zoom:m.getZoom(),px:p.x,py:p.y,cw:cv.width,ch:cv.height,panelLeft:panel.left-cv.left,copies:m.getRenderWorldCopies()}})()`);
+ok('West 170 and East -170 stays a date-line box',dlbox&&dlbox.b&&dlbox.b.w===170&&dlbox.b.e===-170&&dlbox.b.w>dlbox.b.e&&dlbox.area===2&&dlbox.zoom>2&&dlbox.copies===true&&dlbox.px>8&&dlbox.px<dlbox.panelLeft-8&&dlbox.py>8&&dlbox.py<dlbox.ch-8,dlbox);
+await shot('box_dateline_desktop.png',false);
+await viewport(390,844,true);
+await nav('map.html?box=-98,18,-80,31',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden`,40000);
+await idle();await sleep(500);
+await shot('box_gulf_2024_phone.png',false);
+await viewport(375,812,true);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,30000);
+await ev(`document.getElementById('mp-tools-toggle').click()`);await sleep(200);
+const phoneFields=await ev(`(()=>{
+  const toolsEl=document.getElementById('mp-tools');
+  const bodyEl=document.getElementById('mp-tools-body');
+  const nEl=document.getElementById('mp-box-n');
+  const tools=toolsEl.getBoundingClientRect();
+  const body=bodyEl.getBoundingClientRect();
+  const n=nEl.getBoundingClientRect();
+  const open=document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true';
+  const inside=n.width>8&&n.left>=tools.left-1&&n.right<=tools.right+1&&n.top>=tools.top-1&&n.bottom<=tools.bottom+1&&n.top>=body.top-1;
+  return {open,inside,display:getComputedStyle(bodyEl).display,nw:Math.round(n.width),tw:Math.round(tools.width)};
+})()`);
+ok('at 375 px the box fields sit inside Map tools',phoneFields&&phoneFields.open&&phoneFields.inside&&phoneFields.display!=='none',phoneFields);
+await setFields('40','36','-72','-76');await submitBox();
+await waitFor(`!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
+ok('at 375 px the result panel opens',await ev(`!document.getElementById('mp-panel').hidden`));
+await ev(`document.getElementById('mp-panel-close').click()`);await sleep(200);
+ok('at 375 px the result panel closes',await ev(`document.getElementById('mp-panel').hidden===true`));
 await nav('map_prototype.html?ship=MV-0423#kept',400);
 let landed=null;
 for(let i=0;i<30;i++){

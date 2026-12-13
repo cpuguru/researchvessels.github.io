@@ -4,9 +4,10 @@
    and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json.
    Uncrewed platforms load when that layer is on, including from ?layer=uncrewed.
    Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
-   ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, and ?day=YYYY-MM-DD.
+   ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, ?day=YYYY-MM-DD,
+   and ?box=west,south,east,north. ?bbox= still opens the previous map.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
-   (US waters year, a cruise id, a drawn box, a camera, a month window, or #cm-year / #cm-ship) is sent to
+   (US waters year, a cruise id, a ?bbox= box, a camera, a month window, or #cm-year / #cm-ship) is sent to
    /map_classic.html with the same query and hash.
    MapLibre GL JS 5.x: built-in GeoJSON clustering, globe projection. No build step, no other libraries.
    Security: every file is treated as untrusted. Records are rebuilt with validated ids, numbers and dates.
@@ -95,7 +96,8 @@
   /* ---------- state ---------- */
   const S={rows:[],byId:Object.create(null),meta:null,map:null,styleReady:false,
     showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
-    globe:false,spin:false,selected:-1,area:null,
+    globe:false,spin:false,selected:-1,area:null,drawing:false,
+    box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,
     year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
     allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
@@ -240,7 +242,10 @@
   }
   function areaFC(){
     const a=S.area;if(!a)return {type:'FeatureCollection',features:[]};
-    return {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[a.w,a.s],[a.e,a.s],[a.e,a.n],[a.w,a.n],[a.w,a.s]]]}}]};
+    const ring=(w,e)=>[[w,a.s],[e,a.s],[e,a.n],[w,a.n],[w,a.s]];
+    const feat=(w,e)=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[ring(w,e)]}});
+    if(a.w<=a.e)return {type:'FeatureCollection',features:[feat(a.w,a.e)]};
+    return {type:'FeatureCollection',features:[feat(a.w,180),feat(-180,a.e)]};
   }
   const setVis=(ids,on)=>{if(!S.map)return;for(const id of ids)if(S.map.getLayer(id))S.map.setLayoutProperty(id,'visibility',on?'visible':'none')};
   const SHIP_LAYERS=['cl','cl-n','pt','pt-sel'];
@@ -256,7 +261,7 @@
     if(S.depth)parts.push('Ocean depth');
     if(S.tracks)parts.push('Cruise tracks');
     if(S.plat){const t=[S.gl?'gliders':'',S.ar?'Argo floats':''].filter(Boolean).join(' and ');parts.push('Uncrewed platforms'+(t?' ('+t+')':''))}
-    if(S.area)parts.push('Drawn area');
+    if(S.area)parts.push('Area box');
     const host=$('mp-active-list');host.replaceChildren();
     parts.forEach(p=>host.append(RVh('span',{class:'badge rounded-pill mp-chip'},p)));
   }
@@ -626,6 +631,7 @@
   function applyAisVis(){setVis(['aisg-case','aisg'],!!(S.ais&&S.aisFC&&S.aisFC.features.length))}
   function trackStatus(){
     if(!S.tracks)return;
+    if(S.box){boxStatus();return}
     if(S.allYears){
       const n=S.trkRecs?S.trkRecs.length:0;
       if(S.yearBusy&&!n){$('mp-layer-status').textContent='Loading cruise tracks for all years...';return}
@@ -646,7 +652,8 @@
     $('mp-layer-status').textContent=msg;
   }
   function publishTracks(){
-    put('trk',S.trkFC||emptyFC());put('tracks',S.tracksFC||emptyFC());put('aisg',S.aisFC||emptyFC());
+    const trk=S.box&&S.boxLive&&Array.isArray(S.boxHits)?{type:'FeatureCollection',features:S.boxHits}:(S.trkFC||emptyFC());
+    put('trk',trk);put('tracks',S.tracksFC||emptyFC());put('aisg',S.aisFC||emptyFC());
     applyTracksVis();applyAisVis();
     if(S.tracks)trackStatus();
     else if(!S.depth&&!S.plat)$('mp-layer-status').textContent='';
@@ -675,7 +682,8 @@
           if(feats.length>=5000)break;
           const pr=(f&&f.properties)||{},parts=cleanParts(f&&f.geometry);if(!parts.length)continue;
           const cid=/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cruise_id||''))?String(pr.cruise_id):'';
-          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80)};
+          const rawUrl=window.RV&&RV.safeUrl?RV.safeUrl(String(pr.url||'')):'';
+          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-')};
           recs.push(rec);any=true;
           feats.push({type:'Feature',id:rec.k,properties:{k:rec.k,src},geometry:{type:'MultiLineString',coordinates:parts}});
         }
@@ -795,12 +803,23 @@
       if(my!==S.yearGen)return;
       S.yearFail=true;S.trkFC=emptyFC();S.trkRecs=[];S.tracksFC=filterCruise(year);S.aisFC=filterAis(year,[]);
       $('mp-layer-status').textContent='Cruise tracks could not load.';
-    }).then(()=>{if(my!==S.yearGen)return;S.yearBusy=false;syncYear();publishTracks()});
+    }).then(()=>{
+      if(my!==S.yearGen)return;
+      S.yearBusy=false;syncYear();publishTracks();
+      if(S.box)applyCruiseBox({refit:!!S.boxPendingFit,panel:!!S.boxAnnounce||boxPanelOpen()});
+      else if(S.boxBad){
+        setBoxMsg('Could not read that box. Use west, south, east, north in decimal degrees.');
+        S.boxBad=false;
+        try{const u=new URL(location.href);if(u.searchParams.has('box')){u.searchParams.delete('box');history.replaceState(null,'',u)}}catch(err){}
+      }
+      S.boxPendingFit=false;S.boxAnnounce=false;
+    });
   }
   function goAllYears(){
     const years=S.years;if(!years.length)return Promise.resolve();
     const my=++S.yearGen;
     S.allYears=true;S.yearBusy=true;S.yearFail=false;S.yearDone=0;S.yearTotal=years.length;
+    if(S.box){S.boxLive=false;S.boxHits=null}
     clearChunks();
     S.trkFC=emptyFC();S.trkRecs=[];S.aisFC=emptyFC();
     syncYear();
@@ -874,6 +893,7 @@
       S.yearBusy=false;
       syncYear();
       publishTracks();
+      if(S.box)applyCruiseBox({refit:false,panel:boxPanelOpen()});
     })();
   }
   function stepYear(dir){
@@ -955,9 +975,352 @@
     if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
 
+  /* ---------- area box: typed N/S/E/W, or the draw tool. Cruise tracks from the loaded year only. ---------- */
+  const SEG_MAX=5;
+  let stopDraw=()=>{};
+  function yearIsAll(){
+    if(S.allYears)return true;
+    const y=String(S.year==null?'':S.year).trim();
+    if(/^(all|\*|any)$/i.test(y))return true;
+    if(/^\d{4}$/.test(y))return false;
+    const label=($('map-year-value')&&$('map-year-value').textContent||'').trim();
+    return /^all years$/i.test(label);
+  }
+  function setBoxMsg(t){
+    const msg=$('mp-box-msg');if(msg)msg.textContent=t||'';
+    const st=$('mp-layer-status');if(st)st.textContent=t||'';
+  }
+  function fmtDeg(n){return String(Math.round(n*10000)/10000)}
+  function fillBoxFields(box){
+    const set=(id,v)=>{const el=$(id);if(el)el.value=v};
+    set('mp-box-n',box?fmtDeg(box.n):'');
+    set('mp-box-s',box?fmtDeg(box.s):'');
+    set('mp-box-e',box?fmtDeg(box.e):'');
+    set('mp-box-w',box?fmtDeg(box.w):'');
+  }
+  function parseCoord(raw,kind){
+    let s=String(raw==null?'':raw).trim().replace(/\s+/g,'');
+    if(!s)return {ok:false,empty:true};
+    let sign=1;
+    const hemi=s.match(/([NnSsEeWw])$/);
+    if(hemi){
+      const h=hemi[1].toUpperCase();
+      if((kind==='lat'&&(h==='E'||h==='W'))||(kind==='lon'&&(h==='N'||h==='S')))return {ok:false};
+      if(h==='S'||h==='W')sign=-1;
+      s=s.slice(0,-1);
+    }
+    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))return {ok:false};
+    let n=Number(s);
+    if(!Number.isFinite(n))return {ok:false};
+    if(hemi){if(n<0)return {ok:false};n=sign*n}
+    const lim=kind==='lat'?90:180;
+    if(n<-lim||n>lim)return {ok:false};
+    return {ok:true,n};
+  }
+  function boxFromNums(w,s,e,n){
+    if(!(n>s))return {ok:false,msg:'North must be greater than South.'};
+    const span=w<=e?e-w:(180-w)+(e+180);
+    if(!(span>1e-6))return {ok:false,msg:'That box needs a height and a width.'};
+    return {ok:true,box:{w,e,n,s}};
+  }
+  function parseBoxFields(){
+    const n=parseCoord($('mp-box-n')&&$('mp-box-n').value,'lat');
+    const s=parseCoord($('mp-box-s')&&$('mp-box-s').value,'lat');
+    const e=parseCoord($('mp-box-e')&&$('mp-box-e').value,'lon');
+    const w=parseCoord($('mp-box-w')&&$('mp-box-w').value,'lon');
+    if(n.empty||s.empty||e.empty||w.empty)return {ok:false,msg:'Enter a north, south, east, and west.'};
+    if(!n.ok||!s.ok||!e.ok||!w.ok)return {ok:false,msg:'Enter latitudes from -90 to 90 and longitudes from -180 to 180.'};
+    return boxFromNums(w.n,s.n,e.n,n.n);
+  }
+  function parseBoxParam(raw){
+    if(raw==null)return null;
+    const parts=String(raw).split(',').map(x=>x.trim());
+    if(parts.length!==4||parts.some(x=>!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(x)))return null;
+    const nums=parts.map(Number);
+    if(nums.some(n=>!Number.isFinite(n)))return null;
+    const [w,s,e,n]=nums;
+    if(n<-90||n>90||s<-90||s>90||w<-180||w>180||e<-180||e>180)return null;
+    const built=boxFromNums(w,s,e,n);
+    return built.ok?built.box:null;
+  }
+  function writeBoxUrl(){
+    try{
+      const u=new URL(location.href);
+      if(S.box)u.searchParams.set('box',[S.box.w,S.box.s,S.box.e,S.box.n].map(fmtDeg).join(','));
+      else u.searchParams.delete('box');
+      const search=u.search.replace(/([?&]box=)([^&]*)/,(_,pre,val)=>pre+val.replace(/%2C/gi,','));
+      history.replaceState(null,'',u.pathname+search+u.hash);
+    }catch(err){}
+  }
+  function segLenDeg(a,b){
+    let dlon=Math.abs(b[0]-a[0]);
+    if(dlon>180)dlon=360-dlon;
+    return Math.hypot(dlon,Math.abs(b[1]-a[1]));
+  }
+  function segHitsAabb(x1,y1,x2,y2,xmin,ymin,xmax,ymax){
+    const LEFT=1,RIGHT=2,BOTTOM=4,TOP=8;
+    const code=(x,y)=>{let c=0;if(x<xmin)c|=LEFT;else if(x>xmax)c|=RIGHT;if(y<ymin)c|=BOTTOM;else if(y>ymax)c|=TOP;return c};
+    let c1=code(x1,y1),c2=code(x2,y2);
+    for(let i=0;i<12;i++){
+      if(!(c1|c2))return true;
+      if(c1&c2)return false;
+      const c=c1||c2;
+      let x=x1,y=y1;
+      if(c&TOP){if(y2===y1)return false;x=x1+(x2-x1)*(ymax-y1)/(y2-y1);y=ymax}
+      else if(c&BOTTOM){if(y2===y1)return false;x=x1+(x2-x1)*(ymin-y1)/(y2-y1);y=ymin}
+      else if(c&RIGHT){if(x2===x1)return false;y=y1+(y2-y1)*(xmax-x1)/(x2-x1);x=xmax}
+      else{if(x2===x1)return false;y=y1+(y2-y1)*(xmin-x1)/(x2-x1);x=xmin}
+      if(c===c1){x1=x;y1=y;c1=code(x1,y1)}
+      else{x2=x;y2=y;c2=code(x2,y2)}
+    }
+    return false;
+  }
+  function pointInBox(lon,lat,box){
+    if(lat<box.s||lat>box.n)return false;
+    if(box.w<=box.e)return lon>=box.w&&lon<=box.e;
+    return lon>=box.w||lon<=box.e;
+  }
+  function unwrapShort(lon1,lon2){
+    let x2=lon2;
+    if(x2-lon1>180)x2-=360;
+    else if(lon1-x2>180)x2+=360;
+    return [lon1,x2];
+  }
+  function segCrossesBox(a,b,box){
+    if(segLenDeg(a,b)>SEG_MAX)return false;
+    const pair=unwrapShort(a[0],b[0]);
+    let x1=pair[0],x2=pair[1];
+    const y1=a[1],y2=b[1];
+    const xmin=box.w,xmax=box.w<=box.e?box.e:box.e+360;
+    if(box.w>box.e){
+      if(x1<=box.e)x1+=360;
+      if(x2<=box.e)x2+=360;
+      return segHitsAabb(x1,y1,x2,y2,xmin,box.s,xmax,box.n);
+    }
+    if(segHitsAabb(x1,y1,x2,y2,xmin,box.s,xmax,box.n))return true;
+    if(x1>180||x2>180)return segHitsAabb(x1-360,y1,x2-360,y2,xmin,box.s,xmax,box.n);
+    if(x1<-180||x2<-180)return segHitsAabb(x1+360,y1,x2+360,y2,xmin,box.s,xmax,box.n);
+    return false;
+  }
+  function trackCrossesBox(geom,box){
+    if(!geom||!box)return false;
+    const lines=geom.type==='MultiLineString'?geom.coordinates:geom.type==='LineString'?[geom.coordinates]:[];
+    for(const line of (Array.isArray(lines)?lines:[])){
+      if(!Array.isArray(line))continue;
+      for(const p of line){if(Array.isArray(p)&&p.length>=2&&pointInBox(p[0],p[1],box))return true}
+      for(let i=1;i<line.length;i++){
+        const a=line[i-1],b=line[i];
+        if(!Array.isArray(a)||!Array.isArray(b)||a.length<2||b.length<2)continue;
+        if(segCrossesBox(a,b,box))return true;
+      }
+    }
+    return false;
+  }
+  function cruiseLinks(rec){
+    const out=[];
+    if(!rec||typeof rec!=='object')return out;
+    if(rec.src==='r2r'&&/^[A-Za-z0-9_-]{1,40}$/.test(String(rec.id||''))){
+      const via=window.RV&&RV.r2rCruiseHref?RV.r2rCruiseHref(rec.id):'';
+      const href=via||(window.RV&&RV.safeUrl?RV.safeUrl('https://www.rvdata.us/search/cruise/'+encodeURIComponent(rec.id)):'');
+      if(href)out.push({href,label:'R2R cruise page'});
+    }else if(rec.src==='ncei'||rec.src==='jasadcp'){
+      const href=window.RV&&RV.safeUrl?RV.safeUrl(String(rec.url||'')):'';
+      if(/^https:\/\//i.test(href))out.push({href,label:rec.src==='ncei'?'NCEI page':'JASADCP cruise page'});
+    }
+    const doi=window.RV&&RV.doiHref?RV.doiHref(rec.doi):'';
+    const doiOk=doi&&window.RV&&RV.safeUrl?RV.safeUrl(doi):'';
+    if(doiOk)out.push({href:doiOk,label:'DOI'});
+    return out;
+  }
+  function boxHits(){
+    const feats=S.trkFC&&Array.isArray(S.trkFC.features)?S.trkFC.features:[];
+    if(!S.box)return feats;
+    return feats.filter(f=>f&&trackCrossesBox(f.geometry,S.box));
+  }
+  function shipsInBox(box){
+    const inside=(lon,lat)=>pointInBox(lon,lat,box);
+    return S.rows.filter(o=>onMap(o)&&((w)=>w&&inside(w.lon,w.lat))(where(o)));
+  }
+  function boxPanelOpen(){
+    const t=($('mp-panel-title')&&$('mp-panel-title').textContent)||'';
+    return $('mp-panel')&&!$('mp-panel').hidden&&(/cruise track/.test(t)||t==='Area box');
+  }
+  function boxStatus(){
+    if(!S.box)return;
+    if(yearIsAll()){setBoxMsg('Area filter is off while All years is selected.');return}
+    if(S.yearBusy&&!(S.trkFC&&S.trkFC.features&&S.trkFC.features.length)){setBoxMsg('Loading cruise tracks for '+S.year+'...');return}
+    const n=S.boxHits?S.boxHits.length:0;
+    const y=S.year||'';
+    if(!n)setBoxMsg('No imported cruise track crosses this box for '+y+'. Most ships have no track, so this does not mean no ship was here.');
+    else setBoxMsg(n.toLocaleString('en-US')+' cruise track'+(n===1?' crosses':'s cross')+' this box in '+y+'.');
+  }
+  function showBoxPanel(){
+    const box=S.box;if(!box)return;
+    const hits=S.boxHits||[];
+    const groups=new Map();
+    for(const f of hits){
+      const rec=S.trkRecs[f.properties&&f.properties.k];
+      if(!rec||!VID.test(rec.v))continue;
+      if(!groups.has(rec.v))groups.set(rec.v,[]);
+      const list=groups.get(rec.v);
+      if(!list.some(r=>r.id===rec.id&&r.src===rec.src))list.push(rec);
+    }
+    const ids=[...groups.keys()].sort((a,b)=>((S.byId[a]&&S.byId[a].n)||a).localeCompare((S.byId[b]&&S.byId[b].n)||b,'en'));
+    const nShips=shipsInBox(box).length;
+    const body=[];
+    const clr=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mb-2'},'Clear area');
+    clr.addEventListener('click',()=>clearCruiseBox());
+    body.push(clr);
+    body.push(RVh('p',{class:'small text-body-secondary'},box.s.toFixed(1)+' to '+box.n.toFixed(1)+' latitude, '+box.w.toFixed(1)+' to '+box.e.toFixed(1)+' longitude'+(box.w>box.e?' (crosses the date line)':'')+'.'));
+    body.push(RVh('p',{class:'small'},nShips.toLocaleString('en-US')+' ship'+(nShips===1?' has':'s have')+' a latest position or home port in this box.'));
+    if(yearIsAll())body.push(RVh('p',{class:'small mb-0'},'Area filter is off while All years is selected.'));
+    else if(!ids.length)body.push(RVh('p',{class:'small mb-0'},'No imported cruise track crosses this box for '+(S.year||'this year')+'. Most ships have no track, so this does not mean no ship was here.'));
+    else{
+      const ul=RVh('ul',{class:'small ps-3 mb-0'});
+      const shown=ids.slice(0,80);
+      for(const id of shown){
+        const o=S.byId[id];
+        const name=o?o.n:id;
+        const head=o?RVh('a',{href:'vessels/'+encodeURIComponent(id)+'.html'},name):RVh('span',null,name);
+        const cruises=RVh('ul',{class:'ps-3 mb-1'});
+        for(const rec of groups.get(id)){
+          const bits=[rec.id||'Cruise track',rec.dates,TRK_SRC[rec.src]||'Cruise track'].filter(Boolean);
+          const li=RVh('li',null,bits.join(', '));
+          const links=cruiseLinks(rec);
+          if(links.length){
+            li.append(' ');
+            links.forEach((L,i)=>{if(i)li.append(' ');li.append(RVh('a',{href:L.href},L.label))});
+          }
+          cruises.append(li);
+        }
+        const li=RVh('li',{class:'mb-2'},head,cruises);
+        if(o&&(o.sc||o.l.includes('s'))&&/^\d{4}$/.test(String(S.year||''))){
+          li.append(RVh('a',{href:'schedule.html?kind=ship&ship='+encodeURIComponent(id)+'&year='+encodeURIComponent(S.year)},'Schedule for '+S.year));
+        }
+        ul.append(li);
+      }
+      body.push(ul);
+      if(ids.length>shown.length)body.push(RVh('p',{class:'small text-body-secondary mb-0'},'Showing the first '+shown.length+' ships.'));
+    }
+    const title=yearIsAll()?'Area box':(hits.length.toLocaleString('en-US')+' cruise track'+(hits.length===1?'':'s')+' in this area');
+    openPanel(title,body);
+  }
+  function paintBox(){
+    S.area=S.box;
+    if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
+    updateActive();
+  }
+  function applyCruiseBox(opt){
+    opt=opt||{};
+    if(!S.box)return;
+    paintBox();
+    fillBoxFields(S.box);
+    if(yearIsAll()){
+      S.boxHits=null;S.boxLive=false;
+      put('trk',S.trkFC||emptyFC());
+      boxStatus();
+      if(opt.panel||boxPanelOpen())showBoxPanel();
+      if(opt.refit)fitCruiseBox(S.box);
+      return;
+    }
+    const hits=boxHits();
+    S.boxHits=hits;S.boxLive=true;
+    put('trk',{type:'FeatureCollection',features:hits});
+    boxStatus();
+    if(opt.panel||S.boxAnnounce||boxPanelOpen())showBoxPanel();
+    if(opt.refit)fitCruiseBox(S.box);
+    S.boxAnnounce=false;
+  }
+  function boxPad(){
+    const panel=$('mp-panel')&&!$('mp-panel').hidden;
+    const narrow=window.matchMedia(NARROW).matches;
+    if(narrow){
+      const h=S.map?S.map.getContainer().clientHeight:0;
+      return {top:36,bottom:panel?Math.round(h*0.66):36,left:12,right:12};
+    }
+    return {top:48,bottom:40,left:40,right:panel?420:48};
+  }
+  function syncWorldCopies(){
+    if(!S.map||typeof S.map.setRenderWorldCopies!=='function')return;
+    const wrap=!!(S.box&&S.box.w>S.box.e&&!S.globe);
+    try{if(S.map.getRenderWorldCopies()!==wrap)S.map.setRenderWorldCopies(wrap)}catch(err){}
+  }
+  function boxCoverPx(){
+    const mapEl=$('map');if(!mapEl)return 0;
+    const mr=mapEl.getBoundingClientRect();
+    let cover=0;
+    const panel=$('mp-panel');
+    if(panel&&!panel.hidden){
+      const pr=panel.getBoundingClientRect();
+      if(pr.width>40&&pr.left<mr.right-8)cover=Math.max(cover,mr.right-pr.left);
+    }
+    if(!window.matchMedia(NARROW).matches){
+      const tools=$('mp-tools');
+      if(tools){
+        const tr=tools.getBoundingClientRect();
+        if(tr.width>40&&tr.left<mr.right-8)cover=Math.max(cover,mr.right-tr.left);
+      }
+    }
+    return cover;
+  }
+  function fitCruiseBox(box){
+    if(!S.map||!box)return;
+    const dur=reduceMotion?0:600;
+    syncWorldCopies();
+    if(box.w<=box.e){S.map.fitBounds([[box.w,box.s],[box.e,box.n]],{padding:boxPad(),maxZoom:8,duration:dur});return}
+    const span=(180-box.w)+(box.e+180);
+    let mid=box.w+span/2;if(mid>180)mid-=360;
+    const latSpan=Math.max(box.n-box.s,0.05);
+    const z=Math.max(0.5,Math.min(8,Math.log2(360/Math.max(span,latSpan))));
+    const lat=(box.s+box.n)/2;
+    S.map.jumpTo({center:[mid,lat],zoom:z});
+    const cover=boxCoverPx();
+    if(cover>24)S.map.easeTo({center:[mid,lat],zoom:z,padding:{top:48,bottom:40,left:40,right:cover},duration:dur});
+  }
+  function setCruiseBox(box,opt){
+    if(!box)return;
+    S.box=box;S.boxBad=false;
+    writeBoxUrl();
+    applyCruiseBox({refit:!(opt&&opt.refit===false),panel:!(opt&&opt.panel===false)});
+  }
+  function clearCruiseBox(){
+    S.box=null;S.area=null;S.boxHits=null;S.boxLive=false;S.boxAnnounce=false;S.boxPendingFit=false;
+    syncWorldCopies();
+    if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
+    fillBoxFields(null);
+    put('trk',S.trkFC||emptyFC());
+    writeBoxUrl();
+    updateActive();
+    const msg=$('mp-box-msg');if(msg)msg.textContent='';
+    if(S.tracks)trackStatus();
+    else if($('mp-layer-status'))$('mp-layer-status').textContent='';
+    if(boxPanelOpen())closePanel();
+  }
+  function syncDrawBtn(){const btn=$('mp-draw');if(btn)btn.disabled=!!S.globe}
+  function bindBoxForm(){
+    const form=$('mp-box-form');if(!form)return;
+    fillBoxFields(S.box);
+    form.addEventListener('submit',ev=>{
+      ev.preventDefault();
+      const parsed=parseBoxFields();
+      if(!parsed.ok){setBoxMsg(parsed.msg);return}
+      if(yearIsAll()){S.box=parsed.box;S.boxBad=false;writeBoxUrl();applyCruiseBox({refit:true,panel:true});return}
+      setCruiseBox(parsed.box,{refit:true,panel:true});
+    });
+    const clr=$('mp-box-clear');if(clr)clr.addEventListener('click',()=>clearCruiseBox());
+  }
+
   /* ---------- globe, spin, reset ---------- */
   function setProj(){try{S.map.setProjection({type:S.globe?'globe':'mercator'})}catch(e){}}
-  function setGlobe(on){S.globe=on;$('mp-globe').setAttribute('aria-pressed',String(on));$('mp-globe').textContent=on?'Flat map':'Globe view';setProj();if(!on)setSpin(false)}
+  function setGlobe(on){
+    S.globe=on;$('mp-globe').setAttribute('aria-pressed',String(on));$('mp-globe').textContent=on?'Flat map':'Globe view';setProj();
+    if(!on)setSpin(false);
+    if(on&&S.drawing)stopDraw();
+    syncDrawBtn();
+    syncWorldCopies();
+    const draw=$('mp-draw');
+    if(draw)draw.title=on?'Drawing is off in Globe view. Switch to the flat map to draw a box.':'';
+  }
   function spinFrame(ts){
     if(!S.spin)return;
     if(S.spinLast){const dt=Math.min(100,ts-S.spinLast);const c=S.map.getCenter();S.map.jumpTo({center:[((c.lng+dt*0.006+540)%360)-180,c.lat]})}
@@ -972,27 +1335,31 @@
   function bindDraw(){
     const btn=$('mp-draw'),box=$('mp-box'),wrap=$('mp-map-host')||$('map');
     let on=false,start=null;
-    const set=v=>{on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Cancel drawing':'Draw an area';wrap.classList.toggle('mp-drawing',v);
-      if(v){S.map.dragPan.disable();S.map.boxZoom.disable();$('mp-layer-status').textContent='Drag a box on the map. Press Escape to cancel.'}else{S.map.dragPan.enable();S.map.boxZoom.enable();box.hidden=true;start=null}};
-    btn.addEventListener('click',()=>set(!on));
+    const set=v=>{
+      on=v;S.drawing=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Cancel drawing':'Draw an area';wrap.classList.toggle('mp-drawing',v);
+      if(v){S.map.dragPan.disable();S.map.boxZoom.disable();setBoxMsg('Drag a box on the map. Press Escape to cancel.')}
+      else{S.map.dragPan.enable();S.map.boxZoom.enable();box.hidden=true;start=null}
+    };
+    stopDraw=()=>{if(on)set(false);if(S.box)boxStatus();else setBoxMsg('')};
+    btn.addEventListener('click',()=>{
+      if(S.globe||btn.disabled){setBoxMsg('Drawing is off in Globe view. Switch to the flat map to draw a box.');return}
+      set(!on);
+      if(!on&&S.box)boxStatus();
+    });
     const rel=ev=>{const r=S.map.getCanvasContainer().getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}};
     const cc=S.map.getCanvasContainer();
     cc.addEventListener('pointerdown',ev=>{if(!on)return;ev.preventDefault();start=rel(ev);try{cc.setPointerCapture(ev.pointerId)}catch(e){}Object.assign(box.style,{left:start.x+'px',top:start.y+'px',width:'0px',height:'0px'});box.hidden=false});
     cc.addEventListener('pointermove',ev=>{if(!on||!start)return;const p=rel(ev);Object.assign(box.style,{left:Math.min(p.x,start.x)+'px',top:Math.min(p.y,start.y)+'px',width:Math.abs(p.x-start.x)+'px',height:Math.abs(p.y-start.y)+'px'})});
     cc.addEventListener('pointerup',ev=>{
       if(!on||!start)return;const p=rel(ev),a=start;set(false);
-      if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){$('mp-layer-status').textContent='That box was too small. Try again.';return}
+      if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){setBoxMsg('That box was too small. Try again.');return}
       const c1=S.map.unproject([Math.min(a.x,p.x),Math.min(a.y,p.y)]),c2=S.map.unproject([Math.max(a.x,p.x),Math.max(a.y,p.y)]);
-      const area={w:Math.max(-180,c1.lng),e:Math.min(180,c2.lng),n:Math.min(85,c1.lat),s:Math.max(-85,c2.lat)};
-      S.area=area;S.map.getSource('area').setData(areaFC());updateActive();$('mp-layer-status').textContent='';
-      const inside=(lon,lat)=>lat<=area.n&&lat>=area.s&&(area.w<=area.e?lon>=area.w&&lon<=area.e:lon>=area.w||lon<=area.e);
-      const hits=S.rows.filter(o=>onMap(o)&&(w=>inside(w.lon,w.lat))(where(o)));
-      listPanel(hits.length.toLocaleString('en-US')+' ships in this area',hits,'Latest positions inside the box ('+area.s.toFixed(1)+' to '+area.n.toFixed(1)+' latitude, '+area.w.toFixed(1)+' to '+area.e.toFixed(1)+' longitude).');
-      const clr=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mb-2'},'Clear area');
-      clr.addEventListener('click',()=>{S.area=null;S.map.getSource('area').setData(areaFC());updateActive();closePanel()});
-      $('mp-panel-body').prepend(clr);
+      const area={w:Math.max(-180,Math.min(180,c1.lng)),e:Math.max(-180,Math.min(180,c2.lng)),n:Math.max(-90,Math.min(90,c1.lat)),s:Math.max(-90,Math.min(90,c2.lat))};
+      const span=area.w<=area.e?area.e-area.w:(180-area.w)+(area.e+180);
+      if(!(area.n>area.s)||!(span>1e-6)){setBoxMsg('That box was too small. Try again.');return}
+      setCruiseBox(area,{refit:true,panel:true});
     });
-    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on){set(false);$('mp-layer-status').textContent=''}});
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on)stopDraw()});
   }
 
   /* ---------- map events ---------- */
@@ -1147,6 +1514,12 @@
     if(share.allYears)S.urlAll=true;
     else if(share.year){S.year=share.year;S.urlYear=share.year}
     S.shareShip=share.ship;
+    if(q0.has('box')){
+      const boxed=parseBoxParam(q0.get('box'));
+      if(boxed){S.box=boxed;S.boxPendingFit=true;S.boxAnnounce=true}
+      else S.boxBad=true;
+    }
+    bindBoxForm();
     syncMapChrome();
     const mq=window.matchMedia(NARROW);
     const onMq=()=>syncMapChrome();
@@ -1171,7 +1544,7 @@
     const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:basemapStyle(),center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:false}}));
     S.map=map;
     map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();fitFrame();if(S.plat)ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'});if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
+    map.on('style.load',()=>{addLayers();updateLegendCounts();updateActive();fitFrame();if(S.box&&S.trkFC)applyCruiseBox({refit:false,panel:false});if(S.plat)ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'});if(!S.tracksBoot){S.tracksBoot=true;bootTracks()}});
     /* A style layer that asks for a sprite we did not add gets a blank image, so the console stays quiet.
        Our own icons are always added before use. */
     map.on('styleimagemissing',e=>{const id=String(e.id||'');if(!id||/^ic-/.test(id))return;try{if(map.hasImage(id))map.updateImage(id,{width:1,height:1,data:new Uint8Array(4)});else map.addImage(id,{width:1,height:1,data:new Uint8Array(4)})}catch(err){}});
@@ -1195,7 +1568,7 @@
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
