@@ -713,7 +713,15 @@
       return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
     }
     if(S.tracks&&S.allYears&&(ysrc.state==='partial'||ysrc.state==='failed')){
-      if(ysrc.state==='failed')return pack('Cruise tracks unavailable. Retry.',{incomplete:true,retry:['year'],actions:['export']});
+      if(ysrc.state==='failed'){
+        const bits=['Cruise tracks unavailable. Retry.'];
+        retry.push('year');
+        if(lsrc.state==='ready')bits.push(nfmt(S.tracksFC&&S.tracksFC.features.length)+' simplified cruise lines are still available.');
+        else if(lsrc.state==='failed'){bits.push('Matched cruise lines unavailable. Retry.');retry.push('lines')}
+        else if(lsrc.state==='loading')bits.push('Loading matched cruise lines...');
+        if(S.ais&&(asrc.state==='failed'||asrc.state==='partial')){bits.push(aisLead());retry.push('ais')}
+        return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
+      }
       const miss=(ysrc.missingYears||[]).join(', ');
       let text=nfmt((S.trkRecs||[]).length)+' candidates from '+(ysrc.loaded||0)+' of '+(ysrc.expected||0)+' years. '+(miss||'Some years')+' unavailable.';
       retry.push('year');incomplete=true;
@@ -1400,6 +1408,13 @@
     S.sources.year.state='loading';
     syncYearState();
     syncYear();
+    /* Tracks off clears matched lines. Turning them back on reaches this retry, so start lines when none are in flight. A lines request that is already running keeps its own req. */
+    const linesSt=S.sources.lines.state;
+    const linesP=(S.tracks&&(linesSt==='off'||linesSt==='idle'))?kickLines(my):null;
+    if(linesP){
+      const refresh=()=>{if(!liveGen(my)||req!==S.sources.year.req)return;publishAisView(my);publishTracks()};
+      linesP.then(refresh,refresh);
+    }
     renderStatus();
     return (async()=>{
       const still=[];
@@ -1601,6 +1616,7 @@
         if(S.sources.index.state!=='loading'){
           const st=S.sources.year.state;
           if(st==='idle'||st==='failed'){
+            /* Failed All years retries the year files. That retry starts matched lines when they are off. */
             if(S.allYears)retryFailedYears();
             else goYear(S.year,{history:'replace'});
           }else{

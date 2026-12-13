@@ -973,6 +973,29 @@ const keptAll=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&document.getElem
 ok('turning cruise tracks off and on keeps All years and the all-years URL',!!keptAll,await disc());
 await gate('data/tracks/years/','pass');
 
+await gate('data/cruise_lines.json','hold');
+await gate('data/tracks/years/','block');
+await ev(`(()=>{
+  const X=${P};
+  X.S.cruiseP=null; X.S.cruiseAll=null; X.S.cruiseRecs=[];
+  X.forgetYear();
+  X.goAllYears({history:'replace'});
+  return true;
+})()`);
+const failedHeldLines=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='loading'&&document.getElementById('ly-tracks').checked&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('All years can fail while matched lines are still loading',!!failedHeldLines,await disc());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+const linesClearedAll=await waitFor(`!${P}.S.tracks&&${P}.S.sources.lines.state==='off'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length===0&&!document.getElementById('ly-tracks').checked`,15000);
+ok('turning cruise tracks off during a failed All years load clears matched lines',!!linesClearedAll,await disc());
+await release('data/cruise_lines.json','pass');
+await click('ly-tracks');
+const linesDuringFail=await waitFor(`${P}.S.allYears&&${P}.S.tracks&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('Cruise tracks unavailable')>=0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines are still available')>=0&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('turning cruise tracks back on restores matched lines while every year file is still failed',!!linesDuringFail,await disc());
+await gate('data/tracks/years/','pass');
+await click('mp-retry-year');
+const linesAfterYears=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).length===0&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines')>=0&&new URLSearchParams(location.search).get('year')==='all'`,120000);
+ok('All years Retry keeps the matched lines restored with cruise tracks',!!linesAfterYears,await disc());
+
 const widened=await ev(`(()=>{
   const X=${P};
   const run=(box)=>{X.setCruiseBox(box,{refit:false,panel:false,history:'skip'});X.widenBox();const b=X.S.box;return {w:b.w,e:b.e,s:b.s,n:b.n,cross:b.w>b.e}};
