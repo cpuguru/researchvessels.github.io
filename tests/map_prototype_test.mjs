@@ -15,9 +15,10 @@ const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.lo
 /* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
    way there; see the network note in this README), so those requests are relayed through Node's fetch. */
 const relayStats={n:0,fail:0};
-let holdYearIndex=false;const heldFetches=[];
+let holdYearIndex=false,holdDaily=false;const heldFetches=[],heldDaily=[];
 t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
  if(holdYearIndex&&url.indexOf('data/tracks/year_index.js')>=0){heldFetches.push(id);return}
+ if(holdDaily&&url.indexOf('data/ais_tracks/daily.json')>=0){heldDaily.push(id);return}
  try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
   await send('Fetch.fulfillRequest',{requestId:id,responseCode:r.status,responseHeaders:[{name:'Content-Type',value:r.headers.get('content-type')||'application/octet-stream'},{name:'Access-Control-Allow-Origin',value:'*'}],body:buf.toString('base64')})}
  catch(e){relayStats.fail++;await send('Fetch.failRequest',{requestId:id,errorReason:'Failed'})}});
@@ -32,13 +33,30 @@ const basemapPatterns=process.env.RV_RELAY_BASEMAP==='1'?[{urlPattern:'https://t
 if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
 const armIndexHold=async()=>{
   holdYearIndex=true;heldFetches.length=0;
-  await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}])});
+  const extra=[{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}];
+  if(holdDaily)extra.push({urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'});
+  await send('Fetch.enable',{patterns:basemapPatterns.concat(extra)});
 };
 const releaseIndexHold=async()=>{
   holdYearIndex=false;
   const ids=heldFetches.splice(0);
   for(const id of ids){try{await send('Fetch.continueRequest',{requestId:id})}catch(e){}}
-  if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+  if(holdDaily)await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'}])});
+  else if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+  else await send('Fetch.disable');
+};
+const armDailyHold=async()=>{
+  holdDaily=true;heldDaily.length=0;
+  const extra=[{urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'}];
+  if(holdYearIndex)extra.push({urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'});
+  await send('Fetch.enable',{patterns:basemapPatterns.concat(extra)});
+};
+const releaseDailyHold=async()=>{
+  holdDaily=false;
+  const ids=heldDaily.splice(0);
+  for(const id of ids){try{await send('Fetch.continueRequest',{requestId:id})}catch(e){}}
+  if(holdYearIndex)await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}])});
+  else if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
   else await send('Fetch.disable');
 };
 const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
@@ -773,6 +791,30 @@ ok('All years during playback keeps 1 Jul 2024',await ev(`${P}.S.allYears&&${P}.
 await ev('history.back()');
 await waitFor(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
 ok('Back after All years restores the July day playback had reached',await ev(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+/* Daily file is held, so Forward onto a day entry and Back both finish before setDay can run. */
+await armDailyHold();
+await nav('map.html?year=2024',800);
+const dailyHeld=await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.sources.index.state==='ready'&&!${P}.S.daily&&${P}.S.day<0&&!new URLSearchParams(location.search).has('day')`,40000);
+ok('latest positions stays up while the daily file is held',!!dailyHeld,dailyHeld||await ev(`${P}?{year:${P}.S.year,busy:${P}.S.yearBusy,index:${P}.S.sources.index.state,daily:!!${P}.S.daily,day:${P}.S.day,search:location.search,held:${heldDaily.length}}:null`));
+await ev(`history.pushState({rvMap:{panel:''}},'','map.html?year=2024&day=2024-06-15')`);
+await ev('history.back()');
+await waitFor(`${P}&&${P}.S.day<0&&!new URLSearchParams(location.search).has('day')&&!${P}.S.daily`,15000);
+await ev('history.forward()');
+const dayPending=await waitFor(`new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}&&${P}.S.day<0&&!${P}.S.daily&&!${P}.S.playing`,15000);
+ok('Forward to 15 Jun 2024 waits while the daily file is held',!!dayPending,dayPending||await ev(`({search:location.search,day:${P}&&${P}.S.day,daily:${P}&&!!${P}.S.daily})`));
+const holdWait=Date.now();
+while(heldDaily.length<1&&Date.now()-holdWait<5000)await sleep(100);
+ok('the daily request is still paused on that day entry',heldDaily.length>0,heldDaily.length);
+await ev('history.back()');
+const backLatest=await waitFor(`${P}&&${P}.S.year==='2024'&&${P}.S.day<0&&!${P}.S.daily&&!new URLSearchParams(location.search).has('day')`,15000);
+ok('Back before the daily file returns leaves latest positions',!!backLatest,backLatest||await ev(`({search:location.search,day:${P}&&${P}.S.day,year:${P}&&${P}.S.year})`));
+await releaseDailyHold();
+await waitFor(`${P}&&!!${P}.S.daily`,20000);
+await sleep(600);
+ok('a stale day restore does not apply after Back',await ev(`${P}.S.day<0&&!${P}.S.playing&&!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('year')==='2024'&&document.getElementById('pb-label').textContent==='Latest positions'`));
+await ev('history.forward()');
+await waitFor(`${P}&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&new URLSearchParams(location.search).get('year')==='2024'`,20000);
+ok('Forward opens 15 Jun 2024 once the daily file has loaded',await ev(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&document.getElementById('pb-date').value==='2024-06-15'`));
 /* Grouped-marker list, then a year step, then an area box. Back lands on the list entry.
    The list cannot be rebuilt, so the area panel must close instead of staying up over an empty box.
    Phone layouts earlier in this file leave a narrow viewport, so this sequence starts from the desktop frame. */

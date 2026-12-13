@@ -115,7 +115,7 @@
     allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
     aisAll:null,aisFC:null,platRecs:[],platFC:null,
-    daily:null,dailyP:null,day:-1,playing:false,speed:7,lastFrame:0,acc:0,
+    daily:null,dailyP:null,day:-1,playing:false,speed:7,lastFrame:0,acc:0,navGen:0,
     lastFocus:null,activeOpt:-1,matches:[]};
 
   /* ---------- marker icons (shape plus color, so color is never the only cue) ---------- */
@@ -651,7 +651,12 @@
     return true;
   }
   async function setDay(d,opt){
+    /* history skip is a restore or a playback frame. A real day action bumps so an older restore cannot land later. */
+    const held=opt&&typeof opt.nav==='number';
+    if(!held&&!(opt&&opt.history==='skip'))bumpNav();
+    const gen=held?opt.nav:S.navGen;
     await loadDaily();
+    if(gen!==S.navGen)return;
     const w=playWindow();
     if(!w||w.empty){
       if(S.day>=0||S.playing)exitPlayback({history:'skip'});
@@ -716,10 +721,13 @@
     if(S.playing)requestAnimationFrame(frame);
   }
   async function startPlay(){
+    const gen=S.navGen;
     await loadDaily();
+    if(gen!==S.navGen)return;
     const w=playWindow();
     if(!w||w.empty){showNoDaily();return}
-    if(S.day<w.lo||S.day>=w.hi)await setDay(w.lo);
+    if(S.day<w.lo||S.day>=w.hi)await setDay(w.lo,{nav:gen});
+    if(gen!==S.navGen)return;
     S.playing=true;S.lastFrame=0;S.acc=0;
     const b=$('pb-play');b.textContent='Pause';b.setAttribute('aria-pressed','true');
     requestAnimationFrame(frame);
@@ -731,7 +739,7 @@
   }
   function bindPlayback(){
     ['pb-play','pb-day','pb-speed','pb-date','pb-go'].forEach(id=>$(id).disabled=false);
-    $('pb-play').addEventListener('click',()=>{S.playing?stopPlay():startPlay().catch(()=>{})});
+    $('pb-play').addEventListener('click',()=>{bumpNav();S.playing?stopPlay():startPlay().catch(()=>{})});
     const rng=$('pb-day');
     const ensure=()=>{loadDaily().catch(()=>{})};
     rng.addEventListener('focus',ensure);rng.addEventListener('pointerdown',ensure);
@@ -739,7 +747,10 @@
     rng.addEventListener('keydown',ev=>{
       const k=ev.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(k))return;
       ev.preventDefault();
+      bumpNav();
+      const gen=S.navGen;
       loadDaily().then(()=>{
+        if(gen!==S.navGen)return;
         const w=playWindow();
         if(!w||w.empty){
           if(S.playing||S.day>=0)exitPlayback();
@@ -752,30 +763,35 @@
         let d=cur;
         if(k==='ArrowLeft'||k==='ArrowDown')d=cur-big;else if(k==='ArrowRight'||k==='ArrowUp')d=cur+big;
         else if(k==='PageDown')d=cur-30;else if(k==='PageUp')d=cur+30;else if(k==='Home')d=w.lo;else if(k==='End')d=w.hi;
-        return setDay(d);
+        return setDay(d,{nav:gen});
       }).catch(()=>{});
     });
     $('pb-speed').addEventListener('change',ev=>{const v=+ev.target.value;S.speed=[1,3,7,30].includes(v)?v:7});
     /* Reject a bad date before pausing. Pausing writes the day that is showing, so a rejection must not pause first. */
-    const jump=()=>{const v=$('pb-date').value;loadDaily().then(()=>{
-      if(!DAY.test(v))return;
-      const w=playWindow();
-      if(!w||w.empty){
-        if(S.playing||S.day>=0)exitPlayback();
-        showNoDaily();
-        return;
-      }
-      const d=dayIndex(v);
-      if(!Number.isFinite(d)||d<w.lo||d>w.hi){
-        $('pb-label').textContent='Pick a date from '+fmtDay(dayIso(w.lo))+' to '+fmtDay(dayIso(w.hi))+'.';
-        return;
-      }
-      stopPlay({history:'skip'});
-      return setDay(d);
-    }).catch(()=>{})};
+    const jump=()=>{
+      const v=$('pb-date').value;
+      bumpNav();
+      const gen=S.navGen;
+      loadDaily().then(()=>{
+        if(gen!==S.navGen)return;
+        if(!DAY.test(v))return;
+        const w=playWindow();
+        if(!w||w.empty){
+          if(S.playing||S.day>=0)exitPlayback();
+          showNoDaily();
+          return;
+        }
+        const d=dayIndex(v);
+        if(!Number.isFinite(d)||d<w.lo||d>w.hi){
+          $('pb-label').textContent='Pick a date from '+fmtDay(dayIso(w.lo))+' to '+fmtDay(dayIso(w.hi))+'.';
+          return;
+        }
+        stopPlay({history:'skip'});
+        return setDay(d,{nav:gen});
+      }).catch(()=>{})};
     $('pb-go').addEventListener('click',jump);
     $('pb-date').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();jump()}});
-    $('pb-exit').addEventListener('click',()=>exitPlayback());
+    $('pb-exit').addEventListener('click',()=>{bumpNav();exitPlayback()});
   }
 
   /* ---------- cruise tracks and AIS day lines for one year ---------- */
@@ -1084,12 +1100,14 @@
     setCruiseBox(canonBox({w:w,e:e,n:n,s:s}),{refit:true,panel:true});
   }
   function resetDiscovery(){
+    bumpNav();
     S.tracks=true;S.ais=true;
     const t=$('ly-tracks'),a=$('ly-ais');
     if(t)t.checked=true;if(a)a.checked=true;
     if(S.depth){S.depth=false;const d=$('ly-depth');if(d)d.checked=false;setVis(['gebco'],false)}
     if(S.plat){S.plat=false;const p=$('ly-plat');if(p)p.checked=false;setVis(['plat-cl','plat-cl-n','plat-pt'],false);const gl=$('ly-gl'),ar=$('ly-ar');if(gl)gl.disabled=true;if(ar)ar.disabled=true}
     applyTracksVis();
+    if(S.day<0)commitQuery({history:'replace',day:'clear'});
     if(S.allYears)return goAllYears({history:'replace'});
     return goYear(S.year,{history:'replace'});
   }
@@ -1489,12 +1507,15 @@
     if(S.day<0||!S.daily)return;
     commitQuery({history:'replace',day:'write'});
   }
+  /* Bumped on Back or Forward, a year or All years push, reset, and any user day action.
+     A deferred day restore applies only while this value is unchanged. */
+  function bumpNav(){S.navGen=(S.navGen|0)+1}
   /* The year file is drawn as soon as it resolves. Matched lines and AIS settle on their own. */
   function goYear(year,opt){
     if(S.years.length&&S.years.indexOf(year)<0)return Promise.resolve();
     const hist=(opt&&opt.history)||'push';
     const restore=!!(opt&&opt.restore);
-    if(hist==='push')rememberPlaybackEntry();
+    if(hist==='push'){rememberPlaybackEntry();bumpNav()}
     const my=++S.yearGen;
     S.allYears=false;
     clearChunks();
@@ -1509,7 +1530,7 @@
     syncYear();
     const hadDay=S.day>=0;
     syncPlayYear(opt);
-    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay?'clear':undefined)});
+    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
     renderStatus();
     if(S.panelKind==='box'&&S.box)showBoxPanel(true);
     const yearReq=S.sources.year.req;
@@ -1538,7 +1559,7 @@
     const years=S.years;if(!years.length)return Promise.resolve();
     const hist=(opt&&opt.history)||'push';
     const restore=!!(opt&&opt.restore);
-    if(hist==='push')rememberPlaybackEntry();
+    if(hist==='push'){rememberPlaybackEntry();bumpNav()}
     const my=++S.yearGen;
     S.allYears=true;
     S.sources.year=srcBlank('year');
@@ -1554,7 +1575,7 @@
     syncYear();
     const hadDay=S.day>=0;
     syncPlayYear(opt);
-    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay?'clear':undefined)});
+    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
     renderStatus();
     if(S.panelKind==='box')showBoxPanel(true);
     const linesP=kickLines(my);
@@ -1927,6 +1948,7 @@
     }catch(err){}
   }
   function onPopState(){
+    bumpNav();
     const q=new URLSearchParams(location.search);
     if(needsClassic(q)){location.replace('/map_classic.html'+location.search+location.hash);return}
     const share=readShare(q);
@@ -1961,8 +1983,15 @@
     restoreSharedDay(q);
   }
   function restoreSharedDay(q){
+    const gen=S.navGen;
     const dq=q.get('day');
-    if(dq&&DAY.test(dq)){loadDaily().then(()=>setDay(dayIndex(dq),{history:'skip'})).catch(()=>{});return}
+    if(dq&&DAY.test(dq)){
+      loadDaily().then(()=>{
+        if(gen!==S.navGen)return;
+        return setDay(dayIndex(dq),{history:'skip',nav:gen});
+      }).catch(()=>{});
+      return;
+    }
     if(S.day>=0)exitPlayback({history:'skip'});
   }
   function fillBoxFields(box){
@@ -2563,14 +2592,17 @@
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     /* Daily may return before the year index. Do not clamp that day until All years or the explicit year is in effect. */
-    if(dq&&DAY.test(dq))map.once('load',()=>{
-      const dailyP=loadDaily();
-      const wait=(S.urlAll||S.urlYear)?yearBootP:Promise.resolve();
-      Promise.all([dailyP,wait]).then(()=>{
-        if(dropSharedDay)return;
-        return setDay(dayIndex(dq));
-      }).catch(()=>{});
-    });
+    if(dq&&DAY.test(dq)){
+      const gen=S.navGen;
+      map.once('load',()=>{
+        const dailyP=loadDaily();
+        const wait=(S.urlAll||S.urlYear)?yearBootP:Promise.resolve();
+        Promise.all([dailyP,wait]).then(()=>{
+          if(gen!==S.navGen||dropSharedDay)return;
+          return setDay(dayIndex(dq),{nav:gen});
+        }).catch(()=>{});
+      });
+    }
     window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
