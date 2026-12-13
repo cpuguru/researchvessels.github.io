@@ -10,8 +10,10 @@
    and ?box=west,south,east,north. ?bbox= still opens the previous map.
    Changing the year or the area writes ?year= and ?box= together. Typed coordinates keep their
    own precision, up to 6 decimal places. Back and Forward restore that year, that box, and
-   whether the area panel was open. While a day is showing, the address bar includes ?day=YYYY-MM-DD.
+   whether the area panel was open.    While a day is showing, the address bar includes ?day=YYYY-MM-DD.
    Back to latest positions removes it. Back and Forward restore that year, that box, and that day.
+   A shared day waits until the year in the link is in effect. All years, and an explicit year,
+   are not clamped to the default year while the year index is still loading.
    The open panel is stored on the history entry. It is not read from the panel heading. A grouped
    ship list is not stored, so Back closes the panel unless that list is still the one on screen.
    No query keys other than year, box, ship, and day are added.
@@ -490,12 +492,21 @@
     if(!S.daily||!DAY.test(iso))return NaN;
     return Math.round((Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))-S.daily.base)/86400000);
   }
+  /* urlAll is set at boot, before the index returns and goAllYears sets allYears.
+     Until that index arrives, keep the whole file. After a later year change, years is
+     already filled and allYears is false, so a single year uses its own window. */
+  function pendingAllYears(){return !!(S.urlAll&&!S.allYears&&!(S.years&&S.years.length))}
+  function shareYear(){
+    if(S.allYears||pendingAllYears())return 'all';
+    return /^\d{4}$/.test(String(S.year||''))?String(S.year):'';
+  }
   /* One selected year, clipped to the daily file. All years keeps the whole file. */
   function playWindow(){
     const D=S.daily;if(!D)return null;
     const last=D.days-1,file1=dayIso(last);
-    const full={lo:0,hi:last,empty:false,year:S.allYears?'all':String(S.year||''),days:D.days,t0:D.t0,t1:file1};
-    if(S.allYears||!/^\d{4}$/.test(String(S.year||'')))return full;
+    const yNow=shareYear();
+    const full={lo:0,hi:last,empty:false,year:yNow||String(S.year||''),days:D.days,t0:D.t0,t1:file1};
+    if(yNow==='all'||!/^\d{4}$/.test(String(S.year||'')))return full;
     const y=String(S.year),start=y+'-01-01',end=y+'-12-31';
     if(end<D.t0||start>file1)return {lo:0,hi:-1,empty:true,year:y,days:D.days,t0:D.t0,t1:file1};
     const loIso=start>D.t0?start:D.t0,hiIso=end<file1?end:file1;
@@ -1670,15 +1681,27 @@
     });
     syncYear();
   }
+  /* Shared ?day= waits for this. It resolves once the URL year, or All years, is the year in effect. */
+  let yearBootResolve=null,dropSharedDay=false;
+  const yearBootP=new Promise(resolve=>{yearBootResolve=resolve});
+  function settleYearBoot(){
+    if(!yearBootResolve)return;
+    const resolve=yearBootResolve;yearBootResolve=null;resolve();
+  }
   /* Same choice as the first index load. A shared year the Ship map does not have opens the classic map, with the query and hash kept. Never substitute 2024. */
   function openIndexedYear(years){
-    if(S.urlAll||S.allYears){syncYear();return goAllYears({history:'replace'})}
+    if(S.urlAll||S.allYears){syncYear();const pending=goAllYears({history:'replace'});settleYearBoot();return pending}
     if(S.urlYear){
-      if(years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
+      if(years.indexOf(S.urlYear)<0){
+        dropSharedDay=true;settleYearBoot();
+        location.replace('/map_classic.html'+location.search+location.hash);return;
+      }
       S.year=S.urlYear;
     }else if(years.indexOf(S.year)<0)S.year=years[years.length-1]||S.year;
     syncYear();
-    return goYear(S.year,{history:'replace'});
+    const pending=goYear(S.year,{history:'replace'});
+    settleYearBoot();
+    return pending;
   }
   function bootTracks(){
     const my=++S.yearGen;
@@ -1699,6 +1722,7 @@
         S.yearBusy=false;
         syncYear();
         renderStatus();
+        settleYearBoot();
         return;
       }
       openIndexedYear(years);
@@ -1710,6 +1734,7 @@
       S.yearFail=true;
       syncYear();
       renderStatus();
+      settleYearBoot();
     });
   }
 
@@ -1827,7 +1852,7 @@
     if(opt.history==='skip')return;
     try{
       const u=new URL(location.href);
-      const y=S.allYears?'all':(/^\d{4}$/.test(String(S.year||''))?String(S.year):'');
+      const y=shareYear();
       if(y)u.searchParams.set('year',y);else u.searchParams.delete('year');
       if(S.box)u.searchParams.set('box',boxParam(S.box));else u.searchParams.delete('box');
       if(opt.ship===null)u.searchParams.delete('ship');
@@ -2478,7 +2503,15 @@
     const sid=S.shareShip;
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
-    if(dq&&DAY.test(dq))map.once('load',()=>{loadDaily().then(()=>setDay(dayIndex(dq))).catch(()=>{})});
+    /* Daily may return before the year index. Do not clamp that day until All years or the explicit year is in effect. */
+    if(dq&&DAY.test(dq))map.once('load',()=>{
+      const dailyP=loadDaily();
+      const wait=(S.urlAll||S.urlYear)?yearBootP:Promise.resolve();
+      Promise.all([dailyP,wait]).then(()=>{
+        if(dropSharedDay)return;
+        return setDay(dayIndex(dq));
+      }).catch(()=>{});
+    });
     window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

@@ -15,7 +15,9 @@ const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.lo
 /* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
    way there; see the network note in this README), so those requests are relayed through Node's fetch. */
 const relayStats={n:0,fail:0};
+let holdYearIndex=false;const heldFetches=[];
 t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
+ if(holdYearIndex&&url.indexOf('data/tracks/year_index.js')>=0){heldFetches.push(id);return}
  try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
   await send('Fetch.fulfillRequest',{requestId:id,responseCode:r.status,responseHeaders:[{name:'Content-Type',value:r.headers.get('content-type')||'application/octet-stream'},{name:'Access-Control-Allow-Origin',value:'*'}],body:buf.toString('base64')})}
  catch(e){relayStats.fail++;await send('Fetch.failRequest',{requestId:id,errorReason:'Failed'})}});
@@ -26,7 +28,19 @@ await send('Network.setCacheDisabled',{cacheDisabled:true});
    while the box's request layer attaches to the browser; later loads are fine. Load a small page once, then clear the
    collected errors, so the real checks start on a settled browser. Observed only on a fresh browser, so this is an environment race, not a page bug. */
 await nav('404.html',2500);T.errors.length=0;T.net.length=0;
-if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]});
+const basemapPatterns=process.env.RV_RELAY_BASEMAP==='1'?[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]:[];
+if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+const armIndexHold=async()=>{
+  holdYearIndex=true;heldFetches.length=0;
+  await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}])});
+};
+const releaseIndexHold=async()=>{
+  holdYearIndex=false;
+  const ids=heldFetches.splice(0);
+  for(const id of ids){try{await send('Fetch.continueRequest',{requestId:id})}catch(e){}}
+  if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+  else await send('Fetch.disable');
+};
 const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
 const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35,PageUp:33,PageDown:34}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
 /* map container offset in page coords */
@@ -259,6 +273,22 @@ ok('changing year during playback clamps the day and the shared link',await ev(`
 await ev('history.back()');
 await waitFor(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,30000);
 ok('Back restores the year and the shared day',await ev(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`));
+/* Daily file returns while the year index is held, so a shared day must not clamp against the default year. */
+const dayQuery=()=>ev(`(()=>{const q=new URLSearchParams(location.search);return {year:q.get('year'),day:q.get('day'),page:${P}.S.day,iso:${P}.S.day>=0?${P}.dayIso(${P}.S.day):'',daily:!!${P}.S.daily,index:${P}.S.sources.index.state,all:${P}.S.allYears,urlAll:${P}.S.urlAll,pageYear:${P}.S.year}})()`);
+await armIndexHold();
+await openReplace('map.html?year=all&day=2022-06-15');
+const allEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.urlAll&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('a shared all-years day is not clamped to 2024 while daily loads before the index',!!allEarly,allEarly||await dayQuery());
+await releaseIndexHold();
+await waitFor(`${P}&&${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('all years keeps 15 Jun 2022 after the index loads',await ev(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`));
+await armIndexHold();
+await openReplace('map.html?year=2022&day=2022-06-15');
+const yEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('a shared 2022 day is not clamped to 2024 while daily loads before the index',!!yEarly,yEarly||await dayQuery());
+await releaseIndexHold();
+await waitFor(`${P}&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&document.getElementById('pb-date').min==='2022-01-01'&&document.getElementById('pb-date').max==='2022-12-31'&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('2022 opens 15 Jun 2022 after the index loads',await ev(`${P}.S.year==='2022'&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('day')==='2022-06-15'&&document.getElementById('pb-date').value==='2022-06-15'`));
 await openReplace('map.html');
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.day<0`,40000);
 /* draw an area */
@@ -434,16 +464,17 @@ await click('map-year-next');
 let sawAllLoading=false;
 {
   const t0=Date.now();
-  let ready=null;
+  let ready=null,last=null;
   while(Date.now()-t0<90000){
     const s=await ev(`(()=>{const note=document.getElementById('map-year-note');return {busy:${P}.S.yearBusy,all:${P}.S.allYears,note:note?note.textContent:'',n:(${P}.S.trkRecs||[]).length,layer:!!(${P}.S.map&&${P}.S.map.getLayer('trk-all-0')),path:location.pathname,search:location.search,year:document.getElementById('map-year-value').textContent,nextOff:document.getElementById('map-year-next').disabled,prevOff:document.getElementById('map-year-prev').disabled,argo:document.getElementById('ly-ar').checked,marble:!!(${P}.S.map&&${P}.S.map.getLayer('bm-imagery'))}})()`);
+    if(s&&!s.__err)last=s;
     if(s&&/^Loading \d+ of \d+$/.test(s.note||''))sawAllLoading=true;
     if(s&&s.all&&!s.busy&&s.n>2000&&s.layer&&/[?&]year=all(?:&|$)/.test(s.search||'')){ready=s;break}
     await sleep(200);
   }
-  ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready);
-  ok('All years shows a loading count while year files arrive',sawAllLoading);
-  ok('All years draws more cruise tracks than one year',!!(ready&&ready.n>2000),ready&&ready.n);
+  ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready||last);
+  ok('All years shows a loading count while year files arrive',sawAllLoading,ready||last);
+  ok('All years draws more cruise tracks than one year',!!(ready&&ready.n>2000),ready||last);
 }
 await click('map-year-prev');
 await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
