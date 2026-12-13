@@ -877,19 +877,55 @@ const wideFit=await ev(`(()=>{
 ok('a 340 degree box stays 340 degrees and both ends are on screen',wideFit&&wideFit.span===340&&wideFit.west&&wideFit.east,wideFit);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box==null`,40000);
-const firstDrag=await ev(`(()=>{
-  const X=${P},m=X.S.map;
-  const copies=m.getRenderWorldCopies();
+const freshCopies=await ev(`(()=>{const m=${P}.S.map,c=m.getCenter();return {copies:m.getRenderWorldCopies(),globe:${P}.S.globe===true,box:${P}.S.box,lng:c.lng,lat:c.lat,z:m.getZoom()}})()`);
+ok('a fresh flat map leaves world copies off',freshCopies&&freshCopies.copies===false&&freshCopies.globe===false&&freshCopies.box==null,freshCopies);
+await ev(`document.getElementById('mp-draw').click()`);
+await idle();
+const drawHome=await ev(`(()=>{const m=${P}.S.map,c=m.getCenter();return {copies:m.getRenderWorldCopies(),lng:c.lng,lat:c.lat,z:m.getZoom(),drawing:${P}.S.drawing}})()`);
+ok('starting a draw away from the date line turns copies on without moving the camera',
+  drawHome&&drawHome.copies===true&&drawHome.drawing===true&&freshCopies&&Math.abs(drawHome.lng-freshCopies.lng)<0.05&&Math.abs(drawHome.lat-freshCopies.lat)<0.05&&Math.abs(drawHome.z-freshCopies.z)<0.05,drawHome);
+await ev(`document.getElementById('mp-draw').click()`);
+await idle();
+const drawCancel=await ev(`(()=>{const m=${P}.S.map,c=m.getCenter();return {copies:m.getRenderWorldCopies(),lng:c.lng,lat:c.lat,z:m.getZoom(),drawing:${P}.S.drawing}})()`);
+ok('canceling that draw restores one world and the same camera',
+  drawCancel&&drawCancel.copies===false&&drawCancel.drawing===false&&freshCopies&&Math.abs(drawCancel.lng-freshCopies.lng)<0.05&&Math.abs(drawCancel.lat-freshCopies.lat)<0.05&&Math.abs(drawCancel.z-freshCopies.z)<0.05,drawCancel);
+await ev(`(()=>{
+  const m=${P}.S.map;
+  if(m.getLayer('copy-probe'))m.removeLayer('copy-probe');
+  if(m.getSource('copy-probe'))m.removeSource('copy-probe');
+  m.addSource('copy-probe',{type:'geojson',data:{type:'FeatureCollection',features:[{type:'Feature',properties:{probe:1},geometry:{type:'Point',coordinates:[186,20]}}]}});
+  m.addLayer({id:'copy-probe',type:'circle',source:'copy-probe',paint:{'circle-radius':14,'circle-color':'#ff00aa'}});
   m.jumpTo({center:[180,20],zoom:2});
-  const left=m.project([176,20]),right=m.project([186,20]);
-  const u1=m.unproject([left.x,left.y]),u2=m.unproject([right.x,right.y]);
-  const norm=X.normalizeBounds(u1.lng,18,u2.lng,22);
-  const edge=m.project([180,20]);
-  const past=m.unproject([edge.x+30,edge.y]);
-  return {copies,u1:u1.lng,u2:u2.lng,norm,past:past.lng,onScreen:right.x>0&&right.x<m.getCanvas().width};
 })()`);
-console.log('FIRST_DRAG_PROBE '+JSON.stringify(firstDrag));
-ok('a first drag on a fresh flat map was measured with world copies left as the page opened them',!!firstDrag&&typeof firstDrag.copies==='boolean',firstDrag);
+await idle();
+const hiddenCopy=await ev(`(()=>{
+  const m=${P}.S.map;
+  const at=m.project([186,20]);
+  const hits=m.queryRenderedFeatures([at.x,at.y],{layers:['copy-probe']}).length;
+  const back=m.unproject([at.x,at.y]);
+  const cw=m.getCanvas().clientWidth,ch=m.getCanvas().clientHeight;
+  return {copies:m.getRenderWorldCopies(),hits,lng:back.lng,onScreen:at.x>8&&at.x<cw-8&&at.y>8&&at.y<ch-8,z:m.getZoom()};
+})()`);
+ok('before the first date-line drag, longitude 186 is past the canvas and the next world is not painted',
+  hiddenCopy&&hiddenCopy.copies===false&&hiddenCopy.hits===0&&hiddenCopy.onScreen===false&&Math.abs(hiddenCopy.lng-186)<1.5&&Math.abs(hiddenCopy.z-2)<0.05,hiddenCopy);
+await ev(`document.getElementById('mp-draw').click()`);
+await idle();
+const shownCopy=await ev(`(()=>{
+  const m=${P}.S.map;
+  const at=m.project([186,20]);
+  const left=m.project([176,20]);
+  const hits=m.queryRenderedFeatures([at.x,at.y],{layers:['copy-probe']}).length;
+  const u1=m.unproject([left.x,left.y]),u2=m.unproject([at.x,at.y]);
+  const cw=m.getCanvas().clientWidth,ch=m.getCanvas().clientHeight;
+  const c=m.getCenter();
+  return {copies:m.getRenderWorldCopies(),hits,u1:u1.lng,u2:u2.lng,onScreen:at.x>8&&at.x<cw-8&&at.y>8&&at.y<ch-8,drawing:${P}.S.drawing,cx:c.lng,z:m.getZoom()};
+})()`);
+ok('starting that draw paints the world copy past 180 on the canvas',
+  shownCopy&&shownCopy.copies===true&&shownCopy.hits>0&&shownCopy.onScreen===true&&shownCopy.drawing===true&&Math.abs(shownCopy.u1-176)<1.5&&Math.abs(shownCopy.u2-186)<1.5&&Math.abs(shownCopy.z-2)<0.05,shownCopy);
+await ev(`(()=>{const m=${P}.S.map;if(m.getLayer('copy-probe'))m.removeLayer('copy-probe');if(m.getSource('copy-probe'))m.removeSource('copy-probe');})()`);
+const firstBox=await dragLng(176,22,186,18);
+ok('the first drag across 180 still saves a West 176 East -174 box',
+  firstBox&&firstBox.w>174&&firstBox.w<178&&firstBox.e<-172&&firstBox.e>-176&&firstBox.w>firstBox.e&&firstBox.fw===firstBox.tw&&firstBox.fe===firstBox.te,firstBox);
 await viewport(390,844,true);
 await nav('map.html?box=-98,18,-80,31',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden`,40000);
