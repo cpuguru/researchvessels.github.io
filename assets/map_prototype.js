@@ -2373,9 +2373,10 @@
   function trackCrossesBox(geom,box){
     return trackLead(geom,box)!=='';
   }
-  /* Short way across 180, split into two pieces that meet at the date line.
-     Returns null when the pair is the same meridian. Callers then draw nothing
-     rather than a line through Greenwich. */
+  /* Strict crossing of +180 or -180. The short way is split where it meets the
+     date line. Null means there is no strict crossing: the short way only
+     touches +180 or -180, or both ends share a meridian. Callers draw that as
+     one piece, not a line through Greenwich. */
   function cut180(a,b){
     const x1=a[0],y1=a[1],y2=b[1];
     let dx=b[0]-x1;
@@ -2394,10 +2395,19 @@
     if(!isFinite(y))return null;
     return {edge:[bound,y],other:[bound>0?-180:180,y]};
   }
+  /* Short way with both ends on one side. A touch keeps the date-line end on
+     the side we started from. A same-meridian pair stays on that edge. */
+  function oneSide(a,b){
+    const x1=a[0];
+    let dx=b[0]-x1;
+    if(dx>180)dx-=360;
+    else if(dx<-180)dx+=360;
+    return [[x1,a[1]],[x1+dx,b[1]]];
+  }
   function screenPieces(a,b){
     if(!(Math.abs(b[0]-a[0])>180))return [[a,b]];
     const cut=cut180(a,b);
-    if(!cut)return [];
+    if(!cut)return [oneSide(a,b)];
     const out=[];
     const first=[a];
     if(cut.edge[0]!==a[0]||cut.edge[1]!==a[1])first.push(cut.edge);
@@ -2431,12 +2441,16 @@
           cur=[b];
           continue;
         }
-        const cut=cut180(a,b);
-        if(!cut){flush();cur=[b];continue}
-        if(cut.edge[0]!==a[0]||cut.edge[1]!==a[1])cur.push(cut.edge);
-        flush();
-        cur=[b];
-        if(cut.other[0]!==b[0]||cut.other[1]!==b[1])solid.push([cut.other,b]);
+        const pieces=screenPieces(a,b);
+        const lead=pieces[0];
+        const startsHere=!!(lead&&lead.length>1&&lead[0][0]===a[0]&&lead[0][1]===a[1]);
+        if(startsHere){for(let k=1;k<lead.length;k++)cur.push(lead[k])}
+        const end=cur[cur.length-1];
+        if(!(end&&end[0]===b[0]&&end[1]===b[1])){
+          flush();
+          for(let p=startsHere?1:0;p<pieces.length;p++)if(pieces[p].length>1)solid.push(pieces[p]);
+          cur=[b];
+        }
       }
       flush();
     }

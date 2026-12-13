@@ -105,6 +105,35 @@ test('a date-line crossing stays off Greenwich',()=>{
   assert.equal(hop.solid.length,0);
   assert.equal(rawSpan(hop.join).greenwich,false);
   assert.equal(hop.join.length,2);
+  assert.equal(short.solid.length,2);
+});
+
+test('a date-line touch or a run along +/-180 is one piece',()=>{
+  const drawn=(coords)=>{
+    const out=drawSplit([coords]);
+    const parts=out.solid.concat(out.join);
+    assert.equal(rawSpan(parts).greenwich,false);
+    assert.equal(rawSpan(parts).n>0,true);
+    return out;
+  };
+  const west=drawn([[-179,0],[180,1]]);
+  assert.equal(west.join.length,0);
+  assert.deepEqual(west.solid,[[[-179,0],[-180,1]]]);
+  const westBack=drawn([[180,1],[-179,0]]);
+  assert.equal(westBack.join.length,0);
+  assert.deepEqual(westBack.solid,[[[-180,1],[-179,0]]]);
+  const east=drawn([[179,0],[-180,1]]);
+  assert.equal(east.join.length,0);
+  assert.deepEqual(east.solid,[[[179,0],[180,1]]]);
+  const eastBack=drawn([[-180,1],[179,0]]);
+  assert.equal(eastBack.join.length,0);
+  assert.deepEqual(eastBack.solid,[[[180,1],[179,0]]]);
+  const along=drawn([[180,0],[-180,1]]);
+  assert.equal(along.join.length,0);
+  assert.deepEqual(along.solid,[[[180,0],[180,1]]]);
+  const alongBack=drawn([[-180,1],[180,0]]);
+  assert.equal(alongBack.join.length,0);
+  assert.deepEqual(alongBack.solid,[[[-180,1],[-180,0]]]);
 });
 
 test('the CSV note is the approximate-connector warning and the dedupe columns stay put',()=>{
