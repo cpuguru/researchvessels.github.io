@@ -10,6 +10,28 @@ const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/'
 const t=await start({base:process.env.BASE||'http://127.0.0.1:8000/',shots:SHOTS});
 const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
+const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license';
+function parseCsv(text){
+  const rows=[];
+  let row=[],cell='',q=false;
+  const s=String(text==null?'':text);
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(q){
+      if(c==='"'){
+        if(s[i+1]==='"'){cell+='"';i++}
+        else q=false;
+      }else cell+=c;
+    }else if(c==='"')q=true;
+    else if(c===','){row.push(cell);cell=''}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&s[i+1]==='\n')i++;
+      row.push(cell);rows.push(row);row=[];cell='';
+    }else cell+=c;
+  }
+  if(cell.length||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x!==''));
+}
 const waitFor=async(expr,ms=20000)=>{const t0=Date.now();while(Date.now()-t0<ms){const v=await ev(expr);if(v&&!v.__err)return v;await sleep(250)}return null};
 const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.loaded()&&!m.isMoving())setTimeout(r,400);else m.once('idle',()=>setTimeout(r,200))})`);
 /* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
@@ -1211,8 +1233,9 @@ await release('data/tracks/years/'+yHold+'.js','fail');
 let yearFail=await waitFor(`!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&document.getElementById('mp-layer-status').textContent.indexOf(${JSON.stringify(yHold+' tracks unavailable')})>=0`,20000);
 yearFail=await disc();
 ok('a blocked year file names that year and offers Retry',!!(yearFail&&yearFail.status.indexOf(yHold+' tracks unavailable')>=0&&yearFail.status.indexOf('Retry')>=0&&yearFail.trk===0&&yearFail.yearBtn&&yearFail.incomplete&&yearFail.exportBtn==='Download list (incomplete)'),yearFail);
-const csvFail=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
-ok('an incomplete export says so on the first line',typeof csvFail==='string'&&csvFail.indexOf('Incomplete. ')===0&&csvFail.indexOf(yHold+' tracks unavailable')>=0&&csvFail.split('\n')[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url',typeof csvFail==='string'?csvFail.split('\n').slice(0,2):csvFail);
+const csvFail=await ev(`(async()=>{try{let captured=null,name='';const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){name=this.download||''};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return {err:'no blob'};return {text:await captured.text(),name}}catch(e){return {err:String(e&&e.message||e)}}})()`);
+const csvFailText=csvFail&&typeof csvFail.text==='string'?csvFail.text:'';
+ok('an incomplete export starts with the column header and keeps the status on the page',csvFailText.split('\n')[0]===CSV_HEADER&&csvFailText.indexOf('Incomplete. ')!==0&&csvFailText.indexOf(yHold+' tracks unavailable')<0&&csvFail&&typeof csvFail.name==='string'&&csvFail.name.indexOf('-incomplete.csv')>=0&&yearFail&&yearFail.status.indexOf(yHold+' tracks unavailable')>=0,{name:csvFail&&csvFail.name,head:(csvFailText.split('\n')[0]||'').slice(0,120)});
 await gate('data/tracks/years/'+yHold+'.js','pass');
 await click('mp-retry-year');
 const yearBack=await waitFor(`!${P}.S.yearBusy&&${P}.S.year===${JSON.stringify(yHold)}&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,30000);
@@ -1227,6 +1250,10 @@ await waitFor(`!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,3
 
 await ev(`${P}.goYear('2024',{history:'skip'})`);
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC.features.length>0`,30000);
+const csv2024=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return {err:'no blob'};const text=await captured.text();const lines=text.split('\\n');const want=['AE2428','AE2429','EX2401'];const named={};for(const rec of (${P}.S.trkRecs||[])){if(want.indexOf(rec.id)<0)continue;named[rec.id]={v:rec.v,src:rec.src,chief:rec.chief||'',route:rec.route||'',ctype:rec.ctype||'',license:rec.license||'',inFile:lines.indexOf(${P}.csvLine(rec))>=0}}return {head:lines[0],rows:lines.filter(Boolean).length-1,recs:(${P}.S.trkRecs||[]).length,named,preamble:text.indexOf('Incomplete. ')===0,stated:text.indexOf('no stated licence')>=0}}catch(e){return {err:String(e&&e.message||e)}}})()`);
+const row2024=id=>csv2024&&csv2024.named&&csv2024.named[id];
+ok('the 2024 CSV starts with the header and one row per loaded cruise',!!(csv2024&&csv2024.head===CSV_HEADER&&csv2024.preamble===false&&csv2024.rows===csv2024.recs&&csv2024.recs>0),csv2024&&{head:csv2024.head,rows:csv2024.rows,recs:csv2024.recs,err:csv2024.err});
+ok('chief scientist, route, type, and license come from the cruise record',!!(row2024('AE2428')&&row2024('AE2428').inFile&&row2024('AE2428').v==='MV-0110'&&row2024('AE2428').src==='r2r'&&row2024('AE2428').chief==='Bates, Nicholas'&&row2024('AE2428').route==="St. George's \u2192 St. George's"&&row2024('AE2428').ctype==='op_science'&&row2024('AE2428').license==='CC0'&&row2024('AE2429')&&row2024('AE2429').inFile&&row2024('AE2429').chief===''&&row2024('AE2429').route==="St. George's \u2192 Jacksonville"&&row2024('AE2429').ctype==='transit'&&row2024('AE2429').license==='CC0'&&row2024('AE2429').chief!=='not listed'&&row2024('EX2401')&&row2024('EX2401').inFile&&row2024('EX2401').src==='ncei'&&row2024('EX2401').chief===''&&row2024('EX2401').route==="San Francisco, California to Honolulu, Hawai'i"&&row2024('EX2401').ctype==='Shakedown / trials'&&row2024('EX2401').license==='public domain'&&csv2024.stated===false),csv2024&&csv2024.named);
 await gate('data/cruise_lines.json','hold');
 await ev(`(()=>{${P}.S.cruiseP=null;${P}.S.cruiseAll=null;${P}.S.cruiseRecs=[];${P}.goYear('2024',{history:'skip'});return true})()`);
 const linesHeld=await waitFor(`${P}.S.sources.lines.state==='loading'&&${P}.S.sources.year.state==='ready'&&${P}.S.trkFC.features.length>0&&!${P}.S.yearBusy`,20000);
@@ -1376,7 +1403,7 @@ const lateMatch=await ev(`(async()=>{
     try{X.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}
     csv=captured?await captured.text():'';
   }catch(e){csv='THROW '+(e&&e.message||e)}
-  const csvRows=csv.split('\\n').slice(2).filter(line=>line.length>0).length;
+  const csvRows=csv.split('\\n').slice(1).filter(line=>line.length>0).length;
   return {hits:hits.length,rows:rows.length,keys:keys.size,rowKeys:rowKeys.length,sameKeys:rowKeys.length===keys.size&&rowKeys.every(k=>keys.has(k)),panel,csvRows,drawn,title,status:status.slice(0,180),empty:status.indexOf('No matching tracks')>=0};
 })()`);
 ok('a box drawn before the year pack arrives lists those tracks in the panel and the CSV',!!(lateBox&&lateMatch&&lateMatch.hits>0&&lateMatch.rows===lateMatch.keys&&lateMatch.sameKeys&&lateMatch.panel===lateMatch.rows&&lateMatch.csvRows===lateMatch.rows&&lateMatch.drawn===lateMatch.hits&&!lateMatch.empty),lateMatch);
@@ -1387,8 +1414,9 @@ await ev(`(${P}.goAllYears({history:'skip'}), true)`);
 const partial=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='partial'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')>=0&&(${P}.S.trkRecs||[]).length>0`,120000);
 const partialInfo=await disc();
 ok('a blocked year inside All years is named, and the other years still count',!!(partial&&partialInfo.status.indexOf('2022 unavailable')>=0&&/candidates from \d+ of \d+ years/.test(partialInfo.status)&&partialInfo.incomplete&&partialInfo.recs>0&&partialInfo.yearBtn),partialInfo);
-const csvPartial=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
-ok('an All years export with a missing year is labeled incomplete',typeof csvPartial==='string'&&csvPartial.indexOf('Incomplete. ')===0&&csvPartial.indexOf('2022 unavailable')>=0&&csvPartial.split('\n')[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url',typeof csvPartial==='string'?csvPartial.split('\n').slice(0,2):csvPartial);
+const csvPartial=await ev(`(async()=>{try{let captured=null,name='';const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){name=this.download||''};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return {err:'no blob'};return {text:await captured.text(),name}}catch(e){return {err:String(e&&e.message||e)}}})()`);
+const csvPartialText=csvPartial&&typeof csvPartial.text==='string'?csvPartial.text:'';
+ok('an All years export with a missing year starts with the header and names the file incomplete',csvPartialText.split('\n')[0]===CSV_HEADER&&csvPartialText.indexOf('Incomplete. ')!==0&&csvPartialText.indexOf('2022 unavailable')<0&&csvPartial&&typeof csvPartial.name==='string'&&csvPartial.name.indexOf('-incomplete.csv')>=0&&partialInfo&&partialInfo.status.indexOf('2022 unavailable')>=0,{name:csvPartial&&csvPartial.name,head:(csvPartialText.split('\n')[0]||'').slice(0,80)});
 await gate('data/tracks/years/2022.js','pass');
 await click('mp-retry-year');
 const partialBack=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')<0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,40000);
@@ -1398,6 +1426,12 @@ const cruiseKeys=await ev(`(()=>{const K=${P}.cruiseKey;return {a:K({k:1,id:'EN7
 ok('a cruise id is the vessel, the source, and the full id',cruiseKeys&&cruiseKeys.a!==cruiseKeys.b&&cruiseKeys.a===cruiseKeys.c&&cruiseKeys.d!==cruiseKeys.e&&cruiseKeys.d==='blank:4',cruiseKeys);
 const cells=await ev(`(()=>{const C=${P}.csvCell;return {eq:C('=1+1'),plus:C('+1'),minus:C('-1'),at:C('@cmd'),tab:C('\\t1'),comma:C('a,b'),quote:C('say "hi"')}})()`);
 ok('CSV cells neutralize formulas and escape quotes and commas',cells&&cells.eq==="'=1+1"&&cells.plus==="'+1"&&cells.minus==="'-1"&&cells.at==="'@cmd"&&cells.tab.charCodeAt(0)===39&&cells.tab.charCodeAt(1)===9&&cells.comma==='"a,b"'&&cells.quote==='"say ""hi"""',cells);
+const quotedLine=await ev(`${P}.csvLine({id:'Q1',v:'MV-0001',src:'r2r',dates:'2024-01-01 to 2024-01-02',chief:'Say "hi"\\nNext',route:'A, B',ctype:'',license:'note, "q"'})`);
+const quotedRows=typeof quotedLine==='string'?parseCsv(quotedLine):[];
+const quoted=quotedRows[0]||[];
+ok('new CSV text fields quote commas, quotes, and newlines and leave a blank type empty',quotedRows.length===1&&quoted.length===13&&quoted[0]==='Q1'&&quoted[9]==='Say "hi"\nNext'&&quoted[10]==='A, B'&&quoted[11]===''&&quoted[12]==='note, "q"'&&quotedLine.indexOf('"Say ""hi""')>=0&&quotedLine.indexOf('"A, B"')>=0&&quotedLine.indexOf('"note, ""q"""')>=0,quotedLine&&String(quotedLine).slice(0,240));
+const chiefGuard=await ev(`(()=>{const N=${P}.chiefName;return {name:N('Bates, Nicholas'),mail:N('Ada a@b.example'),digits:N('Call 5551234567'),blank:N(''),missing:N(null)}})()`);
+ok('chief scientist stays the stored name and drops an address or a long digit run',chiefGuard&&chiefGuard.name==='Bates, Nicholas'&&chiefGuard.mail===''&&chiefGuard.digits===''&&chiefGuard.blank===''&&chiefGuard.missing==='',chiefGuard);
 await ev(`new Promise(res=>{${P}.S.boxHold=new Promise(r=>{window.__boxRelease=r});res(true)})`);
 await ev(`${P}.setCruiseBox({w:-61.84,s:26.6,e:-43.86,n:44.4},{refit:false,panel:true,history:'skip'})`);
 await sleep(200);
@@ -1473,9 +1507,13 @@ const dimOn=await ev(`(()=>{const m=${P}.S.map;return {line:m.getPaintProperty('
 ok('All years dims tracks that miss the box',dimOn&&Array.isArray(dimOn.line)&&Array.isArray(dimOn.casing),dimOn);
 const csvBox=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
 const csvLines=typeof csvBox==='string'?csvBox.split('\n'):[];
-ok('the boxed CSV status names the box and the header follows it',csvLines.length>2&&csvBox.indexOf('Incomplete. ')!==0&&csvLines[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url'&&/Box -61\.84,26\.6,-43\.86,44\.4/.test(csvLines[0]||'')&&csvBox.indexOf('10.25921/g961-ya97')<0,csvLines.slice(0,2));
-const csvRows=csvLines.slice(2).filter(Boolean);
-ok('the boxed CSV has one row per cruise in the panel',csvRows.length===(atlantic&&atlantic.n),{csv:csvRows.length,panel:atlantic&&atlantic.n});
+const csvParsed=typeof csvBox==='string'?parseCsv(csvBox):[];
+const boxStatus=await ev(`document.getElementById('mp-layer-status').textContent||''`);
+ok('the boxed CSV starts with the header and the box status stays on the page',csvParsed.length>1&&csvParsed[0].join(',')===CSV_HEADER&&csvBox.indexOf('Incomplete. ')!==0&&csvLines[0]===CSV_HEADER&&/Box -61\.84,26\.6,-43\.86,44\.4/.test(boxStatus||'')&&csvBox.indexOf('10.25921/g961-ya97')<0,{head:csvLines[0],status:String(boxStatus||'').slice(0,180)});
+const csvRows=csvParsed.slice(1);
+const csvKeys=(csvRows||[]).map(r=>(r[1]||'')+'|'+(r[2]||'')+'|'+(r[0]||'')).sort();
+const panelKeys=await ev(`((${P}.S.boxResult&&${P}.S.boxResult.rows)||[]).map(r=>(r.v||'')+'|'+(r.src||'')+'|'+(r.id||'')).sort()`);
+ok('the boxed CSV has one row per cruise in the panel',csvRows.length===(atlantic&&atlantic.n)&&Array.isArray(panelKeys)&&panelKeys.join('\n')===csvKeys.join('\n'),{csv:csvRows.length,panel:atlantic&&atlantic.n,panelRows:panelKeys&&panelKeys.length});
 await viewport(390,844,true);
 await sleep(200);
 const narrow=await ev(`(()=>{const panel=document.getElementById('mp-panel'),body=document.getElementById('mp-panel-body');return {pw:panel.scrollWidth,pc:panel.clientWidth,bw:body.scrollWidth,bc:body.clientWidth}})()`);
@@ -1510,8 +1548,9 @@ await ev(`history.back()`);
 await waitFor(`${P}.S.box&&${P}.S.box.w===-61.84&&${P}.S.boxResult&&${P}.S.boxResult.ready`,30000);
 const dimBack=await ev(`${P}.S.map.getPaintProperty('trk-all-0','line-opacity')`);
 ok('Back restores the box and the dimmed tracks',Array.isArray(dimBack),dimBack);
-const noBoxCsv=await ev(`(async()=>{${P}.clearCruiseBox({history:'skip'});try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';const text=await captured.text();const rows=text.split('\\n').slice(2).filter(Boolean);return {n:rows.length,recs:(${P}.S.trkRecs||[]).length,head:text.split('\\n')[1],first:text.slice(0,24)}}catch(e){return {err:String(e&&e.message||e)}}})()`);
-ok('with no box the CSV still exports every loaded cruise',noBoxCsv&&noBoxCsv.n===noBoxCsv.recs&&noBoxCsv.recs>1000&&noBoxCsv.head==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url'&&noBoxCsv.first.indexOf('Incomplete')!==0,noBoxCsv&&{n:noBoxCsv.n,recs:noBoxCsv.recs});
+const noBoxCsv=await ev(`(async()=>{${P}.clearCruiseBox({history:'skip'});try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return {err:'no blob'};const text=await captured.text();const rows=text.split('\\n').slice(1).filter(Boolean);const jas=(${P}.S.trkRecs||[]).find(r=>r&&r.src==='jasadcp'&&r.id==='ASCA0415');return {n:rows.length,recs:(${P}.S.trkRecs||[]).length,head:text.split('\\n')[0],first:text.slice(0,24),jas:jas?{chief:jas.chief||'',route:jas.route||'',ctype:jas.ctype||'',license:jas.license||'',inFile:rows.indexOf(${P}.csvLine(jas))>=0,doi:(${P}.csvLine(jas)).indexOf('10.25921/g961-ya97')>=0}:null}}catch(e){return {err:String(e&&e.message||e)}}})()`);
+ok('with no box the CSV still exports every loaded cruise',noBoxCsv&&noBoxCsv.n===noBoxCsv.recs&&noBoxCsv.recs>1000&&noBoxCsv.head===CSV_HEADER&&noBoxCsv.first.indexOf('Incomplete')!==0,noBoxCsv&&{n:noBoxCsv.n,recs:noBoxCsv.recs,head:noBoxCsv.head});
+ok('a JASADCP row uses the license note and leaves chief scientist, route, and type blank',!!(noBoxCsv&&noBoxCsv.jas&&noBoxCsv.jas.inFile&&noBoxCsv.jas.chief===''&&noBoxCsv.jas.route===''&&noBoxCsv.jas.ctype===''&&noBoxCsv.jas.license.indexOf('Some of the data in this dataset')===0&&noBoxCsv.jas.license.indexOf('CC0 1.0')>=0&&noBoxCsv.jas.license.indexOf('no stated licence')<0&&noBoxCsv.jas.doi===false),noBoxCsv&&noBoxCsv.jas);
 const failYear=await ev(`${P}.S.years.indexOf('1990')>=0?'1990':${P}.S.years[0]`);
 await gate('data/tracks/years/'+failYear+'.js','block');
 await ev(`(${P}.forgetYear(${JSON.stringify(failYear)}), ${P}.S.sources.year.missingYears=[${JSON.stringify(failYear)}], ${P}.setCruiseBox({w:-61.84,s:26.6,e:-43.86,n:44.4},{refit:false,panel:true,history:'skip'}), true)`);

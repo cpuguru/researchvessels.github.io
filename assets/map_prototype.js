@@ -20,7 +20,9 @@
    An area box counts cruises whose simplified tracks cross it, for one year or for All years.
    All years reads the chunked tracks already in memory. A cruise stored in two year files counts
    once (vessel, source, and the full cruise id). The map dims All years tracks that miss the box.
-   Download list keeps the status line and writes one row per cruise in the box, with links.
+   Download list writes one row per cruise in the box, with links. The CSV starts with the
+   column header. The status sentence stays on the page. The file name still ends in
+   -incomplete when a requested source failed.
    Drawn, typed, and shared boxes use one bounds normalizer. A drag keeps its left-to-right span,
    then each end is wrapped into signed longitude. West greater than East crosses the date line.
    The camera fits that span, using East plus 360 when the box crosses, and only the drawn latitude
@@ -1126,6 +1128,22 @@
     t=t.replace(/"/g,'""');
     return /[",\n\r]/.test(t)?'"'+t+'"':t;
   }
+  /* Name only, as stored on the cruise. A value that contains @ or a run of seven digits is dropped. */
+  function chiefName(raw){
+    const t=plain(raw,80).replace(/[\u2013\u2014]/g,'-');
+    if(!t||t.indexOf('@')>=0)return '';
+    if(t.replace(/\D/g,'').length>=7)return '';
+    return t;
+  }
+  /* Licence text the cruise file already states. A slice label is used only when it is the
+     published label for that source. Anything else, including a missing note, stays blank. */
+  function cruiseLicense(src,label,note){
+    const written=plain(note,300).replace(/[\u2013\u2014]/g,'-');
+    if(written)return written;
+    if(src==='r2r'&&label==='R2R cruise navigation (CC0)')return 'CC0';
+    if(src==='ncei'&&label==='NCEI / NOAA Ocean Exploration ship navigation (public domain)')return 'public domain';
+    return '';
+  }
   function candidateRecs(){
     if(S.box){
       const rows=S.boxResult&&Array.isArray(S.boxResult.rows)?S.boxResult.rows:[];
@@ -1133,11 +1151,15 @@
     }
     return (S.trkRecs||[]).slice();
   }
-  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url';
+  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license';
+  function csvLine(rec){
+    rec=rec||{};
+    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license)].join(',');
+  }
   function exportCandidates(){
     const report=formatDiscovery();
-    const lines=[report.incomplete?('Incomplete. '+report.text):report.text,CSV_HEADER];
-    for(const rec of candidateRecs())lines.push([csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec))].join(','));
+    const lines=[CSV_HEADER];
+    for(const rec of candidateRecs())lines.push(csvLine(rec));
     const blob=new Blob([lines.join('\n')],{type:'text/csv'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -1283,6 +1305,7 @@
       for(const slice of slices){
         if(!slice||typeof slice!=='object'||!Array.isArray(slice.features)){skipped++;continue}
         const src=own(TRK_SRC,slice.source)?slice.source:'r2r';
+        const label=typeof slice.label==='string'?slice.label:'';
         for(const f of slice.features){
           if(feats.length>=5000)break;
           const pr=(f&&f.properties)||{},parts=cleanParts(f&&f.geometry);
@@ -1290,7 +1313,8 @@
           const cid=/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cruise_id||''))?String(pr.cruise_id):'';
           const rawUrl=window.RV&&RV.safeUrl?RV.safeUrl(String(pr.url||'')):'';
           const sac=/^\d{4,8}$/.test(String(pr.sac_id||''))?String(pr.sac_id):'';
-          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-'),sac:sac};
+          const note=pr.license!=null&&String(pr.license)!==''?pr.license:pr.license_note;
+          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-'),sac:sac,chief:chiefName(pr.chief_scientist),route:plain(pr.route,120).replace(/[\u2013\u2014]/g,'-'),ctype:plain(pr.type,40).replace(/[\u2013\u2014]/g,'-'),license:cruiseLicense(src,label,note)};
           recs.push(rec);any=true;
           feats.push({type:'Feature',id:rec.k,properties:{k:rec.k,src},geometry:{type:'MultiLineString',coordinates:parts}});
         }
@@ -1537,7 +1561,7 @@
     const feats=pack.fc.features;
     for(let j=0;j<feats.length;j++){
       const srcR=pack.recs[j]||{};
-      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||'',sac:srcR.sac||''};
+      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||'',sac:srcR.sac||'',chief:srcR.chief||'',route:srcR.route||'',ctype:srcR.ctype||'',license:srcR.license||''};
       recs.push(rec);
       const dated=/\d{4}-\d{2}-\d{2}/.test(rec.dates);
       if(!S.coverSet)S.coverSet=new Set();
@@ -3113,7 +3137,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
