@@ -125,5 +125,9 @@ run ais_tracks_test BASE=$B timeout 900 node tests/ais_tracks_test.mjs
 run globe_anim_test BASE=$B timeout 400 node tests/globe_anim_test.mjs
 run maplibre_pin_test BASE=$B timeout 400 node tests/maplibre_pin_test.mjs
 run video_page_test BASE=$B timeout 180 node tests/video_page_test.mjs
+run codex_region timeout 180 node tests/codex_region/check.mjs
+run codex_region_edges timeout 180 node --test tests/codex_region/edges.test.mjs
+run codex_region_matched timeout 180 node tests/codex_region/check-matched.mjs data/cruise_lines.json
+run codex_region_page timeout 180 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

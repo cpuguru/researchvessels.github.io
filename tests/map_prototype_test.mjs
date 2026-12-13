@@ -369,9 +369,9 @@ let sawAllLoading=false;
   const t0=Date.now();
   let ready=null;
   while(Date.now()-t0<90000){
-    const s=await ev(`(()=>{const note=document.getElementById('map-year-note');return {busy:${P}.S.yearBusy,all:${P}.S.allYears,note:note?note.textContent:'',n:(${P}.S.trkRecs||[]).length,layer:!!(${P}.S.map&&${P}.S.map.getLayer('trk-all-0')),path:location.pathname,year:document.getElementById('map-year-value').textContent,nextOff:document.getElementById('map-year-next').disabled,prevOff:document.getElementById('map-year-prev').disabled,argo:document.getElementById('ly-ar').checked,marble:!!(${P}.S.map&&${P}.S.map.getLayer('bm-imagery'))}})()`);
+    const s=await ev(`(()=>{const note=document.getElementById('map-year-note');return {busy:${P}.S.yearBusy,all:${P}.S.allYears,note:note?note.textContent:'',n:(${P}.S.trkRecs||[]).length,layer:!!(${P}.S.map&&${P}.S.map.getLayer('trk-all-0')),path:location.pathname,search:location.search,year:document.getElementById('map-year-value').textContent,nextOff:document.getElementById('map-year-next').disabled,prevOff:document.getElementById('map-year-prev').disabled,argo:document.getElementById('ly-ar').checked,marble:!!(${P}.S.map&&${P}.S.map.getLayer('bm-imagery'))}})()`);
     if(s&&/^Loading \d+ of \d+$/.test(s.note||''))sawAllLoading=true;
-    if(s&&s.all&&!s.busy&&s.n>2000&&s.layer){ready=s;break}
+    if(s&&s.all&&!s.busy&&s.n>2000&&s.layer&&/[?&]year=all(?:&|$)/.test(s.search||'')){ready=s;break}
     await sleep(200);
   }
   ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready);
@@ -380,7 +380,7 @@ let sawAllLoading=false;
 }
 await click('map-year-prev');
 await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
-ok('Previous from All years returns to the newest year',await ev(`${P}.S.year===${JSON.stringify(newestYear)}&&document.getElementById('map-year-value').textContent===${JSON.stringify(newestYear)}&&document.getElementById('map-year-next').getAttribute('aria-label')==='All years'&&!document.getElementById('map-year-next').disabled&&String(location.pathname).endsWith('map.html')`));
+ok('Previous from All years returns to the newest year',await ev(`${P}.S.year===${JSON.stringify(newestYear)}&&document.getElementById('map-year-value').textContent===${JSON.stringify(newestYear)}&&document.getElementById('map-year-next').getAttribute('aria-label')==='All years'&&!document.getElementById('map-year-next').disabled&&String(location.pathname).endsWith('map.html')&&new URLSearchParams(location.search).get('year')===${JSON.stringify(newestYear)}`));
 await nav('map.html?year=all',800);
 {
   const t0=Date.now();
@@ -510,7 +510,7 @@ await ev(`${P}.goYear('2023')`);
 await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&${P}.S.box&&document.getElementById('mp-box-msg').textContent.includes('2023')`,30000);
 await idle();
 const yr=await ev(`(()=>{const X=${P},c=X.S.map.getCenter();return {year:X.S.year,box:X.S.box,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,zoom:X.S.map.getZoom(),url:location.search,msg:document.getElementById('mp-box-msg').textContent,title:document.getElementById('mp-panel-title').textContent}})()`);
-ok('changing year keeps the box and refreshes the list',yr&&yr.box&&yr.box.w===-76&&yr.box.e===-72&&yr.n>=0&&yr.n<=yr.full&&/box=-76,36,-72,40/.test(yr.url||'')&&/2023/.test(yr.msg||'')&&/cruise track/.test(yr.title||'')&&Math.abs(yr.zoom-zBefore)<0.2,yr);
+ok('changing year keeps the box and refreshes the list',yr&&yr.box&&yr.box.w===-76&&yr.box.e===-72&&yr.n>=0&&yr.n<=yr.full&&/box=-76,36,-72,40/.test(yr.url||'')&&/[?&]year=2023(?:&|$)/.test(yr.url||'')&&/2023/.test(yr.msg||'')&&/cruise track/.test(yr.title||'')&&Math.abs(yr.zoom-zBefore)<0.2,yr);
 await ev(`(()=>{${P}.S.allYears=true;${P}.applyCruiseBox({refit:false,panel:false});return true})()`);
 const allOff=await ev(`(()=>{const X=${P};return {all:X.yearIsAll(),live:X.S.boxLive,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,msg:document.getElementById('mp-box-msg').textContent,box:!!X.S.box}})()`);
 ok('All years disables the box filter',allOff&&allOff.all===true&&allOff.live===false&&allOff.n===allOff.full&&allOff.box===true&&/Area filter is off while All years is selected/.test(allOff.msg||''),allOff);
@@ -569,6 +569,66 @@ await nav('map_classic.html',2500);
 const classicView=await ev(`({h1:(document.querySelector('h1')||{}).textContent||'',trk:!!document.getElementById('trk-on'),robots:(document.querySelector('meta[name="robots"]')||{}).content||'',canon:(document.querySelector('link[rel="canonical"]')||{}).getAttribute('href')||''})`);
 ok('map_classic.html loads the previous map and is noindex',
   classicView&&/Where were ships/.test(classicView.h1)&&classicView.trk===true&&classicView.robots==='noindex'&&classicView.canon==='https://researchvessels.org/map.html',classicView);
+/* Shared year and box: pushState for year steps and for applying or clearing a box, popstate restores both, and typed precision survives the URL. */
+await viewport(1366,900,false);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+const yearKeys=s=>ev(`(()=>{const q=new URLSearchParams(location.search);return {year:${P}.S.year,param:q.get('year'),keys:[...q.keys()],len:history.length,panel:${P}.S.panelKind,hidden:document.getElementById('mp-panel').hidden,search:location.search}})()`);
+const y0=await yearKeys();
+ok('the open year is written as ?year=2024',y0&&y0.year==='2024'&&y0.param==='2024'&&y0.keys.every(k=>['year','box','ship','vessel','layer','tracks','uncrewed','day'].includes(k)),y0);
+await click('map-year-prev');
+await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'`,30000);
+const y1=await yearKeys();
+ok('Previous year pushes ?year=2023',y1&&y1.year==='2023'&&y1.param==='2023'&&y1.len===y0.len+1,y1);
+await ev('history.back()');
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2024'`,30000);
+const yBack=await yearKeys();
+ok('Back restores the previous year',yBack&&yBack.year==='2024'&&yBack.param==='2024',yBack);
+await ev('history.forward()');
+await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'`,30000);
+ok('Forward returns to the later year',await ev(`${P}.S.year==='2023'&&new URLSearchParams(location.search).get('year')==='2023'`));
+/* Apply the box at the end of the history stack. A push from an earlier entry replaces the forward entry, so history.length would not grow. */
+const lenTip=await ev('history.length');
+const precise='-110.2716,-23.69455,-110.2116,-23.63455';
+await setFields('-23.63455','-23.69455','-110.2116','-110.2716');
+await submitBox();
+await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&location.search.indexOf(${JSON.stringify(precise)})>=0&&new URLSearchParams(location.search).get('year')==='2023'`,20000);
+const prec=await ev(`(()=>{const q=new URLSearchParams(location.search);return {search:location.search,year:q.get('year'),w:document.getElementById('mp-box-w').value,s:document.getElementById('mp-box-s').value,e:document.getElementById('mp-box-e').value,n:document.getElementById('mp-box-n').value,kind:${P}.S.panelKind,len:history.length}})()`);
+ok('a typed box keeps 5 and 4 decimal places in the URL and the fields',prec&&prec.year==='2023'&&prec.search.includes('box='+precise)&&!/box=[^&]*-23\\.6945(?:&|,|$)/.test(prec.search.replace(precise,''))&&prec.w==='-110.2716'&&prec.s==='-23.69455'&&prec.e==='-110.2116'&&prec.n==='-23.63455'&&prec.kind==='box'&&prec.len===lenTip+1,prec);
+await ev('history.back()');
+await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&new URLSearchParams(location.search).get('year')==='2023'&&!new URLSearchParams(location.search).has('box')`,20000);
+ok('Back clears the box and closes the area panel',await ev(`${P}.S.box==null&&${P}.S.panelKind!=='box'&&document.getElementById('mp-panel').hidden===true`));
+await ev('history.forward()');
+await waitFor(`${P}.S.box&&!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&document.getElementById('mp-box-s').value==='-23.69455'`,20000);
+ok('Forward restores the box, the fields, and the area panel',await ev(`document.getElementById('mp-box-w').value==='-110.2716'&&document.getElementById('mp-box-s').value==='-23.69455'&&${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden`));
+const lenBoxed=await ev('history.length');
+await click('mp-box-clear');
+await waitFor(`${P}.S.box==null&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2023'`,10000);
+const cleared=await yearKeys();
+ok('Clear pushes a year link with the box removed',cleared&&cleared.param==='2023'&&!new URLSearchParams(cleared.search).has('box')&&cleared.len===lenBoxed+1&&cleared.hidden===true,cleared);
+await ev('history.back()');
+await waitFor(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&location.search.indexOf(${JSON.stringify(precise)})>=0`,20000);
+ok('Back after Clear restores the area panel from history state, not the heading',await ev(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-box-s').value==='-23.69455'`));
+const ship=await ev(`(()=>{const rows=${P}.S.rows||[];const o=rows.find(r=>r&&r.n)||rows[0];return o?{i:o.i,n:o.n}:null})()`);
+ok('a ship record is available for the panel test',!!(ship&&ship.n),ship);
+await ev(`${P}.openShip(${ship?ship.i:0},{keepFocus:true})`);
+await waitFor(`${P}.S.panelKind==='ship'&&/Registry status/.test(document.getElementById('mp-panel-body').textContent||'')`,10000);
+await ev(`document.getElementById('mp-panel-title').textContent='12 cruise tracks in this area'`);
+await ev(`${P}.goYear('2024')`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,30000);
+const spoof=await ev(`({kind:${P}.S.panelKind,body:document.getElementById('mp-panel-body').textContent||'',title:document.getElementById('mp-panel-title').textContent||'',year:new URLSearchParams(location.search).get('year'),box:new URLSearchParams(location.search).get('box')})`);
+ok('a spoofed cruise-track heading does not replace the ship panel when the year changes',spoof&&spoof.kind==='ship'&&/Registry status/.test(spoof.body)&&spoof.year==='2024'&&spoof.box===precise,spoof);
+await nav('map.html?year=2024&box='+precise,800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&document.getElementById('mp-box-s').value==='-23.69455'`,40000);
+const roundTrip=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,s:document.getElementById('mp-box-s').value,e:document.getElementById('mp-box-e').value,n:document.getElementById('mp-box-n').value,kind:${P}.S.panelKind,hidden:document.getElementById('mp-panel').hidden})`);
+ok('a shared precise box reopens the same year, fields, and area panel',roundTrip&&roundTrip.search.includes('box='+precise)&&roundTrip.search.includes('year=2024')&&roundTrip.w==='-110.2716'&&roundTrip.s==='-23.69455'&&roundTrip.e==='-110.2116'&&roundTrip.n==='-23.63455'&&roundTrip.kind==='box'&&roundTrip.hidden===false,roundTrip);
+await nav('map.html?box=-1.1234567,0,2,1',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&location.search.indexOf('box=-1.123457,0,2,1')>=0&&document.getElementById('mp-box-w')&&document.getElementById('mp-box-w').value==='-1.123457'`,40000);
+const six=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,year:new URLSearchParams(location.search).get('year')})`);
+ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2024',six);
+await nav('map.html?bbox=-71.3,32.8,-55.8,41.9&year=2024',400);
+land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/bbox=/.test(u.search||'')&&/year=2024/.test(u.search||''));
+ok('?bbox= still opens the previous map when a year is also set',!!land,land);
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
 ,null,0));
