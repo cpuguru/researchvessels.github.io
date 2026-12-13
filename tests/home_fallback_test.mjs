@@ -76,6 +76,36 @@ ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
     'LOAD_MS Daily positions could not be loaded.'];
   return chunks.every(t=>!DASH.test(t)&&!/spire|vesselconnect/i.test(t));
 })());
+const tasksAt=index.indexOf('id="home-tasks"');
+const globeAt=index.indexOf('id="home-anim"');
+const taskHtml=tasksAt>=0&&globeAt>tasksAt?index.slice(tasksAt,globeAt):'';
+ok('home task links for vessels, the map, schedules, and data precede the globe',
+  tasksAt>0&&globeAt>tasksAt
+  &&/href="map.html"[\s\S]*Draw an area on the map/.test(taskHtml)
+  &&/href="vessels.html"[\s\S]*Browse vessels/.test(taskHtml)
+  &&/href="schedule.html"[\s\S]*Search cruise schedules/.test(taskHtml)
+  &&/href="data.html"[\s\S]*Data downloads/.test(taskHtml)
+  &&/class="col-12 col-lg-5 order-1"/.test(index)
+  &&/class="col-12 col-lg-7 order-2"/.test(index)
+  &&index.indexOf('class="col-12 col-lg-5 order-1"')<index.indexOf('class="col-12 col-lg-7 order-2"'));
+ok('operator card offers the email and PDF route and marks the API as planned',(()=>{
+  const card=index.match(/Ship operators[\s\S]*?Fillable PDF form<\/a>/);
+  const text=card?card[0]:'';
+  return /Correct a vessel record/.test(text)
+    &&/mailto:ships@oceandata.org/.test(text)
+    &&/href="operators.html#specform-op-body"/.test(text)
+    &&/fillable PDF ship specification form/.test(text)
+    &&/Online submission is not open yet/.test(text)
+    &&/href="operators.html#embed-instructions"/.test(text)
+    &&/href="data.html"/.test(text)
+    &&/A private operator API is planned/.test(text)
+    &&!/Update once, use everywhere/.test(index)
+    &&!/Get it back as an API/.test(index)
+    &&!/JSON feed/.test(index)
+    &&!/widgets for your own site/.test(index)
+    &&!DASH.test(text)
+    &&!/spire|kpler|marinetraffic|vesselconnect/i.test(text);
+})());
 ok('external links that set target=_blank also set rel=noopener',(()=>{
   const bad=[];
   for(const [name,html] of [['index',index],['vessels',vessels],['map',map],['map.html',mapNew],['vessel',vessel],['globe',globe]]){

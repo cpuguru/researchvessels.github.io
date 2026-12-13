@@ -41,15 +41,19 @@
 <main id="content" class="flex-grow-1">
 <section id="globe-hero" class="rv-globe-hero text-white" aria-labelledby="hero-h">
  <div class="container py-4 py-lg-5"><div class="row align-items-center g-4">
-  <div class="col-12 col-lg-5">
+  <div class="col-12 col-lg-5 order-1">
    <h1 id="hero-h" class="display-6 fw-bold">Which research ships were there, and what data did they collect?</h1>
    <p class="lead mb-4">An open, global registry of research platforms: who owns and operates them, where they've sailed, and where to find their cruise data. Free to use, no login, built on FAIR principles.</p>
+   <nav id="home-tasks" aria-label="Find vessels, cruises, and data">
    <a class="btn btn-light btn-lg me-2 mb-2" href="map.html">Draw an area on the map</a>
    <a class="btn btn-outline-light btn-lg me-2 mb-2" href="vessels.html">Browse vessels</a>
+   <a class="btn btn-outline-light btn-lg me-2 mb-2" href="schedule.html">Search cruise schedules</a>
+   <a class="btn btn-outline-light btn-lg me-2 mb-2" href="data.html">Data downloads</a>
    <a class="btn btn-outline-light btn-lg mb-2" href="platforms.html">Browse platforms</a>
+   </nav>
    <p class="small mb-0">This is a first look at a one-stop research-vessel site. <strong>Tell us what you'd want</strong> (<a class="link-light" href="mailto:ships@oceandata.org">ships@oceandata.org</a>).</p>
   </div>
-  <div class="col-12 col-lg-7">
+  <div class="col-12 col-lg-7 order-2">
    <figure class="mb-0" id="home-anim">
     <div class="rv-globe-wrap">
      <div id="anim-globe" class="rv-globe" role="region" aria-label="Globe of daily research vessel positions. Drag to spin. Ship names are labelled on the globe."></div>
@@ -99,7 +103,7 @@
 <div class="row g-4">
  <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 card-lift"><div class="card-body d-flex flex-column"><div class="rv-kicker">Scientists &amp; students</div><h3 class="h5 card-title mt-1">Find tracks, cruises, and data</h3><p class="card-text text-body-secondary">Draw a box on the map, pick years, and see which ships crossed it on an imported R2R or NCEI cruise track, their cruises, and links to their data. <span id="home-track-note"></span></p><a class="btn btn-outline-primary mt-auto stretched-link" href="map.html">Open the map</a></div></div></div>
  <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 card-lift"><div class="card-body d-flex flex-column"><div class="rv-kicker">Program managers</div><h3 class="h5 card-title mt-1">See your fleet</h3><p class="card-text text-body-secondary">A dashboard by owner or funding agency: fleet status, age, cruise activity by agency, and data completeness.</p><a class="btn btn-outline-primary mt-auto stretched-link" href="fleet.html">Fleet dashboards</a></div></div></div>
- <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 card-lift"><div class="card-body d-flex flex-column"><div class="rv-kicker">Ship operators</div><h3 class="h5 card-title mt-1">Update once, use everywhere</h3><p class="card-text text-body-secondary">One place to keep your ship's specs and schedule current. Get it back as an API, a JSON feed, and widgets for your own site.</p><a class="btn btn-outline-primary mt-auto stretched-link" href="operators.html">Operator tools</a></div></div></div>
+ <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 card-lift"><div class="card-body d-flex flex-column"><div class="rv-kicker">Ship operators</div><h3 class="h5 card-title mt-1">Correct a vessel record</h3><p class="card-text text-body-secondary">To correct a record now, email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a> or use the <a href="operators.html#specform-op-body">fillable PDF ship specification form</a>. Online submission is not open yet. Nothing is published until it is reviewed.</p><p class="card-text text-body-secondary">Available now: a <a href="operators.html#embed-instructions">Core profile embed</a> and <a href="data.html">data downloads</a>. A private operator API is planned.</p><a class="btn btn-outline-primary mt-auto" href="operators.html#specform-op-body">Fillable PDF form</a></div></div></div>
  <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 card-lift"><div class="card-body d-flex flex-column"><div class="rv-kicker">Educators &amp; the public</div><h3 class="h5 card-title mt-1">Meet the fleet</h3><p class="card-text text-body-secondary">Explore the world's research ships by country, size, and mission, and follow where science happens at sea.</p><a class="btn btn-outline-primary mt-auto stretched-link" href="vessels.html">Browse vessels</a></div></div></div>
 </div>
 
