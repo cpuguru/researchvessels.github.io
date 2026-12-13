@@ -1096,10 +1096,75 @@ const keptAll=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&document.getElem
 ok('turning cruise tracks off and on keeps All years and the all-years URL',!!keptAll,await disc());
 await gate('data/tracks/years/','pass');
 
+await gate('data/cruise_lines.json','hold');
+await gate('data/tracks/years/','block');
+await ev(`(()=>{
+  const X=${P};
+  X.S.cruiseP=null; X.S.cruiseAll=null; X.S.cruiseRecs=[];
+  X.forgetYear();
+  X.goAllYears({history:'replace'});
+  return true;
+})()`);
+const failedHeldLines=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='loading'&&document.getElementById('ly-tracks').checked&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('All years can fail while matched lines are still loading',!!failedHeldLines,await disc());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+const linesClearedAll=await waitFor(`!${P}.S.tracks&&${P}.S.sources.lines.state==='off'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length===0&&!document.getElementById('ly-tracks').checked`,15000);
+ok('turning cruise tracks off during a failed All years load clears matched lines',!!linesClearedAll,await disc());
+await release('data/cruise_lines.json','pass');
+await click('ly-tracks');
+const linesDuringFail=await waitFor(`${P}.S.allYears&&${P}.S.tracks&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('Cruise tracks unavailable')>=0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines are still available')>=0&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('turning cruise tracks back on restores matched lines while every year file is still failed',!!linesDuringFail,await disc());
+await gate('data/tracks/years/','pass');
+await click('mp-retry-year');
+const linesAfterYears=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).length===0&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines')>=0&&new URLSearchParams(location.search).get('year')==='all'`,120000);
+ok('All years Retry keeps the matched lines restored with cruise tracks',!!linesAfterYears,await disc());
+
+const widened=await ev(`(()=>{
+  const X=${P};
+  const run=(box)=>{X.setCruiseBox(box,{refit:false,panel:false,history:'skip'});X.widenBox();const b=X.S.box;return {w:b.w,e:b.e,s:b.s,n:b.n,cross:b.w>b.e}};
+  return {
+    nearly:run({w:2,e:0,s:10,n:20}),
+    dateline:run({w:170,e:-170,s:-20,n:20}),
+    wide:run({w:-176,e:176,s:-10,n:10})
+  };
+})()`);
+ok('widening a date-line box that is already almost worldwide uses the whole world',!!(widened&&widened.nearly&&widened.nearly.w===-180&&widened.nearly.e===180&&widened.nearly.s===5&&widened.nearly.n===25&&!widened.nearly.cross),widened&&widened.nearly);
+ok('widening a normal date-line box keeps the date-line span',!!(widened&&widened.dateline&&widened.dateline.w===165&&widened.dateline.e===-165&&widened.dateline.cross&&widened.dateline.s===-25&&widened.dateline.n===25),widened&&widened.dateline);
+ok('widening a normal box that reaches full width uses the whole world',!!(widened&&widened.wide&&widened.wide.w===-180&&widened.wide.e===180&&!widened.wide.cross&&widened.wide.s===-15&&widened.wide.n===15),widened&&widened.wide);
+
+await nav('map.html?tracks=off&year=2024',800);
+const aisOff=await waitFor(`!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.sources.year.state==='ready'&&!${P}.S.tracks&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(${P}.S.yearVids||[]).length>0&&!document.getElementById('ly-tracks').checked&&document.getElementById('ly-ais').checked`,40000);
+const coveredAis=await ev(`(()=>{
+  const X=${P};
+  const shown=new Set((X.S.aisFC.features||[]).map(f=>f.properties&&f.properties.v));
+  return (X.S.yearVids||[]).filter(v=>shown.has(v));
+})()`);
+ok('tracks off still draws AIS for ships that have annual tracks',!!(aisOff&&Array.isArray(coveredAis)&&coveredAis.length>0),{n:Array.isArray(coveredAis)?coveredAis.length:coveredAis});
+const coveredList=JSON.stringify(Array.isArray(coveredAis)?coveredAis:[]);
+await click('ly-tracks');
+const aisHidden=await waitFor(`(()=>{const X=${P};if(!X.S.tracks||X.S.yearBusy||X.S.sources.year.state!=='ready'||!X.S.aisFC||!X.S.aisFC.features.length)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>!shown.has(v))})()`,40000);
+ok('turning cruise tracks on hides AIS for ships that already have a track',!!aisHidden);
+await click('ly-tracks');
+const aisRestored=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning cruise tracks off brings AIS back for those ships',!!aisRestored);
+await click('ly-tracks');
+await waitFor(`${P}.S.tracks&&!${P}.S.yearBusy`,20000);
+await click('ly-depth');
+const aisByDepth=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.depth||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning on depth, which turns cruise tracks off, brings AIS back for those ships',!!aisByDepth);
+
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`
 window.__rvBootGate={};
 try{var raw=sessionStorage.getItem('rvBootGate'); if(raw)window.__rvBootGate=JSON.parse(raw)||{};}catch(e){}
 window.__rvBootOrig=window.fetch.bind(window);
+window.__rvBootWait=[];
+window.__rvBootRelease=function(){
+  window.__rvBootGate={};
+  try{sessionStorage.removeItem('rvBootGate')}catch(e){}
+  var waiters=window.__rvBootWait.splice(0);
+  waiters.forEach(function(fn){fn()});
+  return waiters.length;
+};
 window.fetch=function(input,init){
   var url=typeof input==='string'?input:(input&&input.url)||'';
   var gate=window.__rvBootGate||{};
@@ -1108,10 +1173,38 @@ window.fetch=function(input,init){
     var key=keys[i];
     if(!gate[key]||url.indexOf(key)<0)continue;
     if(gate[key]==='block')return Promise.resolve(new Response('no',{status:404,headers:{'Content-Type':'text/plain'}}));
+    if(gate[key]==='hold')return new Promise(function(resolve,reject){
+      window.__rvBootWait.push(function(){Promise.resolve(window.__rvBootOrig(input,init)).then(resolve,reject)});
+    });
   }
   return window.__rvBootOrig(input,init);
 };
 `});
+await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'hold'}))`);
+await nav('map.html',800);
+const indexHeld=await waitFor(`${P}&&${P}.S.sources.index.state==='loading'&&${P}.S.sources.year.state==='idle'&&document.getElementById('ly-tracks')`,20000);
+ok('the default map can hold the year index before cruise tracks are toggled',!!indexHeld);
+const genHeld=await ev(`${P}.S.yearGen`);
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+const duringHold=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.sources.year.state,gen:X.S.yearGen,years:(X.S.years||[]).length,tracks:X.S.tracks,all:X.S.allYears}})()`);
+ok('toggling cruise tracks while the index loads does not start a year',!!(duringHold&&duringHold.index==='loading'&&duringHold.year==='idle'&&duringHold.gen===genHeld&&duringHold.years===0&&duringHold.tracks===true&&!duringHold.all),duringHold);
+await ev(`window.__rvBootRelease()`);
+const indexReady=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!document.getElementById('map-year-prev').disabled&&!document.getElementById('map-year-next').disabled`,40000);
+ok('the index still fills the year list after a tracks toggle',!!indexReady,await ev(`({years:${P}&&${P}.S&&${P}.S.years&&${P}.S.years.length,year:${P}&&${P}.S&&${P}.S.year,prev:document.getElementById('map-year-prev')&&document.getElementById('map-year-prev').disabled})`));
+
+await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'hold'}))`);
+await nav('map.html?year=all',800);
+const allHeld=await waitFor(`String(location.pathname).endsWith('map.html')&&new URLSearchParams(location.search).get('year')==='all'&&${P}&&${P}.S.sources.index.state==='loading'&&${P}.S.urlAll===true`,20000);
+ok('a shared All years URL holds the year index',!!allHeld,await urlNow());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+const allDuring=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.year,all:X.S.allYears,url:location.search,tracks:X.S.tracks}})()`);
+ok('toggling cruise tracks keeps the All years URL while the index loads',!!(allDuring&&allDuring.index==='loading'&&allDuring.url.indexOf('year=all')>=0&&allDuring.tracks===true&&allDuring.url.indexOf('year=2024')<0),allDuring);
+await ev(`window.__rvBootRelease()`);
+const allKeptUrl=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&${P}.S.allYears&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'&&!document.getElementById('map-year-prev').disabled&&document.getElementById('map-year').getAttribute('data-year')==='all'`,40000);
+ok('the index still selects All years after a tracks toggle',!!allKeptUrl,await urlNow());
+
 await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'block'}))`);
 await nav('map.html?year=2099&ship=MV-0423#kept',600);
 const indexFailed=await waitFor(`String(location.pathname).endsWith('map.html')&&new URLSearchParams(location.search).get('year')==='2099'&&${P}&&${P}.S.sources.index.state==='failed'&&${P}.S.urlYear==='2099'&&!!document.getElementById('mp-retry-index')`,20000);

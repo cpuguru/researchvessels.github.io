@@ -918,7 +918,15 @@
       return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
     }
     if(S.tracks&&S.allYears&&(ysrc.state==='partial'||ysrc.state==='failed')){
-      if(ysrc.state==='failed')return pack('Cruise tracks unavailable. Retry.',{incomplete:true,retry:['year'],actions:['export']});
+      if(ysrc.state==='failed'){
+        const bits=['Cruise tracks unavailable. Retry.'];
+        retry.push('year');
+        if(lsrc.state==='ready')bits.push(nfmt(S.tracksFC&&S.tracksFC.features.length)+' simplified cruise lines are still available.');
+        else if(lsrc.state==='failed'){bits.push('Matched cruise lines unavailable. Retry.');retry.push('lines')}
+        else if(lsrc.state==='loading')bits.push('Loading matched cruise lines...');
+        if(S.ais&&(asrc.state==='failed'||asrc.state==='partial')){bits.push(aisLead());retry.push('ais')}
+        return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
+      }
       const miss=(ysrc.missingYears||[]).join(', ');
       let text=nfmt((S.trkRecs||[]).length)+' candidates from '+(ysrc.loaded||0)+' of '+(ysrc.expected||0)+' years. '+(miss||'Some years')+' unavailable.';
       retry.push('year');incomplete=true;
@@ -1068,7 +1076,10 @@
     const b=S.box;if(!b)return;
     const g=5,s=Math.max(-90,b.s-g),n=Math.min(90,b.n+g);
     let w=b.w,e=b.e;
-    if(b.w<=b.e){w=Math.max(-180,b.w-g);e=Math.min(180,b.e+g)}
+    if(b.w<=b.e){
+      w=Math.max(-180,b.w-g);e=Math.min(180,b.e+g);
+      if(w>e||(e-w)>=360){w=-180;e=180}
+    }else if((b.w-b.e)<=2*g){w=-180;e=180}
     else{w=b.w-g;if(w<-180)w+=360;e=b.e+g;if(e>180)e-=360}
     setCruiseBox(canonBox({w:w,e:e,n:n,s:s}),{refit:true,panel:true});
   }
@@ -1606,6 +1617,13 @@
     S.sources.year.state='loading';
     syncYearState();
     syncYear();
+    /* Tracks off clears matched lines. Turning them back on reaches this retry, so start lines when none are in flight. A lines request that is already running keeps its own req. */
+    const linesSt=S.sources.lines.state;
+    const linesP=(S.tracks&&(linesSt==='off'||linesSt==='idle'))?kickLines(my):null;
+    if(linesP){
+      const refresh=()=>{if(!liveGen(my)||req!==S.sources.year.req)return;publishAisView(my);publishTracks()};
+      linesP.then(refresh,refresh);
+    }
     renderStatus();
     return (async()=>{
       const still=[];
@@ -1768,10 +1786,25 @@
     S.platFC={type:'FeatureCollection',features:S.platRecs.filter(x=>x.k==='g'?S.gl:S.ar).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
     const src=S.map&&S.map.getSource('plat');if(src)src.setData(S.platFC);
   }
+  /* Cruise tracks hide AIS for ships that already have an annual track. Turning tracks off has to rebuild that view, or those ships disappear until reload. */
+  function hideCruiseTracks(){
+    S.tracks=false;
+    const el=$('ly-tracks');
+    if(el)el.checked=false;
+    S.sources.lines.req++;
+    S.sources.lines.state='off';
+    S.tracksFC=emptyFC();
+    publishAisView(null);
+    publishTracks();
+  }
   function oneAtATime(id){
     /* "Added one at a time": turning on one optional layer turns the other optional layers off. */
     const map={depth:'ly-depth',tracks:'ly-tracks',plat:'ly-plat'};
-    for(const k of Object.keys(map)){if(k===id||!S[k])continue;S[k]=false;$(map[k]).checked=false;applyOptional(k)}
+    for(const k of Object.keys(map)){
+      if(k===id||!S[k])continue;
+      if(k==='tracks')hideCruiseTracks();
+      else{S[k]=false;$(map[k]).checked=false;applyOptional(k)}
+    }
   }
   function applyOptional(k){
     if(k==='depth')setVis(['gebco'],S.depth);
@@ -1802,16 +1835,19 @@
       S.tracks=ev.target.checked;
       if(S.tracks){
         oneAtATime('tracks');
-        const st=S.sources.year.state;
-        if(st==='idle'||st==='failed'){
-          if(S.allYears)retryFailedYears();
-          else goYear(S.year,{history:'replace'});
-        }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
-      }else{
-        S.sources.lines.req++;
-        S.sources.lines.state='off';
-        S.tracksFC=emptyFC();
-      }
+        /* An index request still in flight owns yearGen. Starting a year here would drop that response and replace a shared All years URL. */
+        if(S.sources.index.state!=='loading'){
+          const st=S.sources.year.state;
+          if(st==='idle'||st==='failed'){
+            /* Failed All years retries the year files. That retry starts matched lines when they are off. */
+            if(S.allYears)retryFailedYears();
+            else goYear(S.year,{history:'replace'});
+          }else{
+            publishAisView(S.yearGen);
+            kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+          }
+        }
+      }else hideCruiseTracks();
       applyOptional('tracks');
     });
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
