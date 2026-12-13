@@ -4,9 +4,10 @@
    and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json.
    Uncrewed platforms load when that layer is on, including from ?layer=uncrewed.
    Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
-   ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?ship=MV-####, ?vessel=MV-####, and ?day=YYYY-MM-DD.
-   A link that needs the previous map (US waters year, a cruise id, a drawn box, a camera,
-   a month window, or #cm-year / #cm-ship) is sent to /map_classic.html with the same query and hash.
+   ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, and ?day=YYYY-MM-DD.
+   ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
+   (US waters year, a cruise id, a drawn box, a camera, a month window, or #cm-year / #cm-ship) is sent to
+   /map_classic.html with the same query and hash.
    MapLibre GL JS 5.x: built-in GeoJSON clustering, globe projection. No build step, no other libraries.
    Security: every file is treated as untrusted. Records are rebuilt with validated ids, numbers and dates.
    DOM text is set with RV.h (text nodes) or textContent only; links go through RV.safeUrl inside RV.h.
@@ -96,6 +97,7 @@
     showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
     globe:false,spin:false,selected:-1,area:null,
     year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
+    allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
     aisAll:null,aisFC:null,platRecs:[],platFC:null,
     daily:null,dailyP:null,day:-1,playing:false,speed:7,lastFrame:0,acc:0,
@@ -232,6 +234,7 @@
       map.addLayer({id:'day-trail',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2.2,'line-opacity':0.95}});
       map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,'icon-image':'ic-d','icon-allow-overlap':true,'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
     }
+    restoreChunks();
     if(S.globe)setProj();
     if(S.day>=0)renderDay();
   }
@@ -591,32 +594,49 @@
     }
     return parts;
   }
-  /* Same destination as the ?year=all handoff in needsClassic: /map_classic.html plus that query. */
-  const CLASSIC_ALL_YEARS='/map_classic.html?year=all';
-  const CLASSIC_ALL_LABEL='All years (opens classic map)';
+  const ALL_LABEL='All years';
   function syncYear(){
-    const years=S.years,i=years.indexOf(S.year);
+    const years=S.years,all=!!S.allYears,i=all?-1:years.indexOf(S.year);
     const val=$('map-year-value'),note=$('map-year-note'),prev=$('map-year-prev'),next=$('map-year-next'),bar=$('map-year');
-    const handoff=!!(years.length&&i===years.length-1);
-    if(val)val.textContent=S.year||'';
-    if(prev)prev.disabled=!years.length||i<=0;
+    const hand=!!(!all&&years.length&&i===years.length-1);
+    if(val)val.textContent=all?ALL_LABEL:(S.year||'');
+    if(prev)prev.disabled=!years.length||(!all&&i<=0);
     if(next){
-      next.disabled=!years.length||i<0;
-      const label=handoff?CLASSIC_ALL_LABEL:'Next year';
+      next.disabled=all||!years.length||i<0;
+      const label=hand?ALL_LABEL:'Next year';
       next.setAttribute('aria-label',label);
-      if(handoff)next.setAttribute('title',label);else next.removeAttribute('title');
+      if(hand)next.setAttribute('title',label);else next.removeAttribute('title');
     }
-    if(note)note.textContent=S.yearBusy?'Loading':(S.yearFail?'Could not load':'');
+    if(note){
+      if(all&&S.yearBusy)note.textContent='Loading '+(S.yearDone||0)+' of '+(S.yearTotal||years.length||0);
+      else note.textContent=S.yearBusy?'Loading':(S.yearFail?'Could not load':'');
+    }
     if(bar){
       if(S.yearBusy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
-      bar.setAttribute('data-year',S.year||'');
+      bar.setAttribute('data-year',all?'all':(S.year||''));
     }
   }
   function put(id,fc){const src=S.map&&S.map.getSource(id);if(src)src.setData(fc||emptyFC())}
-  function applyTracksVis(){setVis(['trk-case','trk','tracks-case','tracks'],S.tracks)}
+  function chunkLayerIds(){
+    const ids=[],layers=S.map&&S.map.getStyle()?S.map.getStyle().layers:[];
+    for(const layer of layers||[])if(String(layer.id||'').indexOf('trk-all-')===0)ids.push(layer.id);
+    return ids;
+  }
+  function applyTracksVis(){setVis(['trk-case','trk','tracks-case','tracks'].concat(chunkLayerIds()),S.tracks)}
   function applyAisVis(){setVis(['aisg-case','aisg'],!!(S.ais&&S.aisFC&&S.aisFC.features.length))}
   function trackStatus(){
     if(!S.tracks)return;
+    if(S.allYears){
+      const n=S.trkRecs?S.trkRecs.length:0;
+      if(S.yearBusy&&!n){$('mp-layer-status').textContent='Loading cruise tracks for all years...';return}
+      const c=S.tracksFC?S.tracksFC.features.length:0,a=S.aisFC?S.aisFC.features.length:0;
+      let msg=n.toLocaleString('en-US')+' cruise tracks for all years (R2R, NCEI, and JASADCP where those years have them).';
+      if(c)msg+=' '+c.toLocaleString('en-US')+' simplified cruise lines.';
+      if(a)msg+=' '+a.toLocaleString('en-US')+' AIS day lines for ships without a cruise track in the AIS window.';
+      else if(!S.yearBusy&&S.ais&&S.aisAll)msg+=' No AIS day lines. Worldwide AIS covers 9 Aug 2021 to 17 Apr 2025.';
+      $('mp-layer-status').textContent=msg;
+      return;
+    }
     if(S.yearBusy&&!(S.trkFC&&S.trkFC.features.length)){$('mp-layer-status').textContent='Loading cruise tracks for '+S.year+'...';return}
     const n=S.trkFC?S.trkFC.features.length:0,c=S.tracksFC?S.tracksFC.features.length:0,a=S.aisFC?S.aisFC.features.length:0;
     let msg=n.toLocaleString('en-US')+' cruise tracks for '+S.year+' (R2R, NCEI, and JASADCP where that year has them).';
@@ -689,6 +709,7 @@
     return S.cruiseP;
   }
   function filterCruise(year){
+    if(year==='all'){S.tracksRecs=S.cruiseRecs||[];return {type:'FeatureCollection',features:(S.cruiseAll||[]).slice()}}
     const features=[];
     for(const f of (S.cruiseAll||[])){
       const rec=S.cruiseRecs[f.properties.k];
@@ -718,9 +739,53 @@
     }
     return {type:'FeatureCollection',features};
   }
+  function datesOverlapAis(dates){
+    const m=String(dates||'').match(/\d{4}-\d{2}-\d{2}/g);
+    if(!m||!m.length)return false;
+    const a=m[0],b=m[m.length-1],lo=a<b?a:b,hi=a<b?b:a;
+    return lo<=AIS_HI&&hi>=AIS_LO;
+  }
+  function filterAisAll(covered){
+    const features=[],skip=new Set(covered||[]);
+    for(const f of (S.aisAll||[])){
+      if(!f||f.type!=='Feature')continue;
+      const p=f.properties||{},vid=String(p.vid||'');
+      if(p.kind!=='track'||!VID.test(vid)||skip.has(vid))continue;
+      const a=String(p.start||'').slice(0,10),b=String(p.end||'').slice(0,10);
+      if(!DAY.test(a))continue;
+      const end=DAY.test(b)?b:a;
+      if(end<AIS_LO||a>AIS_HI)continue;
+      const g=f.geometry;if(!g||g.type!=='MultiLineString')continue;
+      features.push({type:'Feature',properties:{v:vid,a,b},geometry:g});
+      if(features.length>=20000)break;
+    }
+    return {type:'FeatureCollection',features};
+  }
+  function clearChunks(){
+    S.allChunkFCs=[];
+    const map=S.map;if(!map||!map.getStyle())return;
+    const ids=(map.getStyle().layers||[]).map(l=>l.id);
+    for(const id of ids){if(id.indexOf('trk-all-')===0&&map.getLayer(id))map.removeLayer(id)}
+    const srcs=Object.keys(map.getStyle().sources||{});
+    for(const id of srcs){if(id.indexOf('trk-all-')===0&&map.getSource(id))map.removeSource(id)}
+  }
+  function addChunkLayers(i,fc){
+    const map=S.map;if(!map||!map.getStyle()||!fc)return;
+    const id='trk-all-'+i;
+    if(!map.getSource(id))map.addSource(id,{type:'geojson',data:fc});
+    else map.getSource(id).setData(fc);
+    const vis=S.tracks?'visible':'none';
+    const before=map.getLayer('tracks-case')? 'tracks-case':undefined;
+    if(!map.getLayer(id+'-case'))map.addLayer({id:id+'-case',type:'line',source:id,layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#ffffff','line-width':3.8,'line-opacity':0.92}},before);
+    if(!map.getLayer(id))map.addLayer({id:id,type:'line',source:id,layout:{visibility:vis,'line-join':'round','line-cap':'round'},paint:{'line-color':'#7b2cbf','line-width':1.6,'line-opacity':0.95}},before);
+    bindTrkLayer(id);
+  }
+  function restoreChunks(){(S.allChunkFCs||[]).forEach((fc,i)=>addChunkLayers(i,fc))}
   function goYear(year){
     if(S.years.length&&S.years.indexOf(year)<0)return Promise.resolve();
-    S.year=year;const my=++S.yearGen;S.yearBusy=true;S.yearFail=false;syncYear();
+    const my=++S.yearGen;
+    S.allYears=false;clearChunks();
+    S.year=year;S.yearBusy=true;S.yearFail=false;syncYear();
     if(S.tracks)$('mp-layer-status').textContent='Loading cruise tracks for '+year+'...';
     return Promise.all([loadYear(year),ensureCruiseLines().catch(()=>null),ensureAis()]).then(([pack])=>{
       if(my!==S.yearGen)return;
@@ -732,10 +797,90 @@
       $('mp-layer-status').textContent='Cruise tracks could not load.';
     }).then(()=>{if(my!==S.yearGen)return;S.yearBusy=false;syncYear();publishTracks()});
   }
+  function goAllYears(){
+    const years=S.years;if(!years.length)return Promise.resolve();
+    const my=++S.yearGen;
+    S.allYears=true;S.yearBusy=true;S.yearFail=false;S.yearDone=0;S.yearTotal=years.length;
+    clearChunks();
+    S.trkFC=emptyFC();S.trkRecs=[];S.aisFC=emptyFC();
+    syncYear();
+    if(S.tracks)$('mp-layer-status').textContent='Loading cruise tracks for all years...';
+    const cruiseP=ensureCruiseLines().catch(()=>null);
+    const aisP=ensureAis();
+    const sleep0=()=>new Promise(r=>setTimeout(r,0));
+    return (async()=>{
+      await cruiseP;
+      if(my!==S.yearGen)return;
+      S.tracksFC=filterCruise('all');
+      publishTracks();
+      const pending=[];
+      let started=0;
+      const pump=()=>{
+        while(pending.length<2&&started<years.length){
+          const i=started++;
+          const y=years[i];
+          pending.push(loadYear(y).then(pack=>({i,y,pack}),()=>({i,y,pack:null})));
+        }
+      };
+      pump();
+      const got=new Map();
+      const recs=[];
+      const covered=new Set();
+      let chunk=[];
+      let failed=0;
+      let next=0;
+      while(next<years.length){
+        if(my!==S.yearGen)return;
+        if(!got.has(next)){
+          const item=await pending.shift();
+          if(!item)break;
+          got.set(item.i,item);
+          pump();
+          continue;
+        }
+        const item=got.get(next);
+        got.delete(next);
+        const pack=item.pack;
+        if(!pack||!pack.ok)failed++;
+        else{
+          const feats=pack.fc.features;
+          for(let j=0;j<feats.length;j++){
+            const srcR=pack.recs[j]||{};
+            const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||''};
+            recs.push(rec);
+            const dated=/\d{4}-\d{2}-\d{2}/.test(rec.dates);
+            if(datesOverlapAis(rec.dates)||(!dated&&item.y>='2021'&&item.y<='2025'))covered.add(rec.v);
+            chunk.push({type:'Feature',id:rec.k,properties:{k:rec.k,src:rec.src},geometry:feats[j].geometry});
+          }
+        }
+        next++;
+        S.yearDone=next;
+        syncYear();
+        if(chunk.length&&(chunk.length>=1200||next===years.length)){
+          S.allChunkFCs.push({type:'FeatureCollection',features:chunk});
+          addChunkLayers(S.allChunkFCs.length-1,S.allChunkFCs[S.allChunkFCs.length-1]);
+          chunk=[];
+          S.trkRecs=recs;
+          publishTracks();
+          await sleep0();
+        }
+      }
+      if(my!==S.yearGen)return;
+      await aisP.catch(()=>null);
+      if(my!==S.yearGen)return;
+      S.aisFC=filterAisAll(covered);
+      S.trkRecs=recs;
+      S.yearFail=!recs.length&&failed===years.length;
+      S.yearBusy=false;
+      syncYear();
+      publishTracks();
+    })();
+  }
   function stepYear(dir){
     const years=S.years;if(!years.length)return;
+    if(S.allYears){if(dir<0)goYear(years[years.length-1]);return}
     const i=years.indexOf(S.year);if(i<0)return;
-    if(dir>0&&i===years.length-1){location.assign(CLASSIC_ALL_YEARS);return}
+    if(dir>0&&i===years.length-1){goAllYears();return}
     const n=i+dir;if(n<0||n>=years.length)return;
     if(years[n]!==S.year)goYear(years[n]);
   }
@@ -752,6 +897,7 @@
   function bootTracks(){
     loadIndex().then(years=>{
       S.years=years;
+      if(S.urlAll){syncYear();goAllYears();return}
       if(S.urlYear){
         if(S.years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
         S.year=S.urlYear;
@@ -850,6 +996,19 @@
   }
 
   /* ---------- map events ---------- */
+  function bindTrkLayer(id){
+    const map=S.map;if(!map)return;
+    if(!map.__trkBound)map.__trkBound=Object.create(null);
+    if(map.__trkBound[id])return;
+    map.__trkBound[id]=1;
+    map.on('mousemove',id,e=>{
+      const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];
+      map.getCanvas().style.cursor='pointer';
+      showTip(e.point,[(t.id?('Cruise '+t.id):'Cruise track')+(o?', '+o.n:''),TRK_SRC[t.src]||'Cruise track',t.dates||''].filter(Boolean));
+    });
+    map.on('mouseleave',id,()=>{map.getCanvas().style.cursor='';hideTip()});
+    map.on('click',id,e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
+  }
   function bindMapEvents(){
     const map=S.map;
     const ptr=on=>{map.getCanvas().style.cursor=on?'pointer':''};
@@ -859,17 +1018,15 @@
     map.on('mousemove','day-pt',e=>{const f=e.features&&e.features[0];if(!f)return;const o=S.rows[f.properties.i];ptr(true);showTip(e.point,[o?o.n:'Ship',dayLabel(S.day)])});
     map.on('mousemove','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];ptr(true);
       showTip(e.point,['Cruise '+t.id+(o?', '+o.n:''),fmtDay(t.a)+(t.b&&t.b!==t.a?' to '+fmtDay(t.b):'')+', match level '+t.lv])});
-    map.on('mousemove','trk',e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];if(!t)return;const o=S.byId[t.v];ptr(true);
-      showTip(e.point,[(t.id?('Cruise '+t.id):'Cruise track')+(o?', '+o.n:''),TRK_SRC[t.src]||'Cruise track',t.dates||''].filter(Boolean))});
+    bindTrkLayer('trk');
     map.on('mousemove','aisg',e=>{const f=e.features&&e.features[0];const p=f&&f.properties;if(!p)return;const o=S.byId[p.v];ptr(true);
       showTip(e.point,[o?o.n:'Research ship','AIS position data',fmtDay(p.a)+(p.b&&p.b!==p.a?' to '+fmtDay(p.b):'')])});
     map.on('mousemove','plat-pt',e=>{const f=e.features&&e.features[0];const x=f&&S.platRecs[f.properties.j];if(!x)return;ptr(true);showTip(e.point,[x.name,(x.k==='g'?'Glider':'Argo float')+(x.day?', last report '+fmtDay(x.day.slice(0,10)):'')])});
     map.on('mousemove','plat-cl',e=>{const f=e.features&&e.features[0];if(!f)return;ptr(true);showTip(e.point,[f.properties.point_count+' uncrewed platforms','Click to zoom in'])});
-    for(const id of ['pt','cl','day-pt','tracks','trk','aisg','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
+    for(const id of ['pt','cl','day-pt','tracks','aisg','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
     map.on('click','pt',e=>{const f=e.features&&e.features[0];if(f)openShip(f.properties.i)});
     map.on('click','day-pt',e=>{const f=e.features&&e.features[0];if(f&&f.properties.i>=0)openShip(f.properties.i)});
     map.on('click','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
-    map.on('click','trk',e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
     map.on('click','aisg',e=>{const f=e.features&&e.features[0];const o=f&&S.byId[f.properties.v];if(o)openShip(o.i)});
     map.on('click','cl',async e=>{
       const f=e.features&&e.features[0];if(!f)return;
@@ -900,7 +1057,7 @@
   function needsClassic(q){
     for(const k of q.keys()){if(CLASSIC_KEYS.has(String(k).toLowerCase()))return true}
     const y=q.get('year');
-    if(y!=null&&/^(all|\*|any)$/i.test(String(y).trim()))return true;
+    if(y!=null&&/^(\*|any)$/i.test(String(y).trim()))return true;
     const h=String(location.hash||'');
     return h==='#cm-year'||h==='#cm-ship';
   }
@@ -914,8 +1071,9 @@
     if(layer==='uncrewed'||un===1)plat=true;
     if(un===0)plat=false;
     const yearRaw=q.get('year');
-    let year='';
-    if(yearRaw!=null&&/^\d{4}$/.test(String(yearRaw).trim())){
+    let year='',allYears=false;
+    if(yearRaw!=null&&/^all$/i.test(String(yearRaw).trim()))allYears=true;
+    else if(yearRaw!=null&&/^\d{4}$/.test(String(yearRaw).trim())){
       const n=+String(yearRaw).trim();
       if(n>=1900&&n<=2200)year=String(yearRaw).trim();
     }
@@ -923,7 +1081,7 @@
     let ship='';
     if(shipRaw!=null&&VID.test(String(shipRaw).trim()))ship=String(shipRaw).trim();
     else if(vesselRaw!=null&&VID.test(String(vesselRaw).trim()))ship=String(vesselRaw).trim();
-    return {tracks,plat,year,ship};
+    return {tracks,plat,year,ship,allYears};
   }
   /* ---------- frame, disclosures, boot ---------- */
   /* Phone: the layers list starts collapsed. mp-open shows that list on a phone. mp-shut hides it on a wider screen. */
@@ -986,7 +1144,8 @@
     const share=readShare(q0);
     if(share.tracks!=null)S.tracks=share.tracks;
     if(share.plat!=null)S.plat=share.plat;
-    if(share.year){S.year=share.year;S.urlYear=share.year}
+    if(share.allYears)S.urlAll=true;
+    else if(share.year){S.year=share.year;S.urlYear=share.year}
     S.shareShip=share.ship;
     syncMapChrome();
     const mq=window.matchMedia(NARROW);
@@ -1036,7 +1195,7 @@
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,fitFrame,syncMapChrome,basemapStyle};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

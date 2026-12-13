@@ -67,7 +67,7 @@ ok('that year draws track lines',(await drawn('trk'))>0);
 await ev(`${P}.goYear(${JSON.stringify(ends.z)})`);
 await waitFor(`${P}.S.year===${JSON.stringify(ends.z)}&&!${P}.S.yearBusy`,20000);
 ok('Next stays enabled at the newest year',await ev(`!document.getElementById('map-year-next').disabled&&!document.getElementById('map-year-prev').disabled&&document.getElementById('map-year-value').textContent===${JSON.stringify(ends.z)}`));
-ok('Next at the newest year is labelled All years (opens classic map)',await ev(`(()=>{const b=document.getElementById('map-year-next');return b.getAttribute('aria-label')==='All years (opens classic map)'&&b.title==='All years (opens classic map)'})()`));
+ok('Next at the newest year is labelled All years',await ev(`(()=>{const b=document.getElementById('map-year-next');return b.getAttribute('aria-label')==='All years'&&b.title==='All years'})()`));
 await ev(`${P}.goYear('2024')`);
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
@@ -299,12 +299,7 @@ ok('430px: controls sit under the map and do not cover it or the attribution',la
 /* Share links the new map can apply, and old-map links that must land on map_classic.html. */
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);
-const waitUrl=async(pred,ms=12000)=>{const t0=Date.now();let last=null;while(Date.now()-t0<ms){last=await urlNow();if(last&&pred(last))return last;await sleep(200)}return last};
-const newestYear=await ev(`${P}.S.years[${P}.S.years.length-1]`);
-await ev(`${P}.goYear(${JSON.stringify(newestYear)})`);
-await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.yearBusy`,20000);
-await click('map-year-next');
-const allYearsHandoff=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&u.search==='?year=all',20000);
+const waitUrl=async(pred,ms=12000)=>{const t0=Date.now();let last=null;while(Date.now()-t0<ms){last=await urlNow();if(last&&pred(last))return last;await sleep(200)}return null};
 const layerState=()=>ev(`(()=>{const m=${P}&&${P}.S&&${P}.S.map;const vis=id=>m&&m.getLayer(id)?m.getLayoutProperty(id,'visibility'):'';return {tracks:!!(document.getElementById('ly-tracks')&&document.getElementById('ly-tracks').checked),plat:!!(document.getElementById('ly-plat')&&document.getElementById('ly-plat').checked),trk:vis('trk'),platVis:vis('plat-pt'),year:(document.getElementById('map-year-value')||{}).textContent||'',panel:!document.getElementById('mp-panel').hidden,title:(document.getElementById('mp-panel-title')||{}).textContent||'',trkN:${P}&&${P}.S&&${P}.S.trkFC?${P}.S.trkFC.features.length:0,platN:${P}&&${P}.S&&${P}.S.platFC?${P}.S.platFC.features.length:0}})()`);
 await nav('map.html?layer=tracks',800);
 await waitFor(`${P}&&${P}.S.tracks&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!${P}.S.yearBusy`,40000);
@@ -360,18 +355,43 @@ ok('?cruise= opens the previous map',!!land,land);
 await nav('map.html?bbox=-76,36,-72,40',400);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/bbox=/.test(u.search||''));
 ok('?bbox= opens the previous map',!!land,land);
-await nav('map.html?year=all',400);
-land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=all/.test(u.search||''));
-ok('?year=all opens the previous map',!!land,land);
-const yearAllRedirect=land;
-ok('Next at the newest year opens the same classic All years URL as ?year=all',
-  allYearsHandoff&&yearAllRedirect
-  &&String(allYearsHandoff.path||'').endsWith('map_classic.html')
-  &&allYearsHandoff.search==='?year=all'
-  &&(allYearsHandoff.hash||'')===(yearAllRedirect.hash||'')
-  &&allYearsHandoff.path===yearAllRedirect.path
-  &&allYearsHandoff.search===yearAllRedirect.search,
-  {allYearsHandoff,yearAllRedirect});
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.years.length&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+const newestYear=await ev(`${P}.S.years[${P}.S.years.length-1]`);
+await ev(`${P}.goYear(${JSON.stringify(newestYear)})`);
+await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.allYears&&!${P}.S.yearBusy`,20000);
+await click('map-year-next');
+let sawAllLoading=false;
+{
+  const t0=Date.now();
+  let ready=null;
+  while(Date.now()-t0<90000){
+    const s=await ev(`(()=>{const note=document.getElementById('map-year-note');return {busy:${P}.S.yearBusy,all:${P}.S.allYears,note:note?note.textContent:'',n:(${P}.S.trkRecs||[]).length,layer:!!(${P}.S.map&&${P}.S.map.getLayer('trk-all-0')),path:location.pathname,year:document.getElementById('map-year-value').textContent,nextOff:document.getElementById('map-year-next').disabled,prevOff:document.getElementById('map-year-prev').disabled,argo:document.getElementById('ly-ar').checked,marble:!!(${P}.S.map&&${P}.S.map.getLayer('bm-imagery'))}})()`);
+    if(s&&/^Loading \d+ of \d+$/.test(s.note||''))sawAllLoading=true;
+    if(s&&s.all&&!s.busy&&s.n>2000&&s.layer){ready=s;break}
+    await sleep(200);
+  }
+  ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready);
+  ok('All years shows a loading count while year files arrive',sawAllLoading);
+  ok('All years draws more cruise tracks than one year',!!(ready&&ready.n>2000),ready&&ready.n);
+}
+await click('map-year-prev');
+await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+ok('Previous from All years returns to the newest year',await ev(`${P}.S.year===${JSON.stringify(newestYear)}&&document.getElementById('map-year-value').textContent===${JSON.stringify(newestYear)}&&document.getElementById('map-year-next').getAttribute('aria-label')==='All years'&&!document.getElementById('map-year-next').disabled&&String(location.pathname).endsWith('map.html')`));
+await nav('map.html?year=all',800);
+{
+  const t0=Date.now();
+  let ready=null;
+  while(Date.now()-t0<90000){
+    const s=await ev(`(()=>{if(!${P}||!${P}.S)return null;return {busy:${P}.S.yearBusy,all:${P}.S.allYears,n:(${P}.S.trkRecs||[]).length,path:location.pathname,search:location.search,year:document.getElementById('map-year-value')?document.getElementById('map-year-value').textContent:''}})()`);
+    if(s&&s.all&&!s.busy&&s.n>2000){ready=s;break}
+    await sleep(250);
+  }
+  ok('?year=all stays on the Ship map and selects All years',ready&&String(ready.path||'').endsWith('map.html')&&ready.search==='?year=all'&&ready.year==='All years',ready);
+}
+await nav('map.html?year=*',400);
+land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=\*/.test(u.search||''));
+ok('?year=* still opens the previous map',!!land,land);
 await nav('map.html?year=2099',800);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||''),20000);
 ok('a track year the new map does not have opens the previous map',!!land,land);
