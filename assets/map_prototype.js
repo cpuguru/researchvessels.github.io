@@ -863,7 +863,10 @@
     const b=S.box;if(!b)return;
     const g=5,s=Math.max(-90,b.s-g),n=Math.min(90,b.n+g);
     let w=b.w,e=b.e;
-    if(b.w<=b.e){w=Math.max(-180,b.w-g);e=Math.min(180,b.e+g)}
+    if(b.w<=b.e){
+      w=Math.max(-180,b.w-g);e=Math.min(180,b.e+g);
+      if(w>e||(e-w)>=360){w=-180;e=180}
+    }else if((b.w-b.e)<=2*g){w=-180;e=180}
     else{w=b.w-g;if(w<-180)w+=360;e=b.e+g;if(e>180)e-=360}
     setCruiseBox(canonBox({w:w,e:e,n:n,s:s}),{refit:true,panel:true});
   }
@@ -1579,11 +1582,14 @@
       S.tracks=ev.target.checked;
       if(S.tracks){
         oneAtATime('tracks');
-        const st=S.sources.year.state;
-        if(st==='idle'||st==='failed'){
-          if(S.allYears)retryFailedYears();
-          else goYear(S.year,{history:'replace'});
-        }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+        /* An index request still in flight owns yearGen. Starting a year here would drop that response and replace a shared All years URL. */
+        if(S.sources.index.state!=='loading'){
+          const st=S.sources.year.state;
+          if(st==='idle'||st==='failed'){
+            if(S.allYears)retryFailedYears();
+            else goYear(S.year,{history:'replace'});
+          }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+        }
       }else{
         S.sources.lines.req++;
         S.sources.lines.state='off';
