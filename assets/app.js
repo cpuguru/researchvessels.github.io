@@ -752,6 +752,7 @@
     throw last||new Error('fetch failed');
   }
   let aisgManP=null;
+  function aisgForget(){aisgManP=null}
   async function loadAisgManifest(){
     if(!aisFetchOk())return null;
     if(!aisgManP)aisgManP=(async()=>{
@@ -779,10 +780,10 @@
   async function aisgLoadAll(opt){
     const signal=opt&&opt.signal,onProgress=opt&&opt.onProgress;
     const man=await loadAisgManifest();
-    if(!man||!man.vessels)return {features:[],failed:0,total:0,ids:[]};
+    if(!man||!man.vessels)return {features:[],failed:0,missing:0,total:0,ids:[],reason:'manifest'};
     const ids=Object.keys(man.vessels).filter(id=>AIS_VID.test(id)&&own(man.vessels,id));
     const features=[];
-    let failed=0,done=0,cursor=0;
+    let failed=0,missing=0,done=0,cursor=0;
     const n=ids.length;
     const worker=async()=>{
       while(cursor<n){
@@ -791,17 +792,18 @@
         try{
           const fc=await aisgLoad(id,{signal});
           if(fc&&Array.isArray(fc.features))features.push.apply(features,fc.features);
+          else missing++;
         }catch(err){
           if(signal&&signal.aborted||(err&&err.name==='AbortError'))return;
           failed++;
         }
         done++;
-        if(typeof onProgress==='function')onProgress(done,n,failed);
+        if(typeof onProgress==='function')onProgress(done,n,failed,missing);
       }
     };
     await Promise.all(Array.from({length:Math.min(4,n)||0},worker));
     if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}
-    return {features,failed,total:n,ids};
+    return {features,failed,missing,total:n,ids};
   }
   /* Expedition list for ships whose tracks come from a non-R2R source (data/expeditions_<id>.js sets
      window.RV_EXPEDITIONS[id] = {fields, rows}). Untrusted: every cell coerced to a short plain string;
@@ -861,5 +863,5 @@
     return map;
   }
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,registryFilled,REGISTRY_FIELD_COUNT,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgForget,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,registryFilled,REGISTRY_FIELD_COUNT,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
 })();

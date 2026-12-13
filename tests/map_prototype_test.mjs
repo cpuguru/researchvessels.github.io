@@ -692,6 +692,405 @@ if(listed){
 await nav('map.html?bbox=-71.3,32.8,-55.8,41.9&year=2024',400);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/bbox=/.test(u.search||'')&&/year=2024/.test(u.search||''));
 ok('?bbox= still opens the previous map when a year is also set',!!land,land);
+
+/* Failed and stale loads. Each source fails on its own, a retry clears that message, and a slow year cannot overwrite a newer one. */
+await viewport(1366,900,false);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0`,40000);
+await ev(`(()=>{
+  if(!window.__rvGateOrig)window.__rvGateOrig=window.fetch.bind(window);
+  window.__rvGate=window.__rvGate||{};
+  window.__rvRelease=function(key,mode){
+    const g=window.__rvGate[key];if(!g)return 0;
+    g.mode=mode==='fail'?'fail':'pass';
+    const waiters=g.waiters||[];g.waiters=[];
+    waiters.forEach(fn=>fn());
+    return waiters.length;
+  };
+  window.fetch=function(input,init){
+    const url=typeof input==='string'?input:(input&&input.url)||'';
+    const keys=Object.keys(window.__rvGate);
+    for(let i=0;i<keys.length;i++){
+      const key=keys[i],g=window.__rvGate[key];
+      if(!g||url.indexOf(key)<0)continue;
+      if(g.mode==='block')return Promise.resolve(new Response('no',{status:g.status||404,headers:{'Content-Type':'text/plain'}}));
+      if(g.mode==='bad')return Promise.resolve(new Response('not-json',{status:200,headers:{'Content-Type':'text/plain'}}));
+      if(g.mode==='hold')return new Promise((resolve,reject)=>{
+        (g.waiters=g.waiters||[]).push(()=>{
+          const finish=()=>{g.done=(g.done||0)+1};
+          if(g.mode==='fail'){finish();resolve(new Response('no',{status:404,headers:{'Content-Type':'text/plain'}}));return}
+          Promise.resolve(window.__rvGateOrig(input,init)).then(res=>{finish();resolve(res)},err=>{finish();reject(err)});
+        });
+      });
+    }
+    return window.__rvGateOrig(input,init);
+  };
+  return true;
+})()`);
+const gate=(key,mode)=>ev(`window.__rvGate[${JSON.stringify(key)}]={mode:${JSON.stringify(mode)},status:404,waiters:[]}`);
+const release=(key,mode)=>ev(`window.__rvRelease(${JSON.stringify(key)},${JSON.stringify(mode)})`);
+const disc=()=>ev(`(()=>{
+  const X=${P},st=document.getElementById('mp-layer-status'),note=document.getElementById('ly-ais-note'),box=document.getElementById('mp-box-msg');
+  const r=X.formatDiscovery();
+  return {
+    status:st?st.textContent:'',note:note&&!note.hidden?note.textContent:'',box:box?box.textContent:'',
+    year:X.S.year,busy:X.S.yearBusy,all:X.S.allYears,
+    trk:(X.S.trkFC&&X.S.trkFC.features.length)||0,recs:(X.S.trkRecs||[]).length,
+    lines:X.S.sources.lines.state,ais:X.S.sources.ais.state,yearSt:X.S.sources.year.state,index:X.S.sources.index.state,
+    missing:(X.S.sources.year.missingYears||[]).slice(),
+    text:r.text,incomplete:!!r.incomplete,retry:(r.retry||[]).slice(),
+    aisN:(X.S.aisFC&&X.S.aisFC.features.length)||0,lineN:(X.S.tracksFC&&X.S.tracksFC.features.length)||0,
+    retryBtn:!!document.getElementById('mp-retry-year')||!!document.getElementById('mp-retry-lines')||!!document.getElementById('mp-retry-ais')||!!document.getElementById('mp-retry-index'),
+    yearBtn:!!document.getElementById('mp-retry-year'),
+    linesBtn:!!document.getElementById('mp-retry-lines'),
+    aisBtn:!!document.getElementById('mp-retry-ais'),
+    indexBtn:!!document.getElementById('mp-retry-index'),
+    exportBtn:(document.getElementById('mp-src-export')||{}).textContent||''
+  };
+})()`);
+const yHold=await ev(`${P}.S.years.indexOf('2018')>=0?'2018':${P}.S.years[0]`);
+const prevCount=await ev(`${P}.S.trkFC.features.length`);
+await gate('data/tracks/years/'+yHold+'.js','hold');
+await ev(`(${P}.forgetYear(${JSON.stringify(yHold)}), ${P}.goYear(${JSON.stringify(yHold)},{history:'skip'}), true)`);
+let loading=null;
+{
+  const t0=Date.now();
+  while(Date.now()-t0<15000){
+    loading=await disc();
+    if(loading&&loading.status==='Loading '+yHold+' cruise tracks...'&&loading.recs===0&&loading.busy)break;
+    await sleep(100);
+  }
+}
+ok('a held year file says it is loading and drops the previous count',!!(loading&&loading.status==='Loading '+yHold+' cruise tracks...'&&loading.recs===0&&loading.status.indexOf(prevCount.toLocaleString('en-US'))<0),loading);
+await release('data/tracks/years/'+yHold+'.js','fail');
+let yearFail=await waitFor(`!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&document.getElementById('mp-layer-status').textContent.indexOf(${JSON.stringify(yHold+' tracks unavailable')})>=0`,20000);
+yearFail=await disc();
+ok('a blocked year file names that year and offers Retry',!!(yearFail&&yearFail.status.indexOf(yHold+' tracks unavailable')>=0&&yearFail.status.indexOf('Retry')>=0&&yearFail.trk===0&&yearFail.yearBtn&&yearFail.incomplete&&yearFail.exportBtn==='Download list (incomplete)'),yearFail);
+const csvFail=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
+ok('an incomplete export says so on the first line',typeof csvFail==='string'&&csvFail.indexOf('Incomplete. ')===0&&csvFail.indexOf(yHold+' tracks unavailable')>=0,typeof csvFail==='string'?csvFail.slice(0,220):csvFail);
+await gate('data/tracks/years/'+yHold+'.js','pass');
+await click('mp-retry-year');
+const yearBack=await waitFor(`!${P}.S.yearBusy&&${P}.S.year===${JSON.stringify(yHold)}&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,30000);
+ok('retrying the year file clears the failure',!!yearBack,await disc());
+await gate('data/tracks/years/'+yHold+'.js','bad');
+await ev(`(${P}.forgetYear(${JSON.stringify(yHold)}), ${P}.goYear(${JSON.stringify(yHold)},{history:'skip'}), true)`);
+const malformed=await waitFor(`!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')>=0`,20000);
+ok('a malformed year file is a failure, not an empty result',!!malformed,await disc());
+await gate('data/tracks/years/'+yHold+'.js','pass');
+await ev(`(${P}.retrySource('year'), true)`);
+await waitFor(`!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
+
+await ev(`${P}.goYear('2024',{history:'skip'})`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC.features.length>0`,30000);
+await gate('data/cruise_lines.json','hold');
+await ev(`(()=>{${P}.S.cruiseP=null;${P}.S.cruiseAll=null;${P}.S.cruiseRecs=[];${P}.goYear('2024',{history:'skip'});return true})()`);
+const linesHeld=await waitFor(`${P}.S.sources.lines.state==='loading'&&${P}.S.sources.year.state==='ready'&&${P}.S.trkFC.features.length>0&&!${P}.S.yearBusy`,20000);
+ok('cruise tracks publish while matched lines are still loading',!!linesHeld,await disc());
+await release('data/cruise_lines.json','fail');
+const linesFail=await waitFor(`${P}.S.sources.lines.state==='failed'&&document.getElementById('mp-layer-status').textContent.indexOf('Matched cruise lines unavailable')>=0&&${P}.S.trkFC.features.length>0`,20000);
+const linesInfo=await disc();
+ok('blocked matched lines stay labeled and the cruise tracks remain',!!(linesFail&&linesInfo.trk>0&&linesInfo.status.indexOf('Matched cruise lines unavailable')>=0&&linesInfo.retry.indexOf('lines')>=0&&linesInfo.linesBtn),linesInfo);
+await gate('data/cruise_lines.json','pass');
+await click('mp-retry-lines');
+const linesBack=await waitFor(`${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,30000);
+ok('retrying matched lines clears that failure',!!linesBack,await disc());
+
+await gate('data/ais_tracks/manifest.json','hold');
+await ev(`(()=>{if(window.RV&&RV.aisgForget)RV.aisgForget();${P}.S.aisP=null;${P}.S.aisMeta=null;${P}.S.aisAll=null;${P}.goYear('2024',{history:'skip'});return true})()`);
+const aisHeld=await waitFor(`${P}.S.sources.ais.state==='loading'&&${P}.S.sources.year.state==='ready'&&${P}.S.trkFC.features.length>0`,20000);
+ok('cruise tracks publish while AIS is still loading',!!aisHeld,await disc());
+await release('data/ais_tracks/manifest.json','fail');
+const aisFail=await waitFor(`${P}.S.sources.ais.state==='failed'&&document.getElementById('ly-ais-note')&&!document.getElementById('ly-ais-note').hidden&&document.getElementById('ly-ais-note').textContent.indexOf('file list could not be loaded')>=0&&${P}.S.trkFC.features.length>0`,20000);
+const aisInfo=await disc();
+ok('a blocked AIS file list is reported beside AIS and the cruise tracks remain',!!(aisFail&&aisInfo.trk>0&&aisInfo.note.indexOf('AIS tracks unavailable')>=0&&aisInfo.note.indexOf('Retry')>=0&&aisInfo.aisBtn),aisInfo);
+await gate('data/ais_tracks/manifest.json','pass');
+await click('mp-retry-ais');
+const aisBack=await waitFor(`${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(!document.getElementById('ly-ais-note')||document.getElementById('ly-ais-note').hidden||document.getElementById('ly-ais-note').textContent.indexOf('unavailable')<0)`,40000);
+ok('retrying AIS clears the file-list failure',!!aisBack,await disc());
+
+const vesselFile=await ev(`(async()=>{const r=await fetch('data/ais_tracks/manifest.json');const man=await r.json();const rel=man.by_vessel_id&&Object.values(man.by_vessel_id).find(v=>typeof v==='string'&&v.indexOf('tracks/')===0);return rel?('data/ais_tracks/'+rel):''})()`);
+ok('a vessel file path is available to block',typeof vesselFile==='string'&&vesselFile.indexOf('data/ais_tracks/tracks/')===0,vesselFile);
+await gate(vesselFile,'block');
+await ev(`(()=>{if(window.RV&&RV.aisgForget)RV.aisgForget();${P}.retrySource('ais');return true})()`);
+const vesselWait=await waitFor(`${P}.S.sources.ais.state==='partial'&&document.getElementById('ly-ais-note')&&document.getElementById('ly-ais-note').textContent.indexOf('AIS vessel file')>=0&&${P}.S.trkFC.features.length>0`,40000);
+const vesselInfo=await disc();
+ok('one blocked AIS vessel file is partial and the cruise tracks remain',!!(vesselWait&&vesselInfo.ais==='partial'&&/\d+ AIS vessel file/.test(vesselInfo.note)&&vesselInfo.note.indexOf('unavailable')>=0&&vesselInfo.trk>0),vesselInfo);
+await gate(vesselFile,'pass');
+await ev(`(${P}.retrySource('ais'), true)`);
+const vesselBack=await waitFor(`${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(!document.getElementById('ly-ais-note')||document.getElementById('ly-ais-note').hidden||document.getElementById('ly-ais-note').textContent.indexOf('unavailable')<0)`,40000);
+ok('retrying AIS after a vessel file failure clears that note',!!vesselBack,await disc());
+
+await gate('data/tracks/year_index.js','block');
+await ev(`(${P}.retrySource('index'), true)`);
+const indexFail=await waitFor(`${P}.S.sources.index.state==='failed'&&document.getElementById('mp-layer-status').textContent.indexOf('Year index unavailable')>=0&&${P}.S.trkFC.features.length>0`,20000);
+const indexInfo=await disc();
+ok('a blocked year index is its own failure and previously loaded tracks stay',!!(indexFail&&indexInfo.status.indexOf('Year index unavailable')>=0&&indexInfo.status.indexOf('Retry')>=0&&indexInfo.trk>0&&indexInfo.indexBtn),indexInfo);
+await gate('data/tracks/year_index.js','pass');
+await click('mp-retry-index');
+const indexBack=await waitFor(`${P}.S.sources.index.state==='ready'&&document.getElementById('mp-layer-status').textContent.indexOf('Year index unavailable')<0&&${P}.S.trkFC.features.length>0`,20000);
+ok('retrying the year index clears that failure',!!indexBack,await disc());
+
+const earlyYear=await ev(`${P}.S.years.find(y=>y<'2021')||''`);
+await ev(`${P}.goYear(${JSON.stringify(earlyYear)},{history:'skip'})`);
+const outside=await waitFor(`!${P}.S.yearBusy&&${P}.S.year===${JSON.stringify(earlyYear)}&&${P}.S.trkFC.features.length>0&&${P}.S.sources.ais.state==='outsideCoverage'`,30000);
+const outsideInfo=await disc();
+ok('a year outside AIS coverage keeps cruise tracks and says why AIS is absent',!!(outside&&outsideInfo.trk>0&&outsideInfo.note.indexOf('outside worldwide AIS coverage')>=0&&outsideInfo.aisN===0),outsideInfo);
+
+await ev(`${P}.goYear('2024',{history:'skip'})`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC.features.length>0&&${P}.S.sources.ais.state==='ready'`,40000);
+const emptyBox=await ev(`(()=>{
+  const X=${P};
+  const tries=[{w:10,s:20,e:12,n:22},{w:130,s:-25,e:135,n:-20},{w:70,s:40,e:75,n:45},{w:1,s:1,e:1.2,n:1.2}];
+  for(const box of tries){if(!(X.S.trkFC.features||[]).some(f=>X.trackCrossesBox(f.geometry,box)))return box}
+  return null;
+})()`);
+ok('an empty test box is available',!!emptyBox,emptyBox);
+if(emptyBox){
+  await ev(`${P}.setCruiseBox(${JSON.stringify(emptyBox)},{refit:false,panel:true,history:'skip'})`);
+  const emptyInfo=await disc();
+  const emptyDom=await ev(`(()=>{const body=document.getElementById('mp-panel-body');const link=body&&body.querySelector('a[href="guide.html#map"]');const wider=[...document.querySelectorAll('button')].some(b=>b.textContent==='Search a wider area');return {status:${JSON.stringify('x')},link:!!link,wider,text:body?body.textContent:''}})()`);
+  ok('no matches say other cruises may have visited, and offer coverage and a wider search',!!(emptyInfo&&emptyInfo.status.indexOf('No matching tracks in the available records')>=0&&emptyInfo.status.indexOf('2024')>=0&&emptyInfo.status.indexOf('Other cruises may have visited this area')>=0&&emptyDom.link&&emptyDom.wider),{emptyInfo,emptyDom});
+  await ev(`${P}.clearCruiseBox({history:'skip'})`);
+}
+
+await click('ly-tracks');
+await click('ly-ais');
+const noneInfo=await disc();
+const resetBtn=await ev(`!!document.getElementById('mp-src-reset')&&document.getElementById('mp-src-reset').textContent==='Reset layers'`);
+ok('turning off both discovery sources explains how to turn one on',!!(noneInfo&&noneInfo.status.indexOf('No discovery source is selected')>=0&&noneInfo.status.indexOf('Cruise tracks')>=0&&noneInfo.status.indexOf('Worldwide AIS')>=0&&resetBtn),noneInfo);
+await click('mp-src-reset');
+const resetBack=await waitFor(`${P}.S.tracks&&${P}.S.ais&&document.getElementById('ly-tracks').checked&&document.getElementById('ly-ais').checked&&${P}.S.trkFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('No discovery source')<0`,30000);
+ok('Reset layers turns cruise tracks and AIS back on',!!resetBack,await disc());
+
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
+await gate('data/tracks/years/2024.js','hold');
+await ev(`(${P}.forgetYear('2024'), ${P}.goYear('2024',{history:'skip'}), true)`);
+await waitFor(`${P}.S.year==='2024'&&${P}.S.sources.year.state==='loading'&&${P}.S.trkRecs.length===0`,15000);
+await ev(`${P}.goYear('2023',{history:'skip'})`);
+const fast2023=await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&${P}.S.trkFC.features.length>0`,30000);
+await ev(`${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:true,history:'skip'})`);
+await sleep(300);
+const snap=await ev(`(()=>{
+  const X=${P};
+  const ids=(X.S.trkRecs||[]).map(r=>r.v+'/'+r.id);
+  const links=[...document.querySelectorAll('#mp-panel-body a')].map(a=>a.getAttribute('href')||'');
+  const drawn=X.S.map.getSource('trk')._data.geojson.features.length;
+  return {year:X.S.year,n:ids.length,ids:ids.slice(0,40),links,drawn,status:document.getElementById('mp-layer-status').textContent};
+})()`);
+await release('data/tracks/years/2024.js','pass');
+await waitFor(`window.__rvGate['data/tracks/years/2024.js']&&window.__rvGate['data/tracks/years/2024.js'].done>=1`,20000);
+await sleep(300);
+const afterStale=await ev(`(()=>{
+  const X=${P};
+  const ids=(X.S.trkRecs||[]).map(r=>r.v+'/'+r.id);
+  const links=[...document.querySelectorAll('#mp-panel-body a')].map(a=>a.getAttribute('href')||'');
+  const drawn=X.S.map.getSource('trk')._data.geojson.features.length;
+  return {year:X.S.year,n:ids.length,ids:ids.slice(0,40),links,drawn,status:document.getElementById('mp-layer-status').textContent,state:X.S.sources.year.state};
+})()`);
+ok('a delayed 2024 response does not replace the 2023 tracks or links',!!(fast2023&&snap&&afterStale&&afterStale.year==='2023'&&afterStale.state==='ready'&&afterStale.n===snap.n&&afterStale.n>0&&JSON.stringify(afterStale.ids)===JSON.stringify(snap.ids)&&JSON.stringify(afterStale.links)===JSON.stringify(snap.links)&&afterStale.drawn===snap.drawn&&afterStale.status.indexOf('2024')<0&&afterStale.status.indexOf('2023')>=0),{snap,afterStale});
+
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
+const boxYear=await ev(`${P}.S.years.indexOf('2019')>=0?'2019':${P}.S.years[1]`);
+await gate('data/tracks/years/'+boxYear+'.js','hold');
+await ev(`(${P}.forgetYear(${JSON.stringify(boxYear)}), ${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:false,history:'skip'}), ${P}.goYear(${JSON.stringify(boxYear)},{history:'skip'}), true)`);
+await waitFor(`${P}.S.year===${JSON.stringify(boxYear)}&&${P}.S.sources.year.state==='loading'`,15000);
+await ev(`${P}.setCruiseBox({w:-10,s:0,e:-5,n:5},{refit:false,panel:false,history:'skip'})`);
+await release('data/tracks/years/'+boxYear+'.js','pass');
+const recomputed=await waitFor(`!${P}.S.yearBusy&&${P}.S.year===${JSON.stringify(boxYear)}&&${P}.S.sources.year.state==='ready'&&${P}.S.box&&${P}.S.box.w===-10`,30000);
+const boxCheck=await ev(`(()=>{
+  const X=${P},box=X.S.box,drawn=X.S.map.getSource('trk')._data.geojson.features,full=X.S.trkFC.features;
+  const want=full.filter(f=>X.trackCrossesBox(f.geometry,box)).length;
+  return {n:drawn.length,want,allHit:drawn.every(f=>X.trackCrossesBox(f.geometry,box)),w:box&&box.w,e:box&&box.e};
+})()`);
+ok('a box change while a year is loading is the box that gets drawn',!!(recomputed&&boxCheck&&boxCheck.w===-10&&boxCheck.e===-5&&boxCheck.n===boxCheck.want&&boxCheck.allHit),boxCheck);
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
+
+await gate('data/tracks/years/2022.js','block');
+await ev(`(${P}.goAllYears({history:'skip'}), true)`);
+const partial=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='partial'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')>=0&&(${P}.S.trkRecs||[]).length>0`,120000);
+const partialInfo=await disc();
+ok('a blocked year inside All years is named, and the other years still count',!!(partial&&partialInfo.status.indexOf('2022 unavailable')>=0&&/candidates from \d+ of \d+ years/.test(partialInfo.status)&&partialInfo.incomplete&&partialInfo.recs>0&&partialInfo.yearBtn),partialInfo);
+const csvPartial=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
+ok('an All years export with a missing year is labeled incomplete',typeof csvPartial==='string'&&csvPartial.indexOf('Incomplete. ')===0&&csvPartial.indexOf('2022 unavailable')>=0,typeof csvPartial==='string'?csvPartial.slice(0,220):csvPartial);
+await gate('data/tracks/years/2022.js','pass');
+await click('mp-retry-year');
+const partialBack=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')<0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,40000);
+ok('retrying the missing year clears the All years failure',!!partialBack,await disc());
+
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+await ev(`${P}.goYear('2023',{history:'skip'})`);
+const linesCleared=await waitFor(`!${P}.S.yearBusy&&${P}.S.year==='2023'&&${P}.S.sources.year.state==='ready'&&${P}.S.sources.lines.state==='off'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length===0&&!document.getElementById('ly-tracks').checked`,20000);
+ok('cruise tracks off, then a year change, leaves matched lines empty',!!linesCleared,await disc());
+await click('ly-tracks');
+const linesOn=await waitFor(`${P}.S.year==='2023'&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&document.getElementById('ly-tracks').checked`,20000);
+const lineYear=await ev(`(()=>{
+  const X=${P},feats=(X.S.tracksFC&&X.S.tracksFC.features)||[],year=X.S.year;
+  let hit=0;
+  for(const f of feats){
+    const rec=X.S.tracksRecs[f.properties.k];
+    const end=rec&&(rec.b||rec.a);
+    if(rec&&rec.a&&rec.a<=year+'-12-31'&&end>=year+'-01-01')hit++;
+  }
+  return {n:feats.length,hit,year,state:X.S.sources.lines.state};
+})()`);
+ok('turning cruise tracks back on draws matched lines for the new year',!!(linesOn&&lineYear&&lineYear.year==='2023'&&lineYear.state==='ready'&&lineYear.n>0&&lineYear.hit===lineYear.n),lineYear);
+
+await ev(`(()=>{const a=document.getElementById('ly-ais'),tr=document.getElementById('ly-tracks'); if(a&&!a.checked)a.click(); if(tr&&!tr.checked)tr.click(); return true})()`);
+await gate('data/cruise_lines.json','hold');
+await gate('data/ais_tracks/manifest.json','hold');
+await gate('data/tracks/years/2022.js','block');
+await ev(`(()=>{
+  const X=${P};
+  X.S.cruiseP=null; X.S.cruiseAll=null; X.S.cruiseRecs=[];
+  if(window.RV&&RV.aisgForget)RV.aisgForget();
+  X.S.aisP=null; X.S.aisMeta=null; X.S.aisAll=null;
+  X.forgetYear('2022');
+  X.goAllYears({history:'skip'});
+  return true;
+})()`);
+const heldOptional=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='partial'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')>=0&&${P}.S.sources.lines.state==='loading'&&${P}.S.sources.ais.state==='loading'&&!!document.getElementById('mp-retry-year')`,90000);
+ok('All years can be partial while matched lines and AIS are still loading',!!heldOptional,await disc());
+const genAtPartial=await ev(`${P}.S.yearGen`);
+await click('mp-retry-year');
+const retriedWhileHeld=await waitFor(`!${P}.S.yearBusy&&${P}.S.yearGen>${genAtPartial}&&${P}.S.sources.lines.state==='loading'&&${P}.S.sources.ais.state==='loading'`,20000);
+ok('Retry runs while matched lines and AIS are still in flight',!!retriedWhileHeld,await disc());
+await release('data/cruise_lines.json','pass');
+const linesAfterRetry=await waitFor(`${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.sources.ais.state==='loading'&&document.getElementById('mp-layer-status').textContent.indexOf('Loading matched cruise lines')<0`,30000);
+ok('matched lines that resolve after All years Retry are ready and published',!!linesAfterRetry,await disc());
+await release('data/ais_tracks/manifest.json','pass');
+const aisAfterRetry=await waitFor(`(${P}.S.sources.ais.state==='ready'||${P}.S.sources.ais.state==='partial')&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0&&${P}.S.sources.lines.state==='ready'&&document.getElementById('mp-layer-status').textContent.indexOf('Loading AIS tracks')<0`,50000);
+ok('AIS that resolves after All years Retry is ready and published',!!aisAfterRetry,await disc());
+await gate('data/tracks/years/2022.js','pass');
+
+await gate('data/tracks/years/','block');
+await ev(`(()=>{${P}.forgetYear(); ${P}.goAllYears({history:'replace'}); return true})()`);
+const allFailed=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&(${P}.S.sources.year.missingYears||[]).length===${P}.S.years.length&&${P}.S.years.length>0&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'`,60000);
+ok('All years stays selected when every year file fails',!!allFailed,await disc());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(!el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+await click('ly-tracks');
+const keptAll=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&document.getElementById('ly-tracks').checked&&${P}.S.sources.year.state==='failed'&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'&&document.getElementById('map-year').getAttribute('data-year')==='all'&&String(location.pathname).endsWith('map.html')`,40000);
+ok('turning cruise tracks off and on keeps All years and the all-years URL',!!keptAll,await disc());
+await gate('data/tracks/years/','pass');
+
+await gate('data/cruise_lines.json','hold');
+await gate('data/tracks/years/','block');
+await ev(`(()=>{
+  const X=${P};
+  X.S.cruiseP=null; X.S.cruiseAll=null; X.S.cruiseRecs=[];
+  X.forgetYear();
+  X.goAllYears({history:'replace'});
+  return true;
+})()`);
+const failedHeldLines=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='loading'&&document.getElementById('ly-tracks').checked&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('All years can fail while matched lines are still loading',!!failedHeldLines,await disc());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+const linesClearedAll=await waitFor(`!${P}.S.tracks&&${P}.S.sources.lines.state==='off'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length===0&&!document.getElementById('ly-tracks').checked`,15000);
+ok('turning cruise tracks off during a failed All years load clears matched lines',!!linesClearedAll,await disc());
+await release('data/cruise_lines.json','pass');
+await click('ly-tracks');
+const linesDuringFail=await waitFor(`${P}.S.allYears&&${P}.S.tracks&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('Cruise tracks unavailable')>=0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines are still available')>=0&&new URLSearchParams(location.search).get('year')==='all'`,90000);
+ok('turning cruise tracks back on restores matched lines while every year file is still failed',!!linesDuringFail,await disc());
+await gate('data/tracks/years/','pass');
+await click('mp-retry-year');
+const linesAfterYears=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).length===0&&${P}.S.sources.lines.state==='ready'&&${P}.S.tracksFC.features.length>0&&${P}.S.tracksFC.features.length===${P}.S.cruiseAll.length&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0&&document.getElementById('mp-layer-status').textContent.indexOf('simplified cruise lines')>=0&&new URLSearchParams(location.search).get('year')==='all'`,120000);
+ok('All years Retry keeps the matched lines restored with cruise tracks',!!linesAfterYears,await disc());
+
+const widened=await ev(`(()=>{
+  const X=${P};
+  const run=(box)=>{X.setCruiseBox(box,{refit:false,panel:false,history:'skip'});X.widenBox();const b=X.S.box;return {w:b.w,e:b.e,s:b.s,n:b.n,cross:b.w>b.e}};
+  return {
+    nearly:run({w:2,e:0,s:10,n:20}),
+    dateline:run({w:170,e:-170,s:-20,n:20}),
+    wide:run({w:-176,e:176,s:-10,n:10})
+  };
+})()`);
+ok('widening a date-line box that is already almost worldwide uses the whole world',!!(widened&&widened.nearly&&widened.nearly.w===-180&&widened.nearly.e===180&&widened.nearly.s===5&&widened.nearly.n===25&&!widened.nearly.cross),widened&&widened.nearly);
+ok('widening a normal date-line box keeps the date-line span',!!(widened&&widened.dateline&&widened.dateline.w===165&&widened.dateline.e===-165&&widened.dateline.cross&&widened.dateline.s===-25&&widened.dateline.n===25),widened&&widened.dateline);
+ok('widening a normal box that reaches full width uses the whole world',!!(widened&&widened.wide&&widened.wide.w===-180&&widened.wide.e===180&&!widened.wide.cross&&widened.wide.s===-15&&widened.wide.n===15),widened&&widened.wide);
+
+await nav('map.html?tracks=off&year=2024',800);
+const aisOff=await waitFor(`!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.sources.year.state==='ready'&&!${P}.S.tracks&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(${P}.S.yearVids||[]).length>0&&!document.getElementById('ly-tracks').checked&&document.getElementById('ly-ais').checked`,40000);
+const coveredAis=await ev(`(()=>{
+  const X=${P};
+  const shown=new Set((X.S.aisFC.features||[]).map(f=>f.properties&&f.properties.v));
+  return (X.S.yearVids||[]).filter(v=>shown.has(v));
+})()`);
+ok('tracks off still draws AIS for ships that have annual tracks',!!(aisOff&&Array.isArray(coveredAis)&&coveredAis.length>0),{n:Array.isArray(coveredAis)?coveredAis.length:coveredAis});
+const coveredList=JSON.stringify(Array.isArray(coveredAis)?coveredAis:[]);
+await click('ly-tracks');
+const aisHidden=await waitFor(`(()=>{const X=${P};if(!X.S.tracks||X.S.yearBusy||X.S.sources.year.state!=='ready'||!X.S.aisFC||!X.S.aisFC.features.length)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>!shown.has(v))})()`,40000);
+ok('turning cruise tracks on hides AIS for ships that already have a track',!!aisHidden);
+await click('ly-tracks');
+const aisRestored=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning cruise tracks off brings AIS back for those ships',!!aisRestored);
+await click('ly-tracks');
+await waitFor(`${P}.S.tracks&&!${P}.S.yearBusy`,20000);
+await click('ly-depth');
+const aisByDepth=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.depth||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning on depth, which turns cruise tracks off, brings AIS back for those ships',!!aisByDepth);
+
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+window.__rvBootGate={};
+try{var raw=sessionStorage.getItem('rvBootGate'); if(raw)window.__rvBootGate=JSON.parse(raw)||{};}catch(e){}
+window.__rvBootOrig=window.fetch.bind(window);
+window.__rvBootWait=[];
+window.__rvBootRelease=function(){
+  window.__rvBootGate={};
+  try{sessionStorage.removeItem('rvBootGate')}catch(e){}
+  var waiters=window.__rvBootWait.splice(0);
+  waiters.forEach(function(fn){fn()});
+  return waiters.length;
+};
+window.fetch=function(input,init){
+  var url=typeof input==='string'?input:(input&&input.url)||'';
+  var gate=window.__rvBootGate||{};
+  var keys=Object.keys(gate);
+  for(var i=0;i<keys.length;i++){
+    var key=keys[i];
+    if(!gate[key]||url.indexOf(key)<0)continue;
+    if(gate[key]==='block')return Promise.resolve(new Response('no',{status:404,headers:{'Content-Type':'text/plain'}}));
+    if(gate[key]==='hold')return new Promise(function(resolve,reject){
+      window.__rvBootWait.push(function(){Promise.resolve(window.__rvBootOrig(input,init)).then(resolve,reject)});
+    });
+  }
+  return window.__rvBootOrig(input,init);
+};
+`});
+await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'hold'}))`);
+await nav('map.html',800);
+const indexHeld=await waitFor(`${P}&&${P}.S.sources.index.state==='loading'&&${P}.S.sources.year.state==='idle'&&document.getElementById('ly-tracks')`,20000);
+ok('the default map can hold the year index before cruise tracks are toggled',!!indexHeld);
+const genHeld=await ev(`${P}.S.yearGen`);
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+const duringHold=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.sources.year.state,gen:X.S.yearGen,years:(X.S.years||[]).length,tracks:X.S.tracks,all:X.S.allYears}})()`);
+ok('toggling cruise tracks while the index loads does not start a year',!!(duringHold&&duringHold.index==='loading'&&duringHold.year==='idle'&&duringHold.gen===genHeld&&duringHold.years===0&&duringHold.tracks===true&&!duringHold.all),duringHold);
+await ev(`window.__rvBootRelease()`);
+const indexReady=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!document.getElementById('map-year-prev').disabled&&!document.getElementById('map-year-next').disabled`,40000);
+ok('the index still fills the year list after a tracks toggle',!!indexReady,await ev(`({years:${P}&&${P}.S&&${P}.S.years&&${P}.S.years.length,year:${P}&&${P}.S&&${P}.S.year,prev:document.getElementById('map-year-prev')&&document.getElementById('map-year-prev').disabled})`));
+
+await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'hold'}))`);
+await nav('map.html?year=all',800);
+const allHeld=await waitFor(`String(location.pathname).endsWith('map.html')&&new URLSearchParams(location.search).get('year')==='all'&&${P}&&${P}.S.sources.index.state==='loading'&&${P}.S.urlAll===true`,20000);
+ok('a shared All years URL holds the year index',!!allHeld,await urlNow());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+const allDuring=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.year,all:X.S.allYears,url:location.search,tracks:X.S.tracks}})()`);
+ok('toggling cruise tracks keeps the All years URL while the index loads',!!(allDuring&&allDuring.index==='loading'&&allDuring.url.indexOf('year=all')>=0&&allDuring.tracks===true&&allDuring.url.indexOf('year=2024')<0),allDuring);
+await ev(`window.__rvBootRelease()`);
+const allKeptUrl=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&${P}.S.allYears&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'&&!document.getElementById('map-year-prev').disabled&&document.getElementById('map-year').getAttribute('data-year')==='all'`,40000);
+ok('the index still selects All years after a tracks toggle',!!allKeptUrl,await urlNow());
+
+await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'block'}))`);
+await nav('map.html?year=2099&ship=MV-0423#kept',600);
+const indexFailed=await waitFor(`String(location.pathname).endsWith('map.html')&&new URLSearchParams(location.search).get('year')==='2099'&&${P}&&${P}.S.sources.index.state==='failed'&&${P}.S.urlYear==='2099'&&!!document.getElementById('mp-retry-index')`,20000);
+ok('a shared legacy year stays on the Ship map when the first year index request fails',!!indexFailed,await urlNow());
+await ev(`window.__rvBootGate={}; sessionStorage.removeItem('rvBootGate'); true`);
+await click('mp-retry-index');
+const classicYear=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||'')&&/ship=MV-0423/.test(u.search||'')&&u.hash==='#kept'&&!/year=2024/.test(u.search||''),20000);
+ok('Retry after a failed year index opens the classic map and keeps the query',!!classicYear,classicYear||await urlNow());
+
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
 ,null,0));
