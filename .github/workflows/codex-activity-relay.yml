@@ -1,0 +1,104 @@
+# Forward Codex review activity to Grok Bot.
+#
+# Grok Bot's GitHub listener does not receive events authored by bot accounts.
+# This workflow forwards Codex pull request activity from
+# chatgpt-codex-connector[bot] to a Grok Bot webhook.
+#
+# It forwards metadata only. The JSON payload contains the repository, event
+# name, action, pull request number, comment or review id, HTML URL, timestamp
+# (updated_at, or submitted_at for reviews), and the author login and id.
+# Comment body text and review body text are never included.
+#
+# The repository secret GROK_BOT_WEBHOOK_SECRET must be set. If that secret
+# is empty, the job prints a notice and exits successfully without calling
+# the webhook.
+
+name: Forward Codex activity to Grok Bot
+
+on:
+  issue_comment:
+    types:
+      - created
+      - edited
+  pull_request_review:
+    types:
+      - submitted
+      - edited
+  pull_request_review_comment:
+    types:
+      - created
+      - edited
+
+permissions: {}
+
+concurrency:
+  group: codex-activity-relay-${{ github.event_name }}-${{ github.event.comment.id || github.event.review.id }}
+
+jobs:
+  relay:
+    if: >-
+      github.repository == 'cpuguru/researchvessels.github.io' &&
+      (
+        (
+          github.event_name == 'issue_comment' &&
+          github.event.comment.user.login == 'chatgpt-codex-connector[bot]' &&
+          github.event.issue.pull_request != null
+        ) ||
+        (
+          github.event_name == 'pull_request_review' &&
+          github.event.review.user.login == 'chatgpt-codex-connector[bot]'
+        ) ||
+        (
+          github.event_name == 'pull_request_review_comment' &&
+          github.event.comment.user.login == 'chatgpt-codex-connector[bot]'
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Post Codex metadata to Grok Bot
+        env:
+          GROK_BOT_WEBHOOK_SECRET: ${{ secrets.GROK_BOT_WEBHOOK_SECRET }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          PR_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          ITEM_ID: ${{ github.event.comment.id || github.event.review.id }}
+          HTML_URL: ${{ github.event.comment.html_url || github.event.review.html_url }}
+          UPDATED_AT: ${{ github.event.review.submitted_at || github.event.comment.updated_at }}
+          AUTHOR_LOGIN: ${{ github.event.comment.user.login || github.event.review.user.login }}
+          AUTHOR_ID: ${{ github.event.comment.user.id || github.event.review.user.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${GROK_BOT_WEBHOOK_SECRET:-}" ]; then
+            echo "Notice: GROK_BOT_WEBHOOK_SECRET is empty. Skipping webhook delivery."
+            exit 0
+          fi
+          payload="$(jq -n \
+            --arg repo "$REPO" \
+            --arg event_name "$EVENT_NAME" \
+            --arg action "$ACTION" \
+            --arg pr_number "$PR_NUMBER" \
+            --arg item_id "$ITEM_ID" \
+            --arg html_url "$HTML_URL" \
+            --arg updated_at "$UPDATED_AT" \
+            --arg author_login "$AUTHOR_LOGIN" \
+            --arg author_id "$AUTHOR_ID" \
+            '{
+              repo: $repo,
+              event_name: $event_name,
+              action: $action,
+              pr_number: $pr_number,
+              item_id: $item_id,
+              html_url: $html_url,
+              updated_at: $updated_at,
+              author_login: $author_login,
+              author_id: $author_id
+            }')"
+          curl -fsS --max-time 20 --retry 2 \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${GROK_BOT_WEBHOOK_SECRET}" \
+            --data "$payload" \
+            "https://api2.cursor.sh/automations/webhook/a905f6c6-892e-5ff4-ac43-5693a25ff557"
