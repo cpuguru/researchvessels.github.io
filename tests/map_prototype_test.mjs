@@ -50,6 +50,7 @@ ok('year arrows are visible buttons',await ev(`(()=>{const a=document.getElement
 await click('map-year-next');
 await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
 ok('next year button steps to 2025 and still draws tracks',(await drawn('trk'))>0,await ev(`${P}.S.year`));
+ok('Next on an earlier year still steps one year',await ev(`${P}.S.year==='2025'&&document.getElementById('map-year-value').textContent==='2025'&&document.getElementById('map-year-next').getAttribute('aria-label')==='Next year'&&document.getElementById('map-year-next').title===''&&!document.getElementById('map-year-next').disabled`));
 await ev(`document.getElementById('map-year-next').focus()`);
 await key('ArrowLeft','ArrowLeft');await sleep(200);
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
@@ -65,7 +66,8 @@ ok('first year disables Previous year and includes a JASADCP track',await ev(`do
 ok('that year draws track lines',(await drawn('trk'))>0);
 await ev(`${P}.goYear(${JSON.stringify(ends.z)})`);
 await waitFor(`${P}.S.year===${JSON.stringify(ends.z)}&&!${P}.S.yearBusy`,20000);
-ok('last year disables Next year',await ev(`document.getElementById('map-year-next').disabled&&!document.getElementById('map-year-prev').disabled`));
+ok('Next stays enabled at the newest year',await ev(`!document.getElementById('map-year-next').disabled&&!document.getElementById('map-year-prev').disabled&&document.getElementById('map-year-value').textContent===${JSON.stringify(ends.z)}`));
+ok('Next at the newest year is labelled All years (opens classic map)',await ev(`(()=>{const b=document.getElementById('map-year-next');return b.getAttribute('aria-label')==='All years (opens classic map)'&&b.title==='All years (opens classic map)'})()`));
 await ev(`${P}.goYear('2024')`);
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy`,20000);
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
@@ -298,6 +300,11 @@ ok('430px: controls sit under the map and do not cover it or the attribution',la
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);
 const waitUrl=async(pred,ms=12000)=>{const t0=Date.now();let last=null;while(Date.now()-t0<ms){last=await urlNow();if(last&&pred(last))return last;await sleep(200)}return last};
+const newestYear=await ev(`${P}.S.years[${P}.S.years.length-1]`);
+await ev(`${P}.goYear(${JSON.stringify(newestYear)})`);
+await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.yearBusy`,20000);
+await click('map-year-next');
+const allYearsHandoff=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&u.search==='?year=all',20000);
 const layerState=()=>ev(`(()=>{const m=${P}&&${P}.S&&${P}.S.map;const vis=id=>m&&m.getLayer(id)?m.getLayoutProperty(id,'visibility'):'';return {tracks:!!(document.getElementById('ly-tracks')&&document.getElementById('ly-tracks').checked),plat:!!(document.getElementById('ly-plat')&&document.getElementById('ly-plat').checked),trk:vis('trk'),platVis:vis('plat-pt'),year:(document.getElementById('map-year-value')||{}).textContent||'',panel:!document.getElementById('mp-panel').hidden,title:(document.getElementById('mp-panel-title')||{}).textContent||'',trkN:${P}&&${P}.S&&${P}.S.trkFC?${P}.S.trkFC.features.length:0,platN:${P}&&${P}.S&&${P}.S.platFC?${P}.S.platFC.features.length:0}})()`);
 await nav('map.html?layer=tracks',800);
 await waitFor(`${P}&&${P}.S.tracks&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!${P}.S.yearBusy`,40000);
@@ -356,6 +363,15 @@ ok('?bbox= opens the previous map',!!land,land);
 await nav('map.html?year=all',400);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=all/.test(u.search||''));
 ok('?year=all opens the previous map',!!land,land);
+const yearAllRedirect=land;
+ok('Next at the newest year opens the same classic All years URL as ?year=all',
+  allYearsHandoff&&yearAllRedirect
+  &&String(allYearsHandoff.path||'').endsWith('map_classic.html')
+  &&allYearsHandoff.search==='?year=all'
+  &&(allYearsHandoff.hash||'')===(yearAllRedirect.hash||'')
+  &&allYearsHandoff.path===yearAllRedirect.path
+  &&allYearsHandoff.search===yearAllRedirect.search,
+  {allYearsHandoff,yearAllRedirect});
 await nav('map.html?year=2099',800);
 land=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||''),20000);
 ok('a track year the new map does not have opens the previous map',!!land,land);
