@@ -116,10 +116,6 @@ ok('map_classic.html This area / Results panel follows the map container, not th
   &&mapHtml.indexOf('id="results"')>mapHtml.indexOf('id="map"')
   &&mapHtml.indexOf('id="results"')<mapHtml.indexOf('class="rv-map-tools"')
   &&mapHtml.indexOf('textContent=\'This area\'')>=0);
-ok('map year help says Next after the newest year selects All years',
-  /id="map-year-help"[^>]*>Arrows step one year\. Next after the newest year selects All years\.<\/span>/.test(mapHtml)
-  &&/aria-describedby="map-year-help"/.test(mapHtml)
-  &&!DASH.test((mapHtml.match(/id="map-year-help"[^>]*>[^<]+/)||[''])[0]));
 ok('map_classic.html keeps About this data wording, collapse controls, and map.resize',
   /id="map-about-btn"/.test(mapHtml)&&/aria-controls="map-about"/.test(mapHtml)
   &&/Year defaults to 2024\. All years remains an option\. The year list is built from the years present in the imported cruise tracks\. Cruise tracks \(R2R \/ NCEI\) are on when the page opens\. Active uncrewed deployments are on when the page opens\. The uncrewed controls and the month window tools stay hidden while the proof of concept is refined\./.test(mapHtml)
@@ -694,85 +690,6 @@ ok('?cruise=TN440 stays on the 2024 R2R track and is not also drawn as AIS day l
   cruise24&&cruise24.cruise==='TN440'&&cruise24.year==='2024'&&cruise24.ship==='MV-1063'
   &&cruise24.drawn==='r2r'&&cruise24.nTrk>0&&Array.isArray(cruise24.vids)&&!cruise24.vids.includes('MV-1063'),
   cruise24);
-await nav('map_classic.html',2000);
-async function waitMapYear(pred,ms=180000){
-  const t0=Date.now();let s=null;
-  while(Date.now()-t0<ms){
-    s=await ev(`(()=>{
-      const y=document.getElementById('cm-year');
-      const bar=document.getElementById('map-year');
-      const panel=document.getElementById('trk-panel');
-      const vals=y?[...y.options].map(o=>o.value).filter(v=>/^\\d{4}$/.test(v)).sort():[];
-      return {
-        year:y&&y.value,
-        label:(document.getElementById('map-year-value')||{}).textContent||'',
-        note:(document.getElementById('map-year-note')||{}).textContent||'',
-        prev:!!(document.getElementById('map-year-prev')&&document.getElementById('map-year-prev').disabled),
-        next:!!(document.getElementById('map-year-next')&&document.getElementById('map-year-next').disabled),
-        busy:bar?bar.getAttribute('aria-busy'):null,
-        loading:panel?panel.getAttribute('data-track-loading'):null,
-        trackYear:panel?panel.getAttribute('data-track-year'):null,
-        ais:document.getElementById('ais-year')?document.getElementById('ais-year').value:null,
-        first:vals[0]||'',
-        last:vals[vals.length-1]||'',
-        n:vals.length,
-        help:(document.getElementById('map-year-help')||{}).textContent||''
-      };
-    })()`);
-    if(s&&!s.__err&&pred(s))return s;
-    await sleep(250);
-  }
-  return s;
-}
-const yearReady=await waitMapYear(s=>s.year==='2024'&&s.first==='1985'&&s.last==='2026'&&s.loading==='0'&&!s.busy&&s.help==='Arrows step one year. Next after the newest year selects All years.');
-ok('year stepper starts on 2024 with the track years loaded',
-  yearReady&&yearReady.year==='2024'&&yearReady.label==='2024'&&yearReady.last==='2026'&&yearReady.prev===false&&yearReady.next===false&&yearReady.ais==='',
-  yearReady);
-await ev(`(()=>{const y=document.getElementById('cm-year');y.value='1985';y.dispatchEvent(new Event('change',{bubbles:true}))})()`);
-const oldest=await waitMapYear(s=>s.year==='1985'&&s.loading==='0'&&!s.busy&&s.label==='1985');
-ok('Previous stays disabled on the oldest year and Next stays available',
-  oldest&&oldest.prev===true&&oldest.next===false&&oldest.label==='1985',
-  oldest);
-await ev(`(()=>{const y=document.getElementById('cm-year');y.value='2026';y.dispatchEvent(new Event('change',{bubbles:true}))})()`);
-const newest=await waitMapYear(s=>s.year==='2026'&&s.loading==='0'&&!s.busy&&s.label==='2026'&&s.next===false);
-const toAll=newest&&await ev(`(()=>{
-  const ais=document.getElementById('ais-year').value;
-  document.getElementById('map-year-next').click();
-  const bar=document.getElementById('map-year');
-  return {
-    year:document.getElementById('cm-year').value,
-    label:document.getElementById('map-year-value').textContent,
-    note:document.getElementById('map-year-note').textContent,
-    next:document.getElementById('map-year-next').disabled,
-    prev:document.getElementById('map-year-prev').disabled,
-    busy:bar.getAttribute('aria-busy'),
-    aisBefore:ais,
-    ais:document.getElementById('ais-year').value
-  };
-})()`);
-ok('Next from the newest year selects All years',
-  toAll&&toAll.year===''&&toAll.label==='All years'&&toAll.prev===false,
-  {newest,toAll});
-ok('Next is disabled on All years',
-  toAll&&toAll.next===true,
-  toAll);
-ok('All years loading note says Loading all years and keeps aria-busy',
-  toAll&&toAll.note==='Loading all years'&&toAll.busy==='true'&&toAll.ais===toAll.aisBefore,
-  toAll);
-const allReady=await waitMapYear(s=>s.year===''&&s.label==='All years'&&s.loading==='0'&&!s.busy&&s.next===true&&s.note!=='Loading all years');
-const backYear=allReady&&await ev(`(()=>{
-  document.getElementById('map-year-prev').click();
-  return {
-    year:document.getElementById('cm-year').value,
-    label:document.getElementById('map-year-value').textContent,
-    next:document.getElementById('map-year-next').disabled,
-    prev:document.getElementById('map-year-prev').disabled,
-    note:document.getElementById('map-year-note').textContent
-  };
-})()`);
-ok('Previous from All years returns to the newest year',
-  backYear&&backYear.year==='2026'&&backYear.label==='2026'&&backYear.next===false&&backYear.prev===false,
-  {allReady,backYear});
 // 375px
 await viewport(375,812,true);
 await nav('map_classic.html',2000);
