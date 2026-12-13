@@ -17,6 +17,14 @@
    The open panel is stored on the history entry. It is not read from the panel heading. A grouped
    ship list is not stored, so Back closes the panel unless that list is still the one on screen.
    No query keys other than year, box, ship, and day are added.
+   An area box counts cruises whose simplified tracks cross it, for one year or for All years.
+   All years reads the chunked tracks already in memory. A cruise stored in two year files counts
+   once (vessel, source, and the full cruise id). The map dims All years tracks that miss the box.
+   Download list keeps the status line and writes one row per cruise in the box, with links.
+   Drawn, typed, and shared boxes use one bounds normalizer. A drag keeps its left-to-right span,
+   then each end is wrapped into signed longitude. West greater than East crosses the date line.
+   The camera fits that span, using East plus 360 when the box crosses, and only the drawn latitude
+   is clipped to the flat map. Saved bounds, including 90 degrees, stay as entered.
    The coordinate form stays closed until a drawn box is finished or Enter Lat/Lon is clicked.
    Closing the form does not clear the box. A shared ?box= link opens the results panel and leaves the form closed.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
@@ -111,6 +119,7 @@
     showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
     globe:false,spin:false,selected:-1,area:null,drawing:false,
     box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,panelKind:'',
+    boxResult:null,boxScan:null,boxJob:0,boxSort:'newest',boxShown:25,boxHold:null,
     year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
     sources:{index:srcBlank('index'),year:srcBlank('year'),lines:srcBlank('lines'),ais:srcBlank('ais')},
     aisMeta:null,aisReq:0,yearVids:[],coverSet:null,boxRev:0,
@@ -261,6 +270,7 @@
         'text-rotation-alignment':'viewport','text-pitch-alignment':'viewport'},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
     }
     restoreChunks();
+    applyChunkDim();
     if(S.globe)setProj();
     if(S.day>=0)renderDay();
   }
@@ -913,6 +923,37 @@
     if(a.state==='ready'&&a.reason==='empty')return 'No AIS day lines in the loaded files.';
     return '';
   }
+  function boxCountNow(){return S.boxResult&&Array.isArray(S.boxResult.rows)?S.boxResult.rows.length:0}
+  /* Status line for a live box. The panel, the layer status, and the CSV share this sentence. */
+  function boxStatusText(){
+    const res=S.boxResult;
+    const n=boxCountNow();
+    const box=S.box?(' Box '+boxParam(S.box)+'.'):'';
+    const yearLoading=S.allYears&&(S.sources.year.state==='loading'||S.sources.year.state==='idle');
+    const scanLoading=!res||!!res.counting;
+    if(S.allYears&&(yearLoading||scanLoading)){
+      const loaded=S.sources.year.loaded||0;
+      const total=S.sources.year.expected||S.yearTotal||(S.years||[]).length||0;
+      return 'Counting... '+loaded+' of '+total+' years loaded, '+nfmt(n)+' cruise'+(n===1?'':'s')+' so far.'+box;
+    }
+    const miss=(S.sources.year.missingYears||[]).join(', ');
+    if(S.allYears&&(S.sources.year.state==='partial'||S.sources.year.state==='failed')){
+      let text='At least '+nfmt(n)+' cruise'+(n===1?'':'s')+'.';
+      if(miss)text+=' '+miss+' unavailable.';
+      else if(S.sources.year.state==='failed')text+=' Cruise tracks unavailable. Retry.';
+      return text+box;
+    }
+    if(!n){
+      const where=S.allYears?'all years':(S.year||'this year');
+      return 'No matching tracks in the available records for '+where+'. Other cruises may have visited this area.'+box;
+    }
+    const m=res&&res.shipSet?res.shipSet.size:0;
+    const y0=res&&res.y0||'',y1=res&&res.y1||'';
+    let text=nfmt(n)+' cruise'+(n===1?'':'s')+' by '+nfmt(m)+' ship'+(m===1?'':'s')+' crossed this box';
+    if(!S.allYears&&S.year)text+=' in '+S.year;
+    if(y0&&y1)text+=', dated '+y0+' to '+y1;
+    return text+'.'+box;
+  }
   function formatDiscovery(){
     const retry=[],links=[],actions=[];
     let incomplete=false;
@@ -923,6 +964,7 @@
     if(isrc.state==='loading'&&ysrc.state==='idle')return pack('Loading cruise tracks...',{loading:true});
     if(!S.tracks&&!S.ais)return pack('No discovery source is selected. Turn on Cruise tracks or Worldwide AIS.',{actions:['reset'],force:true});
     if(S.tracks&&(ysrc.state==='loading'||ysrc.state==='idle')){
+      if(S.box&&S.allYears&&ysrc.state==='loading')return pack(boxStatusText(),{loading:true,incomplete:true,actions:['export']});
       const label=S.allYears?'all years':(S.year||'');
       return pack('Loading '+label+' cruise tracks...',{loading:true});
     }
@@ -936,6 +978,17 @@
       return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
     }
     if(S.tracks&&S.allYears&&(ysrc.state==='partial'||ysrc.state==='failed')){
+      if(S.box){
+        const bits=[boxStatusText()];
+        retry.push('year');incomplete=true;
+        if(lsrc.state==='ready')bits.push(nfmt(S.tracksFC&&S.tracksFC.features.length)+' simplified cruise lines are still available.');
+        else if(lsrc.state==='failed'){bits.push('Matched cruise lines unavailable. Retry.');retry.push('lines')}
+        else if(lsrc.state==='loading')bits.push('Loading matched cruise lines...');
+        if(S.ais&&(asrc.state==='failed'||asrc.state==='partial')){bits.push(aisLead());retry.push('ais')}
+        const acts=['export'];
+        if(!boxCountNow())acts.push('wider');
+        return pack(bits.join(' '),{incomplete:true,retry:retry,actions:acts});
+      }
       if(ysrc.state==='failed'){
         const bits=['Cruise tracks unavailable. Retry.'];
         retry.push('year');
@@ -955,14 +1008,14 @@
     }
     const parts=[];
     if(S.tracks&&ysrc.state==='ready'){
-      if(S.box&&!S.allYears){
-        const n=S.boxLive&&S.boxHits?S.boxHits.length:0;
-        if(S.boxLive&&!n){
-          parts.push('No matching tracks in the available records for '+(S.year||'this year')+'. Other cruises may have visited this area.');
+      if(S.box){
+        const text=boxStatusText();
+        const empty=!!(S.boxResult&&S.boxResult.ready&&!S.boxResult.counting&&!boxCountNow());
+        parts.push(text);
+        if(empty){
           links.push({href:'guide.html#map',label:'Track coverage'});
           actions.push('wider');
-        }else if(S.boxLive)parts.push(nfmt(n)+' cruise track'+(n===1?' crosses':'s cross')+' this box in '+S.year+'.');
-        else parts.push('Loading '+(S.year||'')+' cruise tracks...');
+        }
       }else if(S.allYears)parts.push(nfmt((S.trkRecs||[]).length)+' cruise tracks for all years (R2R, NCEI, and JASADCP where those years have them).');
       else parts.push(nfmt(S.trkFC?S.trkFC.features.length:0)+' cruise tracks for '+S.year+' (R2R, NCEI, and JASADCP where that year has them).');
       const c=S.tracksFC?S.tracksFC.features.length:0;
@@ -1059,30 +1112,32 @@
   function renderStatus(){
     paintAisNote();
     if(S.drawing)return;
-    if((S.depth||S.plat)&&!S.tracks&&!(S.box&&!yearIsAll()))return;
+    if((S.depth||S.plat)&&!S.tracks&&!S.box)return;
     const report=formatDiscovery();
     paintActions(report);
     paintPanelStatus(report);
-    if(S.box&&yearIsAll()){
-      const text='Area filter is off while All years is selected.'+(report.incomplete?(' '+report.text):'');
-      setBoxMsg(text);setLayerStatus(text);return;
-    }
     if(S.box){setBoxMsg(report.text);setLayerStatus(report.text);return}
     setLayerStatus(report.text);
   }
-  function csvCell(s){const t=String(s==null?'':s).replace(/"/g,'""');return /[",\n]/.test(t)?'"'+t+'"':t}
+  /* Leading = + - @ tab or CR would be a formula in a spreadsheet. Prefix those cells. */
+  function csvCell(s){
+    let t=String(s==null?'':s);
+    if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+    t=t.replace(/"/g,'""');
+    return /[",\n\r]/.test(t)?'"'+t+'"':t;
+  }
   function candidateRecs(){
-    if(S.box&&S.boxLive&&Array.isArray(S.boxHits)){
-      const out=[];
-      for(const f of S.boxHits){const rec=S.trkRecs[f.properties&&f.properties.k];if(rec)out.push(rec)}
-      return out;
+    if(S.box){
+      const rows=S.boxResult&&Array.isArray(S.boxResult.rows)?S.boxResult.rows:[];
+      return rows.slice();
     }
     return (S.trkRecs||[]).slice();
   }
+  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url';
   function exportCandidates(){
     const report=formatDiscovery();
-    const lines=[report.incomplete?('Incomplete. '+report.text):report.text,'cruise_id,vessel_id,source,dates'];
-    for(const rec of candidateRecs())lines.push([csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates)].join(','));
+    const lines=[report.incomplete?('Incomplete. '+report.text):report.text,CSV_HEADER];
+    for(const rec of candidateRecs())lines.push([csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec))].join(','));
     const blob=new Blob([lines.join('\n')],{type:'text/csv'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -1120,6 +1175,7 @@
   }
   function beginViews(){
     S.boxHits=null;S.boxLive=false;
+    cancelBoxScan();
     S.trkFC=emptyFC();S.trkRecs=[];S.yearVids=[];
     S.tracksFC=emptyFC();S.aisFC=emptyFC();
     put('trk',emptyFC());put('tracks',emptyFC());put('aisg',emptyFC());
@@ -1136,7 +1192,7 @@
     S.trkRecs=pack.recs.slice();
     S.yearVids=pack.vids.slice();
     S.yearFail=false;
-    if(S.box){S.boxHits=boxHits();S.boxLive=true}
+    if(S.box)finishSingleBox();
   }
   function failYear(reason){
     S.sources.year.state='failed';
@@ -1145,7 +1201,7 @@
     S.sources.year.expected=1;
     S.trkFC=emptyFC();S.trkRecs=[];S.yearVids=[];
     S.yearFail=true;
-    if(S.box){S.boxHits=[];S.boxLive=true}
+    if(S.box)finishSingleBox();
   }
   function classifyAis(pack){
     if(!pack||pack.reason==='manifest')return {state:'failed',reason:'manifest',features:[],loaded:0,expected:pack&&pack.total||0,failed:pack&&pack.failed||0,missing:pack&&pack.missing||0};
@@ -1233,7 +1289,8 @@
           if(!parts.length){skipped++;continue}
           const cid=/^[A-Za-z0-9_-]{1,40}$/.test(String(pr.cruise_id||''))?String(pr.cruise_id):'';
           const rawUrl=window.RV&&RV.safeUrl?RV.safeUrl(String(pr.url||'')):'';
-          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-')};
+          const sac=/^\d{4,8}$/.test(String(pr.sac_id||''))?String(pr.sac_id):'';
+          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-'),sac:sac};
           recs.push(rec);any=true;
           feats.push({type:'Feature',id:rec.k,properties:{k:rec.k,src},geometry:{type:'MultiLineString',coordinates:parts}});
         }
@@ -1480,7 +1537,7 @@
     const feats=pack.fc.features;
     for(let j=0;j<feats.length;j++){
       const srcR=pack.recs[j]||{};
-      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||''};
+      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||'',sac:srcR.sac||''};
       recs.push(rec);
       const dated=/\d{4}-\d{2}-\d{2}/.test(rec.dates);
       if(!S.coverSet)S.coverSet=new Set();
@@ -1573,6 +1630,7 @@
     if(S.box){S.boxLive=false;S.boxHits=null}
     clearChunks();
     beginViews();
+    if(S.box)kickBoxScan();
     syncYearState();
     syncYear();
     const hadDay=S.day>=0;
@@ -1632,6 +1690,7 @@
       if(chunk.length)flushChunk(chunk);
       S.trkRecs=recs;
       settleAllYears(loaded,missing,years);
+      if(S.box)kickBoxScan();
       publishAisView(my);
       publishTracks();
       finishNav({restore:restore});
@@ -1656,6 +1715,7 @@
       linesP.then(refresh,refresh);
     }
     renderStatus();
+    if(S.box)kickBoxScan();
     return (async()=>{
       const still=[];
       const recs=S.trkRecs||[];
@@ -1675,6 +1735,7 @@
       S.trkRecs=recs;
       const loaded=S.yearTotal-still.length;
       settleAllYears(loaded,still,S.years);
+      if(S.box)kickBoxScan();
       publishAisView(my);
       publishTracks();
     })();
@@ -1891,7 +1952,7 @@
     if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
 
-  /* ---------- area box: typed N/S/E/W, or the draw tool. Cruise tracks from the loaded year only. ---------- */
+  /* ---------- area box: typed N/S/E/W, or the draw tool. One year uses that file. All years scans the chunks. ---------- */
   const SEG_MAX=5;
   let stopDraw=()=>{};
   function yearIsAll(){
@@ -1915,12 +1976,86 @@
     const p=Math.max(0,Math.min(6,places|0));
     return Number(n).toFixed(p);
   }
+  /* Signed longitude in (-180, 180]. The date line itself is +180, not -180. */
+  function wrapLon(lon){
+    if(!num(lon))return NaN;
+    let x=lon%360;
+    if(x>180)x-=360;
+    else if(x<=-180)x+=360;
+    return x;
+  }
+  function round6(n){return Number((Math.round(n*1e6)/1e6).toFixed(6))}
+  /* Eastward distance in [0, 360) from lon to the next meridian at 180. */
+  function distTo180(lon){
+    const w=wrapLon(lon);
+    let d=180-w;
+    if(d<0)d+=360;
+    if(d>=360)d=0;
+    return d;
+  }
+  /* One canonical box for the outline, the form, the URL, the results, and the CSV.
+     west and east may be an unwrapped left-to-right drag (east can sit past 180)
+     or signed degrees. A negative span is a signed crossing (West already greater than East).
+     A span of 360 or more is the whole world. Zero width is rejected.
+     Rounding to the 6-place URL grid must not drop that width or flip a crossing. */
+  function normalizeBounds(west,south,east,north){
+    if(!num(west)||!num(south)||!num(east)||!num(north))return null;
+    if(south<-90||south>90||north<-90||north>90)return null;
+    if(!(north>south))return null;
+    let span=east-west;
+    if(span<0){
+      if(!(west<=180&&west>-180&&east<=180&&east>-180))return null;
+      span=east+360-west;
+    }
+    if(!(span>1e-9))return null;
+    const step=1e-6;
+    let s=round6(south),n=round6(north);
+    if(!(n>s)){
+      n=round6(s+step);
+      if(!(n>s)||n>90)return null;
+    }
+    if(span>=360-1e-7)return {w:-180,s:s,e:180,n:n};
+    const cross=distTo180(west)<span-1e-12;
+    let rL=round6(west),rR=round6(west+span);
+    if(!(rR>rL))rR=round6(rL+step);
+    if(rR-rL>=360)rR=round6(rL+360-step);
+    let rspan=rR-rL;
+    let rcross=distTo180(rL)<rspan-1e-12;
+    if(rcross!==cross){
+      const line=rL+distTo180(rL);
+      if(cross){
+        if(!(rR>line+1e-12))rR=round6(line+step);
+        if(!(rL<line-1e-12))rL=round6(line-step);
+      }else{
+        rR=round6(line);
+        if(!(rR>rL))rL=round6(rR-step);
+      }
+      rspan=rR-rL;
+      rcross=distTo180(rL)<rspan-1e-12;
+    }
+    if(!(rspan>0)||rspan>=360||rcross!==cross)return null;
+    const w=round6(wrapLon(rL)),e=round6(wrapLon(rR));
+    const got=e>=w?e-w:e+360-w;
+    if(!(got>1e-12)||(w>e)!==cross)return null;
+    return {w:w,s:s,e:e,n:n};
+  }
   function canonBox(box){
     if(!box)return box;
+    const norm=normalizeBounds(box.w,box.s,box.e,box.n);
+    if(!norm)return box;
     const t=box.text;
-    if(t&&t.w!=null&&t.s!=null&&t.e!=null&&t.n!=null)return box;
-    const text={w:fmtLoose(box.w),s:fmtLoose(box.s),e:fmtLoose(box.e),n:fmtLoose(box.n)};
-    return {w:Number(text.w),s:Number(text.s),e:Number(text.e),n:Number(text.n),text};
+    const near=(a,b)=>Math.abs(a-b)<5e-7;
+    if(t&&t.w!=null&&t.s!=null&&t.e!=null&&t.n!=null){
+      const text={
+        w:near(norm.w,box.w)?String(t.w):fmtLoose(norm.w),
+        s:near(norm.s,box.s)?String(t.s):fmtLoose(norm.s),
+        e:near(norm.e,box.e)?String(t.e):fmtLoose(norm.e),
+        n:near(norm.n,box.n)?String(t.n):fmtLoose(norm.n)
+      };
+      return {w:norm.w,s:norm.s,e:norm.e,n:norm.n,text:text};
+    }
+    const text={w:fmtLoose(norm.w),s:fmtLoose(norm.s),e:fmtLoose(norm.e),n:fmtLoose(norm.n)};
+    return {w:Number(text.w),s:Number(text.s),e:Number(text.e),n:Number(text.n),text:text};
   }
   function boxParam(box){
     const t=box&&box.text;
@@ -1965,6 +2100,8 @@
     S.boxAnnounce=false;
     if(!next){
       S.area=null;S.boxHits=null;S.boxLive=false;
+      cancelBoxScan();
+      applyChunkDim();
       fillBoxFields(null);
       syncWorldCopies();
       if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
@@ -2039,9 +2176,16 @@
   }
   function boxFromParts(w,s,e,n){
     if(!(n.n>s.n))return {ok:false,msg:'North must be greater than South.'};
-    const span=w.n<=e.n?e.n-w.n:(180-w.n)+(e.n+180);
-    if(!(span>1e-6))return {ok:false,msg:'That box needs a height and a width.'};
-    return {ok:true,box:{w:w.n,e:e.n,n:n.n,s:s.n,text:{w:w.text,e:e.text,n:n.text,s:s.text}}};
+    const norm=normalizeBounds(w.n,s.n,e.n,n.n);
+    if(!norm)return {ok:false,msg:'That box needs a height and a width.'};
+    const near=(a,b)=>Math.abs(a-b)<5e-7;
+    const text={
+      w:near(norm.w,w.n)?w.text:fmtLoose(norm.w),
+      s:near(norm.s,s.n)?s.text:fmtLoose(norm.s),
+      e:near(norm.e,e.n)?e.text:fmtLoose(norm.e),
+      n:near(norm.n,n.n)?n.text:fmtLoose(norm.n)
+    };
+    return {ok:true,box:{w:norm.w,s:norm.s,e:norm.e,n:norm.n,text:text}};
   }
   function parseBoxFields(){
     const n=parseCoord($('mp-box-n')&&$('mp-box-n').value,'lat');
@@ -2095,20 +2239,19 @@
     else if(lon1-x2>180)x2+=360;
     return [lon1,x2];
   }
+  /* Move both ends by the same amount. Shifting only the end that sits past the
+     date line turns a short segment into a long jump, so a date-line box misses it. */
   function segCrossesBox(a,b,box){
     if(segLenDeg(a,b)>SEG_MAX)return false;
-    const pair=unwrapShort(a[0],b[0]);
-    let x1=pair[0],x2=pair[1];
     const y1=a[1],y2=b[1];
+    let dx=b[0]-a[0];
+    if(dx>180)dx-=360;
+    else if(dx<-180)dx+=360;
+    const x1=a[0],x2=a[0]+dx;
     const xmin=box.w,xmax=box.w<=box.e?box.e:box.e+360;
-    if(box.w>box.e){
-      if(x1<=box.e)x1+=360;
-      if(x2<=box.e)x2+=360;
-      return segHitsAabb(x1,y1,x2,y2,xmin,box.s,xmax,box.n);
-    }
     if(segHitsAabb(x1,y1,x2,y2,xmin,box.s,xmax,box.n))return true;
-    if(x1>180||x2>180)return segHitsAabb(x1-360,y1,x2-360,y2,xmin,box.s,xmax,box.n);
-    if(x1<-180||x2<-180)return segHitsAabb(x1+360,y1,x2+360,y2,xmin,box.s,xmax,box.n);
+    if(segHitsAabb(x1+360,y1,x2+360,y2,xmin,box.s,xmax,box.n))return true;
+    if(segHitsAabb(x1-360,y1,x2-360,y2,xmin,box.s,xmax,box.n))return true;
     return false;
   }
   function trackCrossesBox(geom,box){
@@ -2141,6 +2284,157 @@
     if(doiOk)out.push({href:doiOk,label:'DOI'});
     return out;
   }
+  const DATASET_DOI='10.25921/g961-ya97';
+  const BOX_SLICE=1000;
+  /* Flat mercator cannot show the poles. Saved bounds keep +/-90. Only the camera uses this clip. */
+  const MERCATOR_LAT=85.0511287798;
+  function cruiseKey(rec){
+    const id=String(rec&&rec.id||'').trim();
+    if(!id)return 'blank:'+String(rec&&rec.k);
+    return String(rec.v||'')+'|'+String(rec.src||'')+'|'+id;
+  }
+  function freshBoxResult(){
+    return {rev:S.boxRev,gen:S.yearGen,counting:true,ready:false,rows:[],hitIds:new Set(),seen:new Set(),shipSet:new Set(),src:{r2r:0,ncei:0,jasadcp:0},y0:'',y1:''};
+  }
+  function addBoxHit(res,feature){
+    if(!feature||!res)return;
+    const k=feature.properties&&feature.properties.k;
+    const kn=typeof k==='number'?k:Number(k);
+    if(Number.isFinite(kn))res.hitIds.add(kn);
+    const rec=S.trkRecs&&S.trkRecs[kn];
+    if(!rec)return;
+    const key=cruiseKey(rec);
+    if(res.seen.has(key))return;
+    res.seen.add(key);
+    res.rows.push(rec);
+    if(VID.test(rec.v))res.shipSet.add(rec.v);
+    const bucket=rec.src==='ncei'?'ncei':rec.src==='jasadcp'?'jasadcp':'r2r';
+    res.src[bucket]=(res.src[bucket]||0)+1;
+    const years=String(rec.dates||'').match(/\d{4}/g)||[];
+    for(const y of years){
+      if(!res.y0||y<res.y0)res.y0=y;
+      if(!res.y1||y>res.y1)res.y1=y;
+    }
+  }
+  function cancelBoxScan(){
+    S.boxJob=(S.boxJob||0)+1;
+    S.boxScan=null;
+    S.boxResult=null;
+  }
+  function chunkCount(){
+    let n=0;
+    for(const fc of S.allChunkFCs||[])n+=(fc&&fc.features&&fc.features.length)||0;
+    return n;
+  }
+  function featureAt(index){
+    let left=index;
+    for(const fc of S.allChunkFCs||[]){
+      const feats=fc&&fc.features||[];
+      if(left<feats.length)return feats[left];
+      left-=feats.length;
+    }
+    return null;
+  }
+  function boxScanLive(scan){
+    return !!(scan&&scan.job===S.boxJob&&scan.rev===S.boxRev&&scan.gen===S.yearGen&&S.box&&S.allYears);
+  }
+  function httpsOnly(raw){
+    const href=window.RV&&RV.safeUrl?RV.safeUrl(String(raw||'')):'';
+    if(!/^https:\/\//i.test(href))return '';
+    if(String(href).indexOf(DATASET_DOI)>=0)return '';
+    return href;
+  }
+  function tieLinks(rec){
+    const api=window.RV_JASADCP;
+    if(!api||!rec)return [];
+    let nodes=[];
+    try{
+      if(rec.src==='jasadcp'&&rec.sac&&typeof api.alsoR2R==='function')nodes=api.alsoR2R([rec.sac])||[];
+      else if(rec.src==='r2r'&&rec.id&&typeof api.alsoJasadcp==='function')nodes=api.alsoJasadcp(rec.id)||[];
+    }catch(err){nodes=[]}
+    const out=[];
+    for(const node of nodes){
+      if(!node||typeof node.getAttribute!=='function')continue;
+      const href=httpsOnly(node.getAttribute('href')||'');
+      const label=node.textContent||'';
+      if(href&&label)out.push({href:href,label:label});
+    }
+    return out;
+  }
+  function linkItems(rec){
+    const out=[],seen=new Set();
+    const push=L=>{
+      if(!L||seen.has(L.href))return;
+      if(L.label==='DOI'&&(!rec||rec.src!=='r2r'))return;
+      const href=httpsOnly(L.href);
+      if(!href)return;
+      seen.add(href);
+      out.push({href:href,label:L.label||'Link'});
+    };
+    cruiseLinks(rec).forEach(push);
+    tieLinks(rec).forEach(push);
+    return out;
+  }
+  function vesselName(rec){
+    const o=rec&&S.byId&&S.byId[rec.v];
+    return o&&o.n?String(o.n):'';
+  }
+  function metaUrl(rec){
+    const want=!rec?'':rec.src==='ncei'?'NCEI page':rec.src==='jasadcp'?'JASADCP cruise page':'R2R cruise page';
+    const hit=linkItems(rec).find(L=>L.label===want);
+    return hit?hit.href:'';
+  }
+  function doiCsv(rec){
+    if(!rec||rec.src!=='r2r')return '';
+    const hit=linkItems(rec).find(L=>L.label==='DOI');
+    return hit?hit.href:'';
+  }
+  function alsoUrl(rec){
+    const hit=linkItems(rec).find(L=>/^also in /i.test(L.label||''));
+    return hit?hit.href:'';
+  }
+  function vesselPageUrl(rec){
+    if(!rec||!VID.test(rec.v||''))return '';
+    return httpsOnly('https://researchvessels.org/vessels/'+rec.v+'.html');
+  }
+  function sourceShort(src){
+    if(src==='jasadcp')return 'JASADCP';
+    if(src==='ncei')return 'NCEI';
+    return 'R2R';
+  }
+  function dateEnds(dates){
+    const m=String(dates||'').match(/\d{4}-\d{2}-\d{2}/g)||[];
+    return {a:m[0]||'',b:m.length?m[m.length-1]:''};
+  }
+  function sortedBoxRows(rows){
+    const list=(rows||[]).slice();
+    const newest=(a,b)=>{
+      const da=dateEnds(a.dates),db=dateEnds(b.dates);
+      if(da.b!==db.b)return da.b<db.b?1:-1;
+      if(da.a!==db.a)return da.a<db.a?1:-1;
+      return String(b.id||'').localeCompare(String(a.id||''),'en');
+    };
+    const mode=S.boxSort||'newest';
+    list.sort((a,b)=>{
+      if(mode==='oldest'){
+        const da=dateEnds(a.dates),db=dateEnds(b.dates);
+        if(da.a!==db.a)return da.a<db.a?-1:1;
+        return newest(a,b);
+      }
+      if(mode==='ship'){
+        const c=(vesselName(a)||a.v||'').localeCompare(vesselName(b)||b.v||'','en');
+        if(c)return c;
+        return newest(a,b);
+      }
+      if(mode==='source'){
+        const c=sourceShort(a.src).localeCompare(sourceShort(b.src),'en');
+        if(c)return c;
+        return newest(a,b);
+      }
+      return newest(a,b);
+    });
+    return list;
+  }
   function boxHits(){
     const feats=S.trkFC&&Array.isArray(S.trkFC.features)?S.trkFC.features:[];
     if(!S.box)return feats;
@@ -2155,66 +2449,198 @@
     return S.panelKind==='box'&&!!($('mp-panel')&&!$('mp-panel').hidden);
   }
   function boxStatus(){renderStatus()}
+  function finishSingleBox(){
+    const hits=boxHits();
+    S.boxHits=hits;
+    S.boxLive=true;
+    const same=S.boxResult&&S.boxResult.rev===S.boxRev&&S.boxResult.gen===S.yearGen&&S.boxResult.ready&&!S.boxResult.counting;
+    if(!same){
+      const res=freshBoxResult();
+      for(const f of hits)addBoxHit(res,f);
+      res.counting=false;
+      res.ready=true;
+      S.boxResult=res;
+      S.boxShown=25;
+      S.boxSort='newest';
+    }
+    put('trk',{type:'FeatureCollection',features:hits});
+  }
+  function publishBoxView(scan){
+    if(!boxScanLive(scan))return;
+    const total=chunkCount();
+    const yearSt=S.sources.year.state;
+    const yearLoading=yearSt==='loading'||yearSt==='idle';
+    const caught=scan.cursor>=total;
+    const counting=yearLoading||!caught;
+    const changed=scan.result.counting!==counting||scan.result.ready!==(caught&&!yearLoading)||scan.publishedCursor!==scan.cursor;
+    scan.result.counting=counting;
+    scan.result.ready=caught&&!yearLoading;
+    S.boxResult=scan.result;
+    S.boxLive=!!scan.result.ready;
+    if(caught)applyChunkDim();
+    if(!changed)return;
+    scan.publishedCursor=scan.cursor;
+    if(S.panelKind==='box'||boxPanelOpen())showBoxPanel(true);
+    renderStatus();
+  }
+  function runBoxScan(scan){
+    if(!scan||scan.running)return;
+    scan.running=true;
+    const step=()=>{
+      if(!boxScanLive(scan)){scan.running=false;return}
+      const hold=S.boxHold;
+      if(hold&&typeof hold.then==='function'){
+        scan.paused=true;
+        hold.then(()=>{scan.paused=false;if(boxScanLive(scan))step()},()=>{scan.paused=false;if(boxScanLive(scan))step()});
+        return;
+      }
+      const total=chunkCount();
+      const end=Math.min(total,scan.cursor+BOX_SLICE);
+      for(let i=scan.cursor;i<end;i++){
+        const feature=featureAt(i);
+        if(feature&&S.box&&trackCrossesBox(feature.geometry,S.box))addBoxHit(scan.result,feature);
+      }
+      const advanced=end>scan.cursor;
+      scan.cursor=end;
+      if(advanced)publishBoxView(scan);
+      if(!boxScanLive(scan)){scan.running=false;return}
+      if(scan.cursor<chunkCount()){setTimeout(step,0);return}
+      const st=S.sources.year.state;
+      const waiting=st==='loading'||st==='idle';
+      if(waiting!==scan.result.counting||scan.publishedCursor!==scan.cursor)publishBoxView(scan);
+      if(waiting){setTimeout(step,50);return}
+      publishBoxView(scan);
+      scan.running=false;
+      if(boxScanLive(scan)&&scan.cursor<chunkCount())runBoxScan(scan);
+    };
+    step();
+  }
+  function kickBoxScan(){
+    if(!S.box)return;
+    if(!S.allYears){finishSingleBox();return}
+    if(S.boxScan&&boxScanLive(S.boxScan)&&S.boxScan.running)return;
+    if(!(S.boxScan&&boxScanLive(S.boxScan))){
+      S.boxJob=(S.boxJob||0)+1;
+      S.boxScan={job:S.boxJob,rev:S.boxRev,gen:S.yearGen,cursor:0,running:false,paused:false,publishedCursor:-1,result:freshBoxResult()};
+      S.boxShown=25;
+      S.boxSort='newest';
+    }
+    runBoxScan(S.boxScan);
+  }
+  function applyChunkDim(){
+    const map=S.map;
+    if(!map||typeof map.getStyle!=='function'||!map.getStyle())return;
+    let dim=false,ids=null;
+    if(S.box&&S.allYears&&S.boxResult){
+      const scan=S.boxScan;
+      const caught=scan&&boxScanLive(scan)?scan.cursor>=chunkCount():!!S.boxResult.ready;
+      if(caught){dim=true;ids=[...S.boxResult.hitIds]}
+    }
+    for(const id of chunkLayerIds()){
+      const casing=/-case$/.test(id);
+      const full=casing?0.92:0.95;
+      const low=casing?0.16:0.2;
+      let value=full;
+      if(dim)value=ids&&ids.length?['case',['in',['to-number',['get','k']],['literal',ids]],full,low]:low;
+      try{map.setPaintProperty(id,'line-opacity',value)}catch(err){}
+    }
+  }
   function showBoxPanel(keepFocus){
     const box=S.box;if(!box)return;
     S.panelKind='box';
-    const hits=(S.boxLive&&Array.isArray(S.boxHits))?S.boxHits:[];
-    const groups=new Map();
-    for(const f of hits){
-      const rec=S.trkRecs[f.properties&&f.properties.k];
-      if(!rec||!VID.test(rec.v))continue;
-      if(!groups.has(rec.v))groups.set(rec.v,[]);
-      const list=groups.get(rec.v);
-      if(!list.some(r=>r.id===rec.id&&r.src===rec.src))list.push(rec);
+    const ae=keepFocus?document.activeElement:null;
+    let again='';
+    if(ae&&ae.closest){
+      const sortEl=ae.closest('[data-sort]');
+      const sort=sortEl&&sortEl.getAttribute('data-sort');
+      if(sort)again='[data-sort="'+sort+'"]';
+      else if(ae.closest('[data-box-more]'))again='[data-box-more]';
+      else if(ae.closest('[data-box-all]'))again='[data-box-all]';
     }
-    const ids=[...groups.keys()].sort((a,b)=>((S.byId[a]&&S.byId[a].n)||a).localeCompare((S.byId[b]&&S.byId[b].n)||b,'en'));
+    const res=S.boxResult;
+    const rows=res&&Array.isArray(res.rows)?res.rows:[];
+    const n=rows.length;
+    const counting=!!(res&&res.counting);
     const nShips=shipsInBox(box).length;
     const body=[];
     const clr=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mb-2'},'Clear area');
     clr.addEventListener('click',()=>clearCruiseBox());
     body.push(clr);
     body.push(RVh('p',{class:'small text-body-secondary'},box.s.toFixed(1)+' to '+box.n.toFixed(1)+' latitude, '+box.w.toFixed(1)+' to '+box.e.toFixed(1)+' longitude'+(box.w>box.e?' (crosses the date line)':'')+'.'));
-    body.push(RVh('p',{class:'small'},nShips.toLocaleString('en-US')+' ship'+(nShips===1?' has':'s have')+' a latest position or home port in this box.'));
     const report=formatDiscovery();
-    const yst=S.sources.year.state;
-    const areaText=yearIsAll()?('Area filter is off while All years is selected.'+(report.incomplete?(' '+report.text):'')):(report.text||'');
-    body.push(RVh('p',{class:'small mb-2','data-discovery':'1'},areaText));
+    body.push(RVh('p',{class:'small mb-2','data-discovery':'1'},report.text||''));
     const acts=document.createElement('div');
     acts.className='d-flex flex-wrap gap-1 mb-2';
     acts.setAttribute('data-discovery-actions','1');
     fillActions(acts,report,false);
     if(acts.childNodes.length)body.push(acts);
-    const listReady=!yearIsAll()&&yst==='ready'&&ids.length;
-    if(!listReady){/* The discovery sentence above is the whole result while a year is loading, failed, or empty. */}
-    else{
-      const ul=RVh('ul',{class:'small ps-3 mb-0'});
-      const shown=ids.slice(0,80);
-      for(const id of shown){
-        const o=S.byId[id];
-        const name=o?o.n:id;
-        const head=o?RVh('a',{href:'vessels/'+encodeURIComponent(id)+'.html'},name):RVh('span',null,name);
-        const cruises=RVh('ul',{class:'ps-3 mb-1'});
-        for(const rec of groups.get(id)){
-          const bits=[rec.id||'Cruise track',rec.dates,TRK_SRC[rec.src]||'Cruise track'].filter(Boolean);
-          const li=RVh('li',null,bits.join(', '));
-          const links=cruiseLinks(rec);
-          if(links.length){
-            li.append(' ');
-            links.forEach((L,i)=>{if(i)li.append(' ');li.append(RVh('a',{href:L.href},L.label))});
-          }
-          cruises.append(li);
-        }
-        const li=RVh('li',{class:'mb-2'},head,cruises);
-        if(o&&(o.sc||o.l.includes('s'))&&/^\d{4}$/.test(String(S.year||''))){
-          li.append(RVh('a',{href:'schedule.html?kind=ship&ship='+encodeURIComponent(id)+'&year='+encodeURIComponent(S.year)},'Schedule for '+S.year));
-        }
-        ul.append(li);
-      }
-      body.push(ul);
-      if(ids.length>shown.length)body.push(RVh('p',{class:'small text-body-secondary mb-0'},'Showing the first '+shown.length+' ships.'));
+    const src=res&&res.src?res.src:{r2r:0,jasadcp:0,ncei:0};
+    body.push(RVh('p',{class:'small mb-1','data-box-sources':'1'},'R2R '+(src.r2r||0).toLocaleString('en-US')+', JASADCP '+(src.jasadcp||0).toLocaleString('en-US')+', NCEI '+(src.ncei||0).toLocaleString('en-US')+'.'));
+    body.push(RVh('p',{class:'small mp-box-ships'},nShips.toLocaleString('en-US')+' ship'+(nShips===1?' has':'s have')+' a latest position or home port in this box.'));
+    body.push(RVh('p',{class:'small text-body-secondary'},'Counts use simplified tracks. Dates are for the whole cruise, not the time inside the box.'));
+    const sortHost=RVh('div',{class:'mp-cruise-sort mb-2'});
+    const sortTable=RVh('table');
+    sortTable.append(RVh('caption',{class:'visually-hidden'},'Sort cruises'));
+    const sortRow=RVh('tr');
+    [['newest','Newest first'],['oldest','Oldest first'],['ship','Ship'],['source','Source']].forEach(([key,label])=>{
+      const on=(S.boxSort||'newest')===key;
+      const dir=key==='newest'?'descending':'ascending';
+      const th=RVh('th',{scope:'col','data-sort':key,'aria-sort':on?dir:'none'});
+      const b=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm'},label);
+      th.addEventListener('click',()=>{S.boxSort=key;S.boxShown=25;showBoxPanel(true)});
+      th.append(b);
+      sortRow.append(th);
+    });
+    sortTable.append(RVh('thead',null,sortRow));
+    sortHost.append(sortTable);
+    body.push(sortHost);
+    const sorted=sortedBoxRows(rows);
+    const limit=Math.max(25,S.boxShown||25);
+    const page=sorted.slice(0,limit);
+    const table=RVh('table',{class:'mp-cruise-table'});
+    table.append(RVh('thead',null,RVh('tr',null,
+      RVh('th',{scope:'col'},'Cruise'),
+      RVh('th',{scope:'col'},'Ship'),
+      RVh('th',{scope:'col'},'Dates'),
+      RVh('th',{scope:'col'},'Source'),
+      RVh('th',{scope:'col'},'Links')
+    )));
+    const tb=RVh('tbody');
+    for(const rec of page){
+      const shipName=vesselName(rec)||rec.v||'';
+      const ship=VID.test(rec.v||'')?RVh('a',{href:'vessels/'+encodeURIComponent(rec.v)+'.html'},shipName||rec.v):RVh('span',null,shipName||'');
+      const links=RVh('span',{class:'mp-cruise-links'});
+      linkItems(rec).forEach((L,i)=>{
+        if(i)links.append(' ');
+        links.append(RVh('a',{href:L.href},L.label));
+      });
+      const cell=(k,node)=>RVh('td',null,RVh('span',{class:'mp-cruise-k'},k),node);
+      tb.append(RVh('tr',{'data-cruise':rec.id||'','data-vessel':rec.v||'','data-src':rec.src||''},
+        cell('Cruise',rec.id||'Cruise track'),
+        cell('Ship',ship),
+        cell('Dates',rec.dates||''),
+        cell('Source',sourceShort(rec.src)),
+        cell('Links',links)
+      ));
     }
-    const title=yearIsAll()?'Area box':(yst==='ready'&&hits.length?(hits.length.toLocaleString('en-US')+' cruise track'+(hits.length===1?'':'s')+' in this area'):'Cruise tracks');
+    table.append(tb);
+    body.push(table);
+    body.push(RVh('p',{class:'small text-body-secondary mb-1','data-box-page':'1'},'Showing '+page.length.toLocaleString('en-US')+' of '+n.toLocaleString('en-US')+'.'));
+    if(page.length<n){
+      const more=RVh('div',{class:'d-flex flex-wrap gap-1'});
+      const step=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm','data-box-more':'1'},'Show 25 more');
+      step.addEventListener('click',()=>{S.boxShown=(S.boxShown||25)+25;showBoxPanel(true)});
+      const all=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm','data-box-all':'1'},'Show all');
+      all.addEventListener('click',()=>{S.boxShown=1000000;showBoxPanel(true)});
+      more.append(step,all);
+      body.push(more);
+    }
+    const title=counting&&!n?'Cruises in this area':(n.toLocaleString('en-US')+' cruise'+(n===1?'':'s')+' in this area');
     openPanel(title,body,!!keepFocus);
+    if(again){
+      const el=document.querySelector('#mp-panel-body '+again);
+      if(el)el.focus({preventScroll:true});
+    }
   }
   function paintBox(){
     S.area=S.box;
@@ -2226,19 +2652,9 @@
     if(!S.box)return;
     paintBox();
     fillBoxFields(S.box);
-    if(yearIsAll()){
-      S.boxHits=null;S.boxLive=false;
-      put('trk',S.trkFC||emptyFC());
-      boxStatus();
-      if(opt.panel||boxPanelOpen())showBoxPanel();
-      if(opt.refit)fitCruiseBox(S.box);
-      return;
-    }
-    const hits=boxHits();
-    S.boxHits=hits;S.boxLive=true;
-    put('trk',{type:'FeatureCollection',features:hits});
+    kickBoxScan();
     boxStatus();
-    if(opt.panel||S.boxAnnounce||boxPanelOpen())showBoxPanel();
+    if(opt.panel||S.boxAnnounce||boxPanelOpen())showBoxPanel(!!opt.keepFocus);
     if(opt.refit)fitCruiseBox(S.box);
     S.boxAnnounce=false;
   }
@@ -2251,42 +2667,47 @@
     }
     return {top:48,bottom:40,left:40,right:panel?420:48};
   }
+  /* Copies stay on for a date-line box and for a span the padded view cannot hold
+     inside one world. A fresh map leaves copies as the page created them. */
+  function boxNeedsCopies(box){
+    if(!box||S.globe||!S.map)return false;
+    if(box.w>box.e)return true;
+    const canvas=S.map.getCanvas?S.map.getCanvas():null;
+    const width=canvas?canvas.clientWidth:0;
+    if(!(width>0))return false;
+    const pad=boxPad();
+    const avail=Math.max(32,width-(pad.left||0)-(pad.right||0));
+    return ((box.e-box.w)/360)*width>avail-1;
+  }
+  function keepUnwrappedCenter(center,zoom){
+    const lat=Math.max(-MERCATOR_LAT,Math.min(MERCATOR_LAT,center.lat));
+    const z=Math.max(S.map.getMinZoom(),Math.min(S.map.getMaxZoom(),zoom));
+    return {center:new maplibregl.LngLat(center.lng,lat),zoom:z};
+  }
   function syncWorldCopies(){
     if(!S.map||typeof S.map.setRenderWorldCopies!=='function')return;
-    const wrap=!!(S.box&&S.box.w>S.box.e&&!S.globe);
-    try{if(S.map.getRenderWorldCopies()!==wrap)S.map.setRenderWorldCopies(wrap)}catch(err){}
-  }
-  function boxCoverPx(){
-    const mapEl=$('map');if(!mapEl)return 0;
-    const mr=mapEl.getBoundingClientRect();
-    let cover=0;
-    const panel=$('mp-panel');
-    if(panel&&!panel.hidden){
-      const pr=panel.getBoundingClientRect();
-      if(pr.width>40&&pr.left<mr.right-8)cover=Math.max(cover,mr.right-pr.left);
-    }
-    if(!window.matchMedia(NARROW).matches){
-      const tools=$('mp-tools');
-      if(tools){
-        const tr=tools.getBoundingClientRect();
-        if(tr.width>40&&tr.left<mr.right-8)cover=Math.max(cover,mr.right-tr.left);
-      }
-    }
-    return cover;
+    const wrap=boxNeedsCopies(S.box);
+    try{
+      if(!wrap&&typeof S.map.setTransformConstrain==='function')S.map.setTransformConstrain(null);
+      if(S.map.getRenderWorldCopies()!==wrap)S.map.setRenderWorldCopies(wrap);
+    }catch(err){}
   }
   function fitCruiseBox(box){
     if(!S.map||!box)return;
-    const dur=reduceMotion?0:600;
+    const clip=lat=>Math.max(-MERCATOR_LAT,Math.min(MERCATOR_LAT,lat));
+    let south=clip(box.s),north=clip(box.n);
+    if(!(north>south)){
+      if(box.n<0){south=-MERCATOR_LAT;north=Math.min(-1,-MERCATOR_LAT+0.05)}
+      else{north=MERCATOR_LAT;south=Math.max(1,MERCATOR_LAT-0.05)}
+    }
+    const west=box.w;
+    const east=box.w>box.e?box.e+360:box.e;
     syncWorldCopies();
-    if(box.w<=box.e){S.map.fitBounds([[box.w,box.s],[box.e,box.n]],{padding:boxPad(),maxZoom:8,duration:dur});return}
-    const span=(180-box.w)+(box.e+180);
-    let mid=box.w+span/2;if(mid>180)mid-=360;
-    const latSpan=Math.max(box.n-box.s,0.05);
-    const z=Math.max(0.5,Math.min(8,Math.log2(360/Math.max(span,latSpan))));
-    const lat=(box.s+box.n)/2;
-    S.map.jumpTo({center:[mid,lat],zoom:z});
-    const cover=boxCoverPx();
-    if(cover>24)S.map.easeTo({center:[mid,lat],zoom:z,padding:{top:48,bottom:40,left:40,right:cover},duration:dur});
+    try{
+      if(boxNeedsCopies(box)&&typeof S.map.setTransformConstrain==='function')S.map.setTransformConstrain(keepUnwrappedCenter);
+      const cam=S.map.cameraForBounds([[west,south],[east,north]],{padding:boxPad(),maxZoom:8});
+      if(cam)S.map.jumpTo(cam);
+    }catch(err){}
   }
   function setCruiseBox(box,opt){
     if(!box)return;
@@ -2304,7 +2725,9 @@
     if(hist==='push')rememberPlaybackEntry();
     const closeBox=S.panelKind==='box';
     S.box=null;S.area=null;S.boxHits=null;S.boxLive=false;S.boxAnnounce=false;S.boxPendingFit=false;
+    cancelBoxScan();
     syncWorldCopies();
+    applyChunkDim();
     if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
     fillBoxFields(null);
     put('trk',S.trkFC||emptyFC());
@@ -2394,10 +2817,18 @@
       if(!on||!start)return;const p=rel(ev),a=start;set(false);
       if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){setBoxMsg('That box was too small. Try again.');return}
       const c1=S.map.unproject([Math.min(a.x,p.x),Math.min(a.y,p.y)]),c2=S.map.unproject([Math.max(a.x,p.x),Math.max(a.y,p.y)]);
-      const area={w:Math.max(-180,Math.min(180,c1.lng)),e:Math.max(-180,Math.min(180,c2.lng)),n:Math.max(-90,Math.min(90,c1.lat)),s:Math.max(-90,Math.min(90,c2.lat))};
-      const span=area.w<=area.e?area.e-area.w:(180-area.w)+(area.e+180);
-      if(!(area.n>area.s)||!(span>1e-6)){setBoxMsg('That box was too small. Try again.');return}
-      setCruiseBox(area,{refit:true,panel:true});
+      const south=Math.max(-90,Math.min(90,c2.lat)),north=Math.max(-90,Math.min(90,c1.lat));
+      /* A pixel aimed at longitude 180 can unproject a few millionths past it.
+         Snap that dust onto the meridian so the end stays +180 instead of a tiny crossing. */
+      const snapMeridian=lng=>{
+        if(!num(lng))return lng;
+        const n=Math.round(lng/180)*180;
+        if(n!==0&&Math.abs(lng-n)<1e-4)return n;
+        return lng;
+      };
+      const norm=normalizeBounds(snapMeridian(c1.lng),south,snapMeridian(c2.lng),north);
+      if(!norm){setBoxMsg('That box was too small. Try again.');return}
+      setCruiseBox(norm,{refit:true,panel:true});
       setBoxForm(true,{focus:true});
     });
     document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on)stopDraw()});
@@ -2632,7 +3063,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

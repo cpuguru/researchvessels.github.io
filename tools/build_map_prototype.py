@@ -611,6 +611,8 @@ def render_html(data) -> str:
 <noscript><div class="container"><p>The interactive map needs JavaScript. The list above links every ship with a published position.</p></div></noscript>
 </main>
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+<script src="data/jasadcp_tracks/ties.js"></script>
+<script src="assets/jasadcp_tracks.js"></script>
 <script src="assets/map_prototype.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
 """

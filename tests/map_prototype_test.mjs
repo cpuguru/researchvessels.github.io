@@ -341,7 +341,7 @@ const a=await mapPx(-78,42),b=await mapPx(-66,35);
 await mouse('mousePressed',a.x,a.y);for(let k=1;k<=5;k++)await mouse('mouseMoved',a.x+(b.x-a.x)*k/5,a.y+(b.y-a.y)*k/5,{buttons:1});await mouse('mouseReleased',b.x,b.y);await sleep(600);
 const dt=await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`);
 const db=await ev(`document.getElementById('mp-panel-body').textContent`);
-ok('draw a box lists cruise tracks in the area',/cruise tracks? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position or home port/.test(db||''),{dt,db});
+ok('draw a box lists cruises in the area',/cruises? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position or home port/.test(db||''),{dt,db});
 const drawnForm=await ev(`(()=>{
   const b=${P}.S.box,t=b&&b.text||{};
   const form=document.getElementById('mp-box-form');
@@ -640,11 +640,54 @@ const geo=await ev(`(()=>{
     long:X.trackCrossesBox(L([[-90,38],[-70,38]]),mid),
     lon0:X.trackCrossesBox(L([[0,10],[1,10]]),{w:170,s:-10,e:-170,n:20}),
     date:X.trackCrossesBox(L([[179,0],[-179,0]]),dl),
+    seam:X.trackCrossesBox(L([[-179.8,-1],[-178.8,1]]),{w:179,s:0,e:-179,n:1}),
     parsed:X.parseBoxParam('170,-10,-170,10'),
     bad:X.parseBoxParam('nope')
   };
 })()`);
-ok('point or short segment crosses a box, a long segment does not',geo&&geo.inside===true&&geo.cross===true&&geo.long===false&&geo.lon0===false&&geo.date===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
+ok('point or short segment crosses a box, a long segment does not',geo&&geo.inside===true&&geo.cross===true&&geo.long===false&&geo.lon0===false&&geo.date===true&&geo.seam===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
+const boundsUnit=await ev(`(()=>{
+  const N=${P}.normalizeBounds;
+  const span=b=>b.e>=b.w?b.e-b.w:b.e+360-b.w;
+  const one=(w,s,e,n)=>N(w,s,e,n);
+  const a=one(176,31,186,36),b=one(-184,31,-174,36),c=one(536,31,546,36);
+  const wide=one(-170,-10,170,10);
+  const end180=one(174,0,180,1);
+  const green=one(-10,0,10,1);
+  const typed=one(176,31.392519,-174,35.870246);
+  const world=one(0,-90,360,90);
+  const zero=one(10,0,10,1);
+  const sameMeridian=one(180,0,-180,1);
+  let flips=0,zeros=0,checked=0;
+  const dist=lon=>{let x=((lon%360)+360)%360;if(x>180)x-=360;let d=180-x;if(d<0)d+=360;if(d>=360)d=0;return d};
+  for(let L=-540;L<=540;L+=17.5){
+    for(const sp of [1e-7,1e-4,0.01,10,20,340,359.999999]){
+      const g=one(L,-5,L+sp,5);
+      checked++;
+      if(!g){zeros++;continue}
+      const got=span(g);
+      const cross=dist(L)<sp-1e-12;
+      if(!(got>0)||(g.w>g.e)!==cross||Math.abs(got-sp)>0.002){flips++;}
+      const again=one(g.w,g.s,g.e,g.n);
+      if(!again||again.w!==g.w||again.e!==g.e||again.s!==g.s||again.n!==g.n)flips++;
+    }
+  }
+  return {
+    a,b,c,wide,end180,green,typed,world,zero,sameMeridian,flips,zeros,checked,
+    same10:!!(a&&b&&c&&a.w===176&&a.e===-174&&b.w===176&&b.e===-174&&c.w===176&&c.e===-174&&a.w>a.e),
+    stay340:!!(wide&&wide.w===-170&&wide.e===170&&span(wide)>300),
+    exact180:!!(end180&&end180.w===174&&end180.e===180&&end180.w<end180.e),
+    greenwich:!!(green&&green.w===-10&&green.e===10&&green.w<green.e),
+    typedSame:!!(typed&&typed.w===176&&typed.e===-174),
+    full:!!(world&&world.w===-180&&world.e===180),
+    rejected:zero===null&&sameMeridian===null
+  };
+})()`);
+ok('drags of 176 to 186, -184 to -174, and 536 to 546 save West 176 East -174',boundsUnit&&boundsUnit.same10,boundsUnit);
+ok('-170 to 170 stays a 340 degree span',boundsUnit&&boundsUnit.stay340,boundsUnit&&boundsUnit.wide);
+ok('174 to 180 ends exactly at +180',boundsUnit&&boundsUnit.exact180,boundsUnit&&boundsUnit.end180);
+ok('a Greenwich box stays west of east',boundsUnit&&boundsUnit.greenwich,boundsUnit&&boundsUnit.green);
+ok('rounding to URL precision does not drop the width or flip the crossing',boundsUnit&&boundsUnit.flips===0&&boundsUnit.zeros===0&&boundsUnit.checked>100&&boundsUnit.full&&boundsUnit.rejected&&boundsUnit.typedSame,boundsUnit);
 const hostile=await ev(`(()=>{
   const X=${P};
   const bad=X.cruiseLinks({src:'r2r',id:'javascript:alert(1)',doi:'javascript:alert(1)'});
@@ -672,7 +715,7 @@ await setFields('40','36','-72','-72');await submitBox();await sleep(200);
 msg=await ev(`document.getElementById('mp-box-msg').textContent`);
 ok('a zero-area box shows an error and does not move the map',msg==='That box needs a height and a width.'&&sameCam(before,await cam()),msg);
 await setFields('40','36','-72','-76');await submitBox();
-await waitFor(`!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
+await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
 await idle();
 const mid=await ev(`(()=>{
   const X=${P},box=X.S.box,shown=X.S.map.getSource('trk')._data.geojson.features,full=X.S.trkFC.features,c=X.S.map.getCenter();
@@ -698,28 +741,31 @@ const mid=await ev(`(()=>{
   };
 })()`);
 ok('North 40 South 36 East -72 West -76 in 2024 lists cruises, hides other tracks, and zooms',
-  mid&&mid.n>0&&mid.n<mid.full&&mid.allHit&&mid.someMiss&&mid.zoom>2&&mid.sees&&mid.ships>50&&mid.lines>0&&mid.shipVis==='visible'&&mid.lineVis==='visible'&&/box=-76,36,-72,40/.test(mid.url||'')&&/cruise track/.test(mid.title||'')&&!/^0 /.test(mid.title||''),mid);
-ok('result links stay in this tab for vessels and schedules, and external cruise links open in a new tab',
-  mid&&mid.vessel&&mid.vessel.length>0&&mid.vessel.every(a=>!a.t)&&mid.ext&&mid.ext.length>0&&mid.ext.every(a=>a.t==='_blank'&&/noopener/.test(a.r||''))&&mid.sch&&mid.sch.length>0&&mid.sch.every(a=>!a.t&&/year=2024/.test(a.h))&&mid.dash===false&&mid.vendor===false,mid);
+  mid&&mid.n>0&&mid.n<mid.full&&mid.allHit&&mid.someMiss&&mid.zoom>2&&mid.sees&&mid.ships>50&&mid.lines>0&&mid.shipVis==='visible'&&mid.lineVis==='visible'&&/box=-76,36,-72,40/.test(mid.url||'')&&/cruises? in this area/.test(mid.title||'')&&!/^0 /.test(mid.title||''),mid);
+ok('result links stay in this tab for vessels, and external cruise links open in a new tab',
+  mid&&mid.vessel&&mid.vessel.length>0&&mid.vessel.every(a=>!a.t&&/^vessels\/MV-\d{4}\.html$/.test(a.h))&&mid.ext&&mid.ext.length>0&&mid.ext.every(a=>a.t==='_blank'&&/noopener/.test(a.r||''))&&mid.dash===false&&mid.vendor===false,mid);
 const zBefore=mid.zoom;
 await ev(`${P}.goYear('2023')`);
 await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&${P}.S.box&&document.getElementById('mp-box-msg').textContent.includes('2023')`,30000);
 await idle();
 const yr=await ev(`(()=>{const X=${P},c=X.S.map.getCenter();return {year:X.S.year,box:X.S.box,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,zoom:X.S.map.getZoom(),url:location.search,msg:document.getElementById('mp-box-msg').textContent,title:document.getElementById('mp-panel-title').textContent}})()`);
-ok('changing year keeps the box and refreshes the list',yr&&yr.box&&yr.box.w===-76&&yr.box.e===-72&&yr.n>=0&&yr.n<=yr.full&&/box=-76,36,-72,40/.test(yr.url||'')&&/[?&]year=2023(?:&|$)/.test(yr.url||'')&&/2023/.test(yr.msg||'')&&/cruise track/.test(yr.title||'')&&Math.abs(yr.zoom-zBefore)<0.2,yr);
-await ev(`(()=>{${P}.S.allYears=true;${P}.applyCruiseBox({refit:false,panel:false});return true})()`);
-const allOff=await ev(`(()=>{const X=${P};return {all:X.yearIsAll(),live:X.S.boxLive,n:X.S.map.getSource('trk')._data.geojson.features.length,full:X.S.trkFC.features.length,msg:document.getElementById('mp-box-msg').textContent,box:!!X.S.box}})()`);
-ok('All years disables the box filter',allOff&&allOff.all===true&&allOff.live===false&&allOff.n===allOff.full&&allOff.box===true&&/Area filter is off while All years is selected/.test(allOff.msg||''),allOff);
+ok('changing year keeps the box and refreshes the list',yr&&yr.box&&yr.box.w===-76&&yr.box.e===-72&&yr.n>=0&&yr.n<=yr.full&&/box=-76,36,-72,40/.test(yr.url||'')&&/[?&]year=2023(?:&|$)/.test(yr.url||'')&&/2023/.test(yr.msg||'')&&/cruises? in this area/.test(yr.title||'')&&Math.abs(yr.zoom-zBefore)<0.2,yr);
 await nav('map.html?box=nope',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&/Could not read that box/.test(document.getElementById('mp-box-msg').textContent||'')`,30000);
 const badBox=await ev(`({path:location.pathname,search:location.search,box:${P}.S.box,z:${P}.S.map.getZoom(),lng:${P}.S.map.getCenter().lng})`);
 ok('a bad ?box= is ignored and stays on this map',badBox&&String(badBox.path||'').endsWith('map.html')&&!/map_classic/.test(badBox.path||'')&&badBox.box==null&&badBox.z<3&&!/box=/.test(badBox.search||''),badBox);
 await nav('map.html?box=-98,18,-80,31',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
 await idle();await sleep(800);
 const gulf=await ev(`(()=>{const X=${P},b=X.S.box,c=X.S.map.getCenter();const q=new URLSearchParams(location.search);return {b,n:X.S.map.getSource('trk')._data.geojson.features.length,zoom:X.S.map.getZoom(),inside:b&&c.lng>=b.w&&c.lng<=b.e&&c.lat>=b.s&&c.lat<=b.n,w:document.getElementById('mp-box-w').value,nfield:document.getElementById('mp-box-n').value,panel:!document.getElementById('mp-panel').hidden,formHidden:document.getElementById('mp-box-form').hidden,expanded:document.getElementById('mp-latlon').getAttribute('aria-expanded'),keys:[...q.keys()]}})()`);
 ok('a shared ?box= restores the Gulf of Mexico box',gulf&&gulf.b&&gulf.b.w===-98&&gulf.b.e===-80&&gulf.n>0&&gulf.zoom>2&&gulf.inside&&gulf.w==='-98'&&gulf.nfield==='31',gulf);
 ok('a shared ?box= shows the results panel with the coordinate form collapsed',gulf&&gulf.panel===true&&gulf.formHidden===true&&gulf.expanded==='false'&&gulf.n>0&&gulf.keys.every(k=>['year','box','ship','day'].includes(k)),gulf);
+const gulfFit=await ev(`(()=>{
+  const m=${P}.S.map,b=${P}.S.box,cv=m.getCanvas().getBoundingClientRect(),panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const see=(lng,lat)=>{const p=m.project([lng,lat]);return p.x>8&&p.x<panel.left-cv.left-8&&p.y>8&&p.y<cv.height-8};
+  return {w:b.w,e:b.e,s:b.s,n:b.n,sw:see(b.w,b.s),se:see(b.e,b.s),nw:see(b.w,b.n),ne:see(b.e,b.n)};
+})()`);
+ok('an ordinary box fits fully on screen beside the open results panel',gulfFit&&gulfFit.w<gulfFit.e&&gulfFit.s===18&&gulfFit.n===31&&gulfFit.sw&&gulfFit.se&&gulfFit.nw&&gulfFit.ne,gulfFit);
 await shot('box_gulf_2024_desktop.png',false);
 await nav('map.html?box=170,-20,-170,20',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w>${P}.S.box.e`,30000);
@@ -727,6 +773,114 @@ await idle();await sleep(600);
 const dlbox=await ev(`(()=>{const X=${P},b=X.S.box,m=X.S.map,area=m.getSource('area')._data.geojson.features.length,p=m.project([180,0]),cv=m.getCanvas().getBoundingClientRect(),panel=document.getElementById('mp-panel').getBoundingClientRect();return {b,area,zoom:m.getZoom(),px:p.x,py:p.y,cw:cv.width,ch:cv.height,panelLeft:panel.left-cv.left,copies:m.getRenderWorldCopies()}})()`);
 ok('West 170 and East -170 stays a date-line box',dlbox&&dlbox.b&&dlbox.b.w===170&&dlbox.b.e===-170&&dlbox.b.w>dlbox.b.e&&dlbox.area===2&&dlbox.zoom>2&&dlbox.copies===true&&dlbox.px>8&&dlbox.px<dlbox.panelLeft-8&&dlbox.py>8&&dlbox.py<dlbox.ch-8,dlbox);
 await shot('box_dateline_desktop.png',false);
+const dragLng=async(lon1,lat1,lon2,lat2)=>{
+  await ev(`(()=>{const b=document.getElementById('mp-draw');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();return true})()`);
+  const a=await mapPx(lon1,lat1),b=await mapPx(lon2,lat2);
+  await mouse('mousePressed',a.x,a.y);
+  for(let k=1;k<=4;k++)await mouse('mouseMoved',a.x+(b.x-a.x)*k/4,a.y+(b.y-a.y)*k/4,{buttons:1});
+  await mouse('mouseReleased',b.x,b.y);
+  await idle();
+  return ev(`(()=>{const b=${P}.S.box,t=b&&b.text||{};return {w:b&&b.w,e:b&&b.e,s:b&&b.s,n:b&&b.n,fw:document.getElementById('mp-box-w').value,fe:document.getElementById('mp-box-e').value,tw:t&&String(t.w),te:t&&String(t.e),url:location.search,px:[${a.x},${a.y},${b.x},${b.y}]}})()`);
+};
+await ev(`void ${P}.S.map.jumpTo({center:[180,33],zoom:3})`);await idle();
+const dragEW=await dragLng(176,35,186,31);
+const dragWE=await dragLng(186,31,176,35);
+await ev(`void ${P}.S.map.jumpTo({center:[177,14],zoom:3})`);await idle();
+const dragExact=await dragLng(174,12,180,16);
+/* The exact-180 box does not cross, so the page turns copies off. Turn them
+   back on and keep longitude 540 unwrapped, then drag that repeated copy. */
+await ev(`(()=>{
+  const m=${P}.S.map;
+  const cap=85.0511287798;
+  m.setTransformConstrain((center,zoom)=>({center:new maplibregl.LngLat(center.lng,Math.max(-cap,Math.min(cap,center.lat))),zoom:Math.max(m.getMinZoom(),Math.min(m.getMaxZoom(),zoom))}));
+  m.setRenderWorldCopies(true);
+  m.jumpTo({center:[540,33],zoom:2});
+  return m.getCenter().lng;
+})()`);await idle();
+const dragCopy=await dragLng(536,35,546,31);
+await ev(`void ${P}.S.map.jumpTo({center:[0,10],zoom:4})`);await idle();
+const dragGreen=await dragLng(-8,12,8,8);
+ok('a drag across the seam both ways and in a repeated copy keeps West greater than East',
+  dragEW&&dragEW.w>dragEW.e&&dragWE&&dragWE.w>dragWE.e&&dragCopy&&dragCopy.w>dragCopy.e&&dragCopy.w>174&&dragCopy.w<178&&dragCopy.e<-172&&dragCopy.e>-176&&dragEW.fw===dragEW.tw&&dragEW.fe===dragEW.te, {dragEW,dragWE,dragCopy});
+ok('a drag that ends on longitude 180 keeps that end, and a Greenwich drag does not cross',
+  dragExact&&dragExact.e===180&&dragExact.w<dragExact.e&&dragGreen&&dragGreen.w<dragGreen.e&&dragGreen.w<0&&dragGreen.e>0,{dragExact,dragGreen});
+const typedSame=await ev(`(()=>{
+  const b=${P}.S.box;
+  document.getElementById('mp-box-w').value=${JSON.stringify(dragEW.tw||'')};
+  document.getElementById('mp-box-s').value=String(b&&b.text?b.text.s:'');
+  document.getElementById('mp-box-e').value=${JSON.stringify(dragEW.te||'')};
+  document.getElementById('mp-box-n').value=String(b&&b.text?b.text.n:'');
+  document.getElementById('mp-box-form').requestSubmit();
+  const n=${P}.S.box;
+  return {before:{w:${dragEW.w},e:${dragEW.e}},after:n&&{w:n.w,e:n.e,s:n.s,n:n.n}};
+})()`);
+ok('typed bounds equal the drawn seam bounds',typedSame&&typedSame.after&&typedSame.after.w===typedSame.before.w&&typedSame.after.e===typedSame.before.e,{typedSame,dragEW});
+await nav('map.html?year=2024&box=175.912894,31.392519,-174,35.870246',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w===175.912894&&${P}.S.boxResult&&${P}.S.boxResult.ready`,40000);
+await idle();
+const seamIds=await ev(`(async()=>{
+  const X=${P};
+  const text=await (await fetch('data/tracks/years/2024.js')).text();
+  const obj=JSON.parse(text.slice(text.lastIndexOf('=')+1).replace(/;\\s*$/,''));
+  const box=X.S.box;
+  const ids=[];
+  const vessels=obj.vessels||{};
+  for(const vid of Object.keys(vessels)){
+    const slices=Array.isArray(vessels[vid])?vessels[vid]:[vessels[vid]];
+    for(const slice of slices){
+      for(const f of (slice&&slice.features)||[]){
+        if(X.trackCrossesBox(f.geometry,box))ids.push(String((f.properties||{}).cruise_id||''));
+      }
+    }
+  }
+  const panel=[...document.querySelectorAll('#mp-panel-body tr[data-cruise]')].map(tr=>tr.getAttribute('data-cruise')||'');
+  return {ids:[...new Set(ids)].sort(),panel:panel.slice().sort(),tn:ids.indexOf('TN435')>=0,panelTn:panel.indexOf('TN435')>=0};
+})()`);
+ok('drawn date-line cruise ids match an independent read of the 2024 file',seamIds&&seamIds.tn&&seamIds.panelTn&&seamIds.panel.join()===seamIds.ids.join(),seamIds);
+const seamUrl=await ev(`location.search`);
+await ev(`location.reload()`);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w===175.912894&&${P}.S.box.e===-174&&${P}.S.boxResult&&${P}.S.boxResult.ready`,40000);
+const seamReload=await ev(`(()=>{const b=${P}.S.box;const panel=[...document.querySelectorAll('#mp-panel-body tr[data-cruise]')].map(tr=>tr.getAttribute('data-cruise')||'').sort();return {search:location.search,w:b&&b.w,e:b&&b.e,panel}})()`);
+ok('a date-line box and its cruise ids survive reload',seamReload&&seamReload.search===seamUrl&&seamReload.w===175.912894&&seamReload.e===-174&&seamReload.panel.join()===(seamIds&&seamIds.ids.join()),seamReload);
+await ev(`history.back()`);
+await sleep(400);
+await ev(`history.forward()`);
+await waitFor(`${P}&&${P}.S.box&&${P}.S.box.w===175.912894&&${P}.S.box.e===-174&&${P}.S.boxResult&&${P}.S.boxResult.ready`,30000);
+const seamHist=await ev(`(()=>{const b=${P}.S.box;return {w:b&&b.w,e:b&&b.e,search:location.search}})()`);
+ok('Back and Forward restore the date-line box',seamHist&&seamHist.w===175.912894&&seamHist.e===-174&&/box=175\.912894,31\.392519,-174,35\.870246/.test(seamHist.search||''),seamHist);
+await nav('map.html?year=2024&box=170,-90,-155,-73',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.s===-90&&${P}.S.box.n===-73`,40000);
+await idle();await sleep(700);
+const rossFit=await ev(`(()=>{
+  const X=${P},m=X.S.map,b=X.S.box,cv=m.getCanvas().getBoundingClientRect(),panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const see=(lng,lat)=>{const p=m.project([lng,lat]);return {x:p.x,y:p.y,ok:p.x>8&&p.x<panel.left-cv.left-8&&p.y>8&&p.y<cv.height-8}};
+  return {saved:b&&{w:b.w,s:b.s,e:b.e,n:b.n},south:see(187,-73),west:see(170,-80),east:see(205,-80),copies:m.getRenderWorldCopies()};
+})()`);
+ok('the Ross Sea search keeps +/-90 and shows the 73 S edge',rossFit&&rossFit.saved&&rossFit.saved.s===-90&&rossFit.saved.n===-73&&rossFit.saved.w===170&&rossFit.saved.e===-155&&rossFit.south&&rossFit.south.ok&&rossFit.copies===true,rossFit);
+await nav('map.html?year=2024&box=-170,-10,170,10',800);
+await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w===-170&&${P}.S.box.e===170`,40000);
+await idle();await sleep(700);
+const wideFit=await ev(`(()=>{
+  const m=${P}.S.map,b=${P}.S.box,cv=m.getCanvas().getBoundingClientRect(),panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const see=(lng,lat)=>{const p=m.project([lng,lat]);return p.x>4&&p.x<panel.left-cv.left-4&&p.y>4&&p.y<cv.height-4};
+  return {w:b.w,e:b.e,span:b.e-b.w,west:see(-170,0),east:see(170,0),zoom:m.getZoom()};
+})()`);
+ok('a 340 degree box stays 340 degrees and both ends are on screen',wideFit&&wideFit.span===340&&wideFit.west&&wideFit.east,wideFit);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box==null`,40000);
+const firstDrag=await ev(`(()=>{
+  const X=${P},m=X.S.map;
+  const copies=m.getRenderWorldCopies();
+  m.jumpTo({center:[180,20],zoom:2});
+  const left=m.project([176,20]),right=m.project([186,20]);
+  const u1=m.unproject([left.x,left.y]),u2=m.unproject([right.x,right.y]);
+  const norm=X.normalizeBounds(u1.lng,18,u2.lng,22);
+  const edge=m.project([180,20]);
+  const past=m.unproject([edge.x+30,edge.y]);
+  return {copies,u1:u1.lng,u2:u2.lng,norm,past:past.lng,onScreen:right.x>0&&right.x<m.getCanvas().width};
+})()`);
+console.log('FIRST_DRAG_PROBE '+JSON.stringify(firstDrag));
+ok('a first drag on a fresh flat map was measured with world copies left as the page opened them',!!firstDrag&&typeof firstDrag.copies==='boolean',firstDrag);
 await viewport(390,844,true);
 await nav('map.html?box=-98,18,-80,31',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden`,40000);
@@ -750,7 +904,7 @@ const phoneFields=await ev(`(()=>{
 })()`);
 ok('at 375 px the box fields sit inside Map tools',phoneFields&&phoneFields.open&&phoneFields.inside&&phoneFields.display!=='none',phoneFields);
 await setFields('40','36','-72','-76');await submitBox();
-await waitFor(`!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
+await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
 ok('at 375 px the result panel opens',await ev(`!document.getElementById('mp-panel').hidden`));
 await ev(`document.getElementById('mp-panel-close').click()`);await sleep(200);
 ok('at 375 px the result panel closes',await ev(`document.getElementById('mp-panel').hidden===true`));
@@ -777,7 +931,7 @@ ok('the open year is written as ?year=2024',y0&&y0.year==='2024'&&y0.param==='20
 await click('map-year-prev');
 await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'`,30000);
 const y1=await yearKeys();
-ok('Previous year pushes ?year=2023',y1&&y1.year==='2023'&&y1.param==='2023'&&y1.len===y0.len+1,y1);
+ok('Previous year pushes ?year=2023',y1&&y1.year==='2023'&&y1.param==='2023'&&(y1.len===y0.len+1||(y0.len>=50&&y1.len>=y0.len)),y1);
 await ev('history.back()');
 await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2024'`,30000);
 const yBack=await yearKeys();
@@ -792,7 +946,7 @@ await setFields('-23.63455','-23.69455','-110.2116','-110.2716');
 await submitBox();
 await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&location.search.indexOf(${JSON.stringify(precise)})>=0&&new URLSearchParams(location.search).get('year')==='2023'`,20000);
 const prec=await ev(`(()=>{const q=new URLSearchParams(location.search);return {search:location.search,year:q.get('year'),w:document.getElementById('mp-box-w').value,s:document.getElementById('mp-box-s').value,e:document.getElementById('mp-box-e').value,n:document.getElementById('mp-box-n').value,kind:${P}.S.panelKind,len:history.length}})()`);
-ok('a typed box keeps 5 and 4 decimal places in the URL and the fields',prec&&prec.year==='2023'&&prec.search.includes('box='+precise)&&!/box=[^&]*-23\\.6945(?:&|,|$)/.test(prec.search.replace(precise,''))&&prec.w==='-110.2716'&&prec.s==='-23.69455'&&prec.e==='-110.2116'&&prec.n==='-23.63455'&&prec.kind==='box'&&prec.len===lenTip+1,prec);
+ok('a typed box keeps 5 and 4 decimal places in the URL and the fields',prec&&prec.year==='2023'&&prec.search.includes('box='+precise)&&!/box=[^&]*-23\.6945(?:&|,|$)/.test(prec.search.replace(precise,''))&&prec.w==='-110.2716'&&prec.s==='-23.69455'&&prec.e==='-110.2116'&&prec.n==='-23.63455'&&prec.kind==='box'&&(prec.len===lenTip+1||(lenTip>=50&&prec.len>=lenTip)),prec);
 await ev('history.back()');
 await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&new URLSearchParams(location.search).get('year')==='2023'&&!new URLSearchParams(location.search).has('box')`,20000);
 ok('Back clears the box and closes the area panel',await ev(`${P}.S.box==null&&${P}.S.panelKind!=='box'&&document.getElementById('mp-panel').hidden===true`));
@@ -803,7 +957,7 @@ const lenBoxed=await ev('history.length');
 await click('mp-box-clear');
 await waitFor(`${P}.S.box==null&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2023'`,10000);
 const cleared=await yearKeys();
-ok('Clear pushes a year link with the box removed',cleared&&cleared.param==='2023'&&!new URLSearchParams(cleared.search).has('box')&&cleared.len===lenBoxed+1&&cleared.hidden===true,cleared);
+ok('Clear pushes a year link with the box removed',cleared&&cleared.param==='2023'&&!new URLSearchParams(cleared.search).has('box')&&(cleared.len===lenBoxed+1||(lenBoxed>=50&&cleared.len>=lenBoxed))&&cleared.hidden===true,cleared);
 await ev('history.back()');
 await waitFor(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&location.search.indexOf(${JSON.stringify(precise)})>=0`,20000);
 ok('Back after Clear restores the area panel from history state, not the heading',await ev(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-box-s').value==='-23.69455'`));
@@ -1013,7 +1167,7 @@ let yearFail=await waitFor(`!${P}.S.yearBusy&&${P}.S.sources.year.state==='faile
 yearFail=await disc();
 ok('a blocked year file names that year and offers Retry',!!(yearFail&&yearFail.status.indexOf(yHold+' tracks unavailable')>=0&&yearFail.status.indexOf('Retry')>=0&&yearFail.trk===0&&yearFail.yearBtn&&yearFail.incomplete&&yearFail.exportBtn==='Download list (incomplete)'),yearFail);
 const csvFail=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
-ok('an incomplete export says so on the first line',typeof csvFail==='string'&&csvFail.indexOf('Incomplete. ')===0&&csvFail.indexOf(yHold+' tracks unavailable')>=0,typeof csvFail==='string'?csvFail.slice(0,220):csvFail);
+ok('an incomplete export says so on the first line',typeof csvFail==='string'&&csvFail.indexOf('Incomplete. ')===0&&csvFail.indexOf(yHold+' tracks unavailable')>=0&&csvFail.split('\n')[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url',typeof csvFail==='string'?csvFail.split('\n').slice(0,2):csvFail);
 await gate('data/tracks/years/'+yHold+'.js','pass');
 await click('mp-retry-year');
 const yearBack=await waitFor(`!${P}.S.yearBusy&&${P}.S.year===${JSON.stringify(yHold)}&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,30000);
@@ -1157,11 +1311,132 @@ const partial=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.y
 const partialInfo=await disc();
 ok('a blocked year inside All years is named, and the other years still count',!!(partial&&partialInfo.status.indexOf('2022 unavailable')>=0&&/candidates from \d+ of \d+ years/.test(partialInfo.status)&&partialInfo.incomplete&&partialInfo.recs>0&&partialInfo.yearBtn),partialInfo);
 const csvPartial=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
-ok('an All years export with a missing year is labeled incomplete',typeof csvPartial==='string'&&csvPartial.indexOf('Incomplete. ')===0&&csvPartial.indexOf('2022 unavailable')>=0,typeof csvPartial==='string'?csvPartial.slice(0,220):csvPartial);
+ok('an All years export with a missing year is labeled incomplete',typeof csvPartial==='string'&&csvPartial.indexOf('Incomplete. ')===0&&csvPartial.indexOf('2022 unavailable')>=0&&csvPartial.split('\n')[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url',typeof csvPartial==='string'?csvPartial.split('\n').slice(0,2):csvPartial);
 await gate('data/tracks/years/2022.js','pass');
 await click('mp-retry-year');
 const partialBack=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&(${P}.S.sources.year.missingYears||[]).indexOf('2022')<0&&document.getElementById('mp-layer-status').textContent.indexOf('unavailable')<0`,40000);
 ok('retrying the missing year clears the All years failure',!!partialBack,await disc());
+
+const cruiseKeys=await ev(`(()=>{const K=${P}.cruiseKey;return {a:K({k:1,id:'EN702A',v:'MV-0001',src:'r2r',doi:'10.1/a'}),b:K({k:2,id:'EN702B',v:'MV-0001',src:'r2r',doi:'10.1/a'}),c:K({k:3,id:'EN702A',v:'MV-0001',src:'r2r',doi:'10.25921/g961-ya97'}),d:K({k:4,id:'',v:'MV-0001',src:'r2r'}),e:K({k:5,id:'',v:'MV-0001',src:'r2r'})}})()`);
+ok('a cruise id is the vessel, the source, and the full id',cruiseKeys&&cruiseKeys.a!==cruiseKeys.b&&cruiseKeys.a===cruiseKeys.c&&cruiseKeys.d!==cruiseKeys.e&&cruiseKeys.d==='blank:4',cruiseKeys);
+const cells=await ev(`(()=>{const C=${P}.csvCell;return {eq:C('=1+1'),plus:C('+1'),minus:C('-1'),at:C('@cmd'),tab:C('\\t1'),comma:C('a,b'),quote:C('say "hi"')}})()`);
+ok('CSV cells neutralize formulas and escape quotes and commas',cells&&cells.eq==="'=1+1"&&cells.plus==="'+1"&&cells.minus==="'-1"&&cells.at==="'@cmd"&&cells.tab.charCodeAt(0)===39&&cells.tab.charCodeAt(1)===9&&cells.comma==='"a,b"'&&cells.quote==='"say ""hi"""',cells);
+await ev(`new Promise(res=>{${P}.S.boxHold=new Promise(r=>{window.__boxRelease=r});res(true)})`);
+await ev(`${P}.setCruiseBox({w:-61.84,s:26.6,e:-43.86,n:44.4},{refit:false,panel:true,history:'skip'})`);
+await sleep(200);
+const counting=await ev(`document.getElementById('mp-layer-status').textContent`);
+ok('All years says it is still counting while the scan is held',/Counting\.\.\./.test(counting||'')&&/years loaded/.test(counting||'')&&/so far/.test(counting||''),counting);
+await ev(`${P}.setCruiseBox({w:10,s:20,e:12,n:22},{refit:false,panel:true,history:'skip'})`);
+await ev(`(()=>{${P}.S.boxHold=null;const r=window.__boxRelease;window.__boxRelease=null;if(r)r();return true})()`);
+const staleGone=await waitFor(`${P}.S.box&&${P}.S.box.w===10&&${P}.S.boxResult&&${P}.S.boxResult.ready&&!/Counting/.test(document.getElementById('mp-layer-status').textContent||'')`,30000);
+ok('a box change drops the scan that was still running',!!staleGone,await ev(`({w:${P}.S.box&&${P}.S.box.w,text:document.getElementById('mp-layer-status').textContent})`));
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
+await ev(`${P}.setCruiseBox({w:-61.84,s:26.6,e:-43.86,n:44.4},{refit:false,panel:true,history:'push'})`);
+const atlanticReady=await waitFor(`${P}.S.allYears&&${P}.S.box&&${P}.S.box.w===-61.84&&${P}.S.boxResult&&${P}.S.boxResult.ready&&!${P}.S.boxResult.counting`,60000);
+const atlantic=await ev(`(async()=>{
+  const X=${P};
+  const box=X.S.box;
+  const years=X.S.years||[];
+  const seen=new Set(),ships=new Set(),ids=[];
+  const src={r2r:0,ncei:0,jasadcp:0};
+  let raw=0,dupes=0,y0='',y1='';
+  for(const y of years){
+    const text=await (await fetch('data/tracks/years/'+y+'.js')).text();
+    const obj=JSON.parse(text.slice(text.lastIndexOf('=')+1).replace(/;\\s*$/,''));
+    const vessels=obj.vessels||{};
+    for(const vid of Object.keys(vessels)){
+      const slices=Array.isArray(vessels[vid])?vessels[vid]:[vessels[vid]];
+      for(const slice of slices){
+        const source=slice&&slice.source||'r2r';
+        for(const f of (slice&&slice.features)||[]){
+          if(!X.trackCrossesBox(f&&f.geometry,box))continue;
+          raw++;
+          const cid=String((f.properties||{}).cruise_id||'');
+          const key=cid?(vid+'|'+source+'|'+cid):('blank:'+y+':'+raw);
+          if(seen.has(key)){dupes++;continue}
+          seen.add(key);
+          if(/^MV-\\d{4}$/.test(vid))ships.add(vid);
+          const bucket=source==='ncei'?'ncei':source==='jasadcp'?'jasadcp':'r2r';
+          src[bucket]++;
+          ids.push(cid);
+          for(const yy of String((f.properties||{}).dates||'').match(/\\d{4}/g)||[]){if(!y0||yy<y0)y0=yy;if(!y1||yy>y1)y1=yy}
+        }
+      }
+    }
+  }
+  const rows=(X.S.boxResult&&X.S.boxResult.rows)||[];
+  const got=rows.map(r=>r.id||'').slice().sort();
+  const body=document.getElementById('mp-panel-body');
+  const text=body?body.textContent:'';
+  const title=document.getElementById('mp-panel-title').textContent||'';
+  const off=/Area filter is off/.test(text);
+  return {raw,n:seen.size,dupes,ships:ships.size,src,y0,y1,ids:ids.slice().sort(),got,title,text,off,rows:rows.length};
+})()`);
+if(atlantic&&atlantic.n)console.log('ATLANTIC_COUNTS '+JSON.stringify({n:atlantic.n,ships:atlantic.ships,src:atlantic.src,y0:atlantic.y0,y1:atlantic.y1,dupes:atlantic.dupes,raw:atlantic.raw,title:atlantic.title,lead:String(atlantic.text||'').slice(0,280)}));
+ok('All years Atlantic counts match an independent read of the year files',!!(atlanticReady&&atlantic&&atlantic.rows===atlantic.n&&atlantic.got.join('\\n')===atlantic.ids.join('\\n')&&atlantic.raw>=atlantic.n&&!atlantic.off&&/cruises? in this area/.test(atlantic.title||'')&&/crossed this box/.test(atlantic.text||'')&&/Counts use simplified tracks/.test(atlantic.text||'')&&/latest position or home port/.test(atlantic.text||'')),atlantic&&{n:atlantic.n,raw:atlantic.raw,dupes:atlantic.dupes,ships:atlantic.ships,src:atlantic.src,y0:atlantic.y0,y1:atlantic.y1,title:atlantic.title});
+ok('a cruise stored in two years counts once',!!(atlantic&&atlantic.dupes>0&&atlantic.rows===atlantic.n&&atlantic.rows<atlantic.raw),atlantic&&{dupes:atlantic.dupes,raw:atlantic.raw,n:atlantic.n});
+const page1=await ev(`(()=>{const rows=document.querySelectorAll('#mp-panel-body tbody tr').length;const more=document.querySelector('[data-box-more]');const sorts=[...document.querySelectorAll('#mp-panel-body [data-sort]')].map(b=>b.getAttribute('data-sort')+':'+b.getAttribute('aria-sort'));return {rows,more:!!more,sorts,showing:(document.querySelector('[data-box-page]')||{}).textContent||''}})()`);
+ok('the cruise table pages 25 rows and marks Newest first',page1&&page1.rows===25&&page1.more&&page1.sorts.indexOf('newest:descending')>=0&&page1.sorts.indexOf('oldest:none')>=0&&/Showing 25 of /.test(page1.showing||''),page1);
+await ev(`document.querySelector('[data-box-more]').click()`);await sleep(150);
+const page2=await ev(`document.querySelectorAll('#mp-panel-body tbody tr').length`);
+ok('Show 25 more adds another page',page2===50,page2);
+await ev(`document.querySelector('[data-box-all]').click()`);await sleep(200);
+const pageAll=await ev(`document.querySelectorAll('#mp-panel-body tbody tr').length`);
+ok('Show all lists every cruise in the box',pageAll===(atlantic&&atlantic.n),pageAll);
+await ev(`document.querySelector('[data-sort="ship"]').click()`);await sleep(100);
+const sorted=await ev(`(()=>{const names=[...document.querySelectorAll('#mp-panel-body tbody tr')].map(tr=>{const a=tr.querySelector('a[href^="vessels/"]');return a?a.textContent:(tr.children[1]?tr.children[1].textContent:'')});const sorts=[...document.querySelectorAll('#mp-panel-body [data-sort]')].map(b=>b.getAttribute('data-sort')+':'+b.getAttribute('aria-sort'));let up=true;for(let i=1;i<names.length;i++)if(names[i]<names[i-1])up=false;return {up,sorts,n:names.length}})()`);
+ok('Ship sort is ascending and exposes aria-sort',sorted&&sorted.up&&sorted.sorts.indexOf('ship:ascending')>=0&&sorted.sorts.indexOf('newest:none')>=0,sorted);
+const dimOn=await ev(`(()=>{const m=${P}.S.map;return {line:m.getPaintProperty('trk-all-0','line-opacity'),casing:m.getPaintProperty('trk-all-0-case','line-opacity')}})()`);
+ok('All years dims tracks that miss the box',dimOn&&Array.isArray(dimOn.line)&&Array.isArray(dimOn.casing),dimOn);
+const csvBox=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);
+const csvLines=typeof csvBox==='string'?csvBox.split('\n'):[];
+ok('the boxed CSV status names the box and the header follows it',csvLines.length>2&&csvBox.indexOf('Incomplete. ')!==0&&csvLines[1]==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url'&&/Box -61\.84,26\.6,-43\.86,44\.4/.test(csvLines[0]||'')&&csvBox.indexOf('10.25921/g961-ya97')<0,csvLines.slice(0,2));
+const csvRows=csvLines.slice(2).filter(Boolean);
+ok('the boxed CSV has one row per cruise in the panel',csvRows.length===(atlantic&&atlantic.n),{csv:csvRows.length,panel:atlantic&&atlantic.n});
+await viewport(390,844,true);
+await sleep(200);
+const narrow=await ev(`(()=>{const panel=document.getElementById('mp-panel'),body=document.getElementById('mp-panel-body');return {pw:panel.scrollWidth,pc:panel.clientWidth,bw:body.scrollWidth,bc:body.clientWidth}})()`);
+ok('at 390 px the cruise list does not scroll sideways',narrow&&narrow.pw<=narrow.pc+1&&narrow.bw<=narrow.bc+1,narrow);
+await viewport(1366,900,false);
+const axePath2=path.join(HERE,'node_modules','axe-core','axe.min.js');
+let axePanel=null;
+if(fs.existsSync(axePath2)){
+  const readyAxe=await ev('typeof axe==="function"||typeof axe==="object"');
+  if(!readyAxe||readyAxe.__err)await send('Runtime.evaluate',{expression:fs.readFileSync(axePath2,'utf8'),returnByValue:true});
+  const axeRes=await send('Runtime.evaluate',{expression:`axe.run(document.getElementById('mp-panel'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']}).then(res=>({n:res.violations.reduce((a,v)=>a+v.nodes.length,0),rules:res.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,sample:(v.nodes[0]&&v.nodes[0].html||'').slice(0,160)}))}))`,awaitPromise:true,returnByValue:true});
+  axePanel=axeRes.result&&axeRes.result.result&&axeRes.result.result.value;
+  if(!axePanel)axePanel={err:axeRes.result&&axeRes.result.exceptionDetails&&axeRes.result.exceptionDetails.text};
+}
+ok('axe-core reports no WCAG 2.2 AA violations on the open cruise panel',!fs.existsSync(axePath2)||(axePanel&&axePanel.n===0),axePanel);
+const hostileRow=await ev(`(()=>{
+  const X=${P};
+  const rec={k:999999,id:'<img src=x onerror=alert(1)>',v:'MV-0001',src:'ncei',dates:'<script>alert(1)</script>',url:'javascript:alert(1)',doi:'10.25921/g961-ya97'};
+  X.S.boxResult.rows.unshift(rec);
+  X.showBoxPanel(true);
+  const body=document.getElementById('mp-panel-body');
+  const text=body.textContent||'';
+  return {img:!!body.querySelector('img'),script:!!body.querySelector('script'),js:[...body.querySelectorAll('a')].some(a=>(a.getAttribute('href')||'').indexOf('javascript:')===0),doi:text.indexOf('10.25921/g961-ya97')>=0,hasImg:text.indexOf('<img')>=0,hasScript:text.indexOf('<script>')>=0};
+})()`);
+ok('hostile cruise text stays text',hostileRow&&hostileRow.img===false&&hostileRow.script===false&&hostileRow.js===false&&hostileRow.doi===false&&hostileRow.hasImg&&hostileRow.hasScript,hostileRow);
+await ev(`(()=>{${P}.S.boxResult.rows.shift();${P}.showBoxPanel(true);return true})()`);
+await ev(`${P}.clearCruiseBox({history:'push'})`);
+await sleep(200);
+const dimOff=await ev(`(()=>{const m=${P}.S.map;return {line:m.getPaintProperty('trk-all-0','line-opacity'),casing:m.getPaintProperty('trk-all-0-case','line-opacity'),box:${P}.S.box}})()`);
+ok('Clear area restores All years track opacity',dimOff&&dimOff.box==null&&dimOff.line===0.95&&dimOff.casing===0.92,dimOff);
+await ev(`history.back()`);
+await waitFor(`${P}.S.box&&${P}.S.box.w===-61.84&&${P}.S.boxResult&&${P}.S.boxResult.ready`,30000);
+const dimBack=await ev(`${P}.S.map.getPaintProperty('trk-all-0','line-opacity')`);
+ok('Back restores the box and the dimmed tracks',Array.isArray(dimBack),dimBack);
+const noBoxCsv=await ev(`(async()=>{${P}.clearCruiseBox({history:'skip'});try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';const text=await captured.text();const rows=text.split('\\n').slice(2).filter(Boolean);return {n:rows.length,recs:(${P}.S.trkRecs||[]).length,head:text.split('\\n')[1],first:text.slice(0,24)}}catch(e){return {err:String(e&&e.message||e)}}})()`);
+ok('with no box the CSV still exports every loaded cruise',noBoxCsv&&noBoxCsv.n===noBoxCsv.recs&&noBoxCsv.recs>1000&&noBoxCsv.head==='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url'&&noBoxCsv.first.indexOf('Incomplete')!==0,noBoxCsv&&{n:noBoxCsv.n,recs:noBoxCsv.recs});
+const failYear=await ev(`${P}.S.years.indexOf('1990')>=0?'1990':${P}.S.years[0]`);
+await gate('data/tracks/years/'+failYear+'.js','block');
+await ev(`(${P}.forgetYear(${JSON.stringify(failYear)}), ${P}.S.sources.year.missingYears=[${JSON.stringify(failYear)}], ${P}.setCruiseBox({w:-61.84,s:26.6,e:-43.86,n:44.4},{refit:false,panel:true,history:'skip'}), true)`);
+await ev(`${P}.retrySource('year')`);
+const atLeast=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='partial'&&/At least /.test(document.getElementById('mp-layer-status').textContent||'')&&!!document.getElementById('mp-retry-year')`,60000);
+ok('a failed year says at least this many cruises and offers Retry',!!atLeast,await disc());
+await gate('data/tracks/years/'+failYear+'.js','pass');
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
 
 await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
 await ev(`${P}.goYear('2023',{history:'skip'})`);
