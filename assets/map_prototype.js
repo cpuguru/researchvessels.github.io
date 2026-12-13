@@ -591,12 +591,21 @@
     }
     return parts;
   }
+  /* Same destination as the ?year=all handoff in needsClassic: /map_classic.html plus that query. */
+  const CLASSIC_ALL_YEARS='/map_classic.html?year=all';
+  const CLASSIC_ALL_LABEL='All years (opens classic map)';
   function syncYear(){
     const years=S.years,i=years.indexOf(S.year);
     const val=$('map-year-value'),note=$('map-year-note'),prev=$('map-year-prev'),next=$('map-year-next'),bar=$('map-year');
+    const handoff=!!(years.length&&i===years.length-1);
     if(val)val.textContent=S.year||'';
     if(prev)prev.disabled=!years.length||i<=0;
-    if(next)next.disabled=!years.length||i<0||i>=years.length-1;
+    if(next){
+      next.disabled=!years.length||i<0;
+      const label=handoff?CLASSIC_ALL_LABEL:'Next year';
+      next.setAttribute('aria-label',label);
+      if(handoff)next.setAttribute('title',label);else next.removeAttribute('title');
+    }
     if(note)note.textContent=S.yearBusy?'Loading':(S.yearFail?'Could not load':'');
     if(bar){
       if(S.yearBusy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
@@ -726,6 +735,7 @@
   function stepYear(dir){
     const years=S.years;if(!years.length)return;
     const i=years.indexOf(S.year);if(i<0)return;
+    if(dir>0&&i===years.length-1){location.assign(CLASSIC_ALL_YEARS);return}
     const n=i+dir;if(n<0||n>=years.length)return;
     if(years[n]!==S.year)goYear(years[n]);
   }
