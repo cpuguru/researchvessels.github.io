@@ -962,6 +962,17 @@ const aisAfterRetry=await waitFor(`(${P}.S.sources.ais.state==='ready'||${P}.S.s
 ok('AIS that resolves after All years Retry is ready and published',!!aisAfterRetry,await disc());
 await gate('data/tracks/years/2022.js','pass');
 
+await gate('data/tracks/years/','block');
+await ev(`(()=>{${P}.forgetYear(); ${P}.goAllYears({history:'replace'}); return true})()`);
+const allFailed=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='failed'&&(${P}.S.sources.year.missingYears||[]).length===${P}.S.years.length&&${P}.S.years.length>0&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'`,60000);
+ok('All years stays selected when every year file fails',!!allFailed,await disc());
+await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(!el.checked)el.click(); return true})()`);
+await click('ly-tracks');
+await click('ly-tracks');
+const keptAll=await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&document.getElementById('ly-tracks').checked&&${P}.S.sources.year.state==='failed'&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'&&document.getElementById('map-year').getAttribute('data-year')==='all'&&String(location.pathname).endsWith('map.html')`,40000);
+ok('turning cruise tracks off and on keeps All years and the all-years URL',!!keptAll,await disc());
+await gate('data/tracks/years/','pass');
+
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`
 window.__rvBootGate={};
 try{var raw=sessionStorage.getItem('rvBootGate'); if(raw)window.__rvBootGate=JSON.parse(raw)||{};}catch(e){}

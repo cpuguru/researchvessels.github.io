@@ -1580,8 +1580,10 @@
       if(S.tracks){
         oneAtATime('tracks');
         const st=S.sources.year.state;
-        if(st==='idle'||st==='failed')goYear(S.year,{history:'replace'});
-        else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+        if(st==='idle'||st==='failed'){
+          if(S.allYears)retryFailedYears();
+          else goYear(S.year,{history:'replace'});
+        }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
       }else{
         S.sources.lines.req++;
         S.sources.lines.state='off';
