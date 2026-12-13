@@ -1427,6 +1427,12 @@ ok('Show all lists every cruise in the box',pageAll===(atlantic&&atlantic.n),pag
 await ev(`document.querySelector('[data-sort="ship"]').click()`);await sleep(100);
 const sorted=await ev(`(()=>{const names=[...document.querySelectorAll('#mp-panel-body tbody tr')].map(tr=>{const a=tr.querySelector('a[href^="vessels/"]');return a?a.textContent:(tr.children[1]?tr.children[1].textContent:'')});const sorts=[...document.querySelectorAll('#mp-panel-body [data-sort]')].map(b=>b.getAttribute('data-sort')+':'+b.getAttribute('aria-sort'));let up=true;for(let i=1;i<names.length;i++)if(names[i]<names[i-1])up=false;return {up,sorts,n:names.length}})()`);
 ok('Ship sort is ascending and exposes aria-sort',sorted&&sorted.up&&sorted.sorts.indexOf('ship:ascending')>=0&&sorted.sorts.indexOf('newest:none')>=0,sorted);
+await ev(`document.querySelector('#mp-panel-body [data-sort="oldest"] button').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(120);
+const sortFocus=await ev(`(()=>{const ae=document.activeElement;const th=ae&&ae.closest?ae.closest('[data-sort]'):null;return {tag:ae&&ae.tagName,sort:th&&th.getAttribute('data-sort'),aria:th&&th.getAttribute('aria-sort'),text:ae&&ae.textContent}})()`);
+ok('keyboard sort keeps focus on the sort button',sortFocus&&sortFocus.tag==='BUTTON'&&sortFocus.sort==='oldest'&&sortFocus.aria==='ascending'&&sortFocus.text==='Oldest first',sortFocus);
 const dimOn=await ev(`(()=>{const m=${P}.S.map;return {line:m.getPaintProperty('trk-all-0','line-opacity'),casing:m.getPaintProperty('trk-all-0-case','line-opacity')}})()`);
 ok('All years dims tracks that miss the box',dimOn&&Array.isArray(dimOn.line)&&Array.isArray(dimOn.casing),dimOn);
 const csvBox=await ev(`(async()=>{try{let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}if(!captured)return 'no blob';return await captured.text()}catch(e){return 'THROW '+(e&&e.message||e)}})()`);

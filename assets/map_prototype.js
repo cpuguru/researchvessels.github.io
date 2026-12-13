@@ -2643,7 +2643,9 @@
     openPanel(title,body,!!keepFocus);
     if(again){
       const el=document.querySelector('#mp-panel-body '+again);
-      if(el)el.focus({preventScroll:true});
+      /* data-sort is on the header. The button inside it is what can take focus. */
+      const focus=el&&el.matches('[data-sort]')?(el.querySelector('button')||el):el;
+      if(focus)focus.focus({preventScroll:true});
     }
   }
   function paintBox(){
