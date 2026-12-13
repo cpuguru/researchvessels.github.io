@@ -25,8 +25,13 @@
    -incomplete when a requested source failed.
    Drawn, typed, and shared boxes use one bounds normalizer. A drag keeps its left-to-right span,
    then each end is wrapped into signed longitude. West greater than East crosses the date line.
+   The coordinate form accepts longitude from -180 through 360. A value above 180 is wrapped
+   into the signed range before that normalizer. 180 stays the date line. 360 is the prime meridian,
+   the same place as 0. A shared ?box= link still uses -180 to 180.
    The camera fits that span, using East plus 360 when the box crosses, and only the drawn latitude
    is clipped to the flat map. Saved bounds, including 90 degrees, stay as entered.
+   When a saved edge passes 85 degrees north or south, the area panel says the flat map clips it.
+   The panel prints each edge with the same places as the form and the URL.
    The coordinate form stays closed until a drawn box is finished or Enter Lat/Lon is clicked.
    Closing the form does not clear the box. A shared ?box= link opens the results panel and leaves the form closed.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
@@ -1996,6 +2001,18 @@
   function fmtLoose(n){
     return Number(n).toFixed(6).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
   }
+  /* The panel uses the same text as the form and the URL, so 41.525 is not cut to one place. */
+  function boxEdge(box,key){
+    const t=box&&box.text;
+    if(t&&t[key]!=null&&String(t[key])!=='')return String(t[key]);
+    return fmtLoose(box[key]);
+  }
+  /* The camera clips near the poles. The saved box does not. */
+  function polarClipNote(box){
+    if(!box||!num(box.n)||!num(box.s))return '';
+    if(box.n>85||box.s<-85)return 'The flat map cannot show latitudes past about 85 degrees, so the box edge is clipped on the map.';
+    return '';
+  }
   function degText(n,places){
     const p=Math.max(0,Math.min(6,places|0));
     return Number(n).toFixed(p);
@@ -2182,10 +2199,13 @@
     let n=Number(s);
     if(!Number.isFinite(n))return {ok:false};
     if(hemi){if(n<0)return {ok:false};n=sign*n}
-    const lim=kind==='lat'?90:180;
-    if(n<-lim||n>lim)return {ok:false};
+    const lo=kind==='lat'?-90:-180;
+    const hi=kind==='lat'?90:360;
+    if(n<lo||n>hi)return {ok:false};
     const m=s.match(/\.(\d+)/);
     const places=Math.min(6,m?m[1].length:0);
+    /* 0 to 360 longitude: 186 is the same meridian as -174. 360 is 0. 180 is left alone. */
+    if(kind==='lon'&&n>180)n=wrapLon(n);
     const text=degText(n,places);
     return {ok:true,n:Number(text),text};
   }
@@ -2218,7 +2238,7 @@
     const e=parseCoord($('mp-box-e')&&$('mp-box-e').value,'lon');
     const w=parseCoord($('mp-box-w')&&$('mp-box-w').value,'lon');
     if(n.empty||s.empty||e.empty||w.empty)return {ok:false,msg:'Enter a north, south, east, and west.'};
-    if(!n.ok||!s.ok||!e.ok||!w.ok)return {ok:false,msg:'Enter latitudes from -90 to 90 and longitudes from -180 to 180.'};
+    if(!n.ok||!s.ok||!e.ok||!w.ok)return {ok:false,msg:'Enter latitudes from -90 to 90 and longitudes from -180 to 360.'};
     return boxFromParts(w,s,e,n);
   }
   function parseBoxParam(raw){
@@ -2594,7 +2614,9 @@
     const clr=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mb-2'},'Clear area');
     clr.addEventListener('click',()=>clearCruiseBox());
     body.push(clr);
-    body.push(RVh('p',{class:'small text-body-secondary'},box.s.toFixed(1)+' to '+box.n.toFixed(1)+' latitude, '+box.w.toFixed(1)+' to '+box.e.toFixed(1)+' longitude'+(box.w>box.e?' (crosses the date line)':'')+'.'));
+    body.push(RVh('p',{class:'small text-body-secondary','data-box-bounds':'1'},boxEdge(box,'s')+' to '+boxEdge(box,'n')+' latitude, '+boxEdge(box,'w')+' to '+boxEdge(box,'e')+' longitude'+(box.w>box.e?' (crosses the date line)':'')+'.'));
+    const clip=polarClipNote(box);
+    if(clip)body.push(RVh('p',{class:'small text-body-secondary','data-polar-note':'1'},clip));
     const report=formatDiscovery();
     body.push(RVh('p',{class:'small mb-2','data-discovery':'1'},report.text||''));
     const acts=document.createElement('div');
@@ -3137,7 +3159,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

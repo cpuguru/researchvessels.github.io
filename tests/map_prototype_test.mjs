@@ -734,9 +734,29 @@ await setFields('10','20','-60','-70');await submitBox();await sleep(200);
 let msg=await ev(`document.getElementById('mp-box-msg').textContent`);
 ok('North less than South shows an error and does not move the map',msg==='North must be greater than South.'&&sameCam(before,await cam()),{msg,before,after:await cam()});
 before=await cam();
-await setFields('40','36','181','-76');await submitBox();await sleep(200);
+await setFields('40','36','361','-76');await submitBox();await sleep(200);
 msg=await ev(`document.getElementById('mp-box-msg').textContent`);
-ok('a longitude past 180 shows an error and does not move the map',/longitudes from -180 to 180/.test(msg||'')&&sameCam(before,await cam()),msg);
+ok('a longitude outside -180 to 360 shows an error and does not move the map',/longitudes from -180 to 360/.test(msg||'')&&sameCam(before,await cam()),msg);
+const lon360=await ev(`(()=>{
+  const C=${P}.parseCoord;
+  const one=s=>{const r=C(s,'lon');return r&&r.ok?{n:r.n,text:r.text}:null};
+  return {
+    d180:one('180'),d360:one('360'),d186:one('186'),d181:one('181'),d359:one('359'),d0:one('0'),
+    neg:one('-180'),past:one('360.000001'),past2:one('361'),under:one('-180.000001'),under2:one('-181'),
+    url:${P}.parseBoxParam('176,20,186,30'),
+    urlSigned:${P}.parseBoxParam('176,20,-174,30')
+  };
+})()`);
+ok('0 to 360 longitude wraps onto the signed range, and 180 and 360 stay on their meridians',
+  lon360&&lon360.d180&&lon360.d180.n===180&&lon360.d180.text==='180'
+  &&lon360.d360&&lon360.d360.n===0&&lon360.d360.text==='0'
+  &&lon360.d186&&lon360.d186.n===-174&&lon360.d186.text==='-174'
+  &&lon360.d181&&lon360.d181.n===-179&&lon360.d181.text==='-179'
+  &&lon360.d359&&lon360.d359.n===-1&&lon360.d359.text==='-1'
+  &&lon360.d0&&lon360.d0.n===0&&lon360.neg&&lon360.neg.n===-180&&lon360.neg.text==='-180'
+  &&lon360.past===null&&lon360.past2===null&&lon360.under===null&&lon360.under2===null
+  &&lon360.url===null&&lon360.urlSigned&&lon360.urlSigned.w===176&&lon360.urlSigned.e===-174,
+  lon360);
 before=await cam();
 await setFields('40','36','-72','-72');await submitBox();await sleep(200);
 msg=await ev(`document.getElementById('mp-box-msg').textContent`);
@@ -745,6 +765,37 @@ await setFields('10','-10','-180','170');await submitBox();
 await waitFor(`${P}.S.box&&${P}.S.box.w===170&&${P}.S.box.e===180`,15000);
 const formEast180=await ev(`(()=>{const b=${P}.S.box;return {w:b&&b.w,e:b&&b.e,s:b&&b.s,n:b&&b.n,field:document.getElementById('mp-box-e').value,msg:document.getElementById('mp-box-msg').textContent}})()`);
 ok('the coordinate form accepts East -180 and saves that end as 180',formEast180&&formEast180.w===170&&formEast180.e===180&&formEast180.s===-10&&formEast180.n===10&&formEast180.field==='180'&&formEast180.msg!=='That box needs a height and a width.',formEast180);
+await setFields('30','20','186','176');await submitBox();
+await waitFor(`${P}.S.box&&${P}.S.box.w===176&&${P}.S.box.e===-174`,15000);
+const form186=await ev(`(()=>{const b=${P}.S.box;return {w:b&&b.w,e:b&&b.e,s:b&&b.s,n:b&&b.n,east:document.getElementById('mp-box-e').value,west:document.getElementById('mp-box-w').value,box:new URLSearchParams(location.search).get('box')}})()`);
+ok('the coordinate form saves West 176 and East 186 as W176/E-174',form186&&form186.w===176&&form186.e===-174&&form186.w>form186.e&&form186.west==='176'&&form186.east==='-174'&&form186.box&&form186.box.indexOf('176,')===0&&form186.box.indexOf(',-174,')>0,form186);
+await setFields('10','0','360','350');await submitBox();
+await waitFor(`${P}.S.box&&${P}.S.box.e===0&&${P}.S.box.w===-10`,15000);
+const form360=await ev(`(()=>{const b=${P}.S.box;return {w:b&&b.w,e:b&&b.e,east:document.getElementById('mp-box-e').value,west:document.getElementById('mp-box-w').value}})()`);
+ok('the coordinate form saves East 360 as 0 and West 350 as -10',form360&&form360.w===-10&&form360.e===0&&form360.west==='-10'&&form360.east==='0',form360);
+await setFields('41.525','40','-70','-76');await submitBox();
+await waitFor(`${P}.S.box&&${P}.S.box.n===41.525&&document.querySelector('[data-box-bounds]')`,15000);
+const places=await ev(`(()=>{const b=${P}.S.box;const line=(document.querySelector('[data-box-bounds]')||{}).textContent||'';return {n:b&&b.n,s:b&&b.s,line,field:document.getElementById('mp-box-n').value,box:new URLSearchParams(location.search).get('box')}})()`);
+ok('the area panel shows a typed latitude with its decimal places',places&&places.n===41.525&&places.s===40&&places.field==='41.525'&&places.line.indexOf('40 to 41.525 latitude')>=0&&places.line.indexOf('41.5 latitude')<0&&places.box&&places.box.indexOf(',41.525')>=0,places);
+const polar=await ev(`(()=>{
+  const X=${P};
+  const run=box=>{X.setCruiseBox(box,{refit:false,panel:true,history:'skip'});const b=X.S.box;const note=document.querySelector('[data-polar-note]');return {n:b&&b.n,s:b&&b.s,w:b&&b.w,e:b&&b.e,note:note?note.textContent:''}};
+  return {
+    at:run({w:-10,s:40,e:10,n:85}),
+    over:run({w:-10,s:40,e:10,n:86}),
+    atS:run({w:-10,s:-85,e:10,n:10}),
+    under:run({w:-10,s:-86,e:10,n:10}),
+    pole:run({w:-10,s:40,e:10,n:90})
+  };
+})()`);
+const polarText='The flat map cannot show latitudes past about 85 degrees, so the box edge is clipped on the map.';
+ok('a box past 85 degrees notes the flat map clip and keeps the saved edge',
+  polar&&polar.at&&polar.at.n===85&&polar.at.note===''
+  &&polar.over&&polar.over.n===86&&polar.over.note===polarText
+  &&polar.atS&&polar.atS.s===-85&&polar.atS.note===''
+  &&polar.under&&polar.under.s===-86&&polar.under.note===polarText
+  &&polar.pole&&polar.pole.n===90&&polar.pole.s===40&&polar.pole.note===polarText,
+  polar);
 await setFields('40','36','-72','-76');await submitBox();
 await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
 await idle();
