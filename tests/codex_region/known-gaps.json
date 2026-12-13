@@ -1,0 +1,7 @@
+{
+  "LongSimplifiedSegment": "Stage 4. The page drops segments longer than 5 degrees, so the AT50-32 lead is not returned.",
+  "HawaiiMayJune": "The page searches the whole year file. It does not filter by a date window inside the year.",
+  "BermudaMarch": "The page searches the whole year file. It does not filter by a date window inside the year.",
+  "AmundsenMarch": "The page searches the whole year file. It does not filter by a date window inside the year.",
+  "AtlanticTwoYears": "The page does not filter one box across years (All years turns the area filter off) and does not collapse a cruise stored in two year files. The page adapter applies the current geometry to each year, so AR79 is counted twice."
+}

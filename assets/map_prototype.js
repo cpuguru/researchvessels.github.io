@@ -6,6 +6,11 @@
    Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
    ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, ?day=YYYY-MM-DD,
    and ?box=west,south,east,north. ?bbox= still opens the previous map.
+   Changing the year or the area writes ?year= and ?box= together. Typed coordinates keep their
+   own precision, up to 6 decimal places. Back and Forward restore that year, that box, and
+   whether the area panel was open. That flag is stored on the history entry. It is not read
+   from the panel heading. A grouped ship list is not stored, so Back closes the panel unless
+   that list is still the one on screen. No other query keys are added.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
    (US waters year, a cruise id, a ?bbox= box, a camera, a month window, or #cm-year / #cm-ship) is sent to
    /map_classic.html with the same query and hash.
@@ -97,7 +102,7 @@
   const S={rows:[],byId:Object.create(null),meta:null,map:null,styleReady:false,
     showShips:true,showHome:true,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
     globe:false,spin:false,selected:-1,area:null,drawing:false,
-    box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,
+    box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,panelKind:'',
     year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
     allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
@@ -293,13 +298,19 @@
     p.hidden=false;($('mp-stage')||$('mp-wrap')).classList.add('mp-panel-open');
     if(!keepFocus)$('mp-panel-title').focus({preventScroll:true});
   }
-  function closePanel(){
-    const p=$('mp-panel');if(p.hidden)return;
+  function hidePanel(){
+    const p=$('mp-panel');if(!p||p.hidden)return;
     p.hidden=true;($('mp-stage')||$('mp-wrap')).classList.remove('mp-panel-open');
     select(-1);
-    try{const u=new URL(location.href);u.searchParams.delete('ship');history.replaceState(null,'',u)}catch(e){}
     const f=S.lastFocus;S.lastFocus=null;
     if(f&&document.contains(f)&&typeof f.focus==='function')f.focus();
+  }
+  function closePanel(opt){
+    const p=$('mp-panel');if(!p||p.hidden)return;
+    hidePanel();
+    S.panelKind='';
+    if(opt&&opt.history==='skip')return;
+    commitQuery({history:'replace',ship:null});
   }
   function select(i){
     S.selected=i;
@@ -308,7 +319,8 @@
   function openShip(i,opt){
     const o=S.rows[i];if(!o)return;
     select(i);
-    try{const u=new URL(location.href);u.searchParams.set('ship',o.id);history.replaceState(null,'',u)}catch(e){}
+    S.panelKind='ship';
+    if(!(opt&&opt.history==='skip'))commitQuery({history:'replace',ship:o.id});
     const body=[];
     const head=RVh('div',{class:'d-flex flex-wrap gap-2 align-items-center mb-2'},
       RVh('span',{class:'small text-body-secondary'},'Registry status:'),window.RV.statusBadge(o.status));
@@ -372,6 +384,7 @@
     }
     body.push(ul);
     if(sorted.length>300)body.push(na('Showing the first 300.'));
+    S.panelKind='list';
     openPanel(title,body);
   }
 
@@ -789,11 +802,48 @@
     bindTrkLayer(id);
   }
   function restoreChunks(){(S.allChunkFCs||[]).forEach((fc,i)=>addChunkLayers(i,fc))}
-  function goYear(year){
+  function finishNav(opt){
+    opt=opt||{};
+    if(S.box){
+      applyCruiseBox({refit:!!S.boxPendingFit,panel:S.panelKind==='box'||!!S.boxAnnounce});
+      S.boxPendingFit=false;S.boxAnnounce=false;
+    }else if(S.boxBad){
+      setBoxMsg('Could not read that box. Use west, south, east, north in decimal degrees.');
+      S.boxBad=false;
+      S.boxHits=null;S.boxLive=false;
+      put('trk',S.trkFC||emptyFC());
+    }else{
+      S.boxHits=null;S.boxLive=false;
+      put('trk',S.trkFC||emptyFC());
+      if(S.tracks)trackStatus();
+    }
+    if(!opt.restore)return;
+    if(S.panelKind==='ship'){
+      const share=readShare(new URLSearchParams(location.search));
+      const o=share.ship&&S.byId[share.ship];
+      if(o)openShip(o.i,{history:'skip',keepFocus:true});
+      return;
+    }
+    /* History records that a grouped ship list was open, not which ships were in it.
+       Leave the panel only when that list is still what is on screen. A later panel,
+       such as the area results, is stale once this entry is restored. */
+    if(S.panelKind==='list'){
+      const panel=$('mp-panel');
+      const body=$('mp-panel-body');
+      const showingList=!!(panel&&!panel.hidden&&body&&body.querySelector('.mp-list'));
+      if(!showingList){hidePanel();S.panelKind=''}
+      return;
+    }
+    if(S.panelKind!=='box'&&$('mp-panel')&&!$('mp-panel').hidden)hidePanel();
+  }
+  function goYear(year,opt){
     if(S.years.length&&S.years.indexOf(year)<0)return Promise.resolve();
+    const hist=(opt&&opt.history)||'push';
+    const restore=!!(opt&&opt.restore);
     const my=++S.yearGen;
     S.allYears=false;clearChunks();
     S.year=year;S.yearBusy=true;S.yearFail=false;syncYear();
+    if(hist!=='skip')commitQuery({history:hist});
     if(S.tracks)$('mp-layer-status').textContent='Loading cruise tracks for '+year+'...';
     return Promise.all([loadYear(year),ensureCruiseLines().catch(()=>null),ensureAis()]).then(([pack])=>{
       if(my!==S.yearGen)return;
@@ -806,23 +856,20 @@
     }).then(()=>{
       if(my!==S.yearGen)return;
       S.yearBusy=false;syncYear();publishTracks();
-      if(S.box)applyCruiseBox({refit:!!S.boxPendingFit,panel:!!S.boxAnnounce||boxPanelOpen()});
-      else if(S.boxBad){
-        setBoxMsg('Could not read that box. Use west, south, east, north in decimal degrees.');
-        S.boxBad=false;
-        try{const u=new URL(location.href);if(u.searchParams.has('box')){u.searchParams.delete('box');history.replaceState(null,'',u)}}catch(err){}
-      }
-      S.boxPendingFit=false;S.boxAnnounce=false;
+      finishNav({restore});
     });
   }
-  function goAllYears(){
+  function goAllYears(opt){
     const years=S.years;if(!years.length)return Promise.resolve();
+    const hist=(opt&&opt.history)||'push';
+    const restore=!!(opt&&opt.restore);
     const my=++S.yearGen;
     S.allYears=true;S.yearBusy=true;S.yearFail=false;S.yearDone=0;S.yearTotal=years.length;
     if(S.box){S.boxLive=false;S.boxHits=null}
     clearChunks();
     S.trkFC=emptyFC();S.trkRecs=[];S.aisFC=emptyFC();
     syncYear();
+    if(hist!=='skip')commitQuery({history:hist});
     if(S.tracks)$('mp-layer-status').textContent='Loading cruise tracks for all years...';
     const cruiseP=ensureCruiseLines().catch(()=>null);
     const aisP=ensureAis();
@@ -893,16 +940,16 @@
       S.yearBusy=false;
       syncYear();
       publishTracks();
-      if(S.box)applyCruiseBox({refit:false,panel:boxPanelOpen()});
+      finishNav({restore});
     })();
   }
   function stepYear(dir){
     const years=S.years;if(!years.length)return;
-    if(S.allYears){if(dir<0)goYear(years[years.length-1]);return}
+    if(S.allYears){if(dir<0)goYear(years[years.length-1],{history:'push'});return}
     const i=years.indexOf(S.year);if(i<0)return;
-    if(dir>0&&i===years.length-1){goAllYears();return}
+    if(dir>0&&i===years.length-1){goAllYears({history:'push'});return}
     const n=i+dir;if(n<0||n>=years.length)return;
-    if(years[n]!==S.year)goYear(years[n]);
+    if(years[n]!==S.year)goYear(years[n],{history:'push'});
   }
   function bindYear(){
     const prev=$('map-year-prev'),next=$('map-year-next'),bar=$('map-year');
@@ -917,12 +964,12 @@
   function bootTracks(){
     loadIndex().then(years=>{
       S.years=years;
-      if(S.urlAll){syncYear();goAllYears();return}
+      if(S.urlAll){syncYear();goAllYears({history:'replace'});return}
       if(S.urlYear){
         if(S.years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
         S.year=S.urlYear;
       }else if(S.years.indexOf(S.year)<0)S.year=S.years[S.years.length-1]||S.year;
-      syncYear();goYear(S.year);
+      syncYear();goYear(S.year,{history:'replace'});
     }).catch(()=>{S.yearFail=true;syncYear();$('mp-layer-status').textContent='Cruise tracks could not load.'});
   }
   async function ensurePlat(){
@@ -964,7 +1011,7 @@
     $('ly-retired').addEventListener('change',ev=>{S.showRetired=ev.target.checked;refreshShips()});
     $('ly-ais').addEventListener('change',ev=>{S.ais=ev.target.checked;if(S.ais&&!S.aisP)ensureAis();applyAisVis();updateActive()});
     $('ly-depth').addEventListener('change',ev=>{S.depth=ev.target.checked;if(S.depth){oneAtATime('depth');$('mp-layer-status').textContent='Ocean depth shading: GEBCO_2026 Grid, GEBCO Compilation Group (2026). Not for navigation.'}applyOptional('depth')});
-    $('ly-tracks').addEventListener('change',ev=>{S.tracks=ev.target.checked;if(S.tracks){oneAtATime('tracks');if(!S.trkFC)goYear(S.year)}applyOptional('tracks')});
+    $('ly-tracks').addEventListener('change',ev=>{S.tracks=ev.target.checked;if(S.tracks){oneAtATime('tracks');if(!S.trkFC)goYear(S.year,{history:'replace'})}applyOptional('tracks')});
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
@@ -990,13 +1037,86 @@
     const msg=$('mp-box-msg');if(msg)msg.textContent=t||'';
     const st=$('mp-layer-status');if(st)st.textContent=t||'';
   }
-  function fmtDeg(n){return String(Math.round(n*10000)/10000)}
+  /* Drawn boxes have no typed precision. Round those to 6 places and drop trailing zeros.
+     A typed value keeps the places the reader entered, and never more than 6. */
+  function fmtLoose(n){
+    return Number(n).toFixed(6).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+  }
+  function degText(n,places){
+    const p=Math.max(0,Math.min(6,places|0));
+    return Number(n).toFixed(p);
+  }
+  function canonBox(box){
+    if(!box)return box;
+    const t=box.text;
+    if(t&&t.w!=null&&t.s!=null&&t.e!=null&&t.n!=null)return box;
+    const text={w:fmtLoose(box.w),s:fmtLoose(box.s),e:fmtLoose(box.e),n:fmtLoose(box.n)};
+    return {w:Number(text.w),s:Number(text.s),e:Number(text.e),n:Number(text.n),text};
+  }
+  function boxParam(box){
+    const t=box&&box.text;
+    const one=(k,n)=>t&&t[k]!=null?String(t[k]):fmtLoose(n);
+    return [one('w',box.w),one('s',box.s),one('e',box.e),one('n',box.n)].join(',');
+  }
+  function commitQuery(opt){
+    opt=opt||{};
+    if(opt.history==='skip')return;
+    try{
+      const u=new URL(location.href);
+      const y=S.allYears?'all':(/^\d{4}$/.test(String(S.year||''))?String(S.year):'');
+      if(y)u.searchParams.set('year',y);else u.searchParams.delete('year');
+      if(S.box)u.searchParams.set('box',boxParam(S.box));else u.searchParams.delete('box');
+      if(opt.ship===null)u.searchParams.delete('ship');
+      else if(typeof opt.ship==='string'&&opt.ship)u.searchParams.set('ship',opt.ship);
+      const search=u.search.replace(/([?&]box=)([^&]*)/g,function(_m,pre,val){return pre+val.replace(/%2C/gi,',');});
+      const url=u.pathname+search+u.hash;
+      const state={rvMap:{panel:S.panelKind||''}};
+      const cur=location.pathname+location.search+location.hash;
+      const prev=history.state&&history.state.rvMap;
+      const same=url===cur&&!!(prev&&prev.panel===state.rvMap.panel);
+      if(opt.history==='push'){if(!same)history.pushState(state,'',url);}
+      else history.replaceState(state,'',url);
+    }catch(err){}
+  }
+  function onPopState(){
+    const q=new URLSearchParams(location.search);
+    if(needsClassic(q)){location.replace('/map_classic.html'+location.search+location.hash);return}
+    const share=readShare(q);
+    const hasBox=q.has('box');
+    const next=hasBox?parseBoxParam(q.get('box')):null;
+    const prevText=S.box?boxParam(S.box):'';
+    const nextText=next?boxParam(next):'';
+    S.boxBad=!!(hasBox&&!next);
+    S.box=next;
+    S.boxPendingFit=!!(next&&nextText!==prevText);
+    S.boxAnnounce=false;
+    if(!next){
+      S.area=null;S.boxHits=null;S.boxLive=false;
+      fillBoxFields(null);
+      syncWorldCopies();
+      if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
+    }else fillBoxFields(next);
+    const st=history.state&&history.state.rvMap;
+    const kind=st&&typeof st.panel==='string'?st.panel:(next?'box':'');
+    S.panelKind=kind==='box'||kind==='ship'||kind==='list'?kind:'';
+    if(share.allYears){
+      if(!S.allYears){goAllYears({history:'skip',restore:true});return}
+      finishNav({restore:true});
+      return;
+    }
+    let year=share.year;
+    if(!year)year=S.years.indexOf('2024')>=0?'2024':(S.years[S.years.length-1]||S.year);
+    if(S.allYears||String(year)!==String(S.year)){goYear(year,{history:'skip',restore:true});return}
+    finishNav({restore:true});
+  }
   function fillBoxFields(box){
     const set=(id,v)=>{const el=$(id);if(el)el.value=v};
-    set('mp-box-n',box?fmtDeg(box.n):'');
-    set('mp-box-s',box?fmtDeg(box.s):'');
-    set('mp-box-e',box?fmtDeg(box.e):'');
-    set('mp-box-w',box?fmtDeg(box.w):'');
+    if(!box){set('mp-box-n','');set('mp-box-s','');set('mp-box-e','');set('mp-box-w','');return}
+    const t=box.text||{};
+    set('mp-box-n',t.n!=null?String(t.n):fmtLoose(box.n));
+    set('mp-box-s',t.s!=null?String(t.s):fmtLoose(box.s));
+    set('mp-box-e',t.e!=null?String(t.e):fmtLoose(box.e));
+    set('mp-box-w',t.w!=null?String(t.w):fmtLoose(box.w));
   }
   function parseCoord(raw,kind){
     let s=String(raw==null?'':raw).trim().replace(/\s+/g,'');
@@ -1015,13 +1135,26 @@
     if(hemi){if(n<0)return {ok:false};n=sign*n}
     const lim=kind==='lat'?90:180;
     if(n<-lim||n>lim)return {ok:false};
-    return {ok:true,n};
+    const m=s.match(/\.(\d+)/);
+    const places=Math.min(6,m?m[1].length:0);
+    const text=degText(n,places);
+    return {ok:true,n:Number(text),text};
   }
-  function boxFromNums(w,s,e,n){
-    if(!(n>s))return {ok:false,msg:'North must be greater than South.'};
-    const span=w<=e?e-w:(180-w)+(e+180);
+  function partDeg(raw,lim){
+    const s=String(raw==null?'':raw).trim();
+    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))return null;
+    const n=Number(s);
+    if(!Number.isFinite(n)||n<-lim||n>lim)return null;
+    const m=s.match(/\.(\d+)/);
+    const places=Math.min(6,m?m[1].length:0);
+    const text=degText(n,places);
+    return {n:Number(text),text};
+  }
+  function boxFromParts(w,s,e,n){
+    if(!(n.n>s.n))return {ok:false,msg:'North must be greater than South.'};
+    const span=w.n<=e.n?e.n-w.n:(180-w.n)+(e.n+180);
     if(!(span>1e-6))return {ok:false,msg:'That box needs a height and a width.'};
-    return {ok:true,box:{w,e,n,s}};
+    return {ok:true,box:{w:w.n,e:e.n,n:n.n,s:s.n,text:{w:w.text,e:e.text,n:n.text,s:s.text}}};
   }
   function parseBoxFields(){
     const n=parseCoord($('mp-box-n')&&$('mp-box-n').value,'lat');
@@ -1030,27 +1163,16 @@
     const w=parseCoord($('mp-box-w')&&$('mp-box-w').value,'lon');
     if(n.empty||s.empty||e.empty||w.empty)return {ok:false,msg:'Enter a north, south, east, and west.'};
     if(!n.ok||!s.ok||!e.ok||!w.ok)return {ok:false,msg:'Enter latitudes from -90 to 90 and longitudes from -180 to 180.'};
-    return boxFromNums(w.n,s.n,e.n,n.n);
+    return boxFromParts(w,s,e,n);
   }
   function parseBoxParam(raw){
     if(raw==null)return null;
     const parts=String(raw).split(',').map(x=>x.trim());
-    if(parts.length!==4||parts.some(x=>!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(x)))return null;
-    const nums=parts.map(Number);
-    if(nums.some(n=>!Number.isFinite(n)))return null;
-    const [w,s,e,n]=nums;
-    if(n<-90||n>90||s<-90||s>90||w<-180||w>180||e<-180||e>180)return null;
-    const built=boxFromNums(w,s,e,n);
+    if(parts.length!==4)return null;
+    const w=partDeg(parts[0],180),s=partDeg(parts[1],90),e=partDeg(parts[2],180),n=partDeg(parts[3],90);
+    if(!w||!s||!e||!n)return null;
+    const built=boxFromParts(w,s,e,n);
     return built.ok?built.box:null;
-  }
-  function writeBoxUrl(){
-    try{
-      const u=new URL(location.href);
-      if(S.box)u.searchParams.set('box',[S.box.w,S.box.s,S.box.e,S.box.n].map(fmtDeg).join(','));
-      else u.searchParams.delete('box');
-      const search=u.search.replace(/([?&]box=)([^&]*)/,(_,pre,val)=>pre+val.replace(/%2C/gi,','));
-      history.replaceState(null,'',u.pathname+search+u.hash);
-    }catch(err){}
   }
   function segLenDeg(a,b){
     let dlon=Math.abs(b[0]-a[0]);
@@ -1142,8 +1264,8 @@
     return S.rows.filter(o=>onMap(o)&&((w)=>w&&inside(w.lon,w.lat))(where(o)));
   }
   function boxPanelOpen(){
-    const t=($('mp-panel-title')&&$('mp-panel-title').textContent)||'';
-    return $('mp-panel')&&!$('mp-panel').hidden&&(/cruise track/.test(t)||t==='Area box');
+    /* Set by showBoxPanel. The heading is not a source of truth. */
+    return S.panelKind==='box'&&!!($('mp-panel')&&!$('mp-panel').hidden);
   }
   function boxStatus(){
     if(!S.box)return;
@@ -1156,6 +1278,7 @@
   }
   function showBoxPanel(){
     const box=S.box;if(!box)return;
+    S.panelKind='box';
     const hits=S.boxHits||[];
     const groups=new Map();
     for(const f of hits){
@@ -1279,22 +1402,27 @@
   }
   function setCruiseBox(box,opt){
     if(!box)return;
-    S.box=box;S.boxBad=false;
-    writeBoxUrl();
-    applyCruiseBox({refit:!(opt&&opt.refit===false),panel:!(opt&&opt.panel===false)});
+    S.box=canonBox(box);S.boxBad=false;
+    const open=!(opt&&opt.panel===false);
+    if(open)S.panelKind='box';
+    applyCruiseBox({refit:!(opt&&opt.refit===false),panel:open});
+    const hist=(opt&&opt.history)||'push';
+    if(hist!=='skip')commitQuery({history:hist});
   }
-  function clearCruiseBox(){
+  function clearCruiseBox(opt){
+    const hist=(opt&&opt.history)||'push';
+    const closeBox=S.panelKind==='box';
     S.box=null;S.area=null;S.boxHits=null;S.boxLive=false;S.boxAnnounce=false;S.boxPendingFit=false;
     syncWorldCopies();
     if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
     fillBoxFields(null);
     put('trk',S.trkFC||emptyFC());
-    writeBoxUrl();
+    if(closeBox){hidePanel();S.panelKind=''}
+    if(hist!=='skip')commitQuery({history:hist,ship:closeBox?null:undefined});
     updateActive();
     const msg=$('mp-box-msg');if(msg)msg.textContent='';
     if(S.tracks)trackStatus();
     else if($('mp-layer-status'))$('mp-layer-status').textContent='';
-    if(boxPanelOpen())closePanel();
   }
   function syncDrawBtn(){const btn=$('mp-draw');if(btn)btn.disabled=!!S.globe}
   function bindBoxForm(){
@@ -1304,7 +1432,6 @@
       ev.preventDefault();
       const parsed=parseBoxFields();
       if(!parsed.ok){setBoxMsg(parsed.msg);return}
-      if(yearIsAll()){S.box=parsed.box;S.boxBad=false;writeBoxUrl();applyCruiseBox({refit:true,panel:true});return}
       setCruiseBox(parsed.box,{refit:true,panel:true});
     });
     const clr=$('mp-box-clear');if(clr)clr.addEventListener('click',()=>clearCruiseBox());
@@ -1516,7 +1643,7 @@
     S.shareShip=share.ship;
     if(q0.has('box')){
       const boxed=parseBoxParam(q0.get('box'));
-      if(boxed){S.box=boxed;S.boxPendingFit=true;S.boxAnnounce=true}
+      if(boxed){S.box=boxed;S.boxPendingFit=true;S.boxAnnounce=true;S.panelKind='box'}
       else S.boxBad=true;
     }
     bindBoxForm();
@@ -1525,6 +1652,7 @@
     const onMq=()=>syncMapChrome();
     if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
     window.addEventListener('resize',fitFrame);
+    window.addEventListener('popstate',onPopState);
     if(window.ResizeObserver){
       const ro=new ResizeObserver(()=>fitFrame());
       const nav=document.querySelector('nav.navbar');
