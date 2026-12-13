@@ -986,6 +986,27 @@ ok('widening a date-line box that is already almost worldwide uses the whole wor
 ok('widening a normal date-line box keeps the date-line span',!!(widened&&widened.dateline&&widened.dateline.w===165&&widened.dateline.e===-165&&widened.dateline.cross&&widened.dateline.s===-25&&widened.dateline.n===25),widened&&widened.dateline);
 ok('widening a normal box that reaches full width uses the whole world',!!(widened&&widened.wide&&widened.wide.w===-180&&widened.wide.e===180&&!widened.wide.cross&&widened.wide.s===-15&&widened.wide.n===15),widened&&widened.wide);
 
+await nav('map.html?tracks=off&year=2024',800);
+const aisOff=await waitFor(`!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.sources.year.state==='ready'&&!${P}.S.tracks&&${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(${P}.S.yearVids||[]).length>0&&!document.getElementById('ly-tracks').checked&&document.getElementById('ly-ais').checked`,40000);
+const coveredAis=await ev(`(()=>{
+  const X=${P};
+  const shown=new Set((X.S.aisFC.features||[]).map(f=>f.properties&&f.properties.v));
+  return (X.S.yearVids||[]).filter(v=>shown.has(v));
+})()`);
+ok('tracks off still draws AIS for ships that have annual tracks',!!(aisOff&&Array.isArray(coveredAis)&&coveredAis.length>0),{n:Array.isArray(coveredAis)?coveredAis.length:coveredAis});
+const coveredList=JSON.stringify(Array.isArray(coveredAis)?coveredAis:[]);
+await click('ly-tracks');
+const aisHidden=await waitFor(`(()=>{const X=${P};if(!X.S.tracks||X.S.yearBusy||X.S.sources.year.state!=='ready'||!X.S.aisFC||!X.S.aisFC.features.length)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>!shown.has(v))})()`,40000);
+ok('turning cruise tracks on hides AIS for ships that already have a track',!!aisHidden);
+await click('ly-tracks');
+const aisRestored=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning cruise tracks off brings AIS back for those ships',!!aisRestored);
+await click('ly-tracks');
+await waitFor(`${P}.S.tracks&&!${P}.S.yearBusy`,20000);
+await click('ly-depth');
+const aisByDepth=await waitFor(`(()=>{const X=${P};if(X.S.tracks||!X.S.depth||!X.S.aisFC)return false;const shown=new Set(X.S.aisFC.features.map(f=>f.properties&&f.properties.v));return ${coveredList}.every(v=>shown.has(v))&&!document.getElementById('ly-tracks').checked})()`,20000);
+ok('turning on depth, which turns cruise tracks off, brings AIS back for those ships',!!aisByDepth);
+
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`
 window.__rvBootGate={};
 try{var raw=sessionStorage.getItem('rvBootGate'); if(raw)window.__rvBootGate=JSON.parse(raw)||{};}catch(e){}

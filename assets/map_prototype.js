@@ -1548,10 +1548,25 @@
     S.platFC={type:'FeatureCollection',features:S.platRecs.filter(x=>x.k==='g'?S.gl:S.ar).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
     const src=S.map&&S.map.getSource('plat');if(src)src.setData(S.platFC);
   }
+  /* Cruise tracks hide AIS for ships that already have an annual track. Turning tracks off has to rebuild that view, or those ships disappear until reload. */
+  function hideCruiseTracks(){
+    S.tracks=false;
+    const el=$('ly-tracks');
+    if(el)el.checked=false;
+    S.sources.lines.req++;
+    S.sources.lines.state='off';
+    S.tracksFC=emptyFC();
+    publishAisView(null);
+    publishTracks();
+  }
   function oneAtATime(id){
     /* "Added one at a time": turning on one optional layer turns the other optional layers off. */
     const map={depth:'ly-depth',tracks:'ly-tracks',plat:'ly-plat'};
-    for(const k of Object.keys(map)){if(k===id||!S[k])continue;S[k]=false;$(map[k]).checked=false;applyOptional(k)}
+    for(const k of Object.keys(map)){
+      if(k===id||!S[k])continue;
+      if(k==='tracks')hideCruiseTracks();
+      else{S[k]=false;$(map[k]).checked=false;applyOptional(k)}
+    }
   }
   function applyOptional(k){
     if(k==='depth')setVis(['gebco'],S.depth);
@@ -1588,13 +1603,12 @@
           if(st==='idle'||st==='failed'){
             if(S.allYears)retryFailedYears();
             else goYear(S.year,{history:'replace'});
-          }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+          }else{
+            publishAisView(S.yearGen);
+            kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+          }
         }
-      }else{
-        S.sources.lines.req++;
-        S.sources.lines.state='off';
-        S.tracksFC=emptyFC();
-      }
+      }else hideCruiseTracks();
       applyOptional('tracks');
     });
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
