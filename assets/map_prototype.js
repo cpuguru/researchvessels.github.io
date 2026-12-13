@@ -1483,11 +1483,18 @@
     S.yearBusy=false;
     syncYear();
   }
+  /* Play leaves the address bar on the day it started from. Save that shown day on the
+     current entry before a push, or Back returns to the stale day. */
+  function rememberPlaybackEntry(){
+    if(S.day<0||!S.daily)return;
+    commitQuery({history:'replace',day:'write'});
+  }
   /* The year file is drawn as soon as it resolves. Matched lines and AIS settle on their own. */
   function goYear(year,opt){
     if(S.years.length&&S.years.indexOf(year)<0)return Promise.resolve();
     const hist=(opt&&opt.history)||'push';
     const restore=!!(opt&&opt.restore);
+    if(hist==='push')rememberPlaybackEntry();
     const my=++S.yearGen;
     S.allYears=false;
     clearChunks();
@@ -1531,6 +1538,7 @@
     const years=S.years;if(!years.length)return Promise.resolve();
     const hist=(opt&&opt.history)||'push';
     const restore=!!(opt&&opt.restore);
+    if(hist==='push')rememberPlaybackEntry();
     const my=++S.yearGen;
     S.allYears=true;
     S.sources.year=srcBlank('year');
@@ -2251,16 +2259,18 @@
   }
   function setCruiseBox(box,opt){
     if(!box)return;
+    const hist=(opt&&opt.history)||'push';
+    if(hist==='push')rememberPlaybackEntry();
     S.boxRev=(S.boxRev||0)+1;
     S.box=canonBox(box);S.boxBad=false;
     const open=!(opt&&opt.panel===false);
     if(open)S.panelKind='box';
     applyCruiseBox({refit:!(opt&&opt.refit===false),panel:open});
-    const hist=(opt&&opt.history)||'push';
     if(hist!=='skip')commitQuery({history:hist});
   }
   function clearCruiseBox(opt){
     const hist=(opt&&opt.history)||'push';
+    if(hist==='push')rememberPlaybackEntry();
     const closeBox=S.panelKind==='box';
     S.box=null;S.area=null;S.boxHits=null;S.boxLive=false;S.boxAnnounce=false;S.boxPendingFit=false;
     syncWorldCopies();

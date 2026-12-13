@@ -749,6 +749,30 @@ await nav('map.html?box=-1.1234567,0,2,1',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&location.search.indexOf('box=-1.123457,0,2,1')>=0&&document.getElementById('mp-box-w')&&document.getElementById('mp-box-w').value==='-1.123457'`,40000);
 const six=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,year:new URLSearchParams(location.search).get('year')})`);
 ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2024',six);
+/* Playback advances the shown day without rewriting the address bar until play pauses.
+   Changing year must save that shown day on the outgoing entry before the push. */
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.daily`,40000);
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'))`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,15000);
+await ev(`(()=>{${P}.S.playing=true;return ${P}.setDay(${P}.dayIndex('2024-07-01'),{history:'skip'})})()`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}.S.playing===true`,15000);
+await ev(`${P}.goYear('2025')`);
+await waitFor(`${P}.S.year==='2025'&&${P}.dayIso(${P}.S.day)==='2025-01-01'&&new URLSearchParams(location.search).get('year')==='2025'&&new URLSearchParams(location.search).get('day')==='2025-01-01'`,30000);
+ok('picking 2025 during playback opens 1 Jan 2025',await ev(`${P}.S.year==='2025'&&${P}.dayIso(${P}.S.day)==='2025-01-01'&&new URLSearchParams(location.search).get('day')==='2025-01-01'`));
+await ev('history.back()');
+await waitFor(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('Back after picking 2025 restores the July day playback had reached',await ev(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+await ev(`(()=>{${P}.S.playing=false;return ${P}.setDay(${P}.dayIndex('2024-06-15'))})()`);
+await waitFor(`new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}.dayIso(${P}.S.day)==='2024-06-15'`,15000);
+await ev(`(()=>{${P}.S.playing=true;return ${P}.setDay(${P}.dayIndex('2024-07-01'),{history:'skip'})})()`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,15000);
+await ev(`${P}.goAllYears()`);
+await waitFor(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('All years during playback keeps 1 Jul 2024',await ev(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+await ev('history.back()');
+await waitFor(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('Back after All years restores the July day playback had reached',await ev(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
 /* Grouped-marker list, then a year step, then an area box. Back lands on the list entry.
    The list cannot be rebuilt, so the area panel must close instead of staying up over an empty box.
    Phone layouts earlier in this file leave a narrow viewport, so this sequence starts from the desktop frame. */
