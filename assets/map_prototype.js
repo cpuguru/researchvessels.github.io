@@ -1,16 +1,20 @@
 /* Ship map (map.html). Not a separate nav item: Map/Tracks points here.
    Data: data/map_prototype.json (tools/build_map_prototype.py). On open, the selected year
    (2024) also loads data/tracks/years/YYYY.js (R2R, NCEI, JASADCP), data/cruise_lines.json
-   and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json.
+   and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json
+   and follows the selected year. All years uses the whole daily file. A year with no days in that
+   file does not play. Playback icons point along the course made good. Latest position icons do not rotate.
    Uncrewed platforms load when that layer is on, including from ?layer=uncrewed.
    Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
    ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, ?day=YYYY-MM-DD,
    and ?box=west,south,east,north. ?bbox= still opens the previous map.
    Changing the year or the area writes ?year= and ?box= together. Typed coordinates keep their
    own precision, up to 6 decimal places. Back and Forward restore that year, that box, and
-   whether the area panel was open. That flag is stored on the history entry. It is not read
-   from the panel heading. A grouped ship list is not stored, so Back closes the panel unless
-   that list is still the one on screen. No other query keys are added.
+   whether the area panel was open. While a day is showing, the address bar includes ?day=YYYY-MM-DD.
+   Back to latest positions removes it. Back and Forward restore that year, that box, and that day.
+   The open panel is stored on the history entry. It is not read from the panel heading. A grouped
+   ship list is not stored, so Back closes the panel unless that list is still the one on screen.
+   No query keys other than year, box, ship, and day are added.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
    (US waters year, a cruise id, a ?bbox= box, a camera, a month window, or #cm-year / #cm-ship) is sent to
    /map_classic.html with the same query and hash.
@@ -120,6 +124,8 @@
     else if(kind==='n'){ctx.beginPath();ctx.moveTo(c,s*0.1);ctx.lineTo(s*0.9,c);ctx.lineTo(c,s*0.9);ctx.lineTo(s*0.1,c);ctx.closePath();ctx.fillStyle=REC.n.fill;ctx.fill();ctx.lineWidth=s*0.14;ctx.strokeStyle=REC.n.stroke;ctx.stroke()}
     else if(kind==='c'){ctx.beginPath();ctx.arc(c,c,s*0.42,0,Math.PI*2);ctx.fillStyle='#0b5fa5';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
     else if(kind==='d'){ctx.beginPath();ctx.moveTo(c,s*0.08);ctx.lineTo(s*0.82,s*0.9);ctx.lineTo(c,s*0.7);ctx.lineTo(s*0.18,s*0.9);ctx.closePath();ctx.fillStyle='#5b2a86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
+    /* Bow toward the top, same purple and size as the plain day icon, so icon-rotate 0 points north. */
+    else if(kind==='dh'){ctx.beginPath();ctx.moveTo(c,s*0.06);ctx.lineTo(s*0.80,s*0.46);ctx.lineTo(s*0.64,s*0.90);ctx.lineTo(s*0.36,s*0.90);ctx.lineTo(s*0.20,s*0.46);ctx.closePath();ctx.fillStyle='#5b2a86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
     else if(kind==='g'){ctx.fillStyle='#6a3d9a';ctx.strokeStyle='#ffffff';ctx.lineWidth=s*0.1;ctx.fillRect(s*0.2,s*0.2,s*0.6,s*0.6);ctx.strokeRect(s*0.2,s*0.2,s*0.6,s*0.6)}
     else if(kind==='a'){ctx.beginPath();ctx.arc(c,c,s*0.22,0,Math.PI*2);ctx.fillStyle='#0e7c86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
   }
@@ -180,7 +186,7 @@
 
   /* ---------- map layers (re-added after every style load, e.g. a theme switch) ---------- */
   function addIcons(map){
-    for(const k of ['r','s','n','d','g','a'])if(!map.hasImage('ic-'+k))map.addImage('ic-'+k,iconData(k,44),{pixelRatio:2});
+    for(const k of ['r','s','n','d','dh','g','a'])if(!map.hasImage('ic-'+k))map.addImage('ic-'+k,iconData(k,44),{pixelRatio:2});
   }
   function firstSymbol(map){const L=map.getStyle().layers||[];const x=L.find(l=>l.type==='symbol');return x?x.id:undefined}
   function addLayers(){
@@ -241,7 +247,14 @@
       const vis=S.day>=0?'visible':'none';
       map.addLayer({id:'day-trail-case',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':4.4,'line-opacity':0.9}});
       map.addLayer({id:'day-trail',type:'line',source:'trail',layout:{visibility:vis,'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2.2,'line-opacity':0.95}});
-      map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,'icon-image':'ic-d','icon-allow-overlap':true,'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
+      map.addLayer({id:'day-pt',type:'symbol',source:'day',layout:{visibility:vis,
+        'icon-image':['case',['has','h'],'ic-dh','ic-d'],
+        'icon-rotate':['case',['has','h'],['get','h'],0],
+        'icon-rotation-alignment':'map',
+        'icon-pitch-alignment':'viewport',
+        'icon-allow-overlap':true,
+        'text-field':['get','n'],'text-font':FONT,'text-size':11,'text-offset':[0,1.2],'text-anchor':'top','text-optional':true,
+        'text-rotation-alignment':'viewport','text-pitch-alignment':'viewport'},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':2,'text-halo-blur':0.3}});
     }
     restoreChunks();
     if(S.globe)setProj();
@@ -471,17 +484,52 @@
     }
     return vs.length?{t0,base,days,hold,vs}:null;
   }
+  const dayIso=d=>S.daily?new Date(S.daily.base+d*86400000).toISOString().slice(0,10):'';
+  const dayLabel=d=>S.daily?fmtDay(dayIso(d)):'';
+  function dayIndex(iso){
+    if(!S.daily||!DAY.test(iso))return NaN;
+    return Math.round((Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))-S.daily.base)/86400000);
+  }
+  /* One selected year, clipped to the daily file. All years keeps the whole file. */
+  function playWindow(){
+    const D=S.daily;if(!D)return null;
+    const last=D.days-1,file1=dayIso(last);
+    const full={lo:0,hi:last,empty:false,year:S.allYears?'all':String(S.year||''),days:D.days,t0:D.t0,t1:file1};
+    if(S.allYears||!/^\d{4}$/.test(String(S.year||'')))return full;
+    const y=String(S.year),start=y+'-01-01',end=y+'-12-31';
+    if(end<D.t0||start>file1)return {lo:0,hi:-1,empty:true,year:y,days:D.days,t0:D.t0,t1:file1};
+    const loIso=start>D.t0?start:D.t0,hiIso=end<file1?end:file1;
+    return {lo:dayIndex(loIso),hi:dayIndex(hiIso),empty:false,year:y,days:D.days,t0:D.t0,t1:file1};
+  }
+  function showNoDaily(){
+    const el=$('pb-label');if(!el)return;
+    const D=S.daily,y=/^\d{4}$/.test(String(S.year||''))?String(S.year):'this year';
+    if(!D){el.textContent='No daily positions for '+y+'.';return}
+    el.textContent='No daily positions for '+y+'. Daily positions cover '+fmtDay(D.t0)+' to '+fmtDay(dayIso(D.days-1))+'.';
+  }
+  function applyPlayControls(){
+    const rng=$('pb-day'),di=$('pb-date');if(!rng||!di||!S.daily)return;
+    const w=playWindow();
+    if(!w||w.empty){
+      rng.min='0';rng.max='0';rng.value='0';rng.setAttribute('aria-valuetext','No daily positions');
+      di.min='';di.max='';di.value='';return;
+    }
+    rng.min=String(w.lo);rng.max=String(w.hi);
+    const shown=S.day>=w.lo&&S.day<=w.hi?S.day:w.hi;
+    rng.value=String(shown);
+    di.min=dayIso(w.lo);di.max=dayIso(w.hi);
+    di.value=S.day>=w.lo&&S.day<=w.hi?dayIso(S.day):dayIso(w.hi);
+    rng.setAttribute('aria-valuetext',dayLabel(shown));
+  }
   function loadDaily(){
     if(!S.dailyP)S.dailyP=fetch('data/ais_tracks/daily.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(raw=>{
       const d=parseDaily(raw);if(!d)throw new Error('bad daily file');S.daily=d;
-      const rng=$('pb-day');rng.max=String(d.days-1);rng.value=String(d.days-1);
-      const di=$('pb-date');di.min=d.t0;di.max=dayIso(d.days-1);di.value=dayIso(d.days-1);
+      applyPlayControls();
+      const w=playWindow();if(w&&w.empty&&S.day<0)showNoDaily();
       return d;
     }).catch(err=>{S.dailyP=null;$('pb-label').textContent='Daily positions could not load.';throw err});
     return S.dailyP;
   }
-  const dayIso=d=>new Date(S.daily.base+d*86400000).toISOString().slice(0,10);
-  const dayLabel=d=>S.daily?fmtDay(dayIso(d)):'';
   function posAt(v,m){
     let last=null;
     for(const s of v.segs){
@@ -495,13 +543,73 @@
     }
     return last&&m-last.b<=S.daily.hold?last.pts[last.pts.length-1]:null;
   }
+  /* About 2 km. A shorter span keeps the plain icon instead of a guessed direction. */
+  const COURSE_MIN_DEG=0.02;
+  function lonDelta(a,b){
+    let d=b-a;
+    if(d>180)d-=360;else if(d<-180)d+=360;
+    return d;
+  }
+  /* Clockwise degrees from north. Null when the two points are the same place. */
+  function bearingDeg(a,b){
+    if(!a||!b||!okLL(a[0],a[1])||!okLL(b[0],b[1]))return null;
+    const dlon=lonDelta(a[0],b[0]);
+    const mid=(a[1]+b[1])*Math.PI/360;
+    const east=dlon*Math.cos(mid),north=b[1]-a[1];
+    if(east*east+north*north<1e-12)return null;
+    let deg=Math.atan2(east,north)*180/Math.PI;
+    if(deg<0)deg+=360;
+    return deg;
+  }
+  function sepDeg(a,b){
+    if(!a||!b)return 0;
+    const dlon=lonDelta(a[0],b[0]);
+    const mid=(a[1]+b[1])*Math.PI/360;
+    const east=dlon*Math.cos(mid),north=b[1]-a[1];
+    return Math.sqrt(east*east+north*north);
+  }
+  /* Course made good at minute m, from the interpolated position and a nearby point on the same span.
+     Null when the ship is holding, the span is a single point, or the span is shorter than COURSE_MIN_DEG. */
+  function courseAt(segs,m,hold){
+    if(!Array.isArray(segs)||typeof m!=='number'||!isFinite(m))return null;
+    const gap=Number.isFinite(hold)?hold:720;
+    let last=null;
+    for(const s of segs){
+      if(!s||!Array.isArray(s.pts)||!s.pts.length||typeof s.a!=='number'||typeof s.b!=='number')continue;
+      if(s.a>m)break;
+      if(m<=s.b){
+        if(s.pts.length<2||!(s.b>s.a))return null;
+        const n=s.pts.length;
+        const f=Math.min(1,Math.max(0,(m-s.a)/(s.b-s.a)));
+        const x=f*(n-1);
+        let j=Math.floor(x);
+        if(j>=n-1)j=n-2;
+        const g=x-j,A=s.pts[j],B=s.pts[j+1];
+        if(!A||!B||sepDeg(A,B)<COURSE_MIN_DEG)return null;
+        const dlon=lonDelta(A[0],B[0]);
+        const p=[A[0]+dlon*g,A[1]+(B[1]-A[1])*g];
+        if(p[0]>180)p[0]-=360;else if(p[0]<-180)p[0]+=360;
+        const from=g<0.999?p:A,to=g<0.999?B:p;
+        const leg=sepDeg(from,to)<COURSE_MIN_DEG?bearingDeg(A,B):bearingDeg(from,to);
+        return leg;
+      }
+      last=s;
+    }
+    if(last&&m-last.b<=gap)return null;
+    return null;
+  }
   function renderDay(){
     const D=S.daily;if(!D||S.day<0||!S.map||!S.map.getSource('day'))return;
     const m=S.day*1440+720,from=m-3*1440,pts=[],trails=[];
     for(const v of D.vs){
       const p=posAt(v,m);
       const o=S.byId[v.id];
-      if(p)pts.push({type:'Feature',properties:{i:o?o.i:-1,n:o?o.n:v.name,c:v.c},geometry:{type:'Point',coordinates:p}});
+      if(p){
+        const props={i:o?o.i:-1,n:o?o.n:v.name,c:v.c};
+        const h=courseAt(v.segs,m,D.hold);
+        if(typeof h==='number'&&isFinite(h)){let hr=Math.round(h*10)/10;if(hr>=360)hr=0;props.h=hr}
+        pts.push({type:'Feature',properties:props,geometry:{type:'Point',coordinates:p}});
+      }
       const line=[];
       for(const s of v.segs){if(s.b<from)continue;if(s.a>m)break;for(const q of s.pts)line.push(q)}
       if(p)line.push(p);
@@ -510,67 +618,140 @@
       if(cur.length>1)parts.push(cur);
       if(parts.length)trails.push({type:'Feature',properties:{c:v.c},geometry:{type:'MultiLineString',coordinates:parts}});
     }
-    S.map.getSource('day').setData({type:'FeatureCollection',features:pts});
+    S.dayFC={type:'FeatureCollection',features:pts};
+    S.map.getSource('day').setData(S.dayFC);
     S.map.getSource('trail').setData({type:'FeatureCollection',features:trails});
     $('pb-label').textContent=dayLabel(S.day)+': '+pts.length+' of '+D.vs.length+' ships reporting';
     $('pb-day').setAttribute('aria-valuetext',dayLabel(S.day));
     $('pb-date').value=dayIso(S.day);
     updateActive();
   }
-  async function setDay(d){
-    await loadDaily();
-    const D=S.daily;d=Math.max(0,Math.min(D.days-1,Math.round(d)));
-    const entering=S.day<0;S.day=d;$('pb-day').value=String(d);
+  function applyDayNow(d){
+    const w=playWindow();
+    if(!w||w.empty){showNoDaily();return false}
+    d=Math.round(Number(d));
+    if(!Number.isFinite(d))return false;
+    d=Math.max(w.lo,Math.min(w.hi,d));
+    const entering=S.day<0;
+    S.day=d;
+    applyPlayControls();
     if(entering){setVis(SHIP_LAYERS,false);setVis(['day-pt','day-trail','day-trail-case'],S.showShips);$('pb-exit').disabled=false;hideTip()}
     renderDay();
+    return true;
   }
-  function exitPlayback(){
-    stopPlay();S.day=-1;setVis(['day-pt','day-trail','day-trail-case'],false);setVis(SHIP_LAYERS,S.showShips);
-    $('pb-label').textContent='Latest positions';$('pb-exit').disabled=true;updateActive();
+  async function setDay(d,opt){
+    await loadDaily();
+    const w=playWindow();
+    if(!w||w.empty){
+      if(S.day>=0||S.playing)exitPlayback({history:'skip'});
+      showNoDaily();
+      if(!(opt&&opt.history==='skip'))commitQuery({history:'replace',day:'clear'});
+      return;
+    }
+    if(!applyDayNow(d))return;
+    if(!(opt&&opt.history==='skip')&&!S.playing)commitQuery({history:'replace',day:'write'});
+  }
+  /* Reclamp the open day when the year changes. Runs before that change writes the address bar. */
+  function syncPlayYear(opt){
+    if(!S.daily)return;
+    applyPlayControls();
+    if(opt&&opt.restore){
+      if(S.day<0){
+        const w=playWindow(),lab=$('pb-label');
+        if(w&&w.empty)showNoDaily();
+        else if(lab&&lab.textContent.indexOf('No daily positions')===0)lab.textContent='Latest positions';
+      }
+      return;
+    }
+    const w=playWindow();
+    if(!w||w.empty){
+      const had=S.day>=0;
+      stopPlay({history:'skip'});
+      if(had){
+        S.day=-1;setVis(['day-pt','day-trail','day-trail-case'],false);setVis(SHIP_LAYERS,S.showShips);
+        $('pb-exit').disabled=true;updateActive();
+      }
+      showNoDaily();
+      return;
+    }
+    if(S.day<0){
+      const lab=$('pb-label');
+      if(lab&&lab.textContent.indexOf('No daily positions')===0)lab.textContent='Latest positions';
+      return;
+    }
+    let d=S.day;
+    if(d<w.lo)d=w.lo;
+    else if(d>w.hi){d=w.hi;stopPlay({history:'skip'})}
+    applyDayNow(d);
+  }
+  function exitPlayback(opt){
+    stopPlay({history:'skip'});
+    S.day=-1;setVis(['day-pt','day-trail','day-trail-case'],false);setVis(SHIP_LAYERS,S.showShips);
+    $('pb-label').textContent='Latest positions';$('pb-exit').disabled=true;
+    applyPlayControls();updateActive();
+    if(!(opt&&opt.history==='skip'))commitQuery({history:'replace',day:'clear'});
   }
   function frame(ts){
     if(!S.playing)return;
     if(!S.lastFrame)S.lastFrame=ts;
     S.acc+=(ts-S.lastFrame)/1000*S.speed;S.lastFrame=ts;
-    if(S.acc>=1){const step=Math.floor(S.acc);S.acc-=step;
-      if(S.day+step>=S.daily.days-1){setDay(S.daily.days-1);stopPlay();return}
-      setDay(S.day+step)}
-    requestAnimationFrame(frame);
+    if(S.acc>=1){
+      const step=Math.floor(S.acc);S.acc-=step;
+      const w=playWindow();
+      if(!w||w.empty){stopPlay({history:'skip'});showNoDaily();return}
+      if(S.day+step>=w.hi){applyDayNow(w.hi);stopPlay();return}
+      applyDayNow(S.day+step);
+    }
+    if(S.playing)requestAnimationFrame(frame);
   }
   async function startPlay(){
     await loadDaily();
-    if(S.day<0||S.day>=S.daily.days-1)await setDay(0);
+    const w=playWindow();
+    if(!w||w.empty){showNoDaily();return}
+    if(S.day<w.lo||S.day>=w.hi)await setDay(w.lo);
     S.playing=true;S.lastFrame=0;S.acc=0;
     const b=$('pb-play');b.textContent='Pause';b.setAttribute('aria-pressed','true');
     requestAnimationFrame(frame);
   }
-  function stopPlay(){S.playing=false;const b=$('pb-play');b.textContent='Play';b.setAttribute('aria-pressed','false')}
+  function stopPlay(opt){
+    const was=S.playing;S.playing=false;
+    const b=$('pb-play');if(b){b.textContent='Play';b.setAttribute('aria-pressed','false')}
+    if(was&&S.day>=0&&!(opt&&opt.history==='skip'))commitQuery({history:'replace',day:'write'});
+  }
   function bindPlayback(){
     ['pb-play','pb-day','pb-speed','pb-date','pb-go'].forEach(id=>$(id).disabled=false);
     $('pb-play').addEventListener('click',()=>{S.playing?stopPlay():startPlay().catch(()=>{})});
     const rng=$('pb-day');
     const ensure=()=>{loadDaily().catch(()=>{})};
     rng.addEventListener('focus',ensure);rng.addEventListener('pointerdown',ensure);
-    rng.addEventListener('input',()=>{stopPlay();setDay(+rng.value).catch(()=>{})});
+    rng.addEventListener('input',()=>{stopPlay({history:'skip'});setDay(+rng.value).catch(()=>{})});
     rng.addEventListener('keydown',ev=>{
       const k=ev.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(k))return;
-      ev.preventDefault();stopPlay();
-      loadDaily().then(D=>{
-        const cur=S.day<0?D.days-1:S.day;
+      ev.preventDefault();stopPlay({history:'skip'});
+      loadDaily().then(()=>{
+        const w=playWindow();
+        if(!w||w.empty){showNoDaily();return}
+        const cur=S.day<0?w.hi:S.day;
         const big=ev.shiftKey?30:1;
         let d=cur;
         if(k==='ArrowLeft'||k==='ArrowDown')d=cur-big;else if(k==='ArrowRight'||k==='ArrowUp')d=cur+big;
-        else if(k==='PageDown')d=cur-30;else if(k==='PageUp')d=cur+30;else if(k==='Home')d=0;else if(k==='End')d=D.days-1;
+        else if(k==='PageDown')d=cur-30;else if(k==='PageUp')d=cur+30;else if(k==='Home')d=w.lo;else if(k==='End')d=w.hi;
         return setDay(d);
       }).catch(()=>{});
     });
     $('pb-speed').addEventListener('change',ev=>{const v=+ev.target.value;S.speed=[1,3,7,30].includes(v)?v:7});
-    const jump=()=>{const v=$('pb-date').value;loadDaily().then(D=>{if(!DAY.test(v))return;const d=Math.round((Date.UTC(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8,10))-D.base)/86400000);stopPlay();
-      if(d<0||d>D.days-1){$('pb-label').textContent='Pick a date from '+fmtDay(D.t0)+' to '+fmtDay(dayIso(D.days-1))+'.';return}
-      return setDay(d)}).catch(()=>{})};
+    const jump=()=>{const v=$('pb-date').value;loadDaily().then(()=>{
+      if(!DAY.test(v))return;
+      const w=playWindow();
+      stopPlay({history:'skip'});
+      if(!w||w.empty){showNoDaily();return}
+      const d=dayIndex(v);
+      if(d<w.lo||d>w.hi){$('pb-label').textContent='Pick a date from '+fmtDay(dayIso(w.lo))+' to '+fmtDay(dayIso(w.hi))+'.';return}
+      return setDay(d);
+    }).catch(()=>{})};
     $('pb-go').addEventListener('click',jump);
     $('pb-date').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();jump()}});
-    $('pb-exit').addEventListener('click',exitPlayback);
+    $('pb-exit').addEventListener('click',()=>exitPlayback());
   }
 
   /* ---------- cruise tracks and AIS day lines for one year ---------- */
@@ -1270,7 +1451,9 @@
     syncYearState();
     beginViews();
     syncYear();
-    if(hist!=='skip')commitQuery({history:hist});
+    const hadDay=S.day>=0;
+    syncPlayYear(opt);
+    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay?'clear':undefined)});
     renderStatus();
     if(S.panelKind==='box'&&S.box)showBoxPanel(true);
     const yearReq=S.sources.year.req;
@@ -1312,7 +1495,9 @@
     beginViews();
     syncYearState();
     syncYear();
-    if(hist!=='skip')commitQuery({history:hist});
+    const hadDay=S.day>=0;
+    syncPlayYear(opt);
+    if(hist!=='skip')commitQuery({history:hist,day:S.day>=0?'write':(hadDay?'clear':undefined)});
     renderStatus();
     if(S.panelKind==='box')showBoxPanel(true);
     const linesP=kickLines(my);
@@ -1628,6 +1813,8 @@
       if(S.box)u.searchParams.set('box',boxParam(S.box));else u.searchParams.delete('box');
       if(opt.ship===null)u.searchParams.delete('ship');
       else if(typeof opt.ship==='string'&&opt.ship)u.searchParams.set('ship',opt.ship);
+      if(opt.day==='write'&&S.day>=0&&S.daily)u.searchParams.set('day',dayIso(S.day));
+      else if(opt.day==='clear')u.searchParams.delete('day');
       const search=u.search.replace(/([?&]box=)([^&]*)/g,function(_m,pre,val){return pre+val.replace(/%2C/gi,',');});
       const url=u.pathname+search+u.hash;
       const state={rvMap:{panel:S.panelKind||''}};
@@ -1661,14 +1848,21 @@
     const kind=st&&typeof st.panel==='string'?st.panel:(next?'box':'');
     S.panelKind=kind==='box'||kind==='ship'||kind==='list'?kind:'';
     if(share.allYears){
-      if(!S.allYears){goAllYears({history:'skip',restore:true});return}
-      finishNav({restore:true});
+      if(!S.allYears)goAllYears({history:'skip',restore:true});
+      else finishNav({restore:true});
+      restoreSharedDay(q);
       return;
     }
     let year=share.year;
     if(!year)year=S.years.indexOf('2024')>=0?'2024':(S.years[S.years.length-1]||S.year);
-    if(S.allYears||String(year)!==String(S.year)){goYear(year,{history:'skip',restore:true});return}
-    finishNav({restore:true});
+    if(S.allYears||String(year)!==String(S.year))goYear(year,{history:'skip',restore:true});
+    else finishNav({restore:true});
+    restoreSharedDay(q);
+  }
+  function restoreSharedDay(q){
+    const dq=q.get('day');
+    if(dq&&DAY.test(dq)){loadDaily().then(()=>setDay(dayIndex(dq),{history:'skip'})).catch(()=>{});return}
+    if(S.day>=0)exitPlayback({history:'skip'});
   }
   function fillBoxFields(box){
     const set=(id,v)=>{const el=$(id);if(el)el.value=v};
@@ -2265,8 +2459,8 @@
     const sid=S.shareShip;
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
-    if(dq&&DAY.test(dq))map.once('load',()=>{$('pb-date').value=dq;loadDaily().then(D=>setDay(Math.round((Date.UTC(+dq.slice(0,4),+dq.slice(5,7)-1,+dq.slice(8,10))-D.base)/86400000))).catch(()=>{})});
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates};/* test hook */
+    if(dq&&DAY.test(dq))map.once('load',()=>{loadDaily().then(()=>setDay(dayIndex(dq))).catch(()=>{})});
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,trackCrossesBox,cruiseLinks,yearIsAll,parseBoxParam,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

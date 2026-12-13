@@ -592,7 +592,7 @@ def render_html(data) -> str:
   <button type="button" class="btn btn-outline-secondary btn-sm" id="pb-go" disabled>Go</button>
   <button type="button" class="btn btn-outline-secondary btn-sm" id="pb-exit" disabled>Back to latest positions</button>
  </div>
- <p class="small text-body-secondary mb-0" id="pb-help">Daily positions cover 9 Aug 2021 to 17 Apr 2025 for the ships in the worldwide AIS set. Left and right arrow keys step one day; Shift with an arrow steps 30 days; Home and End jump to the first and last day.</p>
+ <p class="small text-body-secondary mb-0" id="pb-help">Daily positions follow the year selected above, for the ships in the worldwide AIS set. All years uses 9 Aug 2021 to 17 Apr 2025. A year outside that range has no daily positions. Left and right arrow keys step one day. Shift with an arrow steps 30 days. Home and End jump to the first and last day of the selected range.</p>
 </div>
 </div>
 <div class="container-fluid px-2 px-md-3 py-3">
@@ -632,6 +632,7 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
+    check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
