@@ -29,6 +29,23 @@ ok('VesselConnect is not described as a data source or affiliate',
 ok('on-this-page nav lists VesselConnect first',
   /<nav aria-label="On this page" class="mb-4"><ul class="nav nav-pills gap-2 flex-wrap">\s*<li class="nav-item"><a class="nav-link border" href="#vesselconnect">VesselConnect<\/a><\/li>\s*<li class="nav-item"><a class="nav-link border" href="#us-academic">U\.S\. academic fleet<\/a><\/li>/.test(html));
 
+const about=readFileSync(root+'about.html','utf8');
+const faq=about.match(/<h3 class="h6 fw-semibold">Where can I find upcoming cruise schedules, including NOAA's\?<\/h3>\s*<p>([\s\S]*?)<\/p>/);
+const faqBody=faq?faq[1]:'';
+ok('about FAQ answers upcoming schedules with planned cruises on Schedules',
+  /The <a href="schedule\.html">Schedules<\/a> page shows planned cruises compiled from public schedules\./.test(faqBody)
+  && /Those cruises are labeled planned\./.test(faqBody)
+  && /A planned cruise is not confirmed ship availability and it is not a booking\./.test(faqBody)
+  && /For ship time, use the official routes on <a href="ship-time\.html">How to get ship time<\/a>\./.test(faqBody));
+ok('about FAQ Schedules link stays in the same tab',
+  /<a href="schedule\.html">Schedules<\/a>/.test(faqBody)&&!/schedule\.html"[^>]*target=/.test(faqBody));
+ok('about FAQ does not say the site withholds future schedules',
+  !/does not publish future schedules/.test(faqBody));
+ok('ship-time schedules note matches the planned-cruise wording',
+  /The <a href="schedule\.html">Schedules<\/a> page shows planned cruises compiled from public schedules\. Those cruises are labeled planned\. A planned cruise is not confirmed ship availability and it is not a booking\./.test(html)
+  && !/does not publish future schedules/.test(html)
+  && !/schedule\.html"[^>]*target=/.test(html));
+
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
 console.log('ship_time_test SUMMARY: '+(checks.length-fails.length)+'/'+checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
