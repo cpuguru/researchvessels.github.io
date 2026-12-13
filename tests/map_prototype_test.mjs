@@ -342,7 +342,16 @@ await mouse('mousePressed',a.x,a.y);for(let k=1;k<=5;k++)await mouse('mouseMoved
 const dt=await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`);
 const db=await ev(`document.getElementById('mp-panel-body').textContent`);
 ok('draw a box lists cruise tracks in the area',/cruise tracks? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position or home port/.test(db||''),{dt,db});
+const drawnForm=await ev(`(()=>{
+  const b=${P}.S.box,t=b&&b.text||{};
+  const form=document.getElementById('mp-box-form');
+  const btn=document.getElementById('mp-latlon');
+  const same=!!(b&&document.getElementById('mp-box-n').value===String(t.n)&&document.getElementById('mp-box-s').value===String(t.s)&&document.getElementById('mp-box-e').value===String(t.e)&&document.getElementById('mp-box-w').value===String(t.w));
+  return {hidden:!!(form&&form.hidden),expanded:btn&&btn.getAttribute('aria-expanded'),focus:document.activeElement&&document.activeElement.id,same,n:document.getElementById('mp-box-n').value,tn:t.n,s:document.getElementById('mp-box-s').value,ts:t.s,e:document.getElementById('mp-box-e').value,te:t.e,w:document.getElementById('mp-box-w').value,tw:t.w};
+})()`);
+ok('Draw an area opens the coordinate form prefilled with the drawn box',drawnForm&&drawnForm.hidden===false&&drawnForm.expanded==='true'&&drawnForm.focus==='mp-box-n'&&drawnForm.same,drawnForm);
 await shot('06_draw_area.png',false);
+await ev(`document.getElementById('mp-box-close').click()`);await sleep(100);
 await ev(`document.querySelector('#mp-panel-body button').click()`);await sleep(200);
 /* globe and spin */
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);
@@ -433,6 +442,17 @@ ok('390px: controls sit under the map and do not cover it or the attribution',la
 await ev(`document.getElementById('mp-tools-toggle').click()`);
 await sleep(150);
 ok('390px: map tools open below the map',await ev(`(()=>{const map=document.getElementById('map').getBoundingClientRect();const body=document.getElementById('mp-tools-body').getBoundingClientRect();const open=document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true';return open&&body.top>=map.bottom-2&&getComputedStyle(body).display!=='none'})()`));
+await ev(`document.getElementById('mp-latlon').click()`);await sleep(150);
+const narrowForm=await ev(`(()=>{
+  const doc=document.documentElement;
+  const btn=document.getElementById('mp-latlon');
+  const draw=document.getElementById('mp-draw');
+  const form=document.getElementById('mp-box-form');
+  const br=btn.getBoundingClientRect(),dr=draw.getBoundingClientRect(),fr=form.getBoundingClientRect();
+  return {scroll:doc.scrollWidth<=doc.clientWidth+1,sw:doc.scrollWidth,cw:doc.clientWidth,expanded:btn.getAttribute('aria-expanded'),hidden:form.hidden,together:draw.parentElement===btn.parentElement&&draw.nextElementSibling===btn,inView:br.width>8&&fr.width>8&&br.right<=window.innerWidth+1&&dr.right<=window.innerWidth+1&&fr.right<=window.innerWidth+1&&br.left>=-1&&fr.left>=-1};
+})()`);
+ok('390 px: Enter Lat/Lon opens the form with no horizontal scroll',narrowForm&&narrowForm.scroll&&narrowForm.hidden===false&&narrowForm.expanded==='true'&&narrowForm.together&&narrowForm.inView,narrowForm);
+await ev(`document.getElementById('mp-box-close').click()`);await sleep(100);
 await viewport(375,812,true);
 lay=await layoutBox();
 ok('375px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
@@ -576,6 +596,41 @@ ok('guide cruise example points at the previous map',
 await viewport(1366,900,false);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+const editorState=()=>ev(`(()=>{
+  const form=document.getElementById('mp-box-form');
+  const btn=document.getElementById('mp-latlon');
+  const q=new URLSearchParams(location.search);
+  return {hidden:!!(form&&form.hidden),expanded:btn&&btn.getAttribute('aria-expanded'),controls:btn&&btn.getAttribute('aria-controls'),focus:document.activeElement&&document.activeElement.id,box:${P}.S.box,boxQ:q.get('box'),keys:[...q.keys()],panelHidden:document.getElementById('mp-panel').hidden};
+})()`);
+const closedLoad=await editorState();
+ok('the coordinate form is hidden on load',closedLoad&&closedLoad.hidden===true&&closedLoad.expanded==='false'&&closedLoad.controls==='mp-box-form'&&closedLoad.box==null&&closedLoad.keys.every(k=>['year','box','ship','day'].includes(k)),closedLoad);
+await clickId('mp-latlon');await sleep(80);
+const openedForm=await editorState();
+ok('Enter Lat/Lon opens the form, sets aria-expanded, and focuses the first field',openedForm&&openedForm.hidden===false&&openedForm.expanded==='true'&&openedForm.controls==='mp-box-form'&&openedForm.focus==='mp-box-n',openedForm);
+const axePath=path.join(HERE,'node_modules','axe-core','axe.min.js');
+let axeOpen=null;
+if(!fs.existsSync(axePath))axeOpen={missing:true};
+else{
+  const readyAxe=await ev('typeof axe==="function"||typeof axe==="object"');
+  if(!readyAxe||readyAxe.__err)await send('Runtime.evaluate',{expression:fs.readFileSync(axePath,'utf8'),returnByValue:true});
+  const AXE=`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']}).then(res=>({n:res.violations.reduce((a,v)=>a+v.nodes.length,0),rules:res.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,sample:(v.nodes[0]&&v.nodes[0].html||'').slice(0,180),target:(v.nodes[0]&&v.nodes[0].target||[]).join(' ')}))}))`;
+  const axeRes=await send('Runtime.evaluate',{expression:AXE,awaitPromise:true,returnByValue:true});
+  axeOpen=axeRes.result&&axeRes.result.result&&axeRes.result.result.value;
+  if(!axeOpen)axeOpen={err:axeRes.result&&axeRes.result.exceptionDetails&&axeRes.result.exceptionDetails.text};
+}
+ok('axe-core reports no WCAG 2.2 AA violations with the coordinate form open',axeOpen&&axeOpen.n===0,axeOpen&&axeOpen.n?axeOpen.rules:axeOpen);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-76,36,-72,40'),{refit:false,panel:true,history:'replace'})`);
+await sleep(200);
+await ev(`document.getElementById('mp-box-n').focus()`);
+await key('Escape','Escape');await sleep(120);
+const escaped=await editorState();
+ok('Escape hides the coordinate form and keeps the box',escaped&&escaped.hidden===true&&escaped.expanded==='false'&&escaped.focus==='mp-latlon'&&escaped.box&&escaped.box.w===-76&&escaped.box.e===-72&&escaped.boxQ==='-76,36,-72,40'&&escaped.panelHidden===false&&escaped.keys.every(k=>['year','box','ship','day'].includes(k)),escaped);
+await clickId('mp-latlon');await sleep(80);
+await clickId('mp-box-close');await sleep(80);
+const closedBtn=await editorState();
+ok('the close control hides the coordinate form and keeps the box',closedBtn&&closedBtn.hidden===true&&closedBtn.expanded==='false'&&closedBtn.focus==='mp-latlon'&&closedBtn.box&&closedBtn.box.w===-76&&closedBtn.box.e===-72&&closedBtn.panelHidden===false,closedBtn);
+await ev(`${P}.clearCruiseBox({history:'replace'})`);
+await sleep(150);
 const geo=await ev(`(()=>{
   const X=${P},mid={w:-76,s:36,e:-72,n:40},dl={w:170,s:-10,e:-170,n:10};
   const L=c=>({type:'LineString',coordinates:c});
@@ -662,8 +717,9 @@ ok('a bad ?box= is ignored and stays on this map',badBox&&String(badBox.path||''
 await nav('map.html?box=-98,18,-80,31',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruise track/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
 await idle();await sleep(800);
-const gulf=await ev(`(()=>{const X=${P},b=X.S.box,c=X.S.map.getCenter();return {b,n:X.S.map.getSource('trk')._data.geojson.features.length,zoom:X.S.map.getZoom(),inside:b&&c.lng>=b.w&&c.lng<=b.e&&c.lat>=b.s&&c.lat<=b.n,w:document.getElementById('mp-box-w').value,nfield:document.getElementById('mp-box-n').value}})()`);
+const gulf=await ev(`(()=>{const X=${P},b=X.S.box,c=X.S.map.getCenter();const q=new URLSearchParams(location.search);return {b,n:X.S.map.getSource('trk')._data.geojson.features.length,zoom:X.S.map.getZoom(),inside:b&&c.lng>=b.w&&c.lng<=b.e&&c.lat>=b.s&&c.lat<=b.n,w:document.getElementById('mp-box-w').value,nfield:document.getElementById('mp-box-n').value,panel:!document.getElementById('mp-panel').hidden,formHidden:document.getElementById('mp-box-form').hidden,expanded:document.getElementById('mp-latlon').getAttribute('aria-expanded'),keys:[...q.keys()]}})()`);
 ok('a shared ?box= restores the Gulf of Mexico box',gulf&&gulf.b&&gulf.b.w===-98&&gulf.b.e===-80&&gulf.n>0&&gulf.zoom>2&&gulf.inside&&gulf.w==='-98'&&gulf.nfield==='31',gulf);
+ok('a shared ?box= shows the results panel with the coordinate form collapsed',gulf&&gulf.panel===true&&gulf.formHidden===true&&gulf.expanded==='false'&&gulf.n>0&&gulf.keys.every(k=>['year','box','ship','day'].includes(k)),gulf);
 await shot('box_gulf_2024_desktop.png',false);
 await nav('map.html?box=170,-20,-170,20',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w>${P}.S.box.e`,30000);
@@ -680,6 +736,7 @@ await viewport(375,812,true);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,30000);
 await ev(`document.getElementById('mp-tools-toggle').click()`);await sleep(200);
+await ev(`document.getElementById('mp-latlon').click()`);await sleep(100);
 const phoneFields=await ev(`(()=>{
   const toolsEl=document.getElementById('mp-tools');
   const bodyEl=document.getElementById('mp-tools-body');

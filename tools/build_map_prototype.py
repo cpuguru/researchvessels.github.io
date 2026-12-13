@@ -549,14 +549,20 @@ def render_html(data) -> str:
  <div class="mp-tools shadow-sm" id="mp-tools">
   <button type="button" class="btn btn-sm btn-outline-secondary mp-tools-toggle" id="mp-tools-toggle" aria-expanded="false" aria-controls="mp-tools-body">Map tools</button>
   <div id="mp-tools-body" class="mp-tools-body">
-   <div class="btn-group-vertical" role="group" aria-label="Map tools">
+   <div class="btn-group-vertical" role="group" aria-label="Area">
    <button type="button" class="btn btn-light btn-sm" id="mp-draw" aria-pressed="false">Draw an area</button>
+   <button type="button" class="btn btn-light btn-sm" id="mp-latlon" aria-expanded="false" aria-controls="mp-box-form">Enter Lat/Lon</button>
+   </div>
+   <div class="btn-group-vertical" role="group" aria-label="Map tools">
    <button type="button" class="btn btn-light btn-sm" id="mp-globe" aria-pressed="false">Globe view</button>
    <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
    <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
    </div>
-   <form id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h">
-    <p class="small fw-semibold mb-1" id="mp-box-h">Cruise tracks in a box</p>
+   <form id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden>
+    <div class="d-flex align-items-start gap-1 mb-1">
+     <p class="small fw-semibold mb-0 flex-grow-1" id="mp-box-h">Cruise tracks in a box</p>
+     <button type="button" class="btn-close flex-shrink-0" id="mp-box-close" aria-label="Close coordinates"></button>
+    </div>
     <div class="row g-1">
      <div class="col-6"><label class="form-label" for="mp-box-n">North</label><input class="form-control form-control-sm" id="mp-box-n" name="north" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
      <div class="col-6"><label class="form-label" for="mp-box-s">South</label><input class="form-control form-control-sm" id="mp-box-s" name="south" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
@@ -633,7 +639,7 @@ def self_test() -> int:
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
-    check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page)
+    check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden' in page and 'aria-label="Close coordinates"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     data = build()

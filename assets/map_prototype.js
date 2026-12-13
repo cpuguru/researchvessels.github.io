@@ -10,13 +10,15 @@
    and ?box=west,south,east,north. ?bbox= still opens the previous map.
    Changing the year or the area writes ?year= and ?box= together. Typed coordinates keep their
    own precision, up to 6 decimal places. Back and Forward restore that year, that box, and
-   whether the area panel was open.    While a day is showing, the address bar includes ?day=YYYY-MM-DD.
+   whether the area panel was open. While a day is showing, the address bar includes ?day=YYYY-MM-DD.
    Back to latest positions removes it. Back and Forward restore that year, that box, and that day.
    A shared day waits until the year in the link is in effect. All years, and an explicit year,
    are not clamped to the default year while the year index is still loading.
    The open panel is stored on the history entry. It is not read from the panel heading. A grouped
    ship list is not stored, so Back closes the panel unless that list is still the one on screen.
    No query keys other than year, box, ship, and day are added.
+   The coordinate form stays closed until a drawn box is finished or Enter Lat/Lon is clicked.
+   Closing the form does not clear the box. A shared ?box= link opens the results panel and leaves the form closed.
    ?year=all stays on this map and draws every file in data/tracks/years/. A link that needs the previous map
    (US waters year, a cruise id, a ?bbox= box, a camera, a month window, or #cm-year / #cm-ship) is sent to
    /map_classic.html with the same query and hash.
@@ -2313,9 +2315,32 @@
     renderStatus();
   }
   function syncDrawBtn(){const btn=$('mp-draw');if(btn)btn.disabled=!!S.globe}
+  /* The coordinate form is closed until Enter Lat/Lon or a finished draw opens it.
+     Closing it leaves the active box alone. Clear area still clears the box. */
+  function setBoxForm(open,opt){
+    opt=opt||{};
+    const form=$('mp-box-form'),btn=$('mp-latlon');
+    if(!form||!btn)return;
+    const was=!form.hidden;
+    form.hidden=!open;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      if(opt.focus){const first=$('mp-box-n');if(first)first.focus({preventScroll:true})}
+      return;
+    }
+    if(was&&opt.focus!==false)btn.focus({preventScroll:true});
+  }
   function bindBoxForm(){
     const form=$('mp-box-form');if(!form)return;
     fillBoxFields(S.box);
+    form.hidden=true;
+    const btn=$('mp-latlon');
+    if(btn){
+      btn.setAttribute('aria-expanded','false');
+      btn.addEventListener('click',()=>setBoxForm(!!form.hidden,{focus:true}));
+    }
+    const close=$('mp-box-close');
+    if(close)close.addEventListener('click',()=>setBoxForm(false));
     form.addEventListener('submit',ev=>{
       ev.preventDefault();
       const parsed=parseBoxFields();
@@ -2373,6 +2398,7 @@
       const span=area.w<=area.e?area.e-area.w:(180-area.w)+(area.e+180);
       if(!(area.n>area.s)||!(span>1e-6)){setBoxMsg('That box was too small. Try again.');return}
       setCruiseBox(area,{refit:true,panel:true});
+      setBoxForm(true,{focus:true});
     });
     document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on)stopDraw()});
   }
@@ -2579,9 +2605,12 @@
     $('mp-panel-close').addEventListener('click',closePanel);
     document.addEventListener('keydown',ev=>{
       if(ev.key!=='Escape'||document.activeElement===$('mp-q'))return;
+      const form=$('mp-box-form');
+      if(form&&!form.hidden&&form.contains(document.activeElement)){setBoxForm(false);return}
       const legendOpen=$('mp-legend-toggle').getAttribute('aria-expanded')==='true';
       if(legendOpen&&$('mp-legend').contains(document.activeElement)){applyLegend(false,true);return}
       if(!$('mp-panel').hidden){closePanel();return}
+      if(form&&!form.hidden){setBoxForm(false);return}
       if(legendOpen)applyLegend(false,true);
     });
     /* Both themes use the same Blue Marble style. Theme still restyles the page chrome. */
