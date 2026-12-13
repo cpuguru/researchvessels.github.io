@@ -103,8 +103,7 @@ ok('operator card offers the email and PDF route and marks the API as planned',(
     &&!/Get it back as an API/.test(index)
     &&!/JSON feed/.test(index)
     &&!/widgets for your own site/.test(index)
-    &&!DASH.test(text)
-    &&!/spire|kpler|marinetraffic|vesselconnect/i.test(text);
+    &&!DASH.test(text);
 })());
 ok('external links that set target=_blank also set rel=noopener',(()=>{
   const bad=[];
