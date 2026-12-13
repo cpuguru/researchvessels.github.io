@@ -15,7 +15,10 @@ const idle=()=>ev(`new Promise(r=>{const m=${P}.S.map;setTimeout(r,6000);if(m.lo
 /* Optional (RV_RELAY_BASEMAP=1): some hosts' headless Chrome cannot fetch the basemap hosts (map.html fails the same
    way there; see the network note in this README), so those requests are relayed through Node's fetch. */
 const relayStats={n:0,fail:0};
+let holdYearIndex=false,holdDaily=false;const heldFetches=[],heldDaily=[];
 t.T.handlers.push(async m=>{if(m.method!=='Fetch.requestPaused')return;const id=m.params.requestId,url=m.params.request.url;
+ if(holdYearIndex&&url.indexOf('data/tracks/year_index.js')>=0){heldFetches.push(id);return}
+ if(holdDaily&&url.indexOf('data/ais_tracks/daily.json')>=0){heldDaily.push(id);return}
  try{const r=await fetch(url);const buf=Buffer.from(await r.arrayBuffer());relayStats.n++;
   await send('Fetch.fulfillRequest',{requestId:id,responseCode:r.status,responseHeaders:[{name:'Content-Type',value:r.headers.get('content-type')||'application/octet-stream'},{name:'Access-Control-Allow-Origin',value:'*'}],body:buf.toString('base64')})}
  catch(e){relayStats.fail++;await send('Fetch.failRequest',{requestId:id,errorReason:'Failed'})}});
@@ -26,9 +29,38 @@ await send('Network.setCacheDisabled',{cacheDisabled:true});
    while the box's request layer attaches to the browser; later loads are fine. Load a small page once, then clear the
    collected errors, so the real checks start on a settled browser. Observed only on a fresh browser, so this is an environment race, not a page bug. */
 await nav('404.html',2500);T.errors.length=0;T.net.length=0;
-if(process.env.RV_RELAY_BASEMAP==='1')await send('Fetch.enable',{patterns:[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]});
+const basemapPatterns=process.env.RV_RELAY_BASEMAP==='1'?[{urlPattern:'https://tiles.openfreemap.org/*'},{urlPattern:'https://gibs.earthdata.nasa.gov/*'}]:[];
+if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+const armIndexHold=async()=>{
+  holdYearIndex=true;heldFetches.length=0;
+  const extra=[{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}];
+  if(holdDaily)extra.push({urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'});
+  await send('Fetch.enable',{patterns:basemapPatterns.concat(extra)});
+};
+const releaseIndexHold=async()=>{
+  holdYearIndex=false;
+  const ids=heldFetches.splice(0);
+  for(const id of ids){try{await send('Fetch.continueRequest',{requestId:id})}catch(e){}}
+  if(holdDaily)await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'}])});
+  else if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+  else await send('Fetch.disable');
+};
+const armDailyHold=async()=>{
+  holdDaily=true;heldDaily.length=0;
+  const extra=[{urlPattern:'*data/ais_tracks/daily.json*',requestStage:'Request'}];
+  if(holdYearIndex)extra.push({urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'});
+  await send('Fetch.enable',{patterns:basemapPatterns.concat(extra)});
+};
+const releaseDailyHold=async()=>{
+  holdDaily=false;
+  const ids=heldDaily.splice(0);
+  for(const id of ids){try{await send('Fetch.continueRequest',{requestId:id})}catch(e){}}
+  if(holdYearIndex)await send('Fetch.enable',{patterns:basemapPatterns.concat([{urlPattern:'*data/tracks/year_index.js*',requestStage:'Request'}])});
+  else if(basemapPatterns.length)await send('Fetch.enable',{patterns:basemapPatterns});
+  else await send('Fetch.disable');
+};
 const mouse=async(type,x,y,extra={})=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:type==='mouseMoved'?0:1,...extra});
-const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
+const key=async(k,code,mods=0)=>{await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:k,code,windowsVirtualKeyCode:{ArrowLeft:37,ArrowRight:39,Enter:13,Escape:27,Home:36,End:35,PageUp:33,PageDown:34}[k]||0,modifiers:mods});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,modifiers:mods})};
 /* map container offset in page coords */
 const mapPx=async(lon,lat)=>ev(`(()=>{const m=${P}.S.map,p=m.project([${lon},${lat}]),r=m.getCanvas().getBoundingClientRect();return {x:r.left+p.x,y:r.top+p.y}})()`);
 
@@ -174,13 +206,13 @@ await clickId('ly-retired');
 await waitFor(`${P}.S.daily`);
 await ev(`document.getElementById('pb-day').focus()`);
 await key('ArrowLeft','ArrowLeft');await sleep(400);
-const d1=await ev(`${P}.S.day`),dmax=await ev(`${P}.S.daily.days-1`);
+const d1=await ev(`${P}.S.day`),dmax=await ev(`${P}.playWindow().hi`);
 ok('Left arrow steps back one day',d1===dmax-1,{d1,dmax});
 await key('ArrowLeft','ArrowLeft',8);await sleep(400);
 ok('Shift+Left steps back 30 days',await ev(`${P}.S.day`)===dmax-31);
 await key('ArrowRight','ArrowRight');await sleep(400);ok('Right arrow steps forward',await ev(`${P}.S.day`)===dmax-30);
-await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2023-03-01';})()`);await clickId('pb-go');await sleep(600);
-const jl=await ev(`document.getElementById('pb-label').textContent`);ok('jump to date',/^1 Mar 2023/.test(jl)&&await ev(`${P}.S.daily&&${P}.S.day===Math.round((Date.UTC(2023,2,1)-${P}.S.daily.base)/86400000)`),jl);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-03-01';})()`);await clickId('pb-go');await sleep(600);
+const jl=await ev(`document.getElementById('pb-label').textContent`);ok('jump to date',/^1 Mar 2024/.test(jl)&&await ev(`${P}.S.daily&&${P}.S.day===${P}.dayIndex('2024-03-01')`),jl);
 ok('ship layers hidden, day layer shown in playback',await ev(`${P}.S.map.getLayoutProperty('pt','visibility')==='none'&&${P}.S.map.getLayoutProperty('day-pt','visibility')==='visible'`));
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
 await shot('05_playback_2023-03-01.png',false);
@@ -192,8 +224,116 @@ const b0=await ev(`${P}.S.day`);await clickId('pb-play');await sleep(2000);await
 ok('play at 1 day per second advances about 2 days',b1-b0>=1&&b1-b0<=3,{b0,b1});
 await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(400);
 ok('out-of-range date gives a message',/Pick a date/.test(await ev(`document.getElementById('pb-label').textContent`)));
+await ev(`(()=>{const s=document.getElementById('pb-speed');s.value='1';s.dispatchEvent(new Event('change'))})()`);
+await clickId('pb-play');await sleep(150);
+const heldDay=await ev(`({play:${P}.S.playing,day:new URLSearchParams(location.search).get('day'),shown:${P}.dayIso(${P}.S.day)})`);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(200);
+const keptDay=await ev(`({play:${P}.S.playing,day:new URLSearchParams(location.search).get('day'),shown:${P}.dayIso(${P}.S.day),label:document.getElementById('pb-label').textContent,btn:document.getElementById('pb-play').textContent})`);
+ok('an out-of-range date during playback leaves play running and the address bar unchanged',!!(heldDay&&keptDay&&heldDay.play&&keptDay.play&&keptDay.day===heldDay.day&&keptDay.btn==='Pause'&&/Pick a date/.test(keptDay.label||'')),{heldDay,keptDay});
+await clickId('pb-play');await sleep(200);
+ok('pausing playback writes the day that is showing',await ev(`!${P}.S.playing&&document.getElementById('pb-play').textContent==='Play'&&new URLSearchParams(location.search).get('day')===${P}.dayIso(${P}.S.day)`));
+await clickId('pb-play');await sleep(100);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-08-01';})()`);await clickId('pb-go');await sleep(400);
+ok('a date jump during playback pauses on that day and updates the address bar',await ev(`!${P}.S.playing&&${P}.dayIso(${P}.S.day)==='2024-08-01'&&new URLSearchParams(location.search).get('day')==='2024-08-01'&&document.getElementById('pb-play').textContent==='Play'`));
 await clickId('pb-exit');await sleep(300);
 ok('exit playback restores latest positions',await ev(`${P}.S.day===-1&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'`));
+/* Year window and course made good. The page is on 2024, daily positions are loaded, and playback is closed. */
+const bn=await ev(`${P}.bearingDeg([0,0],[0,1])`);
+ok('bearing north is 0',bn===0,bn);
+const be=await ev(`${P}.bearingDeg([0,0],[1,0])`);
+ok('bearing east is 90',be===90,be);
+const ba=await ev(`${P}.bearingDeg([179,0],[-179,0])`);
+ok('bearing across the antimeridian is east',ba===90,ba);
+const bs=await ev(`${P}.bearingDeg([4,5],[4,5])`);
+ok('bearing of a stationary pair is null',bs==null,bs);
+const course=(segs,m,hold)=>ev(`${P}.courseAt(${JSON.stringify(segs)},${m},${hold==null?720:hold})`);
+ok('course north follows the span',await course([{a:0,b:1440,pts:[[0,0],[0,10]]}],720)===0);
+ok('course east follows the span',await course([{a:0,b:1440,pts:[[0,0],[10,0]]}],720)===90);
+const ca=await course([{a:0,b:1440,pts:[[179,0],[-179,0]]}],720);
+ok('course across the antimeridian is east',ca===90,ca);
+ok('a stationary span gives no rotation',await course([{a:0,b:1440,pts:[[1,1],[1,1]]}],720)==null);
+ok('a move under the threshold gives no rotation',await course([{a:0,b:1440,pts:[[0,0],[0,0.01]]}],720)==null);
+ok('a single point segment gives no rotation',await course([{a:0,b:1440,pts:[[10,20]]}],720)==null);
+ok('holding past the segment gives no rotation',await course([{a:0,b:100,pts:[[0,0],[0,5]]}],400,720)==null);
+ok('day icons rotate with the map and latest positions do not',await ev(`(()=>{const m=${P}.S.map;const rot=m.getLayoutProperty('day-pt','icon-rotate');const img=m.getLayoutProperty('day-pt','icon-image');const ptRot=m.getLayoutProperty('pt','icon-rotate');const ptAlign=m.getLayoutProperty('pt','icon-rotation-alignment');return m.getLayoutProperty('day-pt','icon-rotation-alignment')==='map'&&m.getLayoutProperty('day-pt','icon-pitch-alignment')==='viewport'&&m.hasImage('ic-d')&&m.hasImage('ic-dh')&&JSON.stringify(rot).indexOf('h')>=0&&JSON.stringify(img).indexOf('ic-dh')>=0&&JSON.stringify(img).indexOf('ic-d')>=0&&(ptRot==null||ptRot===0)&&ptAlign!=='map'})()`));
+const w2024=await ev(`${P}.playWindow()`);
+ok('2024 playback runs 1 Jan through 31 Dec',!!(w2024&&!w2024.empty&&w2024.t0&&await ev(`${P}.dayIso(${JSON.stringify(w2024.lo)})`)==='2024-01-01'&&await ev(`${P}.dayIso(${JSON.stringify(w2024.hi)})`)==='2024-12-31'),w2024);
+ok('2024 slider and date box stay inside that year',await ev(`(()=>{const w=${P}.playWindow(),r=document.getElementById('pb-day'),d=document.getElementById('pb-date');return r.min===String(w.lo)&&r.max===String(w.hi)&&r.min!=='0'&&d.min===${P}.dayIso(w.lo)&&d.max===${P}.dayIso(w.hi)&&d.min==='2024-01-01'&&d.max==='2024-12-31'})()`));
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'))`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-06-15'`,8000);
+const heads=await ev(`(()=>{const fs=(${P}.S.dayFC&&${P}.S.dayFC.features)||[];const hs=fs.map(f=>f.properties&&f.properties.h).filter(h=>typeof h==='number');return {n:fs.length,h:hs.length,min:hs.length?Math.min.apply(null,hs):null,max:hs.length?Math.max.apply(null,hs):null,plain:fs.some(f=>f.properties&&!Object.prototype.hasOwnProperty.call(f.properties,'h'))}})()`);
+ok('15 Jun 2024 gives a course to ships that are moving',!!(heads&&heads.n>0&&heads.h>0&&heads.min>=0&&heads.max<=360),heads);
+await ev(`document.getElementById('pb-day').focus()`);
+await key('Home','Home');await sleep(400);
+ok('Home jumps to the first day of 2024',await ev(`${P}.dayIso(${P}.S.day)==='2024-01-01'`));
+await key('End','End');await sleep(400);
+ok('End jumps to the last day of 2024',await ev(`${P}.dayIso(${P}.S.day)==='2024-12-31'`));
+await key('PageDown','PageDown');await sleep(400);
+ok('PageDown steps back 30 days inside 2024',await ev(`(()=>{const w=${P}.playWindow();return ${P}.S.day===w.hi-30&&${P}.dayIso(${P}.S.day).slice(0,4)==='2024'})()`));
+await key('PageUp','PageUp');await sleep(400);
+ok('PageUp steps forward 30 days inside 2024',await ev(`(()=>{const w=${P}.playWindow();return ${P}.S.day===w.hi&&${P}.dayIso(${P}.S.day)==='2024-12-31'})()`));
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'))`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-06-15'`,8000);
+await ev(`${P}.goYear('2021',{history:'skip'})`);
+await waitFor(`${P}.S.year==='2021'&&!${P}.S.yearBusy&&${P}.dayIso(${P}.S.day)==='2021-12-31'`,30000);
+const w2021=await ev(`(()=>{const w=${P}.playWindow(),r=document.getElementById('pb-day'),d=document.getElementById('pb-date');return {w,min:d.min,max:d.max,day:${P}.dayIso(${P}.S.day),rmax:r.max,rmin:r.min}})()`);
+ok('2021 playback starts on 9 Aug and the open day clamps to 31 Dec',!!(w2021&&w2021.min==='2021-08-09'&&w2021.max==='2021-12-31'&&w2021.day==='2021-12-31'&&w2021.rmin===String(w2021.w.lo)&&w2021.rmax===String(w2021.w.hi)),w2021);
+await ev(`${P}.goYear('2025',{history:'skip'})`);
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.dayIso(${P}.S.day)==='2025-01-01'`,30000);
+const w2025=await ev(`(()=>{const d=document.getElementById('pb-date');return {min:d.min,max:d.max,day:${P}.dayIso(${P}.S.day)}})()`);
+ok('2025 playback ends on 17 Apr and an earlier day clamps to 1 Jan',!!(w2025&&w2025.min==='2025-01-01'&&w2025.max==='2025-04-17'&&w2025.day==='2025-01-01'),w2025);
+const allW=await ev(`(()=>{${P}.goAllYears({history:'skip'});return ${P}.playWindow()})()`);
+ok('All years keeps the full daily file',!!(allW&&allW.empty===false&&allW.lo===0&&allW.t0==='2021-08-09'&&allW.t1==='2025-04-17'&&allW.hi===allW.days-1&&allW.year==='all'),allW);
+const none=await ev(`(()=>{${P}.goYear('2026',{history:'skip'});return {year:${P}.S.year,day:${P}.S.day,play:${P}.S.playing,label:document.getElementById('pb-label').textContent}})()`);
+ok('2026 shows that the year has no daily positions',!!(none&&none.year==='2026'&&none.day<0&&none.play===false&&/^No daily positions for 2026\. Daily positions cover 9 Aug 2021 to 17 Apr 2025\./.test(none.label||'')),none);
+await clickId('pb-play');await sleep(300);
+ok('Play does nothing for a year with no daily positions',await ev(`${P}.S.playing===false&&${P}.S.day<0&&document.getElementById('pb-play').textContent==='Play'&&/^No daily positions for 2026\\./.test(document.getElementById('pb-label').textContent||'')`));
+await ev(`(()=>{
+  ${P}.S.playing=true;
+  ${P}.S.day=10;
+  const u=new URL(location.href);
+  u.searchParams.set('year','2026');
+  u.searchParams.set('day','2024-06-15');
+  history.replaceState(history.state||{},'',u.pathname+u.search+u.hash);
+  const b=document.getElementById('pb-play');
+  b.textContent='Pause';b.setAttribute('aria-pressed','true');
+  document.getElementById('pb-date').value='2026-01-01';
+  return true;
+})()`);
+await clickId('pb-go');await sleep(300);
+ok('a date jump with no daily data stops playback and removes the stale day',await ev(`!${P}.S.playing&&${P}.S.day<0&&document.getElementById('pb-play').textContent==='Play'&&!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('year')==='2026'&&/^No daily positions for 2026\\./.test(document.getElementById('pb-label').textContent||'')`));
+/* location.replace keeps history.length under Chrome's cap of 50. Later checks expect each box push to raise that length by 1. */
+const openReplace=async path=>{await ev(`location.replace(${JSON.stringify(path)})`);await sleep(800)};
+await openReplace('map.html?year=2024&day=2023-03-01');
+await waitFor(`${P}&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-01-01'&&new URLSearchParams(location.search).get('day')==='2024-01-01'&&new URLSearchParams(location.search).get('year')==='2024'`,30000);
+ok('a shared day outside the selected year clamps into that year',await ev(`${P}.dayIso(${P}.S.day)==='2024-01-01'&&new URLSearchParams(location.search).get('day')==='2024-01-01'`));
+await openReplace('map.html?year=2024&day=2024-06-15');
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,40000);
+ok('a shared day opens that day inside the selected year',await ev(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&document.getElementById('pb-date').value==='2024-06-15'&&document.getElementById('pb-date').min==='2024-01-01'&&document.getElementById('pb-date').max==='2024-12-31'`));
+await ev(`${P}.goYear('2023')`);
+await waitFor(`${P}.S.year==='2023'&&${P}.dayIso(${P}.S.day)==='2023-12-31'&&new URLSearchParams(location.search).get('year')==='2023'&&new URLSearchParams(location.search).get('day')==='2023-12-31'`,30000);
+ok('changing year during playback clamps the day and the shared link',await ev(`${P}.S.day>=0&&${P}.dayIso(${P}.S.day)==='2023-12-31'&&new URLSearchParams(location.search).get('day')==='2023-12-31'`));
+await ev('history.back()');
+await waitFor(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,30000);
+ok('Back restores the year and the shared day',await ev(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`));
+/* Daily file returns while the year index is held, so a shared day must not clamp against the default year. */
+const dayQuery=()=>ev(`(()=>{const q=new URLSearchParams(location.search);return {year:q.get('year'),day:q.get('day'),page:${P}.S.day,iso:${P}.S.day>=0?${P}.dayIso(${P}.S.day):'',daily:!!${P}.S.daily,index:${P}.S.sources.index.state,all:${P}.S.allYears,urlAll:${P}.S.urlAll,pageYear:${P}.S.year}})()`);
+await armIndexHold();
+await openReplace('map.html?year=all&day=2022-06-15');
+const allEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.urlAll&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('a shared all-years day is not clamped to 2024 while daily loads before the index',!!allEarly,allEarly||await dayQuery());
+await releaseIndexHold();
+await waitFor(`${P}&&${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('all years keeps 15 Jun 2022 after the index loads',await ev(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`));
+await armIndexHold();
+await openReplace('map.html?year=2022&day=2022-06-15');
+const yEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('a shared 2022 day is not clamped to 2024 while daily loads before the index',!!yEarly,yEarly||await dayQuery());
+await releaseIndexHold();
+await waitFor(`${P}&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&document.getElementById('pb-date').min==='2022-01-01'&&document.getElementById('pb-date').max==='2022-12-31'&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
+ok('2022 opens 15 Jun 2022 after the index loads',await ev(`${P}.S.year==='2022'&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('day')==='2022-06-15'&&document.getElementById('pb-date').value==='2022-06-15'`));
+await openReplace('map.html');
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.day<0`,40000);
 /* draw an area */
 await ev(`void ${P}.S.map.jumpTo({center:[-72,38],zoom:4})`);await idle();
 await clickId('mp-draw');
@@ -367,16 +507,17 @@ await click('map-year-next');
 let sawAllLoading=false;
 {
   const t0=Date.now();
-  let ready=null;
+  let ready=null,last=null;
   while(Date.now()-t0<90000){
     const s=await ev(`(()=>{const note=document.getElementById('map-year-note');return {busy:${P}.S.yearBusy,all:${P}.S.allYears,note:note?note.textContent:'',n:(${P}.S.trkRecs||[]).length,layer:!!(${P}.S.map&&${P}.S.map.getLayer('trk-all-0')),path:location.pathname,search:location.search,year:document.getElementById('map-year-value').textContent,nextOff:document.getElementById('map-year-next').disabled,prevOff:document.getElementById('map-year-prev').disabled,argo:document.getElementById('ly-ar').checked,marble:!!(${P}.S.map&&${P}.S.map.getLayer('bm-imagery'))}})()`);
+    if(s&&!s.__err)last=s;
     if(s&&/^Loading \d+ of \d+$/.test(s.note||''))sawAllLoading=true;
     if(s&&s.all&&!s.busy&&s.n>2000&&s.layer&&/[?&]year=all(?:&|$)/.test(s.search||'')){ready=s;break}
     await sleep(200);
   }
-  ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready);
-  ok('All years shows a loading count while year files arrive',sawAllLoading);
-  ok('All years draws more cruise tracks than one year',!!(ready&&ready.n>2000),ready&&ready.n);
+  ok('Next at the newest year opens All years on the Ship map',ready&&String(ready.path||'').endsWith('map.html')&&ready.year==='All years'&&ready.nextOff&&!ready.prevOff&&ready.marble&&ready.argo===false,ready||last);
+  ok('All years shows a loading count while year files arrive',sawAllLoading,ready||last);
+  ok('All years draws more cruise tracks than one year',!!(ready&&ready.n>2000),ready||last);
 }
 await click('map-year-prev');
 await waitFor(`${P}.S.year===${JSON.stringify(newestYear)}&&!${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
@@ -626,6 +767,54 @@ await nav('map.html?box=-1.1234567,0,2,1',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&location.search.indexOf('box=-1.123457,0,2,1')>=0&&document.getElementById('mp-box-w')&&document.getElementById('mp-box-w').value==='-1.123457'`,40000);
 const six=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,year:new URLSearchParams(location.search).get('year')})`);
 ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2024',six);
+/* Playback advances the shown day without rewriting the address bar until play pauses.
+   Changing year must save that shown day on the outgoing entry before the push. */
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.daily`,40000);
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'))`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,15000);
+await ev(`(()=>{${P}.S.playing=true;return ${P}.setDay(${P}.dayIndex('2024-07-01'),{history:'skip'})})()`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}.S.playing===true`,15000);
+await ev(`${P}.goYear('2025')`);
+await waitFor(`${P}.S.year==='2025'&&${P}.dayIso(${P}.S.day)==='2025-01-01'&&new URLSearchParams(location.search).get('year')==='2025'&&new URLSearchParams(location.search).get('day')==='2025-01-01'`,30000);
+ok('picking 2025 during playback opens 1 Jan 2025',await ev(`${P}.S.year==='2025'&&${P}.dayIso(${P}.S.day)==='2025-01-01'&&new URLSearchParams(location.search).get('day')==='2025-01-01'`));
+await ev('history.back()');
+await waitFor(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('Back after picking 2025 restores the July day playback had reached',await ev(`${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+await ev(`(()=>{${P}.S.playing=false;return ${P}.setDay(${P}.dayIndex('2024-06-15'))})()`);
+await waitFor(`new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}.dayIso(${P}.S.day)==='2024-06-15'`,15000);
+await ev(`(()=>{${P}.S.playing=true;return ${P}.setDay(${P}.dayIndex('2024-07-01'),{history:'skip'})})()`);
+await waitFor(`${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,15000);
+await ev(`${P}.goAllYears()`);
+await waitFor(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('All years during playback keeps 1 Jul 2024',await ev(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+await ev('history.back()');
+await waitFor(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`,30000);
+ok('Back after All years restores the July day playback had reached',await ev(`!${P}.S.allYears&&${P}.S.year==='2024'&&${P}.dayIso(${P}.S.day)==='2024-07-01'&&new URLSearchParams(location.search).get('day')==='2024-07-01'`));
+/* Daily file is held, so Forward onto a day entry and Back both finish before setDay can run. */
+await armDailyHold();
+await nav('map.html?year=2024',800);
+const dailyHeld=await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.sources.index.state==='ready'&&!${P}.S.daily&&${P}.S.day<0&&!new URLSearchParams(location.search).has('day')`,40000);
+ok('latest positions stays up while the daily file is held',!!dailyHeld,dailyHeld||await ev(`${P}?{year:${P}.S.year,busy:${P}.S.yearBusy,index:${P}.S.sources.index.state,daily:!!${P}.S.daily,day:${P}.S.day,search:location.search,held:${heldDaily.length}}:null`));
+await ev(`history.pushState({rvMap:{panel:''}},'','map.html?year=2024&day=2024-06-15')`);
+await ev('history.back()');
+await waitFor(`${P}&&${P}.S.day<0&&!new URLSearchParams(location.search).has('day')&&!${P}.S.daily`,15000);
+await ev('history.forward()');
+const dayPending=await waitFor(`new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&${P}&&${P}.S.day<0&&!${P}.S.daily&&!${P}.S.playing`,15000);
+ok('Forward to 15 Jun 2024 waits while the daily file is held',!!dayPending,dayPending||await ev(`({search:location.search,day:${P}&&${P}.S.day,daily:${P}&&!!${P}.S.daily})`));
+const holdWait=Date.now();
+while(heldDaily.length<1&&Date.now()-holdWait<5000)await sleep(100);
+ok('the daily request is still paused on that day entry',heldDaily.length>0,heldDaily.length);
+await ev('history.back()');
+const backLatest=await waitFor(`${P}&&${P}.S.year==='2024'&&${P}.S.day<0&&!${P}.S.daily&&!new URLSearchParams(location.search).has('day')`,15000);
+ok('Back before the daily file returns leaves latest positions',!!backLatest,backLatest||await ev(`({search:location.search,day:${P}&&${P}.S.day,year:${P}&&${P}.S.year})`));
+await releaseDailyHold();
+await waitFor(`${P}&&!!${P}.S.daily`,20000);
+await sleep(600);
+ok('a stale day restore does not apply after Back',await ev(`${P}.S.day<0&&!${P}.S.playing&&!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('year')==='2024'&&document.getElementById('pb-label').textContent==='Latest positions'`));
+await ev('history.forward()');
+await waitFor(`${P}&&${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&new URLSearchParams(location.search).get('year')==='2024'`,20000);
+ok('Forward opens 15 Jun 2024 once the daily file has loaded',await ev(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'&&document.getElementById('pb-date').value==='2024-06-15'`));
 /* Grouped-marker list, then a year step, then an area box. Back lands on the list entry.
    The list cannot be rebuilt, so the area panel must close instead of staying up over an empty box.
    Phone layouts earlier in this file leave a narrow viewport, so this sequence starts from the desktop frame. */
