@@ -129,5 +129,6 @@ run codex_region timeout 180 node tests/codex_region/check.mjs
 run codex_region_edges timeout 180 node --test tests/codex_region/edges.test.mjs
 run codex_region_matched timeout 180 node tests/codex_region/check-matched.mjs data/cruise_lines.json
 run codex_region_page timeout 180 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
+run map_geometry_test timeout 60 node --test tests/map_geometry_test.mjs
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

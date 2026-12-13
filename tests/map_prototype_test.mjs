@@ -10,7 +10,7 @@ const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/'
 const t=await start({base:process.env.BASE||'http://127.0.0.1:8000/',shots:SHOTS});
 const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
-const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license';
+const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
 function parseCsv(text){
   const rows=[];
   let row=[],cell='',q=false;
@@ -660,6 +660,8 @@ const geo=await ev(`(()=>{
     inside:X.trackCrossesBox(L([[-74,38],[-73,39]]),mid),
     cross:X.trackCrossesBox(L([[-76.2,38],[-71.8,38]]),mid),
     long:X.trackCrossesBox(L([[-90,38],[-70,38]]),mid),
+    lead:X.trackLead(L([[-90,38],[-70,38]]),mid),
+    through:X.trackLead(L([[-76.2,38],[-71.8,38]]),mid),
     lon0:X.trackCrossesBox(L([[0,10],[1,10]]),{w:170,s:-10,e:-170,n:20}),
     date:X.trackCrossesBox(L([[179,0],[-179,0]]),dl),
     seam:X.trackCrossesBox(L([[-179.8,-1],[-178.8,1]]),{w:179,s:0,e:-179,n:1}),
@@ -667,7 +669,69 @@ const geo=await ev(`(()=>{
     bad:X.parseBoxParam('nope')
   };
 })()`);
-ok('point or short segment crosses a box, a long segment does not',geo&&geo.inside===true&&geo.cross===true&&geo.long===false&&geo.lon0===false&&geo.date===true&&geo.seam===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
+ok('point or short segment crosses a box, and a long connector is an approximate lead',geo&&geo.inside===true&&geo.cross===true&&geo.long===true&&geo.lead==='sparse'&&geo.through==='segment'&&geo.lon0===false&&geo.date===true&&geo.seam===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
+const atNote='Approximate straight connector between distant fixes. Not evidence the ship sailed that line.';
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-110.2716,-23.69455,-110.2116,-23.63455'),{refit:false,panel:true,history:'skip'})`);
+await waitFor(`document.querySelector('#mp-panel-body tr[data-cruise="AT50-32"][data-approx="1"]')`,15000);
+const at50=await ev(`(()=>{
+  const X=${P};
+  const row=document.querySelector('#mp-panel-body tr[data-cruise="AT50-32"]');
+  const note=row?row.querySelector('[data-approx]'):null;
+  const join=X.S.map.getLayer('trk-join');
+  const dash=join?X.S.map.getPaintProperty('trk-join','line-dasharray'):null;
+  const color=join?X.S.map.getPaintProperty('trk-join','line-color'):'';
+  const solidColor=X.S.map.getPaintProperty('trk','line-color');
+  const walk=(feats)=>{
+    let long=false,greenwich=false,n=0;
+    for(const f of feats||[]){
+      n++;
+      const lines=f.geometry&&f.geometry.coordinates||[];
+      for(const line of lines)for(let i=1;i<line.length;i++){
+        const raw=Math.abs(line[i][0]-line[i-1][0]);
+        if(raw>180)greenwich=true;
+        let d=raw>180?360-raw:raw;
+        if(Math.hypot(d,Math.abs(line[i][1]-line[i-1][1]))>5)long=true;
+      }
+    }
+    return {n,long,greenwich};
+  };
+  const joinFeats=X.S.map.getSource('trk-join')._data.geojson.features;
+  const solidFeats=X.S.map.getSource('trk')._data.geojson.features;
+  const hit=X.S.boxHits&&X.S.boxHits[0];
+  return {
+    rows:document.querySelectorAll('#mp-panel-body tr[data-cruise]').length,
+    id:row&&row.getAttribute('data-cruise'),
+    flag:row&&row.getAttribute('data-approx'),
+    note:note?note.textContent:'',
+    dash:Array.isArray(dash)?dash.slice():dash,
+    color,solidColor,
+    join:walk(joinFeats),
+    solid:walk(solidFeats),
+    lead:hit?X.trackLead(hit.geometry,X.S.box):''
+  };
+})()`);
+const atCsv=await ev(`(async()=>{
+  try{
+    let captured=null;const orig=URL.createObjectURL.bind(URL);
+    URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};
+    const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};
+    try{${P}.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}
+    if(!captured)return {err:'no blob'};
+    return {text:await captured.text()};
+  }catch(e){return {err:String(e&&e.message||e)}}
+})()`);
+const atRows=atCsv&&typeof atCsv.text==='string'?parseCsv(atCsv.text):[];
+const atHead=atRows[0]||[];
+const atRow=atRows.slice(1).find(r=>r[0]==='AT50-32')||null;
+ok('AT50-32 is an approximate connector in the cruise row, the dashed layer, and the CSV note',
+  at50&&at50.rows===1&&at50.id==='AT50-32'&&at50.flag==='1'&&at50.note===atNote&&at50.lead==='sparse'
+  &&Array.isArray(at50.dash)&&at50.dash.length===2&&at50.color&&at50.color!==at50.solidColor
+  &&at50.join&&at50.join.n>0&&at50.join.long===true&&at50.join.greenwich===false
+  &&at50.solid&&at50.solid.long===false&&at50.solid.greenwich===false
+  &&atHead.join(',')===CSV_HEADER&&atRow&&atRow[1]==='MV-0112'&&atRow[2]==='r2r'&&atRow[13]===atNote
+  &&atCsv.text.indexOf('sailed that line')>0,
+  {at50,head:atHead.join(','),note:atRow&&atRow[13],err:atCsv&&atCsv.err});
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
 const boundsUnit=await ev(`(()=>{
   const N=${P}.normalizeBounds;
   const span=b=>b.e>=b.w?b.e-b.w:b.e+360-b.w;
@@ -1480,7 +1544,7 @@ ok('CSV cells neutralize formulas and escape quotes and commas',cells&&cells.eq=
 const quotedLine=await ev(`${P}.csvLine({id:'Q1',v:'MV-0001',src:'r2r',dates:'2024-01-01 to 2024-01-02',chief:'Say "hi"\\nNext',route:'A, B',ctype:'',license:'note, "q"'})`);
 const quotedRows=typeof quotedLine==='string'?parseCsv(quotedLine):[];
 const quoted=quotedRows[0]||[];
-ok('new CSV text fields quote commas, quotes, and newlines and leave a blank type empty',quotedRows.length===1&&quoted.length===13&&quoted[0]==='Q1'&&quoted[9]==='Say "hi"\nNext'&&quoted[10]==='A, B'&&quoted[11]===''&&quoted[12]==='note, "q"'&&quotedLine.indexOf('"Say ""hi""')>=0&&quotedLine.indexOf('"A, B"')>=0&&quotedLine.indexOf('"note, ""q"""')>=0,quotedLine&&String(quotedLine).slice(0,240));
+ok('new CSV text fields quote commas, quotes, and newlines and leave a blank type empty',quotedRows.length===1&&quoted.length===14&&quoted[0]==='Q1'&&quoted[9]==='Say "hi"\nNext'&&quoted[10]==='A, B'&&quoted[11]===''&&quoted[12]==='note, "q"'&&quoted[13]===''&&quotedLine.indexOf('"Say ""hi""')>=0&&quotedLine.indexOf('"A, B"')>=0&&quotedLine.indexOf('"note, ""q"""')>=0,quotedLine&&String(quotedLine).slice(0,240));
 const chiefGuard=await ev(`(()=>{const N=${P}.chiefName;return {name:N('Bates, Nicholas'),mail:N('Ada a@b.example'),digits:N('Call 5551234567'),blank:N(''),missing:N(null)}})()`);
 ok('chief scientist stays the stored name and drops an address or a long digit run',chiefGuard&&chiefGuard.name==='Bates, Nicholas'&&chiefGuard.mail===''&&chiefGuard.digits===''&&chiefGuard.blank===''&&chiefGuard.missing==='',chiefGuard);
 await ev(`new Promise(res=>{${P}.S.boxHold=new Promise(r=>{window.__boxRelease=r});res(true)})`);
