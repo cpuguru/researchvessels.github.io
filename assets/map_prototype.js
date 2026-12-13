@@ -2801,18 +2801,61 @@
   }
 
   /* ---------- draw an area ---------- */
+  /* The flat map is created with one world, so a view pushed against 180 stops at the
+     edge and the next world is off the canvas. Turn copies on as drawing starts. If
+     only that seam is pinned to the edge, slide it inward so the copy is on screen.
+     Cancel restores the box rule and the single-world camera. */
+  function revealPinnedSeam(){
+    const map=S.map;
+    const canvas=map.getCanvas?map.getCanvas():null;
+    if(!canvas)return false;
+    const cw=canvas.clientWidth,ch=canvas.clientHeight;
+    if(!(cw>40)||!(ch>40))return false;
+    const c=map.getCenter();
+    const east=map.project([180,c.lat]),west=map.project([-180,c.lat]);
+    /* On the edge, not merely off the screen. A view of the Atlantic has 180 far to the right. */
+    const eastPinned=east.x>=cw-3&&east.x<=cw+3&&west.x<-20;
+    const westPinned=west.x>=-3&&west.x<=3&&east.x>cw+20;
+    if(!eastPinned&&!westPinned)return false;
+    const world=512*Math.pow(2,map.getZoom());
+    const want=Math.min(cw*0.35,Math.max(72,16/360*world+24));
+    const mid=map.project([c.lng,c.lat]);
+    const dx=eastPinned?east.x-(cw-want):want-west.x;
+    if(!(dx>8))return false;
+    const dest=map.unproject([mid.x+(eastPinned?dx:-dx),mid.y]);
+    if(!dest||!Number.isFinite(dest.lng))return false;
+    map.jumpTo({center:[dest.lng,c.lat],zoom:map.getZoom()});
+    return true;
+  }
+  function enableDrawCopies(){
+    if(!S.map||S.globe||typeof S.map.setRenderWorldCopies!=='function')return false;
+    try{
+      const on=!!S.map.getRenderWorldCopies();
+      if(!on)S.map.setRenderWorldCopies(true);
+      if(on)return false;
+      return revealPinnedSeam();
+    }catch(err){return false}
+  }
   function bindDraw(){
     const btn=$('mp-draw'),box=$('mp-box'),wrap=$('mp-map-host')||$('map');
-    let on=false,start=null;
+    let on=false,start=null,seamShift=false;
+    const endDrawCopies=()=>{
+      syncWorldCopies();
+      if(seamShift&&S.map&&!S.map.getRenderWorldCopies()){
+        try{S.map.jumpTo({center:S.map.getCenter(),zoom:S.map.getZoom()})}catch(err){}
+      }
+      seamShift=false;
+    };
     const set=v=>{
       on=v;S.drawing=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Cancel drawing':'Draw an area';wrap.classList.toggle('mp-drawing',v);
-      if(v){S.map.dragPan.disable();S.map.boxZoom.disable();setBoxMsg('Drag a box on the map. Press Escape to cancel.')}
+      if(v){S.map.dragPan.disable();S.map.boxZoom.disable();setBoxMsg('Drag a box on the map. Press Escape to cancel.');seamShift=!!enableDrawCopies()}
       else{S.map.dragPan.enable();S.map.boxZoom.enable();box.hidden=true;start=null}
     };
-    stopDraw=()=>{if(on)set(false);if(S.box)boxStatus();else setBoxMsg('')};
+    stopDraw=()=>{if(on)set(false);endDrawCopies();if(S.box)boxStatus();else setBoxMsg('')};
     btn.addEventListener('click',()=>{
       if(S.globe||btn.disabled){setBoxMsg('Drawing is off in Globe view. Switch to the flat map to draw a box.');return}
       set(!on);
+      if(!on)endDrawCopies();
       if(!on&&S.box)boxStatus();
     });
     const rel=ev=>{const r=S.map.getCanvasContainer().getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}};
@@ -2821,7 +2864,7 @@
     cc.addEventListener('pointermove',ev=>{if(!on||!start)return;const p=rel(ev);Object.assign(box.style,{left:Math.min(p.x,start.x)+'px',top:Math.min(p.y,start.y)+'px',width:Math.abs(p.x-start.x)+'px',height:Math.abs(p.y-start.y)+'px'})});
     cc.addEventListener('pointerup',ev=>{
       if(!on||!start)return;const p=rel(ev),a=start;set(false);
-      if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){setBoxMsg('That box was too small. Try again.');return}
+      if(Math.abs(p.x-a.x)<6||Math.abs(p.y-a.y)<6){endDrawCopies();setBoxMsg('That box was too small. Try again.');return}
       const c1=S.map.unproject([Math.min(a.x,p.x),Math.min(a.y,p.y)]),c2=S.map.unproject([Math.max(a.x,p.x),Math.max(a.y,p.y)]);
       const south=Math.max(-90,Math.min(90,c2.lat)),north=Math.max(-90,Math.min(90,c1.lat));
       /* A pixel aimed at longitude 180 can unproject a few millionths past it.
@@ -2833,7 +2876,8 @@
         return lng;
       };
       const norm=normalizeBounds(snapMeridian(c1.lng),south,snapMeridian(c2.lng),north);
-      if(!norm){setBoxMsg('That box was too small. Try again.');return}
+      if(!norm){endDrawCopies();setBoxMsg('That box was too small. Try again.');return}
+      seamShift=false;
       setCruiseBox(norm,{refit:true,panel:true});
       setBoxForm(true,{focus:true});
     });
