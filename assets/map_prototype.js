@@ -2004,7 +2004,8 @@
     if(!(north>south))return null;
     let span=east-west;
     if(span<0){
-      if(!(west<=180&&west>-180&&east<=180&&east>-180))return null;
+      /* East -180 is the date line, the same meridian as +180, and stays in range. */
+      if(!(west<=180&&west>-180&&east<=180&&east>=-180))return null;
       span=east+360-west;
     }
     if(!(span>1e-9))return null;
@@ -2452,16 +2453,19 @@
   function finishSingleBox(){
     const hits=boxHits();
     S.boxHits=hits;
-    S.boxLive=true;
-    const same=S.boxResult&&S.boxResult.rev===S.boxRev&&S.boxResult.gen===S.yearGen&&S.boxResult.ready&&!S.boxResult.counting;
+    /* The year file has not arrived yet. An empty ready result would stick:
+       the year generation and the box revision do not change when it does. */
+    const yearSt=S.sources.year&&S.sources.year.state;
+    const yearLoading=yearSt==='loading'||yearSt==='idle';
+    S.boxLive=!yearLoading;
+    const same=!yearLoading&&S.boxResult&&S.boxResult.rev===S.boxRev&&S.boxResult.gen===S.yearGen&&S.boxResult.ready&&!S.boxResult.counting;
     if(!same){
       const res=freshBoxResult();
       for(const f of hits)addBoxHit(res,f);
-      res.counting=false;
-      res.ready=true;
+      res.counting=yearLoading;
+      res.ready=!yearLoading;
       S.boxResult=res;
-      S.boxShown=25;
-      S.boxSort='newest';
+      if(!yearLoading){S.boxShown=25;S.boxSort='newest'}
     }
     put('trk',{type:'FeatureCollection',features:hits});
   }

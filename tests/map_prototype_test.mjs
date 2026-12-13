@@ -658,6 +658,7 @@ const boundsUnit=await ev(`(()=>{
   const world=one(0,-90,360,90);
   const zero=one(10,0,10,1);
   const sameMeridian=one(180,0,-180,1);
+  const east180=one(170,-10,-180,10);
   let flips=0,zeros=0,checked=0;
   const dist=lon=>{let x=((lon%360)+360)%360;if(x>180)x-=360;let d=180-x;if(d<0)d+=360;if(d>=360)d=0;return d};
   for(let L=-540;L<=540;L+=17.5){
@@ -673,14 +674,15 @@ const boundsUnit=await ev(`(()=>{
     }
   }
   return {
-    a,b,c,wide,end180,green,typed,world,zero,sameMeridian,flips,zeros,checked,
+    a,b,c,wide,end180,green,typed,world,zero,sameMeridian,east180,flips,zeros,checked,
     same10:!!(a&&b&&c&&a.w===176&&a.e===-174&&b.w===176&&b.e===-174&&c.w===176&&c.e===-174&&a.w>a.e),
     stay340:!!(wide&&wide.w===-170&&wide.e===170&&span(wide)>300),
     exact180:!!(end180&&end180.w===174&&end180.e===180&&end180.w<end180.e),
     greenwich:!!(green&&green.w===-10&&green.e===10&&green.w<green.e),
     typedSame:!!(typed&&typed.w===176&&typed.e===-174),
     full:!!(world&&world.w===-180&&world.e===180),
-    rejected:zero===null&&sameMeridian===null
+    rejected:zero===null&&sameMeridian===null,
+    kept180:!!(east180&&east180.w===170&&east180.e===180&&east180.s===-10&&east180.n===10&&east180.w<east180.e&&span(east180)===10)
   };
 })()`);
 ok('drags of 176 to 186, -184 to -174, and 536 to 546 save West 176 East -174',boundsUnit&&boundsUnit.same10,boundsUnit);
@@ -688,6 +690,9 @@ ok('-170 to 170 stays a 340 degree span',boundsUnit&&boundsUnit.stay340,boundsUn
 ok('174 to 180 ends exactly at +180',boundsUnit&&boundsUnit.exact180,boundsUnit&&boundsUnit.end180);
 ok('a Greenwich box stays west of east',boundsUnit&&boundsUnit.greenwich,boundsUnit&&boundsUnit.green);
 ok('rounding to URL precision does not drop the width or flip the crossing',boundsUnit&&boundsUnit.flips===0&&boundsUnit.zeros===0&&boundsUnit.checked>100&&boundsUnit.full&&boundsUnit.rejected&&boundsUnit.typedSame,boundsUnit);
+ok('East -180 in a signed box normalizes to +180 and keeps the 10 degree span',boundsUnit&&boundsUnit.kept180,boundsUnit&&boundsUnit.east180);
+const urlEast180=await ev(`(()=>{const b=${P}.parseBoxParam('170,-10,-180,10');if(!b)return null;const span=b.e>=b.w?b.e-b.w:b.e+360-b.w;return {w:b.w,s:b.s,e:b.e,n:b.n,span,text:b.text&&b.text.e}})()`);
+ok('?box=170,-10,-180,10 is accepted and ends at East 180',urlEast180&&urlEast180.w===170&&urlEast180.s===-10&&urlEast180.e===180&&urlEast180.n===10&&urlEast180.w<urlEast180.e&&urlEast180.span===10&&urlEast180.text==='180',urlEast180);
 const hostile=await ev(`(()=>{
   const X=${P};
   const bad=X.cruiseLinks({src:'r2r',id:'javascript:alert(1)',doi:'javascript:alert(1)'});
@@ -714,6 +719,10 @@ before=await cam();
 await setFields('40','36','-72','-72');await submitBox();await sleep(200);
 msg=await ev(`document.getElementById('mp-box-msg').textContent`);
 ok('a zero-area box shows an error and does not move the map',msg==='That box needs a height and a width.'&&sameCam(before,await cam()),msg);
+await setFields('10','-10','-180','170');await submitBox();
+await waitFor(`${P}.S.box&&${P}.S.box.w===170&&${P}.S.box.e===180`,15000);
+const formEast180=await ev(`(()=>{const b=${P}.S.box;return {w:b&&b.w,e:b&&b.e,s:b&&b.s,n:b&&b.n,field:document.getElementById('mp-box-e').value,msg:document.getElementById('mp-box-msg').textContent}})()`);
+ok('the coordinate form accepts East -180 and saves that end as 180',formEast180&&formEast180.w===170&&formEast180.e===180&&formEast180.s===-10&&formEast180.n===10&&formEast180.field==='180'&&formEast180.msg!=='That box needs a height and a width.',formEast180);
 await setFields('40','36','-72','-76');await submitBox();
 await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
 await idle();
@@ -1303,6 +1312,38 @@ const boxCheck=await ev(`(()=>{
   return {n:drawn.length,want,allHit:drawn.every(f=>X.trackCrossesBox(f.geometry,box)),w:box&&box.w,e:box&&box.e};
 })()`);
 ok('a box change while a year is loading is the box that gets drawn',!!(recomputed&&boxCheck&&boxCheck.w===-10&&boxCheck.e===-5&&boxCheck.n===boxCheck.want&&boxCheck.allHit),boxCheck);
+await ev(`${P}.clearCruiseBox({history:'skip'})`);
+await gate('data/tracks/years/2024.js','hold');
+await ev(`(${P}.forgetYear('2024'), ${P}.goYear('2024',{history:'skip'}), true)`);
+await waitFor(`${P}.S.year==='2024'&&${P}.S.sources.year.state==='loading'&&(${P}.S.trkRecs||[]).length===0`,15000);
+await ev(`${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:true,history:'skip'})`);
+const pendingBox=await ev(`(()=>{const r=${P}.S.boxResult;return {state:${P}.S.sources.year.state,ready:!!(r&&r.ready),counting:!!(r&&r.counting),rows:r&&r.rows?r.rows.length:-1,hits:(${P}.S.boxHits||[]).length}})()`);
+ok('a box drawn while a single year is loading is not saved as a finished empty result',pendingBox&&pendingBox.state==='loading'&&pendingBox.ready===false&&pendingBox.counting===true&&pendingBox.rows===0&&pendingBox.hits===0,pendingBox);
+await release('data/tracks/years/2024.js','pass');
+const lateBox=await waitFor(`!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.sources.year.state==='ready'&&${P}.S.box&&${P}.S.box.w===-76&&${P}.S.boxResult&&${P}.S.boxResult.ready&&!${P}.S.boxResult.counting&&(${P}.S.boxHits||[]).length>0`,30000);
+await ev(`(()=>{const b=document.querySelector('#mp-panel-body [data-box-all]');if(b)b.click();return true})()`);
+await sleep(100);
+const lateMatch=await ev(`(async()=>{
+  const X=${P};
+  const hits=X.S.boxHits||[];
+  const rows=X.S.boxResult&&X.S.boxResult.rows?X.S.boxResult.rows:[];
+  const keys=new Set(hits.map(f=>{const k=f&&f.properties&&f.properties.k;const rec=X.S.trkRecs&&X.S.trkRecs[k];return rec?X.cruiseKey(rec):''}));
+  const rowKeys=rows.map(r=>X.cruiseKey(r));
+  const panel=[...document.querySelectorAll('#mp-panel-body tr[data-cruise]')].length;
+  const title=(document.getElementById('mp-panel-title')||{}).textContent||'';
+  const status=(document.getElementById('mp-layer-status')||{}).textContent||'';
+  const drawn=X.S.map.getSource('trk')._data.geojson.features.length;
+  let csv='';
+  try{
+    let captured=null;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){captured=blob;return 'blob:rv-test'};
+    const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};
+    try{X.exportCandidates()}finally{HTMLAnchorElement.prototype.click=click;URL.createObjectURL=orig}
+    csv=captured?await captured.text():'';
+  }catch(e){csv='THROW '+(e&&e.message||e)}
+  const csvRows=csv.split('\\n').slice(2).filter(line=>line.length>0).length;
+  return {hits:hits.length,rows:rows.length,keys:keys.size,rowKeys:rowKeys.length,sameKeys:rowKeys.length===keys.size&&rowKeys.every(k=>keys.has(k)),panel,csvRows,drawn,title,status:status.slice(0,180),empty:status.indexOf('No matching tracks')>=0};
+})()`);
+ok('a box drawn before the year pack arrives lists those tracks in the panel and the CSV',!!(lateBox&&lateMatch&&lateMatch.hits>0&&lateMatch.rows===lateMatch.keys&&lateMatch.sameKeys&&lateMatch.panel===lateMatch.rows&&lateMatch.csvRows===lateMatch.rows&&lateMatch.drawn===lateMatch.hits&&!lateMatch.empty),lateMatch);
 await ev(`${P}.clearCruiseBox({history:'skip'})`);
 
 await gate('data/tracks/years/2022.js','block');
