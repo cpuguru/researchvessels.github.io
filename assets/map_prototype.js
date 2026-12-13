@@ -1350,8 +1350,15 @@
     }
     if(S.panelKind!=='box'&&$('mp-panel')&&!$('mp-panel').hidden)hidePanel();
   }
+  /* Matched lines and AIS complete on their own req counter. A year file retry bumps yearGen and must not drop a request that is still the latest one. Turning the layer off, or a newer kick, bumps req so a late response cannot publish. */
   function kickLines(my){
-    if(!S.tracks){S.sources.lines.state='off';S.tracksFC=emptyFC();return Promise.resolve()}
+    void my;
+    if(!S.tracks){
+      S.sources.lines.req++;
+      S.sources.lines.state='off';
+      S.tracksFC=emptyFC();
+      return Promise.resolve();
+    }
     const req=++S.sources.lines.req;
     const apply=()=>{
       S.sources.lines.state='ready';
@@ -1363,11 +1370,11 @@
     if(S.cruiseAll&&S.cruiseP){apply();publishTracks();return Promise.resolve()}
     S.sources.lines.state='loading';
     return ensureCruiseLines().then(()=>{
-      if(!liveGen(my)||req!==S.sources.lines.req)return;
+      if(req!==S.sources.lines.req)return;
       apply();
       publishTracks();
     }).catch(()=>{
-      if(!liveGen(my)||req!==S.sources.lines.req)return;
+      if(req!==S.sources.lines.req)return;
       S.sources.lines.state='failed';
       S.sources.lines.reason='missing';
       S.tracksFC=emptyFC();
@@ -1376,8 +1383,15 @@
     });
   }
   function kickAis(my,force){
-    if(!S.ais){S.sources.ais.state='off';S.aisFC=emptyFC();paintAisNote();return Promise.resolve()}
+    if(!S.ais){
+      S.sources.ais.req++;
+      S.sources.ais.state='off';
+      S.aisFC=emptyFC();
+      paintAisNote();
+      return Promise.resolve();
+    }
     if(!S.allYears&&yearOutsideAis(S.year)){
+      S.sources.ais.req++;
       S.sources.ais.state='outsideCoverage';
       S.aisFC=emptyFC();
       paintAisNote();
@@ -1393,13 +1407,13 @@
     S.sources.ais.expected=0;
     paintAisNote();
     return ensureAis(!!force).then(meta=>{
-      if(!liveGen(my)||req!==S.sources.ais.req)return;
+      if(req!==S.sources.ais.req)return;
       if(meta)S.aisMeta=meta;
       if(!S.ais){S.sources.ais.state='off';S.aisFC=emptyFC();return}
-      publishAisView(my);
+      publishAisView(null);
       publishTracks();
     }).catch(()=>{
-      if(!liveGen(my)||req!==S.sources.ais.req)return;
+      if(req!==S.sources.ais.req)return;
       if(!S.aisMeta||S.aisMeta.state!=='failed')S.aisMeta={state:'failed',reason:'manifest',features:[],loaded:0,expected:0,failed:0,missing:0};
       S.sources.ais.state='failed';
       S.sources.ais.reason=S.aisMeta.reason||'manifest';
@@ -1605,12 +1619,7 @@
       S.sources.index.expected=years.length;
       S.sources.index.reason=years.length?'':'empty';
       const bare=!S.trkRecs||!S.trkRecs.length||S.sources.year.state==='idle'||S.sources.year.state==='failed';
-      if(bare&&years.length){
-        if(S.urlAll||S.allYears)return goAllYears({history:'replace'});
-        let year=S.year;
-        if(years.indexOf(year)<0)year=years.indexOf('2024')>=0?'2024':(years[years.length-1]||year);
-        return goYear(year,{history:'replace'});
-      }
+      if(bare&&years.length)return openIndexedYear(years);
       syncYearState();
       syncYear();
       renderStatus();
@@ -1661,6 +1670,16 @@
     });
     syncYear();
   }
+  /* Same choice as the first index load. A shared year the Ship map does not have opens the classic map, with the query and hash kept. Never substitute 2024. */
+  function openIndexedYear(years){
+    if(S.urlAll||S.allYears){syncYear();return goAllYears({history:'replace'})}
+    if(S.urlYear){
+      if(years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
+      S.year=S.urlYear;
+    }else if(years.indexOf(S.year)<0)S.year=years[years.length-1]||S.year;
+    syncYear();
+    return goYear(S.year,{history:'replace'});
+  }
   function bootTracks(){
     const my=++S.yearGen;
     const req=++S.sources.index.req;
@@ -1682,13 +1701,7 @@
         renderStatus();
         return;
       }
-      if(S.urlAll){syncYear();goAllYears({history:'replace'});return}
-      if(S.urlYear){
-        if(S.years.indexOf(S.urlYear)<0){location.replace('/map_classic.html'+location.search+location.hash);return}
-        S.year=S.urlYear;
-      }else if(S.years.indexOf(S.year)<0)S.year=S.years[S.years.length-1]||S.year;
-      syncYear();
-      goYear(S.year,{history:'replace'});
+      openIndexedYear(years);
     }).catch(()=>{
       if(!liveGen(my)||req!==S.sources.index.req)return;
       S.sources.index.state='failed';
@@ -1742,7 +1755,7 @@
       S.ais=ev.target.checked;
       const my=S.yearGen;
       if(S.ais)kickAis(my,false).then(()=>{publishAisView(my);publishTracks()},()=>publishTracks());
-      else{S.sources.ais.state='off';S.aisFC=emptyFC();publishTracks()}
+      else{S.sources.ais.req++;S.sources.ais.state='off';S.aisFC=emptyFC();publishTracks()}
       applyAisVis();
       updateActive();
     });
@@ -1752,8 +1765,14 @@
       if(S.tracks){
         oneAtATime('tracks');
         const st=S.sources.year.state;
-        if(st==='idle'||st==='failed')goYear(S.year,{history:'replace'});
-        else{publishAisView(S.yearGen);publishTracks()}
+        if(st==='idle'||st==='failed'){
+          if(S.allYears)retryFailedYears();
+          else goYear(S.year,{history:'replace'});
+        }else kickLines(S.yearGen).then(()=>{publishAisView(S.yearGen);publishTracks()});
+      }else{
+        S.sources.lines.req++;
+        S.sources.lines.state='off';
+        S.tracksFC=emptyFC();
       }
       applyOptional('tracks');
     });
