@@ -206,6 +206,17 @@ const b0=await ev(`${P}.S.day`);await clickId('pb-play');await sleep(2000);await
 ok('play at 1 day per second advances about 2 days',b1-b0>=1&&b1-b0<=3,{b0,b1});
 await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(400);
 ok('out-of-range date gives a message',/Pick a date/.test(await ev(`document.getElementById('pb-label').textContent`)));
+await ev(`(()=>{const s=document.getElementById('pb-speed');s.value='1';s.dispatchEvent(new Event('change'))})()`);
+await clickId('pb-play');await sleep(150);
+const heldDay=await ev(`({play:${P}.S.playing,day:new URLSearchParams(location.search).get('day'),shown:${P}.dayIso(${P}.S.day)})`);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(200);
+const keptDay=await ev(`({play:${P}.S.playing,day:new URLSearchParams(location.search).get('day'),shown:${P}.dayIso(${P}.S.day),label:document.getElementById('pb-label').textContent,btn:document.getElementById('pb-play').textContent})`);
+ok('an out-of-range date during playback leaves play running and the address bar unchanged',!!(heldDay&&keptDay&&heldDay.play&&keptDay.play&&keptDay.day===heldDay.day&&keptDay.btn==='Pause'&&/Pick a date/.test(keptDay.label||'')),{heldDay,keptDay});
+await clickId('pb-play');await sleep(200);
+ok('pausing playback writes the day that is showing',await ev(`!${P}.S.playing&&document.getElementById('pb-play').textContent==='Play'&&new URLSearchParams(location.search).get('day')===${P}.dayIso(${P}.S.day)`));
+await clickId('pb-play');await sleep(100);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-08-01';})()`);await clickId('pb-go');await sleep(400);
+ok('a date jump during playback pauses on that day and updates the address bar',await ev(`!${P}.S.playing&&${P}.dayIso(${P}.S.day)==='2024-08-01'&&new URLSearchParams(location.search).get('day')==='2024-08-01'&&document.getElementById('pb-play').textContent==='Play'`));
 await clickId('pb-exit');await sleep(300);
 ok('exit playback restores latest positions',await ev(`${P}.S.day===-1&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'`));
 /* Year window and course made good. The page is on 2024, daily positions are loaded, and playback is closed. */
@@ -259,6 +270,20 @@ const none=await ev(`(()=>{${P}.goYear('2026',{history:'skip'});return {year:${P
 ok('2026 shows that the year has no daily positions',!!(none&&none.year==='2026'&&none.day<0&&none.play===false&&/^No daily positions for 2026\. Daily positions cover 9 Aug 2021 to 17 Apr 2025\./.test(none.label||'')),none);
 await clickId('pb-play');await sleep(300);
 ok('Play does nothing for a year with no daily positions',await ev(`${P}.S.playing===false&&${P}.S.day<0&&document.getElementById('pb-play').textContent==='Play'&&/^No daily positions for 2026\\./.test(document.getElementById('pb-label').textContent||'')`));
+await ev(`(()=>{
+  ${P}.S.playing=true;
+  ${P}.S.day=10;
+  const u=new URL(location.href);
+  u.searchParams.set('year','2026');
+  u.searchParams.set('day','2024-06-15');
+  history.replaceState(history.state||{},'',u.pathname+u.search+u.hash);
+  const b=document.getElementById('pb-play');
+  b.textContent='Pause';b.setAttribute('aria-pressed','true');
+  document.getElementById('pb-date').value='2026-01-01';
+  return true;
+})()`);
+await clickId('pb-go');await sleep(300);
+ok('a date jump with no daily data stops playback and removes the stale day',await ev(`!${P}.S.playing&&${P}.S.day<0&&document.getElementById('pb-play').textContent==='Play'&&!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('year')==='2026'&&/^No daily positions for 2026\\./.test(document.getElementById('pb-label').textContent||'')`));
 /* location.replace keeps history.length under Chrome's cap of 50. Later checks expect each box push to raise that length by 1. */
 const openReplace=async path=>{await ev(`location.replace(${JSON.stringify(path)})`);await sleep(800)};
 await openReplace('map.html?year=2024&day=2023-03-01');

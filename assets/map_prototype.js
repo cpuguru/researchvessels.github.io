@@ -709,7 +709,7 @@
     if(S.acc>=1){
       const step=Math.floor(S.acc);S.acc-=step;
       const w=playWindow();
-      if(!w||w.empty){stopPlay({history:'skip'});showNoDaily();return}
+      if(!w||w.empty){exitPlayback();showNoDaily();return}
       if(S.day+step>=w.hi){applyDayNow(w.hi);stopPlay();return}
       applyDayNow(S.day+step);
     }
@@ -738,10 +738,15 @@
     rng.addEventListener('input',()=>{stopPlay({history:'skip'});setDay(+rng.value).catch(()=>{})});
     rng.addEventListener('keydown',ev=>{
       const k=ev.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(k))return;
-      ev.preventDefault();stopPlay({history:'skip'});
+      ev.preventDefault();
       loadDaily().then(()=>{
         const w=playWindow();
-        if(!w||w.empty){showNoDaily();return}
+        if(!w||w.empty){
+          if(S.playing||S.day>=0)exitPlayback();
+          showNoDaily();
+          return;
+        }
+        stopPlay({history:'skip'});
         const cur=S.day<0?w.hi:S.day;
         const big=ev.shiftKey?30:1;
         let d=cur;
@@ -751,13 +756,21 @@
       }).catch(()=>{});
     });
     $('pb-speed').addEventListener('change',ev=>{const v=+ev.target.value;S.speed=[1,3,7,30].includes(v)?v:7});
+    /* Reject a bad date before pausing. Pausing writes the day that is showing, so a rejection must not pause first. */
     const jump=()=>{const v=$('pb-date').value;loadDaily().then(()=>{
       if(!DAY.test(v))return;
       const w=playWindow();
-      stopPlay({history:'skip'});
-      if(!w||w.empty){showNoDaily();return}
+      if(!w||w.empty){
+        if(S.playing||S.day>=0)exitPlayback();
+        showNoDaily();
+        return;
+      }
       const d=dayIndex(v);
-      if(d<w.lo||d>w.hi){$('pb-label').textContent='Pick a date from '+fmtDay(dayIso(w.lo))+' to '+fmtDay(dayIso(w.hi))+'.';return}
+      if(!Number.isFinite(d)||d<w.lo||d>w.hi){
+        $('pb-label').textContent='Pick a date from '+fmtDay(dayIso(w.lo))+' to '+fmtDay(dayIso(w.hi))+'.';
+        return;
+      }
+      stopPlay({history:'skip'});
       return setDay(d);
     }).catch(()=>{})};
     $('pb-go').addEventListener('click',jump);
