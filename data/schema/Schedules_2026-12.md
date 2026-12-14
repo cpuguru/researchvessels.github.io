@@ -22,7 +22,7 @@ The compilation is CC BY 4.0. Attribution: "Data compiled by Doug White / resear
 | `equipment` | Shared-use gear | empty |
 | `aircraft` | Aircraft named in a source | skipped (not stored as entries) |
 
-Unmatched names keep `asset.id` null and `asset.name_as_published` as printed. Matching is by IMO / MMSI / call sign / ICES / stored `r2r_id` for R2R, and by unique directory name for MFP and van unit ids. Names are never guessed.
+Unmatched names keep `asset.id` null and `asset.name_as_published` as printed. Matching is by IMO / MMSI / call sign / ICES / stored `r2r_id` for R2R, by unique directory name for US MFP (plus the reviewed table `data/sources/schedules/mfp_us_aliases.json` when a printed name hits more than one directory record), and by van unit ids. Names are never guessed.
 
 ## Entry kinds
 
@@ -70,7 +70,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 | Source | Importer | Notes |
 | --- | --- | --- |
 | R2R `/api/cruise/` plus `/api/cruise/vessel/{shortname}` | `tools/import_schedule_r2r.py` | Bulk URL is an id index. Full records are per vessel. License not stated by R2R; source credited |
-| MFP UNOLS `https://www.mfp.us/programme/gridtimeline` | `tools/import_schedule_mfp.py` | Embedded CruiseApplicationViewModel JSON |
+| MFP UNOLS `https://www.mfp.us/programme/gridtimeline` | `tools/import_schedule_mfp.py` | Embedded CruiseApplicationViewModel JSON. Colliding printed names use `data/sources/schedules/mfp_us_aliases.json` |
 | MFP NOAA `https://moms.omao.noaa.gov/programme/gridtimeline` | same | Aircraft names skipped |
 | West Coast Van Pool public iCal | `tools/import_schedule_wcvp.py` | Page: `https://marineops.oregonstate.edu/west-coast-van-pool` |
 | East Coast Van Pool PDFs | `tools/import_schedule_ecvp.py` | Gantt PDFs. Signals stored. No entries invented |

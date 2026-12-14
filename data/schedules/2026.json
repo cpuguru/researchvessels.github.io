@@ -672,6 +672,47 @@
    "chief_scientist": "Tominaga, Masako"
   },
   {
+   "id": "mfp:unols:6358",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0913",
+    "name_as_published": "R/V Sally Ride"
+   },
+   "start": "2026-02-02T08:00:00Z",
+   "end": "2026-09-13T07:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-14T12:24:31Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "cancelled",
+   "institution_id": "scripps",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "via": []
+   },
+   "area_text": "Southern California",
+   "title": "R/V Sally Ride Calibrations",
+   "funding": {
+    "agency": "-",
+    "status": "Withdrawn"
+   },
+   "pi": "Lee Ellett - for UNOLS"
+  },
+  {
    "id": "r2r:AE2604",
    "entry_kind": "cruise",
    "asset": {
@@ -1329,7 +1370,13 @@
    "r2r_cruise_id": "AE2606",
    "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)",
    "project": "10.7284/911354",
-   "chief_scientist": "Johnson, Rodney"
+   "chief_scientist": "Johnson, Rodney",
+   "area_text": "Appxoimately 25 nm south east of the island of Bermuda",
+   "pi": "Nicholas R. Bates",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:RR2602",
@@ -1857,7 +1904,13 @@
    "r2r_cruise_id": "AE2608",
    "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)",
    "project": "10.7284/911356",
-   "chief_scientist": "May, Rebecca"
+   "chief_scientist": "May, Rebecca",
+   "area_text": "Gulf of Maine and adjacent waters",
+   "pi": "Erin Black",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:PS2613",
@@ -2755,7 +2808,13 @@
    "r2r_cruise_id": "AT50-47",
    "title": "Transit from Shipyard",
    "project": "10.7284/911471",
-   "chief_scientist": "Oppo, Davide"
+   "chief_scientist": "Oppo, Davide",
+   "area_text": "NW of the hawaiian islands",
+   "pi": "Drew Lucas",
+   "funding": {
+    "agency": "NAVY",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:SR2607",
@@ -4122,6 +4181,46 @@
    "chief_scientist": "Frederickson, Jacob"
   },
   {
+   "id": "mfp:unols:5426",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0110",
+    "name_as_published": "RV Atlantic Explorer"
+   },
+   "start": "2026-06-01T06:00:00Z",
+   "end": "2026-06-29T06:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-14T12:24:31Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "St. George's"
+    },
+    "arrive": {
+     "id": "11110",
+     "raw": "San Juan"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic",
+   "title": "BATS 2026 - BATS Val",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Nicholas R. Bates"
+  },
+  {
    "id": "mfp:unols:6493",
    "entry_kind": "cruise",
    "asset": {
@@ -4839,13 +4938,7 @@
    "r2r_cruise_id": "SR2612",
    "title": "Near-Trench Community Geodetic Experiment",
    "project": "10.7284/911459",
-   "chief_scientist": "White, Joel",
-   "area_text": "Southern California",
-   "pi": "Lee Ellett - for UNOLS",
-   "funding": {
-    "agency": "-",
-    "status": "Withdrawn"
-   }
+   "chief_scientist": "White, Joel"
   },
   {
    "id": "r2r:KM2605",
@@ -4981,7 +5074,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-06-24T04:00:00Z",
@@ -5189,47 +5282,6 @@
    "pi": "Nathan Bacheler"
   },
   {
-   "id": "mfp:unols:5302",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2026-07-01T04:00:00Z",
-   "end": "2026-07-03T04:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "institution_id": "whoi",
-   "ports": {
-    "depart": {
-     "id": "7360",
-     "raw": "Woods Hole"
-    },
-    "arrive": {
-     "id": "7360",
-     "raw": "Woods Hole"
-    },
-    "via": []
-   },
-   "area_text": "Off the coast of southern Labrador and off the southwest coast of Greenland",
-   "title": "Q_TN Wrecks",
-   "funding": {
-    "agency": "OTHER",
-    "status": "Funded"
-   },
-   "pi": "Dwight Coleman"
-  },
-  {
    "id": "mfp:unols:5682",
    "entry_kind": "cruise",
    "asset": {
@@ -5268,6 +5320,46 @@
     "status": "Funded"
    },
    "pi": "Andrew Jessup"
+  },
+  {
+   "id": "mfp:unols:4261",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0110",
+    "name_as_published": "RV Atlantic Explorer"
+   },
+   "start": "2026-07-01T07:00:00Z",
+   "end": "2026-08-15T07:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-14T12:24:31Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "St. George's"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "St. George's"
+    },
+    "via": []
+   },
+   "area_text": "North Atlantic near Bermuda",
+   "title": "ICONIC - 4 of 5",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Kristen Buck"
   },
   {
    "id": "mfp:unols:2026-07-02",
@@ -5349,7 +5441,13 @@
    "r2r_cruise_id": "AT52",
    "title": "Heroic Age Expedition - Exploration of the Quest and Terra Nova Shipwreck Sites",
    "project": "10.7284/911635",
-   "chief_scientist": "Coleman, Dwight"
+   "chief_scientist": "Coleman, Dwight",
+   "area_text": "Continental shelf off US East Coast",
+   "pi": "Rick Chandler",
+   "funding": {
+    "agency": "OTHER",
+    "status": "Funded"
+   }
   },
   {
    "id": "mfp:unols:2026-07-03",
@@ -6252,47 +6350,6 @@
    "chief_scientist": "Ellet, Lee"
   },
   {
-   "id": "mfp:unols:6398",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2026-07-21T04:00:00Z",
-   "end": "2026-07-21T04:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "institution_id": "whoi",
-   "ports": {
-    "depart": {
-     "id": "8280",
-     "raw": "Norfolk"
-    },
-    "arrive": {
-     "id": "7360",
-     "raw": "Woods Hole"
-    },
-    "via": []
-   },
-   "area_text": "Continental shelf off US East Coast",
-   "title": "ALVIN Engineering Dive",
-   "funding": {
-    "agency": "NAVY",
-    "status": "Funded"
-   },
-   "pi": "Rick Chandler"
-  },
-  {
    "id": "mfp:unols:6887",
    "entry_kind": "cruise",
    "asset": {
@@ -6338,7 +6395,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-07-23",
@@ -6647,7 +6704,13 @@
    "r2r_cruise_id": "AT53-01",
    "title": "Visual adaptations in hydrothermal vent shrimp and the role in feeding modalities and habitat selection",
    "project": "10.7284/911636",
-   "chief_scientist": "Frank, Tamara"
+   "chief_scientist": "Frank, Tamara",
+   "area_text": "Offshore of Amazon River mouth",
+   "pi": "Drew Lucas",
+   "funding": {
+    "agency": "NOPP",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:HRS2607",
@@ -7802,46 +7865,6 @@
    }
   },
   {
-   "id": "mfp:unols:5979",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2026-08-21T06:00:00Z",
-   "end": "2026-10-30T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "ports": {
-    "depart": {
-     "id": "7360",
-     "raw": "Woods Hole"
-    },
-    "arrive": {
-     "id": "7360",
-     "raw": "Woods Hole"
-    },
-    "via": []
-   },
-   "area_text": "Gulf of Maine",
-   "title": "SMART ACOUSTICS 2026",
-   "funding": {
-    "agency": "NAVY",
-    "status": "Funded"
-   },
-   "pi": "Jennifer Miksis-Olds"
-  },
-  {
    "id": "mfp:unols:2026-08-22",
    "entry_kind": "standby",
    "asset": {
@@ -8090,7 +8113,13 @@
    "r2r_cruise_id": "AT53-02",
    "title": "Collaborative Research: Drivers and Dynamics of Methane Seepage Along the US Atlantic Margin",
    "project": "10.7284/911637",
-   "chief_scientist": "Joye, Samantha"
+   "chief_scientist": "Joye, Samantha",
+   "area_text": "Axial Seamount",
+   "pi": "Bill Chadwick",
+   "funding": {
+    "agency": "NAVY",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:KM2609",
@@ -8335,7 +8364,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-09-01T06:00:00Z",
@@ -9216,6 +9245,45 @@
     "agency": "NAVY",
     "status": "Funded"
    }
+  },
+  {
+   "id": "mfp:unols:7334",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0112",
+    "name_as_published": "RV Atlantis"
+   },
+   "start": "2026-09-23T01:30:00Z",
+   "end": "2026-09-30T21:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-14T12:24:31Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": "8280",
+     "raw": "Norfolk"
+    },
+    "arrive": {
+     "id": "13730",
+     "raw": "Colon"
+    },
+    "via": []
+   },
+   "title": "Transit Cruise",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Kerry Strom"
   },
   {
    "id": "mfp:unols:2026-09-27",
@@ -10611,7 +10679,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-11-01T07:00:00Z",
@@ -10924,7 +10992,7 @@
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-11",
@@ -11149,7 +11217,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-16T07:00:00Z",
@@ -11226,7 +11294,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-17T07:00:00Z",
@@ -11875,7 +11943,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-12-10",
@@ -11949,7 +12017,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-12-11",

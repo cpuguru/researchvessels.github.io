@@ -13011,47 +13011,6 @@
    "chief_scientist": "OET Data Manager"
   },
   {
-   "id": "mfp:unols:1396",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2023-10-01T06:00:00Z",
-   "end": "2024-05-31T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "institution_id": "whoi",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Southampton"
-    },
-    "arrive": {
-     "id": "3310",
-     "raw": "Port Stanley"
-    },
-    "via": []
-   },
-   "area_text": "Brazil Basin",
-   "title": "PB&Jb-4",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Kurt Polzin"
-  },
-  {
    "id": "r2r:BH23-18",
    "entry_kind": "cruise",
    "asset": {

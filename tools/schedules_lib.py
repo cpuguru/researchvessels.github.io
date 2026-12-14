@@ -1435,6 +1435,8 @@ def dedupe_merge(entries: list) -> tuple[list, list]:
             for j, other in enumerate(rows):
                 if j in used:
                     continue
+                if entry.get("status") == "cancelled" or other.get("status") == "cancelled":
+                    continue
                 if _spans_overlap(spans[i], spans[j]):
                     cluster.append(other)
                     used.add(j)
@@ -1719,6 +1721,51 @@ def self_test() -> int:
     merged, notes = dedupe_merge([a, b])
     ok("dedupe merge one row", len(merged) == 1 and notes)
     ok("merge keeps r2r id and funding", merged[0].get("r2r_cruise_id") == "AT1" and (merged[0].get("funding") or {}).get("status") == "Funded")
+    cancelled_overlap = make_entry(
+        eid="mfp:old-transit",
+        kind="transit",
+        asset_type="ship",
+        asset_id="MV-1063",
+        name_as_published="Thompson",
+        start="2027-04-19",
+        end="2027-04-27",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="cancelled",
+        title="Transit Cruise",
+    )
+    cancelled_overlap["status_basis"] = "Removed from the source schedule; kept as cancelled rather than deleted."
+    replacement = make_entry(
+        eid="mfp:new-outreach",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-1063",
+        name_as_published="Thompson",
+        start="2027-04-19",
+        end="2027-04-27",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="planned",
+        title="Outreach",
+    )
+    kept_pair, pair_notes = dedupe_merge([cancelled_overlap, replacement])
+    by_id = {e["id"]: e for e in kept_pair}
+    ok(
+        "cancelled stays separate from an overlapping replacement",
+        len(kept_pair) == 2
+        and not pair_notes
+        and by_id["mfp:old-transit"]["status"] == "cancelled"
+        and by_id["mfp:new-outreach"]["status"] == "planned"
+        and not by_id["mfp:new-outreach"].get("status_basis"),
+    )
     st, fund = mfp_status("Pending", "2027-01-01", "2027-01-10", today=date(2026, 12, 6))
     ok("pending is planned", st == "planned" and fund["status"] == "Pending")
     st, fund = mfp_status("Funded", "2027-01-01", "2027-01-10", today=date(2026, 12, 6))

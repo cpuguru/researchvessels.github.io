@@ -88,7 +88,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-01-01T07:00:00Z",
@@ -1051,7 +1051,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-02-22T07:00:00Z",
@@ -1249,7 +1249,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-03-01T07:00:00Z",
@@ -1983,7 +1983,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-04-01",
@@ -2101,7 +2101,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-04-01T06:00:00Z",
@@ -2370,6 +2370,46 @@
    }
   },
   {
+   "id": "mfp:unols:7500",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2027-04-19",
+   "end": "2027-04-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-07T12:24:46Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "cancelled",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "via": []
+   },
+   "title": "Transit Cruise",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Elizabeth Brenner",
+   "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
+  },
+  {
    "id": "mfp:unols:7788",
    "entry_kind": "cruise",
    "asset": {
@@ -2406,8 +2446,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "Gregory Higgins",
-   "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
+   "pi": "Gregory Higgins"
   },
   {
    "id": "mfp:unols:2027-04-21",
@@ -2726,7 +2765,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-05-01T06:00:00Z",
@@ -2923,7 +2962,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-05-15",
@@ -3201,7 +3240,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-06-01T06:00:00Z",
@@ -3399,7 +3438,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-06-26",

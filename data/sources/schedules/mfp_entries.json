@@ -8,7 +8,7 @@
   "unols": 560,
   "noaa": 103,
   "entries": 489,
-  "unmatched": 8,
+  "unmatched": 5,
   "skipped_aircraft": 10
  },
  "unmatched": [
@@ -22,28 +22,7 @@
   {
    "source": "mfp",
    "asset_type": "ship",
-   "name_as_published": "RV Atlantis",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "RV Atlantic Explorer",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
    "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Atlantic Explorer",
    "reason": "no unique directory name",
    "programme": "unols"
   },
@@ -459,7 +438,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-02-22T07:00:00Z",
@@ -500,7 +479,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-06-24T04:00:00Z",
@@ -541,7 +520,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-07-21T04:00:00Z",
@@ -622,7 +601,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-02-14T05:00:00Z",
@@ -784,7 +763,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-09-01T06:00:00Z",
@@ -1068,7 +1047,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-06-01T06:00:00Z",
@@ -1309,7 +1288,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-01-01T07:00:00Z",
@@ -1589,7 +1568,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-03-01T07:00:00Z",
@@ -1629,7 +1608,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-05-20T06:00:00Z",
@@ -1709,7 +1688,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-11-01T07:00:00Z",
@@ -1870,7 +1849,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-06-01T06:00:00Z",
@@ -1950,7 +1929,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-05-01T06:00:00Z",
@@ -1991,7 +1970,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-06-01T06:00:00Z",
@@ -2153,7 +2132,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-09-15T07:00:00Z",
@@ -2681,7 +2660,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2025-05-01T06:00:00Z",
@@ -2801,7 +2780,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-07-01T04:00:00Z",
@@ -3163,7 +3142,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-08-01T06:00:00Z",
@@ -3843,7 +3822,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2024-09-01T06:00:00Z",
@@ -4123,7 +4102,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-05-15T04:00:00Z",
@@ -4447,7 +4426,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-01-10T07:00:00Z",
@@ -4971,7 +4950,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-07-13T06:00:00Z",
@@ -5378,7 +5357,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-07-01T07:00:00Z",
@@ -5701,7 +5680,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2024-12-15T07:00:00Z",
@@ -5940,7 +5919,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-01-06T07:00:00Z",
@@ -6263,7 +6242,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2025-01-01T07:00:00Z",
@@ -6383,7 +6362,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-04-01T07:00:00Z",
@@ -6748,7 +6727,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-08-21T06:00:00Z",
@@ -7317,7 +7296,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-06-01T06:00:00Z",
@@ -7357,7 +7336,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-07-01T06:00:00Z",
@@ -7397,7 +7376,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-06-01T06:00:00Z",
@@ -7437,7 +7416,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-05-01T06:00:00Z",
@@ -7477,7 +7456,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-04-01T06:00:00Z",
@@ -7517,7 +7496,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-03-01T07:00:00Z",
@@ -7557,7 +7536,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-02-01T07:00:00Z",
@@ -7597,7 +7576,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-01-01T07:00:00Z",
@@ -7637,7 +7616,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-10-24T06:00:00Z",
@@ -7677,7 +7656,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-16T07:00:00Z",
@@ -7717,7 +7696,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-07-07T06:00:00Z",
@@ -7757,7 +7736,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-06-01T06:00:00Z",
@@ -7797,7 +7776,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-04-01T06:00:00Z",
@@ -7837,7 +7816,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-01T06:00:00Z",
@@ -7877,7 +7856,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-10-01T06:00:00Z",
@@ -7917,7 +7896,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2024-09-01T06:00:00Z",
@@ -7957,7 +7936,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2023-10-01T06:00:00Z",
@@ -7998,7 +7977,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-17T07:00:00Z",
@@ -8038,7 +8017,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-09-01T06:00:00Z",
@@ -8078,7 +8057,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-07-18T06:00:00Z",
@@ -8118,7 +8097,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-06-17T06:00:00Z",
@@ -8158,7 +8137,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-05-18T06:00:00Z",
@@ -8198,7 +8177,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-02-15T07:00:00Z",
@@ -8238,7 +8217,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-03-18T06:00:00Z",
@@ -8278,7 +8257,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-03-01T07:00:00Z",
@@ -8318,7 +8297,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-02-15T07:00:00Z",
@@ -8358,7 +8337,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-02-01T07:00:00Z",
@@ -8398,7 +8377,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-01-18T07:00:00Z",
@@ -8438,7 +8417,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-01-01T07:00:00Z",
@@ -8478,7 +8457,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-12-18T07:00:00Z",
@@ -8558,7 +8537,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-10-19T06:00:00Z",
@@ -8598,7 +8577,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-04-06T06:00:00Z",
@@ -8914,7 +8893,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-09-23T01:30:00Z",
@@ -9233,7 +9212,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-02-20",
@@ -9272,7 +9251,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-06-26",
@@ -9311,7 +9290,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-12-11",
@@ -10229,7 +10208,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-07-01T06:00:00Z",
@@ -10269,7 +10248,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-05-01T06:00:00Z",
@@ -10349,7 +10328,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-06-01T06:00:00Z",
@@ -10826,7 +10805,7 @@
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "Atlantic Explorer"
    },
    "start": "2026-09-23T12:00:00Z",
@@ -12978,7 +12957,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-07-23",
@@ -13607,7 +13586,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-12-17",
@@ -14533,7 +14512,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-28",
@@ -14570,7 +14549,7 @@
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-26",
@@ -14644,7 +14623,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2026-12-10",
@@ -15310,7 +15289,7 @@
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-18",
@@ -15791,7 +15770,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-03-06",
@@ -15828,7 +15807,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-04-01",
@@ -15865,7 +15844,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0112",
     "name_as_published": "RV Atlantis"
    },
    "start": "2027-05-15",
@@ -16568,7 +16547,7 @@
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2027-05-25",
@@ -16605,7 +16584,7 @@
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0110",
     "name_as_published": "RV Atlantic Explorer"
    },
    "start": "2026-11-11",

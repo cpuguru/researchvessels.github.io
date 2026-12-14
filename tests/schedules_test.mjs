@@ -68,6 +68,15 @@ ok('original Falkor R2R rows stay on MV-0311',fk.length===103&&fk.every(e=>e.ass
 ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===37);
 ok('compiled original Falkor schedule is 101 rows',index.ships['MV-0311']&&index.ships['MV-0311'].n===101);
 ok('MFP unmatched names keep asset.id null', (mfp.unmatched||[]).length>=1&&mfp.entries.filter(e=>!(e.asset&&e.asset.id)).every(e=>e.asset&&e.asset.name_as_published));
+const atlMfp=mfp.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Atlantis');
+ok('UNOLS Atlantis MFP rows stay on MV-0112',atlMfp.length>=1&&atlMfp.every(e=>e.asset.id==='MV-0112'));
+const aeMfp=mfp.entries.filter(e=>e.asset&&/atlantic explorer/i.test(e.asset.name_as_published||''));
+ok('UNOLS Atlantic Explorer MFP rows stay on MV-0110',aeMfp.length>=1&&aeMfp.every(e=>e.asset.id==='MV-0110'));
+const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));
+const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');
+const cancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');
+ok('cancelled Thompson transit stays separate from the Outreach replacement',
+  outreach&&outreach.status==='planned'&&!outreach.status_basis&&cancelledTransit&&cancelledTransit.status==='cancelled'&&cancelledTransit.status_basis);
 ok('WCVP has van entries and no phone numbers',wcvp.entries.length>0&&wcvp.entries.every(e=>e.asset&&e.asset.type==='van')&&!PHONE.test(JSON.stringify(wcvp.entries)));
 ok('ECVP invents no entries and records a TODO',(ecvp.entries||[]).length===0&&/Gantt/.test(ecvp.todo||'')&&Array.isArray(ecvp.pdfs));
 

@@ -4565,7 +4565,13 @@
    "r2r_cruise_id": "AT50-24",
    "title": "Collaborative Research: Redefining the footprint of deep ocean methane seepage for benthic ecosystems",
    "project": "10.7284/910554",
-   "chief_scientist": "Levin, Lisa"
+   "chief_scientist": "Levin, Lisa",
+   "area_text": "Brazil Basin",
+   "pi": "Kurt Polzin",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:NA159",

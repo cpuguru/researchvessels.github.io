@@ -78,46 +78,6 @@
    "ship_id": "MV-0913"
   },
   {
-   "id": "mfp:unols:2974",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2025-01-01T07:00:00Z",
-   "end": "2025-04-15T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "ports": {
-    "depart": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "arrive": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "via": []
-   },
-   "area_text": "Santa Barbara basin, Santa Barbara CA",
-   "title": "SMORES observatory",
-   "funding": {
-    "agency": "NSF/OTHER",
-    "status": "Funded"
-   },
-   "pi": "Peter Girguis"
-  },
-  {
    "id": "r2r:PS2513",
    "entry_kind": "cruise",
    "asset": {
@@ -511,7 +471,13 @@
    "r2r_cruise_id": "AT50-33",
    "title": "Life After Death: Do Inactive Sulfides Fuel a Unique Ecosystem at the Deep Seafloor?",
    "project": "10.7284/910852",
-   "chief_scientist": "McDermott, Jill"
+   "chief_scientist": "McDermott, Jill",
+   "area_text": "Northwest New Zealand offshore",
+   "pi": "Geoffrey Abers",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:EN727",
@@ -2829,7 +2795,13 @@
    "r2r_cruise_id": "AT50-36",
    "title": "Collaborative Research: Hydrothermal vent systems mediate the formation and fate of refractory aromatic carbon in the deep ocean",
    "project": "10.7284/911198",
-   "chief_scientist": "Wozniak, Andrew"
+   "chief_scientist": "Wozniak, Andrew",
+   "area_text": "Santa Barbara basin, Santa Barbara CA",
+   "pi": "Peter Girguis",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:SKQ202508S",
@@ -4405,46 +4377,6 @@
    "project": "10.7284/911154"
   },
   {
-   "id": "mfp:unols:3987",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantic Explorer"
-   },
-   "start": "2025-05-01T06:00:00Z",
-   "end": "2026-07-31T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Narragansett"
-    },
-    "arrive": {
-     "id": "11110",
-     "raw": "Narragansett"
-    },
-    "via": []
-   },
-   "area_text": "Gulf of Maine and adjacent waters",
-   "title": "EAGER: RadPlastics-GoM",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Erin Black"
-  },
-  {
    "id": "r2r:RC0135",
    "entry_kind": "cruise",
    "asset": {
@@ -5714,46 +5646,6 @@
    "title": "OOI-Station Papa 2025",
    "project": "10.7284/910912",
    "chief_scientist": "Newhall, Kristopher"
-  },
-  {
-   "id": "mfp:unols:2847",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2025-05-20T06:00:00Z",
-   "end": "2025-06-30T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "ports": {
-    "depart": {
-     "id": "8280",
-     "raw": "Norfolk"
-    },
-    "arrive": {
-     "id": "8280",
-     "raw": "Norfolk"
-    },
-    "via": []
-   },
-   "area_text": "Norther U.S. Atlantic Margin",
-   "title": "USAMSeeps-3",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Davide Oppo"
   },
   {
    "id": "r2r:AE2512",
@@ -7134,7 +7026,13 @@
    "r2r_cruise_id": "AT50-38",
    "title": "The Aleutian Arc: Integrated exploration of biodiversity at priority benthic habitats",
    "project": "10.7284/911202",
-   "chief_scientist": "Demopoulos, Amanda"
+   "chief_scientist": "Demopoulos, Amanda",
+   "area_text": "Norther U.S. Atlantic Margin",
+   "pi": "Davide Oppo",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:PS2522",
@@ -11746,47 +11644,6 @@
    "chief_scientist": "Boyar, Anna"
   },
   {
-   "id": "mfp:unols:4433",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2025-09-15T07:00:00Z",
-   "end": "2025-12-31T08:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-14T12:24:31Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "completed",
-   "institution_id": "scripps",
-   "ports": {
-    "depart": {
-     "id": "56280",
-     "raw": "Honolulu"
-    },
-    "arrive": {
-     "id": "56280",
-     "raw": "Honolulu"
-    },
-    "via": []
-   },
-   "area_text": "South of Hawaii",
-   "title": "Kilauea GNSS-A",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Mark Zumberge"
-  },
-  {
    "id": "r2r:SAV-25-10",
    "entry_kind": "cruise",
    "asset": {
@@ -12479,7 +12336,13 @@
    "r2r_cruise_id": "AT50-43",
    "title": "Transit Cruise",
    "project": "10.7284/911499",
-   "chief_scientist": "Barnes, James"
+   "chief_scientist": "Barnes, James",
+   "area_text": "NW Pacific, Axial Volcano",
+   "pi": "Spahr Webb",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:BH25-16",
@@ -13885,7 +13748,13 @@
    "r2r_cruise_id": "AT50-44",
    "title": "LTER: Ecosystem controls and multiple stressors in a coastal upwelling system - CCE IV",
    "project": "10.7284/911295",
-   "chief_scientist": "Stukel, Michael"
+   "chief_scientist": "Stukel, Michael",
+   "area_text": "South of Hawaii",
+   "pi": "Mark Zumberge",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:WS25291",

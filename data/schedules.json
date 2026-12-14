@@ -52,7 +52,7 @@
    "retrieved": "2026-12-14T12:24:31Z",
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
    "entries": 489,
-   "unmatched": 8,
+   "unmatched": 5,
    "todo": null
   },
   {
@@ -369,19 +369,19 @@
   }
  ],
  "counts": {
-  "entries": 10336,
+  "entries": 10333,
   "years": 74,
   "ships": 58,
   "vans": 7,
-  "unmatched": 9,
-  "merged": 534,
+  "unmatched": 6,
+  "merged": 537,
   "by_asset_type": {
-   "ship": 10263,
+   "ship": 10260,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9180,
-   "transit": 969,
+   "cruise": 9175,
+   "transit": 971,
    "deployment": 59,
    "van_transport": 13,
    "van_storage": 1,
@@ -390,10 +390,10 @@
    "shipyard": 18
   },
   "by_status": {
-   "completed": 10220,
+   "completed": 10215,
    "confirmed": 42,
-   "planned": 72,
-   "cancelled": 2
+   "cancelled": 4,
+   "planned": 72
   }
  },
  "years": [
@@ -959,10 +959,10 @@
   },
   {
    "year": "2023",
-   "n": 378,
+   "n": 377,
    "file": "data/schedules/2023.json",
    "by_asset_type": {
-    "ship": 378
+    "ship": 377
    }
   },
   {
@@ -975,28 +975,28 @@
   },
   {
    "year": "2025",
-   "n": 369,
+   "n": 365,
    "file": "data/schedules/2025.json",
    "by_asset_type": {
     "van": 19,
-    "ship": 350
+    "ship": 346
    }
   },
   {
    "year": "2026",
-   "n": 299,
+   "n": 300,
    "file": "data/schedules/2026.json",
    "by_asset_type": {
-    "ship": 293,
+    "ship": 294,
     "van": 6
    }
   },
   {
    "year": "2027",
-   "n": 90,
+   "n": 91,
    "file": "data/schedules/2027.json",
    "by_asset_type": {
-    "ship": 90
+    "ship": 91
    }
   }
  ],
@@ -1135,7 +1135,7 @@
    ]
   },
   "MV-0110": {
-   "n": 542,
+   "n": 553,
    "years": [
     "2008",
     "2009",
@@ -1155,62 +1155,104 @@
     "2023",
     "2024",
     "2025",
-    "2026"
+    "2026",
+    "2027"
    ],
-   "next": [],
+   "next": [
+    {
+     "id": "mfp:unols:7126",
+     "start": "2027-01-01T07:00:00Z",
+     "end": "2027-01-29T07:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "BATS 2027 - 1of12"
+    },
+    {
+     "id": "mfp:unols:7124",
+     "start": "2027-03-01T07:00:00Z",
+     "end": "2027-03-29T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "BATS 2027 - 3of12"
+    },
+    {
+     "id": "mfp:unols:7123",
+     "start": "2027-04-01T06:00:00Z",
+     "end": "2027-04-29T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "BATS 2027 - 4of12"
+    },
+    {
+     "id": "mfp:unols:7122",
+     "start": "2027-05-01T06:00:00Z",
+     "end": "2027-05-29T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "BATS 2027 - 5of12"
+    },
+    {
+     "id": "mfp:unols:6221",
+     "start": "2027-06-01T06:00:00Z",
+     "end": "2027-08-15T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Carbonyls - 1 of 5"
+    }
+   ],
    "recent": [
     {
-     "id": "r2r:AE2608",
-     "start": "2026-03-30",
-     "end": "2026-04-01",
-     "status": "completed",
+     "id": "mfp:unols:5443",
+     "start": "2026-11-17T07:00:00Z",
+     "end": "2026-12-15T07:00:00Z",
+     "status": "confirmed",
      "entry_kind": "cruise",
-     "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)"
+     "title": "Hydro S - 2026 23of24"
     },
     {
-     "id": "r2r:AE2607",
-     "start": "2026-03-18",
-     "end": "2026-03-18",
+     "id": "mfp:unols:7602",
+     "start": "2026-11-16T07:00:00Z",
+     "end": "2026-11-16T07:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "CANCELLED: The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)"
+     "title": "BATS 2026"
     },
     {
-     "id": "r2r:AE2606",
-     "start": "2026-03-08",
-     "end": "2026-03-14",
+     "id": "mfp:unols:2026-11-11",
+     "start": "2026-11-11",
+     "end": "2026-11-11",
      "status": "completed",
-     "entry_kind": "cruise",
-     "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)"
+     "entry_kind": "standby",
+     "title": null
     },
     {
-     "id": "r2r:AE2605",
-     "start": "2026-02-13",
-     "end": "2026-02-16",
+     "id": "mfp:unols:5684",
+     "start": "2026-09-01T06:00:00Z",
+     "end": "2026-11-01T06:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)"
+     "title": "BIOS-SCOPE"
     },
     {
-     "id": "r2r:AE2604",
-     "start": "2026-02-03",
-     "end": "2026-02-08",
+     "id": "mfp:unols:4261",
+     "start": "2026-07-01T07:00:00Z",
+     "end": "2026-08-15T07:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "Constraining the air-sea exchange of inorganic and methylated mercury with high resolution spatial and temporal measurements in the Sargasso Sea"
+     "title": "ICONIC - 4 of 5"
     },
     {
-     "id": "r2r:AE2603",
-     "start": "2026-01-27",
-     "end": "2026-01-29",
+     "id": "mfp:unols:5426",
+     "start": "2026-06-01T06:00:00Z",
+     "end": "2026-06-29T06:00:00Z",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": "The Bermuda Atlantic Time-series Study: Sustained Biogeochemical, Ecosystem and Ocean Change Observations and Linkages in the North Atlantic (Years 31-35)"
+     "title": "BATS 2026 - BATS Val"
     }
    ]
   },
   "MV-0112": {
-   "n": 345,
+   "n": 355,
    "years": [
     "1997",
     "1999",
@@ -1240,10 +1282,76 @@
     "2023",
     "2024",
     "2025",
-    "2026"
+    "2026",
+    "2027"
    ],
-   "next": [],
+   "next": [
+    {
+     "id": "mfp:unols:7505",
+     "start": "2027-02-22T07:00:00Z",
+     "end": "2027-03-12T07:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "ALVIN Eng Dives"
+    },
+    {
+     "id": "mfp:unols:2027-04-01",
+     "start": "2027-04-01",
+     "end": "2027-04-01",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2027-05-15",
+     "start": "2027-05-15",
+     "end": "2027-05-15",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:7666",
+     "start": "2027-06-26",
+     "end": "2027-07-01",
+     "status": "confirmed",
+     "entry_kind": "transit",
+     "title": "Transit Cruise"
+    }
+   ],
    "recent": [
+    {
+     "id": "mfp:unols:7705",
+     "start": "2026-12-11",
+     "end": "2026-12-17",
+     "status": "confirmed",
+     "entry_kind": "transit",
+     "title": "Transit Cruise"
+    },
+    {
+     "id": "mfp:unols:2026-12-10",
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:7041",
+     "start": "2026-11-01T07:00:00Z",
+     "end": "2026-11-14T08:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Costa Rica Wave Glider"
+    },
+    {
+     "id": "mfp:unols:7334",
+     "start": "2026-09-23T01:30:00Z",
+     "end": "2026-09-30T21:00:00Z",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit Cruise"
+    },
     {
      "id": "r2r:AT53-02",
      "start": "2026-08-27",
@@ -1259,38 +1367,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Visual adaptations in hydrothermal vent shrimp and the role in feeding modalities and habitat selection"
-    },
-    {
-     "id": "r2r:AT52",
-     "start": "2026-07-02",
-     "end": "2026-07-22",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Heroic Age Expedition - Exploration of the Quest and Terra Nova Shipwreck Sites"
-    },
-    {
-     "id": "r2r:AT50-47",
-     "start": "2026-04-21",
-     "end": "2026-04-28",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Transit from Shipyard"
-    },
-    {
-     "id": "r2r:AT50-46",
-     "start": "2026-02-04",
-     "end": "2026-02-09",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "STEMSEAS"
-    },
-    {
-     "id": "r2r:AT50-45",
-     "start": "2026-01-08",
-     "end": "2026-02-01",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Collaborative Research: Deployment of Laser Induced Breakdown Spectroscopy System from ROV Jason"
     }
    ]
   },
@@ -4189,7 +4265,7 @@
    ]
   },
   "MV-0913": {
-   "n": 196,
+   "n": 197,
    "years": [
     "2016",
     "2017",
@@ -4558,7 +4634,7 @@
    ]
   },
   "MV-1063": {
-   "n": 268,
+   "n": 269,
    "years": [
     "1993",
     "1994",
@@ -4628,12 +4704,12 @@
      "title": null
     },
     {
-     "id": "mfp:unols:7788",
+     "id": "mfp:unols:7500",
      "start": "2027-04-19",
      "end": "2027-04-27",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Outreach"
+     "status": "cancelled",
+     "entry_kind": "transit",
+     "title": "Transit Cruise"
     }
    ],
    "recent": [
@@ -5476,28 +5552,7 @@
   {
    "source": "mfp",
    "asset_type": "ship",
-   "name_as_published": "RV Atlantis",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "RV Atlantic Explorer",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
    "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Atlantic Explorer",
    "reason": "no unique directory name",
    "programme": "unols"
   },
