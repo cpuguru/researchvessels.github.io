@@ -2169,14 +2169,14 @@ const tableFit=await ev(`(()=>{
     noSideScroll:body.scrollWidth<=body.clientWidth+1,
     sourceIn,
     header:head?getComputedStyle(head).whiteSpace:'',
-    cruise:cruise?getComputedStyle(cruise.querySelector('.mp-cruise-id')||cruise).whiteSpace:'',
+    cruise:cruise?getComputedStyle(cruise.querySelector('.mp-cruise-id')||cruise).overflowWrap:'',
     when:whens[0]?getComputedStyle(whens[0]).whiteSpace:'',
     whenFit,
     wrap:date?getComputedStyle(date).overflowWrap:'',
     headerText:head?head.textContent:''
   };
 })()`);
-ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='nowrap'&&tableFit.when==='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
+ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='anywhere'&&tableFit.when==='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
 await ev(`${P}.clearCruiseBox({history:'replace'})`);
 await click('ly-fleet-noaa');
 await waitFor(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.year==='2024'&&!${P}.S.allYears&&document.getElementById('ly-fleet-noaa').checked`,10000);
@@ -2270,6 +2270,27 @@ const noaaDisc=await ev(`(()=>{
   return {n,drawn,cached,exp:exp.length,outside:exp.filter(r=>!noaa[r.v]).length,atlantis:csv.indexOf('MV-0112')>=0,statusLead:status.indexOf(n.toLocaleString('en-US')+' cruise tracks for 2024')===0,cacheIntact:cached===(X.S.trkRecs||[]).length};
 })()`);
 ok('NOAA with no box counts and exports only NOAA cruises',!!(noaaDisc&&noaaDisc.n>0&&noaaDisc.n===noaaDisc.drawn&&noaaDisc.n===noaaDisc.exp&&noaaDisc.n<noaaDisc.cached&&noaaDisc.outside===0&&!noaaDisc.atlantis&&noaaDisc.statusLead&&noaaDisc.cacheIntact),noaaDisc);
+await nav('map.html?year=2015',800);
+await waitFor(`${P}&&${P}.S.year==='2015'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-154,56,-153,57'),{refit:false,panel:true,history:'replace'})`);
+await waitFor(`${P}.S.boxResult&&${P}.S.boxResult.ready&&(${P}.S.boxResult.rows||[]).some(r=>r.id==='RB1503_LEG2-SAC02041')`,20000);
+if(!(await ev(`!!document.querySelector('#mp-panel-body .mp-cruise-id')&&[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='RB1503_LEG2-SAC02041')`))){
+  await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
+  await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='RB1503_LEG2-SAC02041')`,10000);
+}
+const longId=await ev(`(()=>{
+  const body=document.getElementById('mp-panel-body');
+  const span=[...body.querySelectorAll('.mp-cruise-id')].find(el=>el.textContent==='RB1503_LEG2-SAC02041');
+  if(!span)return {found:false};
+  const td=span.closest('td');
+  const next=td.nextElementSibling;
+  const rects=[...span.getClientRects()];
+  const tr=td.getBoundingClientRect();
+  const nr=next.getBoundingClientRect();
+  const inside=rects.length>0&&rects.every(r=>r.width>0&&r.left>=tr.left-1&&r.right<=tr.right+1&&r.right<=nr.left+1);
+  return {found:true,inside,lines:rects.length,wrap:getComputedStyle(span).overflowWrap,side:body.scrollWidth<=body.clientWidth+1,id:span.textContent};
+})()`);
+ok('the longest cruise id stays inside its cell',!!(longId&&longId.found&&longId.inside&&longId.wrap==='anywhere'&&longId.side&&longId.id==='RB1503_LEG2-SAC02041'),longId);
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))

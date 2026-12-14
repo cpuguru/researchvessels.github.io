@@ -84,13 +84,14 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .mp-cruise-table th,.mp-cruise-table td{padding:.15rem .2rem;vertical-align:top}
 .mp-cruise-table th{white-space:nowrap}
-.mp-cruise-table th:nth-child(1){width:18%}
-.mp-cruise-table th:nth-child(2){width:19%}
+.mp-cruise-table th:nth-child(1){width:27%}
+.mp-cruise-table th:nth-child(2){width:17%}
 .mp-cruise-table th:nth-child(3){width:25%}
 .mp-cruise-table th:nth-child(4){width:19%}
-.mp-cruise-table th:nth-child(5){width:19%}
-.mp-cruise-id{white-space:nowrap}
-.mp-cruise-ship{display:block}
+.mp-cruise-table th:nth-child(5){width:12%}
+.mp-cruise-id{overflow-wrap:anywhere}
+.mp-cruise-ship{display:block;overflow-wrap:break-word}
+.mp-cruise-links a{max-width:100%;overflow-wrap:anywhere}
 .mp-cruise-when{white-space:nowrap}
 .mp-cruise-note,.mp-cruise-links{display:block;overflow-wrap:break-word}
 .mp-cruise-k{display:none}
