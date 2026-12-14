@@ -2023,7 +2023,8 @@
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
-    $('mp-layers-toggle').addEventListener('click',()=>applyDisclosure('layers',$('mp-layers-toggle').getAttribute('aria-expanded')!=='true'));
+    $('mp-layers-toggle').addEventListener('click',()=>applyLayers($('mp-layers-toggle').getAttribute('aria-expanded')!=='true',true));
+    $('mp-layers-close').addEventListener('click',()=>applyLayers(false,true));
     $('mp-legend-toggle').addEventListener('click',()=>applyLegend($('mp-legend-toggle').getAttribute('aria-expanded')!=='true',true));
     $('mp-legend-close').addEventListener('click',()=>applyLegend(false,true));
     const toolsBtn=$('mp-tools-toggle');
@@ -3062,6 +3063,9 @@
     });
     const rel=ev=>{const r=S.map.getCanvasContainer().getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}};
     const cc=S.map.getCanvasContainer();
+    /* A finished drag also emits a click. Swallow that click so a track under the cursor does not replace the cruise list. */
+    let eatClick=false;
+    cc.addEventListener('click',ev=>{if(!eatClick)return;eatClick=false;ev.preventDefault();ev.stopPropagation()},true);
     cc.addEventListener('pointerdown',ev=>{if(!on)return;ev.preventDefault();start=rel(ev);try{cc.setPointerCapture(ev.pointerId)}catch(e){}Object.assign(box.style,{left:start.x+'px',top:start.y+'px',width:'0px',height:'0px'});box.hidden=false});
     cc.addEventListener('pointermove',ev=>{if(!on||!start)return;const p=rel(ev);Object.assign(box.style,{left:Math.min(p.x,start.x)+'px',top:Math.min(p.y,start.y)+'px',width:Math.abs(p.x-start.x)+'px',height:Math.abs(p.y-start.y)+'px'})});
     cc.addEventListener('pointerup',ev=>{
@@ -3079,6 +3083,7 @@
       };
       const norm=normalizeBounds(snapMeridian(c1.lng),south,snapMeridian(c2.lng),north);
       if(!norm){endDrawCopies();setBoxMsg('That box was too small. Try again.');return}
+      eatClick=true;
       seamShift=false;
       setCruiseBox(norm,{refit:true,panel:true});
       setBoxForm(true,{focus:true});
@@ -3178,25 +3183,28 @@
     return {tracks,plat,year,ship,allYears};
   }
   /* ---------- frame, disclosures, boot ---------- */
-  /* Phone: the layers list starts collapsed. mp-open shows that list on a phone. mp-shut hides it on a wider screen. */
-  function applyDisclosure(kind,open){
-    if(kind==='legend'){applyLegend(open,false);return}
+  /* Layers and the legend are bottom-left pop-outs on every width. Both start closed.
+     Opening one closes the other so the panels do not cover each other.
+     mp-open shows a panel. mp-shut hides it. */
+  function applyLayers(open,moveFocus){
     const root=$('mp-layers');
     const btn=$('mp-layers-toggle');
     if(!root||!btn)return;
-    const narrow=window.matchMedia(NARROW).matches;
     btn.setAttribute('aria-expanded',open?'true':'false');
-    root.classList.toggle('mp-open',narrow&&open);
-    root.classList.toggle('mp-shut',!narrow&&!open);
+    root.classList.toggle('mp-open',!!open);
+    root.classList.toggle('mp-shut',!open);
+    if(open)applyLegend(false,false);
+    if(!moveFocus)return;
+    const el=open?($('mp-layers-close')||btn):btn;
+    if(el)el.focus();
   }
-  /* The legend is a corner pop-out on every width, closed until the reader opens it.
-     On a short laptop the layers list is already open down the left side, so an open legend would cover markers. */
   function applyLegend(open,moveFocus){
     const root=$('mp-legend'),btn=$('mp-legend-toggle');
     if(!root||!btn)return;
     btn.setAttribute('aria-expanded',open?'true':'false');
     root.classList.toggle('mp-open',!!open);
     root.classList.toggle('mp-shut',!open);
+    if(open)applyLayers(false,false);
     if(!moveFocus)return;
     const el=open?$('mp-legend-close'):btn;
     if(el)el.focus();
@@ -3211,9 +3219,8 @@
     root.classList.toggle('mp-open',narrow&&!!open);
   }
   function syncDisclosures(){
-    const wide=!window.matchMedia(NARROW).matches;
-    applyDisclosure('layers',wide);
-    applyDisclosure('legend',false);
+    applyLayers(false,false);
+    applyLegend(false,false);
     applyTools(false);
   }
   /* On a laptop, size the title, map, and Daily positions block to the visible viewport so the playback bar
@@ -3301,10 +3308,13 @@
       const form=$('mp-box-form');
       if(form&&!form.hidden&&form.contains(document.activeElement)){setBoxForm(false);return}
       const legendOpen=$('mp-legend-toggle').getAttribute('aria-expanded')==='true';
+      const layersOpen=$('mp-layers-toggle').getAttribute('aria-expanded')==='true';
       if(legendOpen&&$('mp-legend').contains(document.activeElement)){applyLegend(false,true);return}
+      if(layersOpen&&$('mp-layers').contains(document.activeElement)){applyLayers(false,true);return}
       if(!$('mp-panel').hidden){closePanel();return}
       if(form&&!form.hidden){setBoxForm(false);return}
-      if(legendOpen)applyLegend(false,true);
+      if(legendOpen){applyLegend(false,true);return}
+      if(layersOpen)applyLayers(false,true);
     });
     /* Both themes use the same Blue Marble style. Theme still restyles the page chrome. */
     document.addEventListener('rv-theme',()=>{const want=STYLE_KEY;if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(basemapStyle(),{diff:false})}});

@@ -472,7 +472,7 @@ def render_html(data) -> str:
  </div>
  <form class="mp-search mx-auto" role="search" id="mp-search-form" autocomplete="off">
   <label class="visually-hidden" for="mp-q">Find a ship by name, IMO or MMSI</label>
-  <div class="input-group input-group-lg shadow-sm">
+  <div class="input-group shadow-sm">
    <span class="input-group-text" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M11.7 10.3a6.5 6.5 0 1 0-1.4 1.4l3.6 3.6 1.4-1.4-3.6-3.6zM6.5 11a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></span>
    <input class="form-control" id="mp-q" type="search" placeholder="Find a ship: name, IMO or MMSI" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mp-results" aria-describedby="mp-q-help" disabled>
   </div>
@@ -483,23 +483,51 @@ def render_html(data) -> str:
 <div class="mp-stage" id="mp-stage">
 <div class="mp-wrap flex-grow-1" id="mp-wrap">
  <div id="map" class="mp-map" role="region" aria-label="Map of research ship positions and cruise tracks for the selected year. Hover a marker to see the ship name; click it for details. The search box and the ship list below the map give the same information without a pointer."></div>
+ <div class="mp-corner" id="mp-corner">
+ <div class="mp-corner-bar">
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Legend</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body">Layers</button>
+ </div>
  <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
-  <div class="card-body p-2">
-   <div class="d-flex align-items-center gap-1">
-    <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Legend</button>
-    <button type="button" class="btn-close ms-auto mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
+  <div class="card-body p-2 mp-legend-body" id="mp-legend-body">
+   <div class="d-flex align-items-start gap-1 mp-pop-head">
+    <h2 class="h6 mb-0" id="mp-legend-title">Marker shape and color: position age</h2>
+    <button type="button" class="btn-close ms-auto flex-shrink-0 mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
    </div>
-   <div id="mp-legend-body" class="mp-legend-body">
-    <h2 class="h6 mb-1 mt-1" id="mp-legend-title">Marker shape and color: position age</h2>
-    <ul class="list-unstyled mb-1" id="mp-legend-list">
+   <ul class="list-unstyled mb-1 mt-1" id="mp-legend-list">
      <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position ({e(recent_lbl)}) <span class="text-body-secondary" data-count="r"></span></li>
      <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
      <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
      <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
     </ul>
     <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
-   </div>
   </div>
+ </div>
+ <div class="card mp-layers shadow-sm mp-shut" id="mp-layers">
+  <div class="card-body p-2 mp-layers-body" id="mp-layers-body">
+   <div class="d-flex align-items-center gap-1 mp-pop-head">
+    <h2 class="h6 mb-0">Layers</h2>
+    <button type="button" class="btn-close ms-auto flex-shrink-0 mp-layers-close" id="mp-layers-close" aria-label="Close layers"></button>
+   </div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ships" checked><label class="form-check-label" for="ly-ships">Vessel positions</label></div>
+   <div class="ms-4 small">
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-home" checked><label class="form-check-label" for="ly-home">Ships with no position, at home port</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-retired"><label class="form-check-label" for="ly-retired">Include retired ships</label></div>
+   </div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ais" checked><label class="form-check-label" for="ly-ais">Worldwide AIS, 2021 to 2025</label></div>
+   <hr class="my-1">
+   <p class="small text-body-secondary mb-1">Add one at a time:</p>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-depth"><label class="form-check-label" for="ly-depth">Ocean depth (GEBCO_2026)</label></div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-tracks" checked><label class="form-check-label" for="ly-tracks">Cruise tracks (R2R / NCEI)</label></div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
+   <div class="ms-4 small" id="ly-plat-types">
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
+   </div>
+   <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
+  </div>
+ </div>
  </div>
  <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
   <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
@@ -521,31 +549,6 @@ def render_html(data) -> str:
   <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>
  </div>
  <div class="mp-dock-toggles">
- <div class="card mp-layers shadow-sm" id="mp-layers">
-  <div class="card-body p-2">
-   <button class="btn btn-sm btn-outline-secondary w-100 mb-1" type="button" id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body">Layers</button>
-   <div id="mp-layers-body" class="mp-layers-body">
-    <h2 class="h6 mb-1">Layers</h2>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ships" checked><label class="form-check-label" for="ly-ships">Vessel positions</label></div>
-    <div class="ms-4 small">
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-home" checked><label class="form-check-label" for="ly-home">Ships with no position, at home port</label></div>
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-retired"><label class="form-check-label" for="ly-retired">Include retired ships</label></div>
-    </div>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ais" checked><label class="form-check-label" for="ly-ais">Worldwide AIS, 2021 to 2025</label></div>
-    <hr class="my-1">
-    <p class="small text-body-secondary mb-1">Add one at a time:</p>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-depth"><label class="form-check-label" for="ly-depth">Ocean depth (GEBCO_2026)</label></div>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-tracks" checked><label class="form-check-label" for="ly-tracks">Cruise tracks (R2R / NCEI)</label></div>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
-    <div class="ms-4 small" id="ly-plat-types">
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
-     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
-    </div>
-    <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
-   </div>
-  </div>
- </div>
  <div class="mp-tools shadow-sm" id="mp-tools">
   <button type="button" class="btn btn-sm btn-outline-secondary mp-tools-toggle" id="mp-tools-toggle" aria-expanded="false" aria-controls="mp-tools-body">Map tools</button>
   <div id="mp-tools-body" class="mp-tools-body">
@@ -640,6 +643,7 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
+    check("layers button starts closed beside legend", 'id="mp-corner"' in page and 'id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body"' in page and 'id="mp-legend-toggle" aria-expanded="false"' in page and 'input-group-lg' not in page and 'form-control-lg' not in page and 'id="mp-layer-status"' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden' in page and 'aria-label="Close coordinates"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
