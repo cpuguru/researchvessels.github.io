@@ -77,7 +77,7 @@ ok('interactive and generated vessel pages have a Suggest a correction link',
   &&vesselHtml.includes('RV.submitHref(id)')
   &&appJs.includes("submitHref=id=>'operators.html?vessel='")
   &&genHtml.includes('id="rv-submit-correct"')
-  &&genHtml.includes('href="/operators.html?vessel=MV-0112#submit"')
+  &&genHtml.includes('href="/operators.html?vessel=MV-0112#update-h"')
   &&genHtml.includes('Suggest a correction'));
 
 fs.mkdirSync(SHOTS,{recursive:true});
@@ -267,7 +267,7 @@ const vLink=await ev(`(()=>{
 })()`);
 ok('interactive Atlantis page links to the operators form with vessel prefill and does not load Turnstile',
   vLink&&vLink.ok&&vLink.text==='Suggest a correction'
-  &&vLink.href==='operators.html?vessel=MV-0112#submit'
+  &&vLink.href==='operators.html?vessel=MV-0112#update-h'
   &&vLink.turnstile===false,vLink);
 
 await nav('vessels/MV-0112.html',2000);
@@ -276,7 +276,7 @@ const gLink=await ev(`(()=>{
   return {ok:!!a,href:a&&a.getAttribute('href'),text:a&&a.textContent};
 })()`);
 ok('generated Atlantis page has the Suggest a correction link',
-  gLink&&gLink.ok&&gLink.href==='/operators.html?vessel=MV-0112#submit'&&gLink.text==='Suggest a correction',gLink);
+  gLink&&gLink.ok&&gLink.href==='/operators.html?vessel=MV-0112#update-h'&&gLink.text==='Suggest a correction',gLink);
 
 await nav('operators.html?id=MV-0423&expand=all',2500);
 const stillExpand=await ev(`(()=>{

@@ -1092,6 +1092,35 @@
   form.addEventListener('input',drop);
   form.addEventListener('change',drop);
  }
+ function partTitle(id){
+  const sec=SECTIONS.find(s=>s.id===id);
+  if(sec)return sec.title;
+  return CARD_TITLE[id]||id;
+ }
+ function joinTitles(names){
+  if(names.length<=1)return names[0]||'';
+  if(names.length===2)return names[0]+' and '+names[1];
+  return names.slice(0,-1).join(', ')+', and '+names[names.length-1];
+ }
+ function editedUnticked(){
+  const dirty={};
+  FIELDS.forEach(f=>{
+   const row=st.fields[f.id];
+   if(row&&row.value.trim()!==(row.base||''))dirty[f.sec]=true;
+  });
+  CARD_TYPES.forEach(t=>{
+   if(st.removed[t].length||st.cards[t].some(c=>!sameCard(c)))dirty[t]=true;
+  });
+  const pub=st.contacts.filter(c=>c.email||c.url).map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
+  const old=st.contactBase.map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
+  if(JSON.stringify(pub)!==JSON.stringify(old))dirty['core-contacts']=true;
+  return PARTS.filter(id=>dirty[id]&&!included(id)).map(partTitle);
+ }
+ function pendingIncludeSentence(names){
+  const list=joinTitles(names);
+  if(names.length===1)return 'You edited '+list+', but Include is not ticked for that section. Tick Include this section to put the edit in the suggestion.';
+  return 'You edited '+list+', but Include is not ticked for those sections. Tick Include this section for each one to put the edits in the suggestion.';
+ }
  function preview(){
   if(!st)return;
   sync();
@@ -1108,7 +1137,15 @@
   const cs=changeSet(plan,equip);
   const n=plan.changes.length+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0);
   const diff=document.getElementById('diff');if(!diff)return;
-  if(!n&&!st.review.confirm){diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));return}
+  if(!n&&!st.review.confirm){
+   const pending=editedUnticked();
+   if(pending.length){
+    diff.replaceChildren(h('p',{class:'text-body-secondary mb-0',id:'core-pending-include'},pendingIncludeSentence(pending)));
+    return;
+   }
+   diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));
+   return;
+  }
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
   const pre=h('pre',{class:'rv-code',id:'change-json'});pre.textContent=JSON.stringify(cs,null,2);
   const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');

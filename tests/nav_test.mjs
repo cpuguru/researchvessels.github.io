@@ -12,7 +12,7 @@ const GROUPS={
   navShips:{menu:'navShipsMenu',items:[['Vessels','vessels.html'],['Fleet','fleet.html'],['Uncrewed','uncrewed.html'],['Platforms','platforms.html'],['Institutions','institutions.html'],['Lab vans','vans.html']]},
   navScientists:{menu:'navScientistsMenu',items:[['Get ship time','ship-time.html'],['Cruise schedules','schedule.html'],['Equipment search','equipment-search.html'],['Manuals','manuals.html']]},
   navTechnicians:{menu:'navTechniciansMenu',items:[['Manuals','manuals.html'],['Equipment search','equipment-search.html'],['Data standards','data-standards.html'],['Lab vans','vans.html'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
-  navOperators:{menu:'navOperatorsMenu',items:[['Operator portal','operators.html'],['Submit or correct a vessel','operators.html#submit'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
+  navOperators:{menu:'navOperatorsMenu',items:[['Operator portal','operators.html'],['Submit or correct a vessel','operators.html#update-h'],['Uncrewed Vehicle Condition Form','vehicle_condition_form.html']]},
   navAbout:{menu:'navAboutMenu',items:[['About','about.html'],['How to use this site','guide.html'],['Resources','resources.html'],['Data standards','data-standards.html'],['FAQ','faq.html'],['Data freshness','data-freshness.html']]}
 };
 const GROUP_LABEL={navShips:'Ships',navScientists:'For scientists',navTechnicians:'For technicians',navOperators:'For operators',navAbout:'About'};
@@ -90,7 +90,7 @@ const PAGES=[
   ['data-freshness.html','About','Data freshness',2500],
   ['map.html','Map/Tracks',null,6000],
   ['operators.html','For operators','Operator portal',2500],
-  ['operators.html#submit','For operators','Operator portal',2500],
+  ['operators.html#update-h','For operators','Operator portal',2500],
   ['vehicle_condition_form.html','For operators','Uncrewed Vehicle Condition Form',2500]
 ];
 
@@ -111,9 +111,9 @@ for(const [pg,current,child,wait] of PAGES){
       return !r.cur&&r.items.some(i=>i.t===child&&i.active&&i.cur==='page');
     });
     ok(pg+': '+want.join(' and ')+' trigger(s) active and '+child+' is aria-current=page',marks&&got.length===want.length&&want.every(l=>got.includes(l)),{want,got,n});
-    if(pg==='operators.html'||pg==='operators.html#submit'){
+    if(pg==='operators.html'||pg==='operators.html#update-h'){
       const ops=groupRow(n,'For operators');
-      const submit=ops&&ops.items.find(i=>i.href==='operators.html#submit');
+      const submit=ops&&ops.items.find(i=>i.href==='operators.html#update-h');
       ok(pg+': Submit hash link is in the Operators menu and is not aria-current',submit&&submit.t==='Submit or correct a vessel'&&!submit.active&&!submit.cur,submit);
     }
   }else{
