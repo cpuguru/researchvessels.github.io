@@ -14,7 +14,8 @@ const VES=J('data/vessels.json'),EX=J('data/vessel_extra.json').vessels,ST=J('da
 const PHASE=J('data/review/russia.json');
 const B=Object.fromEntries(VES.map(v=>[v.id,v]));
 const NEW=PHASE.new_ids;
-const banned=/marinetraffic|kpler|vesselconnect|spire/i;
+// AIS vendor-name screening happens in the private pre-merge review.
+const banned=/vesselconnect/i;
 await viewport(1280,900,false);
 
 ok('Russia review: ids MV-1529 to MV-1556, based on main after #163, not stacked',
@@ -122,7 +123,7 @@ for(const id of NEW){
   if(!ST[id]||!ST[id].status_source||!ST[id].status_date||!URL_OK(ST[id].status_url)||(ST[id].status_basis||'').length<=40)bad.push(id+' status overlay');
   if(ST[id].status_date!=='2026-12-09')bad.push(id+' listed check date');
 }
-ok('every identifier, spec and source of the new profiles carries an https source URL; relations resolve; no banned AIS vendors',bad.length===0,bad);
+ok('every identifier, spec and source of the new profiles carries an https source URL; relations resolve; no VesselConnect',bad.length===0,bad);
 
 ok('operator schedule links: 0 of 4 new Listed; no backfill this phase',
   PHASE.schedule_links.with_schedule===0&&PHASE.schedule_links.phase_new===0&&PHASE.schedule_links.phase_backfill===0

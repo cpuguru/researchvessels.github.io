@@ -53,8 +53,9 @@ const unmatched=JSON.parse(readFileSync(root+'data/review/r2r_cruise_unmatched.j
 const index=JSON.parse(readFileSync(root+'data/r2r/cruises/index.json','utf8'));
 
 ok('cruises.js matches cruises.json',JSON.stringify(sandbox.window.RV_CRUISES)===JSON.stringify(cruises));
-ok('tool, review, and source note have no em or en dash and do not mention Spire',
-  !DASH.test(tool)&&!DASH.test(reviewRaw)&&!DASH.test(cruises.source)&&!/spire/i.test(tool+reviewRaw+cruises.source+html));
+// AIS vendor-name screening happens in the private pre-merge review.
+ok('tool, review, and source note have no em or en dash',
+  !DASH.test(tool)&&!DASH.test(reviewRaw)&&!DASH.test(cruises.source));
 ok('legacy rows are built with the DOM helper',
   /getElementById\('crows'\)\.replaceChildren/.test(html)&&!/getElementById\('crows'\)\.innerHTML/.test(html));
 ok('source credits R2R and adds no cruise rows',

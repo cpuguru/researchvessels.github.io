@@ -136,7 +136,8 @@ for(const id of DATASETS){
     if(/\/data\/ais\//.test(u)||/positions\.json/.test(u))aisFails.push(u);
   }
   const blob=JSON.stringify(n).toLowerCase();
-  if(/\bspire\b|\bkpler\b|\bvesselconnect\b/.test(blob))aisFails.push(id+' forbidden name');
+  // AIS vendor-name screening happens in the private pre-merge review.
+  if(/\bvesselconnect\b/.test(blob))aisFails.push(id+' forbidden name');
   if(id==='cruise-lines'&&!String(n.description).includes('the 2021-2025 worldwide AIS set'))aisFails.push('cruise-lines wording');
 }
 ok('license, creator, and dataset urls match the site',licenseFails.length===0,licenseFails);

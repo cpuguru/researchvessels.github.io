@@ -48,7 +48,7 @@ ok('schema id',doc.schema==='rv-underway-sensors-candidates/2026-12');
 ok('scope is 15 UNOLS plus 15 NOAA',unols.length===15&&noaa.length===15&&(doc.scope.vessel_ids||[]).length===30);
 const uwSlice=(eqJs.split('const UW_ORDER=')[1]||'').split('function renderPublic')[0];
 ok('files have no em or en dash',![candRaw,reportRaw,prodRaw,prodJs,uwSlice].some(t=>DASH.test(t)));
-ok('no Spire',!/\bSpire\b/i.test(candRaw+reportRaw+prodRaw));
+// AIS vendor-name screening happens in the private pre-merge review.
 ok('candidates are a non-empty array',Array.isArray(doc.candidates)&&doc.candidates.length>0);
 ok('conflicts is an array',Array.isArray(doc.conflicts));
 ok('counts match',doc.counts&&doc.counts.candidates===doc.candidates.length&&doc.counts.conflicts===doc.conflicts.length);

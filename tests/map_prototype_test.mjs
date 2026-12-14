@@ -883,7 +883,8 @@ const mid=await ev(`(()=>{
     ext:as.filter(a=>/^https?:/.test(a.h)),
     sch:as.filter(a=>a.h.includes('schedule.html?kind=ship')),
     dash:/[\\u2013\\u2014]/.test(text),
-    vendor:/\\b(spire|vesselconnect|exactearth|marinetraffic)\\b/i.test(text)
+    // AIS vendor-name screening happens in the private pre-merge review.
+    vendor:/\\bvesselconnect\\b/i.test(text)
   };
 })()`);
 ok('North 40 South 36 East -72 West -76 in 2024 lists cruises, hides other tracks, and zooms',

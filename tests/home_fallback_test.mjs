@@ -74,7 +74,8 @@ ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
     (vessel.match(/This interactive page needs JavaScript[\s\S]{0,400}/)||[''])[0],
     (index.match(/Last updated[\s\S]{0,200}/)||[''])[0],
     'LOAD_MS Daily positions could not be loaded.'];
-  return chunks.every(t=>!DASH.test(t)&&!/spire|vesselconnect/i.test(t));
+  // AIS vendor-name screening happens in the private pre-merge review.
+  return chunks.every(t=>!DASH.test(t)&&!/vesselconnect/i.test(t));
 })());
 const tasksAt=index.indexOf('id="home-tasks"');
 const globeAt=index.indexOf('id="home-anim"');

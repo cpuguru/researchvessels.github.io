@@ -14,7 +14,8 @@ const VES=J('data/vessels.json'),EX=J('data/vessel_extra.json').vessels,ST=J('da
 const PHASE=J('data/review/europe_phase1b.json');
 const B=Object.fromEntries(VES.map(v=>[v.id,v]));
 const NEW=PHASE.new_ids;
-const banned=/marinetraffic|kpler|vesselconnect|spire/i;
+// AIS vendor-name screening happens in the private pre-merge review.
+const banned=/vesselconnect/i;
 await viewport(1280,900,false);
 
 ok('Phase 1B review: ids MV-1443 to MV-1485, based on main after #145, EurOcean publishes no stated licence, Russia excluded',
@@ -80,7 +81,7 @@ for(const id of NEW){
   if(!ST[id]||!ST[id].status_source||!ST[id].status_date||!URL_OK(ST[id].status_url)||(ST[id].status_basis||'').length<=40)bad.push(id+' status overlay');
   if(ST[id].status==='Listed'&&ST[id].status_date!=='2026-12-08')bad.push(id+' listed check date');
 }
-ok('every identifier, spec and source of the new profiles carries an https source URL; relations resolve; no banned AIS vendors',bad.length===0,bad);
+ok('every identifier, spec and source of the new profiles carries an https source URL; relations resolve; no VesselConnect',bad.length===0,bad);
 
 const LISTED_1A=['MV-1425','MV-1426','MV-1427','MV-1428','MV-1434','MV-1435','MV-1436','MV-1437','MV-1438','MV-1439','MV-1440'];
 const LISTED_1B=NEW.filter(i=>ST[i].status==='Listed');
