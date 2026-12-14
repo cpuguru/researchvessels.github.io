@@ -813,6 +813,87 @@ const layersOpen=await ev(`document.getElementById('mp-layers-toggle').getAttrib
 ok('1024x768: Showing sits below the map with Layers and the details sheet open',!!(layersOpen&&row&&row.full&&!row.overflow&&row.wide&&row.between&&row.clear&&!row.covered),row);
 if(await ev(`document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-tools-toggle');await sleep(120)}
 await shot('showing_1024_layers_details.png',false);
+const detailsClear=()=>ev(`(()=>{
+  const R=el=>{if(!el)return null;const r=el.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
+  const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+  const onScreen=a=>a&&a.w>2&&a.h>2&&a.t>=-1&&a.l>=-1&&a.b<=window.innerHeight+1&&a.r<=window.innerWidth+1;
+  const covered=(el)=>{
+    const r=el.getBoundingClientRect();
+    if(r.width<2||r.height<2)return true;
+    const pts=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4],[(r.left+r.right)/2,(r.top+r.bottom)/2]];
+    return pts.some(([x,y])=>{
+      if(x<0||y<0||x>window.innerWidth||y>window.innerHeight)return true;
+      const n=document.elementFromPoint(x,y);
+      return !(n&&el.contains(n));
+    });
+  };
+  const year=document.getElementById('map-year');
+  const prev=document.getElementById('map-year-prev');
+  const next=document.getElementById('map-year-next');
+  const read=document.getElementById('map-year-value');
+  const tools=document.getElementById('mp-tools');
+  const draw=document.getElementById('mp-draw');
+  const panel=document.getElementById('mp-panel');
+  const legend=document.getElementById('mp-legend');
+  const layers=document.getElementById('mp-layers');
+  const yr=R(year),pr=R(prev),nr=R(next),rr=R(read),tr=R(tools),pan=R(panel),lg=R(legend),ly=R(layers);
+  const legendBox=legend.classList.contains('mp-shut')?{t:0,b:0,l:0,r:0,h:0,w:0}:lg;
+  const yearClear=onScreen(yr)&&onScreen(pr)&&onScreen(nr)&&onScreen(rr)&&!hit(yr,pan)&&!hit(pr,pan)&&!hit(nr,pan)&&!hit(rr,pan)&&!hit(yr,legendBox)&&!hit(yr,ly)&&!hit(yr,tr)&&!covered(prev)&&!covered(next)&&!covered(read)&&!prev.disabled&&!next.disabled;
+  const toolsClear=onScreen(tr)&&tr.w>8&&!hit(tr,legendBox)&&!hit(tr,ly)&&!hit(tr,pan)&&!hit(tr,yr)&&!covered(draw);
+  return {yearClear,toolsClear,yr,pr,nr,tr,pan,lg,ly,draw:draw.textContent};
+})()`);
+for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1280,800,false,'1280x800'],[1024,768,false,'1024x768'],[768,1024,false,'768x1024'],[390,844,true,'390x844'],[390,667,true,'390x667']]){
+  await viewport(w,h,mobile);
+  await nav('map.html?year=2020&ship=MV-0913',800);
+  await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&!document.getElementById('mp-panel').hidden`,40000);
+  await openLegend();
+  if(mobile&&await ev(`document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-tools-toggle');await sleep(150)}
+  await ev(`document.getElementById('map-year').scrollIntoView({block:'center',inline:'nearest'})`);
+  await sleep(250);
+  let clear=await detailsClear();
+  ok(name+': year control stays fully usable with details and the legend open',!!(clear&&clear.yearClear),clear);
+  await ev(`document.getElementById('mp-draw').scrollIntoView({block:'center',inline:'nearest'})`);
+  await sleep(250);
+  clear=await detailsClear();
+  ok(name+': Map tools stay clear of the legend and Layers with details open',!!(clear&&clear.toolsClear),clear);
+  if(w===768&&h===1024)await shot('details_clear_768_legend.png',false);
+  if(w===1024&&h===768)await shot('details_clear_1024_legend.png',false);
+  if(w===390&&h===667)await shot('details_clear_390x667.png',false);
+}
+const dateSourceClear=()=>ev(`(()=>{
+  const hit=(a,b)=>a&&b&&a.width>1&&b.width>1&&!(a.right<b.left+1||a.left>b.right-1||a.bottom<b.top+1||a.top>b.bottom-1);
+  const rows=[...document.querySelectorAll('#mp-panel-body .mp-cruise-table tbody tr')];
+  let dates=0,overlap=0,sample=null;
+  for(const row of rows){
+    const cells=row.querySelectorAll('td');
+    const date=cells[2],source=cells[3];
+    if(!date||!source)continue;
+    const src=source.getBoundingClientRect();
+    const whens=[...date.querySelectorAll('.mp-cruise-when')];
+    for(const el of whens){
+      const r=el.getBoundingClientRect();
+      if(r.width<2)continue;
+      dates++;
+      if(hit(r,src)){overlap++;if(!sample)sample={date:(el.textContent||'').slice(0,24),dl:Math.round(r.left),dr:Math.round(r.right),sl:Math.round(src.left),sr:Math.round(src.right)}}
+    }
+  }
+  const panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const stacked=getComputedStyle(document.querySelector('#mp-panel-body .mp-cruise-table td')||document.body).display==='block';
+  return {dates,overlap,sample,stacked,rows:rows.length,panelW:Math.round(panel.width)};
+})()`);
+for(const [w,h,name] of [[768,1024,'768x1024'],[1024,768,'1024x768']]){
+  await viewport(w,h,false);
+  await nav('map.html?year=2024',800);
+  await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
+  await ev(`${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:true,userSearch:true,history:'skip'})`);
+  await waitFor(`!document.getElementById('mp-panel').hidden&&document.querySelectorAll('#mp-panel-body .mp-cruise-when').length>0`,40000);
+  await ev(`document.querySelector('#mp-panel-body .mp-cruise-table').scrollIntoView({block:'center',inline:'nearest'})`);
+  await sleep(250);
+  const fit=await dateSourceClear();
+  ok(name+': area result dates do not overlap Source',!!(fit&&fit.dates>0&&fit.overlap===0),fit);
+  if(w===768)await shot('details_area_768.png',false);
+  if(w===1024)await shot('details_area_1024.png',false);
+}
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
 await viewport(1440,900,false);await sleep(150);
