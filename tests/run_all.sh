@@ -40,6 +40,7 @@ python3 tools/build_track_years.py --self-test && python3 tools/build_track_year
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
 python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
 python3 tools/build_map_prototype.py --self-test && python3 tools/build_map_prototype.py --check || { echo "map prototype check failed"; exit 1; }
+python3 tools/build_fleet_memberships.py --self-test && python3 tools/build_fleet_memberships.py --check || { echo "fleet memberships check failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
 run r2r_primary_test BASE=$B timeout 900 node tests/r2r_primary_test.mjs
 run review_test BASE=$B timeout 1200 node tests/review_test.mjs
@@ -70,6 +71,7 @@ run platform_stage_2_test timeout 60 node tests/platform_stage_2_test.mjs
 run platform_stage_3_test timeout 60 node tests/platform_stage_3_test.mjs
 run platform_pr100_leftovers_test timeout 60 node tests/platform_pr100_leftovers_test.mjs
 run fleet_filter_test BASE=$B XBASE=$X timeout 600 node tests/fleet_filter_test.mjs
+run fleet_groups_test timeout 60 node tests/fleet_groups_test.mjs
 run equipment_filter_test BASE=$B timeout 600 node tests/equipment_filter_test.mjs
 run r2r_device_type_test timeout 60 node tests/r2r_device_type_test.mjs
 run manuals_test timeout 60 node tests/manuals_test.mjs
