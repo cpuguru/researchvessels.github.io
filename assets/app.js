@@ -6,7 +6,7 @@
   const SHIPS=[['vessels.html','Vessels'],['fleet.html','Fleet'],['uncrewed.html','Uncrewed'],['platforms.html','Platforms'],['institutions.html','Institutions'],['vans.html','Lab vans']];
   const SCIENTISTS=[['ship-time.html','Get ship time'],['schedule.html','Cruise schedules'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
-  const OPERATORS=[['operators.html','Operator portal'],['operators.html#submit','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
+  const OPERATORS=[['operators.html','Operator portal'],['operators.html#update-h','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const ABOUT=[['about.html','About'],['guide.html','How to use this site'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ'],['data-freshness.html','Data freshness']];
   const TOP=[
     ['index.html','Home'],
@@ -186,7 +186,7 @@
   const extAttrs=u=>isExternalHref(u)?' target="_blank" rel="noopener"':'';
   const vesselHref=id=>'/vessels/'+encodeURIComponent(id==null?'':String(id))+'.html';
   const operatorsHref=id=>'operators.html?id='+encodeURIComponent(id==null?'':String(id));
-  const submitHref=id=>'operators.html?vessel='+encodeURIComponent(id==null?'':String(id))+'#submit';
+  const submitHref=id=>'operators.html?vessel='+encodeURIComponent(id==null?'':String(id))+'#update-h';
   const nceiHref=(text,start,end,bbox)=>{
     // Omit the link when there is no search text: NCEI's /all?text= (empty) is a 404.
     const qtext=(text==null?'':String(text)).trim();

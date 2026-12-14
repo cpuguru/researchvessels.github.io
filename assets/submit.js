@@ -385,10 +385,39 @@ function loadTurnstile(){
  document.head.appendChild(s);
 }
 
+function queryChoice(){
+ let idRaw=null,vesselRaw=null;
+ try{
+  const q=new URLSearchParams(location.search);
+  if(q.has('id'))idRaw=q.get('id');
+  if(q.has('vessel'))vesselRaw=q.get('vessel');
+ }catch(err){idRaw=null;vesselRaw=null}
+ const hasId=idRaw!=null&&trimField(idRaw)!=='';
+ const hasVessel=vesselRaw!=null&&trimField(vesselRaw)!=='';
+ if(!hasId&&!hasVessel)return {missing:false,id:''};
+ const ids=[];
+ if(hasId)ids.push(resolveVessel(idRaw));
+ if(hasVessel)ids.push(resolveVessel(vesselRaw));
+ if(ids.some(id=>!id))return {missing:true,id:''};
+ if(ids.length===2&&ids[0]!==ids[1])return {missing:true,id:''};
+ return {missing:false,id:ids[0]};
+}
+/* The spec-sheet input is built after this script runs. Retry once it exists. */
+function applySpecVessel(id){
+ const pdfInp=$('rv-specform-vessel');
+ if(!pdfInp)return false;
+ if(!id||pdfInp.value)return true;
+ const label=labelForId(id);
+ if(!label)return true;
+ pdfInp.value=label;
+ pdfInp.dispatchEvent(new Event('input',{bubbles:true}));
+ pdfInp.dispatchEvent(new Event('change',{bubbles:true}));
+ return true;
+}
 function prefillFromQuery(){
- const raw=window.RV&&RV.qs?RV.qs('vessel'):new URLSearchParams(location.search).get('vessel');
- const id=resolveVessel(raw||'');
- if(!id)return id;
+ const choice=queryChoice();
+ if(choice.missing||!choice.id)return '';
+ const id=choice.id;
  const listed=$('rv-submit-kind-listed');
  if(listed){
   listed.checked=true;
@@ -399,12 +428,7 @@ function prefillFromQuery(){
   inp.value=labelForId(id);
   inp.dispatchEvent(new Event('input',{bubbles:true}));
  }
- const pdfInp=$('rv-specform-vessel');
- if(pdfInp&&!pdfInp.value){
-  pdfInp.value=labelForId(id);
-  pdfInp.dispatchEvent(new Event('input',{bubbles:true}));
-  pdfInp.dispatchEvent(new Event('change',{bubbles:true}));
- }
+ if(!applySpecVessel(id))setTimeout(function(){applySpecVessel(id)},0);
  return id;
 }
 

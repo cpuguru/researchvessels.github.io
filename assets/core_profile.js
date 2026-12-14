@@ -962,6 +962,30 @@
   return !!(plan.profile.length||plan.added.length||plan.changed.length||plan.removed.length||plan.contacts||st.review.confirm);
  }
  function numOrNull(s){if(!str(s).trim())return null;const n=Number(s);return isFinite(n)?n:null}
+ function storedUnit(id){
+  if(id==='speed_cruise_kn')return 'kn';
+  if(id==='endurance_days')return 'd';
+  if(id==='range_nm')return 'nmi';
+  if(id==='len'||id==='beam'||id==='draft')return 'm';
+  return null;
+ }
+ function displayFactor(unit){
+  if(unit==='kn')return KN;
+  if(unit==='nmi')return NM;
+  if(unit==='d')return DAY;
+  if(unit==='m')return 1;
+  return null;
+ }
+ /* Same rounding as equipment.js fmtQ: SI value divided by the display-unit factor. */
+ function profileText(cell){
+  if(!cell||cell.value==null||cell.value==='')return '(blank)';
+  if(typeof cell.value!=='number'||!isFinite(cell.value))return str(cell.value);
+  const fac=displayFactor(cell.display_unit);
+  const x=cell.value/(fac==null?1:fac);
+  const r=Math.abs(x)>=100?Math.round(x):Math.round(x*100)/100;
+  const u=cell.display_unit==='m2'?'m²':cell.display_unit==='m3'?'m³':cell.display_unit==='ft2'?'ft²':(cell.display_unit||'');
+  return r.toLocaleString('en')+(u?' '+u:'');
+ }
 
  function buildPlan(){
   const changes=[];const core={};const confirmed=[];
@@ -1016,7 +1040,10 @@
    if(text){profile.push({field:pkey,old:ov?{value:ov}:null,new:nv?{value:nv}:null});return}
    const si=nv===''?null:Math.round(Number(nv)*(fac||1)*1e6)/1e6;
    const oldSi=ov===''?null:Math.round(Number(ov)*(fac||1)*1e6)/1e6;
-   profile.push({field:pkey,old:oldSi==null?null:{value:oldSi,display_unit:f.id==='speed_cruise_kn'?'kn':f.id==='endurance_days'?'d':f.id==='range_nm'?'nmi':f.id==='len'||f.id==='beam'||f.id==='draft'?'m':null},new:si==null?null:{value:si,display_unit:f.id==='speed_cruise_kn'?'kn':f.id==='endurance_days'?'d':f.id==='range_nm'?'nmi':f.id==='len'||f.id==='beam'||f.id==='draft'?'m':null}});
+   /* value is SI (m/s, m, s). display_unit is the unit a person reads, matching data/equipment.json: kn, nmi, d, or m. */
+   const unit=storedUnit(f.id);
+   const pack=v=>v==null?null:{value:v,display_unit:unit};
+   profile.push({field:pkey,old:pack(oldSi),new:pack(si)});
   });
   const added=[],changed=[],removed=[];
   CARD_TYPES.forEach(t=>{
@@ -1092,6 +1119,35 @@
   form.addEventListener('input',drop);
   form.addEventListener('change',drop);
  }
+ function partTitle(id){
+  const sec=SECTIONS.find(s=>s.id===id);
+  if(sec)return sec.title;
+  return CARD_TITLE[id]||id;
+ }
+ function joinTitles(names){
+  if(names.length<=1)return names[0]||'';
+  if(names.length===2)return names[0]+' and '+names[1];
+  return names.slice(0,-1).join(', ')+', and '+names[names.length-1];
+ }
+ function editedUnticked(){
+  const dirty={};
+  FIELDS.forEach(f=>{
+   const row=st.fields[f.id];
+   if(row&&row.value.trim()!==(row.base||''))dirty[f.sec]=true;
+  });
+  CARD_TYPES.forEach(t=>{
+   if(st.removed[t].length||st.cards[t].some(c=>!sameCard(c)))dirty[t]=true;
+  });
+  const pub=st.contacts.filter(c=>c.email||c.url).map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
+  const old=st.contactBase.map(c=>({role:c.role,email:c.email||null,url:c.url||null}));
+  if(JSON.stringify(pub)!==JSON.stringify(old))dirty['core-contacts']=true;
+  return PARTS.filter(id=>dirty[id]&&!included(id)).map(partTitle);
+ }
+ function pendingIncludeSentence(names){
+  const list=joinTitles(names);
+  if(names.length===1)return 'You edited '+list+', but Include is not ticked for that section. Tick Include this section to put the edit in the suggestion.';
+  return 'You edited '+list+', but Include is not ticked for those sections. Tick Include this section for each one to put the edits in the suggestion.';
+ }
  function preview(){
   if(!st)return;
   sync();
@@ -1108,7 +1164,15 @@
   const cs=changeSet(plan,equip);
   const n=plan.changes.length+plan.confirmed.length+plan.profile.length+plan.added.length+plan.changed.length+plan.removed.length+(plan.contacts?1:0);
   const diff=document.getElementById('diff');if(!diff)return;
-  if(!n&&!st.review.confirm){diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));return}
+  if(!n&&!st.review.confirm){
+   const pending=editedUnticked();
+   if(pending.length){
+    diff.replaceChildren(h('p',{class:'text-body-secondary mb-0',id:'core-pending-include'},pendingIncludeSentence(pending)));
+    return;
+   }
+   diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));
+   return;
+  }
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
   const pre=h('pre',{class:'rv-code',id:'change-json'});pre.textContent=JSON.stringify(cs,null,2);
   const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
@@ -1123,7 +1187,7 @@
    try{const equipUrl=URL.createObjectURL(new Blob([ej],{type:'application/json'}));previewBlobs.push(equipUrl);ed.setAttribute('href',equipUrl)}catch(err){}
    const lines=[];
    plan.changes.forEach(c=>lines.push('Registry: '+c.field+': '+str(c.old||'(blank)')+' -> '+str(c.new||'(blank)')));
-   plan.profile.forEach(c=>lines.push('Spec: '+c.field));
+   plan.profile.forEach(c=>lines.push('Spec: '+c.field+': '+profileText(c.old)+' -> '+profileText(c.new)));
    plan.added.forEach(i=>lines.push('Added: '+i.name));
    plan.changed.forEach(c=>lines.push('Changed: '+(c.after&&c.after.name||c.id)));
    plan.removed.forEach(r=>lines.push('Removed: '+r.name));
@@ -1138,6 +1202,8 @@
    kids.push(h('p',{class:'d-flex flex-wrap gap-2'},ed,mail),h('p',{class:'small text-body-secondary'},'Opens your email app with a short summary. Attach the downloaded JSON. Nothing is sent automatically.'));
    window.__rvLastSubmission=equip;
   }else kids.push(h('p',{class:'small text-body-secondary mb-0'},'No equipment submission file. Add your work email and include a spec or equipment section when you want that file. The suggestion above is still only a preview.'));
+  const pending=editedUnticked();
+  if(pending.length)kids.unshift(h('p',{class:'text-body-secondary',id:'core-pending-include'},pendingIncludeSentence(pending)));
   diff.replaceChildren(...kids);
   window.__rvLastChangeSet=cs;
  }
