@@ -1175,6 +1175,8 @@
    kids.push(h('p',{class:'d-flex flex-wrap gap-2'},ed,mail),h('p',{class:'small text-body-secondary'},'Opens your email app with a short summary. Attach the downloaded JSON. Nothing is sent automatically.'));
    window.__rvLastSubmission=equip;
   }else kids.push(h('p',{class:'small text-body-secondary mb-0'},'No equipment submission file. Add your work email and include a spec or equipment section when you want that file. The suggestion above is still only a preview.'));
+  const pending=editedUnticked();
+  if(pending.length)kids.unshift(h('p',{class:'text-body-secondary',id:'core-pending-include'},pendingIncludeSentence(pending)));
   diff.replaceChildren(...kids);
   window.__rvLastChangeSet=cs;
  }

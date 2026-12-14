@@ -89,6 +89,54 @@ ok('an edit in an unticked section names that section and does not say there are
   &&pending.text==='You edited Dimensions, but Include is not ticked for that section. Tick Include this section to put the edit in the suggestion.'
   &&!/No changes yet/.test(pending.diff||'')&&pending.mail===false&&pending.json===false,pending);
 
+const mixed=await ev(`(()=>{
+  const len=document.getElementById('f-len');
+  const dim=document.getElementById('inc-core-specs');
+  const speed=document.getElementById('f-speed_cruise_kn');
+  const inc=document.getElementById('inc-core-speed');
+  const email=document.getElementById('eq-email');
+  const base=speed.value;
+  const next=base==='12'?'11':'12';
+  speed.value=next;
+  speed.dispatchEvent(new Event('input',{bubbles:true}));
+  inc.checked=true;
+  inc.dispatchEvent(new Event('change',{bubbles:true}));
+  email.value='marineops@example.edu';
+  email.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('preview').click();
+  const node=document.getElementById('core-pending-include');
+  const raw=(document.getElementById('change-json')||{}).textContent||'';
+  let cs=null;
+  try{cs=JSON.parse(raw)}catch(err){cs=null}
+  const mail=document.getElementById('eq-mailto');
+  const href=mail?mail.getAttribute('href')||'':'';
+  let body='';
+  try{body=decodeURIComponent((href.split('body=')[1]||''))}catch(err){body=''}
+  const profile=cs&&cs.equipment_submission&&cs.equipment_submission.profile_changes||[];
+  const changes=cs&&cs.changes||[];
+  const dl=!!document.getElementById('rv-suggestion-download');
+  speed.value=base;
+  speed.dispatchEvent(new Event('input',{bubbles:true}));
+  inc.checked=false;
+  inc.dispatchEvent(new Event('change',{bubbles:true}));
+  return {
+    text:node?node.textContent:'',
+    dim:!!(dim&&dim.checked),
+    len:len.value,
+    speedIncluded:profile.some(c=>c&&c.field==='speed_cruise'),
+    lenInChanges:changes.some(c=>c&&c.field==='len'),
+    jsonHas836:raw.indexOf('83.6')>=0,
+    mailHas836:body.indexOf('83.6')>=0,
+    mailHasSpeed:body.indexOf('Spec: speed_cruise')>=0,
+    dl:dl
+  };
+})()`);
+ok('a ticked section still shows the notice for an unticked edit, and the email omits that edit',
+  mixed&&mixed.len==='83.6'&&mixed.dim===false
+  &&mixed.text==='You edited Dimensions, but Include is not ticked for that section. Tick Include this section to put the edit in the suggestion.'
+  &&mixed.speedIncluded&&mixed.lenInChanges===false&&mixed.jsonHas836===false
+  &&mixed.mailHas836===false&&mixed.mailHasSpeed&&mixed.dl,mixed);
+
 const ready=await ev(`new Promise(resolve=>{
   const start=Date.now();
   const tick=()=>{
