@@ -93,7 +93,21 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-panel.mp-min:not(.mp-min-open) .mp-panel-head{padding:.35rem .5rem;align-items:center}
 .mp-panel-open.mp-panel-collapsed .mp-tools{right:.5rem}
 .mp-panel-body{overflow-x:hidden;overflow-y:auto;flex:1 1 auto}
-.mp-panel-open .mp-tools{right:calc(27rem + 10px)}
+/* An expanded details sheet covers the right side of the map. The year stepper
+   stays centered in the strip that remains, and Map tools sit just left of the
+   sheet. The open legend stays below that year band. Below 992px the sheet
+   narrows when 27rem would leave no room for the legend column and the tool menu. */
+@media (min-width:768px){
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-panel{width:min(27rem,calc(100% - 29.5rem))}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-tools{right:calc(min(27rem,100% - 29.5rem) + 10px)}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-dock>.rv-map-year{left:calc((100% - min(27rem,100% - 29.5rem)) / 2);max-width:calc(100% - min(27rem,100% - 29.5rem) - .75rem)}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-corner:has(#mp-legend.mp-min-open){top:4.75rem}
+}
+@media (min-width:992px){
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-panel{width:min(27rem,calc(100% - 35.5rem))}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-tools{right:calc(min(27rem,100% - 35.5rem) + 10px)}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-dock>.rv-map-year{left:calc((100% - min(27rem,100% - 35.5rem)) / 2);max-width:calc(100% - min(27rem,100% - 35.5rem) - .75rem)}
+}
 .mp-panel-x{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;padding:0;border:1px solid var(--bs-border-color);border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color);font-size:1.15rem;line-height:1}
 .mp-panel-x[hidden]{display:none}
 .mp-panel-x:focus-visible,.mp-panel :focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
