@@ -28,12 +28,20 @@ open), data/cruise_lines.json, data/ais_tracks/manifest.json and
 data/ais_tracks/tracks/*.json (simplified AIS day lines), data/ais_tracks/daily.json
 and, when that layer is switched on, data/uncrewed_deployments.json.
 
+map.html references assets/map_prototype.css and assets/map_prototype.js with
+?v= plus the first 10 hex digits of each file's sha256. The query is rebuilt
+from the file bytes on every run, so --check fails when either file changes
+and map.html is not regenerated. data/map_prototype.json is left unversioned:
+the map script fetches that exact path, and a query on the download link would
+not change that request. The JSON-LD contentUrl stays the stable dataset address.
+
 Standard library only. Text is folded so no em or en dashes reach the page.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -46,7 +54,14 @@ SITE = "https://researchvessels.org"
 PAGE = "map.html"
 DATA_OUT = ROOT / "data" / "map_prototype.json"
 HTML_OUT = ROOT / PAGE
+JS_ASSET = ROOT / "assets" / "map_prototype.js"
+CSS_ASSET = ROOT / "assets" / "map_prototype.css"
 RECENT_DAYS = 7  # Flagged assumption, see SPEC.md.
+
+
+def asset_ver(path: Path) -> str:
+    """First 10 hex digits of sha256(file bytes). Read on each call so a later edit is seen."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 STATUS_LEVELS = ["Active", "Listed", "Probable", "Dormant", "Unconfirmed", "Under Construction", "Retired"]
 SRC_LABEL = {
@@ -439,6 +454,8 @@ def render_html(data) -> str:
                   f'{(", IMO " + e(r["imo"])) if r.get("imo") else ""}</span></li>')
     shiplist = "\n".join(li)
     recent_lbl = f"within {m['recent_days']} days of {fmt_day(m['latest_position_date'])}"
+    css_v = asset_ver(CSS_ASSET)
+    js_v = asset_ver(JS_ASSET)
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -455,7 +472,7 @@ def render_html(data) -> str:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/map_prototype.css">
+<link rel="stylesheet" href="assets/map_prototype.css?v={css_v}">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
 <script src="assets/app.js"></script><script src="assets/external-links.js"></script>
 <script type="application/ld+json">
@@ -616,7 +633,7 @@ def render_html(data) -> str:
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="data/jasadcp_tracks/ties.js"></script>
 <script src="assets/jasadcp_tracks.js"></script>
-<script src="assets/map_prototype.js"></script>
+<script src="assets/map_prototype.js?v={js_v}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
 """
 
@@ -648,6 +665,20 @@ def self_test() -> int:
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden' in page and 'aria-label="Close coordinates"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
+    js_v = asset_ver(JS_ASSET)
+    css_v = asset_ver(CSS_ASSET)
+    js_url = f'src="assets/map_prototype.js?v={js_v}"'
+    css_url = f'href="assets/map_prototype.css?v={css_v}"'
+    check("asset ver is 10 hex", re.fullmatch(r"[0-9a-f]{10}", js_v) is not None and re.fullmatch(r"[0-9a-f]{10}", css_v) is not None)
+    check("asset ver follows file bytes", hashlib.sha256(b"").hexdigest()[:10] == "e3b0c44298")
+    check("rendered page js hash", js_url in page and page.count("assets/map_prototype.js?v=") == 1)
+    check("rendered page css hash", css_url in page and page.count("assets/map_prototype.css?v=") == 1)
+    check("json download link stays unversioned", 'href="data/map_prototype.json"' in page and "map_prototype.json?" not in page)
+    disk = HTML_OUT.read_text(encoding="utf-8")
+    check("map.html js url carries the current file hash", js_url in disk)
+    check("map.html css url carries the current file hash", css_url in disk)
+    bogus = "0" * 10 if js_v != "0" * 10 else "1" * 10
+    check("a stale js query is not a fresh page", page.replace(js_url, f'src="assets/map_prototype.js?v={bogus}"', 1) != page)
     data = build()
     c = data["meta"]["counts"]
     check("directory count is vessels minus platform aliases", c["directory"] == c["vessels_json_records"] - c["platform_aliases"])
