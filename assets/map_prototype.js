@@ -548,11 +548,18 @@
   }
   /* A refresh of the area results keeps a minimized sheet minimized.
      Choosing a ship, a grouped list, or a new box expands it. */
+  /* Ship and grouped-list details dismiss with the X. Area results stay on the caret. */
+  function syncPanelClose(){
+    const x=$('mp-panel-x');
+    if(!x)return;
+    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list');
+  }
   function panelChrome(shown,expanded){
     const p=$('mp-panel');
     const stage=$('mp-stage')||$('mp-wrap');
     if(p)p.classList.toggle('mp-min-open',!!expanded);
     setMin($('mp-panel-min'),!!expanded,'details panel');
+    syncPanelClose();
     if(!stage)return;
     stage.classList.toggle('mp-panel-open',!!shown);
     stage.classList.toggle('mp-panel-collapsed',!!shown&&!expanded);
@@ -586,8 +593,8 @@
   }
   function closePanel(opt){
     const p=$('mp-panel');if(!p||p.hidden)return;
-    hidePanel();
     S.panelKind='';
+    hidePanel();
     if(opt&&opt.history==='skip')return;
     commitQuery({history:'replace',ship:null});
   }
@@ -3639,6 +3646,7 @@
     $('mp-spin').addEventListener('click',()=>setSpin(!S.spin));
     $('mp-reset').addEventListener('click',()=>{setSpin(false);map.flyTo({center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,duration:reduceMotion?0:600})});
     $('mp-panel-min').addEventListener('click',()=>applyPanelBody($('mp-panel-min').getAttribute('aria-expanded')!=='true'));
+    $('mp-panel-x').addEventListener('click',()=>closePanel());
     document.addEventListener('keydown',ev=>{
       if(ev.key!=='Escape'||document.activeElement===$('mp-q'))return;
       const form=$('mp-box-form');

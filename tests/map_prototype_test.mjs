@@ -513,8 +513,9 @@ ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElement
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
 /* Wide screens: the frame fills the viewport and Daily positions stays on screen. Layers and the legend
-   are closed buttons side by side at the bottom left of the map. Phone: map tools, the Showing chips,
-   and the year stepper sit under the map. The two buttons stay on the map and clear of those controls. */
+   are closed buttons side by side at the bottom left of the map. The Showing status sits along the
+   bottom of the map. Phone: Showing sits just under the map, then the year stepper and map tools.
+   The two buttons stay on the map and clear of those controls. */
 const layoutBox=async()=>{
   await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
   await sleep(300);
@@ -665,6 +666,93 @@ await shot('layers_phone_rotate.png',false);
 await ev(`document.getElementById('mp-layers-min').click()`);await sleep(150);
 await viewport(390,844,true);await sleep(250);
 ok('rotating back to portrait keeps the expanded layers list',await ev(`window.innerWidth<768&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Minimize layers panel'`));
+const legendFits=()=>ev(`(()=>{
+  const card=document.getElementById('mp-legend');
+  const body=document.getElementById('mp-legend-body');
+  const map=document.getElementById('map').getBoundingClientRect();
+  const items=[...body.querySelectorAll('p, li, .mp-sym')].filter(el=>el.getClientRects().length);
+  const cr0=card.getBoundingClientRect();
+  const inMap=cr0.height>24&&cr0.top>=map.top-2&&cr0.bottom<=map.bottom+2&&cr0.left>=map.left-2&&cr0.right<=map.right+2;
+  let cut=0;const sample=[];
+  for(const el of items){
+    const before=el.getBoundingClientRect();
+    const box=body.getBoundingClientRect();
+    let dy=0;
+    if(before.bottom>box.bottom+1)dy=before.bottom-box.bottom;
+    else if(before.top<box.top-1)dy=before.top-box.top;
+    if(dy)body.scrollTop+=dy;
+    const r=el.getBoundingClientRect();
+    const b=body.getBoundingClientRect();
+    const ok=r.height>1&&r.width>1&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&r.left>=b.left-2&&r.right<=b.right+2;
+    if(!ok){cut++;if(sample.length<4)sample.push({t:(el.textContent||'').slice(0,40),top:Math.round(r.top),bot:Math.round(r.bottom),bt:Math.round(b.top),bb:Math.round(b.bottom),l:Math.round(r.left),rr:Math.round(r.right)})}
+  }
+  body.scrollTop=0;
+  return {inMap,cut,n:items.length,sh:body.scrollHeight,ch:body.clientHeight,sample,open:card.classList.contains('mp-min-open')};
+})()`);
+const showingPlace=()=>ev(`(()=>{
+  const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
+  const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+  const map=R('map'),year=R('map-year'),play=R('mp-play'),active=R('mp-active'),tools=R('mp-tools');
+  const leg=R('mp-legend-toggle'),ly=R('mp-layers-toggle');
+  const panel=document.getElementById('mp-panel');
+  const pr=panel.getBoundingClientRect();
+  const panelBox={t:pr.top,b:pr.bottom,l:pr.left,r:pr.right,h:panel.hidden?0:pr.height,w:pr.width};
+  const attrN=document.querySelector('.maplibregl-ctrl-attrib');
+  const ar=attrN?attrN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
+  const attr={t:ar.top,b:ar.bottom,l:ar.left,r:ar.right,h:ar.height,w:ar.width};
+  const zoomN=document.querySelector('.maplibregl-ctrl-group');
+  const zr=zoomN?zoomN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
+  const zoom={t:zr.top,b:zr.bottom,l:zr.left,r:zr.right,h:zr.height,w:zr.width};
+  const live=document.getElementById('mp-active').getAttribute('aria-live');
+  const text=document.getElementById('mp-active-list').textContent||'';
+  const wide=window.innerWidth>=768;
+  const onBottom=wide?active.t>(map.t+map.b)/2&&active.b<=map.b+2&&active.t>=map.t:active.t>=map.b-2&&active.b<=play.t+2;
+  const clear=!hit(active,year)&&!hit(active,play)&&!hit(active,attr)&&!hit(active,zoom)&&!hit(active,leg)&&!hit(active,ly)&&!hit(active,tools)&&!hit(active,panelBox);
+  return {wide,onBottom,clear,live,text,active,map,year,play};
+})()`);
+const openLegend=async()=>{
+  if(await ev(`document.getElementById('ly-ships').checked!==true`)){await click('ly-ships');await sleep(200)}
+  if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-legend-toggle');await sleep(250)}
+};
+for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1024,768,false,'1024x768'],[390,844,true,'390x844']]){
+  await viewport(w,h,mobile);await sleep(200);
+  await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
+  const place=await showingPlace();
+  ok(name+': Showing sits at the bottom of the map and stays announced',!!(place&&place.onBottom&&place.clear&&place.live==='polite'&&/Basemap/.test(place.text||'')),place);
+  if(w===1440)await shot('showing_after_desktop.png',false);
+  if(w===390)await shot('showing_after_phone.png',false);
+  await openLegend();
+  let fit=await legendFits();
+  ok(name+': open legend keeps every row inside the panel',!!(fit&&fit.open&&fit.inMap&&fit.n>=4&&fit.cut===0),fit);
+  if(w===1440)await shot('legend_full_desktop.png',false);
+  if(w===390)await shot('legend_full_phone.png',false);
+  await click('mp-legend-min');await sleep(150);
+  await click('mp-legend-min');await sleep(200);
+  fit=await legendFits();
+  ok(name+': legend stays complete after minimize and expand',!!(fit&&fit.open&&fit.inMap&&fit.n>=4&&fit.cut===0),fit);
+  await click('mp-legend-toggle');await sleep(100);
+}
+await viewport(1440,900,false);await sleep(150);
+await ev(`window.scrollTo(0,0);${P}.fitFrame()`);
+const armstrong=await doSearch('Neil Armstrong');
+ok('a cruise track ship opens the details panel',armstrong&&/Armstrong/.test(armstrong.title||''),armstrong);
+const xOpen=await ev(`(()=>{const x=document.getElementById('mp-panel-x');const min=document.getElementById('mp-panel-min');const panel=document.getElementById('mp-panel');return {hidden:panel.hidden,xHidden:x.hidden,label:x.getAttribute('aria-label'),min:min.getAttribute('aria-label'),ship:new URLSearchParams(location.search).get('ship'),kind:${P}.S.panelKind}})()`);
+ok('the details panel shows a close button beside the caret',xOpen&&xOpen.hidden===false&&xOpen.xHidden===false&&xOpen.label==='Close details'&&/details panel/.test(xOpen.min||'')&&!!xOpen.ship&&xOpen.kind==='ship',xOpen);
+await shot('details_x_desktop.png',false);
+const xPlace=await showingPlace();
+ok('Showing stays clear of the open details sheet',!!(xPlace&&xPlace.clear&&xPlace.onBottom),xPlace);
+await click('mp-panel-x');await sleep(200);
+ok('the details close button hides the panel and clears the ship',await ev(`document.getElementById('mp-panel').hidden===true&&!new URLSearchParams(location.search).get('ship')&&${P}.S.panelKind===''&&${P}.S.selected===-1&&document.getElementById('mp-panel-x').hidden===true`));
+await viewport(390,844,true);await sleep(150);
+const ride=await doSearch('Sally Ride');
+ok('phone: a ship opens the details panel',ride&&/Sally Ride/.test(ride.title||''),ride);
+ok('phone: the details close button is present',await ev(`document.getElementById('mp-panel').hidden===false&&document.getElementById('mp-panel-x').hidden===false&&document.getElementById('mp-panel-x').getAttribute('aria-label')==='Close details'`));
+await shot('details_x_phone.png',false);
+await click('mp-panel-x');await sleep(150);
+ok('phone: the details close button clears the selection',await ev(`document.getElementById('mp-panel').hidden===true&&!new URLSearchParams(location.search).get('ship')`));
+await ev(`${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:true,userSearch:true,history:'skip'})`);await sleep(200);
+ok('area results keep the caret and do not show the close button',await ev(`document.getElementById('mp-panel').hidden===false&&document.getElementById('mp-panel-x').hidden===true&&document.getElementById('mp-panel-min').getAttribute('aria-controls')==='mp-panel-body'&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`));
+await ev(`${P}.closePanel()`);await sleep(100);
 /* Share links the new map can apply, and old-map links that must land on map_classic.html. */
 await viewport(1366,900,false);
 const urlNow=()=>ev(`({path:location.pathname,search:location.search,hash:location.hash})`);
