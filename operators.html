@@ -15,16 +15,43 @@
 <meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=917e165860">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js?v=6a98bf4a08"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js?v=3d152ffe73"></script><script src="assets/core_profile_report.js"></script><script src="assets/submit.js?v=1f309e2e05"></script>
+<script src="assets/app.js?v=6a98bf4a08"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js?v=c1b3393d8e"></script><script src="assets/core_profile_report.js"></script><script src="assets/submit.js?v=1f309e2e05"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" integrity="sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF" crossorigin="anonymous" defer></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<main id="content" class="container py-4 flex-grow-1">
+<main id="content" class="container-xl py-4 flex-grow-1">
 <h1 class="mb-3">Operator portal</h1>
 <div class="alert alert-warning" role="note"><strong>Prototype.</strong> The Core profile and spec builder stay on your device. You can save a section in this browser only. Preview builds a suggestion for review. Nothing is published until it is reviewed. Planned: once submissions open, an approved suggestion would update the public record, your API feed, and your website widgets.</div>
-<div class="row g-4">
+
+<section aria-labelledby="update-h">
+<h2 class="h4 mt-4 mb-3" id="update-h">Update a vessel</h2>
+<p>Submit a short, voluntary <strong>Core profile</strong> for your ship: facts plus cards for the gear you actually carry. It replaces the separate specs and on-board equipment editors, which now open the matching section of this form. Every field is optional. Values already on ResearchVessels.org are filled in so you can confirm or correct them, and changed fields are marked. Tick <strong>Include this section</strong> to send only the parts you want. Nothing is published until it is reviewed. Email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
+<p class="small">A full Ship Condition Form survey (the long condition form used for UNOLS inspections) is available separately at <a href="https://scf.researchvessels.org" id="scf-link">scf.researchvessels.org</a>.</p>
+<div class="row g-4 align-items-start">
+<div class="col-12 col-lg-7">
+<form id="f" class="card" novalidate data-rv-nosubmit><div class="card-body">
+<div class="row g-2 align-items-end mb-3"><div class="col-12"><label class="form-label fw-semibold small mb-1" for="core-vessel-filter">Search vessels</label><input class="form-control mb-2" id="core-vessel-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Name, operator, or id"><label class="form-label fw-semibold small mb-1" for="pick">Vessel</label><select class="form-select" id="pick"></select><p class="small text-body-secondary mb-0 mt-2">In production you would only see the vessels your account has rights to.</p></div></div>
+<dl class="row small mb-3" id="core-vessel-identity"><dt class="col-sm-4 col-lg-3">Name</dt><dd class="col-sm-8 col-lg-9" id="core-vessel-name"></dd><dt class="col-sm-4 col-lg-3">Operator</dt><dd class="col-sm-8 col-lg-9" id="core-vessel-operator"></dd><dt class="col-sm-4 col-lg-3">Id</dt><dd class="col-sm-8 col-lg-9 mb-0" id="core-vessel-id"></dd></dl>
+<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="What to do with this vessel"><a class="btn btn-primary" href="#update-h">Correct one detail</a><a class="btn btn-outline-primary" href="#core-profile-report">Review vessel specifications</a><a class="btn btn-outline-primary" href="#submit">Add a missing vessel</a></nav>
+<div class="mb-3" id="core-profile-report"><p class="small mb-2">Profile report. This PDF is the Core profile as filled in here. It is not the fillable specification form further down the page.</p><div class="d-flex flex-wrap gap-3 align-items-center rv-core-export"><button type="button" id="core-download-pdf" class="btn btn-primary" aria-label="Download PDF">Download PDF</button><button type="button" id="core-print" class="btn btn-primary" aria-label="Print">Print</button></div></div>
+<div id="core-root"><noscript><p>The Core profile needs JavaScript.</p></noscript></div>
+</div></form>
+</div>
+<div class="col-12 col-lg-5" id="rv-core-side">
+<div class="card rv-core-preview" id="rv-core-preview"><div class="card-body">
+<h2 class="h5 card-title" id="core-preview-h">Preview</h2>
+<p class="small text-body-secondary">Old and proposed values appear here before the contact details in Send for review. On a wide screen this panel stays beside the editor.</p>
+<p class="d-flex flex-wrap gap-2"><button id="preview" type="button" class="btn btn-primary">Preview change set</button><button id="core-save-draft" type="button" class="btn btn-outline-secondary">Save draft in this browser</button><button id="submit-review" type="button" class="btn btn-outline-secondary" disabled title="Disabled in this prototype">Submit for review (disabled)</button></p>
+<p class="small mb-2">The email button opens a draft in your mail app. It does not attach a file. Download the JSON and attach that file yourself. Nothing is sent automatically.</p>
+<div id="diff" aria-live="polite"></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<div class="row g-4 mt-2">
 <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">1 · Update once</div><h3 class="h5 card-title mt-1">One form for specs and contacts</h3><p class="card-text text-body-secondary">Planned: once submissions open, fields already on the record would be pre-filled. Every change would record who made it and the source, and would be reviewed before it is published.</p></div></div></div>
 <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">2 · Use it in-house</div><h3 class="h5 card-title mt-1">Your data back, as JSON or CSV</h3><p class="card-text text-body-secondary">Planned: a private API key would give your fleet as JSON, CSV, or GeoJSON for schedulers, dashboards, and reports.</p></div></div></div>
 <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">3 · Show it on your site</div><h3 class="h5 card-title mt-1">Embeddable widgets and feeds</h3><p class="card-text text-body-secondary">Planned: once submissions open, a snippet would show a ship card, the upcoming schedule, or a recent-track map on your own website, and would stay current after an approved update.</p></div></div></div>
@@ -35,16 +62,6 @@
 <p class="card-text">Filter the fleet by equipment category (for example a multibeam echosounder, or dynamic positioning). A ship is listed only when it has every category you select. Personal contact details are never shown.</p>
 <p class="mb-0"><a class="btn btn-outline-primary" href="equipment-search.html">Open equipment search</a></p>
 </div></section>
-
-<h2 class="h4 mt-5 mb-3" id="update-h">Update a vessel</h2>
-<p>Submit a short, voluntary <strong>Core profile</strong> for your ship: facts plus cards for the gear you actually carry. It replaces the separate specs and on-board equipment editors, which now open the matching section of this form. Every field is optional. Values already on ResearchVessels.org are filled in so you can confirm or correct them, and changed fields are marked. Tick <strong>Include this section</strong> to send only the parts you want. Nothing is published until it is reviewed. Email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
-<p class="small">A full Ship Condition Form survey (the long condition form used for UNOLS inspections) is available separately at <a href="https://scf.researchvessels.org" id="scf-link">scf.researchvessels.org</a>.</p>
-<form id="f" class="card" novalidate data-rv-nosubmit><div class="card-body">
-<div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-6"><label class="form-label fw-semibold small mb-1" for="pick">Vessel</label><select class="form-select" id="pick"></select></div><div class="col-12 col-md-6"><p class="small text-body-secondary mb-2">In production you would only see the vessels your account has rights to.</p><div class="d-flex flex-wrap gap-3 align-items-center rv-core-export"><button type="button" id="core-download-pdf" class="btn btn-primary" aria-label="Download PDF">Download PDF</button><button type="button" id="core-print" class="btn btn-primary" aria-label="Print">Print</button></div></div></div>
-<div id="core-root"><noscript><p>The Core profile needs JavaScript.</p></noscript></div>
-<p class="mt-4 d-flex flex-wrap gap-2"><button id="preview" type="button" class="btn btn-primary">Preview change set</button> <button id="submit-review" type="button" class="btn btn-outline-secondary" disabled title="Disabled in this prototype">Submit for review (disabled)</button></p>
-<div id="diff" aria-live="polite"></div>
-</div></form>
 
 <section class="card mt-4" aria-labelledby="eq-claim-h"><div class="card-body"><h3 class="h5 card-title" id="eq-claim-h">Who can update a vessel</h3>
 <ol class="small mb-2"><li><strong>Claim the vessel</strong> with your work email at the operator or owning institution. We send a sign-in link to that address.</li>

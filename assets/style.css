@@ -175,6 +175,10 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 /* Operator portal Download PDF / Print: filled brand navy, default size, extra gap from the vessel picker. */
 .rv-core-export{margin-top:.25rem}
 .rv-core-export .btn{font-weight:600;min-width:9rem}
+@media(min-width:992px){
+ #rv-core-preview{position:sticky;top:4.75rem;max-height:calc(100vh - 5.5rem);overflow:auto}
+}
+#core-vessel-identity dd{overflow-wrap:anywhere}
 .rv-changed{border-color:var(--bs-warning-border-subtle) !important;box-shadow:0 0 0 .15rem var(--bs-warning-bg-subtle)}
 .rv-changed-flag{color:var(--bs-warning-text-emphasis);font-weight:600}
 #core-public dt{overflow-wrap:anywhere}
