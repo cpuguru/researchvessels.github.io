@@ -3121,7 +3121,9 @@
       const h=S.map?S.map.getContainer().clientHeight:0;
       return {top:36,bottom:panel?Math.round(h*0.66):36,left:12,right:12};
     }
-    return {top:48,bottom:40,left:40,right:panel?420:48};
+    const panelEl=$('mp-panel');
+    const panelW=panel&&panelEl?Math.ceil(panelEl.getBoundingClientRect().width):0;
+    return {top:48,bottom:40,left:40,right:panel?panelW+40:48};
   }
   /* Copies stay on for a date-line box and for a span the padded view cannot hold
      inside one world. A fresh map leaves copies as the page created them. */

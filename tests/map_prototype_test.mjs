@@ -2156,11 +2156,18 @@ const tableFit=await ev(`(()=>{
     const r=el.getBoundingClientRect();
     return r.width>0&&r.left>=br.left-1&&r.right<=visRight+1&&/^\\d{4}-\\d{2}-\\d{2}/.test(el.textContent||'');
   });
+  const heads=[...body.querySelectorAll('.mp-cruise-table th')].map(th=>{
+    const r=th.getBoundingClientRect();
+    return {t:th.textContent,in:r.right<=visRight+1&&r.left>=br.left-1};
+  });
+  const sourceIn=heads.some(h=>h.t==='Source'&&h.in);
   return {
     rows:rows.length,
     lastAbovePlay:lr.bottom<=play.top+1,
     lastInBody:lr.bottom<=br.bottom+1,
     panelAbovePlay:panel.bottom<=play.top+1,
+    noSideScroll:body.scrollWidth<=body.clientWidth+1,
+    sourceIn,
     header:head?getComputedStyle(head).whiteSpace:'',
     cruise:cruise?getComputedStyle(cruise.querySelector('.mp-cruise-id')||cruise).whiteSpace:'',
     when:whens[0]?getComputedStyle(whens[0]).whiteSpace:'',
@@ -2169,7 +2176,7 @@ const tableFit=await ev(`(()=>{
     headerText:head?head.textContent:''
   };
 })()`);
-ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.header==='nowrap'&&tableFit.cruise==='nowrap'&&tableFit.when==='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
+ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='nowrap'&&tableFit.when!=='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
 await ev(`${P}.clearCruiseBox({history:'replace'})`);
 await click('ly-fleet-noaa');
 await waitFor(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.year==='2024'&&!${P}.S.allYears&&document.getElementById('ly-fleet-noaa').checked`,10000);
