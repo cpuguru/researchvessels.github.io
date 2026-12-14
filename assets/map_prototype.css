@@ -24,11 +24,13 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-active{position:absolute;top:3.6rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
-/* Bottom-left stack. The bar stays put. An open panel grows upward and scrolls if it is taller than the map.
-   The panel stays in the left column, clear of the centered year control. */
-.mp-corner{position:absolute;left:.5rem;bottom:.5rem;top:.4rem;z-index:4;width:min(15rem,calc(100% - 4.75rem));display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.35rem;pointer-events:none}
+/* Bottom-left stack. The buttons stay at the bottom of the map. An open panel sits
+   just above them and grows upward. On a wide screen the stack starts below the
+   year control, and the panel scrolls inside that cap. */
+.mp-corner{position:absolute;left:.5rem;bottom:.5rem;top:4.75rem;z-index:4;width:min(15rem,calc(100% - 4.75rem));display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.35rem;pointer-events:none}
 .mp-corner-bar{order:2;display:flex;flex-wrap:nowrap;align-items:center;gap:.35rem;pointer-events:auto;flex:0 0 auto}
-.mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;max-height:calc(100% - 2.5rem);overflow:auto}
+.mp-corner-bar>.btn{--bs-btn-bg:var(--bs-body-bg);--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-bg:var(--bs-secondary-bg);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--bs-border-color);--bs-btn-active-bg:var(--bs-secondary-bg);--bs-btn-active-color:var(--bs-body-color);--bs-btn-active-border-color:var(--bs-border-color);--bs-btn-disabled-bg:var(--bs-body-bg);--bs-btn-disabled-color:var(--bs-body-color);--bs-btn-disabled-border-color:var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color);opacity:1;box-shadow:0 1px 2px color-mix(in srgb, var(--bs-body-color) 18%, transparent)}
+.mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto}
 .mp-layers.mp-shut,.mp-legend.mp-shut{display:none}
 .mp-layers-body{display:none}
 .mp-layers.mp-open .mp-layers-body{display:block}

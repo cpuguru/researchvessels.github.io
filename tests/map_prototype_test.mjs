@@ -454,12 +454,32 @@ const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAf
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+const cornerContrast=()=>ev(`(()=>{
+  function lum(c){
+    const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+    if(!m)return null;
+    if(m[4]!==undefined&&Number(m[4])<0.999)return null;
+    const f=v=>{v=Number(v)/255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+    return 0.2126*f(m[1])+0.7152*f(m[2])+0.0722*f(m[3]);
+  }
+  function ratio(a,b){const L1=lum(a),L2=lum(b);if(L1===null||L2===null)return 0;const hi=Math.max(L1,L2),lo=Math.min(L1,L2);return (hi+0.05)/(lo+0.05)}
+  const ids=['mp-legend-toggle','mp-layers-toggle'];
+  const rows=ids.map(id=>{const cs=getComputedStyle(document.getElementById(id));const text=ratio(cs.color,cs.backgroundColor);return {id,opacity:cs.opacity,bg:cs.backgroundColor,fg:cs.color,border:cs.borderTopColor,text:Math.round(text*100)/100}});
+  const ok=rows.every(r=>r.opacity==='1'&&r.text>=4.5&&lum(r.border)!==null);
+  return {ok,rows};
+})()`);
+const lightBtns=await cornerContrast();
+ok('legend and layers buttons are solid with AA contrast in light',!!(lightBtns&&lightBtns.ok),lightBtns);
+await ev(`RVTheme.set('dark')`);await sleep(250);
+const darkBtns=await cornerContrast();
+ok('legend and layers buttons are solid with AA contrast in dark',!!(darkBtns&&darkBtns.ok),darkBtns);
+await ev(`RVTheme.set('light')`);await sleep(250);
 await ev(`document.getElementById('mp-legend-toggle').focus()`);
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
 await sleep(150);
 ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'`));
-ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
+ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&leg.top>=year.bottom-2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await sleep(150);
@@ -469,7 +489,7 @@ await ev(`document.getElementById('mp-layers-toggle').focus()`);
 await ev(`document.getElementById('mp-layers-toggle').click()`);
 await sleep(150);
 ok('layers button expands the panel and sets aria-expanded',await ev(`document.activeElement.id==='mp-layers-close'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-layers-toggle').getAttribute('aria-controls')==='mp-layers-body'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'`));
-ok('open layers panel sits above its button',await ev(`(()=>{const panel=document.getElementById('mp-layers').getBoundingClientRect();const btn=document.getElementById('mp-layers-toggle').getBoundingClientRect();const map=document.getElementById('map').getBoundingClientRect();return panel.bottom<=btn.top+2&&panel.top>=map.top-1&&panel.left>=map.left-1&&panel.right<=map.right+1})()`));
+ok('open layers panel sits above its button and below the year control',await ev(`(()=>{const panel=document.getElementById('mp-layers').getBoundingClientRect();const btn=document.getElementById('mp-layers-toggle').getBoundingClientRect();const map=document.getElementById('map').getBoundingClientRect();const year=document.getElementById('map-year').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return panel.bottom<=btn.top+2&&panel.top>=year.bottom-2&&panel.top>=map.top-1&&panel.left>=map.left-1&&panel.right<=map.right+1&&!hit(panel,year)})()`));
 await ev(`document.getElementById('mp-layers-toggle').click()`);
 await sleep(150);
 ok('layers button collapses the panel',await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
