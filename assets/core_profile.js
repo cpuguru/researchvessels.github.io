@@ -119,7 +119,7 @@
   handling:[['description','Description',160],['type','Type',40,'enum'],['kind','Kind',80],['location','Location',80],['swl_kg','Safe working load (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['max_clearance_m','Clearance (m)',12,'decimal'],['note','Note',160],['source_url','Source URL',300],['as_of','As of',10,'date']],
   cargo_cranes:[['description','Description',160],['type','Type',40,'enum'],['manufacturer','Make',80],['location','Location',80],['max_reach_m','Max reach (m)',12,'decimal'],['outreach_m','Outreach (m)',12,'decimal'],['swl_max_reach_kg','SWL at max reach (kg)',12,'decimal'],['swl_t','SWL (t)',12,'decimal'],['radius_m','Radius (m)',12,'decimal'],['note','Note',160],['source_url','Source URL',300],['as_of','As of',10,'date']],
   instruments:[['description','Description',160],['manufacturer','Make',80],['model','Model',80],['kind','Kind or parameter',80],['rating','Frequency, range, or depth rating',80]],
-  science_power:[['description','Description',160],['source','Source',80],['ac_voltage','AC voltage',40],['ac_kw','AC power (kW)',12,'decimal']],
+  science_power:[['description','Description',160],['source','Power source',80],['ac_voltage','AC voltage',40],['ac_kw','AC power (kW)',12,'decimal']],
   comms:[['description','Description',160],['manufacturer','Make',80],['model','Model',80]]
  };
  const CORE_FROM={
@@ -171,7 +171,7 @@
   ['comms','Primary communications',[['description','Description'],['manufacturer','Make'],['model','Model']]]
  ];
 
- let st=null, pickEl=null, builtShell=false;
+ let st=null, pickEl=null, builtShell=false, previewBlobs=[];
  const els={fields:{}};
 
  function vocab(){return window.RV_EQ_VOCAB||{categories:[],roles:[],contact_roles:[],languages:[]}}
@@ -698,7 +698,7 @@
    body.append(h('div',{id:'r2r-inventory'}));
    return;
   }
-  if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:''});renderContacts()});body.append(add,saveBtn());return}
+  if(s.id==='core-contacts'){body.append(h('div',{id:'contact-list'}));const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary',id:'eq-add-contact'},'Add a role mailbox');add.addEventListener('click',()=>{sync();if(st.contacts.length>=12)return;st.contacts.push({role:'marine_operations',email:'',url:''});renderContacts();invalidatePreview()});body.append(add,saveBtn());return}
   if(s.id==='core-review'){
    const row=h('div',{class:'row g-3'});
    const eff=h('input',{class:'form-control',id:'effective',type:'date'});
@@ -749,7 +749,7 @@
   fs.append(includeBox(type,'Include '+CARD_TITLE[type].toLowerCase()+' in the suggestion'));
   fs.append(h('div',{id:'cards-'+type}));
   const add=h('button',{type:'button',class:'btn btn-sm btn-outline-primary mt-2',id:'add-'+type},'Add a card');
-  add.addEventListener('click',()=>{sync();if(st.cards[type].length>=40)return;st.cards[type].push(blankCard(type));renderCards(type);progress()});
+  add.addEventListener('click',()=>{sync();if(st.cards[type].length>=40)return;st.cards[type].push(blankCard(type));renderCards(type);progress();invalidatePreview()});
   fs.append(add);
   if(type==='instruments')fs.append(h('p',{class:'small text-body-secondary mt-2 mb-0',id:'inst-note'}));
   const undo=h('div',{id:'undo-'+type,class:'small mt-2'});
@@ -772,7 +772,7 @@
   st.cards[type].forEach((c,i)=>{
    const box=h('div',{class:'border border-subtle rounded p-2 mb-2 bg-body-tertiary'});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove '+CARD_TITLE[type]+' card '+(i+1)},'Remove');
-   rm.addEventListener('click',()=>{sync();const gone=st.cards[type].splice(i,1)[0];if(gone&&gone.eqId)st.removed[type].push(gone.eqId);renderCards(type);progress()});
+   rm.addEventListener('click',()=>{sync();const gone=st.cards[type].splice(i,1)[0];if(gone&&gone.eqId)st.removed[type].push(gone.eqId);renderCards(type);progress();invalidatePreview()});
    box.append(h('div',{class:'d-flex justify-content-end mb-2'},rm));
    const row=h('div',{class:'row g-2'});
    CARD_FIELDS[type].forEach(def=>{
@@ -810,7 +810,7 @@
      const rec=equipRec(st.id);
      const it=rec&&Array.isArray(rec.items)?rec.items.find(x=>x&&x.id===id):null;
      if(it)st.cards[type].push(cardFromItem(type,it));
-     renderCards(type);progress();
+     renderCards(type);progress();invalidatePreview();
     });
     undo.append(b);
    }
@@ -832,7 +832,8 @@
   const notes=h('textarea',{class:'form-control form-control-sm',id:nid,rows:'2',maxlength:'500'});
   notes.value=c.more.notes||'';
   notes.addEventListener('input',()=>{c.more.notes=notes.value});
-  const so=type+'-'+i+'-source';
+  /* source_doc, not source: science power already uses source for Power source. */
+  const so=type+'-'+i+'-source_doc';
   const source=h('input',{class:'form-control form-control-sm',id:so,maxlength:'300'});
   source.value=c.more.source||'';
   source.addEventListener('input',()=>{c.more.source=source.value});
@@ -851,7 +852,7 @@
    h('div',{class:'col-6 col-md-2'},h('label',{class:'form-label small mb-1',for:qid},'Quantity'),qty),
    h('div',{class:'col-12 col-md-7'},h('label',{class:'form-label small mb-1',for:cid},'Equipment category'),cat),
    h('div',{class:'col-12 col-md-6'},h('label',{class:'form-label small mb-1',for:lid},'NERC L22 code (optional)'),l22),
-   h('div',{class:'col-12 col-md-6'},h('label',{class:'form-label small mb-1',for:so},'Source (URL or document)'),source),
+   h('div',{class:'col-12 col-md-6'},h('label',{class:'form-label small mb-1',for:so},'Source document or URL'),source),
    h('div',{class:'col-12'},h('label',{class:'form-label small mb-1',for:nid},'Notes'),notes)
   );
   det.append(row,h('p',{class:'form-text mb-0'},'Carried over from the equipment editor: status, quantity, category, NERC code, source and notes. Do not enter serial numbers, deficiencies or condition ratings. Notes use the language picked under Send for review.'));
@@ -873,7 +874,7 @@
    const url=h('input',{class:'form-control form-control-sm',id:uid,type:'url',maxlength:'300'});
    url.value=c.url;url.addEventListener('input',()=>{c.url=url.value});
    const rm=h('button',{type:'button',class:'btn btn-sm btn-outline-danger','aria-label':'Remove role mailbox '+(i+1)},'Remove');
-   rm.addEventListener('click',()=>{sync();st.contacts.splice(i,1);renderContacts()});
+   rm.addEventListener('click',()=>{sync();st.contacts.splice(i,1);renderContacts();invalidatePreview()});
    const row=h('div',{class:'row g-2 align-items-end mb-2'},
     h('div',{class:'col-12 col-md-3'},h('label',{class:'form-label small mb-1',for:rid},'Role'),role),
     h('div',{class:'col-12 col-md-4'},h('label',{class:'form-label small mb-1',for:eid},'Role mailbox'),email),
@@ -903,7 +904,7 @@
   CARD_TYPES.forEach(t=>{
    st.cards[t].forEach((c,i)=>{
     CARD_FIELDS[t].forEach(def=>{const n=document.getElementById(t+'-'+i+'-'+def[0]);if(n)c.values[def[0]]=n.value});
-    [['status','status'],['qty','quantity'],['notes','notes'],['source','source'],['l22','l22'],['cat','category']].forEach(([suf,key])=>{
+    [['status','status'],['qty','quantity'],['notes','notes'],['source_doc','source'],['l22','l22'],['cat','category']].forEach(([suf,key])=>{
      const n=document.getElementById(t+'-'+i+'-'+suf);if(n)c.more[key]=n.value;
     });
    });
@@ -1075,9 +1076,27 @@
    core_profile:plan.core,confirmed_sections:plan.confirmed,equipment_submission:equip};
  }
 
+ function invalidatePreview(){
+  previewBlobs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(err){}});
+  previewBlobs=[];
+  const diff=document.getElementById('diff');
+  if(diff)diff.replaceChildren();
+  window.__rvLastChangeSet=null;
+  window.__rvLastSubmission=null;
+ }
+ function bindPreviewInvalidation(){
+  const form=document.getElementById('f');
+  if(!form||form.dataset.coreInvalidate)return;
+  form.dataset.coreInvalidate='1';
+  const drop=()=>invalidatePreview();
+  form.addEventListener('input',drop);
+  form.addEventListener('change',drop);
+ }
  function preview(){
+  if(!st)return;
   sync();
   clearErrors();
+  invalidatePreview();
   if(!validate()){showDiffError('Fix the highlighted fields first.');focusInvalid();return}
   const plan=buildPlan();
   const email=st.review.email.trim();
@@ -1095,13 +1114,13 @@
   const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
   const fname=('rv-suggestion-'+st.id+'-'+today()).replace(/[^A-Za-z0-9-]/g,'')+'.json';
   const dl=h('a',{class:'btn btn-outline-primary btn-sm',id:'rv-suggestion-download',download:fname,role:'button'},'Download suggestion (JSON)');
-  try{dl.setAttribute('href',URL.createObjectURL(new Blob([JSON.stringify(cs,null,2)],{type:'application/json'})))}catch(err){}
+  try{const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(cs,null,2)],{type:'application/json'}));previewBlobs.push(blobUrl);dl.setAttribute('href',blobUrl)}catch(err){}
   const kids=[h3,pre,note,h('p',{class:'d-flex flex-wrap gap-2'},dl)];
   if(equip){
    const ej=JSON.stringify(equip,null,2);
    const ename=('rv-change-'+st.id+'-'+equip.submission_id).replace(/[^A-Za-z0-9-]/g,'')+'.json';
    const ed=h('a',{class:'btn btn-outline-primary btn-sm',id:'eq-download',download:ename,role:'button'},'Download equipment submission (JSON)');
-   try{ed.setAttribute('href',URL.createObjectURL(new Blob([ej],{type:'application/json'})))}catch(err){}
+   try{const equipUrl=URL.createObjectURL(new Blob([ej],{type:'application/json'}));previewBlobs.push(equipUrl);ed.setAttribute('href',equipUrl)}catch(err){}
    const lines=[];
    plan.changes.forEach(c=>lines.push('Registry: '+c.field+': '+str(c.old||'(blank)')+' -> '+str(c.new||'(blank)')));
    plan.profile.forEach(c=>lines.push('Spec: '+c.field));
@@ -1147,8 +1166,96 @@
    RV_EQ.fillR2RInventory(host,doc);
   }).catch(()=>{});
  }
+ function lookupToken(raw,vessels,byId,demoId){
+  const s=String(raw||'').trim();
+  if(!s)return '';
+  if(byId&&own(byId,s))return s;
+  if(demoId&&s===demoId)return demoId;
+  const imo=s.replace(/^IMO/i,'').trim();
+  if(/^[0-9]{7}$/.test(imo)){
+   const hits=(vessels||[]).filter(v=>String(v&&v.imo||'')===imo);
+   if(hits.length===1&&hits[0]&&hits[0].id)return String(hits[0].id);
+  }
+  return '';
+ }
+ function portalChoice(){
+  const vessels=window.RV&&typeof RV.vessels==='function'?RV.vessels():[];
+  const byId=window.RV&&typeof RV.byId==='function'?RV.byId():{};
+  const demo=demoPack();
+  const demoId=demo&&demo.vessel&&demo.vessel.id?String(demo.vessel.id):'';
+  let idRaw=null,vesselRaw=null;
+  try{
+   const q=new URLSearchParams(location.search);
+   if(q.has('id'))idRaw=q.get('id');
+   if(q.has('vessel'))vesselRaw=q.get('vessel');
+  }catch(err){idRaw=null;vesselRaw=null}
+  const hasId=idRaw!=null&&String(idRaw).trim()!=='';
+  const hasVessel=vesselRaw!=null&&String(vesselRaw).trim()!=='';
+  const hasOption=id=>!!(pickEl&&[...pickEl.options].some(o=>o.value===id));
+  if(!hasId&&!hasVessel){
+   if(demoId&&hasOption(demoId))return {missing:false,id:demoId};
+   if(hasOption('MV-0423'))return {missing:false,id:'MV-0423'};
+   return {missing:false,id:pickEl?pickEl.value:''};
+  }
+  const ids=[];
+  if(hasId)ids.push(lookupToken(idRaw,vessels,byId,demoId));
+  if(hasVessel)ids.push(lookupToken(vesselRaw,vessels,byId,demoId));
+  if(ids.some(id=>!id))return {missing:true,id:''};
+  if(ids.length===2&&ids[0]!==ids[1])return {missing:true,id:''};
+  return {missing:false,id:ids[0]};
+ }
+ function setEditorVisible(on){
+  const root=document.getElementById('core-root');
+  if(root){root.hidden=!on;root.classList.toggle('d-none',!on)}
+  const prev=document.getElementById('preview');
+  const row=prev&&prev.parentElement;
+  /* d-flex uses !important, which keeps a hidden flex row on screen. d-none wins. */
+  if(row){row.hidden=!on;row.classList.toggle('d-none',!on)}
+  ['core-download-pdf','core-print'].forEach(id=>{
+   const n=document.getElementById(id);
+   if(n)n.disabled=!on;
+  });
+ }
+ function ensurePlaceholder(){
+  if(!pickEl)return;
+  let blank=pickEl.querySelector('option[data-rv-missing]');
+  if(!blank){
+   blank=h('option',{value:'','data-rv-missing':'1'},'Choose a vessel');
+   pickEl.prepend(blank);
+  }
+  pickEl.value='';
+ }
+ function showNotFound(){
+  invalidatePreview();
+  ensurePlaceholder();
+  let note=document.getElementById('core-vessel-missing');
+  if(!note){
+   note=h('div',{id:'core-vessel-missing',class:'alert alert-warning',role:'status'});
+   note.textContent='That vessel was not found. Choose a vessel from the list.';
+   const row=pickEl&&pickEl.closest?pickEl.closest('.row'):null;
+   if(row&&row.parentNode)row.after(note);
+   else{
+    const root=document.getElementById('core-root');
+    if(root&&root.parentNode)root.parentNode.insertBefore(note,root);
+   }
+  }
+  note.hidden=false;
+  setEditorVisible(false);
+ }
+ function hideNotFound(){
+  const note=document.getElementById('core-vessel-missing');
+  if(note)note.hidden=true;
+  if(pickEl){
+   const blank=pickEl.querySelector('option[data-rv-missing]');
+   if(blank)blank.remove();
+  }
+  setEditorVisible(true);
+ }
  function load(id,skipDraft){
-  const v=vesselRecord(id);if(!v)return;
+  invalidatePreview();
+  const v=vesselRecord(id);
+  if(!v){showNotFound();return}
+  hideNotFound();
   emptyState(id,v);
   if(isDemoId(id)||v.is_demo)prefillDemo();
   else prefill(v);
@@ -1171,8 +1278,14 @@
   if(pdfBtn&&!pdfBtn.dataset.coreBound){pdfBtn.dataset.coreBound='1';pdfBtn.addEventListener('click',downloadVesselPdf)}
   const printBtn=document.getElementById('core-print');
   if(printBtn&&!printBtn.dataset.coreBound){printBtn.dataset.coreBound='1';printBtn.addEventListener('click',()=>{if(!st)return;sync();const report=makeVesselReport();if(report)printVesselReport(report)})}
+  bindPreviewInvalidation();
   if(!pickEl.dataset.coreBound){pickEl.dataset.coreBound='1';pickEl.addEventListener('change',()=>load(pickEl.value))}
-  load(pickEl.value);
+  const choice=portalChoice();
+  if(choice.missing)showNotFound();
+  else{
+   if(choice.id&&[...pickEl.options].some(o=>o.value===choice.id))pickEl.value=choice.id;
+   load(choice.id||pickEl.value);
+  }
   if(!window.__rvCoreHash){
    window.__rvCoreHash=1;
    window.addEventListener('hashchange',()=>openSection(location.hash.replace(/^#/,'')));
