@@ -257,6 +257,96 @@ const restoredPdf=await ev(`(()=>{
 ok('the PDF after undo shows the restored length 83.5',
   restoredPdf&&restoredPdf.len==='83.5'&&restoredPdf.has835===true&&restoredPdf.has836===false,restoredPdf);
 
+const units=await ev(`(()=>{
+  function set(id,val){
+    const n=document.getElementById(id);
+    n.value=val;
+    n.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function tick(id){
+    const n=document.getElementById(id);
+    n.checked=true;
+    n.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  set('f-speed_cruise_kn','12');
+  set('f-range_nm','100');
+  set('f-endurance_days','21');
+  set('f-len','84');
+  set('f-gt','3517');
+  set('f-installed_power_kw','3000');
+  tick('inc-core-speed');
+  tick('inc-core-specs');
+  tick('inc-core-service');
+  const email=document.getElementById('eq-email');
+  email.value='marineops@example.edu';
+  email.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('preview').click();
+  document.getElementById('core-download-pdf').click();
+  const sugEl=document.getElementById('rv-suggestion-download');
+  const eqEl=document.getElementById('eq-download');
+  const previewEl=document.getElementById('change-json');
+  const previewText=previewEl?previewEl.textContent:'';
+  let sug=null;
+  try{sug=JSON.parse(previewText)}catch(err){sug=null}
+  const eq=window.__rvLastSubmission;
+  const downloads=!!(sugEl&&sugEl.getAttribute('href')&&eqEl&&eqEl.getAttribute('href'));
+  const pick=(list,field)=>((list||[]).find(c=>c&&c.field===field)||{}).new||null;
+  const speed=pick(eq&&eq.profile_changes,'speed_cruise');
+  const range=pick(eq&&eq.profile_changes,'range');
+  const endurance=pick(eq&&eq.profile_changes,'endurance');
+  const length=pick(eq&&eq.profile_changes,'length');
+  const tonnage=pick(eq&&eq.profile_changes,'gross_tonnage');
+  const sugSpeed=pick(sug&&sug.equipment_submission&&sug.equipment_submission.profile_changes,'speed_cruise');
+  const mail=document.getElementById('eq-mailto');
+  let body='';
+  try{body=decodeURIComponent(((mail&&mail.getAttribute('href'))||'').split('body=')[1]||'')}catch(err){body=''}
+  const report=window.__rvLastReport;
+  const JsPDF=window.jspdf&&window.jspdf.jsPDF;
+  let pdf='';
+  if(report&&typeof JsPDF==='function'&&window.RV_CORE_REPORT){
+    const doc=new JsPDF({unit:'pt',format:'letter',compress:false});
+    RV_CORE_REPORT.renderVesselPdf(doc,report);
+    const u8=new Uint8Array(doc.output('arraybuffer'));
+    for(let i=0;i<u8.length;i++)pdf+=String.fromCharCode(u8[i]);
+  }
+  const speedRow=((report&&report.sections||[]).find(s=>s.heading==='Speed and endurance')||{}).rows||[];
+  const cruise=speedRow.find(r=>r.label==='Cruise speed (kn)');
+  const summary=(report&&report.summary||[]).find(s=>s.id==='speed_cruise_kn');
+  return {
+    speed:speed,
+    sugSpeed:sugSpeed,
+    range:range,
+    endurance:endurance,
+    length:length,
+    tonnage:tonnage,
+    power:(sug&&sug.core_profile&&sug.core_profile.installed_power_kw),
+    powerProfile:(eq&&eq.profile_changes||[]).some(c=>c&&/power|shaft/.test(c.field)),
+    preview:previewText.indexOf('"display_unit": "m/s"')>=0&&previewText.indexOf('6.173328')>=0,
+    previewBad:previewText.indexOf('6.173328')>=0&&/"value": 6.173328,\\s*"display_unit": "kn"/.test(previewText),
+    mail:body,
+    cruise:cruise?cruise.value:'',
+    summary:summary?summary.value:'',
+    pdfHas12:pdf.indexOf('12')>=0&&pdf.indexOf('kn')>=0,
+    pdfBad:pdf.indexOf('6.173328')>=0,
+    downloads:downloads
+  };
+})()`);
+ok('cruise speed 12 kn is stored as 6.173328 m/s, and the other converted fields keep value and unit together',
+  units&&units.speed&&units.speed.value===6.173328&&units.speed.display_unit==='m/s'
+  &&units.sugSpeed&&units.sugSpeed.value===6.173328&&units.sugSpeed.display_unit==='m/s'
+  &&units.range&&units.range.value===185200&&units.range.display_unit==='m'
+  &&units.endurance&&units.endurance.value===1814400&&units.endurance.display_unit==='s'
+  &&units.length&&units.length.value===84&&units.length.display_unit==='m'
+  &&units.tonnage&&units.tonnage.value===3517&&units.tonnage.display_unit==null
+  &&units.power===3000&&units.powerProfile===false
+  &&units.preview===true&&units.previewBad===false
+  &&units.mail.indexOf('Spec: speed_cruise: (blank) -> 6.173328 m/s')>=0
+  &&units.mail.indexOf('6.173328 kn')<0
+  &&units.mail.indexOf('Spec: range: (blank) -> 185200 m')>=0
+  &&units.mail.indexOf('Spec: endurance: (blank) -> 1814400 s')>=0
+  &&units.cruise==='12'&&units.summary==='12 kn'
+  &&units.pdfHas12===true&&units.pdfBad===false&&units.downloads===true,units);
+
 const flags=await ev(`(()=>({
   open:!!(window.RV_SUBMIT&&RV_SUBMIT.CONFIG&&RV_SUBMIT.CONFIG.SUBMISSIONS_OPEN===true)
 }))()`);

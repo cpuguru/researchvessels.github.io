@@ -962,6 +962,17 @@
   return !!(plan.profile.length||plan.added.length||plan.changed.length||plan.removed.length||plan.contacts||st.review.confirm);
  }
  function numOrNull(s){if(!str(s).trim())return null;const n=Number(s);return isFinite(n)?n:null}
+ function storedUnit(id){
+  if(id==='speed_cruise_kn')return 'm/s';
+  if(id==='range_nm')return 'm';
+  if(id==='endurance_days')return 's';
+  if(id==='len'||id==='beam'||id==='draft')return 'm';
+  return null;
+ }
+ function profileText(cell){
+  if(!cell||cell.value==null||cell.value==='')return '(blank)';
+  return cell.display_unit?cell.value+' '+cell.display_unit:str(cell.value);
+ }
 
  function buildPlan(){
   const changes=[];const core={};const confirmed=[];
@@ -1016,7 +1027,12 @@
    if(text){profile.push({field:pkey,old:ov?{value:ov}:null,new:nv?{value:nv}:null});return}
    const si=nv===''?null:Math.round(Number(nv)*(fac||1)*1e6)/1e6;
    const oldSi=ov===''?null:Math.round(Number(ov)*(fac||1)*1e6)/1e6;
-   profile.push({field:pkey,old:oldSi==null?null:{value:oldSi,display_unit:f.id==='speed_cruise_kn'?'kn':f.id==='endurance_days'?'d':f.id==='range_nm'?'nmi':f.id==='len'||f.id==='beam'||f.id==='draft'?'m':null},new:si==null?null:{value:si,display_unit:f.id==='speed_cruise_kn'?'kn':f.id==='endurance_days'?'d':f.id==='range_nm'?'nmi':f.id==='len'||f.id==='beam'||f.id==='draft'?'m':null}});
+   /* The factor converts the entered number into the schema's SI unit.
+      display_unit names that stored unit. Knots are m/s, nautical miles are m, days are s.
+      Length in metres, and gross tonnage, are already in the stored unit, so they are not rescaled. */
+   const unit=storedUnit(f.id);
+   const pack=v=>v==null?null:{value:v,display_unit:unit};
+   profile.push({field:pkey,old:pack(oldSi),new:pack(si)});
   });
   const added=[],changed=[],removed=[];
   CARD_TYPES.forEach(t=>{
@@ -1160,7 +1176,7 @@
    try{const equipUrl=URL.createObjectURL(new Blob([ej],{type:'application/json'}));previewBlobs.push(equipUrl);ed.setAttribute('href',equipUrl)}catch(err){}
    const lines=[];
    plan.changes.forEach(c=>lines.push('Registry: '+c.field+': '+str(c.old||'(blank)')+' -> '+str(c.new||'(blank)')));
-   plan.profile.forEach(c=>lines.push('Spec: '+c.field));
+   plan.profile.forEach(c=>lines.push('Spec: '+c.field+': '+profileText(c.old)+' -> '+profileText(c.new)));
    plan.added.forEach(i=>lines.push('Added: '+i.name));
    plan.changed.forEach(c=>lines.push('Changed: '+(c.after&&c.after.name||c.id)));
    plan.removed.forEach(r=>lines.push('Removed: '+r.name));
