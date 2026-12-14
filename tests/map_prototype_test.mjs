@@ -301,6 +301,46 @@ await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-08-01';
 ok('a date jump during playback pauses on that day and updates the address bar',await ev(`!${P}.S.playing&&${P}.dayIso(${P}.S.day)==='2024-08-01'&&new URLSearchParams(location.search).get('day')==='2024-08-01'&&document.getElementById('pb-play').textContent==='Play'`));
 await clickId('pb-exit');await sleep(300);
 ok('exit playback restores latest positions',await ev(`${P}.S.day===-1&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'`));
+await clickId('ly-ships');await sleep(200);
+ok('vessel positions can be turned off again before another day step',await ev(`!${P}.S.showShips&&document.getElementById('ly-ships').checked===false&&${P}.S.map.getLayoutProperty('pt','visibility')==='none'`));
+await ev(`document.getElementById('pb-day').focus()`);
+await key('ArrowLeft','ArrowLeft');await sleep(400);
+const stepOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),pt:${P}.S.map.getLayoutProperty('pt','visibility'),chip};
+})()`);
+ok('stepping a day turns vessel positions on',!!(stepOn&&stepOn.ships&&stepOn.show&&stepOn.day>=0&&stepOn.vis==='visible'&&stepOn.pt==='none'&&/Positions on /.test(stepOn.chip)&&stepOn.chip.indexOf('Vessel positions')<0),stepOn);
+await clickId('pb-exit');await sleep(300);
+const stepExit=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,pt:${P}.S.map.getLayoutProperty('pt','visibility'),dayVis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip};
+})()`);
+ok('back to latest leaves the positions switch on after a day step turned it on',!!(stepExit&&stepExit.ships&&stepExit.show&&stepExit.day===-1&&stepExit.pt==='visible'&&stepExit.dayVis==='none'&&/Vessel positions/.test(stepExit.chip)),stepExit);
+await clickId('ly-ships');await sleep(150);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(300);
+ok('a rejected date leaves vessel positions off',await ev(`!${P}.S.showShips&&document.getElementById('ly-ships').checked===false&&${P}.S.day<0&&/Pick a date/.test(document.getElementById('pb-label').textContent||'')`));
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-04-02';})()`);await clickId('pb-go');await sleep(500);
+const goOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.dayIso(${P}.S.day),vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip};
+})()`);
+ok('Go turns vessel positions on for the chosen date',!!(goOn&&goOn.ships&&goOn.show&&goOn.day==='2024-04-02'&&goOn.vis==='visible'&&/Positions on /.test(goOn.chip)),goOn);
+await clickId('ly-ships');await sleep(200);
+await clickId('pb-exit');await sleep(300);
+const goExit=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,pt:${P}.S.map.getLayoutProperty('pt','visibility'),chip};
+})()`);
+ok('back to latest leaves vessel positions off when the user turned the switch off',!!(goExit&&goExit.ships===false&&goExit.show===false&&goExit.day===-1&&goExit.pt==='none'&&goExit.chip.indexOf('Vessel positions')<0&&goExit.chip.indexOf('Positions on ')<0),goExit);
+await clickId('pb-play');await sleep(500);
+const playOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,playing:${P}.S.playing,day:${P}.S.day,vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip,btn:document.getElementById('pb-play').textContent};
+})()`);
+ok('Play turns vessel positions on',!!(playOn&&playOn.ships&&playOn.show&&playOn.playing&&playOn.day>=0&&playOn.vis==='visible'&&playOn.btn==='Pause'&&/Positions on /.test(playOn.chip)),playOn);
+await clickId('pb-play');await sleep(200);
+await clickId('pb-exit');await sleep(300);
+ok('back to latest leaves the positions switch on after Play turned it on',await ev(`${P}.S.day===-1&&${P}.S.showShips&&document.getElementById('ly-ships').checked===true&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'&&/Vessel positions/.test(document.getElementById('mp-active-list').textContent||'')`));
 /* Year window and course made good. The page is on 2024, daily positions are loaded, and playback is closed. */
 const bn=await ev(`${P}.bearingDeg([0,0],[0,1])`);
 ok('bearing north is 0',bn===0,bn);
@@ -1989,8 +2029,22 @@ const fleetMembers=await ev(`(()=>{
 ok('navy positions, cruise tracks, cruise lines, and AIS tracks are navy ships',!!(fleetMembers&&fleetMembers.bad.length===0&&fleetMembers.stray.length===0&&fleetMembers.hasAtlantis&&!fleetMembers.hasShimada&&fleetMembers.ships>0),fleetMembers);
 await click('mp-layers-toggle');
 await sleep(200);
-const fleetCountOpen=await ev(`(()=>{const el=document.getElementById('mp-fleet-count');const chip=document.getElementById('mp-active-list').textContent||'';const n=(chip.match(/\\(([\\d,]+) ships?\\)/)||[])[1];return {shown:!el.hidden&&el.textContent,chipN:n,match:el.textContent.indexOf(n)===0}})()`);
-ok('the open Fleet section counts the ships on the map',!!(fleetCountOpen&&fleetCountOpen.match&&/ship/.test(fleetCountOpen.shown)),fleetCountOpen);
+const fleetCountOpen=await ev(`(()=>{
+  const el=document.getElementById('mp-fleet-count');
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  const F=window.RV_FLEETS.vessels;
+  const ids=Object.keys(F).filter(id=>(F[id]||[]).indexOf('navy')>=0);
+  let expect=0;
+  ids.forEach(id=>{const o=${P}.S.byId[id];if(o&&o.status==='Retired'&&!${P}.S.showRetired)return;expect++});
+  const label=expect.toLocaleString('en-US')+(expect===1?' ship':' ships');
+  const text=el?el.textContent:'';
+  return {text,chip,expect,ships:${P}.S.showShips,hidden:!!(el&&el.hidden),word:text.indexOf('shown')>=0||chip.indexOf('shown')>=0,label};
+})()`);
+ok('the Fleet chip and panel count members, not markers',!!(fleetCountOpen&&!fleetCountOpen.hidden&&fleetCountOpen.ships===false&&fleetCountOpen.expect===27&&fleetCountOpen.text===fleetCountOpen.label+' in this fleet'&&fleetCountOpen.chip.indexOf('Fleet: US Navy ('+fleetCountOpen.label+')')>=0&&!fleetCountOpen.word),fleetCountOpen);
+await click('ly-ships');await sleep(200);
+const fleetCountPositions=await ev(`document.getElementById('mp-fleet-count').textContent`);
+ok('turning vessel positions on leaves the fleet size unchanged',fleetCountPositions===fleetCountOpen.text&&await ev(`${P}.S.showShips===true`),{before:fleetCountOpen&&fleetCountOpen.text,after:fleetCountPositions});
+await click('ly-ships');await sleep(150);
 await ev(`document.getElementById('ly-fleet-noaa').focus()`);
 ok('a fleet checkbox can take keyboard focus and has its own label',await ev(`document.activeElement&&document.activeElement.id==='ly-fleet-noaa'&&document.querySelector('label[for="ly-fleet-noaa"]').textContent==='NOAA'`));
 await click('mp-layers-close');
@@ -2014,9 +2068,15 @@ const dayFleet=await ev(`(()=>{
   Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
   const feats=(${P}.S.dayFC&&${P}.S.dayFC.features)||[];
   const bad=feats.filter(f=>f.properties.i>=0&&!set[${P}.S.rows[f.properties.i].id]);
-  return {n:feats.length,bad:bad.length,label:document.getElementById('pb-label').textContent,day:new URLSearchParams(location.search).get('day'),fleet:new URLSearchParams(location.search).get('fleet')};
+  const count=document.getElementById('mp-fleet-count').textContent||'';
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  let expect=0;
+  Object.keys(F).forEach(id=>{if(!set[id])return;const o=${P}.S.byId[id];if(o&&o.status==='Retired'&&!${P}.S.showRetired)return;expect++});
+  const label=expect.toLocaleString('en-US')+(expect===1?' ship':' ships');
+  return {n:feats.length,bad:bad.length,label:document.getElementById('pb-label').textContent,day:new URLSearchParams(location.search).get('day'),fleet:new URLSearchParams(location.search).get('fleet'),count,chip,expect,sizeOk:count===label+' in this fleet'&&chip.indexOf('('+label+')')>=0&&count.indexOf('shown')<0};
 })()`);
 ok('daily playback positions follow the fleet',!!(dayFleet&&dayFleet.n>0&&dayFleet.bad===0&&/ships reporting/.test(dayFleet.label)&&dayFleet.day==='2024-06-15'&&dayFleet.fleet==='navy,noaa'),dayFleet);
+ok('the fleet size stays the member count during playback',!!(dayFleet&&dayFleet.expect>dayFleet.n&&dayFleet.sizeOk),dayFleet);
 await ev(`${P}.exitPlayback({history:'replace'})`);
 await waitFor(`!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.day<0`,10000);
 await click('map-year-next');
@@ -2080,6 +2140,7 @@ await waitFor(`!new URLSearchParams(location.search).has('box')&&new URLSearchPa
 ok('clearing the area box keeps the fleet in the URL and the checkboxes',await ev(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&/Fleet: US Navy, NOAA/.test(document.getElementById('mp-active-list').textContent)`));
 await showPositions();
 const retiredBefore=await ev(`${P}.S.map.getSource('ships')._data.geojson.features.length`);
+const fleetSizeOff=await ev(`document.getElementById('mp-fleet-count').textContent`);
 await click('ly-retired');
 await sleep(300);
 const retiredFleet=await ev(`(()=>{
@@ -2094,6 +2155,8 @@ const retiredFleet=await ev(`(()=>{
   return {n:ids.length,before:${retiredBefore},outside:outside.map(o=>o.id),missing:missing.map(o=>o.id),homeHeld:homeHeld.map(o=>o.id),shown:shownRetired.length,home:${P}.S.showHome};
 })()`);
 ok('retired ships in the fleet appear only while Include retired ships is on',!!(retiredFleet&&!retiredFleet.__err&&retiredFleet.home===false&&retiredFleet.outside.length===0&&retiredFleet.missing.length===0&&retiredFleet.homeHeld.length>0&&retiredFleet.n>=retiredBefore),retiredFleet);
+const fleetSizeOn=await ev(`(()=>{const text=document.getElementById('mp-fleet-count').textContent||'';const chip=document.getElementById('mp-active-list').textContent||'';return {text,chip,word:text.indexOf('shown')>=0||chip.indexOf('shown')>=0}})()`);
+ok('include retired ships raises the fleet size',!!(fleetSizeOn&&fleetSizeOff&&fleetSizeOn.text!==fleetSizeOff&&/ships in this fleet$/.test(fleetSizeOn.text)&&/Fleet: /.test(fleetSizeOn.chip)&&fleetSizeOn.text.split(' ')[0]&&fleetSizeOn.chip.indexOf('('+fleetSizeOn.text.split(' ')[0]+' ships)')>=0&&!fleetSizeOn.word),{off:fleetSizeOff,on:fleetSizeOn});
 await click('ly-home');
 await sleep(300);
 const retiredHome=await ev(`(()=>{

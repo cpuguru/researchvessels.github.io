@@ -13,7 +13,9 @@
    start off. ?home=on and ?layer=home turn that marker on, and turn vessel positions on unless
    ?positions=off is set. ?home=off leaves those markers off. The page does not add a positions
    or home key. If that key is absent and its checkbox is already checked when the page starts,
-   that choice stays on.
+   that choice stays on. Play, stepping a day, Go, choosing a date, or opening a shared day
+   turns vessel positions on so that day is visible. The Layers switch and the Showing
+   summary follow. Back to latest positions leaves the switch as it stands.
    An unknown fleet id is ignored. ?bbox= still opens the previous map.
    Changing the year or the area writes ?year= and ?box= together and keeps the fleet selection.
    Typed coordinates keep their own precision, up to 6 decimal places. Back and Forward restore that year,
@@ -273,9 +275,24 @@
       host.append(RVh('div',{class:'form-check mb-0'},box,RVh('label',{class:'form-check-label',for:cid},m.label)));
     }
   }
+  /* Fleet size for the chip and the panel. Members of the checked groups, once each.
+     Retired members count only while Include retired ships is on. The positions switch
+     and the day being played do not change this count. */
   function fleetShipCount(){
+    const seen={};
     let n=0;
-    for(const o of S.rows)if(onMap(o))n++;
+    const members=fleetCatalog().members;
+    for(const id of S.fleet||[]){
+      const set=members[id];
+      if(!set)continue;
+      for(const vid of set){
+        if(seen[vid])continue;
+        seen[vid]=1;
+        const o=S.byId[vid];
+        if(o&&o.status==='Retired'&&!S.showRetired)continue;
+        n++;
+      }
+    }
     return n;
   }
   function fleetChipText(){
@@ -291,7 +308,7 @@
     if(!fleetActive()){el.hidden=true;el.textContent='';return}
     const n=fleetShipCount();
     el.hidden=false;
-    el.textContent=n.toLocaleString('en-US')+(n===1?' ship shown':' ships shown');
+    el.textContent=n.toLocaleString('en-US')+(n===1?' ship in this fleet':' ships in this fleet');
   }
   function trackVid(f){
     const p=f&&f.properties||{};
@@ -846,6 +863,12 @@
     $('pb-date').value=dayIso(S.day);
     updateActive();
   }
+  /* An explicit day action turns vessel positions on. A playback frame does not. */
+  function revealPlaybackPositions(){
+    if(S.showShips)return;
+    S.showShips=true;
+    syncShipsUi();
+  }
   function applyDayNow(d){
     const w=playWindow();
     if(!w||w.empty){showNoDaily();return false}
@@ -873,6 +896,7 @@
       if(!(opt&&opt.history==='skip'))commitQuery({history:'replace',day:'clear'});
       return;
     }
+    revealPlaybackPositions();
     if(!applyDayNow(d))return;
     if(!(opt&&opt.history==='skip')&&!S.playing)commitQuery({history:'replace',day:'write'});
   }
@@ -936,6 +960,7 @@
     const w=playWindow();
     if(!w||w.empty){showNoDaily();return}
     if(S.day<w.lo||S.day>=w.hi)await setDay(w.lo,{nav:gen});
+    else revealPlaybackPositions();
     if(gen!==S.navGen)return;
     S.playing=true;S.lastFrame=0;S.acc=0;
     const b=$('pb-play');b.textContent='Pause';b.setAttribute('aria-pressed','true');
