@@ -12,7 +12,28 @@
   {
    "source": "mfp",
    "asset_type": "ship",
+   "name_as_published": "RV Atlantis",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "RV Atlantic Explorer",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
    "name_as_published": "RV Rachel Carson",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
+   "name_as_published": "Atlantic Explorer",
    "reason": "no unique directory name",
    "programme": "unols"
   },
@@ -62,26 +83,6 @@
    "merged": "r2r:HX235"
   },
   {
-   "kept": "r2r:AE2608",
-   "merged": "mfp:unols:3987"
-  },
-  {
-   "kept": "r2r:AE2608",
-   "merged": "mfp:unols:5428"
-  },
-  {
-   "kept": "r2r:AE2608",
-   "merged": "mfp:unols:5433"
-  },
-  {
-   "kept": "r2r:AE2606",
-   "merged": "mfp:unols:4258"
-  },
-  {
-   "kept": "r2r:AE2606",
-   "merged": "mfp:unols:5461"
-  },
-  {
    "kept": "r2r:AE2322",
    "merged": "r2r:AE2321"
   },
@@ -126,194 +127,6 @@
    "merged": "r2r:AE0813"
   },
   {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:1962"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:7563"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:5431"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:5432"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:5448"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:6027"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:6028"
-  },
-  {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:Transit Cruise"
-  },
-  {
-   "kept": "mfp:unols:6221",
-   "merged": "mfp:unols:7111"
-  },
-  {
-   "kept": "mfp:unols:6221",
-   "merged": "mfp:unols:7120"
-  },
-  {
-   "kept": "mfp:unols:6221",
-   "merged": "mfp:unols:7121"
-  },
-  {
-   "kept": "mfp:unols:6221",
-   "merged": "mfp:unols:6778"
-  },
-  {
-   "kept": "mfp:unols:4261",
-   "merged": "mfp:unols:7603"
-  },
-  {
-   "kept": "mfp:unols:4261",
-   "merged": "mfp:unols:5451"
-  },
-  {
-   "kept": "mfp:unols:4261",
-   "merged": "mfp:unols:5453"
-  },
-  {
-   "kept": "mfp:unols:4261",
-   "merged": "mfp:unols:4762"
-  },
-  {
-   "kept": "mfp:unols:7122",
-   "merged": "mfp:unols:4765"
-  },
-  {
-   "kept": "mfp:unols:7123",
-   "merged": "mfp:unols:7145"
-  },
-  {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7125"
-  },
-  {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7146"
-  },
-  {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7147"
-  },
-  {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7148"
-  },
-  {
-   "kept": "mfp:unols:7126",
-   "merged": "mfp:unols:7149"
-  },
-  {
-   "kept": "mfp:unols:7126",
-   "merged": "mfp:unols:7150"
-  },
-  {
-   "kept": "mfp:unols:7126",
-   "merged": "mfp:unols:7151"
-  },
-  {
-   "kept": "mfp:unols:5426",
-   "merged": "mfp:unols:5455"
-  },
-  {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-28"
-  },
-  {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-26"
-  },
-  {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-18"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:1717"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:5691"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:6933"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:5979"
-  },
-  {
-   "kept": "r2r:AT53-01",
-   "merged": "mfp:unols:5227"
-  },
-  {
-   "kept": "r2r:AT52",
-   "merged": "mfp:unols:6398"
-  },
-  {
-   "kept": "r2r:AT52",
-   "merged": "mfp:unols:5302"
-  },
-  {
-   "kept": "r2r:AT50-47",
-   "merged": "mfp:unols:6099"
-  },
-  {
-   "kept": "r2r:AT50-44",
-   "merged": "mfp:unols:4433"
-  },
-  {
-   "kept": "r2r:AT50-44",
-   "merged": "mfp:unols:1443"
-  },
-  {
-   "kept": "r2r:AT50-43",
-   "merged": "mfp:unols:4770"
-  },
-  {
-   "kept": "r2r:AT50-38",
-   "merged": "mfp:unols:2847"
-  },
-  {
-   "kept": "r2r:AT50-36",
-   "merged": "mfp:unols:2974"
-  },
-  {
-   "kept": "r2r:AT50-36",
-   "merged": "mfp:unols:2770"
-  },
-  {
-   "kept": "r2r:AT50-36",
-   "merged": "mfp:unols:3569"
-  },
-  {
-   "kept": "r2r:AT50-36",
-   "merged": "mfp:unols:731"
-  },
-  {
-   "kept": "r2r:AT50-33",
-   "merged": "mfp:unols:2052"
-  },
-  {
-   "kept": "r2r:AT50-24",
-   "merged": "mfp:unols:1396"
-  },
-  {
    "kept": "r2r:AT50-09BC",
    "merged": "r2r:AT50-09A"
   },
@@ -340,26 +153,6 @@
   {
    "kept": "r2r:AT15-14",
    "merged": "r2r:AT15-13"
-  },
-  {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:7461"
-  },
-  {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:750"
-  },
-  {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:7665"
-  },
-  {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:2027-03-06"
-  },
-  {
-   "kept": "mfp:unols:7705",
-   "merged": "mfp:unols:Out of Service"
   },
   {
    "kept": "r2r:BH22-17",
@@ -391,22 +184,6 @@
   },
   {
    "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7632"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7634"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7636"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7638"
-  },
-  {
-   "kept": "mfp:unols:6541",
    "merged": "mfp:unols:7613"
   },
   {
@@ -428,6 +205,22 @@
   {
    "kept": "mfp:unols:6541",
    "merged": "mfp:unols:7625"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7632"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7634"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7636"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7638"
   },
   {
    "kept": "mfp:unols:6541",
@@ -844,6 +637,234 @@
   {
    "kept": "r2r:KM0208",
    "merged": "r2r:KM0207"
+  },
+  {
+   "kept": "r2r:KN197-01",
+   "merged": "r2r:KN196-03"
+  },
+  {
+   "kept": "r2r:KN192-03",
+   "merged": "r2r:KN192-02"
+  },
+  {
+   "kept": "r2r:KN172-15",
+   "merged": "r2r:KN172-14"
+  },
+  {
+   "kept": "r2r:KN172-09",
+   "merged": "r2r:KN172-08"
+  },
+  {
+   "kept": "r2r:KN164-03",
+   "merged": "r2r:KN164-02"
+  },
+  {
+   "kept": "r2r:KN162-17",
+   "merged": "r2r:KN162-16"
+  },
+  {
+   "kept": "r2r:KN162-11",
+   "merged": "r2r:KN162-10"
+  },
+  {
+   "kept": "r2r:KN162-05",
+   "merged": "r2r:KN162-04"
+  },
+  {
+   "kept": "r2r:KN161-03",
+   "merged": "r2r:KN161-02"
+  },
+  {
+   "kept": "r2r:LMG2211",
+   "merged": "r2r:LMG2110"
+  },
+  {
+   "kept": "r2r:LMG1906",
+   "merged": "r2r:LMG1905C"
+  },
+  {
+   "kept": "r2r:LMG1905B",
+   "merged": "r2r:LMG1905A"
+  },
+  {
+   "kept": "r2r:LMG1509",
+   "merged": "r2r:LMG1505B"
+  },
+  {
+   "kept": "r2r:LMG1505",
+   "merged": "r2r:LMG1504"
+  },
+  {
+   "kept": "r2r:LMG1403",
+   "merged": "r2r:LMG1404"
+  },
+  {
+   "kept": "r2r:LMG1303",
+   "merged": "r2r:LMG1302"
+  },
+  {
+   "kept": "r2r:LMG0406",
+   "merged": "r2r:LMG0407"
+  },
+  {
+   "kept": "r2r:LMG0405",
+   "merged": "r2r:LMG0404"
+  },
+  {
+   "kept": "r2r:LMG0205",
+   "merged": "r2r:LMG0204B"
+  },
+  {
+   "kept": "r2r:LMG9908B",
+   "merged": "r2r:LMG9908A"
+  },
+  {
+   "kept": "r2r:MGL2317",
+   "merged": "r2r:MGL2316"
+  },
+  {
+   "kept": "r2r:MGL2315",
+   "merged": "r2r:MGL2314"
+  },
+  {
+   "kept": "r2r:MGL1908",
+   "merged": "r2r:MGL1907"
+  },
+  {
+   "kept": "r2r:MGL1608",
+   "merged": "r2r:MGL1607"
+  },
+  {
+   "kept": "r2r:MGL1218",
+   "merged": "r2r:MGL1217"
+  },
+  {
+   "kept": "r2r:MGL1208",
+   "merged": "r2r:MGL1207"
+  },
+  {
+   "kept": "r2r:MGL0810",
+   "merged": "r2r:MGL0809"
+  },
+  {
+   "kept": "r2r:MGL0807",
+   "merged": "r2r:MGL0805"
+  },
+  {
+   "kept": "r2r:EW0305",
+   "merged": "r2r:EW0304"
+  },
+  {
+   "kept": "r2r:EW9914",
+   "merged": "r2r:EW9913"
+  },
+  {
+   "kept": "r2r:EW9806",
+   "merged": "r2r:EW9805"
+  },
+  {
+   "kept": "r2r:EW9403",
+   "merged": "r2r:EW9402"
+  },
+  {
+   "kept": "r2r:EW9005",
+   "merged": "r2r:EW9004"
+  },
+  {
+   "kept": "r2r:MV1005",
+   "merged": "r2r:MV1004"
+  },
+  {
+   "kept": "r2r:MGLN13MV",
+   "merged": "r2r:MGLN12MV"
+  },
+  {
+   "kept": "r2r:VANC28MV",
+   "merged": "r2r:VANC27MV"
+  },
+  {
+   "kept": "r2r:VANC25MV",
+   "merged": "r2r:VANC24MV"
+  },
+  {
+   "kept": "r2r:VANC23MV",
+   "merged": "r2r:VANC22MV"
+  },
+  {
+   "kept": "r2r:VANC21MV",
+   "merged": "r2r:VANC20MV"
+  },
+  {
+   "kept": "r2r:VANC21MV",
+   "merged": "r2r:VANC19MV"
+  },
+  {
+   "kept": "r2r:VANC16MV",
+   "merged": "r2r:VANC15MV"
+  },
+  {
+   "kept": "r2r:VANC14MV",
+   "merged": "r2r:VANC13MV"
+  },
+  {
+   "kept": "r2r:AVON11MV",
+   "merged": "r2r:AVON10MV"
+  },
+  {
+   "kept": "r2r:BMRG02MV",
+   "merged": "r2r:WEST08MV"
+  },
+  {
+   "kept": "r2r:REM-02MV",
+   "merged": "r2r:REM-01MV"
+  },
+  {
+   "kept": "r2r:GLOR03MV",
+   "merged": "r2r:GLOR02MV"
+  },
+  {
+   "kept": "r2r:PHNX04MV",
+   "merged": "r2r:PHNX03MV"
+  },
+  {
+   "kept": "r2r:PELE02MV",
+   "merged": "r2r:PELE01MV"
+  },
+  {
+   "kept": "r2r:PROT02MV",
+   "merged": "r2r:PROT01MV"
+  },
+  {
+   "kept": "r2r:BNTH08MV",
+   "merged": "r2r:BNTH07MV"
+  },
+  {
+   "kept": "r2r:PLTO02MV",
+   "merged": "r2r:PLTO03MV"
+  },
+  {
+   "kept": "r2r:VLCN04MV",
+   "merged": "r2r:VLCN03MV"
+  },
+  {
+   "kept": "r2r:MW8911",
+   "merged": "r2r:MW8910"
+  },
+  {
+   "kept": "r2r:NBP2502",
+   "merged": "r2r:NBP2410"
+  },
+  {
+   "kept": "r2r:NBP1905C",
+   "merged": "r2r:NBP1905B"
+  },
+  {
+   "kept": "r2r:NBP1808",
+   "merged": "r2r:NBP1807"
+  },
+  {
+   "kept": "r2r:NBP1509",
+   "merged": "r2r:NBP1508"
   }
  ],
  "todos": [

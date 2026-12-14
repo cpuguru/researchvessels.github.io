@@ -229,6 +229,8 @@ const intlIndex=JSON.parse(readFileSync(root+'data/schedules/intl/index.json','u
 const usShipYear=(index.years.find(y=>y.year===nowYear)||{}).by_asset_type||{};
 const intlShipYear=(intlIndex.years.find(y=>y.year===nowYear)||{}).by_asset_type||{};
 const expectIntlShipRows=(usShipYear.ship||0)+(intlShipYear.ship||0);
+const usShipN=index.counts.by_asset_type.ship;
+const usShipTab=new RegExp(String(usShipN)+'|'+Number(usShipN).toLocaleString('en-US'));
 const live=await waitEv(`(()=>{
   const tabs=[...document.querySelectorAll('#sched-tabs button[data-kind]')].map(b=>({
     kind:b.getAttribute('data-kind'),
@@ -284,7 +286,7 @@ ok('schedule page loads Ships by default, shows international cruises, and credi
   &&live.checked&&live.intl==='1'&&live.english&&live.original&&live.scripts
   &&live.count===intlCount
   &&/R2R|r2r|credited/i.test(live.sources)&&/csiro|aims/.test(live.sources)&&live.nav&&live.cruise
-  &&live.tabs.some(t=>t.kind==='ship'&&/10,249|10249/.test(t.label.replace(/\s/g,'')))
+  &&live.tabs.some(t=>t.kind==='ship'&&usShipTab.test(t.label.replace(/\s/g,'')))
   &&live.tabs.some(t=>t.kind==='van'&&/\b73\b/.test(t.label)),live);
 await shot('schedules_desktop.png',false);
 
@@ -706,7 +708,7 @@ for(let i=0;i<24;i++){
 }
 ok('international cruises load on first visit and show the original text with English',
   intlOn&&intlOn.checked&&intlOn.intl==='1'&&intlOn.english&&intlOn.original&&intlOn.scripts
-  &&intlOn.rows===expectIntlShipRows&&/10,249/.test(intlOn.ships),intlOn);
+  &&intlOn.rows===expectIntlShipRows&&usShipTab.test(intlOn.ships),intlOn);
 await ev(`document.getElementById('sched-intl').click()`);
 let intlOff=null;
 for(let i=0;i<24;i++){
@@ -727,7 +729,7 @@ for(let i=0;i<24;i++){
   await sleep(250);
 }
 ok('unchecking international cruises drops those rows and records intl=0',
-  intlOff&&!intlOff.checked&&intlOff.intl==='0'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0&&intlOff.rows<expectIntlShipRows&&/10,249/.test(intlOff.ships),intlOff);
+  intlOff&&!intlOff.checked&&intlOff.intl==='0'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0&&intlOff.rows<expectIntlShipRows&&usShipTab.test(intlOff.ships),intlOff);
 await nav('schedule.html?intl=0',500);
 let intlParamOff=null;
 for(let i=0;i<24;i++){
