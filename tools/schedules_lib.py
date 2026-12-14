@@ -59,6 +59,10 @@ DATE_LOCALES = ("dmy", "mdy")
 
 R2R_LICENSE_NOTE = "license not stated by R2R; source credited"
 MFP_LICENSE_NOTE = "No reuse terms are stated by Marine Facilities Planning; source credited with link."
+REMOVED_FROM_SOURCE_BASIS = (
+    "Removed from the source schedule; kept as cancelled rather than deleted."
+)
+MFP_APP_ID_RE = re.compile(r"^\d+$")
 WCVP_LICENSE_NOTE = "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link."
 ECVP_LICENSE_NOTE = "No reuse terms are stated by the East Coast Van Pool; source credited with link."
 
@@ -623,9 +627,7 @@ def diff_entries(old_entries: list, new_entries: list, today: date | None = None
 def apply_removed_future(old_entries: list, new_entries: list, today: date | None = None, basis: str | None = None) -> list:
     """Keep removed future rows as cancelled instead of dropping them."""
     today = today or today_utc()
-    note = basis or (
-        "Removed from the source schedule; kept as cancelled rather than deleted."
-    )
+    note = basis or REMOVED_FROM_SOURCE_BASIS
     old_by = {e["id"]: e for e in old_entries if isinstance(e, dict) and e.get("id")}
     new_ids = {e["id"] for e in new_entries if isinstance(e, dict) and e.get("id")}
     out = list(new_entries)
@@ -868,6 +870,51 @@ def r2r_kind(cruise_type: str | None) -> str:
 def mfp_kind(event_name: str | None) -> str:
     key = str(event_name or "").strip().lower()
     return MFP_KIND.get(key, "cruise")
+
+
+def mfp_vessel_token(asset_id, name: str | None) -> str:
+    if asset_id:
+        return str(asset_id)
+    n = norm_ship_name(name or "") or "unmatched"
+    return n.replace(" ", "-")
+
+
+def mfp_row_id(
+    programme: str,
+    app_id,
+    title: str | None,
+    start: str | None,
+    asset_id,
+    name: str | None,
+    kind: str | None = None,
+) -> str:
+    """Stable MFP id. Numeric application ids stay as mfp:programme:id.
+
+    Dates and titles are not unique across ships, so other rows append the
+    vessel token and entry kind. A later refresh must not move one id to another ship.
+    """
+    token = str(app_id if app_id not in (None, "") else (title or (start or "")[:10] or "row")).strip()
+    base = "mfp:" + programme + ":" + token
+    if MFP_APP_ID_RE.fullmatch(token):
+        return base
+    return base + ":" + mfp_vessel_token(asset_id, name) + ":" + (kind or "cruise")
+
+
+def qualify_legacy_mfp_id(entry: dict) -> str:
+    eid = str(entry.get("id") or "")
+    parts = eid.split(":")
+    if len(parts) != 3 or parts[0] != "mfp":
+        return eid
+    token = parts[2]
+    if MFP_APP_ID_RE.fullmatch(token):
+        return eid
+    asset = entry.get("asset") or {}
+    kind = entry.get("entry_kind") or "cruise"
+    return eid + ":" + mfp_vessel_token(asset.get("id"), asset.get("name_as_published")) + ":" + kind
+
+
+def retained_removed_from_source(entry: dict) -> bool:
+    return entry.get("status") == "cancelled" and (entry.get("status_basis") or "") == REMOVED_FROM_SOURCE_BASIS
 
 
 def mfp_ship_names(row: dict) -> list:
@@ -1435,7 +1482,7 @@ def dedupe_merge(entries: list) -> tuple[list, list]:
             for j, other in enumerate(rows):
                 if j in used:
                     continue
-                if entry.get("status") == "cancelled" or other.get("status") == "cancelled":
+                if retained_removed_from_source(entry) or retained_removed_from_source(other):
                     continue
                 if _spans_overlap(spans[i], spans[j]):
                     cluster.append(other)
@@ -1738,7 +1785,7 @@ def self_test() -> int:
         status="cancelled",
         title="Transit Cruise",
     )
-    cancelled_overlap["status_basis"] = "Removed from the source schedule; kept as cancelled rather than deleted."
+    cancelled_overlap["status_basis"] = REMOVED_FROM_SOURCE_BASIS
     replacement = make_entry(
         eid="mfp:new-outreach",
         kind="cruise",
@@ -1759,12 +1806,73 @@ def self_test() -> int:
     kept_pair, pair_notes = dedupe_merge([cancelled_overlap, replacement])
     by_id = {e["id"]: e for e in kept_pair}
     ok(
-        "cancelled stays separate from an overlapping replacement",
+        "removed-from-source cancelled stays separate from an overlapping replacement",
         len(kept_pair) == 2
         and not pair_notes
         and by_id["mfp:old-transit"]["status"] == "cancelled"
         and by_id["mfp:new-outreach"]["status"] == "planned"
         and not by_id["mfp:new-outreach"].get("status_basis"),
+    )
+    withdrawn = make_entry(
+        eid="mfp:unols:6358",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0913",
+        name_as_published="Sally Ride",
+        start="2026-02-02",
+        end="2026-09-13",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="cancelled",
+        title="Calibrations",
+    )
+    r2r_overlap = make_entry(
+        eid="r2r:SR2601",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0913",
+        name_as_published="Sally Ride",
+        start="2026-03-01",
+        end="2026-03-10",
+        precision="date",
+        source_url="https://www.rvdata.us/search/cruise/SR2601",
+        source_type="r2r",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="api",
+        license_note=R2R_LICENSE_NOTE,
+        status="completed",
+        r2r_cruise_id="SR2601",
+    )
+    merged_w, notes_w = dedupe_merge([withdrawn, r2r_overlap])
+    ok(
+        "withdrawn cancelled without a removal note still merges",
+        len(merged_w) == 1 and notes_w and merged_w[0].get("r2r_cruise_id") == "SR2601",
+    )
+    ok(
+        "numeric MFP application id stays unqualified",
+        mfp_row_id("unols", 7788, "Outreach", "2027-04-19", "MV-1063", "Thompson") == "mfp:unols:7788",
+    )
+    ok(
+        "date fallback includes the vessel so two ships keep distinct ids",
+        mfp_row_id("unols", None, None, "2026-12-12", "MV-0690", "RV Neil Armstrong", "maintenance")
+        == "mfp:unols:2026-12-12:MV-0690:maintenance"
+        and mfp_row_id("unols", None, None, "2026-12-12", "MV-0923", "RV Savannah", "standby")
+        == "mfp:unols:2026-12-12:MV-0923:standby",
+    )
+    ok(
+        "legacy date id is qualified from the stored asset",
+        qualify_legacy_mfp_id(
+            {
+                "id": "mfp:unols:2027-01-01",
+                "asset": {"id": "MV-0988", "name_as_published": "R/V Sikuliaq"},
+                "entry_kind": "shipyard",
+            }
+        )
+        == "mfp:unols:2027-01-01:MV-0988:shipyard",
     )
     st, fund = mfp_status("Pending", "2027-01-01", "2027-01-10", today=date(2026, 12, 6))
     ok("pending is planned", st == "planned" and fund["status"] == "Pending")

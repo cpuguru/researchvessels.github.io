@@ -77,6 +77,12 @@ const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');
 const cancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');
 ok('cancelled Thompson transit stays separate from the Outreach replacement',
   outreach&&outreach.status==='planned'&&!outreach.status_basis&&cancelledTransit&&cancelledTransit.status==='cancelled'&&cancelledTransit.status_basis);
+ok('non-cruise MFP ids include the vessel so a date is not reused across ships',
+  mfp.entries.filter(e=>e.entry_kind&&e.entry_kind!=='cruise'&&/^mfp:[^:]+:\d{4}-\d{2}-\d{2}$/.test(e.id)).length===0
+  &&mfp.entries.some(e=>/^mfp:unols:\d{4}-\d{2}-\d{2}:MV-[0-9]+:/.test(e.id)));
+const y2026=JSON.parse(readFileSync(root+'data/schedules/2026.json','utf8'));
+ok('withdrawn Sally Ride Calibrations is not published as a cancelled MFP row',
+  !y2026.entries.some(e=>e.id==='mfp:unols:6358'));
 ok('WCVP has van entries and no phone numbers',wcvp.entries.length>0&&wcvp.entries.every(e=>e.asset&&e.asset.type==='van')&&!PHONE.test(JSON.stringify(wcvp.entries)));
 ok('ECVP invents no entries and records a TODO',(ecvp.entries||[]).length===0&&/Gantt/.test(ecvp.todo||'')&&Array.isArray(ecvp.pdfs));
 

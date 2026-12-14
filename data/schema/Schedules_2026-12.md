@@ -40,7 +40,7 @@ A future entry that disappears from a source is kept with `status` `cancelled` a
 
 | Field | Notes |
 | --- | --- |
-| `id` | Stable per source. `r2r:{cruise_id}`, `mfp:{programme}:{application id}`, `wcvp:{uid}` |
+| `id` | Stable per source. `r2r:{cruise_id}`, `mfp:{programme}:{application id}` for a numeric MFP application id, `mfp:{programme}:{date or title}:{vessel}:{kind}` for other rows so a date or title is unique per ship, `wcvp:{uid}` |
 | `entry_kind` | Controlled list above |
 | `asset` | `{type, id, name_as_published}` |
 | `start`, `end` | ISO date or datetime. iCal `DTEND` date values are exclusive and stored as the last included day. International MFP rows store the nested voyage dates here |

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import schedules_lib as S
@@ -120,7 +121,7 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
     title = S.clean_text(row.get("N") or (row.get("z") or {}).get("Name"), 300)
     pi = S.clean_text(row.get("k"), 160)
     inst = S.match_institution(row.get("j") or "", idx)
-    eid = "mfp:" + programme + ":" + str(app_id or title or start)
+    eid = S.mfp_row_id(programme, app_id, title, start, asset_id, name, kind)
     extra = {}
     if asset_type == "platform" and asset_id:
         extra["parent_entry_id"] = None
@@ -214,6 +215,11 @@ def remap_staging(root: Path, check: bool) -> int:
             changed += 1
             if not check:
                 asset["id"] = new_id
+        qid = S.qualify_legacy_mfp_id(entry)
+        if qid != entry.get("id"):
+            changed += 1
+            if not check:
+                entry["id"] = qid
         if new_id is None and name:
             unmatched.append(
                 {
@@ -260,7 +266,18 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         state["sources"].get("mfp_noaa"), noaa
     )
     old = stored_entries(root)
-    if check and cheap:
+    old_qualified = []
+    id_rewrites = 0
+    for entry in old:
+        qid = S.qualify_legacy_mfp_id(entry)
+        if qid != entry.get("id"):
+            id_rewrites += 1
+            row = deepcopy(entry)
+            row["id"] = qid
+            old_qualified.append(row)
+        else:
+            old_qualified.append(entry)
+    if check and cheap and id_rewrites == 0:
         S.print_check_report(SOURCE_ID, unols, True, {"counts": {"added": 0, "changed": 0, "removed": 0, "removed_future": 0, "old": len(old), "new": len(old)}})
         return S.EXIT_NOCHANGE
     unols_rows = programme_rows(unols)
@@ -269,8 +286,8 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         unols_rows, noaa_rows, idx, retrieved, unols["url"], noaa["url"], aliases=aliases
     )
     if not check:
-        entries = S.apply_removed_future(old, entries)
-    diff = S.diff_entries(old, entries)
+        entries = S.apply_removed_future(old_qualified, entries)
+    diff = S.diff_entries(old_qualified, entries)
     counts = {
         "unols": len(unols_rows),
         "noaa": len(noaa_rows),
@@ -330,6 +347,10 @@ def self_test() -> int:
     ok("explicit null alias stays unmatched", vid is None and reason == "reviewed non-match")
     vid, reason = resolve_ship("Oceanographer", idx, aliases)
     ok("unlisted colliding names stay unmatched", vid is None and reason == "no unique directory name")
+    a = S.mfp_row_id("unols", None, None, "2026-12-12", "MV-0690", "RV Neil Armstrong", "maintenance")
+    b = S.mfp_row_id("unols", None, None, "2026-12-12", "MV-0923", "RV Savannah", "standby")
+    ok("same date two ships are two ids", a != b and a.endswith(":MV-0690:maintenance") and b.endswith(":MV-0923:standby"))
+    ok("numeric cruise application id is unchanged", S.mfp_row_id("unols", 7788, "Outreach", "2027-04-19", "MV-1063", "T") == "mfp:unols:7788")
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))
