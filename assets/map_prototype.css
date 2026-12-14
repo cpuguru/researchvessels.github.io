@@ -32,6 +32,8 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-corner-bar>.btn{--bs-btn-bg:var(--bs-body-bg);--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-bg:var(--bs-secondary-bg);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--bs-border-color);--bs-btn-active-bg:var(--bs-secondary-bg);--bs-btn-active-color:var(--bs-body-color);--bs-btn-active-border-color:var(--bs-border-color);--bs-btn-disabled-bg:var(--bs-body-bg);--bs-btn-disabled-color:var(--bs-body-color);--bs-btn-disabled-border-color:var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color);opacity:1;box-shadow:0 1px 2px color-mix(in srgb, var(--bs-body-color) 18%, transparent)}
 .mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto}
 .mp-layers.mp-shut,.mp-legend.mp-shut{display:none}
+.mp-fleet{min-width:0}
+.mp-fleet legend{float:none;width:auto;padding:0;font-size:.875rem;line-height:1.3}
 .mp-layers-body{display:none}
 .mp-layers.mp-open .mp-layers-body{display:block}
 .mp-pop-head{position:sticky;top:0;z-index:1;background:var(--bs-body-bg);padding-bottom:.15rem}

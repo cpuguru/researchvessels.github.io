@@ -1900,6 +1900,115 @@ await click('mp-retry-index');
 const classicYear=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||'')&&/ship=MV-0423/.test(u.search||'')&&u.hash==='#kept'&&!/year=2024/.test(u.search||''),20000);
 ok('Retry after a failed year index opens the classic map and keeps the query',!!classicYear,classicYear||await urlNow());
 
+/* Fleet picker. Groups come from data/fleet_memberships.js. None checked is every ship.
+   Checked groups combine with OR. The choice stays in the URL and the checkboxes across year changes,
+   All years, and drawing or clearing an area box. */
+await nav('map.html?fleet=navy,NOTAGROUP&year=2024&keep=1',800);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.rows&&${P}.S.rows.length>0&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&new URLSearchParams(location.search).get('fleet')==='navy'&&!new URLSearchParams(location.search).get('fleet').includes('NOTAGROUP')&&new URLSearchParams(location.search).get('keep')==='1'`,40000);
+const fleetUi=await ev(`(()=>{
+  const boxes=[...document.querySelectorAll('#mp-fleet-list input[data-fleet]')];
+  const labels=boxes.map(b=>{const lab=document.querySelector('label[for="'+b.id+'"]');return {id:b.getAttribute('data-fleet'),label:lab?lab.textContent:'',checked:b.checked,named:!!(lab&&lab.htmlFor===b.id)}});
+  const cat=(window.RV_FLEETS&&window.RV_FLEETS.memberships||[]).map(m=>m.id+':'+m.label);
+  const layers=document.getElementById('mp-layers');
+  const shut=layers&&getComputedStyle(layers).display==='none'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false';
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {n:boxes.length,labels,cat,shut,chip,countHidden:document.getElementById('mp-fleet-count').hidden};
+})()`);
+ok('fleet checkboxes come from the membership file and an unknown slug is ignored',fleetUi&&fleetUi.n===6&&fleetUi.labels.map(x=>x.id+':'+x.label).join('|')===fleetUi.cat.join('|')&&fleetUi.labels.every(x=>x.named)&&fleetUi.labels.filter(x=>x.checked).map(x=>x.id).join(',')==='navy',fleetUi);
+ok('a fleet chip shows while Layers stays collapsed',!!(fleetUi&&fleetUi.shut&&/Fleet: US Navy \(/.test(fleetUi.chip)),{shut:fleetUi&&fleetUi.shut,chip:fleetUi&&fleetUi.chip});
+const fleetMembers=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const srcFeats=id=>{const s=${P}.S.map.getSource(id);const g=s&&s._data&&(s._data.geojson||s._data);return (g&&g.features)||[]};
+  const ids=srcFeats('ships').map(f=>${P}.S.rows[f.properties.i].id);
+  const bad=ids.filter(id=>!set[id]);
+  const trk=srcFeats('trk').map(f=>f.properties.v);
+  const join=srcFeats('trk-join').map(f=>f.properties.v);
+  const lines=(${P}.S.tracksFC&&${P}.S.tracksFC.features||[]).map(f=>{const rec=${P}.S.tracksRecs[f.properties.k];return rec?rec.v:''});
+  const ais=(${P}.S.aisFC&&${P}.S.aisFC.features||[]).map(f=>f.properties.v);
+  const stray=[].concat(trk,join,lines,ais).filter(id=>id&&!set[id]);
+  return {ships:ids.length,bad,hasAtlantis:ids.indexOf('MV-0112')>=0,hasShimada:ids.indexOf('MV-0138')>=0,stray:stray.slice(0,8),trk:trk.length};
+})()`);
+ok('navy positions, cruise tracks, cruise lines, and AIS tracks are navy ships',!!(fleetMembers&&fleetMembers.bad.length===0&&fleetMembers.stray.length===0&&fleetMembers.hasAtlantis&&!fleetMembers.hasShimada&&fleetMembers.ships>0),fleetMembers);
+await click('mp-layers-toggle');
+await sleep(200);
+const fleetCountOpen=await ev(`(()=>{const el=document.getElementById('mp-fleet-count');const chip=document.getElementById('mp-active-list').textContent||'';const n=(chip.match(/\\(([\\d,]+) ships?\\)/)||[])[1];return {shown:!el.hidden&&el.textContent,chipN:n,match:el.textContent.indexOf(n)===0}})()`);
+ok('the open Fleet section counts the ships on the map',!!(fleetCountOpen&&fleetCountOpen.match&&/ship/.test(fleetCountOpen.shown)),fleetCountOpen);
+await ev(`document.getElementById('ly-fleet-noaa').focus()`);
+ok('a fleet checkbox can take keyboard focus and has its own label',await ev(`document.activeElement&&document.activeElement.id==='ly-fleet-noaa'&&document.querySelector('label[for="ly-fleet-noaa"]').textContent==='NOAA'`));
+await click('mp-layers-close');
+await click('ly-fleet-noaa');
+await waitFor(`new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`,10000);
+const orMembers=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const g=${P}.S.map.getSource('ships')._data.geojson;
+  const ids=(g.features||[]).map(f=>${P}.S.rows[f.properties.i].id);
+  return {bad:ids.filter(id=>!set[id]),hasAtlantis:ids.indexOf('MV-0112')>=0,hasShimada:ids.indexOf('MV-0138')>=0,chip:document.getElementById('mp-active-list').textContent,url:location.search};
+})()`);
+ok('navy and NOAA together show ships in either group',!!(orMembers&&orMembers.bad.length===0&&orMembers.hasAtlantis&&orMembers.hasShimada&&/Fleet: US Navy, NOAA \(/.test(orMembers.chip)&&/fleet=navy,noaa/.test(orMembers.url)&&/keep=1/.test(orMembers.url)),orMembers);
+await waitFor(`${P}.S.daily`);
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'),{history:'replace'})`);
+await sleep(400);
+const dayFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const feats=(${P}.S.dayFC&&${P}.S.dayFC.features)||[];
+  const bad=feats.filter(f=>f.properties.i>=0&&!set[${P}.S.rows[f.properties.i].id]);
+  return {n:feats.length,bad:bad.length,label:document.getElementById('pb-label').textContent,day:new URLSearchParams(location.search).get('day'),fleet:new URLSearchParams(location.search).get('fleet')};
+})()`);
+ok('daily playback positions follow the fleet',!!(dayFleet&&dayFleet.n>0&&dayFleet.bad===0&&/ships reporting/.test(dayFleet.label)&&dayFleet.day==='2024-06-15'&&dayFleet.fleet==='navy,noaa'),dayFleet);
+await ev(`${P}.exitPlayback({history:'replace'})`);
+await waitFor(`!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.day<0`,10000);
+await click('map-year-next');
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2025'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('keep')==='1'`,30000);
+ok('the fleet stays checked and in the URL when the year changes',await ev(`${P}.S.year==='2025'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'`));
+await ev(`history.back()`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`,30000);
+ok('Back restores the year and the same fleet checks',await ev(`${P}.S.year==='2024'&&document.getElementById('ly-fleet-uscg').checked===false&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`));
+await ev(`${P}.goAllYears({history:'push'})`);
+await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state!=='loading'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&document.getElementById('map-year-value').textContent==='All years'`,90000);
+const chunkFilter=await ev(`(()=>{const m=${P}.S.map,id=(${P}.S.map.getStyle().layers||[]).map(l=>l.id).find(x=>x.indexOf('trk-all-')===0&&x.indexOf('case')<0&&x.indexOf('join')<0);if(!id)return null;const f=m.getFilter(id);return {id,filter:JSON.stringify(f),hasNavy:JSON.stringify(f).indexOf('MV-0112')>=0}})()`);
+ok('All years keeps the fleet in the URL, the checkboxes, and the track filter',!!(chunkFilter&&chunkFilter.hasNavy),chunkFilter);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-76,36,-72,40'),{refit:false,panel:false,history:'push'})`);
+await waitFor(`${P}.S.box&&${P}.S.boxResult&&${P}.S.boxResult.ready&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&new URLSearchParams(location.search).has('box')&&document.getElementById('ly-fleet-navy').checked`,60000);
+const boxFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const rows=${P}.S.boxResult.rows||[];
+  const bad=rows.filter(r=>!set[r.v]);
+  return {n:rows.length,bad:bad.length,fleet:new URLSearchParams(location.search).get('fleet'),box:new URLSearchParams(location.search).has('box'),checked:document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked};
+})()`);
+ok('an area box keeps the fleet and only lists cruises in that fleet',!!(boxFleet&&boxFleet.bad===0&&boxFleet.fleet==='navy,noaa'&&boxFleet.box&&boxFleet.checked),boxFleet);
+await ev(`${P}.clearCruiseBox({history:'push'})`);
+await waitFor(`!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&!${P}.S.box`,15000);
+ok('clearing the area box keeps the fleet in the URL and the checkboxes',await ev(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&/Fleet: US Navy, NOAA/.test(document.getElementById('mp-active-list').textContent)`));
+const retiredBefore=await ev(`${P}.S.map.getSource('ships')._data.geojson.features.length`);
+await click('ly-retired');
+await sleep(300);
+const retiredFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels;
+  const navy={};Object.keys(F).forEach(id=>{if((F[id]||[]).indexOf('navy')>=0||(F[id]||[]).indexOf('noaa')>=0)navy[id]=1});
+  const ids=(${P}.S.map.getSource('ships')._data.geojson.features||[]).map(f=>${P}.S.rows[f.properties.i].id);
+  const retired=${P}.S.rows.filter(o=>o.status==='Retired');
+  const shownRetired=retired.filter(o=>ids.indexOf(o.id)>=0);
+  const outside=shownRetired.filter(o=>!navy[o.id]);
+  const missing=retired.filter(o=>navy[o.id]&&(o.p||o.h)&&ids.indexOf(o.id)<0);
+  return {n:ids.length,before:${retiredBefore},outside:outside.map(o=>o.id),missing:missing.map(o=>o.id),shown:shownRetired.length};
+})()`);
+ok('retired ships in the fleet appear only while Include retired ships is on',!!(retiredFleet&&!retiredFleet.__err&&retiredFleet.outside.length===0&&retiredFleet.missing.length===0&&retiredFleet.n>=retiredBefore),retiredFleet);
+await click('ly-retired');
+await sleep(200);
+await click('ly-fleet-navy');
+await click('ly-fleet-noaa');
+await waitFor(`!new URLSearchParams(location.search).has('fleet')&&!document.getElementById('ly-fleet-navy').checked&&!document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('year')==='all'`,10000);
+const fleetCleared=await ev(`(()=>{const n=${P}.S.map.getSource('ships')._data.geojson.features.length;return {n,chip:document.getElementById('mp-active-list').textContent,fleet:new URLSearchParams(location.search).get('fleet')}})()`);
+ok('clearing every fleet box shows all ships and drops the fleet query',!!(fleetCleared&&fleetCleared.n>retiredBefore&&!/Fleet:/.test(fleetCleared.chip)&&!fleetCleared.fleet),fleetCleared);
+
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
 ,null,0));

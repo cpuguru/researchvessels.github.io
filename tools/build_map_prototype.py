@@ -526,6 +526,11 @@ def render_html(data) -> str:
     <h2 class="h6 mb-0">Layers</h2>
     <button type="button" class="btn-close ms-auto flex-shrink-0 mp-layers-close" id="mp-layers-close" aria-label="Close layers"></button>
    </div>
+   <fieldset class="mp-fleet border-0 p-0 mb-1" id="mp-fleet">
+    <legend class="form-label fw-semibold small mb-1">Fleet</legend>
+    <div id="mp-fleet-list"></div>
+    <p class="small text-body-secondary mb-0" id="mp-fleet-count" hidden></p>
+   </fieldset>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ships" checked><label class="form-check-label" for="ly-ships">Vessel positions</label></div>
    <div class="ms-4 small">
@@ -633,6 +638,7 @@ def render_html(data) -> str:
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="data/jasadcp_tracks/ties.js"></script>
 <script src="assets/jasadcp_tracks.js"></script>
+<script src="data/fleet_memberships.js"></script>
 <script src="assets/map_prototype.js?v={js_v}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
 """
@@ -661,6 +667,7 @@ def self_test() -> int:
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
     check("layers button starts closed beside legend", 'id="mp-corner"' in page and 'id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body"' in page and 'id="mp-legend-toggle" aria-expanded="false"' in page and 'input-group-lg' not in page and 'form-control-lg' not in page and 'id="mp-layer-status"' in page)
+    check("fleet picker sits in the layers panel", page.count('id="mp-fleet"') == 1 and 'id="mp-fleet-list"' in page and 'id="mp-fleet-count"' in page and 'data/fleet_memberships.js' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden' in page and 'aria-label="Close coordinates"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
