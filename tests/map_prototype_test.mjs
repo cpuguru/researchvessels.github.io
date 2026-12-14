@@ -513,8 +513,8 @@ ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElement
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
 /* Wide screens: the frame fills the viewport and Daily positions stays on screen. Layers and the legend
-   are closed buttons side by side at the bottom left of the map. The Showing status sits along the
-   bottom of the map. Phone: Showing sits just under the map, then the year stepper and map tools.
+   are closed buttons side by side at the bottom left of the map. Showing is a slim row under the map
+   and above Daily positions. Phone: Showing sits just under the map, then the year stepper and map tools.
    The two buttons stay on the map and clear of those controls. */
 const layoutBox=async()=>{
   await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
@@ -538,21 +538,24 @@ const layoutBox=async()=>{
     const legendOnMap=onMapBox(legBtn);
     const layersBtnOnMap=onMapBox(lyBtn);
     const sideBySide=lyBtn.l>=legBtn.r-1&&lyBtn.l-legBtn.r<=20&&Math.abs(lyBtn.t-legBtn.t)<=4&&Math.abs(lyBtn.h-legBtn.h)<=3;
-    const buttonsClear=[year,attr,tools,play,zoom,draw,globe].every(o=>!hit(legBtn,o)&&!hit(lyBtn,o));
+    const buttonsClear=[year,attr,tools,play,zoom,draw,globe,active].every(o=>!hit(legBtn,o)&&!hit(lyBtn,o));
     const yearOnMap=year.t>=map.t-2&&year.b<=map.b+2&&year.h>=40;
     const yearBelow=year.t>=map.b-2&&year.h>=40&&!hit(year,map)&&!hit(year,active);
     const layersShown=getComputedStyle(document.getElementById('mp-layers')).display!=='none';
     const layersShort=layers.h>8&&layers.h<=96;
     const layersCovers=layers.h>96&&hit(layers,map);
-    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,layersBtnOnMap,sideBySide,buttonsClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',layersHidden:getComputedStyle(document.getElementById('mp-layers-body')).display==='none',layersShown,layersShort,layersClearYear:!hit(layers,year),overlap,onMap:layersCovers||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+    const chipWide=active.w>=document.documentElement.clientWidth-2&&active.l<=2;
+    const chipBand=chipWide&&active.h>=18&&active.h<=48&&active.t>=wrap.b-3&&active.b<=play.t+3&&Math.abs(active.h-(play.t-wrap.b))<=8&&!hit(active,map)&&!hit(active,play)&&!hit(active,year)&&!hit(active,layers)&&!hit(active,tools);
+    const chipUnder=chipWide&&active.t>=wrap.b-3&&dock.t>=active.b-3&&dock.t-active.b<=8&&!hit(active,map)&&!hit(active,year)&&!hit(active,layers);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),chipBand,chipUnder,dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,layersBtnOnMap,sideBySide,buttonsClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',layersHidden:getComputedStyle(document.getElementById('mp-layers-body')).display==='none',layersShown,layersShort,layersClearYear:!hit(layers,year),overlap,onMap:layersCovers||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
   })()`);
 };
 const opaque=s=>/^rgb\(/.test(String(s||''));
 const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
 const cornerButtons=b=>!!(b&&b.legendOnMap&&b.layersBtnOnMap&&b.sideBySide&&b.buttonsClear&&b.legendOpen==='false'&&b.overlap===false);
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&cornerButtons(b)&&b.layersOpen==='true'&&b.layersHidden===false&&b.layersShown===true&&b.layersClearYear&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
-const layoutFrame=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&cornerButtons(b)&&b.layersShown===true&&b.layersClearYear&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&cornerButtons(b)&&b.layersOpen==='false'&&b.layersHidden===true&&b.layersShown===true&&b.layersShort&&b.yearBelow&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.chipBand&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>=140&&cornerButtons(b)&&b.layersOpen==='true'&&b.layersHidden===false&&b.layersShown===true&&b.layersClearYear&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
+const layoutFrame=b=>!!(b&&b.innerGap<=8&&b.chipBand&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>=140&&cornerButtons(b)&&b.layersShown===true&&b.layersClearYear&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.chipUnder&&b.dockSeam>=-2&&b.dockSeam<=16&&cornerButtons(b)&&b.layersOpen==='false'&&b.layersHidden===true&&b.layersShown===true&&b.layersShort&&b.yearBelow&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
@@ -719,10 +722,16 @@ const showingPlace=()=>ev(`(()=>{
   const zoom={t:zr.top,b:zr.bottom,l:zr.left,r:zr.right,h:zr.height,w:zr.width};
   const live=document.getElementById('mp-active').getAttribute('aria-live');
   const text=document.getElementById('mp-active-list').textContent||'';
-  const wide=window.innerWidth>=768;
-  const onBottom=wide?active.t>(map.t+map.b)/2&&active.b<=map.b+2&&active.t>=map.t:active.t>=map.b-2&&active.b<=play.t+2;
-  const clear=!hit(active,year)&&!hit(active,play)&&!hit(active,attr)&&!hit(active,zoom)&&!hit(active,leg)&&!hit(active,ly)&&!hit(active,tools)&&!hit(active,panelBox);
-  return {wide,onBottom,clear,live,text,active,map,year,play};
+  const layersN=document.getElementById('mp-layers');
+  const lr=layersN.getBoundingClientRect();
+  const layersBox={t:lr.top,b:lr.bottom,l:lr.left,r:lr.right,h:lr.height,w:lr.width};
+  const legendN=document.getElementById('mp-legend');
+  const gr=legendN.getBoundingClientRect();
+  const legendBox={t:gr.top,b:gr.bottom,l:gr.left,r:gr.right,h:legendN.classList.contains('mp-shut')?0:gr.height,w:gr.width};
+  const below=active.t>=map.b-2&&active.b<=play.t+2&&!hit(active,map)&&active.w>=document.documentElement.clientWidth-2;
+  const slim=window.innerWidth>=768?active.h<=48:active.h<=96;
+  const clear=!hit(active,year)&&!hit(active,play)&&!hit(active,attr)&&!hit(active,zoom)&&!hit(active,leg)&&!hit(active,ly)&&!hit(active,tools)&&!hit(active,panelBox)&&!hit(active,layersBox)&&!hit(active,legendBox);
+  return {below,slim,clear,live,text,active,map,year,play};
 })()`);
 const setShips=async(on)=>{
   const cur=await ev(`document.getElementById('ly-ships').checked===true`);
@@ -735,7 +744,7 @@ for(const [w,h,mobile,name,mustFit] of [[1440,900,false,'1440x900',true],[1280,8
   await viewport(w,h,mobile);await sleep(200);
   await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
   const place=await showingPlace();
-  ok(name+': Showing sits at the bottom of the map and stays announced',!!(place&&place.onBottom&&place.clear&&place.live==='polite'&&/Basemap/.test(place.text||'')),place);
+  ok(name+': Showing sits below the map and stays announced',!!(place&&place.below&&place.slim&&place.clear&&place.live==='polite'&&/Basemap/.test(place.text||'')),place);
   if(w===1440&&h===900)await shot('showing_after_desktop.png',false);
   if(w===390&&h===844)await shot('showing_after_phone.png',false);
   const judge=mustFit?legendShown:legendFitsOrScrolls;
@@ -776,7 +785,7 @@ const showingRow=()=>ev(`(()=>{
       if(!(el&&el.closest('#mp-active')))covered=true;
     }
   }
-  const wide=ar.width>=window.innerWidth-24;
+  const wide=ar.width>=document.documentElement.clientWidth-2;
   const between=ar.top>=map.bottom-2&&ar.bottom<=play.top+2;
   const clear=!hit('mp-panel')&&!hit('mp-layers')&&!hit('mp-legend')&&!hit('pb-play');
   return {full,overflow,wide,between,clear,covered,w:Math.round(ar.width),text};
@@ -793,6 +802,17 @@ await openLegend();
 row=await showingRow();
 ok('768x1024: Showing stays readable with the legend and details sheet open',!!(row&&row.full&&!row.overflow&&row.wide&&row.between&&row.clear&&!row.covered),row);
 await shot('showing_768_legend_details.png',false);
+await viewport(1024,768,false);
+await nav('map.html?year=2020&ship=MV-0913',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&!document.getElementById('mp-panel').hidden`,40000);
+await setShips(true);
+if(await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-layers-toggle');await sleep(200)}
+if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-legend-toggle');await sleep(150)}
+row=await showingRow();
+const layersOpen=await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'`);
+ok('1024x768: Showing sits below the map with Layers and the details sheet open',!!(layersOpen&&row&&row.full&&!row.overflow&&row.wide&&row.between&&row.clear&&!row.covered),row);
+if(await ev(`document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-tools-toggle');await sleep(120)}
+await shot('showing_1024_layers_details.png',false);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
 await viewport(1440,900,false);await sleep(150);
@@ -803,7 +823,7 @@ const xOpen=await ev(`(()=>{const x=document.getElementById('mp-panel-x');const 
 ok('the details panel shows a close button beside the caret',xOpen&&xOpen.hidden===false&&xOpen.xHidden===false&&xOpen.label==='Close details'&&/details panel/.test(xOpen.min||'')&&!!xOpen.ship&&xOpen.kind==='ship',xOpen);
 await shot('details_x_desktop.png',false);
 const xPlace=await showingPlace();
-ok('Showing stays clear of the open details sheet',!!(xPlace&&xPlace.clear&&xPlace.onBottom),xPlace);
+ok('Showing stays below the map and clear of the open details sheet',!!(xPlace&&xPlace.clear&&xPlace.below&&xPlace.slim),xPlace);
 await click('mp-panel-x');await sleep(200);
 ok('the details close button hides the panel and clears the ship',await ev(`document.getElementById('mp-panel').hidden===true&&!new URLSearchParams(location.search).get('ship')&&${P}.S.panelKind===''&&${P}.S.selected===-1&&document.getElementById('mp-panel-x').hidden===true`));
 await viewport(390,844,true);await sleep(150);

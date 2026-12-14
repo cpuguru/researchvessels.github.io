@@ -629,8 +629,8 @@ def render_html(data) -> str:
   </div>
  </div>
  </div>
- <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
 </div>
+<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">

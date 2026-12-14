@@ -9,8 +9,8 @@
    11rem is the fallback before that measurement (nav plus the beta note). */
 .mp-viewport{display:flex;flex-direction:column;height:calc(100dvh - 11rem);min-height:280px}
 .mp-viewport>.container-fluid{flex:0 0 auto}
-.mp-stage{position:relative;flex:1 1 auto;min-height:160px;display:flex;flex-direction:column}
-.mp-wrap{position:relative;flex:1 1 auto;min-height:160px;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
+.mp-stage{position:relative;flex:1 1 auto;min-height:160px}
+.mp-wrap{position:relative;flex:1 1 auto;min-height:0;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
 /* The site-wide div#map rule caps every map at 640px. This page's canvas has to fill the frame instead. */
 div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
 .mp-play{flex:0 0 auto}
@@ -18,28 +18,15 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
    absolute top-center rule keeps it over the canvas. */
 /* On a wide screen the dock covers the map and its children are positioned over it.
    On a phone the dock is in normal flow under the map, so nothing covers the canvas. */
-.mp-dock{position:absolute;inset:0;z-index:3;pointer-events:none}
 .mp-dock-toggles{display:contents}
-.mp-dock .mp-tools,.mp-dock .mp-active{pointer-events:auto}
-/* Showing sits at the bottom of the map, clear of the year control and the corner buttons. */
-.mp-active{position:absolute;top:auto;bottom:4.6rem;left:50%;transform:translateX(-50%);z-index:4;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:.5rem;padding:.25rem .6rem;max-width:min(26rem,calc(100% - 12rem));white-space:normal;text-align:center}
-@media (min-width:768px){
-  .mp-panel-open:not(.mp-panel-collapsed) .mp-active{left:max(7rem,calc((100% - 27rem) / 2));max-width:min(22rem,calc(100% - 27rem - 8rem))}
-  /* An open legend fills the lower left, so Showing moves to the open map beside it. */
-  .mp-stage:has(#mp-legend.mp-min-open) .mp-active{left:calc(15rem + 1rem);transform:none;max-width:calc(100% - 15rem - 7rem)}
-  .mp-panel-open:not(.mp-panel-collapsed):has(#mp-legend.mp-min-open) .mp-active{left:calc(15rem + 1rem);transform:none;max-width:calc(100% - 27rem - 15rem - 1.5rem)}
-}
-@media (min-width:992px){
-  .mp-stage:has(#mp-legend.mp-min-open) .mp-active{left:calc(21.5rem + 1rem);max-width:calc(100% - 21.5rem - 7rem)}
-  .mp-panel-open:not(.mp-panel-collapsed):has(#mp-legend.mp-min-open) .mp-active{left:calc(21.5rem + 1rem);max-width:calc(100% - 27rem - 21.5rem - 1.5rem)}
-}
-/* Below 992px an open details sheet and the left column leave a gap too
-   narrow for the chips. Showing becomes a full row between the map and Daily positions. */
-@media (min-width:768px) and (max-width:991.98px){
-  .mp-stage.mp-panel-open:not(.mp-panel-collapsed){padding-bottom:2.75rem}
-  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-active,
-  .mp-stage.mp-panel-open:not(.mp-panel-collapsed):has(#mp-legend.mp-min-open) .mp-active{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;transform:none;border-radius:0;z-index:6;text-align:center}
-}
+.mp-dock .mp-tools,.mp-active{pointer-events:auto}
+/* Showing is a slim full-width row under the map and above Daily positions.
+   It is not drawn on the canvas, so it stays clear of Layers, the legend,
+   details, zoom, and the year control at every width. */
+.mp-stage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.mp-wrap{grid-row:1;grid-column:1;min-height:0}
+.mp-dock{grid-row:1;grid-column:1;position:relative;z-index:3;pointer-events:none;min-height:0}
+.mp-active{grid-row:2;grid-column:1;position:relative;z-index:4;margin:0;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color);padding:.2rem .75rem;max-width:none;white-space:normal;text-align:center}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
 /* Bottom-left stack. The buttons stay at the bottom of the map. An open panel sits
@@ -61,9 +48,11 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-corner:has(#mp-legend.mp-min-open){width:min(21.5rem,calc(100% - 16rem))}
 }
 .mp-legend.mp-min-open{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;max-height:100%;overflow:hidden}
-.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
+.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;padding:.25rem .5rem}
 .mp-legend.mp-min-open .mp-pop-head{flex:0 0 auto}
-.mp-legend.mp-min-open #mp-legend-body{overflow:auto;min-height:0;flex:1 1 auto;height:auto;line-height:1.3}
+.mp-legend.mp-min-open #mp-legend-body{display:flex;flex-direction:column;overflow:auto;min-height:0;flex:1 1 auto;height:auto;font-size:.95em;line-height:1.2}
+.mp-legend.mp-min-open #mp-legend-body>p,
+.mp-legend.mp-min-open #mp-legend-body>ul{margin-top:0;margin-bottom:0}
 /* One caret for Layers, the legend, the area form, and the details sheet.
    Down minimizes. Up expands. The header stays on screen. */
 .mp-min .mp-min-body{display:block}
@@ -137,9 +126,9 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-k{display:none}
 @media (max-width:767.98px){
   .mp-viewport{height:auto;min-height:0}
-  .mp-stage{flex:0 0 auto;min-height:0}
-  .mp-wrap{flex:0 0 auto;height:max(260px,48vh);min-height:260px}
-  .mp-dock{position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
+  .mp-stage{display:flex;flex-direction:column;flex:0 0 auto;min-height:0}
+  .mp-wrap{order:0;grid-row:auto;grid-column:auto;flex:0 0 auto;height:max(260px,48vh);min-height:260px}
+  .mp-dock{order:2;grid-row:auto;grid-column:auto;position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
   .mp-dock>.rv-map-year{position:static;left:auto;top:auto;transform:none;max-width:100%;align-self:center;z-index:auto}
   .mp-dock-toggles{display:flex;gap:.35rem;align-items:flex-start}
   .mp-dock-toggles>.mp-tools{flex:1 1 auto;min-width:0}
@@ -149,7 +138,7 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-tools.mp-open .mp-tools-body{display:flex;flex-direction:column}
   .mp-corner{left:.4rem;right:auto;bottom:3.75rem;top:.4rem;width:min(15rem,calc(100% - 3.6rem));font-size:.8rem}
   .mp-corner:has(#mp-legend.mp-min-open){width:min(20.5rem,calc(100% - 3.2rem))}
-  .mp-active{order:-1;align-self:center;white-space:normal;overflow:visible;font-size:.8rem;max-width:calc(100% - .5rem);border-radius:.5rem;text-align:center}
+  .mp-active{order:1;grid-row:auto;grid-column:auto;align-self:stretch;width:100%;max-width:none;border-radius:0;white-space:normal;overflow:visible;font-size:.8rem;text-align:center}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
   .mp-panel.mp-min:not(.mp-min-open):not([hidden]){top:auto;right:0;left:0;bottom:0;height:auto;width:100%;z-index:5}
   /* Phone widths start with the Layers list collapsed. JS then owns the toggle. */
