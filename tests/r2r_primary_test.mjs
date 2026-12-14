@@ -63,8 +63,8 @@ ok('new map and guide copy has no em or en dash and states the de-dup rule',
   &&!DASH.test((mapHtml.match(/id="map-about">([\s\S]*?)<\/div>/)||['',''])[1])
   &&mapHtml.includes('A badge names the source that is drawn')
   &&mapHtml.includes('No AIS day lines are drawn')
-  &&guide.includes('A badge names the source that is drawn')
-  &&guide.includes('Ships with no R2R track keep AIS'));
+  &&guide.includes('A ship with a cruise track in the selected year is drawn from that track, so its AIS day lines are not drawn')
+  &&guide.includes('Ships with no cruise track in that year keep AIS day lines'));
 
 const SNAP=`(()=>{
   const y=document.getElementById('cm-year');

@@ -126,7 +126,7 @@ ok('new cruise-match markup and helpers do not use innerHTML',
   &&/replaceChildren/.test(helperToEnd));
 ok('new cruise-match text has no em dash or en dash',
   !DASH.test(panel)&&!DASH.test(helperToEnd)&&!DASH.test(method)
-  &&!DASH.test(guide.slice(guide.indexOf('Ships and cruises in this year')))
+  &&!DASH.test(guide.slice(guide.indexOf('id="map"'),guide.indexOf('id="schedules"')))
   &&!DASH.test(about.slice(about.indexOf('data/cruise_index.json'),about.indexOf('data/cruise_index.json')+800)));
 ok('Worldwide AIS layer is on by default with no cruise selected',
   /id="aisg-on"[^>]*\bchecked\b/.test(mapHtml)
@@ -154,8 +154,8 @@ ok('cruise match panel has accessible labels, a Year select, and a Clear button'
   &&/ships-cruises-all-years\.csv/.test(mapHtml)
   &&/ships-cruises-'\+TW\.year\+'/.test(mapHtml));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
-ok('guide map section mentions the year list, 2024 default, drawn box, ?year=, ?ship=, and the ?cruise= deep link',
-  /Ships and cruises in this year/.test(guide)&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list (CSV)')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Enter Lat/Lon opens the same form')&&guide.includes('Clear area drops the box')&&guide.includes('ships-cruises-2024.csv')&&guide.includes('Click a cruise id to highlight its day lines')&&guide.includes('Cruise tracks (R2R / NCEI) are on when the page opens')&&guide.includes('A badge names the source that is drawn')&&guide.includes('Uncrewed deployments and the month window tools stay hidden while the proof of concept is refined'));
+ok('guide map section mentions the Ship map year, drawn box, ?year=, ?ship=, and the previous-map ?cruise= link',
+  guide.includes('>Ship map<')&&guide.includes('?cruise=')&&guide.includes('?ship=')&&guide.includes('?year=2022')&&guide.includes('?bbox=')&&guide.includes('the 2021-2025 worldwide AIS set')&&guide.includes('Download list saves a CSV')&&guide.includes('2024 is the default')&&guide.includes('All years remains an option')&&guide.includes('A drawn box')&&guide.includes('Enter Lat/Lon opens the same form')&&guide.includes('Clear area drops the box')&&guide.includes('cruise-tracks-2024.csv')&&guide.includes('map_classic.html?cruise=TN440')&&guide.includes('Cruise tracks (R2R / NCEI) are on when the page opens')&&guide.includes('Vessel position markers are off')&&!guide.includes('Ships and cruises in this year')&&!guide.includes('ships-cruises-2024.csv'));
 ok('About data credits note data/cruise_index.json next to Marine Cadastre with the method note',
   about.includes('data/cruise_index.json')
   &&about.includes('Marine Cadastre')
