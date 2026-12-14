@@ -3040,8 +3040,7 @@
       RVh('th',{scope:'col'},'Cruise'),
       RVh('th',{scope:'col'},'Ship'),
       RVh('th',{scope:'col'},'Dates'),
-      RVh('th',{scope:'col'},'Source'),
-      RVh('th',{scope:'col'},'Links')
+      RVh('th',{scope:'col'},'Source')
     )));
     const tb=RVh('tbody');
     /* The stored dates string is the range plus a cruise title. Each ISO date stays on one
@@ -3067,15 +3066,17 @@
       const cell=(k,node)=>RVh('td',null,RVh('span',{class:'mp-cruise-k'},k),node);
       const idText=rec.id||'Cruise track';
       const idNode=RVh('span',{class:'mp-cruise-id'},idText);
-      const cruise=rec.note?RVh('span',null,idNode,RVh('span',{class:'d-block small text-body-secondary','data-approx':'1'},rec.note)):idNode;
+      const cruiseKids=[idNode];
+      if(rec.note)cruiseKids.push(RVh('span',{class:'d-block small text-body-secondary','data-approx':'1'},rec.note));
+      if(links.childNodes.length)cruiseKids.push(links);
+      const cruise=cruiseKids.length===1?idNode:RVh('span',null,...cruiseKids);
       const rowAttrs={'data-cruise':rec.id||'','data-vessel':rec.v||'','data-src':rec.src||''};
       if(rec.note)rowAttrs['data-approx']='1';
       tb.append(RVh('tr',rowAttrs,
         cell('Cruise',cruise),
         cell('Ship',RVh('span',{class:'mp-cruise-ship'},ship)),
         cell('Dates',dateNodes(rec.dates||'')),
-        cell('Source',sourceShort(rec.src)),
-        cell('Links',links)
+        cell('Source',sourceShort(rec.src))
       ));
     }
     table.append(tb);

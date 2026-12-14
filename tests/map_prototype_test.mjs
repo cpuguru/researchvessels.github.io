@@ -2278,19 +2278,49 @@ if(!(await ev(`!!document.querySelector('#mp-panel-body .mp-cruise-id')&&[...doc
   await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
   await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='RB1503_LEG2-SAC02041')`,10000);
 }
+const cellInside=`(row)=>{
+  const tds=[...row.children];
+  const bad=[];
+  tds.forEach((td,i)=>{
+    const box=td.getBoundingClientRect();
+    const next=tds[i+1];
+    const edge=next?next.getBoundingClientRect().left:box.right;
+    [...td.querySelectorAll('a,span')].forEach(el=>{
+      if(el.classList.contains('mp-cruise-k')||el.classList.contains('visually-hidden'))return;
+      [...el.getClientRects()].forEach(r=>{
+        if(r.width>1&&(r.left<box.left-1||r.right>box.right+1||r.right>edge+1))bad.push((el.textContent||'').slice(0,24));
+      });
+    });
+  });
+  return bad;
+}`;
 const longId=await ev(`(()=>{
   const body=document.getElementById('mp-panel-body');
   const span=[...body.querySelectorAll('.mp-cruise-id')].find(el=>el.textContent==='RB1503_LEG2-SAC02041');
   if(!span)return {found:false};
-  const td=span.closest('td');
-  const next=td.nextElementSibling;
-  const rects=[...span.getClientRects()];
-  const tr=td.getBoundingClientRect();
-  const nr=next.getBoundingClientRect();
-  const inside=rects.length>0&&rects.every(r=>r.width>0&&r.left>=tr.left-1&&r.right<=tr.right+1&&r.right<=nr.left+1);
-  return {found:true,inside,lines:rects.length,wrap:getComputedStyle(span).overflowWrap,side:body.scrollWidth<=body.clientWidth+1,id:span.textContent};
+  const row=span.closest('tr');
+  const bad=(${cellInside})(row);
+  return {found:true,inside:bad.length===0,bad,lines:span.getClientRects().length,wrap:getComputedStyle(span).overflowWrap,side:body.scrollWidth<=body.clientWidth+1,id:span.textContent};
 })()`);
-ok('the longest cruise id stays inside its cell',!!(longId&&longId.found&&longId.inside&&longId.wrap==='anywhere'&&longId.side&&longId.id==='RB1503_LEG2-SAC02041'),longId);
+await nav('map.html?year=1996',800);
+await waitFor(`${P}&&${P}.S.year==='1996'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('110,-35,112,-33'),{refit:false,panel:true,history:'replace'})`);
+await waitFor(`${P}.S.boxResult&&${P}.S.boxResult.ready&&(${P}.S.boxResult.rows||[]).some(r=>r.v==='MV-0334')`,20000);
+if(!(await ev(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-ship')].some(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)')`))){
+  await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
+  await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-ship')].some(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)')`,10000);
+}
+const longShip=await ev(`(()=>{
+  const body=document.getElementById('mp-panel-body');
+  const ship=[...body.querySelectorAll('.mp-cruise-ship')].find(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)');
+  if(!ship)return {found:false};
+  const row=ship.closest('tr');
+  const bad=(${cellInside})(row);
+  const shipWrap=getComputedStyle(ship).overflowWrap;
+  const link=row.querySelector('.mp-cruise-links a');
+  return {found:true,inside:bad.length===0,bad,ship:ship.textContent,shipWrap,linkWrap:link?getComputedStyle(link).overflowWrap:'',side:body.scrollWidth<=body.clientWidth+1};
+})()`);
+ok('the longest cruise id stays inside its cell',!!(longId&&longId.found&&longId.inside&&longId.wrap==='anywhere'&&longId.side&&longId.id==='RB1503_LEG2-SAC02041'&&longShip&&longShip.found&&longShip.inside&&longShip.side&&longShip.ship==='Franklin (sold to Tiger Marine Systems)'&&longShip.shipWrap!=='anywhere'&&longShip.linkWrap!=='anywhere'),{longId,longShip});
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
