@@ -68,6 +68,37 @@ ok('original Falkor R2R rows stay on MV-0311',fk.length===103&&fk.every(e=>e.ass
 ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===37);
 ok('compiled original Falkor schedule is 101 rows',index.ships['MV-0311']&&index.ships['MV-0311'].n===101);
 ok('MFP unmatched names keep asset.id null', (mfp.unmatched||[]).length>=1&&mfp.entries.filter(e=>!(e.asset&&e.asset.id)).every(e=>e.asset&&e.asset.name_as_published));
+const atlMfp=mfp.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Atlantis');
+ok('UNOLS Atlantis MFP rows stay on MV-0112',atlMfp.length>=1&&atlMfp.every(e=>e.asset.id==='MV-0112'));
+const aeMfp=mfp.entries.filter(e=>e.asset&&/atlantic explorer/i.test(e.asset.name_as_published||''));
+ok('UNOLS Atlantic Explorer MFP rows stay on MV-0110',aeMfp.length>=1&&aeMfp.every(e=>e.asset.id==='MV-0110'));
+const usAliases=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_us_aliases.json','utf8'));
+ok('US MFP aliases are confirmed Atlantis and Atlantic Explorer mappings',
+  usAliases.ships.some(s=>s.id==='MV-0112'&&/9105798/.test(s.note||'')&&/WHOI/.test(s.note||''))
+  &&usAliases.ships.some(s=>s.id==='MV-0110'&&/8120014/.test(s.note||'')&&/Bermuda Biological/.test(s.note||''))
+  &&!/pending/i.test(JSON.stringify(usAliases)));
+const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));
+const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');
+const cancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');
+ok('cancelled Thompson transit stays separate from the Outreach replacement',
+  outreach&&outreach.status==='planned'&&!outreach.status_basis&&cancelledTransit&&cancelledTransit.status==='cancelled'&&cancelledTransit.status_basis);
+ok('non-cruise MFP ids include the vessel so a date is not reused across ships',
+  mfp.entries.filter(e=>e.entry_kind&&e.entry_kind!=='cruise'&&/^mfp:[^:]+:\d{4}-\d{2}-\d{2}$/.test(e.id)).length===0
+  &&mfp.entries.some(e=>/^mfp:unols:\d{4}-\d{2}-\d{2}:MV-[0-9]+:/.test(e.id)));
+const y2026=JSON.parse(readFileSync(root+'data/schedules/2026.json','utf8'));
+ok('withdrawn Sally Ride Calibrations is not published as a cancelled MFP row',
+  !y2026.entries.some(e=>e.id==='mfp:unols:6358'));
+const iconic=y2026.entries.find(e=>e.id==='mfp:unols:4261');
+const aeShipyard=y2026.entries.find(e=>e.id==='mfp:unols:2026-07-20:MV-0110:shipyard');
+ok('Atlantic Explorer ICONIC cruise keeps St. George raw without a Charleston port id',
+  iconic&&iconic.entry_kind==='cruise'
+  &&/St\.?\s*George/i.test(iconic.ports&&iconic.ports.depart&&iconic.ports.depart.raw||'')
+  &&iconic.ports.depart.id==null
+  &&/St\.?\s*George/i.test(iconic.ports.arrive&&iconic.ports.arrive.raw||'')
+  &&iconic.ports.arrive.id==null);
+ok('Atlantic Explorer Charleston shipyard stays its own row',
+  aeShipyard&&aeShipyard.entry_kind==='shipyard'
+  &&aeShipyard.ports&&aeShipyard.ports.depart&&aeShipyard.ports.depart.id==='8500');
 ok('WCVP has van entries and no phone numbers',wcvp.entries.length>0&&wcvp.entries.every(e=>e.asset&&e.asset.type==='van')&&!PHONE.test(JSON.stringify(wcvp.entries)));
 ok('ECVP invents no entries and records a TODO',(ecvp.entries||[]).length===0&&/Gantt/.test(ecvp.todo||'')&&Array.isArray(ecvp.pdfs));
 
@@ -229,6 +260,8 @@ const intlIndex=JSON.parse(readFileSync(root+'data/schedules/intl/index.json','u
 const usShipYear=(index.years.find(y=>y.year===nowYear)||{}).by_asset_type||{};
 const intlShipYear=(intlIndex.years.find(y=>y.year===nowYear)||{}).by_asset_type||{};
 const expectIntlShipRows=(usShipYear.ship||0)+(intlShipYear.ship||0);
+const usShipN=index.counts.by_asset_type.ship;
+const usShipTab=new RegExp(String(usShipN)+'|'+Number(usShipN).toLocaleString('en-US'));
 const live=await waitEv(`(()=>{
   const tabs=[...document.querySelectorAll('#sched-tabs button[data-kind]')].map(b=>({
     kind:b.getAttribute('data-kind'),
@@ -284,7 +317,7 @@ ok('schedule page loads Ships by default, shows international cruises, and credi
   &&live.checked&&live.intl==='1'&&live.english&&live.original&&live.scripts
   &&live.count===intlCount
   &&/R2R|r2r|credited/i.test(live.sources)&&/csiro|aims/.test(live.sources)&&live.nav&&live.cruise
-  &&live.tabs.some(t=>t.kind==='ship'&&/10,249|10249/.test(t.label.replace(/\s/g,'')))
+  &&live.tabs.some(t=>t.kind==='ship'&&usShipTab.test(t.label.replace(/\s/g,'')))
   &&live.tabs.some(t=>t.kind==='van'&&/\b73\b/.test(t.label)),live);
 await shot('schedules_desktop.png',false);
 
@@ -706,7 +739,7 @@ for(let i=0;i<24;i++){
 }
 ok('international cruises load on first visit and show the original text with English',
   intlOn&&intlOn.checked&&intlOn.intl==='1'&&intlOn.english&&intlOn.original&&intlOn.scripts
-  &&intlOn.rows===expectIntlShipRows&&/10,249/.test(intlOn.ships),intlOn);
+  &&intlOn.rows===expectIntlShipRows&&usShipTab.test(intlOn.ships),intlOn);
 await ev(`document.getElementById('sched-intl').click()`);
 let intlOff=null;
 for(let i=0;i<24;i++){
@@ -727,7 +760,7 @@ for(let i=0;i<24;i++){
   await sleep(250);
 }
 ok('unchecking international cruises drops those rows and records intl=0',
-  intlOff&&!intlOff.checked&&intlOff.intl==='0'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0&&intlOff.rows<expectIntlShipRows&&/10,249/.test(intlOff.ships),intlOff);
+  intlOff&&!intlOff.checked&&intlOff.intl==='0'&&!intlOff.english&&!intlOff.crew&&intlOff.rows>0&&intlOff.rows<expectIntlShipRows&&usShipTab.test(intlOff.ships),intlOff);
 await nav('schedule.html?intl=0',500);
 let intlParamOff=null;
 for(let i=0;i<24;i++){

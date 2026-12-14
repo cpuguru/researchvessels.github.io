@@ -19,6 +19,13 @@
   {
    "source": "mfp",
    "asset_type": "ship",
+   "name_as_published": "Marcus G. Langseth",
+   "reason": "no unique directory name",
+   "programme": "unols"
+  },
+  {
+   "source": "mfp",
+   "asset_type": "ship",
    "name_as_published": "Rachel Carson",
    "reason": "no unique directory name",
    "programme": "unols"
@@ -72,10 +79,6 @@
   {
    "kept": "r2r:AE2608",
    "merged": "mfp:unols:5433"
-  },
-  {
-   "kept": "r2r:AE2606",
-   "merged": "mfp:unols:4258"
   },
   {
    "kept": "r2r:AE2606",
@@ -155,7 +158,11 @@
   },
   {
    "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:Transit Cruise"
+   "merged": "mfp:unols:Transit Cruise:MV-0110:transit"
+  },
+  {
+   "kept": "mfp:unols:5684",
+   "merged": "mfp:unols:2026-09-21:MV-0110:cruise"
   },
   {
    "kept": "mfp:unols:6221",
@@ -231,15 +238,7 @@
   },
   {
    "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-28"
-  },
-  {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-26"
-  },
-  {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-18"
+   "merged": "mfp:unols:2026-11-28:MV-0110:cruise"
   },
   {
    "kept": "r2r:AT53-02",
@@ -354,14 +353,6 @@
    "merged": "mfp:unols:7665"
   },
   {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:2027-03-06"
-  },
-  {
-   "kept": "mfp:unols:7705",
-   "merged": "mfp:unols:Out of Service"
-  },
-  {
    "kept": "r2r:BH22-17",
    "merged": "r2r:BH22-16"
   },
@@ -391,22 +382,6 @@
   },
   {
    "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7632"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7634"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7636"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:7638"
-  },
-  {
-   "kept": "mfp:unols:6541",
    "merged": "mfp:unols:7613"
   },
   {
@@ -431,31 +406,23 @@
   },
   {
    "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7632"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7634"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7636"
+  },
+  {
+   "kept": "mfp:unols:6541",
+   "merged": "mfp:unols:7638"
+  },
+  {
+   "kept": "mfp:unols:6541",
    "merged": "mfp:unols:6477"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-07-25"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-07-27"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-09-04"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-09-25"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-09-30"
-  },
-  {
-   "kept": "mfp:unols:6541",
-   "merged": "mfp:unols:2026-10-12"
   },
   {
    "kept": "r2r:CB1062",
@@ -546,64 +513,8 @@
    "merged": "mfp:unols:5744"
   },
   {
-   "kept": "mfp:unols:5652",
-   "merged": "mfp:unols:2026-10-25"
-  },
-  {
-   "kept": "mfp:unols:5652",
-   "merged": "mfp:unols:2026-10-02"
-  },
-  {
-   "kept": "mfp:unols:5652",
-   "merged": "mfp:unols:2026-10-05"
-  },
-  {
-   "kept": "mfp:unols:5652",
-   "merged": "mfp:unols:2026-10-07"
-  },
-  {
    "kept": "mfp:unols:5653",
    "merged": "mfp:unols:6998"
-  },
-  {
-   "kept": "mfp:unols:5653",
-   "merged": "mfp:unols:2027-02-08"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-28"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-14"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-26"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-05"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-12"
-  },
-  {
-   "kept": "mfp:unols:5743",
-   "merged": "mfp:unols:2026-09-19"
-  },
-  {
-   "kept": "mfp:unols:5748",
-   "merged": "mfp:unols:2026-07-15"
-  },
-  {
-   "kept": "mfp:unols:5748",
-   "merged": "mfp:unols:2026-07-24"
-  },
-  {
-   "kept": "mfp:unols:5748",
-   "merged": "mfp:unols:2026-07-13"
   },
   {
    "kept": "r2r:HLY2501",
@@ -666,10 +577,6 @@
    "merged": "mfp:unols:6531"
   },
   {
-   "kept": "r2r:HRS2610",
-   "merged": "mfp:unols:2026-09-01"
-  },
-  {
    "kept": "r2r:HRS2506",
    "merged": "mfp:unols:3434"
   },
@@ -711,15 +618,7 @@
   },
   {
    "kept": "mfp:unols:6636",
-   "merged": "mfp:unols:2026-10-23"
-  },
-  {
-   "kept": "mfp:unols:6636",
-   "merged": "mfp:unols:2027-01-04"
-  },
-  {
-   "kept": "mfp:unols:6636",
-   "merged": "mfp:unols:2026-11-12"
+   "merged": "mfp:unols:Outreach:MV-0423:cruise"
   },
   {
    "kept": "r2r:KOK1806",
@@ -844,6 +743,114 @@
   {
    "kept": "r2r:KM0208",
    "merged": "r2r:KM0207"
+  },
+  {
+   "kept": "r2r:KN197-01",
+   "merged": "r2r:KN196-03"
+  },
+  {
+   "kept": "r2r:KN192-03",
+   "merged": "r2r:KN192-02"
+  },
+  {
+   "kept": "r2r:KN172-15",
+   "merged": "r2r:KN172-14"
+  },
+  {
+   "kept": "r2r:KN172-09",
+   "merged": "r2r:KN172-08"
+  },
+  {
+   "kept": "r2r:KN164-03",
+   "merged": "r2r:KN164-02"
+  },
+  {
+   "kept": "r2r:KN162-17",
+   "merged": "r2r:KN162-16"
+  },
+  {
+   "kept": "r2r:KN162-11",
+   "merged": "r2r:KN162-10"
+  },
+  {
+   "kept": "r2r:KN162-05",
+   "merged": "r2r:KN162-04"
+  },
+  {
+   "kept": "r2r:KN161-03",
+   "merged": "r2r:KN161-02"
+  },
+  {
+   "kept": "r2r:LMG2211",
+   "merged": "r2r:LMG2110"
+  },
+  {
+   "kept": "r2r:LMG1906",
+   "merged": "r2r:LMG1905C"
+  },
+  {
+   "kept": "r2r:LMG1905B",
+   "merged": "r2r:LMG1905A"
+  },
+  {
+   "kept": "r2r:LMG1509",
+   "merged": "r2r:LMG1505B"
+  },
+  {
+   "kept": "r2r:LMG1505",
+   "merged": "r2r:LMG1504"
+  },
+  {
+   "kept": "r2r:LMG1403",
+   "merged": "r2r:LMG1404"
+  },
+  {
+   "kept": "r2r:LMG1303",
+   "merged": "r2r:LMG1302"
+  },
+  {
+   "kept": "r2r:LMG0406",
+   "merged": "r2r:LMG0407"
+  },
+  {
+   "kept": "r2r:LMG0405",
+   "merged": "r2r:LMG0404"
+  },
+  {
+   "kept": "r2r:LMG0205",
+   "merged": "r2r:LMG0204B"
+  },
+  {
+   "kept": "r2r:LMG9908B",
+   "merged": "r2r:LMG9908A"
+  },
+  {
+   "kept": "r2r:MGL2317",
+   "merged": "r2r:MGL2316"
+  },
+  {
+   "kept": "r2r:MGL2315",
+   "merged": "r2r:MGL2314"
+  },
+  {
+   "kept": "r2r:MGL1908",
+   "merged": "r2r:MGL1907"
+  },
+  {
+   "kept": "r2r:MGL1608",
+   "merged": "r2r:MGL1607"
+  },
+  {
+   "kept": "r2r:MGL1218",
+   "merged": "r2r:MGL1217"
+  },
+  {
+   "kept": "r2r:MGL1208",
+   "merged": "r2r:MGL1207"
+  },
+  {
+   "kept": "r2r:MGL0810",
+   "merged": "r2r:MGL0809"
   }
  ],
  "todos": [

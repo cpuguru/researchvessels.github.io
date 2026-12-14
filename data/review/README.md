@@ -6,7 +6,7 @@
 
 `vesselconnect_researched_apply.json` is 15 operator pages found outside the stored overlays (NIOZ, Ifremer/FOF, WHOI, JAMSTEC), each checked live on 8 December 2026.
 
-`schedule_unmatched.json` is the compiled-schedule review from `tools/build_schedules.py` (6 December 2026). It lists source names that did not uniquely match a directory ship, platform, or van. Those entries keep `asset.id` null. Do not guess. Cross-source overlap notes are in `merged`. East Coast Van Pool PDFs are listed as a TODO with no invented rows.
+`schedule_unmatched.json` is the compiled-schedule review from `tools/build_schedules.py` (6 December 2026). It lists source names that did not uniquely match a directory ship, platform, or van. Those entries keep `asset.id` null. Do not guess. US MFP names that hit more than one directory record stay unmatched unless they are listed in `data/sources/schedules/mfp_us_aliases.json`. Cross-source overlap notes are in `merged`. East Coast Van Pool PDFs are listed as a TODO with no invented rows.
 
 `schedules_intl_excluded.json` lists international MFP rows left out of the import, including a month with no day. `schedules_intl_unmatched.json` lists published ship names with no reviewed MV id. `schedules_intl_refresh.json` lists planned rows that a later snapshot dropped. Those rows stay tentative and are not cancelled. `schedules_intl_translations.md` pairs each imported non-English string with its machine English translation.
 
