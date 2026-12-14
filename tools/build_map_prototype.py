@@ -401,6 +401,16 @@ def json_ld(obj) -> str:
     return raw.replace("<", "\\u003c").replace("\u2013", "-").replace("\u2014", "-")
 
 
+def min_toggle(btn_id, controls, expanded, label):
+    """One header caret for every minimizable panel. Down while open, up while collapsed."""
+    state = "true" if expanded else "false"
+    return (
+        f'<button type="button" class="mp-min-toggle ms-auto flex-shrink-0" id="{btn_id}" '
+        f'aria-expanded="{state}" aria-controls="{controls}" aria-label="{label}">'
+        '<span class="mp-min-caret" aria-hidden="true"></span></button>'
+    )
+
+
 def render_html(data) -> str:
     m = data["meta"]
     c = m["counts"]
@@ -509,14 +519,15 @@ def render_html(data) -> str:
  <div class="mp-corner" id="mp-corner">
  <div class="mp-corner-bar">
   <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-legend-toggle" aria-expanded="false" aria-controls="mp-legend-body">Legend</button>
-  <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body">Layers</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body">Layers</button>
  </div>
- <div class="card mp-legend shadow-sm small mp-shut" id="mp-legend">
-  <div class="card-body p-2 mp-legend-body" id="mp-legend-body">
+ <div class="card mp-legend shadow-sm small mp-min mp-shut" id="mp-legend">
+  <div class="card-body p-2">
    <div class="d-flex align-items-start gap-1 mp-pop-head">
     <h2 class="h6 mb-0" id="mp-legend-title">Marker shape and color: position age</h2>
-    <button type="button" class="btn-close ms-auto flex-shrink-0 mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
+    {min_toggle("mp-legend-min", "mp-legend-body", False, "Expand legend panel")}
    </div>
+   <div class="mp-min-body" id="mp-legend-body">
    <p class="mb-1" id="mp-legend-ships">Vessel positions are off.</p>
    <p class="mb-1" id="mp-legend-home">Ships with no position are not shown at their home port.</p>
    <ul class="list-unstyled mb-1 mt-1" id="mp-legend-list">
@@ -526,14 +537,16 @@ def render_html(data) -> str:
      <li data-ship-legend hidden><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
     </ul>
     <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
+   </div>
   </div>
  </div>
- <div class="card mp-layers shadow-sm mp-shut" id="mp-layers">
-  <div class="card-body p-2 mp-layers-body" id="mp-layers-body">
+ <div class="card mp-layers shadow-sm mp-min mp-min-open" id="mp-layers">
+  <div class="card-body p-2">
    <div class="d-flex align-items-center gap-1 mp-pop-head">
-    <h2 class="h6 mb-0">Layers</h2>
-    <button type="button" class="btn-close ms-auto flex-shrink-0 mp-layers-close" id="mp-layers-close" aria-label="Close layers"></button>
+    <h2 class="h6 mb-0" id="mp-layers-title">Layers</h2>
+    {min_toggle("mp-layers-min", "mp-layers-body", True, "Minimize layers panel")}
    </div>
+   <div class="mp-min-body" id="mp-layers-body">
    <fieldset class="mp-fleet border-0 p-0 mb-1" id="mp-fleet">
     <legend class="form-label fw-semibold small mb-1">Fleet</legend>
     <div id="mp-fleet-list"></div>
@@ -556,15 +569,16 @@ def render_html(data) -> str:
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
    </div>
    <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
+   </div>
   </div>
  </div>
  </div>
- <aside class="mp-panel shadow" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
+ <aside class="mp-panel shadow mp-min" id="mp-panel" aria-labelledby="mp-panel-title" hidden tabindex="-1">
   <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
    <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
-   <button type="button" class="btn-close" id="mp-panel-close" aria-label="Close details"></button>
+   {min_toggle("mp-panel-min", "mp-panel-body", False, "Expand details panel")}
   </div>
-  <div class="mp-panel-body p-3" id="mp-panel-body"></div>
+  <div class="mp-panel-body mp-min-body p-3" id="mp-panel-body"></div>
  </aside>
  <div class="mp-tip" id="mp-tip" role="tooltip" hidden></div>
  <div class="mp-box" id="mp-box" hidden></div>
@@ -591,11 +605,12 @@ def render_html(data) -> str:
    <button type="button" class="btn btn-light btn-sm" id="mp-spin" aria-pressed="false">Spin globe</button>
    <button type="button" class="btn btn-light btn-sm" id="mp-reset">Reset view</button>
    </div>
-   <form id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden>
-    <div class="d-flex align-items-start gap-1 mb-1">
+   <form id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden>
+    <div class="d-flex align-items-start gap-1 mb-1 mp-pop-head">
      <p class="small fw-semibold mb-0 flex-grow-1" id="mp-box-h">Cruise tracks in a box</p>
-     <button type="button" class="btn-close flex-shrink-0" id="mp-box-close" aria-label="Close coordinates"></button>
+     {min_toggle("mp-box-min", "mp-box-fields", True, "Minimize area panel")}
     </div>
+    <div class="mp-min-body" id="mp-box-fields">
     <div class="row g-1">
      <div class="col-6"><label class="form-label" for="mp-box-n">North</label><input class="form-control form-control-sm" id="mp-box-n" name="north" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
      <div class="col-6"><label class="form-label" for="mp-box-s">South</label><input class="form-control form-control-sm" id="mp-box-s" name="south" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mp-box-help"></div>
@@ -608,6 +623,7 @@ def render_html(data) -> str:
      <button type="button" class="btn btn-outline-secondary btn-sm" id="mp-box-clear">Clear</button>
     </div>
     <p class="small mb-0 mt-1" id="mp-box-msg" role="status"></p>
+    </div>
    </form>
   </div>
  </div>
@@ -674,10 +690,11 @@ def self_test() -> int:
     check("page url is /map.html", "https://researchvessels.org/map.html" in page and "map_prototype.html" not in page)
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
-    check("layers button starts closed beside legend", 'id="mp-corner"' in page and 'id="mp-layers-toggle" aria-expanded="false" aria-controls="mp-layers-body"' in page and 'id="mp-legend-toggle" aria-expanded="false"' in page and 'input-group-lg' not in page and 'form-control-lg' not in page and 'id="mp-layer-status"' in page)
+    check("layers panel starts open beside the legend button", 'id="mp-corner"' in page and 'id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body"' in page and 'class="card mp-layers shadow-sm mp-min mp-min-open" id="mp-layers"' in page and 'id="mp-legend-toggle" aria-expanded="false"' in page and 'class="card mp-legend shadow-sm small mp-min mp-shut" id="mp-legend"' in page and 'input-group-lg' not in page and 'form-control-lg' not in page and 'id="mp-layer-status"' in page)
+    check("panels share one minimize caret", page.count('class="mp-min-caret"') == 4 and 'id="mp-layers-min" aria-expanded="true" aria-controls="mp-layers-body" aria-label="Minimize layers panel"' in page and 'id="mp-legend-min" aria-expanded="false" aria-controls="mp-legend-body" aria-label="Expand legend panel"' in page and 'id="mp-panel-min" aria-expanded="false" aria-controls="mp-panel-body" aria-label="Expand details panel"' in page and 'id="mp-box-min" aria-expanded="true" aria-controls="mp-box-fields" aria-label="Minimize area panel"' in page and 'Close layers' not in page and 'Close legend' not in page and 'Close coordinates' not in page and 'Close details' not in page)
     check("fleet picker sits in the layers panel", page.count('id="mp-fleet"') == 1 and 'id="mp-fleet-list"' in page and 'id="mp-fleet-count"' in page and 'data/fleet_memberships.js' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
-    check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form" aria-labelledby="mp-box-h" hidden' in page and 'aria-label="Close coordinates"' in page)
+    check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden' in page and 'id="mp-box-fields"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS tracks, Cruise tracks' in page)
     check("home port markers start off", 'id="ly-home" checked' not in page and 'id="ly-home" disabled' in page and 'id="mp-legend-home"' in page and "not shown at their home port" in page)
