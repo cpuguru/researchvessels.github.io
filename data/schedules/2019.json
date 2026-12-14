@@ -4220,6 +4220,31 @@
    "chief_scientist": "Smith, Ryan"
   },
   {
+   "id": "datacite:10.7284/908968",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0309",
+    "name_as_published": "RV F.G. Walton Smith"
+   },
+   "start": "2019-04-23",
+   "end": "2019-04-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/908968",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "WS19113",
+   "title": "WS19113",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:PE19-25",
    "entry_kind": "cruise",
    "asset": {

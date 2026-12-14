@@ -24,7 +24,7 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok diff added/.test(lib.out)&&/ok future not deleted/.test(lib.out)&&/ok cheap match/.test(lib.out)
   &&/ok mfp nested in-port dates/.test(lib.out),lib.out.slice(-800));
 
-for(const script of ['import_schedule_r2r.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
+for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
   ok(script+' --self-test passes',r.code===0&&/SELF-TEST OK/.test(r.out),r.out.slice(-400));
 }
@@ -61,6 +61,43 @@ const mfp=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_entries.json'
 const wcvp=JSON.parse(readFileSync(root+'data/sources/schedules/wcvp_entries.json','utf8'));
 const ecvp=JSON.parse(readFileSync(root+'data/sources/schedules/ecvp_entries.json','utf8'));
 ok('R2R staging has cruise ids and no name-only match notes as guesses',r2r.entries.length>1000&&r2r.entries.every(e=>e.id&&e.id.startsWith('r2r:'))&&(r2r.license_note||'').includes('license not stated'));
+const datacite=JSON.parse(readFileSync(root+'data/sources/schedules/datacite_entries.json','utf8'));
+const dcIds=new Set(datacite.entries.map(e=>e.r2r_cruise_id));
+const dcDois=new Set(datacite.entries.map(e=>(e.source&&e.source.url)||''));
+ok('DataCite backfill has the 54 cruises and the R2R license note',
+  datacite.entries.length===54&&datacite.license_note==='license not stated by R2R; source credited'
+  &&datacite.label==='R2R DataCite record'&&datacite.entries.every(e=>e.id&&e.id.startsWith('datacite:10.7284/')
+    &&e.source&&e.source.url==='https://doi.org/'+e.id.slice('datacite:'.length)&&e.source.type==='datacite'
+    &&e.license_note===datacite.license_note&&e.r2r_cruise_id&&!e.ports&&!e.chief_scientist&&!e.funding&&!e.institution_id&&!e.pi));
+const dupReason=Object.fromEntries((datacite.skipped||[]).filter(row=>row.cruise_id).map(row=>[row.cruise_id,row.reason]));
+ok('DataCite keeps both Pelican LISTEN cruises and omits Sikuliaq P periods',
+  dcIds.has('PE26-00')&&dcIds.has('PE25-28')&&![...dcIds].some(id=>/^SKQ\d+P$/.test(id))
+  &&(datacite.skipped||[]).filter(row=>row.cruise_id&&/^SKQ\d+P$/.test(row.cruise_id)).length===9);
+ok('DataCite skips six likely duplicates and keeps different-date legs',
+  dupReason['TN-427']==='likely duplicate of TN427'
+  &&dupReason['AR100_Pioneer']==='likely duplicate of AR100'
+  &&dupReason['HRS1702']==='likely duplicate of HRS1702KB'
+  &&dupReason['TN411B']==='likely duplicate of TN411'
+  &&dupReason['KM2122']==='likely duplicate of KM2201'
+  &&dupReason['WS19274']==='likely duplicate of WS19277'
+  &&!dcIds.has('TN-427')&&!dcIds.has('AR100_Pioneer')&&dcIds.has('TN391B')&&dcIds.has('EN697'));
+ok('DataCite empty titles stay empty and unmatched historical names stay unlinked',
+  datacite.entries.filter(e=>e.r2r_cruise_id==='AT50-16Transit'||e.r2r_cruise_id==='PS2600').every(e=>!e.title)
+  &&datacite.entries.some(e=>e.r2r_cruise_id==='A118-14'&&e.asset&&e.asset.id==='MV-0113')
+  &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='NOAAS Townsend Cromwell').every(e=>!e.asset.id)
+  &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Rachel Carson').every(e=>!e.asset.id)
+  &&dcDois.has('https://doi.org/10.7284/910992')&&dcDois.has('https://doi.org/10.7284/910928'));
+const scheduleJs=readFileSync(root+'assets/schedule.js','utf8');
+ok('schedule page labels a DataCite row and keeps the original empty-title fallback',
+  !/function shownTitle/.test(scheduleJs)
+  &&/entry\.title\|\|KIND_LABEL\[entry\.entry_kind\]/.test(scheduleJs)
+  &&/R2R DataCite record/.test(scheduleJs)
+  &&/target:'_blank'/.test(scheduleJs)
+  &&/rel:'noopener'/.test(scheduleJs));
+ok('static vessel cards show DataCite titles and leave untitled rows as cruise',
+  readFileSync(root+'vessels/MV-0113.html','utf8').includes('14 compiled entries')
+  &&readFileSync(root+'vessels/MV-0113.html','utf8').includes('Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities')
+  &&!readFileSync(root+'vessels/MV-0215.html','utf8').includes('CB1083'));
 const fkt=r2r.entries.filter(e=>e.asset&&e.asset.name_as_published==='Falkor (too)');
 ok('Falkor (too) R2R rows are on MV-0312',fkt.length===37&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
 const fk=r2r.entries.filter(e=>e.asset&&e.asset.id==='MV-0311');
@@ -316,10 +353,91 @@ ok('schedule page loads Ships by default, shows international cruises, and credi
   &&live.yearN===shipYears.length&&live.yearVal===nowYear&&live.dataRows===expectIntlShipRows
   &&live.checked&&live.intl==='1'&&live.english&&live.original&&live.scripts
   &&live.count===intlCount
-  &&/R2R|r2r|credited/i.test(live.sources)&&/csiro|aims/.test(live.sources)&&live.nav&&live.cruise
+  &&/R2R|r2r|credited/i.test(live.sources)&&live.sources.includes('R2R DataCite record')&&/csiro|aims/.test(live.sources)&&live.nav&&live.cruise
   &&live.tabs.some(t=>t.kind==='ship'&&usShipTab.test(t.label.replace(/\s/g,'')))
   &&live.tabs.some(t=>t.kind==='van'&&/\b73\b/.test(t.label)),live);
 await shot('schedules_desktop.png',false);
+
+await nav('schedule.html?year=2023&q=AT50-16Transit',500);
+const emptyTitle=await waitEv(`(()=>{
+  const row=document.querySelector('#sched-list tr[data-id="datacite:10.7284/910558"]');
+  if(!row)throw new Error('missing AT50-16Transit');
+  const link=row.querySelector('a[href^="https://doi.org/"]');
+  const assetLink=[...row.querySelectorAll('a')].find(a=>(a.getAttribute('href')||'').includes('MV-0112'));
+  return {
+    title:row.getAttribute('data-title')||'',
+    text:row.innerText||'',
+    href:link&&link.getAttribute('href'),
+    label:link&&link.textContent,
+    target:link&&link.getAttribute('target'),
+    rel:link&&link.getAttribute('rel'),
+    asset:assetLink&&assetLink.getAttribute('href')
+  };
+})()`,{timeout:20000});
+ok('an empty DataCite title stays Cruise and the DOI opens in a new tab',
+  emptyTitle&&emptyTitle.title==='Cruise'&&!emptyTitle.title.includes('AT50-16Transit')
+  &&emptyTitle.href==='https://doi.org/10.7284/910558'&&String(emptyTitle.label||'').startsWith('R2R DataCite record')
+  &&emptyTitle.target==='_blank'&&emptyTitle.rel==='noopener'
+  &&emptyTitle.asset&&emptyTitle.asset.includes('MV-0112.html'),emptyTitle);
+
+await nav('schedule.html?year=2021&q=RC0057A',500);
+const unmatchedCruise=await waitEv(`(()=>{
+  const row=document.querySelector('#sched-list tr[data-id="datacite:10.7284/909463"]');
+  if(!row)throw new Error('missing RC0057A');
+  const asset=row.querySelectorAll('td')[1];
+  const link=row.querySelector('a[href^="https://doi.org/"]');
+  return {
+    name:asset?asset.textContent:'',
+    linked:!!(asset&&asset.querySelector('a')),
+    href:link&&link.getAttribute('href'),
+    target:link&&link.getAttribute('target'),
+    rel:link&&link.getAttribute('rel')
+  };
+})()`,{timeout:20000});
+ok('an unmatched DataCite vessel stays plain text and still links its DOI',
+  unmatchedCruise&&unmatchedCruise.name.includes('RV Rachel Carson')&&unmatchedCruise.linked===false
+  &&unmatchedCruise.href==='https://doi.org/10.7284/909463'
+  &&unmatchedCruise.target==='_blank'&&unmatchedCruise.rel==='noopener',unmatchedCruise);
+
+await nav('schedule.html?year=2025&q=LISTEN',500);
+const listen=await waitEv(`(()=>{
+  const rows=[...document.querySelectorAll('#sched-list tr[data-id^="datacite:"]')];
+  if(rows.length<2)throw new Error('listen rows '+rows.length);
+  return rows.map(row=>({
+    id:row.getAttribute('data-id'),
+    title:row.getAttribute('data-title')||'',
+    href:(row.querySelector('a[href^="https://doi.org/"]')||{}).href||''
+  }));
+})()`,{timeout:20000});
+const listenIds=new Set((listen||[]).map(row=>row.id));
+ok('both Pelican LISTEN DataCite cruises stay on the schedule page',
+  listenIds.has('datacite:10.7284/910992')&&listenIds.has('datacite:10.7284/910928'),listen);
+
+await nav('vessels/MV-0113.html',1500);
+const atlantis2=await waitEv(`(()=>{
+  const sec=document.getElementById('schedule');
+  const text=sec?sec.textContent:'';
+  if(!text.includes('compiled entries'))throw new Error('schedule section missing');
+  return {n:/(\\d+) compiled entries/.exec(text), title:text.includes('Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities')};
+})()`);
+ok('Atlantis II vessel page lists the DataCite cruises',
+  atlantis2&&atlantis2.title&&atlantis2.n&&Number(atlantis2.n[1])>=14,atlantis2);
+
+await nav('vessel.html?id=MV-0215',2000);
+const clifford=await waitEv(`(()=>{
+  const sec=document.getElementById('rv-schedule');
+  const text=sec?sec.textContent:'';
+  if(!text.includes('compiled entries'))throw new Error('schedule section missing');
+  return {text:!text.includes('CB1083')&&text.includes('cruise')&&!text.includes('undefined')};
+})()`);
+ok('a vessel page keeps cruise as the untitled row label',clifford&&clifford.text,clifford);
+await nav('schedule.html',500);
+const backToSchedules=await waitEv(`(()=>{
+  const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;
+  if(n<${expectIntlShipRows})throw new Error('rows '+n);
+  return n;
+})()`,{timeout:20000});
+ok('schedule page returns to the default year before the sort checks',backToSchedules===expectIntlShipRows,backToSchedules);
 
 const SORT_STATE=`(()=>{
   const headers=[...document.querySelectorAll('#sched-list th[scope="col"]')].map(th=>{

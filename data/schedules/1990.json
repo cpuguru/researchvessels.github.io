@@ -123,6 +123,31 @@
    "chief_scientist": "Christie, David"
   },
   {
+   "id": "datacite:10.7284/906983",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-02-13",
+   "end": "1990-02-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906983",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-014",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 14",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:PLUM03WT",
    "entry_kind": "cruise",
    "asset": {
@@ -201,6 +226,31 @@
    "chief_scientist": "Orcutt, John"
   },
   {
+   "id": "datacite:10.7284/906984",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-03-17",
+   "end": "1990-03-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906984",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-015",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 15",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HOT-016",
    "entry_kind": "cruise",
    "asset": {
@@ -276,6 +326,31 @@
    "title": "PLUME Expedition, Leg 5",
    "project": "10.7284/904139",
    "chief_scientist": "Fox, P. Jeffrey"
+  },
+  {
+   "id": "datacite:10.7284/906986",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-05-07",
+   "end": "1990-05-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906986",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-017",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 17",
+   "confidence": "machine"
   },
   {
    "id": "r2r:PLUM07WT",
@@ -607,6 +682,31 @@
    "title": "Mooring Recovery",
    "project": "10.7284/901252",
    "chief_scientist": "Sullivan, Lawrence"
+  },
+  {
+   "id": "datacite:10.7284/906988",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-07-23",
+   "end": "1990-07-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906988",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-019",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 19",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EW9006",
@@ -1093,6 +1193,31 @@
    "title": "RAPA Expedition, Leg 1",
    "project": "10.7284/904385",
    "chief_scientist": "Macdonald, Kenneth"
+  },
+  {
+   "id": "datacite:10.7284/906990",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1193",
+    "name_as_published": "RV Na'Ina"
+   },
+   "start": "1990-11-17",
+   "end": "1990-11-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906990",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T21:21:26Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-021",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 21",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EW9010",

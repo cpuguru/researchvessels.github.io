@@ -412,7 +412,7 @@
     sources.concat(intlSources).forEach(src=>{
       if(!src||src.missing)return;
       const p=h('p',{class:'mb-2'});
-      const label=src.id||src.file||'source';
+      const label=src.label||src.id||src.file||'source';
       p.append(h('strong',{},String(label)),' · ',String(src.entries||0),' entries');
       if(src.license_note)p.append('. ',String(src.license_note));
       if(src.credit)p.append(' ',String(src.credit),'.');
@@ -488,9 +488,13 @@
       requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
       entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
   }
+  function sourceLabel(src){
+    if(src.type==='datacite') return 'R2R DataCite record';
+    return src.type||'source';
+  }
   function sourceCell(entry){
     const src=entry.source||{};
-    const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},src.type||'source'):(src.type||'');
+    const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},sourceLabel(src)):(sourceLabel(src)||'');
     const extra=entry.pi?h('div',{class:'small text-body-secondary'},String(entry.pi)):null;
     const chief=(entry.scheduler_id||entry.translation||entry.title_en)?chiefText(entry):'';
     const chiefNode=chief?h('div',{class:'small text-body-secondary'},chief):null;
