@@ -2176,7 +2176,7 @@ const tableFit=await ev(`(()=>{
     headerText:head?head.textContent:''
   };
 })()`);
-ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='nowrap'&&tableFit.when!=='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
+ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='nowrap'&&tableFit.when==='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
 await ev(`${P}.clearCruiseBox({history:'replace'})`);
 await click('ly-fleet-noaa');
 await waitFor(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.year==='2024'&&!${P}.S.allYears&&document.getElementById('ly-fleet-noaa').checked`,10000);

@@ -3044,14 +3044,15 @@
       RVh('th',{scope:'col'},'Links')
     )));
     const tb=RVh('tbody');
-    /* The stored dates string is the range plus a cruise title. Keep the range on one line.
-       The title wraps, so one long title does not stretch the column past the panel. */
+    /* The stored dates string is the range plus a cruise title. Each ISO date stays on one
+       line. The range can wrap at the space around "to", and the title wraps after it. */
     const dateNodes=(dates)=>{
       const text=String(dates||'');
-      const m=text.match(/^(\d{4}-\d{2}-\d{2}(?: to \d{4}-\d{2}-\d{2})?)/);
+      const m=text.match(/^(\d{4}-\d{2}-\d{2})(?: to (\d{4}-\d{2}-\d{2}))?/);
       if(!m)return text;
+      const nodes=[RVh('span',{class:'mp-cruise-when'},m[1])];
+      if(m[2])nodes.push(' to ',RVh('span',{class:'mp-cruise-when'},m[2]));
       const rest=text.slice(m[0].length).replace(/^\s+/,'').replace(/^[·•]\s*/,'');
-      const nodes=[RVh('span',{class:'mp-cruise-when'},m[0])];
       if(rest)nodes.push(RVh('span',{class:'mp-cruise-note'},rest));
       return nodes;
     };

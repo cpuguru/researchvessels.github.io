@@ -91,7 +91,7 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-table th:nth-child(5){width:19%}
 .mp-cruise-id{white-space:nowrap}
 .mp-cruise-ship{display:block}
-.mp-cruise-when{white-space:normal}
+.mp-cruise-when{white-space:nowrap}
 .mp-cruise-note,.mp-cruise-links{display:block;overflow-wrap:break-word}
 .mp-cruise-k{display:none}
 @media (max-width:767.98px){
