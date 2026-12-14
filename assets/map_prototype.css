@@ -9,8 +9,8 @@
    11rem is the fallback before that measurement (nav plus the beta note). */
 .mp-viewport{display:flex;flex-direction:column;height:calc(100dvh - 11rem);min-height:280px}
 .mp-viewport>.container-fluid{flex:0 0 auto}
-.mp-stage{position:relative;flex:1 1 auto;min-height:160px;display:flex;flex-direction:column}
-.mp-wrap{position:relative;flex:1 1 auto;min-height:160px;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
+.mp-stage{position:relative;flex:1 1 auto;min-height:160px}
+.mp-wrap{position:relative;flex:1 1 auto;min-height:0;height:auto;border-top:1px solid var(--bs-border-color);overflow:hidden}
 /* The site-wide div#map rule caps every map at 640px. This page's canvas has to fill the frame instead. */
 div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
 .mp-play{flex:0 0 auto}
@@ -18,21 +18,41 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
    absolute top-center rule keeps it over the canvas. */
 /* On a wide screen the dock covers the map and its children are positioned over it.
    On a phone the dock is in normal flow under the map, so nothing covers the canvas. */
-.mp-dock{position:absolute;inset:0;z-index:3;pointer-events:none}
 .mp-dock-toggles{display:contents}
-.mp-dock .mp-tools,.mp-dock .mp-active{pointer-events:auto}
-.mp-active{position:absolute;top:3.6rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:2rem;padding:.2rem .6rem;max-width:calc(100% - 1rem);white-space:nowrap;overflow-x:auto}
+.mp-dock .mp-tools,.mp-active{pointer-events:auto}
+/* Showing is a slim full-width row under the map and above Daily positions.
+   It is not drawn on the canvas, so it stays clear of Layers, the legend,
+   details, zoom, and the year control at every width. */
+.mp-stage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.mp-wrap{grid-row:1;grid-column:1;min-height:0}
+.mp-dock{grid-row:1;grid-column:1;position:relative;z-index:3;pointer-events:none;min-height:0}
+.mp-active{grid-row:2;grid-column:1;position:relative;z-index:4;margin:0;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color);padding:.2rem .75rem;max-width:none;white-space:normal;text-align:center}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
 /* Bottom-left stack. The buttons stay at the bottom of the map. An open panel sits
    just above them and grows upward. On a wide screen the stack starts below the
    year control, and the panel scrolls inside that cap. */
-.mp-corner{position:absolute;left:.5rem;bottom:.5rem;top:4.75rem;z-index:4;width:min(15rem,calc(100% - 4.75rem));display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.35rem;pointer-events:none}
+.mp-corner{position:absolute;left:.5rem;bottom:.5rem;top:4.75rem;z-index:4;width:min(15rem,calc(100% - 4.75rem));display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.35rem;pointer-events:none;overflow:hidden}
 .mp-corner-bar{order:2;display:flex;flex-wrap:nowrap;align-items:center;gap:.35rem;pointer-events:auto;flex:0 0 auto}
 .mp-corner-bar>.btn{--bs-btn-bg:var(--bs-body-bg);--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-bg:var(--bs-secondary-bg);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--bs-border-color);--bs-btn-active-bg:var(--bs-secondary-bg);--bs-btn-active-color:var(--bs-body-color);--bs-btn-active-border-color:var(--bs-border-color);--bs-btn-disabled-bg:var(--bs-body-bg);--bs-btn-disabled-color:var(--bs-body-color);--bs-btn-disabled-border-color:var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color);opacity:1;box-shadow:0 1px 2px color-mix(in srgb, var(--bs-body-color) 18%, transparent);transition:none}
 [data-bs-theme=dark] .mp-corner-bar>.btn{background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color)}
 .mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto}
 .mp-legend.mp-shut{display:none}
+/* An open legend is as tall as its text, and no taller than the free space in
+   the corner. The corner reaches up beside the centered year control. A wider
+   key wraps less. When the key does not fit, the header and caret stay put
+   and the key scrolls. */
+.mp-corner:has(#mp-legend.mp-min-open){top:.4rem}
+.mp-corner:has(#mp-legend.mp-min-open) #mp-layers:not(.mp-min-open){flex:0 0 auto;min-height:auto;overflow:visible}
+@media (min-width:992px){
+  .mp-corner:has(#mp-legend.mp-min-open){width:min(21.5rem,calc(100% - 16rem))}
+}
+.mp-legend.mp-min-open{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;max-height:100%;overflow:hidden}
+.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;padding:.25rem .5rem}
+.mp-legend.mp-min-open .mp-pop-head{flex:0 0 auto}
+.mp-legend.mp-min-open #mp-legend-body{display:flex;flex-direction:column;overflow:auto;min-height:0;flex:1 1 auto;height:auto;font-size:.95em;line-height:1.2}
+.mp-legend.mp-min-open #mp-legend-body>p,
+.mp-legend.mp-min-open #mp-legend-body>ul{margin-top:0;margin-bottom:0}
 /* One caret for Layers, the legend, the area form, and the details sheet.
    Down minimizes. Up expands. The header stays on screen. */
 .mp-min .mp-min-body{display:block}
@@ -61,7 +81,8 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:var(--bs-body-bg);color:var(--bs-body-color)}
 .maplibregl-ctrl-attrib-inner{line-height:1.3;white-space:normal}
 .maplibregl-ctrl-attrib a{color:var(--bs-link-color)}
-.mp-legend li{display:flex;align-items:center;gap:.35rem;margin-bottom:.1rem}
+.mp-legend li{display:block;margin-bottom:.15rem;min-width:0}
+.mp-legend li .mp-sym{vertical-align:-.2rem;margin-right:.35rem}
 .mp-sym{display:inline-flex}
 .mp-sym-cv{width:18px;height:18px;flex:0 0 18px}
 .mp-sym-join{width:18px;height:0;border-top:2px dashed var(--bs-secondary-color);align-self:center}
@@ -73,7 +94,9 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-panel-open.mp-panel-collapsed .mp-tools{right:.5rem}
 .mp-panel-body{overflow-x:hidden;overflow-y:auto;flex:1 1 auto}
 .mp-panel-open .mp-tools{right:calc(27rem + 10px)}
-.mp-panel :focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
+.mp-panel-x{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;padding:0;border:1px solid var(--bs-border-color);border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color);font-size:1.15rem;line-height:1}
+.mp-panel-x[hidden]{display:none}
+.mp-panel-x:focus-visible,.mp-panel :focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
 #mp-panel-title:focus:not(:focus-visible){outline:none}
 .mp-tip{position:absolute;z-index:6;pointer-events:none;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-radius:.375rem;padding:.3rem .5rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.2);max-width:280px;font-size:.875rem}
 .mp-box{position:absolute;z-index:4;border:2px dashed #b01f68;background:rgba(176,31,104,.08);pointer-events:none}
@@ -103,9 +126,9 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-k{display:none}
 @media (max-width:767.98px){
   .mp-viewport{height:auto;min-height:0}
-  .mp-stage{flex:0 0 auto;min-height:0}
-  .mp-wrap{flex:0 0 auto;height:max(260px,48vh);min-height:260px}
-  .mp-dock{position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
+  .mp-stage{display:flex;flex-direction:column;flex:0 0 auto;min-height:0}
+  .mp-wrap{order:0;grid-row:auto;grid-column:auto;flex:0 0 auto;height:max(260px,48vh);min-height:260px}
+  .mp-dock{order:2;grid-row:auto;grid-column:auto;position:static;inset:auto;z-index:auto;display:flex;flex-direction:column;gap:.35rem;padding:.4rem .5rem .5rem;pointer-events:auto;background:var(--bs-body-bg);color:var(--bs-body-color);border-top:1px solid var(--bs-border-color)}
   .mp-dock>.rv-map-year{position:static;left:auto;top:auto;transform:none;max-width:100%;align-self:center;z-index:auto}
   .mp-dock-toggles{display:flex;gap:.35rem;align-items:flex-start}
   .mp-dock-toggles>.mp-tools{flex:1 1 auto;min-width:0}
@@ -114,12 +137,13 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-tools-body{display:none;width:auto;min-width:0}
   .mp-tools.mp-open .mp-tools-body{display:flex;flex-direction:column}
   .mp-corner{left:.4rem;right:auto;bottom:3.75rem;top:.4rem;width:min(15rem,calc(100% - 3.6rem));font-size:.8rem}
-  .mp-active{white-space:normal;overflow:visible;font-size:.8rem;max-width:100%;border-radius:.5rem}
+  .mp-corner:has(#mp-legend.mp-min-open){width:min(20.5rem,calc(100% - 3.2rem))}
+  .mp-active{order:1;grid-row:auto;grid-column:auto;align-self:stretch;width:100%;max-width:none;border-radius:0;white-space:normal;overflow:visible;font-size:.8rem;text-align:center}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
   .mp-panel.mp-min:not(.mp-min-open):not([hidden]){top:auto;right:0;left:0;bottom:0;height:auto;width:100%;z-index:5}
   /* Phone widths start with the Layers list collapsed. JS then owns the toggle. */
   #mp-layers:not(.mp-min-live) .mp-min-body{display:none}
-  .mp-min-toggle{width:2.75rem;height:2.75rem}
+  .mp-min-toggle,.mp-panel-x{width:2.75rem;height:2.75rem}
   .mp-panel-body{overflow-x:auto}
   .mp-cruise-k{display:block;font-size:.7rem;color:var(--bs-secondary-color)}
   .mp-cruise-id,.mp-cruise-when{white-space:normal}

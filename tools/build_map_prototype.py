@@ -577,6 +577,7 @@ def render_html(data) -> str:
   <div class="mp-panel-head d-flex align-items-start gap-2 p-3 border-bottom">
    <h2 class="h5 mb-0 flex-grow-1" id="mp-panel-title" tabindex="-1">Details</h2>
    {min_toggle("mp-panel-min", "mp-panel-body", False, "Expand details panel")}
+   <button type="button" class="mp-panel-x flex-shrink-0" id="mp-panel-x" aria-label="Close details" hidden><span aria-hidden="true">&times;</span></button>
   </div>
   <div class="mp-panel-body mp-min-body p-3" id="mp-panel-body"></div>
  </aside>
@@ -628,8 +629,8 @@ def render_html(data) -> str:
   </div>
  </div>
  </div>
- <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
 </div>
+<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
@@ -691,7 +692,8 @@ def self_test() -> int:
     check("position download stays data/map_prototype.json", "/data/map_prototype.json" in page)
     check("year arrows and default track layers", 'id="map-year-prev"' in page and 'aria-label="Previous year"' in page and 'aria-label="Next year"' in page and 'id="ly-tracks" checked' in page and 'id="ly-ais" checked' in page)
     check("layers panel starts open beside the legend button", 'id="mp-corner"' in page and 'id="mp-layers-toggle" aria-expanded="true" aria-controls="mp-layers-body"' in page and 'class="card mp-layers shadow-sm mp-min mp-min-open" id="mp-layers"' in page and 'id="mp-legend-toggle" aria-expanded="false"' in page and 'class="card mp-legend shadow-sm small mp-min mp-shut" id="mp-legend"' in page and 'input-group-lg' not in page and 'form-control-lg' not in page and 'id="mp-layer-status"' in page)
-    check("panels share one minimize caret", page.count('class="mp-min-caret"') == 4 and 'id="mp-layers-min" aria-expanded="true" aria-controls="mp-layers-body" aria-label="Minimize layers panel"' in page and 'id="mp-legend-min" aria-expanded="false" aria-controls="mp-legend-body" aria-label="Expand legend panel"' in page and 'id="mp-panel-min" aria-expanded="false" aria-controls="mp-panel-body" aria-label="Expand details panel"' in page and 'id="mp-box-min" aria-expanded="true" aria-controls="mp-box-fields" aria-label="Minimize area panel"' in page and 'Close layers' not in page and 'Close legend' not in page and 'Close coordinates' not in page and 'Close details' not in page)
+    check("panels share one minimize caret", page.count('class="mp-min-caret"') == 4 and 'id="mp-layers-min" aria-expanded="true" aria-controls="mp-layers-body" aria-label="Minimize layers panel"' in page and 'id="mp-legend-min" aria-expanded="false" aria-controls="mp-legend-body" aria-label="Expand legend panel"' in page and 'id="mp-panel-min" aria-expanded="false" aria-controls="mp-panel-body" aria-label="Expand details panel"' in page and 'id="mp-box-min" aria-expanded="true" aria-controls="mp-box-fields" aria-label="Minimize area panel"' in page and 'Close layers' not in page and 'Close legend' not in page and 'Close coordinates' not in page)
+    check("ship details keep a close button", 'id="mp-panel-x" aria-label="Close details" hidden' in page)
     check("fleet picker sits in the layers panel", page.count('id="mp-fleet"') == 1 and 'id="mp-fleet-list"' in page and 'id="mp-fleet-count"' in page and 'data/fleet_memberships.js' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden' in page and 'id="mp-box-fields"' in page)
