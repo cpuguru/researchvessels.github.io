@@ -22,7 +22,7 @@ The compilation is CC BY 4.0. Attribution: "Data compiled by Doug White / resear
 | `equipment` | Shared-use gear | empty |
 | `aircraft` | Aircraft named in a source | skipped (not stored as entries) |
 
-Unmatched names keep `asset.id` null and `asset.name_as_published` as printed. Matching is by IMO / MMSI / call sign / ICES / stored `r2r_id` for R2R, by unique directory name for US MFP (plus the reviewed table `data/sources/schedules/mfp_us_aliases.json` when a printed name hits more than one directory record), and by van unit ids. Names are never guessed.
+Unmatched names keep `asset.id` null and `asset.name_as_published` as printed. Matching is by IMO / MMSI / call sign / ICES / stored `r2r_id` for R2R, by unique directory name for US MFP (plus the reviewed table `data/sources/schedules/mfp_us_aliases.json` when a printed name hits more than one directory record), and by van unit ids. DataCite also reads `data/sources/schedules/datacite_aliases.json` after that MFP table. The DataCite table does not change MFP matching. Names are never guessed.
 
 ## Entry kinds
 
@@ -72,7 +72,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 | Source | Importer | Notes |
 | --- | --- | --- |
 | R2R `/api/cruise/` plus `/api/cruise/vessel/{shortname}` | `tools/import_schedule_r2r.py` | Bulk URL is an id index. Full records are per vessel. License not stated by R2R; source credited |
-| DataCite R2R cruise DOIs (`prefix:10.7284`, Event / Field_expedition) | `tools/import_schedule_datacite.py` | Cruises missing from the R2R schedule ingest and `data/r2r/cruises/`. Same license note. Live R2R rows win on DOI or cruise id. The same ship and identical dates also skip a likely or ambiguous duplicate, including a future row that would otherwise stay cancelled |
+| DataCite R2R cruise DOIs (`prefix:10.7284`, Event / Field_expedition) | `tools/import_schedule_datacite.py` | Cruises missing from the R2R schedule ingest and `data/r2r/cruises/`. Same license note. Live R2R rows win on DOI or cruise id. The same ship and identical dates also skip a likely or ambiguous duplicate, including a future row that would otherwise stay cancelled. Reviewed names in `data/sources/schedules/datacite_aliases.json` link only this import |
 | MFP UNOLS `https://www.mfp.us/programme/gridtimeline` | `tools/import_schedule_mfp.py` | Embedded CruiseApplicationViewModel JSON. Colliding printed names use `data/sources/schedules/mfp_us_aliases.json` |
 | MFP NOAA `https://moms.omao.noaa.gov/programme/gridtimeline` | same | Aircraft names skipped |
 | West Coast Van Pool public iCal | `tools/import_schedule_wcvp.py` | Page: `https://marineops.oregonstate.edu/west-coast-van-pool` |

@@ -6,6 +6,10 @@ type Field_expedition. The cruise id, vessel name, collected dates, abstract
 title, and DOI are the only fields stored. Ports, chief scientists,
 institutions, and funding are left empty.
 
+Reviewed names in data/sources/schedules/datacite_aliases.json are applied
+only by this importer, after the US MFP alias table. That file does not
+change MFP matching.
+
 A cruise already present in the R2R schedule staging file or in
 data/r2r/cruises/ is not written again. The same ship and identical start
 and end dates also skip a row when the cruise ids match after normalization
@@ -63,6 +67,7 @@ STATE = Path("data/sources/schedule_state.json")
 R2R_STAGING = Path("data/sources/schedules/r2r_entries.json")
 CRUISE_DIR = Path("data/r2r/cruises")
 ALIASES = Path("data/sources/schedules/mfp_us_aliases.json")
+DATACITE_ALIASES = Path("data/sources/schedules/datacite_aliases.json")
 
 CRUISE_URL_RE = re.compile(r"https?://data\.rvdata\.us/id/cruise/([^/?#\s]+)", re.I)
 TITLE_RE = re.compile(r"^Cruise\s+(\S+)\s+on\s+(.+)$")
@@ -324,6 +329,17 @@ def known_identities(root: Path) -> tuple[set, set]:
     return dois, cids
 
 
+def load_datacite_aliases(root: Path, valid_ids: set[str]) -> dict:
+    """US MFP aliases, then the DataCite-only table.
+
+    The DataCite table is not read by the MFP importer.
+    """
+    aliases = load_aliases(root, valid_ids) if (root / ALIASES).exists() else {}
+    if (root / DATACITE_ALIASES).exists():
+        aliases.update(load_aliases(root, valid_ids, DATACITE_ALIASES))
+    return aliases
+
+
 norm_cruise_key = S.norm_cruise_key
 title_key = S.title_key
 titles_near = S.titles_near
@@ -570,7 +586,7 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     if idx is None:
         idx = S.directory_indexes(root)
     if aliases is None:
-        aliases = load_aliases(root, set(idx["names"])) if (root / ALIASES).exists() else {}
+        aliases = load_datacite_aliases(root, set(idx["names"]))
     known_dois, known_cids = known_identities(root)
     parsed = [parse_item(item) for item in items]
     chosen, skipped, counts = classify(parsed, known_dois, known_cids)
@@ -666,9 +682,39 @@ def self_test() -> int:
     ok("directory SSP Kaimalino is MV-1192", resolve_ship("SSP Kaimalino", real, real_aliases)[0] == "MV-1192")
     ok("directory RV Na'Ina is MV-1193", resolve_ship("RV Na'Ina", real, real_aliases)[0] == "MV-1193")
     ok("directory RV Kila is MV-0523", resolve_ship("RV Kila", real, real_aliases)[0] == "MV-0523")
-    ok("directory NOAAS Townsend Cromwell stays unlinked", resolve_ship("NOAAS Townsend Cromwell", real, real_aliases)[0] is None)
-    ok("directory RV Rachel Carson stays unlinked", resolve_ship("RV Rachel Carson", real, real_aliases)[0] is None)
+    ok("US MFP table leaves NOAAS Townsend Cromwell unmatched", resolve_ship("NOAAS Townsend Cromwell", real, real_aliases)[0] is None)
+    ok("US MFP table leaves RV Rachel Carson unmatched", resolve_ship("RV Rachel Carson", real, real_aliases)[0] is None and resolve_ship("Rachel Carson", real, real_aliases)[0] is None)
     ok("directory RV Atlantis is MV-0112", resolve_ship("RV Atlantis", real, real_aliases)[0] == "MV-0112")
+    dc_aliases = load_datacite_aliases(S.ROOT, set(real["names"]))
+    ok(
+        "DataCite alias links Rachel Carson to the UW ship",
+        resolve_ship("RV Rachel Carson", real, dc_aliases)[0] == "MV-0874"
+        and resolve_ship("Rachel Carson", real, dc_aliases)[0] == "MV-0874",
+    )
+    ok(
+        "DataCite alias links NOAAS Townsend Cromwell",
+        resolve_ship("NOAAS Townsend Cromwell", real, dc_aliases)[0] == "MV-1083",
+    )
+    ok(
+        "DataCite alias does not select the MBARI Rachel Carson",
+        resolve_ship("RV Rachel Carson", real, dc_aliases)[0] != "MV-0873" and "rachel carson" not in real_aliases,
+    )
+    rc_row = {"doi": "10.7284/909463", "cid": "RC0057A", "vessel": "RV Rachel Carson", "start": "2021-06-19", "end": "2021-06-20", "abstract": "PSO for Langseth"}
+    hot_row = {"doi": "10.7284/907013", "cid": "HOT-044", "vessel": "NOAAS Townsend Cromwell", "start": "1993-01-18", "end": "1993-01-22", "abstract": "Hawaii Ocean Timeseries (HOT), Cruise 44"}
+    linked_rows, _linked_un = entries_from([rc_row, hot_row], real, dc_aliases, "2026-12-14T00:00:00Z")
+    linked_by = {entry["r2r_cruise_id"]: entry for entry in linked_rows}
+    kept_mbari, _mbari_un = entries_from([rc_row], real, real_aliases, "2026-12-14T00:00:00Z")
+    ok(
+        "RC0057A and HOT-044 link through the DataCite table",
+        linked_by["RC0057A"]["asset"]["id"] == "MV-0874"
+        and linked_by["RC0057A"]["asset"]["name_as_published"] == "RV Rachel Carson"
+        and linked_by["HOT-044"]["asset"]["id"] == "MV-1083"
+        and linked_by["HOT-044"]["asset"]["name_as_published"] == "NOAAS Townsend Cromwell",
+    )
+    ok(
+        "the same Rachel Carson name stays off MV-0873 without the DataCite table",
+        kept_mbari[0]["asset"]["id"] is None,
+    )
 
     items = [
         _item("10.7284/910558", "AT50-16Transit", "RV Atlantis", "2023-09-21", "2023-09-21"),

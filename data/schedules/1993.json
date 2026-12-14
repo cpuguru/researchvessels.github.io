@@ -50,7 +50,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-1083",
     "name_as_published": "NOAAS Townsend Cromwell"
    },
    "start": "1993-01-18",
@@ -61,7 +61,7 @@
     "url": "https://doi.org/10.7284/907013",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T21:21:26Z",
+    "retrieved": "2026-12-14T22:36:00Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -538,7 +538,7 @@
     "url": "https://doi.org/10.7284/906684",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T21:21:26Z",
+    "retrieved": "2026-12-14T22:36:00Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -766,7 +766,7 @@
     "url": "https://doi.org/10.7284/907017",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T21:21:26Z",
+    "retrieved": "2026-12-14T22:36:00Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1373,7 +1373,7 @@
     "url": "https://doi.org/10.7284/906685",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T21:21:26Z",
+    "retrieved": "2026-12-14T22:36:00Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",

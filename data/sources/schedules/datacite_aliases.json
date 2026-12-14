@@ -1,0 +1,16 @@
+{
+ "schema": "rv-datacite-aliases/1",
+ "note": "Reviewed names for the DataCite cruise import only. The importer reads this after data/sources/schedules/mfp_us_aliases.json. The MFP importer does not read this file. asset.name_as_published stays as printed. Names that are not listed stay unmatched when the directory hit is not unique.",
+ "ships": [
+  {
+   "name": "Rachel Carson",
+   "id": "MV-0874",
+   "note": "data/vessels.json MV-0874 name Rachel Carson, IMO 9261463, operator University of Washington School of Oceanography. R2R cruise ids RC0057 and RC0067 are in data/r2r/cruises/MV-0874.json. Not MV-0873, operator Monterey Bay Aquarium Research Institute (MBARI), IMO 8983210. RV Rachel Carson uses the same normalized key."
+  },
+  {
+   "name": "NOAAS Townsend Cromwell",
+   "id": "MV-1083",
+   "note": "data/vessels.json MV-1083 name Townsend Cromwell, IMO 7309546, operator NOAA Office of Marine and Aviation Operations (OMAO), status Retired. Name matching does not strip the NOAAS prefix, so the printed DataCite name is the alias key. The R2R link snapshot for this ship includes HOT-044."
+  }
+ ]
+}
