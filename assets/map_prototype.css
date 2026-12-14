@@ -33,6 +33,13 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-stage:has(#mp-legend.mp-min-open) .mp-active{left:calc(21.5rem + 1rem);max-width:calc(100% - 21.5rem - 7rem)}
   .mp-panel-open:not(.mp-panel-collapsed):has(#mp-legend.mp-min-open) .mp-active{left:calc(21.5rem + 1rem);max-width:calc(100% - 27rem - 21.5rem - 1.5rem)}
 }
+/* Below 992px an open details sheet and the left column leave a gap too
+   narrow for the chips. Showing becomes a full row between the map and Daily positions. */
+@media (min-width:768px) and (max-width:991.98px){
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed){padding-bottom:2.75rem}
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed) .mp-active,
+  .mp-stage.mp-panel-open:not(.mp-panel-collapsed):has(#mp-legend.mp-min-open) .mp-active{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;transform:none;border-radius:0;z-index:6;text-align:center}
+}
 .mp-chip{background:var(--rv-brand);color:#fff;font-weight:500;margin-left:.25rem}
 [data-bs-theme=dark] .mp-chip{background:var(--rv-brand-dk);color:#0f1e2e}
 /* Bottom-left stack. The buttons stay at the bottom of the map. An open panel sits
@@ -44,23 +51,19 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 [data-bs-theme=dark] .mp-corner-bar>.btn{background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color)}
 .mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto}
 .mp-legend.mp-shut{display:none}
-/* An open legend is as tall as its text. The corner reaches up beside the
-   centered year control so the key is not cut off. A wider key wraps less. */
+/* An open legend is as tall as its text, and no taller than the free space in
+   the corner. The corner reaches up beside the centered year control. A wider
+   key wraps less. When the key does not fit, the header and caret stay put
+   and the key scrolls. */
 .mp-corner:has(#mp-legend.mp-min-open){top:.4rem}
 .mp-corner:has(#mp-legend.mp-min-open) #mp-layers:not(.mp-min-open){flex:0 0 auto;min-height:auto;overflow:visible}
 @media (min-width:992px){
   .mp-corner:has(#mp-legend.mp-min-open){width:min(21.5rem,calc(100% - 16rem))}
 }
-.mp-legend.mp-min-open{display:flex;flex-direction:column;flex:0 0 auto;overflow:visible;max-height:none;min-height:auto}
-.mp-legend.mp-min-open>.card-body{display:block;overflow:visible;min-height:auto;flex:0 0 auto}
+.mp-legend.mp-min-open{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;max-height:100%;overflow:hidden}
+.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
 .mp-legend.mp-min-open .mp-pop-head{flex:0 0 auto}
-.mp-legend.mp-min-open #mp-legend-body{overflow:visible;min-height:auto;height:auto;flex:0 0 auto;line-height:1.3}
-/* Very short screens are the only place the key may scroll inside the card. */
-@media (max-height:599.98px){
-  .mp-legend.mp-min-open{max-height:calc(100dvh - 9rem);overflow:hidden}
-  .mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
-  .mp-legend.mp-min-open #mp-legend-body{overflow:auto;min-height:0;flex:1 1 auto;height:auto}
-}
+.mp-legend.mp-min-open #mp-legend-body{overflow:auto;min-height:0;flex:1 1 auto;height:auto;line-height:1.3}
 /* One caret for Layers, the legend, the area form, and the details sheet.
    Down minimizes. Up expands. The header stays on screen. */
 .mp-min .mp-min-body{display:block}

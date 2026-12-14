@@ -669,23 +669,40 @@ ok('rotating back to portrait keeps the expanded layers list',await ev(`window.i
 const legendFits=()=>ev(`(()=>{
   const card=document.getElementById('mp-legend');
   const body=document.getElementById('mp-legend-body');
+  const head=document.getElementById('mp-legend-title');
+  const caret=document.getElementById('mp-legend-min');
   const map=document.getElementById('map').getBoundingClientRect();
-  const items=[...body.querySelectorAll('p, li, .mp-sym')].filter(el=>el.getClientRects().length);
+  const inside=(r,box)=>r.height>2&&r.width>2&&r.top>=box.top-2&&r.bottom<=box.bottom+2&&r.left>=box.left-2&&r.right<=box.right+2;
+  const rowIn=r=>{const b=body.getBoundingClientRect();const c=card.getBoundingClientRect();return r.height>1&&r.width>1&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&r.left>=b.left-2&&r.right<=b.right+2&&r.top>=c.top-2&&r.bottom<=c.bottom+2;};
+  body.scrollTop=0;
   const cr0=card.getBoundingClientRect();
   const inMap=cr0.height>24&&cr0.top>=map.top-2&&cr0.bottom<=map.bottom+2&&cr0.left>=map.left-2&&cr0.right<=map.right+2;
-  const br=body.getBoundingClientRect();
+  const headIn=inside(head.getBoundingClientRect(),cr0)&&inside(head.getBoundingClientRect(),map);
+  const caretIn=inside(caret.getBoundingClientRect(),cr0)&&inside(caret.getBoundingClientRect(),map);
+  const items=[...body.querySelectorAll('p, li, .mp-sym')].filter(el=>el.getClientRects().length);
+  let cut0=0;
+  for(const el of items){if(!rowIn(el.getBoundingClientRect()))cut0++}
   let cut=0;const sample=[];
   for(const el of items){
+    const before=el.getBoundingClientRect();
+    const box=body.getBoundingClientRect();
+    let dy=0;
+    if(before.bottom>box.bottom+1)dy=before.bottom-box.bottom;
+    else if(before.top<box.top-1)dy=before.top-box.top;
+    if(dy)body.scrollTop+=dy;
     const r=el.getBoundingClientRect();
-    const ok=r.height>1&&r.width>1&&r.top>=br.top-2&&r.bottom<=br.bottom+2&&r.left>=br.left-2&&r.right<=br.right+2&&r.top>=cr0.top-2&&r.bottom<=cr0.bottom+2;
-    if(!ok){cut++;if(sample.length<4)sample.push({t:(el.textContent||'').slice(0,40),top:Math.round(r.top),bot:Math.round(r.bottom),bt:Math.round(br.top),bb:Math.round(br.bottom),l:Math.round(r.left),rr:Math.round(r.right)})}
+    if(!rowIn(r)){cut++;if(sample.length<4)sample.push({t:(el.textContent||'').slice(0,40),top:Math.round(r.top),bot:Math.round(r.bottom)})}
   }
-  const tall=window.innerHeight>=600;
+  const cr1=card.getBoundingClientRect();
+  const headStill=inside(head.getBoundingClientRect(),cr1)&&inside(caret.getBoundingClientRect(),cr1)&&inside(head.getBoundingClientRect(),map)&&inside(caret.getBoundingClientRect(),map);
   const noScroll=body.scrollHeight<=body.clientHeight+2&&card.scrollHeight<=card.clientHeight+2;
   const wideOk=body.scrollWidth<=body.clientWidth+2&&card.scrollWidth<=card.clientWidth+2;
-  return {inMap,cut,n:items.length,sh:body.scrollHeight,ch:body.clientHeight,noScroll,wideOk,tall,sample,open:card.classList.contains('mp-min-open')};
+  body.scrollTop=0;
+  return {inMap,cut0,cut,n:items.length,sh:body.scrollHeight,ch:body.clientHeight,noScroll,wideOk,headIn,caretIn,headStill,sample,open:card.classList.contains('mp-min-open')};
 })()`);
-const legendOk=f=>!!(f&&f.open&&f.inMap&&f.n>=4&&f.cut===0&&f.wideOk&&(!f.tall||f.noScroll));
+const legendBase=f=>!!(f&&f.open&&f.inMap&&f.n>=4&&f.wideOk&&f.headIn&&f.caretIn&&f.headStill&&f.cut===0);
+const legendShown=f=>legendBase(f)&&f.noScroll&&f.cut0===0;
+const legendFitsOrScrolls=f=>legendBase(f);
 const showingPlace=()=>ev(`(()=>{
   const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
   const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
@@ -714,28 +731,70 @@ const setShips=async(on)=>{
 const openLegend=async()=>{
   if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-legend-toggle');await sleep(250)}
 };
-for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1024,768,false,'1024x768'],[768,1024,false,'768x1024'],[390,844,true,'390x844']]){
+for(const [w,h,mobile,name,mustFit] of [[1440,900,false,'1440x900',true],[1280,800,false,'1280x800',true],[1280,560,false,'1280x560',false],[1024,768,false,'1024x768',true],[768,1024,false,'768x1024',true],[390,844,true,'390x844',true],[390,667,true,'390x667',false]]){
   await viewport(w,h,mobile);await sleep(200);
   await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
   const place=await showingPlace();
   ok(name+': Showing sits at the bottom of the map and stays announced',!!(place&&place.onBottom&&place.clear&&place.live==='polite'&&/Basemap/.test(place.text||'')),place);
-  if(w===1440)await shot('showing_after_desktop.png',false);
-  if(w===390)await shot('showing_after_phone.png',false);
+  if(w===1440&&h===900)await shot('showing_after_desktop.png',false);
+  if(w===390&&h===844)await shot('showing_after_phone.png',false);
+  const judge=mustFit?legendShown:legendFitsOrScrolls;
   await setShips(false);
   await openLegend();
   let fit=await legendFits();
-  ok(name+': legend shows every row with positions off',legendOk(fit),fit);
+  ok(name+': legend shows every row with positions off',judge(fit),fit);
   await setShips(true);
   fit=await legendFits();
-  ok(name+': legend shows every row with positions on',legendOk(fit),fit);
-  if(w===1440)await shot('legend_full_desktop.png',false);
-  if(w===390)await shot('legend_full_phone.png',false);
+  ok(name+': legend shows every row with positions on',judge(fit),fit);
+  if((w===1440&&h===900)||(w===1280&&h===800)||(w===1280&&h===560)||(w===390&&h===844)||(w===390&&h===667)){
+    if(await ev(`document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-tools-toggle');await sleep(120)}
+  }
+  if(w===1440&&h===900)await shot('legend_full_desktop.png',false);
+  if(w===1280&&h===800)await shot('legend_1280x800.png',false);
+  if(w===1280&&h===560)await shot('legend_1280x560.png',false);
+  if(w===390&&h===844)await shot('legend_390x844.png',false);
+  if(w===390&&h===667)await shot('legend_390x667.png',false);
   await click('mp-legend-min');await sleep(150);
   await click('mp-legend-min');await sleep(200);
   fit=await legendFits();
-  ok(name+': legend stays complete after minimize and expand',legendOk(fit),fit);
+  ok(name+': legend stays complete after minimize and expand',judge(fit),fit);
   await click('mp-legend-toggle');await sleep(100);
 }
+const showingRow=()=>ev(`(()=>{
+  const a=document.getElementById('mp-active');
+  const ar=a.getBoundingClientRect();
+  const hit=id=>{const n=document.getElementById(id);if(!n||n.hidden)return false;const b=n.getBoundingClientRect();if(b.width<2||b.height<2)return false;return !(ar.right<b.left+1||ar.left>b.right-1||ar.bottom<b.top+1||ar.top>b.bottom-1)};
+  const text=document.getElementById('mp-active-list').textContent||'';
+  const full=['Basemap','Vessel positions','AIS tracks','Cruise tracks'].every(s=>text.includes(s));
+  const overflow=a.scrollWidth>a.clientWidth+2||a.scrollHeight>a.clientHeight+2;
+  const map=document.getElementById('map').getBoundingClientRect();
+  const play=document.getElementById('mp-play').getBoundingClientRect();
+  let covered=false;
+  for(const x of [ar.left+6,(ar.left+ar.right)/2,ar.right-6]){
+    for(const y of [ar.top+3,(ar.top+ar.bottom)/2,ar.bottom-3]){
+      const el=document.elementFromPoint(x,y);
+      if(!(el&&el.closest('#mp-active')))covered=true;
+    }
+  }
+  const wide=ar.width>=window.innerWidth-24;
+  const between=ar.top>=map.bottom-2&&ar.bottom<=play.top+2;
+  const clear=!hit('mp-panel')&&!hit('mp-layers')&&!hit('mp-legend')&&!hit('pb-play');
+  return {full,overflow,wide,between,clear,covered,w:Math.round(ar.width),text};
+})()`);
+await viewport(768,1024,false);
+await nav('map.html?year=2020&ship=MV-0913',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&!document.getElementById('mp-panel').hidden`,40000);
+await setShips(true);
+let row=await showingRow();
+ok('768x1024: Showing stays readable with the details sheet open',!!(row&&row.full&&!row.overflow&&row.wide&&row.between&&row.clear&&!row.covered),row);
+if(await ev(`document.getElementById('mp-tools-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-tools-toggle');await sleep(120)}
+await shot('showing_768_details.png',false);
+await openLegend();
+row=await showingRow();
+ok('768x1024: Showing stays readable with the legend and details sheet open',!!(row&&row.full&&!row.overflow&&row.wide&&row.between&&row.clear&&!row.covered),row);
+await shot('showing_768_legend_details.png',false);
+await nav('map.html',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
 await viewport(1440,900,false);await sleep(150);
 await ev(`window.scrollTo(0,0);${P}.fitFrame()`);
 const armstrong=await doSearch('Neil Armstrong');
