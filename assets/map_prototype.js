@@ -1472,7 +1472,7 @@
       if(w>e||(e-w)>=360){w=-180;e=180}
     }else if((b.w-b.e)<=2*g){w=-180;e=180}
     else{w=b.w-g;if(w<-180)w+=360;e=b.e+g;if(e>180)e-=360}
-    setCruiseBox(canonBox({w:w,e:e,n:n,s:s}),{refit:true,panel:true});
+    setCruiseBox(canonBox({w:w,e:e,n:n,s:s}),{refit:true,panel:true,userSearch:true});
   }
   function resetDiscovery(){
     bumpNav();
@@ -3210,7 +3210,10 @@
     S.boxRev=(S.boxRev||0)+1;
     S.box=canonBox(box);S.boxBad=false;
     const open=!(opt&&opt.panel===false);
-    if(open&&S.panelKind!=='box')S.panelMin=false;
+    /* userSearch marks a draw, a coordinate submit, or Widen. Those expand
+       the sheet. A count update and any other setCruiseBox leave a minimized
+       sheet folded. */
+    if(open&&opt&&opt.userSearch)S.panelMin=false;
     if(open)S.panelKind='box';
     applyCruiseBox({refit:!(opt&&opt.refit===false),panel:open});
     if(hist!=='skip')commitQuery({history:hist});
@@ -3271,7 +3274,7 @@
       ev.preventDefault();
       const parsed=parseBoxFields();
       if(!parsed.ok){setBoxMsg(parsed.msg);return}
-      setCruiseBox(parsed.box,{refit:true,panel:true});
+      setCruiseBox(parsed.box,{refit:true,panel:true,userSearch:true});
     });
     const clr=$('mp-box-clear');if(clr)clr.addEventListener('click',()=>clearCruiseBox());
   }
@@ -3379,7 +3382,7 @@
       if(!norm){endDrawCopies();setBoxMsg('That box was too small. Try again.');return}
       eatClick=true;
       seamShift=false;
-      setCruiseBox(norm,{refit:true,panel:true});
+      setCruiseBox(norm,{refit:true,panel:true,userSearch:true});
       setBoxForm(true,{focus:true});
     });
     document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&on)stopDraw()});
@@ -3534,9 +3537,16 @@
     btn.setAttribute('aria-expanded',show?'true':'false');
     root.classList.toggle('mp-open',narrow&&!!open);
   }
+  /* Wide screens start with the Layers list open. Phone widths start minimized.
+     That default is applied once, from boot. A later resize, including a phone
+     rotating past 768px, keeps whatever the user left in place. */
+  let layersDefaultApplied=false;
   function syncDisclosures(){
     const narrow=window.matchMedia(NARROW).matches;
-    applyLayers(!narrow,false);
+    if(!layersDefaultApplied){
+      applyLayers(!narrow,false);
+      layersDefaultApplied=true;
+    }
     applyLegend(false,false);
     applyTools(false);
   }
