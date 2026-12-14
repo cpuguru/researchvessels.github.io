@@ -64,14 +64,15 @@ ok('R2R staging has cruise ids and no name-only match notes as guesses',r2r.entr
 const datacite=JSON.parse(readFileSync(root+'data/sources/schedules/datacite_entries.json','utf8'));
 const dcIds=new Set(datacite.entries.map(e=>e.r2r_cruise_id));
 const dcDois=new Set(datacite.entries.map(e=>(e.source&&e.source.url)||''));
-ok('DataCite backfill has the 54 cruises and the R2R license note',
-  datacite.entries.length===54&&datacite.license_note==='license not stated by R2R; source credited'
+ok('DataCite backfill has the 53 cruises and the R2R license note',
+  datacite.entries.length===53&&datacite.license_note==='license not stated by R2R; source credited'
   &&datacite.label==='R2R DataCite record'&&datacite.entries.every(e=>e.id&&e.id.startsWith('datacite:10.7284/')
     &&e.source&&e.source.url==='https://doi.org/'+e.id.slice('datacite:'.length)&&e.source.type==='datacite'
     &&e.license_note===datacite.license_note&&e.r2r_cruise_id&&!e.ports&&!e.chief_scientist&&!e.funding&&!e.institution_id&&!e.pi));
 const dupReason=Object.fromEntries((datacite.skipped||[]).filter(row=>row.cruise_id).map(row=>[row.cruise_id,row.reason]));
-ok('DataCite keeps both Pelican LISTEN cruises and omits Sikuliaq P periods',
-  dcIds.has('PE26-00')&&dcIds.has('PE25-28')&&![...dcIds].some(id=>/^SKQ\d+P$/.test(id))
+ok('DataCite keeps PE25-28, excludes PE26-00, and omits Sikuliaq P periods',
+  !dcIds.has('PE26-00')&&dcIds.has('PE25-28')&&![...dcIds].some(id=>/^SKQ\d+P$/.test(id))
+  &&dupReason['PE26-00']==='duplicate of PE25-28 (10.7284/910928): same ship, dates, ports and project leader'
   &&(datacite.skipped||[]).filter(row=>row.cruise_id&&/^SKQ\d+P$/.test(row.cruise_id)).length===9);
 ok('DataCite skips six likely duplicates and keeps different-date legs',
   dupReason['TN-427']==='likely duplicate of TN427'
@@ -86,7 +87,7 @@ ok('DataCite empty titles stay empty and reviewed aliases link Rachel Carson and
   &&datacite.entries.some(e=>e.r2r_cruise_id==='A118-14'&&e.asset&&e.asset.id==='MV-0113')
   &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='NOAAS Townsend Cromwell').every(e=>e.asset.id==='MV-1083')
   &&datacite.entries.filter(e=>e.r2r_cruise_id==='RC0057A'||e.r2r_cruise_id==='RC0057B'||e.r2r_cruise_id==='RC0067A'||e.r2r_cruise_id==='RC0067B').every(e=>e.asset&&e.asset.id==='MV-0874')
-  &&dcDois.has('https://doi.org/10.7284/910992')&&dcDois.has('https://doi.org/10.7284/910928'));
+  &&!dcDois.has('https://doi.org/10.7284/910992')&&dcDois.has('https://doi.org/10.7284/910928'));
 const scheduleJs=readFileSync(root+'assets/schedule.js','utf8');
 ok('schedule page labels a DataCite row and keeps the original empty-title fallback',
   !/function shownTitle/.test(scheduleJs)
@@ -404,7 +405,7 @@ ok('RC0057A links to the UW Rachel Carson and still links its DOI',
 await nav('schedule.html?year=2025&q=LISTEN',500);
 const listen=await waitEv(`(()=>{
   const rows=[...document.querySelectorAll('#sched-list tr[data-id^="datacite:"]')];
-  if(rows.length<2)throw new Error('listen rows '+rows.length);
+  if(!rows.length)throw new Error('listen rows '+rows.length);
   return rows.map(row=>({
     id:row.getAttribute('data-id'),
     title:row.getAttribute('data-title')||'',
@@ -412,8 +413,8 @@ const listen=await waitEv(`(()=>{
   }));
 })()`,{timeout:20000});
 const listenIds=new Set((listen||[]).map(row=>row.id));
-ok('both Pelican LISTEN DataCite cruises stay on the schedule page',
-  listenIds.has('datacite:10.7284/910992')&&listenIds.has('datacite:10.7284/910928'),listen);
+ok('PE25-28 stays on the schedule page and PE26-00 is excluded',
+  listenIds.has('datacite:10.7284/910928')&&!listenIds.has('datacite:10.7284/910992'),listen);
 
 await nav('vessels/MV-0113.html',1500);
 const atlantis2=await waitEv(`(()=>{

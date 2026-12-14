@@ -8,7 +8,9 @@ institutions, and funding are left empty.
 
 Reviewed names in data/sources/schedules/datacite_aliases.json are applied
 only by this importer, after the US MFP alias table. That file does not
-change MFP matching.
+change MFP matching. Reviewed DOIs in
+data/sources/schedules/datacite_excludes.json stay off the schedule and are
+listed as skipped. That list is not a same-date automatic dedupe.
 
 A cruise already present in the R2R schedule staging file or in
 data/r2r/cruises/ is not written again. The same ship and identical start
@@ -68,6 +70,7 @@ R2R_STAGING = Path("data/sources/schedules/r2r_entries.json")
 CRUISE_DIR = Path("data/r2r/cruises")
 ALIASES = Path("data/sources/schedules/mfp_us_aliases.json")
 DATACITE_ALIASES = Path("data/sources/schedules/datacite_aliases.json")
+EXCLUDES = Path("data/sources/schedules/datacite_excludes.json")
 
 CRUISE_URL_RE = re.compile(r"https?://data\.rvdata\.us/id/cruise/([^/?#\s]+)", re.I)
 TITLE_RE = re.compile(r"^Cruise\s+(\S+)\s+on\s+(.+)$")
@@ -85,7 +88,8 @@ NOTE = (
     "are the cruise id, vessel name, dates, title, and DOI. Ports, chief "
     "scientists, institutions, and funding are not filled in. An empty "
     "DataCite abstract stays an empty title. A row on the same ship with the "
-    "same dates is skipped when it looks like a cruise already on the site."
+    "same dates is skipped when it looks like a cruise already on the site. "
+    "DOIs on the reviewed exclude list stay off the schedule."
 )
 IN_PORT_REASON = (
     "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
@@ -327,6 +331,67 @@ def known_identities(root: Path) -> tuple[set, set]:
                 if doi_at is not None and doi_at < len(row) and row[doi_at]:
                     dois.add(norm_doi(row[doi_at]))
     return dois, cids
+
+
+def load_excludes(root: Path) -> dict:
+    """Reviewed DOI excludes. Missing file means none."""
+    path = root / EXCLUDES
+    if not path.exists():
+        return {}
+    doc = S.load_json(path)
+    out = {}
+    for row in doc.get("dois") or []:
+        if not isinstance(row, dict):
+            continue
+        doi = norm_doi(row.get("doi") or "")
+        if not doi:
+            continue
+        out[doi] = {
+            "reason": str(row.get("reason") or "reviewed exclude"),
+            "decided": str(row.get("decided") or ""),
+        }
+    return out
+
+
+def drop_excluded(records: list, excludes: dict, skipped: list, counts: dict) -> list:
+    """Skip reviewed DOIs. Other same-date DataCite rows stay."""
+    counts["excluded"] = 0
+    if not excludes:
+        return records
+    kept = []
+    for record in records:
+        rule = excludes.get(norm_doi(record.get("doi") or ""))
+        if not rule:
+            kept.append(record)
+            continue
+        counts["excluded"] += 1
+        row = {
+            "doi": record["doi"],
+            "cruise_id": record["cid"],
+            "vessel": record["vessel"],
+            "reason": rule["reason"],
+        }
+        if rule.get("decided"):
+            row["decided"] = rule["decided"]
+        skipped.append(row)
+    skipped.sort(key=lambda row: (row.get("doi") or "", row.get("reason") or ""))
+    return kept
+
+
+def drop_old_excluded(old_entries: list, excludes: dict) -> list:
+    """Do not keep an excluded DOI as a cancelled future row."""
+    if not excludes:
+        return old_entries
+    kept = []
+    for entry in old_entries:
+        if not isinstance(entry, dict):
+            kept.append(entry)
+            continue
+        doi = S.entry_doi(entry)
+        if doi and norm_doi(doi) in excludes:
+            continue
+        kept.append(entry)
+    return kept
 
 
 def load_datacite_aliases(root: Path, valid_ids: set[str]) -> dict:
@@ -590,6 +655,8 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     known_dois, known_cids = known_identities(root)
     parsed = [parse_item(item) for item in items]
     chosen, skipped, counts = classify(parsed, known_dois, known_cids)
+    excludes = load_excludes(root)
+    chosen = drop_excluded(chosen, excludes, skipped, counts)
     cruise_index = site_cruise_index(root)
     chosen = drop_likely_duplicates(chosen, idx, aliases, cruise_index, skipped, counts)
     entries, unmatched = entries_from(chosen, idx, aliases, retrieved)
@@ -599,6 +666,7 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     # including a same-ship same-date likely duplicate still present in DataCite.
     old_for_keep = drop_now_on_r2r(old, known_dois, known_cids)
     old_for_keep = drop_old_likely_duplicates(old_for_keep, cruise_index)
+    old_for_keep = drop_old_excluded(old_for_keep, excludes)
     entries = S.apply_removed_future(old_for_keep, entries)
     counts["entries"] = len(entries)
     counts["unmatched_vessels"] = len(unmatched)
@@ -729,7 +797,45 @@ def self_test() -> int:
     ids = [row["cid"] for row in chosen]
     ok("known cruise id is not added", "EN667y" not in ids and counts["already_present"] == 1)
     ok("in-port period is not added", "SKQ202001P" not in ids and counts["in_port"] == 1 and skipped and skipped[0]["cruise_id"] == "SKQ202001P")
-    ok("both same-date pelican cruises are kept", ids.count("PE26-00") == 1 and ids.count("PE25-28") == 1)
+    ok("classify still returns both same-date pelican cruises", ids.count("PE26-00") == 1 and ids.count("PE25-28") == 1)
+    excludes = load_excludes(S.ROOT)
+    ok(
+        "exclude list records the PE26-00 decision",
+        excludes.get("10.7284/910992", {}).get("reason")
+        == "duplicate of PE25-28 (10.7284/910928): same ship, dates, ports and project leader"
+        and excludes.get("10.7284/910992", {}).get("decided") == "2026-12-14"
+        and "10.7284/910928" not in excludes,
+    )
+    chosen = drop_excluded(chosen, excludes, skipped, counts)
+    ids = [row["cid"] for row in chosen]
+    skipped_reason = {row.get("doi"): row.get("reason") for row in skipped}
+    ok(
+        "reviewed exclude drops PE26-00 and keeps PE25-28",
+        "PE26-00" not in ids and ids.count("PE25-28") == 1 and counts["excluded"] == 1
+        and skipped_reason.get("10.7284/910992")
+        == "duplicate of PE25-28 (10.7284/910928): same ship, dates, ports and project leader",
+    )
+    other_same_date = drop_excluded(
+        [
+            {"doi": "10.7284/910001", "cid": "AA1", "vessel": "RV Pelican", "start": "2025-06-14", "end": "2025-07-06"},
+            {"doi": "10.7284/910002", "cid": "AA2", "vessel": "RV Pelican", "start": "2025-06-14", "end": "2025-07-06"},
+        ],
+        excludes,
+        [],
+        {},
+    )
+    ok(
+        "same-date DataCite rows that are not excluded are both kept",
+        [row["cid"] for row in other_same_date] == ["AA1", "AA2"],
+    )
+    excluded_future = build_entry(
+        {"doi": "10.7284/910992", "cid": "PE26-00", "vessel": "RV Pelican", "start": "2027-06-14", "end": "2027-07-06", "abstract": ""},
+        "MV-0789",
+        "2026-12-14T00:00:00Z",
+    )
+    kept_old = drop_old_excluded([excluded_future], excludes)
+    retained_ex = S.apply_removed_future(kept_old, [], today=date(2026, 12, 14))
+    ok("an excluded future DOI is removed and not cancelled", kept_old == [] and retained_ex == [])
     built, unmatched = entries_from(chosen, idx, aliases, "2026-12-14T00:00:00Z")
     by_id = {entry["id"]: entry for entry in built}
     sample = by_id["datacite:10.7284/910558"]
@@ -739,7 +845,10 @@ def self_test() -> int:
     ok("no ports chief scientist funding or institution", not any(key in sample for key in ("ports", "chief_scientist", "funding", "institution_id", "pi")))
     folded = by_id["datacite:10.7284/905490"]["title"]
     ok("abstract dash is folded", folded == "POTATOE - leg" and "\u2013" not in folded)
-    ok("pelican rows share no invented port", all("ports" not in by_id["datacite:" + doi] for doi in ("10.7284/910992", "10.7284/910928")))
+    ok(
+        "PE25-28 has no invented port and PE26-00 is not built",
+        "ports" not in by_id["datacite:10.7284/910928"] and "datacite:10.7284/910992" not in by_id,
+    )
 
     ok("normalized id drops a hyphen", norm_cruise_key("TN-427") == norm_cruise_key("TN427") == "tn427")
     ok("normalized id drops a _suffix", norm_cruise_key("AR100_Pioneer") == norm_cruise_key("AR100") == "ar100")
