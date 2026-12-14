@@ -49,18 +49,6 @@
    "asset_type": "van",
    "name_as_published": "NSF-GP",
    "reason": "no unique van id"
-  },
-  {
-   "source": "datacite",
-   "asset_type": "ship",
-   "name_as_published": "NOAAS Townsend Cromwell",
-   "reason": "no unique directory name"
-  },
-  {
-   "source": "datacite",
-   "asset_type": "ship",
-   "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name"
   }
  ],
  "merged": [

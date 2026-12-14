@@ -76,10 +76,10 @@
   {
    "id": "datacite",
    "file": "data/sources/schedules/datacite_entries.json",
-   "retrieved": "2026-12-14T21:21:26Z",
+   "retrieved": "2026-12-14T22:36:00Z",
    "license_note": "license not stated by R2R; source credited",
    "entries": 54,
-   "unmatched": 2,
+   "unmatched": 0,
    "todo": null,
    "label": "R2R DataCite record"
   }
@@ -381,9 +381,9 @@
  "counts": {
   "entries": 10564,
   "years": 74,
-  "ships": 62,
+  "ships": 63,
   "vans": 7,
-  "unmatched": 9,
+  "unmatched": 7,
   "merged": 491,
   "by_asset_type": {
    "ship": 10491,
@@ -4118,7 +4118,7 @@
    ]
   },
   "MV-0874": {
-   "n": 151,
+   "n": 155,
    "years": [
     "2018",
     "2019",
@@ -5245,6 +5245,23 @@
     }
    ]
   },
+  "MV-1083": {
+   "n": 1,
+   "years": [
+    "1993"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "datacite:10.7284/907013",
+     "start": "1993-01-18",
+     "end": "1993-01-22",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 44"
+    }
+   ]
+  },
   "MV-1134": {
    "n": 117,
    "years": [
@@ -6037,18 +6054,6 @@
    "asset_type": "van",
    "name_as_published": "NSF-GP",
    "reason": "no unique van id"
-  },
-  {
-   "source": "datacite",
-   "asset_type": "ship",
-   "name_as_published": "NOAAS Townsend Cromwell",
-   "reason": "no unique directory name"
-  },
-  {
-   "source": "datacite",
-   "asset_type": "ship",
-   "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name"
   }
  ]
 }

@@ -57,8 +57,8 @@ def stored_entries(root: Path) -> list:
     return list((S.load_json(path).get("entries") or []))
 
 
-def load_aliases(root: Path, valid_ids: set[str]) -> dict:
-    path = root / ALIASES
+def load_aliases(root: Path, valid_ids: set[str], rel: Path | None = None) -> dict:
+    path = root / (rel or ALIASES)
     doc = S.load_json(path) if path.exists() else {"ships": []}
     ships = {}
     for row in doc.get("ships") or []:

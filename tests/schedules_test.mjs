@@ -81,11 +81,11 @@ ok('DataCite skips six likely duplicates and keeps different-date legs',
   &&dupReason['KM2122']==='likely duplicate of KM2201'
   &&dupReason['WS19274']==='likely duplicate of WS19277'
   &&!dcIds.has('TN-427')&&!dcIds.has('AR100_Pioneer')&&dcIds.has('TN391B')&&dcIds.has('EN697'));
-ok('DataCite empty titles stay empty and unmatched historical names stay unlinked',
+ok('DataCite empty titles stay empty and reviewed aliases link Rachel Carson and Townsend Cromwell',
   datacite.entries.filter(e=>e.r2r_cruise_id==='AT50-16Transit'||e.r2r_cruise_id==='PS2600').every(e=>!e.title)
   &&datacite.entries.some(e=>e.r2r_cruise_id==='A118-14'&&e.asset&&e.asset.id==='MV-0113')
-  &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='NOAAS Townsend Cromwell').every(e=>!e.asset.id)
-  &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Rachel Carson').every(e=>!e.asset.id)
+  &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='NOAAS Townsend Cromwell').every(e=>e.asset.id==='MV-1083')
+  &&datacite.entries.filter(e=>e.r2r_cruise_id==='RC0057A'||e.r2r_cruise_id==='RC0057B'||e.r2r_cruise_id==='RC0067A'||e.r2r_cruise_id==='RC0067B').every(e=>e.asset&&e.asset.id==='MV-0874')
   &&dcDois.has('https://doi.org/10.7284/910992')&&dcDois.has('https://doi.org/10.7284/910928'));
 const scheduleJs=readFileSync(root+'assets/schedule.js','utf8');
 ok('schedule page labels a DataCite row and keeps the original empty-title fallback',
@@ -385,17 +385,19 @@ const unmatchedCruise=await waitEv(`(()=>{
   const row=document.querySelector('#sched-list tr[data-id="datacite:10.7284/909463"]');
   if(!row)throw new Error('missing RC0057A');
   const asset=row.querySelectorAll('td')[1];
+  const ship=asset&&asset.querySelector('a');
   const link=row.querySelector('a[href^="https://doi.org/"]');
   return {
     name:asset?asset.textContent:'',
-    linked:!!(asset&&asset.querySelector('a')),
+    ship:ship&&ship.getAttribute('href'),
     href:link&&link.getAttribute('href'),
     target:link&&link.getAttribute('target'),
     rel:link&&link.getAttribute('rel')
   };
 })()`,{timeout:20000});
-ok('an unmatched DataCite vessel stays plain text and still links its DOI',
-  unmatchedCruise&&unmatchedCruise.name.includes('RV Rachel Carson')&&unmatchedCruise.linked===false
+ok('RC0057A links to the UW Rachel Carson and still links its DOI',
+  unmatchedCruise&&unmatchedCruise.name.includes('Rachel Carson')
+  &&String(unmatchedCruise.ship||'').includes('MV-0874')
   &&unmatchedCruise.href==='https://doi.org/10.7284/909463'
   &&unmatchedCruise.target==='_blank'&&unmatchedCruise.rel==='noopener',unmatchedCruise);
 
