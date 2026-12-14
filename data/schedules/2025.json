@@ -6884,38 +6884,13 @@
     "url": "https://doi.org/10.7284/910928",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T22:36:00Z",
+    "retrieved": "2026-12-14T23:17:23Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "PE25-28",
    "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise...",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/910992",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0789",
-    "name_as_published": "RV Pelican"
-   },
-   "start": "2025-06-14",
-   "end": "2025-07-06",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/910992",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T22:36:00Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "PE26-00",
-   "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise in the Gulf of Mexico",
    "confidence": "machine"
   },
   {
@@ -7630,7 +7605,7 @@
     "url": "https://doi.org/10.7284/910939",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T22:36:00Z",
+    "retrieved": "2026-12-14T23:17:23Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",

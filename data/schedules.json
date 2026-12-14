@@ -76,9 +76,9 @@
   {
    "id": "datacite",
    "file": "data/sources/schedules/datacite_entries.json",
-   "retrieved": "2026-12-14T22:36:00Z",
+   "retrieved": "2026-12-14T23:17:23Z",
    "license_note": "license not stated by R2R; source credited",
-   "entries": 54,
+   "entries": 53,
    "unmatched": 0,
    "todo": null,
    "label": "R2R DataCite record"
@@ -379,18 +379,18 @@
   }
  ],
  "counts": {
-  "entries": 10564,
+  "entries": 10563,
   "years": 74,
   "ships": 63,
   "vans": 7,
   "unmatched": 7,
   "merged": 491,
   "by_asset_type": {
-   "ship": 10491,
+   "ship": 10490,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9240,
+   "cruise": 9239,
    "transit": 978,
    "deployment": 59,
    "van_transport": 13,
@@ -401,7 +401,7 @@
    "port_period": 3
   },
   "by_status": {
-   "completed": 10397,
+   "completed": 10396,
    "confirmed": 42,
    "planned": 122,
    "cancelled": 3
@@ -986,11 +986,11 @@
   },
   {
    "year": "2025",
-   "n": 368,
+   "n": 367,
    "file": "data/schedules/2025.json",
    "by_asset_type": {
     "van": 19,
-    "ship": 349
+    "ship": 348
    }
   },
   {
@@ -3884,7 +3884,7 @@
    "recent": []
   },
   "MV-0789": {
-   "n": 565,
+   "n": 564,
    "years": [
     "2007",
     "2008",

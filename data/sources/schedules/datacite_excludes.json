@@ -1,0 +1,13 @@
+{
+ "schema": "rv-datacite-excludes/1",
+ "note": "Reviewed DataCite DOIs that stay off the schedule. The importer lists each one in skipped. This is not a same-date automatic dedupe. Two DataCite rows with different cruise ids stay separate unless a DOI is listed here.",
+ "dois": [
+  {
+   "doi": "10.7284/910992",
+   "cruise_id": "PE26-00",
+   "reason": "duplicate of PE25-28 (10.7284/910928): same ship, dates, ports and project leader",
+   "decided": "2026-12-14",
+   "note": "Keep PE25-28. It follows Pelican fiscal-year numbering after PE25-27, and DOI 910928 follows 910927. PE26-00 uses a 00 sequence number that is unused elsewhere, and that record was registered a month later. Doug White approved dropping PE26-00 on 2026-12-14."
+  }
+ ]
+}
