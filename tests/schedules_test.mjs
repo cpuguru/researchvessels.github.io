@@ -72,6 +72,11 @@ const atlMfp=mfp.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Atla
 ok('UNOLS Atlantis MFP rows stay on MV-0112',atlMfp.length>=1&&atlMfp.every(e=>e.asset.id==='MV-0112'));
 const aeMfp=mfp.entries.filter(e=>e.asset&&/atlantic explorer/i.test(e.asset.name_as_published||''));
 ok('UNOLS Atlantic Explorer MFP rows stay on MV-0110',aeMfp.length>=1&&aeMfp.every(e=>e.asset.id==='MV-0110'));
+const usAliases=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_us_aliases.json','utf8'));
+ok('US MFP aliases are confirmed Atlantis and Atlantic Explorer mappings',
+  usAliases.ships.some(s=>s.id==='MV-0112'&&/9105798/.test(s.note||'')&&/WHOI/.test(s.note||''))
+  &&usAliases.ships.some(s=>s.id==='MV-0110'&&/8120014/.test(s.note||'')&&/Bermuda Biological/.test(s.note||''))
+  &&!/pending/i.test(JSON.stringify(usAliases)));
 const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));
 const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');
 const cancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');

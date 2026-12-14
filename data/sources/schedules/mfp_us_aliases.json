@@ -1,16 +1,16 @@
 {
  "schema": "rv-mfp-us-aliases/1",
- "note": "Name table for UNOLS and NOAA Marine Facilities Planning rows whose printed names hit more than one directory record. Matching uses this table first, then a unique directory name. asset.name_as_published stays as printed. Names that are not listed stay unmatched when the directory hit is not unique. Do not guess. Mappings are pending Doug's confirmation.",
+ "note": "Name table for UNOLS and NOAA Marine Facilities Planning rows whose printed names hit more than one directory record. Matching uses this table first, then a unique directory name. asset.name_as_published stays as printed. Names that are not listed stay unmatched when the directory hit is not unique. Do not guess.",
  "ships": [
   {
    "name": "Atlantis",
    "id": "MV-0112",
-   "note": "data/vessels.json MV-0112 name Atlantis, IMO 9105798, operator Woods Hole Oceanographic Institution (WHOI), status Active. Not El Austral (MV-0288), operator CONICET, whose name_variants include Atlantis. Pending Doug's confirmation."
+   "note": "data/vessels.json MV-0112 name Atlantis, IMO 9105798, operator Woods Hole Oceanographic Institution (WHOI), status Active. Not El Austral (MV-0288), operator CONICET, whose name_variants include Atlantis."
   },
   {
    "name": "Atlantic Explorer",
    "id": "MV-0110",
-   "note": "data/vessels.json MV-0110 name Atlantic Explorer, IMO 8120014, operator Bermuda Biological Station for Research. Not SANCO ATLANTIC (MV-1316), IMO 8610667, whose former_names include ATLANTIC EXPLORER. Pending Doug's confirmation."
+   "note": "data/vessels.json MV-0110 name Atlantic Explorer, IMO 8120014, operator Bermuda Biological Station for Research. Not SANCO ATLANTIC (MV-1316), IMO 8610667, whose former_names include ATLANTIC EXPLORER."
   }
  ]
 }
