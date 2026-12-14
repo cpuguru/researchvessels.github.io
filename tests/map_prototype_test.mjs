@@ -92,6 +92,46 @@ await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`
 ok('page loads, map ready',await ev(`!!${P}.S.map.getLayer('pt')`));
 ok('ship search uses the default control size',await ev(`(()=>{const input=document.getElementById('mp-q');const group=input&&input.closest('.input-group');const fs=input?getComputedStyle(input).fontSize:'';const body=getComputedStyle(document.body).fontSize;return !!input&&!!group&&!input.classList.contains('form-control-lg')&&!group.classList.contains('input-group-lg')&&fs===body})()`));
 const click=id=>ev(`document.getElementById(${JSON.stringify(id)}).click()`);
+const showPositions=async()=>{
+  if(await ev(`document.getElementById('ly-ships').checked===true`))return;
+  await click('ly-ships');
+  await idle();
+};
+const layerFresh=await ev(`(()=>{
+  const ships=document.getElementById('ly-ships');
+  const home=document.getElementById('ly-home');
+  const note=document.getElementById('mp-legend-ships');
+  const homeNote=document.getElementById('mp-legend-home');
+  const homeRow=document.querySelector('#mp-legend [data-key="n"]');
+  const rows=[...document.querySelectorAll('#mp-legend [data-ship-legend]')];
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  const g=${P}.S.map.getSource('ships')._data.geojson;
+  const homeOnly=(g.features||[]).filter(f=>f.properties&&f.properties.r==='n').length;
+  return {ships:!!ships.checked,show:${P}.S.showShips,home:!!home.checked,showHome:${P}.S.showHome,homeDisabled:!!home.disabled,vis:${P}.S.map.getLayoutProperty('pt','visibility'),chip,note:note&&!note.hidden?note.textContent:'',homeNote:homeNote&&!homeNote.hidden?homeNote.textContent:'',rows:rows.length,rowsHidden:rows.every(el=>el.hidden),homeRowHidden:!!(homeRow&&homeRow.hidden),homeOnly};
+})()`);
+ok('vessel positions and home-port markers start off on a fresh load',!!(layerFresh&&layerFresh.ships===false&&layerFresh.show===false&&layerFresh.home===false&&layerFresh.showHome===false&&layerFresh.homeDisabled&&layerFresh.vis==='none'&&layerFresh.homeOnly===0&&layerFresh.chip.indexOf('Vessel positions')<0&&layerFresh.chip.indexOf('Home ports')<0&&/^BasemapAIS tracksCruise tracks/.test(layerFresh.chip)&&layerFresh.note==='Vessel positions are off.'&&layerFresh.homeNote==='Ships with no position are not shown at their home port.'&&layerFresh.rows>=4&&layerFresh.rowsHidden&&layerFresh.homeRowHidden),layerFresh);
+await showPositions();
+const positionsOn=await ev(`(()=>{
+  const home=document.getElementById('ly-home');
+  const homeNote=document.getElementById('mp-legend-home');
+  const homeRow=document.querySelector('#mp-legend [data-key="n"]');
+  const g=${P}.S.map.getSource('ships')._data.geojson;
+  const homeOnly=(g.features||[]).filter(f=>f.properties&&f.properties.r==='n').length;
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,vis:${P}.S.map.getLayoutProperty('pt','visibility'),drawn:${P}.S.map.queryRenderedFeatures({layers:['pt','cl']}).length,home:home.checked,homeDisabled:home.disabled,homeOnly,chip,homeNote:homeNote&&!homeNote.hidden?homeNote.textContent:'',homeRowHidden:!!(homeRow&&homeRow.hidden)};
+})()`);
+ok('turning vessel positions on leaves home-port markers off',!!(positionsOn&&positionsOn.ships&&positionsOn.vis==='visible'&&positionsOn.drawn>0&&positionsOn.home===false&&positionsOn.homeDisabled===false&&positionsOn.homeOnly===0&&/Vessel positions/.test(positionsOn.chip)&&positionsOn.chip.indexOf('Home ports')<0&&positionsOn.homeNote==='Ships with no position are not shown at their home port.'&&positionsOn.homeRowHidden),positionsOn);
+await click('ly-home');await idle();
+const homeOn=await ev(`(()=>{
+  const homeNote=document.getElementById('mp-legend-home');
+  const homeRow=document.querySelector('#mp-legend [data-key="n"]');
+  const g=${P}.S.map.getSource('ships')._data.geojson;
+  const homeOnly=(g.features||[]).filter(f=>f.properties&&f.properties.r==='n').length;
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {home:document.getElementById('ly-home').checked,showHome:${P}.S.showHome,homeOnly,chip,noteHidden:!!(homeNote&&homeNote.hidden),rowShown:!!(homeRow&&!homeRow.hidden)};
+})()`);
+ok('turning home-port markers on shows ships with no position',!!(homeOn&&homeOn.home&&homeOn.showHome&&homeOn.homeOnly>0&&/Home ports/.test(homeOn.chip)&&homeOn.noteHidden&&homeOn.rowShown),homeOn);
+await click('ly-home');await idle();
 const drawn=async layer=>{
   await ev(`void ${P}.S.map.jumpTo({center:[0,15],zoom:0.7})`);await idle();
   return waitFor(`(()=>{const m=${P}.S.map,l=${JSON.stringify(layer)};if(!m.getLayer(l)||m.getLayoutProperty(l,'visibility')==='none')return 0;const n=m.queryRenderedFeatures({layers:[l]}).length;return n>0?n:0})()`,30000);
@@ -189,9 +229,10 @@ if(hv&&hv.xy){const p=(hv&&hv.xy)||{x:-100,y:-100};await mouse('mouseMoved',p.x-
 }else ok('found a ship to hover',false);
 /* cluster hover */
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);await idle();
-const cf=await ev(`(()=>{const f=${P}.S.map.queryRenderedFeatures({layers:['cl']}).sort((a,b)=>b.properties.point_count-a.properties.point_count)[0];return f?f.geometry.coordinates:null})()`);
+const cf=await ev(`(()=>{const m=${P}.S.map;const fs=m.queryRenderedFeatures({layers:['cl']}).sort((a,b)=>b.properties.point_count-a.properties.point_count);const cover=new Set(['trk','trk-join','tracks','aisg']);for(const f of fs){const p=m.project(f.geometry.coordinates);const under=m.queryRenderedFeatures([p.x,p.y]).map(u=>u.layer.id);if(under.some(id=>cover.has(id)))continue;if(under.indexOf('cl')>=0||under.indexOf('cl-n')>=0)return f.geometry.coordinates}return null})()`);
 if(cf){const p=await mapPx(cf[0],cf[1]);await mouse('mouseMoved',p.x,p.y);await sleep(300);const tt=await ev(`document.getElementById('mp-tip').textContent`);ok('cluster hover shows a count breakdown',/ships/.test(tt),tt);
  const z0=await ev(`${P}.S.map.getZoom()`);await mouse('mousePressed',p.x,p.y);await mouse('mouseReleased',p.x,p.y);await sleep(900);const z1=await ev(`${P}.S.map.getZoom()`);ok('cluster click zooms in',z1>z0,{z0,z1});await mouse('mouseMoved',5,5)}
+else ok('cluster hover shows a count breakdown',false,cf);
 /* search */
 const doSearch=async q=>{await ev(`(()=>{const i=document.getElementById('mp-q');i.focus();i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))})()`);await sleep(300);const first=await ev(`(()=>{const li=document.querySelector('#mp-results [role=option]');return li?li.textContent:null})()`);await key('Enter','Enter');await sleep(1200);return {first,title:await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`)}};
 const s1=await doSearch('Hugh R. Sharp');ok('search by name',s1.title==='Hugh R. Sharp',s1);
@@ -260,6 +301,46 @@ await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-08-01';
 ok('a date jump during playback pauses on that day and updates the address bar',await ev(`!${P}.S.playing&&${P}.dayIso(${P}.S.day)==='2024-08-01'&&new URLSearchParams(location.search).get('day')==='2024-08-01'&&document.getElementById('pb-play').textContent==='Play'`));
 await clickId('pb-exit');await sleep(300);
 ok('exit playback restores latest positions',await ev(`${P}.S.day===-1&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'`));
+await clickId('ly-ships');await sleep(200);
+ok('vessel positions can be turned off again before another day step',await ev(`!${P}.S.showShips&&document.getElementById('ly-ships').checked===false&&${P}.S.map.getLayoutProperty('pt','visibility')==='none'`));
+await ev(`document.getElementById('pb-day').focus()`);
+await key('ArrowLeft','ArrowLeft');await sleep(400);
+const stepOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),pt:${P}.S.map.getLayoutProperty('pt','visibility'),chip};
+})()`);
+ok('stepping a day turns vessel positions on',!!(stepOn&&stepOn.ships&&stepOn.show&&stepOn.day>=0&&stepOn.vis==='visible'&&stepOn.pt==='none'&&/Positions on /.test(stepOn.chip)&&stepOn.chip.indexOf('Vessel positions')<0),stepOn);
+await clickId('pb-exit');await sleep(300);
+const stepExit=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,pt:${P}.S.map.getLayoutProperty('pt','visibility'),dayVis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip};
+})()`);
+ok('back to latest leaves the positions switch on after a day step turned it on',!!(stepExit&&stepExit.ships&&stepExit.show&&stepExit.day===-1&&stepExit.pt==='visible'&&stepExit.dayVis==='none'&&/Vessel positions/.test(stepExit.chip)),stepExit);
+await clickId('ly-ships');await sleep(150);
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2019-01-01';})()`);await clickId('pb-go');await sleep(300);
+ok('a rejected date leaves vessel positions off',await ev(`!${P}.S.showShips&&document.getElementById('ly-ships').checked===false&&${P}.S.day<0&&/Pick a date/.test(document.getElementById('pb-label').textContent||'')`));
+await ev(`(()=>{const d=document.getElementById('pb-date');d.value='2024-04-02';})()`);await clickId('pb-go');await sleep(500);
+const goOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.dayIso(${P}.S.day),vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip};
+})()`);
+ok('Go turns vessel positions on for the chosen date',!!(goOn&&goOn.ships&&goOn.show&&goOn.day==='2024-04-02'&&goOn.vis==='visible'&&/Positions on /.test(goOn.chip)),goOn);
+await clickId('ly-ships');await sleep(200);
+await clickId('pb-exit');await sleep(300);
+const goExit=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,day:${P}.S.day,pt:${P}.S.map.getLayoutProperty('pt','visibility'),chip};
+})()`);
+ok('back to latest leaves vessel positions off when the user turned the switch off',!!(goExit&&goExit.ships===false&&goExit.show===false&&goExit.day===-1&&goExit.pt==='none'&&goExit.chip.indexOf('Vessel positions')<0&&goExit.chip.indexOf('Positions on ')<0),goExit);
+await clickId('pb-play');await sleep(500);
+const playOn=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {ships:document.getElementById('ly-ships').checked,show:${P}.S.showShips,playing:${P}.S.playing,day:${P}.S.day,vis:${P}.S.map.getLayoutProperty('day-pt','visibility'),chip,btn:document.getElementById('pb-play').textContent};
+})()`);
+ok('Play turns vessel positions on',!!(playOn&&playOn.ships&&playOn.show&&playOn.playing&&playOn.day>=0&&playOn.vis==='visible'&&playOn.btn==='Pause'&&/Positions on /.test(playOn.chip)),playOn);
+await clickId('pb-play');await sleep(200);
+await clickId('pb-exit');await sleep(300);
+ok('back to latest leaves the positions switch on after Play turned it on',await ev(`${P}.S.day===-1&&${P}.S.showShips&&document.getElementById('ly-ships').checked===true&&${P}.S.map.getLayoutProperty('pt','visibility')==='visible'&&/Vessel positions/.test(document.getElementById('mp-active-list').textContent||'')`));
 /* Year window and course made good. The page is on 2024, daily positions are loaded, and playback is closed. */
 const bn=await ev(`${P}.bearingDeg([0,0],[0,1])`);
 ok('bearing north is 0',bn===0,bn);
@@ -364,7 +445,7 @@ const a=await mapPx(-78,42),b=await mapPx(-66,35);
 await mouse('mousePressed',a.x,a.y);for(let k=1;k<=5;k++)await mouse('mouseMoved',a.x+(b.x-a.x)*k/5,a.y+(b.y-a.y)*k/5,{buttons:1});await mouse('mouseReleased',b.x,b.y);await sleep(600);
 const dt=await ev(`document.getElementById('mp-panel').hidden?null:document.getElementById('mp-panel-title').textContent`);
 const db=await ev(`document.getElementById('mp-panel-body').textContent`);
-ok('draw a box lists cruises in the area',/cruises? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position or home port/.test(db||''),{dt,db});
+ok('draw a box lists cruises in the area',/cruises? in this area/.test(dt||'')&&!/^0 /.test(dt)&&/latest position in this box/.test(db||'')&&!/home port in this box/.test(db||''),{dt,db});
 const drawnForm=await ev(`(()=>{
   const b=${P}.S.box,t=b&&b.text||{};
   const form=document.getElementById('mp-box-form');
@@ -558,6 +639,19 @@ await nav('map.html?layer=uncrewed&uncrewed=off',800);
 await waitFor(`${P}&&${P}.S.map&&${P}.S.map.getLayer('plat-pt')`,30000);
 st=await layerState();
 ok('?uncrewed=off hides uncrewed platforms',st&&st.plat===false&&st.platVis==='none',st);
+await nav('map.html?positions=on',800);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.map.getLayer('pt')&&document.getElementById('ly-ships').checked`,30000);
+const posOn=await ev(`({ships:document.getElementById('ly-ships').checked,home:document.getElementById('ly-home').checked,vis:${P}.S.map.getLayoutProperty('pt','visibility'),showHome:${P}.S.showHome,chip:document.getElementById('mp-active-list').textContent})`);
+ok('?positions=on shows vessel positions and leaves home ports off',!!(posOn&&posOn.ships&&posOn.vis==='visible'&&posOn.home===false&&posOn.showHome===false&&/Vessel positions/.test(posOn.chip)&&posOn.chip.indexOf('Home ports')<0),posOn);
+await nav('map.html?home=on',800);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.showHome&&document.getElementById('ly-home').checked&&document.getElementById('ly-ships').checked`,30000);
+await idle();
+const homeLink=await ev(`(()=>{const g=${P}.S.map.getSource('ships')._data.geojson;return {ships:document.getElementById('ly-ships').checked,home:document.getElementById('ly-home').checked,showHome:${P}.S.showHome,vis:${P}.S.map.getLayoutProperty('pt','visibility'),homeOnly:(g.features||[]).filter(f=>f.properties&&f.properties.r==='n').length,chip:document.getElementById('mp-active-list').textContent,noteHidden:document.getElementById('mp-legend-home').hidden}})()`);
+ok('?home=on shows home-port markers',!!(homeLink&&homeLink.ships&&homeLink.home&&homeLink.showHome&&homeLink.vis==='visible'&&homeLink.homeOnly>0&&/Home ports/.test(homeLink.chip)&&homeLink.noteHidden),homeLink);
+await nav('map.html?positions=off&home=on',800);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.map.getLayer('pt')`,30000);
+const homeHeld=await ev(`({ships:document.getElementById('ly-ships').checked,home:document.getElementById('ly-home').checked,show:${P}.S.showShips,showHome:${P}.S.showHome,vis:${P}.S.map.getLayoutProperty('pt','visibility')})`);
+ok('?positions=off keeps the map clear when home ports were requested',!!(homeHeld&&homeHeld.ships===false&&homeHeld.show===false&&homeHeld.home===true&&homeHeld.showHome===true&&homeHeld.vis==='none'),homeHeld);
 await nav('map.html?year=2022',800);
 await waitFor(`${P}&&${P}.S.year==='2022'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
 st=await layerState();
@@ -668,6 +762,7 @@ ok('guide cruise example points at the previous map',
 await viewport(1366,900,false);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await showPositions();
 const editorState=()=>ev(`(()=>{
   const form=document.getElementById('mp-box-form');
   const btn=document.getElementById('mp-latlon');
@@ -1035,8 +1130,8 @@ const seamIds=await ev(`(async()=>{
 })()`);
 ok('drawn date-line cruise ids match an independent read of the 2024 file',seamIds&&seamIds.tn&&seamIds.panelTn&&seamIds.panel.join()===seamIds.ids.join(),seamIds);
 const seamUrl=await ev(`location.search`);
-await ev(`location.reload()`);
-await waitFor(`${P}&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w===175.912894&&${P}.S.box.e===-174&&${P}.S.boxResult&&${P}.S.boxResult.ready`,40000);
+await ev(`window.__rvReloadMark=1;location.reload()`);
+await waitFor(`!window.__rvReloadMark&&${P}&&${P}.S.map&&${P}.S.map.loaded()&&!${P}.S.yearBusy&&${P}.S.box&&${P}.S.box.w===175.912894&&${P}.S.box.e===-174&&${P}.S.boxResult&&${P}.S.boxResult.ready`,40000);
 const seamReload=await ev(`(()=>{const b=${P}.S.box;const panel=[...document.querySelectorAll('#mp-panel-body tr[data-cruise]')].map(tr=>tr.getAttribute('data-cruise')||'').sort();return {search:location.search,w:b&&b.w,e:b&&b.e,panel}})()`);
 ok('a date-line box and its cruise ids survive reload',seamReload&&seamReload.search===seamUrl&&seamReload.w===175.912894&&seamReload.e===-174&&seamReload.panel.join()===(seamIds&&seamIds.ids.join()),seamReload);
 await ev(`history.back()`);
@@ -1265,6 +1360,7 @@ ok('Forward opens 15 Jun 2024 once the daily file has loaded',await ev(`${P}.day
 await viewport(1366,900,false);
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.map&&${P}.S.map.getLayer('cl')&&${P}.S.rows&&${P}.S.rows.length>100`,40000);
+await showPositions();
 const grouped=await ev(`(async()=>{
   const m=${P}.S.map,src=m.getSource('ships');
   await new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;r()};m.once('idle',fin);m.jumpTo({center:[-40,25],zoom:3});setTimeout(fin,1500)});
@@ -1650,7 +1746,7 @@ const atlantic=await ev(`(async()=>{
   return {raw,n:seen.size,dupes,ships:ships.size,src,y0,y1,ids:ids.slice().sort(),got,title,text,off,rows:rows.length};
 })()`);
 if(atlantic&&atlantic.n)console.log('ATLANTIC_COUNTS '+JSON.stringify({n:atlantic.n,ships:atlantic.ships,src:atlantic.src,y0:atlantic.y0,y1:atlantic.y1,dupes:atlantic.dupes,raw:atlantic.raw,title:atlantic.title,lead:String(atlantic.text||'').slice(0,280)}));
-ok('All years Atlantic counts match an independent read of the year files',!!(atlanticReady&&atlantic&&atlantic.rows===atlantic.n&&atlantic.got.join('\\n')===atlantic.ids.join('\\n')&&atlantic.raw>=atlantic.n&&!atlantic.off&&/cruises? in this area/.test(atlantic.title||'')&&/crossed this box/.test(atlantic.text||'')&&/Counts use simplified tracks/.test(atlantic.text||'')&&/latest position or home port/.test(atlantic.text||'')),atlantic&&{n:atlantic.n,raw:atlantic.raw,dupes:atlantic.dupes,ships:atlantic.ships,src:atlantic.src,y0:atlantic.y0,y1:atlantic.y1,title:atlantic.title});
+ok('All years Atlantic counts match an independent read of the year files',!!(atlanticReady&&atlantic&&atlantic.rows===atlantic.n&&atlantic.got.join('\\n')===atlantic.ids.join('\\n')&&atlantic.raw>=atlantic.n&&!atlantic.off&&/cruises? in this area/.test(atlantic.title||'')&&/crossed this box/.test(atlantic.text||'')&&/Counts use simplified tracks/.test(atlantic.text||'')&&/latest position in this box/.test(atlantic.text||'')&&!/home port in this box/.test(atlantic.text||'')),atlantic&&{n:atlantic.n,raw:atlantic.raw,dupes:atlantic.dupes,ships:atlantic.ships,src:atlantic.src,y0:atlantic.y0,y1:atlantic.y1,title:atlantic.title});
 ok('a cruise stored in two years counts once',!!(atlantic&&atlantic.dupes>0&&atlantic.rows===atlantic.n&&atlantic.rows<atlantic.raw),atlantic&&{dupes:atlantic.dupes,raw:atlantic.raw,n:atlantic.n});
 const page1=await ev(`(()=>{const rows=document.querySelectorAll('#mp-panel-body tbody tr').length;const more=document.querySelector('[data-box-more]');const sorts=[...document.querySelectorAll('#mp-panel-body [data-sort]')].map(b=>b.getAttribute('data-sort')+':'+b.getAttribute('aria-sort'));return {rows,more:!!more,sorts,showing:(document.querySelector('[data-box-page]')||{}).textContent||''}})()`);
 ok('the cruise table pages 25 rows and marks Newest first',page1&&page1.rows===25&&page1.more&&page1.sorts.indexOf('newest:descending')>=0&&page1.sorts.indexOf('oldest:none')>=0&&/Showing 25 of /.test(page1.showing||''),page1);
@@ -1899,6 +1995,332 @@ await ev(`window.__rvBootGate={}; sessionStorage.removeItem('rvBootGate'); true`
 await click('mp-retry-index');
 const classicYear=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||'')&&/ship=MV-0423/.test(u.search||'')&&u.hash==='#kept'&&!/year=2024/.test(u.search||''),20000);
 ok('Retry after a failed year index opens the classic map and keeps the query',!!classicYear,classicYear||await urlNow());
+
+/* Fleet picker. Groups come from data/fleet_memberships.js. None checked is every ship.
+   Checked groups combine with OR. The choice stays in the URL and the checkboxes across year changes,
+   All years, and drawing or clearing an area box. */
+await nav('map.html?fleet=navy,NOTAGROUP&year=2024&keep=1',800);
+await waitFor(`${P}&&${P}.S.map&&${P}.S.rows&&${P}.S.rows.length>0&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&new URLSearchParams(location.search).get('fleet')==='navy'&&!new URLSearchParams(location.search).get('fleet').includes('NOTAGROUP')&&new URLSearchParams(location.search).get('keep')==='1'`,40000);
+const fleetUi=await ev(`(()=>{
+  const boxes=[...document.querySelectorAll('#mp-fleet-list input[data-fleet]')];
+  const labels=boxes.map(b=>{const lab=document.querySelector('label[for="'+b.id+'"]');return {id:b.getAttribute('data-fleet'),label:lab?lab.textContent:'',checked:b.checked,named:!!(lab&&lab.htmlFor===b.id)}});
+  const cat=(window.RV_FLEETS&&window.RV_FLEETS.memberships||[]).map(m=>m.id+':'+m.label);
+  const layers=document.getElementById('mp-layers');
+  const shut=layers&&getComputedStyle(layers).display==='none'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false';
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  return {n:boxes.length,labels,cat,shut,chip,countHidden:document.getElementById('mp-fleet-count').hidden};
+})()`);
+ok('fleet checkboxes come from the membership file and an unknown slug is ignored',fleetUi&&fleetUi.n===6&&fleetUi.labels.map(x=>x.id+':'+x.label).join('|')===fleetUi.cat.join('|')&&fleetUi.labels.every(x=>x.named)&&fleetUi.labels.filter(x=>x.checked).map(x=>x.id).join(',')==='navy',fleetUi);
+ok('a fleet chip shows while Layers stays collapsed',!!(fleetUi&&fleetUi.shut&&/Fleet: US Navy \(/.test(fleetUi.chip)),{shut:fleetUi&&fleetUi.shut,chip:fleetUi&&fleetUi.chip});
+const fleetMembers=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const srcFeats=id=>{const s=${P}.S.map.getSource(id);const g=s&&s._data&&(s._data.geojson||s._data);return (g&&g.features)||[]};
+  const ids=srcFeats('ships').map(f=>${P}.S.rows[f.properties.i].id);
+  const bad=ids.filter(id=>!set[id]);
+  const trk=srcFeats('trk').map(f=>f.properties.v);
+  const join=srcFeats('trk-join').map(f=>f.properties.v);
+  const lines=(${P}.S.tracksFC&&${P}.S.tracksFC.features||[]).map(f=>{const rec=${P}.S.tracksRecs[f.properties.k];return rec?rec.v:''});
+  const ais=(${P}.S.aisFC&&${P}.S.aisFC.features||[]).map(f=>f.properties.v);
+  const stray=[].concat(trk,join,lines,ais).filter(id=>id&&!set[id]);
+  return {ships:ids.length,bad,hasAtlantis:ids.indexOf('MV-0112')>=0,hasShimada:ids.indexOf('MV-0138')>=0,stray:stray.slice(0,8),trk:trk.length};
+})()`);
+ok('navy positions, cruise tracks, cruise lines, and AIS tracks are navy ships',!!(fleetMembers&&fleetMembers.bad.length===0&&fleetMembers.stray.length===0&&fleetMembers.hasAtlantis&&!fleetMembers.hasShimada&&fleetMembers.ships>0),fleetMembers);
+await click('mp-layers-toggle');
+await sleep(200);
+const baseLabel=await ev(`(()=>{
+  function lum(c){
+    const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+    if(!m)return null;
+    if(m[4]!==undefined&&Number(m[4])<0.999)return null;
+    const f=v=>{v=Number(v)/255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+    return 0.2126*f(m[1])+0.7152*f(m[2])+0.0722*f(m[3]);
+  }
+  function ratio(a,b){const L1=lum(a),L2=lum(b);if(L1===null||L2===null)return 0;const hi=Math.max(L1,L2),lo=Math.min(L1,L2);return Math.round(((hi+0.05)/(lo+0.05))*100)/100}
+  const lab=document.querySelector('label[for="ly-base"]');
+  const box=document.getElementById('ly-base');
+  const cs=getComputedStyle(lab);
+  let bg=cs.backgroundColor,node=lab;
+  while(node&&lum(bg)===null){node=node.parentElement;bg=node?getComputedStyle(node).backgroundColor:bg}
+  return {disabled:!!box.disabled,checked:!!box.checked,opacity:cs.opacity,fg:cs.color,bg,text:ratio(cs.color,bg)};
+})()`);
+ok('the Basemap label stays full contrast while its switch is disabled',!!(baseLabel&&baseLabel.disabled&&baseLabel.checked&&baseLabel.opacity==='1'&&baseLabel.text>=4.5),baseLabel);
+const fleetCountOpen=await ev(`(()=>{
+  const el=document.getElementById('mp-fleet-count');
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  const F=window.RV_FLEETS.vessels;
+  const ids=Object.keys(F).filter(id=>(F[id]||[]).indexOf('navy')>=0);
+  let expect=0;
+  ids.forEach(id=>{const o=${P}.S.byId[id];if(o&&o.status==='Retired'&&!${P}.S.showRetired)return;expect++});
+  const label=expect.toLocaleString('en-US')+(expect===1?' ship':' ships');
+  const text=el?el.textContent:'';
+  return {text,chip,expect,ships:${P}.S.showShips,hidden:!!(el&&el.hidden),word:text.indexOf('shown')>=0||chip.indexOf('shown')>=0,label};
+})()`);
+ok('the Fleet chip and panel count members, not markers',!!(fleetCountOpen&&!fleetCountOpen.hidden&&fleetCountOpen.ships===false&&fleetCountOpen.expect===27&&fleetCountOpen.text===fleetCountOpen.label+' in this fleet'&&fleetCountOpen.chip.indexOf('Fleet: US Navy ('+fleetCountOpen.label+')')>=0&&!fleetCountOpen.word),fleetCountOpen);
+await click('ly-ships');await sleep(200);
+const fleetCountPositions=await ev(`document.getElementById('mp-fleet-count').textContent`);
+ok('turning vessel positions on leaves the fleet size unchanged',fleetCountPositions===fleetCountOpen.text&&await ev(`${P}.S.showShips===true`),{before:fleetCountOpen&&fleetCountOpen.text,after:fleetCountPositions});
+await click('ly-ships');await sleep(150);
+await ev(`document.getElementById('ly-fleet-noaa').focus()`);
+ok('a fleet checkbox can take keyboard focus and has its own label',await ev(`document.activeElement&&document.activeElement.id==='ly-fleet-noaa'&&document.querySelector('label[for="ly-fleet-noaa"]').textContent==='NOAA'`));
+await click('mp-layers-close');
+await click('ly-fleet-noaa');
+await waitFor(`new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`,10000);
+const orMembers=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const g=${P}.S.map.getSource('ships')._data.geojson;
+  const ids=(g.features||[]).map(f=>${P}.S.rows[f.properties.i].id);
+  return {bad:ids.filter(id=>!set[id]),hasAtlantis:ids.indexOf('MV-0112')>=0,hasShimada:ids.indexOf('MV-0138')>=0,chip:document.getElementById('mp-active-list').textContent,url:location.search};
+})()`);
+ok('navy and NOAA together show ships in either group',!!(orMembers&&orMembers.bad.length===0&&orMembers.hasAtlantis&&orMembers.hasShimada&&/Fleet: US Navy, NOAA \(/.test(orMembers.chip)&&/fleet=navy,noaa/.test(orMembers.url)&&/keep=1/.test(orMembers.url)),orMembers);
+await waitFor(`${P}.S.daily`);
+await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'),{history:'replace'})`);
+await sleep(400);
+const dayFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const feats=(${P}.S.dayFC&&${P}.S.dayFC.features)||[];
+  const bad=feats.filter(f=>f.properties.i>=0&&!set[${P}.S.rows[f.properties.i].id]);
+  const count=document.getElementById('mp-fleet-count').textContent||'';
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  let expect=0;
+  Object.keys(F).forEach(id=>{if(!set[id])return;const o=${P}.S.byId[id];if(o&&o.status==='Retired'&&!${P}.S.showRetired)return;expect++});
+  const label=expect.toLocaleString('en-US')+(expect===1?' ship':' ships');
+  return {n:feats.length,bad:bad.length,label:document.getElementById('pb-label').textContent,day:new URLSearchParams(location.search).get('day'),fleet:new URLSearchParams(location.search).get('fleet'),count,chip,expect,sizeOk:count===label+' in this fleet'&&chip.indexOf('('+label+')')>=0&&count.indexOf('shown')<0};
+})()`);
+ok('daily playback positions follow the fleet',!!(dayFleet&&dayFleet.n>0&&dayFleet.bad===0&&/ships reporting/.test(dayFleet.label)&&dayFleet.day==='2024-06-15'&&dayFleet.fleet==='navy,noaa'),dayFleet);
+ok('the fleet size stays the member count during playback',!!(dayFleet&&dayFleet.expect>dayFleet.n&&dayFleet.sizeOk),dayFleet);
+await ev(`${P}.exitPlayback({history:'replace'})`);
+await waitFor(`!new URLSearchParams(location.search).has('day')&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.day<0`,10000);
+await click('map-year-next');
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2025'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('keep')==='1'`,30000);
+ok('the fleet stays checked and in the URL when the year changes',await ev(`${P}.S.year==='2025'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'`));
+await ev(`history.back()`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2024'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`,30000);
+ok('Back restores the year and the same fleet checks',await ev(`${P}.S.year==='2024'&&document.getElementById('ly-fleet-uscg').checked===false&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`));
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-162,18,-154,24'),{refit:false,panel:true,history:'replace'})`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.allYears&&${P}.S.boxResult&&${P}.S.boxResult.ready&&${P}.S.boxResult.fleet==='navy,noaa'&&!document.getElementById('mp-panel').hidden`,20000);
+const panelBefore=await ev(`(()=>{
+  const title=document.getElementById('mp-panel-title').textContent||'';
+  const page=(document.querySelector('#mp-panel-body [data-box-page]')||{}).textContent||'';
+  const vessels=[...document.querySelectorAll('#mp-panel-body tr[data-vessel]')].map(tr=>tr.getAttribute('data-vessel'));
+  return {title,page,n:${P}.S.boxResult.rows.length,vessels};
+})()`);
+await click('ly-fleet-noaa');
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.allYears&&${P}.S.boxResult&&${P}.S.boxResult.ready&&${P}.S.boxResult.fleet==='navy'&&!document.getElementById('mp-panel').hidden`,10000);
+const panelAfter=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels;
+  const navy={};
+  Object.keys(F).forEach(id=>{if((F[id]||[]).indexOf('navy')>=0)navy[id]=1});
+  const title=document.getElementById('mp-panel-title').textContent||'';
+  const page=(document.querySelector('#mp-panel-body [data-box-page]')||{}).textContent||'';
+  const vessels=[...document.querySelectorAll('#mp-panel-body tr[data-vessel]')].map(tr=>tr.getAttribute('data-vessel'));
+  const rows=${P}.S.boxResult.rows||[];
+  const n=rows.length;
+  const shown=n.toLocaleString('en-US');
+  return {title,page,n,vessels,outside:vessels.filter(id=>id&&!navy[id]),rowOutside:rows.filter(r=>!navy[r.v]).length,titleOk:title.indexOf(shown+' cruise')===0,pageOk:page.indexOf('Showing ')===0&&page.indexOf('of '+shown+'.')>0,year:${P}.S.year,all:${P}.S.allYears};
+})()`);
+ok('a fleet toggle in one year recomputes the open area panel',!!(panelBefore&&panelAfter&&panelBefore.n>0&&panelAfter.year==='2024'&&!panelAfter.all&&panelAfter.n<panelBefore.n&&panelAfter.titleOk&&panelAfter.pageOk&&panelAfter.outside.length===0&&panelAfter.rowOutside===0&&panelAfter.title!==panelBefore.title),{before:panelBefore&&panelBefore.title,after:panelAfter});
+const boxCsv=await ev(`(()=>{
+  const X=${P};
+  const rows=X.S.boxResult.rows||[];
+  const exp=X.candidateRecs();
+  const F=window.RV_FLEETS.vessels;
+  const navy={};
+  Object.keys(F).forEach(id=>{if((F[id]||[]).indexOf('navy')>=0)navy[id]=1});
+  const text=X.formatDiscovery().text||'';
+  const cached=(X.S.trkFC&&X.S.trkFC.features||[]).length;
+  const csv=exp.map(r=>X.csvLine(r)).join('\\n');
+  return {n:exp.length,rows:rows.length,same:exp.length===rows.length&&exp.every((r,i)=>r.v===rows[i].v&&r.id===rows[i].id),outside:exp.filter(r=>!navy[r.v]).length,cached,lead:text.indexOf(exp.length.toLocaleString('en-US')+' cruise')===0,shimada:csv.indexOf('MV-0138')>=0};
+})()`);
+ok('a fleet and a box export only the cruises in both',!!(boxCsv&&boxCsv.n>0&&boxCsv.same&&boxCsv.outside===0&&boxCsv.cached>boxCsv.n&&boxCsv.lead&&!boxCsv.shimada),boxCsv);
+await ev(`document.getElementById('mp-panel-body').scrollTop=document.getElementById('mp-panel-body').scrollHeight`);
+const tableFit=await ev(`(()=>{
+  const body=document.getElementById('mp-panel-body');
+  const rows=[...body.querySelectorAll('.mp-cruise-table tbody tr')];
+  const last=rows[rows.length-1];
+  const head=body.querySelector('.mp-cruise-table th');
+  const cruise=last&&last.querySelector('td');
+  const date=last&&last.querySelectorAll('td')[2];
+  const whens=[...body.querySelectorAll('.mp-cruise-when')];
+  const lr=last.getBoundingClientRect();
+  const br=body.getBoundingClientRect();
+  const play=document.getElementById('mp-play').getBoundingClientRect();
+  const panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const visRight=br.right-(body.offsetWidth-body.clientWidth);
+  const whenFit=whens.length>0&&whens.every(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.left>=br.left-1&&r.right<=visRight+1&&/^\\d{4}-\\d{2}-\\d{2}/.test(el.textContent||'');
+  });
+  const heads=[...body.querySelectorAll('.mp-cruise-table th')].map(th=>{
+    const r=th.getBoundingClientRect();
+    return {t:th.textContent,in:r.right<=visRight+1&&r.left>=br.left-1};
+  });
+  const sourceIn=heads.some(h=>h.t==='Source'&&h.in);
+  return {
+    rows:rows.length,
+    lastAbovePlay:lr.bottom<=play.top+1,
+    lastInBody:lr.bottom<=br.bottom+1,
+    panelAbovePlay:panel.bottom<=play.top+1,
+    noSideScroll:body.scrollWidth<=body.clientWidth+1,
+    sourceIn,
+    header:head?getComputedStyle(head).whiteSpace:'',
+    cruise:cruise?getComputedStyle(cruise.querySelector('.mp-cruise-id')||cruise).overflowWrap:'',
+    when:whens[0]?getComputedStyle(whens[0]).whiteSpace:'',
+    whenFit,
+    wrap:date?getComputedStyle(date).overflowWrap:'',
+    headerText:head?head.textContent:''
+  };
+})()`);
+ok('cruise table headers and the last row stay clear of the playback bar',!!(tableFit&&tableFit.rows>0&&tableFit.lastAbovePlay&&tableFit.lastInBody&&tableFit.panelAbovePlay&&tableFit.noSideScroll&&tableFit.sourceIn&&tableFit.header==='nowrap'&&tableFit.cruise==='anywhere'&&tableFit.when==='nowrap'&&tableFit.whenFit&&tableFit.wrap!=='anywhere'&&tableFit.headerText==='Cruise'),tableFit);
+await ev(`${P}.clearCruiseBox({history:'replace'})`);
+await click('ly-fleet-noaa');
+await waitFor(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&${P}.S.year==='2024'&&!${P}.S.allYears&&document.getElementById('ly-fleet-noaa').checked`,10000);
+await ev(`${P}.goAllYears({history:'push'})`);
+await waitFor(`${P}.S.allYears&&!${P}.S.yearBusy&&${P}.S.sources.year.state!=='loading'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&document.getElementById('map-year-value').textContent==='All years'`,90000);
+const chunkFilter=await ev(`(()=>{const m=${P}.S.map,id=(${P}.S.map.getStyle().layers||[]).map(l=>l.id).find(x=>x.indexOf('trk-all-')===0&&x.indexOf('case')<0&&x.indexOf('join')<0);if(!id)return null;const f=m.getFilter(id);return {id,filter:JSON.stringify(f),hasNavy:JSON.stringify(f).indexOf('MV-0112')>=0}})()`);
+ok('All years keeps the fleet in the URL, the checkboxes, and the track filter',!!(chunkFilter&&chunkFilter.hasNavy),chunkFilter);
+const allFleetCount=await ev(`(()=>{
+  const X=${P};
+  const text=X.formatDiscovery().text||'';
+  const cached=(X.S.trkRecs||[]).length;
+  const exp=X.candidateRecs();
+  const m=text.match(/^([\\d,]+) cruise tracks/);
+  const n=m?Number(m[1].replace(/,/g,'')):0;
+  return {n,cached,exp:exp.length,text:text.slice(0,90)};
+})()`);
+ok('All years discovery count follows the fleet',!!(allFleetCount&&allFleetCount.n>0&&allFleetCount.n===allFleetCount.exp&&allFleetCount.n<allFleetCount.cached),allFleetCount);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-76,36,-72,40'),{refit:false,panel:false,history:'push'})`);
+await waitFor(`${P}.S.box&&${P}.S.boxResult&&${P}.S.boxResult.ready&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&new URLSearchParams(location.search).has('box')&&document.getElementById('ly-fleet-navy').checked`,60000);
+const boxFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels,want=['navy','noaa'];
+  const set={};
+  Object.keys(F).forEach(id=>{(F[id]||[]).forEach(t=>{if(want.indexOf(t)>=0)set[id]=1})});
+  const rows=${P}.S.boxResult.rows||[];
+  const bad=rows.filter(r=>!set[r.v]);
+  return {n:rows.length,bad:bad.length,fleet:new URLSearchParams(location.search).get('fleet'),box:new URLSearchParams(location.search).has('box'),checked:document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked};
+})()`);
+ok('an area box keeps the fleet and only lists cruises in that fleet',!!(boxFleet&&boxFleet.bad===0&&boxFleet.fleet==='navy,noaa'&&boxFleet.box&&boxFleet.checked),boxFleet);
+await ev(`${P}.showBoxPanel(true)`);
+const allYearsPanel=await ev(`(()=>{
+  const title=document.getElementById('mp-panel-title').textContent||'';
+  const page=(document.querySelector('#mp-panel-body [data-box-page]')||{}).textContent||'';
+  const n=(${P}.S.boxResult&&${P}.S.boxResult.rows||[]).length;
+  const shown=n.toLocaleString('en-US');
+  return {title,page,n,all:${P}.S.allYears,titleOk:title.indexOf(shown+' cruise')===0,pageOk:page.indexOf('Showing ')===0&&page.indexOf('of '+shown+'.')>0};
+})()`);
+ok('All years still paints the open area panel from the scanned rows',!!(allYearsPanel&&allYearsPanel.all&&allYearsPanel.n>0&&allYearsPanel.titleOk&&allYearsPanel.pageOk),allYearsPanel);
+await ev(`${P}.clearCruiseBox({history:'push'})`);
+await waitFor(`!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&!${P}.S.box`,15000);
+ok('clearing the area box keeps the fleet in the URL and the checkboxes',await ev(`!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked&&/Fleet: US Navy, NOAA/.test(document.getElementById('mp-active-list').textContent)`));
+await showPositions();
+const retiredBefore=await ev(`${P}.S.map.getSource('ships')._data.geojson.features.length`);
+const fleetSizeOff=await ev(`document.getElementById('mp-fleet-count').textContent`);
+await click('ly-retired');
+await sleep(300);
+const retiredFleet=await ev(`(()=>{
+  const F=window.RV_FLEETS.vessels;
+  const navy={};Object.keys(F).forEach(id=>{if((F[id]||[]).indexOf('navy')>=0||(F[id]||[]).indexOf('noaa')>=0)navy[id]=1});
+  const ids=(${P}.S.map.getSource('ships')._data.geojson.features||[]).map(f=>${P}.S.rows[f.properties.i].id);
+  const retired=${P}.S.rows.filter(o=>o.status==='Retired');
+  const shownRetired=retired.filter(o=>ids.indexOf(o.id)>=0);
+  const outside=shownRetired.filter(o=>!navy[o.id]);
+  const missing=retired.filter(o=>navy[o.id]&&o.p&&ids.indexOf(o.id)<0);
+  const homeHeld=retired.filter(o=>navy[o.id]&&!o.p&&o.h&&ids.indexOf(o.id)<0);
+  return {n:ids.length,before:${retiredBefore},outside:outside.map(o=>o.id),missing:missing.map(o=>o.id),homeHeld:homeHeld.map(o=>o.id),shown:shownRetired.length,home:${P}.S.showHome};
+})()`);
+ok('retired ships in the fleet appear only while Include retired ships is on',!!(retiredFleet&&!retiredFleet.__err&&retiredFleet.home===false&&retiredFleet.outside.length===0&&retiredFleet.missing.length===0&&retiredFleet.homeHeld.length>0&&retiredFleet.n>=retiredBefore),retiredFleet);
+const fleetSizeOn=await ev(`(()=>{const text=document.getElementById('mp-fleet-count').textContent||'';const chip=document.getElementById('mp-active-list').textContent||'';return {text,chip,word:text.indexOf('shown')>=0||chip.indexOf('shown')>=0}})()`);
+ok('include retired ships raises the fleet size',!!(fleetSizeOn&&fleetSizeOff&&fleetSizeOn.text!==fleetSizeOff&&/ships in this fleet$/.test(fleetSizeOn.text)&&/Fleet: /.test(fleetSizeOn.chip)&&fleetSizeOn.text.split(' ')[0]&&fleetSizeOn.chip.indexOf('('+fleetSizeOn.text.split(' ')[0]+' ships)')>=0&&!fleetSizeOn.word),{off:fleetSizeOff,on:fleetSizeOn});
+await click('ly-home');
+await sleep(300);
+const retiredHome=await ev(`(()=>{
+  const ids=(${P}.S.map.getSource('ships')._data.geojson.features||[]).map(f=>${P}.S.rows[f.properties.i].id);
+  const want=${JSON.stringify((retiredFleet&&retiredFleet.homeHeld)||[])};
+  return {showHome:${P}.S.showHome,chip:document.getElementById('mp-active-list').textContent,missing:want.filter(id=>ids.indexOf(id)<0),n:want.length};
+})()`);
+ok('home-port markers show the retired fleet ships that have no position',!!(retiredHome&&retiredHome.showHome&&retiredHome.n>0&&retiredHome.missing.length===0&&/Home ports/.test(retiredHome.chip)),retiredHome);
+await click('ly-home');
+await click('ly-retired');
+await sleep(200);
+await click('ly-fleet-navy');
+await click('ly-fleet-noaa');
+await waitFor(`!new URLSearchParams(location.search).has('fleet')&&!document.getElementById('ly-fleet-navy').checked&&!document.getElementById('ly-fleet-noaa').checked&&new URLSearchParams(location.search).get('year')==='all'`,10000);
+const fleetCleared=await ev(`(()=>{const n=${P}.S.map.getSource('ships')._data.geojson.features.length;return {n,chip:document.getElementById('mp-active-list').textContent,fleet:new URLSearchParams(location.search).get('fleet')}})()`);
+ok('clearing every fleet box shows all ships and drops the fleet query',!!(fleetCleared&&fleetCleared.n>retiredBefore&&!/Fleet:/.test(fleetCleared.chip)&&!fleetCleared.fleet),fleetCleared);
+await nav('map.html?fleet=noaa&year=2024',800);
+await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.sources.year.state==='ready'&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!${P}.S.box&&new URLSearchParams(location.search).get('fleet')==='noaa'`,40000);
+const noaaDisc=await ev(`(()=>{
+  const X=${P};
+  const text=X.formatDiscovery().text||'';
+  const drawn=(X.S.map.getSource('trk')._data.geojson.features||[]).length;
+  const cached=(X.S.trkFC.features||[]).length;
+  const exp=X.candidateRecs();
+  const F=window.RV_FLEETS.vessels;
+  const noaa={};
+  Object.keys(F).forEach(id=>{if((F[id]||[]).indexOf('noaa')>=0)noaa[id]=1});
+  const m=text.match(/^([\\d,]+) cruise tracks for 2024/);
+  const n=m?Number(m[1].replace(/,/g,'')):0;
+  const csv=exp.map(r=>X.csvLine(r)).join('\\n');
+  const status=document.getElementById('mp-layer-status').textContent||'';
+  return {n,drawn,cached,exp:exp.length,outside:exp.filter(r=>!noaa[r.v]).length,atlantis:csv.indexOf('MV-0112')>=0,statusLead:status.indexOf(n.toLocaleString('en-US')+' cruise tracks for 2024')===0,cacheIntact:cached===(X.S.trkRecs||[]).length};
+})()`);
+ok('NOAA with no box counts and exports only NOAA cruises',!!(noaaDisc&&noaaDisc.n>0&&noaaDisc.n===noaaDisc.drawn&&noaaDisc.n===noaaDisc.exp&&noaaDisc.n<noaaDisc.cached&&noaaDisc.outside===0&&!noaaDisc.atlantis&&noaaDisc.statusLead&&noaaDisc.cacheIntact),noaaDisc);
+await nav('map.html?year=2015',800);
+await waitFor(`${P}&&${P}.S.year==='2015'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-154,56,-153,57'),{refit:false,panel:true,history:'replace'})`);
+await waitFor(`${P}.S.boxResult&&${P}.S.boxResult.ready&&(${P}.S.boxResult.rows||[]).some(r=>r.id==='RB1503_LEG2-SAC02041')`,20000);
+if(!(await ev(`!!document.querySelector('#mp-panel-body .mp-cruise-id')&&[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='RB1503_LEG2-SAC02041')`))){
+  await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
+  await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='RB1503_LEG2-SAC02041')`,10000);
+}
+const cellInside=`(row)=>{
+  const tds=[...row.children];
+  const bad=[];
+  tds.forEach((td,i)=>{
+    const box=td.getBoundingClientRect();
+    const next=tds[i+1];
+    const edge=next?next.getBoundingClientRect().left:box.right;
+    [...td.querySelectorAll('a,span')].forEach(el=>{
+      if(el.classList.contains('mp-cruise-k')||el.classList.contains('visually-hidden'))return;
+      [...el.getClientRects()].forEach(r=>{
+        if(r.width>1&&(r.left<box.left-1||r.right>box.right+1||r.right>edge+1))bad.push((el.textContent||'').slice(0,24));
+      });
+    });
+  });
+  return bad;
+}`;
+const longId=await ev(`(()=>{
+  const body=document.getElementById('mp-panel-body');
+  const span=[...body.querySelectorAll('.mp-cruise-id')].find(el=>el.textContent==='RB1503_LEG2-SAC02041');
+  if(!span)return {found:false};
+  const row=span.closest('tr');
+  const bad=(${cellInside})(row);
+  return {found:true,inside:bad.length===0,bad,lines:span.getClientRects().length,wrap:getComputedStyle(span).overflowWrap,side:body.scrollWidth<=body.clientWidth+1,id:span.textContent};
+})()`);
+await nav('map.html?year=1996',800);
+await waitFor(`${P}&&${P}.S.year==='1996'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await ev(`${P}.setCruiseBox(${P}.parseBoxParam('110,-35,112,-33'),{refit:false,panel:true,history:'replace'})`);
+await waitFor(`${P}.S.boxResult&&${P}.S.boxResult.ready&&(${P}.S.boxResult.rows||[]).some(r=>r.v==='MV-0334')`,20000);
+if(!(await ev(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-ship')].some(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)')`))){
+  await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
+  await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-ship')].some(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)')`,10000);
+}
+const longShip=await ev(`(()=>{
+  const body=document.getElementById('mp-panel-body');
+  const ship=[...body.querySelectorAll('.mp-cruise-ship')].find(el=>el.textContent==='Franklin (sold to Tiger Marine Systems)');
+  if(!ship)return {found:false};
+  const row=ship.closest('tr');
+  const bad=(${cellInside})(row);
+  const shipWrap=getComputedStyle(ship).overflowWrap;
+  const link=row.querySelector('.mp-cruise-links a');
+  return {found:true,inside:bad.length===0,bad,ship:ship.textContent,shipWrap,linkWrap:link?getComputedStyle(link).overflowWrap:'',side:body.scrollWidth<=body.clientWidth+1};
+})()`);
+ok('the longest cruise id stays inside its cell',!!(longId&&longId.found&&longId.inside&&longId.wrap==='anywhere'&&longId.side&&longId.id==='RB1503_LEG2-SAC02041'&&longShip&&longShip.found&&longShip.inside&&longShip.side&&longShip.ship==='Franklin (sold to Tiger Marine Systems)'&&longShip.shipWrap!=='anywhere'&&longShip.linkWrap!=='anywhere'),{longId,longShip});
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))

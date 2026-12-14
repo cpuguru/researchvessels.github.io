@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/map_prototype.css?v=08e1fe1b96">
+<link rel="stylesheet" href="assets/map_prototype.css?v=5df11b92fa">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
 <script src="assets/app.js"></script><script src="assets/external-links.js"></script>
 <script type="application/ld+json">
@@ -2254,11 +2254,13 @@
     <h2 class="h6 mb-0" id="mp-legend-title">Marker shape and color: position age</h2>
     <button type="button" class="btn-close ms-auto flex-shrink-0 mp-legend-close" id="mp-legend-close" aria-label="Close legend"></button>
    </div>
+   <p class="mb-1" id="mp-legend-ships">Vessel positions are off.</p>
+   <p class="mb-1" id="mp-legend-home">Ships with no position are not shown at their home port.</p>
    <ul class="list-unstyled mb-1 mt-1" id="mp-legend-list">
-     <li data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position (within 7 days of 31 Dec 2025) <span class="text-body-secondary" data-count="r"></span></li>
-     <li data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
-     <li data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
-     <li><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
+     <li data-ship-legend hidden data-key="r"><span class="mp-sym" data-sym="r" aria-hidden="true"></span> Recent position (within 7 days of 31 Dec 2025) <span class="text-body-secondary" data-count="r"></span></li>
+     <li data-ship-legend hidden data-key="s"><span class="mp-sym" data-sym="s" aria-hidden="true"></span> Older position <span class="text-body-secondary" data-count="s"></span></li>
+     <li data-ship-legend hidden data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
+     <li data-ship-legend hidden><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
     </ul>
     <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
   </div>
@@ -2269,11 +2271,16 @@
     <h2 class="h6 mb-0">Layers</h2>
     <button type="button" class="btn-close ms-auto flex-shrink-0 mp-layers-close" id="mp-layers-close" aria-label="Close layers"></button>
    </div>
+   <fieldset class="mp-fleet border-0 p-0 mb-1" id="mp-fleet">
+    <legend class="form-label fw-semibold small mb-1">Fleet</legend>
+    <div id="mp-fleet-list"></div>
+    <p class="small text-body-secondary mb-0" id="mp-fleet-count" hidden></p>
+   </fieldset>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-base" checked disabled><label class="form-check-label" for="ly-base">Basemap</label></div>
-   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ships" checked><label class="form-check-label" for="ly-ships">Vessel positions</label></div>
+   <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ships"><label class="form-check-label" for="ly-ships">Vessel positions</label></div>
    <div class="ms-4 small">
-    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-home" checked><label class="form-check-label" for="ly-home">Ships with no position, at home port</label></div>
-    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-retired"><label class="form-check-label" for="ly-retired">Include retired ships</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-home" disabled><label class="form-check-label" for="ly-home">Ships with no position, at home port</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-retired" disabled><label class="form-check-label" for="ly-retired">Include retired ships</label></div>
    </div>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-ais" checked><label class="form-check-label" for="ly-ais">Worldwide AIS, 2021 to 2025</label></div>
    <hr class="my-1">
@@ -2342,7 +2349,7 @@
   </div>
  </div>
  </div>
- <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, Vessel positions</span></div>
+ <div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
 </div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
@@ -2731,5 +2738,6 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="data/jasadcp_tracks/ties.js"></script>
 <script src="assets/jasadcp_tracks.js"></script>
-<script src="assets/map_prototype.js?v=dd0aea8e3d"></script>
+<script src="data/fleet_memberships.js"></script>
+<script src="assets/map_prototype.js?v=4c0757556d"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
