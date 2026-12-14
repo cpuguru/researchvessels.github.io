@@ -32,13 +32,20 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-corner-bar>.btn{--bs-btn-bg:var(--bs-body-bg);--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-bg:var(--bs-secondary-bg);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--bs-border-color);--bs-btn-active-bg:var(--bs-secondary-bg);--bs-btn-active-color:var(--bs-body-color);--bs-btn-active-border-color:var(--bs-border-color);--bs-btn-disabled-bg:var(--bs-body-bg);--bs-btn-disabled-color:var(--bs-body-color);--bs-btn-disabled-border-color:var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color);opacity:1;box-shadow:0 1px 2px color-mix(in srgb, var(--bs-body-color) 18%, transparent);transition:none}
 [data-bs-theme=dark] .mp-corner-bar>.btn{background-color:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color)}
 .mp-layers,.mp-legend{order:1;position:relative;top:auto;right:auto;bottom:auto;left:auto;width:100%;max-width:100%;margin:0;pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto}
-.mp-layers.mp-shut,.mp-legend.mp-shut{display:none}
+.mp-legend.mp-shut{display:none}
+/* One caret for Layers, the legend, the area form, and the details sheet.
+   Down minimizes. Up expands. The header stays on screen. */
+.mp-min .mp-min-body{display:block}
+.mp-min:not(.mp-min-open) .mp-min-body{display:none}
+.mp-min:not(.mp-min-open){overflow:visible}
+.mp-min-toggle{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;padding:0;border:1px solid var(--bs-border-color);border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color);line-height:0}
+.mp-min-toggle:focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
+.mp-min-caret{width:0;height:0;border-left:.32rem solid transparent;border-right:.32rem solid transparent;border-top:.4rem solid currentColor}
+.mp-min-toggle[aria-expanded="false"] .mp-min-caret{border-top:0;border-bottom:.4rem solid currentColor}
 .mp-fleet{min-width:0}
 .mp-fleet legend{float:none;width:auto;padding:0;font-size:.875rem;line-height:1.3}
 /* The basemap switch stays disabled because that layer is always on. Its label stays the normal text color. */
 #ly-base:disabled ~ .form-check-label{color:var(--bs-body-color);opacity:1}
-.mp-layers-body{display:none}
-.mp-layers.mp-open .mp-layers-body{display:block}
 .mp-pop-head{position:sticky;top:0;z-index:1;background:var(--bs-body-bg);padding-bottom:.15rem}
 .mp-tools{position:absolute;top:6.2rem;right:.5rem;z-index:3;max-width:13rem;max-height:calc(100% - 10.5rem);overflow:auto}
 .mp-tools-toggle{display:none}
@@ -49,10 +56,6 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-box-form[hidden]{display:none}
 .mp-box-form .form-label{margin-bottom:.05rem;font-size:.75rem}
 .mp-box-form .form-control{background:var(--bs-body-bg);color:var(--bs-body-color);border-color:var(--bs-border-color)}
-.mp-legend-body{display:none}
-.mp-legend.mp-open .mp-legend-body{display:block}
-.mp-legend-close,.mp-layers-close{display:none}
-.mp-legend.mp-open .mp-legend-close,.mp-layers.mp-open .mp-layers-close{display:block}
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:min(32rem,calc(100vw - 16rem));font-size:.75rem}
 /* MapLibre's own rule is two classes and a 50% white bar. Match that specificity so theme text stays readable. */
 .maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:var(--bs-body-bg);color:var(--bs-body-color)}
@@ -64,6 +67,8 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-sym-join{width:18px;height:0;border-top:2px dashed var(--bs-secondary-color);align-self:center}
 .mp-panel{position:absolute;top:0;right:0;bottom:0;width:27rem;max-width:100%;z-index:5;background:var(--bs-body-bg);color:var(--bs-body-color);border-left:1px solid var(--bs-border-color);display:flex;flex-direction:column}
 .mp-panel[hidden]{display:none}
+.mp-panel.mp-min:not(.mp-min-open):not([hidden]){bottom:auto;height:auto;width:min(20rem,calc(100% - 1rem))}
+.mp-panel-open.mp-panel-collapsed .mp-tools{right:.5rem}
 .mp-panel-body{overflow-x:hidden;overflow-y:auto;flex:1 1 auto}
 .mp-panel-open .mp-tools{right:calc(27rem + 10px)}
 .mp-panel :focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
@@ -109,6 +114,10 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-corner{left:.4rem;right:auto;bottom:3.75rem;top:.4rem;width:min(15rem,calc(100% - 3.6rem));font-size:.8rem}
   .mp-active{white-space:normal;overflow:visible;font-size:.8rem;max-width:100%;border-radius:.5rem}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
+  .mp-panel.mp-min:not(.mp-min-open):not([hidden]){height:auto;top:auto;bottom:0;width:100%}
+  /* Phone widths start with the Layers list collapsed. JS then owns the toggle. */
+  #mp-layers:not(.mp-min-live) .mp-min-body{display:none}
+  .mp-min-toggle{width:2.75rem;height:2.75rem}
   .mp-panel-body{overflow-x:auto}
   .mp-cruise-k{display:block;font-size:.7rem;color:var(--bs-secondary-color)}
   .mp-cruise-id,.mp-cruise-when{white-space:normal}

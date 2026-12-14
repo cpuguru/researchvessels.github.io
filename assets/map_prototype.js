@@ -541,17 +541,45 @@
   function section(title,...kids){return RVh('section',{class:'mb-3'},RVh('h3',{class:'h6 mb-1'},title),...kids)}
   const dl=pairs=>RVh('dl',{class:'row small mb-0'},pairs.filter(p=>p[1]).map(([k,v])=>[RVh('dt',{class:'col-5 fw-normal text-body-secondary'},k),RVh('dd',{class:'col-7 mb-1'},v)]));
   const na=t=>RVh('p',{class:'small text-body-secondary mb-0 fst-italic'},t);
+  function setMin(btn,open,name){
+    if(!btn)return;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',(open?'Minimize ':'Expand ')+name);
+  }
+  /* A refresh of the area results keeps a minimized sheet minimized.
+     Choosing a ship, a grouped list, or a new box expands it. */
+  function panelChrome(shown,expanded){
+    const p=$('mp-panel');
+    const stage=$('mp-stage')||$('mp-wrap');
+    if(p)p.classList.toggle('mp-min-open',!!expanded);
+    setMin($('mp-panel-min'),!!expanded,'details panel');
+    if(!stage)return;
+    stage.classList.toggle('mp-panel-open',!!shown);
+    stage.classList.toggle('mp-panel-collapsed',!!shown&&!expanded);
+  }
   function openPanel(title,body,keepFocus){
     const p=$('mp-panel');
+    const stay=!!S.panelMin&&S.panelKind==='box'&&!p.hidden;
     if(p.hidden&&!keepFocus)S.lastFocus=document.activeElement;
     $('mp-panel-title').textContent=title;
     $('mp-panel-body').replaceChildren(...body);
-    p.hidden=false;($('mp-stage')||$('mp-wrap')).classList.add('mp-panel-open');
+    p.hidden=false;
+    if(stay){panelChrome(true,false);return}
+    S.panelMin=false;
+    panelChrome(true,true);
     if(!keepFocus)$('mp-panel-title').focus({preventScroll:true});
+  }
+  function applyPanelBody(open){
+    const p=$('mp-panel');
+    if(!p||p.hidden)return;
+    S.panelMin=!open;
+    panelChrome(true,!!open);
   }
   function hidePanel(){
     const p=$('mp-panel');if(!p||p.hidden)return;
-    p.hidden=true;($('mp-stage')||$('mp-wrap')).classList.remove('mp-panel-open');
+    S.panelMin=false;
+    p.hidden=true;
+    panelChrome(false,false);
     select(-1);
     const f=S.lastFocus;S.lastFocus=null;
     if(f&&document.contains(f)&&typeof f.focus==='function')f.focus();
@@ -570,6 +598,7 @@
   function openShip(i,opt){
     const o=S.rows[i];if(!o)return;
     select(i);
+    S.panelMin=false;
     S.panelKind='ship';
     if(!(opt&&opt.history==='skip'))commitQuery({history:'replace',ship:o.id});
     const body=[];
@@ -635,6 +664,7 @@
     }
     body.push(ul);
     if(sorted.length>300)body.push(na('Showing the first 300.'));
+    S.panelMin=false;
     S.panelKind='list';
     openPanel(title,body);
   }
@@ -2246,9 +2276,9 @@
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
     $('mp-layers-toggle').addEventListener('click',()=>applyLayers($('mp-layers-toggle').getAttribute('aria-expanded')!=='true',true));
-    $('mp-layers-close').addEventListener('click',()=>applyLayers(false,true));
+    $('mp-layers-min').addEventListener('click',()=>applyLayers($('mp-layers-min').getAttribute('aria-expanded')!=='true',false));
     $('mp-legend-toggle').addEventListener('click',()=>applyLegend($('mp-legend-toggle').getAttribute('aria-expanded')!=='true',true));
-    $('mp-legend-close').addEventListener('click',()=>applyLegend(false,true));
+    $('mp-legend-min').addEventListener('click',()=>applyLegendBody($('mp-legend-min').getAttribute('aria-expanded')!=='true'));
     const toolsBtn=$('mp-tools-toggle');
     if(toolsBtn)toolsBtn.addEventListener('click',()=>applyTools(toolsBtn.getAttribute('aria-expanded')!=='true'));
   }
@@ -2983,7 +3013,11 @@
   }
   function showBoxPanel(keepFocus){
     const box=S.box;if(!box)return;
+    /* panelKind is still the previous view here. A minimized area sheet stays minimized
+       across count updates. A ship sheet or a hidden sheet opens expanded. */
+    const refresh=S.panelKind==='box'&&!!S.panelMin;
     S.panelKind='box';
+    if(!refresh)S.panelMin=false;
     const ae=keepFocus?document.activeElement:null;
     let again='';
     if(ae&&ae.closest){
@@ -3117,13 +3151,13 @@
     S.boxAnnounce=false;
   }
   function boxPad(){
-    const panel=$('mp-panel')&&!$('mp-panel').hidden;
+    const panelEl=$('mp-panel');
+    const panel=!!(panelEl&&!panelEl.hidden&&panelEl.classList.contains('mp-min-open'));
     const narrow=window.matchMedia(NARROW).matches;
     if(narrow){
       const h=S.map?S.map.getContainer().clientHeight:0;
       return {top:36,bottom:panel?Math.round(h*0.66):36,left:12,right:12};
     }
-    const panelEl=$('mp-panel');
     const panelW=panel&&panelEl?Math.ceil(panelEl.getBoundingClientRect().width):0;
     return {top:48,bottom:40,left:40,right:panel?panelW+40:48};
   }
@@ -3176,6 +3210,7 @@
     S.boxRev=(S.boxRev||0)+1;
     S.box=canonBox(box);S.boxBad=false;
     const open=!(opt&&opt.panel===false);
+    if(open&&S.panelKind!=='box')S.panelMin=false;
     if(open)S.panelKind='box';
     applyCruiseBox({refit:!(opt&&opt.refit===false),panel:open});
     if(hist!=='skip')commitQuery({history:hist});
@@ -3200,6 +3235,12 @@
   function syncDrawBtn(){const btn=$('mp-draw');if(btn)btn.disabled=!!S.globe}
   /* The coordinate form is closed until Enter Lat/Lon or a finished draw opens it.
      Closing it leaves the active box alone. Clear area still clears the box. */
+  function applyBoxBody(open){
+    const form=$('mp-box-form');
+    if(!form||form.hidden)return;
+    form.classList.toggle('mp-min-open',!!open);
+    setMin($('mp-box-min'),!!open,'area panel');
+  }
   function setBoxForm(open,opt){
     opt=opt||{};
     const form=$('mp-box-form'),btn=$('mp-latlon');
@@ -3208,6 +3249,8 @@
     form.hidden=!open;
     btn.setAttribute('aria-expanded',open?'true':'false');
     if(open){
+      form.classList.add('mp-min-open');
+      setMin($('mp-box-min'),true,'area panel');
       if(opt.focus){const first=$('mp-box-n');if(first)first.focus({preventScroll:true})}
       return;
     }
@@ -3222,8 +3265,8 @@
       btn.setAttribute('aria-expanded','false');
       btn.addEventListener('click',()=>setBoxForm(!!form.hidden,{focus:true}));
     }
-    const close=$('mp-box-close');
-    if(close)close.addEventListener('click',()=>setBoxForm(false));
+    const min=$('mp-box-min');
+    if(min)min.addEventListener('click',()=>applyBoxBody(min.getAttribute('aria-expanded')!=='true'));
     form.addEventListener('submit',ev=>{
       ev.preventDefault();
       const parsed=parseBoxFields();
@@ -3440,31 +3483,47 @@
     return {tracks,plat,ships,home,year,ship,allYears};
   }
   /* ---------- frame, disclosures, boot ---------- */
-  /* Layers and the legend are bottom-left pop-outs on every width. Both start closed.
-     Opening one closes the other so the panels do not cover each other.
-     mp-open shows a panel. mp-shut hides it. */
+  /* Layers stays on the map. Wide screens start with the list open. The phone
+     breakpoint (NARROW) starts minimized to the header. The legend starts shut.
+     Opening the legend minimizes Layers. Opening Layers shuts the legend.
+     mp-min-open shows a panel body. mp-shut hides the legend entirely. */
   function applyLayers(open,moveFocus){
     const root=$('mp-layers');
     const btn=$('mp-layers-toggle');
+    const min=$('mp-layers-min');
     if(!root||!btn)return;
+    open=!!open;
+    root.classList.add('mp-min-live');
+    root.classList.remove('mp-shut');
+    root.classList.toggle('mp-min-open',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
-    root.classList.toggle('mp-open',!!open);
-    root.classList.toggle('mp-shut',!open);
+    setMin(min,open,'layers panel');
     if(open)applyLegend(false,false);
     if(!moveFocus)return;
-    const el=open?($('mp-layers-close')||btn):btn;
+    const el=open?(min||btn):btn;
     if(el)el.focus();
   }
   function applyLegend(open,moveFocus){
-    const root=$('mp-legend'),btn=$('mp-legend-toggle');
+    const root=$('mp-legend'),btn=$('mp-legend-toggle'),min=$('mp-legend-min');
     if(!root||!btn)return;
+    open=!!open;
     btn.setAttribute('aria-expanded',open?'true':'false');
-    root.classList.toggle('mp-open',!!open);
     root.classList.toggle('mp-shut',!open);
+    root.classList.toggle('mp-min-open',open);
+    setMin(min,open,'legend panel');
     if(open)applyLayers(false,false);
     if(!moveFocus)return;
-    const el=open?$('mp-legend-close'):btn;
+    const el=open?min:btn;
     if(el)el.focus();
+  }
+  /* The legend button shows or hides the pop-out. The caret only folds the body. */
+  function applyLegendBody(open){
+    const root=$('mp-legend'),btn=$('mp-legend-toggle'),min=$('mp-legend-min');
+    if(!root||!min||root.classList.contains('mp-shut'))return;
+    root.classList.toggle('mp-min-open',!!open);
+    if(btn)btn.setAttribute('aria-expanded','true');
+    setMin(min,!!open,'legend panel');
+    if(open)applyLayers(false,false);
   }
   /* Map tools stay a vertical stack on a wide screen. On a phone they start behind one button. */
   function applyTools(open){
@@ -3476,7 +3535,8 @@
     root.classList.toggle('mp-open',narrow&&!!open);
   }
   function syncDisclosures(){
-    applyLayers(false,false);
+    const narrow=window.matchMedia(NARROW).matches;
+    applyLayers(!narrow,false);
     applyLegend(false,false);
     applyTools(false);
   }
@@ -3568,7 +3628,7 @@
     $('mp-globe').addEventListener('click',()=>setGlobe(!S.globe));
     $('mp-spin').addEventListener('click',()=>setSpin(!S.spin));
     $('mp-reset').addEventListener('click',()=>{setSpin(false);map.flyTo({center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,duration:reduceMotion?0:600})});
-    $('mp-panel-close').addEventListener('click',closePanel);
+    $('mp-panel-min').addEventListener('click',()=>applyPanelBody($('mp-panel-min').getAttribute('aria-expanded')!=='true'));
     document.addEventListener('keydown',ev=>{
       if(ev.key!=='Escape'||document.activeElement===$('mp-q'))return;
       const form=$('mp-box-form');
@@ -3580,7 +3640,8 @@
       if(!$('mp-panel').hidden){closePanel();return}
       if(form&&!form.hidden){setBoxForm(false);return}
       if(legendOpen){applyLegend(false,true);return}
-      if(layersOpen)applyLayers(false,true);
+      /* Layers is standing chrome on a wide screen, so Escape folds it only
+         while focus is already inside that panel (handled above). */
     });
     /* Both themes use the same Blue Marble style. Theme still restyles the page chrome. */
     document.addEventListener('rv-theme',()=>{const want=STYLE_KEY;if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(basemapStyle(),{diff:false})}});

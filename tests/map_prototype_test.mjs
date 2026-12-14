@@ -455,7 +455,7 @@ const drawnForm=await ev(`(()=>{
 })()`);
 ok('Draw an area opens the coordinate form prefilled with the drawn box',drawnForm&&drawnForm.hidden===false&&drawnForm.expanded==='true'&&drawnForm.focus==='mp-box-n'&&drawnForm.same,drawnForm);
 await shot('06_draw_area.png',false);
-await ev(`document.getElementById('mp-box-close').click()`);await sleep(100);
+await ev(`document.getElementById('mp-box-min').click()`);await sleep(100);
 await ev(`document.querySelector('#mp-panel-body button').click()`);await sleep(200);
 /* globe and spin */
 await ev(`void ${P}.S.map.jumpTo({center:[-40,25],zoom:1.4})`);
@@ -480,15 +480,23 @@ const zTiles=await ev(`performance.getEntriesByType('resource').map(e=>e.name).f
 ok('zoom past native level 8 reuses level 8 tiles',Array.isArray(zTiles)&&zTiles.some(u=>/GoogleMapsCompatible_Level8\/8\//.test(u))&&!zTiles.some(u=>/GoogleMapsCompatible_Level8\/(?:9|1\d)\//.test(u)),Array.isArray(zTiles)?zTiles.slice(0,6):zTiles);
 await doSearch('Atlantis');await sleep(800);
 await shot('08_dark_panel.png',false);
-await ev(`void ${P}.closePanel()`);await ev(`RVTheme.set('light')`);await sleep(1500);
+await ev(`RVTheme.set('light')`);await sleep(400);
+await shot('details_open.png',false);
+await clickId('mp-panel-min');await sleep(200);
+ok('details caret minimizes the ship sheet',await ev(`document.getElementById('mp-panel').hidden===false&&getComputedStyle(document.getElementById('mp-panel-body')).display==='none'&&document.getElementById('mp-panel-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-panel-min').getAttribute('aria-label')==='Expand details panel'&&document.getElementById('mp-panel-title').textContent==='Atlantis'`));
+await shot('details_min.png',false);
+await clickId('mp-panel-min');await sleep(150);
+ok('details caret expands the ship sheet',await ev(`document.getElementById('mp-panel').classList.contains('mp-min-open')&&getComputedStyle(document.getElementById('mp-panel-body')).display!=='none'&&document.getElementById('mp-panel-title').textContent==='Atlantis'`));
+await ev(`void ${P}.closePanel()`);await sleep(200);
 ok('no console errors (desktop)',T.errors.length===0,T.errors);
 ok('no failed requests (desktop)',T.net.length===0,T.net);
 /* mobile */
 await viewport(390,844,true);
 await nav('map.html',500);
 await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1200);
-ok('mobile: layers collapsed behind a button',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+ok('mobile: layers list starts collapsed',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&document.getElementById('mp-layers-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-layers-min').getAttribute('aria-controls')==='mp-layers-body'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Expand layers panel'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'`));
 await shot('09_mobile_default.png',false);
+await shot('layers_phone_default.png',false);
 await clickId('mp-layers-toggle');await sleep(300);ok('mobile: layers button opens list',await ev(`getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'`));
 await shot('10_mobile_layers.png',false);await clickId('mp-layers-toggle');
 const m1=await doSearch('Hugh R. Sharp');ok('mobile: search opens panel',m1.title==='Hugh R. Sharp',m1);
@@ -524,17 +532,21 @@ const layoutBox=async()=>{
     const buttonsClear=[year,attr,tools,play,zoom,draw,globe].every(o=>!hit(legBtn,o)&&!hit(lyBtn,o));
     const yearOnMap=year.t>=map.t-2&&year.b<=map.b+2&&year.h>=40;
     const yearBelow=year.t>=map.b-2&&year.h>=40&&!hit(year,map)&&!hit(year,active);
-    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,layersBtnOnMap,sideBySide,buttonsClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',layersHidden:getComputedStyle(document.getElementById('mp-layers-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+    const layersShown=getComputedStyle(document.getElementById('mp-layers')).display!=='none';
+    const layersShort=layers.h>8&&layers.h<=96;
+    const layersCovers=layers.h>96&&hit(layers,map);
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,layersBtnOnMap,sideBySide,buttonsClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',layersHidden:getComputedStyle(document.getElementById('mp-layers-body')).display==='none',layersShown,layersShort,layersClearYear:!hit(layers,year),overlap,onMap:layersCovers||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
   })()`);
 };
 const opaque=s=>/^rgb\(/.test(String(s||''));
 const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
-const cornerClosed=b=>!!(b&&b.legendOnMap&&b.layersBtnOnMap&&b.sideBySide&&b.buttonsClear&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.layersHidden===true&&b.overlap===false);
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&cornerClosed(b)&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&cornerClosed(b)&&b.yearBelow&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+const cornerButtons=b=>!!(b&&b.legendOnMap&&b.layersBtnOnMap&&b.sideBySide&&b.buttonsClear&&b.legendOpen==='false'&&b.overlap===false);
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&cornerButtons(b)&&b.layersOpen==='true'&&b.layersHidden===false&&b.layersShown===true&&b.layersClearYear&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&cornerButtons(b)&&b.layersOpen==='false'&&b.layersHidden===true&&b.layersShown===true&&b.layersShort&&b.yearBelow&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
+await shot('layers_desktop_open.png',false);
 const cornerContrast=()=>ev(`(()=>{
   function lum(c){
     const m=String(c).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
@@ -559,7 +571,12 @@ await ev(`document.getElementById('mp-legend-toggle').focus()`);
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
 await sleep(150);
-ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'`));
+ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-min'&&document.getElementById('mp-legend-min').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-min').getAttribute('aria-label')==='Minimize legend panel'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'`));
+await shot('legend_open.png',false);
+await clickId('mp-legend-min');await sleep(150);
+ok('legend caret minimizes to the header',await ev(`document.activeElement.id==='mp-legend-min'&&document.getElementById('mp-legend-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-legend-min').getAttribute('aria-label')==='Expand legend panel'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-legend')).display!=='none'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'&&document.getElementById('mp-legend-title').textContent.length>0`));
+await shot('legend_min.png',false);
+await clickId('mp-legend-min');await sleep(150);
 ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&leg.top>=year.bottom-2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
@@ -569,23 +586,37 @@ ok('cruise track status stays inside the layers panel',await ev(`document.getEle
 await ev(`document.getElementById('mp-layers-toggle').focus()`);
 await ev(`document.getElementById('mp-layers-toggle').click()`);
 await sleep(150);
-ok('layers button expands the panel and sets aria-expanded',await ev(`document.activeElement.id==='mp-layers-close'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-layers-toggle').getAttribute('aria-controls')==='mp-layers-body'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'`));
+ok('layers button expands the panel and sets aria-expanded',await ev(`document.activeElement.id==='mp-layers-min'&&document.getElementById('mp-layers-min').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Minimize layers panel'&&document.getElementById('mp-layers-min').getAttribute('aria-controls')==='mp-layers-body'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-layers-toggle').getAttribute('aria-controls')==='mp-layers-body'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'`));
 ok('open layers panel sits above its button and below the year control',await ev(`(()=>{const panel=document.getElementById('mp-layers').getBoundingClientRect();const btn=document.getElementById('mp-layers-toggle').getBoundingClientRect();const map=document.getElementById('map').getBoundingClientRect();const year=document.getElementById('map-year').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return panel.bottom<=btn.top+2&&panel.top>=year.bottom-2&&panel.top>=map.top-1&&panel.left>=map.left-1&&panel.right<=map.right+1&&!hit(panel,year)})()`));
 await ev(`document.getElementById('mp-layers-toggle').click()`);
 await sleep(150);
-ok('layers button collapses the panel',await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+ok('layers button collapses the panel to its header',await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-layers-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Expand layers panel'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&document.getElementById('mp-layers').getBoundingClientRect().height>8`));
 await ev(`document.getElementById('mp-layers-toggle').click()`);
 await sleep(100);
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await sleep(150);
-ok('Escape closes layers and returns focus',await ev(`document.activeElement.id==='mp-layers-toggle'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+ok('Escape minimizes layers and returns focus',await ev(`document.activeElement.id==='mp-layers-toggle'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'`));
+await shot('layers_desktop_min.png',false);
+await ev(`document.getElementById('mp-layers-min').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(150);
+ok('layers caret expands from the keyboard and keeps focus',await ev(`document.activeElement.id==='mp-layers-min'&&document.getElementById('mp-layers-min').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&parseFloat(getComputedStyle(document.getElementById('mp-layers-min').querySelector('.mp-min-caret')).borderTopWidth)>0`));
+await ev(`document.getElementById('mp-layers-min').click()`);await sleep(100);
+ok('layers caret minimizes and points up',await ev(`document.getElementById('mp-layers-min').getAttribute('aria-expanded')==='false'&&parseFloat(getComputedStyle(document.getElementById('mp-layers-min').querySelector('.mp-min-caret')).borderBottomWidth)>0&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
 await viewport(1024,550,false);
 lay=await layoutBox();
-ok('1024x550: layers start closed beside legend and Daily positions is on screen',layoutWide(lay),lay);
+ok('1024x550: layers start open and Daily positions is on screen',layoutWide(lay),lay);
+await viewport(768,700,false);await sleep(200);
+lay=await layoutBox();
+ok('768px: layers start open',!!(lay&&lay.layersOpen==='true'&&lay.layersHidden===false&&lay.layersShown===true&&lay.legendOpen==='false'),lay);
+await viewport(767,700,true);await sleep(200);
+lay=await layoutBox();
+ok('767px: layers start minimized to the header',layoutPhone(lay)&&lay.layersShort&&lay.layersOpen==='false',lay);
 await viewport(1440,900,false);
 lay=await layoutBox();
-ok('1440x900: layers start closed beside legend and Daily positions is on screen',layoutWide(lay),lay);
+ok('1440x900: layers start open and Daily positions is on screen',layoutWide(lay),lay);
 await viewport(1920,1080,false);
 lay=await layoutBox();
 ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
@@ -605,7 +636,7 @@ const narrowForm=await ev(`(()=>{
   return {scroll:doc.scrollWidth<=doc.clientWidth+1,sw:doc.scrollWidth,cw:doc.clientWidth,expanded:btn.getAttribute('aria-expanded'),hidden:form.hidden,together:draw.parentElement===btn.parentElement&&draw.nextElementSibling===btn,inView:br.width>8&&fr.width>8&&br.right<=window.innerWidth+1&&dr.right<=window.innerWidth+1&&fr.right<=window.innerWidth+1&&br.left>=-1&&fr.left>=-1};
 })()`);
 ok('390 px: Enter Lat/Lon opens the form with no horizontal scroll',narrowForm&&narrowForm.scroll&&narrowForm.hidden===false&&narrowForm.expanded==='true'&&narrowForm.together&&narrowForm.inView,narrowForm);
-await ev(`document.getElementById('mp-box-close').click()`);await sleep(100);
+await ev(`document.getElementById('mp-box-min').click()`);await sleep(100);
 await viewport(375,812,true);
 lay=await layoutBox();
 ok('375px: controls sit under the map and do not cover it or the attribution',layoutPhone(lay),lay);
@@ -774,6 +805,7 @@ ok('the coordinate form is hidden on load',closedLoad&&closedLoad.hidden===true&
 await clickId('mp-latlon');await sleep(80);
 const openedForm=await editorState();
 ok('Enter Lat/Lon opens the form, sets aria-expanded, and focuses the first field',openedForm&&openedForm.hidden===false&&openedForm.expanded==='true'&&openedForm.controls==='mp-box-form'&&openedForm.focus==='mp-box-n',openedForm);
+await shot('area_form_open.png',false);
 const axePath=path.join(HERE,'node_modules','axe-core','axe.min.js');
 let axeOpen=null;
 if(!fs.existsSync(axePath))axeOpen={missing:true};
@@ -793,9 +825,16 @@ await key('Escape','Escape');await sleep(120);
 const escaped=await editorState();
 ok('Escape hides the coordinate form and keeps the box',escaped&&escaped.hidden===true&&escaped.expanded==='false'&&escaped.focus==='mp-latlon'&&escaped.box&&escaped.box.w===-76&&escaped.box.e===-72&&escaped.boxQ==='-76,36,-72,40'&&escaped.panelHidden===false&&escaped.keys.every(k=>['year','box','ship','day'].includes(k)),escaped);
 await clickId('mp-latlon');await sleep(80);
-await clickId('mp-box-close');await sleep(80);
+await clickId('mp-box-min');await sleep(80);
 const closedBtn=await editorState();
-ok('the close control hides the coordinate form and keeps the box',closedBtn&&closedBtn.hidden===true&&closedBtn.expanded==='false'&&closedBtn.focus==='mp-latlon'&&closedBtn.box&&closedBtn.box.w===-76&&closedBtn.box.e===-72&&closedBtn.panelHidden===false,closedBtn);
+const areaMin=await ev(`(()=>{const form=document.getElementById('mp-box-form'),min=document.getElementById('mp-box-min'),fields=document.getElementById('mp-box-fields');return {hidden:form.hidden,expanded:min.getAttribute('aria-expanded'),label:min.getAttribute('aria-label'),controls:min.getAttribute('aria-controls'),fields:getComputedStyle(fields).display,title:document.getElementById('mp-box-h').textContent,focus:document.activeElement.id,lat:document.getElementById('mp-latlon').getAttribute('aria-expanded')}})()`);
+ok('the area caret minimizes the coordinate form and keeps the box',closedBtn&&closedBtn.hidden===false&&areaMin&&areaMin.expanded==='false'&&areaMin.label==='Expand area panel'&&areaMin.controls==='mp-box-fields'&&areaMin.fields==='none'&&areaMin.title==='Cruise tracks in a box'&&areaMin.lat==='true'&&closedBtn.box&&closedBtn.box.w===-76&&closedBtn.box.e===-72&&closedBtn.panelHidden===false,areaMin);
+await ev(`document.getElementById('mp-box-min').focus()`);
+ok('the area caret is a button that can take keyboard focus',await ev(`document.activeElement.id==='mp-box-min'&&document.getElementById('mp-box-min').getAttribute('aria-expanded')==='false'`));
+await shot('area_form_min.png',false);
+await clickId('mp-box-min');await sleep(80);
+ok('the area caret expands the coordinate form',await ev(`document.getElementById('mp-box-form').hidden===false&&document.getElementById('mp-box-min').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-box-min').getAttribute('aria-label')==='Minimize area panel'&&getComputedStyle(document.getElementById('mp-box-fields')).display!=='none'`));
+await clickId('mp-latlon');await sleep(80);
 await ev(`${P}.clearCruiseBox({history:'replace'})`);
 await sleep(150);
 const geo=await ev(`(()=>{
@@ -1233,9 +1272,15 @@ const phoneFields=await ev(`(()=>{
 ok('at 375 px the box fields sit inside Map tools',phoneFields&&phoneFields.open&&phoneFields.inside&&phoneFields.display!=='none',phoneFields);
 await setFields('40','36','-72','-76');await submitBox();
 await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
-ok('at 375 px the result panel opens',await ev(`!document.getElementById('mp-panel').hidden`));
-await ev(`document.getElementById('mp-panel-close').click()`);await sleep(200);
-ok('at 375 px the result panel closes',await ev(`document.getElementById('mp-panel').hidden===true`));
+ok('at 375 px the result panel opens',await ev(`!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel').classList.contains('mp-min-open')&&document.getElementById('mp-panel-min').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-panel-min').getAttribute('aria-label')==='Minimize details panel'`));
+await shot('area_results_open.png',false);
+await ev(`document.getElementById('mp-panel-min').click()`);await sleep(200);
+ok('at 375 px the result panel minimizes to its header',await ev(`document.getElementById('mp-panel').hidden===false&&!document.getElementById('mp-panel').classList.contains('mp-min-open')&&getComputedStyle(document.getElementById('mp-panel-body')).display==='none'&&document.getElementById('mp-panel-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-panel-min').getAttribute('aria-label')==='Expand details panel'&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`));
+await shot('area_results_min.png',false);
+await ev(`document.getElementById('mp-panel-min').click()`);await sleep(150);
+ok('at 375 px the result panel expands again',await ev(`document.getElementById('mp-panel').classList.contains('mp-min-open')&&getComputedStyle(document.getElementById('mp-panel-body')).display!=='none'`));
+await key('Escape','Escape');await sleep(200);
+ok('Escape still dismisses the result panel',await ev(`document.getElementById('mp-panel').hidden===true`));
 await nav('map_prototype.html?ship=MV-0423#kept',400);
 let landed=null;
 for(let i=0;i<30;i++){
@@ -2006,12 +2051,12 @@ const fleetUi=await ev(`(()=>{
   const labels=boxes.map(b=>{const lab=document.querySelector('label[for="'+b.id+'"]');return {id:b.getAttribute('data-fleet'),label:lab?lab.textContent:'',checked:b.checked,named:!!(lab&&lab.htmlFor===b.id)}});
   const cat=(window.RV_FLEETS&&window.RV_FLEETS.memberships||[]).map(m=>m.id+':'+m.label);
   const layers=document.getElementById('mp-layers');
-  const shut=layers&&getComputedStyle(layers).display==='none'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false';
+  const open=layers&&getComputedStyle(layers).display!=='none'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true';
   const chip=document.getElementById('mp-active-list').textContent||'';
-  return {n:boxes.length,labels,cat,shut,chip,countHidden:document.getElementById('mp-fleet-count').hidden};
+  return {n:boxes.length,labels,cat,open,chip,countHidden:document.getElementById('mp-fleet-count').hidden};
 })()`);
 ok('fleet checkboxes come from the membership file and an unknown slug is ignored',fleetUi&&fleetUi.n===6&&fleetUi.labels.map(x=>x.id+':'+x.label).join('|')===fleetUi.cat.join('|')&&fleetUi.labels.every(x=>x.named)&&fleetUi.labels.filter(x=>x.checked).map(x=>x.id).join(',')==='navy',fleetUi);
-ok('a fleet chip shows while Layers stays collapsed',!!(fleetUi&&fleetUi.shut&&/Fleet: US Navy \(/.test(fleetUi.chip)),{shut:fleetUi&&fleetUi.shut,chip:fleetUi&&fleetUi.chip});
+ok('a fleet chip shows while Layers starts open',!!(fleetUi&&fleetUi.open&&/Fleet: US Navy \(/.test(fleetUi.chip)),{open:fleetUi&&fleetUi.open,chip:fleetUi&&fleetUi.chip});
 const fleetMembers=await ev(`(()=>{
   const F=window.RV_FLEETS.vessels,want=['navy'];
   const set={};
@@ -2027,7 +2072,7 @@ const fleetMembers=await ev(`(()=>{
   return {ships:ids.length,bad,hasAtlantis:ids.indexOf('MV-0112')>=0,hasShimada:ids.indexOf('MV-0138')>=0,stray:stray.slice(0,8),trk:trk.length};
 })()`);
 ok('navy positions, cruise tracks, cruise lines, and AIS tracks are navy ships',!!(fleetMembers&&fleetMembers.bad.length===0&&fleetMembers.stray.length===0&&fleetMembers.hasAtlantis&&!fleetMembers.hasShimada&&fleetMembers.ships>0),fleetMembers);
-await click('mp-layers-toggle');
+await ev(`(()=>{const b=document.getElementById('mp-layers-toggle');if(b.getAttribute('aria-expanded')!=='true')b.click();return true})()`);
 await sleep(200);
 const baseLabel=await ev(`(()=>{
   function lum(c){
@@ -2064,7 +2109,7 @@ ok('turning vessel positions on leaves the fleet size unchanged',fleetCountPosit
 await click('ly-ships');await sleep(150);
 await ev(`document.getElementById('ly-fleet-noaa').focus()`);
 ok('a fleet checkbox can take keyboard focus and has its own label',await ev(`document.activeElement&&document.activeElement.id==='ly-fleet-noaa'&&document.querySelector('label[for="ly-fleet-noaa"]').textContent==='NOAA'`));
-await click('mp-layers-close');
+await click('mp-layers-min');
 await click('ly-fleet-noaa');
 await waitFor(`new URLSearchParams(location.search).get('fleet')==='navy,noaa'&&document.getElementById('ly-fleet-navy').checked&&document.getElementById('ly-fleet-noaa').checked`,10000);
 const orMembers=await ev(`(()=>{
