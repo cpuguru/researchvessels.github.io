@@ -321,8 +321,9 @@ const units=await ev(`(()=>{
     tonnage:tonnage,
     power:(sug&&sug.core_profile&&sug.core_profile.installed_power_kw),
     powerProfile:(eq&&eq.profile_changes||[]).some(c=>c&&/power|shaft/.test(c.field)),
-    preview:previewText.indexOf('"display_unit": "m/s"')>=0&&previewText.indexOf('6.173328')>=0,
-    previewBad:previewText.indexOf('6.173328')>=0&&/"value": 6.173328,\\s*"display_unit": "kn"/.test(previewText),
+    previewSpeed:previewText.indexOf('"value": 6.173328')>=0&&previewText.indexOf('"display_unit": "kn"')>=0&&previewText.indexOf('"display_unit": "m/s"')<0,
+    previewRange:previewText.indexOf('"value": 185200')>=0&&previewText.indexOf('"display_unit": "nmi"')>=0,
+    previewEndurance:previewText.indexOf('"value": 1814400')>=0&&previewText.indexOf('"display_unit": "d"')>=0,
     mail:body,
     cruise:cruise?cruise.value:'',
     summary:summary?summary.value:'',
@@ -331,19 +332,19 @@ const units=await ev(`(()=>{
     downloads:downloads
   };
 })()`);
-ok('cruise speed 12 kn is stored as 6.173328 m/s, and the other converted fields keep value and unit together',
-  units&&units.speed&&units.speed.value===6.173328&&units.speed.display_unit==='m/s'
-  &&units.sugSpeed&&units.sugSpeed.value===6.173328&&units.sugSpeed.display_unit==='m/s'
-  &&units.range&&units.range.value===185200&&units.range.display_unit==='m'
-  &&units.endurance&&units.endurance.value===1814400&&units.endurance.display_unit==='s'
+ok('profile JSON keeps SI values with kn, d and nmi, and the email shows 12 kn',
+  units&&units.speed&&units.speed.value===6.173328&&units.speed.display_unit==='kn'
+  &&units.sugSpeed&&units.sugSpeed.value===6.173328&&units.sugSpeed.display_unit==='kn'
+  &&units.range&&units.range.value===185200&&units.range.display_unit==='nmi'
+  &&units.endurance&&units.endurance.value===1814400&&units.endurance.display_unit==='d'
   &&units.length&&units.length.value===84&&units.length.display_unit==='m'
   &&units.tonnage&&units.tonnage.value===3517&&units.tonnage.display_unit==null
   &&units.power===3000&&units.powerProfile===false
-  &&units.preview===true&&units.previewBad===false
-  &&units.mail.indexOf('Spec: speed_cruise: (blank) -> 6.173328 m/s')>=0
-  &&units.mail.indexOf('6.173328 kn')<0
-  &&units.mail.indexOf('Spec: range: (blank) -> 185200 m')>=0
-  &&units.mail.indexOf('Spec: endurance: (blank) -> 1814400 s')>=0
+  &&units.previewSpeed&&units.previewRange&&units.previewEndurance
+  &&units.mail.indexOf('speed_cruise: (blank) -> 12 kn')>=0
+  &&units.mail.indexOf('range: (blank) -> 100 nmi')>=0
+  &&units.mail.indexOf('endurance: (blank) -> 21 d')>=0
+  &&units.mail.indexOf('6.173328')<0
   &&units.cruise==='12'&&units.summary==='12 kn'
   &&units.pdfHas12===true&&units.pdfBad===false&&units.downloads===true,units);
 

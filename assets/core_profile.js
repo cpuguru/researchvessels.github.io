@@ -963,15 +963,28 @@
  }
  function numOrNull(s){if(!str(s).trim())return null;const n=Number(s);return isFinite(n)?n:null}
  function storedUnit(id){
-  if(id==='speed_cruise_kn')return 'm/s';
-  if(id==='range_nm')return 'm';
-  if(id==='endurance_days')return 's';
+  if(id==='speed_cruise_kn')return 'kn';
+  if(id==='endurance_days')return 'd';
+  if(id==='range_nm')return 'nmi';
   if(id==='len'||id==='beam'||id==='draft')return 'm';
   return null;
  }
+ function displayFactor(unit){
+  if(unit==='kn')return KN;
+  if(unit==='nmi')return NM;
+  if(unit==='d')return DAY;
+  if(unit==='m')return 1;
+  return null;
+ }
+ /* Same rounding as equipment.js fmtQ: SI value divided by the display-unit factor. */
  function profileText(cell){
   if(!cell||cell.value==null||cell.value==='')return '(blank)';
-  return cell.display_unit?cell.value+' '+cell.display_unit:str(cell.value);
+  if(typeof cell.value!=='number'||!isFinite(cell.value))return str(cell.value);
+  const fac=displayFactor(cell.display_unit);
+  const x=cell.value/(fac==null?1:fac);
+  const r=Math.abs(x)>=100?Math.round(x):Math.round(x*100)/100;
+  const u=cell.display_unit==='m2'?'m²':cell.display_unit==='m3'?'m³':cell.display_unit==='ft2'?'ft²':(cell.display_unit||'');
+  return r.toLocaleString('en')+(u?' '+u:'');
  }
 
  function buildPlan(){
@@ -1027,9 +1040,7 @@
    if(text){profile.push({field:pkey,old:ov?{value:ov}:null,new:nv?{value:nv}:null});return}
    const si=nv===''?null:Math.round(Number(nv)*(fac||1)*1e6)/1e6;
    const oldSi=ov===''?null:Math.round(Number(ov)*(fac||1)*1e6)/1e6;
-   /* The factor converts the entered number into the schema's SI unit.
-      display_unit names that stored unit. Knots are m/s, nautical miles are m, days are s.
-      Length in metres, and gross tonnage, are already in the stored unit, so they are not rescaled. */
+   /* value is SI (m/s, m, s). display_unit is the unit a person reads, matching data/equipment.json: kn, nmi, d, or m. */
    const unit=storedUnit(f.id);
    const pack=v=>v==null?null:{value:v,display_unit:unit};
    profile.push({field:pkey,old:pack(oldSi),new:pack(si)});
