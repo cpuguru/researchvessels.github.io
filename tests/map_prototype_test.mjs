@@ -589,7 +589,7 @@ await clickId('mp-legend-min');await sleep(150);
 ok('legend caret minimizes to the header',await ev(`document.activeElement.id==='mp-legend-min'&&document.getElementById('mp-legend-min').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-legend-min').getAttribute('aria-label')==='Expand legend panel'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-legend')).display!=='none'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'&&document.getElementById('mp-legend-title').textContent.length>0`));
 await shot('legend_min.png',false);
 await clickId('mp-legend-min');await sleep(150);
-ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&leg.top>=year.bottom-2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
+ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year'),map=R('map');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&leg.top>=map.top-2&&leg.bottom<=map.bottom+2&&leg.left>=map.left-2&&leg.right<=map.right+2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await sleep(150);
@@ -673,22 +673,19 @@ const legendFits=()=>ev(`(()=>{
   const items=[...body.querySelectorAll('p, li, .mp-sym')].filter(el=>el.getClientRects().length);
   const cr0=card.getBoundingClientRect();
   const inMap=cr0.height>24&&cr0.top>=map.top-2&&cr0.bottom<=map.bottom+2&&cr0.left>=map.left-2&&cr0.right<=map.right+2;
+  const br=body.getBoundingClientRect();
   let cut=0;const sample=[];
   for(const el of items){
-    const before=el.getBoundingClientRect();
-    const box=body.getBoundingClientRect();
-    let dy=0;
-    if(before.bottom>box.bottom+1)dy=before.bottom-box.bottom;
-    else if(before.top<box.top-1)dy=before.top-box.top;
-    if(dy)body.scrollTop+=dy;
     const r=el.getBoundingClientRect();
-    const b=body.getBoundingClientRect();
-    const ok=r.height>1&&r.width>1&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&r.left>=b.left-2&&r.right<=b.right+2;
-    if(!ok){cut++;if(sample.length<4)sample.push({t:(el.textContent||'').slice(0,40),top:Math.round(r.top),bot:Math.round(r.bottom),bt:Math.round(b.top),bb:Math.round(b.bottom),l:Math.round(r.left),rr:Math.round(r.right)})}
+    const ok=r.height>1&&r.width>1&&r.top>=br.top-2&&r.bottom<=br.bottom+2&&r.left>=br.left-2&&r.right<=br.right+2&&r.top>=cr0.top-2&&r.bottom<=cr0.bottom+2;
+    if(!ok){cut++;if(sample.length<4)sample.push({t:(el.textContent||'').slice(0,40),top:Math.round(r.top),bot:Math.round(r.bottom),bt:Math.round(br.top),bb:Math.round(br.bottom),l:Math.round(r.left),rr:Math.round(r.right)})}
   }
-  body.scrollTop=0;
-  return {inMap,cut,n:items.length,sh:body.scrollHeight,ch:body.clientHeight,sample,open:card.classList.contains('mp-min-open')};
+  const tall=window.innerHeight>=600;
+  const noScroll=body.scrollHeight<=body.clientHeight+2&&card.scrollHeight<=card.clientHeight+2;
+  const wideOk=body.scrollWidth<=body.clientWidth+2&&card.scrollWidth<=card.clientWidth+2;
+  return {inMap,cut,n:items.length,sh:body.scrollHeight,ch:body.clientHeight,noScroll,wideOk,tall,sample,open:card.classList.contains('mp-min-open')};
 })()`);
+const legendOk=f=>!!(f&&f.open&&f.inMap&&f.n>=4&&f.cut===0&&f.wideOk&&(!f.tall||f.noScroll));
 const showingPlace=()=>ev(`(()=>{
   const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
   const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
@@ -710,26 +707,33 @@ const showingPlace=()=>ev(`(()=>{
   const clear=!hit(active,year)&&!hit(active,play)&&!hit(active,attr)&&!hit(active,zoom)&&!hit(active,leg)&&!hit(active,ly)&&!hit(active,tools)&&!hit(active,panelBox);
   return {wide,onBottom,clear,live,text,active,map,year,play};
 })()`);
+const setShips=async(on)=>{
+  const cur=await ev(`document.getElementById('ly-ships').checked===true`);
+  if(cur!==on){await click('ly-ships');await sleep(200)}
+};
 const openLegend=async()=>{
-  if(await ev(`document.getElementById('ly-ships').checked!==true`)){await click('ly-ships');await sleep(200)}
   if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-legend-toggle');await sleep(250)}
 };
-for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1024,768,false,'1024x768'],[390,844,true,'390x844']]){
+for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1024,768,false,'1024x768'],[768,1024,false,'768x1024'],[390,844,true,'390x844']]){
   await viewport(w,h,mobile);await sleep(200);
   await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
   const place=await showingPlace();
   ok(name+': Showing sits at the bottom of the map and stays announced',!!(place&&place.onBottom&&place.clear&&place.live==='polite'&&/Basemap/.test(place.text||'')),place);
   if(w===1440)await shot('showing_after_desktop.png',false);
   if(w===390)await shot('showing_after_phone.png',false);
+  await setShips(false);
   await openLegend();
   let fit=await legendFits();
-  ok(name+': open legend keeps every row inside the panel',!!(fit&&fit.open&&fit.inMap&&fit.n>=4&&fit.cut===0),fit);
+  ok(name+': legend shows every row with positions off',legendOk(fit),fit);
+  await setShips(true);
+  fit=await legendFits();
+  ok(name+': legend shows every row with positions on',legendOk(fit),fit);
   if(w===1440)await shot('legend_full_desktop.png',false);
   if(w===390)await shot('legend_full_phone.png',false);
   await click('mp-legend-min');await sleep(150);
   await click('mp-legend-min');await sleep(200);
   fit=await legendFits();
-  ok(name+': legend stays complete after minimize and expand',!!(fit&&fit.open&&fit.inMap&&fit.n>=4&&fit.cut===0),fit);
+  ok(name+': legend stays complete after minimize and expand',legendOk(fit),fit);
   await click('mp-legend-toggle');await sleep(100);
 }
 await viewport(1440,900,false);await sleep(150);
