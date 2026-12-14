@@ -323,6 +323,17 @@
     if(!fleetActive())return list;
     return list.filter(f=>inFleet(trackVid(f)));
   }
+  /* Discovery counts and the CSV use the same membership test as the drawn tracks.
+     Retired members stay included. The cached year records are not rewritten. */
+  function fleetRecs(recs){
+    const list=Array.isArray(recs)?recs:[];
+    if(!fleetActive())return list.slice();
+    return list.filter(rec=>rec&&inFleet(rec.v));
+  }
+  function fleetCruiseCount(){
+    if(S.allYears)return fleetRecs(S.trkRecs).length;
+    return fleetFeatures(S.trkFC&&S.trkFC.features).length;
+  }
   function shownYearFC(){
     if(S.allYears)return emptyFC();
     if(S.box){
@@ -1256,7 +1267,7 @@
         return pack(bits.join(' '),{incomplete:true,retry:retry,actions:['export']});
       }
       const miss=(ysrc.missingYears||[]).join(', ');
-      let text=nfmt((S.trkRecs||[]).length)+' candidates from '+(ysrc.loaded||0)+' of '+(ysrc.expected||0)+' years. '+(miss||'Some years')+' unavailable.';
+      let text=nfmt(fleetCruiseCount())+' candidates from '+(ysrc.loaded||0)+' of '+(ysrc.expected||0)+' years. '+(miss||'Some years')+' unavailable.';
       retry.push('year');incomplete=true;
       if(lsrc.state==='failed'){text+=' Matched cruise lines unavailable. Retry.';retry.push('lines')}
       else if(lsrc.state==='loading')text+=' Loading matched cruise lines...';
@@ -1273,8 +1284,8 @@
           links.push({href:'guide.html#map',label:'Track coverage'});
           actions.push('wider');
         }
-      }else if(S.allYears)parts.push(nfmt((S.trkRecs||[]).length)+' cruise tracks for all years (R2R, NCEI, and JASADCP where those years have them).');
-      else parts.push(nfmt(S.trkFC?S.trkFC.features.length:0)+' cruise tracks for '+S.year+' (R2R, NCEI, and JASADCP where that year has them).');
+      }else if(S.allYears)parts.push(nfmt(fleetCruiseCount())+' cruise tracks for all years (R2R, NCEI, and JASADCP where those years have them).');
+      else parts.push(nfmt(fleetCruiseCount())+' cruise tracks for '+S.year+' (R2R, NCEI, and JASADCP where that year has them).');
       const c=S.tracksFC?S.tracksFC.features.length:0;
       if(lsrc.state==='loading')parts.push('Loading matched cruise lines...');
       else if(lsrc.state==='failed'){parts.push('Matched cruise lines unavailable. Retry.');retry.push('lines');incomplete=true}
@@ -1402,9 +1413,9 @@
   function candidateRecs(){
     if(S.box){
       const rows=S.boxResult&&Array.isArray(S.boxResult.rows)?S.boxResult.rows:[];
-      return rows.slice();
+      return fleetRecs(rows);
     }
-    return (S.trkRecs||[]).slice();
+    return fleetRecs(S.trkRecs);
   }
   const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
   function csvLine(rec){
@@ -3033,6 +3044,17 @@
       RVh('th',{scope:'col'},'Links')
     )));
     const tb=RVh('tbody');
+    /* The stored dates string is the range plus a cruise title. Keep the range on one line.
+       The title wraps, so one long title does not stretch the column past the panel. */
+    const dateNodes=(dates)=>{
+      const text=String(dates||'');
+      const m=text.match(/^(\d{4}-\d{2}-\d{2}(?: to \d{4}-\d{2}-\d{2})?)/);
+      if(!m)return text;
+      const rest=text.slice(m[0].length).replace(/^\s+/,'').replace(/^[·•]\s*/,'');
+      const nodes=[RVh('span',{class:'mp-cruise-when'},m[0])];
+      if(rest)nodes.push(RVh('span',{class:'mp-cruise-note'},rest));
+      return nodes;
+    };
     for(const rec of page){
       const shipName=vesselName(rec)||rec.v||'';
       const ship=VID.test(rec.v||'')?RVh('a',{href:'vessels/'+encodeURIComponent(rec.v)+'.html'},shipName||rec.v):RVh('span',null,shipName||'');
@@ -3043,19 +3065,20 @@
       });
       const cell=(k,node)=>RVh('td',null,RVh('span',{class:'mp-cruise-k'},k),node);
       const idText=rec.id||'Cruise track';
-      const cruise=rec.note?RVh('span',null,idText,RVh('span',{class:'d-block small text-body-secondary','data-approx':'1'},rec.note)):idText;
+      const idNode=RVh('span',{class:'mp-cruise-id'},idText);
+      const cruise=rec.note?RVh('span',null,idNode,RVh('span',{class:'d-block small text-body-secondary','data-approx':'1'},rec.note)):idNode;
       const rowAttrs={'data-cruise':rec.id||'','data-vessel':rec.v||'','data-src':rec.src||''};
       if(rec.note)rowAttrs['data-approx']='1';
       tb.append(RVh('tr',rowAttrs,
         cell('Cruise',cruise),
-        cell('Ship',ship),
-        cell('Dates',rec.dates||''),
+        cell('Ship',RVh('span',{class:'mp-cruise-ship'},ship)),
+        cell('Dates',dateNodes(rec.dates||'')),
         cell('Source',sourceShort(rec.src)),
         cell('Links',links)
       ));
     }
     table.append(tb);
-    body.push(table);
+    body.push(RVh('div',{class:'mp-cruise-scroll'},table));
     body.push(RVh('p',{class:'small text-body-secondary mb-1','data-box-page':'1'},'Showing '+page.length.toLocaleString('en-US')+' of '+n.toLocaleString('en-US')+'.'));
     if(page.length<n){
       const more=RVh('div',{class:'d-flex flex-wrap gap-1'});
@@ -3574,7 +3597,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

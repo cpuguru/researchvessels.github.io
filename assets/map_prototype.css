@@ -35,6 +35,8 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-layers.mp-shut,.mp-legend.mp-shut{display:none}
 .mp-fleet{min-width:0}
 .mp-fleet legend{float:none;width:auto;padding:0;font-size:.875rem;line-height:1.3}
+/* The basemap switch stays disabled because that layer is always on. Its label stays the normal text color. */
+#ly-base:disabled ~ .form-check-label{color:var(--bs-body-color);opacity:1}
 .mp-layers-body{display:none}
 .mp-layers.mp-open .mp-layers-body{display:block}
 .mp-pop-head{position:sticky;top:0;z-index:1;background:var(--bs-body-bg);padding-bottom:.15rem}
@@ -78,8 +80,14 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-sort thead,.mp-cruise-sort tr{display:flex;flex-wrap:wrap;gap:.35rem}
 .mp-cruise-sort th{display:block;padding:0;border:0;font-weight:inherit;text-align:left;background:transparent}
 .mp-cruise-sort [aria-sort=ascending],.mp-cruise-sort [aria-sort=descending]{font-weight:600}
-.mp-cruise-table{width:100%;border-collapse:collapse}
-.mp-cruise-table th,.mp-cruise-table td{padding:.2rem .35rem;vertical-align:top;overflow-wrap:anywhere}
+.mp-cruise-scroll{overflow:visible}
+.mp-cruise-table{width:max-content;min-width:100%;border-collapse:collapse}
+.mp-cruise-table th,.mp-cruise-table td{padding:.15rem .2rem;vertical-align:top}
+.mp-cruise-table th{white-space:nowrap}
+.mp-cruise-id{white-space:nowrap}
+.mp-cruise-ship{display:block;max-width:4.25rem}
+.mp-cruise-when{white-space:nowrap}
+.mp-cruise-note{display:block;max-width:12rem}
 .mp-cruise-k{display:none}
 @media (max-width:767.98px){
   .mp-viewport{height:auto;min-height:0}
@@ -96,8 +104,9 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-corner{left:.4rem;right:auto;bottom:3.75rem;top:.4rem;width:min(15rem,calc(100% - 3.6rem));font-size:.8rem}
   .mp-active{white-space:normal;overflow:visible;font-size:.8rem;max-width:100%;border-radius:.5rem}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
-  .mp-panel-body{overflow-x:hidden}
+  .mp-panel-body{overflow-x:auto}
   .mp-cruise-k{display:block;font-size:.7rem;color:var(--bs-secondary-color)}
+  .mp-cruise-id,.mp-cruise-when{white-space:normal}
   .mp-cruise-table,.mp-cruise-table tbody,.mp-cruise-table tr,.mp-cruise-table td{display:block;width:100%}
   .mp-cruise-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .mp-cruise-table tr{padding:.35rem 0;border-top:1px solid var(--bs-border-color)}
