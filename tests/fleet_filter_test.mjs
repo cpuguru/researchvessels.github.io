@@ -387,6 +387,24 @@ const MEM=`(()=>{
 })()`;
 let mem=await ev(MEM);
 ok('the UNOLS membership is exactly the ships with a UNOLS schedule link and a UNOLS class, and leaves out unverified class letters',mem&&mem.same&&mem.n===15&&mem.hasAtlantis&&mem.hasSharp&&mem.hasSikuliaq&&mem.hasLangseth&&mem.omitsHealy&&mem.healyScheduled&&mem.omitsPointSur&&mem.omitsEndeavor&&mem.omitsHatteras&&mem.omitsCarson&&mem.omitsKnorr&&mem.label==='UNOLS fleet'&&mem.opts[0]&&mem.opts[0].v===''&&mem.opts[0].t==='All fleets'&&mem.opts.some(o=>o.v==='unols'&&o.t==='UNOLS fleet (15)'),{n:mem&&mem.n,same:mem&&mem.same,opts:mem&&mem.opts,missing:mem&&mem.rule.filter(id=>!mem.ids.includes(id)),extra:mem&&mem.ids.filter(id=>!mem.rule.includes(id))});
+ok('membership ids are unols then the owner and operator groups',fileJson.memberships.map(m=>m.id).join()==='unols,navy,noaa,soi,uscg,nsf');
+for(const gid of ['navy','noaa','soi','uscg','nsf']){
+  await navFleet('fleet.html?fleet='+gid,3000);
+  s=await ev(STATE);
+  const view=await ev(`(()=>{
+    const gid=${JSON.stringify(gid)};
+    const file=window.RV_FLEETS;
+    const ids=Object.keys(file.vessels||{}).filter(id=>Array.isArray(file.vessels[id])&&file.vessels[id].indexOf(gid)>=0);
+    const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));
+    const cmp=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id).localeCompare(String(b.id));
+    const exp=ids.map(id=>byId[id]).filter(Boolean).sort(cmp).map(v=>v.id);
+    const rows=[...document.querySelectorAll('#rows tr')].map(tr=>tr.getAttribute('data-id'));
+    const mem=file.memberships.find(m=>m.id===gid)||{};
+    const opt=[...document.getElementById('fleet').options].find(o=>o.value===gid);
+    return {rows,exp,same:rows.join()===exp.join(),n:rows.length,known:ids.length,opt:opt&&opt.textContent,label:mem.label,desc:mem.description,note:document.getElementById('fleetNote')?.textContent,kpi:document.querySelector('#kpis .rv-stat')?.textContent,live:document.getElementById('shipLive')?.textContent};
+  })()`);
+  ok('?fleet='+gid+' lists that membership from the data file',s&&view&&s.fleet===gid&&s.org==='all'&&s.url.fleet===gid&&s.url.org==='all'&&!s.url.role&&view.same&&view.n===view.known&&view.n>0&&view.kpi===String(view.n)&&view.opt===view.label+' ('+view.n+')'&&view.note===view.desc&&view.live===Number(view.n).toLocaleString()+' ships ('+view.label+')',{gid,n:view&&view.n,known:view&&view.known,opt:view&&view.opt,live:view&&view.live,url:s&&s.url});
+}
 await navFleet('fleet.html?role=operator&org=all&fleet=unols',3000);
 s=await ev(STATE);
 const opView=await ev(`(()=>{const rows=[...document.querySelectorAll('#rows tr')];const kpis=[...document.querySelectorAll('#kpis .rv-stat')].map(n=>n.textContent);const bars=[...document.querySelectorAll('#bars .rv-fbar')].map(b=>b.getAttribute('aria-label'));const y2000=(bars.find(l=>l&&l.indexOf('2000:')===0)||'').match(/: (\\d+)/);const byId=Object.fromEntries(RV.vessels().map(v=>[v.id,v]));const ids=${JSON.stringify(mem?mem.ids:[])};const cmp=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true})||String(a.id).localeCompare(String(b.id));const exp=ids.map(id=>byId[id]).filter(Boolean).sort(cmp);return {ids:rows.map(tr=>tr.getAttribute('data-id')),orgs:rows.map(tr=>(tr.querySelector('[data-org]')||{}).textContent||''),expIds:exp.map(v=>v.id),expOrgs:exp.map(v=>v.operator||''),heads:[...document.querySelectorAll('#shipHead th')].map(th=>th.textContent),cap:document.getElementById('shipCap')?.textContent,note:document.getElementById('fleetNote')?.textContent,noteHidden:document.getElementById('fleetNote')?.hidden,kpis,y2000:y2000?+y2000[1]:-1,bars:bars.length,tools:document.getElementById('shipTools')?.hidden===false,pager:document.getElementById('shipPager')?.hidden}})()`);
