@@ -3,12 +3,15 @@
 
 UNOLS (mfp.us) and NOAA OMAO (moms.omao.noaa.gov) pages embed a JSON array of
 CruiseApplicationViewModel records. Aircraft names are skipped. Unmatched ships
-keep asset.id null. No reuse terms are stated; source credited with a link.
+keep asset.id null. Names that hit more than one directory record stay unmatched
+unless listed in data/sources/schedules/mfp_us_aliases.json. No reuse terms are
+stated; source credited with a link.
 
     python3 tools/import_schedule_mfp.py
     python3 tools/import_schedule_mfp.py --check
     python3 tools/import_schedule_mfp.py --self-test
     python3 tools/import_schedule_mfp.py --offline DIR
+    python3 tools/import_schedule_mfp.py --remap-staging
 
 Offline DIR expects unols.html and noaa.html (or unols_data.json / noaa_data.json).
 Stdlib only. Not a CI step.
@@ -18,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import schedules_lib as S
@@ -27,6 +31,7 @@ UNOLS_URL = "https://www.mfp.us/programme/gridtimeline"
 NOAA_URL = "https://moms.omao.noaa.gov/programme/gridtimeline"
 STAGING = Path("data/sources/schedules/mfp_entries.json")
 STATE = Path("data/sources/schedule_state.json")
+ALIASES = Path("data/sources/schedules/mfp_us_aliases.json")
 MFP_PAGE = "https://www.mfp.us/"
 
 
@@ -52,7 +57,30 @@ def stored_entries(root: Path) -> list:
     return list((S.load_json(path).get("entries") or []))
 
 
-def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str, locale: str | None = None) -> tuple[dict | None, dict | None]:
+def load_aliases(root: Path, valid_ids: set[str]) -> dict:
+    path = root / ALIASES
+    doc = S.load_json(path) if path.exists() else {"ships": []}
+    ships = {}
+    for row in doc.get("ships") or []:
+        key = S.norm_ship_name(row.get("name") or "")
+        if not key:
+            continue
+        vid = row.get("id")
+        if vid is not None and vid not in valid_ids:
+            raise ValueError("alias id is not in the vessel directory: " + str(vid))
+        ships[key] = {"name": row.get("name") or "", "id": vid, "note": row.get("note") or ""}
+    return ships
+
+
+def resolve_ship(name: str, idx: dict, aliases: dict) -> tuple[str | None, str]:
+    key = S.norm_ship_name(name or "")
+    if key in aliases:
+        vid = aliases[key].get("id")
+        return vid, "reviewed_alias" if vid else "reviewed non-match"
+    return S.match_ship_name(name or "", idx)
+
+
+def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str, locale: str | None = None, aliases: dict | None = None) -> tuple[dict | None, dict | None]:
     names = S.mfp_ship_names(row)
     name = names[0] if names else None
     if name and S.looks_like_aircraft(name):
@@ -70,7 +98,7 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
     status, funding = S.mfp_status(fund_disp, start, end)
     if agency:
         funding["agency"] = agency
-    ship_id, reason = S.match_ship_name(name or "", idx)
+    ship_id, reason = resolve_ship(name or "", idx, aliases or {})
     plat_id, plat_reason = (None, "")
     asset_type = "ship"
     asset_id = ship_id
@@ -93,7 +121,7 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
     title = S.clean_text(row.get("N") or (row.get("z") or {}).get("Name"), 300)
     pi = S.clean_text(row.get("k"), 160)
     inst = S.match_institution(row.get("j") or "", idx)
-    eid = "mfp:" + programme + ":" + str(app_id or title or start)
+    eid = S.mfp_row_id(programme, app_id, title, start, asset_id, name, kind)
     extra = {}
     if asset_type == "platform" and asset_id:
         extra["parent_entry_id"] = None
@@ -135,7 +163,8 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
     return entry, unmatched
 
 
-def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url):
+def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url, aliases=None):
+    aliases = aliases or {}
     entries = []
     unmatched = []
     skipped = []
@@ -145,7 +174,7 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url):
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            entry, note = row_entry(row, programme, idx, retrieved, url, locale=locale)
+            entry, note = row_entry(row, programme, idx, retrieved, url, locale=locale, aliases=aliases)
             if note and note.get("asset_type") == "aircraft":
                 skipped.append(note)
                 continue
@@ -168,8 +197,63 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url):
     return entries, unique, skipped
 
 
+def remap_staging(root: Path, check: bool) -> int:
+    idx = S.directory_indexes(root)
+    aliases = load_aliases(root, set(idx["names"]))
+    path = root / STAGING
+    doc = S.load_json(path)
+    entries = list(doc.get("entries") or [])
+    unmatched = []
+    changed = 0
+    for entry in entries:
+        asset = entry.get("asset")
+        if not isinstance(asset, dict):
+            continue
+        name = asset.get("name_as_published") or ""
+        new_id, reason = resolve_ship(name, idx, aliases)
+        if new_id != asset.get("id"):
+            changed += 1
+            if not check:
+                asset["id"] = new_id
+        qid = S.qualify_legacy_mfp_id(entry)
+        if qid != entry.get("id"):
+            changed += 1
+            if not check:
+                entry["id"] = qid
+        if new_id is None and name:
+            unmatched.append(
+                {
+                    "source": SOURCE_ID,
+                    "asset_type": asset.get("type") or "ship",
+                    "name_as_published": name,
+                    "reason": reason,
+                    "programme": str(entry.get("id") or "").split(":")[1] if str(entry.get("id") or "").count(":") >= 2 else None,
+                }
+            )
+    unique = []
+    seen_u = set()
+    for row in unmatched:
+        key = (row.get("name_as_published"), row.get("reason"))
+        if key in seen_u:
+            continue
+        seen_u.add(key)
+        unique.append(row)
+    if check:
+        print("mfp remap-staging would change", changed, "asset ids")
+        return S.EXIT_CHANGED if changed else S.EXIT_NOCHANGE
+    doc["entries"] = [S.compact_entry(e) for e in entries]
+    doc["unmatched"] = unique
+    counts = doc.get("counts") or {}
+    counts["unmatched"] = len(unique)
+    doc["counts"] = counts
+    S.write_json(path, doc)
+    print("mfp remap-staging changed", changed, "asset ids,", len(unique), "unmatched names")
+    return 0
+
+
 def run(root: Path, offline: Path | None, check: bool) -> int:
     idx = S.directory_indexes(root)
+    aliases = load_aliases(root, set(idx["names"]))
     if offline:
         unols = load_offline(offline, "unols", UNOLS_URL)
         noaa = load_offline(offline, "noaa", NOAA_URL)
@@ -182,15 +266,28 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         state["sources"].get("mfp_noaa"), noaa
     )
     old = stored_entries(root)
-    if check and cheap:
+    old_qualified = []
+    id_rewrites = 0
+    for entry in old:
+        qid = S.qualify_legacy_mfp_id(entry)
+        if qid != entry.get("id"):
+            id_rewrites += 1
+            row = deepcopy(entry)
+            row["id"] = qid
+            old_qualified.append(row)
+        else:
+            old_qualified.append(entry)
+    if check and cheap and id_rewrites == 0:
         S.print_check_report(SOURCE_ID, unols, True, {"counts": {"added": 0, "changed": 0, "removed": 0, "removed_future": 0, "old": len(old), "new": len(old)}})
         return S.EXIT_NOCHANGE
     unols_rows = programme_rows(unols)
     noaa_rows = programme_rows(noaa)
-    entries, unmatched, skipped = collect(unols_rows, noaa_rows, idx, retrieved, unols["url"], noaa["url"])
+    entries, unmatched, skipped = collect(
+        unols_rows, noaa_rows, idx, retrieved, unols["url"], noaa["url"], aliases=aliases
+    )
     if not check:
-        entries = S.apply_removed_future(old, entries)
-    diff = S.diff_entries(old, entries)
+        entries = S.apply_removed_future(old_qualified, entries)
+    diff = S.diff_entries(old_qualified, entries)
     counts = {
         "unols": len(unols_rows),
         "noaa": len(noaa_rows),
@@ -221,13 +318,60 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
     return 0
 
 
+def self_test() -> int:
+    checks = []
+
+    def ok(name, pred, info=None):
+        checks.append((name, bool(pred), info))
+        print(("ok " if pred else "FAIL ") + name + ((" " + str(info)) if info and not pred else ""))
+
+    idx = {
+        "by_name": {
+            "atlantis": ["MV-0112", "MV-0288"],
+            "atlantic explorer": ["MV-0110", "MV-1316"],
+            "sikuliaq": ["MV-0988"],
+        },
+        "aliases": {},
+    }
+    aliases = {
+        "atlantis": {"id": "MV-0112"},
+        "atlantic explorer": {"id": "MV-0110"},
+    }
+    vid, reason = resolve_ship("RV Atlantis", idx, aliases)
+    ok("reviewed Atlantis alias is WHOI", vid == "MV-0112" and reason == "reviewed_alias")
+    vid, reason = resolve_ship("Atlantic Explorer", idx, aliases)
+    ok("reviewed Atlantic Explorer alias is BIOS", vid == "MV-0110" and reason == "reviewed_alias")
+    vid, reason = resolve_ship("R/V Sikuliaq", idx, aliases)
+    ok("unique names still match without an alias", vid == "MV-0988" and reason == "unique_name")
+    vid, reason = resolve_ship("RV Rachel Carson", idx, {"rachel carson": {"id": None}})
+    ok("explicit null alias stays unmatched", vid is None and reason == "reviewed non-match")
+    vid, reason = resolve_ship("Oceanographer", idx, aliases)
+    ok("unlisted colliding names stay unmatched", vid is None and reason == "no unique directory name")
+    a = S.mfp_row_id("unols", None, None, "2026-12-12", "MV-0690", "RV Neil Armstrong", "maintenance")
+    b = S.mfp_row_id("unols", None, None, "2026-12-12", "MV-0923", "RV Savannah", "standby")
+    ok("same date two ships are two ids", a != b and a.endswith(":MV-0690:maintenance") and b.endswith(":MV-0923:standby"))
+    ok("numeric cruise application id is unchanged", S.mfp_row_id("unols", 7788, "Outreach", "2027-04-19", "MV-1063", "T") == "mfp:unols:7788")
+    fails = [n for n, p, _ in checks if not p]
+    if fails:
+        print("SELF-TEST FAILED: " + ", ".join(fails))
+        return S.EXIT_ERROR
+    return S.self_test()
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Import MFP UNOLS and NOAA programme pages")
     S.add_common_args(parser)
+    parser.add_argument(
+        "--remap-staging",
+        action="store_true",
+        help="re-join stored mfp_entries.json through the reviewed US alias table; do not fetch",
+    )
     args = parser.parse_args(argv)
     if args.self_test:
-        return S.self_test()
+        return self_test()
     try:
+        if args.remap_staging:
+            return remap_staging(Path(args.root), args.check)
         return run(Path(args.root), Path(args.offline) if args.offline else None, args.check)
     except Exception as exc:
         print("mfp import error:", exc, file=sys.stderr)

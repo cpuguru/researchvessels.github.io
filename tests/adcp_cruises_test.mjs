@@ -141,7 +141,8 @@ const recent=await t.waitEv(`(()=>{
   return {uh,oxHas:ox?/UHDAS/.test(ox.textContent):null};
 })()`,{timeout:40000});
 ok('map recent cruises add UHDAS raw links beside R2R and leave Okeanos without one',
-  recent&&recent.uh.length>=2&&recent.uh.every(l=>l.t==='UHDAS raw (R2R)'&&l.target==='_blank'&&l.rel==='noopener'&&l.h.startsWith('https://www.rvdata.us/search/cruise/'))
+  recent&&recent.uh.length>=2&&recent.uh.every(l=>l.t==='UHDAS raw (R2R)'&&l.target==='_blank'&&l.rel==='noopener'
+    &&(l.h.startsWith('https://www.rvdata.us/search/cruise/')||l.h.startsWith('https://service.rvdata.us/data/cruise/')))
   &&recent.oxHas===false,
   recent);
 

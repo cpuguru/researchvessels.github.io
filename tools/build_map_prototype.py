@@ -315,7 +315,13 @@ def build():
         # Cruise info: compiled schedule index (next and most recent entry).
         sc = sched.get(vid)
         if sc:
-            pick = lambda e: [fold(e.get("title")), e.get("start") or "", e.get("end") or "", e.get("status") or ""]
+            pick = lambda e: [
+                fold(e.get("title")),
+                e.get("start") or "",
+                e.get("end") or "",
+                e.get("status") or "",
+                fold(e.get("entry_kind")),
+            ]
             row["sc"] = {"n": sc.get("n", 0),
                          "next": [pick(e) for e in (sc.get("next") or [])[:2]],
                          "recent": [pick(e) for e in (sc.get("recent") or [])[:2]]}
@@ -708,6 +714,14 @@ def self_test() -> int:
     bogus = "0" * 10 if js_v != "0" * 10 else "1" * 10
     check("a stale js query is not a fresh page", page.replace(js_url, f'src="assets/map_prototype.js?v={bogus}"', 1) != page)
     data = build()
+    ae = next((r for r in data["v"] if r.get("id") == "MV-0110"), None)
+    ae_sc = (ae or {}).get("sc") or {}
+    ae_rows = (ae_sc.get("next") or []) + (ae_sc.get("recent") or [])
+    check(
+        "Atlantic Explorer schedule pointers include entry kind",
+        bool(ae_rows)
+        and all(isinstance(e, list) and len(e) >= 5 and (e[0] or e[4]) for e in ae_rows),
+    )
     c = data["meta"]["counts"]
     check("directory count is vessels minus platform aliases", c["directory"] == c["vessels_json_records"] - c["platform_aliases"])
     check("every row has a valid recency", all(r["r"] in ("r", "s", "n") for r in data["v"]))

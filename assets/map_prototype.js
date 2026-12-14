@@ -192,7 +192,7 @@
       else o.r='n';
       if(Array.isArray(r.h)&&okLL(r.h[0],r.h[1]))o.h={lon:r.h[0],lat:r.h[1],name:plain(r.h[2],120)};
       if(r.sc&&typeof r.sc==='object'){
-        const e=x=>Array.isArray(x)?{t:plain(x[0],200),a:DAY.test(String(x[1]))?String(x[1]):'',b:DAY.test(String(x[2]))?String(x[2]):'',st:plain(x[3],20)}:null;
+        const e=x=>Array.isArray(x)?{t:plain(x[0],200),a:DAY.test(String(x[1]))?String(x[1]):'',b:DAY.test(String(x[2]))?String(x[2]):'',st:plain(x[3],20),k:plain(x[4],40)}:null;
         o.sc={n:Number.isInteger(r.sc.n)?r.sc.n:0,next:(r.sc.next||[]).map(e).filter(Boolean),recent:(r.sc.recent||[]).map(e).filter(Boolean)};
       }
       if(r.r2r&&typeof r.r2r==='object'&&Array.isArray(r.r2r.last)){
@@ -623,7 +623,7 @@
     /* Cruises */
     const cr=[];
     if(o.sc){
-      const line=(lbl,e)=>{const when=[e.a?fmtDay(e.a)+(e.b&&e.b!==e.a?' to '+fmtDay(e.b):''):'date not published',e.st].filter(Boolean).join(', ');return RVh('li',null,RVh('span',{class:'text-body-secondary'},lbl+': '),(e.t||'Untitled entry')+' ('+when+')')};
+      const line=(lbl,e)=>{const when=[e.a?fmtDay(e.a)+(e.b&&e.b!==e.a?' to '+fmtDay(e.b):''):'date not published',e.st].filter(Boolean).join(', ');const title=e.t||e.k||'entry';return RVh('li',null,RVh('span',{class:'text-body-secondary'},lbl+': '),title+' ('+when+')')};
       const items=[...o.sc.next.map(e=>line('Next',e)),...o.sc.recent.slice(0,1).map(e=>line('Latest',e))];
       if(items.length)cr.push(RVh('ul',{class:'small ps-3 mb-1'},items));
       cr.push(RVh('p',{class:'small mb-1'},RVh('a',{href:'schedule.html?ship='+encodeURIComponent(o.id)},'All '+o.sc.n.toLocaleString('en-US')+' schedule entries')));

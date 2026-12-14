@@ -239,6 +239,13 @@ const doSearch=async q=>{await ev(`(()=>{const i=document.getElementById('mp-q')
 const s1=await doSearch('Hugh R. Sharp');ok('search by name',s1.title==='Hugh R. Sharp',s1);
 ok('result list closes after a pick',await ev(`document.getElementById('mp-results').hidden&&document.getElementById('mp-q').getAttribute('aria-expanded')==='false'`));
 ok('schedule entries never show an empty date',!/\(,/.test(await ev(`document.getElementById('mp-panel-body').textContent`)));
+const untitledPack=(posPack.v||[]).filter(r=>((r.sc&&r.sc.next)||[]).concat((r.sc&&r.sc.recent)||[]).some(e=>Array.isArray(e)&&!e[0]));
+ok('schedule pointers store entry kind when title is empty',untitledPack.length>0&&untitledPack.every(r=>((r.sc.next||[]).concat(r.sc.recent||[])).every(e=>e[0]||e[4])),untitledPack.length);
+const aeSearch=await doSearch('Atlantic Explorer');
+const aePanel=await ev(`(()=>{const body=document.getElementById('mp-panel-body');return {title:document.getElementById('mp-panel-title').textContent,text:body?body.textContent:'',untitled:/Untitled entry/.test(body?body.textContent:''),standby:/standby/.test(body?body.textContent:'')}})()`);
+ok('Atlantic Explorer panel uses entry kind, not Untitled entry',aeSearch.title==='Atlantic Explorer'&&aePanel&&aePanel.standby&&!aePanel.untitled,aePanel);
+await shot('map_schedule_kind_popup.png',false);
+await ev(`void ${P}.closePanel()`);
 await shot('03_search_panel_sharp.png',false);
 const s2=await doSearch('9388443');ok('search by IMO',s2.title==='Hugh R. Sharp',s2);
 const s3=await doSearch('367063060');ok('search by MMSI',s3.title==='Hugh R. Sharp',s3);
