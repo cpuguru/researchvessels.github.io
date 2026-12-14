@@ -667,7 +667,7 @@ def print_check_report(source_id: str, fetched: dict | None, cheap: bool, diff: 
     if extra:
         report.update(extra)
     print(json.dumps(report, ensure_ascii=True, indent=2))
-    if cheap:
+    if cheap and not (diff and diff_changed(diff)):
         print(source_id + ": no change (etag / Last-Modified / sha256 match)")
         return
     if not diff:

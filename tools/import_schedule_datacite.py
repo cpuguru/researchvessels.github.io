@@ -25,7 +25,11 @@ Stdlib only. Not a CI step.
 --check fetches (or reads the offline dir), compares the SHA-256 of the
 canonical attribute list in data/sources/schedule_state.json, and prints an
 entry diff. It does not write site data or the state file. Exit 0 means no
-entry-level change. Exit 10 means the entry list changed.
+entry-level change. Exit 10 means the entry list changed. A matching SHA-256
+still exits 10 when the selected rows change, including when a cruise is now
+in the R2R schedule ingest or the R2R cruise files. Check keeps the same rows
+a write would keep: a row now on R2R is dropped, and a future row that leaves
+DataCite stays as cancelled.
 """
 from __future__ import annotations
 
@@ -447,18 +451,16 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     chosen, skipped, counts = classify(parsed, known_dois, known_cids)
     entries, unmatched = entries_from(chosen, idx, aliases, retrieved)
     old = stored_entries(root)
+    # Check and write select the same rows. A future row that leaves DataCite
+    # stays cancelled. A row the R2R ingest now carries is dropped, not cancelled.
+    old_for_keep = drop_now_on_r2r(old, known_dois, known_cids)
+    entries = S.apply_removed_future(old_for_keep, entries)
     counts["entries"] = len(entries)
     counts["unmatched_vessels"] = len(unmatched)
     counts["datacite_records"] = len(items)
-    if not check:
-        old_for_keep = drop_now_on_r2r(old, known_dois, known_cids)
-        entries = S.apply_removed_future(old_for_keep, entries)
-        counts["entries"] = len(entries)
     diff = S.diff_entries(old, entries)
     if check:
         S.print_check_report(SOURCE_ID, signal, cheap, diff, {"counts": counts})
-        if cheap:
-            return S.EXIT_NOCHANGE
         return S.EXIT_CHANGED if S.diff_changed(diff) else S.EXIT_NOCHANGE
     write_staging(root, entries, unmatched, skipped, retrieved, counts, signal)
     print(
@@ -588,6 +590,100 @@ def self_test() -> int:
         third = import_items(root, extra, True, idx=idx, aliases=aliases)
         ok("check exits 10 when a cruise is added", third == S.EXIT_CHANGED)
         ok("changed check still does not write", (root / STAGING).read_text(encoding="utf-8") == staging)
+
+        import contextlib
+        import io
+
+        import check_schedules
+
+        def check_report(payload):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = import_items(root, payload, True, idx=idx, aliases=aliases)
+            text = buf.getvalue()
+            report, _end = json.JSONDecoder().raw_decode(text[text.find("{") :])
+            return code, report, text.strip().splitlines()[-1]
+
+        future_item = _item("10.7284/999999", "FUT1", "RV Atlantis", "2027-04-01", "2027-04-10", abstract="Future leg")
+        gone_item = _item("10.7284/999997", "GONE1", "RV Atlantis", "2027-08-01", "2027-08-05", abstract="Leaves DataCite")
+        with_future = items + [future_item, gone_item]
+        wrote_future = import_items(root, with_future, False, idx=idx, aliases=aliases)
+        staging_future = (root / STAGING).read_text(encoding="utf-8")
+        state_future = (root / STATE).read_text(encoding="utf-8")
+        same_future, _same_report, _same_line = check_report(with_future)
+        ok("future cruises write", wrote_future == 0)
+        ok("unchanged payload that includes a future cruise exits 0", same_future == S.EXIT_NOCHANGE)
+        r2r_doc = json.loads((root / R2R_STAGING).read_text(encoding="utf-8"))
+        r2r_doc["entries"].append(
+            {
+                "id": "r2r:FUT1",
+                "r2r_cruise_id": "FUT1",
+                "project": "10.7284/999999",
+                "source": {"type": "r2r", "url": "https://www.rvdata.us/search/cruise/FUT1"},
+            }
+        )
+        S.write_json(root / R2R_STAGING, r2r_doc)
+        known_code, known_report, known_line = check_report(with_future)
+        known_diff = known_report["diff"]
+        known_changed = [row["id"] for row in known_diff["changed"]]
+        ok(
+            "check exits 10 when the payload is unchanged and the cruise is now on R2R",
+            known_code == S.EXIT_CHANGED and known_report.get("cheap_unchanged") is True,
+            known_line,
+        )
+        ok(
+            "check drops the row now on R2R instead of cancelling it",
+            "datacite:10.7284/999999" in known_diff["removed"] and "datacite:10.7284/999999" not in known_changed,
+            known_diff["counts"],
+        )
+        ok(
+            "identity check does not write",
+            (root / STAGING).read_text(encoding="utf-8") == staging_future and (root / STATE).read_text(encoding="utf-8") == state_future,
+        )
+        without_gone = items + [future_item]
+        gone_code, gone_report, _gone_line = check_report(without_gone)
+        gone_diff = gone_report["diff"]
+        gone_status = [row for row in gone_diff["changed"] if row["id"] == "datacite:10.7284/999997"]
+        ok(
+            "a future row that leaves DataCite is cancelled in check, and the R2R row stays removed",
+            gone_code == S.EXIT_CHANGED
+            and "datacite:10.7284/999999" in gone_diff["removed"]
+            and "datacite:10.7284/999997" not in gone_diff["removed"]
+            and gone_status
+            and gone_status[0]["to"]["status"] == "cancelled",
+            gone_diff["counts"],
+        )
+        for name, obj in (
+            ("vessels.json", []),
+            ("vessel_extra.json", {}),
+            ("vessel_status.json", {"vessels": {}}),
+            ("platforms.json", {"platforms": []}),
+            ("vans.json", {"vans": []}),
+            ("institutions.json", {"institutions": []}),
+            ("ports.json", {"ports": []}),
+        ):
+            S.write_json(root / "data" / name, obj)
+        offline = root / "offline"
+        offline.mkdir()
+        (offline / "datacite.json").write_text(json.dumps({"data": with_future}), encoding="utf-8")
+        sched_row = check_schedules.run_one("import_schedule_datacite.py", root, ["--offline", str(offline)])
+        ok(
+            "check_schedules reports the importer changed from the exit code",
+            sched_row["exit"] == S.EXIT_CHANGED
+            and check_schedules.combine([sched_row]) == S.EXIT_CHANGED
+            and "removed" in sched_row["summary"],
+            {"exit": sched_row["exit"], "summary": sched_row["summary"], "stderr": sched_row["stderr"]},
+        )
+        ok(
+            "check_schedules does not write",
+            (root / STAGING).read_text(encoding="utf-8") == staging_future,
+        )
+        import_items(root, with_future, False, idx=idx, aliases=aliases)
+        written = {entry["id"]: entry for entry in json.loads((root / STAGING).read_text(encoding="utf-8"))["entries"]}
+        ok(
+            "a real import drops the same R2R row and does not cancel it",
+            "datacite:10.7284/999999" not in written and written["datacite:10.7284/999997"]["status"] != "cancelled",
+        )
 
         future = build_entry(
             {"doi": "10.7284/999999", "cid": "FUT1", "vessel": "RV Atlantis", "start": "2027-04-01", "end": "2027-04-10", "abstract": ""},
