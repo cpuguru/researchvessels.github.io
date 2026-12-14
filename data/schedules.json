@@ -72,6 +72,16 @@
    "entries": 0,
    "unmatched": 0,
    "todo": "East Coast Van Pool Schedule CY PDFs are Gantt charts; text extraction is not reliable. No entries were invented. Revisit when a structured source exists."
+  },
+  {
+   "id": "datacite",
+   "file": "data/sources/schedules/datacite_entries.json",
+   "retrieved": "2026-12-14T20:44:52Z",
+   "license_note": "license not stated by R2R; source credited",
+   "entries": 60,
+   "unmatched": 2,
+   "todo": null,
+   "label": "R2R DataCite record"
   }
  ],
  "todos": [
@@ -369,18 +379,18 @@
   }
  ],
  "counts": {
-  "entries": 10510,
+  "entries": 10570,
   "years": 74,
-  "ships": 58,
+  "ships": 62,
   "vans": 7,
-  "unmatched": 7,
+  "unmatched": 9,
   "merged": 491,
   "by_asset_type": {
-   "ship": 10437,
+   "ship": 10497,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9186,
+   "cruise": 9246,
    "transit": 978,
    "deployment": 59,
    "van_transport": 13,
@@ -391,7 +401,7 @@
    "port_period": 3
   },
   "by_status": {
-   "completed": 10343,
+   "completed": 10403,
    "confirmed": 42,
    "planned": 122,
    "cancelled": 3
@@ -664,10 +674,10 @@
   },
   {
    "year": "1987",
-   "n": 31,
+   "n": 32,
    "file": "data/schedules/1987.json",
    "by_asset_type": {
-    "ship": 31
+    "ship": 32
    }
   },
   {
@@ -680,58 +690,58 @@
   },
   {
    "year": "1989",
-   "n": 26,
+   "n": 32,
    "file": "data/schedules/1989.json",
    "by_asset_type": {
-    "ship": 26
+    "ship": 32
    }
   },
   {
    "year": "1990",
-   "n": 31,
+   "n": 36,
    "file": "data/schedules/1990.json",
    "by_asset_type": {
-    "ship": 31
+    "ship": 36
    }
   },
   {
    "year": "1991",
-   "n": 27,
+   "n": 30,
    "file": "data/schedules/1991.json",
    "by_asset_type": {
-    "ship": 27
+    "ship": 30
    }
   },
   {
    "year": "1992",
-   "n": 40,
+   "n": 45,
    "file": "data/schedules/1992.json",
    "by_asset_type": {
-    "ship": 40
+    "ship": 45
    }
   },
   {
    "year": "1993",
-   "n": 31,
+   "n": 35,
    "file": "data/schedules/1993.json",
    "by_asset_type": {
-    "ship": 31
+    "ship": 35
    }
   },
   {
    "year": "1994",
-   "n": 40,
+   "n": 44,
    "file": "data/schedules/1994.json",
    "by_asset_type": {
-    "ship": 40
+    "ship": 44
    }
   },
   {
    "year": "1995",
-   "n": 41,
+   "n": 42,
    "file": "data/schedules/1995.json",
    "by_asset_type": {
-    "ship": 41
+    "ship": 42
    }
   },
   {
@@ -792,10 +802,10 @@
   },
   {
    "year": "2003",
-   "n": 157,
+   "n": 159,
    "file": "data/schedules/2003.json",
    "by_asset_type": {
-    "ship": 157
+    "ship": 159
    }
   },
   {
@@ -873,10 +883,10 @@
   },
   {
    "year": "2013",
-   "n": 455,
+   "n": 456,
    "file": "data/schedules/2013.json",
    "by_asset_type": {
-    "ship": 451,
+    "ship": 452,
     "van": 4
    }
   },
@@ -909,10 +919,10 @@
   },
   {
    "year": "2017",
-   "n": 426,
+   "n": 427,
    "file": "data/schedules/2017.json",
    "by_asset_type": {
-    "ship": 423,
+    "ship": 424,
     "van": 3
    }
   },
@@ -926,10 +936,10 @@
   },
   {
    "year": "2019",
-   "n": 431,
+   "n": 433,
    "file": "data/schedules/2019.json",
    "by_asset_type": {
-    "ship": 431
+    "ship": 433
    }
   },
   {
@@ -943,27 +953,27 @@
   },
   {
    "year": "2021",
-   "n": 365,
+   "n": 377,
    "file": "data/schedules/2021.json",
    "by_asset_type": {
-    "ship": 342,
+    "ship": 354,
     "van": 23
    }
   },
   {
    "year": "2022",
-   "n": 358,
+   "n": 359,
    "file": "data/schedules/2022.json",
    "by_asset_type": {
-    "ship": 358
+    "ship": 359
    }
   },
   {
    "year": "2023",
-   "n": 377,
+   "n": 385,
    "file": "data/schedules/2023.json",
    "by_asset_type": {
-    "ship": 377
+    "ship": 385
    }
   },
   {
@@ -976,19 +986,19 @@
   },
   {
    "year": "2025",
-   "n": 365,
+   "n": 368,
    "file": "data/schedules/2025.json",
    "by_asset_type": {
     "van": 19,
-    "ship": 346
+    "ship": 349
    }
   },
   {
    "year": "2026",
-   "n": 436,
+   "n": 437,
    "file": "data/schedules/2026.json",
    "by_asset_type": {
-    "ship": 430,
+    "ship": 431,
     "van": 6
    }
   },
@@ -1261,7 +1271,7 @@
    ]
   },
   "MV-0112": {
-   "n": 359,
+   "n": 360,
    "years": [
     "1997",
     "1999",
@@ -1392,6 +1402,68 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Collaborative Research: Drivers and Dynamics of Methane Seepage Along the US Atlantic Margin"
+    }
+   ]
+  },
+  "MV-0113": {
+   "n": 14,
+   "years": [
+    "1987",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "datacite:10.7284/906697",
+     "start": "1995-11-11",
+     "end": "1995-12-03",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities"
+    },
+    {
+     "id": "datacite:10.7284/906696",
+     "start": "1994-10-14",
+     "end": "1994-11-01",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities"
+    },
+    {
+     "id": "datacite:10.7284/906688",
+     "start": "1994-04-11",
+     "end": "1994-04-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise"
+    },
+    {
+     "id": "datacite:10.7284/906687",
+     "start": "1994-03-08",
+     "end": "1994-04-06",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise"
+    },
+    {
+     "id": "datacite:10.7284/906686",
+     "start": "1994-01-05",
+     "end": "1994-01-28",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Volcanic Growth Faults and the Origin of Pacific Abyssal Hills"
+    },
+    {
+     "id": "datacite:10.7284/906685",
+     "start": "1993-12-09",
+     "end": "1993-12-31",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities"
     }
    ]
   },
@@ -1611,7 +1683,8 @@
      "end": "2018-01-28",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "CB1083"
     },
     {
      "id": "r2r:CB1082",
@@ -1619,7 +1692,8 @@
      "end": "2017-11-16",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "CB1082"
     },
     {
      "id": "r2r:CB1072",
@@ -1627,7 +1701,8 @@
      "end": "2017-06-20",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "CB1072"
     },
     {
      "id": "r2r:CB1066",
@@ -1718,7 +1793,7 @@
    ]
   },
   "MV-0295": {
-   "n": 269,
+   "n": 270,
    "years": [
     "1981",
     "1995",
@@ -1795,7 +1870,7 @@
    ]
   },
   "MV-0309": {
-   "n": 420,
+   "n": 422,
    "years": [
     "2006",
     "2007",
@@ -2389,7 +2464,7 @@
    ]
   },
   "MV-0423": {
-   "n": 362,
+   "n": 363,
    "years": [
     "2006",
     "2007",
@@ -2574,8 +2649,33 @@
     }
    ]
   },
+  "MV-0523": {
+   "n": 2,
+   "years": [
+    "1992"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "datacite:10.7284/907012",
+     "start": "1992-12-15",
+     "end": "1992-12-17",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 43"
+    },
+    {
+     "id": "datacite:10.7284/907011",
+     "start": "1992-11-23",
+     "end": "1992-11-25",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 42"
+    }
+   ]
+  },
   "MV-0524": {
-   "n": 518,
+   "n": 519,
    "years": [
     "2002",
     "2003",
@@ -3122,7 +3222,7 @@
    ]
   },
   "MV-0677": {
-   "n": 247,
+   "n": 250,
    "years": [
     "1992",
     "1993",
@@ -3282,7 +3382,7 @@
    ]
   },
   "MV-0690": {
-   "n": 183,
+   "n": 184,
    "years": [
     "2015",
     "2016",
@@ -3535,7 +3635,8 @@
      "end": "2021-08-30",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "OC2108C"
     },
     {
      "id": "r2r:OC2108B",
@@ -3543,7 +3644,8 @@
      "end": "2021-08-25",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "OC2108B"
     }
    ]
   },
@@ -3787,7 +3889,7 @@
    "recent": []
   },
   "MV-0789": {
-   "n": 562,
+   "n": 565,
    "years": [
     "2007",
     "2008",
@@ -3905,7 +4007,7 @@
    ]
   },
   "MV-0812": {
-   "n": 360,
+   "n": 361,
    "years": [
     "2009",
     "2010",
@@ -4196,7 +4298,7 @@
    ]
   },
   "MV-0890": {
-   "n": 527,
+   "n": 529,
    "years": [
     "2008",
     "2009",
@@ -4893,7 +4995,7 @@
    ]
   },
   "MV-1063": {
-   "n": 271,
+   "n": 282,
    "years": [
     "1993",
     "1994",
@@ -5241,7 +5343,8 @@
      "end": "1972-12-29",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT55A"
     },
     {
      "id": "r2r:ELT55",
@@ -5249,7 +5352,8 @@
      "end": "1972-11-18",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT55"
     },
     {
      "id": "r2r:ELT54B",
@@ -5257,7 +5361,8 @@
      "end": "1972-09-07",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT54B"
     },
     {
      "id": "r2r:ELT54A",
@@ -5265,7 +5370,8 @@
      "end": "1972-08-23",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT54A"
     },
     {
      "id": "r2r:ELT54",
@@ -5273,7 +5379,8 @@
      "end": "1972-07-29",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT54"
     },
     {
      "id": "r2r:ELT53",
@@ -5281,7 +5388,8 @@
      "end": "1972-06-09",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "ELT53"
     }
    ]
   },
@@ -5325,7 +5433,8 @@
      "end": "1981-02-27",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3621"
     },
     {
      "id": "r2r:V3620",
@@ -5333,7 +5442,8 @@
      "end": "1981-02-10",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3620"
     },
     {
      "id": "r2r:V3619",
@@ -5341,7 +5451,8 @@
      "end": "1981-01-14",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3619"
     },
     {
      "id": "r2r:V3618",
@@ -5349,7 +5460,8 @@
      "end": "1980-12-17",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3618"
     },
     {
      "id": "r2r:V3617",
@@ -5357,7 +5469,8 @@
      "end": "1980-11-13",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3617"
     },
     {
      "id": "r2r:V3616",
@@ -5365,7 +5478,8 @@
      "end": "1980-10-08",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "V3616"
     }
    ]
   },
@@ -5408,7 +5522,8 @@
      "end": "1989-04-10",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC3005"
     },
     {
      "id": "r2r:RC3004",
@@ -5416,7 +5531,8 @@
      "end": "1989-04-03",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC3004"
     },
     {
      "id": "r2r:RC3003",
@@ -5424,7 +5540,8 @@
      "end": "1989-03-12",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC3003"
     },
     {
      "id": "r2r:RC3002",
@@ -5432,7 +5549,8 @@
      "end": "1989-02-08",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC3002"
     },
     {
      "id": "r2r:RC3001",
@@ -5440,7 +5558,8 @@
      "end": "1989-01-27",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC3001"
     },
     {
      "id": "r2r:RC2912",
@@ -5448,7 +5567,92 @@
      "end": "1989-01-05",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null
+     "title": null,
+     "cruise_id": "RC2912"
+    }
+   ]
+  },
+  "MV-1192": {
+   "n": 10,
+   "years": [
+    "1989",
+    "1990"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "datacite:10.7284/906988",
+     "start": "1990-07-23",
+     "end": "1990-07-27",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 19"
+    },
+    {
+     "id": "datacite:10.7284/906986",
+     "start": "1990-05-07",
+     "end": "1990-05-11",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 17"
+    },
+    {
+     "id": "datacite:10.7284/906984",
+     "start": "1990-03-17",
+     "end": "1990-03-21",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 15"
+    },
+    {
+     "id": "datacite:10.7284/906983",
+     "start": "1990-02-13",
+     "end": "1990-02-17",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 14"
+    },
+    {
+     "id": "datacite:10.7284/906979",
+     "start": "1989-09-21",
+     "end": "1989-09-24",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 10"
+    },
+    {
+     "id": "datacite:10.7284/906978",
+     "start": "1989-08-22",
+     "end": "1989-08-26",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 9"
+    }
+   ]
+  },
+  "MV-1193": {
+   "n": 2,
+   "years": [
+    "1990",
+    "1993"
+   ],
+   "next": [],
+   "recent": [
+    {
+     "id": "datacite:10.7284/907017",
+     "start": "1993-07-24",
+     "end": "1993-07-30",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 48"
+    },
+    {
+     "id": "datacite:10.7284/906990",
+     "start": "1990-11-17",
+     "end": "1990-11-20",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Hawaii Ocean Timeseries (HOT), Cruise 21"
     }
    ]
   }
@@ -5856,6 +6060,18 @@
    "asset_type": "van",
    "name_as_published": "NSF-GP",
    "reason": "no unique van id"
+  },
+  {
+   "source": "datacite",
+   "asset_type": "ship",
+   "name_as_published": "NOAAS Townsend Cromwell",
+   "reason": "no unique directory name"
+  },
+  {
+   "source": "datacite",
+   "asset_type": "ship",
+   "name_as_published": "RV Rachel Carson",
+   "reason": "no unique directory name"
   }
  ]
 }

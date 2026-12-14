@@ -90,6 +90,31 @@
    "chief_scientist": "Lonsdale, Peter"
   },
   {
+   "id": "datacite:10.7284/906686",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-01-05",
+   "end": "1994-01-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906686",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-09",
+   "title": "Volcanic Growth Faults and the Origin of Pacific Abyssal Hills",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HOT-051",
    "entry_kind": "cruise",
    "asset": {
@@ -331,6 +356,31 @@
    "chief_scientist": "Lukas, Roger"
   },
   {
+   "id": "datacite:10.7284/906687",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-03-08",
+   "end": "1994-04-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906687",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-11",
+   "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:EW9403",
    "entry_kind": "cruise",
    "asset": {
@@ -456,6 +506,31 @@
    "title": "Transit",
    "project": "10.7284/901278",
    "chief_scientist": "Orcutt, John"
+  },
+  {
+   "id": "datacite:10.7284/906688",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-04-11",
+   "end": "1994-04-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906688",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-12",
+   "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EW9405",
@@ -1406,6 +1481,31 @@
    "title": "Hawaii Ocean Timeseries (HOT), Cruise 58",
    "project": "10.7284/907027",
    "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "datacite:10.7284/906696",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-10-14",
+   "end": "1994-11-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906696",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-24",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EW9416",

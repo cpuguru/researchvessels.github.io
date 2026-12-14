@@ -1417,6 +1417,31 @@
    "chief_scientist": "Klinkhammer, Gary"
   },
   {
+   "id": "datacite:10.7284/906697",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1995-11-11",
+   "end": "1995-12-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906697",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A132-18",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HOT-068",
    "entry_kind": "cruise",
    "asset": {

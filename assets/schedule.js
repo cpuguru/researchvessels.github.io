@@ -254,8 +254,14 @@
     if(entry.ship_id)return shipName(entry.ship_id);
     return '';
   }
+  function shownTitle(entry){
+    if(entry.title) return String(entry.title);
+    const cid=entry.r2r_cruise_id||entry.cruise_id;
+    if(cid) return String(cid);
+    return KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
+  }
   function titleText(entry){
-    const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
+    const title=shownTitle(entry);
     const ports=entry.ports||{};
     const from=portText(ports.depart);
     const to=portText(ports.arrive);
@@ -412,7 +418,7 @@
     sources.concat(intlSources).forEach(src=>{
       if(!src||src.missing)return;
       const p=h('p',{class:'mb-2'});
-      const label=src.id||src.file||'source';
+      const label=src.label||src.id||src.file||'source';
       p.append(h('strong',{},String(label)),' · ',String(src.entries||0),' entries');
       if(src.license_note)p.append('. ',String(src.license_note));
       if(src.credit)p.append(' ',String(src.credit),'.');
@@ -472,7 +478,7 @@
     return '';
   }
   function titleCell(entry){
-    const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
+    const title=shownTitle(entry);
     const ports=entry.ports||{};
     const from=portText(ports.depart);
     const to=portText(ports.arrive);
@@ -488,9 +494,13 @@
       requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
       entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
   }
+  function sourceLabel(src){
+    if(src.type==='datacite') return 'R2R DataCite record';
+    return src.type||'source';
+  }
   function sourceCell(entry){
     const src=entry.source||{};
-    const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},src.type||'source'):(src.type||'');
+    const srcLink=src.url?h('a',{href:src.url,target:'_blank',rel:'noopener'},sourceLabel(src)):(sourceLabel(src)||'');
     const extra=entry.pi?h('div',{class:'small text-body-secondary'},String(entry.pi)):null;
     const chief=(entry.scheduler_id||entry.translation||entry.title_en)?chiefText(entry):'';
     const chiefNode=chief?h('div',{class:'small text-body-secondary'},chief):null;

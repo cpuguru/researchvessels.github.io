@@ -330,6 +330,31 @@
    "chief_scientist": "Cherkis, Norman"
   },
   {
+   "id": "datacite:10.7284/906973",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-02-24",
+   "end": "1989-02-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906973",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-004",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 4",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:RNDB16WT",
    "entry_kind": "cruise",
    "asset": {
@@ -610,6 +635,31 @@
    "chief_scientist": "Lonsdale, Peter"
   },
   {
+   "id": "datacite:10.7284/906975",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-05-16",
+   "end": "1989-05-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906975",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-006",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 6",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HYDR06MV",
    "entry_kind": "cruise",
    "asset": {
@@ -649,6 +699,31 @@
    "chief_scientist": "Williams, Peter"
   },
   {
+   "id": "datacite:10.7284/906976",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-06-22",
+   "end": "1989-06-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906976",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-007",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 7",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HYDR07MV",
    "entry_kind": "cruise",
    "asset": {
@@ -686,6 +761,31 @@
    "title": "HYDROS Expedition, Leg 7",
    "project": "10.7284/901736",
    "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "datacite:10.7284/906977",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-07-27",
+   "end": "1989-07-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906977",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-008",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 8",
+   "confidence": "machine"
   },
   {
    "id": "r2r:HYDR08MV",
@@ -766,6 +866,31 @@
    "chief_scientist": "Spiess, Fred"
   },
   {
+   "id": "datacite:10.7284/906978",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-08-22",
+   "end": "1989-08-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906978",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-009",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 9",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:VNTR01WT",
    "entry_kind": "cruise",
    "asset": {
@@ -842,6 +967,31 @@
    "title": "HYDROS Expedition, Leg 10",
    "project": "10.7284/901828",
    "chief_scientist": "Spiess, Fred"
+  },
+  {
+   "id": "datacite:10.7284/906979",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-09-21",
+   "end": "1989-09-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906979",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-010",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 10",
+   "confidence": "machine"
   },
   {
    "id": "r2r:VNTR02WT",

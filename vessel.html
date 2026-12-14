@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      body.append(h('h3',{class:'h6 mt-3'},label));
      const ul=h('ul',{class:'list-unstyled mb-2'});
      rows.forEach(row=>{
-      const title=row.title||row.entry_kind||'entry';
+      const title=row.title||row.cruise_id||row.r2r_cruise_id||row.entry_kind||'entry';
       const en=row.title_en?' ('+row.title_en+(row.title_en_unreviewed?', unreviewed':'')+')':'';
       ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+en+(row.status?' · '+row.status:'')));
      });

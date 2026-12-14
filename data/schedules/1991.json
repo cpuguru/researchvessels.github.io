@@ -249,6 +249,31 @@
    "chief_scientist": "Karl, David"
   },
   {
+   "id": "datacite:10.7284/906694",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-03-06",
+   "end": "1991-03-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906694",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-22",
+   "title": "Microbial Transformations at Deep-Sea Hydrothermal Vents",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:EW9102",
    "entry_kind": "cruise",
    "asset": {
@@ -332,6 +357,31 @@
    "chief_scientist": "Orcutt, John"
   },
   {
+   "id": "datacite:10.7284/906680",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-03-29",
+   "end": "1991-04-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906680",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-24",
+   "title": "Volcanological Studies at the East Pacific Rise in Support of ODP Bare Rock Drilling",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HOT-025",
    "entry_kind": "cruise",
    "asset": {
@@ -368,6 +418,31 @@
    "title": "Hawaii Ocean Timeseries (HOT), Cruise 25",
    "project": "10.7284/906994",
    "chief_scientist": "Lukas, Roger"
+  },
+  {
+   "id": "datacite:10.7284/906695",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-05-02",
+   "end": "1991-06-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906695",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-25",
+   "title": "Intra-Transform Spreading Centers of the Siqueiros Transform Fault",
+   "confidence": "machine"
   },
   {
    "id": "r2r:SERA02WT",

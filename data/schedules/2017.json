@@ -2476,6 +2476,31 @@
    "chief_scientist": "Baumann-Pickering, Simone"
   },
   {
+   "id": "datacite:10.7284/907647",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0423",
+    "name_as_published": "RV Hugh R. Sharp"
+   },
+   "start": "2017-03-04",
+   "end": "2017-04-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907647",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HRS1702",
+   "title": "Seabed Acoustics",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:CB1063",
    "entry_kind": "cruise",
    "asset": {

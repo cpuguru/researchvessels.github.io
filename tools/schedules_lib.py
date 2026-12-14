@@ -1507,8 +1507,100 @@ def _spans_overlap(a: tuple, b: tuple) -> bool:
     return a0 <= b1 and b0 <= a1
 
 
+_DOI_IN_TEXT = re.compile(r"10\.\d{4,9}/\S+")
+
+
+def entry_source_type(entry: dict) -> str:
+    source = entry.get("source") if isinstance(entry.get("source"), dict) else {}
+    return str(source.get("type") or "")
+
+
+def entry_doi(entry: dict) -> str | None:
+    """DOI stored on a schedule row, from project or the source URL."""
+    project = str(entry.get("project") or "").strip()
+    match = _DOI_IN_TEXT.search(project)
+    if not match:
+        source = entry.get("source") if isinstance(entry.get("source"), dict) else {}
+        match = _DOI_IN_TEXT.search(str(source.get("url") or ""))
+    if not match:
+        return None
+    return match.group(0).rstrip(").,;").lower()
+
+
+def entry_cruise_id(entry: dict) -> str | None:
+    for key in ("r2r_cruise_id", "cruise_id"):
+        text = str(entry.get(key) or "").strip()
+        if text:
+            return text
+    eid = str(entry.get("id") or "")
+    if eid.startswith("r2r:"):
+        return eid[4:] or None
+    return None
+
+
+def is_datacite_entry(entry: dict) -> bool:
+    if entry_source_type(entry) == "datacite":
+        return True
+    return str(entry.get("id") or "").startswith("datacite:")
+
+
+def is_r2r_entry(entry: dict) -> bool:
+    if entry_source_type(entry) == "r2r":
+        return True
+    return str(entry.get("id") or "").startswith("r2r:")
+
+
+def same_cruise_identity(a: dict, b: dict) -> bool:
+    """True when both rows name the same cruise id or the same DOI."""
+    left_id, right_id = entry_cruise_id(a), entry_cruise_id(b)
+    if left_id and right_id and left_id == right_id:
+        return True
+    left_doi, right_doi = entry_doi(a), entry_doi(b)
+    return bool(left_doi and right_doi and left_doi == right_doi)
+
+
+def drop_datacite_shadowed_by_r2r(entries: list) -> tuple[list, list]:
+    """Drop a DataCite row when a live R2R row has the same cruise id or DOI.
+
+    The R2R row is kept as published. Dates do not have to overlap.
+    """
+    by_cid = {}
+    by_doi = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not is_r2r_entry(entry):
+            continue
+        cid = entry_cruise_id(entry)
+        doi = entry_doi(entry)
+        if cid and cid not in by_cid:
+            by_cid[cid] = entry.get("id")
+        if doi and doi not in by_doi:
+            by_doi[doi] = entry.get("id")
+    kept = []
+    notes = []
+    for entry in entries:
+        if isinstance(entry, dict) and is_datacite_entry(entry):
+            cid = entry_cruise_id(entry)
+            doi = entry_doi(entry)
+            kept_id = by_cid.get(cid) if cid else None
+            reason = "same cruise id"
+            if not kept_id and doi:
+                kept_id = by_doi.get(doi)
+                reason = "same doi"
+            if kept_id:
+                notes.append({"kept": kept_id, "merged": entry.get("id"), "reason": reason})
+                continue
+        kept.append(entry)
+    return kept, notes
+
+
 def dedupe_merge(entries: list) -> tuple[list, list]:
-    """Merge overlapping same-asset rows from different sources, else drop poorer copies."""
+    """Merge overlapping same-asset rows from different sources, else drop poorer copies.
+
+    A DataCite row is omitted when an R2R row has the same cruise id or DOI.
+    Two DataCite rows with different cruise ids stay separate even when the
+    dates are the same. An R2R row and an MFP row still merge on date overlap.
+    """
+    entries, shadowed = drop_datacite_shadowed_by_r2r(entries)
     by_asset = defaultdict(list)
     for entry in entries:
         by_asset[asset_key(entry)].append(entry)
@@ -1528,6 +1620,8 @@ def dedupe_merge(entries: list) -> tuple[list, list]:
                     continue
                 if not kinds_can_merge(entry, other):
                     continue
+                if (is_datacite_entry(entry) or is_datacite_entry(other)) and not same_cruise_identity(entry, other):
+                    continue
                 if _spans_overlap(spans[i], spans[j]):
                     cluster.append(other)
                     used.add(j)
@@ -1538,7 +1632,7 @@ def dedupe_merge(entries: list) -> tuple[list, list]:
                 acc = merge_pair(acc, extra)
             acc["_merge_notes"] = notes
             groups.append(acc)
-    merged_notes = []
+    merged_notes = list(shadowed)
     out = []
     for acc in groups:
         merged_notes.extend(acc.pop("_merge_notes", []))
@@ -2159,6 +2253,60 @@ def self_test() -> int:
             {"last_modified": "Wed, 01 Jan 2020 00:00:00 GMT", "bytes": 12, "sha256": "no", "etag": None},
             {"last_modified": "Wed, 01 Jan 2020 00:00:00 GMT", "bytes": 12, "sha256": "zz", "etag": None},
         ),
+    )
+
+    def dc_row(eid, cid, doi):
+        return make_entry(
+            eid=eid,
+            kind="cruise",
+            asset_type="ship",
+            asset_id="MV-0789",
+            name_as_published="RV Pelican",
+            start="2025-06-14",
+            end="2025-07-06",
+            precision="date",
+            source_url="https://doi.org/" + doi,
+            source_type="datacite",
+            retrieved="2026-12-14T00:00:00Z",
+            ingest_method="api",
+            license_note=R2R_LICENSE_NOTE,
+            status="completed",
+            r2r_cruise_id=cid,
+            title="LISTEN",
+        )
+
+    live = make_entry(
+        eid="r2r:PE26-00",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0789",
+        name_as_published="RV Pelican",
+        start="2025-06-14",
+        end="2025-07-06",
+        precision="date",
+        source_url="https://www.rvdata.us/search/cruise/PE26-00",
+        source_type="r2r",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="api",
+        license_note=R2R_LICENSE_NOTE,
+        status="completed",
+        r2r_cruise_id="PE26-00",
+        project="10.7284/910992",
+        ports={"depart": {"id": None, "raw": "Cocodrie"}, "arrive": {"id": None, "raw": "Cocodrie"}, "via": []},
+    )
+    kept_dc, dc_notes = dedupe_merge([live, dc_row("datacite:10.7284/910992", "PE26-00", "10.7284/910992"), dc_row("datacite:10.7284/910928", "PE25-28", "10.7284/910928")])
+    kept_ids = {e["id"] for e in kept_dc}
+    by_kept = {e["id"]: e for e in kept_dc}
+    ok(
+        "datacite duplicate drops and the sibling cruise stays",
+        kept_ids == {"r2r:PE26-00", "datacite:10.7284/910928"}
+        and any(n.get("merged") == "datacite:10.7284/910992" and n.get("kept") == "r2r:PE26-00" for n in dc_notes),
+        sorted(kept_ids),
+    )
+    live_kept = by_kept["r2r:PE26-00"]
+    ok(
+        "r2r row is not rewritten when datacite overlaps it",
+        live_kept["source"]["url"].endswith("/PE26-00") and (live_kept.get("ports") or {}).get("depart", {}).get("raw") == "Cocodrie",
     )
     fails = [n for n, p, _ in checks if not p]
     if fails:

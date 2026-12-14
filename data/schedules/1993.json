@@ -46,6 +46,31 @@
    "chief_scientist": "Sandwell, David"
   },
   {
+   "id": "datacite:10.7284/907013",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "NOAAS Townsend Cromwell"
+   },
+   "start": "1993-01-18",
+   "end": "1993-01-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907013",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-044",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 44",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:NBP9301",
    "entry_kind": "cruise",
    "asset": {
@@ -498,6 +523,31 @@
    "chief_scientist": "Veit, Richard"
   },
   {
+   "id": "datacite:10.7284/906684",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1993-05-27",
+   "end": "1993-06-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906684",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A129-06",
+   "title": "Lucky Strike Site Survey",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:EW9302",
    "entry_kind": "cruise",
    "asset": {
@@ -699,6 +749,31 @@
    "title": "GLORIA Expedition, Leg 9",
    "project": "10.7284/904498",
    "chief_scientist": "Lonsdale, Peter"
+  },
+  {
+   "id": "datacite:10.7284/907017",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1193",
+    "name_as_published": "RV Na'Ina"
+   },
+   "start": "1993-07-24",
+   "end": "1993-07-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907017",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-048",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 48",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EW9304",
@@ -1281,6 +1356,31 @@
    "title": "High Resolution Seismic Stratigraphy of the Ross Sea",
    "project": "10.7284/905395",
    "chief_scientist": "Bartek, Louis"
+  },
+  {
+   "id": "datacite:10.7284/906685",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1993-12-09",
+   "end": "1993-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906685",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-08",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
   }
  ]
 }

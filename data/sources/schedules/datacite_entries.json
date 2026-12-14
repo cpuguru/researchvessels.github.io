@@ -1,0 +1,1598 @@
+{
+ "schema": "rv-schedules/0.1-draft",
+ "source": "datacite",
+ "label": "R2R DataCite record",
+ "retrieved": "2026-12-14T20:44:52Z",
+ "license_note": "license not stated by R2R; source credited",
+ "note": "R2R cruise DOIs from the DataCite REST API (prefix 10.7284, resource type Field_expedition) that are not already in the R2R schedule ingest or the R2R cruise files. The 2026-12-14 backfill was approved by Doug White. Later runs repeat this import. Sikuliaq cruise ids that end in P are in-port, layup, or shipyard periods and are not imported. Stored fields are the cruise id, vessel name, dates, title, and DOI. Ports, chief scientists, institutions, and funding are not filled in. An empty DataCite abstract stays an empty title.",
+ "counts": {
+  "parsed": 10373,
+  "already_present": 10304,
+  "in_port": 9,
+  "duplicate_doi": 0,
+  "unparsed": 0,
+  "entries": 60,
+  "unmatched_vessels": 2,
+  "datacite_records": 10373
+ },
+ "signals": {
+  "url": "https://api.datacite.org/dois?query=prefix%3A10.7284+AND+types.resourceTypeGeneral%3AEvent+AND+types.resourceType%3AField_expedition",
+  "etag": null,
+  "last_modified": null,
+  "sha256": "58230c712b74d970321627877018988d1be15185c681cccc215d92cb20967615",
+  "bytes": 5955732,
+  "retrieved": "2026-12-14T20:44:52Z",
+  "status": 200,
+  "entry_count": 10373
+ },
+ "unmatched": [
+  {
+   "source": "datacite",
+   "asset_type": "ship",
+   "name_as_published": "NOAAS Townsend Cromwell",
+   "reason": "no unique directory name"
+  },
+  {
+   "source": "datacite",
+   "asset_type": "ship",
+   "name_as_published": "RV Rachel Carson",
+   "reason": "no unique directory name"
+  }
+ ],
+ "skipped": [
+  {
+   "doi": "10.7284/909034",
+   "cruise_id": "SKQ202001P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909035",
+   "cruise_id": "SKQ202003P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909036",
+   "cruise_id": "SKQ202005P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909037",
+   "cruise_id": "SKQ202007P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909038",
+   "cruise_id": "SKQ202009P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909039",
+   "cruise_id": "SKQ202011P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909040",
+   "cruise_id": "SKQ202018P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909104",
+   "cruise_id": "SKQ202101P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909175",
+   "cruise_id": "SKQ202109P",
+   "vessel": "RV Sikuliaq",
+   "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  }
+ ],
+ "entries": [
+  {
+   "id": "datacite:10.7284/906679",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1987-04-24",
+   "end": "1987-05-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906679",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A118-14",
+   "title": "Axial Volcanism in the Mariana Trough Back-Arc Basin",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906973",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-02-24",
+   "end": "1989-02-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906973",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-004",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 4",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906975",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-05-16",
+   "end": "1989-05-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906975",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-006",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 6",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906976",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-06-22",
+   "end": "1989-06-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906976",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-007",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 7",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906977",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-07-27",
+   "end": "1989-07-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906977",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-008",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 8",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906978",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-08-22",
+   "end": "1989-08-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906978",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-009",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 9",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906979",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1989-09-21",
+   "end": "1989-09-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906979",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-010",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 10",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906983",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-02-13",
+   "end": "1990-02-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906983",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-014",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 14",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906984",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-03-17",
+   "end": "1990-03-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906984",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-015",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 15",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906986",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-05-07",
+   "end": "1990-05-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906986",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-017",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 17",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906988",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1192",
+    "name_as_published": "SSP Kaimalino"
+   },
+   "start": "1990-07-23",
+   "end": "1990-07-27",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906988",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-019",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 19",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906990",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1193",
+    "name_as_published": "RV Na'Ina"
+   },
+   "start": "1990-11-17",
+   "end": "1990-11-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906990",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-021",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 21",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906694",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-03-06",
+   "end": "1991-03-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906694",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-22",
+   "title": "Microbial Transformations at Deep-Sea Hydrothermal Vents",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906680",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-03-29",
+   "end": "1991-04-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906680",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-24",
+   "title": "Volcanological Studies at the East Pacific Rise in Support of ODP Bare Rock Drilling",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906695",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1991-05-02",
+   "end": "1991-06-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906695",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-25",
+   "title": "Intra-Transform Spreading Centers of the Siqueiros Transform Fault",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906681",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-02-22",
+   "end": "1992-03-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906681",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-38",
+   "title": "Volcanological Studies at the East Pacific Rise in Support of ODP Bare Rock Drilling",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906682",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-08-29",
+   "end": "1992-09-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906682",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A127-01",
+   "title": "French-American ZAPS and Rocks (FAZAR), Leg 1",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906683",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-09-25",
+   "end": "1992-10-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906683",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A127-02",
+   "title": "French-American ZAPS and Rocks (FAZAR), Leg 2",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/907011",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0523",
+    "name_as_published": "RV Kila"
+   },
+   "start": "1992-11-23",
+   "end": "1992-11-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907011",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-042",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 42",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/907012",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0523",
+    "name_as_published": "RV Kila"
+   },
+   "start": "1992-12-15",
+   "end": "1992-12-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907012",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-043",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 43",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/907013",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "NOAAS Townsend Cromwell"
+   },
+   "start": "1993-01-18",
+   "end": "1993-01-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907013",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-044",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 44",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906684",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1993-05-27",
+   "end": "1993-06-04",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906684",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A129-06",
+   "title": "Lucky Strike Site Survey",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/907017",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1193",
+    "name_as_published": "RV Na'Ina"
+   },
+   "start": "1993-07-24",
+   "end": "1993-07-30",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907017",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-048",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 48",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906685",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1993-12-09",
+   "end": "1993-12-31",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906685",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-08",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906686",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-01-05",
+   "end": "1994-01-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906686",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-09",
+   "title": "Volcanic Growth Faults and the Origin of Pacific Abyssal Hills",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906687",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-03-08",
+   "end": "1994-04-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906687",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-11",
+   "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906688",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-04-11",
+   "end": "1994-04-26",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906688",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-12",
+   "title": "Post-Eruption Hydrothermal, Volcanic, and Geologic Properties at the East Pacific Rise",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906696",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1994-10-14",
+   "end": "1994-11-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906696",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A131-24",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/906697",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1995-11-11",
+   "end": "1995-12-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906697",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A132-18",
+   "title": "Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/905490",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2003-08-22",
+   "end": "2003-09-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/905490",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP0304B",
+   "title": "Production Observation Through Another Translatitudinal Oceanic Expedition (POTATOE)/Late Cretaceous and Cenozoic Reconstructions of the Southwest Pacific",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/905492",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2003-10-09",
+   "end": "2003-10-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/905492",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP0304D",
+   "title": "Production Observation Through Another Translatitudinal Oceanic Expedition (POTATOE)/Late Cretaceous and Cenozoic Reconstructions of the Southwest Pacific",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909276",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2013-06-16",
+   "end": "2013-06-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909276",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP1305A",
+   "title": "Transit to Valparaiso, Chile",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/907647",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0423",
+    "name_as_published": "RV Hugh R. Sharp"
+   },
+   "start": "2017-03-04",
+   "end": "2017-04-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907647",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HRS1702",
+   "title": "Seabed Acoustics",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/908968",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0309",
+    "name_as_published": "RV F.G. Walton Smith"
+   },
+   "start": "2019-04-23",
+   "end": "2019-04-24",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/908968",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "WS19113",
+   "title": "WS19113",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/908500",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0309",
+    "name_as_published": "RV F.G. Walton Smith"
+   },
+   "start": "2019-10-04",
+   "end": "2019-10-07",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/908500",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "WS19274",
+   "title": "27N Cable Calibration",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909442",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-06-08",
+   "end": "2021-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909442",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN391B",
+   "title": "seep larval dispersa",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909463",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-06-19",
+   "end": "2021-06-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909463",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0057A",
+   "title": "PSO for Langseth",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909464",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-06-23",
+   "end": "2021-07-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909464",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0057B",
+   "title": "PSO for Langseth",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909444",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-06-30",
+   "end": "2021-07-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909444",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN392B",
+   "title": "Transit",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909446",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-10",
+   "end": "2021-08-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909446",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393B",
+   "title": "OOI-RCA",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909447",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-19",
+   "end": "2021-08-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909447",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393C",
+   "title": "OOI-RCA",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909448",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-25",
+   "end": "2021-09-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909448",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393D",
+   "title": "OOI-RCA",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909450",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-10",
+   "end": "2021-09-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909450",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394B",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909451",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-16",
+   "end": "2021-09-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909451",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394C",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909452",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-19",
+   "end": "2021-09-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909452",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394D",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909473",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-11-02",
+   "end": "2021-11-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909473",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0067A",
+   "title": "Puget Bubbles",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909475",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-11-05",
+   "end": "2021-11-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909475",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0067B",
+   "title": "Puget Bubbles",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910054",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0524",
+    "name_as_published": "RV Kilo Moana"
+   },
+   "start": "2022-01-15",
+   "end": "2022-02-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910054",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "KM2122",
+   "title": "Collaborative Research: Do improved absolute plate motion models based on Cretaceous Western Pacific seamounts relate Louisville to Ontong-Java?",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/909887",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-01-13",
+   "end": "2023-01-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909887",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN411B",
+   "title": "Relocation of vessel to begin operations in the southern and western Pacific including multibeam pat",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910037",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0295",
+    "name_as_published": "RV Endeavor"
+   },
+   "start": "2023-02-02",
+   "end": "2023-03-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910037",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "EN697",
+   "title": "Rapid-Mocha 2023",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910021",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2023-02-26",
+   "end": "2023-03-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910021",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE23-17",
+   "title": "DiMarco",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910165",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-04-08",
+   "end": "2023-04-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910165",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN-416",
+   "title": "Transit from Wellington, New Zealand to ARCTERX in Kaohsiung, Taiwan",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910041",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0890",
+    "name_as_published": "RV Robert Gordon Sproul"
+   },
+   "start": "2023-06-16",
+   "end": "2023-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910041",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "SP2313",
+   "title": "Timely Engineering Test 1",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910143",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0890",
+    "name_as_published": "RV Robert Gordon Sproul"
+   },
+   "start": "2023-06-27",
+   "end": "2023-06-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910143",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "SP2314",
+   "title": "Timely Engineering Test 1",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910558",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0112",
+    "name_as_published": "RV Atlantis"
+   },
+   "start": "2023-09-21",
+   "end": "2023-09-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910558",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "AT50-16Transit",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910225",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-12-30",
+   "end": "2024-01-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910225",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN-427",
+   "title": "Sr. Thesis Cruise UW",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910928",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2025-06-14",
+   "end": "2025-07-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910928",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE25-28",
+   "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise...",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910992",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2025-06-14",
+   "end": "2025-07-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910992",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE26-00",
+   "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise in the Gulf of Mexico",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910939",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0812",
+    "name_as_published": "RV Point Sur"
+   },
+   "start": "2025-07-01",
+   "end": "2025-07-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910939",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PS2600",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/911541",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0690",
+    "name_as_published": "RV Neil Armstrong"
+   },
+   "start": "2026-04-25",
+   "end": "2026-05-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/911541",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "AR100_Pioneer",
+   "title": "OOI-Pioneer Spring 2026",
+   "confidence": "machine"
+  }
+ ]
+}

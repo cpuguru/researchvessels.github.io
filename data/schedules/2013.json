@@ -8240,6 +8240,31 @@
    "project": "10.7284/902994"
   },
   {
+   "id": "datacite:10.7284/909276",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2013-06-16",
+   "end": "2013-06-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909276",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP1305A",
+   "title": "Transit to Valparaiso, Chile",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:NA027",
    "entry_kind": "transit",
    "asset": {

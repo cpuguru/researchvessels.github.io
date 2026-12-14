@@ -495,6 +495,31 @@
    "chief_scientist": "Smith, Ian"
   },
   {
+   "id": "datacite:10.7284/909887",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-01-13",
+   "end": "2023-01-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909887",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN411B",
+   "title": "Relocation of vessel to begin operations in the southern and western Pacific including multibeam pat",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:AR71-02",
    "entry_kind": "cruise",
    "asset": {
@@ -1107,6 +1132,31 @@
    "title": "Spatial patterns of seabirds in the South Atlantic Current",
    "project": "10.7284/909882",
    "chief_scientist": "Russell, Tamara"
+  },
+  {
+   "id": "datacite:10.7284/910037",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0295",
+    "name_as_published": "RV Endeavor"
+   },
+   "start": "2023-02-02",
+   "end": "2023-03-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910037",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "EN697",
+   "title": "Rapid-Mocha 2023",
+   "confidence": "machine"
   },
   {
    "id": "r2r:AE2304",
@@ -1901,6 +1951,31 @@
    "title": "UMiami Student Cruises",
    "project": "10.7284/910245",
    "chief_scientist": "Happell, James"
+  },
+  {
+   "id": "datacite:10.7284/910021",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2023-02-26",
+   "end": "2023-03-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910021",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE23-17",
+   "title": "DiMarco",
+   "confidence": "machine"
   },
   {
    "id": "r2r:EN697C",
@@ -3436,6 +3511,31 @@
    "title": "HYDRO 1447",
    "project": "10.7284/910012",
    "chief_scientist": "May, Rebecca"
+  },
+  {
+   "id": "datacite:10.7284/910165",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-04-08",
+   "end": "2023-04-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910165",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN-416",
+   "title": "Transit from Wellington, New Zealand to ARCTERX in Kaohsiung, Taiwan",
+   "confidence": "machine"
   },
   {
    "id": "r2r:KM2305",
@@ -7416,6 +7516,31 @@
    "chief_scientist": "Harris, Robert"
   },
   {
+   "id": "datacite:10.7284/910041",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0890",
+    "name_as_published": "RV Robert Gordon Sproul"
+   },
+   "start": "2023-06-16",
+   "end": "2023-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910041",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "SP2313",
+   "title": "Timely Engineering Test 1",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:SKQ202310S",
    "entry_kind": "cruise",
    "asset": {
@@ -7816,6 +7941,31 @@
    "title": "LTER: Resiliency in the Environmental Mosaic of the Northern Gulf of Alaska Ecosystem",
    "project": "10.7284/910407",
    "chief_scientist": "Hopcroft, Russell"
+  },
+  {
+   "id": "datacite:10.7284/910143",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0890",
+    "name_as_published": "RV Robert Gordon Sproul"
+   },
+   "start": "2023-06-27",
+   "end": "2023-06-28",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910143",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "SP2314",
+   "title": "Timely Engineering Test 1",
+   "confidence": "machine"
   },
   {
    "id": "r2r:FKt230629",
@@ -12220,6 +12370,30 @@
    "chief_scientist": "Sheik, Cody"
   },
   {
+   "id": "datacite:10.7284/910558",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0112",
+    "name_as_published": "RV Atlantis"
+   },
+   "start": "2023-09-21",
+   "end": "2023-09-21",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910558",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "AT50-16Transit",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:AT50-16",
    "entry_kind": "cruise",
    "asset": {
@@ -16534,6 +16708,31 @@
    "r2r_cruise_id": "AT50-18",
    "title": "Transit Cruise",
    "project": "10.7284/910559"
+  },
+  {
+   "id": "datacite:10.7284/910225",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2023-12-30",
+   "end": "2024-01-11",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910225",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN-427",
+   "title": "Sr. Thesis Cruise UW",
+   "confidence": "machine"
   },
   {
    "id": "r2r:TN427",

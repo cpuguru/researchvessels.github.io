@@ -4639,6 +4639,31 @@
    "chief_scientist": "Santiago-Mandujano, Fernando"
   },
   {
+   "id": "datacite:10.7284/905490",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2003-08-22",
+   "end": "2003-09-08",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/905490",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP0304B",
+   "title": "Production Observation Through Another Translatitudinal Oceanic Expedition (POTATOE)/Late Cretaceous and Cenozoic Reconstructions of the Southwest Pacific",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:KN172-17",
    "entry_kind": "transit",
    "asset": {
@@ -5485,6 +5510,31 @@
    "title": "GLOBEC Long Term Observation Program (LTOP)",
    "project": "10.7284/901630",
    "chief_scientist": "Danielson, Seth"
+  },
+  {
+   "id": "datacite:10.7284/905492",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0677",
+    "name_as_published": "RV Nathaniel B. Palmer"
+   },
+   "start": "2003-10-09",
+   "end": "2003-10-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/905492",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "NBP0304D",
+   "title": "Production Observation Through Another Translatitudinal Oceanic Expedition (POTATOE)/Late Cretaceous and Cenozoic Reconstructions of the Southwest Pacific",
+   "confidence": "machine"
   },
   {
    "id": "r2r:DANA02RR",

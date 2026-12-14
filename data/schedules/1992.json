@@ -205,6 +205,31 @@
    "chief_scientist": "Bingham, Fredrick"
   },
   {
+   "id": "datacite:10.7284/906681",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-02-22",
+   "end": "1992-03-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906681",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A125-38",
+   "title": "Volcanological Studies at the East Pacific Rise in Support of ODP Bare Rock Drilling",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:HOT-035",
    "entry_kind": "cruise",
    "asset": {
@@ -1186,6 +1211,31 @@
    "chief_scientist": "Kennedy, Henry"
   },
   {
+   "id": "datacite:10.7284/906682",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-08-29",
+   "end": "1992-09-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906682",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A127-01",
+   "title": "French-American ZAPS and Rocks (FAZAR), Leg 1",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:PHNX04MV",
    "entry_kind": "cruise",
    "asset": {
@@ -1305,6 +1355,31 @@
    "title": "Hawaii Ocean Timeseries (HOT), Cruise 40",
    "project": "10.7284/907009",
    "chief_scientist": "Hebel, Dale"
+  },
+  {
+   "id": "datacite:10.7284/906683",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1992-09-25",
+   "end": "1992-10-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906683",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A127-02",
+   "title": "French-American ZAPS and Rocks (FAZAR), Leg 2",
+   "confidence": "machine"
   },
   {
    "id": "r2r:GLOR00MV",
@@ -1555,6 +1630,31 @@
    "chief_scientist": "Chayes, Dale"
   },
   {
+   "id": "datacite:10.7284/907011",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0523",
+    "name_as_published": "RV Kila"
+   },
+   "start": "1992-11-23",
+   "end": "1992-11-25",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907011",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-042",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 42",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:GLOR03MV",
    "entry_kind": "cruise",
    "asset": {
@@ -1636,6 +1736,31 @@
    "title": "Marie Byrd Margin: Early Seafloor Spreading History",
    "project": "10.7284/905388",
    "chief_scientist": "Raymond, Carol"
+  },
+  {
+   "id": "datacite:10.7284/907012",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0523",
+    "name_as_published": "RV Kila"
+   },
+   "start": "1992-12-15",
+   "end": "1992-12-17",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/907012",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "HOT-043",
+   "title": "Hawaii Ocean Timeseries (HOT), Cruise 43",
+   "confidence": "machine"
   }
  ]
 }

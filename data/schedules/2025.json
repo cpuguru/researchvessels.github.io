@@ -6869,6 +6869,56 @@
    "pi": "K. Popendorf"
   },
   {
+   "id": "datacite:10.7284/910928",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2025-06-14",
+   "end": "2025-07-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910928",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE25-28",
+   "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise...",
+   "confidence": "machine"
+  },
+  {
+   "id": "datacite:10.7284/910992",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0789",
+    "name_as_published": "RV Pelican"
+   },
+   "start": "2025-06-14",
+   "end": "2025-07-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910992",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PE26-00",
+   "title": "2025 LISTEN GoMex - Long-term Investigations into Soundscape Trends, cetacean Ecology, and Noise in the Gulf of Mexico",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:SP2524",
    "entry_kind": "cruise",
    "asset": {
@@ -7563,6 +7613,30 @@
     "agency": "NOAA",
     "status": "Funded"
    }
+  },
+  {
+   "id": "datacite:10.7284/910939",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0812",
+    "name_as_published": "RV Point Sur"
+   },
+   "start": "2025-07-01",
+   "end": "2025-07-09",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/910939",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "PS2600",
+   "confidence": "machine"
   },
   {
    "id": "r2r:PS2601",

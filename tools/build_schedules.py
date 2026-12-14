@@ -27,6 +27,7 @@ STAGING_FILES = (
     Path("data/sources/schedules/mfp_entries.json"),
     Path("data/sources/schedules/wcvp_entries.json"),
     Path("data/sources/schedules/ecvp_entries.json"),
+    Path("data/sources/schedules/datacite_entries.json"),
 )
 INDEX = Path("data/schedules.json")
 INDEX_JS = Path("data/schedules.js")
@@ -58,17 +59,18 @@ def load_staging(root: Path):
         unmatched.extend(doc.get("unmatched") or [])
         if doc.get("todo"):
             todos.append({"source": doc.get("source"), "todo": doc.get("todo"), "pdfs": doc.get("pdfs") or []})
-        sources.append(
-            {
-                "id": doc.get("source"),
-                "file": str(rel).replace("\\", "/"),
-                "retrieved": doc.get("retrieved"),
-                "license_note": doc.get("license_note"),
-                "entries": len(src_entries),
-                "unmatched": len(doc.get("unmatched") or []),
-                "todo": doc.get("todo"),
-            }
-        )
+        source_row = {
+            "id": doc.get("source"),
+            "file": str(rel).replace("\\", "/"),
+            "retrieved": doc.get("retrieved"),
+            "license_note": doc.get("license_note"),
+            "entries": len(src_entries),
+            "unmatched": len(doc.get("unmatched") or []),
+            "todo": doc.get("todo"),
+        }
+        if doc.get("label"):
+            source_row["label"] = doc.get("label")
+        sources.append(source_row)
     return entries, unmatched, sources, todos
 
 
@@ -97,7 +99,7 @@ def preview_for_ship(rows: list, limit: int = 6, as_of: date | None = None) -> d
     past.sort(key=lambda e: (e.get("start") or "", e.get("id") or ""), reverse=True)
 
     def slim(e):
-        return {
+        row = {
             "id": e.get("id"),
             "start": e.get("start"),
             "end": e.get("end"),
@@ -105,6 +107,11 @@ def preview_for_ship(rows: list, limit: int = 6, as_of: date | None = None) -> d
             "entry_kind": e.get("entry_kind"),
             "title": e.get("title"),
         }
+        if not row["title"]:
+            cid = e.get("r2r_cruise_id") or e.get("cruise_id")
+            if cid:
+                row["cruise_id"] = cid
+        return row
 
     years = sorted({S.year_of(e) for e in rows if S.year_of(e) != "unknown"})
     return {

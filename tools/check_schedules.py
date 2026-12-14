@@ -28,6 +28,7 @@ import schedules_lib as S  # noqa: E402
 
 IMPORTERS = (
     "import_schedule_r2r.py",
+    "import_schedule_datacite.py",
     "import_schedule_mfp.py",
     "import_schedule_wcvp.py",
     "import_schedule_ecvp.py",

@@ -2902,6 +2902,31 @@
    "ship_id": "MV-0524"
   },
   {
+   "id": "datacite:10.7284/911541",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0690",
+    "name_as_published": "RV Neil Armstrong"
+   },
+   "start": "2026-04-25",
+   "end": "2026-05-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/911541",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "AR100_Pioneer",
+   "title": "OOI-Pioneer Spring 2026",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:AR100",
    "entry_kind": "cruise",
    "asset": {

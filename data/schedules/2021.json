@@ -5635,6 +5635,31 @@
    "chief_scientist": "Hintz, Christopher"
   },
   {
+   "id": "datacite:10.7284/909442",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-06-08",
+   "end": "2021-06-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909442",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN391B",
+   "title": "seep larval dispersa",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:PS2116",
    "entry_kind": "cruise",
    "asset": {
@@ -6145,6 +6170,31 @@
    "chief_scientist": "Bergman, Mike"
   },
   {
+   "id": "datacite:10.7284/909463",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-06-19",
+   "end": "2021-06-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909463",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0057A",
+   "title": "PSO for Langseth",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:RC0057",
    "entry_kind": "cruise",
    "asset": {
@@ -6341,6 +6391,31 @@
    "title": "Book",
    "project": "10.7284/909166",
    "chief_scientist": "Book, Jeffrey"
+  },
+  {
+   "id": "datacite:10.7284/909464",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-06-23",
+   "end": "2021-07-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909464",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0057B",
+   "title": "PSO for Langseth",
+   "confidence": "machine"
   },
   {
    "id": "r2r:OC2106A",
@@ -6798,6 +6873,31 @@
    "title": "Dol_Microbe_09",
    "project": "10.7284/909431",
    "chief_scientist": "Treible, Laura"
+  },
+  {
+   "id": "datacite:10.7284/909444",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-06-30",
+   "end": "2021-07-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909444",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN392B",
+   "title": "Transit",
+   "confidence": "machine"
   },
   {
    "id": "r2r:SAV-21-15",
@@ -8851,6 +8951,31 @@
    "chief_scientist": "Frischer, Marc"
   },
   {
+   "id": "datacite:10.7284/909446",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-10",
+   "end": "2021-08-16",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909446",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393B",
+   "title": "OOI-RCA",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:BH21-09",
    "entry_kind": "cruise",
    "asset": {
@@ -9461,6 +9586,31 @@
    "title": "GP-1 & CAL-1 Transport to Seattle"
   },
   {
+   "id": "datacite:10.7284/909447",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-19",
+   "end": "2021-08-23",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909447",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393C",
+   "title": "OOI-RCA",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:BH21-10",
    "entry_kind": "transit",
    "asset": {
@@ -9845,6 +9995,31 @@
    "title": "EW HRS 21-12",
    "project": "10.7284/909209",
    "chief_scientist": "Wommack, K. Eric"
+  },
+  {
+   "id": "datacite:10.7284/909448",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-08-25",
+   "end": "2021-09-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909448",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN393D",
+   "title": "OOI-RCA",
+   "confidence": "machine"
   },
   {
    "id": "r2r:HLY21TD",
@@ -10367,6 +10542,31 @@
    "chief_scientist": "Liu, Zhiqiang"
   },
   {
+   "id": "datacite:10.7284/909450",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-10",
+   "end": "2021-09-15",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909450",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394B",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:SR2108",
    "entry_kind": "cruise",
    "asset": {
@@ -10498,6 +10698,31 @@
    "title": "Ocean Acidification",
    "project": "10.7284/909469",
    "chief_scientist": "Newton, Janet"
+  },
+  {
+   "id": "datacite:10.7284/909451",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-16",
+   "end": "2021-09-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909451",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394C",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
   },
   {
    "id": "r2r:HLY2101",
@@ -10669,6 +10894,31 @@
    "title": "Stabilized Iron",
    "project": "10.7284/909271",
    "chief_scientist": "Resing, Joseph"
+  },
+  {
+   "id": "datacite:10.7284/909452",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
+   },
+   "start": "2021-09-19",
+   "end": "2021-09-22",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909452",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "TN394D",
+   "title": "Endurance Array OM",
+   "confidence": "machine"
   },
   {
    "id": "r2r:PS2206",
@@ -13587,6 +13837,31 @@
    "chief_scientist": "Miksis-Olds, Jennifer"
   },
   {
+   "id": "datacite:10.7284/909473",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-11-02",
+   "end": "2021-11-02",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909473",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0067A",
+   "title": "Puget Bubbles",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:RC0068",
    "entry_kind": "cruise",
    "asset": {
@@ -13629,6 +13904,31 @@
    "title": "Jordan Lott Found",
    "project": "10.7284/909474",
    "chief_scientist": "Ruacho, Angel"
+  },
+  {
+   "id": "datacite:10.7284/909475",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2021-11-05",
+   "end": "2021-11-05",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/909475",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "RC0067B",
+   "title": "Puget Bubbles",
+   "confidence": "machine"
   },
   {
    "id": "wcvp:2ljm1vbm644oa8cdcifl648us9",

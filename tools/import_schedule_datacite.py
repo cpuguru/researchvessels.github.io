@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""Import R2R cruise DOIs from the DataCite REST API into schedule staging.
+
+DataCite records use prefix 10.7284, resourceTypeGeneral Event, and resource
+type Field_expedition. The cruise id, vessel name, collected dates, abstract
+title, and DOI are the only fields stored. Ports, chief scientists,
+institutions, and funding are left empty.
+
+A cruise already present in the R2R schedule staging file or in
+data/r2r/cruises/ is not written again. build_schedules.py also drops a
+DataCite row when a live R2R row has the same DOI or cruise id.
+
+Sikuliaq cruise ids that end in P (SKQ202001P and the same pattern) are
+in-port, layup, or shipyard periods. They are not imported.
+
+    python3 tools/import_schedule_datacite.py
+    python3 tools/import_schedule_datacite.py --check
+    python3 tools/import_schedule_datacite.py --self-test
+    python3 tools/import_schedule_datacite.py --offline DIR
+
+Offline DIR may contain datacite.json, page-*.json, or a datacite/ folder of
+page-*.json files. Each file is a DataCite JSON:API document or a data array.
+Stdlib only. Not a CI step.
+
+--check fetches (or reads the offline dir), compares the SHA-256 of the
+canonical attribute list in data/sources/schedule_state.json, and prints an
+entry diff. It does not write site data or the state file. Exit 0 means no
+entry-level change. Exit 10 means the entry list changed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.parse
+from datetime import date
+from pathlib import Path
+
+import schedules_lib as S
+from import_schedule_mfp import load_aliases, resolve_ship
+
+SOURCE_ID = "datacite"
+SOURCE_LABEL = "R2R DataCite record"
+QUERY = "prefix:10.7284 AND types.resourceTypeGeneral:Event AND types.resourceType:Field_expedition"
+FIELDS = "doi,titles,dates,descriptions,identifiers,types,publisher"
+API = "https://api.datacite.org/dois"
+STAGING = Path("data/sources/schedules/datacite_entries.json")
+STATE = Path("data/sources/schedule_state.json")
+R2R_STAGING = Path("data/sources/schedules/r2r_entries.json")
+CRUISE_DIR = Path("data/r2r/cruises")
+ALIASES = Path("data/sources/schedules/mfp_us_aliases.json")
+
+CRUISE_URL_RE = re.compile(r"https?://data\.rvdata\.us/id/cruise/([^/?#\s]+)", re.I)
+TITLE_RE = re.compile(r"^Cruise\s+(\S+)\s+on\s+(.+)$")
+CRUISE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+DOI_RE = re.compile(r"^10\.7284/\S+$", re.I)
+IN_PORT_RE = re.compile(r"^SKQ\d+P$")
+PUBLISHER_MARK = "rolling deck to repository"
+
+NOTE = (
+    "R2R cruise DOIs from the DataCite REST API (prefix 10.7284, resource type "
+    "Field_expedition) that are not already in the R2R schedule ingest or the "
+    "R2R cruise files. The 2026-12-14 backfill was approved by Doug White. "
+    "Later runs repeat this import. Sikuliaq cruise ids that end in P are "
+    "in-port, layup, or shipyard periods and are not imported. Stored fields "
+    "are the cruise id, vessel name, dates, title, and DOI. Ports, chief "
+    "scientists, institutions, and funding are not filled in. An empty "
+    "DataCite abstract stays an empty title."
+)
+IN_PORT_REASON = (
+    "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+)
+
+
+def norm_doi(value) -> str:
+    text = str(value or "").strip()
+    text = re.sub(r"^https?://(dx\.)?doi\.org/", "", text, flags=re.I)
+    return text.lower()
+
+
+def iso_day(value) -> str | None:
+    text = str(value or "").strip()
+    if len(text) < 10:
+        return None
+    day = text[:10]
+    if not S.ISO_DATE.match(day):
+        return None
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return None
+    return day
+
+
+def cruise_id_of(value) -> str | None:
+    text = urllib.parse.unquote(str(value or "").strip())
+    if CRUISE_ID_RE.fullmatch(text):
+        return text
+    return None
+
+
+def canonical_bytes(items: list) -> bytes:
+    """Stable bytes for the cheap SHA-256 signal.
+
+    Cursor page URLs change between fetches, so the hash covers the record
+    attributes only, sorted by DOI.
+    """
+    rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        attrs = item.get("attributes") if isinstance(item.get("attributes"), dict) else item
+        if not isinstance(attrs, dict):
+            continue
+        rows.append(
+            {
+                "doi": attrs.get("doi"),
+                "titles": attrs.get("titles") or [],
+                "dates": attrs.get("dates") or [],
+                "descriptions": attrs.get("descriptions") or [],
+                "identifiers": attrs.get("identifiers") or [],
+                "types": attrs.get("types") or {},
+                "publisher": attrs.get("publisher"),
+            }
+        )
+    rows.sort(key=lambda row: (str(row.get("doi") or "").lower(), json.dumps(row, sort_keys=True)))
+    return json.dumps(rows, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def signal_for(items: list, retrieved: str) -> dict:
+    raw = canonical_bytes(items)
+    return {
+        "url": API + "?" + urllib.parse.urlencode({"query": QUERY}),
+        "etag": None,
+        "last_modified": None,
+        "sha256": S.sha256_bytes(raw),
+        "bytes": len(raw),
+        "retrieved": retrieved,
+        "status": 200,
+        "entry_count": len(items),
+    }
+
+
+def items_of(doc) -> list:
+    if isinstance(doc, dict) and isinstance(doc.get("data"), list):
+        return doc["data"]
+    if isinstance(doc, list):
+        return doc
+    raise SystemExit("DataCite file has no data array")
+
+
+def load_offline_items(folder: Path) -> list:
+    single = folder / "datacite.json"
+    if single.exists():
+        files = [single]
+    else:
+        nested = folder / "datacite"
+        base = nested if nested.is_dir() else folder
+        files = sorted(
+            base.glob("page-*.json"),
+            key=lambda path: int(path.stem.split("-")[-1]) if path.stem.split("-")[-1].isdigit() else 0,
+        )
+    if not files:
+        raise SystemExit("datacite offline dir has no datacite.json or page-*.json")
+    items = []
+    for path in files:
+        items.extend(items_of(json.loads(path.read_text(encoding="utf-8"))))
+    return items
+
+
+def fetch_live() -> list:
+    params = urllib.parse.urlencode(
+        {
+            "query": QUERY,
+            "page[size]": "1000",
+            "page[cursor]": "1",
+            "fields[dois]": FIELDS,
+        }
+    )
+    url = API + "?" + params
+    items = []
+    seen = set()
+    pages = 0
+    while url and pages < 30:
+        if url in seen:
+            break
+        seen.add(url)
+        got = S.fetch_url(url, extra_headers={"Accept": "application/vnd.api+json"})
+        if got.get("status") != 200 or not got.get("body"):
+            raise SystemExit("DataCite fetch failed with status " + str(got.get("status")))
+        doc = json.loads(got["body"].decode("utf-8"))
+        batch = items_of(doc)
+        items.extend(batch)
+        pages += 1
+        url = str((doc.get("links") or {}).get("next") or "")
+        if not batch:
+            break
+    if not items:
+        raise SystemExit("DataCite returned no R2R cruise records")
+    return items
+
+
+def parse_item(item: dict) -> tuple[dict | None, str | None]:
+    """Return (record, skip_reason). record is None when the row cannot be used."""
+    attrs = item.get("attributes") if isinstance(item.get("attributes"), dict) else item
+    if not isinstance(attrs, dict):
+        return None, "not a DataCite record"
+    publisher = str(attrs.get("publisher") or "")
+    if publisher and PUBLISHER_MARK not in publisher.lower():
+        return None, "publisher is not R2R"
+    types = attrs.get("types") if isinstance(attrs.get("types"), dict) else {}
+    if types.get("resourceTypeGeneral") not in (None, "Event"):
+        return None, "not an Event"
+    if types.get("resourceType") not in (None, "Field_expedition"):
+        return None, "not a Field_expedition"
+    doi = str(attrs.get("doi") or "").strip()
+    if not DOI_RE.fullmatch(doi):
+        return None, "DOI is not an R2R 10.7284 record"
+    titles = attrs.get("titles") if isinstance(attrs.get("titles"), list) else []
+    title0 = ""
+    if titles and isinstance(titles[0], dict):
+        title0 = str(titles[0].get("title") or "").strip()
+    title_match = TITLE_RE.match(title0)
+    title_cid = cruise_id_of(title_match.group(1)) if title_match else None
+    vessel = title_match.group(2).strip() if title_match else ""
+    cid = None
+    identifiers = attrs.get("identifiers") if isinstance(attrs.get("identifiers"), list) else []
+    for ident in identifiers:
+        if not isinstance(ident, dict):
+            continue
+        match = CRUISE_URL_RE.search(str(ident.get("identifier") or "").strip())
+        if match:
+            cid = cruise_id_of(match.group(1))
+            if cid:
+                break
+    if not cid:
+        cid = title_cid
+    if not cid:
+        return None, "no cruise id"
+    if not vessel:
+        return None, "no vessel name"
+    start = end = None
+    dates = attrs.get("dates") if isinstance(attrs.get("dates"), list) else []
+    for row in dates:
+        if not isinstance(row, dict) or row.get("dateType") != "Collected":
+            continue
+        parts = str(row.get("date") or "").split("/")
+        start = iso_day(parts[0]) if parts else None
+        end = iso_day(parts[-1]) if parts else None
+        break
+    if not start or not end:
+        return None, "no collected dates"
+    if end < start:
+        return None, "end date is before the start date"
+    abstract = ""
+    descriptions = attrs.get("descriptions") if isinstance(attrs.get("descriptions"), list) else []
+    for desc in descriptions:
+        if not isinstance(desc, dict):
+            continue
+        if str(desc.get("descriptionType") or "") != "Abstract":
+            continue
+        text = desc.get("description")
+        if text:
+            abstract = str(text).strip()
+            break
+    return {
+        "doi": doi,
+        "cid": cid,
+        "vessel": vessel,
+        "start": start,
+        "end": end,
+        "abstract": abstract,
+    }, None
+
+
+def known_identities(root: Path) -> tuple[set, set]:
+    """Cruise ids and DOIs already published from the R2R ingest or cruise files."""
+    dois = set()
+    cids = set()
+    staging = root / R2R_STAGING
+    if staging.exists():
+        doc = S.load_json(staging)
+        for entry in doc.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            cid = S.entry_cruise_id(entry)
+            if cid:
+                cids.add(cid)
+            doi = S.entry_doi(entry)
+            if doi:
+                dois.add(doi)
+    cruise_dir = root / CRUISE_DIR
+    if cruise_dir.is_dir():
+        for path in cruise_dir.glob("MV-*.json"):
+            doc = S.load_json(path)
+            columns = doc.get("columns") or []
+            if "id" not in columns:
+                continue
+            id_at = columns.index("id")
+            doi_at = columns.index("doi") if "doi" in columns else None
+            for row in doc.get("cruises") or []:
+                if not isinstance(row, list) or id_at >= len(row):
+                    continue
+                cid = str(row[id_at] or "").strip()
+                if cid:
+                    cids.add(cid)
+                if doi_at is not None and doi_at < len(row) and row[doi_at]:
+                    dois.add(norm_doi(row[doi_at]))
+    return dois, cids
+
+
+def classify(records: list, known_dois: set, known_cids: set) -> tuple[list, list, dict]:
+    """Split parsed records into rows to add and rows to skip."""
+    chosen = []
+    skipped = []
+    seen_doi = set()
+    counts = {"parsed": 0, "already_present": 0, "in_port": 0, "duplicate_doi": 0, "unparsed": 0}
+    for record, reason in records:
+        if record is None:
+            counts["unparsed"] += 1
+            if reason:
+                skipped.append({"reason": reason})
+            continue
+        counts["parsed"] += 1
+        doi_key = norm_doi(record["doi"])
+        if doi_key in seen_doi:
+            counts["duplicate_doi"] += 1
+            continue
+        seen_doi.add(doi_key)
+        if doi_key in known_dois or record["cid"] in known_cids:
+            counts["already_present"] += 1
+            continue
+        if IN_PORT_RE.fullmatch(record["cid"]):
+            counts["in_port"] += 1
+            skipped.append(
+                {
+                    "doi": record["doi"],
+                    "cruise_id": record["cid"],
+                    "vessel": record["vessel"],
+                    "reason": IN_PORT_REASON,
+                }
+            )
+            continue
+        chosen.append(record)
+    chosen.sort(key=lambda row: (row["start"], row["doi"]))
+    skipped.sort(key=lambda row: (row.get("doi") or "", row.get("reason") or ""))
+    return chosen, skipped, counts
+
+
+def build_entry(record: dict, vessel_id: str | None, retrieved: str) -> dict:
+    title = S.clean_text(record.get("abstract"), 500)
+    return S.make_entry(
+        eid="datacite:" + record["doi"],
+        kind="cruise",
+        asset_type="ship",
+        asset_id=vessel_id,
+        name_as_published=record["vessel"],
+        start=record["start"],
+        end=record["end"],
+        precision="date",
+        source_url="https://doi.org/" + record["doi"],
+        source_type=SOURCE_ID,
+        retrieved=retrieved,
+        ingest_method="api",
+        license_note=S.R2R_LICENSE_NOTE,
+        status=S.r2r_status(record["end"] or record["start"]),
+        r2r_cruise_id=record["cid"],
+        title=title,
+        confidence="machine",
+    )
+
+
+def entries_from(records: list, idx: dict, aliases: dict, retrieved: str) -> tuple[list, list]:
+    entries = []
+    unmatched = []
+    seen_names = set()
+    for record in records:
+        vessel_id, reason = resolve_ship(record["vessel"], idx, aliases)
+        if not vessel_id and record["vessel"] not in seen_names:
+            seen_names.add(record["vessel"])
+            unmatched.append(
+                {
+                    "source": SOURCE_ID,
+                    "asset_type": "ship",
+                    "name_as_published": record["vessel"],
+                    "reason": reason,
+                }
+            )
+        entries.append(build_entry(record, vessel_id, retrieved))
+    entries.sort(key=lambda entry: (entry.get("start") or "", entry.get("id") or ""))
+    return entries, unmatched
+
+
+def stored_entries(root: Path) -> list:
+    path = root / STAGING
+    if not path.exists():
+        return []
+    doc = S.load_json(path)
+    return list(doc.get("entries") or [])
+
+
+def drop_now_on_r2r(old_entries: list, known_dois: set, known_cids: set) -> list:
+    """A row that the R2R ingest now carries is not kept here as cancelled."""
+    kept = []
+    for entry in old_entries:
+        cid = S.entry_cruise_id(entry)
+        doi = S.entry_doi(entry)
+        if (cid and cid in known_cids) or (doi and doi in known_dois):
+            continue
+        kept.append(entry)
+    return kept
+
+
+def write_staging(root: Path, entries, unmatched, skipped, retrieved: str, counts: dict, signal: dict) -> None:
+    doc = {
+        "schema": S.SCHEMA,
+        "source": SOURCE_ID,
+        "label": SOURCE_LABEL,
+        "retrieved": retrieved,
+        "license_note": S.R2R_LICENSE_NOTE,
+        "note": NOTE,
+        "counts": counts,
+        "signals": signal,
+        "unmatched": unmatched,
+        "skipped": skipped,
+        "entries": [S.compact_entry(entry) for entry in entries],
+    }
+    S.write_json(root / STAGING, doc)
+    state = S.load_state(root / STATE)
+    state["sources"][SOURCE_ID] = signal
+    S.write_json(root / STATE, state)
+
+
+def import_items(root: Path, items: list, check: bool, idx: dict | None = None, aliases: dict | None = None) -> int:
+    retrieved = S.now_iso()
+    signal = signal_for(items, retrieved)
+    state = S.load_state(root / STATE)
+    stored = (state.get("sources") or {}).get(SOURCE_ID) or {}
+    cheap = S.cheap_unchanged(stored, signal)
+    if idx is None:
+        idx = S.directory_indexes(root)
+    if aliases is None:
+        aliases = load_aliases(root, set(idx["names"])) if (root / ALIASES).exists() else {}
+    known_dois, known_cids = known_identities(root)
+    parsed = [parse_item(item) for item in items]
+    chosen, skipped, counts = classify(parsed, known_dois, known_cids)
+    entries, unmatched = entries_from(chosen, idx, aliases, retrieved)
+    old = stored_entries(root)
+    counts["entries"] = len(entries)
+    counts["unmatched_vessels"] = len(unmatched)
+    counts["datacite_records"] = len(items)
+    if not check:
+        old_for_keep = drop_now_on_r2r(old, known_dois, known_cids)
+        entries = S.apply_removed_future(old_for_keep, entries)
+        counts["entries"] = len(entries)
+    diff = S.diff_entries(old, entries)
+    if check:
+        S.print_check_report(SOURCE_ID, signal, cheap, diff, {"counts": counts})
+        if cheap:
+            return S.EXIT_NOCHANGE
+        return S.EXIT_CHANGED if S.diff_changed(diff) else S.EXIT_NOCHANGE
+    write_staging(root, entries, unmatched, skipped, retrieved, counts, signal)
+    print(
+        "datacite wrote",
+        counts["entries"],
+        "entries,",
+        counts["already_present"],
+        "already on the site,",
+        counts["in_port"],
+        "in-port periods skipped,",
+        counts["unmatched_vessels"],
+        "unmatched vessel names",
+    )
+    return 0
+
+
+def run(root: Path, offline: Path | None, check: bool) -> int:
+    items = load_offline_items(offline) if offline else fetch_live()
+    return import_items(root, items, check)
+
+
+def _item(doi, cid, vessel, start, end, abstract=None, identifier=True, publisher=True):
+    attrs = {
+        "doi": doi,
+        "titles": [{"title": "Cruise " + cid + " on " + vessel}],
+        "dates": [{"date": start + "/" + end, "dateType": "Collected"}],
+        "descriptions": [{"descriptionType": "Abstract"}],
+        "identifiers": [],
+        "types": {"resourceType": "Field_expedition", "resourceTypeGeneral": "Event"},
+        "publisher": "Rolling Deck to Repository (R2R) Program" if publisher else "Other Publisher",
+    }
+    if abstract:
+        attrs["descriptions"] = [{"description": abstract, "descriptionType": "Abstract"}]
+    if identifier:
+        attrs["identifiers"] = [{"identifier": "http://data.rvdata.us/id/cruise/" + cid, "identifierType": "URL"}]
+    return {"attributes": attrs}
+
+
+def self_test() -> int:
+    checks = []
+
+    def ok(name, pred, info=None):
+        checks.append((name, bool(pred), info))
+        print(("ok " if pred else "FAIL ") + name + ((" " + str(info)) if info and not pred else ""))
+
+    empty = parse_item(_item("10.7284/910558", "AT50-16Transit", "RV Atlantis", "2023-09-21", "2023-09-21"))
+    ok("empty abstract parses", empty[0] and empty[0]["abstract"] == "" and empty[0]["cid"] == "AT50-16Transit")
+    ok("empty abstract dates and vessel", empty[0]["start"] == "2023-09-21" and empty[0]["end"] == "2023-09-21" and empty[0]["vessel"] == "RV Atlantis")
+    titled = parse_item(_item("10.7284/905490", "NBP0304B", "RV Nathaniel B. Palmer", "2003-08-22", "2003-09-08", abstract="POTATOE \u2013 leg"))
+    ok("title mapping keeps the abstract", titled[0] and titled[0]["abstract"].startswith("POTATOE"))
+    no_ident = parse_item(_item("10.7284/908968", "WS19113", "RV F.G. Walton Smith", "2019-04-23", "2019-04-24", abstract="WS19113", identifier=False))
+    ok("cruise id falls back to the DataCite title", no_ident[0] and no_ident[0]["cid"] == "WS19113")
+    foreign = parse_item(_item("10.7284/1", "XX1", "RV Other", "2020-01-01", "2020-01-02", publisher=False))
+    ok("non-R2R publisher is skipped", foreign[0] is None)
+
+    idx = {
+        "by_name": {
+            "atlantis ii": ["MV-0113"],
+            "rachel carson": ["MV-0873", "MV-0874"],
+            "townsend cromwell": ["MV-1083"],
+        },
+        "aliases": {},
+        "names": {"MV-0113": "Atlantis II", "MV-0112": "Atlantis", "MV-0873": "Rachel Carson", "MV-0874": "Rachel Carson", "MV-1083": "Townsend Cromwell"},
+    }
+    aliases = {"atlantis": {"id": "MV-0112", "name": "Atlantis", "note": ""}}
+    ok("reviewed alias links RV Atlantis", resolve_ship("RV Atlantis", idx, aliases)[0] == "MV-0112")
+    ok("Atlantis II uses the directory name", resolve_ship("Atlantis II", idx, aliases)[0] == "MV-0113")
+    ok("two Rachel Carson records stay unlinked", resolve_ship("RV Rachel Carson", idx, aliases)[0] is None)
+    ok("NOAAS prefix is not stripped", resolve_ship("NOAAS Townsend Cromwell", idx, aliases)[0] is None)
+
+    real = S.directory_indexes(S.ROOT)
+    real_aliases = load_aliases(S.ROOT, set(real["names"]))
+    ok("directory Atlantis II is MV-0113", resolve_ship("Atlantis II", real, real_aliases)[0] == "MV-0113")
+    ok("directory SSP Kaimalino is MV-1192", resolve_ship("SSP Kaimalino", real, real_aliases)[0] == "MV-1192")
+    ok("directory RV Na'Ina is MV-1193", resolve_ship("RV Na'Ina", real, real_aliases)[0] == "MV-1193")
+    ok("directory RV Kila is MV-0523", resolve_ship("RV Kila", real, real_aliases)[0] == "MV-0523")
+    ok("directory NOAAS Townsend Cromwell stays unlinked", resolve_ship("NOAAS Townsend Cromwell", real, real_aliases)[0] is None)
+    ok("directory RV Rachel Carson stays unlinked", resolve_ship("RV Rachel Carson", real, real_aliases)[0] is None)
+    ok("directory RV Atlantis is MV-0112", resolve_ship("RV Atlantis", real, real_aliases)[0] == "MV-0112")
+
+    items = [
+        _item("10.7284/910558", "AT50-16Transit", "RV Atlantis", "2023-09-21", "2023-09-21"),
+        _item("10.7284/905490", "NBP0304B", "RV Nathaniel B. Palmer", "2003-08-22", "2003-09-08", abstract="POTATOE \u2013 leg"),
+        _item("10.7284/909124", "EN667y", "RV Endeavor", "2021-04-24", "2021-05-14", abstract="Task Force Ocean", identifier=False),
+        _item("10.7284/909034", "SKQ202001P", "RV Sikuliaq", "2020-01-01", "2020-02-17", abstract="Seattle Port at dock", identifier=False),
+        _item("10.7284/910992", "PE26-00", "RV Pelican", "2025-06-14", "2025-07-06", abstract="LISTEN full"),
+        _item("10.7284/910928", "PE25-28", "RV Pelican", "2025-06-14", "2025-07-06", abstract="LISTEN short..."),
+    ]
+    parsed = [parse_item(item) for item in items]
+    chosen, skipped, counts = classify(parsed, set(), {"EN667y"})
+    ids = [row["cid"] for row in chosen]
+    ok("known cruise id is not added", "EN667y" not in ids and counts["already_present"] == 1)
+    ok("in-port period is not added", "SKQ202001P" not in ids and counts["in_port"] == 1 and skipped and skipped[0]["cruise_id"] == "SKQ202001P")
+    ok("both same-date pelican cruises are kept", ids.count("PE26-00") == 1 and ids.count("PE25-28") == 1)
+    built, unmatched = entries_from(chosen, idx, aliases, "2026-12-14T00:00:00Z")
+    by_id = {entry["id"]: entry for entry in built}
+    sample = by_id["datacite:10.7284/910558"]
+    ok("DOI link", sample["source"]["url"] == "https://doi.org/10.7284/910558" and sample["source"]["type"] == "datacite")
+    ok("license note matches R2R", sample["license_note"] == S.R2R_LICENSE_NOTE)
+    ok("empty title is omitted", "title" not in S.compact_entry(sample))
+    ok("no ports chief scientist funding or institution", not any(key in sample for key in ("ports", "chief_scientist", "funding", "institution_id", "pi")))
+    folded = by_id["datacite:10.7284/905490"]["title"]
+    ok("abstract dash is folded", folded == "POTATOE - leg" and "\u2013" not in folded)
+    ok("pelican rows share no invented port", all("ports" not in by_id["datacite:" + doi] for doi in ("10.7284/910992", "10.7284/910928")))
+
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data" / "sources" / "schedules").mkdir(parents=True)
+        (root / "data" / "r2r" / "cruises").mkdir(parents=True)
+        S.write_json(
+            root / R2R_STAGING,
+            {"entries": [{"id": "r2r:EN667y", "r2r_cruise_id": "EN667y", "project": "10.7284/909124", "source": {"type": "r2r", "url": "https://www.rvdata.us/search/cruise/EN667y"}}]},
+        )
+        first = import_items(root, items, False, idx=idx, aliases=aliases)
+        staging = (root / STAGING).read_text(encoding="utf-8")
+        state_text = (root / STATE).read_text(encoding="utf-8")
+        doc = json.loads(staging)
+        ok("write exits 0", first == 0)
+        ok("staging omits the known id and the in-port period", all(entry["r2r_cruise_id"] not in ("EN667y", "SKQ202001P") for entry in doc["entries"]))
+        ok("staging keeps the empty-title cruise", any(entry["id"] == "datacite:10.7284/910558" and "title" not in entry for entry in doc["entries"]))
+        second = import_items(root, items, True, idx=idx, aliases=aliases)
+        ok("check with the same payload exits 0", second == S.EXIT_NOCHANGE)
+        ok("check does not write", (root / STAGING).read_text(encoding="utf-8") == staging and (root / STATE).read_text(encoding="utf-8") == state_text)
+        extra = items + [_item("10.7284/911541", "AR100_Pioneer", "RV Neil Armstrong", "2026-04-25", "2026-05-12", abstract="OOI-Pioneer Spring 2026")]
+        third = import_items(root, extra, True, idx=idx, aliases=aliases)
+        ok("check exits 10 when a cruise is added", third == S.EXIT_CHANGED)
+        ok("changed check still does not write", (root / STAGING).read_text(encoding="utf-8") == staging)
+
+        future = build_entry(
+            {"doi": "10.7284/999999", "cid": "FUT1", "vessel": "RV Atlantis", "start": "2027-04-01", "end": "2027-04-10", "abstract": ""},
+            "MV-0112",
+            "2026-12-14T00:00:00Z",
+        )
+        past = build_entry(
+            {"doi": "10.7284/999998", "cid": "PAST1", "vessel": "RV Atlantis", "start": "2020-01-01", "end": "2020-01-02", "abstract": ""},
+            "MV-0112",
+            "2026-12-14T00:00:00Z",
+        )
+        moved = build_entry(
+            {"doi": "10.7284/909124", "cid": "EN667y", "vessel": "RV Endeavor", "start": "2027-01-01", "end": "2027-01-05", "abstract": ""},
+            None,
+            "2026-12-14T00:00:00Z",
+        )
+        retained = S.apply_removed_future(drop_now_on_r2r([future, past, moved], set(), {"EN667y"}), [], today=date(2026, 12, 14))
+        retained_ids = {entry["id"]: entry for entry in retained}
+        ok("future row missing from DataCite is cancelled", retained_ids.get("datacite:10.7284/999999", {}).get("status") == "cancelled")
+        ok("past row missing from DataCite is not kept", "datacite:10.7284/999998" not in retained_ids)
+        ok("row now on R2R is not cancelled here", "datacite:10.7284/909124" not in retained_ids)
+
+    fails = [name for name, pred, _info in checks if not pred]
+    if fails:
+        print("SELF-TEST FAILED: " + ", ".join(fails))
+        return S.EXIT_ERROR
+    print("self-test ok")
+    print("SELF-TEST OK")
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Import DataCite R2R cruises into schedule staging")
+    S.add_common_args(parser)
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    root = Path(args.root)
+    try:
+        offline = Path(args.offline) if args.offline else None
+        return run(root, offline, args.check)
+    except Exception as exc:
+        print("datacite import error:", exc, file=sys.stderr)
+        return S.EXIT_ERROR
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

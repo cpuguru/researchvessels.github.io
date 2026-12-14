@@ -253,6 +253,31 @@
    "chief_scientist": "Spiess, Fred"
   },
   {
+   "id": "datacite:10.7284/906679",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0113",
+    "name_as_published": "Atlantis II"
+   },
+   "start": "1987-04-24",
+   "end": "1987-05-12",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://doi.org/10.7284/906679",
+    "type": "datacite",
+    "doc_date": null,
+    "retrieved": "2026-12-14T20:44:52Z",
+    "ingest_method": "api"
+   },
+   "license_note": "license not stated by R2R; source credited",
+   "status": "completed",
+   "r2r_cruise_id": "A118-14",
+   "title": "Axial Volcanism in the Mariana Trough Back-Arc Basin",
+   "confidence": "machine"
+  },
+  {
    "id": "r2r:RC2804",
    "entry_kind": "cruise",
    "asset": {
