@@ -176,6 +176,8 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 .rv-core-export{margin-top:.25rem}
 .rv-core-export .btn{font-weight:600;min-width:9rem}
 @media(min-width:992px){
+ /* The row is align-items-start, so stretch this column or sticky has no room to travel. 4.75rem clears the sticky navbar (about 56px). */
+ #rv-core-side{align-self:stretch}
  #rv-core-preview{position:sticky;top:4.75rem;max-height:calc(100vh - 5.5rem);overflow:auto}
 }
 #core-vessel-identity dd{overflow-wrap:anywhere}

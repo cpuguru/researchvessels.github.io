@@ -89,6 +89,47 @@ for(const [w,h] of sizes){
   const fit=w>=992?box&&box.wide&&box.side:box&&!box.wide&&box.stacked;
   ok('layout at '+w+'x'+h+(w>=992?' keeps the preview beside the editor':' stacks the preview before contact details'),
     fit&&box&&typeof box.overflow==='number'&&box.overflow<=1,box);
+  if(w>=992){
+    await ev(`(()=>{
+      const expand=document.getElementById('core-expand-all');
+      if(expand&&expand.getAttribute('aria-expanded')!=='true')expand.click();
+      return true;
+    })()`);
+    await sleep(700);
+    const stick=await ev(`(()=>{
+      const side=document.getElementById('rv-core-side');
+      const left=side&&side.previousElementSibling;
+      const form=document.getElementById('f');
+      const nav=document.querySelector('nav.navbar');
+      const preview=document.getElementById('rv-core-preview');
+      if(!side||!left||!form||!nav||!preview)return null;
+      const open=[...document.querySelectorAll('#core-acc .accordion-collapse.show')].length;
+      const formTop=form.getBoundingClientRect().top+window.scrollY;
+      const formHeight=form.getBoundingClientRect().height;
+      window.scrollTo({top:formTop+formHeight*0.55,behavior:'instant'});
+      const navBox=nav.getBoundingClientRect();
+      const card=preview.getBoundingClientRect();
+      const sideBox=side.getBoundingClientRect();
+      const leftBox=left.getBoundingClientRect();
+      const visible=Math.min(card.bottom,window.innerHeight)-Math.max(card.top,navBox.bottom);
+      return {
+        open,
+        scrollY:window.scrollY,
+        formHeight,
+        navBottom:navBox.bottom,
+        previewTop:card.top,
+        visible,
+        sideHeight:sideBox.height,
+        leftHeight:leftBox.height
+      };
+    })()`);
+    ok('preview stays below the navbar after scrolling the expanded editor at '+w+'x'+h,
+      stick&&stick.open>=4&&stick.scrollY>600&&stick.previewTop>=stick.navBottom-1&&stick.visible>80
+      &&stick.sideHeight>=stick.leftHeight-2,stick);
+    if(w===1440){
+      await shot('operators_stage3_1440x900_scrolled.png',false);
+    }
+  }
   await ev(`(()=>{const n=document.getElementById('core-preview-h')||document.getElementById('diff');if(n)n.scrollIntoView({block:'start',behavior:'instant'});return true})()`);
   await sleep(200);
   await shot('operators_stage3_'+w+'x'+h+'.png',true);
