@@ -228,11 +228,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   o.textContent=v.name+(v.operator?' · '+v.operator:'');
   pick.append(o);
  });
- function pickId(raw){if(!raw)return '';const s=String(raw).trim();if(B[s])return s;const imo=s.replace(/^IMO/i,'').trim();if(/^[0-9]{7}$/.test(imo)){const v=V.find(x=>String(x.imo||'')===imo);if(v)return v.id}return ''}
- const q=RV.qs('id');
- const demoId=demo&&demo.vessel&&demo.vessel.id?String(demo.vessel.id):'';
- const want=pickId(q)||(q?'':demoId)||pickId('MV-0423')||pickId('9388443');
- if(want)pick.value=want;
+ /* ?id= and ?vessel= are resolved in core_profile.js. An unknown or conflicting link does not select a vessel. */
  if(window.RV_CORE)RV_CORE.init({pick});
  const specHost=document.getElementById('specform-op-body');
  if(specHost){

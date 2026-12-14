@@ -95,6 +95,7 @@ run meta_jsonld_test timeout 60 node tests/meta_jsonld_test.mjs
 run lang_test timeout 60 node tests/lang_test.mjs
 run core_profile_test BASE=$B XBASE=$X timeout 600 node tests/core_profile_test.mjs
 run core_profile_demo_test BASE=$B timeout 600 node tests/core_profile_demo_test.mjs
+run operators_stage1_test BASE=$B timeout 600 node tests/operators_stage1_test.mjs
 run core_profile_report_test timeout 120 node tests/core_profile_report_test.mjs
 run embed_test BASE=$B timeout 600 node tests/embed_test.mjs
 run vessels_sort_test BASE=$B timeout 600 node tests/vessels_sort_test.mjs
