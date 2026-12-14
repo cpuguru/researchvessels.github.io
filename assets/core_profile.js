@@ -729,7 +729,7 @@
    );
    const clear=h('button',{type:'button',class:'btn btn-sm btn-outline-secondary',id:'core-clear-draft'},'Clear the copy saved in this browser');
    clear.addEventListener('click',()=>{try{localStorage.removeItem(draftKey())}catch(err){}setStatus('Cleared the browser copy for this vessel.');load(st.id,true)});
-   body.append(row,h('div',{class:'form-check mt-3'},confirm,h('label',{class:'form-check-label small',for:'rev-confirm'},'I confirm the included sections are current as of today (marks the record operator-verified when approved).')),h('p',{class:'small text-body-secondary mt-2'},'Every submission stays in the review queue. Nothing is published until the ResearchVessels.org editor approves it. Download the JSON or email the summary yourself. Nothing is sent automatically.'),h('div',{class:'d-flex flex-wrap gap-2'},saveBtn('Save the review section on this computer'),clear));
+   body.append(row,h('div',{class:'form-check mt-3'},confirm,h('label',{class:'form-check-label small',for:'rev-confirm'},'I confirm the included sections are current as of today (marks the record operator-verified when approved).')),h('p',{class:'small text-body-secondary mt-2'},'Every submission stays in the review queue. Nothing is published until the ResearchVessels.org editor approves it. Download the JSON or email the summary yourself. Nothing is sent automatically.'),h('div',{class:'d-flex flex-wrap gap-2'},saveBtn('Save draft in this browser'),clear));
    return;
   }
   const row=h('div',{class:'row g-3'});
@@ -1173,6 +1173,7 @@
    diff.replaceChildren(h('p',{class:'text-body-secondary mb-0'},'No changes yet. Edit a field, or tick Include this section, to see the suggestion.'));
    return;
   }
+  const cmp=comparisonList();
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
   const pre=h('pre',{class:'rv-code',id:'change-json'});pre.textContent=JSON.stringify(cs,null,2);
   const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
@@ -1180,6 +1181,7 @@
   const dl=h('a',{class:'btn btn-outline-primary btn-sm',id:'rv-suggestion-download',download:fname,role:'button'},'Download suggestion (JSON)');
   try{const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(cs,null,2)],{type:'application/json'}));previewBlobs.push(blobUrl);dl.setAttribute('href',blobUrl)}catch(err){}
   const kids=[h3,pre,note,h('p',{class:'d-flex flex-wrap gap-2'},dl)];
+  if(cmp)kids.unshift(cmp);
   if(equip){
    const ej=JSON.stringify(equip,null,2);
    const ename=('rv-change-'+st.id+'-'+equip.submission_id).replace(/[^A-Za-z0-9-]/g,'')+'.json';
@@ -1193,13 +1195,13 @@
    plan.removed.forEach(r=>lines.push('Removed: '+r.name));
    if(plan.contacts)lines.push('Role mailboxes updated');
    if(st.review.confirm)lines.push('Operator confirms the included sections are current');
-   let body=['Submission '+equip.submission_id,'Vessel: '+str(st.v.name)+' ('+st.id+')','Role: '+st.review.role,'',lines.slice(0,25).join('\n'),lines.length>25?'and '+(lines.length-25)+' more':'','','The equipment submission JSON is attached ('+ename+').'].join('\n');
+   let body=['Submission '+equip.submission_id,'Vessel: '+str(st.v.name)+' ('+st.id+')','Role: '+st.review.role,'',lines.slice(0,25).join('\n'),lines.length>25?'and '+(lines.length-25)+' more':'','','Download '+ename+' and attach it yourself. It is not attached to this email.'].join('\n');
    if(body.length>1800)body=body.slice(0,1790)+'\n';
    const mail=document.createElement('a');
    mail.className='btn btn-outline-secondary btn-sm';mail.id='eq-mailto';
    mail.setAttribute('href','mailto:ships@oceandata.org?subject='+encodeURIComponent('Vessel update for review: '+str(st.v.name).slice(0,60)+' ('+st.id+')')+'&body='+encodeURIComponent(body));
    mail.textContent='Email summary to ships@oceandata.org';
-   kids.push(h('p',{class:'d-flex flex-wrap gap-2'},ed,mail),h('p',{class:'small text-body-secondary'},'Opens your email app with a short summary. Attach the downloaded JSON. Nothing is sent automatically.'));
+   kids.push(h('p',{class:'small text-body-secondary'},'Download the JSON first. The email button opens your mail app with a short summary only. Attach the downloaded JSON yourself. Nothing is sent automatically.'),h('p',{class:'d-flex flex-wrap gap-2'},ed,mail));
    window.__rvLastSubmission=equip;
   }else kids.push(h('p',{class:'small text-body-secondary mb-0'},'No equipment submission file. Add your work email and include a spec or equipment section when you want that file. The suggestion above is still only a preview.'));
   const pending=editedUnticked();
@@ -1273,14 +1275,65 @@
  function setEditorVisible(on){
   const root=document.getElementById('core-root');
   if(root){root.hidden=!on;root.classList.toggle('d-none',!on)}
-  const prev=document.getElementById('preview');
-  const row=prev&&prev.parentElement;
-  /* d-flex uses !important, which keeps a hidden flex row on screen. d-none wins. */
-  if(row){row.hidden=!on;row.classList.toggle('d-none',!on)}
-  ['core-download-pdf','core-print'].forEach(id=>{
+  const panel=document.getElementById('rv-core-preview');
+  /* d-none wins over display utilities, including a flex row. */
+  if(panel){panel.hidden=!on;panel.classList.toggle('d-none',!on)}
+  const previewBtn=document.getElementById('preview');
+  if(previewBtn&&previewBtn.parentElement)previewBtn.parentElement.classList.toggle('d-none',!on);
+  const ident=document.getElementById('core-vessel-identity');
+  if(ident)ident.hidden=!on;
+  ['core-download-pdf','core-print','core-save-draft'].forEach(id=>{
    const n=document.getElementById(id);
    if(n)n.disabled=!on;
   });
+ }
+ function paintIdentity(){
+  const name=document.getElementById('core-vessel-name');
+  const op=document.getElementById('core-vessel-operator');
+  const idEl=document.getElementById('core-vessel-id');
+  if(!name||!op||!idEl)return;
+  const root=document.getElementById('core-root');
+  const hidden=root&&(root.hidden||root.classList.contains('d-none'));
+  if(!st||hidden){name.textContent='';op.textContent='';idEl.textContent='';return}
+  name.textContent=str(st.v&&st.v.name);
+  op.textContent=str(st.v&&st.v.operator);
+  idEl.textContent=st.id||'';
+ }
+ function bindVesselFilter(){
+  const box=document.getElementById('core-vessel-filter');
+  if(!box||!pickEl||box.dataset.coreBound)return;
+  box.dataset.coreBound='1';
+  box.addEventListener('input',()=>{
+   const q=box.value.trim().toLowerCase();
+   [...pickEl.options].forEach(o=>{
+    if(o.hasAttribute('data-rv-missing'))return;
+    const show=!q||o.textContent.toLowerCase().indexOf(q)>=0||String(o.value).toLowerCase().indexOf(q)>=0;
+    o.hidden=!show;
+   });
+  });
+ }
+ /* Wide screens keep the preview beside the editor. Narrow screens place it just before contact details. */
+ function placePreview(){
+  const slot=document.getElementById('rv-core-preview');
+  const review=document.getElementById('core-review');
+  const side=document.getElementById('rv-core-side');
+  if(!slot||!review||!side)return;
+  const wide=window.matchMedia('(min-width:992px)').matches;
+  if(wide){if(slot.parentElement!==side)side.append(slot)}
+  else if(slot.nextElementSibling!==review)review.parentElement.insertBefore(slot,review);
+ }
+ function comparisonList(){
+  const items=[];
+  FIELDS.forEach(f=>{
+   if(!included(f.sec))return;
+   const row=st.fields[f.id];
+   if(!row||row.value.trim()===(row.base||''))return;
+   items.push(f.label+': '+(row.base||'(blank)')+' -> '+(row.value.trim()||'(blank)'));
+  });
+  if(!items.length)return null;
+  const ul=h('ul',{class:'mb-3',id:'core-comparison'});
+  items.forEach(text=>ul.append(h('li',{},text)));
+  return h('div',{},h('h3',{class:'h6',id:'core-comparison-h'},'Old and proposed'),ul);
  }
  function ensurePlaceholder(){
   if(!pickEl)return;
@@ -1307,6 +1360,7 @@
   }
   note.hidden=false;
   setEditorVisible(false);
+  paintIdentity();
  }
  function hideNotFound(){
   const note=document.getElementById('core-vessel-missing');
@@ -1327,6 +1381,8 @@
   else prefill(v);
   const had=!skipDraft&&applyDraft(readDraft());
   paint();
+  paintIdentity();
+  placePreview();
   if(!(isDemoId(id)||v.is_demo))refreshR2R(id);
   const diff=document.getElementById('diff');if(diff)diff.replaceChildren();
   if(had)setStatus('Restored a copy saved in this browser. It has not been submitted.');
@@ -1344,6 +1400,19 @@
   if(pdfBtn&&!pdfBtn.dataset.coreBound){pdfBtn.dataset.coreBound='1';pdfBtn.addEventListener('click',downloadVesselPdf)}
   const printBtn=document.getElementById('core-print');
   if(printBtn&&!printBtn.dataset.coreBound){printBtn.dataset.coreBound='1';printBtn.addEventListener('click',()=>{if(!st)return;sync();const report=makeVesselReport();if(report)printVesselReport(report)})}
+  const saveAll=document.getElementById('core-save-draft');
+  if(saveAll&&!saveAll.dataset.coreBound){saveAll.dataset.coreBound='1';saveAll.addEventListener('click',()=>{if(!st)return;saveDraft('Saved in this browser only. Nothing was sent and nothing is published.')})}
+  bindVesselFilter();
+  placePreview();
+  if(!window.__rvCorePlace){
+   window.__rvCorePlace=1;
+   const mq=window.matchMedia('(min-width:992px)');
+   const onPlace=()=>placePreview();
+   if(mq.addEventListener)mq.addEventListener('change',onPlace);
+   else if(mq.addListener)mq.addListener(onPlace);
+   window.addEventListener('resize',onPlace);
+   if(window.ResizeObserver){const ro=new ResizeObserver(onPlace);ro.observe(document.documentElement)}
+  }
   bindPreviewInvalidation();
   if(!pickEl.dataset.coreBound){pickEl.dataset.coreBound='1';pickEl.addEventListener('change',()=>load(pickEl.value))}
   const choice=portalChoice();
