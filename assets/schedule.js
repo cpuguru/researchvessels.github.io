@@ -254,14 +254,8 @@
     if(entry.ship_id)return shipName(entry.ship_id);
     return '';
   }
-  function shownTitle(entry){
-    if(entry.title) return String(entry.title);
-    const cid=entry.r2r_cruise_id||entry.cruise_id;
-    if(cid) return String(cid);
-    return KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
-  }
   function titleText(entry){
-    const title=shownTitle(entry);
+    const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'';
     const ports=entry.ports||{};
     const from=portText(ports.depart);
     const to=portText(ports.arrive);
@@ -478,7 +472,7 @@
     return '';
   }
   function titleCell(entry){
-    const title=shownTitle(entry);
+    const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
     const ports=entry.ports||{};
     const from=portText(ports.depart);
     const to=portText(ports.arrive);

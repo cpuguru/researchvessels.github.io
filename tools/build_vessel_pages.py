@@ -1125,7 +1125,7 @@ def _schedule_lists(preview: dict) -> list:
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            title = esc(row.get("title") or row.get("cruise_id") or row.get("r2r_cruise_id") or row.get("entry_kind") or "entry")
+            title = esc(row.get("title") or row.get("entry_kind") or "entry")
             if row.get("title_en"):
                 title += " (" + esc(row.get("title_en"))
                 if row.get("title_en_unreviewed"):

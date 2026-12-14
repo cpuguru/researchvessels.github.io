@@ -76,9 +76,9 @@
   {
    "id": "datacite",
    "file": "data/sources/schedules/datacite_entries.json",
-   "retrieved": "2026-12-14T20:44:52Z",
+   "retrieved": "2026-12-14T21:21:26Z",
    "license_note": "license not stated by R2R; source credited",
-   "entries": 60,
+   "entries": 54,
    "unmatched": 2,
    "todo": null,
    "label": "R2R DataCite record"
@@ -379,18 +379,18 @@
   }
  ],
  "counts": {
-  "entries": 10570,
+  "entries": 10564,
   "years": 74,
   "ships": 62,
   "vans": 7,
   "unmatched": 9,
   "merged": 491,
   "by_asset_type": {
-   "ship": 10497,
+   "ship": 10491,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9246,
+   "cruise": 9240,
    "transit": 978,
    "deployment": 59,
    "van_transport": 13,
@@ -401,7 +401,7 @@
    "port_period": 3
   },
   "by_status": {
-   "completed": 10403,
+   "completed": 10397,
    "confirmed": 42,
    "planned": 122,
    "cancelled": 3
@@ -919,10 +919,10 @@
   },
   {
    "year": "2017",
-   "n": 427,
+   "n": 426,
    "file": "data/schedules/2017.json",
    "by_asset_type": {
-    "ship": 424,
+    "ship": 423,
     "van": 3
    }
   },
@@ -936,10 +936,10 @@
   },
   {
    "year": "2019",
-   "n": 433,
+   "n": 432,
    "file": "data/schedules/2019.json",
    "by_asset_type": {
-    "ship": 433
+    "ship": 432
    }
   },
   {
@@ -962,18 +962,18 @@
   },
   {
    "year": "2022",
-   "n": 359,
+   "n": 358,
    "file": "data/schedules/2022.json",
    "by_asset_type": {
-    "ship": 359
+    "ship": 358
    }
   },
   {
    "year": "2023",
-   "n": 385,
+   "n": 383,
    "file": "data/schedules/2023.json",
    "by_asset_type": {
-    "ship": 385
+    "ship": 383
    }
   },
   {
@@ -995,10 +995,10 @@
   },
   {
    "year": "2026",
-   "n": 437,
+   "n": 436,
    "file": "data/schedules/2026.json",
    "by_asset_type": {
-    "ship": 431,
+    "ship": 430,
     "van": 6
    }
   },
@@ -1683,8 +1683,7 @@
      "end": "2018-01-28",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "CB1083"
+     "title": null
     },
     {
      "id": "r2r:CB1082",
@@ -1692,8 +1691,7 @@
      "end": "2017-11-16",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "CB1082"
+     "title": null
     },
     {
      "id": "r2r:CB1072",
@@ -1701,8 +1699,7 @@
      "end": "2017-06-20",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "CB1072"
+     "title": null
     },
     {
      "id": "r2r:CB1066",
@@ -1870,7 +1867,7 @@
    ]
   },
   "MV-0309": {
-   "n": 422,
+   "n": 421,
    "years": [
     "2006",
     "2007",
@@ -2464,7 +2461,7 @@
    ]
   },
   "MV-0423": {
-   "n": 363,
+   "n": 362,
    "years": [
     "2006",
     "2007",
@@ -2675,7 +2672,7 @@
    ]
   },
   "MV-0524": {
-   "n": 519,
+   "n": 518,
    "years": [
     "2002",
     "2003",
@@ -3382,7 +3379,7 @@
    ]
   },
   "MV-0690": {
-   "n": 184,
+   "n": 183,
    "years": [
     "2015",
     "2016",
@@ -3635,8 +3632,7 @@
      "end": "2021-08-30",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "OC2108C"
+     "title": null
     },
     {
      "id": "r2r:OC2108B",
@@ -3644,8 +3640,7 @@
      "end": "2021-08-25",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "OC2108B"
+     "title": null
     }
    ]
   },
@@ -4995,7 +4990,7 @@
    ]
   },
   "MV-1063": {
-   "n": 282,
+   "n": 280,
    "years": [
     "1993",
     "1994",
@@ -5343,8 +5338,7 @@
      "end": "1972-12-29",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT55A"
+     "title": null
     },
     {
      "id": "r2r:ELT55",
@@ -5352,8 +5346,7 @@
      "end": "1972-11-18",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT55"
+     "title": null
     },
     {
      "id": "r2r:ELT54B",
@@ -5361,8 +5354,7 @@
      "end": "1972-09-07",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT54B"
+     "title": null
     },
     {
      "id": "r2r:ELT54A",
@@ -5370,8 +5362,7 @@
      "end": "1972-08-23",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT54A"
+     "title": null
     },
     {
      "id": "r2r:ELT54",
@@ -5379,8 +5370,7 @@
      "end": "1972-07-29",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT54"
+     "title": null
     },
     {
      "id": "r2r:ELT53",
@@ -5388,8 +5378,7 @@
      "end": "1972-06-09",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "ELT53"
+     "title": null
     }
    ]
   },
@@ -5433,8 +5422,7 @@
      "end": "1981-02-27",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3621"
+     "title": null
     },
     {
      "id": "r2r:V3620",
@@ -5442,8 +5430,7 @@
      "end": "1981-02-10",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3620"
+     "title": null
     },
     {
      "id": "r2r:V3619",
@@ -5451,8 +5438,7 @@
      "end": "1981-01-14",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3619"
+     "title": null
     },
     {
      "id": "r2r:V3618",
@@ -5460,8 +5446,7 @@
      "end": "1980-12-17",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3618"
+     "title": null
     },
     {
      "id": "r2r:V3617",
@@ -5469,8 +5454,7 @@
      "end": "1980-11-13",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3617"
+     "title": null
     },
     {
      "id": "r2r:V3616",
@@ -5478,8 +5462,7 @@
      "end": "1980-10-08",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "V3616"
+     "title": null
     }
    ]
   },
@@ -5522,8 +5505,7 @@
      "end": "1989-04-10",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC3005"
+     "title": null
     },
     {
      "id": "r2r:RC3004",
@@ -5531,8 +5513,7 @@
      "end": "1989-04-03",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC3004"
+     "title": null
     },
     {
      "id": "r2r:RC3003",
@@ -5540,8 +5521,7 @@
      "end": "1989-03-12",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC3003"
+     "title": null
     },
     {
      "id": "r2r:RC3002",
@@ -5549,8 +5529,7 @@
      "end": "1989-02-08",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC3002"
+     "title": null
     },
     {
      "id": "r2r:RC3001",
@@ -5558,8 +5537,7 @@
      "end": "1989-01-27",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC3001"
+     "title": null
     },
     {
      "id": "r2r:RC2912",
@@ -5567,8 +5545,7 @@
      "end": "1989-01-05",
      "status": "completed",
      "entry_kind": "cruise",
-     "title": null,
-     "cruise_id": "RC2912"
+     "title": null
     }
    ]
   },

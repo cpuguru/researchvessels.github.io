@@ -64,29 +64,40 @@ ok('R2R staging has cruise ids and no name-only match notes as guesses',r2r.entr
 const datacite=JSON.parse(readFileSync(root+'data/sources/schedules/datacite_entries.json','utf8'));
 const dcIds=new Set(datacite.entries.map(e=>e.r2r_cruise_id));
 const dcDois=new Set(datacite.entries.map(e=>(e.source&&e.source.url)||''));
-ok('DataCite backfill has the 60 cruises and the R2R license note',
-  datacite.entries.length===60&&datacite.license_note==='license not stated by R2R; source credited'
+ok('DataCite backfill has the 54 cruises and the R2R license note',
+  datacite.entries.length===54&&datacite.license_note==='license not stated by R2R; source credited'
   &&datacite.label==='R2R DataCite record'&&datacite.entries.every(e=>e.id&&e.id.startsWith('datacite:10.7284/')
     &&e.source&&e.source.url==='https://doi.org/'+e.id.slice('datacite:'.length)&&e.source.type==='datacite'
     &&e.license_note===datacite.license_note&&e.r2r_cruise_id&&!e.ports&&!e.chief_scientist&&!e.funding&&!e.institution_id&&!e.pi));
+const dupReason=Object.fromEntries((datacite.skipped||[]).filter(row=>row.cruise_id).map(row=>[row.cruise_id,row.reason]));
 ok('DataCite keeps both Pelican LISTEN cruises and omits Sikuliaq P periods',
   dcIds.has('PE26-00')&&dcIds.has('PE25-28')&&![...dcIds].some(id=>/^SKQ\d+P$/.test(id))
   &&(datacite.skipped||[]).filter(row=>row.cruise_id&&/^SKQ\d+P$/.test(row.cruise_id)).length===9);
+ok('DataCite skips six likely duplicates and keeps different-date legs',
+  dupReason['TN-427']==='likely duplicate of TN427'
+  &&dupReason['AR100_Pioneer']==='likely duplicate of AR100'
+  &&dupReason['HRS1702']==='likely duplicate of HRS1702KB'
+  &&dupReason['TN411B']==='likely duplicate of TN411'
+  &&dupReason['KM2122']==='likely duplicate of KM2201'
+  &&dupReason['WS19274']==='likely duplicate of WS19277'
+  &&!dcIds.has('TN-427')&&!dcIds.has('AR100_Pioneer')&&dcIds.has('TN391B')&&dcIds.has('EN697'));
 ok('DataCite empty titles stay empty and unmatched historical names stay unlinked',
   datacite.entries.filter(e=>e.r2r_cruise_id==='AT50-16Transit'||e.r2r_cruise_id==='PS2600').every(e=>!e.title)
   &&datacite.entries.some(e=>e.r2r_cruise_id==='A118-14'&&e.asset&&e.asset.id==='MV-0113')
   &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='NOAAS Townsend Cromwell').every(e=>!e.asset.id)
   &&datacite.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Rachel Carson').every(e=>!e.asset.id)
   &&dcDois.has('https://doi.org/10.7284/910992')&&dcDois.has('https://doi.org/10.7284/910928'));
-ok('schedule page labels a DataCite row and shows a cruise id when the title is empty',
-  /function shownTitle/.test(readFileSync(root+'assets/schedule.js','utf8'))
-  &&/R2R DataCite record/.test(readFileSync(root+'assets/schedule.js','utf8'))
-  &&/target:'_blank'/.test(readFileSync(root+'assets/schedule.js','utf8'))
-  &&/rel:'noopener'/.test(readFileSync(root+'assets/schedule.js','utf8')));
-ok('static vessel cards show DataCite titles and a cruise id when the title is empty',
+const scheduleJs=readFileSync(root+'assets/schedule.js','utf8');
+ok('schedule page labels a DataCite row and keeps the original empty-title fallback',
+  !/function shownTitle/.test(scheduleJs)
+  &&/entry\.title\|\|KIND_LABEL\[entry\.entry_kind\]/.test(scheduleJs)
+  &&/R2R DataCite record/.test(scheduleJs)
+  &&/target:'_blank'/.test(scheduleJs)
+  &&/rel:'noopener'/.test(scheduleJs));
+ok('static vessel cards show DataCite titles and leave untitled rows as cruise',
   readFileSync(root+'vessels/MV-0113.html','utf8').includes('14 compiled entries')
   &&readFileSync(root+'vessels/MV-0113.html','utf8').includes('Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities')
-  &&readFileSync(root+'vessels/MV-0215.html','utf8').includes('CB1083'));
+  &&!readFileSync(root+'vessels/MV-0215.html','utf8').includes('CB1083'));
 const fkt=r2r.entries.filter(e=>e.asset&&e.asset.name_as_published==='Falkor (too)');
 ok('Falkor (too) R2R rows are on MV-0312',fkt.length===37&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
 const fk=r2r.entries.filter(e=>e.asset&&e.asset.id==='MV-0311');
@@ -363,8 +374,8 @@ const emptyTitle=await waitEv(`(()=>{
     asset:assetLink&&assetLink.getAttribute('href')
   };
 })()`,{timeout:20000});
-ok('an empty DataCite title shows the cruise id and the DOI opens in a new tab',
-  emptyTitle&&emptyTitle.title==='AT50-16Transit'&&emptyTitle.text.includes('AT50-16Transit')
+ok('an empty DataCite title stays Cruise and the DOI opens in a new tab',
+  emptyTitle&&emptyTitle.title==='Cruise'&&!emptyTitle.title.includes('AT50-16Transit')
   &&emptyTitle.href==='https://doi.org/10.7284/910558'&&String(emptyTitle.label||'').startsWith('R2R DataCite record')
   &&emptyTitle.target==='_blank'&&emptyTitle.rel==='noopener'
   &&emptyTitle.asset&&emptyTitle.asset.includes('MV-0112.html'),emptyTitle);
@@ -417,9 +428,9 @@ const clifford=await waitEv(`(()=>{
   const sec=document.getElementById('rv-schedule');
   const text=sec?sec.textContent:'';
   if(!text.includes('compiled entries'))throw new Error('schedule section missing');
-  return {text:text.includes('CB1083')&&!text.includes('undefined')};
+  return {text:!text.includes('CB1083')&&text.includes('cruise')&&!text.includes('undefined')};
 })()`);
-ok('a vessel page shows the cruise id when an R2R title is empty',clifford&&clifford.text,clifford);
+ok('a vessel page keeps cruise as the untitled row label',clifford&&clifford.text,clifford);
 await nav('schedule.html',500);
 const backToSchedules=await waitEv(`(()=>{
   const n=document.querySelectorAll('#sched-list tbody tr[data-start]').length;

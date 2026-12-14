@@ -72,7 +72,7 @@ West Coast Van Pool `DESCRIPTION` values (and phone numbers) are discarded befor
 | Source | Importer | Notes |
 | --- | --- | --- |
 | R2R `/api/cruise/` plus `/api/cruise/vessel/{shortname}` | `tools/import_schedule_r2r.py` | Bulk URL is an id index. Full records are per vessel. License not stated by R2R; source credited |
-| DataCite R2R cruise DOIs (`prefix:10.7284`, Event / Field_expedition) | `tools/import_schedule_datacite.py` | Cruises missing from the R2R schedule ingest and `data/r2r/cruises/`. Same license note. Live R2R rows win on DOI or cruise id |
+| DataCite R2R cruise DOIs (`prefix:10.7284`, Event / Field_expedition) | `tools/import_schedule_datacite.py` | Cruises missing from the R2R schedule ingest and `data/r2r/cruises/`. Same license note. Live R2R rows win on DOI or cruise id. The same ship and identical dates also skip a likely or ambiguous duplicate |
 | MFP UNOLS `https://www.mfp.us/programme/gridtimeline` | `tools/import_schedule_mfp.py` | Embedded CruiseApplicationViewModel JSON. Colliding printed names use `data/sources/schedules/mfp_us_aliases.json` |
 | MFP NOAA `https://moms.omao.noaa.gov/programme/gridtimeline` | same | Aircraft names skipped |
 | West Coast Van Pool public iCal | `tools/import_schedule_wcvp.py` | Page: `https://marineops.oregonstate.edu/west-coast-van-pool` |

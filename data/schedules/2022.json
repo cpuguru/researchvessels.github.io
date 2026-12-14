@@ -355,31 +355,6 @@
    "chief_scientist": "Evans, Robert"
   },
   {
-   "id": "datacite:10.7284/910054",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0524",
-    "name_as_published": "RV Kilo Moana"
-   },
-   "start": "2022-01-15",
-   "end": "2022-02-22",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/910054",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "KM2122",
-   "title": "Collaborative Research: Do improved absolute plate motion models based on Cretaceous Western Pacific seamounts relate Louisville to Ontong-Java?",
-   "confidence": "machine"
-  },
-  {
    "id": "r2r:KM2201",
    "entry_kind": "cruise",
    "asset": {

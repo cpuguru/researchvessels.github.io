@@ -2,16 +2,17 @@
  "schema": "rv-schedules/0.1-draft",
  "source": "datacite",
  "label": "R2R DataCite record",
- "retrieved": "2026-12-14T20:44:52Z",
+ "retrieved": "2026-12-14T21:21:26Z",
  "license_note": "license not stated by R2R; source credited",
- "note": "R2R cruise DOIs from the DataCite REST API (prefix 10.7284, resource type Field_expedition) that are not already in the R2R schedule ingest or the R2R cruise files. The 2026-12-14 backfill was approved by Doug White. Later runs repeat this import. Sikuliaq cruise ids that end in P are in-port, layup, or shipyard periods and are not imported. Stored fields are the cruise id, vessel name, dates, title, and DOI. Ports, chief scientists, institutions, and funding are not filled in. An empty DataCite abstract stays an empty title.",
+ "note": "R2R cruise DOIs from the DataCite REST API (prefix 10.7284, resource type Field_expedition) that are not already in the R2R schedule ingest or the R2R cruise files. The 2026-12-14 backfill was approved by Doug White. Later runs repeat this import. Sikuliaq cruise ids that end in P are in-port, layup, or shipyard periods and are not imported. Stored fields are the cruise id, vessel name, dates, title, and DOI. Ports, chief scientists, institutions, and funding are not filled in. An empty DataCite abstract stays an empty title. A row on the same ship with the same dates is skipped when it looks like a cruise already on the site.",
  "counts": {
   "parsed": 10373,
   "already_present": 10304,
   "in_port": 9,
   "duplicate_doi": 0,
   "unparsed": 0,
-  "entries": 60,
+  "likely_duplicate": 6,
+  "entries": 54,
   "unmatched_vessels": 2,
   "datacite_records": 10373
  },
@@ -21,7 +22,7 @@
   "last_modified": null,
   "sha256": "58230c712b74d970321627877018988d1be15185c681cccc215d92cb20967615",
   "bytes": 5955732,
-  "retrieved": "2026-12-14T20:44:52Z",
+  "retrieved": "2026-12-14T21:21:26Z",
   "status": 200,
   "entry_count": 10373
  },
@@ -40,6 +41,18 @@
   }
  ],
  "skipped": [
+  {
+   "doi": "10.7284/907647",
+   "cruise_id": "HRS1702",
+   "vessel": "RV Hugh R. Sharp",
+   "reason": "likely duplicate of HRS1702KB"
+  },
+  {
+   "doi": "10.7284/908500",
+   "cruise_id": "WS19274",
+   "vessel": "RV F.G. Walton Smith",
+   "reason": "likely duplicate of WS19277"
+  },
   {
    "doi": "10.7284/909034",
    "cruise_id": "SKQ202001P",
@@ -93,6 +106,30 @@
    "cruise_id": "SKQ202109P",
    "vessel": "RV Sikuliaq",
    "reason": "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
+  },
+  {
+   "doi": "10.7284/909887",
+   "cruise_id": "TN411B",
+   "vessel": "RV Thomas G. Thompson",
+   "reason": "likely duplicate of TN411"
+  },
+  {
+   "doi": "10.7284/910054",
+   "cruise_id": "KM2122",
+   "vessel": "RV Kilo Moana",
+   "reason": "likely duplicate of KM2201"
+  },
+  {
+   "doi": "10.7284/910225",
+   "cruise_id": "TN-427",
+   "vessel": "RV Thomas G. Thompson",
+   "reason": "likely duplicate of TN427"
+  },
+  {
+   "doi": "10.7284/911541",
+   "cruise_id": "AR100_Pioneer",
+   "vessel": "RV Neil Armstrong",
+   "reason": "likely duplicate of AR100"
   }
  ],
  "entries": [
@@ -112,7 +149,7 @@
     "url": "https://doi.org/10.7284/906679",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -137,7 +174,7 @@
     "url": "https://doi.org/10.7284/906973",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -162,7 +199,7 @@
     "url": "https://doi.org/10.7284/906975",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -187,7 +224,7 @@
     "url": "https://doi.org/10.7284/906976",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -212,7 +249,7 @@
     "url": "https://doi.org/10.7284/906977",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -237,7 +274,7 @@
     "url": "https://doi.org/10.7284/906978",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -262,7 +299,7 @@
     "url": "https://doi.org/10.7284/906979",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -287,7 +324,7 @@
     "url": "https://doi.org/10.7284/906983",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -312,7 +349,7 @@
     "url": "https://doi.org/10.7284/906984",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -337,7 +374,7 @@
     "url": "https://doi.org/10.7284/906986",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -362,7 +399,7 @@
     "url": "https://doi.org/10.7284/906988",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -387,7 +424,7 @@
     "url": "https://doi.org/10.7284/906990",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -412,7 +449,7 @@
     "url": "https://doi.org/10.7284/906694",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -437,7 +474,7 @@
     "url": "https://doi.org/10.7284/906680",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -462,7 +499,7 @@
     "url": "https://doi.org/10.7284/906695",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -487,7 +524,7 @@
     "url": "https://doi.org/10.7284/906681",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -512,7 +549,7 @@
     "url": "https://doi.org/10.7284/906682",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -537,7 +574,7 @@
     "url": "https://doi.org/10.7284/906683",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -562,7 +599,7 @@
     "url": "https://doi.org/10.7284/907011",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -587,7 +624,7 @@
     "url": "https://doi.org/10.7284/907012",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -612,7 +649,7 @@
     "url": "https://doi.org/10.7284/907013",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -637,7 +674,7 @@
     "url": "https://doi.org/10.7284/906684",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -662,7 +699,7 @@
     "url": "https://doi.org/10.7284/907017",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -687,7 +724,7 @@
     "url": "https://doi.org/10.7284/906685",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -712,7 +749,7 @@
     "url": "https://doi.org/10.7284/906686",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -737,7 +774,7 @@
     "url": "https://doi.org/10.7284/906687",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -762,7 +799,7 @@
     "url": "https://doi.org/10.7284/906688",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -787,7 +824,7 @@
     "url": "https://doi.org/10.7284/906696",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -812,7 +849,7 @@
     "url": "https://doi.org/10.7284/906697",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -837,7 +874,7 @@
     "url": "https://doi.org/10.7284/905490",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -862,7 +899,7 @@
     "url": "https://doi.org/10.7284/905492",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -887,38 +924,13 @@
     "url": "https://doi.org/10.7284/909276",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "NBP1305A",
    "title": "Transit to Valparaiso, Chile",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/907647",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0423",
-    "name_as_published": "RV Hugh R. Sharp"
-   },
-   "start": "2017-03-04",
-   "end": "2017-04-08",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/907647",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "HRS1702",
-   "title": "Seabed Acoustics",
    "confidence": "machine"
   },
   {
@@ -937,38 +949,13 @@
     "url": "https://doi.org/10.7284/908968",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "WS19113",
    "title": "WS19113",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/908500",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0309",
-    "name_as_published": "RV F.G. Walton Smith"
-   },
-   "start": "2019-10-04",
-   "end": "2019-10-07",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/908500",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "WS19274",
-   "title": "27N Cable Calibration",
    "confidence": "machine"
   },
   {
@@ -987,7 +974,7 @@
     "url": "https://doi.org/10.7284/909442",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1012,7 +999,7 @@
     "url": "https://doi.org/10.7284/909463",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1037,7 +1024,7 @@
     "url": "https://doi.org/10.7284/909464",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1062,7 +1049,7 @@
     "url": "https://doi.org/10.7284/909444",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1087,7 +1074,7 @@
     "url": "https://doi.org/10.7284/909446",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1112,7 +1099,7 @@
     "url": "https://doi.org/10.7284/909447",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1137,7 +1124,7 @@
     "url": "https://doi.org/10.7284/909448",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1162,7 +1149,7 @@
     "url": "https://doi.org/10.7284/909450",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1187,7 +1174,7 @@
     "url": "https://doi.org/10.7284/909451",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1212,7 +1199,7 @@
     "url": "https://doi.org/10.7284/909452",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1237,7 +1224,7 @@
     "url": "https://doi.org/10.7284/909473",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1262,63 +1249,13 @@
     "url": "https://doi.org/10.7284/909475",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "RC0067B",
    "title": "Puget Bubbles",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/910054",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0524",
-    "name_as_published": "RV Kilo Moana"
-   },
-   "start": "2022-01-15",
-   "end": "2022-02-22",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/910054",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "KM2122",
-   "title": "Collaborative Research: Do improved absolute plate motion models based on Cretaceous Western Pacific seamounts relate Louisville to Ontong-Java?",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/909887",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-1063",
-    "name_as_published": "RV Thomas G. Thompson"
-   },
-   "start": "2023-01-13",
-   "end": "2023-01-19",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/909887",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "TN411B",
-   "title": "Relocation of vessel to begin operations in the southern and western Pacific including multibeam pat",
    "confidence": "machine"
   },
   {
@@ -1337,7 +1274,7 @@
     "url": "https://doi.org/10.7284/910037",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1362,7 +1299,7 @@
     "url": "https://doi.org/10.7284/910021",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1387,7 +1324,7 @@
     "url": "https://doi.org/10.7284/910165",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1412,7 +1349,7 @@
     "url": "https://doi.org/10.7284/910041",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1437,7 +1374,7 @@
     "url": "https://doi.org/10.7284/910143",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1462,37 +1399,12 @@
     "url": "https://doi.org/10.7284/910558",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "AT50-16Transit",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/910225",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-1063",
-    "name_as_published": "RV Thomas G. Thompson"
-   },
-   "start": "2023-12-30",
-   "end": "2024-01-11",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/910225",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "TN-427",
-   "title": "Sr. Thesis Cruise UW",
    "confidence": "machine"
   },
   {
@@ -1511,7 +1423,7 @@
     "url": "https://doi.org/10.7284/910928",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1536,7 +1448,7 @@
     "url": "https://doi.org/10.7284/910992",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1561,37 +1473,12 @@
     "url": "https://doi.org/10.7284/910939",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
    "status": "completed",
    "r2r_cruise_id": "PS2600",
-   "confidence": "machine"
-  },
-  {
-   "id": "datacite:10.7284/911541",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0690",
-    "name_as_published": "RV Neil Armstrong"
-   },
-   "start": "2026-04-25",
-   "end": "2026-05-12",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/911541",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "AR100_Pioneer",
-   "title": "OOI-Pioneer Spring 2026",
    "confidence": "machine"
   }
  ]

@@ -7,8 +7,13 @@ title, and DOI are the only fields stored. Ports, chief scientists,
 institutions, and funding are left empty.
 
 A cruise already present in the R2R schedule staging file or in
-data/r2r/cruises/ is not written again. build_schedules.py also drops a
-DataCite row when a live R2R row has the same DOI or cruise id.
+data/r2r/cruises/ is not written again. The same ship and identical start
+and end dates also skip a row when the cruise ids match after normalization
+(case, hyphens, underscores, spaces, a trailing letter suffix, or a _suffix),
+when the titles are near-identical, or when one title is empty or only a
+cruise id. Ambiguous matches stay off the site and are listed as skipped.
+build_schedules.py also drops a DataCite row when a live R2R row has the
+same DOI or cruise id.
 
 Sikuliaq cruise ids that end in P (SKQ202001P and the same pattern) are
 in-port, layup, or shipyard periods. They are not imported.
@@ -70,7 +75,8 @@ NOTE = (
     "in-port, layup, or shipyard periods and are not imported. Stored fields "
     "are the cruise id, vessel name, dates, title, and DOI. Ports, chief "
     "scientists, institutions, and funding are not filled in. An empty "
-    "DataCite abstract stays an empty title."
+    "DataCite abstract stays an empty title. A row on the same ship with the "
+    "same dates is skipped when it looks like a cruise already on the site."
 )
 IN_PORT_REASON = (
     "Sikuliaq cruise id ends in P. R2R uses that suffix for in-port, layup, and shipyard periods, which are not cruises."
@@ -314,6 +320,142 @@ def known_identities(root: Path) -> tuple[set, set]:
     return dois, cids
 
 
+def norm_cruise_key(cid: str) -> str:
+    """Compare cruise ids after separators and a trailing suffix are removed.
+
+    Case, spaces, hyphens, and underscores are ignored. A _suffix is removed
+    first (AR100_Pioneer). Trailing letters after a digit are removed next
+    (TN411B, HRS1702KB).
+    """
+    text = str(cid or "").strip().casefold()
+    text = re.sub(r"_.*$", "", text)
+    text = re.sub(r"[\s-]+", "", text)
+    text = re.sub(r"(?<=\d)[a-z]+$", "", text)
+    return text
+
+
+def title_key(title: str) -> str:
+    text = S.clean_text(title, 500) or ""
+    text = text.casefold().strip()
+    text = re.sub(r"^project:\s*", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"(?:\.{3})+$", "", text).strip()
+    return text
+
+
+def titles_near(left: str, right: str) -> bool:
+    a, b = title_key(left), title_key(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short, long = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= 24 and long.startswith(short)
+
+
+def title_is_only_an_id(title: str, *ids: str) -> bool:
+    """Empty, or equal to a cruise id, so the dates do not show a distinct cruise."""
+    key = title_key(title)
+    if not key:
+        return True
+    for cid in ids:
+        if not cid:
+            continue
+        if key == str(cid).strip().casefold() or key == norm_cruise_key(cid):
+            return True
+    return False
+
+
+def site_cruise_index(root: Path) -> dict:
+    """Existing R2R cruises keyed by vessel id and identical start and end."""
+    index = {}
+
+    def add(vessel_id, start, end, cid, title) -> None:
+        if not vessel_id or not start or not end or not cid:
+            return
+        key = (str(vessel_id), str(start)[:10], str(end)[:10])
+        rows = index.setdefault(key, [])
+        if any(row["cid"] == cid for row in rows):
+            return
+        rows.append({"cid": cid, "title": title or ""})
+
+    staging = root / R2R_STAGING
+    if staging.exists():
+        doc = S.load_json(staging)
+        for entry in doc.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+            add(asset.get("id"), entry.get("start"), entry.get("end"), S.entry_cruise_id(entry), entry.get("title") or "")
+    cruise_dir = root / CRUISE_DIR
+    if cruise_dir.is_dir():
+        for path in sorted(cruise_dir.glob("MV-*.json")):
+            doc = S.load_json(path)
+            columns = doc.get("columns") or []
+            if "id" not in columns:
+                continue
+            id_at = columns.index("id")
+            name_at = columns.index("name") if "name" in columns else None
+            dep_at = columns.index("dep") if "dep" in columns else None
+            arr_at = columns.index("arr") if "arr" in columns else None
+            for row in doc.get("cruises") or []:
+                if not isinstance(row, list) or id_at >= len(row):
+                    continue
+                cid = str(row[id_at] or "").strip()
+                title = str(row[name_at]).strip() if name_at is not None and name_at < len(row) and row[name_at] else ""
+                start = str(row[dep_at] or "")[:10] if dep_at is not None and dep_at < len(row) else ""
+                end = str(row[arr_at] or "")[:10] if arr_at is not None and arr_at < len(row) else ""
+                add(path.stem, start, end, cid, title)
+    return index
+
+
+def likely_duplicate(record: dict, vessel_id: str | None, index: dict) -> str | None:
+    """Skip a same-ship same-date row that is a likely or ambiguous duplicate.
+
+    A different id and a clearly different title on those dates is kept.
+    """
+    if not vessel_id:
+        return None
+    hits = index.get((vessel_id, record["start"], record["end"])) or []
+    if not hits:
+        return None
+    new_key = norm_cruise_key(record.get("cid") or "")
+    for hit in hits:
+        if new_key and new_key == norm_cruise_key(hit["cid"]):
+            return "likely duplicate of " + hit["cid"]
+    for hit in hits:
+        if titles_near(record.get("abstract") or "", hit.get("title") or ""):
+            return "likely duplicate of " + hit["cid"]
+    for hit in hits:
+        if title_is_only_an_id(hit.get("title") or "", hit["cid"], record.get("cid") or "") or title_is_only_an_id(
+            record.get("abstract") or "", record.get("cid") or "", hit["cid"]
+        ):
+            return "likely duplicate of " + hit["cid"]
+    return None
+
+
+def drop_likely_duplicates(records: list, idx: dict, aliases: dict, index: dict, skipped: list, counts: dict) -> list:
+    kept = []
+    counts["likely_duplicate"] = 0
+    for record in records:
+        vessel_id, _reason = resolve_ship(record["vessel"], idx, aliases)
+        reason = likely_duplicate(record, vessel_id, index)
+        if reason:
+            counts["likely_duplicate"] += 1
+            skipped.append(
+                {
+                    "doi": record["doi"],
+                    "cruise_id": record["cid"],
+                    "vessel": record["vessel"],
+                    "reason": reason,
+                }
+            )
+            continue
+        kept.append(record)
+    skipped.sort(key=lambda row: (row.get("doi") or "", row.get("reason") or ""))
+    return kept
+
+
 def classify(records: list, known_dois: set, known_cids: set) -> tuple[list, list, dict]:
     """Split parsed records into rows to add and rows to skip."""
     chosen = []
@@ -449,6 +591,7 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     known_dois, known_cids = known_identities(root)
     parsed = [parse_item(item) for item in items]
     chosen, skipped, counts = classify(parsed, known_dois, known_cids)
+    chosen = drop_likely_duplicates(chosen, idx, aliases, site_cruise_index(root), skipped, counts)
     entries, unmatched = entries_from(chosen, idx, aliases, retrieved)
     old = stored_entries(root)
     # Check and write select the same rows. A future row that leaves DataCite
@@ -565,6 +708,42 @@ def self_test() -> int:
     folded = by_id["datacite:10.7284/905490"]["title"]
     ok("abstract dash is folded", folded == "POTATOE - leg" and "\u2013" not in folded)
     ok("pelican rows share no invented port", all("ports" not in by_id["datacite:" + doi] for doi in ("10.7284/910992", "10.7284/910928")))
+
+    ok("normalized id drops a hyphen", norm_cruise_key("TN-427") == norm_cruise_key("TN427") == "tn427")
+    ok("normalized id drops a _suffix", norm_cruise_key("AR100_Pioneer") == norm_cruise_key("AR100") == "ar100")
+    ok("normalized id drops a trailing letter suffix", norm_cruise_key("TN411B") == "tn411" and norm_cruise_key("HRS1702KB") == "hrs1702")
+    site = site_cruise_index(S.ROOT)
+    dup_cases = [
+        ("TN-427", "RV Thomas G. Thompson", "2023-12-30", "2024-01-11", "Sr. Thesis Cruise UW", "TN427"),
+        ("AR100_Pioneer", "RV Neil Armstrong", "2026-04-25", "2026-05-12", "OOI-Pioneer Spring 2026", "AR100"),
+        ("HRS1702", "RV Hugh R. Sharp", "2017-03-04", "2017-04-08", "Seabed Acoustics", "HRS1702KB"),
+        ("TN411B", "RV Thomas G. Thompson", "2023-01-13", "2023-01-19", "Relocation of vessel to begin operations in the southern and western Pacific including multibeam pat", "TN411"),
+        ("KM2122", "RV Kilo Moana", "2022-01-15", "2022-02-22", "Collaborative Research: Do improved absolute plate motion models based on Cretaceous Western Pacific seamounts relate Louisville to Ontong-Java?", "KM2201"),
+        ("WS19274", "RV F.G. Walton Smith", "2019-10-04", "2019-10-07", "27N Cable Calibration", "WS19277"),
+    ]
+    for cid, vessel, start, end, abstract, expect in dup_cases:
+        vid, _why = resolve_ship(vessel, real, real_aliases)
+        got = likely_duplicate({"cid": cid, "vessel": vessel, "start": start, "end": end, "abstract": abstract}, vid, site)
+        ok(cid + " is a likely duplicate", got == "likely duplicate of " + expect, got)
+    for cid, vessel, start, end, abstract in (
+        ("TN391B", "RV Thomas G. Thompson", "2021-06-08", "2021-06-18", "seep larval dispersa"),
+        ("EN697", "RV Endeavor", "2023-02-02", "2023-03-06", "Rapid-Mocha 2023"),
+    ):
+        vid, _why = resolve_ship(vessel, real, real_aliases)
+        got = likely_duplicate({"cid": cid, "vessel": vessel, "start": start, "end": end, "abstract": abstract}, vid, site)
+        ok(cid + " is kept", got is None, got)
+    distinct = {
+        ("MV-1", "2020-01-01", "2020-01-02"): [{"cid": "AB1", "title": "Alpha survey of the shelf"}],
+    }
+    ok(
+        "different title and id on the same dates is kept",
+        likely_duplicate(
+            {"cid": "ZZ9", "start": "2020-01-01", "end": "2020-01-02", "abstract": "A different mooring service"},
+            "MV-1",
+            distinct,
+        )
+        is None,
+    )
 
     import tempfile
 
@@ -683,6 +862,32 @@ def self_test() -> int:
         ok(
             "a real import drops the same R2R row and does not cancel it",
             "datacite:10.7284/999999" not in written and written["datacite:10.7284/999997"]["status"] != "cancelled",
+        )
+        r2r_variant = json.loads((root / R2R_STAGING).read_text(encoding="utf-8"))
+        r2r_variant["entries"].append(
+            {
+                "id": "r2r:TN427",
+                "r2r_cruise_id": "TN427",
+                "start": "2024-02-01",
+                "end": "2024-02-10",
+                "title": "Sr. Thesis Cruise UW",
+                "asset": {"id": "MV-0112", "type": "ship"},
+                "source": {"type": "r2r", "url": "https://www.rvdata.us/search/cruise/TN427"},
+            }
+        )
+        S.write_json(root / R2R_STAGING, r2r_variant)
+        variant_item = _item("10.7284/910225", "TN-427", "RV Atlantis", "2024-02-01", "2024-02-10", abstract="Sr. Thesis Cruise UW")
+        kept_leg = _item("10.7284/909442", "TN391B", "RV Atlantis", "2024-03-01", "2024-03-08", abstract="seep larval dispersa")
+        import_items(root, [variant_item, kept_leg], False, idx=idx, aliases=aliases)
+        variant_doc = json.loads((root / STAGING).read_text(encoding="utf-8"))
+        variant_ids = {entry.get("r2r_cruise_id") for entry in variant_doc["entries"]}
+        variant_reasons = {row.get("cruise_id"): row.get("reason") for row in variant_doc.get("skipped") or []}
+        ok(
+            "import skips a same-date id variant and keeps a different-date leg",
+            "TN-427" not in variant_ids
+            and variant_reasons.get("TN-427") == "likely duplicate of TN427"
+            and "TN391B" in variant_ids,
+            variant_reasons.get("TN-427"),
         )
 
         future = build_entry(

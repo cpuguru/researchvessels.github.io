@@ -495,31 +495,6 @@
    "chief_scientist": "Smith, Ian"
   },
   {
-   "id": "datacite:10.7284/909887",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-1063",
-    "name_as_published": "RV Thomas G. Thompson"
-   },
-   "start": "2023-01-13",
-   "end": "2023-01-19",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/909887",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "TN411B",
-   "title": "Relocation of vessel to begin operations in the southern and western Pacific including multibeam pat",
-   "confidence": "machine"
-  },
-  {
    "id": "r2r:AR71-02",
    "entry_kind": "cruise",
    "asset": {
@@ -1149,7 +1124,7 @@
     "url": "https://doi.org/10.7284/910037",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1968,7 +1943,7 @@
     "url": "https://doi.org/10.7284/910021",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3528,7 +3503,7 @@
     "url": "https://doi.org/10.7284/910165",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7531,7 +7506,7 @@
     "url": "https://doi.org/10.7284/910041",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7958,7 +7933,7 @@
     "url": "https://doi.org/10.7284/910143",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12385,7 +12360,7 @@
     "url": "https://doi.org/10.7284/910558",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -16708,31 +16683,6 @@
    "r2r_cruise_id": "AT50-18",
    "title": "Transit Cruise",
    "project": "10.7284/910559"
-  },
-  {
-   "id": "datacite:10.7284/910225",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-1063",
-    "name_as_published": "RV Thomas G. Thompson"
-   },
-   "start": "2023-12-30",
-   "end": "2024-01-11",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/910225",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "TN-427",
-   "title": "Sr. Thesis Cruise UW",
-   "confidence": "machine"
   },
   {
    "id": "r2r:TN427",

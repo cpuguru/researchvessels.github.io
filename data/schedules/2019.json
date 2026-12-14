@@ -4235,7 +4235,7 @@
     "url": "https://doi.org/10.7284/908968",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
+    "retrieved": "2026-12-14T21:21:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14853,31 +14853,6 @@
    "r2r_cruise_id": "BH19-30",
    "project": "10.7284/908765",
    "chief_scientist": "Savage, Jessica"
-  },
-  {
-   "id": "datacite:10.7284/908500",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0309",
-    "name_as_published": "RV F.G. Walton Smith"
-   },
-   "start": "2019-10-04",
-   "end": "2019-10-07",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://doi.org/10.7284/908500",
-    "type": "datacite",
-    "doc_date": null,
-    "retrieved": "2026-12-14T20:44:52Z",
-    "ingest_method": "api"
-   },
-   "license_note": "license not stated by R2R; source credited",
-   "status": "completed",
-   "r2r_cruise_id": "WS19274",
-   "title": "27N Cable Calibration",
-   "confidence": "machine"
   },
   {
    "id": "r2r:NA116",

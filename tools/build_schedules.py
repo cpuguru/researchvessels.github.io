@@ -107,10 +107,6 @@ def preview_for_ship(rows: list, limit: int = 6, as_of: date | None = None) -> d
             "entry_kind": e.get("entry_kind"),
             "title": e.get("title"),
         }
-        if not row["title"]:
-            cid = e.get("r2r_cruise_id") or e.get("cruise_id")
-            if cid:
-                row["cruise_id"] = cid
         return row
 
     years = sorted({S.year_of(e) for e in rows if S.year_of(e) != "unknown"})
