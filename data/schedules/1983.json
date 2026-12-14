@@ -972,7 +972,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "16010",
+     "id": null,
      "raw": "Easter Island, Chile"
     },
     "arrive": {

@@ -6627,7 +6627,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "17730",
+     "id": null,
      "raw": "Esquimalt Harbor, Canada"
     },
     "arrive": {

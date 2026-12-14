@@ -1528,7 +1528,7 @@
      "raw": "Pensacola, Florida"
     },
     "arrive": {
-     "id": "8760",
+     "id": null,
      "raw": "Cocodrie, Louisiana"
     },
     "via": []
@@ -7935,7 +7935,7 @@
    "scheduler_id": "org.oceanexplorationtrust",
    "ports": {
     "depart": {
-     "id": "16850",
+     "id": null,
      "raw": "(at sea)"
     },
     "arrive": {

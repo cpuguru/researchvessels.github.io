@@ -906,7 +906,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "10610",
+     "id": null,
      "raw": "Golovnin Seamount"
     },
     "arrive": {

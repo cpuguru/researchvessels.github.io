@@ -83,6 +83,17 @@ ok('non-cruise MFP ids include the vessel so a date is not reused across ships',
 const y2026=JSON.parse(readFileSync(root+'data/schedules/2026.json','utf8'));
 ok('withdrawn Sally Ride Calibrations is not published as a cancelled MFP row',
   !y2026.entries.some(e=>e.id==='mfp:unols:6358'));
+const iconic=y2026.entries.find(e=>e.id==='mfp:unols:4261');
+const aeShipyard=y2026.entries.find(e=>e.id==='mfp:unols:2026-07-20:MV-0110:shipyard');
+ok('Atlantic Explorer ICONIC cruise keeps St. George raw without a Charleston port id',
+  iconic&&iconic.entry_kind==='cruise'
+  &&/St\.?\s*George/i.test(iconic.ports&&iconic.ports.depart&&iconic.ports.depart.raw||'')
+  &&iconic.ports.depart.id==null
+  &&/St\.?\s*George/i.test(iconic.ports.arrive&&iconic.ports.arrive.raw||'')
+  &&iconic.ports.arrive.id==null);
+ok('Atlantic Explorer Charleston shipyard stays its own row',
+  aeShipyard&&aeShipyard.entry_kind==='shipyard'
+  &&aeShipyard.ports&&aeShipyard.ports.depart&&aeShipyard.ports.depart.id==='8500');
 ok('WCVP has van entries and no phone numbers',wcvp.entries.length>0&&wcvp.entries.every(e=>e.asset&&e.asset.type==='van')&&!PHONE.test(JSON.stringify(wcvp.entries)));
 ok('ECVP invents no entries and records a TODO',(ecvp.entries||[]).length===0&&/Gantt/.test(ecvp.todo||'')&&Array.isArray(ecvp.pdfs));
 

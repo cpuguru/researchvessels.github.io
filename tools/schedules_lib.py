@@ -62,6 +62,10 @@ MFP_LICENSE_NOTE = "No reuse terms are stated by Marine Facilities Planning; sou
 REMOVED_FROM_SOURCE_BASIS = (
     "Removed from the source schedule; kept as cancelled rather than deleted."
 )
+CRUISE_LIKE_KINDS = frozenset({"cruise", "transit", "deployment"})
+IN_PORT_KINDS = frozenset(
+    {"shipyard", "maintenance", "standby", "port_period", "mobilization"}
+)
 MFP_APP_ID_RE = re.compile(r"^\d+$")
 WCVP_LICENSE_NOTE = "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link."
 ECVP_LICENSE_NOTE = "No reuse terms are stated by the East Coast Van Pool; source credited with link."
@@ -1412,6 +1416,47 @@ def dedupe_overlap(entries: list) -> tuple[list, list]:
     return kept, dropped
 
 
+def kinds_can_merge(a: dict, b: dict) -> bool:
+    """Same-asset date overlap is not enough to merge in-port rows into a cruise."""
+    ka = a.get("entry_kind") or ""
+    kb = b.get("entry_kind") or ""
+    if ka == kb:
+        return True
+    a_in_port, b_in_port = ka in IN_PORT_KINDS, kb in IN_PORT_KINDS
+    a_cruise, b_cruise = ka in CRUISE_LIKE_KINDS, kb in CRUISE_LIKE_KINDS
+    if (a_in_port and b_cruise) or (b_in_port and a_cruise):
+        return False
+    return True
+
+
+def port_names_agree(raw_a, raw_b) -> bool:
+    na = norm_ship_name(raw_a or "")
+    nb = norm_ship_name(raw_b or "")
+    return bool(na) and na == nb
+
+
+def merge_port_side(dst, src) -> dict:
+    """Copy a port id only onto an empty port, or when published names match.
+
+    Incoming id never fills or overrides a port whose published raw name differs.
+    When the kept port is empty, id and raw are copied together.
+    """
+    dst = dst if isinstance(dst, dict) else {}
+    src = src if isinstance(src, dict) else {}
+    dst_raw = str(dst.get("raw") or "").strip()
+    src_raw = str(src.get("raw") or "").strip()
+    if not dst_raw and not dst.get("id"):
+        if src.get("id") or src_raw:
+            return deepcopy(src)
+        return {"id": dst.get("id"), "raw": dst.get("raw")}
+    out = {"id": dst.get("id"), "raw": dst.get("raw")}
+    if out.get("id"):
+        return out
+    if src.get("id") and port_names_agree(out.get("raw"), src.get("raw")):
+        out["id"] = src.get("id")
+    return out
+
+
 def merge_pair(a: dict, b: dict) -> dict:
     out = deepcopy(a)
     for key, val in b.items():
@@ -1424,10 +1469,7 @@ def merge_pair(a: dict, b: dict) -> dict:
     ports = out.setdefault("ports", {"depart": {"id": None, "raw": None}, "arrive": {"id": None, "raw": None}, "via": []})
     bports = b.get("ports") or {}
     for side in ("depart", "arrive"):
-        if not (ports.get(side) or {}).get("raw") and (bports.get(side) or {}).get("raw"):
-            ports[side] = deepcopy(bports[side])
-        elif not (ports.get(side) or {}).get("id") and (bports.get(side) or {}).get("id"):
-            ports[side]["id"] = bports[side]["id"]
+        ports[side] = merge_port_side(ports.get(side), bports.get(side))
     if not out.get("funding") and b.get("funding"):
         out["funding"] = deepcopy(b["funding"])
     src_a = out.get("source") or {}
@@ -1483,6 +1525,8 @@ def dedupe_merge(entries: list) -> tuple[list, list]:
                 if j in used:
                     continue
                 if retained_removed_from_source(entry) or retained_removed_from_source(other):
+                    continue
+                if not kinds_can_merge(entry, other):
                     continue
                 if _spans_overlap(spans[i], spans[j]):
                     cluster.append(other)
@@ -1768,6 +1812,122 @@ def self_test() -> int:
     merged, notes = dedupe_merge([a, b])
     ok("dedupe merge one row", len(merged) == 1 and notes)
     ok("merge keeps r2r id and funding", merged[0].get("r2r_cruise_id") == "AT1" and (merged[0].get("funding") or {}).get("status") == "Funded")
+    cruise_ports = make_entry(
+        eid="mfp:unols:4261",
+        kind="cruise",
+        asset_type="ship",
+        asset_id="MV-0110",
+        name_as_published="Atlantic Explorer",
+        start="2026-06-10",
+        end="2026-07-22",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="planned",
+        title="ICONIC 4 of 5",
+        ports={
+            "depart": {"id": None, "raw": "St. George's"},
+            "arrive": {"id": None, "raw": "St. George's"},
+            "via": [],
+        },
+    )
+    shipyard_ports = make_entry(
+        eid="mfp:unols:2026-07-20:MV-0110:shipyard",
+        kind="shipyard",
+        asset_type="ship",
+        asset_id="MV-0110",
+        name_as_published="Atlantic Explorer",
+        start="2026-07-20",
+        end="2026-07-20",
+        precision="date",
+        source_url="https://www.mfp.us/programme/gridtimeline",
+        source_type="mfp",
+        retrieved="2026-12-14T00:00:00Z",
+        ingest_method="html",
+        license_note=MFP_LICENSE_NOTE,
+        status="planned",
+        title="Shipyard",
+        ports={
+            "depart": {"id": "8500", "raw": "Charleston"},
+            "arrive": {"id": "8500", "raw": "Charleston"},
+            "via": [],
+        },
+    )
+    mixed_kind, mixed_notes = dedupe_merge([cruise_ports, shipyard_ports])
+    mixed_by_id = {e["id"]: e for e in mixed_kind}
+    ok(
+        "shipyard does not merge into an overlapping cruise",
+        len(mixed_kind) == 2
+        and not mixed_notes
+        and mixed_by_id["mfp:unols:4261"]["ports"]["depart"]["id"] is None
+        and mixed_by_id["mfp:unols:4261"]["ports"]["depart"]["raw"] == "St. George's"
+        and mixed_by_id["mfp:unols:2026-07-20:MV-0110:shipyard"]["ports"]["depart"]["id"] == "8500",
+    )
+    filled_empty = merge_pair(
+        make_entry(
+            eid="kept-empty-port",
+            kind="cruise",
+            asset_type="ship",
+            asset_id="MV-0110",
+            name_as_published="Atlantic Explorer",
+            start="2026-01-01",
+            end="2026-01-10",
+            precision="date",
+            source_url="https://example.org/a",
+            source_type="mfp",
+            retrieved="2026-12-14T00:00:00Z",
+            ingest_method="html",
+            license_note=MFP_LICENSE_NOTE,
+            status="planned",
+            ports={"depart": {"id": None, "raw": None}, "arrive": {"id": None, "raw": None}, "via": []},
+        ),
+        shipyard_ports,
+    )
+    ok(
+        "empty kept port copies incoming id and raw together",
+        filled_empty["ports"]["depart"]["id"] == "8500"
+        and filled_empty["ports"]["depart"]["raw"] == "Charleston",
+    )
+    mismatched = merge_pair(cruise_ports, shipyard_ports)
+    ok(
+        "incoming port id does not fill a different published name",
+        mismatched["ports"]["depart"]["id"] is None
+        and mismatched["ports"]["depart"]["raw"] == "St. George's"
+        and mismatched["ports"]["arrive"]["id"] is None
+        and mismatched["ports"]["arrive"]["raw"] == "St. George's",
+    )
+    same_name = merge_pair(
+        cruise_ports,
+        make_entry(
+            eid="mfp:same-name-port",
+            kind="cruise",
+            asset_type="ship",
+            asset_id="MV-0110",
+            name_as_published="Atlantic Explorer",
+            start="2026-06-12",
+            end="2026-07-20",
+            precision="date",
+            source_url="https://example.org/b",
+            source_type="r2r",
+            retrieved="2026-12-14T00:00:00Z",
+            ingest_method="api",
+            license_note=R2R_LICENSE_NOTE,
+            status="planned",
+            ports={
+                "depart": {"id": "1234", "raw": "St. George's"},
+                "arrive": {"id": "1234", "raw": "St. George's"},
+                "via": [],
+            },
+        ),
+    )
+    ok(
+        "matching published names may fill a missing port id",
+        same_name["ports"]["depart"]["id"] == "1234"
+        and same_name["ports"]["depart"]["raw"] == "St. George's",
+    )
     cancelled_overlap = make_entry(
         eid="mfp:old-transit",
         kind="transit",

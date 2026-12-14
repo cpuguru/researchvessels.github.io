@@ -1579,7 +1579,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "15760",
+     "id": null,
      "raw": "Easter Island, Chile"
     },
     "arrive": {

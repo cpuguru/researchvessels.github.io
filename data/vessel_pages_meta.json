@@ -434,7 +434,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0110": {
-   "sha256": "4909dba7fa321d014ae0282bac59d5964f631ab3da52125890191b1d17b927a7",
+   "sha256": "21dfa00b5f6ebadbe4da58a9adc76aa19307e0e14adf44a4fba516bf215f0cf6",
    "lastmod": "2026-12-14"
   },
   "MV-0111": {
@@ -442,7 +442,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0112": {
-   "sha256": "540ddb7c0ede35cda1a88a5e6b16503e9137349f75ea3094ef4c991d343984d0",
+   "sha256": "6dfbf3497cbc23654e8d065636b7ac29fb7928c9b92aa6d4d3fcf63e77af2fe8",
    "lastmod": "2026-12-14"
   },
   "MV-0113": {
@@ -602,8 +602,8 @@
    "lastmod": "2026-12-11"
   },
   "MV-0152": {
-   "sha256": "ccacea5831b9899db1eb50a5f46f8494406aaf5ff86c182fe21cefc1e1346cf6",
-   "lastmod": "2026-12-11"
+   "sha256": "6cad5e8bbf16134e8943b5b3dcb787d1409d398b5aa7cf59901f7d34901797bd",
+   "lastmod": "2026-12-14"
   },
   "MV-0153": {
    "sha256": "fe820c4776692630c5a0b48200f5b173e232a6922e30513054ba22ae42746e42",
@@ -1222,11 +1222,11 @@
    "lastmod": "2026-12-11"
   },
   "MV-0309": {
-   "sha256": "4c535d02b55a2902206956df89cc5c96ac01684deb19a2329597550316a41e4d",
+   "sha256": "2815459926df8216991feaea575664389a33a992b9418e307deac87d5386c2cf",
    "lastmod": "2026-12-14"
   },
   "MV-0310": {
-   "sha256": "0cc9337d8c2aabd1f8d2fbdd40d92865c2625616b236428f8f7040191bc8baf4",
+   "sha256": "174346373b41903f8a6d9382a51a3de0eb6e6199819cf11c5d42a55fa6335e1b",
    "lastmod": "2026-12-14"
   },
   "MV-0311": {
@@ -1598,7 +1598,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0403": {
-   "sha256": "7e059257e669b8b064efd3849298ed0dd97d7537449e2c75f71315665faa58e2",
+   "sha256": "f0e85564e5f0b6e789235591ab0eb22c2f873da5b8a39bff72b05ab36ddb7b43",
    "lastmod": "2026-12-14"
   },
   "MV-0404": {
@@ -1678,7 +1678,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0423": {
-   "sha256": "922e66e2338e37d0b1c7cdafdf6dfd752c0bb889958b8492a732ed8391edaaa1",
+   "sha256": "bf517c3d86448397348e6b8d554015f4f4d120c0a77e3c37060332ad9e482371",
    "lastmod": "2026-12-14"
   },
   "MV-0424": {
@@ -2658,7 +2658,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0673": {
-   "sha256": "3b063f1db708ae1950f2b3989c25288dfc794d834852c92bc78c740c9f992d43",
+   "sha256": "01f0a02dafac155576ab8975b0ff784e62bf9f28216ba27b39dad1c026d75d0b",
    "lastmod": "2026-12-14"
   },
   "MV-0674": {
@@ -2726,7 +2726,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0690": {
-   "sha256": "bec66d2bb587c922aaa417cd6df3df588af05e83b5658f4b757edcbac25986d0",
+   "sha256": "24ed3e158c344980d23fcbfeedc4fd8629f065f5d1612dc5dd12336aebe7b240",
    "lastmod": "2026-12-14"
   },
   "MV-0691": {
@@ -3122,7 +3122,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0789": {
-   "sha256": "03d47ed7c60ad35346720c37903b41e0e3eb51d3980e1f701649b81a39fee416",
+   "sha256": "300df02c9d8e673f16ee96406c1e95ea1153ab782d3221fd01654b572d700a04",
    "lastmod": "2026-12-14"
   },
   "MV-0790": {
@@ -3514,7 +3514,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0890": {
-   "sha256": "1e725f232cd00b29a09e62b69d0d040ac932a81029293079f8b7a0c9cff2550a",
+   "sha256": "bef4ebd9aa1882a29fa6aabe0f7793ca6aea58afeb3e3521a095b44a4bc9865f",
    "lastmod": "2026-12-14"
   },
   "MV-0891": {
@@ -3526,11 +3526,11 @@
    "lastmod": "2026-12-11"
   },
   "MV-0893": {
-   "sha256": "0d5c1df1d0f649c4b42a99015027b22cdaea933fbc501d25b203ec6ac70e9dc3",
+   "sha256": "ae2dcc42901f45582a455744f0109410ce0dafbf58449c8d06fbbc1f8a49a768",
    "lastmod": "2026-12-14"
   },
   "MV-0894": {
-   "sha256": "6df84c64629332058f57401c62e2f43bf825b802084411b2341ece20ad272e71",
+   "sha256": "d1948e3fb8dd3cce1f3dbc6876e30d1c206434d6a6b5c91bb8104b6c29b3bf4f",
    "lastmod": "2026-12-14"
   },
   "MV-0895": {
@@ -3602,7 +3602,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0913": {
-   "sha256": "4d84b52aba9dc90599ab8188a706137ce38a34faa3c68dd36c5a411d2732ecec",
+   "sha256": "c484085fb329b653bcf1d3ddba1bdb0f995d324e4697c41130d3c2e9212548c9",
    "lastmod": "2026-12-14"
   },
   "MV-0914": {
@@ -3642,7 +3642,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0923": {
-   "sha256": "bbfdfad45bb7bf4e6a062b2c0c8db3256becb4fc6eca640b0636b6c626ca88c7",
+   "sha256": "bf5d516d4a14feac6faf6078fa4017258429f46668094b2f055881fda09c0d29",
    "lastmod": "2026-12-14"
   },
   "MV-0924": {
@@ -3894,7 +3894,7 @@
    "lastmod": "2026-12-11"
   },
   "MV-0988": {
-   "sha256": "556bac92dc4e088a13d4e58fe29d3e2f5fb821b45fc766b2bddb092f945248ef",
+   "sha256": "7b579cf517bc7bbac062f86e982ebfe8f3d86a51343ada0cc98884beae56d4bf",
    "lastmod": "2026-12-14"
   },
   "MV-0989": {
@@ -4194,11 +4194,11 @@
    "lastmod": "2026-12-11"
   },
   "MV-1063": {
-   "sha256": "7054398727fb95b30da9b2db82117d9a0d9dfe47d9826a658faa7aca69810f03",
+   "sha256": "4443099b00f5eab8fedbe277023a279294cc0c9d36d9ec9845996015d0b42fb3",
    "lastmod": "2026-12-14"
   },
   "MV-1064": {
-   "sha256": "043d60f0144fe644250445c274f5549640b2d5cabfc8c301646e6b14ab832bb9",
+   "sha256": "04726f70cdd95fdb918bc70aa44657ede12b634899a93bb0febf745df4506515",
    "lastmod": "2026-12-14"
   },
   "MV-1065": {

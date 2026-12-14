@@ -354,7 +354,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "12770",
+     "id": null,
      "raw": "Cayenne, French Guiana"
     },
     "arrive": {

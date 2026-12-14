@@ -36,6 +36,8 @@ Shipyard and port period are kinds, not asset types. They appear on the Schedule
 
 A future entry that disappears from a source is kept with `status` `cancelled` and a `status_basis` note. It is never silently deleted. Past rows that leave a source are dropped from that source's staging file.
 
+Overlapping same-asset US rows from different sources are merged only when they describe the same kind of event. A `shipyard`, `maintenance`, `standby`, `port_period`, or `mobilization` row is not merged into a `cruise`, `transit`, or `deployment` row. When two rows do merge, a port `id` is copied only if the published `raw` names match, or if the kept port is empty. `id` and `raw` stay a pair.
+
 ## Entry fields
 
 | Field | Notes |

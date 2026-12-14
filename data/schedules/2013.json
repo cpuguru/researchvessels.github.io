@@ -13640,7 +13640,7 @@
    "scheduler_id": "org.unols",
    "ports": {
     "depart": {
-     "id": "55680",
+     "id": null,
      "raw": "Alotau, Papua New Guinea"
     },
     "arrive": {
@@ -18979,7 +18979,7 @@
    "scheduler_id": "gov.usap",
    "ports": {
     "depart": {
-     "id": "14100",
+     "id": null,
      "raw": "Rothera Station, Antarctica"
     },
     "arrive": {
