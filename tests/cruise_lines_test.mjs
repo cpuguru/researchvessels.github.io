@@ -191,11 +191,11 @@ ok('hidden proof-of-concept tools stay hidden and new copy has no em dash or en 
   /class="d-none" data-hidden-for-poc/.test(mapHtml)
   &&!DASH.test(clBlock)
   &&!DASH.test((mapHtml.match(/Cruise lines are one simplified[\s\S]{0,400}/)||[''])[0])
-  &&!DASH.test((guide.match(/Each matched cruise is also drawn[\s\S]{0,500}/)||[''])[0]));
+  &&!DASH.test((guide.match(/Matched cruise lines \(level A or B\)[\s\S]{0,500}/)||[''])[0]));
 ok('guide and About this data mention simplified cruise lines, A and B levels, and click for details',
-  /Each matched cruise is also drawn as one simplified cruise line \(level A or B\)/.test(guide)
-  &&guide.includes('Click a line for the cruise id, ship name, dates, match badge')
-  &&guide.includes('Positions are shown only as simplified lines. Raw positions are not redistributed.')
+  /Matched cruise lines \(level A or B\) are drawn with the cruise tracks/.test(guide)
+  &&guide.includes('Hover a line for the cruise id, ship, dates, and match level')
+  &&guide.includes('Cruise tracks and AIS day lines are simplified lines. Raw positions are not published.')
   &&/Cruise lines are one simplified line per matched cruise \(levels A and B\)/.test(mapHtml)
   &&mapHtml.includes('Click a line for the cruise id, ship name, dates, match badge, and data link')
   &&mapHtml.includes('Positions are shown only as simplified lines. Raw positions are not redistributed.')
