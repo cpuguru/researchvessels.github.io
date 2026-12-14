@@ -90,6 +90,7 @@ await viewport(1366,900,false);
 await nav('map.html',500);
 await waitFor(`${P}&&${P}.S.map&&${P}.S.map.loaded()&&${P}.S.map.getLayer('cl')`);await idle();await sleep(1500);
 ok('page loads, map ready',await ev(`!!${P}.S.map.getLayer('pt')`));
+ok('ship search uses the default control size',await ev(`(()=>{const input=document.getElementById('mp-q');const group=input&&input.closest('.input-group');const fs=input?getComputedStyle(input).fontSize:'';const body=getComputedStyle(document.body).fontSize;return !!input&&!!group&&!input.classList.contains('form-control-lg')&&!group.classList.contains('input-group-lg')&&fs===body})()`));
 const click=id=>ev(`document.getElementById(${JSON.stringify(id)}).click()`);
 const drawn=async layer=>{
   await ev(`void ${P}.S.map.jumpTo({center:[0,15],zoom:0.7})`);await idle();
@@ -414,34 +415,42 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
-/* Laptop: the frame fills the viewport and Daily positions stays on screen. Phone: layers, map tools,
-   and the Showing chips sit under the map. The legend is a corner pop-out on the map, closed until opened,
-   and it does not cover the year control, the layers list, or the attribution. */
+/* Wide screens: the frame fills the viewport and Daily positions stays on screen. Layers and the legend
+   are closed buttons side by side at the bottom left of the map. Phone: map tools, the Showing chips,
+   and the year stepper sit under the map. The two buttons stay on the map and clear of those controls. */
 const layoutBox=async()=>{
   await ev(`window.scrollTo(0,0);${P}.syncMapChrome()`);
   await sleep(300);
   return ev(`(()=>{
     const vh=window.innerHeight;
     const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
-    const hit=(a,b)=>a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+    const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
     const map=R('map'),wrap=R('mp-wrap'),play=R('mp-play'),dock=R('mp-dock'),leg=R('mp-legend'),layers=R('mp-layers'),tools=R('mp-tools'),active=R('mp-active'),year=R('map-year');
+    const legBtn=R('mp-legend-toggle'),lyBtn=R('mp-layers-toggle'),draw=R('mp-draw'),globe=R('mp-globe');
     const attrN=document.querySelector('.maplibregl-ctrl-attrib');
     const ar=attrN?attrN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
     const attr={t:ar.top,b:ar.bottom,l:ar.left,r:ar.right,h:ar.height,w:ar.width};
+    const zoomN=document.querySelector('.maplibregl-ctrl-group');
+    const zr=zoomN?zoomN.getBoundingClientRect():{top:0,bottom:0,left:0,right:0,height:0,width:0};
+    const zoom={t:zr.top,b:zr.bottom,l:zr.left,r:zr.right,h:zr.height,w:zr.width};
     const cs=attrN?getComputedStyle(attrN):null;
     const link=attrN&&attrN.querySelector('a');
     const overlap=hit(leg,layers);
-    const legendOnMap=leg.t>=map.t-2&&leg.b<=map.b+2&&leg.l>=map.l-2&&leg.r<=map.r+2;
-    const legendClear=!hit(leg,year)&&!hit(leg,attr)&&!hit(leg,layers)&&!hit(leg,tools);
+    const onMapBox=b=>b.h>8&&b.t>=map.t-2&&b.b<=map.b+2&&b.l>=map.l-2&&b.r<=map.r+2;
+    const legendOnMap=onMapBox(legBtn);
+    const layersBtnOnMap=onMapBox(lyBtn);
+    const sideBySide=lyBtn.l>=legBtn.r-1&&lyBtn.l-legBtn.r<=20&&Math.abs(lyBtn.t-legBtn.t)<=4&&Math.abs(lyBtn.h-legBtn.h)<=3;
+    const buttonsClear=[year,attr,tools,play,zoom,draw,globe].every(o=>!hit(legBtn,o)&&!hit(lyBtn,o));
     const yearOnMap=year.t>=map.t-2&&year.b<=map.b+2&&year.h>=40;
     const yearBelow=year.t>=map.b-2&&year.h>=40&&!hit(year,map)&&!hit(year,active);
-    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,legendClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
+    return {vh,mapH:Math.round(map.h),wrapH:Math.round(wrap.h),innerGap:Math.round(Math.abs(wrap.h-map.h)),seam:Math.round(play.t-wrap.b),dockAfter:Math.round(dock.t-wrap.b),dockSeam:Math.round(play.t-dock.b),playTop:Math.round(play.t),playBottom:Math.round(play.b),legendOnMap,layersBtnOnMap,sideBySide,buttonsClear,yearOnMap,yearBelow,legendOpen:document.getElementById('mp-legend-toggle').getAttribute('aria-expanded'),layersOpen:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),toolsOpen:document.getElementById('mp-tools-toggle').getAttribute('aria-expanded'),toolsHidden:getComputedStyle(document.getElementById('mp-tools-body')).display==='none',layersHidden:getComputedStyle(document.getElementById('mp-layers-body')).display==='none',overlap,onMap:hit(layers,map)||hit(tools,map)||hit(active,map),chipOnAttr:hit(active,attr),yearOnTools:hit(year,tools),attrBg:cs&&cs.backgroundColor,attrFg:cs&&cs.color,bodyBg:getComputedStyle(document.body).backgroundColor,linkC:link?getComputedStyle(link).color:''};
   })()`);
 };
 const opaque=s=>/^rgb\(/.test(String(s||''));
 const attrOk=b=>!!(b&&opaque(b.attrBg)&&b.attrFg&&b.attrFg!==b.attrBg&&b.linkC&&b.linkC!=='rgba(0, 0, 0, 0.75)');
-const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&b.legendOnMap&&b.legendClear&&b.yearOnMap&&b.legendOpen==='false'&&b.layersOpen==='true'&&b.overlap===false&&b.toolsHidden===false&&attrOk(b));
-const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&b.legendOnMap&&b.legendClear&&b.yearBelow&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
+const cornerClosed=b=>!!(b&&b.legendOnMap&&b.layersBtnOnMap&&b.sideBySide&&b.buttonsClear&&b.legendOpen==='false'&&b.layersOpen==='false'&&b.layersHidden===true&&b.overlap===false);
+const layoutWide=b=>!!(b&&b.innerGap<=8&&b.seam<=16&&b.playTop<b.vh-4&&b.playBottom<=b.vh+2&&b.mapH>160&&cornerClosed(b)&&b.yearOnMap&&b.toolsHidden===false&&attrOk(b));
+const layoutPhone=b=>!!(b&&b.innerGap<=8&&b.mapH>=260&&b.dockAfter>=-2&&b.dockAfter<=16&&b.dockSeam>=-2&&b.dockSeam<=16&&cornerClosed(b)&&b.yearBelow&&b.toolsOpen==='false'&&b.toolsHidden===true&&b.onMap===false&&b.chipOnAttr===false&&b.yearOnTools===false&&attrOk(b));
 await viewport(1366,768,false);
 let lay=await layoutBox();
 ok('1366x768: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
@@ -449,12 +458,33 @@ await ev(`document.getElementById('mp-legend-toggle').focus()`);
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
 await sleep(150);
-ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)`));
-ok('open legend stays clear of layers, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),layers=R('mp-layers'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.top>=layers.bottom-1&&!hit(leg,year)&&!hit(leg,a)})()`));
+ok('position age legend opens from the keyboard',await ev(`document.activeElement.id==='mp-legend-close'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-legend-toggle').getAttribute('aria-controls')==='mp-legend-body'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'&&/\\(\\d/.test(document.getElementById('mp-legend').textContent)&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'`));
+ok('open legend stays clear of the layers button, the year control, and attribution',await ev(`(()=>{const R=id=>document.getElementById(id).getBoundingClientRect();const leg=R('mp-legend'),lyBtn=R('mp-layers-toggle'),year=R('map-year');const a=document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect();const hit=(x,y)=>!(x.right<y.left+1||x.left>y.right-1||x.bottom<y.top+1||x.top>y.bottom-1);return leg.bottom<=lyBtn.top+2&&!hit(leg,year)&&!hit(leg,a)&&!hit(leg,lyBtn)})()`));
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
 await sleep(150);
 ok('Escape closes the legend and returns focus',await ev(`document.activeElement.id==='mp-legend-toggle'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'`));
+ok('cruise track status stays inside the layers panel',await ev(`document.getElementById('mp-layers-body').contains(document.getElementById('mp-layer-status'))`));
+await ev(`document.getElementById('mp-layers-toggle').focus()`);
+await ev(`document.getElementById('mp-layers-toggle').click()`);
+await sleep(150);
+ok('layers button expands the panel and sets aria-expanded',await ev(`document.activeElement.id==='mp-layers-close'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&document.getElementById('mp-layers-toggle').getAttribute('aria-controls')==='mp-layers-body'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'&&document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'`));
+ok('open layers panel sits above its button',await ev(`(()=>{const panel=document.getElementById('mp-layers').getBoundingClientRect();const btn=document.getElementById('mp-layers-toggle').getBoundingClientRect();const map=document.getElementById('map').getBoundingClientRect();return panel.bottom<=btn.top+2&&panel.top>=map.top-1&&panel.left>=map.left-1&&panel.right<=map.right+1})()`));
+await ev(`document.getElementById('mp-layers-toggle').click()`);
+await sleep(150);
+ok('layers button collapses the panel',await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+await ev(`document.getElementById('mp-layers-toggle').click()`);
+await sleep(100);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await sleep(150);
+ok('Escape closes layers and returns focus',await ev(`document.activeElement.id==='mp-layers-toggle'&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`));
+await viewport(1024,550,false);
+lay=await layoutBox();
+ok('1024x550: layers start closed beside legend and Daily positions is on screen',layoutWide(lay),lay);
+await viewport(1440,900,false);
+lay=await layoutBox();
+ok('1440x900: layers start closed beside legend and Daily positions is on screen',layoutWide(lay),lay);
 await viewport(1920,1080,false);
 lay=await layoutBox();
 ok('1920x1080: map fills the frame and Daily positions is on screen',layoutWide(lay),lay);
