@@ -86,7 +86,7 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-sym{display:inline-flex}
 .mp-sym-cv{width:18px;height:18px;flex:0 0 18px}
 .mp-sym-join{width:18px;height:0;border-top:2px dashed var(--bs-secondary-color);align-self:center}
-.mp-panel{position:absolute;top:0;right:0;bottom:0;width:27rem;max-width:100%;z-index:5;background:var(--bs-body-bg);color:var(--bs-body-color);border-left:1px solid var(--bs-border-color);display:flex;flex-direction:column}
+.mp-panel{position:absolute;top:0;right:0;bottom:0;width:27rem;max-width:100%;z-index:5;background:var(--bs-body-bg);color:var(--bs-body-color);border-left:1px solid var(--bs-border-color);display:flex;flex-direction:column;container-type:inline-size;container-name:mp-sheet}
 .mp-panel[hidden]{display:none}
 /* Minimized sheet sits in the top-right band above the tool stack and clear of the centered year. */
 .mp-panel.mp-min:not(.mp-min-open):not([hidden]){top:.4rem;right:.5rem;left:auto;bottom:auto;height:auto;width:min(22rem,calc(50% - 6rem));z-index:6}
@@ -138,6 +138,16 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-cruise-when{white-space:nowrap}
 .mp-cruise-note,.mp-cruise-links{display:block}
 .mp-cruise-k{display:none}
+/* The full 27rem sheet keeps four columns. A narrower sheet stacks each cruise,
+   so an ISO date cannot run into Source. */
+@container mp-sheet (max-width:26.5rem){
+  .mp-cruise-k{display:block;font-size:.7rem;color:var(--bs-secondary-color)}
+  .mp-cruise-id,.mp-cruise-when{white-space:normal}
+  .mp-cruise-table{table-layout:auto}
+  .mp-cruise-table,.mp-cruise-table tbody,.mp-cruise-table tr,.mp-cruise-table td{display:block;width:100%}
+  .mp-cruise-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .mp-cruise-table tr{padding:.35rem 0;border-top:1px solid var(--bs-border-color)}
+}
 @media (max-width:767.98px){
   .mp-viewport{height:auto;min-height:0}
   .mp-stage{display:flex;flex-direction:column;flex:0 0 auto;min-height:0}

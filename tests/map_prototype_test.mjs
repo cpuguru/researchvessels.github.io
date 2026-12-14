@@ -860,6 +860,40 @@ for(const [w,h,mobile,name] of [[1440,900,false,'1440x900'],[1280,800,false,'128
   if(w===1024&&h===768)await shot('details_clear_1024_legend.png',false);
   if(w===390&&h===667)await shot('details_clear_390x667.png',false);
 }
+const dateSourceClear=()=>ev(`(()=>{
+  const hit=(a,b)=>a&&b&&a.width>1&&b.width>1&&!(a.right<b.left+1||a.left>b.right-1||a.bottom<b.top+1||a.top>b.bottom-1);
+  const rows=[...document.querySelectorAll('#mp-panel-body .mp-cruise-table tbody tr')];
+  let dates=0,overlap=0,sample=null;
+  for(const row of rows){
+    const cells=row.querySelectorAll('td');
+    const date=cells[2],source=cells[3];
+    if(!date||!source)continue;
+    const src=source.getBoundingClientRect();
+    const whens=[...date.querySelectorAll('.mp-cruise-when')];
+    for(const el of whens){
+      const r=el.getBoundingClientRect();
+      if(r.width<2)continue;
+      dates++;
+      if(hit(r,src)){overlap++;if(!sample)sample={date:(el.textContent||'').slice(0,24),dl:Math.round(r.left),dr:Math.round(r.right),sl:Math.round(src.left),sr:Math.round(src.right)}}
+    }
+  }
+  const panel=document.getElementById('mp-panel').getBoundingClientRect();
+  const stacked=getComputedStyle(document.querySelector('#mp-panel-body .mp-cruise-table td')||document.body).display==='block';
+  return {dates,overlap,sample,stacked,rows:rows.length,panelW:Math.round(panel.width)};
+})()`);
+for(const [w,h,name] of [[768,1024,'768x1024'],[1024,768,'1024x768']]){
+  await viewport(w,h,false);
+  await nav('map.html?year=2024',800);
+  await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
+  await ev(`${P}.setCruiseBox({w:-76,s:36,e:-72,n:40},{refit:false,panel:true,userSearch:true,history:'skip'})`);
+  await waitFor(`!document.getElementById('mp-panel').hidden&&document.querySelectorAll('#mp-panel-body .mp-cruise-when').length>0`,40000);
+  await ev(`document.querySelector('#mp-panel-body .mp-cruise-table').scrollIntoView({block:'center',inline:'nearest'})`);
+  await sleep(250);
+  const fit=await dateSourceClear();
+  ok(name+': area result dates do not overlap Source',!!(fit&&fit.dates>0&&fit.overlap===0),fit);
+  if(w===768)await shot('details_area_768.png',false);
+  if(w===1024)await shot('details_area_1024.png',false);
+}
 await nav('map.html',800);
 await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
 await viewport(1440,900,false);await sleep(150);
