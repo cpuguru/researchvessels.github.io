@@ -13,7 +13,9 @@ and end dates also skip a row when the cruise ids match after normalization
 when the titles are near-identical, or when one title is empty or only a
 cruise id. Ambiguous matches stay off the site and are listed as skipped.
 build_schedules.py also drops a DataCite row when a live R2R row has the
-same DOI or cruise id.
+same DOI or cruise id, or the same ship and identical dates make it a
+likely or ambiguous duplicate. A future row in that case is removed, not
+kept as cancelled.
 
 Sikuliaq cruise ids that end in P (SKQ202001P and the same pattern) are
 in-port, layup, or shipyard periods. They are not imported.
@@ -32,9 +34,11 @@ canonical attribute list in data/sources/schedule_state.json, and prints an
 entry diff. It does not write site data or the state file. Exit 0 means no
 entry-level change. Exit 10 means the entry list changed. A matching SHA-256
 still exits 10 when the selected rows change, including when a cruise is now
-in the R2R schedule ingest or the R2R cruise files. Check keeps the same rows
-a write would keep: a row now on R2R is dropped, and a future row that leaves
-DataCite stays as cancelled.
+in the R2R schedule ingest or the R2R cruise files, including a same-ship
+same-date likely duplicate. Check keeps the same rows a write would keep: a
+row now on R2R is dropped, and a future row that leaves DataCite stays as
+cancelled. A future likely duplicate is removed before that cancellation
+step, so it is not published as cancelled beside the R2R row.
 """
 from __future__ import annotations
 
@@ -320,50 +324,11 @@ def known_identities(root: Path) -> tuple[set, set]:
     return dois, cids
 
 
-def norm_cruise_key(cid: str) -> str:
-    """Compare cruise ids after separators and a trailing suffix are removed.
-
-    Case, spaces, hyphens, and underscores are ignored. A _suffix is removed
-    first (AR100_Pioneer). Trailing letters after a digit are removed next
-    (TN411B, HRS1702KB).
-    """
-    text = str(cid or "").strip().casefold()
-    text = re.sub(r"_.*$", "", text)
-    text = re.sub(r"[\s-]+", "", text)
-    text = re.sub(r"(?<=\d)[a-z]+$", "", text)
-    return text
-
-
-def title_key(title: str) -> str:
-    text = S.clean_text(title, 500) or ""
-    text = text.casefold().strip()
-    text = re.sub(r"^project:\s*", "", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    text = re.sub(r"(?:\.{3})+$", "", text).strip()
-    return text
-
-
-def titles_near(left: str, right: str) -> bool:
-    a, b = title_key(left), title_key(right)
-    if not a or not b:
-        return False
-    if a == b:
-        return True
-    short, long = (a, b) if len(a) <= len(b) else (b, a)
-    return len(short) >= 24 and long.startswith(short)
-
-
-def title_is_only_an_id(title: str, *ids: str) -> bool:
-    """Empty, or equal to a cruise id, so the dates do not show a distinct cruise."""
-    key = title_key(title)
-    if not key:
-        return True
-    for cid in ids:
-        if not cid:
-            continue
-        if key == str(cid).strip().casefold() or key == norm_cruise_key(cid):
-            return True
-    return False
+norm_cruise_key = S.norm_cruise_key
+title_key = S.title_key
+titles_near = S.titles_near
+title_is_only_an_id = S.title_is_only_an_id
+likely_duplicate = S.likely_duplicate
 
 
 def site_cruise_index(root: Path) -> dict:
@@ -558,6 +523,24 @@ def drop_now_on_r2r(old_entries: list, known_dois: set, known_cids: set) -> list
     return kept
 
 
+def drop_old_likely_duplicates(old_entries: list, index: dict) -> list:
+    """Do not cancel a retained row that is a likely duplicate of a site cruise.
+
+    Uses the same matcher as drop_likely_duplicates. Exact DOI and cruise id
+    matches are already removed by drop_now_on_r2r.
+    """
+    kept = []
+    for entry in old_entries:
+        if not isinstance(entry, dict):
+            kept.append(entry)
+            continue
+        asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+        if likely_duplicate(S.entry_duplicate_record(entry), asset.get("id"), index):
+            continue
+        kept.append(entry)
+    return kept
+
+
 def write_staging(root: Path, entries, unmatched, skipped, retrieved: str, counts: dict, signal: dict) -> None:
     doc = {
         "schema": S.SCHEMA,
@@ -591,12 +574,15 @@ def import_items(root: Path, items: list, check: bool, idx: dict | None = None, 
     known_dois, known_cids = known_identities(root)
     parsed = [parse_item(item) for item in items]
     chosen, skipped, counts = classify(parsed, known_dois, known_cids)
-    chosen = drop_likely_duplicates(chosen, idx, aliases, site_cruise_index(root), skipped, counts)
+    cruise_index = site_cruise_index(root)
+    chosen = drop_likely_duplicates(chosen, idx, aliases, cruise_index, skipped, counts)
     entries, unmatched = entries_from(chosen, idx, aliases, retrieved)
     old = stored_entries(root)
     # Check and write select the same rows. A future row that leaves DataCite
-    # stays cancelled. A row the R2R ingest now carries is dropped, not cancelled.
+    # stays cancelled. A row the R2R ingest now carries is dropped, not cancelled,
+    # including a same-ship same-date likely duplicate still present in DataCite.
     old_for_keep = drop_now_on_r2r(old, known_dois, known_cids)
+    old_for_keep = drop_old_likely_duplicates(old_for_keep, cruise_index)
     entries = S.apply_removed_future(old_for_keep, entries)
     counts["entries"] = len(entries)
     counts["unmatched_vessels"] = len(unmatched)
@@ -888,6 +874,70 @@ def self_test() -> int:
             and variant_reasons.get("TN-427") == "likely duplicate of TN427"
             and "TN391B" in variant_ids,
             variant_reasons.get("TN-427"),
+        )
+        future_variant = _item(
+            "10.7284/910225", "TN-427", "RV Atlantis", "2027-06-01", "2027-06-10", abstract="Sr. Thesis Cruise UW"
+        )
+        import_items(root, [future_variant], False, idx=idx, aliases=aliases)
+        staged_variant = {
+            entry["id"]: entry for entry in json.loads((root / STAGING).read_text(encoding="utf-8"))["entries"]
+        }
+        ok(
+            "future variant is staged before the R2R twin exists",
+            staged_variant.get("datacite:10.7284/910225", {}).get("status") != "cancelled"
+            and "datacite:10.7284/910225" in staged_variant,
+        )
+        r2r_twin = json.loads((root / R2R_STAGING).read_text(encoding="utf-8"))
+        r2r_twin["entries"] = [
+            row
+            for row in r2r_twin["entries"]
+            if row.get("id") != "r2r:TN427"
+        ]
+        r2r_twin["entries"].append(
+            {
+                "id": "r2r:TN427",
+                "r2r_cruise_id": "TN427",
+                "start": "2027-06-01",
+                "end": "2027-06-10",
+                "title": "Sr. Thesis Cruise UW",
+                "asset": {"id": "MV-0112", "type": "ship"},
+                "project": "10.7284/910382",
+                "source": {"type": "r2r", "url": "https://www.rvdata.us/search/cruise/TN427"},
+            }
+        )
+        S.write_json(root / R2R_STAGING, r2r_twin)
+        staged_before = (root / STAGING).read_text(encoding="utf-8")
+        twin_code, twin_report, twin_line = check_report([future_variant])
+        twin_diff = twin_report["diff"]
+        twin_changed = [row["id"] for row in twin_diff["changed"]]
+        ok(
+            "check removes the future variant instead of cancelling it",
+            twin_code == S.EXIT_CHANGED
+            and "datacite:10.7284/910225" in twin_diff["removed"]
+            and "datacite:10.7284/910225" not in twin_changed,
+            twin_line,
+        )
+        ok(
+            "variant check does not write",
+            (root / STAGING).read_text(encoding="utf-8") == staged_before,
+        )
+        (offline / "datacite.json").write_text(json.dumps({"data": [future_variant]}), encoding="utf-8")
+        S.write_json(root / "data" / "vessels.json", [{"id": "MV-0112", "name": "Atlantis"}])
+        twin_sched = check_schedules.run_one("import_schedule_datacite.py", root, ["--offline", str(offline)])
+        ok(
+            "check_schedules reports the future variant removed",
+            twin_sched["exit"] == S.EXIT_CHANGED
+            and check_schedules.combine([twin_sched]) == S.EXIT_CHANGED
+            and "removed" in twin_sched["summary"],
+            {"exit": twin_sched["exit"], "summary": twin_sched["summary"], "stderr": twin_sched["stderr"]},
+        )
+        import_items(root, [future_variant], False, idx=idx, aliases=aliases)
+        written_twin = {
+            entry["id"]: entry for entry in json.loads((root / STAGING).read_text(encoding="utf-8"))["entries"]
+        }
+        ok(
+            "write removes the future variant and does not cancel it",
+            "datacite:10.7284/910225" not in written_twin,
         )
 
         future = build_entry(
