@@ -23,7 +23,7 @@ Output data/map_prototype.json holds one compact row per mapped ship: the
 latest published simplified position (never raw AIS), a home port fallback,
 recent R2R cruise ports, schedule pointers and link flags. At run time the
 page also reads data/tracks/year_index.js and one data/tracks/years/YYYY.js
-file (R2R, NCEI and JASADCP cruise tracks for the selected year, 2024 on
+file (R2R, NCEI and JASADCP cruise tracks for the selected year, 2026 on
 open), data/cruise_lines.json, data/ais_tracks/manifest.json and
 data/ais_tracks/tracks/*.json (simplified AIS day lines), data/ais_tracks/daily.json
 and, when that layer is switched on, data/uncrewed_deployments.json.
@@ -588,7 +588,7 @@ def render_html(data) -> str:
  <div class="rv-map-year" id="map-year" role="group" aria-label="Year">
   <button type="button" class="rv-map-year-btn" id="map-year-prev" aria-label="Previous year"><span class="rv-map-year-arrow rv-map-year-arrow-prev" aria-hidden="true"></span></button>
   <span class="rv-map-year-readout" id="map-year-readout" aria-live="polite">
-   <span id="map-year-value">2024</span>
+   <span id="map-year-value">2026</span>
    <span id="map-year-note" class="rv-map-year-note"></span>
   </span>
   <button type="button" class="rv-map-year-btn" id="map-year-next" aria-label="Next year"><span class="rv-map-year-arrow rv-map-year-arrow-next" aria-hidden="true"></span></button>

@@ -137,15 +137,15 @@ const drawn=async layer=>{
   await ev(`void ${P}.S.map.jumpTo({center:[0,15],zoom:0.7})`);await idle();
   return waitFor(`(()=>{const m=${P}.S.map,l=${JSON.stringify(layer)};if(!m.getLayer(l)||m.getLayoutProperty(l,'visibility')==='none')return 0;const n=m.queryRenderedFeatures({layers:[l]}).length;return n>0?n:0})()`,30000);
 };
-await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0`,40000);
-const nTrk=await drawn('trk'),nLine=await drawn('tracks'),nAis=await drawn('aisg');
-ok('2024 cruise track lines are drawn',nTrk>0,{rendered:nTrk,source:await ev(`${P}.S.trkFC.features.length`)});
-ok('2024 simplified cruise lines are drawn',nLine>0,{rendered:nLine,source:await ev(`${P}.S.tracksFC.features.length`)});
-ok('2024 AIS day lines are drawn for ships without a cruise track',nAis>0,{rendered:nAis,source:await ev(`${P}.S.aisFC.features.length`)});
-ok('year arrows are visible buttons',await ev(`(()=>{const a=document.getElementById('map-year-prev'),b=document.getElementById('map-year-next');const r=a.getBoundingClientRect();return !!a&&!!b&&a.getAttribute('aria-label')==='Previous year'&&b.getAttribute('aria-label')==='Next year'&&!a.disabled&&!b.disabled&&r.width>=24&&r.height>=24})()`));
-await click('map-year-next');
+await waitFor(`${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length===0&&${P}.S.aisFC&&${P}.S.aisFC.features.length===0&&${P}.S.sources.ais.state==='outsideCoverage'&&${P}.S.sources.lines.state==='ready'`,40000);
+const nTrk=await drawn('trk');
+ok('2026 cruise track lines are drawn',nTrk>0,{rendered:nTrk,source:await ev(`${P}.S.trkFC.features.length`)});
+ok('2026 simplified cruise lines stay empty',await ev(`${P}.S.tracksFC.features.length===0&&${P}.S.sources.lines.state==='ready'`));
+ok('2026 AIS day lines stay empty outside coverage',await ev(`${P}.S.aisFC.features.length===0&&${P}.S.sources.ais.state==='outsideCoverage'&&/outside worldwide AIS coverage/.test((document.getElementById('ly-ais-note')||{}).textContent||'')&&!(document.getElementById('ly-ais-note')||{}).hidden`));
+ok('year arrows are visible buttons',await ev(`(()=>{const a=document.getElementById('map-year-prev'),b=document.getElementById('map-year-next');const r=a.getBoundingClientRect();return !!a&&!!b&&a.getAttribute('aria-label')==='Previous year'&&b.getAttribute('aria-label')==='All years'&&b.title==='All years'&&!a.disabled&&!b.disabled&&r.width>=24&&r.height>=24})()`));
+await click('map-year-prev');
 await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
-ok('next year button steps to 2025 and still draws tracks',(await drawn('trk'))>0,await ev(`${P}.S.year`));
+ok('previous year button steps to 2025 and still draws tracks',(await drawn('trk'))>0,await ev(`${P}.S.year`));
 ok('Next on an earlier year still steps one year',await ev(`${P}.S.year==='2025'&&document.getElementById('map-year-value').textContent==='2025'&&document.getElementById('map-year-next').getAttribute('aria-label')==='Next year'&&document.getElementById('map-year-next').title===''&&!document.getElementById('map-year-next').disabled`));
 await ev(`document.getElementById('map-year-next').focus()`);
 await key('ArrowLeft','ArrowLeft');await sleep(200);
@@ -433,19 +433,19 @@ const dayQuery=()=>ev(`(()=>{const q=new URLSearchParams(location.search);return
 await armIndexHold();
 await openReplace('map.html?year=all&day=2022-06-15');
 const allEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.urlAll&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
-ok('a shared all-years day is not clamped to 2024 while daily loads before the index',!!allEarly,allEarly||await dayQuery());
+ok('a shared all-years day is not clamped to 2026 while daily loads before the index',!!allEarly,allEarly||await dayQuery());
 await releaseIndexHold();
 await waitFor(`${P}&&${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
 ok('all years keeps 15 Jun 2022 after the index loads',await ev(`${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('year')==='all'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`));
 await armIndexHold();
 await openReplace('map.html?year=2022&day=2022-06-15');
 const yEarly=await waitFor(`${P}&&${P}.S.daily&&${P}.S.sources.index.state==='loading'&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.S.day<0&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
-ok('a shared 2022 day is not clamped to 2024 while daily loads before the index',!!yEarly,yEarly||await dayQuery());
+ok('a shared 2022 day is not clamped to 2026 while daily loads before the index',!!yEarly,yEarly||await dayQuery());
 await releaseIndexHold();
 await waitFor(`${P}&&${P}.S.year==='2022'&&!${P}.S.allYears&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&document.getElementById('pb-date').min==='2022-01-01'&&document.getElementById('pb-date').max==='2022-12-31'&&new URLSearchParams(location.search).get('year')==='2022'&&new URLSearchParams(location.search).get('day')==='2022-06-15'`,40000);
 ok('2022 opens 15 Jun 2022 after the index loads',await ev(`${P}.S.year==='2022'&&${P}.dayIso(${P}.S.day)==='2022-06-15'&&new URLSearchParams(location.search).get('day')==='2022-06-15'&&document.getElementById('pb-date').value==='2022-06-15'`));
 await openReplace('map.html');
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.day<0`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.day<0`,40000);
 /* draw an area */
 await ev(`void ${P}.S.map.jumpTo({center:[-72,38],zoom:4})`);await idle();
 await clickId('mp-draw');
@@ -1066,7 +1066,7 @@ ok('guide cruise example points at the previous map',
 /* Area box: one loaded year, cruise tracks only. ?bbox= stays on the previous map (checked above). */
 await viewport(1366,900,false);
 await nav('map.html',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.aisFC&&${P}.S.aisFC.features.length===0&&${P}.S.sources.ais.state==='outsideCoverage'`,40000);
 await showPositions();
 const editorState=()=>ev(`(()=>{
   const form=document.getElementById('mp-box-form');
@@ -1129,6 +1129,8 @@ const geo=await ev(`(()=>{
 })()`);
 ok('point or short segment crosses a box, and a long connector is an approximate lead',geo&&geo.inside===true&&geo.cross===true&&geo.long===true&&geo.lead==='sparse'&&geo.through==='segment'&&geo.lon0===false&&geo.date===true&&geo.seam===true&&geo.parsed&&geo.parsed.w===170&&geo.parsed.e===-170&&geo.bad===null,geo);
 const atNote='Approximate straight connector between distant fixes. Not evidence the ship sailed that line.';
+await ev(`${P}.goYear('2024')`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
 await ev(`${P}.setCruiseBox(${P}.parseBoxParam('-110.2716,-23.69455,-110.2116,-23.63455'),{refit:false,panel:true,history:'skip'})`);
 await waitFor(`document.querySelector('#mp-panel-body tr[data-cruise="AT50-32"][data-approx="1"]')`,15000);
 const at50=await ev(`(()=>{
@@ -1318,6 +1320,8 @@ ok('a box past 85 degrees notes the flat map clip and keeps the saved edge',
   &&polar.under&&polar.under.s===-86&&polar.under.note===polarText
   &&polar.pole&&polar.pole.n===90&&polar.pole.s===40&&polar.pole.note===polarText,
   polar);
+await ev(`${P}.goYear('2024')`);
+await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0`,30000);
 await setFields('40','36','-72','-76');await submitBox();
 await waitFor(`!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,20000);
 await idle();
@@ -1360,7 +1364,7 @@ await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&/Could not read that box/.tes
 const badBox=await ev(`({path:location.pathname,search:location.search,box:${P}.S.box,z:${P}.S.map.getZoom(),lng:${P}.S.map.getCenter().lng})`);
 ok('a bad ?box= is ignored and stays on this map',badBox&&String(badBox.path||'').endsWith('map.html')&&!/map_classic/.test(badBox.path||'')&&badBox.box==null&&badBox.z<3&&!/box=/.test(badBox.search||''),badBox);
 await nav('map.html?box=-98,18,-80,31',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden&&/cruises? in this area/.test(document.getElementById('mp-panel-title').textContent||'')`,40000);
 await idle();await sleep(800);
 const gulf=await ev(`(()=>{const X=${P},b=X.S.box,c=X.S.map.getCenter();const q=new URLSearchParams(location.search);return {b,n:X.S.map.getSource('trk')._data.geojson.features.length,zoom:X.S.map.getZoom(),inside:b&&c.lng>=b.w&&c.lng<=b.e&&c.lat>=b.s&&c.lat<=b.n,w:document.getElementById('mp-box-w').value,nfield:document.getElementById('mp-box-n').value,panel:!document.getElementById('mp-panel').hidden,formHidden:document.getElementById('mp-box-form').hidden,expanded:document.getElementById('mp-latlon').getAttribute('aria-expanded'),keys:[...q.keys()]}})()`);
 ok('a shared ?box= restores the Gulf of Mexico box',gulf&&gulf.b&&gulf.b.w===-98&&gulf.b.e===-80&&gulf.n>0&&gulf.zoom>2&&gulf.inside&&gulf.w==='-98'&&gulf.nfield==='31',gulf);
@@ -1472,7 +1476,7 @@ const wideFit=await ev(`(()=>{
 })()`);
 ok('a 340 degree box stays 340 degrees and both ends are on screen',wideFit&&wideFit.span===340&&wideFit.west&&wideFit.east,wideFit);
 await nav('map.html',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.box==null`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.box==null`,40000);
 const freshCopies=await ev(`(()=>{const m=${P}.S.map,c=m.getCenter();return {copies:m.getRenderWorldCopies(),globe:${P}.S.globe===true,box:${P}.S.box,lng:c.lng,lat:c.lat,z:m.getZoom()}})()`);
 ok('a fresh flat map leaves world copies off',freshCopies&&freshCopies.copies===false&&freshCopies.globe===false&&freshCopies.box==null,freshCopies);
 await ev(`document.getElementById('mp-draw').click()`);
@@ -1593,40 +1597,40 @@ ok('map_classic.html loads the previous map and is noindex',
 /* Shared year and box: pushState for year steps and for applying or clearing a box, popstate restores both, and typed precision survives the URL. */
 await viewport(1366,900,false);
 await nav('map.html',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);
 const yearKeys=s=>ev(`(()=>{const q=new URLSearchParams(location.search);return {year:${P}.S.year,param:q.get('year'),keys:[...q.keys()],len:history.length,panel:${P}.S.panelKind,hidden:document.getElementById('mp-panel').hidden,search:location.search}})()`);
 const y0=await yearKeys();
-ok('the open year is written as ?year=2024',y0&&y0.year==='2024'&&y0.param==='2024'&&y0.keys.every(k=>['year','box','ship','vessel','layer','tracks','uncrewed','day'].includes(k)),y0);
+ok('the open year is written as ?year=2026',y0&&y0.year==='2026'&&y0.param==='2026'&&y0.keys.every(k=>['year','box','ship','vessel','layer','tracks','uncrewed','day'].includes(k)),y0);
 await click('map-year-prev');
-await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'`,30000);
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2025'`,30000);
 const y1=await yearKeys();
-ok('Previous year pushes ?year=2023',y1&&y1.year==='2023'&&y1.param==='2023'&&(y1.len===y0.len+1||(y0.len>=50&&y1.len>=y0.len)),y1);
+ok('Previous year pushes ?year=2025',y1&&y1.year==='2025'&&y1.param==='2025'&&(y1.len===y0.len+1||(y0.len>=50&&y1.len>=y0.len)),y1);
 await ev('history.back()');
-await waitFor(`${P}.S.year==='2024'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2024'`,30000);
+await waitFor(`${P}.S.year==='2026'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2026'`,30000);
 const yBack=await yearKeys();
-ok('Back restores the previous year',yBack&&yBack.year==='2024'&&yBack.param==='2024',yBack);
+ok('Back restores the previous year',yBack&&yBack.year==='2026'&&yBack.param==='2026',yBack);
 await ev('history.forward()');
-await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'`,30000);
-ok('Forward returns to the later year',await ev(`${P}.S.year==='2023'&&new URLSearchParams(location.search).get('year')==='2023'`));
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2025'`,30000);
+ok('Forward returns to the later year',await ev(`${P}.S.year==='2025'&&new URLSearchParams(location.search).get('year')==='2025'`));
 /* Apply the box at the end of the history stack. A push from an earlier entry replaces the forward entry, so history.length would not grow. */
 const lenTip=await ev('history.length');
 const precise='-110.2716,-23.69455,-110.2116,-23.63455';
 await setFields('-23.63455','-23.69455','-110.2116','-110.2716');
 await submitBox();
-await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&location.search.indexOf(${JSON.stringify(precise)})>=0&&new URLSearchParams(location.search).get('year')==='2023'`,20000);
+await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&location.search.indexOf(${JSON.stringify(precise)})>=0&&new URLSearchParams(location.search).get('year')==='2025'`,20000);
 const prec=await ev(`(()=>{const q=new URLSearchParams(location.search);return {search:location.search,year:q.get('year'),w:document.getElementById('mp-box-w').value,s:document.getElementById('mp-box-s').value,e:document.getElementById('mp-box-e').value,n:document.getElementById('mp-box-n').value,kind:${P}.S.panelKind,len:history.length}})()`);
-ok('a typed box keeps 5 and 4 decimal places in the URL and the fields',prec&&prec.year==='2023'&&prec.search.includes('box='+precise)&&!/box=[^&]*-23\.6945(?:&|,|$)/.test(prec.search.replace(precise,''))&&prec.w==='-110.2716'&&prec.s==='-23.69455'&&prec.e==='-110.2116'&&prec.n==='-23.63455'&&prec.kind==='box'&&(prec.len===lenTip+1||(lenTip>=50&&prec.len>=lenTip)),prec);
+ok('a typed box keeps 5 and 4 decimal places in the URL and the fields',prec&&prec.year==='2025'&&prec.search.includes('box='+precise)&&!/box=[^&]*-23\.6945(?:&|,|$)/.test(prec.search.replace(precise,''))&&prec.w==='-110.2716'&&prec.s==='-23.69455'&&prec.e==='-110.2116'&&prec.n==='-23.63455'&&prec.kind==='box'&&(prec.len===lenTip+1||(lenTip>=50&&prec.len>=lenTip)),prec);
 await ev('history.back()');
-await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&new URLSearchParams(location.search).get('year')==='2023'&&!new URLSearchParams(location.search).has('box')`,20000);
+await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&new URLSearchParams(location.search).get('year')==='2025'&&!new URLSearchParams(location.search).has('box')`,20000);
 ok('Back clears the box and closes the area panel',await ev(`${P}.S.box==null&&${P}.S.panelKind!=='box'&&document.getElementById('mp-panel').hidden===true`));
 await ev('history.forward()');
 await waitFor(`${P}.S.box&&!document.getElementById('mp-panel').hidden&&${P}.S.panelKind==='box'&&document.getElementById('mp-box-s').value==='-23.69455'`,20000);
 ok('Forward restores the box, the fields, and the area panel',await ev(`document.getElementById('mp-box-w').value==='-110.2716'&&document.getElementById('mp-box-s').value==='-23.69455'&&${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden`));
 const lenBoxed=await ev('history.length');
 await click('mp-box-clear');
-await waitFor(`${P}.S.box==null&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2023'`,10000);
+await waitFor(`${P}.S.box==null&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2025'`,10000);
 const cleared=await yearKeys();
-ok('Clear pushes a year link with the box removed',cleared&&cleared.param==='2023'&&!new URLSearchParams(cleared.search).has('box')&&(cleared.len===lenBoxed+1||(lenBoxed>=50&&cleared.len>=lenBoxed))&&cleared.hidden===true,cleared);
+ok('Clear pushes a year link with the box removed',cleared&&cleared.param==='2025'&&!new URLSearchParams(cleared.search).has('box')&&(cleared.len===lenBoxed+1||(lenBoxed>=50&&cleared.len>=lenBoxed))&&cleared.hidden===true,cleared);
 await ev('history.back()');
 await waitFor(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&location.search.indexOf(${JSON.stringify(precise)})>=0`,20000);
 ok('Back after Clear restores the area panel from history state, not the heading',await ev(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-box-s').value==='-23.69455'`));
@@ -1646,10 +1650,10 @@ ok('a shared precise box reopens the same year, fields, and area panel',roundTri
 await nav('map.html?box=-1.1234567,0,2,1',800);
 await waitFor(`${P}&&!${P}.S.yearBusy&&location.search.indexOf('box=-1.123457,0,2,1')>=0&&document.getElementById('mp-box-w')&&document.getElementById('mp-box-w').value==='-1.123457'`,40000);
 const six=await ev(`({search:location.search,w:document.getElementById('mp-box-w').value,year:new URLSearchParams(location.search).get('year')})`);
-ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2024',six);
+ok('a 7th decimal place rounds to 6 in the URL and the field',six&&six.w==='-1.123457'&&six.search.includes('box=-1.123457,0,2,1')&&six.year==='2026',six);
 /* Playback advances the shown day without rewriting the address bar until play pauses.
    Changing year must save that shown day on the outgoing entry before the push. */
-await nav('map.html',800);
+await nav('map.html?year=2024',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.daily`,40000);
 await ev(`${P}.setDay(${P}.dayIndex('2024-06-15'))`);
 await waitFor(`${P}.dayIso(${P}.S.day)==='2024-06-15'&&new URLSearchParams(location.search).get('day')==='2024-06-15'`,15000);
@@ -1700,7 +1704,7 @@ ok('Forward opens 15 Jun 2024 once the daily file has loaded',await ev(`${P}.day
    Phone layouts earlier in this file leave a narrow viewport, so this sequence starts from the desktop frame. */
 await viewport(1366,900,false);
 await nav('map.html',800);
-await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.map&&${P}.S.map.getLayer('cl')&&${P}.S.rows&&${P}.S.rows.length>100`,40000);
+await waitFor(`${P}&&${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.map&&${P}.S.map.getLayer('cl')&&${P}.S.rows&&${P}.S.rows.length>100`,40000);
 await showPositions();
 const grouped=await ev(`(async()=>{
   const m=${P}.S.map,src=m.getSource('ships');
@@ -1744,16 +1748,16 @@ const listed=await waitFor(`!document.getElementById('mp-panel').hidden&&${P}.S.
 ok('the grouped marker opens the ship list',!!listed,aim||grouped);
 if(listed){
   await click('map-year-prev');
-  await waitFor(`${P}.S.year==='2023'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2023'&&${P}.S.panelKind==='list'&&history.state&&history.state.rvMap&&history.state.rvMap.panel==='list'`,30000);
+  await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&new URLSearchParams(location.search).get('year')==='2025'&&${P}.S.panelKind==='list'&&history.state&&history.state.rvMap&&history.state.rvMap.panel==='list'`,30000);
   const stepped=await ev(`({year:${P}.S.year,kind:${P}.S.panelKind,panel:history.state&&history.state.rvMap&&history.state.rvMap.panel,list:!!document.querySelector('#mp-panel-body .mp-list')})`);
-  ok('changing year stores the open ship list on that history entry',stepped&&stepped.year==='2023'&&stepped.kind==='list'&&stepped.panel==='list'&&stepped.list===true,stepped);
+  ok('changing year stores the open ship list on that history entry',stepped&&stepped.year==='2025'&&stepped.kind==='list'&&stepped.panel==='list'&&stepped.list===true,stepped);
   await setFields('40','36','-72','-76');await submitBox();
   await waitFor(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&location.search.indexOf('box=-76,36,-72,40')>=0`,20000);
   ok('the area box replaces the ship list',await ev(`${P}.S.panelKind==='box'&&!document.getElementById('mp-panel').hidden&&!document.querySelector('#mp-panel-body .mp-list')`));
   await ev('history.back()');
-  await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2023'&&${P}.S.panelKind!=='box'`,20000);
+  await waitFor(`${P}.S.box==null&&document.getElementById('mp-panel').hidden&&!new URLSearchParams(location.search).has('box')&&new URLSearchParams(location.search).get('year')==='2025'&&${P}.S.panelKind!=='box'`,20000);
   const listBack=await ev(`({year:${P}.S.year,param:new URLSearchParams(location.search).get('year'),hidden:document.getElementById('mp-panel').hidden,kind:${P}.S.panelKind,box:${P}.S.box,hasBox:new URLSearchParams(location.search).has('box'),list:!!document.querySelector('#mp-panel-body .mp-list')})`);
-  ok('Back from an area box closes the stale panel when history only knew a ship list was open',listBack&&listBack.year==='2023'&&listBack.param==='2023'&&listBack.hidden===true&&listBack.kind!=='box'&&listBack.box==null&&listBack.hasBox===false&&listBack.list===false,listBack);
+  ok('Back from an area box closes the stale panel when history only knew a ship list was open',listBack&&listBack.year==='2025'&&listBack.param==='2025'&&listBack.hidden===true&&listBack.kind!=='box'&&listBack.box==null&&listBack.hasBox===false&&listBack.list===false,listBack);
 }else{
   ok('changing year stores the open ship list on that history entry',false,aim||grouped);
   ok('the area box replaces the ship list',false,aim||grouped);
@@ -1765,7 +1769,7 @@ ok('?bbox= still opens the previous map when a year is also set',!!land,land);
 
 /* Failed and stale loads. Each source fails on its own, a retry clears that message, and a slow year cannot overwrite a newer one. */
 await viewport(1366,900,false);
-await nav('map.html',800);
+await nav('map.html?year=2024',800);
 await waitFor(`${P}&&${P}.S.year==='2024'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&${P}.S.tracksFC&&${P}.S.tracksFC.features.length>0&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0`,40000);
 await ev(`(()=>{
   if(!window.__rvGateOrig)window.__rvGateOrig=window.fetch.bind(window);
@@ -2313,7 +2317,7 @@ await click('ly-tracks');
 const duringHold=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.sources.year.state,gen:X.S.yearGen,years:(X.S.years||[]).length,tracks:X.S.tracks,all:X.S.allYears}})()`);
 ok('toggling cruise tracks while the index loads does not start a year',!!(duringHold&&duringHold.index==='loading'&&duringHold.year==='idle'&&duringHold.gen===genHeld&&duringHold.years===0&&duringHold.tracks===true&&!duringHold.all),duringHold);
 await ev(`window.__rvBootRelease()`);
-const indexReady=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&!${P}.S.yearBusy&&${P}.S.year==='2024'&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!document.getElementById('map-year-prev').disabled&&!document.getElementById('map-year-next').disabled`,40000);
+const indexReady=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&!${P}.S.yearBusy&&${P}.S.year==='2026'&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0&&!document.getElementById('map-year-prev').disabled&&!document.getElementById('map-year-next').disabled`,40000);
 ok('the index still fills the year list after a tracks toggle',!!indexReady,await ev(`({years:${P}&&${P}.S&&${P}.S.years&&${P}.S.years.length,year:${P}&&${P}.S&&${P}.S.year,prev:document.getElementById('map-year-prev')&&document.getElementById('map-year-prev').disabled})`));
 
 await ev(`sessionStorage.setItem('rvBootGate', JSON.stringify({'data/tracks/year_index.js':'hold'}))`);
@@ -2323,7 +2327,7 @@ ok('a shared All years URL holds the year index',!!allHeld,await urlNow());
 await ev(`(()=>{const el=document.getElementById('ly-tracks'); if(el.checked)el.click(); return true})()`);
 await click('ly-tracks');
 const allDuring=await ev(`(()=>{const X=${P};return {index:X.S.sources.index.state,year:X.S.year,all:X.S.allYears,url:location.search,tracks:X.S.tracks}})()`);
-ok('toggling cruise tracks keeps the All years URL while the index loads',!!(allDuring&&allDuring.index==='loading'&&allDuring.url.indexOf('year=all')>=0&&allDuring.tracks===true&&allDuring.url.indexOf('year=2024')<0),allDuring);
+ok('toggling cruise tracks keeps the All years URL while the index loads',!!(allDuring&&allDuring.index==='loading'&&allDuring.url.indexOf('year=all')>=0&&allDuring.tracks===true&&allDuring.url.indexOf('year=2026')<0),allDuring);
 await ev(`window.__rvBootRelease()`);
 const allKeptUrl=await waitFor(`${P}.S.sources.index.state==='ready'&&${P}.S.years.length>20&&${P}.S.allYears&&new URLSearchParams(location.search).get('year')==='all'&&document.getElementById('map-year-value').textContent==='All years'&&!document.getElementById('map-year-prev').disabled&&document.getElementById('map-year').getAttribute('data-year')==='all'`,40000);
 ok('the index still selects All years after a tracks toggle',!!allKeptUrl,await urlNow());
@@ -2334,7 +2338,7 @@ const indexFailed=await waitFor(`String(location.pathname).endsWith('map.html')&
 ok('a shared legacy year stays on the Ship map when the first year index request fails',!!indexFailed,await urlNow());
 await ev(`window.__rvBootGate={}; sessionStorage.removeItem('rvBootGate'); true`);
 await click('mp-retry-index');
-const classicYear=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||'')&&/ship=MV-0423/.test(u.search||'')&&u.hash==='#kept'&&!/year=2024/.test(u.search||''),20000);
+const classicYear=await waitUrl(u=>String(u.path||'').endsWith('map_classic.html')&&/year=2099/.test(u.search||'')&&/ship=MV-0423/.test(u.search||'')&&u.hash==='#kept'&&!/year=2026/.test(u.search||''),20000);
 ok('Retry after a failed year index opens the classic map and keeps the query',!!classicYear,classicYear||await urlNow());
 
 /* Fleet picker. Groups come from data/fleet_memberships.js. None checked is every ship.

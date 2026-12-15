@@ -1,6 +1,6 @@
 /* Ship map (map.html). Not a separate nav item: Map/Tracks points here.
    Data: data/map_prototype.json (tools/build_map_prototype.py). On open, the selected year
-   (2024) also loads data/tracks/years/YYYY.js (R2R, NCEI, JASADCP), data/cruise_lines.json
+   (2026) also loads data/tracks/years/YYYY.js (R2R, NCEI, JASADCP), data/cruise_lines.json
    and simplified AIS day lines from data/ais_tracks/. Daily playback uses data/ais_tracks/daily.json
    and follows the selected year. All years uses the whole daily file. A year with no days in that
    file does not play. Playback icons point along the course made good. Latest position icons do not rotate.
@@ -132,6 +132,13 @@
     n:{label:'No position, shown at home port',fill:'#ffffff',stroke:'#d73027'}
   };
   const SRC={w:'Worldwide AIS position data, 2021 to 2025 (simplified)',u:'US waters AIS (Marine Cadastre, BOEM/NOAA), simplified',h:'Historic daily weather report positions, 2008 to 2014'};
+  /* Open map.html with no ?year= on this year. A year list that does not include it uses the newest year instead. */
+  const DEFAULT_YEAR='2026';
+  function preferredYear(years){
+    const list=years||[];
+    if(list.indexOf(DEFAULT_YEAR)>=0)return DEFAULT_YEAR;
+    return list.length?list[list.length-1]:DEFAULT_YEAR;
+  }
   const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- state ---------- */
@@ -140,7 +147,7 @@
     globe:false,spin:false,selected:-1,area:null,drawing:false,
     box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,panelKind:'',
     boxResult:null,boxScan:null,boxJob:0,boxSort:'newest',boxShown:25,boxHold:null,
-    year:'2024',years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
+    year:DEFAULT_YEAR,years:[],yearFiles:Object.create(null),yearBusy:false,yearFail:false,yearGen:0,
     sources:{index:srcBlank('index'),year:srcBlank('year'),lines:srcBlank('lines'),ais:srcBlank('ais')},
     aisMeta:null,aisReq:0,yearVids:[],coverSet:null,boxRev:0,
     allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
@@ -2148,7 +2155,7 @@
     if(!yearBootResolve)return;
     const resolve=yearBootResolve;yearBootResolve=null;resolve();
   }
-  /* Same choice as the first index load. A shared year the Ship map does not have opens the classic map, with the query and hash kept. Never substitute 2024. */
+  /* Same choice as the first index load. A shared year the Ship map does not have opens the classic map, with the query and hash kept. Never substitute 2026. */
   function openIndexedYear(years){
     if(S.urlAll||S.allYears){syncYear();const pending=goAllYears({history:'replace'});settleYearBoot();return pending}
     if(S.urlYear){
@@ -2157,7 +2164,7 @@
         location.replace('/map_classic.html'+location.search+location.hash);return;
       }
       S.year=S.urlYear;
-    }else if(years.indexOf(S.year)<0)S.year=years[years.length-1]||S.year;
+    }else S.year=preferredYear(years);
     syncYear();
     const pending=goYear(S.year,{history:'replace'});
     settleYearBoot();
@@ -2477,7 +2484,7 @@
       return;
     }
     let year=share.year;
-    if(!year)year=S.years.indexOf('2024')>=0?'2024':(S.years[S.years.length-1]||S.year);
+    if(!year)year=preferredYear(S.years);
     if(S.allYears||String(year)!==String(S.year))goYear(year,{history:'skip',restore:true});
     else {finishNav({restore:true});if(fleetChanged)publishTracks()}
     restoreSharedDay(q);
