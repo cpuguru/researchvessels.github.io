@@ -117,6 +117,8 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .mp-drawing .maplibregl-canvas-container{cursor:crosshair}
 .mp-play .mp-range{min-width:160px;max-width:520px}
 .mp-date{min-width:14rem}
+/* A year with no daily positions keeps the full sentence, in the same 14rem slot as Latest positions. */
+#pb-label.mp-date{max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp-shiplist{columns:3 260px}
 .mp-list .btn-link{text-decoration:none}
 .mp-cruise-sort table{width:auto;border-collapse:collapse}

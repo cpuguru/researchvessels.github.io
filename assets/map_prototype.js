@@ -1349,17 +1349,33 @@
   function ensureAisNote(){
     let el=$('ly-ais-note');if(el)return el;
     const box=$('ly-ais');if(!box||!box.parentNode||!box.parentNode.parentNode)return null;
-    el=document.createElement('p');
+    el=document.createElement('div');
     el.id='ly-ais-note';
     el.className='small text-body-secondary mb-0 ms-4';
     box.parentNode.parentNode.insertBefore(el,box.parentNode.nextSibling);
     return el;
   }
+  /* The coverage sentence is long enough to wrap the Layers list. Keep the facts, folded behind one short line. Other notes stay open. */
   function paintAisNote(){
     const el=ensureAisNote();if(!el)return;
     const text=aisNoteText();
-    el.textContent=text;
     el.hidden=!text;
+    if(el.dataset.note===text)return;
+    el.dataset.note=text;
+    el.replaceChildren();
+    if(!text)return;
+    if(text.indexOf('outside worldwide AIS coverage')>=0){
+      const d=document.createElement('details');
+      const s=document.createElement('summary');
+      s.textContent='Outside AIS coverage';
+      const p=document.createElement('p');
+      p.className='mb-0 mt-1';
+      p.textContent=text;
+      d.append(s,p);
+      el.append(d);
+      return;
+    }
+    el.textContent=text;
   }
   function ensureActions(){
     let host=$('mp-src-actions');if(host)return host;
