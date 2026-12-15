@@ -1,5 +1,7 @@
 /* Manuals and calibration page.
    Data: data/manuals.js (window.RV_MANUALS) and data/equipment_categories.js (window.RV_EQ_CATS).
+   Taxonomy cards use equipment category labels. page_groups holds Manuals page groupings
+   that are not part of the shared equipment taxonomy.
    Built with RV.h: every string is a text node and every href goes through RV.safeUrl. */
 (function(){
   const h=(...a)=>RV.h(...a);
@@ -25,12 +27,42 @@
     return items.length;
   };
 
+  const kindBlocks=rec=>{
+    const blocks=[];
+    let n=0;
+    KIND_ORDER.forEach(k=>{
+      const subset=(Array.isArray(rec&&rec.links)?rec.links:[]).filter(i=>i&&i.kind===k).map(linkItem).filter(Boolean);
+      if(!subset.length)return;
+      n+=subset.length;
+      blocks.push(h('div',{class:'mt-3'},
+        h('h4',{class:'h6 mb-2'},KIND[k]),
+        h('ul',{class:'list-unstyled mb-0'},subset)));
+    });
+    return {blocks,n};
+  };
+
+  const cardEl=(id,label,description,blocks)=>h('div',{class:'col-12 col-lg-6 rv-man-card',id:'cat-'+id},
+    h('section',{class:'card h-100'},h('div',{class:'card-body'},
+      h('h3',{class:'h5 card-title'},str(label)),
+      description?h('p',{class:'small text-body-secondary mb-0'},str(description)):null,
+      blocks)));
+
+  const appendGroup=(root,pills,gid,glabel,cards)=>{
+    if(!cards.length)return;
+    pills.push(h('li',{class:'nav-item'},h('a',{class:'nav-link border',href:'#'+gid},str(glabel))));
+    root.append(h('section',{id:gid,class:'mb-4 rv-man-group','aria-labelledby':'h-'+gid},
+      h('h2',{id:'h-'+gid,class:'h4 mb-3'},str(glabel)),
+      h('div',{class:'row g-3'},cards)));
+  };
+
   const render=(root,opts)=>{
     if(!root)return 0;
     const D=window.RV_MANUALS||{};
     const byKey={};
     (Array.isArray(D.categories)?D.categories:[]).forEach(c=>{if(c&&c.key&&!Object.prototype.hasOwnProperty.call(byKey,c.key))byKey[c.key]=c});
     const C=window.RV_EQ_CATS;
+    const tax=new Set();
+    (C&&Array.isArray(C.groups)?C.groups:[]).forEach(g=>(g.categories||[]).forEach(cat=>{if(cat&&cat.key)tax.add(cat.key)}));
     root.replaceChildren();
     let n=0;
     const pills=[];
@@ -40,28 +72,25 @@
         if(!cat||!cat.key)return;
         const rec=Object.prototype.hasOwnProperty.call(byKey,cat.key)?byKey[cat.key]:null;
         if(!rec)return;
-        const blocks=[];
-        KIND_ORDER.forEach(k=>{
-          const subset=(Array.isArray(rec.links)?rec.links:[]).filter(i=>i&&i.kind===k).map(linkItem).filter(Boolean);
-          if(!subset.length)return;
-          n+=subset.length;
-          blocks.push(h('div',{class:'mt-3'},
-            h('h4',{class:'h6 mb-2'},KIND[k]),
-            h('ul',{class:'list-unstyled mb-0'},subset)));
-        });
-        if(!blocks.length)return;
-        cards.push(h('div',{class:'col-12 col-lg-6 rv-man-card',id:'cat-'+str(cat.key)},
-          h('section',{class:'card h-100'},h('div',{class:'card-body'},
-            h('h3',{class:'h5 card-title'},str(cat.label)),
-            cat.description?h('p',{class:'small text-body-secondary mb-0'},str(cat.description)):null,
-            blocks))));
+        const built=kindBlocks(rec);
+        if(!built.blocks.length)return;
+        n+=built.n;
+        cards.push(cardEl(str(cat.key),cat.label,cat.description,built.blocks));
       });
-      if(!cards.length)return;
-      const gid=str(g.key);
-      pills.push(h('li',{class:'nav-item'},h('a',{class:'nav-link border',href:'#'+gid},str(g.label))));
-      root.append(h('section',{id:gid,class:'mb-4 rv-man-group','aria-labelledby':'h-'+gid},
-        h('h2',{id:'h-'+gid,class:'h4 mb-3'},str(g.label)),
-        h('div',{class:'row g-3'},cards)));
+      appendGroup(root,pills,str(g.key),g.label,cards);
+    });
+    (Array.isArray(D.page_groups)?D.page_groups:[]).forEach(g=>{
+      if(!g||!g.key)return;
+      const cards=[];
+      (Array.isArray(g.categories)?g.categories:[]).forEach(key=>{
+        if(tax.has(key)||!Object.prototype.hasOwnProperty.call(byKey,key))return;
+        const rec=byKey[key];
+        const built=kindBlocks(rec);
+        if(!built.blocks.length)return;
+        n+=built.n;
+        cards.push(cardEl(str(rec.key),rec.label||rec.key,rec.description,built.blocks));
+      });
+      appendGroup(root,pills,str(g.key),g.label,cards);
     });
     const navEl=opts&&opts.nav;
     if(navEl)navEl.replaceChildren(...pills);
