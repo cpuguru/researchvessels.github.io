@@ -6,7 +6,7 @@ const BASE=process.env.BASE||'http://127.0.0.1:8821/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const DASH=/\u2013|\u2014/;
 const t=await start({base:BASE,shots:SHOTS});
-const {ev,nav,ok,send}=t;
+const {ev,nav,ok,send,shot,viewport}=t;
 
 const vcfSrc=fs.readFileSync(SITE+'assets/vcf.js','utf8');
 const css=fs.readFileSync(SITE+'assets/style.css','utf8');
@@ -67,6 +67,17 @@ const moor=await waitEv(t,`(()=>{
 ok('?platform= for a mooring leaves the form blank, the same exclusion as the picker',
   moor&&moor.name===''&&!moor.pid&&moor.hidden===false&&/mooring/.test(moor.note)&&/blank/.test(moor.note)&&moor.picked===false&&t.T.errors.length===0,moor);
 
+await nav('vehicle_condition_form.html?platform=whoi-alvin',1800);
+const crew=await waitEv(t,`(()=>{
+  const form=document.getElementById('vcf-form');
+  const note=document.getElementById('vcf-note');
+  if(!form||!note)return null;
+  const opts=[...document.querySelectorAll('#f-vclass option')].map(o=>o.value);
+  return {name:(document.getElementById('f-vname')||{}).value||'',pid:form.getAttribute('data-platform'),note:note.textContent||'',hidden:note.hidden,opts,hov:RV_VCF.crewedVehicle(RVP.find('whoi-alvin')),picked:RV_VCF.searchVehicles('alvin').some(p=>p.platform_id==='whoi-alvin')};
+})()`);
+ok('?platform= for a crewed HOV leaves the form blank, the same way a mooring does, and HOV is not a class option',
+  crew&&crew.name===''&&!crew.pid&&crew.hidden===false&&/crewed/.test(crew.note)&&/blank/.test(crew.note)&&crew.hov===true&&crew.picked===false&&!crew.opts.includes('HOV')&&crew.opts.includes('glider')&&t.T.errors.length===0,crew);
+
 const mail=await ev(`(()=>{
   const items=[];
   for(let i=0;i<80;i++)items.push({id:'x'+i,label:'Pressure housing seal '+i+' remains intact after inspection',status:'def',note:'note-'+i+'-end'});
@@ -98,6 +109,177 @@ ok('a short condition mailto keeps the JSON closing line and is not marked as cu
   mail&&mail.shortLen<=1900&&mail.shortEnds&&mail.shortCut===false,mail);
 ok('a long suggestion mailto stays within 1900 characters and keeps its closing line',
   mail&&mail.sugLen<=1900&&mail.sugEnds&&mail.sugCut&&mail.sugWhole,mail);
+
+await nav('vehicle_condition_form.html',1600);
+await viewport(1280,900,false);
+const ready=await waitEv(t,`document.getElementById('vcf-add-sensor')?1:null`);
+ok('the form is ready for the layout checks',ready===1);
+const cleanLeave=await ev(`(()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented})()`);
+ok('a fresh form does not ask before leaving',cleanLeave===false);
+const filled=await ev(`(()=>{
+  const set=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+  set('f-cruise_id','AT50-12');
+  set('f-hours_since_service','40');
+  set('f-bat_wh','2500');
+  const boxes=[...document.querySelectorAll('#f-comm_types input[type="checkbox"]')];
+  boxes.forEach(b=>{if(b.checked)b.click()});
+  boxes.filter(b=>b.value==='Iridium'||b.value==='Wi-Fi').forEach(b=>b.click());
+  document.getElementById('vcf-add-sensor').click();
+  const kind=document.querySelector('#vcf-sensors input[data-k="kind"]');
+  kind.value='CTD';kind.dispatchEvent(new Event('input',{bubbles:true}));
+  const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+  const dup=ids.filter((id,i)=>ids.indexOf(id)!==i);
+  const req=id=>{const el=document.getElementById(id);const lab=document.querySelector('label[for="'+id+'"]');return {req:!!el.required,aria:el.getAttribute('aria-required'),star:lab&&lab.querySelector('[aria-hidden="true"]')&&lab.querySelector('[aria-hidden="true"]').textContent,hid:lab&&lab.querySelector('.visually-hidden')&&lab.querySelector('.visually-hidden').textContent}};
+  const d=RV_VCF.collect();
+  const comm=d.sections.find(s=>s.id==='comms').fields.find(f=>f.id==='comm_types');
+  const hrs=d.sections.find(s=>s.id==='hull').fields.find(f=>f.id==='hours_since_service');
+  const wh=d.sections.find(s=>s.id==='power').fields.find(f=>f.id==='bat_wh');
+  const sum=RV_VCF.summaryText(d);
+  const mail=RV_VCF.mailtoHref(d);
+  const body=decodeURIComponent((mail.split('&body=')[1]||''));
+  const checks=document.getElementById('f-comm_types');
+  return {
+    dup,note:document.getElementById('vcf-req-note').textContent,
+    vname:req('f-vname'),vclass:req('f-vclass'),cruiseReq:document.getElementById('f-cruise_id').required,
+    hoursType:document.getElementById('f-hours_since_service').type,batType:document.getElementById('f-bat_wh').type,
+    role:checks.getAttribute('role'),nChecks:boxes.length,select:!!document.querySelector('select#f-comm_types'),
+    comm,hrs,wh,cruise:d.header.cruise_id,sum,body,
+    sens:document.querySelectorAll('#vcf-sensors input').length,
+    title:document.title,h1:document.querySelector('h1').textContent
+  };
+})()`);
+ok('required labels show an asterisk and a hidden required word, with required set on the control',
+  filled&&filled.note==='* required'&&filled.vname.req&&filled.vname.aria==='true'&&filled.vname.star==='*'&&filled.vname.hid===' required'
+  &&filled.vclass.req&&filled.vclass.aria==='true'&&filled.cruiseReq===false,filled&&{note:filled.note,vname:filled.vname,vclass:filled.vclass});
+ok('Links fitted is a checkbox group, and summary, mailto and JSON list every selected link',
+  filled&&filled.role==='group'&&filled.nChecks>=2&&filled.select===false&&Array.isArray(filled.comm.value)
+  &&filled.comm.value.includes('Iridium')&&filled.comm.value.includes('Wi-Fi')&&filled.comm.value.length===2
+  &&filled.sum.includes('Links fitted: Iridium, Wi-Fi')&&filled.body.includes('Links fitted: Iridium, Wi-Fi'),filled&&{comm:filled.comm,sum:filled.sum});
+ok('hours since last service, battery capacity and cruise ID are in the summary, mailto and JSON',
+  filled&&filled.hoursType==='number'&&filled.batType==='number'&&filled.hrs.value==='40'&&filled.wh.value==='2500'&&filled.cruise==='AT50-12'
+  &&filled.sum.includes('Hours since last service: 40 h')&&filled.sum.includes('Battery capacity: 2500 Wh')&&filled.sum.includes('Cruise ID: AT50-12')
+  &&filled.body.includes('Hours since last service: 40 h')&&filled.body.includes('Battery capacity: 2500 Wh')&&filled.body.includes('Cruise ID: AT50-12'),filled&&{hrs:filled.hrs,wh:filled.wh,cruise:filled.cruise});
+ok('the form name has no (draft) in the title or h1',filled&&!filled.title.includes('(draft)')&&!/draft/i.test(filled.h1)&&!filled.sum.includes('(draft'),filled&&{title:filled.title,h1:filled.h1});
+ok('sensor inputs are not duplicated',filled&&filled.sens===6&&filled.dup.length===0,filled&&{sens:filled.sens,dup:filled.dup});
+
+const desk=await ev(`(()=>{
+  const tr=document.querySelector('#vcf-sensors tr.vcf-sensor');
+  const thead=document.querySelector('.vcf-sensors thead');
+  const lab=document.querySelector('.vcf-sensor-labtext');
+  const inp=tr.querySelector('input');
+  const ls=getComputedStyle(lab),ts=getComputedStyle(tr),hs=getComputedStyle(thead);
+  return {tr:ts.display,thead:hs.display,labPos:ls.position,labW:ls.width,inpW:inp.getBoundingClientRect().width,text:lab.textContent};
+})()`);
+ok('desktop keeps the sensor table and hides the stacked labels',
+  desk&&desk.tr==='table-row'&&desk.thead!=='none'&&desk.labPos==='absolute'&&parseFloat(desk.labW)<=2&&desk.text==='Kind',desk);
+await shot('vcf_desktop_form.png',true);
+
+await viewport(390,844,true);
+await sleep(200);
+const phone=await ev(`(()=>{
+  const tr=document.querySelector('#vcf-sensors tr.vcf-sensor');
+  const thead=document.querySelector('.vcf-sensors thead');
+  const lab=document.querySelector('.vcf-sensor-labtext');
+  const inp=tr.querySelector('input');
+  const row=tr.getBoundingClientRect();
+  const box=inp.getBoundingClientRect();
+  document.documentElement.setAttribute('data-bs-theme','dark');
+  const dark=getComputedStyle(tr).backgroundColor;
+  document.documentElement.setAttribute('data-bs-theme','light');
+  const light=getComputedStyle(tr).backgroundColor;
+  const labels=[...document.querySelectorAll('#vcf-sensors .vcf-sensor-labtext')].map(e=>e.textContent);
+  return {tr:getComputedStyle(tr).display,thead:getComputedStyle(thead).display,lab:getComputedStyle(lab).display,text:lab.textContent,labels,rowW:row.width,inpW:box.width,dark,light};
+})()`);
+ok('below the small breakpoint each sensor row is a full-width card with its labels',
+  phone&&phone.tr==='block'&&phone.thead==='none'&&phone.lab==='block'&&phone.labels[0]==='Kind'&&phone.labels.includes('Maker')&&phone.labels.includes('Model')
+  &&phone.inpW>phone.rowW*0.85&&phone.dark!==phone.light&&phone.dark!=='rgb(255, 255, 255)',phone);
+await shot('vcf_phone_390.png',true);
+await viewport(1280,900,false);
+
+const imported=await ev(`(()=>{
+  RV_VCF.applyImported({sections:[{id:'comms',fields:[{id:'comm_types',value:'Iridium'}]}]});
+  const one=[...document.querySelectorAll('#f-comm_types input:checked')].map(i=>i.value);
+  RV_VCF.applyImported({sections:[{id:'comms',fields:[{id:'comm_types',value:['Cellular','Acoustic modem']}]}]});
+  const many=[...document.querySelectorAll('#f-comm_types input:checked')].map(i=>i.value);
+  return {one,many};
+})()`);
+ok('older JSON with a single Links fitted value still checks that one box, and a list checks each value',
+  imported&&imported.one.length===1&&imported.one[0]==='Iridium'&&imported.many.includes('Cellular')&&imported.many.includes('Acoustic modem')&&imported.many.length===2,imported);
+
+await ev(`(()=>{
+  const boxes=[...document.querySelectorAll('#f-comm_types input')];
+  boxes.forEach(b=>{if(b.checked!==(b.value==='Iridium'||b.value==='Wi-Fi'))b.click()});
+  return 1;
+})()`);
+await sleep(200);
+const lines=await ev(`document.getElementById('vcf-print-lines').textContent`);
+ok('the print block lists every selected link and the optional fields',
+  /Links fitted: Iridium, Wi-Fi/.test(lines)&&/Hours since last service: 40 h/.test(lines)&&/Battery capacity: 2500 Wh/.test(lines)&&/Cruise ID: AT50-12/.test(lines),lines);
+
+const leave=await ev(`(async()=>{
+  const ask=()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented};
+  const set=v=>{const e=document.getElementById('f-inspector');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+  const dirty=ask();
+  window.__blob=null;const o=URL.createObjectURL;URL.createObjectURL=b=>{window.__blob=b;return o.call(URL,b)};
+  document.getElementById('vcf-json').click();
+  const afterExport=ask();
+  set('Ada');
+  document.getElementById('vcf-mail').addEventListener('click',e=>e.preventDefault(),true);
+  document.getElementById('vcf-mail').click();
+  const afterSend=ask();
+  set('Ada');
+  document.getElementById('vcf-reset').click();
+  const afterReset=ask();
+  const jj=window.__blob?JSON.parse(await window.__blob.text()):null;
+  const comm=jj&&jj.sections.find(s=>s.id==='comms').fields.find(f=>f.id==='comm_types').value;
+  return {dirty,afterExport,afterSend,afterReset,comm,hrs:jj&&jj.sections.find(s=>s.id==='hull').fields.find(f=>f.id==='hours_since_service').value,wh:jj&&jj.sections.find(s=>s.id==='power').fields.find(f=>f.id==='bat_wh').value,cruise:jj&&jj.header.cruise_id};
+})()`);
+ok('a leave-page prompt starts only after an edit and clears after export, send or reset',
+  leave&&leave.dirty===true&&leave.afterExport===false&&leave.afterSend===false&&leave.afterReset===false
+  &&leave.comm&&leave.comm.includes('Iridium')&&leave.comm.includes('Wi-Fi')&&leave.hrs==='40'&&leave.wh==='2500'&&leave.cruise==='AT50-12',leave);
+
+const copied=await ev(`(async()=>{
+  const btn=document.getElementById('vcf-copy');
+  const msg=()=>document.getElementById('vcf-copy-msg').textContent;
+  const ta=()=>document.getElementById('vcf-copy-text');
+  const box=()=>document.getElementById('vcf-copy-fallback');
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined});
+  btn.click();
+  const missing={hidden:box().hidden,msg:msg(),start:ta().selectionStart,end:ta().selectionEnd,len:ta().value.length,ro:ta().readOnly,has:ta().value.includes('Uncrewed Vehicle Condition Form')};
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText(){return Promise.reject(new Error('denied'))}}});
+  btn.click();
+  await Promise.resolve();await Promise.resolve();await Promise.resolve();
+  const rejected={hidden:box().hidden,msg:msg(),start:ta().selectionStart,end:ta().selectionEnd};
+  let wrote='';
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText(s){wrote=s;return Promise.resolve()}}});
+  btn.click();
+  await Promise.resolve();await Promise.resolve();await Promise.resolve();
+  return {missing,rejected,wrote:wrote.includes('Uncrewed Vehicle Condition Form'),hidden:box().hidden,msg:msg()};
+})()`);
+ok('copy falls back to a selected read-only summary when the clipboard is missing or rejects',
+  copied&&copied.missing.hidden===false&&copied.missing.msg==='Press Ctrl+C or long-press to copy.'&&copied.missing.ro===true
+  &&copied.missing.start===0&&copied.missing.end===copied.missing.len&&copied.missing.has
+  &&copied.rejected.hidden===false&&copied.rejected.msg==='Press Ctrl+C or long-press to copy.'
+  &&copied.rejected.start===0&&copied.rejected.end>0&&copied.wrote===true&&copied.hidden===true,copied);
+
+await send('Emulation.setEmulatedMedia',{media:'print'});
+await sleep(100);
+const sign=await ev(`(()=>{
+  const el=document.querySelector('.vcf-print-sign');
+  const lines=document.getElementById('vcf-print-lines');
+  return {sign:getComputedStyle(el).display,text:el.textContent,lines:getComputedStyle(lines).display,screen:false};
+})()`);
+await send('Emulation.setEmulatedMedia',{media:''});
+await sleep(50);
+const signScreen=await ev(`getComputedStyle(document.querySelector('.vcf-print-sign')).display`);
+ok('the signature block is print-only and names Name, Signature and Date',
+  sign&&sign.sign==='block'&&sign.lines==='block'&&/Name/.test(sign.text)&&/Signature/.test(sign.text)&&/Date/.test(sign.text)&&signScreen==='none',{sign,signScreen});
+
+const pages=fs.readFileSync(SITE+'guide.html','utf8')+fs.readFileSync(SITE+'platform.html','utf8')+fs.readFileSync(SITE+'assets/app.js','utf8');
+ok('guide, platform and nav text do not name the form with (draft)',!/Uncrewed Vehicle Condition Form \(draft\)/.test(pages)&&!/A draft, printable/.test(pages)&&!/\(draft\)\. A printable checklist/.test(pages));
+
+await nav('vehicle_condition_form.html',1500);
+await viewport(1280,900,false);
 
 await send('Emulation.setEmulatedMedia',{media:'print'});
 await sleep(150);
