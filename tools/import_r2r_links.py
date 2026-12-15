@@ -20,6 +20,10 @@ key. Unmatched and ambiguous R2R vessels go to
 data/r2r/review/unmatched_vessels.json. This script does not edit
 data/vessels.json, data/cruises.json, or vessel records.
 
+Reviewed NGDC geosamples corrections live in
+data/sources/r2r/ngdc_link_corrections.json. build_links() replaces or
+drops those URLs. Other links on the same cruise are left as stored.
+
     python3 tools/import_r2r_links.py
     python3 tools/import_r2r_links.py --self-test
     python3 tools/import_r2r_links.py --check
@@ -53,6 +57,10 @@ from pathlib import Path
 import import_r2r_cruises as R
 
 ROOT = Path(__file__).resolve().parents[1]
+NGDC_CORRECTIONS = ROOT / "data" / "sources" / "r2r" / "ngdc_link_corrections.json"
+NGDC_SCHEMA = "rv-r2r-ngdc-link-corrections/1"
+NGDC_REVIEW = "data/review/ngdc_r2r_links_2026-12-10.md"
+NGDC_MARK = "ngdc.noaa.gov/geosamples-api/"
 OUT_DIR = ROOT / "data" / "r2r" / "links"
 REVIEW_JSON = ROOT / "data" / "r2r" / "review" / "unmatched_vessels.json"
 ALLOW_JS = ROOT / "assets" / "r2r_links.js"
@@ -327,6 +335,60 @@ def chief_pair(cruise: dict, people: list):
     return [chosen, institution]
 
 
+def load_ngdc_corrections(path=None) -> dict:
+    """Reviewed replace or drop rules, keyed by R2R cruise id."""
+    source = Path(path) if path else NGDC_CORRECTIONS
+    doc = json.loads(source.read_text(encoding="utf-8"))
+    if doc.get("schema") != NGDC_SCHEMA:
+        raise SystemExit("bad schema in " + str(source))
+    file_review = str(doc.get("review") or "").strip()
+    if file_review != NGDC_REVIEW:
+        raise SystemExit("ngdc corrections must point at " + NGDC_REVIEW)
+    cruises = doc.get("cruises")
+    if not isinstance(cruises, dict) or not cruises:
+        raise SystemExit("ngdc corrections need a cruises object")
+    rules = {}
+    for cid, row in cruises.items():
+        cruise_id = str(cid).strip()
+        if not isinstance(row, dict) or not cruise_id:
+            raise SystemExit("bad ngdc correction row")
+        action = str(row.get("action") or "").strip()
+        reason = str(row.get("reason") or "").strip()
+        decided = str(row.get("decided") or "").strip()
+        pointer = str(row.get("review") or file_review).strip()
+        if not reason or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", decided) or pointer != NGDC_REVIEW:
+            raise SystemExit("incomplete ngdc correction for " + cruise_id)
+        if action == "drop":
+            rules[cruise_id] = {"action": "drop", "reason": reason, "decided": decided}
+            continue
+        if action == "replace":
+            label = str(row.get("label") or "").strip()
+            url = str(row.get("url") or "").strip()
+            if not label or not url.startswith("https://") or NGDC_MARK in url:
+                raise SystemExit("bad ngdc replacement for " + cruise_id)
+            rules[cruise_id] = {
+                "action": "replace",
+                "label": label,
+                "url": url,
+                "reason": reason,
+                "decided": decided,
+            }
+            continue
+        raise SystemExit("bad ngdc action for " + cruise_id)
+    return rules
+
+
+def reviewed_data_link(cruise_id: str, label: str, url, rules: dict):
+    """Replace or drop a reviewed NGDC geosamples URL. Other URLs stay."""
+    rule = rules.get(cruise_id)
+    raw = str(url or "")
+    if not rule or NGDC_MARK not in raw:
+        return label, url
+    if rule["action"] == "drop":
+        return None
+    return rule["label"], rule["url"]
+
+
 def add_link(bucket: list, label: str, url: str, allow: dict, dropped: Counter):
     kept = allow_url(url, allow)
     if not kept:
@@ -343,7 +405,7 @@ def add_link(bucket: list, label: str, url: str, allow: dict, dropped: Counter):
     dropped["kept:" + host.lower()] += 1
 
 
-def build_links(cruises, documents, awards, related, people, decisions, names, allow, as_of):
+def build_links(cruises, documents, awards, related, people, decisions, names, allow, as_of, corrections=None):
     by_r2r = {item["r2r_id"]: item for item in decisions if item.get("r2r_id")}
     docs = defaultdict(list)
     for row in documents:
@@ -358,6 +420,7 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
         if isinstance(row, dict) and row.get("cruise_id"):
             data_rows[str(row["cruise_id"]).strip()].append(row)
 
+    rules = load_ngdc_corrections() if corrections is None else corrections
     dropped = Counter()
     bundles = {}
     seen_ids = defaultdict(set)
@@ -376,6 +439,7 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             continue
         seen_ids[vid].add(cid)
         reports, award_links, data_links = [], [], []
+        reviewed_drop = False
         for row in docs.get(cid, []):
             label = DOC_LABELS.get(str(row.get("document_type") or "").strip())
             if not label:
@@ -391,7 +455,13 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             if not label:
                 dropped["facility_label"] += 1
                 continue
-            add_link(data_links, label, row.get("data_url"), allow, dropped)
+            corrected = reviewed_data_link(cid, label, row.get("data_url"), rules)
+            if corrected is None:
+                dropped["ngdc_reviewed"] += 1
+                reviewed_drop = True
+                continue
+            label, url = corrected
+            add_link(data_links, label, url, allow, dropped)
         chief = chief_pair(cruise, people.get(cid, []))
         dep = blank_date(cruise.get("depart_date"))
         doi = str(cruise.get("cruise_doi") or "").strip()
@@ -414,8 +484,10 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             bundle["years"].append(year)
         # Chief name and institution ride on cruises that have a kept link.
         # A chief with no report, award, or repository link stays in the count
-        # only. Phase 1 is the link snapshot.
-        if reports or award_links or data_links:
+        # only. Phase 1 is the link snapshot. A reviewed NGDC drop is different:
+        # the cruise row stays, with an empty data list, so the chief is not
+        # discarded with the dead URL.
+        if reports or award_links or data_links or (reviewed_drop and chief):
             bundle["rows"].append({
                 "id": cid,
                 "dep": dep,
@@ -865,6 +937,31 @@ def missing_cruise_ids() -> list:
     return missing
 
 
+def ngdc_snapshot_failures(rules: dict) -> list:
+    """Committed link files must already show the reviewed replacements and drops."""
+    fails = []
+    found = {cid: False for cid, rule in rules.items() if rule["action"] == "replace"}
+    for path in sorted(OUT_DIR.glob("MV-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        for row in doc.get("links") or []:
+            if not isinstance(row, list) or len(row) < 5:
+                continue
+            cid = row[0]
+            for pair in row[4] or []:
+                url = str(pair[1] if isinstance(pair, list) and len(pair) > 1 else "")
+                if NGDC_MARK in url:
+                    fails.append(path.name + " " + str(cid) + " still has a geosamples API url")
+                rule = rules.get(cid)
+                if rule and rule["action"] == "replace" and url == rule["url"]:
+                    if pair[0] != rule["label"]:
+                        fails.append(str(cid) + " replacement label")
+                    found[cid] = True
+    for cid, ok in found.items():
+        if not ok:
+            fails.append(cid + " replacement url is not in the snapshot")
+    return fails
+
+
 def check_committed() -> int:
     allow = load_allowlist()
     fails = []
@@ -909,6 +1006,7 @@ def check_committed() -> int:
         fails.append("served_gzip_bytes " + str(index.get("served_gzip_bytes")) + " != " + str(served))
     for item in missing_cruise_ids():
         fails.append("cruise not listed: " + item)
+    fails.extend(ngdc_snapshot_failures(load_ngdc_corrections()))
     if fails:
         print("FAIL r2r links")
         for item in fails:
@@ -1030,6 +1128,37 @@ def self_test() -> int:
     moved = [{"status": "matched", "r2r_id": "Cape Hatteras", "vessel_id": "MV-0177", "match": "imo", "candidates": ["MV-0177"], "reason": ""}]
     apply_prior(moved, {"Cape Hatteras": "MV-0178"})
     check("committed cruise ship is not silently replaced", moved[0]["status"] == "ambiguous" and moved[0]["vessel_id"] is None and moved[0]["candidates"] == ["MV-0177", "MV-0178"])
+    rules = load_ngdc_corrections()
+    drops = [cid for cid, rule in rules.items() if rule["action"] == "drop"]
+    replaces = [cid for cid, rule in rules.items() if rule["action"] == "replace"]
+    check("28 reviewed ngdc corrections", len(drops) == 26 and replaces == ["7TOW05WT", "7TOW06WT"] and all(rules[cid]["decided"] == "2026-12-15" for cid in rules))
+    dead = "https://www.ngdc.noaa.gov/geosamples-api/api/cruises/name?cruise={cid}&cruise_year=1970"
+    ngdc_files, _, ngdc_dropped = build_links(
+        [
+            {"cruise_id": "7TOW05WT", "vessel_id": "Thomas Washington", "depart_date": "1970-01-01"},
+            {"cruise_id": "AE0801", "vessel_id": "Atlantic Explorer", "depart_date": "2008-01-01", "chief_scientist": "Knap, Anthony"},
+        ],
+        [],
+        [],
+        [
+            {"cruise_id": "7TOW05WT", "facility_id": "IMLGS", "data_url": dead.format(cid="7TOW05WT")},
+            {"cruise_id": "7TOW05WT", "facility_id": "SESAR", "data_url": "https://app.geosamples.org/sample/igsn"},
+            {"cruise_id": "AE0801", "facility_id": "IMLGS", "data_url": dead.format(cid="AE0801")},
+        ],
+        {"AE0801": [{"person_name": "Knap, Anthony", "institution_name": "BIOS"}]},
+        [
+            {"r2r_id": "Thomas Washington", "vessel_id": "MV-1065", "status": "matched"},
+            {"r2r_id": "Atlantic Explorer", "vessel_id": "MV-0110", "status": "matched"},
+        ],
+        {"MV-1065": "Thomas Washington", "MV-0110": "Atlantic Explorer"},
+        allow,
+        "2026-12-08",
+    )
+    tow = {row[0]: row for row in ngdc_files["MV-1065"]["links"]}["7TOW05WT"]
+    ae = {row[0]: row for row in ngdc_files["MV-0110"]["links"]}["AE0801"]
+    check("7TOW05WT replaces the dead NGDC url", tow[4] == [[rules["7TOW05WT"]["label"], rules["7TOW05WT"]["url"]], ["SESAR", "https://app.geosamples.org/sample/igsn"]])
+    check("AE0801 drops the dead NGDC url", ae[4] is None and ae[5] == ["Knap, Anthony", "BIOS"] and ngdc_dropped["ngdc_reviewed"] == 1)
+    check("committed snapshots match the corrections", ngdc_snapshot_failures(rules) == [])
     print("SELF-TEST OK")
     return 0
 
