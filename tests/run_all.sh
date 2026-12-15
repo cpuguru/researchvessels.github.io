@@ -34,6 +34,7 @@ python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pa
 python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_freshness.py --check || { echo "data freshness check failed"; exit 1; }
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
 python3 tools/build_globe_anim.py --self-test || { echo "globe anim self-test failed"; exit 1; }
+python3 tools/refresh_dated_use_status.py --self-test && python3 tools/refresh_dated_use_status.py --check || { echo "dated use status check failed"; exit 1; }
 python3 tools/apply_public_status.py --self-test && python3 tools/apply_public_status.py --check || { echo "public status check failed"; exit 1; }
 python3 tools/build_api_v1.py --self-test && python3 tools/build_api_v1.py --check || { echo "api v1 check failed"; exit 1; }
 python3 tools/build_track_years.py --self-test && python3 tools/build_track_years.py --check || { echo "track years check failed"; exit 1; }
