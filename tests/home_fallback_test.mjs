@@ -24,6 +24,7 @@ const globeJs=read('assets/globe-anim.js');
 const app=read('assets/app.js');
 const gen=read('tools/build_home.py');
 
+ok('home asks which research vessels were there',/Which research vessels were there, and what data did they collect\?/.test(index)&&!/Which research ships were there, and what data did they collect\?/.test(index));
 ok('home bakes registry counts as real text',
   /id="stat-vessels"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
   &&/id="stat-platforms"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)

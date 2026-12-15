@@ -112,7 +112,7 @@ const added=all.filter(i=>i&&i.checked==='2026-12-14');
 ok('new document links are kind manual and checked 2026-12-14',added.length===31&&added.every(i=>i.kind==='manual'));
 
 const DOCS={manual:'Manual',instruction:'Instruction sheet',reference:'Reference',specifications:'Specifications',eol:'End-of-life notice'};
-const PUB={Sperry:'Sperry Marine',Garmin:'Garmin',Gill:'Gill Instruments',Kongsberg:'Kongsberg',LDEO:'Lamont-Doherty Earth Observatory',RMYoung:'R.M. Young',Vaisala:'Vaisala',WETLabs:'Sea-Bird Scientific',AML:'AML Oceanographic',EE:'E+E Elektronik',Endrun:'EndRun Technologies',Furuno:'Furuno',SeaBird:'Sea-Bird Scientific',Seametrics:'Seametrics',Sonardyne:'Sonardyne',Trimble:'Trimble',WHOI:'Woods Hole Oceanographic Institution',Ashtech:'Ashtech / Trimble',Biospherical:'Biospherical Instruments',CCTech:'C-Nav / Oceaneering',CodaOctopus:'Coda Octopus'};
+const PUB={Sperry:'Sperry Marine',Garmin:'Garmin',Gill:'Gill Instruments',Kongsberg:'Kongsberg',LDEO:'Lamont-Doherty Earth Observatory',RMYoung:'R.M. Young',Vaisala:'Vaisala',WETLabs:'Sea-Bird Scientific',AML:'AML Oceanographic',EE:'E+E Elektronik',Endrun:'EndRun Technologies',Furuno:'Furuno',SeaBird:'Sea-Bird Scientific',Seametrics:'Seametrics',Sonardyne:'Sonardyne',Trimble:'Trimble',WHOI:'Woods Hole Oceanographic Institution',Ashtech:'Ashtech / Trimble',Biospherical:'Biospherical Instruments',CCTech:'C-Nav / Oceaneering',CodaOctopus:'Coda Octopus',Microsemi:'Microchip Technology',Tekron:'Microchip Technology',iXSea:'iXSea (now Exail)',Northstar:'Northstar (Navico)',RMRCo:'RMR Co',SGB:'SG Brown/TSS (now Teledyne)',Benthos:'Benthos (now Teledyne Benthos)'};
 const ADDED=[
  {make:'Sperry',model:'MK-37',doc:'eol',cat:'navigation',title:'Sperry MK-37 obsolete products overview',url:'https://www.sperrymarine.com/media/ah1kskpe/sperrymarine-obsolete-products-list-v27-032426.pdf',vessels:['MV-0110','MV-0112','MV-0178','MV-0295','MV-0527','MV-0620','MV-0695','MV-0741','MV-0812','MV-0890','MV-0893','MV-1063','MV-1134']},
  {make:'Garmin',model:'GPS-17HVS',doc:'specifications',cat:'navigation',title:'Garmin GPS 16/17 Series technical specifications',url:'https://static.garmin.com/pumac/GPS16HVS_TechnicalSpecifications.pdf',vessels:['MV-0560','MV-0695','MV-0890','MV-1134']},
@@ -150,10 +150,33 @@ const MORE=[
  {make:'CodaOctopus',model:'F-185',doc:'specifications',cat:'ins',title:'Coda Octopus F180 Series (F185)',url:'https://www.codaoctopus.com/other-products/motion/f180',vessels:['MV-0324','MV-0620']},
  {make:'EE',model:'EE08',doc:'manual',cat:'met_package',title:'EE08 High-Precision Miniature Humidity and Temperature Probe User Manual',url:'https://www.epluse.com/fileadmin/data/product/ee08/BA_EE08.pdf',vessels:['MV-0398','MV-0893']}
 ];
+const TIME=[
+ {make:'Microsemi',model:'SyncServer S600',doc:'manual',cat:'time_server',title:'SyncServer S600/S650 Release 5.4 User Guide',url:'https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/UserGuides/SyncServer-S6x0-Release-5.4-User-Guide-DS00003865.pdf',vessels:['MV-0110','MV-0560','MV-0600']},
+ {make:'Microsemi',model:'SyncServer S650',doc:'manual',cat:'time_server',title:'SyncServer S600/S650 Release 5.4 User Guide',url:'https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/UserGuides/SyncServer-S6x0-Release-5.4-User-Guide-DS00003865.pdf',vessels:['MV-0311','MV-0312','MV-1063']},
+ {make:'Tekron',model:'Tekron NTS-03-G+',doc:'specifications',cat:'time_server',title:'NTS 03-G+ Network Time Server Sell Sheet',url:'https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/Brochures/NTS-03-G%2B-Sell-Sheet-DS00006281.pdf',vessels:['MV-0112','MV-0690','MV-0988']}
+];
+const ARCHIVE=[
+ {make:'iXSea',model:'MAGIS',doc:'specifications',cat:'magnetometer',archive:true,title:'iXSea MAGIS High Resolution Marine Magnetometer Brochure',url:'https://web.archive.org/web/20060319141239id_/http://www.ixsea.com/downloads/sales_documentation/uk_Magis_v0403.pdf',vessels:['MV-0112','MV-0527','MV-0741']},
+ {make:'Northstar',model:'941X',doc:'manual',cat:'navigation',archive:true,title:'Northstar 941X Reference Manual (GM1100 Rev D)',url:'https://web.archive.org/web/20060321042603id_/http://www.northstarnav.com/assets/pdfs/941/GM1100_REV_D.pdf',vessels:['MV-0152','MV-0789','MV-0894']},
+ {make:'Northstar',model:'941X',doc:'eol',cat:'navigation',archive:true,title:'Northstar 941X Discontinued Product',url:'https://web.archive.org/web/20101228000629id_/http://www.northstarnav.com/Products/Legacy-Products/Northstar-941X/',vessels:['MV-0152','MV-0789','MV-0894']},
+ {make:'Northstar',model:'951X',doc:'manual',cat:'navigation',archive:true,title:"Northstar 951/952 Operator's Manual (Rev B)",url:'https://web.archive.org/web/20060321042147id_/http://www.northstarnav.com/assets/pdfs/951_952/GM1500C_REV_B.pdf',vessels:['MV-0110','MV-0215','MV-1134']},
+ {make:'Northstar',model:'951X',doc:'manual',cat:'navigation',archive:true,title:'Northstar 951X/XD and 952X/XD Installation Manual (GM1505C Rev C)',url:'https://web.archive.org/web/20060321041649id_/http://www.northstarnav.com/assets/pdfs/951_952/GM1505C_Rev_C.pdf',vessels:['MV-0110','MV-0215','MV-1134']},
+ {make:'Northstar',model:'951X',doc:'eol',cat:'navigation',archive:true,title:'Northstar 951X/XD Discontinued Product',url:'https://web.archive.org/web/20101227235930id_/http://www.northstarnav.com/Products/Legacy-Products/Northstar-951X-XD/',vessels:['MV-0110','MV-0215','MV-1134']},
+ {make:'RMRCo',model:'PRP',doc:'manual',cat:'optics',archive:true,title:'Portable Radiation Package (PRP) Operations Manual (15 March 2002)',url:'https://web.archive.org/web/20061025234226/http://www.rmrco.com/prod/prp/manual/index.html',vessels:['MV-0741','MV-0812','MV-0988']},
+ {make:'RMRCo',model:'PRP',doc:'specifications',cat:'optics',archive:true,title:'RMR Co PRP Product Page',url:'https://web.archive.org/web/20150218152934id_/http://www.rmrco.com/prod/prp/index.html',vessels:['MV-0741','MV-0812','MV-0988']},
+ {make:'RMYoung',model:'41372',doc:'specifications',cat:'met_package',archive:true,title:'R.M. Young 41372 RH/T Probe (printed 9/01)',url:'https://web.archive.org/web/20041014055648id_/http://www.youngusa.com:80/41372.pdf',vessels:['MV-0309','MV-0423','MV-0677']},
+ {make:'SGB',model:'Meridian',doc:'manual',cat:'navigation',archive:true,title:'Meridian Gyrocompass User Manual (Issue 3.11, 2008)',url:'https://web.archive.org/web/20100401064530id_/http://www.teledyne-tss.com:80/manuals/060070-Meridian-Gyrocompass.pdf',vessels:['MV-0309','MV-0560','MV-0620']},
+ {make:'AML',model:'SmartX P1S2',doc:'manual',cat:'ssv',archive:true,title:'AML Smart X User Manual (Version 1.73)',url:'https://web.archive.org/web/20190916010450id_/https://amloceanographic.com/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_file_id=17hPh5N2usHxyxAm78ffEqXIm09J794i0&wpfd_category_id=1132',vessels:['MV-0112','MV-0690']},
+ {make:'AML',model:'SmartX P1S2',doc:'specifications',cat:'ssv',archive:true,title:'AML Smart X Product Page',url:'https://web.archive.org/web/20191015100340id_/https://amloceanographic.com/product/smart-x/',vessels:['MV-0112','MV-0690']},
+ {make:'AML',model:'TXchange',doc:'specifications',cat:'water_thermometer',archive:true,title:'AML T Xchange Temperature Sensor',url:'https://web.archive.org/web/20191015100340id_/https://amloceanographic.com/product/t-xchange/',vessels:['MV-0680','MV-0690']},
+ {make:'Benthos',model:'2216',doc:'specifications',cat:'pinger',archive:true,title:'Benthos Model 2216 Deep Sea Pinger (6/98)',url:'https://web.archive.org/web/20030520153605id_/http://www.benthos.com:80/pdf/acoustic/pinger.pdf',vessels:['MV-0295','MV-1134']},
+ {make:'Benthos',model:'BFP-312',doc:'specifications',cat:'pinger',archive:true,title:'Teledyne Benthos Pingers and Locators (BFP-312)',url:'https://web.archive.org/web/20110928014239id_/http://www.benthos.com:80/undersea-pingers-locators-product-overview.asp',vessels:['MV-0178','MV-0295']},
+ {make:'Biospherical',model:'QSR-240',doc:'specifications',cat:'optics',archive:true,title:'Biospherical QSR-240 Quantum Scalar Reference Sensor',url:'https://web.archive.org/web/20000928201612id_/http://www.biospherical.com:80/products/QSR240.pdf',vessels:['MV-0560','MV-0677']}
+];
 const fresh=all.filter(i=>i&&i.checked==='2026-12-15');
-ok('33 links checked 2026-12-15',fresh.length===33&&ADDED.length===17&&MORE.length===16);
+ok('52 links checked 2026-12-15',fresh.length===52&&ADDED.length===17&&MORE.length===16&&TIME.length===3&&ARCHIVE.length===16);
 const older=all.filter(i=>i&&i.checked!=='2026-12-15');
-ok('older links have no doc, make, or model',older.every(i=>i.doc==null&&i.make==null&&i.model==null));
+ok('older links have no doc, make, model, or archive flag',older.every(i=>i.doc==null&&i.make==null&&i.model==null&&i.archive==null));
 ok('renderer badge text is Manual, Instruction sheet, Reference, Specifications, and End-of-life notice',Object.values(DOCS).every(t=>ui.includes(t))&&/badge bg-body-secondary text-body border/.test(ui)&&/hasOwnProperty\.call\(DOC/.test(ui));
 const byCat={};
 (data.categories||[]).forEach(c=>{(c.links||[]).forEach(i=>{if(i&&i.checked==='2026-12-15'){if(!byCat[c.key])byCat[c.key]=[];byCat[c.key].push(i)}})});
@@ -169,11 +192,12 @@ readdirSync(root+'data/equipment/r2r').filter(f=>f.endsWith('.json')).forEach(f=
     equip.get(k).add(vid);
   });
 });
-[...ADDED,...MORE].forEach(exp=>{
-  const hit=(byCat[exp.cat]||[]).find(i=>i.url===exp.url&&i.title===exp.title);
+[...ADDED,...MORE,...TIME,...ARCHIVE].forEach(exp=>{
+  const hit=(byCat[exp.cat]||[]).find(i=>i.url===exp.url&&i.title===exp.title&&i.model===exp.model&&i.doc===exp.doc);
   const ids=equip.get(exp.make+'\t'+exp.model)||new Set();
   const same=[...ids].sort().join(',')===exp.vessels.slice().sort().join(',');
-  ok(exp.model+' '+exp.doc+' row matches the equipment label',!!hit&&hit.kind==='manual'&&hit.doc===exp.doc&&hit.make===exp.make&&hit.model===exp.model&&hit.publisher===PUB[exp.make]&&same&&!DASH.test(hit.title+hit.note),{title:hit&&hit.title,n:ids.size});
+  const flagged=exp.archive===true?!!hit&&hit.archive===true:!!hit&&hit.archive==null;
+  ok(exp.model+' '+exp.doc+' '+exp.title+' matches the equipment label',!!hit&&hit.kind==='manual'&&hit.doc===exp.doc&&hit.make===exp.make&&hit.model===exp.model&&hit.publisher===PUB[exp.make]&&flagged&&same&&!DASH.test(hit.title+(hit.note||'')),{title:hit&&hit.title,n:ids.size});
 });
 const wxt=fresh.find(i=>i.model==='WXT536');
 ok('WXT536 row is titled as the WXT530 series guide',!!wxt&&wxt.title==='Vaisala WXT530 Series User Guide'&&!/WXT536 manual/i.test(wxt.title)&&/WXT536/.test(wxt.note));
@@ -191,18 +215,37 @@ const added2=MORE.map(exp=>fresh.find(i=>i.url===exp.url&&i.model===exp.model));
 ok('16 new rows are present once',added2.length===16&&added2.every(Boolean)&&new Set(MORE.map(e=>e.url)).size===16);
 const badges={manual:0,instruction:0,reference:0,specifications:0,eol:0};
 fresh.forEach(i=>{if(Object.prototype.hasOwnProperty.call(badges,i.doc))badges[i.doc]++});
-ok('badge counts are 12 manuals, 1 instruction sheet, 8 references, 6 specifications, 6 end-of-life notices',badges.manual===12&&badges.instruction===1&&badges.reference===8&&badges.specifications===6&&badges.eol===6,badges);
+ok('badge counts are 20 manuals, 1 instruction sheet, 8 references, 15 specifications, 8 end-of-life notices',badges.manual===20&&badges.instruction===1&&badges.reference===8&&badges.specifications===15&&badges.eol===8,badges);
 ok('new end-of-life notices are not labeled as manuals',added2.filter(i=>i.doc==='eol').length===2&&added2.filter(i=>i.doc==='eol').every(i=>/end-of-life notice, not a manual/.test(i.note)));
 ok('SV2000 notice is a different page from the SV Xchange notice',!!fresh.find(i=>i.model==='SV2000'&&i.url==='https://amloceanographic.com/blogs/end-of-life-notices')&&!!fresh.find(i=>i.model==='SV Xchange'&&i.url==='https://www.amloceanographic.com/blogs/end-of-life-notice'));
 const labels=Object.fromEntries((data.categories||[]).filter(c=>c&&c.label).map(c=>[c.key,c.label]));
 ok('Oxygen sensor, Flowmeter, and INS cards use the approved names',labels.oxygen==='Oxygen sensor'&&labels.flowmeter==='Flowmeter'&&labels.ins==='INS');
-ok('the three new cards stay in the manuals-only group',(data.page_groups||[]).some(g=>g&&Array.isArray(g.categories)&&g.categories.includes('oxygen')&&g.categories.includes('flowmeter')&&g.categories.includes('ins')));
-ok('SyncServer, Tekron, and Application Note 87 were not added',!/SyncServer|NTS-03|Application Note 87|ECO-Triplet/.test(raw));
+ok('Pinger card uses the approved name',labels.pinger==='Pinger');
+ok('the manuals-only group keeps Oxygen sensor, Flowmeter, INS, and Pinger',(data.page_groups||[]).some(g=>g&&Array.isArray(g.categories)&&g.categories.includes('oxygen')&&g.categories.includes('flowmeter')&&g.categories.includes('ins')&&g.categories.includes('pinger')&&g.categories[g.categories.length-1]==='pinger'));
 const compiled=JSON.parse(readFileSync(root+'data/equipment.json','utf8'));
 const tom=((compiled.vessels&&compiled.vessels['MV-1077']&&compiled.vessels['MV-1077'].items)||[]).find(it=>it&&/Ranger 2/.test(String(it.name||'')));
 ok('Tom Crean lists Ranger 2 only inside a combined name with blank make and model',!!tom&&tom.make===''&&tom.model===''&&!(equip.get('Sonardyne\tRanger 2')||new Set()).has('MV-1077'));
-const sonoma=(byCat.time_server||[]).map(i=>i.title);
-ok('Sonoma CDMA and GPS manuals sit side by side',sonoma.length===2&&/CDMA Synchronized/.test(sonoma[0])&&/GPS Synchronized/.test(sonoma[1])&&/unconfirmed/.test(byCat.time_server[0].note)&&/unconfirmed/.test(byCat.time_server[1].note));
+const ts=(data.categories||[]).find(c=>c&&c.key==='time_server');
+const tsLinks=ts&&Array.isArray(ts.links)?ts.links:[];
+ok('Sonoma CDMA and GPS manuals sit side by side',tsLinks.length>=2&&/CDMA Synchronized/.test(tsLinks[0].title)&&/GPS Synchronized/.test(tsLinks[1].title)&&/unconfirmed/.test(tsLinks[0].note)&&/unconfirmed/.test(tsLinks[1].note)&&tsLinks[0].model==='Sonoma N12'&&tsLinks[1].model==='Sonoma N12');
+ok('SyncServer S600 then S650 follow the Sonoma rows',tsLinks.length>=4&&tsLinks[2].model==='SyncServer S600'&&tsLinks[3].model==='SyncServer S650'&&tsLinks[2].url===tsLinks[3].url&&tsLinks[2].doc==='manual'&&tsLinks[3].doc==='manual');
+const tek=fresh.find(i=>i.make==='Tekron');
+const tekIds=[...(equip.get('Tekron\tTekron NTS-03-G+')||new Set())].sort();
+ok('rank 58 uses model Tekron NTS-03-G+ and matches its 3 vessels',!!tek&&tek.model==='Tekron NTS-03-G+'&&tek.doc==='specifications'&&tsLinks[tsLinks.length-1]&&tsLinks[tsLinks.length-1].model==='Tekron NTS-03-G+'&&tekIds.join(',')==='MV-0112,MV-0690,MV-0988'&&!(equip.get('Tekron\tNTS-03-G+')||new Set()).size);
+const n941=equip.get('Northstar\t941X')||new Set();
+const n941d=equip.get('Northstar\t941XD')||new Set();
+ok('941X matches 941X only and not the 941XD vessels',n941.has('MV-0152')&&n941.has('MV-0789')&&n941.has('MV-0894')&&!n941.has('MV-0112')&&!n941.has('MV-0527')&&n941d.has('MV-0112')&&n941d.has('MV-0527'));
+const ping=(data.categories||[]).find(c=>c&&c.key==='pinger');
+const pingLinks=ping&&Array.isArray(ping.links)?ping.links:[];
+ok('Pinger card holds the 2216 and BFP-312 rows',!!ping&&ping.label==='Pinger'&&pingLinks.length===2&&pingLinks[0].model==='2216'&&pingLinks[1].model==='BFP-312'&&pingLinks.every(i=>i.make==='Benthos'&&i.archive===true&&i.doc==='specifications'));
+const single=(data.categories||[]).find(c=>c&&c.key==='singlebeam');
+ok('pinger rows are not filed on the singlebeam card',!!single&&!(single.links||[]).some(i=>i&&(i.model==='2216'||i.model==='BFP-312')));
+const wayback=all.filter(i=>i&&typeof i.url==='string'&&i.url.includes('web.archive.org'));
+ok('every web.archive.org link carries the archive flag',wayback.length===16&&wayback.every(i=>i.archive===true)&&ARCHIVE.every(exp=>wayback.some(i=>i.url===exp.url&&i.archive===true)));
+ok('archive flag is only on web.archive.org links',all.every(i=>!i||i.archive!==true||String(i.url).includes('web.archive.org')));
+ok('archive rows do not append (archive) to the title or note',wayback.every(i=>!/\(archive\)/.test(i.title)&&!/\(archive\)/.test(i.note||'')));
+ok('renderer draws an archive label beside the doc badge',/const archiveLabel=/.test(ui)&&/i\.archive===true/.test(ui)&&/'archive'/.test(ui)&&/docBadge\(i\),\n\s*archiveLabel\(i\)/.test(ui)&&!/\(archive\)/.test(ui));
+ok('DESH-5 and Sea-Bird Application Note 87 were not added',!/DESH-5/.test(raw)&&!/Application Note 87/.test(raw)&&!/ECO-Triplet/.test(raw));
 ok('catalog checked date is 2026-12-15',data.checked==='2026-12-15');
 
 const fails=checks.filter(c=>!c.pass);

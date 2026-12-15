@@ -747,6 +747,18 @@
      "url": "https://www.epluse.com/fileadmin/data/product/ee08/BA_EE08.pdf",
      "note": "E+E Elektronik user manual for the EE08 humidity and temperature probe.",
      "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "R.M. Young 41372 RH/T Probe (printed 9/01)",
+     "publisher": "R.M. Young",
+     "make": "RMYoung",
+     "model": "41372",
+     "url": "https://web.archive.org/web/20041014055648id_/http://www.youngusa.com:80/41372.pdf",
+     "note": "Archive copy. R.M. Young sheet for Model 41372 RH/T probe and 41342, printed 9/01. Ordering lists 41372L and 41372V, so the base 41372 label is covered. The output variant on each vessel is unknown. These are specifications, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -858,6 +870,18 @@
      "url": "https://www.rvdata.us/about/technical-details/vocabularies/device-type",
      "note": "The R2R device type name for this category is Magnetometer.",
      "checked": "2026-12-03"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "iXSea MAGIS High Resolution Marine Magnetometer Brochure",
+     "publisher": "iXSea (now Exail)",
+     "make": "iXSea",
+     "model": "MAGIS",
+     "url": "https://web.archive.org/web/20060319141239id_/http://www.ixsea.com/downloads/sales_documentation/uk_Magis_v0403.pdf",
+     "note": "Archive copy of the iXSea brochure. Specifications table on PDF page 7. Imprint II-2004. These are specifications, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -1006,6 +1030,78 @@
      "url": "https://www.oceaneering.com/C-Nav/Software/Utilities/PDFDownloads/CNAV-MAN-063.1%20%28C-NavX1%20RINEX%20Procedure%29.pdf",
      "note": "CNAV-MAN-063.1, 18 January 2023. A single procedure document for RINEX output. This is a reference, not a manual.",
      "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "Northstar 941X Reference Manual (GM1100 Rev D)",
+     "publisher": "Northstar (Navico)",
+     "make": "Northstar",
+     "model": "941X",
+     "url": "https://web.archive.org/web/20060321042603id_/http://www.northstarnav.com/assets/pdfs/941/GM1100_REV_D.pdf",
+     "note": "Archive copy. Cover: Northstar 941X Reference Manual, software version 2.05, P/N GM1100 Rev D. Vessels that list 941XD are a different model and are not matched.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "archive": true,
+     "title": "Northstar 941X Discontinued Product",
+     "publisher": "Northstar (Navico)",
+     "make": "Northstar",
+     "model": "941X",
+     "url": "https://web.archive.org/web/20101228000629id_/http://www.northstarnav.com/Products/Legacy-Products/Northstar-941X/",
+     "note": "Archive copy of the Northstar legacy page (2010 capture). The page says Northstar 941X is a discontinued product and lists replacements. Undated. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "Northstar 951/952 Operator's Manual (Rev B)",
+     "publisher": "Northstar (Navico)",
+     "make": "Northstar",
+     "model": "951X",
+     "url": "https://web.archive.org/web/20060321042147id_/http://www.northstarnav.com/assets/pdfs/951_952/GM1500C_REV_B.pdf",
+     "note": "Archive copy. 951/952 Operator's Manual Rev B. Chapter 1 says it covers the 951X/XD and 952X/XD.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "Northstar 951X/XD and 952X/XD Installation Manual (GM1505C Rev C)",
+     "publisher": "Northstar (Navico)",
+     "make": "Northstar",
+     "model": "951X",
+     "url": "https://web.archive.org/web/20060321041649id_/http://www.northstarnav.com/assets/pdfs/951_952/GM1505C_Rev_C.pdf",
+     "note": "Archive copy. Cover: 951X/XD and 952X/XD GPS Chart Navigators Installation Manual, Revision C, GM1505C.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "archive": true,
+     "title": "Northstar 951X/XD Discontinued Product",
+     "publisher": "Northstar (Navico)",
+     "make": "Northstar",
+     "model": "951X",
+     "url": "https://web.archive.org/web/20101227235930id_/http://www.northstarnav.com/Products/Legacy-Products/Northstar-951X-XD/",
+     "note": "Archive copy of the Northstar legacy page. The page says Northstar 951X/XD is a discontinued product. Undated. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "Meridian Gyrocompass User Manual (Issue 3.11, 2008)",
+     "publisher": "SG Brown/TSS (now Teledyne)",
+     "make": "SGB",
+     "model": "Meridian",
+     "url": "https://web.archive.org/web/20100401064530id_/http://www.teledyne-tss.com:80/manuals/060070-Meridian-Gyrocompass.pdf",
+     "note": "Archive copy. Meridian Gyrocompass User Manual, TSS P/N 060070 Issue 3.11, January 2008, from teledyne-tss.com. Standard or Surveyor variant is not stated in the inventory.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -1113,6 +1209,42 @@
      "url": "https://www.biospherical.com/wp-content/uploads/2024/02/QSP_QCP2150_Man.pdf",
      "note": "March 2007 user manual for the QSP-2150 and QCP-2150 submersible PAR sensors.",
      "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "Portable Radiation Package (PRP) Operations Manual (15 March 2002)",
+     "publisher": "RMR Co",
+     "make": "RMRCo",
+     "model": "PRP",
+     "url": "https://web.archive.org/web/20061025234226/http://www.rmrco.com/prod/prp/manual/index.html",
+     "note": "Archive copy of a frameset. The cover page reads Portable Radiation Package (PRP) Operations Manual, edit 15 March 2002, Brookhaven National Laboratory, hosted by RMR Co. Page 9 describes shipboard cabling and PRPRX. The frameset URL alone shows no manual text without its frames.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "RMR Co PRP Product Page",
+     "publisher": "RMR Co",
+     "make": "RMRCo",
+     "model": "PRP",
+     "url": "https://web.archive.org/web/20150218152934id_/http://www.rmrco.com/prod/prp/index.html",
+     "note": "Archive copy of the RMR Co PRP product page. It describes the pyranometer, pyrgeometer and shadowband radiometer. Whether each vessel has the original PRP or PRP2 is not established. These are specifications, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "Biospherical QSR-240 Quantum Scalar Reference Sensor",
+     "publisher": "Biospherical Instruments",
+     "make": "Biospherical",
+     "model": "QSR-240",
+     "url": "https://web.archive.org/web/20000928201612id_/http://www.biospherical.com:80/products/QSR240.pdf",
+     "note": "Archive copy. Biospherical QSR-240 Quantum Scalar Reference Sensor sheet, copyright 1999. These are specifications, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -1136,6 +1268,18 @@
      "url": "https://www.seabird.com/products/sbe-48-hull-temperature-sensor",
      "note": "Product page for the SBE 48 hull temperature sensor. The page states that service is no longer available. This is not a downloadable manual.",
      "checked": "2026-12-14"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "AML T Xchange Temperature Sensor",
+     "publisher": "AML Oceanographic",
+     "make": "AML",
+     "model": "TXchange",
+     "url": "https://web.archive.org/web/20191015100340id_/https://amloceanographic.com/product/t-xchange/",
+     "note": "Archive copy of the AML T Xchange product page. Specifications for the original T Xchange temperature sensor. These are specifications, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -1191,6 +1335,39 @@
      "url": "https://endruntechnologies.com/pdf/USM3029-0000-000.pdf",
      "note": "Document USM3029-0000-000, revision 8. GPS only. Discontinued 1 December 2025. Same three vessels as the CDMA manual. The installed variant is unconfirmed.",
      "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "SyncServer S600/S650 Release 5.4 User Guide",
+     "publisher": "Microchip Technology",
+     "make": "Microsemi",
+     "model": "SyncServer S600",
+     "url": "https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/UserGuides/SyncServer-S6x0-Release-5.4-User-Guide-DS00003865.pdf",
+     "note": "Microchip DS00003865J, December 2025, 422 pages. Covers SyncServer S600 and S650 running release 5.4. Microchip now owns the Microsemi SyncServer line.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "SyncServer S600/S650 Release 5.4 User Guide",
+     "publisher": "Microchip Technology",
+     "make": "Microsemi",
+     "model": "SyncServer S650",
+     "url": "https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/UserGuides/SyncServer-S6x0-Release-5.4-User-Guide-DS00003865.pdf",
+     "note": "Same document and URL as the SyncServer S600 row, one row per model. Microchip DS00003865J, December 2025, 422 pages. Covers SyncServer S600 and S650 running release 5.4.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "title": "NTS 03-G+ Network Time Server Sell Sheet",
+     "publisher": "Microchip Technology",
+     "make": "Tekron",
+     "model": "Tekron NTS-03-G+",
+     "url": "https://www.microchip.com/content/dam/mchp/documents/FTD/ProductDocuments/Brochures/NTS-03-G%2B-Sell-Sheet-DS00006281.pdf",
+     "note": "Microchip DS00006281A, November 2025, 4 pages. Includes a Specifications section. Sell sheet, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -1219,6 +1396,30 @@
      "model": "SV2000",
      "url": "https://amloceanographic.com/blogs/end-of-life-notices",
      "note": "AML names the SV2000 among legacy instruments. General support ended 30 June 2021. Different page from the existing Blue-Line Xchange notice. Status only. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "archive": true,
+     "title": "AML Smart X User Manual (Version 1.73)",
+     "publisher": "AML Oceanographic",
+     "make": "AML",
+     "model": "SmartX P1S2",
+     "url": "https://web.archive.org/web/20190916010450id_/https://amloceanographic.com/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_file_id=17hPh5N2usHxyxAm78ffEqXIm09J794i0&wpfd_category_id=1132",
+     "note": "Archive copy. AML Smart X User Manual Version 1.73, 19 April 2017. Defines P1S2 as one primary and two secondary ports. Ordering codes PDC-SMX-P1S2-05 and P1S2-60. The URL is an AML file download link.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "AML Smart X Product Page",
+     "publisher": "AML Oceanographic",
+     "make": "AML",
+     "model": "SmartX P1S2",
+     "url": "https://web.archive.org/web/20191015100340id_/https://amloceanographic.com/product/smart-x/",
+     "note": "Archive copy of the AML Smart X product page. Same product family as the user manual. These are specifications, not a manual.",
      "checked": "2026-12-15"
     }
    ]
@@ -1294,6 +1495,37 @@
      "checked": "2026-12-15"
     }
    ]
+  },
+  {
+   "key": "pinger",
+   "label": "Pinger",
+   "description": "Bottom finding pingers. The matching inventory rows use the R2R device type Singlebeam Sonar.",
+   "links": [
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "Benthos Model 2216 Deep Sea Pinger (6/98)",
+     "publisher": "Benthos (now Teledyne Benthos)",
+     "make": "Benthos",
+     "model": "2216",
+     "url": "https://web.archive.org/web/20030520153605id_/http://www.benthos.com:80/pdf/acoustic/pinger.pdf",
+     "note": "Archive copy. Benthos Model 2216 Deep Sea Pinger sheet, 6/98. The model matches. It is a bottom finding pinger lowered with corers and bottles. The inventory category is Singlebeam Sonar. These are specifications, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "archive": true,
+     "title": "Teledyne Benthos Pingers and Locators (BFP-312)",
+     "publisher": "Benthos (now Teledyne Benthos)",
+     "make": "Benthos",
+     "model": "BFP-312",
+     "url": "https://web.archive.org/web/20110928014239id_/http://www.benthos.com:80/undersea-pingers-locators-product-overview.asp",
+     "note": "Archive copy. Teledyne Benthos Pingers and Locators overview. The Bottom Finding Pingers table lists BFP-312 at 12 kHz. The inventory category is Singlebeam Sonar. These are specifications, not a manual.",
+     "checked": "2026-12-15"
+    }
+   ]
   }
  ],
  "page_groups": [
@@ -1310,7 +1542,8 @@
     "pco2",
     "oxygen",
     "flowmeter",
-    "ins"
+    "ins",
+    "pinger"
    ]
   }
  ]
