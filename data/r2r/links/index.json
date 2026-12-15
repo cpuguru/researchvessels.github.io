@@ -22,7 +22,7 @@
   "data",
   "chief"
  ],
- "note": "One file per matched directory ship. Built from the R2R bulk list endpoints. Chief scientist is name and institution only. No new MV ids are created.",
+ "note": "One file per matched directory ship. Built from the R2R bulk list endpoints. Chief scientist is name and institution only. No new MV ids are created. Cruises with no report, award, or repository link are listed from data/r2r/cruises (cruise list as of 2026-12-04) with the departure date and the cruise DOI when that file has one. No chief scientist is stored on those added rows.",
  "counts": {
   "catalog_vessels": 45,
   "cruise_vessels": 50,
@@ -1117,5 +1117,5 @@
    "named_chiefs": 2
   }
  },
- "served_gzip_bytes": 146362
+ "served_gzip_bytes": 218023
 }

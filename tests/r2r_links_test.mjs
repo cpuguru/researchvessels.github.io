@@ -11,7 +11,7 @@ const checks=[];
 const ok=(name,pass,info)=>{checks.push({name,pass:!!pass,info:info??null});if(!pass)console.error('FAIL',name,info??'')};
 const read=p=>fs.readFileSync(root+p,'utf8');
 const DASH=/\u2013|\u2014/;
-const GZIP_BUDGET=160*1024;
+const GZIP_BUDGET=256*1024;
 
 execFileSync('python3',['tools/import_r2r_links.py','--self-test'],{cwd:root,stdio:'pipe'});
 execFileSync('python3',['tools/import_r2r_links.py','--check'],{cwd:root,stdio:'pipe'});
@@ -86,7 +86,7 @@ for(const id of ids){
  }
 }
 ok('every link file keeps schema credit as_of and allowlisted https links',bad.length===0,bad.slice(0,8).join(' | '));
-ok('served gzip stays near the link-only budget',index.served_gzip_bytes<=GZIP_BUDGET&&index.served_gzip_bytes>100000&&Math.abs(gzip-index.served_gzip_bytes)<5000,'recorded '+index.served_gzip_bytes+' node '+gzip);
+ok('served gzip stays within the cruise list budget',index.served_gzip_bytes<=GZIP_BUDGET&&index.served_gzip_bytes>100000&&Math.abs(gzip-index.served_gzip_bytes)<5000,'recorded '+index.served_gzip_bytes+' node '+gzip);
 ok('chief cells are name and institution on linked cruises only',chiefRows===index.counts.chiefs&&chiefRows>0&&chiefRows<index.counts.named_chiefs,'stored '+chiefRows+' named '+index.counts.named_chiefs);
 
 ok('review has no unmatched or ambiguous ships and keeps the five outside-catalog matches',
@@ -96,6 +96,19 @@ ok('review has no unmatched or ambiguous ships and keeps the five outside-catalo
 const cape=JSON.parse(read('data/r2r/links/MV-0177.json'));
 ok('Cape Hatteras link file is MV-0177 with the 44 cruises',
  cape.id==='MV-0177'&&cape.r2r_id==='Cape Hatteras'&&cape.counts.cruises===44&&!read('data/r2r/links/index.json').includes('MV-0178'));
+const revelle=JSON.parse(read('data/r2r/links/MV-0893.json'));
+const rr=revelle.links.find(r=>r[0]==='RR2602');
+const kept=revelle.links.find(r=>r[0]==='DELV01RR');
+ok('RR2602 is listed from the cruise file with its departure and DOI and no chief',
+ rr&&rr[1]==='2026-03-10'&&rr[2]==null&&rr[3]==null&&JSON.stringify(rr[4])===JSON.stringify([['DOI','https://doi.org/10.7284/911452']])&&rr[5]==null);
+ok('an existing Revelle link row is unchanged',
+ kept&&kept[1]==='1996-07-08'&&JSON.stringify(kept[4])===JSON.stringify([['UCSD GDC','https://doi.org/10.6075/J0DR2SX4'],['UCSD GDC','https://doi.org/10.6075/J0FT8J9F']])&&JSON.stringify(kept[5])===JSON.stringify(['Knox, Robert','SIO']));
+const sikDoc=JSON.parse(read('data/r2r/links/MV-0988.json'));
+const skq=sikDoc.links.find(r=>r[0]==='SKQ2603T');
+ok('SKQ2603T is listed from the cruise file with its departure and DOI and no chief',
+ skq&&skq[1]==='2026-03-28'&&skq[2]==null&&skq[3]==null&&JSON.stringify(skq[4])===JSON.stringify([['DOI','https://doi.org/10.7284/911335']])&&skq[5]==null);
+ok('added cruises name the cruise file date and a plain snapshot does not',
+ api.addedCruiseNote(sikDoc)==='Recent cruises added from R2R cruise records (as of 2026-12-04).'&&api.addedCruiseNote({note:'Link snapshot only.'})==='');
 
 const renderer=read('assets/r2r_links.js');
 const page=read('vessel.html');
@@ -148,17 +161,26 @@ if(process.env.BASE){
   if(!h||h.textContent.indexOf('Cruise links (R2R)')<0)return null;
   const links=[...document.querySelectorAll('#r2r-cr a')];
   const ext=links.filter(a=>a.href.startsWith('https://'));
-  return {https:ext.length,rel:ext.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),table:!!document.querySelector('#r2r-cr table')};
+  const plain=a=>{const c=a.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(n=>n.remove());return c.textContent.trim()};
+  const idLink=[...document.querySelectorAll('#r2r-cr a.fw-semibold')].find(a=>plain(a)==='SKQ2603T');
+  const row=idLink&&idLink.closest('tr');
+  const doi=row?[...row.querySelectorAll('a')].find(a=>plain(a)==='DOI'):null;
+  const fill=(document.querySelector('#r2r-cr [data-r2r-fill]')||{}).textContent||'';
+  const snap=(document.querySelector('#r2r-cr')||{}).textContent||'';
+  return {https:ext.length,rel:ext.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),table:!!document.querySelector('#r2r-cr table'),skq:idLink?idLink.getAttribute('href'):'',doi:doi?doi.getAttribute('href'):'',doiRel:doi?(doi.getAttribute('rel')||''):'',fill,snap:snap.includes('Snapshot as of 2026-12-08')};
  })()`,{timeout:20000});
  ok('sikuliaq standalone table uses allowlisted links',sik&&!sik.__err&&sik.https>0&&sik.rel&&sik.table&&ui.T.net.length===0,JSON.stringify({sik,net:ui.T.net}));
+ ok('SKQ2603T appears on the Sikuliaq cruise table',sik&&sik.skq==='https://www.rvdata.us/search/cruise/SKQ2603T'&&sik.doi==='https://doi.org/10.7284/911335'&&sik.doiRel.includes('noopener'),JSON.stringify(sik));
+ ok('Sikuliaq names the cruises added from the cruise file and keeps the snapshot line',sik&&sik.fill==='Recent cruises added from R2R cruise records (as of 2026-12-04).'&&sik.snap,JSON.stringify(sik));
 
  await ui.nav('/vessel.html?id=MV-0324',400);
  const flip=await ui.waitEv(`(()=>{
   const host=document.getElementById('r2r-cr');
   if(!host||!host.textContent.trim())return null;
-  return {table:!!host.querySelector('table'),text:host.textContent.slice(0,240)};
+  const ids=host.querySelectorAll('a.fw-semibold').length;
+  return {table:!!host.querySelector('table'),text:host.textContent.slice(0,400),ids};
  })()`,{timeout:15000});
- ok('flip shows the catalog counts without an empty table',flip&&!flip.__err&&flip.table===false&&flip.text.includes('6 cruises'),JSON.stringify(flip));
+ ok('flip lists its six cruises from the cruise file',flip&&!flip.__err&&flip.table===true&&flip.text.includes('6 cruises')&&flip.ids===6,JSON.stringify(flip));
 
  await ui.nav('/vessel.html?id=MV-0013',300);
  await ui.sleep(600);

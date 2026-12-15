@@ -559,7 +559,7 @@
   function syncPanelClose(){
     const x=$('mp-panel-x');
     if(!x)return;
-    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list');
+    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list'||S.panelKind==='cruise');
   }
   function panelChrome(shown,expanded){
     const p=$('mp-panel');
@@ -664,6 +664,64 @@
     body.push(section('Data and links',RVh('ul',{class:'small ps-3 mb-0'},links)));
     openPanel(o.n,body,opt&&opt.keepFocus);
     if(opt&&opt.fly&&S.map&&onMap(o)){const w=where(o);S.map.flyTo({center:[w.lon,w.lat],zoom:Math.max(S.map.getZoom(),6),duration:reduceMotion?0:900})}
+  }
+  /* Cruise track click. The ship panel stays available from Ship details.
+     AIS day lines do not call this. */
+  function openCruise(rec,opt){
+    if(!rec)return;
+    opt=opt||{};
+    const o=rec.v&&S.byId?S.byId[rec.v]:null;
+    S.panelMin=false;
+    S.panelKind='cruise';
+    const body=[];
+    const idText=rec.id||'Cruise track';
+    body.push(RVh('p',{class:'mb-2'},RVh('span',{class:'fw-semibold','data-cruise-id':'1'},idText)));
+    const shipName=vesselName(rec)||(o&&o.n)||'';
+    if(shipName)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Ship: '),RVh('span',{'data-cruise-ship':'1'},shipName)));
+    let dates=rec.dates||'';
+    if(!dates&&rec.a)dates=fmtDay(rec.a)+(rec.b&&rec.b!==rec.a?' to '+fmtDay(rec.b):'');
+    if(dates)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Dates: '),RVh('span',{'data-cruise-dates':'1'},dates)));
+    if(rec.matchLine){
+      const lv=rec.lv==='A'||rec.lv==='B'?rec.lv:'';
+      if(lv)body.push(RVh('p',{class:'small mb-2','data-match-source':'1'},RVh('span',{class:'text-body-secondary'},'Source: '),'Schedule match from position reports, level '+lv));
+    }else{
+      const srcLabel=rec.src?(TRK_SRC[rec.src]||sourceShort(rec.src)):'';
+      if(srcLabel)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Source: '),srcLabel));
+    }
+    const approxText=(opt.approx||rec.note===APPROX_NOTE)?APPROX_NOTE:'';
+    if(approxText)body.push(RVh('p',{class:'small text-body-secondary','data-approx':'1'},approxText));
+    const links=linkItems(rec);
+    if(links.length){
+      const ul=RVh('ul',{class:'small ps-3 mb-2','data-cruise-links':'1'});
+      links.forEach(L=>ul.append(RVh('li',null,RVh('a',{href:L.href},L.label))));
+      body.push(RVh('h3',{class:'h6 mb-1'},'Cruise data'),ul);
+    }
+    if(rec.matchLine&&S.matchCaveat)body.push(RVh('p',{class:'small text-body-secondary','data-match-caveat':'1'},S.matchCaveat));
+    if(links.some(L=>L.label==='CCHDO hydrographic data')){
+      const credit=cchdoCredit([rec.id]);
+      if(credit)body.push(credit);
+    }
+    if(o){
+      const b=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm','data-ship-details':'1'},'Ship details');
+      b.addEventListener('click',()=>openShip(o.i));
+      body.push(b);
+    }
+    openPanel(rec.id?('Cruise '+rec.id):'Cruise track',body,!!opt.keepFocus);
+  }
+  /* A dashed connector is a copy. The shared year record stays without a note. */
+  function openTrackClick(rec,layerId){
+    if(!rec)return;
+    const joined=String(layerId||'').indexOf('join')>=0;
+    openCruise(joined?Object.assign({},rec,{note:APPROX_NOTE}):rec);
+  }
+  /* Matched position line. The flag and any index URL live on the copy. */
+  function matchedCopy(rec){
+    if(!rec)return rec;
+    const copy=Object.assign({},rec,{matchLine:true});
+    const hit=S.cruiseById&&S.cruiseById[copy.id];
+    if(hit&&hit.r2r_url)copy.r2r_url=hit.r2r_url;
+    if(hit&&hit.doi)copy.doi=hit.doi;
+    return copy;
   }
   function listPanel(title,rows,note){
     const sorted=rows.slice().sort((a,b)=>({r:0,s:1,n:2}[a.r]-{r:0,s:1,n:2}[b.r])||a.n.localeCompare(b.n));
@@ -1477,10 +1535,14 @@
     }
     return fleetRecs(S.trkRecs);
   }
-  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
+  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url';
+  function cchdoCsv(rec){
+    const hit=linkItems(rec).find(L=>L.label==='CCHDO hydrographic data');
+    return hit?hit.href:'';
+  }
   function csvLine(rec){
     rec=rec||{};
-    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license),csvCell(rec.note)].join(',');
+    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license),csvCell(rec.note),csvCell(cchdoCsv(rec))].join(',');
   }
   function exportCandidates(){
     const report=formatDiscovery();
@@ -1663,7 +1725,37 @@
     if(built.valid)yearCache[year]=built;
     return built;
   }
+  function matchCaveatFrom(note){
+    const text=String(note||'');
+    if(text.indexOf('probably on this cruise')<0||text.indexOf('not proof')<0||text.indexOf('data were collected')<0)return '';
+    return 'A match means the ship was probably on this cruise, not proof that data were collected.';
+  }
+  function loadCruiseIndex(){
+    if(S.cruiseIndexP)return S.cruiseIndexP;
+    S.cruiseById=S.cruiseById||{};
+    S.cruiseIndexP=fetch('data/cruise_index.json',{credentials:'same-origin'}).then(r=>{
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(doc=>{
+      const by={};
+      const rows=doc&&Array.isArray(doc.cruises)?doc.cruises:[];
+      for(const row of rows){
+        if(!row||typeof row!=='object')continue;
+        const id=plain(row.id,40);
+        if(!id)continue;
+        const url=typeof row.r2r_url==='string'?row.r2r_url:'';
+        const doi=typeof row.doi==='string'?row.doi:'';
+        if(url||doi)by[id]={r2r_url:url,doi:doi};
+      }
+      S.cruiseById=by;
+      const note=doc&&doc.meta&&typeof doc.meta.method_note==='string'?doc.meta.method_note:'';
+      S.matchCaveat=matchCaveatFrom(note);
+      return by;
+    }).catch(()=>{S.cruiseIndexP=null;S.cruiseById={};S.matchCaveat='';return {}});
+    return S.cruiseIndexP;
+  }
   function ensureCruiseLines(){
+    loadCruiseIndex();
     if(!S.cruiseP)S.cruiseP=fetch('data/cruise_lines.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(raw=>{
       if(!raw||typeof raw!=='object'||!Array.isArray(raw.features)){const err=new Error('bad cruise lines');S.cruiseP=null;throw err}
       const feats=[],recs=[];
@@ -2748,12 +2840,29 @@
     }
     return {solid:solid,join:join};
   }
+  function matchedR2R(rec){
+    const href=window.RV&&RV.safeUrl?RV.safeUrl(String(rec&&rec.r2r_url||'')):'';
+    if(!/^https:\/\//i.test(href)||href.toLowerCase().indexOf('vesselconnect')>=0)return '';
+    let u;
+    try{u=new URL(href)}catch(err){return ''}
+    const host=u.hostname.toLowerCase().replace(/\.$/,'');
+    if(host!=='rvdata.us'&&host!=='www.rvdata.us')return '';
+    const path=u.pathname.replace(/\/+$/,'');
+    if(!/^\/search\/cruise\/[^/]+$/.test(path))return '';
+    let id='';
+    try{id=decodeURIComponent(path.split('/').pop()||'')}catch(err){return ''}
+    if(!id||id!==String(rec.id||''))return '';
+    return u.origin+path;
+  }
   function cruiseLinks(rec){
     const out=[];
     if(!rec||typeof rec!=='object')return out;
     if(rec.src==='r2r'&&/^[A-Za-z0-9_-]{1,40}$/.test(String(rec.id||''))){
       const via=window.RV&&RV.r2rCruiseHref?RV.r2rCruiseHref(rec.id):'';
       const href=via||(window.RV&&RV.safeUrl?RV.safeUrl('https://www.rvdata.us/search/cruise/'+encodeURIComponent(rec.id)):'');
+      if(href)out.push({href,label:'R2R cruise page'});
+    }else if(rec.matchLine){
+      const href=matchedR2R(rec);
       if(href)out.push({href,label:'R2R cruise page'});
     }else if(rec.src==='ncei'||rec.src==='jasadcp'){
       const href=window.RV&&RV.safeUrl?RV.safeUrl(String(rec.url||'')):'';
@@ -2851,11 +2960,39 @@
     }
     return out;
   }
+  /* Same rule as the vessel page: a CCHDO cruise page only when the R2R id
+     or the DOI matches one stored overlay row. */
+  function cchdoItem(rec){
+    const api=window.RV_CCHDO;
+    if(!api||!rec||typeof api.record!=='function'||typeof api.cruiseHref!=='function')return null;
+    let row=null;
+    try{row=api.record(rec.id)}catch(err){row=null}
+    if(!row&&rec.doi&&window.RV_CCHDO_LINKS&&Array.isArray(RV_CCHDO_LINKS.links)){
+      const want=String(rec.doi).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').trim();
+      if(want){
+        const hits=RV_CCHDO_LINKS.links.filter(item=>item&&String(item.doi||'')===want);
+        if(hits.length===1)row=hits[0];
+      }
+    }
+    if(!row)return null;
+    let href='';
+    try{href=api.cruiseHref(row)||''}catch(err){href=''}
+    if(!href)return null;
+    return {href:href,label:'CCHDO hydrographic data'};
+  }
+  function cchdoCredit(ids){
+    const api=window.RV_CCHDO;
+    if(!api||typeof api.creditNode!=='function'||typeof api.fillCredit!=='function')return null;
+    const node=api.creditNode();
+    if(!node)return null;
+    const text=api.fillCredit(node,ids)||'';
+    return text?node:null;
+  }
   function linkItems(rec){
     const out=[],seen=new Set();
     const push=L=>{
       if(!L||seen.has(L.href))return;
-      if(L.label==='DOI'&&(!rec||rec.src!=='r2r'))return;
+      if(L.label==='DOI'&&(!rec||(rec.src!=='r2r'&&!rec.matchLine)))return;
       const href=httpsOnly(L.href);
       if(!href)return;
       seen.add(href);
@@ -2863,6 +3000,8 @@
     };
     cruiseLinks(rec).forEach(push);
     tieLinks(rec).forEach(push);
+    const cchdo=cchdoItem(rec);
+    if(cchdo)push(cchdo);
     return out;
   }
   function vesselName(rec){
@@ -3145,6 +3284,12 @@
     }
     table.append(tb);
     body.push(RVh('div',{class:'mp-cruise-scroll'},table));
+    const cchdoIds=[];
+    for(const rec of page){
+      if(linkItems(rec).some(L=>L.label==='CCHDO hydrographic data')&&rec.id)cchdoIds.push(rec.id);
+    }
+    const cchdoLine=cchdoCredit(cchdoIds);
+    if(cchdoLine)body.push(cchdoLine);
     body.push(RVh('p',{class:'small text-body-secondary mb-1','data-box-page':'1'},'Showing '+page.length.toLocaleString('en-US')+' of '+n.toLocaleString('en-US')+'.'));
     if(page.length<n){
       const more=RVh('div',{class:'d-flex flex-wrap gap-1'});
@@ -3432,7 +3577,19 @@
       showTip(e.point,lines.filter(Boolean));
     });
     map.on('mouseleave',id,()=>{map.getCanvas().style.cursor='';hideTip()});
-    map.on('click',id,e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
+    map.on('click',id,e=>{
+      if(featuresAt(e,['pt','day-pt']).length)return;
+      const f=e.features&&e.features[0];
+      const t=f&&S.trkRecs[f.properties.k];
+      if(t)openTrackClick(t,id);
+    });
+  }
+  function featuresAt(e,layers){
+    if(!S.map||!e||!e.point)return [];
+    const present=layers.filter(name=>S.map.getLayer(name));
+    if(!present.length)return [];
+    try{return S.map.queryRenderedFeatures(e.point,{layers:present})||[]}
+    catch(err){return []}
   }
   function bindMapEvents(){
     const map=S.map;
@@ -3452,8 +3609,24 @@
     for(const id of ['pt','cl','day-pt','tracks','aisg','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
     map.on('click','pt',e=>{const f=e.features&&e.features[0];if(f)openShip(f.properties.i)});
     map.on('click','day-pt',e=>{const f=e.features&&e.features[0];if(f&&f.properties.i>=0)openShip(f.properties.i)});
-    map.on('click','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
-    map.on('click','aisg',e=>{const f=e.features&&e.features[0];const o=f&&S.byId[f.properties.v];if(o)openShip(o.i)});
+    map.on('click','tracks',e=>{
+      if(featuresAt(e,['pt','day-pt','trk','trk-join']).length)return;
+      const f=e.features&&e.features[0];
+      const t=f&&S.tracksRecs[f.properties.k];
+      if(t&&t.id){
+        const open=()=>openCruise(matchedCopy(t));
+        const pending=S.cruiseIndexP;
+        if(pending&&typeof pending.then==='function')pending.then(open,open);
+        else open();
+      }
+      else{const o=t&&S.byId[t.v];if(o)openShip(o.i)}
+    });
+    map.on('click','aisg',e=>{
+      if(featuresAt(e,['pt','day-pt','trk','trk-join','tracks']).length)return;
+      const f=e.features&&e.features[0];
+      const o=f&&S.byId[f.properties.v];
+      if(o)openShip(o.i);
+    });
     map.on('click','cl',async e=>{
       const f=e.features&&e.features[0];if(!f)return;
       const src=map.getSource('ships'),cid=f.properties.cluster_id;
@@ -3703,7 +3876,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

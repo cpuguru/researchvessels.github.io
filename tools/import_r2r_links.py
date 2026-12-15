@@ -23,7 +23,14 @@ data/vessels.json, data/cruises.json, or vessel records.
     python3 tools/import_r2r_links.py
     python3 tools/import_r2r_links.py --self-test
     python3 tools/import_r2r_links.py --check
+    python3 tools/import_r2r_links.py --fill-cruises
     python3 tools/import_r2r_links.py --offline /path/to/dumps
+
+--fill-cruises does not use the network. It appends cruises from
+data/r2r/cruises that are missing from the link snapshot. Existing rows,
+counts, and the snapshot as-of date stay as they are. A new row keeps the
+departure date and, when the cruise file has one, the cruise DOI. No chief
+scientist is stored on an added row.
 
 Offline dumps are vessel.json, cruise.json (full cruise model; cruise_full.json
 is also accepted), document.json, award.json, related_data.json, and
@@ -58,6 +65,16 @@ AWARD_API = API + "/award/"
 RELATED_API = API + "/related_data/"
 CHIEF_API = API + "/person/roletype_id/" + urllib.parse.quote("Scientist, Chief")
 CRUISE_PAGE = "https://www.rvdata.us/search/cruise/"
+CRUISE_DIR = ROOT / "data" / "r2r" / "cruises"
+ROW_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,40}$")
+DOI_TEXT = re.compile(r"^10\.\d{4,9}/\S+$")
+DEPART_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FILL_NOTE = (
+    " Cruises with no report, award, or repository link are listed from "
+    "data/r2r/cruises (cruise list as of 2026-12-04) with the departure date "
+    "and the cruise DOI when that file has one. No chief scientist is stored "
+    "on those added rows."
+)
 VESSEL_PAGE = "https://www.rvdata.us/search/vessel/"
 UA = "researchvessels-data-batch/1.0 (ships@oceandata.org)"
 GAP_SECONDS = 1.0
@@ -742,6 +759,112 @@ def directory_inputs():
     return vessels, status, equipment, R.load_r2r_js()
 
 
+def cruise_doi_href(doi) -> str:
+    text = "" if doi is None else str(doi).strip()
+    text = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", text, flags=re.I)
+    if not DOI_TEXT.fullmatch(text):
+        return ""
+    if any(ch in text for ch in " <>\"'\\"):
+        return ""
+    parts = [urllib.parse.quote(part, safe="") for part in text.split("/")]
+    joined = "/".join(parts)
+    if joined.startswith("10%2E"):
+        joined = "10." + joined[len("10%2E") :]
+    return "https://doi.org/" + joined
+
+
+def depart_day(value) -> str:
+    text = "" if value is None else str(value).strip()
+    return text if DEPART_DAY.fullmatch(text) else ""
+
+
+def fill_doc(doc: dict, cruises: list, allow: dict) -> int:
+    """Append cruise-file rows that the link snapshot does not already list.
+
+    Existing rows are left in place. Counts and as_of are not changed.
+    """
+    existing = doc.get("links") if isinstance(doc.get("links"), list) else []
+    have = set()
+    for row in existing:
+        if isinstance(row, list) and row and ROW_ID.fullmatch(str(row[0] or "")):
+            have.add(str(row[0]))
+    added = []
+    for rec in cruises:
+        if not isinstance(rec, list) or len(rec) < 6:
+            continue
+        cid = str(rec[0] or "")
+        if not ROW_ID.fullmatch(cid) or cid in have:
+            continue
+        doi = cruise_doi_href(rec[5])
+        data = None
+        if doi:
+            kept = allow_url(doi, allow)
+            if kept:
+                data = [["DOI", kept]]
+        added.append([cid, depart_day(rec[3]), None, None, data, None])
+        have.add(cid)
+    if not added:
+        return 0
+    added.sort(key=lambda row: (row[1], row[0]))
+    doc["links"] = list(existing) + added
+    note = str(doc.get("note") or "")
+    if FILL_NOTE.strip() not in note:
+        doc["note"] = note.rstrip() + FILL_NOTE
+    return len(added)
+
+
+def fill_cruises() -> int:
+    """Merge data/r2r/cruises into the committed link files. No network."""
+    allow = load_allowlist()
+    added = 0
+    touched = 0
+    for path in sorted(CRUISE_DIR.glob("MV-*.json")):
+        link_path = OUT_DIR / path.name
+        if not link_path.is_file():
+            print("skip", path.name, "no link file")
+            continue
+        doc = json.loads(link_path.read_text(encoding="utf-8"))
+        cru = json.loads(path.read_text(encoding="utf-8"))
+        n = fill_doc(doc, cru.get("cruises") or [], allow)
+        if not n:
+            continue
+        link_path.write_text(dump(doc), encoding="utf-8")
+        added += n
+        touched += 1
+        print(path.stem, n)
+    index_path = OUT_DIR / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    served = 0
+    for path in OUT_DIR.glob("MV-*.json"):
+        served += gzip_size(path.read_bytes())
+    index["served_gzip_bytes"] = served
+    index_note = str(index.get("note") or "")
+    if FILL_NOTE.strip() not in index_note:
+        index["note"] = index_note.rstrip() + FILL_NOTE
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("added", added, "files", touched, "gzip", served)
+    return 0
+
+
+def missing_cruise_ids() -> list:
+    missing = []
+    for path in sorted(CRUISE_DIR.glob("MV-*.json")):
+        link_path = OUT_DIR / path.name
+        if not link_path.is_file():
+            missing.append(path.stem + " has cruises but no link file")
+            continue
+        link_ids = set()
+        for row in json.loads(link_path.read_text(encoding="utf-8")).get("links") or []:
+            if isinstance(row, list) and row:
+                link_ids.add(str(row[0]))
+        for rec in json.loads(path.read_text(encoding="utf-8")).get("cruises") or []:
+            if isinstance(rec, list) and rec and str(rec[0]) not in link_ids:
+                missing.append(path.stem + " " + str(rec[0]))
+                if len(missing) > 12:
+                    return missing
+    return missing
+
+
 def check_committed() -> int:
     allow = load_allowlist()
     fails = []
@@ -784,6 +907,8 @@ def check_committed() -> int:
                         break
     if index.get("served_gzip_bytes") != served:
         fails.append("served_gzip_bytes " + str(index.get("served_gzip_bytes")) + " != " + str(served))
+    for item in missing_cruise_ids():
+        fails.append("cruise not listed: " + item)
     if fails:
         print("FAIL r2r links")
         for item in fails:
@@ -883,6 +1008,25 @@ def self_test() -> int:
     check("sharp counts", sharp["counts"]["cruises"] == 3 and sharp["counts"]["with_doi"] == 2 and sharp["counts"]["cruises_with_report"] == 1 and sharp["counts"]["named_chiefs"] == 2 and sharp["counts"]["chiefs"] == 1)
     check("chief without a link is counted and not stored", "HRS3" not in by_id and "Only, Chief" not in blob and "orcid.org" not in blob)
     check("name is not a match key", not any(item.get("match") == "name" for item in files.values()))
+    sample = {
+        "schema": SCHEMA,
+        "as_of": "2026-12-08",
+        "note": "Link snapshot only.",
+        "counts": {"cruises": 2},
+        "links": [
+            ["KEEP1", "2020-01-02", [["Cruise report", "https://service.rvdata.us/data/cruise/KEEP1/doc/a.pdf"]], None, [["BCO-DMO", "https://www.bco-dmo.org/deployment/1"]], ["Knox, Robert", "SIO"]],
+        ],
+    }
+    catalog_rows = [
+        ["KEEP1", "Kept cruise", "op_science", "2020-01-02", "2020-01-09", "10.7284/1", "https://www.rvdata.us/search/cruise/KEEP1", "2026-12-04"],
+        ["NEW1", "New cruise", "op_science", "2026-03-10", "2026-05-01", "10.7284/911452", "https://www.rvdata.us/search/cruise/NEW1", "2026-12-04"],
+        ["NEW2", "No doi", "transit", "2026-04-01", "2026-04-02", "", "https://www.rvdata.us/search/cruise/NEW2", "2026-12-04"],
+        ["NEW1", "duplicate", "op_science", "2026-03-10", "2026-05-01", "10.7284/911452", "https://www.rvdata.us/search/cruise/NEW1", "2026-12-04"],
+    ]
+    n_added = fill_doc(sample, catalog_rows, allow)
+    by_fill = {row[0]: row for row in sample["links"]}
+    check("fill keeps the existing row and appends missing cruises", n_added == 2 and by_fill["KEEP1"][2][0][0] == "Cruise report" and by_fill["KEEP1"][5] == ["Knox, Robert", "SIO"] and by_fill["NEW1"] == ["NEW1", "2026-03-10", None, None, [["DOI", "https://doi.org/10.7284/911452"]], None] and by_fill["NEW2"][4] is None and by_fill["NEW2"][5] is None and sample["as_of"] == "2026-12-08" and sample["counts"]["cruises"] == 2)
+    check("fill does not invent a chief or a second copy", "Only, Chief" not in dump(sample) and [row[0] for row in sample["links"]].count("NEW1") == 1)
     moved = [{"status": "matched", "r2r_id": "Cape Hatteras", "vessel_id": "MV-0177", "match": "imo", "candidates": ["MV-0177"], "reason": ""}]
     apply_prior(moved, {"Cape Hatteras": "MV-0178"})
     check("committed cruise ship is not silently replaced", moved[0]["status"] == "ambiguous" and moved[0]["vessel_id"] is None and moved[0]["candidates"] == ["MV-0177", "MV-0178"])
@@ -894,10 +1038,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Import R2R report, award, and repository links.")
     parser.add_argument("--self-test", action="store_true", help="run fixture checks and do not write files or use the network")
     parser.add_argument("--check", action="store_true", help="validate committed link files and do not use the network")
+    parser.add_argument("--fill-cruises", action="store_true", help="list cruises from data/r2r/cruises that the link snapshot omits; no network")
     parser.add_argument("--offline", metavar="DIR", help="read bulk JSON dumps from DIR")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.fill_cruises:
+        return fill_cruises()
     if args.check:
         return check_committed()
     allow = load_allowlist()
