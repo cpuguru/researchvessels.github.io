@@ -8,11 +8,25 @@
   const str=v=>v==null?'':String(v);
   const KIND={manual:'Documentation',calibration:'Calibration',r2r:'R2R'};
   const KIND_ORDER=['manual','calibration','r2r'];
+  /* Optional link.doc. Absent on older rows, so those rows render as before.
+     kind still groups the list. The badge is the visible document type. */
+  const DOC={
+    manual:'Manual',
+    instruction:'Instruction sheet',
+    reference:'Reference',
+    specifications:'Specifications',
+    eol:'End-of-life notice'
+  };
+  const docBadge=i=>{
+    const label=i&&Object.prototype.hasOwnProperty.call(DOC,i.doc)?DOC[i.doc]:'';
+    return label?h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-2 align-middle'},label):null;
+  };
 
   const linkItem=i=>{
     if(!i||!RV.safeUrl(i.url))return null;
     return h('li',{class:'mb-3 rv-man-link'},
       h('a',{href:i.url,class:'fw-semibold'},str(i.title)),
+      docBadge(i),
       i.publisher?h('div',{class:'small'},str(i.publisher)):null,
       i.note?h('div',{class:'small text-body-secondary'},str(i.note)):null,
       /^\d{4}-\d{2}-\d{2}$/.test(str(i.checked))?h('div',{class:'small text-body-secondary'},'Checked ',str(i.checked)):null);

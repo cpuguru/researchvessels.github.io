@@ -1,5 +1,5 @@
 // Manuals and calibration data: schema, category keys, and https URLs.
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
@@ -110,6 +110,66 @@ const ek=all.find(i=>i&&i.url==='https://www.kongsberg.com/what-we-do/ocean-spac
 ok('EK family note does not claim EK60 coverage',!!ek&&!/EK60/.test(ek.note)&&/EK80/.test(ek.note)&&ek.checked==='2026-12-03',ek&&ek.note);
 const added=all.filter(i=>i&&i.checked==='2026-12-14');
 ok('new document links are kind manual and checked 2026-12-14',added.length===31&&added.every(i=>i.kind==='manual'));
+
+const DOCS={manual:'Manual',instruction:'Instruction sheet',reference:'Reference',specifications:'Specifications',eol:'End-of-life notice'};
+const PUB={Sperry:'Sperry Marine',Garmin:'Garmin',Gill:'Gill Instruments',Kongsberg:'Kongsberg',LDEO:'Lamont-Doherty Earth Observatory',RMYoung:'R.M. Young',Vaisala:'Vaisala',WETLabs:'Sea-Bird Scientific',AML:'AML Oceanographic',EE:'E+E Elektronik',Endrun:'EndRun Technologies',Furuno:'Furuno'};
+const ADDED=[
+ {make:'Sperry',model:'MK-37',doc:'eol',cat:'navigation',title:'Sperry MK-37 obsolete products overview',url:'https://www.sperrymarine.com/media/ah1kskpe/sperrymarine-obsolete-products-list-v27-032426.pdf',vessels:['MV-0110','MV-0112','MV-0178','MV-0295','MV-0527','MV-0620','MV-0695','MV-0741','MV-0812','MV-0890','MV-0893','MV-1063','MV-1134']},
+ {make:'Garmin',model:'GPS-17HVS',doc:'specifications',cat:'navigation',title:'Garmin GPS 16/17 Series technical specifications',url:'https://static.garmin.com/pumac/GPS16HVS_TechnicalSpecifications.pdf',vessels:['MV-0560','MV-0695','MV-0890','MV-1134']},
+ {make:'Furuno',model:'DS-80',doc:'manual',cat:'navigation',title:"Furuno DS-80 Doppler speed log operator's manual",url:'https://www.furunousa.com/-/media/sites/furuno/document_library/documents/manuals/public_manuals/ds80_operators_manual.pdf',vessels:['MV-0152','MV-0178','MV-0600']},
+ {make:'Gill',model:'Windsonic',doc:'specifications',cat:'met_package',title:'Gill WindSonic technical specifications',url:'https://gillinstruments.com/products/wind-sensors/windsonic/',vessels:['MV-0110','MV-0295','MV-0312','MV-0893']},
+ {make:'RMYoung',model:'41342',doc:'instruction',cat:'met_package',title:'R.M. Young 41342 platinum temperature probe instruction sheet',url:'https://www.youngusa.com/wp-content/uploads/2008/01/41342-9028c29.pdf',vessels:['MV-0524','MV-0890','MV-0893','MV-0913']},
+ {make:'RMYoung',model:'86106',doc:'manual',cat:'met_package',title:'R.M. Young 86106 ultrasonic anemometer instructions',url:'https://www.youngusa.com/wp-content/uploads/2021/10/86106-90G.pdf',vessels:['MV-0890','MV-0893','MV-0913','MV-1063']},
+ {make:'Vaisala',model:'WXT520',doc:'manual',cat:'met_package',title:"Vaisala Weather Transmitter WXT520 User's Guide",url:'https://www.vaisala.com/sites/default/files/documents/M210906EN-C.pdf',vessels:['MV-0112','MV-0527','MV-0600','MV-0690']},
+ {make:'Vaisala',model:'WXT536',doc:'manual',cat:'met_package',title:'Vaisala WXT530 Series User Guide',url:'https://docs.vaisala.com/r/M211840EN-G/en-US',vessels:['MV-0112','MV-0524','MV-0812','MV-0893']},
+ {make:'EE',model:'HTP201',doc:'manual',cat:'met_package',title:'E+E HTP201 humidity and temperature probe with analogue outputs user manual',url:'https://www.epluse.com/fileadmin/data/product/htp201/BA_HTP201.pdf',vessels:['MV-0890','MV-0893','MV-0913']},
+ {make:'Kongsberg',model:'EM302',doc:'eol',cat:'multibeam',title:'Kongsberg EM 302 enters limited maintenance period',url:'https://www.kongsberg.com/contentassets/7f008d26cb084b718a8378ff293366f4/454606ab_em302_limited_maintenance.pdf',vessels:['MV-0311','MV-0680','MV-0988','MV-1063']},
+ {make:'Kongsberg',model:'EM710',doc:'eol',cat:'multibeam',title:'Kongsberg EM 710 enters limited maintenance period',url:'https://www.kongsberg.com/contentassets/df4faa59d44f4a82b9f04ec54b4edf1a/430415ab_em710_limited-maintanance.pdf',vessels:['MV-0311','MV-0524','MV-0690','MV-0988']},
+ {make:'WETLabs',model:'ECO-FL',doc:'reference',cat:'optics',title:'WET Labs ECO-FL calibration coefficients (Application Note 62)',url:'https://www.seabird.com/hubfs/Resources/Application%20Notes/AN62-ECOCalCoefs.pdf?hsLang=en',vessels:['MV-0312','MV-0560','MV-0677','MV-0789']},
+ {make:'WETLabs',model:'ECO-FLRTD',doc:'reference',cat:'optics',title:'WET Labs ECO-FLRTD calibration coefficients (Application Note 62)',url:'https://www.seabird.com/hubfs/Resources/Application%20Notes/AN62-ECOCalCoefs.pdf?hsLang=en',vessels:['MV-0423','MV-0812','MV-0874','MV-1063']},
+ {make:'Endrun',model:'Sonoma N12',doc:'manual',cat:'time_server',title:'Sonoma N12 Network Time Server, CDMA Synchronized User Manual',url:'https://endruntechnologies.com/pdf/USM3028-0000-000.pdf',vessels:['MV-0893','MV-0913','MV-1063']},
+ {make:'Endrun',model:'Sonoma N12',doc:'manual',cat:'time_server',title:'Sonoma N12 Network Time Server, GPS Synchronized User Manual',url:'https://endruntechnologies.com/pdf/USM3029-0000-000.pdf',vessels:['MV-0893','MV-0913','MV-1063']},
+ {make:'AML',model:'SV Xchange',doc:'eol',cat:'ssv',title:'AML SV Xchange end-of-life notice',url:'https://www.amloceanographic.com/blogs/end-of-life-notice',vessels:['MV-0680','MV-0690','MV-0988']},
+ {make:'LDEO',model:'pCO2',doc:'reference',cat:'pco2',title:'The LDEO Underway System for Surface Water pCO2 Measurements',url:'https://www.ldeo.columbia.edu/res/pi/CO2/carbondioxide/text/LMG18_2_data_report.pdf',vessels:['MV-0398','MV-0560','MV-0600','MV-0677']}
+];
+const fresh=all.filter(i=>i&&i.checked==='2026-12-15');
+ok('17 links checked 2026-12-15',fresh.length===17&&ADDED.length===17);
+const older=all.filter(i=>i&&i.checked!=='2026-12-15');
+ok('older links have no doc, make, or model',older.every(i=>i.doc==null&&i.make==null&&i.model==null));
+ok('renderer badge text is Manual, Instruction sheet, Reference, Specifications, and End-of-life notice',Object.values(DOCS).every(t=>ui.includes(t))&&/badge bg-body-secondary text-body border/.test(ui)&&/hasOwnProperty\.call\(DOC/.test(ui));
+const byCat={};
+(data.categories||[]).forEach(c=>{(c.links||[]).forEach(i=>{if(i&&i.checked==='2026-12-15'){if(!byCat[c.key])byCat[c.key]=[];byCat[c.key].push(i)}})});
+const equip=new Map();
+readdirSync(root+'data/equipment/r2r').filter(f=>f.endsWith('.json')).forEach(f=>{
+  const vid=f.replace(/\.json$/,'');
+  const rows=JSON.parse(readFileSync(root+'data/equipment/r2r/'+f,'utf8'));
+  const items=Array.isArray(rows)?rows:Array.isArray(rows&&rows.items)?rows.items:[];
+  items.forEach(it=>{
+    if(!it||!it.make||!it.model)return;
+    const k=it.make+'\t'+it.model;
+    if(!equip.has(k))equip.set(k,new Set());
+    equip.get(k).add(vid);
+  });
+});
+ADDED.forEach(exp=>{
+  const hit=(byCat[exp.cat]||[]).find(i=>i.url===exp.url&&i.title===exp.title);
+  const ids=equip.get(exp.make+'\t'+exp.model)||new Set();
+  const same=[...ids].sort().join(',')===exp.vessels.slice().sort().join(',');
+  ok(exp.model+' '+exp.doc+' row matches the equipment label',!!hit&&hit.kind==='manual'&&hit.doc===exp.doc&&hit.make===exp.make&&hit.model===exp.model&&hit.publisher===PUB[exp.make]&&same&&!DASH.test(hit.title+hit.note),{title:hit&&hit.title,n:ids.size});
+});
+const wxt=fresh.find(i=>i.model==='WXT536');
+ok('WXT536 row is titled as the WXT530 series guide',!!wxt&&wxt.title==='Vaisala WXT530 Series User Guide'&&!/WXT536 manual/i.test(wxt.title)&&/WXT536/.test(wxt.note));
+const sheet=fresh.find(i=>i.model==='41342');
+ok('41342 row is an instruction sheet',!!sheet&&sheet.doc==='instruction'&&/instruction sheet/i.test(sheet.title));
+const eol=fresh.filter(i=>i.doc==='eol');
+ok('four end-of-life notices are not labeled as manuals',eol.length===4&&eol.every(i=>i.doc==='eol'&&/end-of-life notice, not a manual/.test(i.note)));
+const refs=fresh.filter(i=>i.doc==='reference'||i.doc==='specifications');
+ok('reference and specification rows are not doc manual',refs.length===5&&refs.every(i=>i.doc!=='manual'));
+const manuals=fresh.filter(i=>i.doc==='manual');
+ok('seven rows are manuals',manuals.length===7);
+const sonoma=(byCat.time_server||[]).map(i=>i.title);
+ok('Sonoma CDMA and GPS manuals sit side by side',sonoma.length===2&&/CDMA Synchronized/.test(sonoma[0])&&/GPS Synchronized/.test(sonoma[1])&&/unconfirmed/.test(byCat.time_server[0].note)&&/unconfirmed/.test(byCat.time_server[1].note));
+ok('catalog checked date is 2026-12-15',data.checked==='2026-12-15');
 
 const fails=checks.filter(c=>!c.pass);
 console.log(JSON.stringify(fails,null,1));
