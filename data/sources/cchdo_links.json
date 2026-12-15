@@ -1,0 +1,280 @@
+{
+ "schema": "rv-cchdo-links/1",
+ "source": "CCHDO",
+ "source_url": "https://cchdo.ucsd.edu/",
+ "api": "https://cchdo.ucsd.edu/api/v1/cruise/all",
+ "license": "CC0",
+ "attribution": "Hydrographic data: CCHDO (CC0). A cruise row names a different license when CCHDO does.",
+ "compilation_license": "CC BY 4.0",
+ "compilation_attribution": "Data compiled by Doug White / researchvessels.org.",
+ "checked": "2026-12-15",
+ "note": "GO-SHIP cruises in data/r2r/cruises matched to CCHDO only by an exact R2R cruise id or an exact R2R DOI. Cruise page URLs only. Track lines are not included.",
+ "counts": {
+  "goship": 14,
+  "matched": 13,
+  "unmatched": 1,
+  "date_differences": 2
+ },
+ "links": [
+  {
+   "r2r_id": "MGL2402",
+   "vessel_id": "MV-0600",
+   "expocode": "33H320240201",
+   "url": "https://cchdo.ucsd.edu/cruise/33H320240201",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/910510",
+   "r2r_start": "2024-02-01",
+   "r2r_end": "2024-03-23",
+   "cchdo_start": "2024-02-01",
+   "cchdo_end": "2024-03-23"
+  },
+  {
+   "r2r_id": "MGL2605",
+   "vessel_id": "MV-0600",
+   "expocode": "33H320260511",
+   "url": "https://cchdo.ucsd.edu/cruise/33H320260511",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/911491",
+   "r2r_start": "2026-05-10",
+   "r2r_end": "2026-07-05",
+   "cchdo_start": "2026-05-11",
+   "cchdo_end": "2026-07-05"
+  },
+  {
+   "r2r_id": "NBP1706",
+   "vessel_id": "MV-0677",
+   "expocode": "320620170703",
+   "url": "https://cchdo.ucsd.edu/cruise/320620170703",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/907630",
+   "r2r_start": "2017-07-03",
+   "r2r_end": "2017-08-17",
+   "cchdo_start": "2017-07-03",
+   "cchdo_end": "2017-08-17"
+  },
+  {
+   "r2r_id": "NBP1707",
+   "vessel_id": "MV-0677",
+   "expocode": "320620170820",
+   "url": "https://cchdo.ucsd.edu/cruise/320620170820",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/907631",
+   "r2r_start": "2017-08-20",
+   "r2r_end": "2017-09-30",
+   "cchdo_start": "2017-08-20",
+   "cchdo_end": "2017-09-30"
+  },
+  {
+   "r2r_id": "NBP1802",
+   "vessel_id": "MV-0677",
+   "expocode": "320620180309",
+   "url": "https://cchdo.ucsd.edu/cruise/320620180309",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/907943",
+   "r2r_start": "2018-03-09",
+   "r2r_end": "2018-05-14",
+   "cchdo_start": "2018-03-09",
+   "cchdo_end": "2018-05-14"
+  },
+  {
+   "r2r_id": "RR1603",
+   "vessel_id": "MV-0893",
+   "expocode": "33RR20160208",
+   "url": "https://cchdo.ucsd.edu/cruise/33RR20160208",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/906649",
+   "r2r_start": "2016-02-08",
+   "r2r_end": "2016-03-16",
+   "cchdo_start": "2016-02-08",
+   "cchdo_end": "2016-03-16"
+  },
+  {
+   "r2r_id": "RR2204",
+   "vessel_id": "MV-0893",
+   "expocode": "33RR20220430",
+   "url": "https://cchdo.ucsd.edu/cruise/33RR20220430",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/909546",
+   "r2r_start": "2022-04-30",
+   "r2r_end": "2022-06-10",
+   "cchdo_start": "2022-04-30",
+   "cchdo_end": "2022-06-10"
+  },
+  {
+   "r2r_id": "RR2205",
+   "vessel_id": "MV-0893",
+   "expocode": "33RR20220613",
+   "url": "https://cchdo.ucsd.edu/cruise/33RR20220613",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/909668",
+   "r2r_start": "2022-06-13",
+   "r2r_end": "2022-07-16",
+   "cchdo_start": "2022-06-13",
+   "cchdo_end": "2022-07-16"
+  },
+  {
+   "r2r_id": "RR2308",
+   "vessel_id": "MV-0893",
+   "expocode": "33RR20230722",
+   "url": "https://cchdo.ucsd.edu/cruise/33RR20230722",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/910409",
+   "r2r_start": "2023-07-22",
+   "r2r_end": "2023-09-14",
+   "cchdo_start": "2023-07-22",
+   "cchdo_end": "2023-09-14"
+  },
+  {
+   "r2r_id": "TN389",
+   "vessel_id": "MV-1063",
+   "expocode": "325020210316",
+   "url": "https://cchdo.ucsd.edu/cruise/325020210316",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/909397",
+   "r2r_start": "2021-03-16",
+   "r2r_end": "2021-04-16",
+   "cchdo_start": "2021-03-16",
+   "cchdo_end": "2021-04-16"
+  },
+  {
+   "r2r_id": "TN390",
+   "vessel_id": "MV-1063",
+   "expocode": "325020210420",
+   "url": "https://cchdo.ucsd.edu/cruise/325020210420",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/909400",
+   "r2r_start": "2021-04-20",
+   "r2r_end": "2021-05-17",
+   "cchdo_start": "2021-04-20",
+   "cchdo_end": "2021-05-16"
+  },
+  {
+   "r2r_id": "TN430",
+   "vessel_id": "MV-1063",
+   "expocode": "325020240221",
+   "url": "https://cchdo.ucsd.edu/cruise/325020240221",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/910578",
+   "r2r_start": "2024-02-21",
+   "r2r_end": "2024-04-01",
+   "cchdo_start": "2024-02-21",
+   "cchdo_end": "2024-04-01"
+  },
+  {
+   "r2r_id": "TN443",
+   "vessel_id": "MV-1063",
+   "expocode": "325020250321",
+   "url": "https://cchdo.ucsd.edu/cruise/325020250321",
+   "license": "CC0",
+   "license_source": "cchdo_default",
+   "checked": "2026-12-15",
+   "matched_by": [
+    "r2r_id",
+    "doi"
+   ],
+   "doi": "10.7284/910868",
+   "r2r_start": "2025-03-21",
+   "r2r_end": "2025-04-27",
+   "cchdo_start": "2025-03-21",
+   "cchdo_end": "2025-04-27"
+  }
+ ],
+ "unmatched": [
+  {
+   "r2r_id": "RR2602",
+   "vessel_id": "MV-0893",
+   "doi": "10.7284/911452",
+   "r2r_start": "2026-03-10",
+   "r2r_end": "2026-05-01",
+   "reason": "No CCHDO cruise lists this R2R cruise id or this DOI."
+  }
+ ],
+ "date_differences": [
+  {
+   "r2r_id": "MGL2605",
+   "vessel_id": "MV-0600",
+   "field": "start",
+   "r2r": "2026-05-10",
+   "cchdo": "2026-05-11"
+  },
+  {
+   "r2r_id": "TN390",
+   "vessel_id": "MV-1063",
+   "field": "end",
+   "r2r": "2021-05-17",
+   "cchdo": "2021-05-16"
+  }
+ ]
+}

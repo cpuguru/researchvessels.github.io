@@ -167,17 +167,22 @@
     const y1 = counts.last_year == null ? "" : String(counts.last_year);
     const span = y0 && y1 ? (y0 + " to " + y1) : "";
     const tbody = h("tbody");
+    const cchdoCite = window.RV_CCHDO ? RV_CCHDO.creditNode() : null;
+    if (cchdoCite) cchdoCite.hidden = true;
     const draw = (year) => {
       const shown = rows.filter((row) => !year || String(row.dep || "").startsWith(year));
       tbody.replaceChildren(...shown.map((row) => {
         const cruiseHref = allowUrl(CRUISE_PAGE + encodeURIComponent(row.id));
         const also = window.RV_JASADCP ? RV_JASADCP.alsoJasadcp(row.id) : [];
+        const linkCells = cells(row);
+        if (window.RV_CCHDO) RV_CCHDO.attach(linkCells[2], row.id);
         return h("tr", {"data-cid": row.id},
           h("td", {class: "text-nowrap"}, cruiseHref ? h("a", {href: cruiseHref, rel: "noopener", class: "fw-semibold"}, row.id) : row.id, also.length ? h("div", {}, also) : null),
           h("td", {class: "text-nowrap small"}, row.dep || ""),
           chiefCell(row, "", ""),
-          cells(row)[0], cells(row)[1], cells(row)[2]);
+          linkCells[0], linkCells[1], linkCells[2]);
       }));
+      if (cchdoCite && window.RV_CCHDO) RV_CCHDO.fillCredit(cchdoCite, shown.map((row) => row.id));
     };
     const years = [];
     rows.forEach((row) => {
@@ -203,6 +208,7 @@
             h("thead", {class: "table-light"}, h("tr", {},
               ["Cruise", "Depart", "Chief scientist", "Report", "Award", "Data repository"].map((label) => h("th", {scope: "col"}, label)))),
             tbody)))),
+      cchdoCite,
       h("p", {class: "small text-body-secondary mb-0 mt-2"},
         "Data: ", h("a", {href: "https://www.rvdata.us/", rel: "noopener"}, "Rolling Deck to Repository (R2R)"),
         ", CC0. Snapshot as of ", String(doc.as_of || "unknown"), ".")));

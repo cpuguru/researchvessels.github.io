@@ -21,6 +21,7 @@ python3 tools/import_jasadcp_tracks.py --self-test || { echo "jasadcp track self
 python3 tools/id_crosswalk.py --self-test || { echo "id crosswalk self-test failed"; exit 1; }
 python3 tools/import_r2r_cruises.py --self-test || { echo "r2r cruise self-test failed"; exit 1; }
 python3 tools/import_r2r_links.py --self-test && python3 tools/import_r2r_links.py --check || { echo "r2r link self-test failed"; exit 1; }
+python3 tools/import_cchdo_links.py --self-test && python3 tools/import_cchdo_links.py --check || { echo "cchdo link self-test failed"; exit 1; }
 python3 tools/join_r2r_cruises.py --self-test && python3 tools/join_r2r_cruises.py --check || { echo "r2r cruise join check failed"; exit 1; }
 python3 tools/legacy_match.py --self-test || { echo "legacy match self-test failed"; exit 1; }
 python3 tools/fill_legacy_pi.py --self-test && python3 tools/fill_legacy_pi.py --check || { echo "legacy PI fill check failed"; exit 1; }
@@ -118,6 +119,7 @@ run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
 run r2r_cruises_test timeout 120 node tests/r2r_cruises_test.mjs
 run r2r_links_test BASE=$B timeout 180 node tests/r2r_links_test.mjs
+run cchdo_links_test BASE=$B timeout 180 node tests/cchdo_links_test.mjs
 run r2r_cruise_join_test BASE=$B timeout 180 node tests/r2r_cruise_join_test.mjs
 run legacy_pi_backfill_test timeout 120 node tests/legacy_pi_backfill_test.mjs
 run legacy_import_sched_test timeout 120 node tests/legacy_import_sched_test.mjs
