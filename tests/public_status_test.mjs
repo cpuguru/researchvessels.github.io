@@ -81,11 +81,30 @@ ok('every record has status, legacy_status, status_date, and status_source',fiel
 ok('legacy_status keeps the old vocabulary',legacyOk&&legacyCounts.active===1281&&legacyCounts['out of service']===265&&legacyCounts['under construction']===4&&legacyCounts.null===10,legacyCounts);
 ok('download status matches the overlay, and the six with no overlay use normStatus',matchOk&&NO_OVERLAY.every(id=>vessels.find(v=>v.id===id).status==='Unconfirmed'&&vessels.find(v=>v.id===id).legacy_status==='active'),{bad,statusCounts});
 ok('reviewed counts are the overlay plus six Unconfirmed',
-  statusCounts.Active===24&&statusCounts.Listed===463&&statusCounts.Probable===undefined
+  statusCounts.Active===23&&statusCounts.Listed===463&&statusCounts.Probable===undefined
   &&statusCounts.Dormant===1&&statusCounts.Unconfirmed===794
-  &&statusCounts['Under Construction']===4&&statusCounts.Retired===274,statusCounts);
+  &&statusCounts['Under Construction']===5&&statusCounts.Retired===274,statusCounts);
 
 const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
+ok('Taani is Under Construction from the Oregon State University page, without the Rachel Carson MFP row',
+  by['MV-1043'].name==='Taani'&&by['MV-1043'].legacy_status==='active'&&by['MV-1043'].status==='Under Construction'
+  &&by['MV-1043'].status_date==='2026-12-15'&&by['MV-1043'].status_source==="Oregon State University: R/V Taani"
+  &&rows['MV-1043'].status==='Under Construction'
+  &&rows['MV-1043'].status_basis==="Oregon State University's R/V Taani page says it is currently under construction. Delivery is estimated for late 2026, with funded science operations planned for 2028."
+  &&rows['MV-1043'].status_url==='https://marineops.oregonstate.edu/rv-taani'
+  &&!/4720|Endeavour/.test(rows['MV-1043'].status_basis));
+ok('Blue Heron and Savannah stay Active on recorded UNOLS MFP departures',
+  by['MV-0152'].name==='Blue Heron'&&by['MV-0152'].status==='Active'
+  &&by['MV-0152'].status_date==='2026-12-15'
+  &&by['MV-0152'].status_source==='UNOLS vessel schedules (Marine Facilities Planning)'
+  &&rows['MV-0152'].status_basis==='UNOLS MFP records BH26-20 (MNDNR 2026 Survey) departing Duluth on 2026-10-20.'
+  &&rows['MV-0152'].status_url==='https://www.mfp.us/programme/gridtimeline'
+  &&by['MV-0923'].name==='Savannah'&&by['MV-0923'].status==='Active'
+  &&by['MV-0923'].status_date==='2026-12-15'
+  &&rows['MV-0923'].status_basis==='UNOLS MFP records TEAL-SHIPS 6 departing Savannah on 2026-12-04.'
+  &&rows['MV-0923'].status_source==='UNOLS vessel schedules (Marine Facilities Planning)'
+  &&rows['MV-0923'].status_url==='https://www.mfp.us/programme/gridtimeline'
+  &&!DASH.test(rows['MV-1043'].status_basis+rows['MV-0152'].status_basis+rows['MV-0923'].status_basis));
 ok('MV-0423 Hugh R. Sharp is Active with the overlay date and the old active value',
   by['MV-0423'].name==='Hugh R. Sharp'&&by['MV-0423'].legacy_status==='active'&&by['MV-0423'].status==='Active'
   &&by['MV-0423'].status_date==='2026-12-14'&&by['MV-0423'].status_source==='R2R cruise catalog (CC0)'

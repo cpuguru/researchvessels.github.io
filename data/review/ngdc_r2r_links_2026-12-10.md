@@ -98,3 +98,13 @@ All of these are in `data/r2r.js`. They were not sent to the Wayback availabilit
 | HTTP 404 | http://www.esrl.noaa.gov/psd/calwater/ | MV-0894 Ronald H. Brown RB1501 |
 
 `https://psl.noaa.gov/calwater/` was checked because ESRL PSD moved to PSL. It returned HTTP 404, so it is not a verified replacement for the CalWater row.
+
+## Applied 2026-12-15
+
+All 28 `www.ngdc.noaa.gov/geosamples-api/` links in the table above returned HTTP 404 on 2026-12-15. Two were replaced by exact cruise-ID matched NCEI IMLGS tables. 26 were removed because replacements were only plausible (Atlantis II prefix ambiguity) or dataset-level. AE0801 to AE0805 now have no data link. Every other link on these cruises was left as stored.
+
+| Cruise | Action | URL |
+| --- | --- | --- |
+| 7TOW05WT | Replaced. Label: IMLGS sample records for this cruise. | https://www.ncei.noaa.gov/erddap/tabledap/IMLGS_Marine_Geology.htmlTable?CRUISE_NAME,PLATFORM,SAMPLE,BEGIN_DATE,DEVICE,latitude,longitude&CRUISE_NAME=%227-TOW%22&SAMPLE=~%227TOW05WT-.*%22 |
+| 7TOW06WT | Replaced. Label: IMLGS sample records for this cruise. | https://www.ncei.noaa.gov/erddap/tabledap/IMLGS_Marine_Geology.htmlTable?CRUISE_NAME,PLATFORM,SAMPLE,BEGIN_DATE,DEVICE,latitude,longitude&CRUISE_NAME=%227-TOW%22&SAMPLE=~%227TOW06WT-.*%22 |
+| The other 26 | Removed. | |

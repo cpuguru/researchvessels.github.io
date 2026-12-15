@@ -93,6 +93,25 @@ NOTE = (
     "maintenance, shipyard, standby, and in-port science days were left out. Retired and Under "
     "Construction records were kept. A ship that was already Active stayed Active."
 )
+REVIEW_DATE = "2026-12-15"
+REVIEW_MARK = "2026-12-15: Taani (MV-1043) set to Under Construction"
+TAANI_URL = "https://marineops.oregonstate.edu/rv-taani"
+TAANI_SOURCE = "Oregon State University: R/V Taani"
+TAANI_BASIS = (
+    "Oregon State University's R/V Taani page says it is currently under construction. "
+    "Delivery is estimated for late 2026, with funded science operations planned for 2028."
+)
+MFP_URL = "https://www.mfp.us/programme/gridtimeline"
+BLUE_HERON_BASIS = "UNOLS MFP records BH26-20 (MNDNR 2026 Survey) departing Duluth on 2026-10-20."
+SAVANNAH_BASIS = "UNOLS MFP records TEAL-SHIPS 6 departing Savannah on 2026-12-04."
+REVIEW_NOTE = (
+    "2026-12-15: Taani (MV-1043) set to Under Construction from Oregon State University's "
+    "R/V Taani page (delivery estimated for late 2026, funded science operations planned for 2028). "
+    "The Active basis that cited UNOLS MFP row 4720 (Endeavour EXTEND) was removed because that row "
+    "is RV Rachel Carson. Blue Heron (MV-0152) stays Active from a recorded UNOLS MFP departure: "
+    "BH26-20 (MNDNR 2026 Survey), Duluth, 2026-10-20. Savannah (MV-0923) stays Active from a recorded "
+    "UNOLS MFP departure: TEAL-SHIPS 6, Savannah, 2026-12-04."
+)
 JS_HEADER = (
     "/* Generated from data/vessel_status.json so pages work when opened from disk (file://).\n"
     "   License: CC BY 4.0. Attribution: Data compiled by Doug White / researchvessels.org. */\n"
@@ -602,10 +621,55 @@ def dumps_js(doc: dict) -> str:
     return JS_HEADER + JS_ASSIGN + body + "\n"
 
 
+def apply_reviewed(doc: dict) -> None:
+    """Owner corrections from 2026-12-15. These outrank the automatic schedule pass.
+
+    Taani's stored MFP row 4720 is Endeavour EXTEND on RV Rachel Carson, so that
+    row must not keep Taani Active. Blue Heron and Savannah stay Active, and a
+    schedule-only basis is replaced by the recorded departure Doug approved.
+    A catalog cruise basis on those two ships is left as the dated-use pass wrote it.
+    """
+    vessels = doc.get("vessels")
+    if not isinstance(vessels, dict):
+        raise ValueError("vessel_status.json vessels must be an object")
+    taani = vessels.get("MV-1043")
+    if not isinstance(taani, dict):
+        raise ValueError("MV-1043 missing from vessel status")
+    taani["status"] = "Under Construction"
+    taani["status_basis"] = TAANI_BASIS
+    taani["status_date"] = REVIEW_DATE
+    taani["status_source"] = TAANI_SOURCE
+    place_url(taani, TAANI_URL)
+    departures = (
+        ("MV-0152", BLUE_HERON_BASIS),
+        ("MV-0923", SAVANNAH_BASIS),
+    )
+    for vessel_id, basis in departures:
+        rec = vessels.get(vessel_id)
+        if not isinstance(rec, dict):
+            raise ValueError(vessel_id + " missing from vessel status")
+        current = str(rec.get("status_basis") or "")
+        schedule_only = current.startswith("Scheduled:") or current == basis
+        if rec.get("status") == "Active" and schedule_only and rec.get("status_source") in (None, UNOLS_LABEL, ""):
+            rec["status"] = "Active"
+            rec["status_basis"] = basis
+            rec["status_date"] = REVIEW_DATE
+            rec["status_source"] = UNOLS_LABEL
+            place_url(rec, MFP_URL)
+    note = str(doc.get("note") or "")
+    if REVIEW_MARK in note:
+        note = note.split(REVIEW_MARK, 1)[0].rstrip()
+    doc["note"] = (note + " " + REVIEW_NOTE).strip()
+    for text in (TAANI_BASIS, BLUE_HERON_BASIS, SAVANNAH_BASIS, REVIEW_NOTE):
+        if any(mark in text for mark in DASHES):
+            raise ValueError("reviewed status text contains a dash that is not a hyphen")
+
+
 def build(root: Path) -> tuple:
     doc = load_json(root / "data" / "vessel_status.json")
     best, notes, legacy, names, excludes = collect(root)
     summary = apply_evidence(doc, best)
+    apply_reviewed(doc)
     summary["ambiguous_schedule_names"] = notes
     summary["legacy_held"] = legacy
     summary["names"] = {row["id"]: names.get(row["id"], "") for row in summary["upgraded"] + summary["refreshed"]}
@@ -830,10 +894,53 @@ def self_test() -> int:
         check("live upgraded bases have no en dash", all("\u2013" not in row["basis"] and "\u2014" not in row["basis"] for row in live["upgraded"] + live["refreshed"]))
         taani = copy["vessels"]["MV-1043"]
         check(
-            "taani schedule basis is hedged",
-            taani.get("status") == "Active"
-            and taani.get("status_basis") == "Scheduled: Endeavour EXTEND (mfp:unols:4720) on the UNOLS schedule, starting 2026-06-15."
-            and "started" not in taani.get("status_basis", ""),
+            "taani under construction stays frozen against the misassigned schedule row",
+            taani.get("status") == "Under Construction"
+            and taani.get("status_basis") == TAANI_BASIS
+            and "4720" not in (taani.get("status_basis") or "")
+            and "Endeavour" not in (taani.get("status_basis") or "")
+            and taani.get("status_url") == TAANI_URL
+            and taani.get("status_date") == REVIEW_DATE
+            and taani.get("status_source") == TAANI_SOURCE,
+        )
+        reviewed = json.loads(json.dumps(fresh))
+        reviewed["vessels"]["MV-1043"]["status"] = "Active"
+        reviewed["vessels"]["MV-1043"]["status_basis"] = "Scheduled: Endeavour EXTEND (mfp:unols:4720) on the UNOLS schedule, starting 2026-06-15."
+        reviewed["vessels"]["MV-1043"]["status_source"] = UNOLS_LABEL
+        reviewed["vessels"]["MV-0152"]["status_basis"] = "Scheduled: Met Buoy Recovery (mfp:unols:6544) on the UNOLS schedule, starting 2026-10-27."
+        reviewed["vessels"]["MV-0152"]["status_source"] = UNOLS_LABEL
+        reviewed["vessels"]["MV-0923"]["status_basis"] = "Scheduled: mfp:unols:2026-11-13:MV-0923:cruise on the UNOLS schedule, starting 2026-11-13."
+        reviewed["vessels"]["MV-0923"]["status_source"] = UNOLS_LABEL
+        catalog_kept = "R2R cruise BH1 (Survey) started 2026-10-20 (R2R cruise catalog (CC0))."
+        untouched = json.loads(json.dumps(reviewed))
+        untouched["vessels"]["MV-0152"]["status_basis"] = catalog_kept
+        untouched["vessels"]["MV-0152"]["status_source"] = R2R_LABEL
+        apply_reviewed(reviewed)
+        apply_reviewed(untouched)
+        check(
+            "reviewed departure bases replace schedule-only wording",
+            reviewed["vessels"]["MV-1043"]["status"] == "Under Construction"
+            and reviewed["vessels"]["MV-1043"]["status_basis"] == TAANI_BASIS
+            and reviewed["vessels"]["MV-0152"]["status"] == "Active"
+            and reviewed["vessels"]["MV-0152"]["status_basis"] == BLUE_HERON_BASIS
+            and reviewed["vessels"]["MV-0152"]["status_source"] == UNOLS_LABEL
+            and reviewed["vessels"]["MV-0152"]["status_url"] == MFP_URL
+            and reviewed["vessels"]["MV-0152"]["status_date"] == REVIEW_DATE
+            and reviewed["vessels"]["MV-0923"]["status"] == "Active"
+            and reviewed["vessels"]["MV-0923"]["status_basis"] == SAVANNAH_BASIS
+            and reviewed["vessels"]["MV-0923"]["status_source"] == UNOLS_LABEL
+            and "started" not in reviewed["vessels"]["MV-0152"]["status_basis"]
+            and "started" not in reviewed["vessels"]["MV-0923"]["status_basis"],
+        )
+        check(
+            "a catalog cruise basis is not replaced by the departure sentence",
+            untouched["vessels"]["MV-0152"]["status_basis"] == catalog_kept
+            and untouched["vessels"]["MV-0152"]["status_source"] == R2R_LABEL
+            and untouched["vessels"]["MV-0923"]["status_basis"] == SAVANNAH_BASIS,
+        )
+        check(
+            "reviewed note records the 2026-12-15 correction once",
+            reviewed["note"].count(REVIEW_MARK) == 1 and "4720" in reviewed["note"],
         )
         schedule_bases = [
             rec.get("status_basis") or ""

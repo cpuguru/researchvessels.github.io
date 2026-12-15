@@ -34,10 +34,10 @@
   "cruises_with_doi": 10259,
   "cruises_with_report": 647,
   "cruises_with_award": 1932,
-  "cruises_with_data": 2483,
+  "cruises_with_data": 2478,
   "report_links": 898,
   "award_links": 2531,
-  "data_links": 3453,
+  "data_links": 3427,
   "chiefs": 4037,
   "named_chiefs": 9307,
   "stored_r2r_id_conflicts": 0
@@ -61,7 +61,7 @@
   "walrus.wr.usgs.gov": 2,
   "www.bco-dmo.org": 168,
   "www.marine-geo.org": 300,
-  "www.ngdc.noaa.gov": 28,
+  "www.ncei.noaa.gov": 2,
   "www.nsf.gov": 2531,
   "www.usap-dc.org": 113
  },
@@ -122,10 +122,10 @@
    "last_year": 2026,
    "cruises_with_report": 0,
    "cruises_with_award": 338,
-   "cruises_with_data": 74,
+   "cruises_with_data": 69,
    "report_links": 0,
    "award_links": 518,
-   "data_links": 74,
+   "data_links": 69,
    "chiefs": 360,
    "named_chiefs": 533
   },
@@ -167,7 +167,7 @@
    "cruises_with_data": 14,
    "report_links": 2,
    "award_links": 0,
-   "data_links": 42,
+   "data_links": 28,
    "chiefs": 14,
    "named_chiefs": 14
   },
@@ -839,7 +839,7 @@
    "cruises_with_data": 184,
    "report_links": 12,
    "award_links": 89,
-   "data_links": 318,
+   "data_links": 316,
    "chiefs": 197,
    "named_chiefs": 320
   },
@@ -965,7 +965,7 @@
    "cruises_with_data": 212,
    "report_links": 0,
    "award_links": 0,
-   "data_links": 492,
+   "data_links": 487,
    "chiefs": 207,
    "named_chiefs": 210
   },
@@ -1117,5 +1117,5 @@
    "named_chiefs": 2
   }
  },
- "served_gzip_bytes": 218023
+ "served_gzip_bytes": 217855
 }
