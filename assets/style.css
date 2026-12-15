@@ -139,6 +139,8 @@ tr.rv-trk-row{cursor:pointer}
 .rv-pagemenu{position:sticky;top:56px;z-index:1015;background:var(--bs-tertiary-bg);border-bottom:1px solid var(--bs-border-color);margin:0 0 1rem;padding:.25rem 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .rv-pagemenu .nav-link{white-space:nowrap}
 .rv-anchor,#legacy-cruises,#r2rcr-h,#submit,#specform-op-body{scroll-margin-top:112px}
+/* About lineage anchor clears the sticky navbar (about 56px) */
+#lineage{scroll-margin-top:4.75rem}
 /* Unconfirmed = unverified: outlined, not a filled "active" colour */
 .badge.rv-unverified{font-weight:500}
 .rv-raw-id{font-size:.75rem}
