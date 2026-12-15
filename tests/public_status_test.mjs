@@ -88,7 +88,7 @@ ok('reviewed counts are the overlay plus six Unconfirmed',
 const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
 ok('MV-0423 Hugh R. Sharp is Active with the overlay date and the old active value',
   by['MV-0423'].name==='Hugh R. Sharp'&&by['MV-0423'].legacy_status==='active'&&by['MV-0423'].status==='Active'
-  &&by['MV-0423'].status_date==='2026-12-14'&&by['MV-0423'].status_source==='UNOLS vessel schedules (Marine Facilities Planning)'
+  &&by['MV-0423'].status_date==='2026-12-14'&&by['MV-0423'].status_source==='R2R cruise catalog (CC0)'
   &&by['MV-0423'].imo==='9388443');
 ok('MV-0001 stays out of service in legacy_status and is Retired',
   by['MV-0001'].legacy_status==='out of service'&&by['MV-0001'].status==='Retired'&&by['MV-0001'].status_date==null);

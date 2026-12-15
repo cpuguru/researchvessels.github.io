@@ -9,10 +9,17 @@ Reads data/vessel_status.json and four local sources:
 - UNOLS rows in data/sources/schedules/mfp_entries.json (id contains :unols:)
 - data/cruises.json
 
-A qualifying cruise or transit started on or after 2025-12-14 and on or
-before 2026-12-14. Planned and cancelled rows do not count. Maintenance,
-shipyard, standby, port periods, and in-port science days do not count.
-The check date is 2026-12-14.
+A qualifying R2R or DataCite cruise or transit started on or after
+2025-12-14 and on or before 2026-12-14. A UNOLS schedule row counts only
+when its scheduled start is already in that same window. A start after
+2026-12-14 does not count. Schedule wording says the cruise was scheduled.
+It does not say the cruise was observed. When a ship has both a catalog
+cruise and a schedule row, the catalog cruise is the basis. A schedule
+row is used only when the published ship name matches exactly one
+directory record, and that record is the stored vessel id. Planned and
+cancelled rows do not count. Maintenance, shipyard, standby, port
+periods, and in-port science days do not count. The check date is
+2026-12-14.
 
 Retired and Under Construction stay as they are. This script never writes
 a lower status than the one already stored. Ships with no qualifying cruise
@@ -76,11 +83,15 @@ NOTE_MARK = "2026-12-14: Dated use was checked"
 NOTE = (
     "2026-12-14: Dated use was checked in the R2R cruise catalog (CC0, snapshot 2026-12-04), "
     "DataCite rows in data/sources/schedules/datacite_entries.json (retrieved 2026-12-14, "
-    "with datacite_excludes.json), UNOLS Marine Facilities Planning rows (retrieved 2026-12-14), "
-    "and data/cruises.json. A ship is Active when a cruise or transit started on or after "
-    "2025-12-14 and on or before 2026-12-14. Planned rows, cancelled rows, maintenance, shipyard, "
-    "standby, and in-port science days were left out of that test. Retired and Under Construction "
-    "records were kept. A ship that was already Active stayed Active."
+    "with datacite_excludes.json), and data/cruises.json. A ship is Active from those records "
+    "when a cruise or transit started on or after 2025-12-14 and on or before 2026-12-14. "
+    "UNOLS Marine Facilities Planning rows whose scheduled start is in that same window also "
+    "count, by a policy decision on 2026-12-14. The schedule basis says the cruise was scheduled, "
+    "not that it was observed. A scheduled start after 2026-12-14 is ignored. When a ship has both "
+    "a catalog cruise and a schedule row, the catalog cruise is the basis. A schedule name that "
+    "matches more than one hull, or no hull, is not used. Planned rows, cancelled rows, "
+    "maintenance, shipyard, standby, and in-port science days were left out. Retired and Under "
+    "Construction records were kept. A ship that was already Active stayed Active."
 )
 JS_HEADER = (
     "/* Generated from data/vessel_status.json so pages work when opened from disk (file://).\n"
@@ -122,9 +133,11 @@ class Evidence:
     url: str
 
     def rank(self) -> tuple:
+        # Catalog cruises outrank a schedule row even when the schedule date is later.
+        catalog = 1 if self.source in ("r2r", "datacite") else 0
         science = 0 if self.kind == "transit" else 1
         src = {"r2r": 3, "unols": 2, "datacite": 1, "cruises": 0}[self.source]
-        return (self.start, science, src, self.cruise_id)
+        return (catalog, self.start, science, src, self.cruise_id)
 
 
 def load_json(path: Path):
@@ -163,19 +176,24 @@ def https_url(url: str) -> str:
 
 
 def basis_text(ev: Evidence) -> str:
-    kind = "transit" if ev.kind == "transit" else "cruise"
-    if ev.source == "r2r":
-        lead = "R2R " + kind + " " + ev.cruise_id
-    elif ev.source == "unols":
-        lead = "UNOLS " + kind + " " + ev.cruise_id
-    elif ev.source == "datacite":
-        lead = "DataCite cruise " + ev.cruise_id
+    if ev.kind == "schedule" or ev.source == "unols":
+        title = clean_title(ev.title)
+        label = title + " (" + ev.cruise_id + ")" if title else ev.cruise_id
+        text = "Scheduled: " + label + " on the UNOLS schedule, starting " + ev.start.isoformat() + "."
     else:
-        lead = "Legacy cruise " + ev.cruise_id
-    title = clean_title(ev.title)
-    if title:
-        lead += " (" + title + ")"
-    text = lead + " started " + ev.start.isoformat() + " (" + ev.source_label + ")."
+        kind = "transit" if ev.kind == "transit" else "cruise"
+        if ev.source == "r2r":
+            lead = "R2R " + kind + " " + ev.cruise_id
+        elif ev.source == "datacite":
+            lead = "DataCite cruise " + ev.cruise_id
+        else:
+            lead = "Legacy cruise " + ev.cruise_id
+        title = clean_title(ev.title)
+        if title:
+            lead += " (" + title + ")"
+        text = lead + " started " + ev.start.isoformat() + " (" + ev.source_label + ")."
+    if "started" in text and (ev.kind == "schedule" or ev.source == "unols"):
+        raise ValueError("schedule basis must not say started: " + ev.cruise_id)
     if any(mark in text for mark in DASHES):
         raise ValueError("status basis contains a dash that is not a hyphen: " + ev.cruise_id)
     return text
@@ -221,7 +239,17 @@ def skip_title(title: str) -> bool:
     return " ".join(str(title or "").split()).casefold() == SKIP_TITLE
 
 
-def from_unols_entries(entries: list) -> list:
+def name_matches_vessel(printed: str, vessel_id: str, by_name: dict | None) -> bool:
+    """True when by_name is omitted, or the published name hits only this vessel."""
+    if by_name is None:
+        return True
+    if not isinstance(vessel_id, str):
+        return False
+    hits = by_name.get(norm_ship_name(printed), [])
+    return hits == [vessel_id]
+
+
+def from_unols_entries(entries: list, by_name: dict | None = None) -> list:
     found = []
     for entry in entries or []:
         if not isinstance(entry, dict):
@@ -237,6 +265,8 @@ def from_unols_entries(entries: list) -> list:
         if skip_title(entry.get("title") or ""):
             continue
         asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+        if not name_matches_vessel(str(asset.get("name_as_published") or ""), asset.get("id"), by_name):
+            continue
         source = entry.get("source") if isinstance(entry.get("source"), dict) else {}
         consider(
             found,
@@ -244,7 +274,7 @@ def from_unols_entries(entries: list) -> list:
             entry.get("start"),
             eid,
             entry.get("title") or "",
-            kind,
+            "schedule",
             "unols",
             UNOLS_LABEL,
             source.get("url") or "",
@@ -382,7 +412,7 @@ def apply_evidence(doc: dict, best: dict) -> dict:
             "cruise_id": ev.cruise_id,
             "title": clean_title(ev.title),
             "start": ev.start.isoformat(),
-            "kind": "transit" if ev.kind == "transit" else "cruise",
+            "kind": ev.kind,
             "source": ev.source_label,
             "basis": basis,
         }
@@ -392,7 +422,10 @@ def apply_evidence(doc: dict, best: dict) -> dict:
         else:
             upgraded.append(row)
     note = str(doc.get("note") or "").rstrip()
-    if NOTE_MARK not in note:
+    if NOTE_MARK in note:
+        head = note.split(NOTE_MARK, 1)[0].rstrip()
+        doc["note"] = (head + " " + NOTE).strip()
+    else:
         doc["note"] = (note + " " + NOTE).strip()
     doc["generated"] = CHECK.isoformat()
     after = {}
@@ -546,10 +579,11 @@ def collect(root: Path) -> tuple:
     datacite = load_json(root / "data" / "sources" / "schedules" / "datacite_entries.json")
     found.extend(from_datacite_entries(datacite.get("entries") or [], excludes))
     mfp = load_json(root / "data" / "sources" / "schedules" / "mfp_entries.json")
-    found.extend(from_unols_entries(mfp.get("entries") or []))
+    vessels = load_json(root / "data" / "vessels.json")
+    by_name = name_index(vessels)
+    found.extend(from_unols_entries(mfp.get("entries") or [], by_name))
     cruises = load_json(root / "data" / "cruises.json")
     found.extend(from_cruises(cruises))
-    vessels = load_json(root / "data" / "vessels.json")
     names = {rec.get("id"): rec.get("name") or "" for rec in vessels if isinstance(rec, dict)}
     notes = mfp_name_notes(mfp, name_index(vessels), names)
     legacy = []
@@ -593,15 +627,19 @@ def format_report(summary: dict) -> str:
     lines.append("upgraded: " + str(len(summary["upgraded"])))
     for row in summary["upgraded"]:
         lines.append(
-            "  {id} {name} was {previous}; {kind} {cruise_id} started {start}; {source}".format(
-                name=summary["names"].get(row["id"], ""), **row
+            "  {id} {name} was {previous}; {kind} {cruise_id} {verb} {start}; {source}".format(
+                name=summary["names"].get(row["id"], ""),
+                verb="starting" if row["kind"] == "schedule" else "started",
+                **row,
             )
         )
     lines.append("refreshed Active: " + str(len(summary["refreshed"])))
     for row in summary["refreshed"]:
         lines.append(
-            "  {id} {name}; {kind} {cruise_id} started {start}; {source}".format(
-                name=summary["names"].get(row["id"], ""), **row
+            "  {id} {name}; {kind} {cruise_id} {verb} {start}; {source}".format(
+                name=summary["names"].get(row["id"], ""),
+                verb="starting" if row["kind"] == "schedule" else "started",
+                **row,
             )
         )
     lines.append("frozen with qualifying cruise, unchanged: " + str(len(summary["kept_frozen"])))
@@ -689,11 +727,34 @@ def self_test() -> int:
             {"id": "mfp:unols:5", "entry_kind": "maintenance", "status": "completed", "start": "2026-06-01", "asset": {"id": "MV-0002"}, "source": {"url": "https://www.mfp.us/"}},
             {"id": "mfp:unols:6", "entry_kind": "cruise", "status": "completed", "start": "2026-06-02", "title": "In-port Science Day", "asset": {"id": "MV-0002"}, "source": {"url": "https://www.mfp.us/"}},
             {"id": "mfp:noaa:7", "entry_kind": "cruise", "status": "completed", "start": "2026-06-02", "title": "NOAA", "asset": {"id": "MV-0002"}, "source": {"url": "https://moms.omao.noaa.gov/"}},
-            {"id": "mfp:unols:8", "entry_kind": "cruise", "status": "completed", "start": "2026-07-01", "title": "Real cruise", "asset": {"id": "MV-0002"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            {"id": "mfp:unols:8", "entry_kind": "cruise", "status": "completed", "start": "2026-07-01", "title": "Real cruise", "asset": {"id": "MV-0002", "name_as_published": "Example"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
             {"id": "mfp:unols:9", "entry_kind": "cruise", "status": "confirmed", "start": "2026-07-04", "title": "Confirmed", "asset": {"id": None, "name_as_published": "Rachel Carson"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            {"id": "mfp:unols:12", "entry_kind": "cruise", "status": "confirmed", "start": "2026-12-15", "title": "Still ahead", "asset": {"id": "MV-0002", "name_as_published": "Example"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
         ]
     )
-    check("unols keeps one completed cruise", [ev.cruise_id for ev in unols] == ["mfp:unols:8"])
+    check("future start is excluded", [ev.cruise_id for ev in unols] == ["mfp:unols:8"] and unols[0].kind == "schedule")
+    named = from_unols_entries(
+        [
+            {"id": "mfp:unols:4720", "entry_kind": "cruise", "status": "completed", "start": "2026-06-15", "title": "Endeavour EXTEND", "asset": {"id": "MV-1043", "name_as_published": "RV Taani"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            {"id": "mfp:unols:future", "entry_kind": "cruise", "status": "confirmed", "start": "2027-01-02", "title": "Next season", "asset": {"id": "MV-1043", "name_as_published": "RV Taani"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            {"id": "mfp:unols:rc", "entry_kind": "cruise", "status": "completed", "start": "2026-07-01", "title": "Shared name", "asset": {"id": "MV-0874", "name_as_published": "RV Rachel Carson"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            {"id": "mfp:unols:atl", "entry_kind": "cruise", "status": "completed", "start": "2026-08-01", "title": "Shared hull", "asset": {"id": "MV-0112", "name_as_published": "RV Atlantis"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+        ],
+        {"taani": ["MV-1043"], "rachel carson": ["MV-0873", "MV-0874"], "atlantis": ["MV-0112", "MV-0288"]},
+    )
+    check("doubtful schedule names are dropped", [ev.cruise_id for ev in named] == ["mfp:unols:4720"])
+    catalog_wins = best_by_vessel(
+        from_r2r_cruises(
+            "MV-0002",
+            [["AE1", "Science One", "op_science", "2026-03-30", "2026-04-02", "", "https://www.rvdata.us/search/cruise/AE1", "2026-12-04"]],
+        )
+        + from_unols_entries(
+            [
+                {"id": "mfp:unols:8", "entry_kind": "cruise", "status": "completed", "start": "2026-11-01", "title": "Later schedule", "asset": {"id": "MV-0002", "name_as_published": "Example"}, "source": {"url": "https://www.mfp.us/programme/gridtimeline"}},
+            ]
+        )
+    )
+    check("catalog cruise beats a later schedule row", catalog_wins["MV-0002"].source == "r2r" and catalog_wins["MV-0002"].cruise_id == "AE1")
 
     datacite = from_datacite_entries(
         [
@@ -727,7 +788,13 @@ def self_test() -> int:
     ]))
     summary = apply_evidence(doc, picked)
     check("listed becomes Active", doc["vessels"]["MV-0002"]["status"] == "Active")
-    check("basis names the cruise", "mfp:unols:8" in doc["vessels"]["MV-0002"]["status_basis"] and "2026-07-01" in doc["vessels"]["MV-0002"]["status_basis"])
+    schedule_basis = doc["vessels"]["MV-0002"]["status_basis"]
+    check(
+        "schedule basis is hedged",
+        schedule_basis == "Scheduled: Real cruise (mfp:unols:8) on the UNOLS schedule, starting 2026-07-01."
+        and "started" not in schedule_basis,
+    )
+    check("schedule kind", summary["upgraded"][0]["kind"] == "schedule")
     check("check date stored", doc["vessels"]["MV-0002"]["status_date"] == "2026-12-14")
     check("source stored", doc["vessels"]["MV-0002"]["status_source"] == UNOLS_LABEL)
     check("status url replaced", doc["vessels"]["MV-0002"]["status_url"] == "https://www.mfp.us/programme/gridtimeline")
@@ -761,6 +828,27 @@ def self_test() -> int:
         check("every live cruise is inside the window", all(in_window(ev.start) for ev in live_best.values()))
         check("rachel carson collision recorded", any(row["kind"] == "name collision" and row["name_as_published"] == "Rachel Carson" for row in notes))
         check("live upgraded bases have no en dash", all("\u2013" not in row["basis"] and "\u2014" not in row["basis"] for row in live["upgraded"] + live["refreshed"]))
+        taani = copy["vessels"]["MV-1043"]
+        check(
+            "taani schedule basis is hedged",
+            taani.get("status") == "Active"
+            and taani.get("status_basis") == "Scheduled: Endeavour EXTEND (mfp:unols:4720) on the UNOLS schedule, starting 2026-06-15."
+            and "started" not in taani.get("status_basis", ""),
+        )
+        schedule_bases = [
+            rec.get("status_basis") or ""
+            for rec in copy["vessels"].values()
+            if isinstance(rec, dict) and str(rec.get("status_basis") or "").startswith("Scheduled:")
+        ]
+        check("no schedule basis says started", schedule_bases and all("started" not in text for text in schedule_bases))
+        check(
+            "catalog cruise is kept when the schedule name collides",
+            copy["vessels"]["MV-0112"].get("status_source") == R2R_LABEL
+            and copy["vessels"]["MV-0110"].get("status_source") == R2R_LABEL
+            and live_best["MV-0112"].source == "r2r"
+            and live_best["MV-0110"].source == "r2r"
+            and live_best["MV-1043"].kind == "schedule",
+        )
         active_before = {vid for vid, rec in fresh["vessels"].items() if isinstance(rec, dict) and rec.get("status") == "Active"}
         active_after = {vid for vid, rec in copy["vessels"].items() if isinstance(rec, dict) and rec.get("status") == "Active"}
         check("live active set only grows", active_before <= active_after)
