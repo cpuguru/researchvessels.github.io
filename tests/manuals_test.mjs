@@ -112,7 +112,7 @@ const added=all.filter(i=>i&&i.checked==='2026-12-14');
 ok('new document links are kind manual and checked 2026-12-14',added.length===31&&added.every(i=>i.kind==='manual'));
 
 const DOCS={manual:'Manual',instruction:'Instruction sheet',reference:'Reference',specifications:'Specifications',eol:'End-of-life notice'};
-const PUB={Sperry:'Sperry Marine',Garmin:'Garmin',Gill:'Gill Instruments',Kongsberg:'Kongsberg',LDEO:'Lamont-Doherty Earth Observatory',RMYoung:'R.M. Young',Vaisala:'Vaisala',WETLabs:'Sea-Bird Scientific',AML:'AML Oceanographic',EE:'E+E Elektronik',Endrun:'EndRun Technologies',Furuno:'Furuno'};
+const PUB={Sperry:'Sperry Marine',Garmin:'Garmin',Gill:'Gill Instruments',Kongsberg:'Kongsberg',LDEO:'Lamont-Doherty Earth Observatory',RMYoung:'R.M. Young',Vaisala:'Vaisala',WETLabs:'Sea-Bird Scientific',AML:'AML Oceanographic',EE:'E+E Elektronik',Endrun:'EndRun Technologies',Furuno:'Furuno',SeaBird:'Sea-Bird Scientific',Seametrics:'Seametrics',Sonardyne:'Sonardyne',Trimble:'Trimble',WHOI:'Woods Hole Oceanographic Institution',Ashtech:'Ashtech / Trimble',Biospherical:'Biospherical Instruments',CCTech:'C-Nav / Oceaneering',CodaOctopus:'Coda Octopus'};
 const ADDED=[
  {make:'Sperry',model:'MK-37',doc:'eol',cat:'navigation',title:'Sperry MK-37 obsolete products overview',url:'https://www.sperrymarine.com/media/ah1kskpe/sperrymarine-obsolete-products-list-v27-032426.pdf',vessels:['MV-0110','MV-0112','MV-0178','MV-0295','MV-0527','MV-0620','MV-0695','MV-0741','MV-0812','MV-0890','MV-0893','MV-1063','MV-1134']},
  {make:'Garmin',model:'GPS-17HVS',doc:'specifications',cat:'navigation',title:'Garmin GPS 16/17 Series technical specifications',url:'https://static.garmin.com/pumac/GPS16HVS_TechnicalSpecifications.pdf',vessels:['MV-0560','MV-0695','MV-0890','MV-1134']},
@@ -132,8 +132,26 @@ const ADDED=[
  {make:'AML',model:'SV Xchange',doc:'eol',cat:'ssv',title:'AML SV Xchange end-of-life notice',url:'https://www.amloceanographic.com/blogs/end-of-life-notice',vessels:['MV-0680','MV-0690','MV-0988']},
  {make:'LDEO',model:'pCO2',doc:'reference',cat:'pco2',title:'The LDEO Underway System for Surface Water pCO2 Measurements',url:'https://www.ldeo.columbia.edu/res/pi/CO2/carbondioxide/text/LMG18_2_data_report.pdf',vessels:['MV-0398','MV-0560','MV-0600','MV-0677']}
 ];
+const MORE=[
+ {make:'Gill',model:'WindObserver II',doc:'specifications',cat:'met_package',title:'WindObserver II Datasheet, Issue 10',url:'https://cdn.gillinstruments.com/wp-content/uploads/2026/10/1390-0030-windobserver-ii-datasheet-iss10.pdf',vessels:['MV-0560','MV-0677','MV-0741']},
+ {make:'Kongsberg',model:'EK60',doc:'manual',cat:'fisheries_ek',title:'Simrad EK60 Reference Manual',url:'https://www.simrad.online/ek60/ek60_ref_en_a4.pdf',vessels:['MV-0311','MV-0677','MV-0988']},
+ {make:'RMYoung',model:'92000',doc:'manual',cat:'met_package',title:'ResponseONE Model 92000 Weather Transmitter Instructions',url:'https://www.youngusa.com/wp-content/uploads/2016/12/92000-90H.pdf',vessels:['MV-0789','MV-0812','MV-0874']},
+ {make:'SeaBird',model:'SBE-43',doc:'reference',cat:'oxygen',title:'SBE 43 Background Information, Deployment and Maintenance (Application Note 64)',url:'https://www.seabird.com/hubfs/Resources/Application%20Notes/AN64-SBE43BackgroundInfoDeploymentMaintenance.pdf?hsLang=en',vessels:['MV-0398','MV-0423','MV-0893']},
+ {make:'Seametrics',model:'SPX-038-01',doc:'specifications',cat:'flowmeter',title:'S-Series SPT and SPX Specifications',url:'https://www.seametrics.com/wp-content/uploads/LT-65650049r2.3-20241016-S-Series-Specs.pdf',vessels:['MV-0112','MV-0893','MV-0913']},
+ {make:'Sonardyne',model:'Ranger 2',doc:'reference',cat:'usbl',title:'Calibration Tips for Ranger 2 USBL Systems',url:'https://www.sonardyne.com/products-knowledge-base/calibration-tips-for-ranger-2/',vessels:['MV-0112','MV-0690']},
+ {make:'Trimble',model:'SPS351',doc:'manual',cat:'navigation',title:'Trimble SPS351 GPS Modular Receiver Help',url:'https://help.fieldsystems.trimble.com/sps/ch-intro-sps351.htm',vessels:['MV-0789','MV-0812','MV-0893']},
+ {make:'WHOI',model:'Calliope',doc:'reference',cat:'data_acquisition',title:'WHOI KAUST 2009 Cruise Report, Appendix B (Calliope Data Files)',url:'https://uop.whoi.edu/projects/kaust/docs/KAUST2009Cruise.pdf',vessels:['MV-0112','MV-0527','MV-0741']},
+ {make:'AML',model:'SV2000',doc:'eol',cat:'ssv',title:'AML End of Life Notices',url:'https://amloceanographic.com/blogs/end-of-life-notices',vessels:['MV-0398','MV-0677']},
+ {make:'Ashtech',model:'ADU800',doc:'eol',cat:'navigation',title:'Ashtech ADU800 End of Life Product',url:'https://oemgnss.trimble.com/en/products/end-of-life-products/ashtech-adu800',vessels:['MV-0110','MV-0789']},
+ {make:'Biospherical',model:'GUV-2511',doc:'reference',cat:'optics',title:'Understanding GUV Calibrations (AN-2015-0001, Rev 1)',url:'https://www.biospherical.com/wp-content/uploads/2024/03/guv_calibrations_006464ka_an2015-0001_rev1.pdf',vessels:['MV-0560','MV-0677']},
+ {make:'Biospherical',model:'QSP-2150',doc:'manual',cat:'optics',title:"QSP-2150 and QCP-2150 Submersible PAR Sensors User's Manual",url:'https://www.biospherical.com/wp-content/uploads/2024/02/QSP_QCP2150_Man.pdf',vessels:['MV-0215','MV-0874']},
+ {make:'CCTech',model:'C-Nav X3',doc:'specifications',cat:'navigation',title:'C-NavX3 GNSS Receiver',url:'https://www.oceaneering.com/positioning-solutions/c-navx3-gnss-receiver/',vessels:['MV-0600','MV-1063']},
+ {make:'CCTech',model:'C-NavX1 GNSS',doc:'reference',cat:'navigation',title:'C-NavX1 RINEX Procedure, Revision 1',url:'https://www.oceaneering.com/C-Nav/Software/Utilities/PDFDownloads/CNAV-MAN-063.1%20%28C-NavX1%20RINEX%20Procedure%29.pdf',vessels:['MV-0690','MV-0988']},
+ {make:'CodaOctopus',model:'F-185',doc:'specifications',cat:'ins',title:'Coda Octopus F180 Series (F185)',url:'https://www.codaoctopus.com/other-products/motion/f180',vessels:['MV-0324','MV-0620']},
+ {make:'EE',model:'EE08',doc:'manual',cat:'met_package',title:'EE08 High-Precision Miniature Humidity and Temperature Probe User Manual',url:'https://www.epluse.com/fileadmin/data/product/ee08/BA_EE08.pdf',vessels:['MV-0398','MV-0893']}
+];
 const fresh=all.filter(i=>i&&i.checked==='2026-12-15');
-ok('17 links checked 2026-12-15',fresh.length===17&&ADDED.length===17);
+ok('33 links checked 2026-12-15',fresh.length===33&&ADDED.length===17&&MORE.length===16);
 const older=all.filter(i=>i&&i.checked!=='2026-12-15');
 ok('older links have no doc, make, or model',older.every(i=>i.doc==null&&i.make==null&&i.model==null));
 ok('renderer badge text is Manual, Instruction sheet, Reference, Specifications, and End-of-life notice',Object.values(DOCS).every(t=>ui.includes(t))&&/badge bg-body-secondary text-body border/.test(ui)&&/hasOwnProperty\.call\(DOC/.test(ui));
@@ -151,7 +169,7 @@ readdirSync(root+'data/equipment/r2r').filter(f=>f.endsWith('.json')).forEach(f=
     equip.get(k).add(vid);
   });
 });
-ADDED.forEach(exp=>{
+[...ADDED,...MORE].forEach(exp=>{
   const hit=(byCat[exp.cat]||[]).find(i=>i.url===exp.url&&i.title===exp.title);
   const ids=equip.get(exp.make+'\t'+exp.model)||new Set();
   const same=[...ids].sort().join(',')===exp.vessels.slice().sort().join(',');
@@ -161,12 +179,28 @@ const wxt=fresh.find(i=>i.model==='WXT536');
 ok('WXT536 row is titled as the WXT530 series guide',!!wxt&&wxt.title==='Vaisala WXT530 Series User Guide'&&!/WXT536 manual/i.test(wxt.title)&&/WXT536/.test(wxt.note));
 const sheet=fresh.find(i=>i.model==='41342');
 ok('41342 row is an instruction sheet',!!sheet&&sheet.doc==='instruction'&&/instruction sheet/i.test(sheet.title));
-const eol=fresh.filter(i=>i.doc==='eol');
+const batch1=new Set(ADDED.map(e=>e.url));
+const b1=fresh.filter(i=>batch1.has(i.url));
+const eol=b1.filter(i=>i.doc==='eol');
 ok('four end-of-life notices are not labeled as manuals',eol.length===4&&eol.every(i=>i.doc==='eol'&&/end-of-life notice, not a manual/.test(i.note)));
-const refs=fresh.filter(i=>i.doc==='reference'||i.doc==='specifications');
+const refs=b1.filter(i=>i.doc==='reference'||i.doc==='specifications');
 ok('reference and specification rows are not doc manual',refs.length===5&&refs.every(i=>i.doc!=='manual'));
-const manuals=fresh.filter(i=>i.doc==='manual');
+const manuals=b1.filter(i=>i.doc==='manual');
 ok('seven rows are manuals',manuals.length===7);
+const added2=MORE.map(exp=>fresh.find(i=>i.url===exp.url&&i.model===exp.model));
+ok('16 new rows are present once',added2.length===16&&added2.every(Boolean)&&new Set(MORE.map(e=>e.url)).size===16);
+const badges={manual:0,instruction:0,reference:0,specifications:0,eol:0};
+fresh.forEach(i=>{if(Object.prototype.hasOwnProperty.call(badges,i.doc))badges[i.doc]++});
+ok('badge counts are 12 manuals, 1 instruction sheet, 8 references, 6 specifications, 6 end-of-life notices',badges.manual===12&&badges.instruction===1&&badges.reference===8&&badges.specifications===6&&badges.eol===6,badges);
+ok('new end-of-life notices are not labeled as manuals',added2.filter(i=>i.doc==='eol').length===2&&added2.filter(i=>i.doc==='eol').every(i=>/end-of-life notice, not a manual/.test(i.note)));
+ok('SV2000 notice is a different page from the SV Xchange notice',!!fresh.find(i=>i.model==='SV2000'&&i.url==='https://amloceanographic.com/blogs/end-of-life-notices')&&!!fresh.find(i=>i.model==='SV Xchange'&&i.url==='https://www.amloceanographic.com/blogs/end-of-life-notice'));
+const labels=Object.fromEntries((data.categories||[]).filter(c=>c&&c.label).map(c=>[c.key,c.label]));
+ok('Oxygen sensor, Flowmeter, and INS cards use the approved names',labels.oxygen==='Oxygen sensor'&&labels.flowmeter==='Flowmeter'&&labels.ins==='INS');
+ok('the three new cards stay in the manuals-only group',(data.page_groups||[]).some(g=>g&&Array.isArray(g.categories)&&g.categories.includes('oxygen')&&g.categories.includes('flowmeter')&&g.categories.includes('ins')));
+ok('SyncServer, Tekron, and Application Note 87 were not added',!/SyncServer|NTS-03|Application Note 87|ECO-Triplet/.test(raw));
+const compiled=JSON.parse(readFileSync(root+'data/equipment.json','utf8'));
+const tom=((compiled.vessels&&compiled.vessels['MV-1077']&&compiled.vessels['MV-1077'].items)||[]).find(it=>it&&/Ranger 2/.test(String(it.name||'')));
+ok('Tom Crean lists Ranger 2 only inside a combined name with blank make and model',!!tom&&tom.make===''&&tom.model===''&&!(equip.get('Sonardyne\tRanger 2')||new Set()).has('MV-1077'));
 const sonoma=(byCat.time_server||[]).map(i=>i.title);
 ok('Sonoma CDMA and GPS manuals sit side by side',sonoma.length===2&&/CDMA Synchronized/.test(sonoma[0])&&/GPS Synchronized/.test(sonoma[1])&&/unconfirmed/.test(byCat.time_server[0].note)&&/unconfirmed/.test(byCat.time_server[1].note));
 ok('catalog checked date is 2026-12-15',data.checked==='2026-12-15');
