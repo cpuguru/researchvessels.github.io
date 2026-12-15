@@ -139,6 +139,8 @@ tr.rv-trk-row{cursor:pointer}
 .rv-pagemenu{position:sticky;top:56px;z-index:1015;background:var(--bs-tertiary-bg);border-bottom:1px solid var(--bs-border-color);margin:0 0 1rem;padding:.25rem 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .rv-pagemenu .nav-link{white-space:nowrap}
 .rv-anchor,#legacy-cruises,#r2rcr-h,#submit,#specform-op-body{scroll-margin-top:112px}
+/* About lineage anchor clears the sticky navbar (about 56px) */
+#lineage{scroll-margin-top:4.75rem}
 /* Unconfirmed = unverified: outlined, not a filled "active" colour */
 .badge.rv-unverified{font-weight:500}
 .rv-raw-id{font-size:.75rem}
@@ -189,12 +191,13 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  .card-lift,.card-lift:hover{transition:none;transform:none}
 }
 
-/* Operator portal print fallback. Hidden on screen. Vessel text is real text nodes, not HTML. */
+/* Operator portal print fallback. Hidden on screen and during an ordinary print.
+   The page hide and the report both apply only while the portal sets body.core-printing around its own print. */
 #core-print-root{display:none}
 @media print{
  body{color:#000;background:#fff}
- body > *:not(#core-print-root){display:none !important}
- #core-print-root{display:block !important;position:static;width:100%;color:#000;background:#fff}
+ body.core-printing > *:not(#core-print-root){display:none !important}
+ body.core-printing #core-print-root{display:block !important;position:static;width:100%;color:#000;background:#fff}
  #core-print-root h1{font-size:20pt;margin:0 0 8pt}
  #core-print-root h2{font-size:16pt;margin:14pt 0 6pt}
  #core-print-root h3{font-size:13pt;margin:10pt 0 4pt}
