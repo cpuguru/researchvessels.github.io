@@ -518,7 +518,8 @@ document.addEventListener('DOMContentLoaded',()=>{
      h('thead',{class:'table-light'},h('tr',{},['Cruise','Name','Dates','Route','Chief scientist','Type','Citation','Funding','Report','Award','Data repository'].map(x=>h('th',{scope:'col'},x)))),tbody)),
     cite,
     cchdoCite,
-    r2rSource()))));
+    r2rSource(),
+    (window.RV_R2R_LINKS&&typeof RV_R2R_LINKS.addedCruiseNode==='function'?RV_R2R_LINKS.addedCruiseNode(linkDoc):null)))));
   draw();
  }
  function addTracks(map,fc,tools){

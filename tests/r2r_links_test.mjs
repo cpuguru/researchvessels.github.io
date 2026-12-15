@@ -107,6 +107,8 @@ const sikDoc=JSON.parse(read('data/r2r/links/MV-0988.json'));
 const skq=sikDoc.links.find(r=>r[0]==='SKQ2603T');
 ok('SKQ2603T is listed from the cruise file with its departure and DOI and no chief',
  skq&&skq[1]==='2026-03-28'&&skq[2]==null&&skq[3]==null&&JSON.stringify(skq[4])===JSON.stringify([['DOI','https://doi.org/10.7284/911335']])&&skq[5]==null);
+ok('added cruises name the cruise file date and a plain snapshot does not',
+ api.addedCruiseNote(sikDoc)==='Recent cruises added from R2R cruise records (as of 2026-12-04).'&&api.addedCruiseNote({note:'Link snapshot only.'})==='');
 
 const renderer=read('assets/r2r_links.js');
 const page=read('vessel.html');
@@ -163,10 +165,13 @@ if(process.env.BASE){
   const idLink=[...document.querySelectorAll('#r2r-cr a.fw-semibold')].find(a=>plain(a)==='SKQ2603T');
   const row=idLink&&idLink.closest('tr');
   const doi=row?[...row.querySelectorAll('a')].find(a=>plain(a)==='DOI'):null;
-  return {https:ext.length,rel:ext.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),table:!!document.querySelector('#r2r-cr table'),skq:idLink?idLink.getAttribute('href'):'',doi:doi?doi.getAttribute('href'):'',doiRel:doi?(doi.getAttribute('rel')||''):''};
+  const fill=(document.querySelector('#r2r-cr [data-r2r-fill]')||{}).textContent||'';
+  const snap=(document.querySelector('#r2r-cr')||{}).textContent||'';
+  return {https:ext.length,rel:ext.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),table:!!document.querySelector('#r2r-cr table'),skq:idLink?idLink.getAttribute('href'):'',doi:doi?doi.getAttribute('href'):'',doiRel:doi?(doi.getAttribute('rel')||''):'',fill,snap:snap.includes('Snapshot as of 2026-12-08')};
  })()`,{timeout:20000});
  ok('sikuliaq standalone table uses allowlisted links',sik&&!sik.__err&&sik.https>0&&sik.rel&&sik.table&&ui.T.net.length===0,JSON.stringify({sik,net:ui.T.net}));
  ok('SKQ2603T appears on the Sikuliaq cruise table',sik&&sik.skq==='https://www.rvdata.us/search/cruise/SKQ2603T'&&sik.doi==='https://doi.org/10.7284/911335'&&sik.doiRel.includes('noopener'),JSON.stringify(sik));
+ ok('Sikuliaq names the cruises added from the cruise file and keeps the snapshot line',sik&&sik.fill==='Recent cruises added from R2R cruise records (as of 2026-12-04).'&&sik.snap,JSON.stringify(sik));
 
  await ui.nav('/vessel.html?id=MV-0324',400);
  const flip=await ui.waitEv(`(()=>{

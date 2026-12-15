@@ -2694,6 +2694,8 @@ async function cruisePanel(year,id){
       button:!!(ship&&ship.tagName==='BUTTON'&&ship.getAttribute('type')==='button'&&ship.textContent==='Ship details'&&ship.tabIndex>=0),
       close:!!(x&&!x.hidden),
       ext:[...root.querySelectorAll('[data-cruise-links] a')].every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),
+      cite:(()=>{const n=root.querySelector('[data-cchdo-cite]');if(!n)return '';const c=n.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(x=>x.remove());return c.textContent})(),
+      citeExt:[...root.querySelectorAll('[data-cchdo-cite] a')].every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),
       kind:${P}.S.panelKind
     };
   })()`);
@@ -2709,7 +2711,8 @@ const shipFromCruise=await ev(`(()=>{
 })()`);
 ok('Ship details from a cruise track opens the ship panel',!!(shipFromCruise&&shipFromCruise.title==='Sikuliaq'&&shipFromCruise.kind==='ship'&&shipFromCruise.focus&&shipFromCruise.cruiseLinks===0),shipFromCruise);
 const mgl=await cruisePanel('2026','MGL2605');
-ok('MGL2605 track click includes the CCHDO cruise page',!!(mgl&&!mgl.__err&&mgl.same&&mgl.links.some(s=>s==='CCHDO hydrographic data|https://cchdo.ucsd.edu/cruise/33H320260511')&&mgl.links.some(s=>s.startsWith('R2R cruise page|'))&&mgl.ext),mgl);
+ok('MGL2605 track click includes the CCHDO cruise page',!!(mgl&&!mgl.__err&&mgl.same&&mgl.links.some(s=>s==='CCHDO hydrographic data|https://cchdo.ucsd.edu/cruise/33H320260511')&&mgl.links.some(s=>s.startsWith('R2R cruise page|'))&&mgl.ext&&mgl.cite==='Hydrographic data: CCHDO (CC0). Checked 2026-12-15.'&&mgl.citeExt),mgl);
+ok('a cruise without a CCHDO match shows no CCHDO credit',!!(skq&&skq.cite===''),skq&&skq.cite);
 await ev(`(()=>{
   document.querySelectorAll('#mp-fleet-list input[data-fleet]:checked').forEach(el=>{if(el.checked)el.click()});
   const X=${P};
@@ -2741,14 +2744,52 @@ const boxCchdo=await ev(`(()=>{
   const rec=(${P}.S.boxResult.rows||[]).find(r=>r.id==='MGL2605');
   const want=rec?${P}.linkItems(rec).map(L=>L.label+'|'+L.href):[];
   const line=rec?${P}.csvLine(rec):'';
-  return {found:true,links,same:links.join('\\n')===want.join('\\n'),line};
+  const cites=document.querySelectorAll('#mp-panel-body [data-cchdo-cite]');
+  const ext=[...row.querySelectorAll('.mp-cruise-links a')].every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener'));
+  const citeEl=cites[0];
+  let cite='';
+  if(citeEl){const c=citeEl.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(n=>n.remove());cite=c.textContent;}
+  const citeExt=!citeEl||[...citeEl.querySelectorAll('a')].every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener'));
+  return {found:true,links,same:links.join('\\n')===want.join('\\n'),line,ext,cites:cites.length,cite,citeExt};
 })()`);
 const mglCsv=boxCchdo&&boxCchdo.line?parseCsv(boxCchdo.line)[0]:[];
-ok('the box list and CSV include the MGL2605 CCHDO link',!!(boxCchdo&&boxCchdo.found&&boxCchdo.same&&boxCchdo.links.some(s=>s==='CCHDO hydrographic data|https://cchdo.ucsd.edu/cruise/33H320260511')&&mglCsv[mglCsv.length-1]==='https://cchdo.ucsd.edu/cruise/33H320260511'&&mglCsv.length===CSV_HEADER.split(',').length),boxCchdo);
+ok('the box list and CSV include the MGL2605 CCHDO link',!!(boxCchdo&&boxCchdo.found&&boxCchdo.same&&boxCchdo.links.some(s=>s==='CCHDO hydrographic data|https://cchdo.ucsd.edu/cruise/33H320260511')&&boxCchdo.ext&&boxCchdo.citeExt&&boxCchdo.cites===1&&boxCchdo.cite==='Hydrographic data: CCHDO (CC0). Checked 2026-12-15.'&&mglCsv[mglCsv.length-1]==='https://cchdo.ucsd.edu/cruise/33H320260511'&&mglCsv.length===CSV_HEADER.split(',').length),boxCchdo);
 const jas=await cruisePanel('2015','ASCA0415');
 ok('a JASADCP track click shows the same links as linkItems',!!(jas&&!jas.__err&&jas.same&&jas.kind==='cruise'&&jas.id==='ASCA0415'&&jas.links.some(s=>s.startsWith('JASADCP cruise page|https://'))&&jas.ext),jas);
 const ncei=await cruisePanel('2016','EX1601');
 ok('an NCEI track click shows the same links as linkItems',!!(ncei&&!ncei.__err&&ncei.same&&ncei.kind==='cruise'&&ncei.id==='EX1601'&&ncei.links.some(s=>s.startsWith('NCEI page|https://www.ngdc.noaa.gov/'))&&ncei.ext),ncei);
+const APPROX='Approximate straight connector between distant fixes. Not evidence the ship sailed that line.';
+const connector=await ev(`(()=>{
+  const rec=(${P}.S.trkRecs||[])[0];
+  if(!rec)return {missing:true};
+  const before=rec.note;
+  ${P}.openTrackClick(rec,'trk-join');
+  const note=(document.querySelector('#mp-panel-body [data-approx]')||{}).textContent||'';
+  ${P}.openTrackClick(rec,'trk');
+  const solid=(document.querySelector('#mp-panel-body [data-approx]')||{}).textContent||'';
+  return {note,solid,untouched:rec.note===before&&!rec.matchLine};
+})()`);
+ok('a dashed connector click shows the approximate warning and leaves the shared track record unchanged',!!(connector&&connector.note===APPROX&&connector.solid===''&&connector.untouched),connector);
+await waitFor(`${P}.S.tracksRecs&&${P}.S.tracksRecs.some(r=>r.id==='AE2403'&&r.lv==='A')&&${P}.S.cruiseById&&${P}.S.cruiseById.AE2403`,40000);
+const matched=await ev(`(()=>{
+  const rec=(${P}.S.tracksRecs||[]).find(r=>r.id==='AE2403');
+  if(!rec)return {missing:true};
+  const copy=${P}.matchedCopy(rec);
+  ${P}.openCruise(copy);
+  const root=document.getElementById('mp-panel-body');
+  const plain=a=>{const c=a.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(n=>n.remove());return c.textContent.trim()+'|'+(a.getAttribute('href')||'')};
+  const links=[...root.querySelectorAll('[data-cruise-links] a')].map(plain);
+  const anchors=[...root.querySelectorAll('[data-cruise-links] a')];
+  return {
+    source:(root.querySelector('[data-match-source]')||{}).textContent||'',
+    caveat:(root.querySelector('[data-match-caveat]')||{}).textContent||'',
+    links,
+    ext:anchors.length>0&&anchors.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),
+    shared:!rec.matchLine&&!rec.r2r_url&&!rec.src,
+    copyFlag:copy.matchLine===true
+  };
+})()`);
+ok('a matched position line shows its match level, the caveat, and the stored R2R page',!!(matched&&!matched.__err&&matched.source==='Source: Schedule match from position reports, level A'&&matched.caveat==='A match means the ship was probably on this cruise, not proof that data were collected.'&&matched.links.some(s=>s==='R2R cruise page|https://www.rvdata.us/search/cruise/AE2403')&&matched.ext&&matched.shared&&matched.copyFlag&&matched.source.indexOf('AIS')<0),matched);
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))

@@ -211,8 +211,22 @@
       cchdoCite,
       h("p", {class: "small text-body-secondary mb-0 mt-2"},
         "Data: ", h("a", {href: "https://www.rvdata.us/", rel: "noopener"}, "Rolling Deck to Repository (R2R)"),
-        ", CC0. Snapshot as of ", String(doc.as_of || "unknown"), ".")));
+        ", CC0. Snapshot as of ", String(doc.as_of || "unknown"), "."),
+      addedCruiseNode(doc)));
     draw("");
+  }
+
+  function addedCruiseNote(doc) {
+    const note = doc && doc.note ? String(doc.note) : "";
+    const match = /cruise list as of (\d{4}-\d{2}-\d{2})/.exec(note);
+    if (!match) return "";
+    return "Recent cruises added from R2R cruise records (as of " + match[1] + ").";
+  }
+
+  function addedCruiseNode(doc) {
+    const text = addedCruiseNote(doc);
+    if (!text || !window.RV) return null;
+    return RV.h("p", {class: "small text-body-secondary mb-0 mt-2", "data-r2r-fill": ""}, text);
   }
 
   /* Cruises present in the link file but absent from an older r2r.js catalog.
@@ -264,5 +278,5 @@
       .catch(() => null);
   }
 
-  window.RV_R2R_LINKS = {ALLOW: ALLOW, allowUrl: allowUrl, byCruise: byCruise, cells: cells, chiefCell: chiefCell, renderTable: renderTable, supplement: supplement, load: load};
+  window.RV_R2R_LINKS = {ALLOW: ALLOW, allowUrl: allowUrl, byCruise: byCruise, cells: cells, chiefCell: chiefCell, renderTable: renderTable, supplement: supplement, addedCruiseNote: addedCruiseNote, addedCruiseNode: addedCruiseNode, load: load};
 })();
