@@ -1624,7 +1624,11 @@
   const root=document.body;
   if(!root)return;
   root.classList.add('core-printing');
-  const endPrint=()=>{root.classList.remove('core-printing')};
+  const endPrint=()=>{
+   root.classList.remove('core-printing');
+   const printed=document.getElementById('core-print-root');
+   if(printed)printed.replaceChildren();
+  };
   window.addEventListener('afterprint',endPrint,{once:true});
   if(typeof window.print==='function'){
    try{window.print()}catch(err){

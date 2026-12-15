@@ -13,8 +13,10 @@ const css=fs.readFileSync(SITE+'assets/style.css','utf8');
 const core=fs.readFileSync(SITE+'assets/core_profile.js','utf8');
 const printFn=core.slice(core.indexOf('function printVesselReport'),core.indexOf('window.RV_CORE='));
 ok('vcf.js has no em or en dash and no innerHTML',!DASH.test(vcfSrc)&&!/innerHTML|insertAdjacentHTML/.test(vcfSrc)&&/Choose one/.test(vcfSrc));
-ok('portal print hide applies only with body.core-printing',
-  /body\.core-printing > \*:not\(#core-print-root\)/.test(css)&&!/body > \*:not\(#core-print-root\)/.test(css));
+ok('portal print hide and the report apply only with body.core-printing',
+  /body\.core-printing > \*:not\(#core-print-root\)/.test(css)
+  &&/body\.core-printing #core-print-root\{display:block !important/.test(css)
+  &&!/body > \*:not\(#core-print-root\)/.test(css));
 ok('portal print sets core-printing before window.print and clears it on afterprint',
   /classList\.add\('core-printing'\)/.test(printFn)&&/addEventListener\('afterprint'/.test(printFn)&&/classList\.remove\('core-printing'\)/.test(printFn)&&!/innerHTML|insertAdjacentHTML/.test(printFn));
 
@@ -152,14 +154,15 @@ const portal=await ev(`(()=>{
     during,held,
     after:document.body.classList.contains('core-printing'),
     mainAfter:shown(document.querySelector('main')),
+    rootShownAfter:shown(host),
     rootAfter:host?host.textContent:''
   };
 })()`);
 ok('Operators portal print shows the report and hides the page only while core-printing is set',
   portal&&portal.during&&portal.during.cls&&portal.during.root&&portal.during.main===false
   &&/Hugh R\. Sharp/.test(portal.during.text)&&/Identity and registry/.test(portal.during.text)
-  &&portal.held===true&&portal.after===false&&portal.mainAfter===true
-  &&/Hugh R\. Sharp/.test(portal.rootAfter)&&/Identity and registry/.test(portal.rootAfter),portal);
+  &&portal.held===true&&portal.after===false&&portal.mainAfter===true&&portal.rootShownAfter===false
+  &&portal.rootAfter==='',portal);
 ok('no console errors on the print pages',t.T.errors.length===0,t.T.errors);
 
 await send('Emulation.setEmulatedMedia',{media:''});

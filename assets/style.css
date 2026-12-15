@@ -189,13 +189,13 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
  .card-lift,.card-lift:hover{transition:none;transform:none}
 }
 
-/* Operator portal print fallback. Hidden on screen. Vessel text is real text nodes, not HTML.
-   The page hide applies only while the portal sets body.core-printing around its own print. */
+/* Operator portal print fallback. Hidden on screen and during an ordinary print.
+   The page hide and the report both apply only while the portal sets body.core-printing around its own print. */
 #core-print-root{display:none}
 @media print{
  body{color:#000;background:#fff}
  body.core-printing > *:not(#core-print-root){display:none !important}
- #core-print-root{display:block !important;position:static;width:100%;color:#000;background:#fff}
+ body.core-printing #core-print-root{display:block !important;position:static;width:100%;color:#000;background:#fff}
  #core-print-root h1{font-size:20pt;margin:0 0 8pt}
  #core-print-root h2{font-size:16pt;margin:14pt 0 6pt}
  #core-print-root h3{font-size:13pt;margin:10pt 0 4pt}
