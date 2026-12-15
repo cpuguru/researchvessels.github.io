@@ -3689,23 +3689,32 @@
     return {tracks,plat,ships,home,year,ship,allYears};
   }
   /* ---------- frame, disclosures, boot ---------- */
-  /* Layers stays on the map. Wide screens start with the list open. The phone
-     breakpoint (NARROW) starts minimized to the header. The legend starts shut.
-     Opening the legend minimizes Layers. Opening Layers shuts the legend.
-     mp-min-open shows a panel body. mp-shut hides the legend entirely. */
+  /* Layers stays on the map on a wide screen and starts with the list open.
+     The phone breakpoint (NARROW) starts with the panel hidden. The Layers
+     button opens and closes it there. The caret is hidden at that width,
+     because a second control would only put the header back on the map.
+     Wide screens keep the caret, which folds the list and leaves the header.
+     The legend starts shut. Opening the legend minimizes Layers. Opening
+     Layers shuts the legend.
+     mp-min-open shows a panel body. On a phone, CSS hides Layers until that
+     class is set. mp-shut hides the legend entirely. */
   function applyLayers(open,moveFocus){
     const root=$('mp-layers');
     const btn=$('mp-layers-toggle');
     const min=$('mp-layers-min');
     if(!root||!btn)return;
     open=!!open;
+    const narrow=window.matchMedia(NARROW).matches;
     root.classList.add('mp-min-live');
     root.classList.remove('mp-shut');
     root.classList.toggle('mp-min-open',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
+    if(!btn.getAttribute('aria-controls'))btn.setAttribute('aria-controls','mp-layers-body');
     setMin(min,open,'layers panel');
     if(open)applyLegend(false,false);
     if(!moveFocus)return;
+    /* On a phone the caret is not shown, so the Layers button keeps focus. */
+    if(narrow){btn.focus();return}
     const el=open?(min||btn):btn;
     if(el)el.focus();
   }
@@ -3740,9 +3749,10 @@
     btn.setAttribute('aria-expanded',show?'true':'false');
     root.classList.toggle('mp-open',narrow&&!!open);
   }
-  /* Wide screens start with the Layers list open. Phone widths start minimized.
-     That default is applied once, from boot. A later resize, including a phone
-     rotating past 768px, keeps whatever the user left in place. */
+  /* Wide screens start with the Layers list open. Phone widths start with the
+     panel hidden. That default is applied once, from boot. A later resize,
+     including a phone rotating past 768px, keeps whatever the user left in place.
+     Closed still means the header on a wide screen and a hidden panel on a phone. */
   let layersDefaultApplied=false;
   function syncDisclosures(){
     const narrow=window.matchMedia(NARROW).matches;
