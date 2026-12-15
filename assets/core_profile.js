@@ -1621,7 +1621,20 @@
   }
   bits.push(h('p',{class:'rv-print-footer'},report.footer||'A feature of ResearchVessels.org'));
   host.replaceChildren(...bits);
-  if(typeof window.print==='function')window.print();
+  const root=document.body;
+  if(!root)return;
+  root.classList.add('core-printing');
+  const endPrint=()=>{root.classList.remove('core-printing')};
+  window.addEventListener('afterprint',endPrint,{once:true});
+  if(typeof window.print==='function'){
+   try{window.print()}catch(err){
+    window.removeEventListener('afterprint',endPrint);
+    endPrint();
+   }
+  }else{
+   window.removeEventListener('afterprint',endPrint);
+   endPrint();
+  }
  }
 
  window.RV_CORE={init,renderPublic,openSection,downloadVesselPdf,printVesselReport,reportState,prepareReport};

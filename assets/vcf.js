@@ -78,7 +78,7 @@ const slug=s=>clean(s,60).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|
 
 function field(id,label,type,opts){
  const fid='f-'+id;let ctl;
- if(type==='select'){ctl=h('select',{class:'form-select form-select-sm',id:fid,name:id});ctl.append(h('option',{value:''},'\u2014 choose \u2014'));(opts||[]).forEach(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;ctl.append(h('option',{value:v},t))})}
+ if(type==='select'){ctl=h('select',{class:'form-select form-select-sm',id:fid,name:id});ctl.append(h('option',{value:''},'Choose one'));(opts||[]).forEach(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;ctl.append(h('option',{value:v},t))})}
  else ctl=h('input',{class:'form-control form-control-sm',id:fid,name:id,type:type==='date'?'date':'text',maxlength:type==='date'?'10':'300',autocomplete:id==='inspector'||id==='so_name'?'name':'off'});
  return h('div',{class:'col-12 col-md-6 col-lg-4'},h('label',{class:'form-label small mb-1',for:fid},label),ctl);
 }
@@ -141,9 +141,43 @@ function summaryText(d){
  L.push('','(The full form is a JSON file; attach it if you download it.)');
  return L.join('\n');
 }
+const MAIL_URL_MAX=1900;
+const MAIL_CUT='(list cut short; see the JSON file)';
+function mailEncodedLength(s){return encodeURIComponent(s).length}
+/* Keep the last line (the attach or review sentence). If the rest does not fit, drop whole lines and say the list was cut. */
+function fitMailBody(body,budget){
+ body=String(body==null?'':body);
+ if(budget<1)return '';
+ if(mailEncodedLength(body)<=budget)return body;
+ const lines=body.split('\n');
+ const closing=lines.pop();
+ let kept=[];
+ for(const line of lines){
+  const candidate=kept.concat([line]).join('\n')+'\n'+MAIL_CUT+'\n'+closing;
+  if(mailEncodedLength(candidate)>budget)break;
+  kept.push(line);
+ }
+ const withNote=(kept.length?kept.join('\n')+'\n':'')+MAIL_CUT+'\n'+closing;
+ if(mailEncodedLength(withNote)<=budget)return withNote;
+ const noteAndClose=MAIL_CUT+'\n'+closing;
+ if(mailEncodedLength(noteAndClose)<=budget)return noteAndClose;
+ if(mailEncodedLength(closing)<=budget)return closing;
+ const words=String(closing).split(' ');
+ let acc='';
+ for(const w of words){
+  const next=acc?acc+' '+w:w;
+  if(mailEncodedLength(next)>budget)break;
+  acc=next;
+ }
+ return acc;
+}
+function mailtoUrl(subject,body){
+ const sub=encodeURIComponent(subject).slice(0,300);
+ const prefix='mailto:'+CONTACT+'?subject='+sub+'&body=';
+ return prefix+encodeURIComponent(fitMailBody(body,MAIL_URL_MAX-prefix.length));
+}
 function mailtoHref(d){
- const body=summaryText(d).slice(0,1500);
- return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Uncrewed Vehicle Condition Form: '+(d.header.vname||'vehicle')).slice(0,300)+'&body='+encodeURIComponent(body);
+ return mailtoUrl('Uncrewed Vehicle Condition Form: '+(d.header.vname||'vehicle'),summaryText(d));
 }
 /* Absolute http(s) only. Relative, javascript:, data: and protocol-relative values are dropped. */
 function httpUrl(u){
@@ -152,7 +186,7 @@ function httpUrl(u){
  try{const p=new URL(s);if(p.protocol!=='http:'&&p.protocol!=='https:')return '';return RV.safeUrl(s)}catch(err){return ''}
 }
 function capMailto(subject,body){
- return 'mailto:'+CONTACT+'?subject='+encodeURIComponent(subject).slice(0,300)+'&body='+encodeURIComponent(String(body).slice(0,1500));
+ return mailtoUrl(subject,body);
 }
 function preview(d){
  const t=tally(d),box=$('vcf-preview');
@@ -213,7 +247,29 @@ function resolvePlatform(raw,note){
  if(!P||!P.validId(raw)){if(note)note('The platform ID in the link is not valid, so the form is blank.');return null}
  const p=P.find(raw);
  if(!p){if(note)note('No platform with that ID is in the registry, so the form is blank.');return null}
+ if(p.platform_class==='mooring'){if(note)note('This record is a mooring, so the form is blank. The condition form is for uncrewed vehicles.');return null}
  return p;
+}
+/* The field label already says (m). Store the number only, in the same grouping depthOf uses. */
+function ratedDepthText(p){
+ if(!p)return '';
+ let v=null,unit='m';
+ const d=p.depth_rating_m;
+ if(d&&d.value!=null){v=d.value;if(d.unit)unit=d.unit}
+ else{
+  const s=(p.specs||[]).find(x=>(x.canon==='depth_rating'||x.label==='Depth rating')&&x.value!=null);
+  if(!s)return '';
+  v=s.value;unit=s.unit||'';
+ }
+ const u=String(unit||'').trim().toLowerCase();
+ if(u&&u!=='m'&&u!=='meter'&&u!=='meters'&&u!=='metre'&&u!=='metres')return '';
+ const fmt=n=>typeof n==='number'?n.toLocaleString(undefined,{maximumFractionDigits:4}):clean(n,60);
+ if(Array.isArray(v)){
+  const parts=v.map(fmt).filter(s=>s!=='');
+  return parts.length===2?parts[0]+' to '+parts[1]:parts.join(', ');
+ }
+ const one=fmt(v);
+ return one===''?'':one;
 }
 /* Single mapping used by ?platform= and by the type-ahead. Callers pass a blank sensor table. */
 function applyPlatform(p,note){
@@ -224,7 +280,7 @@ function applyPlatform(p,note){
  setv('autonomy',p.autonomy);
  setv('operator',P.operatorLabel(p));setv('owner',P.ownerLabel(p));setv('base',p.home_site);
  setv('maker',(P.manufacturerOf(p)||{}).name||p.manufacturer);setv('model',p.model);setv('serial',p.serial_number);setv('year',p.commissioned);
- const d=P.depthOf&&P.depthOf(p);if(d)setv('ph_depth',d);
+ const depth=ratedDepthText(p);if(depth)setv('ph_depth',depth);
  const tb=$('vcf-sensors');
  tb.replaceChildren();
  (Array.isArray(p.sensors)?p.sensors:[]).slice(0,MAXSENS).forEach(s=>{if(s&&typeof s==='object')tb.append(sensorRow({kind:s.kind,maker:s.maker,model:s.model||s.name,serial:s.serial_number,cal:/^\d{4}-\d{2}-\d{2}$/.test(String(s.calibration_date))?s.calibration_date:''}))});
