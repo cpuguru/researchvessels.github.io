@@ -1,6 +1,6 @@
 {
  "schema": "rv-manuals/1",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "note": "Links open the manufacturers' own sites. A manual or software download there may require a login. ResearchVessels.org does not host manuals.",
  "contact": "ships@oceandata.org",
  "shared": [
@@ -120,6 +120,28 @@
      "url": "https://www.rvdata.us/about/technical-details/vocabularies/device-type",
      "note": "The R2R device type name for this category is Multibeam Sonar.",
      "checked": "2026-12-03"
+    },
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "title": "Kongsberg EM 302 enters limited maintenance period",
+     "publisher": "Kongsberg",
+     "make": "Kongsberg",
+     "model": "EM302",
+     "url": "https://www.kongsberg.com/contentassets/7f008d26cb084b718a8378ff293366f4/454606ab_em302_limited_maintenance.pdf",
+     "note": "Bulletin 454606/B. Production ended in 2018. The EM 304 replaced it. Status only. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "title": "Kongsberg EM 710 enters limited maintenance period",
+     "publisher": "Kongsberg",
+     "make": "Kongsberg",
+     "model": "EM710",
+     "url": "https://www.kongsberg.com/contentassets/df4faa59d44f4a82b9f04ec54b4edf1a/430415ab_em710_limited-maintanance.pdf",
+     "note": "Bulletin 430415/B. Production ended in 2017. The EM 712 replaced it. Status only. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -604,6 +626,72 @@
      "url": "https://www.rvdata.us/about/technical-details/vocabularies/device-type",
      "note": "The R2R device type name for this category is Met Station.",
      "checked": "2026-12-03"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "title": "Gill WindSonic technical specifications",
+     "publisher": "Gill Instruments",
+     "make": "Gill",
+     "model": "Windsonic",
+     "url": "https://gillinstruments.com/products/wind-sensors/windsonic/",
+     "note": "HTML comparison table for WindSonic 60, 75 and M. The fleet label lacks a variant. Gill requires a form for the issue 34 manual. No public manual was verified. These are specifications, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "instruction",
+     "title": "R.M. Young 41342 platinum temperature probe instruction sheet",
+     "publisher": "R.M. Young",
+     "make": "RMYoung",
+     "model": "41342",
+     "url": "https://www.youngusa.com/wp-content/uploads/2008/01/41342-9028c29.pdf",
+     "note": "R.M. Young 41342-90, revision C. Installation and wiring for the base model. Suffix models have their own instructions.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "R.M. Young 86106 ultrasonic anemometer instructions",
+     "publisher": "R.M. Young",
+     "make": "RMYoung",
+     "model": "86106",
+     "url": "https://www.youngusa.com/wp-content/uploads/2021/10/86106-90G.pdf",
+     "note": "R.M. Young 86106-90, revision G. Includes installation, operation and maintenance.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "Vaisala Weather Transmitter WXT520 User's Guide",
+     "publisher": "Vaisala",
+     "make": "Vaisala",
+     "model": "WXT520",
+     "url": "https://www.vaisala.com/sites/default/files/documents/M210906EN-C.pdf",
+     "note": "Document M210906EN-C. Discontinued and replaced by the WXT530 series. The original guide and a replacement notice remain available.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "Vaisala WXT530 Series User Guide",
+     "publisher": "Vaisala",
+     "make": "Vaisala",
+     "model": "WXT536",
+     "url": "https://docs.vaisala.com/r/M211840EN-G/en-US",
+     "note": "Document M211840EN-G. The public guide includes a WXT536 section. The HTTP 200 response serves a JavaScript portal. The model was verified in the indexed guide and section. This entry is the WXT530 series user guide.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "E+E HTP201 humidity and temperature probe with analogue outputs user manual",
+     "publisher": "E+E Elektronik",
+     "make": "EE",
+     "model": "HTP201",
+     "url": "https://www.epluse.com/fileadmin/data/product/htp201/BA_HTP201.pdf",
+     "note": "E+E Elektronik. The manual covers the HTP201. The inventory lists it as an air thermometer.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -786,6 +874,39 @@
      "url": "https://www.sperrymarine.com/media/xg2npk32/sperrymarine_compass-navigat-x-mk1_brochure.pdf",
      "note": "Brochure PDF for the NAVIGAT X MK 1 gyrocompass. This is a product datasheet, not an operating manual.",
      "checked": "2026-12-14"
+    },
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "title": "Sperry MK-37 obsolete products overview",
+     "publisher": "Sperry Marine",
+     "make": "Sperry",
+     "model": "MK-37",
+     "url": "https://www.sperrymarine.com/media/ah1kskpe/sperrymarine-obsolete-products-list-v27-032426.pdf",
+     "note": "Sperry lists MK37 Mod 0, 1, D, E and VT as end of life. The installed modification is unknown. Status only. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "specifications",
+     "title": "Garmin GPS 16/17 Series technical specifications",
+     "publisher": "Garmin",
+     "make": "Garmin",
+     "model": "GPS-17HVS",
+     "url": "https://static.garmin.com/pumac/GPS16HVS_TechnicalSpecifications.pdf",
+     "note": "Section 1.6.2 explicitly names GPS 17HVS despite the filename. Rev A, document 190-00228-21. Discontinued. Garmin retains a support FAQ. These are technical specifications, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "Furuno DS-80 Doppler speed log operator's manual",
+     "publisher": "Furuno",
+     "make": "Furuno",
+     "model": "DS-80",
+     "url": "https://www.furunousa.com/-/media/sites/furuno/document_library/documents/manuals/public_manuals/ds80_operators_manual.pdf",
+     "note": "Document OME-72470-R, October 2020. Furuno USA lists the DS-80 as no longer available and points to the DS-85. DS-80 support remains online.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -849,6 +970,28 @@
      "url": "https://www.biospherical.com/wp-content/uploads/2025/04/QSR2150_2025.pdf",
      "note": "Datasheet PDF for the QSR-2150 surface reference radiometer, on the Biospherical site. This is not an operating manual.",
      "checked": "2026-12-14"
+    },
+    {
+     "kind": "manual",
+     "doc": "reference",
+     "title": "WET Labs ECO-FL calibration coefficients (Application Note 62)",
+     "publisher": "Sea-Bird Scientific",
+     "make": "WETLabs",
+     "model": "ECO-FL",
+     "url": "https://www.seabird.com/hubfs/Resources/Application%20Notes/AN62-ECOCalCoefs.pdf?hsLang=en",
+     "note": "Sea-Bird, July 2025. Page 1 explicitly covers ECO-FL. Software coefficient entry for Seasave V7 and SBE Data Processing 7.21 or later. This is a reference, not a manual.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "reference",
+     "title": "WET Labs ECO-FLRTD calibration coefficients (Application Note 62)",
+     "publisher": "Sea-Bird Scientific",
+     "make": "WETLabs",
+     "model": "ECO-FLRTD",
+     "url": "https://www.seabird.com/hubfs/Resources/Application%20Notes/AN62-ECOCalCoefs.pdf?hsLang=en",
+     "note": "Sea-Bird lists FL(RT)D on page 1 under ECO-FL. Same reference as ECO-FL. Use the instrument calibration sheet for its coefficients. This is a reference, not a manual.",
+     "checked": "2026-12-15"
     }
    ]
   },
@@ -889,6 +1032,71 @@
      "checked": "2026-12-14"
     }
    ]
+  },
+  {
+   "key": "time_server",
+   "label": "Time server",
+   "description": "Network time servers. The R2R device type name is Time Server.",
+   "links": [
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "Sonoma N12 Network Time Server, CDMA Synchronized User Manual",
+     "publisher": "EndRun Technologies",
+     "make": "Endrun",
+     "model": "Sonoma N12",
+     "url": "https://endruntechnologies.com/pdf/USM3028-0000-000.pdf",
+     "note": "Document USM3028-0000-000, revision 5. CDMA only. Discontinued 1 December 2025. EndRun retains a legacy page. Check the variant before use. The installed variant is unconfirmed.",
+     "checked": "2026-12-15"
+    },
+    {
+     "kind": "manual",
+     "doc": "manual",
+     "title": "Sonoma N12 Network Time Server, GPS Synchronized User Manual",
+     "publisher": "EndRun Technologies",
+     "make": "Endrun",
+     "model": "Sonoma N12",
+     "url": "https://endruntechnologies.com/pdf/USM3029-0000-000.pdf",
+     "note": "Document USM3029-0000-000, revision 8. GPS only. Discontinued 1 December 2025. Same three vessels as the CDMA manual. The installed variant is unconfirmed.",
+     "checked": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "key": "ssv",
+   "label": "Sound speed sensor",
+   "description": "Sound speed sensors. The R2R device type name is SSV.",
+   "links": [
+    {
+     "kind": "manual",
+     "doc": "eol",
+     "title": "AML SV Xchange end-of-life notice",
+     "publisher": "AML Oceanographic",
+     "make": "AML",
+     "model": "SV Xchange",
+     "url": "https://www.amloceanographic.com/blogs/end-of-life-notice",
+     "note": "AML identifies the blue SVx sensor. Remaining stock from January 2026, with OEM exceptions. Calibration continues. The notice excludes X2change. Status only. This is an end-of-life notice, not a manual.",
+     "checked": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "key": "pco2",
+   "label": "pCO2",
+   "description": "Underway surface water pCO2 systems. The R2R device type name is pCO2. A linked report describes one implementation and is not a record of an observation.",
+   "links": [
+    {
+     "kind": "manual",
+     "doc": "reference",
+     "title": "The LDEO Underway System for Surface Water pCO2 Measurements",
+     "publisher": "Lamont-Doherty Earth Observatory",
+     "make": "LDEO",
+     "model": "pCO2",
+     "url": "https://www.ldeo.columbia.edu/res/pi/CO2/carbondioxide/text/LMG18_2_data_report.pdf",
+     "note": "Part 2(a) onward in LDEO's Gould 18/2 report describes the system and procedures. Developer reference for this implementation only. Other configurations are unconfirmed. This is a reference, not a manual.",
+     "checked": "2026-12-15"
+    }
+   ]
   }
  ],
  "page_groups": [
@@ -899,7 +1107,10 @@
     "navigation",
     "optics",
     "water_thermometer",
-    "data_acquisition"
+    "data_acquisition",
+    "time_server",
+    "ssv",
+    "pco2"
    ]
   }
  ]
