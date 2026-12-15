@@ -21,12 +21,18 @@
     const label=i&&Object.prototype.hasOwnProperty.call(DOC,i.doc)?DOC[i.doc]:'';
     return label?h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-2 align-middle'},label):null;
   };
+  /* Optional link.archive. Absent on other rows, so those rows render as before.
+     True marks a web.archive.org copy. The label is the word archive, next to the doc badge. */
+  const archiveLabel=i=>{
+    return i&&i.archive===true?h('span',{class:'badge bg-body-secondary text-body border fw-normal ms-2 align-middle'},'archive'):null;
+  };
 
   const linkItem=i=>{
     if(!i||!RV.safeUrl(i.url))return null;
     return h('li',{class:'mb-3 rv-man-link'},
       h('a',{href:i.url,class:'fw-semibold'},str(i.title)),
       docBadge(i),
+      archiveLabel(i),
       i.publisher?h('div',{class:'small'},str(i.publisher)):null,
       i.note?h('div',{class:'small text-body-secondary'},str(i.note)):null,
       /^\d{4}-\d{2}-\d{2}$/.test(str(i.checked))?h('div',{class:'small text-body-secondary'},'Checked ',str(i.checked)):null);
