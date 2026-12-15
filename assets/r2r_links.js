@@ -199,7 +199,7 @@
       h("h2", {class: "h4 mb-1", id: "r2rcr-h"}, "Cruise links (R2R)",
         span ? h("span", {class: "text-body-secondary small fw-normal"}, " (", String(n), ", ", span, ")") : null),
       h("p", {class: "small text-body-secondary"},
-        catalogSentence(counts) + " The table lists cruises that have a stored link. Cruise IDs open the R2R cruise page."),
+        catalogSentence(counts) + " The table lists cruises from the R2R cruise list. Cruise IDs open the R2R cruise page. A link labeled DOI is the cruise DOI from data/r2r/cruises when that cruise had no repository link in this snapshot."),
       h("div", {class: "card"}, h("div", {class: "card-body"},
         years.length ? h("div", {class: "row g-2 align-items-end mb-2"},
           h("div", {class: "col-6 col-sm-auto"}, h("label", {class: "form-label fw-semibold small mb-1", for: "r2rlinkyr"}, "Year"), ysel)) : null,
@@ -215,6 +215,42 @@
     draw("");
   }
 
+  /* Cruises present in the link file but absent from an older r2r.js catalog.
+     Name, route, type, and chief stay blank. The cruise DOI, when stored, is the DOI link. */
+  function supplement(doc, ids) {
+    const have = new Set((ids || []).map((id) => String(id)));
+    const rows = (doc && Array.isArray(doc.links) ? doc.links : []).map(unpack).filter(Boolean);
+    const out = [];
+    rows.forEach((row) => {
+      if (have.has(row.id)) return;
+      let doi = "";
+      (row.data || []).forEach((pair) => {
+        if (doi || !Array.isArray(pair) || String(pair[0]) !== "DOI") return;
+        const href = allowUrl(pair[1]);
+        const match = /^https:\/\/(?:dx\.)?doi\.org\/(10\.\d{4,9}\/\S+)$/i.exec(href || "");
+        if (match) {
+          try { doi = decodeURIComponent(match[1]); } catch (err) { doi = ""; }
+        }
+      });
+      out.push({
+        id: row.id,
+        name: "",
+        type: "",
+        dep: row.dep || "",
+        arr: "",
+        dport: "",
+        aport: "",
+        chief: "",
+        inst: "",
+        doi: doi,
+        awards: [],
+        project_url: ""
+      });
+    });
+    out.sort((a, b) => (b.dep || "").localeCompare(a.dep || "") || a.id.localeCompare(b.id));
+    return out;
+  }
+
   function load(id) {
     if (!MV_ID.test(String(id || ""))) return Promise.resolve(null);
     const known = window.RV_R2R_LINKS_INDEX;
@@ -228,5 +264,5 @@
       .catch(() => null);
   }
 
-  window.RV_R2R_LINKS = {ALLOW: ALLOW, allowUrl: allowUrl, byCruise: byCruise, cells: cells, chiefCell: chiefCell, renderTable: renderTable, load: load};
+  window.RV_R2R_LINKS = {ALLOW: ALLOW, allowUrl: allowUrl, byCruise: byCruise, cells: cells, chiefCell: chiefCell, renderTable: renderTable, supplement: supplement, load: load};
 })();

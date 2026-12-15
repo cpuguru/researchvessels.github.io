@@ -446,6 +446,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   /* b) Cruise history */
   const host=document.getElementById('r2r-cr'),C=R2.cr.slice().reverse();
   const linkMap=window.RV_R2R_LINKS&&linkDoc?RV_R2R_LINKS.byCruise(linkDoc):new Map();
+  if(linkDoc&&window.RV_R2R_LINKS&&typeof RV_R2R_LINKS.supplement==='function'){
+    RV_R2R_LINKS.supplement(linkDoc,C.map(c=>c.id)).forEach(row=>{
+      let i=0;
+      while(i<C.length&&String(C[i].dep||'')>=String(row.dep||''))i++;
+      C.splice(i,0,row);
+    });
+  }
   if(!C.length)return;
   const T=(window.RV_R2R&&RV_R2R.cruiseTypes)||{},ttxt=t=>String(T[t]||t||'').replace(/^Operational:\s*/,'');
   const legacyStarts=new Set(legacy.map(c=>String(c.start)));

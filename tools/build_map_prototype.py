@@ -663,6 +663,8 @@ def render_html(data) -> str:
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="data/jasadcp_tracks/ties.js"></script>
 <script src="assets/jasadcp_tracks.js"></script>
+<script src="data/sources/cchdo_links.js"></script>
+<script src="assets/cchdo_links.js"></script>
 <script src="data/fleet_memberships.js"></script>
 <script src="assets/map_prototype.js?v={js_v}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
@@ -695,6 +697,7 @@ def self_test() -> int:
     check("panels share one minimize caret", page.count('class="mp-min-caret"') == 4 and 'id="mp-layers-min" aria-expanded="true" aria-controls="mp-layers-body" aria-label="Minimize layers panel"' in page and 'id="mp-legend-min" aria-expanded="false" aria-controls="mp-legend-body" aria-label="Expand legend panel"' in page and 'id="mp-panel-min" aria-expanded="false" aria-controls="mp-panel-body" aria-label="Expand details panel"' in page and 'id="mp-box-min" aria-expanded="true" aria-controls="mp-box-fields" aria-label="Minimize area panel"' in page and 'Close layers' not in page and 'Close legend' not in page and 'Close coordinates' not in page)
     check("ship details keep a close button", 'id="mp-panel-x" aria-label="Close details" hidden' in page)
     check("fleet picker sits in the layers panel", page.count('id="mp-fleet"') == 1 and 'id="mp-fleet-list"' in page and 'id="mp-fleet-count"' in page and 'data/fleet_memberships.js' in page)
+    check("cchdo cruise links load on the map", 'src="data/sources/cchdo_links.js"' in page and 'src="assets/cchdo_links.js"' in page)
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden' in page and 'id="mp-box-fields"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)

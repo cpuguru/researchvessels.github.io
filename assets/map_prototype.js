@@ -559,7 +559,7 @@
   function syncPanelClose(){
     const x=$('mp-panel-x');
     if(!x)return;
-    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list');
+    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list'||S.panelKind==='cruise');
   }
   function panelChrome(shown,expanded){
     const p=$('mp-panel');
@@ -664,6 +664,38 @@
     body.push(section('Data and links',RVh('ul',{class:'small ps-3 mb-0'},links)));
     openPanel(o.n,body,opt&&opt.keepFocus);
     if(opt&&opt.fly&&S.map&&onMap(o)){const w=where(o);S.map.flyTo({center:[w.lon,w.lat],zoom:Math.max(S.map.getZoom(),6),duration:reduceMotion?0:900})}
+  }
+  /* Cruise track click. The ship panel stays available from Ship details.
+     AIS day lines do not call this. */
+  function openCruise(rec,opt){
+    if(!rec)return;
+    opt=opt||{};
+    const o=rec.v&&S.byId?S.byId[rec.v]:null;
+    S.panelMin=false;
+    S.panelKind='cruise';
+    const body=[];
+    const idText=rec.id||'Cruise track';
+    body.push(RVh('p',{class:'mb-2'},RVh('span',{class:'fw-semibold','data-cruise-id':'1'},idText)));
+    const shipName=vesselName(rec)||(o&&o.n)||'';
+    if(shipName)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Ship: '),RVh('span',{'data-cruise-ship':'1'},shipName)));
+    let dates=rec.dates||'';
+    if(!dates&&rec.a)dates=fmtDay(rec.a)+(rec.b&&rec.b!==rec.a?' to '+fmtDay(rec.b):'');
+    if(dates)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Dates: '),RVh('span',{'data-cruise-dates':'1'},dates)));
+    const srcLabel=rec.src?(TRK_SRC[rec.src]||sourceShort(rec.src)):'';
+    if(srcLabel)body.push(RVh('p',{class:'small mb-2'},RVh('span',{class:'text-body-secondary'},'Source: '),srcLabel));
+    if(opt.approx)body.push(RVh('p',{class:'small text-body-secondary','data-approx':'1'},APPROX_NOTE));
+    const links=linkItems(rec);
+    if(links.length){
+      const ul=RVh('ul',{class:'small ps-3 mb-2','data-cruise-links':'1'});
+      links.forEach(L=>ul.append(RVh('li',null,RVh('a',{href:L.href},L.label))));
+      body.push(RVh('h3',{class:'h6 mb-1'},'Cruise data'),ul);
+    }
+    if(o){
+      const b=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm','data-ship-details':'1'},'Ship details');
+      b.addEventListener('click',()=>openShip(o.i));
+      body.push(b);
+    }
+    openPanel(rec.id?('Cruise '+rec.id):'Cruise track',body,!!opt.keepFocus);
   }
   function listPanel(title,rows,note){
     const sorted=rows.slice().sort((a,b)=>({r:0,s:1,n:2}[a.r]-{r:0,s:1,n:2}[b.r])||a.n.localeCompare(b.n));
@@ -1477,10 +1509,14 @@
     }
     return fleetRecs(S.trkRecs);
   }
-  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
+  const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url';
+  function cchdoCsv(rec){
+    const hit=linkItems(rec).find(L=>L.label==='CCHDO hydrographic data');
+    return hit?hit.href:'';
+  }
   function csvLine(rec){
     rec=rec||{};
-    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license),csvCell(rec.note)].join(',');
+    return [csvCell(rec.id),csvCell(rec.v),csvCell(rec.src),csvCell(rec.dates),csvCell(vesselName(rec)),csvCell(metaUrl(rec)),csvCell(doiCsv(rec)),csvCell(vesselPageUrl(rec)),csvCell(alsoUrl(rec)),csvCell(rec.chief),csvCell(rec.route),csvCell(rec.ctype),csvCell(rec.license),csvCell(rec.note),csvCell(cchdoCsv(rec))].join(',');
   }
   function exportCandidates(){
     const report=formatDiscovery();
@@ -2851,6 +2887,26 @@
     }
     return out;
   }
+  /* Same rule as the vessel page: a CCHDO cruise page only when the R2R id
+     or the DOI matches one stored overlay row. */
+  function cchdoItem(rec){
+    const api=window.RV_CCHDO;
+    if(!api||!rec||typeof api.record!=='function'||typeof api.cruiseHref!=='function')return null;
+    let row=null;
+    try{row=api.record(rec.id)}catch(err){row=null}
+    if(!row&&rec.doi&&window.RV_CCHDO_LINKS&&Array.isArray(RV_CCHDO_LINKS.links)){
+      const want=String(rec.doi).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').trim();
+      if(want){
+        const hits=RV_CCHDO_LINKS.links.filter(item=>item&&String(item.doi||'')===want);
+        if(hits.length===1)row=hits[0];
+      }
+    }
+    if(!row)return null;
+    let href='';
+    try{href=api.cruiseHref(row)||''}catch(err){href=''}
+    if(!href)return null;
+    return {href:href,label:'CCHDO hydrographic data'};
+  }
   function linkItems(rec){
     const out=[],seen=new Set();
     const push=L=>{
@@ -2863,6 +2919,8 @@
     };
     cruiseLinks(rec).forEach(push);
     tieLinks(rec).forEach(push);
+    const cchdo=cchdoItem(rec);
+    if(cchdo)push(cchdo);
     return out;
   }
   function vesselName(rec){
@@ -3432,7 +3490,19 @@
       showTip(e.point,lines.filter(Boolean));
     });
     map.on('mouseleave',id,()=>{map.getCanvas().style.cursor='';hideTip()});
-    map.on('click',id,e=>{const f=e.features&&e.features[0];const t=f&&S.trkRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
+    map.on('click',id,e=>{
+      if(featuresAt(e,['pt','day-pt']).length)return;
+      const f=e.features&&e.features[0];
+      const t=f&&S.trkRecs[f.properties.k];
+      if(t)openCruise(t,{approx:id.indexOf('join')>=0});
+    });
+  }
+  function featuresAt(e,layers){
+    if(!S.map||!e||!e.point)return [];
+    const present=layers.filter(name=>S.map.getLayer(name));
+    if(!present.length)return [];
+    try{return S.map.queryRenderedFeatures(e.point,{layers:present})||[]}
+    catch(err){return []}
   }
   function bindMapEvents(){
     const map=S.map;
@@ -3452,8 +3522,19 @@
     for(const id of ['pt','cl','day-pt','tracks','aisg','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
     map.on('click','pt',e=>{const f=e.features&&e.features[0];if(f)openShip(f.properties.i)});
     map.on('click','day-pt',e=>{const f=e.features&&e.features[0];if(f&&f.properties.i>=0)openShip(f.properties.i)});
-    map.on('click','tracks',e=>{const f=e.features&&e.features[0];const t=f&&S.tracksRecs[f.properties.k];const o=t&&S.byId[t.v];if(o)openShip(o.i)});
-    map.on('click','aisg',e=>{const f=e.features&&e.features[0];const o=f&&S.byId[f.properties.v];if(o)openShip(o.i)});
+    map.on('click','tracks',e=>{
+      if(featuresAt(e,['pt','day-pt','trk','trk-join']).length)return;
+      const f=e.features&&e.features[0];
+      const t=f&&S.tracksRecs[f.properties.k];
+      if(t&&t.id)openCruise(t);
+      else{const o=t&&S.byId[t.v];if(o)openShip(o.i)}
+    });
+    map.on('click','aisg',e=>{
+      if(featuresAt(e,['pt','day-pt','trk','trk-join','tracks']).length)return;
+      const f=e.features&&e.features[0];
+      const o=f&&S.byId[f.properties.v];
+      if(o)openShip(o.i);
+    });
     map.on('click','cl',async e=>{
       const f=e.features&&e.features[0];if(!f)return;
       const src=map.getSource('ships'),cid=f.properties.cluster_id;
@@ -3703,7 +3784,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,openCruise,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

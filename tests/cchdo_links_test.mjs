@@ -157,15 +157,20 @@ if(process.env.BASE){
   const plain=${plain};
   const a1603=cell('RR1603');
   const cite=document.querySelector('#r2r-cr [data-cchdo-cite]');
-  if(!a1603||!cite||cite.hidden)return null;
+  const id2602=[...document.querySelectorAll('#r2r-cr a.fw-semibold')].find(a=>plain(a)==='RR2602');
+  if(!a1603||!cite||cite.hidden||!id2602)return null;
   const links=[...a1603.querySelectorAll('a')].map(a=>({t:plain(a),h:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}));
-  const stray=[...document.querySelectorAll('#r2r-cr a')].filter(a=>(a.getAttribute('href')||'').includes('/RR2602')||(a.textContent||'')==='RR2602');
-  return {links,bare:links.some(a=>a.t==='CCHDO'),stray:stray.length,cite:plain(cite),map:!!document.querySelector('[data-cchdo-layer],.cchdo-track')};
+  const row2602=id2602.closest('tr');
+  const around=[...row2602.querySelectorAll('a')].map(a=>({t:plain(a),h:a.getAttribute('href')}));
+  return {links,bare:links.some(a=>a.t==='CCHDO'),around,cite:plain(cite),map:!!document.querySelector('[data-cchdo-layer],.cchdo-track')};
  })()`,{timeout:40000});
- ok('Revelle RR1603 shows one CCHDO hydrographic data link and RR2602 is not linked',
+ ok('Revelle RR1603 shows one CCHDO hydrographic data link and RR2602 has no CCHDO link',
   rev&&!rev.__err&&rev.links.length===1&&rev.links[0].t==='CCHDO hydrographic data'
   &&rev.links[0].h==='https://cchdo.ucsd.edu/cruise/33RR20160208'
-  &&rev.links[0].target==='_blank'&&rev.links[0].rel==='noopener'&&rev.bare===false&&rev.stray===0
+  &&rev.links[0].target==='_blank'&&rev.links[0].rel==='noopener'&&rev.bare===false
+  &&rev.around.some(a=>a.t==='RR2602'&&a.h==='https://www.rvdata.us/search/cruise/RR2602')
+  &&rev.around.some(a=>a.t==='DOI'&&a.h==='https://doi.org/10.7284/911452')
+  &&!rev.around.some(a=>a.t==='CCHDO hydrographic data'||(a.h||'').includes('cchdo.ucsd.edu'))
   &&rev.cite==='Hydrographic data: CCHDO (CC0). Checked 2026-12-15.'&&rev.map===false,
   JSON.stringify(rev));
 
