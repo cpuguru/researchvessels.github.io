@@ -70,7 +70,7 @@ ok('map section describes the Ship map, fleet filter, layers, playback, and deep
   mapSec.includes('The page is the')
   &&mapSec.includes('>Ship map<')
   &&mapSec.includes('The previous map is still titled Where were ships?')
-  &&mapSec.includes('2024 is the default')
+  &&mapSec.includes('2026 is the default')
   &&mapSec.includes('All years remains an option')
   &&mapSec.includes('Enter Lat/Lon opens the same form')
   &&mapSec.includes('Closing the form leaves the box in place')
