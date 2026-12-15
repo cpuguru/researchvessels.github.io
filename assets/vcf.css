@@ -1,0 +1,31 @@
+/* Uncrewed Vehicle Condition Form. Screen uses theme tokens. Print is forced light by the page print rules. */
+.vcf-req{margin-left:.15rem}
+
+/* Below the Bootstrap sm breakpoint, each sensor row is a card. Desktop keeps the table. */
+@media (min-width:576px){
+ .vcf-sensor-labtext{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+ }
+}
+@media (max-width:575.98px){
+ .vcf-sensors-wrap.table-responsive{overflow:visible}
+ .vcf-sensors,.vcf-sensors tbody,.vcf-sensors tr.vcf-sensor,.vcf-sensors td{display:block;width:100%}
+ .vcf-sensors{border:0}
+ .vcf-sensors thead{display:none}
+ .vcf-sensors tr.vcf-sensor{
+  border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius);
+  background:var(--bs-body-bg);color:var(--bs-body-color);padding:.75rem;margin:0 0 .75rem;
+ }
+ .vcf-sensor-label{display:block;margin:0}
+ .vcf-sensor-labtext{display:block;margin:0 0 .25rem;font-size:.8rem;color:var(--bs-secondary-color)}
+ .vcf-sensor .form-control{width:100%;max-width:100%}
+}
+
+.vcf-print-only,.vcf-print-sign{display:none}
+@media print{
+ .vcf-print-only,.vcf-print-sign{display:block;color:#000}
+ .vcf-sign-line{border-bottom:1px solid #000;min-height:1.75rem;margin:0 0 1rem}
+ .vcf-checks .form-check:not(:has(input:checked)){display:none}
+ .vcf-checks .form-check-input{border:1px solid #000!important}
+}
