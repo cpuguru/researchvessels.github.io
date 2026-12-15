@@ -1,0 +1,180 @@
+{
+ "schema": "rv-r2r-ngdc-link-corrections/1",
+ "note": "Reviewed replacements and drops for dead NGDC geosamples API links. tools/import_r2r_links.py applies this file inside build_links(). A drop or replacement applies only to a www.ngdc.noaa.gov/geosamples-api/ URL on that cruise. Other links on the same cruise stay. See data/review/ngdc_r2r_links_2026-12-10.md.",
+ "review": "data/review/ngdc_r2r_links_2026-12-10.md",
+ "decided": "2026-12-15",
+ "cruises": {
+  "7TOW05WT": {
+   "action": "replace",
+   "label": "IMLGS sample records for this cruise",
+   "url": "https://www.ncei.noaa.gov/erddap/tabledap/IMLGS_Marine_Geology.htmlTable?CRUISE_NAME,PLATFORM,SAMPLE,BEGIN_DATE,DEVICE,latitude,longitude&CRUISE_NAME=%227-TOW%22&SAMPLE=~%227TOW05WT-.*%22",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. Replaced by an exact cruise-id match on the NCEI IMLGS table.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW06WT": {
+   "action": "replace",
+   "label": "IMLGS sample records for this cruise",
+   "url": "https://www.ncei.noaa.gov/erddap/tabledap/IMLGS_Marine_Geology.htmlTable?CRUISE_NAME,PLATFORM,SAMPLE,BEGIN_DATE,DEVICE,latitude,longitude&CRUISE_NAME=%227-TOW%22&SAMPLE=~%227TOW06WT-.*%22",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. Replaced by an exact cruise-id match on the NCEI IMLGS table.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "AE0801": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "AE0802": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "AE0803": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "AE0804": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "AE0805": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "981107RR": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "ACLV01RR": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW3BWT": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW08WT": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW9AWT": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW9BWT": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "7TOW10WT": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only a dataset-level IMLGS page, not this cruise.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A118-14": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A125-22": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A125-24": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A125-25": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A125-38": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A127-01": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A127-02": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A129-06": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A131-08": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A131-09": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A131-11": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A131-12": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A131-24": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  },
+  "A132-18": {
+   "action": "drop",
+   "reason": "NGDC geosamples API returned HTTP 404 on 2026-12-15. A replacement was only plausible because of Atlantis II prefix ambiguity.",
+   "decided": "2026-12-15",
+   "review": "data/review/ngdc_r2r_links_2026-12-10.md"
+  }
+ }
+}
