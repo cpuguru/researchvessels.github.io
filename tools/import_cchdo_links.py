@@ -24,6 +24,11 @@ keeps that short license string only.
     python3 tools/import_cchdo_links.py --self-test
     python3 tools/import_cchdo_links.py --check
 
+An empty list, a list with no cruise records, or a list with no R2R cruise
+ids and no R2R DOIs exits before matching or writing. A matched count of 0,
+or a count under half the committed overlay, also exits before writing
+unless --allow-drop is set. The committed files stay as they are.
+
 Standard library only. Does not edit vessel pages or the R2R link snapshot.
 """
 from __future__ import annotations
@@ -369,6 +374,64 @@ def load_offline(path: Path) -> list:
     return as_list(json.loads(path.read_text(encoding="utf-8")))
 
 
+def refuse_unusable_source(cruises: list) -> None:
+    """Stop before matching when the CCHDO list cannot support a real result."""
+    if not isinstance(cruises, list) or not cruises:
+        raise SystemExit(
+            "refusing to write: CCHDO source list is empty. The committed overlay was kept."
+        )
+    if not any(isinstance(item, dict) for item in cruises):
+        raise SystemExit(
+            "refusing to write: CCHDO source list has no cruise records. The committed overlay was kept."
+        )
+    by_id, by_doi = index_cchdo(cruises)
+    if not by_id and not by_doi:
+        raise SystemExit(
+            "refusing to write: CCHDO source list has no R2R cruise ids and no R2R DOIs. "
+            "The committed overlay was kept."
+        )
+
+
+def committed_matched_count() -> int | None:
+    if not OUT_JSON.is_file():
+        return None
+    try:
+        doc = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    links = doc.get("links")
+    if isinstance(links, list):
+        return len(links)
+    counts = doc.get("counts")
+    matched = counts.get("matched") if isinstance(counts, dict) else None
+    if isinstance(matched, int):
+        return matched
+    return None
+
+
+def refuse_match_drop(previous: int | None, new_count: int, allow_drop: bool) -> None:
+    """Keep the committed overlay when the new match count falls to 0 or under half."""
+    if allow_drop or previous is None or previous <= 0:
+        return
+    if new_count == 0:
+        raise SystemExit(
+            "refusing to write: matched count dropped to 0 from "
+            + str(previous)
+            + ". The committed overlay was kept. Pass --allow-drop to replace it."
+        )
+    if new_count * 2 < previous:
+        raise SystemExit(
+            "refusing to write: matched count dropped from "
+            + str(previous)
+            + " to "
+            + str(new_count)
+            + " (under half the committed matches). The committed overlay was kept. "
+            "Pass --allow-drop to replace it."
+        )
+
+
 def check_committed() -> int:
     fails = []
     if not OUT_JSON.is_file() or not OUT_JS.is_file():
@@ -612,6 +675,61 @@ def self_test() -> int:
           and "PLAIN" not in blob and "GOSHIP" not in blob and "EXPLA" not in blob)
     check("a date difference is not stored for an unmatched cruise",
           not any(item["r2r_id"] == "DATE" for item in doc["date_differences"]))
+
+    def expect_refuse(name: str, fn, needle: str) -> None:
+        try:
+            fn()
+        except SystemExit as exc:
+            check(name, needle in str(exc))
+            return
+        check(name, False)
+
+    before_json = OUT_JSON.read_bytes()
+    before_js = OUT_JS.read_bytes()
+    expect_refuse(
+        "an empty CCHDO list is refused before writing",
+        lambda: refuse_unusable_source([]),
+        "source list is empty",
+    )
+    expect_refuse(
+        "a junk CCHDO list with no cruise records is refused before writing",
+        lambda: refuse_unusable_source([1, "nope", None]),
+        "no cruise records",
+    )
+    expect_refuse(
+        "a CCHDO list with no R2R references is refused before writing",
+        lambda: refuse_unusable_source([
+            {"id": 1, "expocode": "EXNONE", "references": []},
+            {"id": 2, "references": [{"organization": "NCEI", "type": "doi", "value": "10.7284/9"}]},
+        ]),
+        "no R2R cruise ids and no R2R DOIs",
+    )
+    expect_refuse(
+        "a drop to zero matches is refused",
+        lambda: refuse_match_drop(13, 0, False),
+        "dropped to 0 from 13",
+    )
+    expect_refuse(
+        "a sharp drop under half the committed matches is refused",
+        lambda: refuse_match_drop(13, 6, False),
+        "dropped from 13 to 6",
+    )
+    kept = True
+    try:
+        refuse_unusable_source([{
+            "id": 1,
+            "references": [{"organization": "R2R", "type": "alias", "value": "RR1603"}],
+        }])
+        refuse_match_drop(13, 0, True)
+        refuse_match_drop(13, 7, False)
+        refuse_match_drop(None, 0, False)
+    except SystemExit:
+        kept = False
+    check("a real R2R reference, --allow-drop, and a count of at least half do not refuse", kept)
+    check(
+        "refused source checks leave the committed overlay bytes unchanged",
+        OUT_JSON.read_bytes() == before_json and OUT_JS.read_bytes() == before_js,
+    )
     print("SELF-TEST OK")
     return 0
 
@@ -641,6 +759,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--self-test", action="store_true", help="run fixture checks and do not write files or use the network")
     parser.add_argument("--check", action="store_true", help="validate the committed overlay and do not use the network")
     parser.add_argument("--offline", type=Path, help="read a saved CCHDO cruise list instead of fetching")
+    parser.add_argument(
+        "--allow-drop",
+        action="store_true",
+        help="write even when the matched count falls to 0 or under half the committed overlay",
+    )
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
@@ -648,7 +771,9 @@ def main(argv: list[str] | None = None) -> int:
         return check_committed()
     checked = today_utc()
     cruises = load_offline(args.offline) if args.offline else fetch_list()
+    refuse_unusable_source(cruises)
     doc = match_goship(load_goship(), cruises, checked)
+    refuse_match_drop(committed_matched_count(), doc["counts"]["matched"], args.allow_drop)
     write_out(doc)
     summarize(doc)
     print("wrote", OUT_JSON.relative_to(ROOT), "and", OUT_JS.relative_to(ROOT))
