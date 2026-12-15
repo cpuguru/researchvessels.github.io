@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-09",
+ "updated": "2026-12-15",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -3854,6 +3854,11 @@
    ],
    "timeline": [
     {
+     "date": "2016-04",
+     "event": "Design, build, operate and maintain contract with Serco Defence. Damen Schelde Naval Shipbuilding subcontracted for design and build.",
+     "source_url": "https://irso.info/wp-content/uploads/2019_IRSO_Day1_11-Reeve-RSV-Nuyina-update.pdf#page=4"
+    },
+    {
      "date": "2016-04-27",
      "event": "Australian Antarctic Strategy and 20 Year Action Plan launched; the A$1.9 billion package covers the design, build and 30 years of operation of the icebreaker",
      "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/rsv-nuyina/"
@@ -3872,6 +3877,16 @@
      "date": "2020",
      "event": "Aurora Australis concluded its Australian Antarctic service; AAD chartered MPV Everest while Nuyina was under construction",
      "source_url": "https://www.antarctica.gov.au/about-antarctica/history/transportation/shipping/aurora-australis/"
+    },
+    {
+     "date": "2021-08-19",
+     "event": "Flag ceremony in the Netherlands, with the Australian ambassador",
+     "source_url": "https://irso.info/wp-content/uploads/11.-Deliverung-RSV-Nuyina-Camille-Couzi.pdf#page=13"
+    },
+    {
+     "date": "2021-08-31",
+     "event": "Delivery voyage departs the Netherlands for Hobart",
+     "source_url": "https://irso.info/wp-content/uploads/11.-Deliverung-RSV-Nuyina-Camille-Couzi.pdf#page=15"
     },
     {
      "date": "2021-10-16",
@@ -3920,6 +3935,14 @@
     {
      "title": "Australian Antarctic Data Centre: data collected on voyages of AAP vessels, 2021-22 onwards (CC BY 4.0)",
      "url": "https://data.aad.gov.au/metadata/voyage_data"
+    },
+    {
+     "title": "IRSO 2019 presentation: RSV Nuyina update",
+     "url": "https://irso.info/wp-content/uploads/2019_IRSO_Day1_11-Reeve-RSV-Nuyina-update.pdf"
+    },
+    {
+     "title": "IRSO 2022 presentation: delivering RSV Nuyina",
+     "url": "https://irso.info/wp-content/uploads/11.-Deliverung-RSV-Nuyina-Camille-Couzi.pdf"
     }
    ]
   },
@@ -4109,6 +4132,16 @@
      "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
     },
     {
+     "date": "2012-05-09",
+     "event": "Keel laid",
+     "source_url": "https://irso.info/wp-content/uploads/INM2014_NewTech3_Palmer.pdf#page=4"
+    },
+    {
+     "date": "2014-08-04",
+     "event": "Delivered at the yard",
+     "source_url": "https://irso.info/wp-content/uploads/INM2014_NewTech3_Palmer.pdf#page=4"
+    },
+    {
      "date": "2014-09-09",
      "event": "Delivered to its home port of Hobart",
      "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
@@ -4122,6 +4155,21 @@
      "date": "2015",
      "event": "Research voyages began in early 2015 with deep-sea mooring deployments in the Southern Ocean",
      "source_url": "https://www.csiro.au/en/about/facilities-collections/MNF/About/History"
+    },
+    {
+     "date": "2024-08-28",
+     "event": "Departed dry dock during the mid-life refit",
+     "source_url": "https://irso.info/wp-content/uploads/3-11-Hinton.S-RV-Investigator-Mid-Life-Refit.pdf#page=7"
+    },
+    {
+     "date": "2024-09-09",
+     "event": "Departed Singapore after the mid-life refit yard period",
+     "source_url": "https://irso.info/wp-content/uploads/3-11-Hinton.S-RV-Investigator-Mid-Life-Refit.pdf#page=7"
+    },
+    {
+     "date": "2024-12",
+     "event": "Maintenance periods in Hobart through July 2025",
+     "source_url": "https://irso.info/wp-content/uploads/07_RV-Investigator-Mid-Life-Refit-Lessons-Learned-from-a-Major-Modernisation_Toni-Moate.pdf#page=10"
     },
     {
      "date": "2026-01-02",
@@ -4187,6 +4235,18 @@
     {
      "title": "AODN Portal: MNF voyage tracks overview, 1986 to present",
      "url": "https://portal-beta.aodn.org.au/details/c836a6dc-eba7-28c3-e043-0200007fdbdb"
+    },
+    {
+     "title": "INMARTECH 2014 presentation: RV Investigator",
+     "url": "https://irso.info/wp-content/uploads/INM2014_NewTech3_Palmer.pdf"
+    },
+    {
+     "title": "IRSO 2024 presentation: RV Investigator mid-life refit",
+     "url": "https://irso.info/wp-content/uploads/3-11-Hinton.S-RV-Investigator-Mid-Life-Refit.pdf"
+    },
+    {
+     "title": "IRSO 2025 presentation: RV Investigator mid-life refit",
+     "url": "https://irso.info/wp-content/uploads/07_RV-Investigator-Mid-Life-Refit-Lessons-Learned-from-a-Major-Modernisation_Toni-Moate.pdf"
     }
    ]
   },
@@ -9167,6 +9227,10 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "IRSO presentation: converting Falkor (too) for deep sea research",
+     "url": "https://irso.info/wp-content/uploads/10.-RV-FALKOR-too-Converting-an-IMR-survey-vessel-for-deep-sea-research-Eric-King.pdf"
     }
    ],
    "formerly": [
@@ -9241,9 +9305,24 @@
      "source_url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
     },
     {
+     "date": "2011",
+     "event": "Delivered to the original owner",
+     "source_url": "https://irso.info/wp-content/uploads/10.-RV-FALKOR-too-Converting-an-IMR-survey-vessel-for-deep-sea-research-Eric-King.pdf#page=8"
+    },
+    {
      "date": "2021-03-23",
      "event": "Schmidt Ocean Institute announced the purchase from GC Rieber Shipping ASA.",
      "source_url": "https://schmidtocean.org/soi-acquires-new-research-vessel/"
+    },
+    {
+     "date": "2021-04",
+     "event": "Delivered to Freire Shipyard in Vigo for conversion",
+     "source_url": "https://irso.info/wp-content/uploads/10.-RV-FALKOR-too-Converting-an-IMR-survey-vessel-for-deep-sea-research-Eric-King.pdf#page=4"
+    },
+    {
+     "date": "2021-08",
+     "event": "Conversion contract signed",
+     "source_url": "https://irso.info/wp-content/uploads/10.-RV-FALKOR-too-Converting-an-IMR-survey-vessel-for-deep-sea-research-Eric-King.pdf#page=4"
     },
     {
      "date": "2022",
@@ -10371,6 +10450,14 @@
     {
      "title": "UNOLS: Academic Research Fleet cruise-planning table",
      "url": "https://www.unols.org/vessel-schedules/cruise-planning-information/us-academic-research-fleet-cruise-planning-websites"
+    },
+    {
+     "title": "IRSO presentation: U.S. Navy Global Class AGOR mid-life refits",
+     "url": "https://irso.info/wp-content/uploads/Global-Class-AGOR-Refits_Schoor_Prince.pdf"
+    },
+    {
+     "title": "IRSO presentation: Roger Revelle mid-life refit drydock",
+     "url": "https://irso.info/wp-content/uploads/3.-Roger-Revelle-retrofit-and-mid-life-docking-Joost-Van-Der-Zwaag.pdf"
     }
    ],
    "timeline": [
@@ -10380,9 +10467,19 @@
      "source_url": "https://scripps.ucsd.edu/ships/revelle"
     },
     {
+     "date": "2018-07-03",
+     "event": "Mid-life refit shipyard contract awarded to Vigor Portland",
+     "source_url": "https://irso.info/wp-content/uploads/Global-Class-AGOR-Refits_Schoor_Prince.pdf#page=4"
+    },
+    {
      "date": "2020",
      "event": "Mid-life refit completed. Scripps says the ship was repowered, with new controls and science upgrades. The operator page gives the year, not a month or day.",
      "source_url": "https://scripps.ucsd.edu/ships/revelle"
+    },
+    {
+     "date": "2020-07-02",
+     "event": "Mid-life refit completed. The deck says COVID-19 moved the completion date from 29 April 2020 to this day.",
+     "source_url": "https://irso.info/wp-content/uploads/3.-Roger-Revelle-retrofit-and-mid-life-docking-Joost-Van-Der-Zwaag.pdf#page=16"
     },
     {
      "date": "2026-12-04",
@@ -21789,6 +21886,14 @@
     {
      "title": "NERC C17 11BU",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/11BU/"
+    },
+    {
+     "title": "IRSO 2019 presentation: new RV Belgica",
+     "url": "https://irso.info/wp-content/uploads/2019_IRSO_Day1_08-Naudtz-RV-Belgica-a-new-RV-to-replace-RV-A962-Belagica.pdf"
+    },
+    {
+     "title": "IRSO 2022 presentation: new RV Belgica delivery and operations",
+     "url": "https://irso.info/wp-content/uploads/1.-The-new-RV-Belgica-delivery-operations-Lieven-Naudts.pdf"
     }
    ],
    "identifiers": [
@@ -21834,6 +21939,33 @@
      "value": "2021-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/11BU/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2018-06",
+     "event": "Build contract signed",
+     "source_url": "https://irso.info/wp-content/uploads/2019_IRSO_Day1_08-Naudtz-RV-Belgica-a-new-RV-to-replace-RV-A962-Belagica.pdf#page=3"
+    },
+    {
+     "date": "2019-03-27",
+     "event": "Keel laid",
+     "source_url": "https://irso.info/wp-content/uploads/2019_IRSO_Day1_08-Naudtz-RV-Belgica-a-new-RV-to-replace-RV-A962-Belagica.pdf#page=21"
+    },
+    {
+     "date": "2021-12",
+     "event": "Vessel delivered",
+     "source_url": "https://irso.info/wp-content/uploads/1.-The-new-RV-Belgica-delivery-operations-Lieven-Naudts.pdf#page=3"
+    },
+    {
+     "date": "2021-12-13",
+     "event": "Arrived in Zeebrugge",
+     "source_url": "https://irso.info/wp-content/uploads/1.-The-new-RV-Belgica-delivery-operations-Lieven-Naudts.pdf#page=7"
+    },
+    {
+     "date": "2022-01",
+     "event": "Operational life starts",
+     "source_url": "https://irso.info/wp-content/uploads/1.-The-new-RV-Belgica-delivery-operations-Lieven-Naudts.pdf#page=3"
     }
    ]
   },
@@ -35123,6 +35255,108 @@
      "id": "MV-1303",
      "text": "Different hull from XIANG YANG HONG 01 MV-1303 (IMO 9779692, ICES 76WM, built 2016).",
      "note": "Different hulls with the same published name. Do not merge."
+    }
+   ]
+  },
+  "MV-0745": {
+   "timeline": [
+    {
+     "date": "2021-12",
+     "event": "Build contract signed",
+     "source_url": "https://irso.info/wp-content/uploads/2.-New-vessel-for-the-Spanish-IEO-Jordi-Sorribas-Cevantes-copy.pdf#page=6"
+    },
+    {
+     "date": "2022-10-15",
+     "event": "Keel laying ceremony",
+     "source_url": "https://irso.info/wp-content/uploads/The-new-vessel-for-the-Spanish-IEO_2023_low.pdf#page=11"
+    },
+    {
+     "date": "2023-07-05",
+     "event": "Launching ceremony in Vigo",
+     "source_url": "https://irso.info/wp-content/uploads/The-new-vessel-for-the-Spanish-IEO_2023_low.pdf#page=24"
+    },
+    {
+     "date": "2024-10",
+     "event": "Delivered",
+     "source_url": "https://irso.info/wp-content/uploads/14_Experiences-and-lessons-learned-after-the-first-year-of-operation-of-the-Odon-de-Buen_Jordi-SORRIBAS.pdf#page=2"
+    },
+    {
+     "date": "2024-11",
+     "event": "Naming ceremony",
+     "source_url": "https://irso.info/wp-content/uploads/14_Experiences-and-lessons-learned-after-the-first-year-of-operation-of-the-Odon-de-Buen_Jordi-SORRIBAS.pdf#page=2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "IRSO 2022 presentation: new vessel for the Spanish IEO",
+     "url": "https://irso.info/wp-content/uploads/2.-New-vessel-for-the-Spanish-IEO-Jordi-Sorribas-Cevantes-copy.pdf"
+    },
+    {
+     "title": "IRSO 2023 presentation: new vessel for the Spanish IEO",
+     "url": "https://irso.info/wp-content/uploads/The-new-vessel-for-the-Spanish-IEO_2023_low.pdf"
+    },
+    {
+     "title": "IRSO 2025 presentation: first year of RV Odon de Buen",
+     "url": "https://irso.info/wp-content/uploads/14_Experiences-and-lessons-learned-after-the-first-year-of-operation-of-the-Odon-de-Buen_Jordi-SORRIBAS.pdf"
+    }
+   ]
+  },
+  "MV-0990": {
+   "timeline": [
+    {
+     "date": "2012",
+     "event": "Constructed",
+     "source_url": "https://irso.info/wp-content/uploads/Simon-Stevin-Poster-Dre-Cattrijsse.pdf#page=1"
+    },
+    {
+     "date": "2012-05",
+     "event": "In operation",
+     "source_url": "https://irso.info/wp-content/uploads/13_Planning-for-the-refit-of-the-RV-Simon-Stevin_Dre-Cattrijsse.pdf#page=2"
+    }
+   ],
+   "sources": [
+    {
+     "title": "IRSO poster: RV Simon Stevin",
+     "url": "https://irso.info/wp-content/uploads/Simon-Stevin-Poster-Dre-Cattrijsse.pdf"
+    },
+    {
+     "title": "IRSO presentation: planning for the refit of RV Simon Stevin",
+     "url": "https://irso.info/wp-content/uploads/13_Planning-for-the-refit-of-the-RV-Simon-Stevin_Dre-Cattrijsse.pdf"
+    }
+   ]
+  },
+  "MV-0544": {
+   "timeline": [
+    {
+     "date": "1989",
+     "event": "Built",
+     "source_url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf#page=4"
+    },
+    {
+     "date": "2009",
+     "event": "Upgraded",
+     "source_url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf#page=4"
+    }
+   ],
+   "sources": [
+    {
+     "title": "IRSO 2022 presentation: French oceanographic fleet overview",
+     "url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf"
+    }
+   ]
+  },
+  "MV-0826": {
+   "timeline": [
+    {
+     "date": "2005",
+     "event": "Built",
+     "source_url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf#page=9"
+    }
+   ],
+   "sources": [
+    {
+     "title": "IRSO 2022 presentation: French oceanographic fleet overview",
+     "url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf"
     }
    ]
   }

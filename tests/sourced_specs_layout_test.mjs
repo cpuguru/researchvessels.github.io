@@ -12,7 +12,8 @@ const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
 const BEFORE_DT=3179;
 // 3352 before 2026-12-11. Four per-value source links on MV-1419 cited only the dead C17 BHFM concept page. Those hrefs are gone. The values stay.
-const BEFORE_SRC=3348;
+// 3348 before 2026-12-15. Sixteen new timeline source links sit in this span: Belgica 5, Falkor (too) 3, Investigator 5, Nuyina 3.
+const BEFORE_SRC=3364;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
