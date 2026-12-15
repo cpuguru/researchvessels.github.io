@@ -10,7 +10,7 @@ const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/'
 const t=await start({base:process.env.BASE||'http://127.0.0.1:8000/',shots:SHOTS});
 const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
-const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note';
+const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url';
 function parseCsv(text){
   const rows=[];
   let row=[],cell='',q=false;
@@ -2036,7 +2036,7 @@ ok('CSV cells neutralize formulas and escape quotes and commas',cells&&cells.eq=
 const quotedLine=await ev(`${P}.csvLine({id:'Q1',v:'MV-0001',src:'r2r',dates:'2024-01-01 to 2024-01-02',chief:'Say "hi"\\nNext',route:'A, B',ctype:'',license:'note, "q"'})`);
 const quotedRows=typeof quotedLine==='string'?parseCsv(quotedLine):[];
 const quoted=quotedRows[0]||[];
-ok('new CSV text fields quote commas, quotes, and newlines and leave a blank type empty',quotedRows.length===1&&quoted.length===14&&quoted[0]==='Q1'&&quoted[9]==='Say "hi"\nNext'&&quoted[10]==='A, B'&&quoted[11]===''&&quoted[12]==='note, "q"'&&quoted[13]===''&&quotedLine.indexOf('"Say ""hi""')>=0&&quotedLine.indexOf('"A, B"')>=0&&quotedLine.indexOf('"note, ""q"""')>=0,quotedLine&&String(quotedLine).slice(0,240));
+ok('new CSV text fields quote commas, quotes, and newlines and leave a blank type empty',quotedRows.length===1&&quoted.length===15&&quoted[0]==='Q1'&&quoted[9]==='Say "hi"\nNext'&&quoted[10]==='A, B'&&quoted[11]===''&&quoted[12]==='note, "q"'&&quoted[13]===''&&quoted[14]===''&&quotedLine.indexOf('"Say ""hi""')>=0&&quotedLine.indexOf('"A, B"')>=0&&quotedLine.indexOf('"note, ""q"""')>=0,quotedLine&&String(quotedLine).slice(0,280));
 const chiefGuard=await ev(`(()=>{const N=${P}.chiefName;return {name:N('Bates, Nicholas'),mail:N('Ada a@b.example'),digits:N('Call 5551234567'),blank:N(''),missing:N(null)}})()`);
 ok('chief scientist stays the stored name and drops an address or a long digit run',chiefGuard&&chiefGuard.name==='Bates, Nicholas'&&chiefGuard.mail===''&&chiefGuard.digits===''&&chiefGuard.blank===''&&chiefGuard.missing==='',chiefGuard);
 await ev(`new Promise(res=>{${P}.S.boxHold=new Promise(r=>{window.__boxRelease=r});res(true)})`);
@@ -2666,6 +2666,128 @@ const longShip=await ev(`(()=>{
   return {found:true,inside:bad.length===0,bad,ship:ship.textContent,shipWrap,linkWrap:link?getComputedStyle(link).overflowWrap:'',side:body.scrollWidth<=body.clientWidth+1};
 })()`);
 ok('the longest cruise id stays inside its cell',!!(longId&&longId.found&&longId.inside&&longId.wrap==='anywhere'&&longId.side&&longId.id==='RB1503_LEG2-SAC02041'&&longShip&&longShip.found&&longShip.inside&&longShip.side&&longShip.ship==='Franklin (sold to Tiger Marine Systems)'&&longShip.shipWrap!=='anywhere'&&longShip.linkWrap!=='anywhere'),{longId,longShip});
+
+const mapJs=fs.readFileSync(path.join(HERE,'..','assets','map_prototype.js'),'utf8');
+ok('ship map script has no innerHTML',mapJs.indexOf('innerHTML')<0&&!/[\u2013\u2014]/.test(mapJs));
+ok('an AIS day line click still opens the ship panel',/AIS day lines have no cruise id[\s\S]{0,180}map\.on\('click','aisg',e=>\{const f=e\.features&&e\.features\[0\];const o=f&&S\.byId\[f\.properties\.v\];if\(o\)openShip\(o\.i\)\}\)/.test(mapJs));
+
+const linkPlain=`el=>{if(!el)return '';const c=el.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(n=>n.remove());return c.textContent.trim()}`;
+async function cruiseClick(year,id){
+  await nav('map.html?year='+year,800);
+  await waitFor(`${P}&&${P}.S.year==='${year}'&&!${P}.S.yearBusy&&(${P}.S.trkRecs||[]).some(r=>r&&r.id==='${id}')`,40000);
+  return ev(`(()=>{
+    const P=${P};
+    const rec=(P.S.trkRecs||[]).find(r=>r&&r.id==='${id}');
+    if(!rec)return {missing:true};
+    P.openCruise(rec);
+    const plain=${linkPlain};
+    const got=[...document.querySelectorAll('#mp-panel-body [data-cruise-links] a')].map(a=>({label:plain(a),href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}));
+    const want=P.linkItems(rec).map(L=>({label:L.label,href:L.href}));
+    const body=document.getElementById('mp-panel-body');
+    const title=document.getElementById('mp-panel-title');
+    const x=document.getElementById('mp-panel-x');
+    const btn=body&&body.querySelector('[data-ship-details]');
+    const text=body?body.textContent:'';
+    const ship=rec.v&&P.S.byId[rec.v];
+    return {
+      title:title&&title.textContent,
+      focus:document.activeElement&&document.activeElement.id,
+      got,want,
+      dates:!!(rec.dates&&text.indexOf(String(rec.dates).slice(0,10))>=0),
+      shipName:ship&&ship.n||'',
+      shipShown:!!(ship&&ship.n&&text.indexOf(ship.n)>=0),
+      btn:!!(btn&&btn.tagName==='BUTTON'&&btn.type==='button'),
+      kind:P.S.panelKind,
+      x:!!(x&&x.hidden===false),
+      note:plain(body&&body.querySelector('[data-cchdo-dates]')),
+      csv:P.csvLine(rec),
+      cchdo:!!(window.RV_CCHDO&&typeof RV_CCHDO.match==='function'),
+      script:!!document.querySelector('script[src="data/sources/cchdo_links.js"]')
+    };
+  })()`);
+}
+function sameLinks(info){
+  if(!info||info.__err||!info.got||!info.want||info.got.length!==info.want.length||!info.got.length)return false;
+  return info.got.every((row,i)=>row.label===info.want[i].label&&row.href===info.want[i].href&&row.target==='_blank'&&(row.rel||'').indexOf('noopener')>=0);
+}
+const skq=await cruiseClick('2026','SKQ2603T');
+ok('a track click lists the same links as the box list for SKQ2603T',sameLinks(skq)&&skq.title==='SKQ2603T'&&skq.focus==='mp-panel-title'&&skq.kind==='cruise'&&skq.btn&&skq.x&&skq.dates&&skq.shipShown&&skq.want.some(L=>L.label==='R2R cruise page'&&L.href==='https://www.rvdata.us/search/cruise/SKQ2603T')&&skq.want.some(L=>L.label==='DOI'&&L.href==='https://doi.org/10.7284/911335'),skq&&{title:skq.title,focus:skq.focus,kind:skq.kind,want:skq.want,got:skq.got,ship:skq.shipName,err:skq.__err});
+const skqShip=await ev(`(()=>{
+  const btn=document.querySelector('#mp-panel-body [data-ship-details]');
+  if(!btn)return {btn:false};
+  btn.click();
+  const title=(document.getElementById('mp-panel-title')||{}).textContent||'';
+  const page=[...document.querySelectorAll('#mp-panel-body a')].some(a=>(a.getAttribute('href')||'')==='vessels/MV-0988.html'&&a.textContent.indexOf('Full vessel page')>=0);
+  return {title,page,kind:${P}.S.panelKind,focus:document.activeElement&&document.activeElement.id};
+})()`);
+ok('ship details from a cruise track still opens the ship panel',skqShip&&skqShip.title==='Sikuliaq'&&skqShip.page&&skqShip.kind==='ship'&&skqShip.focus==='mp-panel-title',skqShip);
+const skqHit=await ev(`(()=>{
+  const P=${P};
+  const map=P.S.map;
+  const rec=(P.S.trkRecs||[]).find(r=>r&&r.id==='SKQ2603T');
+  const feats=map&&map.getSource('trk')&&map.getSource('trk')._data.geojson.features;
+  const feat=feats&&feats.find(f=>f.properties&&f.properties.k===rec.k);
+  if(!feat)return {feat:false,n:feats?feats.length:0};
+  const coords=feat.geometry.type==='MultiLineString'?feat.geometry.coordinates[0]:feat.geometry.coordinates;
+  const pt=coords[Math.floor(coords.length/2)];
+  map.jumpTo({center:pt,zoom:5});
+  if(map.getLayer('trk'))map.setPaintProperty('trk','line-width',28);
+  return {x:pt[0],y:pt[1]};
+})()`);
+await idle();
+const skqClick=await ev(`(()=>{
+  const P=${P};
+  const map=P.S.map;
+  const pt={lng:${skqHit&&skqHit.x},lat:${skqHit&&skqHit.y}};
+  if(!map||!Number.isFinite(pt.lng))return {ready:false,hit:${JSON.stringify(skqHit)}};
+  const px=map.project([pt.lng,pt.lat]);
+  const canvas=map.getCanvas();
+  const rect=canvas.getBoundingClientRect();
+  canvas.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:rect.left+px.x,clientY:rect.top+px.y,button:0}));
+  const hits=map.queryRenderedFeatures([px.x,px.y],{layers:['trk']});
+  const title=(document.getElementById('mp-panel-title')||{}).textContent||'';
+  return {hits:(hits||[]).length,title,kind:P.S.panelKind};
+})()`);
+ok('clicking the SKQ2603T line opens that cruise',skqClick&&skqClick.hits>0&&skqClick.title==='SKQ2603T'&&skqClick.kind==='cruise',skqClick);
+
+const mgl=await cruiseClick('2026','MGL2605');
+ok('MGL2605 shows the CCHDO cruise page on the map',sameLinks(mgl)&&mgl.want.some(L=>L.label==='CCHDO hydrographic data'&&L.href==='https://cchdo.ucsd.edu/cruise/33H320260511')&&mgl.note==='CCHDO lists 2026-05-11 to 2026-07-05. This row uses the R2R dates.'&&mgl.csv.endsWith(',https://cchdo.ucsd.edu/cruise/33H320260511')&&mgl.cchdo&&mgl.script,mgl&&{want:mgl.want,note:mgl.note,csv:mgl.csv,cchdo:mgl.cchdo,script:mgl.script,err:mgl.__err});
+const mglBox=await ev(`(()=>{
+  const P=${P};
+  const rec=(P.S.trkRecs||[]).find(r=>r&&r.id==='MGL2605');
+  const feats=P.S.map.getSource('trk')._data.geojson.features;
+  const feat=feats.find(f=>f.properties&&f.properties.k===rec.k);
+  if(!feat)return {feat:false};
+  const coords=feat.geometry.type==='MultiLineString'?feat.geometry.coordinates[0]:feat.geometry.coordinates;
+  const pt=coords[Math.floor(coords.length/2)];
+  const w=(pt[0]-1).toFixed(4),e=(pt[0]+1).toFixed(4),s=(pt[1]-1).toFixed(4),n=(pt[1]+1).toFixed(4);
+  const box=P.parseBoxParam(w+','+s+','+e+','+n);
+  if(!box)return {box:false,w,s,e,n};
+  P.setCruiseBox(box,{refit:false,panel:true,history:'skip'});
+  return {ok:true,w,s,e,n};
+})()`);
+await waitFor(`${P}.S.boxResult&&${P}.S.boxResult.ready&&(${P}.S.boxResult.rows||[]).some(r=>r.id==='MGL2605')`,20000);
+if(!(await ev(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='MGL2605')`))){
+  await ev(`document.querySelector('#mp-panel-body [data-box-all]')&&document.querySelector('#mp-panel-body [data-box-all]').click()`);
+  await waitFor(`[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].some(el=>el.textContent==='MGL2605')`,10000);
+}
+const mglRow=await ev(`(()=>{
+  const plain=${linkPlain};
+  const id=[...document.querySelectorAll('#mp-panel-body .mp-cruise-id')].find(el=>el.textContent==='MGL2605');
+  if(!id)return {found:false};
+  const row=id.closest('tr');
+  const links=[...row.querySelectorAll('.mp-cruise-links a')].map(a=>({label:plain(a),href:a.getAttribute('href')}));
+  const note=plain(row.querySelector('[data-cchdo-dates]'));
+  const rec=(${P}.S.trkRecs||[]).find(r=>r&&r.id==='MGL2605');
+  const want=${P}.linkItems(rec).map(L=>({label:L.label,href:L.href}));
+  return {links,want,note,same:links.length===want.length&&links.every((L,i)=>L.label===want[i].label&&L.href===want[i].href)};
+})()`);
+ok('the box list uses the same CCHDO link for MGL2605',!!(mglBox&&mglRow&&mglRow.same&&mglRow.note==='CCHDO lists 2026-05-11 to 2026-07-05. This row uses the R2R dates.'),mglRow);
+
+const jas=await cruiseClick('2014','LG1410');
+ok('a JASADCP track click lists the same links as the box list',sameLinks(jas)&&jas.want.some(L=>L.label==='JASADCP cruise page')&&jas.want.some(L=>/also in R2R/i.test(L.label))&&jas.want.every(L=>L.label!=='CCHDO hydrographic data'),jas&&{want:jas.want,got:jas.got,title:jas.title,err:jas.__err});
+const ncei=await cruiseClick('2024','EX2401');
+ok('an NCEI track click lists the same links as the box list',sameLinks(ncei)&&ncei.want.some(L=>L.label==='NCEI page'&&L.href.indexOf('ncei.noaa.gov')>=0)&&ncei.want.every(L=>L.label!=='DOI'&&L.label!=='CCHDO hydrographic data'),ncei&&{want:ncei.want,got:ncei.got,title:ncei.title,err:ncei.__err});
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))

@@ -137,7 +137,7 @@ test('a date-line touch or a run along +/-180 is one piece',()=>{
 });
 
 test('the CSV note is the approximate-connector warning and the dedupe columns stay put',()=>{
-  assert.match(src,/cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note/);
+  assert.match(src,/cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url/);
   assert.match(src,/csvCell\(rec\.note\)/);
   assert.equal(src.includes("return String(rec.v||'')+'|'+String(rec.src||'')+'|'+id;"),true);
   const note=src.match(/const APPROX_NOTE='([^']*)'/)[1];

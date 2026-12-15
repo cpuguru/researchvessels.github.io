@@ -108,6 +108,13 @@ ok('renderer rejects signed, script, and off-site urls',
  &&api.cruiseHref({expocode:'X',url:'javascript:alert(1)'})===''
  &&api.cruiseHref({expocode:'33RR20160208',url:'https://evil.example/cruise/33RR20160208'})===''
  &&api.cruiseHref(by.RR1603)==='https://cchdo.ucsd.edu/cruise/33RR20160208');
+ok('match keeps an R2R id or a DOI and drops a disagreement',
+ api.match('MGL2605','10.7284/911491').expocode==='33H320260511'
+ &&api.match('MGL2605','').expocode==='33H320260511'
+ &&api.match('NO-SUCH','10.7284/911491').expocode==='33H320260511'
+ &&api.match('MGL2605','10.7284/910510')===null
+ &&api.match('RR2602','10.7284/911452')===null
+ &&api.dateNote(api.match('MGL2605','10.7284/911491'))==='CCHDO lists 2026-05-11 to 2026-07-05. This row uses the R2R dates.');
 
 const dup=h('td');
 dup.append(h('a',{href:'https://osprey.bco-dmo.org/dataset/1'},'BCO-DMO'),h('br'),h('a',{href:'https://cchdo.ucsd.edu/cruise/320620170703'},'CCHDO'));
@@ -159,13 +166,18 @@ if(process.env.BASE){
   const cite=document.querySelector('#r2r-cr [data-cchdo-cite]');
   if(!a1603||!cite||cite.hidden)return null;
   const links=[...a1603.querySelectorAll('a')].map(a=>({t:plain(a),h:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}));
-  const stray=[...document.querySelectorAll('#r2r-cr a')].filter(a=>(a.getAttribute('href')||'').includes('/RR2602')||(a.textContent||'')==='RR2602');
-  return {links,bare:links.some(a=>a.t==='CCHDO'),stray:stray.length,cite:plain(cite),map:!!document.querySelector('[data-cchdo-layer],.cchdo-track')};
+  const row2602=row('RR2602');
+  const id2602=row2602&&[...row2602.querySelectorAll('a.fw-semibold')].find(a=>(a.getAttribute('href')||'').includes('/RR2602'));
+  const cchdo2602=cell('RR2602');
+  return {links,bare:links.some(a=>a.t==='CCHDO'),cite:plain(cite),map:!!document.querySelector('[data-cchdo-layer],.cchdo-track'),
+   rr2602:id2602&&id2602.getAttribute('href'),catalog:row2602&&row2602.getAttribute('data-catalog'),
+   cchdo2602:cchdo2602?cchdo2602.querySelectorAll('[data-cchdo-link]').length:-1};
  })()`,{timeout:40000});
- ok('Revelle RR1603 shows one CCHDO hydrographic data link and RR2602 is not linked',
+ ok('Revelle RR1603 shows one CCHDO hydrographic data link and RR2602 has the R2R page without a CCHDO link',
   rev&&!rev.__err&&rev.links.length===1&&rev.links[0].t==='CCHDO hydrographic data'
   &&rev.links[0].h==='https://cchdo.ucsd.edu/cruise/33RR20160208'
-  &&rev.links[0].target==='_blank'&&rev.links[0].rel==='noopener'&&rev.bare===false&&rev.stray===0
+  &&rev.links[0].target==='_blank'&&rev.links[0].rel==='noopener'&&rev.bare===false
+  &&rev.rr2602==='https://www.rvdata.us/search/cruise/RR2602'&&rev.catalog==='1'&&rev.cchdo2602===0
   &&rev.cite==='Hydrographic data: CCHDO (CC0). Checked 2026-12-15.'&&rev.map===false,
   JSON.stringify(rev));
 

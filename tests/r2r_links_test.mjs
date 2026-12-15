@@ -88,6 +88,16 @@ for(const id of ids){
 ok('every link file keeps schema credit as_of and allowlisted https links',bad.length===0,bad.slice(0,8).join(' | '));
 ok('served gzip stays near the link-only budget',index.served_gzip_bytes<=GZIP_BUDGET&&index.served_gzip_bytes>100000&&Math.abs(gzip-index.served_gzip_bytes)<5000,'recorded '+index.served_gzip_bytes+' node '+gzip);
 ok('chief cells are name and institution on linked cruises only',chiefRows===index.counts.chiefs&&chiefRows>0&&chiefRows<index.counts.named_chiefs,'stored '+chiefRows+' named '+index.counts.named_chiefs);
+const cruiseDoc={schema:'rv-r2r-cruises/1',id:'MV-0893',as_of:'2026-12-04',cruises:[
+ ['RR2602','Title','op_science','2026-03-10','2026-05-01','10.7284/911452','https://www.rvdata.us/search/cruise/RR2602','2026-12-04'],
+ ['RR2603','Keep','op_science','2026-05-09','2026-06-10','10.7284/911436','https://www.rvdata.us/search/cruise/RR2603','2026-12-04'],
+ ['bad id','x','op_science','2026-01-01','2026-01-02','not-a-doi','javascript:alert(1)','2026-12-04']
+]};
+const extras=api.catalogExtras(new Set(['RR2603']),cruiseDoc);
+ok('catalog extras list cruises missing from the link snapshot',
+ extras.length===1&&extras[0].id==='RR2602'&&extras[0].doi==='10.7284/911452'&&extras[0].dep==='2026-03-10'&&extras[0].fromCatalog===true
+ &&api.catalogNote(1,cruiseDoc)==='1 cruise from the R2R cruise list (as of 2026-12-04) appears in this table with the R2R page and DOI from that list.'
+ &&api.catalogExtras(['RR2602'],{schema:'nope'}).length===0);
 
 ok('review has no unmatched or ambiguous ships and keeps the five outside-catalog matches',
  review.unmatched.length===0&&review.ambiguous.length===0
@@ -151,20 +161,37 @@ if(process.env.BASE){
   return {https:ext.length,rel:ext.every(a=>a.target==='_blank'&&(a.getAttribute('rel')||'').includes('noopener')),table:!!document.querySelector('#r2r-cr table')};
  })()`,{timeout:20000});
  ok('sikuliaq standalone table uses allowlisted links',sik&&!sik.__err&&sik.https>0&&sik.rel&&sik.table&&ui.T.net.length===0,JSON.stringify({sik,net:ui.T.net}));
+ const sikNew=await ui.ev(`(()=>{
+  const plain=el=>{if(!el)return '';const c=el.cloneNode(true);c.querySelectorAll('.rv-newtab-sr').forEach(n=>n.remove());return c.textContent.trim()};
+  const a=[...document.querySelectorAll('#r2r-cr a.fw-semibold')].find(x=>(x.getAttribute('href')||'').endsWith('/SKQ2603T'));
+  if(!a)return {found:false};
+  const tr=a.closest('tr');
+  const doi=[...tr.querySelectorAll('a')].find(x=>plain(x)==='DOI');
+  const stored=[...document.querySelectorAll('#r2r-cr a.fw-semibold')].find(x=>(x.getAttribute('href')||'').endsWith('/SKQ202521S'));
+  const note=document.querySelector('#r2r-cr [data-catalog-note]');
+  const intro=[...document.querySelectorAll('#r2r-cr p')].map(p=>p.textContent).find(t=>t.indexOf('stored link')>=0)||'';
+  return {href:a.getAttribute('href'),catalog:tr.getAttribute('data-catalog'),doi:doi&&doi.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel'),storedCatalog:stored?stored.closest('tr').getAttribute('data-catalog'):'missing',note:note?note.textContent:'',intro:intro.indexOf('The table lists cruises that have a stored link.')>=0};
+ })()`);
+ ok('SKQ2603T appears on the Sikuliaq cruise table from the cruise list',
+  sikNew&&sikNew.href==='https://www.rvdata.us/search/cruise/SKQ2603T'&&sikNew.catalog==='1'&&sikNew.doi==='https://doi.org/10.7284/911335'&&sikNew.target==='_blank'&&(sikNew.rel||'').includes('noopener')&&sikNew.storedCatalog==null&&sikNew.intro&&String(sikNew.note).includes('as of 2026-12-04'),JSON.stringify(sikNew));
 
  await ui.nav('/vessel.html?id=MV-0324',400);
  const flip=await ui.waitEv(`(()=>{
   const host=document.getElementById('r2r-cr');
   if(!host||!host.textContent.trim())return null;
-  return {table:!!host.querySelector('table'),text:host.textContent.slice(0,240)};
+  const rows=[...host.querySelectorAll('tr[data-catalog]')];
+  const doi=rows.filter(tr=>[...tr.querySelectorAll('a')].some(a=>(a.getAttribute('href')||'').indexOf('https://doi.org/10.7284/')===0)).length;
+  const page=rows.filter(tr=>[...tr.querySelectorAll('a.fw-semibold')].some(a=>(a.getAttribute('href')||'').indexOf('https://www.rvdata.us/search/cruise/')===0)).length;
+  return {table:!!host.querySelector('table'),catalog:rows.length,doi,page,stored:host.textContent.indexOf('have a stored link')>=0,text:host.textContent.slice(0,500)};
  })()`,{timeout:15000});
- ok('flip shows the catalog counts without an empty table',flip&&!flip.__err&&flip.table===false&&flip.text.includes('6 cruises'),JSON.stringify(flip));
+ ok('flip lists the six catalog cruises with the R2R page and DOI',flip&&!flip.__err&&flip.table===true&&flip.catalog===6&&flip.doi===6&&flip.page===6&&flip.stored===false&&flip.text.includes('6 cruises')&&flip.text.includes('as of 2026-12-04'),JSON.stringify(flip));
 
  await ui.nav('/vessel.html?id=MV-0013',300);
  await ui.sleep(600);
  const asked=[...ui.T.reqUrls.values()].some(u=>u.includes('r2r/links/MV-0013'));
+ const askedCruise=[...ui.T.reqUrls.values()].some(u=>u.includes('r2r/cruises/MV-0013'));
  const empty=await ui.ev(`(document.getElementById('r2r-cr')||{}).textContent||''`);
- ok('ship with no link file does not request one',empty.trim()===''&&!asked&&!ui.T.net.some(n=>String(n).includes('r2r/links')),JSON.stringify({empty,asked,net:ui.T.net}));
+ ok('ship with no link file does not request one',empty.trim()===''&&!asked&&!askedCruise&&!ui.T.net.some(n=>String(n).includes('r2r/links')||String(n).includes('r2r/cruises')),JSON.stringify({empty,asked,askedCruise,net:ui.T.net}));
  ui.close();
 }
 

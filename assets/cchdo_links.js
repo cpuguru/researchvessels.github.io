@@ -1,6 +1,7 @@
 /* CCHDO cruise page links for GO-SHIP rows.
    Data: data/sources/cchdo_links.js (window.RV_CCHDO_LINKS), built by tools/import_cchdo_links.py.
-   The link is added in the existing data repository cell. Strings are text nodes through RV.h.
+   The vessel page adds the link in the existing data repository cell. The ship map uses match()
+   for the same R2R id or DOI rule. Strings are text nodes through RV.h.
    URLs must be the stable cruise page. No map layer and no download URL. */
 (function () {
   "use strict";
@@ -47,6 +48,36 @@
     const row = byId().get(String(id == null ? "" : id));
     if (!row || !cruiseHref(row)) return null;
     return row;
+  }
+
+  function bareDoi(value) {
+    let text = value == null ? "" : String(value).trim();
+    text = text.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
+    text = text.replace(/^doi:/i, "").trim();
+    return text;
+  }
+
+  function recordByDoi(doi) {
+    const want = bareDoi(doi);
+    if (!want) return null;
+    const data = doc();
+    const rows = data && Array.isArray(data.links) ? data.links : [];
+    const hits = [];
+    rows.forEach((row) => {
+      if (!row || bareDoi(row.doi) !== want || !cruiseHref(row)) return;
+      hits.push(row);
+    });
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  /* An R2R id hit wins when the DOI is missing or agrees. A disagreement drops the link.
+     When the id misses, a single DOI hit is used. */
+  function match(id, doi) {
+    const byIdHit = record(id);
+    const byDoiHit = bareDoi(doi) ? recordByDoi(doi) : null;
+    if (byIdHit && byDoiHit && String(byIdHit.r2r_id) !== String(byDoiHit.r2r_id)) return null;
+    if (byIdHit && bareDoi(doi) && bareDoi(byIdHit.doi) && bareDoi(doi) !== bareDoi(byIdHit.doi)) return null;
+    return byIdHit || byDoiHit || null;
   }
 
   function day(value) {
@@ -154,5 +185,5 @@
     return node.textContent;
   }
 
-  window.RV_CCHDO = {record: record, attach: attach, creditNode: creditNode, fillCredit: fillCredit, cruiseHref: cruiseHref};
+  window.RV_CCHDO = {record: record, match: match, dateNote: dateNote, attach: attach, creditNode: creditNode, fillCredit: fillCredit, cruiseHref: cruiseHref};
 })();

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js?v=6a98bf4a08"></script><script src="data/r2r/links/index.js"></script><script src="assets/r2r_links.js"></script><script src="data/sources/cchdo_links.js"></script><script src="assets/cchdo_links.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/schedules.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/vessel_specs.js"></script><script src="data/specs_curated.js"></script><script src="data/vessel_spec_fields.js"></script><script src="assets/vessel_specs_view.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/adcp.js"></script><script src="data/underway_sensors.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script><script src="data/jasadcp_tracks/index.js"></script><script src="data/jasadcp_tracks/ties.js"></script><script src="assets/jasadcp_tracks.js"></script><script src="data/equipment/r2r/index.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile.js"></script>
+<script src="assets/app.js?v=6a98bf4a08"></script><script src="data/r2r/links/index.js"></script><script src="data/r2r/cruises/index.js"></script><script src="assets/r2r_links.js"></script><script src="data/sources/cchdo_links.js"></script><script src="assets/cchdo_links.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/schedules.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/vessel_specs.js"></script><script src="data/specs_curated.js"></script><script src="data/vessel_spec_fields.js"></script><script src="assets/vessel_specs_view.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/adcp.js"></script><script src="data/underway_sensors.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script><script src="data/jasadcp_tracks/index.js"></script><script src="data/jasadcp_tracks/ties.js"></script><script src="assets/jasadcp_tracks.js"></script><script src="data/equipment/r2r/index.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile.js"></script>
 <script src="data/equipment/archive_links.js"></script>
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
@@ -209,13 +209,17 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(window.RV_EQ){try{RV_EQ.renderPublic(id,v,document.getElementById('r2r-eq'),{r2r:R2?R2.eq:[],r2rLabel:t=>R2TYPE[String(t).toLowerCase()]||String(t||'Other'),r2rUrl:v.r2r_url||'',r2rFetched:window.RV_R2R&&RV_R2R.fetched})}catch(err){console.error(err)}try{if(RV_EQ.renderCategories)RV_EQ.renderCategories(id)}catch(err){console.error(err)}}
  /* R2R link cells: dated snapshot only, DOM text nodes, allowlist in assets/r2r_links.js */
  const showR2RLinks=doc=>{
-  if(R2)renderR2R(R2,cr,doc);
-  else if(doc&&window.RV_R2R_LINKS)RV_R2R_LINKS.renderTable(doc);
-  if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}
-  try{buildMenu()}catch(err){}
+  const paint=cruiseDoc=>{
+   if(R2)renderR2R(R2,cr,doc,cruiseDoc);
+   else if(doc&&window.RV_R2R_LINKS)RV_R2R_LINKS.renderTable(doc,cruiseDoc);
+   if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}
+   try{buildMenu()}catch(err){}
+  };
+  if((R2||doc)&&window.RV_R2R_LINKS&&RV_R2R_LINKS.loadCruises)RV_R2R_LINKS.loadCruises(id).then(paint);
+  else paint(null);
  };
  if(window.RV_R2R_LINKS)RV_R2R_LINKS.load(id).then(showR2RLinks);
- else {if(R2)renderR2R(R2,cr,null);if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}}
+ else {if(R2)renderR2R(R2,cr,null,null);if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}}
  /* end R2R link cells */
  expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
  buildMenu();
@@ -422,7 +426,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const R=window.RV_R2R||{},f=R.fetched?new Date(String(R.fetched)):null,fd=f&&!isNaN(f)?f.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'unknown date';
   return h('p',{class:'small text-body-secondary mb-0 mt-2'},'Data: ',h('a',{href:R.home||'https://www.rvdata.us/',rel:'noopener'},'Rolling Deck to Repository (R2R)'),', CC0. Fetched ',fd,'. R2R covers only the US academic research fleet (plus a few partner ships), so most vessels in this registry have no R2R record.');
  }
- function renderR2R(R2,legacy,linkDoc){
+ function renderR2R(R2,legacy,linkDoc,cruiseDoc){
   const TYPE={adcp:'ADCP (current profiler)',ctd:'CTD',gnss:'GNSS receiver',ins:'Inertial navigation (INS)',tsg:'Thermosalinograph (TSG)',multibeam:'Multibeam sonar',singlebeam:'Single-beam echosounder',splitbeam:'Split-beam echosounder',usbl:'USBL positioning',metstation:'Met station',timeserver:'Time server',expendableprobe:'Expendable probe (XBT)',tempprobe_water:'Water temperature probe',speedlog:'Speed log',acqsys:'Data acquisition system',oxygen:'Oxygen sensor',fluorometer:'Fluorometer',radiometer:'Radiometer',anemometer:'Anemometer',barometer:'Barometer',hygrometer:'Hygrometer',gravimeter:'Gravimeter',magnetometer:'Magnetometer',transmissometer:'Transmissometer',flowmeter:'Flow meter',winch:'Winch'};
   const tlabel=t=>TYPE[String(t).toLowerCase()]||String(t||'Other');
   /* a) Onboard equipment, grouped by device type */
@@ -444,7 +448,22 @@ document.addEventListener('DOMContentLoaded',()=>{
     r2rSource())));
   }
   /* b) Cruise history */
-  const host=document.getElementById('r2r-cr'),C=R2.cr.slice().reverse();
+  const host=document.getElementById('r2r-cr');
+  const C=R2.cr.slice().reverse();
+  const knownIds=new Set(C.map(c=>String(c.id)));
+  const extras=window.RV_R2R_LINKS&&RV_R2R_LINKS.catalogExtras?RV_R2R_LINKS.catalogExtras(knownIds,cruiseDoc):[];
+  extras.forEach(row=>{
+   const item={id:row.id,name:row.name,type:row.type,dep:row.dep,arr:row.arr,dport:'',aport:'',chief:'',inst:'',doi:row.doi,awards:[],project_url:'',fromCatalog:true};
+   const dep=String(row.dep||'');
+   let i=0;
+   while(i<C.length){
+    const d=String(C[i].dep||'');
+    if(d<dep)break;
+    if(d===dep&&String(C[i].id||'')>row.id)break;
+    i++;
+   }
+   C.splice(i,0,item);
+  });
   const linkMap=window.RV_R2R_LINKS&&linkDoc?RV_R2R_LINKS.byCruise(linkDoc):new Map();
   if(!C.length)return;
   const T=(window.RV_R2R&&RV_R2R.cruiseTypes)||{},ttxt=t=>String(T[t]||t||'').replace(/^Operational:\s*/,'');
@@ -468,6 +487,22 @@ document.addEventListener('DOMContentLoaded',()=>{
    const y=ysel.value,t=tsel.value;const rows=C.filter(c=>(!y||String(c.dep||'').startsWith(y))&&(!t||c.type===t));
    let anyJ=false;
    tbody.replaceChildren(...rows.map(c=>{
+    if(c.fromCatalog){
+     const doi=RV.doiHref(c.doi);
+     const cid=String(c.id),hasT=TK.ids.has(cid);
+     const linkCells=window.RV_R2R_LINKS?RV_R2R_LINKS.cells(null):[h('td'),h('td'),h('td')];
+     if(window.RV_CCHDO)RV_CCHDO.attach(linkCells[2],cid);
+     return h('tr',{'data-cid':cid,'data-catalog':'1',class:(hasT?'rv-trk-row':'')+(TK.sel===cid?' table-primary':''),title:hasT?'Click to show this cruise track on the map':null},
+      h('td',{class:'text-nowrap'},linkOrText(RV.r2rCruiseHref(c.id),c.id,'fw-semibold'),hasT?h('div',{},h('button',{type:'button',class:'btn btn-link btn-sm p-0 small','aria-label':'Show track '+cid+' on the map'},'show track')):null,linkedIds.has(cid)?h('div',{},h('span',{class:'badge text-bg-light border fw-normal',title:'This R2R cruise id is on a legacy schedule row for this ship.'},'linked in legacy schedule')):legacyStarts.has(String(c.dep))?h('div',{},h('span',{class:'badge text-bg-light border fw-normal',title:'A legacy schedule entry starts the same day.'},'also in legacy list')):null),
+      h('td',{},h('div',{class:'small'},c.name||'')),
+      h('td',{class:'text-nowrap small'},c.dep||'',c.arr?h('br'):null,c.arr||''),
+      h('td',{class:'small text-body-secondary'},'not listed'),
+      window.RV_R2R_LINKS?RV_R2R_LINKS.chiefCell(null,'',''):h('td',{class:'small'},h('span',{class:'text-body-secondary'},'not listed')),
+      h('td',{class:'small'},ttxt(c.type)),
+      h('td',{class:'small text-nowrap'},doi?h('a',{href:doi,rel:'noopener'},'DOI'):''),
+      h('td',{class:'small'}),
+      ...linkCells);
+    }
     const proj=RV.safeUrl(c.project_url),doi=RV.doiHref(c.doi);
     const cid=String(c.id),hasT=TK.ids.has(cid);
     const ad=window.RV_ADCP_CRUISE&&RV_ADCP_CRUISE.box(c.id);
@@ -500,6 +535,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   host.append(h('section',{class:'mt-5','aria-labelledby':'r2rcr-h'},
    h('h2',{class:'h4 mb-1',id:'r2rcr-h'},'Cruise history (R2R) ',h('span',{class:'text-body-secondary small fw-normal'},'(',C.length.toLocaleString(),', ',y0,'–',y1,')')),
    h('p',{class:'small text-body-secondary'},'Cruise IDs link to the R2R cruise page. R2R (rvdata.us) is the source of these cruise records. ',legacy.length?`${linkedN.toLocaleString()} of these cruises are linked from a legacy schedule row below. ${overlap.toLocaleString()} start on the same day as a legacy entry. `:'','DOIs are R2R cruise citations.'),
+   extras.length?h('p',{class:'small text-body-secondary','data-catalog-note':''},RV_R2R_LINKS.catalogNote(extras.length,cruiseDoc)):null,
    h('div',{class:'card'},h('div',{class:'card-body'},
     h('div',{class:'small fw-semibold mb-1'},'Cruises per year'),
     h('div',{class:'overflow-x-auto mb-3'},bars),
