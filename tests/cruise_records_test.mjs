@@ -1,4 +1,4 @@
-/* Stage 4A cruise record pilot: Atlantis (MV-0112) and Hugh R. Sharp (MV-0423). */
+/* Stage 4A cruise records for the 49-vessel fleet. */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -9,7 +9,7 @@ const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const checks = [];
 const ok = (name, pass, info) => checks.push({name, pass: !!pass, info: info ?? null});
 const DASH = /\u2013|\u2014/;
-const RELEASE = '343a0ed1e31b12bb';
+const RELEASE = 'e62b51c0ea58dbb8';
 
 const sandbox = {window: {}, URL, URLSearchParams, Map, Set, Promise, console};
 vm.createContext(sandbox);
@@ -26,15 +26,38 @@ ok('disclaimer and limited notice are the agreed sentences',
 
 const directory = JSON.parse(read('data/cruise_summaries/index.json'));
 const parsedDir = CR.validateDirectory(directory);
-ok('root pointer validates', !!parsedDir && parsedDir.release === RELEASE);
+const published = fs.readdirSync(path.join(root, 'data/cruise_summaries')).filter(name => name !== 'index.json').sort();
+ok('only the full fleet release is published', JSON.stringify(published) === JSON.stringify([RELEASE]));
+ok('root pointer validates', !!parsedDir && parsedDir.release === RELEASE && parsedDir.vessels.size === 49);
 const indexes = {};
-for (const id of ['MV-0112', 'MV-0423']) {
-  const idx = JSON.parse(read('data/cruise_summaries/' + RELEASE + '/' + id + '/index.json'));
-  const parsed = CR.validateIndex(idx, {vesselId: id, release: RELEASE});
+let indexGzipMax = 0;
+let indexGzipId = '';
+for (const id of CR.PILOT) {
+  const rel = path.join(root, 'data/cruise_summaries', RELEASE, id, 'index.json');
+  const raw = fs.readFileSync(rel);
+  const gz = zlib.gzipSync(raw, {level: 9}).length;
+  if (gz > indexGzipMax) {
+    indexGzipMax = gz;
+    indexGzipId = id;
+  }
+  const parsed = CR.validateIndex(JSON.parse(raw.toString('utf8')), {vesselId: id, release: RELEASE});
   indexes[id] = parsed;
-  ok(id + ' index validates', !!parsed && parsed.rows.length === (id === 'MV-0112' ? 328 : 324), parsed && parsed.rows.length);
+  const expected = parsedDir && parsedDir.vessels.get(id);
+  ok(id + ' index validates', !!parsed && !!expected && parsed.rows.length === expected.cruise_count, parsed && parsed.rows.length);
 }
-ok('pilot catalog is the two ships', JSON.stringify(CR.PILOT) === JSON.stringify(['MV-0112', 'MV-0423']) && CR.isPilot('MV-0112') && CR.isPilot('MV-0423') && !CR.isPilot('MV-0113') && !CR.isPilot('MV-0988'));
+ok('fleet catalog is the published directory',
+  CR.PILOT.length === 49
+  && JSON.stringify(CR.PILOT) === JSON.stringify([...parsedDir.vessels.keys()].sort())
+  && CR.isPilot('MV-0112') && CR.isPilot('MV-0423') && CR.isPilot('MV-0113') && CR.isPilot('MV-0177') && CR.isPilot('MV-0988')
+  && !CR.isPilot('MV-0178') && !CR.isPilot('MV-0013'));
+const mapSrc = read('assets/map_prototype.js');
+const aliasAt = mapSrc.indexOf('const CRUISE_SUMMARY_VESSEL_ALIAS');
+ok('Cape Hatteras map alias is only MV-0178 to MV-0177',
+  mapSrc.includes("const CRUISE_SUMMARY_VESSEL_ALIAS = { 'MV-0178': 'MV-0177' };")
+  && !src.includes('MV-0178')
+  && !mapSrc.includes("'MV-0113':")
+  && aliasAt > 0
+  && !DASH.test(mapSrc.slice(aliasAt - 220, aliasAt)));
 const vesselPage = read('vessel.html');
 ok('vessel page keeps new cruise record logic in the external script',
   vesselPage.includes('<script src="assets/cruise_records.js"></script>')
@@ -42,43 +65,46 @@ ok('vessel page keeps new cruise record logic in the external script',
   && !vesselPage.includes('cruiseSummarySlot'));
 
 let cruises = 0;
+let partFiles = 0;
 let partGzipMax = 0;
 let partRawMax = 0;
+let partGzipId = '';
 let badParts = [];
-for (const id of ['MV-0112', 'MV-0423']) {
+for (const id of CR.PILOT) {
   const dir = path.join(root, 'data/cruise_summaries', RELEASE, id);
   const files = fs.readdirSync(dir).filter(name => /^\d{4}\.json$/.test(name)).sort();
-  ok(id + ' has 17 detail parts', files.length === 17, files.length);
+  partFiles += files.length;
   for (const name of files) {
     const raw = fs.readFileSync(path.join(dir, name));
     const gz = zlib.gzipSync(raw, {level: 9}).length;
-    partGzipMax = Math.max(partGzipMax, gz);
+    if (gz > partGzipMax) {
+      partGzipMax = gz;
+      partGzipId = id + '/' + name;
+    }
     partRawMax = Math.max(partRawMax, raw.length);
     const doc = JSON.parse(raw.toString('utf8'));
-    const parsed = CR.validatePart(doc, {vesselId: id, release: RELEASE, part: doc.part, rows: indexes[id].byId});
+    const parsed = indexes[id] && CR.validatePart(doc, {vesselId: id, release: RELEASE, part: doc.part, rows: indexes[id].byId});
     if (!parsed) badParts.push(id + '/' + name);
     else cruises += parsed.cruises.length;
   }
 }
 ok('every detail part validates', badParts.length === 0, badParts.slice(0, 8).join(','));
-ok('652 cruises across the two ships', cruises === 652, cruises);
+ok('449 detail parts and 8480 cruises across the fleet', partFiles === 449 && cruises === 8480, partFiles + ' parts, ' + cruises + ' cruises');
 
 function gzipOf(rel) {
   const raw = fs.readFileSync(path.join(root, rel));
   return {raw: raw.length, gz: zlib.gzipSync(raw, {level: 9}).length};
 }
 const rootSize = gzipOf('data/cruise_summaries/index.json');
-const atlIdx = gzipOf('data/cruise_summaries/' + RELEASE + '/MV-0112/index.json');
-const sharpIdx = gzipOf('data/cruise_summaries/' + RELEASE + '/MV-0423/index.json');
-ok('gzip budgets hold', rootSize.gz <= 2048 && atlIdx.gz <= 65536 && sharpIdx.gz <= 65536 && partGzipMax <= 98304,
-  JSON.stringify({root: rootSize, atlIdx, sharpIdx, partGzipMax, partRawMax}));
+ok('gzip budgets hold', rootSize.gz <= 2048 && indexGzipMax <= 65536 && partGzipMax <= 98304,
+  JSON.stringify({root: rootSize, indexGzipMax, indexGzipId, partGzipMax, partGzipId, partRawMax}));
 
 const atlIds = new Set(indexes['MV-0112'].rows.map(r => r.cruise_id));
 const sharpIds = new Set(indexes['MV-0423'].rows.map(r => r.cruise_id));
 const a2 = JSON.parse(read('data/r2r/links/MV-0113.json'));
 const a2ids = (a2.links || []).map(row => row[0]).filter(Boolean);
 const overlap = a2ids.filter(id => atlIds.has(id) || sharpIds.has(id));
-ok('Atlantis II ids do not match the Atlantis pilot index', a2ids.length >= 14 && overlap.length === 0, overlap.join(','));
+ok('Atlantis II ids do not match the Atlantis index', a2ids.length >= 14 && overlap.length === 0 && indexes['MV-0113'].rows.every(row => !atlIds.has(row.cruise_id) && !sharpIds.has(row.cruise_id)), overlap.join(','));
 
 const atlIndex = indexes['MV-0112'];
 ok('schedule exact id matches a cruise row', CR.scheduleMatch('MV-0112', {entry_kind: 'cruise', r2r_cruise_id: 'AT18-04'}, atlIndex));
@@ -90,14 +116,18 @@ ok('schedule uses an r2r: id only when the cruise fields are absent',
   && CR.scheduleCruiseId({entry_kind: 'cruise', id: 'mfp:unols:future'}) === ''
   && CR.scheduleCruiseId({entry_kind: 'cruise', r2r_cruise_id: 'AT18-04', id: 'r2r:OTHER'}) === 'AT18-04');
 ok('Atlantis II cannot match through the Atlantis index',
-  !CR.scheduleMatch('MV-0113', {entry_kind: 'cruise', r2r_cruise_id: 'AT18-04'}, atlIndex)
-  && !CR.isPilot('MV-0113'));
+  !CR.scheduleMatch('MV-0112', {entry_kind: 'cruise', r2r_cruise_id: indexes['MV-0113'].rows[0].cruise_id}, atlIndex)
+  && CR.isPilot('MV-0113')
+  && !CR.isPilot('MV-0178'));
 ok('a date overlap without a cruise id does not match',
   !CR.scheduleMatch('MV-0112', {entry_kind: 'cruise', start: '2010-12-15', end: '2010-12-19', title: 'Transit'}, atlIndex));
 
 ok('archive URL allowlist keeps cruise pages and drops unsafe targets',
   !!CR.allowArchiveUrl('https://www.rvdata.us/search/cruise/AT18-04')
   && !!CR.allowArchiveUrl('https://doi.org/10.7284/900464')
+  && !!CR.allowArchiveUrl('https://earthref.org/ERESE/projects/ALIA/')
+  && !!CR.allowArchiveUrl('https://www.ngdc.noaa.gov/geosamples-api/api/cruises/name?cruise=A132-18')
+  && !!CR.allowArchiveUrl('https://www.whoi.edu/science/PO/dynamite/')
   && !!CR.allowArchiveUrl('http://dla.whoi.edu/file')
   && CR.allowArchiveUrl('javascript:alert(1)') === ''
   && CR.allowArchiveUrl('https://vesselconnect.example/x') === ''
@@ -106,8 +136,10 @@ ok('archive URL allowlist keeps cruise pages and drops unsafe targets',
   && CR.allowArchiveUrl('https://www.rvdata.us/search') === '');
 ok('record links keep the vessel id and the cruise hash',
   CR.recordHref('MV-0112', 'AT18-04') === 'vessel.html?id=MV-0112&cruise=AT18-04#cruises'
-  && CR.recordHref('MV-0113', 'AT18-04') === ''
-  && CR.summaryHref('MV-0988', 'SKQ2603T') instanceof Promise);
+  && CR.recordHref('MV-0177', 'CH0109') === 'vessel.html?id=MV-0177&cruise=CH0109#cruises'
+  && CR.recordHref('MV-0178', 'CH0109') === ''
+  && CR.recordHref('MV-0013', 'AT18-04') === ''
+  && CR.summaryHref('MV-0013', 'AT18-04') instanceof Promise);
 
 const row = atlIndex.byId.get('AT18-04');
 ok('AT18-04 is a summary in part 5', !!row && row.status === 'summary_only' && row.part_file === '0005.json' && row.fileset_count === 3, row);
@@ -438,14 +470,19 @@ if (process.env.BASE) {
     await ui.viewport(1280, 1000, false);
   }
 
-  await ui.nav('/vessel.html?id=MV-0988#cruises', 600);
+  await ui.nav('/vessel.html?id=MV-0013#cruises', 600);
   await ui.sleep(1200);
-  const sik = await summaryUrls();
-  ok('Sikuliaq does not request cruise summaries', Array.isArray(sik) && sik.length === 0, JSON.stringify(sik));
+  const outsider = await summaryUrls();
+  ok('a vessel outside the fleet does not request cruise summaries', Array.isArray(outsider) && outsider.length === 0, JSON.stringify(outsider));
   await ui.nav('/vessel.html?id=MV-0113#cruises', 600);
   await ui.sleep(1200);
   const a2net = await summaryUrls();
-  ok('Atlantis II does not request cruise summaries', Array.isArray(a2net) && a2net.length === 0, JSON.stringify(a2net));
+  ok('Atlantis II loads its own index and not Atlantis',
+    Array.isArray(a2net)
+    && a2net.some(n => n.includes('/MV-0113/index.json'))
+    && !a2net.some(n => n.includes('/MV-0112/'))
+    && !a2net.some(n => /\/MV-0113\/\d{4}\.json/.test(n)),
+    JSON.stringify(a2net));
 
   await ui.nav('/schedule.html?kind=ship&ship=MV-0112&year=2010', 800);
   const sched = await ui.waitEv(`(()=>{
@@ -462,14 +499,14 @@ if (process.env.BASE) {
   const mapReady = await ui.waitEv(`window.RV_MAP_PROTOTYPE&&typeof RV_MAP_PROTOTYPE.openCruise==='function'?true:null`, {timeout: 30000});
   const mapIdle = await summaryUrls();
   ok('the fleet map does not fetch cruise summaries up front', mapReady === true && Array.isArray(mapIdle) && mapIdle.length === 0, JSON.stringify(mapIdle));
-  await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'SKQ2603T', v:'MV-0988', src:'r2r'})`);
+  await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'AT18-04', v:'MV-0013', src:'r2r'})`);
   await ui.sleep(400);
   const mapSkip = await ui.ev(`(()=>{
     const n=document.querySelectorAll('[data-cruise-summary]').length;
     const parts=performance.getEntriesByType('resource').filter(e=>e.name.includes('/data/cruise_summaries/')).length;
     return {n, parts};
   })()`);
-  ok('a non-pilot map popup adds no summary link', mapSkip && mapSkip.n === 0 && mapSkip.parts === 0, JSON.stringify(mapSkip));
+  ok('a ship outside the fleet adds no summary link', mapSkip && mapSkip.n === 0 && mapSkip.parts === 0, JSON.stringify(mapSkip));
   await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'AT18-04', v:'MV-0112', src:'r2r'})`);
   const mapLink = await ui.waitEv(`(()=>{
     const a=document.querySelector('#mp-panel-body a[data-cruise-summary]');
@@ -477,13 +514,28 @@ if (process.env.BASE) {
     const inList=!!a.closest('[data-cruise-links]');
     return {href:a.getAttribute('href'), label:a.textContent, inList, parts:performance.getEntriesByType('resource').filter(e=>/\\/MV-0112\\/\\d{4}\\.json/.test(e.name)).length};
   })()`, {timeout: 20000});
-  ok('a pilot map popup links to the vessel record and does not load a detail part', mapLink && mapLink.href === 'vessel.html?id=MV-0112&cruise=AT18-04#cruises' && mapLink.label === 'View cruise summary' && mapLink.inList === false && mapLink.parts === 0, JSON.stringify(mapLink));
+  ok('a fleet map popup links to the vessel record and does not load a detail part', mapLink && mapLink.href === 'vessel.html?id=MV-0112&cruise=AT18-04#cruises' && mapLink.label === 'View cruise summary' && mapLink.inList === false && mapLink.parts === 0, JSON.stringify(mapLink));
+  await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'CH0109', v:'MV-0178', src:'r2r'})`);
+  const cape = await ui.waitEv(`(()=>{
+    const a=document.querySelector('#mp-panel-body a[data-cruise-summary]');
+    if(!a||a.getAttribute('href')!=='vessel.html?id=MV-0177&cruise=CH0109#cruises')return null;
+    const names=performance.getEntriesByType('resource').map(e=>e.name);
+    return {
+      href:a.getAttribute('href'),
+      label:a.textContent,
+      inList:!!a.closest('[data-cruise-links]'),
+      own:names.filter(n=>n.includes('/MV-0178/')).length,
+      parts:names.filter(n=>/\\/MV-0177\\/\\d{4}\\.json/.test(n)).length,
+      index:names.filter(n=>n.includes('/MV-0177/index.json')).length
+    };
+  })()`, {timeout: 20000});
+  ok('Cape Hatteras track popup uses the MV-0177 summary', cape && cape.href === 'vessel.html?id=MV-0177&cruise=CH0109#cruises' && cape.label === 'View cruise summary' && cape.inList === false && cape.own === 0 && cape.parts === 0 && cape.index >= 1, JSON.stringify(cape));
 
   ui.close();
 }
 
 const fails = checks.filter(c => !c.pass);
 console.log(JSON.stringify(fails, null, 1));
-console.log('sizes root ' + rootSize.gz + ' atl-index ' + atlIdx.gz + ' sharp-index ' + sharpIdx.gz + ' part-max ' + partGzipMax + ' part-raw-max ' + partRawMax);
+console.log('sizes root ' + rootSize.gz + ' index-max ' + indexGzipMax + ' ' + indexGzipId + ' part-max ' + partGzipMax + ' ' + partGzipId + ' part-raw-max ' + partRawMax);
 console.log('cruise_records_test SUMMARY: ' + (checks.length - fails.length) + '/' + checks.length + ' passed' + (fails.length ? '; FAILED: ' + fails.map(f => f.name).join(' | ') : ''));
 process.exit(fails.length ? 1 : 0);

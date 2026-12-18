@@ -667,12 +667,18 @@
   }
   /* Cruise track click. The ship panel stays available from Ship details.
      AIS day lines do not call this. */
+  /* Temporary: Cape Hatteras tracks are published as MV-0178. Cruise summaries stay on MV-0177 until the duplicate vessel record is merged. */
+  const CRUISE_SUMMARY_VESSEL_ALIAS = { 'MV-0178': 'MV-0177' };
+  function cruiseSummaryVessel(id){
+    return CRUISE_SUMMARY_VESSEL_ALIAS[id] || id;
+  }
   function appendCruiseSummary(rec){
     const CR=window.RV_CRUISE_RECORDS;
     if(!CR||typeof CR.summaryHref!=='function'||typeof CR.isPilot!=='function')return;
-    if(!rec||!CR.isPilot(rec.v)||!rec.id)return;
+    if(!rec||!rec.v||!rec.id)return;
     const cid=String(rec.id);
-    const vid=String(rec.v);
+    const vid=cruiseSummaryVessel(String(rec.v));
+    if(!CR.isPilot(vid))return;
     const title='Cruise '+cid;
     Promise.resolve(CR.summaryHref(vid,cid)).then(function(href){
       if(!href||S.panelKind!=='cruise')return;

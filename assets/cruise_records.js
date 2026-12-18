@@ -1,7 +1,15 @@
-/* Stage 4A cruise records for the two pilot ships. Detail parts load only when a record opens. */
+/* Stage 4A cruise records for the published fleet. Detail parts load only when a record opens. */
 (function () {
-  const PILOT_IDS = ['MV-0112', 'MV-0423'];
-  const PILOT = new Set(PILOT_IDS);
+  const FLEET_IDS = [
+    'MV-0051', 'MV-0052', 'MV-0110', 'MV-0112', 'MV-0113', 'MV-0152', 'MV-0177', 'MV-0215',
+    'MV-0233', 'MV-0295', 'MV-0309', 'MV-0311', 'MV-0312', 'MV-0324', 'MV-0398', 'MV-0423',
+    'MV-0497', 'MV-0523', 'MV-0524', 'MV-0527', 'MV-0560', 'MV-0600', 'MV-0611', 'MV-0620',
+    'MV-0677', 'MV-0680', 'MV-0690', 'MV-0695', 'MV-0741', 'MV-0751', 'MV-0789', 'MV-0812',
+    'MV-0817', 'MV-0874', 'MV-0889', 'MV-0890', 'MV-0893', 'MV-0894', 'MV-0913', 'MV-0923',
+    'MV-0988', 'MV-1063', 'MV-1065', 'MV-1083', 'MV-1134', 'MV-1190', 'MV-1191', 'MV-1192',
+    'MV-1193'
+  ];
+  const FLEET = new Set(FLEET_IDS);
   const ROOT_PATH = 'data/cruise_summaries/index.json';
   const DISCLAIMER = 'Best-effort summary drafted with AI from public archive records and checked automatically against cited sources, not independently verified by human reviewers. Please consult the linked archive records as the authoritative source.';
   const LIMITED_NOTICE = 'No public cruise narrative was found in the archives. The catalog details and R2R links are still available.';
@@ -24,7 +32,11 @@
   const PID_RE = /^[a-z0-9_]+#\d+$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const HTTP_HOSTS = new Set(['dla.whoi.edu', 'www.obsip.org', 'ds.iris.edu']);
-  const HTTPS_SUFFIX = ['rvdata.us', 'doi.org', 'bco-dmo.org', 'marine-geo.org', 'usap-dc.org'];
+  const HTTPS_SUFFIX = [
+    'rvdata.us', 'doi.org', 'bco-dmo.org', 'marine-geo.org', 'usap-dc.org',
+    'earthref.org', 'soest.hawaii.edu', 'www.nodc.noaa.gov', 'www.pmel.noaa.gov',
+    'www.whoi.edu', 'www.ngdc.noaa.gov'
+  ];
   const CLAIM_KEYS = {
     summary: ['cites', 'claim_id', 'decision', 'field', 'value'],
     possible: ['basis', 'cites', 'claim_id', 'decision', 'field', 'group', 'mapped_term', 'source_term'],
@@ -58,7 +70,7 @@
   let shownDoi = '';
 
   function isPilot(id) {
-    return PILOT.has(String(id || ''));
+    return FLEET.has(String(id || ''));
   }
 
   function isObj(v) {
@@ -161,21 +173,20 @@
     for (let i = 0; i < doc.vessels.length; i++) {
       const v = doc.vessels[i];
       if (!isObj(v) || !keysOk(v, ['vessel_id', 'vessel_name', 'cruise_count', 'limited_ids'])) return null;
-      if (!/^MV-\d{4}$/.test(v.vessel_id) || vessels.has(v.vessel_id)) return null;
+      if (!/^MV-\d{4}$/.test(v.vessel_id) || vessels.has(v.vessel_id) || !isPilot(v.vessel_id)) return null;
       if (!plain(v.vessel_name, 120)) return null;
       if (!Number.isInteger(v.cruise_count) || v.cruise_count < 0 || v.cruise_count > 5000) return null;
       const limited = uniqueStrings(v.limited_ids, CRUISE_ID);
       if (!limited) return null;
-      if (isPilot(v.vessel_id)) {
-        vessels.set(v.vessel_id, {
-          vessel_id: v.vessel_id,
-          vessel_name: v.vessel_name.trim(),
-          cruise_count: v.cruise_count,
-          limited_ids: limited
-        });
-      }
+      vessels.set(v.vessel_id, {
+        vessel_id: v.vessel_id,
+        vessel_name: v.vessel_name.trim(),
+        cruise_count: v.cruise_count,
+        limited_ids: limited
+      });
     }
-    if (!vessels.has('MV-0112') || !vessels.has('MV-0423')) return null;
+    if (vessels.size !== FLEET_IDS.length) return null;
+    for (let i = 0; i < FLEET_IDS.length; i++) if (!vessels.has(FLEET_IDS[i])) return null;
     return {
       schema: doc.schema,
       release: doc.release,
@@ -190,7 +201,8 @@
     if (!isObj(doc) || doc.schema !== 'rv-cruise-index/1') return null;
     if (!RELEASE_RE.test(doc.release) || !validDate(doc.as_of)) return null;
     if (!isPilot(doc.vessel_id) || !plain(doc.vessel_name, 120)) return null;
-    if (!keysOk(doc, ['schema', 'release', 'as_of', 'vessel_id', 'vessel_name', 'rows'])) return null;
+    if (doc.facet_version !== 1) return null;
+    if (!keysOk(doc, ['schema', 'release', 'as_of', 'vessel_id', 'vessel_name', 'facet_version', 'rows'])) return null;
     if (expect.vesselId && doc.vessel_id !== expect.vesselId) return null;
     if (expect.release && doc.release !== expect.release) return null;
     if (!Array.isArray(doc.rows) || !doc.rows.length) return null;
@@ -198,7 +210,8 @@
     const rows = [];
     for (let i = 0; i < doc.rows.length; i++) {
       const r = doc.rows[i];
-      if (!isObj(r) || !keysOk(r, ['cruise_id', 'status', 'part', 'part_file', 'fileset_count', 'cited_dataset_count', 'archives', 'instruments'])) return null;
+      if (!isObj(r) || !keysOk(r, ['cruise_id', 'status', 'part', 'part_file', 'fileset_count', 'cited_dataset_count', 'archives', 'instruments', 'f'])) return null;
+      if (!Number.isInteger(r.f) || r.f < 0 || r.f > 2147483647) return null;
       if (!CRUISE_ID.test(r.cruise_id) || byId.has(r.cruise_id)) return null;
       if (!STATUS_LABEL[r.status]) return null;
       if (!Number.isInteger(r.part) || r.part < 1 || r.part > 999) return null;
@@ -273,7 +286,7 @@
       const term = plain(raw.mapped_term, 300);
       const source = plain(raw.source_term, 300);
       if (!term || !source) return null;
-      if (raw.basis !== 'title only' && raw.basis !== 'plan only') return null;
+      if (raw.basis !== 'title only' && raw.basis !== 'plan only' && raw.basis !== 'equipment list') return null;
       if (raw.group != null && !plain(raw.group, 80)) return null;
       claim.mapped_term = term;
       claim.source_term = source;
@@ -353,8 +366,11 @@
     if (raw.display_label !== STATUS_LABEL[raw.status]) return null;
     if (!validDate(raw.depart_date) || !validDate(raw.arrive_date)) return null;
     if (!plain(raw.depart_port, 160) || !plain(raw.arrive_port, 160) || !plain(raw.operator, 200)) return null;
-    if (raw.cruise_name != null && raw.cruise_name !== '' && !plain(raw.cruise_name, 300)) return null;
-    if (typeof raw.cruise_doi !== 'string' || (raw.cruise_doi !== '' && !DOI_RE.test(raw.cruise_doi.trim()))) return null;
+    if (raw.cruise_name != null && raw.cruise_name !== '' && !plain(raw.cruise_name, 400)) return null;
+    let cruiseDoi = '';
+    if (raw.cruise_doi == null || raw.cruise_doi === '') cruiseDoi = '';
+    else if (typeof raw.cruise_doi !== 'string' || !DOI_RE.test(raw.cruise_doi.trim())) return null;
+    else cruiseDoi = raw.cruise_doi.trim();
     if (!Array.isArray(raw.claims)) return null;
     const claims = [];
     for (let i = 0; i < raw.claims.length; i++) {
@@ -373,7 +389,7 @@
       status: raw.status,
       display_label: raw.display_label,
       cruise_name: raw.cruise_name ? raw.cruise_name.trim() : '',
-      cruise_doi: raw.cruise_doi.trim(),
+      cruise_doi: cruiseDoi,
       operator: raw.operator.trim(),
       depart_date: raw.depart_date,
       depart_port: raw.depart_port.trim(),
@@ -659,6 +675,7 @@
     if (claim.field === 'summary') return claim.value;
     if (claim.field === 'possible') {
       if (claim.basis === 'plan only') return 'Possible topic from the plan, not a confirmed measurement: ' + claim.mapped_term + '.';
+      if (claim.basis === 'equipment list') return 'Possible topic from the equipment list, not a confirmed measurement: ' + claim.mapped_term + '.';
       return 'Possible topic from the title: ' + claim.mapped_term + '.';
     }
     if (claim.field === 'activity') {
@@ -1475,7 +1492,7 @@
   }
 
   window.RV_CRUISE_RECORDS = {
-    PILOT: PILOT_IDS.slice(),
+    PILOT: FLEET_IDS.slice(),
     DISCLAIMER: DISCLAIMER,
     LIMITED_NOTICE: LIMITED_NOTICE,
     isPilot: isPilot,

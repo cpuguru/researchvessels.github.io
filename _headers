@@ -52,7 +52,7 @@
   Cache-Control: no-cache, must-revalidate
 
 # Versioned cruise summary release. The release id is part of the path.
-/data/cruise_summaries/343a0ed1e31b12bb/*
+/data/cruise_summaries/e62b51c0ea58dbb8/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
