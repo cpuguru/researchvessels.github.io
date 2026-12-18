@@ -970,10 +970,25 @@
     return CRUISE_ID.test(raw) ? raw : null;
   }
 
+  /* year matches the year query used on the map and the schedule.
+     type is the cruise table value, the same code the vessel track layer filters on.
+     All years and All types stay out of the query string. */
+  function yearControl() {
+    return document.getElementById('r2ryr') || document.getElementById('r2rlinkyr');
+  }
+
+  function typeControl() {
+    return document.getElementById('r2rtype');
+  }
+
   function currentFilters() {
-    const year = document.getElementById('r2ryr') || document.getElementById('r2rlinkyr');
-    const type = document.getElementById('r2rtype');
+    const year = yearControl();
+    const type = typeControl();
     return {year: year ? year.value : '', type: type ? type.value : ''};
+  }
+
+  function filtersReady() {
+    return !!(yearControl() || typeControl());
   }
 
   function stateCopy() {
@@ -985,24 +1000,87 @@
     return base;
   }
 
+  function queryMatches(url, key, value) {
+    const raw = url.searchParams.get(key);
+    if (!value) return raw == null;
+    return raw === value;
+  }
+
+  function savedFilterChoice() {
+    let url = null;
+    try { url = new URL(location.href); } catch (err) { url = null; }
+    const year = url && url.searchParams.get('year');
+    const type = url && url.searchParams.get('type');
+    if (year || type) return {year: year || '', type: type || ''};
+    const saved = history.state && history.state.rvFilters;
+    if (saved && typeof saved === 'object') {
+      return {
+        year: saved.year == null ? '' : String(saved.year),
+        type: saved.type == null ? '' : String(saved.type)
+      };
+    }
+    return {year: '', type: ''};
+  }
+
+  function optionValue(sel, value) {
+    if (!sel || value == null || value === '') return '';
+    const want = String(value);
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === want) return want;
+    }
+    return '';
+  }
+
+  function applyFilterParams(url, filters) {
+    if (!filtersReady()) return;
+    if (filters.year) url.searchParams.set('year', filters.year);
+    else url.searchParams.delete('year');
+    if (filters.type) url.searchParams.set('type', filters.type);
+    else url.searchParams.delete('type');
+  }
+
+  function filtersInSync(url, filters) {
+    const prev = history.state && history.state.rvFilters;
+    if (!queryMatches(url, 'year', filters.year || '')) return false;
+    if (!queryMatches(url, 'type', filters.type || '')) return false;
+    if (!prev) return false;
+    return (prev.year || '') === (filters.year || '') && (prev.type || '') === (filters.type || '');
+  }
+
+  function syncFilterUrl() {
+    if (!filtersReady()) return;
+    const filters = currentFilters();
+    const url = new URL(location.href);
+    if (filtersInSync(url, filters)) return;
+    applyFilterParams(url, filters);
+    const next = stateCopy();
+    next.rvFilters = {year: filters.year, type: filters.type};
+    history.replaceState(next, '', url);
+  }
+
   function writeUrl(cid, mode) {
     const filters = currentFilters();
+    const stored = {year: filters.year, type: filters.type};
     const scroll = window.scrollY || 0;
     /* The list entry often has no history.state. Snapshot its filters before the
-       cruise entry is pushed, and keep any keys this page did not create. */
+       cruise entry is pushed, and keep any keys this page did not create.
+       year and type stay in the query so a copied or reloaded link keeps the same list and tracks. */
     if (mode === 'push') {
       const outgoing = stateCopy();
-      outgoing.rvFilters = filters;
+      outgoing.rvFilters = {year: stored.year, type: stored.type};
       outgoing.rvScroll = scroll;
-      history.replaceState(outgoing, '', location.href);
+      const stay = new URL(location.href);
+      applyFilterParams(stay, stored);
+      history.replaceState(outgoing, '', stay);
     }
     const url = new URL(location.href);
+    applyFilterParams(url, stored);
     if (cid) url.searchParams.set('cruise', cid);
     else url.searchParams.delete('cruise');
     if (!url.hash) url.hash = 'cruises';
     const next = mode === 'push' ? {} : stateCopy();
     next.rvCruise = cid || '';
-    next.rvFilters = filters;
+    next.rvFilters = stored;
     next.rvScroll = scroll;
     next.rvPushed = mode === 'push';
     if (mode === 'push') history.pushState(next, '', url);
@@ -1011,16 +1089,80 @@
 
   function restoreFilters(filters) {
     if (!filters) return;
-    const year = document.getElementById('r2ryr') || document.getElementById('r2rlinkyr');
-    const type = document.getElementById('r2rtype');
-    if (year && filters.year != null && year.value !== filters.year) {
-      year.value = filters.year;
+    const year = yearControl();
+    const type = typeControl();
+    if (year && filters.year != null && year.value !== String(filters.year)) {
+      year.value = String(filters.year);
       year.dispatchEvent(new Event('input'));
     }
-    if (type && filters.type != null && type.value !== filters.type) {
-      type.value = filters.type;
+    if (type && filters.type != null && type.value !== String(filters.type)) {
+      type.value = String(filters.type);
       type.dispatchEvent(new Event('input'));
     }
+  }
+
+  function restoreSavedFilters() {
+    const choice = savedFilterChoice();
+    const filters = {
+      year: optionValue(yearControl(), choice.year),
+      type: optionValue(typeControl(), choice.type)
+    };
+    restoreFilters(filters);
+    if ((choice.year || '') !== filters.year || (choice.type || '') !== filters.type) syncFilterUrl();
+  }
+
+  function filtersPending() {
+    const choice = savedFilterChoice();
+    return !!(choice.year || choice.type);
+  }
+
+  function whenFiltersReady(fn) {
+    if (!filtersPending() || yearControl()) {
+      fn();
+      return;
+    }
+    const host = document.getElementById('r2r-cr');
+    if (!host) {
+      fn();
+      return;
+    }
+    let settled = false;
+    let obs = null;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (obs) obs.disconnect();
+      fn();
+    };
+    obs = new MutationObserver(() => {
+      if (yearControl() || host.querySelector('#r2rcr-h, #excr-h')) finish();
+    });
+    obs.observe(host, {childList: true, subtree: true});
+    if (yearControl() || host.querySelector('#r2rcr-h, #excr-h')) finish();
+  }
+
+  let filterUrlBound = false;
+
+  function onFilterInput(ev) {
+    const t = ev.target;
+    if (!t) return;
+    const id = t.id;
+    if (id !== 'r2ryr' && id !== 'r2rtype' && id !== 'r2rlinkyr') return;
+    syncFilterUrl();
+  }
+
+  function onYearBarClick(ev) {
+    const b = ev.target && ev.target.closest && ev.target.closest('.rv-ybar');
+    const host = document.getElementById('r2r-cr');
+    if (!b || b.disabled || !host || !host.contains(b)) return;
+    syncFilterUrl();
+  }
+
+  function bindFilterUrl() {
+    if (filterUrlBound) return;
+    filterUrlBound = true;
+    document.addEventListener('input', onFilterInput, true);
+    document.addEventListener('click', onYearBarClick);
   }
 
   function ensurePanel() {
@@ -1317,7 +1459,12 @@
     /* pushed follows the entry that is showing. A direct visit stays replaceable
        after Back, even if a later cruise on top of it used pushState. */
     pushed = !!(st && st.rvPushed);
-    if (st.rvFilters) restoreFilters(st.rvFilters);
+    if (st.rvFilters) {
+      restoreFilters({
+        year: optionValue(yearControl(), st.rvFilters.year),
+        type: optionValue(typeControl(), st.rvFilters.type)
+      });
+    }
     if (!cid) {
       hide({focus: false});
       if (typeof st.rvScroll === 'number') window.scrollTo(0, st.rvScroll);
@@ -1350,15 +1497,21 @@
     mounted = true;
     if (!isPilot(vesselId)) return;
     bindHost();
+    bindFilterUrl();
     document.addEventListener('keydown', onKey);
     window.addEventListener('popstate', onPop);
     const cid = readCruise();
-    if (cid === null) {
-      writeUrl('', 'replace');
-      announce('No cruise record matches that link.');
-    }
-    if (cid) open(cid, {history: 'replace', focus: false});
-    else indexAttempt(vesselId, false).then(() => decorateSoon(), () => {});
+    /* Apply year and type before open(). open() writes the current dropdowns
+       into history.state, so a reload must not snapshot the default All values first. */
+    whenFiltersReady(() => {
+      restoreSavedFilters();
+      if (cid === null) {
+        writeUrl('', 'replace');
+        announce('No cruise record matches that link.');
+      }
+      if (cid) open(cid, {history: 'replace', focus: false});
+      else indexAttempt(vesselId, false).then(() => decorateSoon(), () => {});
+    });
     watchSchedule();
     watchPopups();
   }
