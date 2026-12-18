@@ -477,8 +477,12 @@
 
   function loadIndex(id, force) {
     if (!isPilot(id)) return Promise.resolve(null);
-    if (force) { indexDoc.delete(id); indexP.delete(id); }
-    if (indexDoc.has(id)) return Promise.resolve(indexDoc.get(id));
+    /* Drop a cached document on refresh, but keep an in-flight request. A second
+       caller (the schedule card, a popup) must share that attempt. Discarding it
+       used to start a new fetch that could succeed while the open panel was still
+       treating the directory as unavailable. */
+    if (force) indexDoc.delete(id);
+    else if (indexDoc.has(id)) return Promise.resolve(indexDoc.get(id));
     if (indexP.has(id)) return indexP.get(id);
     const p = loadRoot(!!force).then(root => {
       const entry = root && root.vessels.get(id);
@@ -489,7 +493,10 @@
       return fetchJson(url, {fresh: !!force}).then(doc => {
         const parsed = validateIndex(doc, {vesselId: id, release: root.release});
         if (!parsed || !limitedAgree(entry, parsed) || parsed.rows.length !== entry.cruise_count) throw new Error('index');
-        if (indexP.get(id) === p) indexDoc.set(id, parsed);
+        if (indexP.get(id) === p) {
+          indexDoc.set(id, parsed);
+          indexP.delete(id);
+        }
         return parsed;
       });
     }).catch(err => {
@@ -503,6 +510,13 @@
   function ensureIndex(id) {
     if (!isPilot(id)) return Promise.resolve(null);
     return loadIndex(id, false).catch(() => loadIndex(id, true)).catch(() => null);
+  }
+
+  /* One automatic retry. A rejection means the directory or vessel index never loaded. */
+  function indexAttempt(id, force) {
+    if (!isPilot(id)) return Promise.resolve(null);
+    const first = force ? loadIndex(id, true) : loadIndex(id, false);
+    return first.catch(() => loadIndex(id, true));
   }
 
   function rememberPart(key, value) {
@@ -1140,20 +1154,30 @@
     decorateSoon();
     showLoading(cid);
     if (opt.focus) focusHeading();
-    const index = indexDoc.get(vesselId);
+    const index = !opt.retry ? indexDoc.get(vesselId) : null;
     const known = index && index.byId.get(cid);
-    const loader = known ? Promise.resolve(index) : ensureIndex(vesselId);
-    loader.then(found => {
+    const loader = known
+      ? Promise.resolve({index: index, failed: false})
+      : indexAttempt(vesselId, !!opt.retry).then(
+          found => ({index: found, failed: false}),
+          () => ({index: null, failed: true})
+        );
+    loader.then(result => {
       if (my !== token || openId !== cid) return null;
+      if (!result || result.failed || !result.index) {
+        showError(cid, null);
+        if (opt.focus) focusHeading();
+        return null;
+      }
       decorateSoon();
-      if (!found || !found.byId.has(cid)) {
+      if (!result.index.byId.has(cid)) {
         announce('No cruise record matches that link.');
         writeUrl('', 'replace');
         hide({focus: !!opt.focus});
         pushed = false;
         return null;
       }
-      const row = found.byId.get(cid);
+      const row = result.index.byId.get(cid);
       return loadPart(vesselId, row, {force: !!opt.retry}).then(part => {
         if (my !== token || openId !== cid) return;
         const cruise = part && part.byId.get(cid);
@@ -1185,12 +1209,19 @@
   function showOnMap() {
     const note = document.querySelector('#rv-cruise-record [data-cruise-note]');
     const cid = openId;
-    if (!cid || !tracks || typeof tracks.select !== 'function' || !tracks.ids || !tracks.ids.has(cid)) {
-      if (note) note.textContent = 'No track is available for this cruise.';
+    if (cid && tracks && tracks.ids && typeof tracks.select === 'function' && tracks.ids.has(cid)) {
+      tracks.select(cid, true);
+      if (note) note.textContent = '';
       return;
     }
-    tracks.select(cid, true);
-    if (note) note.textContent = '';
+    const row = cid && document.querySelector('#r2r-cr tr[data-cid="' + cssEscape(cid) + '"]');
+    const btn = row && row.querySelector('button[aria-label^="Show track "]');
+    if (btn) {
+      btn.click();
+      if (note) note.textContent = '';
+      return;
+    }
+    if (note) note.textContent = 'No track is available for this cruise.';
   }
 
   function copyLink() {
@@ -1243,10 +1274,10 @@
   function onPop() {
     const cid = readCruise();
     const st = history.state || {};
+    if (st.rvFilters) restoreFilters(st.rvFilters);
     if (!cid) {
       hide({focus: false});
       pushed = false;
-      if (st.rvFilters) restoreFilters(st.rvFilters);
       if (typeof st.rvScroll === 'number') window.scrollTo(0, st.rvScroll);
       if (cid === null) {
         writeUrl('', 'replace');
@@ -1255,6 +1286,7 @@
       return;
     }
     open(cid, {history: 'skip', focus: false});
+    if (typeof st.rvScroll === 'number') window.scrollTo(0, st.rvScroll);
   }
 
   function bindHost() {
@@ -1277,16 +1309,100 @@
     bindHost();
     document.addEventListener('keydown', onKey);
     window.addEventListener('popstate', onPop);
-    ensureIndex(vesselId).then(index => {
-      decorateSoon();
-      const cid = readCruise();
-      if (cid) open(cid, {history: 'replace', focus: false});
-      else if (cid === null) {
-        writeUrl('', 'replace');
-        announce('No cruise record matches that link.');
+    const cid = readCruise();
+    if (cid === null) {
+      writeUrl('', 'replace');
+      announce('No cruise record matches that link.');
+    }
+    if (cid) open(cid, {history: 'replace', focus: false});
+    else indexAttempt(vesselId, false).then(() => decorateSoon(), () => {});
+    watchSchedule();
+    watchPopups();
+  }
+
+  function decorateScheduleCard() {
+    const host = document.getElementById('rv-schedule');
+    if (!host || !isPilot(vesselId) || !window.RV || !RV.h) return;
+    const ships = window.RV_SCHEDULES && RV_SCHEDULES.ships;
+    const preview = ships && ships[vesselId];
+    if (!preview) return;
+    const groups = [];
+    if (preview.next && preview.next.length) groups.push(preview.next);
+    if (preview.recent && preview.recent.length) groups.push(preview.recent);
+    const uls = host.querySelectorAll('ul');
+    for (let i = 0; i < uls.length; i++) {
+      const rows = groups[i] || [];
+      const lis = uls[i].querySelectorAll(':scope > li');
+      for (let j = 0; j < lis.length; j++) {
+        const li = lis[j];
+        const row = rows[j];
+        if (!row) continue;
+        const cruiseId = scheduleCruiseId(row);
+        if (!cruiseId || li.getAttribute('data-cruise-summary-for') === cruiseId) continue;
+        li.setAttribute('data-cruise-summary-for', cruiseId);
+        const slot = h('span', {'data-cruise-summary-slot': cruiseId});
+        li.append(slot);
+        summaryHref(vesselId, cruiseId).then(href => {
+          if (!slot.isConnected) return;
+          if (!href) { slot.remove(); return; }
+          slot.append(document.createTextNode(' '), h('a', {href: href}, 'View cruise summary'));
+        }).catch(() => { if (slot.isConnected) slot.remove(); });
       }
-      return index;
+    }
+  }
+
+  function watchSchedule() {
+    const host = document.getElementById('rv-schedule');
+    if (!host || host.getAttribute('data-cruise-schedule') === '1') return;
+    host.setAttribute('data-cruise-schedule', '1');
+    decorateScheduleCard();
+    const obs = new MutationObserver(() => decorateScheduleCard());
+    obs.observe(host, {childList: true, subtree: true});
+  }
+
+  function decoratePopups() {
+    const map = document.getElementById('map');
+    if (!map || !isPilot(vesselId)) return;
+    map.querySelectorAll('button[data-cid]').forEach(btn => {
+      if (btn.hasAttribute('data-cruise-popup-wired')) return;
+      const cid = btn.getAttribute('data-cid') || '';
+      if (!CRUISE_ID.test(cid)) return;
+      btn.setAttribute('data-cruise-popup-wired', '1');
+      const slot = vesselPopupLink(cid);
+      if (slot) btn.after(slot);
     });
+  }
+
+  function watchPopups() {
+    const map = document.getElementById('map');
+    if (!map || map.getAttribute('data-cruise-popups') === '1') return;
+    map.setAttribute('data-cruise-popups', '1');
+    const obs = new MutationObserver(() => decoratePopups());
+    obs.observe(map, {childList: true, subtree: true});
+  }
+
+  function bootVesselPage() {
+    let path = '';
+    try { path = location.pathname || ''; } catch (err) { return; }
+    if (!/(^|\/)vessel\.html$/.test(path)) return;
+    let id = '';
+    try { id = new URL(location.href).searchParams.get('id') || ''; } catch (err) { return; }
+    if (!isPilot(id) || mounted) return;
+    let name = '';
+    try {
+      const rec = window.RV && typeof RV.byId === 'function' ? RV.byId(id) : null;
+      if (rec && rec.name) name = String(rec.name);
+    } catch (err) { name = ''; }
+    mountVessel({id: id, name: name});
+  }
+
+  function onVesselReady() {
+    setTimeout(bootVesselPage, 0);
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onVesselReady);
+    else onVesselReady();
   }
 
   function vesselPopupLink(cruiseId) {
@@ -1301,7 +1417,12 @@
       a.addEventListener('click', ev => {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
         ev.preventDefault();
+        ev.stopPropagation();
         if (tracks && typeof tracks.select === 'function') tracks.select(cid, false);
+        else {
+          const highlight = document.querySelector('button[data-cid="' + cssEscape(cid) + '"]');
+          if (highlight) highlight.click();
+        }
         open(cid, {history: 'push', focus: true, source: a});
       });
       slot.append(document.createTextNode(' · '), a);

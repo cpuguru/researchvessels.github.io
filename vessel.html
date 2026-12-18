@@ -164,19 +164,6 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(foreign)href+='&intl=1';
    return href;
   }
-  function cruiseSummarySlot(row){
-   const CR=window.RV_CRUISE_RECORDS;
-   if(!CR||typeof CR.isPilot!=='function'||!CR.isPilot(id))return null;
-   const cid=typeof CR.scheduleCruiseId==='function'?CR.scheduleCruiseId(row):'';
-   if(!cid||typeof CR.summaryHref!=='function')return null;
-   const slot=h('span',{class:'rv-cruise-summary-slot'});
-   Promise.resolve(CR.summaryHref(id,cid)).then(href=>{
-    if(!href){slot.remove();return;}
-    if(!slot.isConnected)return;
-    slot.append(' ',h('a',{href:href},'View cruise summary'));
-   }).catch(()=>{slot.remove();});
-   return slot;
-  }
   function paint(preview){
    const body=h('div',{class:'card-body'});
    body.append(h('h2',{id:'schedule-h',class:'h5 card-title'},'Schedule'));
@@ -189,7 +176,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      rows.forEach(row=>{
       const title=row.title||row.entry_kind||'entry';
       const en=row.title_en?' ('+row.title_en+(row.title_en_unreviewed?', unreviewed':'')+')':'';
-      ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+en+(row.status?' · '+row.status:''),cruiseSummarySlot(row)));
+      ul.append(h('li',{},(row.start||'')+(row.end?' to '+row.end:'')+' · '+title+en+(row.status?' · '+row.status:'')));
      });
      body.append(ul);
     });
@@ -221,7 +208,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const R2TYPE={adcp:'ADCP (current profiler)',ctd:'CTD',gnss:'GNSS receiver',ins:'Inertial navigation (INS)',tsg:'Thermosalinograph (TSG)',multibeam:'Multibeam sonar',singlebeam:'Single-beam echosounder',splitbeam:'Split-beam echosounder',usbl:'USBL positioning',metstation:'Met station',timeserver:'Time server',expendableprobe:'Expendable probe (XBT)',tempprobe_water:'Water temperature probe',speedlog:'Speed log',acqsys:'Data acquisition system',oxygen:'Oxygen sensor',fluorometer:'Fluorometer',radiometer:'Radiometer',anemometer:'Anemometer',barometer:'Barometer',hygrometer:'Hygrometer',gravimeter:'Gravimeter',magnetometer:'Magnetometer',transmissometer:'Transmissometer',flowmeter:'Flow meter',winch:'Winch'};
  document.addEventListener('rv-equipment-ready',()=>{try{buildMenu()}catch(err){}});
  if(window.RV_EQ){try{RV_EQ.renderPublic(id,v,document.getElementById('r2r-eq'),{r2r:R2?R2.eq:[],r2rLabel:t=>R2TYPE[String(t).toLowerCase()]||String(t||'Other'),r2rUrl:v.r2r_url||'',r2rFetched:window.RV_R2R&&RV_R2R.fetched})}catch(err){console.error(err)}try{if(RV_EQ.renderCategories)RV_EQ.renderCategories(id)}catch(err){console.error(err)}}
- if(window.RV_CRUISE_RECORDS){try{RV_CRUISE_RECORDS.mountVessel({id:id,name:v.name,tracks:TK})}catch(err){console.error(err)}}
  /* R2R link cells: dated snapshot only, DOM text nodes, allowlist in assets/r2r_links.js */
  const showR2RLinks=doc=>{
   if(R2)renderR2R(R2,cr,doc);
@@ -606,7 +592,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     return h('div',{class:'small'},h('strong',{},p.inventory_cruise_id||p.cruise_id),p.year!=null?h('span',{class:'text-body-secondary'},' (',String(p.year),')'):null,h('br'),p.dates,
      h('br'),h('span',{class:'text-body-secondary'},'Source: JASADCP shipboard ADCP cruise track'),
      more?[h('br'),h('span',{class:'text-body-secondary'},'+',String(more),' more track',more===1?'':'s',' at this spot')]:null,
-     h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),window.RV_CRUISE_RECORDS?RV_CRUISE_RECORDS.vesselPopupLink(p.cruise_id):null,page?[' · ',h('a',{href:page,rel:'noopener',target:'_blank'},'JASADCP cruise page')]:null,links.length?[' · ',links]:null),
+     h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),page?[' · ',h('a',{href:page,rel:'noopener',target:'_blank'},'JASADCP cruise page')]:null,links.length?[' · ',links]:null),
      h('div',{class:'text-body-secondary'},'NCEI says some of this dataset is CC0 1.0, not the whole set.'));
    }
    const r2rU=RV.r2rCruiseHref(p.cruise_id);
@@ -615,7 +601,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const r2rBits=r2rU?[h('a',{href:r2rU,rel:'noopener'},'R2R cruise page'),doiU?[' · ',h('a',{href:doiU,rel:'noopener'},'DOI')]:null]:h('span',{class:'text-body-secondary'},'no R2R page');
    const el=h('div',{class:'small'},h('strong',{},p.cruise_id),p.year!=null?h('span',{class:'text-body-secondary'},' (',String(p.year),')'):null,h('br'),p.dates,
    p.route?[h('br'),p.route]:null,h('br'),trackSrc==='ncei'?'Chief scientist (NCEI): ':'Chief scientist: ',p.chief_scientist||'not listed',more?[h('br'),h('span',{class:'text-body-secondary'},'+',String(more),' more track',more===1?'':'s',' at this spot')]:null,
-   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),window.RV_CRUISE_RECORDS?RV_CRUISE_RECORDS.vesselPopupLink(p.cruise_id):null,' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):r2rBits));
+   h('div',{class:'mt-1'},h('button',{type:'button',class:'btn btn-link p-0 align-baseline',style:'font-size:inherit','data-cid':p.cruise_id},'Highlight'),' · ',trackSrc==='ncei'?(p.url?h('a',{href:p.url,rel:'noopener'},'NCEI page'):h('span',{class:'text-body-secondary'},'no NCEI page')):r2rBits));
    if(hasExt&&window.RV_ADCP_CRUISE){const ad=RV_ADCP_CRUISE.box(p.cruise_id);if(ad){el.append(ad);if(ad.getAttribute('data-adcp-links')==='jasadcp')el.append(RV_ADCP_CRUISE.citation())}}
    if(trackSrc!=='ncei'&&window.RV_JASADCP){const links=RV_JASADCP.alsoJasadcp(p.cruise_id);if(links.length)el.append(h('div',{},links))}
    return el};
