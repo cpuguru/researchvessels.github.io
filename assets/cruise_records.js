@@ -1031,10 +1031,53 @@
     return '';
   }
 
+  function mapYearControl() {
+    return document.getElementById('mapyr');
+  }
+
+  /* A year that is not in the cruise table can still be a track year. #mapyr
+     lists those years, but only after the track file loads. Until then, keep
+     the query value instead of treating it as an unknown year. */
+  function yearStillLoading(year) {
+    if (!year) return false;
+    if (optionValue(yearControl(), year) || mapYearControl()) return false;
+    return !!document.getElementById('map');
+  }
+
+  function ensureSelectOption(sel, value) {
+    if (!sel || !value || optionValue(sel, value)) return;
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value;
+    sel.append(opt);
+  }
+
+  /* Same adoption the map year control uses: a track year is added to the
+     cruise year menu, then both selects share it. */
+  function resolvedYear(choiceYear) {
+    const listed = optionValue(yearControl(), choiceYear);
+    if (listed) return listed;
+    const trackYear = optionValue(mapYearControl(), choiceYear);
+    if (!trackYear) return '';
+    ensureSelectOption(yearControl(), trackYear);
+    return trackYear;
+  }
+
+  function urlFilters() {
+    const filters = currentFilters();
+    if (!filters.year) {
+      let raw = '';
+      try { raw = new URL(location.href).searchParams.get('year') || ''; } catch (err) { raw = ''; }
+      if (yearStillLoading(raw)) filters.year = raw;
+    }
+    return filters;
+  }
+
   function applyFilterParams(url, filters) {
     if (!filtersReady()) return;
+    const current = url.searchParams.get('year') || '';
     if (filters.year) url.searchParams.set('year', filters.year);
-    else url.searchParams.delete('year');
+    else if (!yearStillLoading(current)) url.searchParams.delete('year');
     if (filters.type) url.searchParams.set('type', filters.type);
     else url.searchParams.delete('type');
   }
@@ -1049,7 +1092,7 @@
 
   function syncFilterUrl() {
     if (!filtersReady()) return;
-    const filters = currentFilters();
+    const filters = urlFilters();
     const url = new URL(location.href);
     if (filtersInSync(url, filters)) return;
     applyFilterParams(url, filters);
@@ -1059,7 +1102,7 @@
   }
 
   function writeUrl(cid, mode) {
-    const filters = currentFilters();
+    const filters = urlFilters();
     const stored = {year: filters.year, type: filters.type};
     const scroll = window.scrollY || 0;
     /* The list entry often has no history.state. Snapshot its filters before the
@@ -1101,14 +1144,52 @@
     }
   }
 
+  let mapYearWatch = null;
+
+  function settleTrackYear() {
+    const choice = savedFilterChoice();
+    const type = currentFilters().type;
+    if (!choice.year || optionValue(yearControl(), choice.year)) {
+      if (choice.year && yearControl() && yearControl().value !== choice.year) {
+        restoreFilters({year: choice.year, type: type});
+      }
+      return;
+    }
+    const year = resolvedYear(choice.year);
+    if (year) restoreFilters({year: year, type: type});
+    else if (!yearStillLoading(choice.year)) syncFilterUrl();
+  }
+
+  function watchMapYear() {
+    if (mapYearControl()) {
+      settleTrackYear();
+      return;
+    }
+    if (mapYearWatch) return;
+    const host = document.getElementById('maptools') || document.getElementById('map');
+    if (!host) return;
+    mapYearWatch = new MutationObserver(() => {
+      if (!mapYearControl()) return;
+      mapYearWatch.disconnect();
+      mapYearWatch = null;
+      settleTrackYear();
+    });
+    mapYearWatch.observe(host, {childList: true, subtree: true});
+  }
+
   function restoreSavedFilters() {
     const choice = savedFilterChoice();
-    const filters = {
-      year: optionValue(yearControl(), choice.year),
-      type: optionValue(typeControl(), choice.type)
-    };
+    const type = optionValue(typeControl(), choice.type);
+    if (yearStillLoading(choice.year)) {
+      restoreFilters({year: yearControl() ? yearControl().value : '', type: type});
+      if ((choice.type || '') !== type) syncFilterUrl();
+      watchMapYear();
+      return;
+    }
+    const year = resolvedYear(choice.year);
+    const filters = {year: year, type: type};
     restoreFilters(filters);
-    if ((choice.year || '') !== filters.year || (choice.type || '') !== filters.type) syncFilterUrl();
+    if ((choice.year || '') !== year || (choice.type || '') !== type) syncFilterUrl();
   }
 
   function filtersPending() {
@@ -1460,10 +1541,17 @@
        after Back, even if a later cruise on top of it used pushState. */
     pushed = !!(st && st.rvPushed);
     if (st.rvFilters) {
-      restoreFilters({
-        year: optionValue(yearControl(), st.rvFilters.year),
-        type: optionValue(typeControl(), st.rvFilters.type)
-      });
+      const yearChoice = st.rvFilters.year == null ? '' : String(st.rvFilters.year);
+      const typeChoice = st.rvFilters.type == null ? '' : String(st.rvFilters.type);
+      if (yearStillLoading(yearChoice)) {
+        restoreFilters({year: yearControl() ? yearControl().value : '', type: optionValue(typeControl(), typeChoice)});
+        watchMapYear();
+      } else {
+        restoreFilters({
+          year: resolvedYear(yearChoice),
+          type: optionValue(typeControl(), typeChoice)
+        });
+      }
     }
     if (!cid) {
       hide({focus: false});
