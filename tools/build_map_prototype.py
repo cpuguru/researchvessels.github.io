@@ -666,6 +666,7 @@ def render_html(data) -> str:
 <script src="data/sources/cchdo_links.js"></script>
 <script src="assets/cchdo_links.js"></script>
 <script src="data/fleet_memberships.js"></script>
+<script src="assets/cruise_records.js"></script>
 <script src="assets/map_prototype.js?v={js_v}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
 """
