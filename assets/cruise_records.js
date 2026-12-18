@@ -959,14 +959,37 @@
     return {year: year ? year.value : '', type: type ? type.value : ''};
   }
 
+  function stateCopy() {
+    const base = {};
+    const cur = history.state;
+    if (cur && typeof cur === 'object') {
+      Object.keys(cur).forEach(key => { base[key] = cur[key]; });
+    }
+    return base;
+  }
+
   function writeUrl(cid, mode) {
+    const filters = currentFilters();
+    const scroll = window.scrollY || 0;
+    /* The list entry often has no history.state. Snapshot its filters before the
+       cruise entry is pushed, and keep any keys this page did not create. */
+    if (mode === 'push') {
+      const outgoing = stateCopy();
+      outgoing.rvFilters = filters;
+      outgoing.rvScroll = scroll;
+      history.replaceState(outgoing, '', location.href);
+    }
     const url = new URL(location.href);
     if (cid) url.searchParams.set('cruise', cid);
     else url.searchParams.delete('cruise');
     if (!url.hash) url.hash = 'cruises';
-    const state = {rvCruise: cid || '', rvFilters: currentFilters(), rvScroll: window.scrollY || 0};
-    if (mode === 'push') history.pushState(state, '', url);
-    else history.replaceState(state, '', url);
+    const next = mode === 'push' ? {} : stateCopy();
+    next.rvCruise = cid || '';
+    next.rvFilters = filters;
+    next.rvScroll = scroll;
+    next.rvPushed = mode === 'push';
+    if (mode === 'push') history.pushState(next, '', url);
+    else history.replaceState(next, '', url);
   }
 
   function restoreFilters(filters) {
@@ -1274,13 +1297,16 @@
   function onPop() {
     const cid = readCruise();
     const st = history.state || {};
+    /* pushed follows the entry that is showing. A direct visit stays replaceable
+       after Back, even if a later cruise on top of it used pushState. */
+    pushed = !!(st && st.rvPushed);
     if (st.rvFilters) restoreFilters(st.rvFilters);
     if (!cid) {
       hide({focus: false});
-      pushed = false;
       if (typeof st.rvScroll === 'number') window.scrollTo(0, st.rvScroll);
       if (cid === null) {
         writeUrl('', 'replace');
+        pushed = false;
         announce('No cruise record matches that link.');
       }
       return;

@@ -255,6 +255,50 @@ if (process.env.BASE) {
   })()`, {timeout: 15000});
   ok('Back restores the saved year filter and the earlier cruise', restored && restored.year === '2010' && restored.cruise === 'AT18-04' && restored.heading === 'AT18-04', JSON.stringify(restored));
 
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 700);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 20000});
+  await ui.ev(`(()=>{const sel=document.getElementById('r2ryr'); sel.value='2010'; sel.dispatchEvent(new Event('input')); history.replaceState(Object.assign({}, history.state, {rvKeep:'keep-me'}), '', location.href); return true;})()`);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-02"]')`, {timeout: 10000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-04'||p.getAttribute('aria-busy')!=='false')return null; return true;})()`, {timeout: 15000});
+  await ui.ev(`(()=>{const sel=document.getElementById('r2ryr'); sel.value='2024'; sel.dispatchEvent(new Event('input')); return true;})()`);
+  await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const live=(document.getElementById('rv-cruise-live')||{}).textContent||'';
+    if(!panel||!panel.hidden||!live.includes('hidden by the current filters'))return null;
+    return true;
+  })()`, {timeout: 10000});
+  await ui.ev(`history.back()`);
+  const listYear = await ui.waitEv(`(()=>{
+    const year=document.getElementById('r2ryr').value;
+    const cruise=new URL(location.href).searchParams.get('cruise');
+    const panel=document.getElementById('rv-cruise-record');
+    if(cruise==null && year==='2024') return {year:year, cruise:cruise, lost:true};
+    if(cruise) return {year:year, cruise:cruise, stillOpen:true};
+    if(!panel||!panel.hidden||year!=='2010') return null;
+    return {year:year, cruise:cruise, keep:history.state&&history.state.rvKeep};
+  })()`, {timeout: 10000});
+  ok('Back restores the year filter saved on the list entry', listYear && listYear.year === '2010' && listYear.cruise == null && listYear.keep === 'keep-me', JSON.stringify(listYear));
+
+  await ui.nav('/index.html', 400);
+  await ui.waitEv(`/(^|\\/)index\\.html$/.test(location.pathname)`, {timeout: 10000});
+  await ui.nav('/vessel.html?id=MV-0112&cruise=AT18-04#cruises', 800);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-04'||p.getAttribute('aria-busy')!=='false')return null; return true;})()`, {timeout: 20000});
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-02"]')`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-02"]').click()`);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-02'||p.getAttribute('aria-busy')!=='false')return null; return true;})()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-04'||p.getAttribute('aria-busy')!=='false')return null; return true;})()`, {timeout: 15000});
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-close]').click()`);
+  const stayed = await ui.waitEv(`(()=>{
+    const path=location.pathname||'';
+    if(!/vessel\\.html$/.test(path)) return {left:true, path:path};
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||!panel.hidden) return null;
+    return {left:false, path:path, cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 10000});
+  ok('Close after Back stays on a direct cruise entry', stayed && stayed.left === false && stayed.cruise == null, JSON.stringify(stayed));
+
   await ui.nav('/vessel.html?id=MV-0112&cruise=NOT-A-REAL-CRUISE#cruises', 700);
   const missing = await ui.waitEv(`(()=>{
     const live=(document.getElementById('rv-cruise-live')||{}).textContent||'';
