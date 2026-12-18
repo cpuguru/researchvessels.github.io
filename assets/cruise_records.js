@@ -1201,8 +1201,18 @@
     return !!(host && host.getAttribute('data-r2r-links-settled') === '1');
   }
 
+  /* Okeanos Explorer renders the link snapshot first, then #r2ryr and #r2rtype from
+     the expedition script. Those are the filters a saved year and type belong to. */
+  function expeditionPending(host) {
+    return !!(host && host.getAttribute('data-exp-pending') === '1' && host.getAttribute('data-exp-settled') !== '1');
+  }
+
+  function expeditionFiltersReady() {
+    return !!(document.getElementById('r2ryr') && document.getElementById('r2rtype'));
+  }
+
   function whenFiltersReady(fn) {
-    if (!filtersPending() || yearControl()) {
+    if (!filtersPending()) {
       fn();
       return;
     }
@@ -1211,9 +1221,17 @@
       fn();
       return;
     }
+    if (expeditionFiltersReady() || (yearControl() && !expeditionPending(host))) {
+      fn();
+      return;
+    }
     let settled = false;
     let obs = null;
-    const ready = () => yearControl() || !!host.querySelector('#r2rcr-h, #excr-h') || r2rLinksSettled(host);
+    const ready = () => {
+      if (expeditionFiltersReady()) return true;
+      if (expeditionPending(host)) return false;
+      return !!(yearControl() || host.querySelector('#r2rcr-h, #excr-h') || r2rLinksSettled(host));
+    };
     const finish = () => {
       if (settled) return;
       settled = true;
@@ -1223,7 +1241,7 @@
     obs = new MutationObserver(() => {
       if (ready()) finish();
     });
-    obs.observe(host, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-r2r-links-settled']});
+    obs.observe(host, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-r2r-links-settled', 'data-exp-settled', 'data-exp-pending']});
     if (ready()) finish();
   }
 

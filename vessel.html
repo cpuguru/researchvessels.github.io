@@ -224,7 +224,21 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(window.RV_R2R_LINKS)RV_R2R_LINKS.load(id).then(showR2RLinks,()=>showR2RLinks(null));
  else {if(R2)renderR2R(R2,cr,null);markR2RLinksSettled();if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}}
  /* end R2R link cells */
- expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
+ /* Expedition filters (#r2ryr, #r2rtype) render only after the expedition script, and only when
+    this ship has no embedded R2R table. Keep that load pending so a link snapshot cannot
+    restore year and type before those menus exist. A failed script still settles. */
+ const expList=!!(trackFile&&TMETA&&TMETA.list)&&!R2;
+ const expHost=document.getElementById('r2r-cr');
+ if(expList&&expHost)expHost.setAttribute('data-exp-pending','1');
+ const markExpSettled=()=>{
+  const host=document.getElementById('r2r-cr');
+  if(host)host.setAttribute('data-exp-settled','1');
+ };
+ expReady.then(EX=>{
+  try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}
+  markExpSettled();
+  buildMenu();
+ },()=>markExpSettled());
  buildMenu();
  function mountSpecForm(){
   const host=document.querySelector('#update .card-body');

@@ -767,6 +767,64 @@ if (process.env.BASE) {
     JSON.stringify(linkFail));
   if (linkHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: linkHookId});
 
+  const expHook = await ui.send('Page.addScriptToEvaluateOnNewDocument', {source: `(()=>{
+    const orig=Element.prototype.append;
+    Element.prototype.append=function(){
+      const nodes=Array.prototype.slice.call(arguments);
+      const held=[];
+      const pass=[];
+      nodes.forEach(n=>{
+        const src=n&&n.getAttribute?String(n.getAttribute('src')||''):'';
+        const full=n&&n.src?String(n.src):'';
+        if(n&&n.tagName==='SCRIPT'&&(src.indexOf('expeditions_MV-0751.js')>=0||full.indexOf('expeditions_MV-0751.js')>=0)) held.push(n);
+        else pass.push(n);
+      });
+      if(pass.length) orig.apply(this, pass);
+      if(held.length){
+        window.__expHeld=(window.__expHeld||0)+held.length;
+        const parent=this;
+        window.__releaseExp=function(){held.forEach(n=>orig.call(parent, n));};
+      }
+    };
+  })();`});
+  const expHookId = expHook && expHook.result && expHook.result.identifier;
+  await ui.nav('/vessel.html?id=MV-0751&year=2010&type=Mapping#cruises', 800);
+  const expEarly = await ui.waitEv(`(()=>{
+    const host=document.getElementById('r2r-cr');
+    if(!host||host.getAttribute('data-r2r-links-settled')!=='1')return null;
+    if(host.getAttribute('data-exp-pending')!=='1'||host.getAttribute('data-exp-settled')==='1')return null;
+    if(document.getElementById('r2ryr')||document.getElementById('r2rtype'))return null;
+    if(!window.__expHeld)return null;
+    const url=new URL(location.href);
+    if(url.searchParams.get('year')!=='2010'||url.searchParams.get('type')!=='Mapping')return null;
+    const linkRows=document.querySelectorAll('#r2r-cr table tbody tr').length;
+    if(!linkRows)return null;
+    return {held:window.__expHeld, linkRows:linkRows, year:url.searchParams.get('year'), type:url.searchParams.get('type')};
+  })()`, {timeout: 25000});
+  ok('the link snapshot can settle before the expedition list',
+    expEarly && expEarly.year === '2010' && expEarly.type === 'Mapping' && expEarly.held >= 1 && expEarly.linkRows > 0,
+    JSON.stringify(expEarly));
+  if (expEarly) await ui.ev(`window.__releaseExp&&window.__releaseExp()`);
+  const expFilters = await ui.waitEv(`(()=>{
+    const year=document.getElementById('r2ryr');
+    const type=document.getElementById('r2rtype');
+    const host=document.getElementById('r2r-cr');
+    if(!year||!type||!host||host.getAttribute('data-exp-settled')!=='1')return null;
+    if(year.value!=='2010'||type.value!=='Mapping')return null;
+    const rows=[...document.querySelectorAll('#r2r-cr section[aria-labelledby="excr-h"] tbody tr')];
+    if(!rows.length)return null;
+    const datesOk=rows.every(tr=>((tr.children[2]||{}).textContent||'').indexOf('2010')===0);
+    const typeOk=rows.every(tr=>((tr.children[4]||{}).textContent||'')==='Mapping');
+    if(!datesOk||!typeOk)return null;
+    const url=new URL(location.href);
+    return {year:year.value, type:type.value, yearParam:url.searchParams.get('year'), typeParam:url.searchParams.get('type'), rows:rows.length};
+  })()`, {timeout: 25000});
+  ok('expedition year and type survive until the expedition menus render',
+    expFilters && expFilters.year === '2010' && expFilters.type === 'Mapping'
+    && expFilters.yearParam === '2010' && expFilters.typeParam === 'Mapping' && expFilters.rows > 0,
+    JSON.stringify(expFilters));
+  if (expHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: expHookId});
+
   await ui.nav('/vessel.html?id=MV-0423&cruise=HRS1506#cruises', 800);
   const sharp = await ui.waitEv(`(()=>{
     const panel=document.getElementById('rv-cruise-record');
