@@ -667,6 +667,25 @@
   }
   /* Cruise track click. The ship panel stays available from Ship details.
      AIS day lines do not call this. */
+  function appendCruiseSummary(rec){
+    const CR=window.RV_CRUISE_RECORDS;
+    if(!CR||typeof CR.summaryHref!=='function'||typeof CR.isPilot!=='function')return;
+    if(!rec||!CR.isPilot(rec.v)||!rec.id)return;
+    const cid=String(rec.id);
+    const vid=String(rec.v);
+    const title='Cruise '+cid;
+    Promise.resolve(CR.summaryHref(vid,cid)).then(function(href){
+      if(!href||S.panelKind!=='cruise')return;
+      const heading=$('mp-panel-title');
+      const body=$('mp-panel-body');
+      if(!heading||!body||heading.textContent!==title)return;
+      if(body.querySelector('[data-cruise-summary]'))return;
+      const p=RVh('p',{class:'small mb-2'},RVh('a',{href:href,'data-cruise-summary':'1'},'View cruise summary'));
+      const shipBtn=body.querySelector('[data-ship-details]');
+      if(shipBtn)shipBtn.before(p);
+      else body.append(p);
+    }).catch(function(){});
+  }
   function openCruise(rec,opt){
     if(!rec)return;
     opt=opt||{};
@@ -707,6 +726,7 @@
       body.push(b);
     }
     openPanel(rec.id?('Cruise '+rec.id):'Cruise track',body,!!opt.keepFocus);
+    appendCruiseSummary(rec);
   }
   /* A dashed connector is a copy. The shared year record stays without a note. */
   function openTrackClick(rec,layerId){

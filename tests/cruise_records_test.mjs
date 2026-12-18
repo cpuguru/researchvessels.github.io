@@ -1,0 +1,369 @@
+/* Stage 4A cruise record pilot: Atlantis (MV-0112) and Hugh R. Sharp (MV-0423). */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import zlib from 'node:zlib';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+const checks = [];
+const ok = (name, pass, info) => checks.push({name, pass: !!pass, info: info ?? null});
+const DASH = /\u2013|\u2014/;
+const RELEASE = '343a0ed1e31b12bb';
+
+const sandbox = {window: {}, URL, URLSearchParams, Map, Set, Promise, console};
+vm.createContext(sandbox);
+vm.runInContext(read('assets/cruise_records.js'), sandbox, {filename: 'assets/cruise_records.js'});
+const CR = sandbox.window.RV_CRUISE_RECORDS;
+ok('module exports validators without touching the page', !!CR && typeof CR.validatePart === 'function' && typeof CR.mountVessel === 'function');
+
+const src = read('assets/cruise_records.js');
+const css = read('assets/style.css');
+ok('cruise record script has no innerHTML and no dash', !src.includes('innerHTML') && !DASH.test(src) && !DASH.test(css.slice(css.indexOf('Cruise record panel'))));
+ok('disclaimer and limited notice are the agreed sentences',
+  CR.DISCLAIMER === 'Best-effort summary drafted with AI from public archive records and checked automatically against cited sources, not independently verified by human reviewers. Please consult the linked archive records as the authoritative source.'
+  && CR.LIMITED_NOTICE === 'No public cruise narrative was found in the archives. The catalog details and R2R links are still available.');
+
+const directory = JSON.parse(read('data/cruise_summaries/index.json'));
+const parsedDir = CR.validateDirectory(directory);
+ok('root pointer validates', !!parsedDir && parsedDir.release === RELEASE);
+const indexes = {};
+for (const id of ['MV-0112', 'MV-0423']) {
+  const idx = JSON.parse(read('data/cruise_summaries/' + RELEASE + '/' + id + '/index.json'));
+  const parsed = CR.validateIndex(idx, {vesselId: id, release: RELEASE});
+  indexes[id] = parsed;
+  ok(id + ' index validates', !!parsed && parsed.rows.length === (id === 'MV-0112' ? 328 : 324), parsed && parsed.rows.length);
+}
+ok('pilot catalog is the two ships', JSON.stringify(CR.PILOT) === JSON.stringify(['MV-0112', 'MV-0423']) && CR.isPilot('MV-0112') && CR.isPilot('MV-0423') && !CR.isPilot('MV-0113') && !CR.isPilot('MV-0988'));
+
+let cruises = 0;
+let partGzipMax = 0;
+let partRawMax = 0;
+let badParts = [];
+for (const id of ['MV-0112', 'MV-0423']) {
+  const dir = path.join(root, 'data/cruise_summaries', RELEASE, id);
+  const files = fs.readdirSync(dir).filter(name => /^\d{4}\.json$/.test(name)).sort();
+  ok(id + ' has 17 detail parts', files.length === 17, files.length);
+  for (const name of files) {
+    const raw = fs.readFileSync(path.join(dir, name));
+    const gz = zlib.gzipSync(raw, {level: 9}).length;
+    partGzipMax = Math.max(partGzipMax, gz);
+    partRawMax = Math.max(partRawMax, raw.length);
+    const doc = JSON.parse(raw.toString('utf8'));
+    const parsed = CR.validatePart(doc, {vesselId: id, release: RELEASE, part: doc.part, rows: indexes[id].byId});
+    if (!parsed) badParts.push(id + '/' + name);
+    else cruises += parsed.cruises.length;
+  }
+}
+ok('every detail part validates', badParts.length === 0, badParts.slice(0, 8).join(','));
+ok('652 cruises across the two ships', cruises === 652, cruises);
+
+function gzipOf(rel) {
+  const raw = fs.readFileSync(path.join(root, rel));
+  return {raw: raw.length, gz: zlib.gzipSync(raw, {level: 9}).length};
+}
+const rootSize = gzipOf('data/cruise_summaries/index.json');
+const atlIdx = gzipOf('data/cruise_summaries/' + RELEASE + '/MV-0112/index.json');
+const sharpIdx = gzipOf('data/cruise_summaries/' + RELEASE + '/MV-0423/index.json');
+ok('gzip budgets hold', rootSize.gz <= 2048 && atlIdx.gz <= 65536 && sharpIdx.gz <= 65536 && partGzipMax <= 98304,
+  JSON.stringify({root: rootSize, atlIdx, sharpIdx, partGzipMax, partRawMax}));
+
+const atlIds = new Set(indexes['MV-0112'].rows.map(r => r.cruise_id));
+const sharpIds = new Set(indexes['MV-0423'].rows.map(r => r.cruise_id));
+const a2 = JSON.parse(read('data/r2r/links/MV-0113.json'));
+const a2ids = (a2.links || []).map(row => row[0]).filter(Boolean);
+const overlap = a2ids.filter(id => atlIds.has(id) || sharpIds.has(id));
+ok('Atlantis II ids do not match the Atlantis pilot index', a2ids.length >= 14 && overlap.length === 0, overlap.join(','));
+
+const atlIndex = indexes['MV-0112'];
+ok('schedule exact id matches a cruise row', CR.scheduleMatch('MV-0112', {entry_kind: 'cruise', r2r_cruise_id: 'AT18-04'}, atlIndex));
+ok('schedule ignores a transit that carries the same cruise id', !CR.scheduleMatch('MV-0112', {entry_kind: 'transit', r2r_cruise_id: 'AT18-04', start: '2010-12-15', end: '2010-12-19'}, atlIndex));
+ok('schedule ignores port, mobilization, shipyard, and standby rows',
+  ['port_period', 'mobilization', 'shipyard', 'maintenance', 'standby'].every(kind => !CR.scheduleCruiseId({entry_kind: kind, r2r_cruise_id: 'AT18-04'})));
+ok('schedule uses an r2r: id only when the cruise fields are absent',
+  CR.scheduleCruiseId({entry_kind: 'cruise', id: 'r2r:AT53-02'}) === 'AT53-02'
+  && CR.scheduleCruiseId({entry_kind: 'cruise', id: 'mfp:unols:future'}) === ''
+  && CR.scheduleCruiseId({entry_kind: 'cruise', r2r_cruise_id: 'AT18-04', id: 'r2r:OTHER'}) === 'AT18-04');
+ok('Atlantis II cannot match through the Atlantis index',
+  !CR.scheduleMatch('MV-0113', {entry_kind: 'cruise', r2r_cruise_id: 'AT18-04'}, atlIndex)
+  && !CR.isPilot('MV-0113'));
+ok('a date overlap without a cruise id does not match',
+  !CR.scheduleMatch('MV-0112', {entry_kind: 'cruise', start: '2010-12-15', end: '2010-12-19', title: 'Transit'}, atlIndex));
+
+ok('archive URL allowlist keeps cruise pages and drops unsafe targets',
+  !!CR.allowArchiveUrl('https://www.rvdata.us/search/cruise/AT18-04')
+  && !!CR.allowArchiveUrl('https://doi.org/10.7284/900464')
+  && !!CR.allowArchiveUrl('http://dla.whoi.edu/file')
+  && CR.allowArchiveUrl('javascript:alert(1)') === ''
+  && CR.allowArchiveUrl('https://vesselconnect.example/x') === ''
+  && CR.allowArchiveUrl('https://evil.example/x') === ''
+  && CR.allowArchiveUrl('http://www.rvdata.us/search/cruise/AT18-04') === ''
+  && CR.allowArchiveUrl('https://www.rvdata.us/search') === '');
+ok('record links keep the vessel id and the cruise hash',
+  CR.recordHref('MV-0112', 'AT18-04') === 'vessel.html?id=MV-0112&cruise=AT18-04#cruises'
+  && CR.recordHref('MV-0113', 'AT18-04') === ''
+  && CR.summaryHref('MV-0988', 'SKQ2603T') instanceof Promise);
+
+const row = atlIndex.byId.get('AT18-04');
+ok('AT18-04 is a summary in part 5', !!row && row.status === 'summary_only' && row.part_file === '0005.json' && row.fileset_count === 3, row);
+const limited = atlIndex.byId.get('AT18-05');
+ok('AT18-05 is a limited archive record', !!limited && limited.status === 'limited_archive_record');
+const sharpLimited = indexes['MV-0423'].byId.get('HRS1506');
+ok('HRS1506 keeps archived datasets on a limited record', !!sharpLimited && sharpLimited.status === 'limited_archive_record' && sharpLimited.fileset_count === 4, sharpLimited);
+
+const tampered = JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0112/0005.json'));
+tampered.cruises.forEach(c => { if (c.cruise_id === 'AT18-04') c.archived_datasets.pop(); });
+ok('a fileset count mismatch fails closed', CR.validatePart(tampered, {vesselId: 'MV-0112', release: RELEASE, part: 5, rows: atlIndex.byId}) == null);
+
+if (process.env.BASE) {
+  const {start} = await import('./lib.mjs');
+  const shots = process.env.SHOTS || '';
+  const ui = await start({base: process.env.BASE, shots});
+  const summaryUrls = () => ui.ev(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('/data/cruise_summaries/'))`);
+  const partUrls = list => (list || []).filter(n => /\/\d{4}\.json(?:\?|$)/.test(n));
+
+  await ui.viewport(1280, 1000, false);
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
+  const idle = await ui.waitEv(`(()=>{
+    const a=document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]');
+    const plain=document.querySelector('#r2r-cr tr[data-cid="AT4-03"]');
+    const badge=document.querySelector('#r2r-cr tr[data-cid="AT18-05"] [data-cruise-row-badge]');
+    if(!a||!plain)return null;
+    return {label:a.textContent, href:a.getAttribute('href'), expanded:a.getAttribute('aria-expanded'), badge:badge?badge.textContent:'', plain:!!plain.querySelector('[data-cruise-open]'), parts:performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/cruise_summaries\\/[^/]+\\/MV-\\d+\\/\\d{4}\\.json/.test(n)).length, index:performance.getEntriesByType('resource').some(e=>e.name.includes('/MV-0112/index.json'))};
+  })()`, {timeout: 25000});
+  ok('Atlantis list loads the index and no detail part', idle && !idle.__err && idle.label === 'View record' && idle.expanded === 'false' && idle.parts === 0 && idle.index && idle.plain === false && idle.badge === 'Limited archive record', JSON.stringify(idle));
+
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  const opened = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||panel.hidden)return null;
+    const text=panel.innerText||'';
+    if(panel.getAttribute('aria-busy')!=='false'||!text.includes('Sources and passages'))return null;
+    const heading=document.getElementById('rv-cruise-heading');
+    return {heading:heading?heading.textContent:'', busy:panel.getAttribute('aria-busy'), sources:true, cite:!!panel.querySelector('a[aria-label^="Source "]'), parts:performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('/MV-0112/0005.json')).length, cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 20000});
+  ok('opening AT18-04 fetches one detail part', opened && opened.heading === 'AT18-04' && opened.busy === 'false' && opened.sources && opened.cite && opened.parts === 1 && opened.cruise === 'AT18-04', JSON.stringify(opened));
+  if (shots) {
+    await ui.ev(`document.getElementById('rv-cruise-heading')&&document.getElementById('rv-cruise-heading').scrollIntoView({block:'start'})`);
+    await ui.sleep(400);
+    await ui.shot('cruise_record_atlantis_desktop.png', false);
+  }
+
+  const before = await ui.ev(`performance.getEntriesByType('resource').filter(e=>e.name.includes('/MV-0112/0005.json')).length`);
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-02"]').click()`);
+  const same = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const h=document.getElementById('rv-cruise-heading');
+    if(!panel||panel.hidden||!h||h.textContent!=='AT18-02'||panel.getAttribute('aria-busy')!=='false')return null;
+    return performance.getEntriesByType('resource').filter(e=>e.name.includes('/MV-0112/0005.json')).length;
+  })()`, {timeout: 15000});
+  ok('a second cruise in the same part does not fetch again', same === before, JSON.stringify({before, same}));
+
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT11-01"]').click()`);
+  const other = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const h=document.getElementById('rv-cruise-heading');
+    if(!panel||panel.hidden||!h||h.textContent!=='AT11-01'||panel.getAttribute('aria-busy')!=='false')return null;
+    return performance.getEntriesByType('resource').filter(e=>e.name.includes('/MV-0112/0001.json')).length;
+  })()`, {timeout: 15000});
+  ok('a cruise in another part fetches that part', other === 1, other);
+
+  await ui.ev(`(()=>{const sel=document.getElementById('r2ryr'); sel.value='2024'; sel.dispatchEvent(new Event('input')); return true;})()`);
+  const hidden = await ui.waitEv(`(()=>{
+    const live=(document.getElementById('rv-cruise-live')||{}).textContent||'';
+    const panel=document.getElementById('rv-cruise-record');
+    if(!live.includes('hidden by the current filters'))return null;
+    return {live, hidden:!!(panel&&panel.hidden), cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 10000});
+  ok('a year filter closes the record and explains why', hidden && hidden.hidden && hidden.cruise == null, JSON.stringify(hidden));
+  await ui.ev(`(()=>{const sel=document.getElementById('r2ryr'); sel.value=''; sel.dispatchEvent(new Event('input')); return true;})()`);
+
+  await ui.nav('/vessel.html?id=MV-0112&cruise=AT18-04#cruises', 800);
+  const deep = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const h=document.getElementById('rv-cruise-heading');
+    if(!panel||panel.hidden||!h||h.textContent!=='AT18-04')return null;
+    const text=panel.innerText||'';
+    if(panel.getAttribute('aria-busy')!=='false'||!text.includes('Sources and passages'))return null;
+    return {text:true, cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 20000});
+  ok('a shared cruise link opens that record', deep && deep.text && deep.cruise === 'AT18-04', JSON.stringify(deep));
+
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-close]').click()`);
+  const closed = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||!panel.hidden)return null;
+    return {cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 10000});
+  ok('Close on a direct link clears only the cruise param', closed && closed.cruise == null, JSON.stringify(closed));
+
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-04'||p.getAttribute('aria-busy')==='true')return null; return true;})()`, {timeout: 15000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-02"]').click()`);
+  await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||!h||h.textContent!=='AT18-02'||p.getAttribute('aria-busy')==='true')return null; return true;})()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const backOne = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const h=document.getElementById('rv-cruise-heading');
+    if(!panel||panel.hidden||!h||h.textContent!=='AT18-04'||panel.getAttribute('aria-busy')!=='false')return null;
+    return new URL(location.href).searchParams.get('cruise');
+  })()`, {timeout: 10000});
+  ok('Back restores the previous cruise record', backOne === 'AT18-04', backOne);
+  await ui.ev(`history.back()`);
+  const backList = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||!panel.hidden)return null;
+    return {cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 10000});
+  ok('Back again restores the cruise list', backList && backList.cruise == null, JSON.stringify(backList));
+
+  await ui.nav('/vessel.html?id=MV-0112&cruise=NOT-A-REAL-CRUISE#cruises', 700);
+  const missing = await ui.waitEv(`(()=>{
+    const live=(document.getElementById('rv-cruise-live')||{}).textContent||'';
+    if(!live.includes('No cruise record matches that link.'))return null;
+    return {live, cruise:new URL(location.href).searchParams.get('cruise')};
+  })()`, {timeout: 20000});
+  ok('an unknown cruise id is cleared', missing && missing.cruise == null, JSON.stringify(missing));
+
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 700);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 20000});
+  await ui.ev(`(()=>{
+    const CR=window.RV_CRUISE_RECORDS; CR.resetCache();
+    const orig=window.fetch;
+    let n=0;
+    window.fetch=function(url, opt){
+      const s=String(url);
+      if(s.includes('/MV-0112/0005.json')){
+        n+=1;
+        window.__cruiseFailN=n;
+        if(n<3) return Promise.resolve(new Response('no',{status:500}));
+      }
+      return orig.call(this, url, opt);
+    };
+    return true;
+  })()`);
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  const failed = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||panel.hidden)return null;
+    const text=panel.innerText||'';
+    if(!text.includes('Cruise details could not be loaded.'))return null;
+    return {retry:!!panel.querySelector('[data-cruise-retry]'), n:window.__cruiseFailN||0};
+  })()`, {timeout: 20000});
+  ok('a failed detail part shows Retry', failed && failed.retry && failed.n === 2, JSON.stringify(failed));
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-retry]').click()`);
+  const retried = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    const text=(panel&&panel.innerText)||'';
+    if(!panel||panel.getAttribute('aria-busy')!=='false'||!text.includes('Sources and passages'))return null;
+    return window.__cruiseFailN||0;
+  })()`, {timeout: 20000});
+  ok('Retry loads the record after the failed attempts', retried === 3, retried);
+
+  const hostilePath = path.join(root, 'data/cruise_summaries', RELEASE, 'MV-0112', '0005.json');
+  const hostile = JSON.parse(fs.readFileSync(hostilePath, 'utf8'));
+  const target = hostile.cruises.find(c => c.cruise_id === 'AT18-04');
+  target.claims[0].value = 'Hostile <img src=x onerror=alert(1)> stays text.';
+  target.claims[0].cites.push({pid: 'r2r_page#9', quote: 'this quote has five words exactly', url: 'javascript:alert(1)'});
+  const hostileJson = JSON.stringify(hostile);
+  await ui.ev(`(()=>{
+    const CR=window.RV_CRUISE_RECORDS; CR.resetCache();
+    const orig=window.fetch;
+    const body=${JSON.stringify(hostileJson)};
+    window.fetch=function(url, opt){
+      if(String(url).includes('/MV-0112/0005.json')) return Promise.resolve(new Response(body,{status:200,headers:{'Content-Type':'application/json'}}));
+      return orig.call(this, url, opt);
+    };
+    return true;
+  })()`);
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  const xss = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||panel.hidden)return null;
+    const text=panel.innerText||'';
+    if(!text.includes('Hostile'))return null;
+    return {img:!!panel.querySelector('img'), js:[...panel.querySelectorAll('a')].some(a=>(a.getAttribute('href')||'').startsWith('javascript:')), text:text.includes('stays text.')};
+  })()`, {timeout: 20000});
+  ok('hostile archive text stays text', xss && xss.img === false && xss.js === false && xss.text, JSON.stringify(xss));
+
+  await ui.nav('/vessel.html?id=MV-0423&cruise=HRS1506#cruises', 800);
+  const sharp = await ui.waitEv(`(()=>{
+    const panel=document.getElementById('rv-cruise-record');
+    if(!panel||panel.hidden)return null;
+    const text=panel.innerText||'';
+    if(!text.includes('No public cruise narrative was found'))return null;
+    const details=panel.querySelector('details.rv-archived');
+    if(!details)return null;
+    details.open=true;
+    return {badge:text.includes('Limited archive record'), files:text.includes('Archived datasets (4)'), parts:performance.getEntriesByType('resource').filter(e=>/\\/MV-0423\\/\\d{4}\\.json/.test(e.name)).length};
+  })()`, {timeout: 25000});
+  ok('Sharp limited record keeps the notice and archived datasets', sharp && sharp.badge && sharp.files && sharp.parts === 1, JSON.stringify(sharp));
+  if (shots) {
+    const clipShot = async (name) => {
+      const pos = await ui.ev(`(()=>{const el=document.getElementById('rv-cruise-record'); if(!el)return null; const r=el.getBoundingClientRect(); return {y:Math.max(0,(window.scrollY||0)+r.top-12), w:document.documentElement.clientWidth, h:Math.ceil(r.height)+24};})()`);
+      if (!pos) return;
+      const msg = await ui.send('Page.captureScreenshot', {format:'png', captureBeyondViewport:true, clip:{x:0, y:pos.y, width:pos.w, height:Math.min(pos.h, 2200), scale:1}});
+      fs.writeFileSync(shots + name, Buffer.from(msg.result.data, 'base64'));
+    };
+    await ui.viewport(1280, 1500, false);
+    await ui.sleep(300);
+    await clipShot('cruise_record_sharp_limited_desktop.png');
+    await ui.viewport(390, 844, true);
+    await ui.sleep(400);
+    await clipShot('cruise_record_sharp_limited_mobile.png');
+    await ui.nav('/vessel.html?id=MV-0112&cruise=AT18-04#cruises', 900);
+    await ui.waitEv(`(()=>{const p=document.getElementById('rv-cruise-record'); const h=document.getElementById('rv-cruise-heading'); if(!p||p.hidden||p.getAttribute('aria-busy')!=='false'||!h||h.textContent!=='AT18-04')return null; return true;})()`, {timeout: 20000});
+    await ui.sleep(300);
+    await clipShot('cruise_record_atlantis_mobile.png');
+    await ui.viewport(1280, 1000, false);
+  }
+
+  await ui.nav('/vessel.html?id=MV-0988#cruises', 600);
+  await ui.sleep(1200);
+  const sik = await summaryUrls();
+  ok('Sikuliaq does not request cruise summaries', Array.isArray(sik) && sik.length === 0, JSON.stringify(sik));
+  await ui.nav('/vessel.html?id=MV-0113#cruises', 600);
+  await ui.sleep(1200);
+  const a2net = await summaryUrls();
+  ok('Atlantis II does not request cruise summaries', Array.isArray(a2net) && a2net.length === 0, JSON.stringify(a2net));
+
+  await ui.nav('/schedule.html?kind=ship&ship=MV-0112&year=2010', 800);
+  const sched = await ui.waitEv(`(()=>{
+    const cruise=document.querySelector('#sched-list tr[data-id="r2r:AT15-59"]');
+    const transit=document.querySelector('#sched-list tr[data-id="r2r:AT18-04"]');
+    if(!cruise||!transit)return null;
+    const link=cruise.querySelector('a[href*="cruise=AT15-59"]');
+    const bad=transit.querySelector('a[href*="cruise="]');
+    return {href:link?link.getAttribute('href'):'', label:link?link.textContent:'', transit:!!bad};
+  })()`, {timeout: 25000});
+  ok('schedule links an exact cruise and skips the transit row', sched && sched.href === 'vessel.html?id=MV-0112&cruise=AT15-59#cruises' && sched.label === 'View cruise summary' && sched.transit === false, JSON.stringify(sched));
+
+  await ui.nav('/map.html', 1200);
+  const mapReady = await ui.waitEv(`window.RV_MAP_PROTOTYPE&&typeof RV_MAP_PROTOTYPE.openCruise==='function'?true:null`, {timeout: 30000});
+  const mapIdle = await summaryUrls();
+  ok('the fleet map does not fetch cruise summaries up front', mapReady === true && Array.isArray(mapIdle) && mapIdle.length === 0, JSON.stringify(mapIdle));
+  await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'SKQ2603T', v:'MV-0988', src:'r2r'})`);
+  await ui.sleep(400);
+  const mapSkip = await ui.ev(`(()=>{
+    const n=document.querySelectorAll('[data-cruise-summary]').length;
+    const parts=performance.getEntriesByType('resource').filter(e=>e.name.includes('/data/cruise_summaries/')).length;
+    return {n, parts};
+  })()`);
+  ok('a non-pilot map popup adds no summary link', mapSkip && mapSkip.n === 0 && mapSkip.parts === 0, JSON.stringify(mapSkip));
+  await ui.ev(`RV_MAP_PROTOTYPE.openCruise({id:'AT18-04', v:'MV-0112', src:'r2r'})`);
+  const mapLink = await ui.waitEv(`(()=>{
+    const a=document.querySelector('#mp-panel-body a[data-cruise-summary]');
+    if(!a)return null;
+    const inList=!!a.closest('[data-cruise-links]');
+    return {href:a.getAttribute('href'), label:a.textContent, inList, parts:performance.getEntriesByType('resource').filter(e=>/\\/MV-0112\\/\\d{4}\\.json/.test(e.name)).length};
+  })()`, {timeout: 20000});
+  ok('a pilot map popup links to the vessel record and does not load a detail part', mapLink && mapLink.href === 'vessel.html?id=MV-0112&cruise=AT18-04#cruises' && mapLink.label === 'View cruise summary' && mapLink.inList === false && mapLink.parts === 0, JSON.stringify(mapLink));
+
+  ui.close();
+}
+
+const fails = checks.filter(c => !c.pass);
+console.log(JSON.stringify(fails, null, 1));
+console.log('sizes root ' + rootSize.gz + ' atl-index ' + atlIdx.gz + ' sharp-index ' + sharpIdx.gz + ' part-max ' + partGzipMax + ' part-raw-max ' + partRawMax);
+console.log('cruise_records_test SUMMARY: ' + (checks.length - fails.length) + '/' + checks.length + ' passed' + (fails.length ? '; FAILED: ' + fails.map(f => f.name).join(' | ') : ''));
+process.exit(fails.length ? 1 : 0);

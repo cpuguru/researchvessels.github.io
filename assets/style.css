@@ -427,3 +427,22 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
     color-scheme:light!important;
   }
 }
+
+/* Cruise record panel. Sits under the cruise table and uses the page theme tokens. */
+.rv-cruise-record{scroll-margin-top:112px;margin-top:1rem;overflow-wrap:anywhere}
+.rv-cruise-record h3{scroll-margin-top:112px}
+.rv-cruise-record .rv-kicker a{color:var(--rv-kicker)}
+.rv-cruise-action{white-space:normal;margin-top:.25rem;font-size:.875rem}
+.rv-cruise-btn{min-height:44px}
+.rv-cruise-record summary{min-height:44px;cursor:pointer;padding:.7rem 0}
+.rv-cruise-meta{display:grid;grid-template-columns:minmax(7rem,9rem) 1fr;gap:.2rem .75rem;margin:0 0 1rem}
+.rv-cruise-meta dt{margin:0;font-weight:600}
+.rv-cruise-meta dd{margin:0;overflow-wrap:anywhere}
+.rv-cruise-disclaimer{font-size:.8125rem;color:var(--bs-secondary-color)}
+.rv-cruise-record blockquote{border-left:3px solid var(--bs-border-color);padding-left:.75rem}
+@media (max-width:420px){
+ .rv-cruise-meta{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ .rv-cruise-record{scroll-behavior:auto}
+}

@@ -41,3 +41,20 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   X-Robots-Tag: noindex
+
+# Cruise summary pointer. Revalidate so a new release is noticed.
+# Repeat the site security headers: a more specific path replaces /*, it does not merge.
+/data/cruise_summaries/index.json
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cache-Control: no-cache, must-revalidate
+
+# Versioned cruise summary release. The release id is part of the path.
+/data/cruise_summaries/343a0ed1e31b12bb/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cache-Control: public, max-age=31536000, immutable
