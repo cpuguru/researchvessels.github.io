@@ -1000,7 +1000,9 @@
     }
     if (!box) {
       box = h('div', {class: 'rv-cruise-action'});
-      td.append(box);
+      const idLink = td.firstElementChild;
+      if (idLink && idLink.nextSibling) td.insertBefore(box, idLink.nextSibling);
+      else td.append(box);
     }
     const cid = row.cruise_id;
     const href = recordHref(vesselId, cid);

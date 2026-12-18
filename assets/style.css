@@ -433,6 +433,8 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 .rv-cruise-record h3{scroll-margin-top:112px}
 .rv-cruise-record .rv-kicker a{color:var(--rv-kicker)}
 .rv-cruise-action{white-space:normal;margin-top:.25rem;font-size:.875rem}
+.rv-cruise-action a[data-cruise-open]{display:inline-block;min-height:24px;line-height:24px}
+#r2r-cr .btn.btn-link.btn-sm{min-height:24px;line-height:24px}
 .rv-cruise-btn{min-height:44px}
 .rv-cruise-record summary{min-height:44px;cursor:pointer;padding:.7rem 0}
 .rv-cruise-meta{display:grid;grid-template-columns:minmax(7rem,9rem) 1fr;gap:.2rem .75rem;margin:0 0 1rem}
