@@ -471,6 +471,21 @@
     if(a||b)return 'Request window: '+(a||b);
     return '';
   }
+  function cruiseSummarySlot(entry){
+    const CR=window.RV_CRUISE_RECORDS;
+    const vid=entry&&entry.asset&&entry.asset.id||'';
+    if(!CR||typeof CR.isPilot!=='function'||!CR.isPilot(vid))return null;
+    if(typeof CR.scheduleCruiseId!=='function'||typeof CR.summaryHref!=='function')return null;
+    const cid=CR.scheduleCruiseId(entry);
+    if(!cid)return null;
+    const slot=h('div',{class:'small rv-cruise-summary-slot'});
+    Promise.resolve(CR.summaryHref(vid,cid)).then(function(href){
+      if(!href){slot.remove();return;}
+      if(!slot.isConnected)return;
+      slot.append(h('a',{href:href},'View cruise summary'));
+    }).catch(function(){slot.remove();});
+    return slot;
+  }
   function titleCell(entry){
     const title=entry.title||KIND_LABEL[entry.entry_kind]||entry.entry_kind||'Entry';
     const ports=entry.ports||{};
@@ -486,7 +501,8 @@
       route?h('div',{class:'small text-body-secondary'},route):null,
       entry.purpose_en?h('div',{class:'small text-body-secondary'},'Area: '+entry.purpose_en+(machineUnreviewed(entry,'purpose',entry.purpose_en)?' (unreviewed)':'')):null,
       requestWindowText(entry)?h('div',{class:'small text-body-secondary'},requestWindowText(entry)):null,
-      entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null);
+      entry.status_basis?h('div',{class:'small text-body-secondary'},String(entry.status_basis)):null,
+      cruiseSummarySlot(entry));
   }
   function sourceLabel(src){
     if(src.type==='datacite') return 'R2R DataCite record';
