@@ -208,15 +208,21 @@ document.addEventListener('DOMContentLoaded',()=>{
  const R2TYPE={adcp:'ADCP (current profiler)',ctd:'CTD',gnss:'GNSS receiver',ins:'Inertial navigation (INS)',tsg:'Thermosalinograph (TSG)',multibeam:'Multibeam sonar',singlebeam:'Single-beam echosounder',splitbeam:'Split-beam echosounder',usbl:'USBL positioning',metstation:'Met station',timeserver:'Time server',expendableprobe:'Expendable probe (XBT)',tempprobe_water:'Water temperature probe',speedlog:'Speed log',acqsys:'Data acquisition system',oxygen:'Oxygen sensor',fluorometer:'Fluorometer',radiometer:'Radiometer',anemometer:'Anemometer',barometer:'Barometer',hygrometer:'Hygrometer',gravimeter:'Gravimeter',magnetometer:'Magnetometer',transmissometer:'Transmissometer',flowmeter:'Flow meter',winch:'Winch'};
  document.addEventListener('rv-equipment-ready',()=>{try{buildMenu()}catch(err){}});
  if(window.RV_EQ){try{RV_EQ.renderPublic(id,v,document.getElementById('r2r-eq'),{r2r:R2?R2.eq:[],r2rLabel:t=>R2TYPE[String(t).toLowerCase()]||String(t||'Other'),r2rUrl:v.r2r_url||'',r2rFetched:window.RV_R2R&&RV_R2R.fetched})}catch(err){console.error(err)}try{if(RV_EQ.renderCategories)RV_EQ.renderCategories(id)}catch(err){console.error(err)}}
- /* R2R link cells: dated snapshot only, DOM text nodes, allowlist in assets/r2r_links.js */
+ /* R2R link cells: dated snapshot only, DOM text nodes, allowlist in assets/r2r_links.js.
+    A failed or empty snapshot still marks #r2r-cr settled so a filtered deep link can open. */
+ const markR2RLinksSettled=()=>{
+  const host=document.getElementById('r2r-cr');
+  if(host)host.setAttribute('data-r2r-links-settled','1');
+ };
  const showR2RLinks=doc=>{
   if(R2)renderR2R(R2,cr,doc);
   else if(doc&&window.RV_R2R_LINKS)RV_R2R_LINKS.renderTable(doc);
+  markR2RLinksSettled();
   if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}
   try{buildMenu()}catch(err){}
  };
- if(window.RV_R2R_LINKS)RV_R2R_LINKS.load(id).then(showR2RLinks);
- else {if(R2)renderR2R(R2,cr,null);if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}}
+ if(window.RV_R2R_LINKS)RV_R2R_LINKS.load(id).then(showR2RLinks,()=>showR2RLinks(null));
+ else {if(R2)renderR2R(R2,cr,null);markR2RLinksSettled();if(window.RV_JASADCP){try{RV_JASADCP.mountVessel(id)}catch(err){console.error(err)}}}
  /* end R2R link cells */
  expReady.then(EX=>{try{if(EX&&EX.rows.length&&!R2)renderExpeditions(EX)}catch(err){console.error('expeditions',err)}buildMenu()});
  buildMenu();

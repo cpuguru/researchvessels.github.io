@@ -1197,6 +1197,10 @@
     return !!(choice.year || choice.type);
   }
 
+  function r2rLinksSettled(host) {
+    return !!(host && host.getAttribute('data-r2r-links-settled') === '1');
+  }
+
   function whenFiltersReady(fn) {
     if (!filtersPending() || yearControl()) {
       fn();
@@ -1209,6 +1213,7 @@
     }
     let settled = false;
     let obs = null;
+    const ready = () => yearControl() || !!host.querySelector('#r2rcr-h, #excr-h') || r2rLinksSettled(host);
     const finish = () => {
       if (settled) return;
       settled = true;
@@ -1216,10 +1221,10 @@
       fn();
     };
     obs = new MutationObserver(() => {
-      if (yearControl() || host.querySelector('#r2rcr-h, #excr-h')) finish();
+      if (ready()) finish();
     });
-    obs.observe(host, {childList: true, subtree: true});
-    if (yearControl() || host.querySelector('#r2rcr-h, #excr-h')) finish();
+    obs.observe(host, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-r2r-links-settled']});
+    if (ready()) finish();
   }
 
   let filterUrlBound = false;

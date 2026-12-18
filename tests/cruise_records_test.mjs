@@ -728,6 +728,45 @@ if (process.env.BASE) {
   ok('Retry loads the deep link after the index recovers', indexRetried && indexRetried.n === 4 && indexRetried.cruise === 'AT18-04', JSON.stringify(indexRetried));
   if (indexHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: indexHookId});
 
+  const linkHook = await ui.send('Page.addScriptToEvaluateOnNewDocument', {source: `(()=>{
+    const orig=window.fetch;
+    window.__r2rLinkFail=0;
+    window.fetch=function(url, opt){
+      const s=String(url);
+      if(s.includes('data/r2r/links/MV-0113.json')){
+        window.__r2rLinkFail+=1;
+        return Promise.resolve(new Response('no',{status:500}));
+      }
+      return orig.call(this, url, opt);
+    };
+  })();`});
+  const linkHookId = linkHook && linkHook.result && linkHook.result.identifier;
+  await ui.nav('/vessel.html?id=MV-0113&year=1987&cruise=A118-14#cruises', 800);
+  const linkFail = await ui.waitEv(`(()=>{
+    const host=document.getElementById('r2r-cr');
+    const panel=document.getElementById('rv-cruise-record');
+    const heading=document.getElementById('rv-cruise-heading');
+    if(!host||host.getAttribute('data-r2r-links-settled')!=='1')return null;
+    if(!panel||panel.hidden||panel.getAttribute('aria-busy')!=='false')return null;
+    if(!heading||heading.textContent!=='A118-14')return null;
+    const text=panel.innerText||'';
+    if(!text.includes('Sources and passages'))return null;
+    const url=new URL(location.href);
+    return {
+      settled:host.getAttribute('data-r2r-links-settled'),
+      heading:!!document.getElementById('r2rcr-h')||!!document.getElementById('excr-h'),
+      year:!!document.getElementById('r2ryr')||!!document.getElementById('r2rlinkyr'),
+      cruise:url.searchParams.get('cruise'),
+      yearParam:url.searchParams.get('year'),
+      fails:window.__r2rLinkFail||0
+    };
+  })()`, {timeout: 20000});
+  ok('a failed R2R link snapshot still opens a filtered deep link',
+    linkFail && linkFail.settled === '1' && linkFail.heading === false && linkFail.year === false
+    && linkFail.cruise === 'A118-14' && linkFail.fails >= 1,
+    JSON.stringify(linkFail));
+  if (linkHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: linkHookId});
+
   await ui.nav('/vessel.html?id=MV-0423&cruise=HRS1506#cruises', 800);
   const sharp = await ui.waitEv(`(()=>{
     const panel=document.getElementById('rv-cruise-record');
