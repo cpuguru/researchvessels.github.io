@@ -331,6 +331,296 @@ if (process.env.BASE) {
   })()`, {timeout: 10000});
   ok('Close after Back stays on a direct cruise entry', stayed && stayed.left === false && stayed.cruise == null, JSON.stringify(stayed));
 
+  const filterView = `(() => {
+    const yearEl = document.getElementById('r2ryr');
+    const typeEl = document.getElementById('r2rtype');
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    if (!yearEl || !typeEl || !panel || panel.hidden || !heading || heading.textContent !== 'AT18-04' || panel.getAttribute('aria-busy') !== 'false') return null;
+    const rows = [...document.querySelectorAll('#r2r-cr tbody tr[data-cid]')];
+    const ids = rows.map(tr => tr.getAttribute('data-cid'));
+    const datesOk = rows.every(tr => ((tr.children[2] && tr.children[2].textContent) || '').indexOf('2010') === 0);
+    const typesOk = rows.every(tr => ((tr.children[5] && tr.children[5].textContent) || '') === 'Deadhead Transit');
+    const map = window.__vesselMap;
+    let tracks = '';
+    if (!map || typeof map.getFilter !== 'function' || !map.getLayer || !map.getLayer('tracks')) return null;
+    try { tracks = JSON.stringify(map.getFilter('tracks')); } catch (err) { tracks = ''; }
+    const shownEl = [...document.querySelectorAll('#maptools span')].find(el => /^\\d+ of \\d+ tracks$/.test(el.textContent || ''));
+    const shown = shownEl ? shownEl.textContent : '';
+    const shownMatch = /^(\\d+) of (\\d+) tracks$/.exec(shown);
+    if (!shownMatch || Number(shownMatch[1]) >= Number(shownMatch[2])) return null;
+    const mapyr = document.getElementById('mapyr');
+    const url = new URL(location.href);
+    return {
+      year: yearEl.value,
+      type: typeEl.value,
+      yearParam: url.searchParams.get('year'),
+      typeParam: url.searchParams.get('type'),
+      cruise: url.searchParams.get('cruise'),
+      hash: url.hash,
+      n: ids.length,
+      has04: ids.indexOf('AT18-04') >= 0,
+      has02: ids.indexOf('AT18-02') >= 0,
+      datesOk: datesOk,
+      typesOk: typesOk,
+      mapyr: mapyr ? mapyr.value : '',
+      tracks: tracks,
+      shown: shown
+    };
+  })()`;
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]') && document.getElementById('r2rtype')`, {timeout: 20000});
+  await ui.ev(`(() => {
+    const year = document.getElementById('r2ryr');
+    const type = document.getElementById('r2rtype');
+    year.value = '2010';
+    year.dispatchEvent(new Event('input'));
+    type.value = 'transit';
+    type.dispatchEvent(new Event('input'));
+    return true;
+  })()`);
+  await ui.waitEv(`(() => {
+    const ids = [...document.querySelectorAll('#r2r-cr tbody tr[data-cid]')].map(tr => tr.getAttribute('data-cid'));
+    if (ids.indexOf('AT18-04') < 0 || ids.indexOf('AT18-02') >= 0) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('year') !== '2010' || url.searchParams.get('type') !== 'transit') return null;
+    return ids.length;
+  })()`, {timeout: 10000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
+  await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const copy = document.querySelector('#rv-cruise-record [data-cruise-copy]');
+    if (!panel || panel.hidden || !heading || heading.textContent !== 'AT18-04' || panel.getAttribute('aria-busy') !== 'false' || !copy) return null;
+    return true;
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    window.__copiedCruise = '';
+    function writeText(text) {
+      window.__copiedCruise = String(text);
+      return Promise.resolve();
+    }
+    try {
+      Object.defineProperty(navigator, 'clipboard', {configurable: true, writable: true, value: {writeText: writeText}});
+    } catch (err) {
+      try { navigator.clipboard.writeText = writeText; } catch (err2) {}
+    }
+    document.querySelector('#rv-cruise-record [data-cruise-copy]').click();
+    return true;
+  })()`);
+  const copied = await ui.waitEv(`(() => {
+    const note = (document.querySelector('#rv-cruise-record [data-cruise-note]') || {}).textContent || '';
+    const field = document.querySelector('#rv-cruise-record input[aria-label="Cruise record link"]');
+    const url = window.__copiedCruise || (field ? field.value : '');
+    if (!url || note !== 'Link copied.' && !field) return null;
+    return url;
+  })()`, {timeout: 10000});
+  let copiedUrl = null;
+  try { copiedUrl = new URL(String(copied || '')); } catch (err) { copiedUrl = null; }
+  ok('Copy link keeps the active year and type',
+    !!(copiedUrl
+      && copiedUrl.searchParams.get('id') === 'MV-0112'
+      && copiedUrl.searchParams.get('cruise') === 'AT18-04'
+      && copiedUrl.searchParams.get('year') === '2010'
+      && copiedUrl.searchParams.get('type') === 'transit'
+      && copiedUrl.hash === '#cruises'),
+    copied);
+  if (copiedUrl) {
+    await ui.nav(copiedUrl.pathname + copiedUrl.search + copiedUrl.hash, 800);
+    const fresh = await ui.waitEv(filterView, {timeout: 30000});
+    ok('a copied filter link restores the list, tracks, and cruise',
+      fresh && fresh.year === '2010' && fresh.type === 'transit'
+      && fresh.yearParam === '2010' && fresh.typeParam === 'transit' && fresh.cruise === 'AT18-04'
+      && fresh.has04 === true && fresh.has02 === false && fresh.datesOk === true && fresh.typesOk === true
+      && fresh.mapyr === '2010' && fresh.tracks.indexOf('2010') >= 0 && fresh.tracks.indexOf('transit') >= 0
+      && fresh.shown.indexOf(' of ') > 0,
+      JSON.stringify(fresh));
+    await ui.ev(`window.__rvReloadMark=1; location.reload()`);
+    const reloaded = await ui.waitEv(`window.__rvReloadMark ? null : ${filterView}`, {timeout: 30000});
+    ok('reload keeps the year, type, and open cruise',
+      reloaded && reloaded.year === '2010' && reloaded.type === 'transit'
+      && reloaded.yearParam === '2010' && reloaded.typeParam === 'transit' && reloaded.cruise === 'AT18-04'
+      && reloaded.has04 === true && reloaded.has02 === false && reloaded.mapyr === '2010'
+      && reloaded.tracks.indexOf('transit') >= 0,
+      JSON.stringify(reloaded));
+    await ui.ev(`(() => {
+      const year = document.getElementById('r2ryr');
+      const type = document.getElementById('r2rtype');
+      year.value = '';
+      year.dispatchEvent(new Event('input'));
+      type.value = '';
+      type.dispatchEvent(new Event('input'));
+      return true;
+    })()`);
+    const cleared = await ui.waitEv(`(() => {
+      const url = new URL(location.href);
+      const year = document.getElementById('r2ryr');
+      const type = document.getElementById('r2rtype');
+      const panel = document.getElementById('rv-cruise-record');
+      const heading = document.getElementById('rv-cruise-heading');
+      if (!year || !type || year.value || type.value) return null;
+      if (!panel || panel.hidden || !heading || heading.textContent !== 'AT18-04') return null;
+      return {
+        year: url.searchParams.get('year'),
+        type: url.searchParams.get('type'),
+        cruise: url.searchParams.get('cruise'),
+        mapyr: (document.getElementById('mapyr') || {}).value || ''
+      };
+    })()`, {timeout: 10000});
+    ok('clearing filters removes year and type from the URL',
+      cleared && cleared.year == null && cleared.type == null && cleared.cruise === 'AT18-04' && cleared.mapyr === '',
+      JSON.stringify(cleared));
+  } else {
+    ok('a copied filter link restores the list, tracks, and cruise', false, copied);
+    ok('reload keeps the year, type, and open cruise', false, copied);
+    ok('clearing filters removes year and type from the URL', false, copied);
+  }
+
+  await ui.nav('/vessel.html?id=MV-0112&cruise=AT18-04#cruises', 800);
+  await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    if (!panel || panel.hidden || !heading || heading.textContent !== 'AT18-04' || panel.getAttribute('aria-busy') !== 'false') return null;
+    return true;
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    const url = new URL(location.href);
+    url.searchParams.delete('year');
+    url.searchParams.delete('type');
+    history.replaceState({rvFilters:{year:'2010', type:'transit'}, rvPushed:false, rvCruise:'AT18-04'}, '', url);
+    return history.state && history.state.rvFilters && history.state.rvFilters.year;
+  })()`);
+  await ui.ev(`window.__rvReloadMark=1; location.reload()`);
+  const fromState = await ui.waitEv(`window.__rvReloadMark ? null : ${filterView}`, {timeout: 30000});
+  ok('reload without filter params restores filters saved in history state',
+    fromState && fromState.year === '2010' && fromState.type === 'transit'
+    && fromState.yearParam === '2010' && fromState.typeParam === 'transit' && fromState.cruise === 'AT18-04'
+    && fromState.has04 === true && fromState.has02 === false,
+    JSON.stringify(fromState));
+
+  await ui.nav('/vessel.html?id=MV-0112&cruise=AT18-04&year=1800&type=not-a-type#cruises', 800);
+  const rejected = await ui.waitEv(`(() => {
+    const year = document.getElementById('r2ryr');
+    const type = document.getElementById('r2rtype');
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    if (!year || !type || !panel || panel.hidden || !heading || heading.textContent !== 'AT18-04' || panel.getAttribute('aria-busy') !== 'false') return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('year') || url.searchParams.get('type') || year.value || type.value) return null;
+    return {year: year.value, type: type.value, yearParam: url.searchParams.get('year'), typeParam: url.searchParams.get('type'), cruise: url.searchParams.get('cruise')};
+  })()`, {timeout: 30000});
+  ok('a filter value that is not in the list is dropped',
+    rejected && rejected.year === '' && rejected.type === '' && rejected.yearParam == null && rejected.typeParam == null && rejected.cruise === 'AT18-04',
+    JSON.stringify(rejected));
+
+  const brownTracks = `(() => {
+    const yearEl = document.getElementById('r2ryr');
+    const mapyr = document.getElementById('mapyr');
+    if (!yearEl || !mapyr || yearEl.value !== '1998' || mapyr.value !== '1998') return null;
+    const rows = document.querySelectorAll('#r2r-cr tbody tr[data-cid]').length;
+    if (rows !== 0) return null;
+    const map = window.__vesselMap;
+    if (!map || typeof map.getFilter !== 'function' || !map.getLayer || !map.getLayer('tracks')) return null;
+    let tracks = '';
+    try { tracks = JSON.stringify(map.getFilter('tracks')); } catch (err) { tracks = ''; }
+    if (tracks.indexOf('1998') < 0) return null;
+    const shownEl = [...document.querySelectorAll('#maptools span')].find(el => /^\\d+ of \\d+ tracks$/.test(el.textContent || ''));
+    const shown = shownEl ? shownEl.textContent : '';
+    const shownMatch = /^(\\d+) of (\\d+) tracks$/.exec(shown);
+    if (!shownMatch || Number(shownMatch[1]) >= Number(shownMatch[2]) || Number(shownMatch[1]) < 1) return null;
+    const url = new URL(location.href);
+    const cruiseOpt = [...yearEl.options].some(opt => opt.value === '1998');
+    return {
+      year: yearEl.value,
+      mapyr: mapyr.value,
+      yearParam: url.searchParams.get('year'),
+      cruise: url.searchParams.get('cruise'),
+      rows: rows,
+      tracks: tracks,
+      shown: shown,
+      cruiseOpt: cruiseOpt
+    };
+  })()`;
+  await ui.nav('/vessel.html?id=MV-0894#cruises', 800);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="RB0801"]') && document.querySelector('#mapyr option[value="1998"]')`, {timeout: 30000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="RB0801"]').click()`);
+  await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const copy = document.querySelector('#rv-cruise-record [data-cruise-copy]');
+    if (!panel || panel.hidden || !heading || heading.textContent !== 'RB0801' || panel.getAttribute('aria-busy') !== 'false' || !copy) return null;
+    return true;
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    window.__copiedCruise = '';
+    function writeText(text) {
+      window.__copiedCruise = String(text);
+      return Promise.resolve();
+    }
+    try {
+      Object.defineProperty(navigator, 'clipboard', {configurable: true, writable: true, value: {writeText: writeText}});
+    } catch (err) {
+      try { navigator.clipboard.writeText = writeText; } catch (err2) {}
+    }
+    const mapyr = document.getElementById('mapyr');
+    mapyr.value = '1998';
+    mapyr.dispatchEvent(new Event('input'));
+    document.querySelector('#rv-cruise-record [data-cruise-copy]').click();
+    return true;
+  })()`);
+  const brownCopied = await ui.waitEv(`(() => {
+    const note = (document.querySelector('#rv-cruise-record [data-cruise-note]') || {}).textContent || '';
+    const url = window.__copiedCruise || '';
+    if (!url || (note !== 'Link copied.' && !url.includes('year=1998'))) return null;
+    return url;
+  })()`, {timeout: 10000});
+  let brownUrl = null;
+  try { brownUrl = new URL(String(brownCopied || '')); } catch (err) { brownUrl = null; }
+  ok('Copy link keeps a track-only year on an open cruise',
+    !!(brownUrl
+      && brownUrl.searchParams.get('id') === 'MV-0894'
+      && brownUrl.searchParams.get('cruise') === 'RB0801'
+      && brownUrl.searchParams.get('year') === '1998'),
+    brownCopied);
+  if (brownUrl) {
+    await ui.nav(brownUrl.pathname + brownUrl.search + brownUrl.hash, 800);
+    const sharedCruise = await ui.waitEv(brownTracks, {timeout: 30000});
+    ok('a shared cruise link keeps the track-only year and the matching tracks',
+      sharedCruise && sharedCruise.year === '1998' && sharedCruise.mapyr === '1998'
+      && sharedCruise.yearParam === '1998' && sharedCruise.cruiseOpt === true
+      && sharedCruise.rows === 0 && sharedCruise.tracks.indexOf('1998') >= 0,
+      JSON.stringify(sharedCruise));
+  } else {
+    ok('a shared cruise link keeps the track-only year and the matching tracks', false, brownCopied);
+  }
+  await ui.nav('/vessel.html?id=MV-0894&year=1998#cruises', 800);
+  const sharedYear = await ui.waitEv(brownTracks, {timeout: 30000});
+  ok('a shared track-only year restores the cruise menu and the map',
+    sharedYear && sharedYear.year === '1998' && sharedYear.mapyr === '1998'
+    && sharedYear.yearParam === '1998' && sharedYear.cruise == null && sharedYear.rows === 0
+    && sharedYear.cruiseOpt === true && sharedYear.tracks.indexOf('1998') >= 0,
+    JSON.stringify(sharedYear));
+  await ui.ev(`window.__rvReloadMark=1; location.reload()`);
+  const brownReload = await ui.waitEv(`window.__rvReloadMark ? null : ${brownTracks}`, {timeout: 30000});
+  ok('reload keeps a track-only year and its tracks',
+    brownReload && brownReload.year === '1998' && brownReload.mapyr === '1998'
+    && brownReload.yearParam === '1998' && brownReload.rows === 0 && brownReload.tracks.indexOf('1998') >= 0,
+    JSON.stringify(brownReload));
+  await ui.nav('/vessel.html?id=MV-0894&year=1800#cruises', 800);
+  const brownBogus = await ui.waitEv(`(() => {
+    const year = document.getElementById('r2ryr');
+    const mapyr = document.getElementById('mapyr');
+    if (!year || !mapyr) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('year') || year.value || mapyr.value) return null;
+    const rows = document.querySelectorAll('#r2r-cr tbody tr[data-cid]').length;
+    if (!rows) return null;
+    return {year: year.value, mapyr: mapyr.value, yearParam: url.searchParams.get('year'), rows: rows};
+  })()`, {timeout: 30000});
+  ok('a year that is not a cruise year or a track year is dropped',
+    brownBogus && brownBogus.year === '' && brownBogus.mapyr === '' && brownBogus.yearParam == null && brownBogus.rows > 0,
+    JSON.stringify(brownBogus));
+
   await ui.nav('/vessel.html?id=MV-0112&cruise=NOT-A-REAL-CRUISE#cruises', 700);
   const missing = await ui.waitEv(`(()=>{
     const live=(document.getElementById('rv-cruise-live')||{}).textContent||'';
@@ -437,6 +727,103 @@ if (process.env.BASE) {
   /* The open retry fetches the index, then the detail load refreshes it once more. */
   ok('Retry loads the deep link after the index recovers', indexRetried && indexRetried.n === 4 && indexRetried.cruise === 'AT18-04', JSON.stringify(indexRetried));
   if (indexHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: indexHookId});
+
+  const linkHook = await ui.send('Page.addScriptToEvaluateOnNewDocument', {source: `(()=>{
+    const orig=window.fetch;
+    window.__r2rLinkFail=0;
+    window.fetch=function(url, opt){
+      const s=String(url);
+      if(s.includes('data/r2r/links/MV-0113.json')){
+        window.__r2rLinkFail+=1;
+        return Promise.resolve(new Response('no',{status:500}));
+      }
+      return orig.call(this, url, opt);
+    };
+  })();`});
+  const linkHookId = linkHook && linkHook.result && linkHook.result.identifier;
+  await ui.nav('/vessel.html?id=MV-0113&year=1987&cruise=A118-14#cruises', 800);
+  const linkFail = await ui.waitEv(`(()=>{
+    const host=document.getElementById('r2r-cr');
+    const panel=document.getElementById('rv-cruise-record');
+    const heading=document.getElementById('rv-cruise-heading');
+    if(!host||host.getAttribute('data-r2r-links-settled')!=='1')return null;
+    if(!panel||panel.hidden||panel.getAttribute('aria-busy')!=='false')return null;
+    if(!heading||heading.textContent!=='A118-14')return null;
+    const text=panel.innerText||'';
+    if(!text.includes('Sources and passages'))return null;
+    const url=new URL(location.href);
+    return {
+      settled:host.getAttribute('data-r2r-links-settled'),
+      heading:!!document.getElementById('r2rcr-h')||!!document.getElementById('excr-h'),
+      year:!!document.getElementById('r2ryr')||!!document.getElementById('r2rlinkyr'),
+      cruise:url.searchParams.get('cruise'),
+      yearParam:url.searchParams.get('year'),
+      fails:window.__r2rLinkFail||0
+    };
+  })()`, {timeout: 20000});
+  ok('a failed R2R link snapshot still opens a filtered deep link',
+    linkFail && linkFail.settled === '1' && linkFail.heading === false && linkFail.year === false
+    && linkFail.cruise === 'A118-14' && linkFail.fails >= 1,
+    JSON.stringify(linkFail));
+  if (linkHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: linkHookId});
+
+  const expHook = await ui.send('Page.addScriptToEvaluateOnNewDocument', {source: `(()=>{
+    const orig=Element.prototype.append;
+    Element.prototype.append=function(){
+      const nodes=Array.prototype.slice.call(arguments);
+      const held=[];
+      const pass=[];
+      nodes.forEach(n=>{
+        const src=n&&n.getAttribute?String(n.getAttribute('src')||''):'';
+        const full=n&&n.src?String(n.src):'';
+        if(n&&n.tagName==='SCRIPT'&&(src.indexOf('expeditions_MV-0751.js')>=0||full.indexOf('expeditions_MV-0751.js')>=0)) held.push(n);
+        else pass.push(n);
+      });
+      if(pass.length) orig.apply(this, pass);
+      if(held.length){
+        window.__expHeld=(window.__expHeld||0)+held.length;
+        const parent=this;
+        window.__releaseExp=function(){held.forEach(n=>orig.call(parent, n));};
+      }
+    };
+  })();`});
+  const expHookId = expHook && expHook.result && expHook.result.identifier;
+  await ui.nav('/vessel.html?id=MV-0751&year=2010&type=Mapping#cruises', 800);
+  const expEarly = await ui.waitEv(`(()=>{
+    const host=document.getElementById('r2r-cr');
+    if(!host||host.getAttribute('data-r2r-links-settled')!=='1')return null;
+    if(host.getAttribute('data-exp-pending')!=='1'||host.getAttribute('data-exp-settled')==='1')return null;
+    if(document.getElementById('r2ryr')||document.getElementById('r2rtype'))return null;
+    if(!window.__expHeld)return null;
+    const url=new URL(location.href);
+    if(url.searchParams.get('year')!=='2010'||url.searchParams.get('type')!=='Mapping')return null;
+    const linkRows=document.querySelectorAll('#r2r-cr table tbody tr').length;
+    if(!linkRows)return null;
+    return {held:window.__expHeld, linkRows:linkRows, year:url.searchParams.get('year'), type:url.searchParams.get('type')};
+  })()`, {timeout: 25000});
+  ok('the link snapshot can settle before the expedition list',
+    expEarly && expEarly.year === '2010' && expEarly.type === 'Mapping' && expEarly.held >= 1 && expEarly.linkRows > 0,
+    JSON.stringify(expEarly));
+  if (expEarly) await ui.ev(`window.__releaseExp&&window.__releaseExp()`);
+  const expFilters = await ui.waitEv(`(()=>{
+    const year=document.getElementById('r2ryr');
+    const type=document.getElementById('r2rtype');
+    const host=document.getElementById('r2r-cr');
+    if(!year||!type||!host||host.getAttribute('data-exp-settled')!=='1')return null;
+    if(year.value!=='2010'||type.value!=='Mapping')return null;
+    const rows=[...document.querySelectorAll('#r2r-cr section[aria-labelledby="excr-h"] tbody tr')];
+    if(!rows.length)return null;
+    const datesOk=rows.every(tr=>((tr.children[2]||{}).textContent||'').indexOf('2010')===0);
+    const typeOk=rows.every(tr=>((tr.children[4]||{}).textContent||'')==='Mapping');
+    if(!datesOk||!typeOk)return null;
+    const url=new URL(location.href);
+    return {year:year.value, type:type.value, yearParam:url.searchParams.get('year'), typeParam:url.searchParams.get('type'), rows:rows.length};
+  })()`, {timeout: 25000});
+  ok('expedition year and type survive until the expedition menus render',
+    expFilters && expFilters.year === '2010' && expFilters.type === 'Mapping'
+    && expFilters.yearParam === '2010' && expFilters.typeParam === 'Mapping' && expFilters.rows > 0,
+    JSON.stringify(expFilters));
+  if (expHookId) await ui.send('Page.removeScriptToEvaluateOnNewDocument', {identifier: expHookId});
 
   await ui.nav('/vessel.html?id=MV-0423&cruise=HRS1506#cruises', 800);
   const sharp = await ui.waitEv(`(()=>{
