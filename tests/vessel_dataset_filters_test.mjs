@@ -777,6 +777,97 @@ if (process.env.BASE) {
       && /vessel\.html$/.test(closedAfterFilter.path),
     JSON.stringify({openCruiseId: openCruiseId, cruiseOpen: cruiseOpen, filteredOpen: filteredOpen, closedAfterFilter: closedAfterFilter}));
 
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  const freshVisit = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const shown = (document.getElementById('maptools') || document.body).innerText || '';
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10 || !yearEl || !document.getElementById('ds-trigger')) return null;
+    const tracks = shown.match(/(\\d+) of (\\d+) tracks/);
+    if (!tracks) return null;
+    return {
+      year: yearEl.value || '',
+      trackYear: tk.y || '',
+      shown: Number(tracks[1]),
+      total: Number(tracks[2]),
+      device: new URL(location.href).searchParams.get('dsDevice'),
+      yearParam: new URL(location.href).searchParams.get('year'),
+      stateNull: history.state == null
+    };
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    document.getElementById('ds-trigger').click();
+    const ctd = document.getElementById('ds-choice-ctd');
+    if (ctd) { ctd.checked = true; ctd.dispatchEvent(new Event('change')); }
+    const apply = document.getElementById('ds-apply');
+    if (apply) apply.click();
+    return true;
+  })()`);
+  const ctdOnly = await ui.waitEv(`(() => {
+    const url = new URL(location.href);
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || url.searchParams.get('dsDevice') !== 'ctd' || url.searchParams.get('dsV') !== '1') return null;
+    return {device: url.searchParams.get('dsDevice'), year: url.searchParams.get('year'), saved: history.state && history.state.rvFilters};
+  })()`, {timeout: 15000});
+  const yearPick = await ui.ev(`(() => {
+    const yearEl = document.getElementById('r2ryr');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!yearEl || !tk || !tk.byId) return '';
+    const years = {};
+    tk.byId.forEach(f => {
+      if (typeof tk.datasetKeep === 'function' && !tk.datasetKeep(f)) return;
+      const y = String(f.properties && f.properties.year || '');
+      if (/^\\d{4}$/.test(y) && [...yearEl.options].some(o => o.value === y)) years[y] = (years[y] || 0) + 1;
+    });
+    const pick = Object.keys(years).sort()[0] || '';
+    if (!pick) return '';
+    yearEl.value = pick;
+    yearEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return pick;
+  })()`);
+  const yearOn = await ui.waitEv(`(() => {
+    const want = ${JSON.stringify(yearPick || '')};
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const shown = (document.getElementById('maptools') || document.body).innerText || '';
+    const tracks = shown.match(/(\\d+) of (\\d+) tracks/);
+    if (!want || !tk || !yearEl || !tracks) return null;
+    if (yearEl.value !== want || tk.y !== want || url.searchParams.get('year') !== want || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if (Number(tracks[1]) >= ${JSON.stringify(freshVisit && freshVisit.shown || 0)}) return null;
+    return {year: yearEl.value, trackYear: tk.y, shown: Number(tracks[1]), yearParam: url.searchParams.get('year'), device: url.searchParams.get('dsDevice')};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const backFresh = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const shown = (document.getElementById('maptools') || document.body).innerText || '';
+    const tracks = shown.match(/(\\d+) of (\\d+) tracks/);
+    if (!tk || !yearEl || !tracks) return null;
+    if (url.searchParams.get('year') || url.searchParams.get('dsDevice') || url.searchParams.get('dsV')) return null;
+    if (yearEl.value || tk.y) return {year: yearEl.value || '', trackYear: tk.y || '', shown: Number(tracks[1]), stuck: true};
+    if (Number(tracks[1]) !== ${JSON.stringify(freshVisit && freshVisit.shown || 0)}) return null;
+    return {
+      year: yearEl.value || '',
+      trackYear: tk.y || '',
+      shown: Number(tracks[1]),
+      total: Number(tracks[2]),
+      device: url.searchParams.get('dsDevice'),
+      yearParam: url.searchParams.get('year'),
+      path: location.pathname
+    };
+  })()`, {timeout: 15000});
+  ok('Back after CTD and a year returns the fresh visit to the unfiltered list',
+    freshVisit && freshVisit.year === '' && freshVisit.trackYear === '' && freshVisit.device == null && freshVisit.yearParam == null
+      && freshVisit.shown === freshVisit.total && freshVisit.stateNull
+      && ctdOnly && ctdOnly.device === 'ctd' && ctdOnly.year == null
+      && typeof yearPick === 'string' && yearPick
+      && yearOn && yearOn.year === yearPick && yearOn.shown < freshVisit.shown
+      && backFresh && backFresh.year === '' && backFresh.trackYear === '' && backFresh.shown === freshVisit.shown
+      && backFresh.device == null && backFresh.yearParam == null && /vessel\.html$/.test(backFresh.path),
+    JSON.stringify({freshVisit: freshVisit, ctdOnly: ctdOnly, yearPick: yearPick, yearOn: yearOn, backFresh: backFresh}));
+
   async function unrestrictedYearKeepsType(href) {
     await ui.nav(href, 600);
     return ui.waitEv(`(() => {

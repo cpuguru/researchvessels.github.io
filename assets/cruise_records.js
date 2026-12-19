@@ -1592,18 +1592,17 @@
     /* pushed follows the entry that is showing. A direct visit stays replaceable
        after Back, even if a later cruise on top of it used pushState. */
     pushed = !!(st && st.rvPushed);
-    if (st.rvFilters) {
-      const yearChoice = st.rvFilters.year == null ? '' : String(st.rvFilters.year);
-      const typeChoice = st.rvFilters.type == null ? '' : String(st.rvFilters.type);
-      if (yearStillLoading(yearChoice)) {
-        restoreFilters({year: yearControl() ? yearControl().value : '', type: optionValue(typeControl(), typeChoice)});
-        watchMapYear();
-      } else {
-        restoreFilters({
-          year: resolvedYear(yearChoice),
-          type: optionValue(typeControl(), typeChoice)
-        });
-      }
+    const saved = st.rvFilters && typeof st.rvFilters === 'object' ? st.rvFilters : filtersFromHref(location.href);
+    const yearChoice = saved.year == null ? '' : String(saved.year);
+    const typeChoice = saved.type == null ? '' : String(saved.type);
+    if (yearStillLoading(yearChoice)) {
+      restoreFilters({year: yearControl() ? yearControl().value : '', type: optionValue(typeControl(), typeChoice)});
+      watchMapYear();
+    } else {
+      restoreFilters({
+        year: resolvedYear(yearChoice),
+        type: optionValue(typeControl(), typeChoice)
+      });
     }
     if (!cid) {
       hide({focus: false});
@@ -2861,13 +2860,14 @@
     const abs = new URL(next, href);
     const stored = {year: filters.year, type: filters.type};
     const scroll = window.scrollY || 0;
-    /* Cruise open and close use this writer while a dataset filter is active.
-       Keep the same Back/Forward metadata as writeUrl: snapshot the outgoing
-       list entry, then mark a pushed cruise entry so Close returns to it. */
-    if (extra.cruiseNav && mode === 'push') {
+    /* A fresh visit often has no history.state. Snapshot the outgoing entry
+       before any dataset push, including a dataset-only Apply, so Back can
+       restore the year and type that were showing. Cruise open and close keep
+       the same Back/Forward metadata as writeUrl. */
+    if (mode === 'push') {
       const outgoing = stateCopy();
       outgoing.rvFilters = stored;
-      outgoing.rvScroll = scroll;
+      if (extra.cruiseNav) outgoing.rvScroll = scroll;
       history.replaceState(outgoing, '', location.href);
     }
     const state = extra.cruiseNav && mode === 'push' ? {} : stateCopy();
@@ -2887,8 +2887,26 @@
     else history.replaceState(state, '', abs);
   }
 
+  function filtersFromHref(href) {
+    try {
+      const dest = href instanceof URL ? href : new URL(String(href), location.href);
+      return {year: dest.searchParams.get('year') || '', type: dest.searchParams.get('type') || ''};
+    } catch (err) {
+      return {year: '', type: ''};
+    }
+  }
+
+  function snapshotOutgoingFilters() {
+    const filters = urlFilters();
+    const outgoing = stateCopy();
+    outgoing.rvFilters = {year: filters.year || '', type: filters.type || ''};
+    history.replaceState(outgoing, '', location.href);
+  }
+
   function pushDatasetHistory(state, url) {
+    snapshotOutgoingFilters();
     const next = state || {};
+    if (!next.rvFilters) next.rvFilters = filtersFromHref(url);
     if (openId) {
       next.rvPushed = false;
       pushed = false;
