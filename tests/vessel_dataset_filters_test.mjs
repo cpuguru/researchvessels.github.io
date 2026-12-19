@@ -354,6 +354,85 @@ if (process.env.BASE) {
     held && held.blocked && held.clear && held.block === true && held.activity === 'seismic',
     JSON.stringify(held));
 
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open]')`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open]').click()`);
+  const openedRecord = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const closeBtn = panel && panel.querySelector('[data-cruise-close]');
+    if (!panel || panel.hidden || !closeBtn || panel.getAttribute('aria-busy') !== 'false') return null;
+    return true;
+  })()`, {timeout: 20000});
+  const closedRecord = await ui.ev(`(() => {
+    const orig = history.back.bind(history);
+    let backs = 0;
+    history.back = () => { backs += 1; };
+    const before = location.href;
+    const closeBtn = document.querySelector('#rv-cruise-record [data-cruise-close]');
+    if (closeBtn) closeBtn.click();
+    history.back = orig;
+    const panel = document.getElementById('rv-cruise-record');
+    return {
+      opened: ${openedRecord ? 'true' : 'false'},
+      hidden: !!(panel && panel.hidden),
+      backs: backs,
+      stayed: location.href === before,
+      path: location.pathname,
+      cruise: new URL(location.href).searchParams.get('cruise'),
+      activity: new URL(location.href).searchParams.get('dsActivity'),
+      blocked: (document.body.innerText || '').includes('Dataset filters unavailable')
+    };
+  })()`);
+  ok('closing a cruise on a blocked dataset link does not call history.back',
+    closedRecord && closedRecord.opened && closedRecord.hidden && closedRecord.backs === 0 && closedRecord.stayed
+      && /vessel\.html$/.test(closedRecord.path) && closedRecord.cruise == null && closedRecord.activity === 'seismic' && closedRecord.blocked,
+    JSON.stringify(closedRecord));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd', 400);
+  const emptyBase = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const typeEl = document.getElementById('r2rtype');
+    const statusEl = document.getElementById('ds-status');
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10 || !yearEl || !typeEl || !statusEl) return null;
+    if (!/cruises matched/.test(statusEl.textContent || '')) return null;
+    const years = [...yearEl.options].map(o => o.value).filter(Boolean);
+    const types = [...typeEl.options].map(o => o.value).filter(Boolean);
+    const pairs = new Set();
+    tk.byId.forEach(f => {
+      const y = String(f.properties && f.properties.year || '');
+      const t = String(f.properties && f.properties.type || '');
+      if (y && t) pairs.add(y + '\\t' + t);
+    });
+    let pick = null;
+    for (let i = 0; i < years.length && !pick; i++) {
+      for (let j = 0; j < types.length; j++) {
+        if (!pairs.has(years[i] + '\\t' + types[j])) { pick = {year: years[i], type: types[j]}; break; }
+      }
+    }
+    if (!pick) return {error: 'no empty pair', years: years.length, types: types.length};
+    const before = statusEl.textContent;
+    yearEl.value = pick.year;
+    yearEl.dispatchEvent(new Event('input', {bubbles: true}));
+    typeEl.value = pick.type;
+    typeEl.dispatchEvent(new Event('input', {bubbles: true}));
+    let foreign = 0;
+    tk.byId.forEach(f => { if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) foreign += 1; });
+    return {
+      year: tk.y,
+      type: tk.t,
+      pick: pick,
+      before: before,
+      status: (document.getElementById('ds-status') || {}).textContent || '',
+      foreign: foreign,
+      device: new URL(location.href).searchParams.get('dsDevice')
+    };
+  })()`, {timeout: 20000});
+  ok('an empty year and type intersection matches no dataset cruises',
+    emptyBase && emptyBase.pick && emptyBase.year === emptyBase.pick.year && emptyBase.type === emptyBase.pick.type
+      && emptyBase.device === 'ctd' && /cruises matched/.test(emptyBase.before || '')
+      && emptyBase.status === 'No cruise tracks match these filters.' && emptyBase.foreign === 0,
+    JSON.stringify(emptyBase));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);

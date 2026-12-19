@@ -1104,7 +1104,10 @@
   }
 
   function writeUrl(cid, mode) {
-    if (typeof dsHandleWrite === 'function' && dsHandleWrite(cid, mode)) return;
+    if (typeof dsHandleWrite === 'function') {
+      const handled = dsHandleWrite(cid, mode);
+      if (handled && handled.handled) return !!handled.pushed;
+    }
     const filters = urlFilters();
     const stored = {year: filters.year, type: filters.type};
     const scroll = window.scrollY || 0;
@@ -1131,6 +1134,7 @@
     next.rvPushed = mode === 'push';
     if (mode === 'push') history.pushState(next, '', url);
     else history.replaceState(next, '', url);
+    return mode === 'push';
   }
 
   function restoreFilters(filters) {
@@ -1434,10 +1438,7 @@
     if (opt.source) sourceEl = opt.source;
     const hist = opt.history || 'push';
     if (hist === 'push') {
-      if (readCruise() !== cid) {
-        writeUrl(cid, 'push');
-        pushed = true;
-      }
+      if (readCruise() !== cid) pushed = !!writeUrl(cid, 'push');
     } else if (hist === 'replace') {
       writeUrl(cid, 'replace');
       pushed = false;
@@ -3051,7 +3052,7 @@
     }
     const ids = matchingCruiseIds(index, sidecar, dsCommitted, dsCommitted.activity.length > 0);
     const base = baseEligibleIds();
-    const kept = ids.filter(id => !base.size || base.has(id) || !(tracks && tracks.byId && tracks.byId.size));
+    const kept = ids.filter(id => base.has(id));
     dsMatchIds = new Set(kept);
     dsView = kept.length ? 'ready' : 'none';
     applyTrackMembership();
@@ -3110,10 +3111,12 @@
   }
 
   function dsHandleWrite(cid, mode) {
-    if (dsView === 'bad-ds' || dsView === 'unavailable' || dsView === 'bad-year' || dsView === 'bad-type' || dsView === 'scope-error' || dsView === 'wait') return true;
-    if (!datasetRestrictionActive() && !selectionCount(dsCommitted)) return false;
+    if (dsView === 'bad-ds' || dsView === 'unavailable' || dsView === 'bad-year' || dsView === 'bad-type' || dsView === 'scope-error' || dsView === 'wait') {
+      return {handled: true, pushed: false};
+    }
+    if (!datasetRestrictionActive() && !selectionCount(dsCommitted)) return null;
     writeDatasetUrl(dsCommitted, mode, {cruise: cid || '' , hash: cid ? '#cruises' : parseDatasetHref(currentHref(), {vesselId: vesselId}).hash});
-    return true;
+    return {handled: true, pushed: mode === 'push'};
   }
 
   function dsCopyLink() {
