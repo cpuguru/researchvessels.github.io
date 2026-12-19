@@ -1863,7 +1863,7 @@
 
   /* Stage 4B vessel dataset filters. Archive and Data type use the published
      index mask. Activity uses a separate per-vessel sidecar. Activity starts
-     off. No query parameter can turn either switch on. */
+     on. No query parameter can turn either switch on. */
   const DATASET_RELEASE = 'e62b51c0ea58dbb8';
   const DS_ARCHIVES = [
     {id: 'r2r', bit: 0, label: 'R2R'},
@@ -1951,7 +1951,7 @@
   DS_ACTIVITIES.forEach(item => { ACTIVITY_BY_CODE[item.code] = item; });
 
   let datasetMaster = true;
-  let activitySwitch = false;
+  let activitySwitch = true;
   let activityAllow = null;
   const sidecarDoc = new Map();
   const sidecarP = new Map();
@@ -2463,13 +2463,14 @@
   function optionCount(index, sidecar, sel, group, code, baseIds) {
     const probe = copySelection(sel);
     probe[group] = [code];
+    const needActivity = group === 'activity' || probe.activity.length > 0;
+    if (needActivity && activityEnabledFor(vesselId) && !sidecar) return 0;
     let n = 0;
     index.rows.forEach(row => {
       if (baseIds && !baseIds.has(row.cruise_id)) return;
       const side = sidecar && sidecar.byId ? sidecar.byId.get(row.cruise_id) : null;
-      const needActivity = group === 'activity' || probe.activity.length > 0;
       if (group !== 'activity') probe.activity = sel.activity.slice();
-      if (cruiseMatches(row, side, probe, needActivity && activityEnabledFor(vesselId) && !!sidecar)) n += 1;
+      if (cruiseMatches(row, side, probe, needActivity && activityEnabledFor(vesselId))) n += 1;
     });
     return n;
   }
@@ -2630,7 +2631,8 @@
       if (!secondaryOnly && group === 'device' && DS_PRIMARY_DEVICES.indexOf(code) === -1) return;
       const selected = draft[group].indexOf(code) !== -1;
       let count = '';
-      if (index && trackCountsReady()) count = String(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
+      const needSide = draft.activity.length > 0 && activityEnabledFor(vesselId);
+      if (index && trackCountsReady() && (!needSide || sidecar)) count = String(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
       if (code === 'xbt' && !selected && count === '0') return;
       field.append(choiceRow(code, item.label, selected, count, group));
     });
@@ -2649,7 +2651,8 @@
     DS_DEVICES.forEach(item => {
       if (DS_PRIMARY_DEVICES.indexOf(item.id) === -1) return;
       const selected = draft.device.indexOf(item.id) !== -1;
-      const count = index && trackCountsReady() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
+      const needSide = draft.activity.length > 0 && activityEnabledFor(vesselId);
+      const count = index && trackCountsReady() && (!needSide || sidecar) ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
       field.append(choiceRow(item.id, item.label, selected, count, 'device'));
     });
     const more = h('details', {id: 'ds-more-types'});
@@ -2659,7 +2662,8 @@
     DS_DEVICES.forEach(item => {
       if (DS_PRIMARY_DEVICES.indexOf(item.id) !== -1) return;
       const selected = draft.device.indexOf(item.id) !== -1;
-      const count = index && trackCountsReady() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
+      const needSide = draft.activity.length > 0 && activityEnabledFor(vesselId);
+      const count = index && trackCountsReady() && (!needSide || sidecar) ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
       if (item.id === 'xbt' && !selected && count === '0') return;
       more.append(choiceRow(item.id, item.label, selected, count, 'device'));
     });
@@ -2714,12 +2718,16 @@
     function paint(group, code, needSidecar) {
       const span = document.getElementById('ds-num-' + code);
       if (!span) return;
-      if (needSidecar && !sidecar) return;
+      if (needSidecar && !sidecar) {
+        if (span.textContent !== '') span.textContent = '';
+        return;
+      }
       const text = choiceCountText(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
       if (span.textContent !== text) span.textContent = text;
     }
-    DS_ARCHIVES.forEach(item => paint('archive', item.id, false));
-    DS_DEVICES.forEach(item => paint('device', item.id, false));
+    const needSide = activityEnabledFor(vesselId) && draft.activity.length > 0;
+    DS_ARCHIVES.forEach(item => paint('archive', item.id, needSide));
+    DS_DEVICES.forEach(item => paint('device', item.id, needSide));
     if (activityEnabledFor(vesselId)) DS_ACTIVITIES.forEach(item => paint('activity', item.code, true));
   }
 
@@ -2902,6 +2910,15 @@
     }
     const sidecar = sidecarDoc.get(DATASET_RELEASE + '|' + vesselId);
     const draft = dsDraft || readDraftFromDom();
+    if (draft.activity.length && activityEnabledFor(vesselId) && !sidecar) {
+      const text = dsSidecarState === 'failed' ? 'Activity choices unavailable' : 'Loading activity filters';
+      if (el.textContent !== text) {
+        dsLastPreview = text;
+        el.textContent = text;
+      }
+      updateChoiceCounts();
+      return;
+    }
     const ids = matchingCruiseIds(index, sidecar, draft, draft.activity.length > 0);
     const base = baseEligibleIds();
     const n = ids.filter(id => base.has(id)).length;
@@ -3297,6 +3314,15 @@
       dsMatchIds = new Set();
       applyTrackMembership();
       renderDatasetUi();
+      return;
+    }
+    if (dsCommitted.activity.length && activityEnabledFor(vesselId) && !sidecar) {
+      dsView = dsSidecarState === 'failed' ? 'unavailable' : 'wait';
+      dsMatchIds = new Set();
+      applyTrackMembership();
+      renderDatasetUi();
+      annotateDatasetRows();
+      announceDataset();
       return;
     }
     const ids = matchingCruiseIds(index, sidecar, dsCommitted, dsCommitted.activity.length > 0);
