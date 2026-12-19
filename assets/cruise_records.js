@@ -1856,7 +1856,17 @@
     'water column', 'meteorology', 'underway', 'seismic', 'biological',
     'vehicles', 'seafloor mapping', 'seafloor sampling', 'moorings', 'floats and drifters'
   ];
-  const DS_CODE_GROUP = {
+  function ownDict(src) {
+    const out = Object.create(null);
+    Object.keys(src || {}).forEach(key => { out[key] = src[key]; });
+    return out;
+  }
+
+  function dictHas(map, key) {
+    return !!map && Object.prototype.hasOwnProperty.call(map, key);
+  }
+
+  const DS_CODE_GROUP = ownDict({
     'water-column': 'water column',
     meteorology: 'meteorology',
     underway: 'underway',
@@ -1867,15 +1877,15 @@
     'seafloor-sampling': 'seafloor sampling',
     moorings: 'moorings',
     'floats-and-drifters': 'floats and drifters'
-  };
-  const DS_EVIDENCE = { 'archived dataset': true, documented: true };
-  const DS_OWNED = {dsV: 1, dsArchive: 1, dsDevice: 1, dsActivity: 1};
-  const DS_BASE = {id: 1, year: 1, type: 1, cruise: 1};
+  });
+  const DS_EVIDENCE = ownDict({ 'archived dataset': true, documented: true });
+  const DS_OWNED = ownDict({dsV: 1, dsArchive: 1, dsDevice: 1, dsActivity: 1});
+  const DS_BASE = ownDict({id: 1, year: 1, type: 1, cruise: 1});
   const DS_NOTE_COVER = 'Activity classifications are based on available archive records and cruise documentation. An unlisted activity does not necessarily mean it was not performed.';
   const DS_NOTE_BOTH = 'A cruise that matches both a selected archive and a selected activity has data in that archive and has that activity recorded. The match does not mean that the selected archive holds the data for that activity.';
-  const ARCHIVE_BY_ID = {};
-  const DEVICE_BY_ID = {};
-  const ACTIVITY_BY_CODE = {};
+  const ARCHIVE_BY_ID = Object.create(null);
+  const DEVICE_BY_ID = Object.create(null);
+  const ACTIVITY_BY_CODE = Object.create(null);
   DS_ARCHIVES.forEach(item => { ARCHIVE_BY_ID[item.id] = item; });
   DS_DEVICES.forEach(item => { DEVICE_BY_ID[item.id] = item; });
   DS_ACTIVITIES.forEach(item => { ACTIVITY_BY_CODE[item.code] = item; });
@@ -1989,13 +1999,13 @@
     if (typeof raw !== 'string' || raw === '' || raw.length > 512) return null;
     if (/\s/.test(raw)) return null;
     const parts = raw.split(',');
-    const seen = {};
+    const seen = new Set();
     const out = [];
     for (let i = 0; i < parts.length; i++) {
       const code = parts[i];
-      if (!code || !allowed[code]) return null;
-      if (seen[code]) continue;
-      seen[code] = true;
+      if (!code || !dictHas(allowed, code)) return null;
+      if (seen.has(code)) continue;
+      seen.add(code);
       out.push(code);
     }
     if (!out.length) return null;
@@ -2006,13 +2016,13 @@
   function parseDatasetHref(href, opt) {
     opt = opt || {};
     const split = rawQueryTokens(href);
-    const grouped = {};
+    const grouped = Object.create(null);
     const unrelated = [];
     const rejectedDs = [];
     split.tokens.forEach(tok => {
       const name = tok.name;
-      if (DS_OWNED[name] || DS_BASE[name]) {
-        if (!grouped[name]) grouped[name] = [];
+      if (dictHas(DS_OWNED, name) || dictHas(DS_BASE, name)) {
+        if (!Array.isArray(grouped[name])) grouped[name] = [];
         grouped[name].push(tok);
         return;
       }
@@ -2157,8 +2167,8 @@
     const id = opt.vesselId || vesselId || parsed.id;
     const bits = ['id=' + encodeOwned(id)];
     parsed.tokens.forEach(tok => {
-      if (DS_OWNED[tok.name] || isDatasetNamespace(tok.name) || tok.name === 'id') return;
-      if (!opt.keepBase && DS_BASE[tok.name] && tok.name !== 'cruise') return;
+      if (dictHas(DS_OWNED, tok.name) || isDatasetNamespace(tok.name) || tok.name === 'id') return;
+      if (!opt.keepBase && dictHas(DS_BASE, tok.name) && tok.name !== 'cruise') return;
       bits.push(tok.raw);
     });
     if (opt.selection && selectionCount(opt.selection)) {
@@ -2201,24 +2211,24 @@
       seen.add(raw.cruise_id);
       if (!Array.isArray(raw.activity_groups) || raw.activity_groups.length > 10) return null;
       const codes = [];
-      const codeSeen = {};
+      const codeSeen = new Set();
       for (let j = 0; j < raw.activity_groups.length; j++) {
         const entry = raw.activity_groups[j];
         if (!isObj(entry) || !keysOk(entry, ['group', 'code', 'evidence_levels', 'filter_choice'])) return null;
         if (typeof entry.group !== 'string' || typeof entry.code !== 'string') return null;
-        if (DS_CODE_GROUP[entry.code] !== entry.group) return null;
-        if (codeSeen[entry.code]) return null;
-        codeSeen[entry.code] = true;
+        if (!dictHas(DS_CODE_GROUP, entry.code) || DS_CODE_GROUP[entry.code] !== entry.group) return null;
+        if (codeSeen.has(entry.code)) return null;
+        codeSeen.add(entry.code);
         if (typeof entry.filter_choice !== 'boolean') return null;
         if (entry.code === 'underway') {
           if (entry.filter_choice !== false) return null;
         } else if (entry.filter_choice !== true) return null;
         if (!Array.isArray(entry.evidence_levels) || !entry.evidence_levels.length || entry.evidence_levels.length > 2) return null;
-        const evSeen = {};
+        const evSeen = new Set();
         for (let k = 0; k < entry.evidence_levels.length; k++) {
           const level = entry.evidence_levels[k];
-          if (typeof level !== 'string' || !DS_EVIDENCE[level] || evSeen[level]) return null;
-          evSeen[level] = true;
+          if (typeof level !== 'string' || !dictHas(DS_EVIDENCE, level) || evSeen.has(level)) return null;
+          evSeen.add(level);
         }
         if (entry.filter_choice) codes.push(entry.code);
       }
@@ -2243,7 +2253,7 @@
   function groupHits(mask, codes, table) {
     if (!codes.length) return true;
     for (let i = 0; i < codes.length; i++) {
-      const item = table[codes[i]];
+      const item = dictHas(table, codes[i]) ? table[codes[i]] : null;
       if (item && maskHas(mask, item.bit)) return true;
     }
     return false;
