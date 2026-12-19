@@ -86,7 +86,7 @@ ok('plain duplicates are listed and were not merged',
 ok('known call sign errors are fixed without keeping the bad string',
   by['MV-0709'].cs==='OZIP2'&&!by['MV-0709'].cs_former&&by['MV-0657'].cs==='OHMM'&&!String(by['MV-0657'].cs).includes('230298000'));
 ok('page labels Wikipedia and Wikidata separately and still builds the NCEI search link',
-  page.includes("rowHtml('Wikipedia'")&&page.includes("rowHtml('Wikidata'")&&page.includes("rowHtml('WOD platform code'")&&page.includes('RV.nceiHref(v.name')&&!/[^a-zA-Z]v\.wiki[^a-zA-Z]/.test(page)&&page.includes('RV.safeUrl(v.wikipedia)')&&page.includes('extAttrs(wdHref)'));
+  page.includes("add('Wikipedia'")&&page.includes("add('Wikidata'")&&page.includes("add('WOD platform code'")&&page.includes('RV.nceiHref(v.name')&&!/[^a-zA-Z]v\.wiki[^a-zA-Z]/.test(page)&&page.includes('RV.safeUrl(v.wikipedia)')&&page.includes("h('a',{href:wdHref},qid)"));
 ok('completeness fields are unchanged',/const TIER2=\['imo','mmsi','cs','owner','operator','homeport','len','built','gt','berths','url'\]/.test(app));
 ok('new text has no em or en dash',!DASH.test(tool)&&!DASH.test(readFileSync(root+'data/id_sources.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_conflicts.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_applied.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_duplicates.json','utf8')));
 

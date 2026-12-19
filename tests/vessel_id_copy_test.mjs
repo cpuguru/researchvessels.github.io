@@ -23,13 +23,22 @@ ok('copy logic stays in the deferred local script',
   && !script.includes('execCommand')
   && !DASH.test(script) && !DASH.test(NOTE) && !DASH.test(css.slice(css.indexOf('Vessel ID copy'))));
 ok('identity card keeps the five field hooks, status line, and collapsed note',
-  page.includes('data-rv-id-field="${field}"')
-  && page.includes('id="rv-id-status"')
+  !page.includes('idRow')
+  && !page.includes('idRowHtml')
+  && page.includes("dd.setAttribute('data-rv-id-field',opts.field)")
+  && page.includes("id:'rv-id-status'")
+  && page.includes("'aria-live':'polite'")
+  && page.includes("'aria-atomic':'true'")
   && page.includes('Which ID should I use?')
   && page.includes(NOTE)
-  && page.indexOf('id="specs-dl"') < page.indexOf('id="rv-id-status"')
-  && page.indexOf('id="rv-id-status"') < page.indexOf('Which ID should I use?')
-  && page.indexOf('Which ID should I use?') < page.indexOf('Registry fields filled:'));
+  && page.includes('fillIdentitySpecs()')
+  && page.includes('id="specs-dl"')
+  && page.indexOf("add('IMO',v.imo,{field:'imo'})") < page.indexOf("add('MMSI',v.mmsi,{field:'mmsi'})")
+  && page.indexOf("add('MMSI',v.mmsi,{field:'mmsi'})") < page.indexOf("add('Call sign',v.cs,{field:'cs'})")
+  && page.indexOf("add('Call sign',v.cs,{field:'cs'})") < page.indexOf("add('ICES platform code',icesNode(icesCode),{field:'ices',breakText:true})")
+  && page.indexOf("add('ICES platform code',icesNode(icesCode),{field:'ices',breakText:true})") < page.indexOf("add('Registry ID',v.id,{field:'id'})")
+  && page.indexOf("add('Registry ID',v.id,{field:'id'})") < page.indexOf("id:'rv-id-status'")
+  && page.indexOf("id:'rv-id-status'") < page.indexOf('Which ID should I use?'));
 ok('copy styles keep a 44 px hit target and reserved status space',
   /#specs-dl dd\[data-rv-id-field\]\{display:flex;flex-wrap:wrap/.test(css)
   && /\.rv-id-copy\{[^}]*width:44px;height:44px/.test(css)
