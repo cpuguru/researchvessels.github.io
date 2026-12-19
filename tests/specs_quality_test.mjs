@@ -65,6 +65,7 @@ ok('Duke/UNC Cape Hatteras row keeps WRZ8934 / 366929330',by['MV-0177'].cs==='WR
 ok('Point Sur directory uses FCC WDR5050 / 367720010',by['MV-0812'].cs==='WDR5050'&&by['MV-0812'].mmsi==='367720010'&&by['MV-0812'].cs_former==='WDI6566; WSC2276'&&by['MV-0812'].mmsi_former==='366974890');
 ok('JOIDES directory uses 5BMM3 with former D5BC',by['MV-0480'].cs==='5BMM3'&&by['MV-0480'].cs_former==='D5BC'&&by['MV-0480'].mmsi==='209489000');
 ok('Walton Smith directory uses FCC WDL9255 / 367020910',by['MV-0309'].cs==='WDL9255'&&by['MV-0309'].cs_former==='WCZ6292'&&by['MV-0309'].mmsi==='367020910'&&by['MV-0309'].imo==='8964501');
+ok('Hugh R. Sharp directory uses FCC WDL9840 with former WDC6908',by['MV-0423'].cs==='WDL9840'&&by['MV-0423'].cs_former==='WDC6908'&&by['MV-0423'].mmsi==='367063060'&&by['MV-0423'].imo==='9388443'&&by['MV-0423'].cs!=='WDC9608'&&by['MV-0423'].cs_former!=='WDL9840');
 ok('quality module documents FCC drop reasons',/3552838/.test(qualityRaw)&&/5377607/.test(qualityRaw)&&/2026-12-06/.test(qualityRaw));
 
 const fails=checks.filter(c=>!c.pass);

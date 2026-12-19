@@ -1,7 +1,7 @@
 {
  "schema": "rv-radio-identity/2026-12",
  "as_of": "2026-12-06",
- "note": "Reviewed radio identities from FCC ULS license pages, the FCC ULS complete ship file l_ship.zip dated 6 Dec 2026 (https://data.fcc.gov/download/pub/uls/complete/l_ship.zip), and ITU MARS (https://mmsapp.itu.int/mmsapp/ShipStation/list). Written onto data/vessels.json. Real superseded call signs and MMSIs are on cs_former and mmsi_former. Typos are not stored as former identifiers. Overlay operator-page cells that printed a mistyped or expired sign were dropped so they cannot be shown. data/vessel_specs.json was not changed. 8 December 2026: F.G. Walton Smith (MV-0309) cs WDL9255 with former WCZ6292 from the same ULS ship file (MMSI 367020910, official ship number 1091050, licensee University of Miami).",
+ "note": "Reviewed radio identities from FCC ULS license pages, the FCC ULS complete ship file l_ship.zip dated 6 Dec 2026 (https://data.fcc.gov/download/pub/uls/complete/l_ship.zip), and ITU MARS (https://mmsapp.itu.int/mmsapp/ShipStation/list). Written onto data/vessels.json. Real superseded call signs and MMSIs are on cs_former and mmsi_former. Typos are not stored as former identifiers. Overlay operator-page cells that printed a mistyped or expired sign were dropped so they cannot be shown. data/vessel_specs.json was not changed. 8 December 2026: F.G. Walton Smith (MV-0309) cs WDL9255 with former WCZ6292 from the same ULS ship file (MMSI 367020910, official ship number 1091050, licensee University of Miami). 19 December 2026: Hugh R. Sharp (MV-0423) cs WDL9840 with former WDC6908 from FCC ULS ship files (weekly file 13 Dec 2026 plus daily updates through 19 Dec 2026) and ITU MARS. License keys 4390161 and 2742371. WDC9608 was a transposed-digit error and is not stored.",
  "uls_ship_file": {
   "url": "https://data.fcc.gov/download/pub/uls/complete/l_ship.zip",
   "dated": "2026-12-06"
@@ -93,6 +93,17 @@
    "source_url": "https://data.fcc.gov/download/pub/uls/complete/l_ship.zip",
    "retrieved": "2026-12-08",
    "note": "Active FCC ship license WDL9255, issued 2021-01-13, expires 2031-01-13. Same MMSI 367020910, official ship number 1091050, and licensee University of Miami on both licenses. WCZ6292 is the expired license (expired 2020-03-21) and is stored as cs_former. The 2021-2025 worldwide AIS set broadcasts WDL9255 for the whole period. NCEI platform list also gives WDL9255. IMO 8964501 and MMSI 367020910 were not changed."
+  },
+  {
+   "id": "MV-0423",
+   "name": "Hugh R. Sharp",
+   "field": "cs",
+   "before": "WDC9608",
+   "after": "WDL9840",
+   "former": "WDC6908",
+   "source_url": "https://wireless2.fcc.gov/UlsApp/UlsSearch/license.jsp?licKey=4390161",
+   "retrieved": "2026-12-19",
+   "note": "Active FCC ship license WDL9840, license key 4390161, granted 2021-02-17, expires 2031-02-17, licensee University of Delaware, ship Hugh R Sharp, official ship number DL0467AS, MMSI 367063060. ITU MARS also lists WDL9840. WDC6908 is the expired license, license key 2742371, granted 2005-08-19, expired 2015-08-19, same MMSI 367063060 and licensee, official ship number DL467AS, and is stored as cs_former. WDC9608 was never this ship's call sign: FCC ULS license key 2799702 belonged to tug Shawnee, MMSI 367104490, cancelled 2008-02-27. The directory had stored WDC9608 as current and WDL9840 as former after a transposed-digit error. IMO 9388443 and MMSI 367063060 were not changed."
   }
  ]
 }

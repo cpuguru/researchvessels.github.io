@@ -175,12 +175,12 @@ for (const field of ['imo', 'mmsi', 'cs', 'ices', 'id']) {
 ok('V01 copies the exact Sharp IMO, MMSI, call sign, ICES code, and registry ID',
   sharp && sharp.rows.imo && sharp.rows.imo.payload === '9388443' && sharp.rows.imo.text === '9388443'
   && sharp.rows.mmsi && sharp.rows.mmsi.payload === '367063060' && sharp.rows.mmsi.text === '367063060'
-  && sharp.rows.cs && sharp.rows.cs.payload === 'WDC9608' && sharp.rows.cs.text === 'WDC9608'
+  && sharp.rows.cs && sharp.rows.cs.payload === 'WDL9840' && sharp.rows.cs.text === 'WDL9840'
   && sharp.rows.ices && sharp.rows.ices.payload === '33H5' && sharp.rows.ices.text === '33H5'
   && sharp.rows.id && sharp.rows.id.payload === 'MV-0423' && sharp.rows.id.text === 'MV-0423'
   && payloads.imo.clicked.sync && payloads.imo.writes[0] === '9388443'
   && payloads.mmsi.writes[0] === '367063060'
-  && payloads.cs.writes[0] === 'WDC9608'
+  && payloads.cs.writes[0] === 'WDL9840'
   && payloads.ices.writes[0] === '33H5'
   && payloads.id.writes[0] === 'MV-0423'
   && sharp.rows.ices.afterLink && !sharp.rows.ices.inLink
@@ -193,7 +193,7 @@ ok('V01 copies the exact Sharp IMO, MMSI, call sign, ICES code, and registry ID'
 let patchId = await addPatch(vesselPatch('MV-0423', `
   v.imo = 9388443;
   v.mmsi = '  367063060  ';
-  v.cs = '  WDC9608  ';
+  v.cs = '  WDL9840  ';
 `));
 await openVessel('MV-0423');
 await waitReady(`document.querySelector('#specs-dl dd[data-rv-id-field="imo"] button.rv-id-copy') ? true : null`);
@@ -205,16 +205,16 @@ const trimSnap = await ev(SNAP);
 ok('V02 outer-trims displayed IDs and copies a safe integer IMO as digits',
   trimSnap && trimSnap.rows.imo && trimSnap.rows.imo.payload === '9388443'
   && trimSnap.rows.mmsi && trimSnap.rows.mmsi.payload === '367063060'
-  && trimSnap.rows.cs && trimSnap.rows.cs.payload === 'WDC9608'
+  && trimSnap.rows.cs && trimSnap.rows.cs.payload === 'WDL9840'
   && trimImo.writes.slice(-1)[0] === '9388443'
   && trimMmsi.writes.slice(-1)[0] === '367063060'
-  && trimCs.writes.slice(-1)[0] === 'WDC9608',
+  && trimCs.writes.slice(-1)[0] === 'WDL9840',
   {trimSnap, trimImo, trimMmsi, trimCs});
 await dropPatch(patchId);
 
 patchId = await addPatch(vesselPatch('MV-0423', `
   v.mmsi = '012345678';
-  v.cs = 'WD C9608';
+  v.cs = 'WD L9840';
 `));
 await openVessel('MV-0423');
 await waitReady(`document.querySelector('#specs-dl dd[data-rv-id-field="mmsi"] button.rv-id-copy') ? true : null`);
@@ -222,7 +222,7 @@ await installClipboard('ok');
 const lead = await clickCopy('mmsi');
 const spaced = await clickCopy('cs');
 ok('V02 keeps a leading-zero MMSI and internal call-sign spacing',
-  lead.writes.slice(-1)[0] === '012345678' && spaced.writes.slice(-1)[0] === 'WD C9608',
+  lead.writes.slice(-1)[0] === '012345678' && spaced.writes.slice(-1)[0] === 'WD L9840',
   {lead, spaced});
 await dropPatch(patchId);
 
@@ -329,7 +329,7 @@ const nojs = await ev(`(() => {
 })()`);
 await send('Network.setBlockedURLs', {urls: []});
 ok('V06 double-mount stays at one button per field and a blocked script leaves the IDs readable',
-  twice && twice.before === 5 && twice.after === 5 && twice.texts.join('|') === '9388443|367063060|WDC9608|33H5|MV-0423'
+  twice && twice.before === 5 && twice.after === 5 && twice.texts.join('|') === '9388443|367063060|WDL9840|33H5|MV-0423'
   && nojs && nojs.imo === '9388443' && nojs.buttons === 0 && nojs.help === 'Which ID should I use?' && nojs.status,
   {twice, nojs});
 
