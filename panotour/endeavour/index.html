@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endeavour on the launch pad: zoomable photo</title>
+<style>
+html,body{margin:0;height:100%;background:#000}
+#viewer{width:100%;height:100%}
+#fallback{display:block;margin:0 auto;max-width:100%;max-height:100%}
+</style>
+</head>
+<body>
+<div id="viewer" role="img" aria-label="Zoomable photo of Space Shuttle Endeavour on the launch pad"><img id="fallback" src="preview.jpg" alt="Space Shuttle Endeavour on the launch pad"></div>
+<script src="vendor/openseadragon/openseadragon.min.js"></script>
+<script>
+// If the viewer library cannot load, the plain preview picture stays in place.
+if (window.OpenSeadragon) {
+  document.getElementById("fallback").remove();
+  OpenSeadragon({
+    id: "viewer",
+    prefixUrl: "vendor/openseadragon/images/",
+    drawer: "canvas",
+    showNavigator: true,
+    maxZoomPixelRatio: 2,
+    // Same values as endeavour.dzi, written here so the page also opens by double-click.
+    tileSources: {
+      Image: {
+        xmlns: "http://schemas.microsoft.com/deepzoom/2008",
+        Url: "endeavour_files/",
+        Format: "jpg",
+        Overlap: "1",
+        TileSize: "254",
+        Size: { Width: "4983", Height: "7564" }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<title>R/V Hugh R. Sharp | OceanBytes panoramic tour</title>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour-data.js"></script>
+<script defer src="tour.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="waves" viewBox="0 0 48 44"><path d="M2 15Q7 15 12 7T25 7T38 7L42 3 M2 25Q8 25 13 17T26 17T39 17L46 10 M2 35Q8 35 13 27T26 27T39 27L46 20 M13 38Q19 30 26 37T39 37L45 31"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1m-1-9v.5"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="restore" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="move" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M6 9l-3 3 3 3M18 9l3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3"/></symbol>
+ <symbol id="deck" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+</svg>
+<header><div class="wrap mast">
+ <div class="brand"><svg aria-hidden="true"><use href="#waves"/></svg>OceanBytes</div>
+ <button id="about" aria-label="Tour guide"><svg aria-hidden="true"><use href="#info"/></svg>Tour guide</button>
+</div></header>
+<main class="wrap">
+<noscript>This interactive tour needs JavaScript enabled in your browser.</noscript>
+<div class="heading">
+ <div><div class="eyebrow">Panoramic ship tour</div><h1>R/V Hugh R. Sharp</h1></div>
+ <div class="transport">
+ <button id="auto"><svg aria-hidden="true"><use href="#play"/></svg><span>Play tour</span></button>
+ <div class="paging">
+ <button id="back" aria-label="Previous viewpoint" title="Previous viewpoint"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+ <span id="counter"></span>
+ <button id="forward" aria-label="Next viewpoint" title="Next viewpoint"><svg aria-hidden="true"><use href="#next"/></svg></button>
+ </div></div>
+</div>
+<div class="layout">
+ <section id="viewer" aria-label="Panorama viewer">
+  <div id="window" tabindex="0" role="group" aria-label="Interactive panorama" aria-describedby="keys description"><div id="cube" aria-hidden="true"></div></div>
+  <div class="veil"></div>
+  <div class="scene"><p id="level"></p><h2 id="title"></h2></div>
+  <button id="full" aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+  <button id="hotspot" aria-label="Read about the multibeam operator station" title="Multibeam operator station" hidden><svg aria-hidden="true"><use href="#info"/></svg></button>
+  <span id="gap" hidden>Gap in the original photograph</span>
+  <div id="loading" role="status">Loading panorama</div>
+  <div class="tools">
+   <span class="hint"><svg aria-hidden="true"><use href="#move"/></svg>Drag to look around</span>
+   <div class="group">
+    <button id="out" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+    <button id="in" title="Zoom in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <button id="reset" title="Reset view" aria-label="Reset view"><svg aria-hidden="true"><use href="#home"/></svg></button>
+   </div>
+   <div class="group fs">
+    <button id="fsBack" title="Previous" aria-label="Previous viewpoint"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+    <button id="fsForward" title="Next" aria-label="Next viewpoint"><svg aria-hidden="true"><use href="#next"/></svg></button>
+   </div>
+  </div>
+  <dialog id="sonar" aria-labelledby="sonarTitle">
+   <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+   <p class="eyebrow">Original tour hotspot</p><h2 id="sonarTitle">Multibeam operator station</h2>
+   <p>The original arrow led to the OceanBytes article <cite>Reson Seabat 8101 Multibeam Echosounder</cite>.</p>
+  </dialog>
+ </section>
+ <nav class="panel" aria-label="Explore by deck">
+  <div class="plan-head"><label for="deckChoice"><svg aria-hidden="true"><use href="#deck"/></svg>Deck plan</label>
+  <button id="enlarge" title="Enlarge deck plan" aria-label="Enlarge deck plan"><svg aria-hidden="true"><use href="#expand"/></svg></button></div>
+  <select id="deckChoice"></select>
+  <div class="plan-box"><div id="plan" class="plan"></div></div>
+  <div class="divider"><h2>Viewpoints</h2><span id="total"></span></div>
+  <div id="stops"></div>
+ </nav>
+</div>
+<div class="below">
+ <div><p id="description"></p><button id="more" hidden>About the multibeam station</button></div>
+ <div><label for="jump">Jump to</label><select id="jump"></select></div>
+</div>
+<p id="keys" class="sr">Focus the panorama and use arrow keys to pan, plus and minus to zoom, Home to reset, and Page Up or Page Down to change viewpoint.</p>
+<p id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+</main>
+<footer class="wrap">Photographs by Doug White and Lisa Tossey. Original tour created with 3DVista Show. Historical views.</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+ <p class="eyebrow">Tour guide</p><h2 id="guideTitle">Explore the Sharp</h2>
+ <p>Choose a deck, then select a numbered point or its name. The arrows move through all 17 viewpoints in the original order. Enlarge the plan for a closer look.</p>
+ <p>Drag the photograph, or focus it and use the arrow keys. Use + or - to zoom, Home to reset and Page Up or Page Down to move between views. Press Escape to leave full screen.</p>
+ <p>Play tour makes one full turn at each stop and continues to the last view. Pause at any time by dragging or pressing Pause. On the Main Deck, open Multibeam Tech Area to see the restored information marker.</p>
+ <p>Some views have a black circle directly below or above you. The archived images have gaps there. Drag toward the horizon or reset the view.</p>
+ <p>These photographs show the vessel as documented in OceanBytes post 383. They do not establish its present layout.</p>
+</dialog>
+<dialog id="sheet" aria-labelledby="planTitle">
+ <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+ <h2 id="planTitle"></h2><p class="scrollHint">Scroll sideways to see the full plan.</p><div class="scan" tabindex="0" role="region" aria-label="Enlarged plan"><div class="plan" id="bigPlan"></div></div>
+</dialog>
+</body>
+</html>
