@@ -20,6 +20,7 @@
 <script src="assets/app.js?v=6a98bf4a08"></script><script src="data/r2r/links/index.js"></script><script src="assets/r2r_links.js"></script><script src="data/sources/cchdo_links.js"></script><script src="assets/cchdo_links.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/schedules.js"></script><script src="data/cruises.js"></script><script src="data/positions.js"></script><script src="data/r2r.js"></script><script src="data/berths.js"></script><script src="data/ports.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/vessel_specs.js"></script><script src="data/specs_curated.js"></script><script src="data/vessel_spec_fields.js"></script><script src="assets/vessel_specs_view.js"></script><script src="data/track_index.js"></script><script src="data/platforms.js"></script><script src="assets/platforms.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/adcp.js"></script><script src="data/underway_sensors.js"></script><script src="data/adcp_cruises.js"></script><script src="assets/adcp_cruises.js"></script><script src="data/jasadcp_tracks/index.js"></script><script src="data/jasadcp_tracks/ties.js"></script><script src="assets/jasadcp_tracks.js"></script><script src="data/equipment/r2r/index.js"></script><script src="data/equipment_categories.js"></script><script src="data/equipment_capabilities.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile.js"></script>
 <script src="data/equipment/archive_links.js"></script>
 <script src="assets/cruise_records.js"></script>
+<script src="assets/vessel_track_load.js"></script>
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1"><div id="v"><p id="v-loading" aria-live="polite">Loading...</p>
@@ -66,27 +67,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  const TI=RV.trackIndex(id),TMETA=TI?{file:TI.file,src:TI.source,list:TI.list,label:TI.label}:null;
  const trackSrc=TMETA?TMETA.src:'',trackFile=TMETA?TMETA.file:null;
  const loadScript=(src,done)=>new Promise(res=>{if(!src)return res(null);const s=document.createElement('script');s.src=src;s.addEventListener('load',()=>res(done()));s.addEventListener('error',()=>res(null));document.head.append(s)});
- let trackAttempt=0,trackRetry=null;
- const loadTrackCollection=async bust=>{
-  const src=trackFile?(bust?trackFile+(trackFile.indexOf('?')<0?'?':'&')+'retry='+(++trackAttempt):trackFile):null;
-  const base=src?await loadScript(src,()=>RV.tracksFor(id)):null;
-  /* A missing file is an empty result. A listed file that does not load stays a failure even when supplemental tracks arrive. */
-  const scriptFailed=!!trackFile&&!base;
-  const feats=base&&base.features?base.features.map(f=>({type:'Feature',geometry:f.geometry,properties:Object.assign({},f.properties,{src:trackSrc==='ncei'?'ncei':'r2r'})})):[];
-  if(window.RV_JASADCP&&RV_JASADCP.hasShip(id)){
-   const extra=await RV_JASADCP.featuresForShip(id);
-   extra.forEach(f=>feats.push(f));
-  }
-  if(scriptFailed&&!feats.length)return null;
-  const fc={type:'FeatureCollection',features:feats};
-  if(scriptFailed)fc.primaryFailed=true;
-  return fc;
- };
- const tracksReady=loadTrackCollection(false);
- const expReady=loadScript(trackFile&&TMETA.list,()=>RV.expeditionsFor(id));
- /* Shared between the R2R cruise table and the map: current filter, selected cruise, and hooks the map fills in. */
  const TK={y:'',t:'',sel:null,ids:new Set(),byId:new Map(),tracksReady:false,redraw:()=>{},apply:()=>{},select:()=>{},datasetKeep:null,datasetBlock:!!window.RV_DATASET_GUARD};
  window.RV_VESSEL_TRACKS=TK;
+ const trackLoad=RV_VESSEL_TRACK_LOAD.create({id:id,trackFile:trackFile,trackSrc:trackSrc,loadScript:loadScript,TK:TK,h:RV.h});
+ const tracksReady=trackLoad.loadTrackCollection(false);
+ const expReady=loadScript(trackFile&&TMETA.list,()=>RV.expeditionsFor(id));
+ /* Shared between the R2R cruise table and the map: current filter, selected cruise, and hooks the map fills in. */
  const num=x=>typeof x==='number'&&isFinite(x);
  /* Extra port markers from data/vessel_extra.js (e.g. a former homeport), placed only through the WPI by number. */
  const XP=(X&&Array.isArray(X.ports)?X.ports:[]).map(p=>{const w=p&&RV.wpiByNumber(p.wpi_number,p.wpi_name);return w&&num(w.lat)&&num(w.lon)?{role:String(p.role==null?'':p.role),name:String(w.name||''),country:String(w.country||''),lat:w.lat,lon:w.lon,wpi_number:w.wpi_number,unlocode:w.unlocode||''}:null}).filter(Boolean);
@@ -552,24 +538,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     (window.RV_R2R_LINKS&&typeof RV_R2R_LINKS.addedCruiseNode==='function'?RV_R2R_LINKS.addedCruiseNode(linkDoc):null)))));
   draw();
  }
- let drawnTracks=null;
- function replaceDrawnTracks(map,fc){
-  drawnTracks=fc;
-  TK.ids=new Set();
-  TK.byId=new Map();
-  fc.features.forEach(f=>{TK.ids.add(f.properties.cruise_id);TK.byId.set(f.properties.cruise_id,f)});
-  const src=map.getSource&&map.getSource('tracks');
-  if(src&&src.setData)src.setData({type:'FeatureCollection',features:fc.features});
-  const yMap=document.getElementById('mapyr');
-  if(yMap)fc.features.forEach(f=>{
-   const y=f.properties&&f.properties.year;
-   if(Number.isInteger(y)&&y>1900&&![...yMap.options].some(o=>o.value===String(y)))yMap.append(h('option',{value:String(y)},String(y)));
-  });
-  TK.tracksReady=true;
-  if(typeof TK.apply==='function')TK.apply();
- }
  function addTracks(map,fc,tools){
-  drawnTracks=fc;
+  trackLoad.remember(fc);
   fc.features.forEach(f=>{TK.ids.add(f.properties.cruise_id);TK.byId.set(f.properties.cruise_id,f)});
   const yrs=fc.features.map(f=>f.properties.year).filter(y=>y!=null),y0=Math.min(...yrs),y1=Math.max(...yrs);
   const RAMP=['#2166ac','#5e3c99','#b2182b','#e66101'];
@@ -599,7 +569,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(c-a>180){a=180;c=-180;feats.forEach(f=>f.geometry.coordinates.forEach(l=>l.forEach(p=>{const x=p[0]<0?p[0]+360:p[0];if(x<a)a=x;if(x>c)c=x})))}
    return [[a,Math.max(-85,b)],[c,Math.min(85,d)]]};
   const fit=feats=>{if(!feats.length)return;const bb=bboxOf(feats);map.fitBounds(bb,{padding:40,maxZoom:10,duration:600})};
-  const visible=()=>TK.datasetBlock?[]:(drawnTracks&&drawnTracks.features||[]).filter(f=>(!TK.y||String(f.properties.year)===TK.y)&&(!TK.t||f.properties.type===TK.t)&&(typeof TK.datasetKeep!=='function'||TK.datasetKeep(f)));
+  const visible=()=>TK.datasetBlock?[]:((trackLoad.drawn()&&trackLoad.drawn().features)||[]).filter(f=>(!TK.y||String(f.properties.year)===TK.y)&&(!TK.t||f.properties.type===TK.t)&&(typeof TK.datasetKeep!=='function'||TK.datasetKeep(f)));
   const syncYearSelects=()=>{
    const want=TK.y||'';
    [yMap,document.getElementById('r2ryr')].forEach(sel=>{
@@ -618,11 +588,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    const cond=['all'];if(TK.y)cond.push(['==',['get','year'],Number(TK.y)]);if(TK.t)cond.push(['==',['get','type'],TK.t]);
    if(TK.datasetBlock)cond.push(['==',['get','cruise_id'],'']);
    else if(typeof TK.datasetKeep==='function'){
-    const ids=[];(drawnTracks&&drawnTracks.features||[]).forEach(f=>{if(TK.datasetKeep(f)&&f.properties&&f.properties.cruise_id!=null)ids.push(String(f.properties.cruise_id))});
+    const ids=[];((trackLoad.drawn()&&trackLoad.drawn().features)||[]).forEach(f=>{if(TK.datasetKeep(f)&&f.properties&&f.properties.cruise_id!=null)ids.push(String(f.properties.cruise_id))});
     cond.push(['in',['get','cruise_id'],['literal',ids.length?ids:['']]]);
    }
    const flt=cond.length>1?cond:null;map.setFilter('tracks',flt);map.setFilter('tracks-hit',flt)
-   const vis=visible();shown.textContent=vis.length+' of '+((drawnTracks&&drawnTracks.features)||[]).length+' tracks';
+   const vis=visible();shown.textContent=vis.length+' of '+((trackLoad.drawn()&&trackLoad.drawn().features)||[]).length+' tracks';
    if(TK.sel&&!vis.some(f=>f.properties.cruise_id===TK.sel))TK.select(null);
    if((TK.y||TK.t)&&tcb.checked&&!TK.sel)fit(vis);
    if(typeof TK.filterPorts==='function')TK.filterPorts();
@@ -671,25 +641,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.on('mouseleave','tracks-hit',()=>{map.getCanvas().style.cursor='';if(hov!=null)map.setFeatureState({source:'tracks',id:hov},{hover:false});hov=null});
   TK.apply();TK.redraw();
   if(!PC.length&&trackSrc==='ncei')fit(fc.features);
- }
- function applyLoadedTracks(map,fc,tools){
-  try{
-   TK.tracksFailed=!!(fc&&fc.primaryFailed);
-   if(fc&&fc.features&&fc.features.length){
-    if(map.getSource&&map.getSource('tracks'))replaceDrawnTracks(map,fc);
-    else addTracks(map,fc,tools);
-   }else if(!fc){
-    TK.tracksFailed=true;
-    TK.tracksReady=false;
-   }
-  }catch(err){
-   console.error('tracks',err);
-   TK.tracksFailed=true;
-   TK.tracksReady=false;
-  }
-  if(TK.tracksFailed){if(typeof TK.onTracks==='function')TK.onTracks();return}
-  if(!TK.tracksReady){TK.tracksReady=true;if(typeof TK.onTracks==='function')TK.onTracks()}
-  else if(typeof TK.onTracks==='function')TK.onTracks();
  }
  function drawMap(){
   /* Initial fit uses only layers that start visible (port calls and homeport), never hidden Sailwx dots. */
@@ -756,22 +707,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    const s=portN(p),cap=RV.wpiCaption(p),yrs=!s.n?'':(s.y0&&s.y1&&s.y0!==s.y1?s.y0+'–'+s.y1:s.y0||s.y1||'');
    return h('div',{},h('strong',{},p.name||p.port||''),p.country?[h('br'),p.country]:null,cap?[h('br'),h('span',{class:'small'},cap)]:null,!cap&&p.supplement?[h('br'),h('span',{class:'text-body-secondary'},'Project supplement (not in the World Port Index)')]:null,h('br'),String(s.n),' R2R departures/arrivals',yrs?[h('br'),yrs]:null);
   };
-  TK.retryTracks=()=>{
-   if(trackRetry)return trackRetry;
-   if(!TK.tracksFailed)return Promise.resolve(true);
-   trackRetry=loadTrackCollection(true).then(fc=>{
-    applyLoadedTracks(map,fc,tools);
-    return !TK.tracksFailed;
-   }).catch(err=>{
-    console.error('tracks',err);
-    TK.tracksFailed=true;
-    if(typeof TK.onTracks==='function')TK.onTracks();
-    return false;
-   }).then(ok=>{trackRetry=null;return ok},err=>{trackRetry=null;throw err});
-   return trackRetry;
-  };
+  trackLoad.bindRetry(map,tools,addTracks);
   map.on('load',()=>{
-   tracksReady.then(fc=>applyLoadedTracks(map,fc,tools)).catch(err=>{console.error('tracks',err);TK.tracksFailed=true;TK.tracksReady=false;if(typeof TK.onTracks==='function')TK.onTracks()});
+   trackLoad.settle(map,tools,tracksReady,addTracks);
    if(P.length){
     const sailGJ=()=>({type:'FeatureCollection',features:P.map(p=>{
      const y=yearOf(p);if(hasSailDates&&TK.y&&y!==Number(TK.y))return null;

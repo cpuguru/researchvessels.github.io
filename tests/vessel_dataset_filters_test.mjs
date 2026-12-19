@@ -78,6 +78,18 @@ ok('new dataset text has no em or en dash', !DASH.test(src.slice(src.indexOf('St
 ok('map page is not part of this vessel filter', !map.includes('ds-host') && !map.includes('dsActivity') && !map.includes('activity_groups.json'));
 ok('vessel page hosts the disclosure and keeps one cruise record script',
   page.includes('id="ds-host"') && page.split('assets/cruise_records.js').length === 2 && page.includes('datasetKeep') && page.includes('datasetBlock'));
+const trackLoadSrc = read('assets/vessel_track_load.js');
+ok('track load and retry live in an external script',
+  page.includes('<script src="assets/vessel_track_load.js"></script>')
+  && !page.includes('const loadTrackCollection')
+  && !page.includes('function replaceDrawnTracks')
+  && !page.includes('function applyLoadedTracks')
+  && !page.includes('TK.retryTracks=')
+  && trackLoadSrc.includes('async function loadTrackCollection')
+  && trackLoadSrc.includes('function replaceDrawnTracks')
+  && trackLoadSrc.includes('function applyLoadedTracks')
+  && trackLoadSrc.includes('TK.retryTracks')
+  && !DASH.test(trackLoadSrc));
 
 const ids = Object.keys(PINNED).sort();
 ok('pinned set is the 49 fleet vessels', ids.length === 49 && JSON.stringify(ids) === JSON.stringify(CR.PILOT.slice().sort()));
