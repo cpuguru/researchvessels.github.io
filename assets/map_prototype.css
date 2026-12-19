@@ -188,4 +188,6 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{order:1;margin:0 0 .25rem}
   .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{order:2;align-self:stretch;max-width:none;margin:0;font-size:.75rem}
 }
+#mp-plat-credit{color:var(--bs-secondary-color)}
+#mp-plat-credit .mp-plat-stale{color:var(--bs-body-color);font-weight:600}
 @media (prefers-reduced-motion:reduce){.mp-panel{transition:none}}

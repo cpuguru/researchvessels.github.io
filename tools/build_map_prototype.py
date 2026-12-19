@@ -568,6 +568,7 @@ def render_html(data) -> str:
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
    </div>
+   <div class="small mt-1" id="mp-plat-credit" hidden></div>
    <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
    </div>
   </div>
@@ -702,6 +703,8 @@ def self_test() -> int:
     check("playback help follows the selected year", "follow the year selected above" in page and "no daily positions" in page)
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden' in page and 'id="mp-box-fields"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
+    check("uncrewed credit host stays hidden until the layer is on", 'id="mp-plat-credit" hidden' in page)
+    check("uncrewed platforms start off", 'id="ly-plat"' in page and 'id="ly-plat" checked' not in page)
     check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS tracks, Cruise tracks' in page)
     check("home port markers start off", 'id="ly-home" checked' not in page and 'id="ly-home" disabled' in page and 'id="mp-legend-home"' in page and "not shown at their home port" in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
