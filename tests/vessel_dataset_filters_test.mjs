@@ -757,6 +757,110 @@ if (process.env.BASE) {
       && yearEmpty.scienceKept > 0 && yearEmpty.otherKept === 0,
     JSON.stringify(yearEmpty));
 
+  await ui.nav('/vessel.html?id=MV-0112&type=unknown&dsV=1&dsDevice=ctd', 600);
+  const blockedUnknownType = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-clear-type');
+    const typeEl = document.getElementById('r2rtype');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!btn || !typeEl || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (![...typeEl.options].some(o => o.value === 'op_science')) return null;
+    if (tk.datasetBlock !== true) return null;
+    return {blocked: true, type: typeEl.value || '', trackType: tk.t || '', status: (document.body.innerText || '').includes('Check the type in this link')};
+  })()`, {timeout: 20000});
+  const recoveredType = await ui.ev(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const typeEl = document.getElementById('r2rtype');
+    if (!tk || !typeEl) return {missing: true};
+    let calls = 0;
+    const inner = tk.apply;
+    tk.apply = function () {
+      calls += 1;
+      if (calls > 25) throw new Error('dataset apply loop');
+      return inner.apply(this, arguments);
+    };
+    typeEl.value = 'op_science';
+    typeEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return {calls: calls};
+  })()`);
+  const typeRecovered = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const typeEl = document.getElementById('r2rtype');
+    const url = new URL(location.href);
+    if (!tk || !typeEl || tk.datasetBlock || tk.t !== 'op_science' || typeEl.value !== 'op_science') return null;
+    if (url.searchParams.get('type') !== 'op_science' || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if ((document.body.innerText || '').includes('Check the type in this link')) return null;
+    let scienceKept = 0, otherKept = 0;
+    tk.byId.forEach(f => {
+      const kind = f.properties && f.properties.type;
+      const keep = typeof tk.datasetKeep === 'function' && tk.datasetKeep(f);
+      if (kind === 'op_science') { if (keep) scienceKept += 1; }
+      else if (keep) otherKept += 1;
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    const shown = (document.getElementById('maptools') || document.body).innerText || '';
+    if (!scienceKept || status.indexOf(String(scienceKept)) < 0) return null;
+    return {blocked: !!tk.datasetBlock, scienceKept: scienceKept, otherKept: otherKept, status: status, shown: shown, path: location.pathname};
+  })()`, {timeout: 15000});
+  ok('choosing a valid type clears a blocked dataset type without reload',
+    blockedUnknownType && blockedUnknownType.blocked && blockedUnknownType.status
+      && recoveredType && recoveredType.calls > 0 && recoveredType.calls <= 25
+      && typeRecovered && typeRecovered.blocked === false && typeRecovered.scienceKept > 0 && typeRecovered.otherKept === 0
+      && /vessel\.html$/.test(typeRecovered.path),
+    JSON.stringify({blockedUnknownType: blockedUnknownType, recoveredType: recoveredType, typeRecovered: typeRecovered}));
+
+  await ui.nav('/vessel.html?id=MV-0112&year=oops&dsV=1&dsDevice=ctd', 600);
+  const blockedUnknownYear = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-clear-year');
+    const yearEl = document.getElementById('r2ryr');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!btn || !yearEl || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (tk.datasetBlock !== true) return null;
+    const years = [...yearEl.options].map(o => o.value).filter(v => /^\\d{4}$/.test(v));
+    if (!years.length) return null;
+    return {blocked: true, year: yearEl.value || '', trackYear: tk.y || '', pick: years[0], status: (document.body.innerText || '').includes('Check the year in this link')};
+  })()`, {timeout: 20000});
+  const recoveredYear = await ui.ev(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const pick = ${JSON.stringify(blockedUnknownYear && blockedUnknownYear.pick || '')};
+    if (!tk || !yearEl || !pick) return {missing: true};
+    let calls = 0;
+    const inner = tk.apply;
+    tk.apply = function () {
+      calls += 1;
+      if (calls > 25) throw new Error('dataset apply loop');
+      return inner.apply(this, arguments);
+    };
+    yearEl.value = pick;
+    yearEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return {calls: calls, pick: pick};
+  })()`);
+  const yearRecovered = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const pick = ${JSON.stringify(blockedUnknownYear && blockedUnknownYear.pick || '')};
+    if (!tk || !yearEl || !pick || tk.datasetBlock || tk.y !== pick || yearEl.value !== pick) return null;
+    if (url.searchParams.get('year') !== pick || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if ((document.body.innerText || '').includes('Check the year in this link')) return null;
+    let yearKept = 0, otherKept = 0;
+    tk.byId.forEach(f => {
+      const y = String(f.properties && f.properties.year || '');
+      const keep = typeof tk.datasetKeep === 'function' && tk.datasetKeep(f);
+      if (y === pick) { if (keep) yearKept += 1; }
+      else if (keep) otherKept += 1;
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!yearKept || status.indexOf(String(yearKept)) < 0) return null;
+    return {blocked: !!tk.datasetBlock, yearKept: yearKept, otherKept: otherKept, status: status, year: pick, path: location.pathname};
+  })()`, {timeout: 15000});
+  ok('choosing a valid year clears a blocked dataset year without reload',
+    blockedUnknownYear && blockedUnknownYear.blocked && blockedUnknownYear.status
+      && recoveredYear && recoveredYear.calls > 0 && recoveredYear.calls <= 25
+      && yearRecovered && yearRecovered.blocked === false && yearRecovered.yearKept > 0 && yearRecovered.otherKept === 0
+      && /vessel\.html$/.test(yearRecovered.path),
+    JSON.stringify({blockedUnknownYear: blockedUnknownYear, recoveredYear: recoveredYear, yearRecovered: yearRecovered}));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);

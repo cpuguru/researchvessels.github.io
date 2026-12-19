@@ -1091,8 +1091,26 @@
     return (prev.year || '') === (filters.year || '') && (prev.type || '') === (filters.type || '');
   }
 
-  function syncFilterUrl() {
-    if (typeof persistentBaseProblem === 'function' && persistentBaseProblem(parseDatasetHref(currentHref(), {vesselId: vesselId}))) return;
+  function blockedBaseReplacement(parsed, filters) {
+    if (!parsed) return false;
+    if (parsed.yearTokens.length > 1 || parsed.typeTokens.length > 1) return false;
+    const persistent = typeof persistentBaseProblem === 'function' ? persistentBaseProblem(parsed) : '';
+    const typed = typeof yearTypeProblem === 'function' ? yearTypeProblem(parsed) : '';
+    const problem = persistent || typed;
+    if (problem !== 'bad-year' && problem !== 'bad-type') return false;
+    if (problem === 'bad-year' && filters.year && !/^\d{4}$/.test(filters.year)) return false;
+    if (problem === 'bad-type' && filters.type && typeControl() && !optionValue(typeControl(), filters.type)) return false;
+    return true;
+  }
+
+  function syncFilterUrl(opt) {
+    opt = opt || {};
+    const parsed = parseDatasetHref(currentHref(), {vesselId: vesselId});
+    const persistent = typeof persistentBaseProblem === 'function' ? persistentBaseProblem(parsed) : '';
+    const typed = typeof yearTypeProblem === 'function' ? yearTypeProblem(parsed) : '';
+    if (persistent || typed === 'bad-year' || typed === 'bad-type') {
+      if (!opt.replaceBlocked || !filtersReady() || !blockedBaseReplacement(parsed, urlFilters())) return;
+    }
     if (!filtersReady()) return;
     const filters = urlFilters();
     const url = new URL(location.href);
@@ -1261,14 +1279,14 @@
     if (!t) return;
     const id = t.id;
     if (id !== 'r2ryr' && id !== 'r2rtype' && id !== 'r2rlinkyr') return;
-    syncFilterUrl();
+    syncFilterUrl({replaceBlocked: true});
   }
 
   function onYearBarClick(ev) {
     const b = ev.target && ev.target.closest && ev.target.closest('.rv-ybar');
     const host = document.getElementById('r2r-cr');
     if (!b || b.disabled || !host || !host.contains(b)) return;
-    syncFilterUrl();
+    syncFilterUrl({replaceBlocked: true});
   }
 
   function bindFilterUrl() {
@@ -2419,6 +2437,15 @@
     function wrapped() {
       const result = orig.apply(tk, arguments);
       if (dsApplyDepth) return result;
+      /* bad-year and bad-type come from the year or type in the link. A later
+         valid choice updates that link and calls apply, so settle again.
+         bad-ds, unavailable, wait, and scope-error do not recover from a
+         year or type change and stay as they are. */
+      if (dsView === 'bad-year' || dsView === 'bad-type') {
+        dsApplyDepth += 1;
+        try { settleDataset(false); } finally { dsApplyDepth -= 1; }
+        return result;
+      }
       if (!(selectionCount(dsCommitted) && (dsView === 'ready' || dsView === 'none'))) return result;
       dsApplyDepth += 1;
       try { finishMatch(); } finally { dsApplyDepth -= 1; }
