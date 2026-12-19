@@ -165,7 +165,7 @@ ok('prototype query keys parse without throwing',
 ok('prototype names are rejected as archive and activity codes',
   CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsArchive=constructor', {vesselId: 'MV-0112'}).state === 'bad-ds'
   && CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsDevice=toString', {vesselId: 'MV-0112'}).state === 'bad-ds'
-  && CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsActivity=toString', {vesselId: 'MV-0112'}).state === 'unavailable');
+  && CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsActivity=toString', {vesselId: 'MV-0112'}).state === 'bad-ds');
 
 if (process.env.BASE) {
   const {start} = await import('./lib.mjs');
@@ -211,10 +211,10 @@ if (process.env.BASE) {
     const CR=window.RV_CRUISE_RECORDS;
     const text=document.body.innerText||'';
     if(!CR||typeof CR.mountVessel!=='function')return null;
-    if(!text.includes('Activity filters unavailable')&&!text.includes('Dataset filters unavailable'))return null;
+    if(!text.includes('Check the dataset filters in this link'))return null;
     return {ready:true, blocked:true};
   })()`, {timeout: 20000});
-  ok('an activity value of toString stays blocked while Activity is off',
+  ok('an activity value of toString stays an invalid dataset filter',
     protoActivity && protoActivity.ready && protoActivity.blocked, JSON.stringify(protoActivity));
   await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
   await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 25000});

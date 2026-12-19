@@ -1863,7 +1863,7 @@
 
   /* Stage 4B vessel dataset filters. Archive and Data type use the published
      index mask. Activity uses a separate per-vessel sidecar. Activity starts
-     off. No query parameter can turn either switch on. */
+     on. No query parameter can turn either switch on. */
   const DATASET_RELEASE = 'e62b51c0ea58dbb8';
   const DS_ARCHIVES = [
     {id: 'r2r', bit: 0, label: 'R2R'},
@@ -1951,7 +1951,7 @@
   DS_ACTIVITIES.forEach(item => { ACTIVITY_BY_CODE[item.code] = item; });
 
   let datasetMaster = true;
-  let activitySwitch = false;
+  let activitySwitch = true;
   let activityAllow = null;
   const sidecarDoc = new Map();
   const sidecarP = new Map();

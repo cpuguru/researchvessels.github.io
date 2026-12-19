@@ -1,4 +1,4 @@
-/* Stage 4B vessel dataset filters. Activity starts off. Archive and Data type stay usable. */
+/* Stage 4B vessel dataset filters. Activity starts on. Archive and Data type stay usable. */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,8 +71,9 @@ const src = read('assets/cruise_records.js');
 const page = read('vessel.html');
 const map = read('map.html');
 
-ok('Activity starts off and the vessel dataset switch starts on',
-  CR.getDatasetFlags().activity === false && CR.getDatasetFlags().master === true);
+ok('Activity starts on and the vessel dataset switch starts on',
+  CR.getDatasetFlags().activity === true && CR.getDatasetFlags().master === true);
+ok('the live Activity switch default is on', /let activitySwitch = true;/.test(src));
 ok('no query field is read as a switch', !src.includes('searchParams.get(\'activity\'') && !src.includes('searchParams.get("dsActivityOn"'));
 ok('new dataset text has no em or en dash', !DASH.test(src.slice(src.indexOf('Stage 4B vessel dataset filters'))) && !DASH.test(read('assets/style.css').slice(read('assets/style.css').indexOf('Vessel dataset filters'))));
 ok('map page is not part of this vessel filter', !map.includes('ds-host') && !map.includes('dsActivity') && !map.includes('activity_groups.json'));
@@ -123,17 +124,13 @@ ok('a valid zero mask can still carry a selectable activity', zeroMask.length >=
 function href(q) { return 'https://researchvessels.org/vessel.html?' + q; }
 function parsed(q, vessel) { return CR.parseDatasetHref(href(q), {vesselId: vessel || 'MV-9001'}); }
 
-ok('activity off blocks every dsActivity value before validation',
-  ['dsV=1&dsActivity=seismic', 'dsV=1&dsActivity=underway', 'dsV=1&dsActivity=', 'dsV=1&dsActivity=seismic&dsActivity=seismic', 'dsV=1&dsDevice=ctd&dsActivity=seismic']
-    .every(q => parsed('id=MV-0112&' + q, 'MV-0112').state === 'unavailable' && parsed('id=MV-0112&' + q, 'MV-0112').reason === 'activity-off'));
-ok('activity off still accepts an archive or device link',
-  parsed('id=MV-0112&dsV=1&dsDevice=ctd', 'MV-0112').state === 'ok'
-  && parsed('id=MV-0112&dsV=1&dsArchive=bco-dmo', 'MV-0112').state === 'ok');
+ok('a valid activity link is accepted while Activity is on',
+  parsed('id=MV-0112&dsV=1&dsActivity=seismic', 'MV-0112').state === 'ok'
+  && parsed('id=MV-0112&dsV=1&dsDevice=ctd&dsActivity=seismic', 'MV-0112').state === 'ok');
 ok('unknown vessel id is not guessed', parsed('id=MV-9999&dsV=1&dsDevice=ctd', 'MV-9999').state === 'scope-error');
+ok('a non-fleet vessel rejects an activity link', parsed('id=MV-0178&dsV=1&dsActivity=seismic', 'MV-0178').state === 'scope-error');
 ok('a misspelled dataset key stays blocked beside CTD', parsed('id=MV-0112&ref=a+b&dsV=1&dsDevice=ctd&dsActivty=seismic', 'MV-0112').state === 'bad-ds');
 
-CR.setDatasetFlags({activity: true});
-ok('turning Activity on is explicit and still ignores the URL', CR.getDatasetFlags().activity === true);
 const reversed = parsed('id=MV-0112&dsV=1&dsActivity=seismic%2Cwater-column', 'MV-0112');
 ok('incoming reversed activity order stays valid', reversed.state === 'ok' && reversed.selection.activity.join(',') === 'water-column,seismic');
 const copied = CR.serializeDatasetHref(href('id=MV-0112&dsV=1&dsActivity=seismic%2Cwater-column'), reversed.selection, {vesselId: 'MV-0112'});
@@ -142,6 +139,17 @@ ok('underway is rejected when Activity is on', parsed('id=MV-0112&dsV=1&dsActivi
 ok('a device code in dsActivity is rejected', parsed('id=MV-0112&dsV=1&dsActivity=ctd', 'MV-0112').state === 'bad-ds');
 ok('an activity code in dsDevice is rejected', parsed('id=MV-0112&dsV=1&dsDevice=seismic', 'MV-0112').state === 'bad-ds');
 ok('a missing version is rejected', parsed('id=MV-0112&dsActivity=seismic', 'MV-0112').state === 'bad-ds');
+
+CR.setDatasetFlags({activity: false});
+ok('an Activity override off still ignores the URL', CR.getDatasetFlags().activity === false);
+ok('activity off blocks every dsActivity value before validation',
+  ['dsV=1&dsActivity=seismic', 'dsV=1&dsActivity=underway', 'dsV=1&dsActivity=', 'dsV=1&dsActivity=seismic&dsActivity=seismic', 'dsV=1&dsDevice=ctd&dsActivity=seismic']
+    .every(q => parsed('id=MV-0112&' + q, 'MV-0112').state === 'unavailable' && parsed('id=MV-0112&' + q, 'MV-0112').reason === 'activity-off'));
+ok('activity off still accepts an archive or device link',
+  parsed('id=MV-0112&dsV=1&dsDevice=ctd', 'MV-0112').state === 'ok'
+  && parsed('id=MV-0112&dsV=1&dsArchive=bco-dmo', 'MV-0112').state === 'ok');
+CR.setDatasetFlags({activity: true});
+ok('turning Activity back on is explicit and still ignores the URL', CR.getDatasetFlags().activity === true);
 ok('unrelated fields survive a canonical copy',
   CR.serializeDatasetHref(href('id=MV-0112&note=a%20b&x=1&x=2&dsDevice=ctd%2Cmultibeam%2Cctd&dsV=1'), {archive: [], device: ['multibeam', 'ctd'], activity: []}, {vesselId: 'MV-0112'})
     .includes('note=a%20b&x=1&x=2&dsV=1&dsDevice=multibeam%2Cctd'));
@@ -200,8 +208,8 @@ CR.setDatasetFlags({master: false, activity: true});
 ok('master off blocks a device link and adds no activity request by itself',
   parsed('id=MV-0112&dsV=1&dsDevice=ctd', 'MV-0112').state === 'unavailable'
   && parsed('id=MV-0112', 'MV-0112').state === 'ok' && parsed('id=MV-0112', 'MV-0112').hasDatasetKey === false);
-CR.setDatasetFlags({master: true, activity: false, activityVessels: null});
-ok('flags return to the release defaults', CR.getDatasetFlags().master === true && CR.getDatasetFlags().activity === false);
+CR.setDatasetFlags({master: true, activity: true, activityVessels: null});
+ok('flags return to the release defaults', CR.getDatasetFlags().master === true && CR.getDatasetFlags().activity === true);
 
 if (process.env.BASE) {
   const {start} = await import('./lib.mjs');
@@ -213,8 +221,8 @@ if (process.env.BASE) {
     if (!btn || !flags) return null;
     return {text: btn.textContent, expanded: btn.getAttribute('aria-expanded'), activity: flags.activity, master: flags.master, activityGroup: !!document.getElementById('ds-activity-group')};
   })()`, {timeout: 20000});
-  ok('Atlantis shows Datasets with Activity off',
-    idle && idle.text === 'Datasets' && idle.expanded === 'false' && idle.master === true && idle.activity === false && idle.activityGroup === false,
+  ok('Atlantis shows Datasets with Activity on',
+    idle && idle.text === 'Datasets' && idle.expanded === 'false' && idle.master === true && idle.activity === true && idle.activityGroup === false,
     JSON.stringify(idle));
   const opened = await ui.ev(`(() => {
     document.getElementById('ds-trigger').click();
@@ -224,7 +232,8 @@ if (process.env.BASE) {
       legends: [...document.querySelectorAll('#ds-chooser legend')].map(el => el.textContent),
       underway: !!document.querySelector('#ds-chooser input[data-ds-code="underway"]'),
       ctd: !!document.getElementById('ds-choice-ctd'),
-      water: !!document.getElementById('ds-choice-water-column')
+      water: !!document.getElementById('ds-choice-water-column'),
+      seismic: !!document.getElementById('ds-choice-seismic')
     };
   })()`);
   const counted = await ui.waitEv(`(() => {
@@ -234,9 +243,11 @@ if (process.env.BASE) {
     return n.textContent;
   })()`, {timeout: 20000});
   ok('choice counts refresh after cruise tracks load', counted && counted !== '0 cruises' && / cruises$/.test(counted), String(counted));
-  ok('Archive and Data type open while Activity stays hidden',
-    opened && opened.open && opened.legends.join('|') === 'Archive|Data type' && opened.ctd && !opened.water && !opened.underway,
+  ok('Archive, Data type, and Activity open together',
+    opened && opened.open && opened.legends.join('|') === 'Archive|Data type|Activity' && opened.ctd && opened.water && opened.seismic && !opened.underway,
     JSON.stringify(opened));
+  const sidecarOpened = await ui.waitEv(`performance.getEntriesByType('resource').some(e => e.name.includes('/MV-0112/activity_groups.json')) ? true : null`, {timeout: 15000});
+  ok('opening Datasets requests the activity sidecar', sidecarOpened === true, String(sidecarOpened));
   const applied = await ui.ev(`(() => {
     document.getElementById('ds-choice-ctd').checked = true;
     document.getElementById('ds-choice-ctd').dispatchEvent(new Event('change'));
@@ -300,9 +311,6 @@ if (process.env.BASE) {
   ok('a year change recomputes dataset membership',
     firstYear && secondYear && firstYear.kept > 0 && secondYear.kept > 0 && secondYear.kept !== firstYear.kept && secondYear.year === yearShift.second,
     JSON.stringify({yearShift: yearShift, firstYear: firstYear, secondYear: secondYear}));
-  const sidecarBefore = await ui.ev(`performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))`);
-  ok('Activity off makes no sidecar request', sidecarBefore === false, String(sidecarBefore));
-
   await ui.nav('/vessel.html?id=MV-0112&year=2023&year=2024&dsV=1&dsDevice=ctd&dsActivty=seismic', 800);
   const dupBlocked = await ui.waitEv(`document.body.innerText.includes('Check the dataset filters in this link') ? location.search : null`, {timeout: 20000});
   const dupCleared = await ui.ev(`(() => {
@@ -319,6 +327,205 @@ if (process.env.BASE) {
     JSON.stringify({dupBlocked: dupBlocked, dupCleared: dupCleared}));
 
   await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd&dsActivity=seismic', 1000);
+  const mixed = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (url.searchParams.get('dsDevice') !== 'ctd' || url.searchParams.get('dsActivity') !== 'seismic') return null;
+    if (tk.datasetBlock) return null;
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!/cruises matched/.test(status)) return null;
+    return {
+      device: url.searchParams.get('dsDevice'),
+      activity: url.searchParams.get('dsActivity'),
+      sidecar: performance.getEntriesByType('resource').filter(e => e.name.includes('/MV-0112/activity_groups.json')).length,
+      trigger: (document.getElementById('ds-trigger') || {}).textContent || '',
+      status: status,
+      chips: [...document.querySelectorAll('#ds-active [aria-label]')].map(el => el.getAttribute('aria-label'))
+    };
+  })()`, {timeout: 20000});
+  ok('a mixed activity link applies both groups and loads the sidecar',
+    mixed && mixed.device === 'ctd' && mixed.activity === 'seismic' && mixed.sidecar >= 1 && mixed.trigger === 'Datasets (2)',
+    JSON.stringify(mixed));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 200);
+  const seismicLink = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('dsActivity') !== 'seismic' || tk.datasetBlock) return null;
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!/cruises matched/.test(status)) return null;
+    let kept = 0;
+    tk.byId.forEach(f => { if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1; });
+    if (!kept) return null;
+    return {
+      blocked: false,
+      block: !!tk.datasetBlock,
+      activity: url.searchParams.get('dsActivity'),
+      kept: kept,
+      status: status,
+      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('/MV-0112/activity_groups.json'))
+    };
+  })()`, {timeout: 20000});
+  ok('a seismic activity link applies after tracks load',
+    seismicLink && seismicLink.activity === 'seismic' && seismicLink.block === false && seismicLink.kept > 0 && seismicLink.sidecar,
+    JSON.stringify(seismicLink));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=underway', 800);
+  const invalidActivity = await ui.waitEv(`(() => {
+    const text = document.body.innerText || '';
+    if (!text.includes('Check the dataset filters in this link')) return null;
+    return {
+      edit: !!document.getElementById('ds-edit'),
+      clear: !!document.getElementById('ds-clear-guard'),
+      activity: new URL(location.href).searchParams.get('dsActivity')
+    };
+  })()`, {timeout: 20000});
+  ok('an invalid dsActivity value asks to check the dataset filters',
+    invalidActivity && invalidActivity.edit && invalidActivity.clear && invalidActivity.activity === 'underway',
+    JSON.stringify(invalidActivity));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic%2Cwater-column', 800);
+  const reversedReady = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10 || tk.datasetBlock) return null;
+    if (url.searchParams.get('dsActivity') !== 'seismic,water-column' && url.searchParams.get('dsActivity') !== 'water-column,seismic') return null;
+    const link = document.querySelector('#r2r-cr a[data-cruise-open]');
+    if (!link) return null;
+    return {activity: url.searchParams.get('dsActivity'), cruise: link.getAttribute('data-cruise-open')};
+  })()`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open=${JSON.stringify(reversedReady && reversedReady.cruise)}]').click()`);
+  await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const copy = document.querySelector('#rv-cruise-record [data-cruise-copy]');
+    if (!panel || panel.hidden || !copy || panel.getAttribute('aria-busy') !== 'false') return null;
+    return true;
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    window.__copiedCruise = '';
+    function writeText(text) {
+      window.__copiedCruise = String(text);
+      return Promise.resolve();
+    }
+    try {
+      Object.defineProperty(navigator, 'clipboard', {configurable: true, writable: true, value: {writeText: writeText}});
+    } catch (err) {
+      try { navigator.clipboard.writeText = writeText; } catch (err2) {}
+    }
+    document.querySelector('#rv-cruise-record [data-cruise-copy]').click();
+    return true;
+  })()`);
+  const copiedActivity = await ui.waitEv(`(() => {
+    const note = (document.querySelector('#rv-cruise-record [data-cruise-note]') || {}).textContent || '';
+    const field = document.querySelector('#rv-cruise-record input[aria-label="Cruise record link"]');
+    const url = window.__copiedCruise || (field ? field.value : '');
+    if (!url || note !== 'Link copied.' && !field) return null;
+    return url;
+  })()`, {timeout: 10000});
+  let copiedActivityUrl = null;
+  try { copiedActivityUrl = new URL(String(copiedActivity || '')); } catch (err) { copiedActivityUrl = null; }
+  ok('Copy link writes activity codes in choice order',
+    !!(copiedActivityUrl
+      && copiedActivityUrl.searchParams.get('id') === 'MV-0112'
+      && copiedActivityUrl.searchParams.get('dsV') === '1'
+      && copiedActivityUrl.searchParams.get('dsActivity') === 'water-column,seismic'),
+    copiedActivity);
+
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  await ui.waitEv(`document.getElementById('ds-trigger') && window.RV_VESSEL_TRACKS && RV_VESSEL_TRACKS.tracksReady && RV_VESSEL_TRACKS.byId && RV_VESSEL_TRACKS.byId.size > 10`, {timeout: 20000});
+  await ui.ev(`(() => {
+    document.getElementById('ds-trigger').click();
+    return true;
+  })()`);
+  await ui.waitEv(`document.getElementById('ds-choice-seismic') ? true : null`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const seismic = document.getElementById('ds-choice-seismic');
+    if (seismic) { seismic.checked = true; seismic.dispatchEvent(new Event('change')); }
+    const apply = document.getElementById('ds-apply');
+    if (apply) apply.click();
+    return true;
+  })()`);
+  const appliedSeismic = await ui.waitEv(`(() => {
+    const url = new URL(location.href);
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || url.searchParams.get('dsActivity') !== 'seismic' || url.searchParams.get('dsV') !== '1' || tk.datasetBlock) return null;
+    return {activity: url.searchParams.get('dsActivity'), trigger: (document.getElementById('ds-trigger') || {}).textContent || ''};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const backActivity = await ui.waitEv(`(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get('dsActivity') || url.searchParams.get('dsV')) return null;
+    return {activity: url.searchParams.get('dsActivity'), trigger: (document.getElementById('ds-trigger') || {}).textContent || ''};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.forward()`);
+  const forwardActivity = await ui.waitEv(`(() => {
+    const url = new URL(location.href);
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || url.searchParams.get('dsActivity') !== 'seismic' || url.searchParams.get('dsV') !== '1' || tk.datasetBlock) return null;
+    return {activity: url.searchParams.get('dsActivity')};
+  })()`, {timeout: 15000});
+  ok('Back and Forward restore an applied activity filter',
+    appliedSeismic && appliedSeismic.activity === 'seismic' && appliedSeismic.trigger === 'Datasets (1)'
+      && backActivity && backActivity.activity == null && backActivity.trigger === 'Datasets'
+      && forwardActivity && forwardActivity.activity === 'seismic',
+    JSON.stringify({appliedSeismic: appliedSeismic, backActivity: backActivity, forwardActivity: forwardActivity}));
+
+  await ui.ev(`(() => {
+    const trigger = document.getElementById('ds-trigger');
+    if (trigger) trigger.click();
+    return true;
+  })()`);
+  await ui.waitEv(`document.getElementById('ds-clear') ? true : null`, {timeout: 10000});
+  await ui.ev(`document.getElementById('ds-clear').click()`);
+  const clearedActivity = await ui.waitEv(`(() => {
+    const url = new URL(location.href);
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || url.searchParams.has('dsActivity') || url.searchParams.has('dsV') || tk.datasetBlock) return null;
+    return {activity: url.searchParams.get('dsActivity'), trigger: (document.getElementById('ds-trigger') || {}).textContent || ''};
+  })()`, {timeout: 15000});
+  ok('Clear datasets removes an applied activity filter',
+    clearedActivity && clearedActivity.activity == null && clearedActivity.trigger === 'Datasets',
+    JSON.stringify(clearedActivity));
+
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  await ui.waitEv(`window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags()`, {timeout: 20000});
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: false})`);
+  const idleOff = await ui.waitEv(`(() => {
+    const flags = window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags();
+    const btn = document.getElementById('ds-trigger');
+    if (!flags || !btn || flags.activity !== false) return null;
+    return {activity: flags.activity, text: btn.textContent};
+  })()`, {timeout: 10000});
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
+  const openedOff = await ui.ev(`(() => {
+    const chooser = document.getElementById('ds-chooser');
+    return {
+      open: chooser && !chooser.hidden,
+      legends: [...document.querySelectorAll('#ds-chooser legend')].map(el => el.textContent),
+      water: !!document.getElementById('ds-choice-water-column'),
+      ctd: !!document.getElementById('ds-choice-ctd')
+    };
+  })()`);
+  await ui.ev(`(() => {
+    const ctd = document.getElementById('ds-choice-ctd');
+    if (ctd) { ctd.checked = true; ctd.dispatchEvent(new Event('change')); }
+    const apply = document.getElementById('ds-apply');
+    if (apply) apply.click();
+    return true;
+  })()`);
+  await ui.waitEv(`new URL(location.href).searchParams.get('dsDevice') === 'ctd' ? true : null`, {timeout: 15000});
+  const sidecarOff = await ui.ev(`performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))`);
+  ok('an Activity override hides Activity and makes no sidecar request',
+    idleOff && idleOff.activity === false
+      && openedOff && openedOff.open && openedOff.legends.join('|') === 'Archive|Data type' && openedOff.ctd && !openedOff.water
+      && sidecarOff === false,
+    JSON.stringify({idleOff: idleOff, openedOff: openedOff, sidecarOff: sidecarOff}));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd&dsActivity=seismic', 400);
+  await ui.waitEv(`window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags()`, {timeout: 20000});
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: false})`);
   const blocked = await ui.waitEv(`(() => {
     const text = document.body.innerText || '';
     if (!text.includes('Dataset filters unavailable')) return null;
@@ -327,42 +534,30 @@ if (process.env.BASE) {
       clearAct: !!document.getElementById('ds-clear-activity'),
       clear: !!document.getElementById('ds-clear-guard'),
       group: !!document.getElementById('ds-activity-group'),
-      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))
+      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json')),
+      activity: RV_CRUISE_RECORDS.getDatasetFlags().activity
     };
   })()`, {timeout: 20000});
-  ok('a mixed activity link stays blocked and offers Clear datasets only',
-    blocked && blocked.clear && !blocked.retry && !blocked.clearAct && !blocked.group && blocked.sidecar === false,
+  ok('an Activity override blocks a mixed activity link and offers Clear datasets only',
+    blocked && blocked.activity === false && blocked.clear && !blocked.retry && !blocked.clearAct && !blocked.group,
     JSON.stringify(blocked));
 
-  const enabled = await ui.ev(`(() => {
-    RV_CRUISE_RECORDS.setDatasetFlags({activity: true});
-    return new Promise(resolve => setTimeout(() => {
-      const chips = [...document.querySelectorAll('#ds-active [aria-label]')].map(el => el.getAttribute('aria-label'));
-      resolve({
-        chips,
-        status: (document.getElementById('ds-status') || {}).textContent || '',
-        sidecar: performance.getEntriesByType('resource').filter(e => e.name.includes('/MV-0112/activity_groups.json')).length,
-        url: location.search
-      });
-    }, 800));
-  })()`);
-  ok('enabling Activity for the test loads the sidecar and keeps both groups',
-    enabled && enabled.sidecar >= 1 && enabled.url.includes('dsActivity=seismic') && enabled.url.includes('dsDevice=ctd'),
-    JSON.stringify(enabled));
-
   await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 200);
+  await ui.waitEv(`window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags()`, {timeout: 20000});
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: false})`);
   const held = await ui.waitEv(`(() => {
     const tk = window.RV_VESSEL_TRACKS;
     if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
     const text = document.body.innerText || '';
+    if (!text.includes('Dataset filters unavailable')) return null;
     return {
-      blocked: text.includes('Dataset filters unavailable'),
+      blocked: true,
       clear: !!document.getElementById('ds-clear-guard'),
       block: !!tk.datasetBlock,
       activity: new URL(location.href).searchParams.get('dsActivity')
     };
   })()`, {timeout: 20000});
-  ok('a blocked activity link stays blocked after tracks load',
+  ok('an Activity override keeps a blocked activity link blocked after tracks load',
     held && held.blocked && held.clear && held.block === true && held.activity === 'seismic',
     JSON.stringify(held));
 
@@ -761,11 +956,8 @@ if (process.env.BASE) {
       && retryRecovered && retryRecovered.failed === false && retryRecovered.kept > 0 && retryRecovered.device === 'ctd',
     JSON.stringify({retryBlocked: retryBlocked, retryStillFailed: retryStillFailed, retryRecovered: retryRecovered}));
 
-  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 400);
-  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: true})`);
   await ui.send('Network.setBlockedURLs', {urls: ['*tracks_MV-0112.js*']});
   await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 400);
-  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: true})`);
   const activityRetryBlocked = await ui.waitEv(`(() => {
     const tk = window.RV_VESSEL_TRACKS;
     const btn = document.getElementById('ds-retry-activity');
@@ -791,12 +983,28 @@ if (process.env.BASE) {
     if (!kept) return null;
     return {failed: !!tk.tracksFailed, kept: kept, status: status, activity: new URL(location.href).searchParams.get('dsActivity')};
   })()`, {timeout: 20000});
-  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: false})`);
   ok('Retry activities reloads a failed track file when an activity filter is active',
     activityRetryBlocked && activityRetryBlocked.failed
       && activityRetryRecovered && activityRetryRecovered.failed === false && activityRetryRecovered.kept > 0
       && activityRetryRecovered.activity === 'seismic',
     JSON.stringify({activityRetryBlocked: activityRetryBlocked, activityRetryRecovered: activityRetryRecovered}));
+
+  await ui.nav('/vessel.html?id=MV-0178&dsV=1&dsActivity=seismic', 800);
+  const guardActivity = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    if (!tk || !tk.tracksReady || !tk.byId || !tk.byId.size) return null;
+    if (!text.includes('Dataset filters unavailable') || !document.getElementById('ds-clear-guard')) return null;
+    if (tk.datasetBlock !== true) return null;
+    return {
+      blocked: tk.datasetBlock === true,
+      activity: new URL(location.href).searchParams.get('dsActivity'),
+      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))
+    };
+  })()`, {timeout: 20000});
+  ok('a non-fleet vessel blocks an activity link and does not load another sidecar',
+    guardActivity && guardActivity.blocked && guardActivity.activity === 'seismic' && guardActivity.sidecar === false,
+    JSON.stringify(guardActivity));
 
   await ui.nav('/vessel.html?id=MV-0178&dsV=1&dsDevice=ctd', 800);
   const guardOn = await ui.waitEv(`(() => {
