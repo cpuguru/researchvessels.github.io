@@ -2949,21 +2949,32 @@
     });
   }
 
+  function unrestrictedBaseValue(value) {
+    return !value || value === 'all';
+  }
+
   function persistentBaseProblem(parsed) {
     if (!parsed) return '';
     if (parsed.yearTokens.length > 1) return 'bad-year';
     if (parsed.typeTokens.length > 1) return 'bad-type';
     if (parsed.yearTokens.length === 1) {
       const tok = parsed.yearTokens[0];
-      if (!tok.nameOk || !tok.valueOk || !/^\d{4}$/.test(tok.value)) return 'bad-year';
-      if (tok.rawValue !== tok.value && tok.rawValue !== encodeOwned(tok.value) && tok.rawValue !== encodeURIComponent(tok.value)) return 'bad-year';
+      if (!tok.nameOk || !tok.valueOk) return 'bad-year';
+      /* yearTypeProblem treats an empty year and year=all as unrestricted.
+         Keep that same pair here so restoreSavedFilters can still apply type. */
+      if (!unrestrictedBaseValue(tok.value)) {
+        if (!/^\d{4}$/.test(tok.value)) return 'bad-year';
+        if (tok.rawValue !== tok.value && tok.rawValue !== encodeOwned(tok.value) && tok.rawValue !== encodeURIComponent(tok.value)) return 'bad-year';
+      }
     }
     if (parsed.typeTokens.length === 1) {
       const tok = parsed.typeTokens[0];
       if (!tok.nameOk || !tok.valueOk) return 'bad-type';
-      if (/[<>]/.test(tok.value) || /[\u0000-\u001f]/.test(tok.value)) return 'bad-type';
-      const encoded = /%[0-9A-Fa-f]{2}/.test(tok.rawValue) || tok.rawValue.indexOf('+') !== -1;
-      if (encoded && typeControl() && !optionValue(typeControl(), tok.value)) return 'bad-type';
+      if (!unrestrictedBaseValue(tok.value)) {
+        if (/[<>]/.test(tok.value) || /[\u0000-\u001f]/.test(tok.value)) return 'bad-type';
+        const encoded = /%[0-9A-Fa-f]{2}/.test(tok.rawValue) || tok.rawValue.indexOf('+') !== -1;
+        if (encoded && typeControl() && !optionValue(typeControl(), tok.value)) return 'bad-type';
+      }
     }
     return '';
   }
