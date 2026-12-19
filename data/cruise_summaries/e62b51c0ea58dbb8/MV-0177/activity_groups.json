@@ -1,0 +1,253 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0177",
+ "vessel_name": "Cape Hatteras",
+ "source_index_sha256": "84fa28f208bab0f90d946fe483a5adc04ce8039f294a2bc9e6573ec13872008b",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "CH0109",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0110",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0111",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0112",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "CH0209",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0210",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0211",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0212",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0309",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0310",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0311",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0312",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0409",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "CH0410",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0411",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0412",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0509",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0510",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "CH0511",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0512",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0609",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0610",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0611",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0612",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0698",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "CH0709",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0710",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0711",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0712",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0809",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0810",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0811",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0812",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0909",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0910",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0911",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH0912",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1009",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1010",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1011",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1110",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1111",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1210",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "CH1211",
+   "activity_groups": []
+  }
+ ]
+}

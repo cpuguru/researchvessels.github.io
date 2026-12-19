@@ -1,0 +1,1438 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0600",
+ "vessel_name": "Marcus G. Langseth",
+ "source_index_sha256": "815e67ef51da31a9388d3c2d0084d508fdc7ffbc890a81301f775a0336031981",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "MGL0704",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0706",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0707",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0801",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0802",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0804",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0807",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0808",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0810",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0812",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0814",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset",
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0901",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0902",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0903",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0904",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0905",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0906",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0907",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0908",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL0909",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL0910",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1002",
+   "activity_groups": [
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1004",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1101",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1102",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1103",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1104",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1105",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1106",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1107",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1108",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1109",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1110",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1111",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1112",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1113",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1114",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1115",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1201",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1202",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1204",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1205",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1206",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1207",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1208",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1209",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1211",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1212",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1213",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1214",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1215",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1216",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1218",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1302",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1303",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1304",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1305",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1306",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1307",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1308",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1309",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1310",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1405",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1407",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1408",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1409",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1410",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1411",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1501",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1502",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1503",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1504",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1506",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1507",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1508",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1509",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1510",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1511",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1512",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1514",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1515",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1516",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1517",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1518",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1519",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1520",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1521",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1522",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1601",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1602",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1603",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1604",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1606",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1607",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1609",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1610",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset",
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1701",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1702",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1703",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1704",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1705",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1707",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1708",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1801",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1803",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1804",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1806",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1902",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1903",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1905",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL1907",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL1908",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2002",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2003",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2004",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2102",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2103",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2104",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2105",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2106",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2107",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2201",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2202",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2203",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2204",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2205",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2206",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2207",
+   "activity_groups": [
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2208",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": false
+    },
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2209",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2210",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2212",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2213",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2214",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2301",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2302",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2303",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2304",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2305",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2306",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2307",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2308",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2309",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2311",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2312",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2313",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2314",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2316",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2317",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2401",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2402",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2403",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2404",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2405",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2406",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2407",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2409",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2410",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2411",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2412",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2502",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2503",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2504",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2505",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2506",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2507",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2508",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2509",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2510",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2511",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2512",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2513",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2514",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2515",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2601",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2602",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "MGL2603",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2604",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2605",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2606",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "MGL2607",
+   "activity_groups": []
+  }
+ ]
+}

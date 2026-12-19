@@ -1,0 +1,33 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-1193",
+ "vessel_name": "Na'Ina",
+ "source_index_sha256": "e6e52daeed471579d50fb66679e5643a50c814f4f5071393b097e791285246f6",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "HOT-021",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HOT-048",
+   "activity_groups": []
+  }
+ ]
+}

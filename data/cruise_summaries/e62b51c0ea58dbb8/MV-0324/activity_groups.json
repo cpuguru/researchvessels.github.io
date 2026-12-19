@@ -1,0 +1,37 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0324",
+ "vessel_name": "FLIP",
+ "source_index_sha256": "6534931ef828952ac1986f1af802f7797cb08066605b8b9e9e8777dfe0ab178d",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "FL1601",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "FL1603",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "FL1701",
+   "activity_groups": []
+  }
+ ]
+}

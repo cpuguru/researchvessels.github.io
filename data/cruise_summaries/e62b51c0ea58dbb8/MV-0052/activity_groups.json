@@ -1,0 +1,495 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0052",
+ "vessel_name": "Alpha Helix",
+ "source_index_sha256": "7469ca3327baced79b9fcf22021f32a230a5d7d7ea5b430e0813a1607609e484",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "HOT-024",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HOT-025",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HOT-026",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HOT-027",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HOT-028",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HOT-029",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX203",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX205",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX206",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX207",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX208",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX209",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX210",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX211",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX212",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX213",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX214",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX215",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX216",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX217",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX220",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX222",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX228",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX230",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX231",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX233",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX234",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX235",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX236",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX237",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX238",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX239",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX241",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX242",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX243",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX244",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX245",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX246",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX247",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX248",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX250",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX251",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX252",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX253",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX254",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX255",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX257",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX258",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX259",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX260",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX261",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX262",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX263",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX264",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX265",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX266",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX267",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX268",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX269",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX270",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX271",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX272",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX273",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX274",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX275",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX276",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX277",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX278",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX279",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX280",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX281",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX282",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX283",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX284",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX285",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX286",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX287",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX288",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX289",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX290",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "HX292",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "HX293",
+   "activity_groups": []
+  }
+ ]
+}

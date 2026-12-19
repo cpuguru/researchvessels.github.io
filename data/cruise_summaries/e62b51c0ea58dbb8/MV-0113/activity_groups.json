@@ -1,0 +1,81 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0113",
+ "vessel_name": "Atlantis II",
+ "source_index_sha256": "368ee7cf63e254a16a8b63b3a18ba5dc3dcf026e742970479778f4a26b224645",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "A118-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A125-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A125-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A125-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A125-38",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A127-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A127-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A129-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A131-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A131-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A131-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A131-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A131-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "A132-18",
+   "activity_groups": []
+  }
+ ]
+}
