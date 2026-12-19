@@ -667,6 +667,79 @@ if (process.env.BASE) {
     typeof previewShown === 'string' && previewAgain === previewShown,
     JSON.stringify({previewShown: previewShown, previewAgain: previewAgain}));
 
+  await ui.ev(`document.getElementById('ds-cancel').click()`);
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  await ui.waitEv(`document.getElementById('ds-trigger') && window.RV_VESSEL_TRACKS && RV_VESSEL_TRACKS.tracksReady && RV_VESSEL_TRACKS.byId && RV_VESSEL_TRACKS.byId.size > 10`, {timeout: 20000});
+  await ui.ev(`(() => {
+    const orig = window.fetch.bind(window);
+    window.__releaseSidecar = null;
+    window.fetch = (input, init) => {
+      const url = String(input && input.url || input || '');
+      if (url.includes('activity_groups.json')) {
+        return new Promise((resolve, reject) => {
+          window.__releaseSidecar = () => orig(input, init).then(resolve, reject);
+        });
+      }
+      return orig(input, init);
+    };
+    return true;
+  })()`);
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
+  await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = preview ? preview.textContent : '';
+    if (!document.getElementById('ds-choice-seismic') || !tk || !tk.tracksReady) return null;
+    if (!/cruises? would match/.test(text) || typeof window.__releaseSidecar !== 'function') return null;
+    return text;
+  })()`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const seismic = document.getElementById('ds-choice-seismic');
+    if (seismic) { seismic.checked = true; seismic.dispatchEvent(new Event('change')); }
+    return !!(seismic && seismic.checked);
+  })()`);
+  const pendingPreview = await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const text = preview ? preview.textContent : '';
+    if (text !== 'Loading activity filters') return null;
+    return {
+      text: text,
+      zero: text === '0 cruises would match',
+      loading: true,
+      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json')),
+      held: typeof window.__releaseSidecar === 'function'
+    };
+  })()`, {timeout: 10000});
+  await ui.ev(`(() => {
+    if (typeof window.__releaseSidecar === 'function') window.__releaseSidecar();
+    return true;
+  })()`);
+  const loadedPreview = await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const text = preview ? preview.textContent : '';
+    if (!/cruises? would match/.test(text) || text === '0 cruises would match') return null;
+    return text;
+  })()`, {timeout: 15000});
+  ok('an activity preview waits for the sidecar instead of reporting zero matches',
+    pendingPreview && pendingPreview.loading && pendingPreview.zero === false && pendingPreview.sidecar === false
+      && pendingPreview.held && typeof loadedPreview === 'string' && /cruises? would match/.test(loadedPreview),
+    JSON.stringify({pendingPreview: pendingPreview, loadedPreview: loadedPreview}));
+  await ui.ev(`(() => {
+    const seismic = document.getElementById('ds-choice-seismic');
+    if (seismic && seismic.checked) { seismic.checked = false; seismic.dispatchEvent(new Event('change')); }
+    return true;
+  })()`);
+  await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const ctd = document.getElementById('ds-num-ctd');
+    const archive = document.getElementById('ds-num-bco-dmo');
+    const chooser = document.getElementById('ds-chooser');
+    const text = preview ? preview.textContent : '';
+    if (!chooser || chooser.hidden || !ctd || !ctd.textContent || !archive || !archive.textContent) return null;
+    if (!/cruises? would match/.test(text)) return null;
+    return true;
+  })()`, {timeout: 15000});
+
   const countBefore = await ui.ev(`(() => {
     const more = document.getElementById('ds-more-types');
     const archive = document.getElementById('ds-choice-bco-dmo');
