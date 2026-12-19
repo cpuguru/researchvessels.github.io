@@ -41,6 +41,7 @@ python3 tools/build_api_v1.py --self-test && python3 tools/build_api_v1.py --che
 python3 tools/build_track_years.py --self-test && python3 tools/build_track_years.py --check || { echo "track years check failed"; exit 1; }
 python3 tools/build_underway_sensors_candidates.py --self-test || { echo "underway sensors self-test failed"; exit 1; }
 python3 tools/build_underway_sensors.py --self-test || { echo "underway sensors production self-test failed"; exit 1; }
+python3 tools/refresh_uncrewed_deployments.py --self-test || { echo "uncrewed snapshot self-test failed"; exit 1; }
 python3 tools/build_map_prototype.py --self-test && python3 tools/build_map_prototype.py --check || { echo "map prototype check failed"; exit 1; }
 python3 tools/build_fleet_memberships.py --self-test && python3 tools/build_fleet_memberships.py --check || { echo "fleet memberships check failed"; exit 1; }
 run where_test BASE=$B XBASE=$X timeout 900 node tests/where_test.mjs
@@ -142,4 +143,5 @@ run codex_region_matched timeout 180 node tests/codex_region/check-matched.mjs d
 run codex_region_page timeout 180 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
 run map_geometry_test timeout 60 node --test tests/map_geometry_test.mjs
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
+run uncrewed_stage1_test BASE=$B timeout 300 node tests/uncrewed_stage1_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"

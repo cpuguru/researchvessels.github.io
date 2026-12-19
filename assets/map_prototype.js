@@ -152,7 +152,7 @@
     aisMeta:null,aisReq:0,yearVids:[],coverSet:null,boxRev:0,
     allYears:false,urlAll:false,yearDone:0,yearTotal:0,allChunkFCs:[],
     trkFC:null,trkRecs:[],cruiseAll:null,cruiseRecs:[],tracksFC:null,tracksRecs:[],
-    aisAll:null,aisFC:null,platRecs:[],platFC:null,
+    aisAll:null,aisFC:null,platRecs:[],platFC:null,platGenerated:'',
     daily:null,dailyP:null,day:-1,playing:false,speed:7,lastFrame:0,acc:0,navGen:0,
     fleet:[],fleetCatalog:null,
     lastFocus:null,activeOpt:-1,matches:[]};
@@ -559,7 +559,7 @@
   function syncPanelClose(){
     const x=$('mp-panel-x');
     if(!x)return;
-    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list'||S.panelKind==='cruise');
+    x.hidden=!(S.panelKind==='ship'||S.panelKind==='list'||S.panelKind==='cruise'||S.panelKind==='plat');
   }
   function panelChrome(shown,expanded){
     const p=$('mp-panel');
@@ -1598,7 +1598,7 @@
     const t=$('ly-tracks'),a=$('ly-ais');
     if(t)t.checked=true;if(a)a.checked=true;
     if(S.depth){S.depth=false;const d=$('ly-depth');if(d)d.checked=false;setVis(['gebco'],false)}
-    if(S.plat){S.plat=false;const p=$('ly-plat');if(p)p.checked=false;setVis(['plat-cl','plat-cl-n','plat-pt'],false);const gl=$('ly-gl'),ar=$('ly-ar');if(gl)gl.disabled=true;if(ar)ar.disabled=true}
+    if(S.plat){S.plat=false;const p=$('ly-plat');if(p)p.checked=false;setVis(['plat-cl','plat-cl-n','plat-pt'],false);const gl=$('ly-gl'),ar=$('ly-ar');if(gl)gl.disabled=true;if(ar)ar.disabled=true;hidePlatCredit()}
     applyTracksVis();
     if(S.day<0)commitQuery({history:'replace',day:'clear'});
     if(S.allYears)return goAllYears({history:'replace'});
@@ -2339,18 +2339,128 @@
     });
   }
 
+  const GLIDER_ID=/^[A-Za-z0-9_.-]{1,80}$/;
+  const ARGO_WMO=/^[0-9A-Za-z]{4,12}$/;
+  const PLAT_STALE_MS=14*24*60*60*1000;
+  function snapshotStale(generated,nowMs){
+    const t=Date.parse(String(generated||''));
+    if(!isFinite(t))return false;
+    const now=typeof nowMs==='number'&&isFinite(nowMs)?nowMs:Date.now();
+    return (now-t)>PLAT_STALE_MS;
+  }
+  function fmtPlatUtc(value){
+    const s=String(value||'');
+    if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s))return fmtDay(s.slice(0,10))+' '+s.slice(11,16)+' UTC';
+    if(DAY.test(s.slice(0,10)))return fmtDay(s.slice(0,10))+' UTC';
+    return '';
+  }
+  function platHref(rec){
+    if(!rec)return '';
+    if(rec.k==='g'&&GLIDER_ID.test(rec.id||''))return 'https://gliders.ioos.us/erddap/tabledap/'+encodeURIComponent(rec.id)+'.html';
+    if(rec.k==='a'&&ARGO_WMO.test(rec.id||''))return 'https://fleetmonitoring.euro-argo.eu/float/'+encodeURIComponent(rec.id);
+    return '';
+  }
+  function platLink(href,label){
+    const a=document.createElement('a');
+    const safe=window.RV&&window.RV.safeUrl?window.RV.safeUrl(href):'';
+    if(!safe)return null;
+    a.setAttribute('href',safe);
+    a.setAttribute('target','_blank');
+    a.setAttribute('rel','noopener');
+    a.textContent=label;
+    return a;
+  }
+  function hidePlatCredit(){
+    const host=$('mp-plat-credit');
+    if(!host)return;
+    host.replaceChildren();
+    host.hidden=true;
+  }
+  function paintPlatCredit(){
+    const host=$('mp-plat-credit');
+    if(!host)return;
+    if(!S.plat){hidePlatCredit();return}
+    host.replaceChildren();
+    const src=document.createElement('p');
+    src.className='mb-1';
+    src.append(document.createTextNode('Sources: '));
+    const gl=platLink('https://gliders.ioos.us/','IOOS Glider DAC');
+    if(gl)src.append(gl);else src.append(document.createTextNode('IOOS Glider DAC'));
+    src.append(document.createTextNode(' and Argo (Ifremer / Coriolis GDAC).'));
+    host.append(src);
+    const note=document.createElement('p');
+    note.className='mb-1';
+    note.textContent='Last reported positions, independent of cruise year.';
+    host.append(note);
+    const day=fmtDay(plain(S.platGenerated,10));
+    if(day){
+      const snap=document.createElement('p');
+      snap.className='mb-1';
+      snap.textContent='snapshot of '+day;
+      host.append(snap);
+    }
+    if(snapshotStale(S.platGenerated)){
+      const stale=document.createElement('p');
+      stale.className='mb-0 mp-plat-stale';
+      stale.textContent='This snapshot is more than 14 days old.';
+      host.append(stale);
+    }
+    host.hidden=false;
+  }
+  function platField(label,value){
+    const wrap=document.createElement('div');
+    wrap.className='mb-2';
+    const k=document.createElement('div');
+    k.className='small text-body-secondary';
+    k.textContent=label;
+    const v=document.createElement('div');
+    if(value instanceof Node)v.append(value);
+    else v.textContent=value==null?'':String(value);
+    wrap.append(k,v);
+    return wrap;
+  }
+  function openPlat(rec){
+    if(!rec)return;
+    select(-1);
+    S.panelMin=false;
+    S.panelKind='plat';
+    const body=[];
+    body.push(platField('Platform type',rec.k==='g'?'Glider':'Argo float'));
+    if(rec.inst)body.push(platField('Operator or institution',rec.inst));
+    const when=fmtPlatUtc(rec.time||rec.day);
+    if(when)body.push(platField('Last report time',when));
+    const href=platHref(rec);
+    const link=href?platLink(href,rec.k==='g'?'Open in the Glider DAC':'Open in Euro-Argo fleet monitoring'):null;
+    if(link)body.push(platField('Source',link));
+    const nav=document.createElement('p');
+    nav.className='small mb-0';
+    nav.textContent='Not a navigation aid.';
+    body.push(nav);
+    openPanel(rec.name||(rec.k==='g'?'Glider':'Argo float'),body);
+  }
   async function ensurePlat(){
-    if(S.platFC)return;
+    if(S.platFC){paintPlatCredit();return}
     $('mp-layer-status').textContent='Loading uncrewed platforms...';
     const r=await fetch('data/uncrewed_deployments.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);
     const raw=await r.json();S.platRecs=[];
+    S.platGenerated=plain(raw&&raw.generated,30);
     const gl=raw&&raw.gliders&&Array.isArray(raw.gliders.items)?raw.gliders.items.slice(0,2000):[];
-    for(const g of gl){if(g&&okLL(g.lon,g.lat))S.platRecs.push({k:'g',name:plain(g.title||g.id,80),inst:plain(g.institution,160),day:plain(g.time,10)||'',lon:g.lon,lat:g.lat})}
+    for(const g of gl){
+      if(!(g&&okLL(g.lon,g.lat)))continue;
+      const id=plain(g.id,80);
+      S.platRecs.push({k:'g',id:id,name:plain(g.title||g.id,80),inst:plain(g.institution,160),day:plain(g.time,10)||'',time:plain(g.time,30)||'',lon:g.lon,lat:g.lat});
+    }
     const ar=raw&&raw.argo&&Array.isArray(raw.argo.items)?raw.argo.items.slice(0,10000):[];
-    for(const a of ar){if(Array.isArray(a)&&okLL(a[2],a[1]))S.platRecs.push({k:'a',name:'Argo float '+plain(a[0],12),inst:'',day:DAY.test(String(a[3]))?String(a[3]):'',lon:a[2],lat:a[1]})}
+    for(const a of ar){
+      if(!(Array.isArray(a)&&okLL(a[2],a[1])))continue;
+      const id=plain(a[0],12);
+      const day=DAY.test(String(a[3]))?String(a[3]):(String(a[3]||'').slice(0,10));
+      S.platRecs.push({k:'a',id:id,name:'Argo float '+id,inst:'',day:DAY.test(day)?day:'',time:plain(a[3],30)||'',lon:a[2],lat:a[1]});
+    }
     platData();
     const n=k=>S.platRecs.filter(x=>x.k===k).length.toLocaleString('en-US');
     $('mp-layer-status').textContent=n('g')+' gliders and '+n('a')+' Argo floats (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 145 registry platforms have no coordinates yet.';
+    paintPlatCredit();
   }
   function platData(){
     S.platFC={type:'FeatureCollection',features:S.platRecs.filter(x=>x.k==='g'?S.gl:S.ar).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
@@ -2379,7 +2489,7 @@
   function applyOptional(k){
     if(k==='depth')setVis(['gebco'],S.depth);
     if(k==='tracks')applyTracksVis();
-    if(k==='plat'){setVis(['plat-cl','plat-cl-n','plat-pt'],S.plat);$('ly-gl').disabled=$('ly-ar').disabled=!S.plat}
+    if(k==='plat'){setVis(['plat-cl','plat-cl-n','plat-pt'],S.plat);$('ly-gl').disabled=$('ly-ar').disabled=!S.plat;if(S.plat)paintPlatCredit();else hidePlatCredit()}
     if(k==='depth'&&S.depth){paintAisNote();updateActive();return}
     if(k==='plat'&&S.plat&&!S.tracks){paintAisNote();updateActive();return}
     renderStatus();
@@ -2420,7 +2530,7 @@
       }else hideCruiseTracks();
       applyOptional('tracks');
     });
-    $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.'})}applyOptional('plat')});
+    $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.';hidePlatCredit()})}else hidePlatCredit();applyOptional('plat')});
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
     $('mp-layers-toggle').addEventListener('click',()=>applyLayers($('mp-layers-toggle').getAttribute('aria-expanded')!=='true',true));
@@ -3664,6 +3774,12 @@
         }else map.easeTo({center:f.geometry.coordinates,zoom:z+0.2,duration:reduceMotion?0:500});
       }catch(err){}
     });
+    map.on('click','plat-pt',e=>{
+      if(featuresAt(e,['pt','day-pt']).length)return;
+      const f=e.features&&e.features[0];
+      const x=f&&S.platRecs[f.properties.j];
+      if(x)openPlat(x);
+    });
     map.on('click','plat-cl',async e=>{const f=e.features&&e.features[0];if(!f)return;try{const z=await map.getSource('plat').getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z,duration:reduceMotion?0:500})}catch(err){}});
     const stopSpin=()=>{if(S.spin)setSpin(false)};
     map.on('mousedown',stopSpin);map.on('touchstart',stopSpin);map.on('wheel',stopSpin);
@@ -3912,7 +4028,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
