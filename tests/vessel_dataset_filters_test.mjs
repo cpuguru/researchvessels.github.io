@@ -219,10 +219,11 @@ if (process.env.BASE) {
     const btn = document.getElementById('ds-trigger');
     const flags = window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags();
     if (!btn || !flags) return null;
-    return {text: btn.textContent, expanded: btn.getAttribute('aria-expanded'), activity: flags.activity, master: flags.master, activityGroup: !!document.getElementById('ds-activity-group')};
+    const chooser = document.getElementById('ds-chooser');
+    return {text: btn.textContent, expanded: btn.getAttribute('aria-expanded'), activity: flags.activity, master: flags.master, chooserHidden: !chooser || chooser.hidden};
   })()`, {timeout: 20000});
   ok('Atlantis shows Datasets with Activity on',
-    idle && idle.text === 'Datasets' && idle.expanded === 'false' && idle.master === true && idle.activity === true && idle.activityGroup === false,
+    idle && idle.text === 'Datasets' && idle.expanded === 'false' && idle.master === true && idle.activity === true && idle.chooserHidden === true,
     JSON.stringify(idle));
   const opened = await ui.ev(`(() => {
     document.getElementById('ds-trigger').click();
@@ -334,7 +335,7 @@ if (process.env.BASE) {
     if (url.searchParams.get('dsDevice') !== 'ctd' || url.searchParams.get('dsActivity') !== 'seismic') return null;
     if (tk.datasetBlock) return null;
     const status = (document.getElementById('ds-status') || {}).textContent || '';
-    if (!/cruises matched/.test(status)) return null;
+    if (!/cruises? matched/.test(status)) return null;
     return {
       device: url.searchParams.get('dsDevice'),
       activity: url.searchParams.get('dsActivity'),
@@ -355,7 +356,7 @@ if (process.env.BASE) {
     const url = new URL(location.href);
     if (url.searchParams.get('dsActivity') !== 'seismic' || tk.datasetBlock) return null;
     const status = (document.getElementById('ds-status') || {}).textContent || '';
-    if (!/cruises matched/.test(status)) return null;
+    if (!/cruises? matched/.test(status)) return null;
     let kept = 0;
     tk.byId.forEach(f => { if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1; });
     if (!kept) return null;
