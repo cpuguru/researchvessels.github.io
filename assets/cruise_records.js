@@ -2632,6 +2632,28 @@
     return row;
   }
 
+  function choiceCountText(n) {
+    return String(n) + (n === 1 ? ' cruise' : ' cruises');
+  }
+
+  function updateChoiceCounts() {
+    const index = indexDoc.get(vesselId);
+    if (!index || !trackCountsReady()) return;
+    const sidecar = sidecarDoc.get(DATASET_RELEASE + '|' + vesselId);
+    const draft = dsDraft || readDraftFromDom();
+    const baseIds = baseEligibleIds();
+    function paint(group, code, needSidecar) {
+      const span = document.getElementById('ds-num-' + code);
+      if (!span) return;
+      if (needSidecar && !sidecar) return;
+      const text = choiceCountText(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
+      if (span.textContent !== text) span.textContent = text;
+    }
+    DS_ARCHIVES.forEach(item => paint('archive', item.id, false));
+    DS_DEVICES.forEach(item => paint('device', item.id, false));
+    if (activityEnabledFor(vesselId)) DS_ACTIVITIES.forEach(item => paint('activity', item.code, true));
+  }
+
   function appendChips(host, sel) {
     function add(group, code, label, removeName) {
       const chip = h('span', {class: 'rv-ds-chip'});
@@ -2819,6 +2841,7 @@
       dsLastPreview = text;
       el.textContent = text;
     }
+    updateChoiceCounts();
   }
 
   function writeDatasetUrl(sel, mode, extra) {

@@ -459,6 +459,69 @@ if (process.env.BASE) {
     typeof previewShown === 'string' && previewAgain === previewShown,
     JSON.stringify({previewShown: previewShown, previewAgain: previewAgain}));
 
+  const countBefore = await ui.ev(`(() => {
+    const more = document.getElementById('ds-more-types');
+    const archive = document.getElementById('ds-choice-bco-dmo');
+    const device = document.getElementById('ds-choice-ctd');
+    if (more) more.open = true;
+    if (archive && archive.focus) archive.focus();
+    return {
+      ctd: (document.getElementById('ds-num-ctd') || {}).textContent || '',
+      archive: (document.getElementById('ds-num-bco-dmo') || {}).textContent || '',
+      moreOpen: !!(more && more.open),
+      focus: document.activeElement && document.activeElement.id
+    };
+  })()`);
+  await ui.ev(`(() => {
+    const archive = document.getElementById('ds-choice-bco-dmo');
+    archive.checked = true;
+    archive.dispatchEvent(new Event('change'));
+    if (archive.focus) archive.focus();
+    return true;
+  })()`);
+  const countAfterArchive = await ui.waitEv(`(() => {
+    const ctd = (document.getElementById('ds-num-ctd') || {}).textContent || '';
+    const before = ${JSON.stringify(countBefore && countBefore.ctd || '')};
+    if (!ctd || ctd === before) return null;
+    const more = document.getElementById('ds-more-types');
+    return {
+      ctd: ctd,
+      archive: (document.getElementById('ds-num-bco-dmo') || {}).textContent || '',
+      moreOpen: !!(more && more.open),
+      focus: document.activeElement && document.activeElement.id,
+      chooserOpen: !!(document.getElementById('ds-chooser') && !document.getElementById('ds-chooser').hidden)
+    };
+  })()`, {timeout: 10000});
+  await ui.ev(`(() => {
+    const device = document.getElementById('ds-choice-ctd');
+    if (device && device.focus) device.focus();
+    device.checked = true;
+    device.dispatchEvent(new Event('change'));
+    if (device.focus) device.focus();
+    return true;
+  })()`);
+  const countAfterDevice = await ui.waitEv(`(() => {
+    const archive = (document.getElementById('ds-num-bco-dmo') || {}).textContent || '';
+    const before = ${JSON.stringify(countAfterArchive && countAfterArchive.archive || countBefore && countBefore.archive || '')};
+    if (!archive || archive === before) return null;
+    const more = document.getElementById('ds-more-types');
+    return {
+      ctd: (document.getElementById('ds-num-ctd') || {}).textContent || '',
+      archive: archive,
+      moreOpen: !!(more && more.open),
+      focus: document.activeElement && document.activeElement.id,
+      chooserOpen: !!(document.getElementById('ds-chooser') && !document.getElementById('ds-chooser').hidden)
+    };
+  })()`, {timeout: 10000});
+  ok('toggling a draft choice refreshes dependent counts without rebuilding the chooser',
+    countBefore && countBefore.ctd && countBefore.archive && countBefore.moreOpen
+      && countAfterArchive && countAfterArchive.ctd !== countBefore.ctd && countAfterArchive.moreOpen
+      && countAfterArchive.focus === 'ds-choice-bco-dmo' && countAfterArchive.chooserOpen
+      && countAfterDevice && countAfterDevice.archive !== countAfterArchive.archive && countAfterDevice.moreOpen
+      && countAfterDevice.focus === 'ds-choice-ctd' && countAfterDevice.chooserOpen,
+    JSON.stringify({countBefore: countBefore, countAfterArchive: countAfterArchive, countAfterDevice: countAfterDevice}));
+  await ui.ev(`document.getElementById('ds-cancel').click()`);
+
   await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd', 800);
   const cruiseLink = await ui.waitEv(`(() => {
     const tk = window.RV_VESSEL_TRACKS;
