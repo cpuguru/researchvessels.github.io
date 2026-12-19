@@ -433,6 +433,106 @@ if (process.env.BASE) {
       && emptyBase.status === 'No cruise tracks match these filters.' && emptyBase.foreign === 0,
     JSON.stringify(emptyBase));
 
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  await ui.waitEv(`document.getElementById('ds-trigger') && window.RV_VESSEL_TRACKS && RV_VESSEL_TRACKS.tracksReady && RV_VESSEL_TRACKS.byId && RV_VESSEL_TRACKS.byId.size > 10`, {timeout: 20000});
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
+  const previewShown = await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const text = preview ? preview.textContent : '';
+    if (!/cruises? would match/.test(text)) return null;
+    return text;
+  })()`, {timeout: 15000});
+  await ui.ev(`document.getElementById('ds-cancel').click()`);
+  await ui.waitEv(`(() => {
+    const chooser = document.getElementById('ds-chooser');
+    return chooser && chooser.hidden ? true : null;
+  })()`, {timeout: 10000});
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
+  const previewAgain = await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const chooser = document.getElementById('ds-chooser');
+    const text = preview ? preview.textContent : '';
+    if (!chooser || chooser.hidden || !/cruises? would match/.test(text)) return null;
+    return text;
+  })()`, {timeout: 15000});
+  ok('reopening the chooser keeps the match preview',
+    typeof previewShown === 'string' && previewAgain === previewShown,
+    JSON.stringify({previewShown: previewShown, previewAgain: previewAgain}));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd', 800);
+  const cruiseLink = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    const link = [...document.querySelectorAll('#r2r-cr a[data-cruise-open]')].find(a => {
+      const row = a.closest('tr');
+      return row && !row.hidden && a.getAttribute('data-cruise-open');
+    });
+    return link ? link.getAttribute('data-cruise-open') : null;
+  })()`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open=${JSON.stringify(cruiseLink)}]').click()`);
+  const openedFiltered = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const want = ${JSON.stringify(cruiseLink)};
+    if (!panel || panel.hidden || !heading || heading.textContent !== want || panel.getAttribute('aria-busy') !== 'false') return null;
+    return {
+      cruise: new URL(location.href).searchParams.get('cruise'),
+      pushed: !!(history.state && history.state.rvPushed),
+      device: new URL(location.href).searchParams.get('dsDevice')
+    };
+  })()`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-close]').click()`);
+  const closedFiltered = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    if (!panel || !panel.hidden) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('cruise')) return null;
+    return {device: url.searchParams.get('dsDevice'), path: location.pathname};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.forward()`);
+  const forwarded = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const want = ${JSON.stringify(cruiseLink)};
+    if (!panel || panel.hidden || !heading || heading.textContent !== want || panel.getAttribute('aria-busy') !== 'false') return null;
+    return {
+      cruise: new URL(location.href).searchParams.get('cruise'),
+      pushed: !!(history.state && history.state.rvPushed)
+    };
+  })()`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-close]').click()`);
+  const closedAgain = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    if (!panel || !panel.hidden) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('cruise') || !/vessel\\.html$/.test(location.pathname)) return null;
+    return {device: url.searchParams.get('dsDevice'), path: location.pathname};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.forward()`);
+  const forwardAgain = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const want = ${JSON.stringify(cruiseLink)};
+    if (!panel || panel.hidden || !heading || heading.textContent !== want) return null;
+    return new URL(location.href).searchParams.get('cruise');
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const backToList = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    if (!panel || !panel.hidden) return null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('cruise')) return null;
+    return {device: url.searchParams.get('dsDevice'), path: location.pathname};
+  })()`, {timeout: 15000});
+  ok('closing a forwarded dataset cruise returns to the list entry',
+    typeof cruiseLink === 'string' && openedFiltered && openedFiltered.cruise === cruiseLink && openedFiltered.pushed && openedFiltered.device === 'ctd'
+      && closedFiltered && closedFiltered.device === 'ctd' && /vessel\.html$/.test(closedFiltered.path)
+      && forwarded && forwarded.cruise === cruiseLink && forwarded.pushed
+      && closedAgain && closedAgain.device === 'ctd' && /vessel\.html$/.test(closedAgain.path)
+      && forwardAgain === cruiseLink
+      && backToList && backToList.device === 'ctd' && /vessel\.html$/.test(backToList.path),
+    JSON.stringify({cruiseLink: cruiseLink, openedFiltered: openedFiltered, closedFiltered: closedFiltered, forwarded: forwarded, closedAgain: closedAgain, forwardAgain: forwardAgain, backToList: backToList}));
+
   await ui.nav('/vessel.html?id=MV-0112&year=oops&type=op_science&dsV=1&dsDevice=ctd', 600);
   const blockedYear = await ui.waitEv(`(() => {
     const btn = document.getElementById('ds-clear-year');

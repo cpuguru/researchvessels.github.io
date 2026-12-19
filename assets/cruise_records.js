@@ -2492,6 +2492,7 @@
     chooser.append(buildGroup('Archive', 'archive', DS_ARCHIVES, draft, index, sidecar, baseIds, false));
     chooser.append(buildDeviceGroup(draft, index, sidecar, baseIds));
     if (activityEnabledFor(vesselId)) chooser.append(buildActivityGroup(draft, index, sidecar, baseIds));
+    dsLastPreview = '';
     const preview = h('p', {id: 'ds-preview', class: 'rv-ds-status', role: 'status', 'aria-live': 'polite'});
     chooser.append(preview);
     const actions = h('div', {class: 'rv-ds-actions'});
@@ -2758,27 +2759,31 @@
     if (!el) return;
     const index = indexDoc.get(vesselId);
     if (trackLoadFailed()) {
-      if (dsLastPreview !== '') {
+      if (el.textContent !== '' || dsLastPreview !== '') {
         dsLastPreview = '';
         el.textContent = '';
       }
       return;
     }
     if (tracksPending()) {
-      if (dsLastPreview !== 'Loading cruise tracks') {
+      if (el.textContent !== 'Loading cruise tracks') {
         dsLastPreview = 'Loading cruise tracks';
         el.textContent = 'Loading cruise tracks';
       }
       return;
     }
-    if (!index) { el.textContent = ''; return; }
+    if (!index) {
+      dsLastPreview = '';
+      el.textContent = '';
+      return;
+    }
     const sidecar = sidecarDoc.get(DATASET_RELEASE + '|' + vesselId);
     const draft = dsDraft || readDraftFromDom();
     const ids = matchingCruiseIds(index, sidecar, draft, draft.activity.length > 0);
     const base = baseEligibleIds();
     const n = ids.filter(id => base.has(id)).length;
     const text = wouldMatchWord(n);
-    if (text !== dsLastPreview) {
+    if (el.textContent !== text) {
       dsLastPreview = text;
       el.textContent = text;
     }
@@ -2799,8 +2804,24 @@
         keepRejectedBase: true
       });
     const abs = new URL(next, href);
-    const state = stateCopy();
-    state.rvFilters = {year: filters.year, type: filters.type};
+    const stored = {year: filters.year, type: filters.type};
+    const scroll = window.scrollY || 0;
+    /* Cruise open and close use this writer while a dataset filter is active.
+       Keep the same Back/Forward metadata as writeUrl: snapshot the outgoing
+       list entry, then mark a pushed cruise entry so Close returns to it. */
+    if (extra.cruiseNav && mode === 'push') {
+      const outgoing = stateCopy();
+      outgoing.rvFilters = stored;
+      outgoing.rvScroll = scroll;
+      history.replaceState(outgoing, '', location.href);
+    }
+    const state = extra.cruiseNav && mode === 'push' ? {} : stateCopy();
+    state.rvFilters = stored;
+    if (extra.cruiseNav) {
+      state.rvCruise = extra.cruise || '';
+      state.rvScroll = scroll;
+      state.rvPushed = mode === 'push';
+    }
     if (mode === 'push') history.pushState(state, '', abs);
     else history.replaceState(state, '', abs);
   }
@@ -3143,7 +3164,7 @@
       return {handled: true, pushed: false};
     }
     if (!datasetRestrictionActive() && !selectionCount(dsCommitted)) return null;
-    writeDatasetUrl(dsCommitted, mode, {cruise: cid || '' , hash: cid ? '#cruises' : parseDatasetHref(currentHref(), {vesselId: vesselId}).hash});
+    writeDatasetUrl(dsCommitted, mode, {cruise: cid || '', hash: cid ? '#cruises' : parseDatasetHref(currentHref(), {vesselId: vesselId}).hash, cruiseNav: true});
     return {handled: true, pushed: mode === 'push'};
   }
 
