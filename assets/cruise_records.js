@@ -3070,15 +3070,30 @@
     const url = new URL(location.href);
     url.searchParams.delete(field);
     pushDatasetHistory(stateCopy(), url);
-    if (field === 'year') {
-      const year = yearControl();
-      const mapyr = mapYearControl();
-      if (year) year.value = '';
-      if (mapyr) mapyr.value = '';
-    }
-    if (field === 'type') {
-      const type = typeControl();
-      if (type) type.value = '';
+    /* A blocked duplicate link can leave the dropdown and the track model out of
+       step. Clear through the input handler so TK.y and TK.t follow the controls,
+       and keep that restore from rewriting the URL a second time. */
+    const wasRestoring = restoringBaseFilters;
+    restoringBaseFilters = true;
+    try {
+      if (field === 'year') {
+        const year = yearControl();
+        const mapyr = mapYearControl();
+        if (year) {
+          year.value = '';
+          year.dispatchEvent(new Event('input'));
+        }
+        if (mapyr) mapyr.value = '';
+      }
+      if (field === 'type') {
+        const type = typeControl();
+        if (type) {
+          type.value = '';
+          type.dispatchEvent(new Event('input'));
+        }
+      }
+    } finally {
+      restoringBaseFilters = wasRestoring;
     }
     restoreSavedFilters();
     settleDataset(false);
