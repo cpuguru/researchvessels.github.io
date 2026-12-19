@@ -120,6 +120,7 @@ run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
 run r2r_cruises_test timeout 120 node tests/r2r_cruises_test.mjs
 run r2r_links_test BASE=$B timeout 180 node tests/r2r_links_test.mjs
 run cruise_records_test BASE=$B timeout 600 node tests/cruise_records_test.mjs
+run vessel_id_copy_test BASE=$B timeout 300 node tests/vessel_id_copy_test.mjs
 run cchdo_links_test BASE=$B timeout 180 node tests/cchdo_links_test.mjs
 run r2r_cruise_join_test BASE=$B timeout 180 node tests/r2r_cruise_join_test.mjs
 run legacy_pi_backfill_test timeout 120 node tests/legacy_pi_backfill_test.mjs

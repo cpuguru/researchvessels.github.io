@@ -448,3 +448,31 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 @media (prefers-reduced-motion:reduce){
  .rv-cruise-record{scroll-behavior:auto}
 }
+
+/* Vessel ID copy controls on the Identity and specs card. */
+#specs-dl dd[data-rv-id-field]{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#rv-id-status{min-height:1.5rem;margin:.35rem 0 .5rem;color:var(--bs-body-color)}
+.rv-id-help{margin:0 0 .75rem}
+.rv-id-help summary{min-height:44px;cursor:pointer;padding:.55rem 0;color:var(--bs-body-color)}
+.rv-id-help p{margin:.15rem 0 0;color:var(--bs-body-color)}
+.rv-id-copy{box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--bs-border-color);border-radius:.375rem;background:transparent;color:var(--bs-body-color);position:relative;vertical-align:middle}
+.rv-id-copy::before,.rv-id-copy::after{content:"";position:absolute;box-sizing:border-box;border:2px solid currentColor;background:transparent}
+.rv-id-copy::before{width:12px;height:14px;left:18px;top:16px}
+.rv-id-copy::after{width:12px;height:14px;left:14px;top:12px}
+.rv-id-copy.is-copied::before{width:8px;height:14px;left:18px;top:13px;border:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(40deg);background:transparent}
+.rv-id-copy.is-copied::after{content:none;border:0}
+.rv-id-copy:focus-visible,.rv-id-help summary:focus-visible,.rv-id-fallback input:focus-visible,.rv-id-fallback-close:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.rv-id-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .75rem}
+.rv-id-fallback input{flex:1 1 12rem;min-width:0;max-width:100%}
+.rv-id-fallback-close{min-width:44px;min-height:44px}
+[data-bs-theme=dark] .rv-id-copy{border-color:var(--bs-border-color);color:var(--bs-body-color);background:transparent}
+[data-bs-theme=dark] #rv-id-status,[data-bs-theme=dark] .rv-id-help summary,[data-bs-theme=dark] .rv-id-help p{color:var(--bs-body-color)}
+@media (forced-colors:active){
+ .rv-id-copy,.rv-id-fallback-close{border:1px solid ButtonText;color:ButtonText;background:ButtonFace;forced-color-adjust:none}
+ .rv-id-copy::before,.rv-id-copy::after{border-color:ButtonText}
+ .rv-id-copy.is-copied::before{border-right-color:ButtonText;border-bottom-color:ButtonText}
+ .rv-id-copy:focus-visible,.rv-id-help summary:focus-visible,.rv-id-fallback input:focus-visible,.rv-id-fallback-close:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rv-id-copy,.rv-id-copy::before,.rv-id-copy::after,.rv-id-help,.rv-id-fallback{transition:none;animation:none;scroll-behavior:auto}
+}
