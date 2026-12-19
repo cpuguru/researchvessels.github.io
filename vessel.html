@@ -21,6 +21,7 @@
 <script src="data/equipment/archive_links.js"></script>
 <script src="assets/cruise_records.js"></script>
 <script src="assets/vessel_track_load.js"></script>
+<script src="assets/vessel_id_copy.js" defer></script>
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous"></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1"><div id="v"><p id="v-loading" aria-live="polite">Loading...</p>
@@ -82,13 +83,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const icesCode=/^[0-9A-Z]{4}$/.test(v.ices||'')?v.ices:'';
  /* Same 13 C17 ids as tools/build_vessel_pages.py ICES_NO_CONCEPT_PAGE. Checked 2026-12-11: concept URL 404, no Wayback snapshot. */
  const icesNoPage=new Set(['299C','2MXC','39JD','57AV','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
- const icesAnchor=code=>{if(icesNoPage.has(code))return e(code);const href='https://vocab.nerc.ac.uk/collection/C17/current/'+code+'/';return `<a href="${e(href)}"${RV.extAttrs(href)}>${e(code)}</a>`};
- const icesHtml=icesCode?icesAnchor(icesCode):'';
  const icesFormer=(Array.isArray(v.ices_former)?v.ices_former:[]).filter(c=>/^[0-9A-Z]{4}$/.test(c));
- const icesFormerHtml=icesFormer.map(icesAnchor).join(', ');
  const wodCode=/^[1-9][0-9]{0,5}$/.test(String(v.wod||''))?String(v.wod):'';
  const wodList='https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt';
- const wodHtml=wodCode?`${e(wodCode)} <a class="small" href="${wodList}"${RV.extAttrs(wodList)}>NCEI platform list</a>`:'';
  const qid=/^Q[1-9][0-9]*$/.test(v.wikidata||'')?v.wikidata:'';
  const wdHref=qid?'https://www.wikidata.org/wiki/'+qid:'';
  const rowHtml=(k,html)=>html?`<dt class="col-5 col-sm-4 fw-normal text-body-secondary">${e(k)}</dt><dd class="col-7 col-sm-8 mb-1 text-break">${html}</dd>`:'';
@@ -97,12 +94,46 @@ document.addEventListener('DOMContentLoaded',()=>{
  const isVC=/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(web),isLegacy=/^https:\/\/researchvessels\.org\//i.test(web);
  /* Website: the operating institution's own page when verified (data/vessel_links.js). Aggregator URLs, legacy researchvessels.org URLs, and a second copy of the same URL are not shown. */
  const showSecondary=web&&!isLegacy&&!isVC&&(!inst||!urlsEq(web,inst));
- const webHtml=inst?`<a href="${e(inst)}"${RV.extAttrs(inst)}>${e(shortUrl(inst).slice(0,60))}</a>${showSecondary?`<br><span class="small"><a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a></span>`:''}`
-   :(showSecondary?`<a href="${e(web)}"${RV.extAttrs(web)}>${e(String(v.url).replace(/^https?:\/\//,'').slice(0,50))}</a>`:'');
  const rbSrc=RV.safeUrl(v.rebuilt_source_url);
  const rbHref=rbSrc&&!/^https?:\/\/([^/]*\.)?vesselconnect\.org\//i.test(rbSrc)?rbSrc:'';
  const rbTitle=v.rebuilt_source&&!/vesselconnect/i.test(String(v.rebuilt_source))?v.rebuilt_source:'';
- const rebuiltHtml=v.rebuilt_year?`${e(RV.rebuiltText(v))}${rbHref?` <a class="small" href="${e(rbHref)}"${RV.extAttrs(rbHref)}${rbTitle?` title="${e(rbTitle)}"`:''}>source</a>`:''}`:'<span class="text-body-secondary">not recorded</span>';
+ const fillIdentitySpecs=()=>{
+  const dl=document.getElementById('specs-dl');if(!dl)return;
+  const add=(label,value,opts)=>{
+   if(value instanceof Node){}
+   else if(!value)return;
+   const dt=h('dt',{class:'col-5 col-sm-4 fw-normal text-body-secondary'},label);
+   const dd=h('dd',{class:opts&&opts.breakText?'col-7 col-sm-8 mb-1 text-break':'col-7 col-sm-8 mb-1'});
+   if(opts&&opts.field)dd.setAttribute('data-rv-id-field',opts.field);
+   if(value instanceof Node)dd.append(value);else dd.append(document.createTextNode(String(value)));
+   dl.append(dt,dd);
+  };
+  const icesNode=code=>icesNoPage.has(code)?document.createTextNode(code):h('a',{href:'https://vocab.nerc.ac.uk/collection/C17/current/'+code+'/'},code);
+  add('IMO',v.imo,{field:'imo'});
+  add('MMSI',v.mmsi,{field:'mmsi'});
+  add('Former MMSI',typeof v.mmsi_former==='string'?v.mmsi_former:'');
+  add('Call sign',v.cs,{field:'cs'});
+  add('Former call sign',typeof v.cs_former==='string'?v.cs_former:'');
+  if(icesCode)add('ICES platform code',icesNode(icesCode),{field:'ices',breakText:true});
+  if(icesFormer.length){const former=document.createDocumentFragment();icesFormer.forEach((code,i)=>{if(i)former.append(document.createTextNode(', '));former.append(icesNode(code))});add('Former ICES platform code',former,{breakText:true})}
+  if(wodCode){const wod=document.createDocumentFragment();wod.append(document.createTextNode(wodCode+' '),h('a',{class:'small',href:wodList},'NCEI platform list'));add('WOD platform code',wod,{breakText:true})}
+  add('Hull number',v.hull);
+  add('Also written',RV.nameVariants(v).join('; '));
+  add('Length',v.len?v.len+' m':'');
+  add('Year built',v.built);
+  {const rebuilt=document.createDocumentFragment();if(v.rebuilt_year){rebuilt.append(document.createTextNode(RV.rebuiltText(v)));if(rbHref){const src=h('a',{class:'small',href:rbHref},'source');if(rbTitle)src.setAttribute('title',rbTitle);rebuilt.append(document.createTextNode(' '),src)}}else rebuilt.append(h('span',{class:'text-body-secondary'},'not recorded'));add('Rebuilt',rebuilt,{breakText:true})}
+  add('Gross tonnage',v.gt);
+  add('Science berths',v.berths);
+  if(inst||showSecondary){const site=document.createDocumentFragment();if(inst){site.append(h('a',{href:inst},shortUrl(inst).slice(0,60)));if(showSecondary)site.append(h('br'),h('span',{class:'small'},h('a',{href:web},String(v.url).replace(/^https?:\/\//,'').slice(0,50))))}else site.append(h('a',{href:web},String(v.url).replace(/^https?:\/\//,'').slice(0,50)));add('Website',site,{breakText:true})}
+  if(wp)add('Wikipedia',h('a',{href:wp},'article'),{breakText:true});
+  if(wdHref)add('Wikidata',h('a',{href:wdHref},qid),{breakText:true});
+  add('Legacy ID',v.rvorg?'researchvessels.org shipID '+v.rvorg:'');
+  add('Registry ID',v.id,{field:'id'});
+  add('Autonomy',v.autonomy);
+  add('Autonomy basis',v.autonomy_basis);
+  add('Vehicle class',v.vehicle_class&&v.vehicle_class!=='ship'?v.vehicle_class:'');
+  dl.after(h('p',{role:'status','aria-live':'polite','aria-atomic':'true',id:'rv-id-status'}),h('details',{class:'rv-id-help'},h('summary',null,'Which ID should I use?'),h('p',null,'The RV.org vessel ID finds this record here. An IMO number stays with a ship even if its name changes. MMSI identifies its maritime radio station in systems such as AIS. The call sign identifies the station on the radio. Radio identifiers can change, so check the date on older records. The ICES code helps you find the platform in ocean data catalogs.')));
+ };
  const srcParts=String(v.src||'').split(';').map(s=>s.trim()).filter(s=>s&&s!=='VesselConnect'&&!/vesselconnect/i.test(s));
  const srcShown=srcParts.join('; ');
  const srcHtml=srcShown?' Sources: '+e(srcShown)+'.':'';
@@ -121,7 +152,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="row g-4 rv-anchor" id="specs" data-rv-menu="specs">
   <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-2">${rowHtml('Status',statusHtml)}${row('Owner',v.owner)}${row('Operator',v.operator)}${rowHtml('Homeport',homeHtml)}${row('Flag / country',v.country)}${rowHtml('Schedule',schedHtml)}${rowHtml('R2R',r2rLink)}</dl>
    <p class="small text-body-secondary mb-0">Owner, operator, home port and flag are listed with the dates they applied and the source for each.</p></div></section></div>
-  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity &amp; specs</h2><dl class="row mb-2" id="specs-dl">${row('IMO',v.imo)}${row('MMSI',v.mmsi)}${row('Former MMSI',typeof v.mmsi_former==='string'?v.mmsi_former:'')}${row('Call sign',v.cs)}${row('Former call sign',typeof v.cs_former==='string'?v.cs_former:'')}${rowHtml('ICES platform code',icesHtml)}${rowHtml('Former ICES platform code',icesFormerHtml)}${rowHtml('WOD platform code',wodHtml)}${row('Hull number',v.hull)}${row('Also written',RV.nameVariants(v).join('; '))}${row('Length',v.len?v.len+' m':'')}${row('Year built',v.built)}${rowHtml('Rebuilt',rebuiltHtml)}${row('Gross tonnage',v.gt)}${row('Science berths',v.berths)}${rowHtml('Website',webHtml)}${rowHtml('Wikipedia',wp?`<a href="${e(wp)}"${RV.extAttrs(wp)}>article</a>`:'')}${rowHtml('Wikidata',wdHref?`<a href="${e(wdHref)}"${RV.extAttrs(wdHref)}>${e(qid)}</a>`:'')}${row('Legacy ID',v.rvorg?'researchvessels.org shipID '+v.rvorg:'')}${row('Registry ID',v.id)}${row('Autonomy',v.autonomy)}${row('Autonomy basis',v.autonomy_basis)}${row('Vehicle class',v.vehicle_class&&v.vehicle_class!=='ship'?v.vehicle_class:'')}</dl>
+  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity &amp; specs</h2><dl class="row mb-2" id="specs-dl"></dl>
    <p class="small text-body-secondary mb-0">Registry fields filled: <strong>${filled} of ${fieldN}</strong> (not a check of accuracy).${srcHtml}</p></div></section></div>
  </div>
  <div id="rv-schedule" class="rv-anchor mt-4" data-rv-menu="schedule"></div>
@@ -143,6 +174,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="alert alert-info small mt-2" role="note">Source: legacy researchvessels.org schedule database (1990-2015). Chief scientist names are shown when a 1991-2007 cruise matched an archived UNOLS schedule. Names are kept as published. Other principal investigator names are still omitted. "Data" links search public archives by ship and date; future versions link dataset DOIs. When a row matches one Rolling Deck to Repository (R2R) cruise, Data links to that R2R cruise page. R2R (rvdata.us) is the source of the cruise id and the link.</div>`:'<div class="alert alert-secondary" role="note">No cruises on record yet. Operators will be able to add schedules through the operator portal.</div>'}
  <h2 class="h4 mt-5 mb-3">Use this record</h2><div class="row g-4"><div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">JSON (proposed API)</h3><pre class="rv-code">GET /api/v1/vessels/${e(id)}</pre><pre class="rv-code mb-0">${e(JSON.stringify(v,['id','name','former_names','imo','mmsi','mmsi_former','cs','cs_former','hull','name_variants','ices','ices_former','wod','vc','merged_ids','country','status','legacy_status','status_date','type','owner','operator','homeport','len','built','rebuilt_year','rebuilt_note','rebuilt_source','rebuilt_source_url','gt','berths','institution_url','url','wikipedia','wikidata','src'],1))}</pre></div></div></div>
  <div class="col-12 col-lg-6 rv-anchor" id="update" data-rv-menu="update"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Update this vessel</h3><p>Operators can submit corrections through the operator portal.</p><a class="btn btn-outline-primary" href="${e(RV.operatorsHref(id))}">Update this vessel (operator portal)</a><p class="small mt-2 mb-0"><a id="rv-submit-correct" href="${e(RV.submitHref(id))}">Suggest a correction</a></p><p class="small text-body-secondary mt-2 mb-0">Or email corrections to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Every change is reviewed before it appears; see <a href="about.html#governance">how corrections and verification work</a>.</p></div></div></div></div>`;
+ fillIdentitySpecs();
  /* embed.js is not in this build. To re-enable the sample, restore this card body (and keep the Update button):
     <h3>Embed on your site</h3>
     <p>Operators can paste this snippet to show a live, auto-updating ship card:</p>
